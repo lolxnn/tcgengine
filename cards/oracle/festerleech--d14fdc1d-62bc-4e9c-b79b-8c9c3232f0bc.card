@@ -7,5 +7,4 @@
   ; Whenever this creature deals combat damage to a player, you mill two cards.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) (mill you 2))
   ; {1}{B}: This creature gets +2/+2 until end of turn. Activate only once each turn.
-  (activated (cost {1}{B}) :once-each-turn
-    (effect :end-of-turn (affect this (modify-pt 2 2)))))
+  (activated (cost {1}{B}) :once-each-turn (effect :end-of-turn (affect this (modify-pt 2 2)))))

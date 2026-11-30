@@ -7,7 +7,8 @@
   (pt 2 4)
   ; Whenever you draw your second card each turn, create a 2/2 blue Drake creature token with flying.
   (triggered (draws you) :nth 2
-    (create-tokens 1 (token "Drake" (types creature) (subtypes drake) (colors blue) (pt 2 2) (keyword flying))))
+    (create-tokens 1
+      (token "Drake" (types creature) (subtypes drake) (colors blue) (pt 2 2) (keyword flying))))
   ; Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand.
   (triggered (draws you) :nth 5
     (let n (count (cards-in you hand)))

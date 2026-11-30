@@ -7,7 +7,10 @@
     (together
       (for-each p (opponents)
         (choose d
-          (permanents (and (or creature planeswalker) (controlled-by p)
-            (mana-value >= (max-over q (permanents (and (or creature planeswalker) (controlled-by p))) (mana-value q)))))
+          (permanents (and (or creature planeswalker)
+              (controlled-by p)
+              (mana-value >=
+                (max-over q (permanents (and (or creature planeswalker) (controlled-by p)))
+                  (mana-value q)))))
           :by p)
         (sacrifice d)))))

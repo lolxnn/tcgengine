@@ -3,4 +3,6 @@
   (cost {U})
   (types sorcery)
   ; Draw a card. The Ring tempts you.
-  (spell (draw you 1) (the-ring-tempts-you)))
+  (spell
+    (draw you 1)
+    (the-ring-tempts-you)))

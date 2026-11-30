@@ -8,7 +8,9 @@
   (keyword trample)
   (keyword toxic 1)
   ; Whenever one or more creatures you control deal combat damage to one or more players, proliferate.
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat))
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
+        :to-player (p (players))
+        :combat))
     (proliferate you))
   ; Corrupted — At the beginning of your end step, if an opponent has three or more poison counters, draw a card, then you may put a land card from your hand onto the battlefield.
   (triggered (step-begins end :of you) :if (some-player q (opponents) (>= (counters q poison) 3))

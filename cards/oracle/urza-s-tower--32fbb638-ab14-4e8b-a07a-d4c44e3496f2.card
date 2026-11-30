@@ -6,6 +6,6 @@
   ; (Ruling: land types, not names.)
   (activated (cost (tap))
     (if (and (exists (permanents (and (subtype urzas) (subtype mine) (controlled-by you))))
-             (exists (permanents (and (subtype urzas) (subtype power-plant) (controlled-by you)))))
+        (exists (permanents (and (subtype urzas) (subtype power-plant) (controlled-by you)))))
       (add-mana you {C}{C}{C})
       :else (add-mana you {C}))))

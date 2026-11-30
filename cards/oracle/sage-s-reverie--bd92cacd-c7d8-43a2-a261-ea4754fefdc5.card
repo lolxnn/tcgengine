@@ -7,9 +7,16 @@
   (enchant creature)
   ; When this Aura enters, draw a card for each Aura you control that's attached to a creature.
   (triggered (enters x (is this))
-    (draw you (count (permanents (and (subtype aura) (controlled-by you) (attached-to (permanents creature)))))))
+    (draw you
+      (count (permanents (and (subtype aura)
+            (controlled-by you)
+            (attached-to (permanents creature)))))))
   ; Enchanted creature gets +1/+1 for each Aura you control that's attached to a creature.
-  (static (affect (enchanted)
-    (modify-pt
-      (count (permanents (and (subtype aura) (controlled-by you) (attached-to (permanents creature)))))
-      (count (permanents (and (subtype aura) (controlled-by you) (attached-to (permanents creature)))))))))
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and (subtype aura)
+              (controlled-by you)
+              (attached-to (permanents creature)))))
+        (count (permanents (and (subtype aura)
+              (controlled-by you)
+              (attached-to (permanents creature)))))))))

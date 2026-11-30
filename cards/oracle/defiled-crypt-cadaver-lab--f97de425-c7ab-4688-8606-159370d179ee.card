@@ -6,7 +6,8 @@
     (subtypes room)
     ; Whenever one or more cards leave your graveyard, create a 2/2 black Horror enchantment creature token. This ability triggers only once each turn.
     (triggered (one-or-more (moves x (owned-by you) :from graveyard)) :once-each-turn
-      (create-tokens 1 (token "Horror" (types enchantment creature) (subtypes horror) (colors black) (pt 2 2)))))
+      (create-tokens 1
+        (token "Horror" (types enchantment creature) (subtypes horror) (colors black) (pt 2 2)))))
   (half "Cadaver Lab"
     (cost {B})
     (types enchantment)

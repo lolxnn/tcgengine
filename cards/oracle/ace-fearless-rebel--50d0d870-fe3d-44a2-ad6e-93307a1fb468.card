@@ -7,7 +7,8 @@
   (pt 2 2)
   ; Nitro-9 — Whenever Ace attacks, you may sacrifice an artifact. When you do, put a +1/+1 counter on Ace, then it fights up to one target creature defending player controls.
   (triggered (attacks x (is this))
-    (as paid (pay (cost (sacrifice s (permanents (and artifact (controlled-by you))))) :by you :optional))
+    (as paid
+      (pay (cost (sacrifice s (permanents (and artifact (controlled-by you))))) :by you :optional))
     (if paid
       (reflexive (target t (permanents (and creature (controlled-by (defending-player)))) :up-to 1)
         (put-counters this +1/+1 1)

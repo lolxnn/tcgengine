@@ -9,7 +9,10 @@
     (together
       (for-each p (players)
         (create-tokens n
-          (token "Treasure" (types artifact) (subtypes treasure)
-            (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice s (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
           :under p)))
     (together (for-each p (players) (damage this n p)))))

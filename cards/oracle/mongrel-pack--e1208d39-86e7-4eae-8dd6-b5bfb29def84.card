@@ -8,6 +8,9 @@
   ; (During combat: in any step of the combat phase, 506.1. The trigger resolves in the step it
   ; triggered in, so checking it again on resolution changes nothing.)
   (triggered (dies x (is this))
-    :if (or (during beginning-of-combat) (during declare-attackers) (during declare-blockers)
-            (during combat-damage) (during end-of-combat))
+    :if (or (during beginning-of-combat)
+      (during declare-attackers)
+      (during declare-blockers)
+      (during combat-damage)
+      (during end-of-combat))
     (create-tokens 4 (token "Dog" (types creature) (subtypes dog) (colors green) (pt 1 1)))))

@@ -7,7 +7,6 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, you gain 4 life.
-  (triggered (enters x (is this))
-    (gain-life you 4))
+  (triggered (enters x (is this)) (gain-life you 4))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

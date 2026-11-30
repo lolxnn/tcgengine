@@ -10,14 +10,19 @@
   ; defending player is that player and its attack target isn't a permanent; rulings.)
   (triggered (one-or-more (attacks x creature :defender (p (enchanted-player))))
     (create-tokens 1
-      (token "Gold" (types artifact) (subtypes gold)
+      (token "Gold"
+        (types artifact)
+        (subtypes gold)
         (activated (cost (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))))
     (for-each q (opponents)
       (if (> (sum-over a (permanents (and creature attacking (controlled-by q)))
-               (* (- 1 (count (except p (defending-player a))))
-                  (- 1 (count (permanents (is (attack-target a)))))))
-             0)
+            (* (- 1 (count (except p (defending-player a))))
+              (- 1 (count (permanents (is (attack-target a)))))))
+          0)
         (create-tokens 1
-          (token "Gold" (types artifact) (subtypes gold)
-            (activated (cost (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+          (token "Gold"
+            (types artifact)
+            (subtypes gold)
+            (activated (cost (sacrifice s (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
           :under q)))))

@@ -5,4 +5,6 @@
   (subtypes kithkin soldier)
   (pt 1 1)
   ; {W}, {T}: Tap target creature.
-  (activated (cost {W} (tap)) (target t creature-permanent) (tap t)))
+  (activated (cost {W} (tap))
+    (target t creature-permanent)
+    (tap t)))

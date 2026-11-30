@@ -11,6 +11,7 @@
   (triggered (attacks x (is this)) (create-treasures 1))
   (triggered (becomes-target x (is this) :by (s spell)) (create-treasures 1))
   ; Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."
-  (static (affect (permanents (and (subtype treasure) (controlled-by you)))
-    (add-ability (activated (cost (tap) (sacrifice s (permanents (is this))))
-      (add-mana you (one-of W U B R G) :times 2))))))
+  (static
+    (affect (permanents (and (subtype treasure) (controlled-by you)))
+      (add-ability (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G) :times 2))))))

@@ -5,7 +5,7 @@
   (subtypes elf druid)
   (pt 1 3)
   ; Whenever a player taps a Mountain, Forest, or Plains for mana, that player adds one mana of any type that land produced.
-  (triggered
-    (becomes-tapped x (and land (or (subtype mountain) (subtype forest) (subtype plains)))
-      :for-mana :by (p (players)))
+  (triggered (becomes-tapped x (and land (or (subtype mountain) (subtype forest) (subtype plains)))
+      :for-mana
+      :by (p (players)))
     (add-mana p (one-of-tapped-for x))))

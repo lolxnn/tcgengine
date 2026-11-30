@@ -10,9 +10,10 @@
     (as paid (pay (cost {2}) :by (controller-of t) :optional))
     (if (not paid)
       (counter t)
-      :else
-      (create-tokens 1
-        (token "Lander" (types artifact) (subtypes lander)
+      :else (create-tokens 1
+        (token "Lander"
+          (types artifact)
+          (subtypes lander)
           (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
             (search c you library (and land (supertype basic)) 1)
             (move c :to battlefield :tapped)

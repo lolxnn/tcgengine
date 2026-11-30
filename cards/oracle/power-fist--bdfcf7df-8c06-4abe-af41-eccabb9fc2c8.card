@@ -7,8 +7,10 @@
   (static
     (affect (enchanted)
       (add-ability (keyword trample))
-      (add-ability
-        (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat
+            :amount n)
           (put-counters this +1/+1 n)))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -3,4 +3,6 @@
   (cost {U})
   (types sorcery)
   ; Draw a card. Scry 2.
-  (spell (draw you 1) (scry you 2)))
+  (spell
+    (draw you 1)
+    (scry you 2)))

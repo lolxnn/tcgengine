@@ -5,4 +5,6 @@
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G)))
   ; {5}, {T}: Tap target creature.
-  (activated (cost {5} (tap)) (target t creature-permanent) (tap t)))
+  (activated (cost {5} (tap))
+    (target t creature-permanent)
+    (tap t)))

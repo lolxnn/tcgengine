@@ -6,6 +6,6 @@
   ; (Whether it's an artifact creature is checked as the spell resolves, ruling.)
   (spell
     (target t (permanents any))
-    (effect :end-of-turn (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
-    (if (holds t (and artifact creature))
-      (effect :end-of-turn (affect t (modify-pt 2 2))))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (if (holds t (and artifact creature)) (effect :end-of-turn (affect t (modify-pt 2 2))))))

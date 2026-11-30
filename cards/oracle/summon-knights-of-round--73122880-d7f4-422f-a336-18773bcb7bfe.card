@@ -9,8 +9,7 @@
   (chapter 1 2 3 4
     (create-tokens 3 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2))))
   ; V — Ultimate End — Other creatures you control get +2/+2 until end of turn. Put an indestructible counter on each of them.
-  (chapter 5
-    (let them (permanents (and creature other (controlled-by you))))
+  (chapter 5 (let them (permanents (and creature other (controlled-by you))))
     (effect :end-of-turn (affect them (modify-pt 2 2)))
     (put-counters them indestructible 1))
   ; Indestructible

@@ -8,5 +8,6 @@
   ; Partner with Ukkima, Stalking Shadow (When this creature enters, target player may put Ukkima into their hand from their library, then shuffle.)
   (keyword partner-with (name "Ukkima, Stalking Shadow"))
   ; Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature.
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+      :combat)
     (put-counters s +1/+1 1)))

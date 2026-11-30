@@ -9,6 +9,5 @@
   (triggered (enters x (is this))
     (if (>= (counters you energy) 2)
       (pay (cost (pay-energy 2)) :by you)
-      :else
-      (move this :to hand)
+      :else (move this :to hand)
       (put-counters you energy 1))))

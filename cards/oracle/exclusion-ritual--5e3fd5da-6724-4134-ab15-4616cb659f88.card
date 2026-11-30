@@ -4,5 +4,7 @@
   (types enchantment)
   ; Imprint — When this enchantment enters, exile target nonland permanent.
   ; Players can't cast spells with the same name as the exiled card.
-  (triggered (enters x (is this)) (target t (permanents (not land))) (exile-linked t))
+  (triggered (enters x (is this))
+    (target t (permanents (not land)))
+    (exile-linked t))
   (static (affect (players) (cant-cast (same-name-as (linked))))))

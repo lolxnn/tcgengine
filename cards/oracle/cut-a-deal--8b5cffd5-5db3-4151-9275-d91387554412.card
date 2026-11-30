@@ -5,4 +5,7 @@
   ; Each opponent draws a card, then you draw a card for each opponent who drew a card this way.
   (spell
     (as ds (for-each p (opponents) (as d (draw p 1)) (yield d)))
-    (draw you (sum-over p (opponents) (count (when (exists (objects any (and (is ds) (owned-by p)))) (except (players) (except (players) p))))))))
+    (draw you
+      (sum-over p (opponents)
+        (count (when (exists (objects any (and (is ds) (owned-by p))))
+            (except (players) (except (players) p))))))))

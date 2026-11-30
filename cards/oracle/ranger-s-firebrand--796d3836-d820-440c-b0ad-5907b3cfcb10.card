@@ -3,4 +3,7 @@
   (cost {R})
   (types sorcery)
   ; Ranger's Firebrand deals 2 damage to any target. The Ring tempts you.
-  (spell (target t any-target) (damage this 2 t) (the-ring-tempts-you)))
+  (spell
+    (target t any-target)
+    (damage this 2 t)
+    (the-ring-tempts-you)))

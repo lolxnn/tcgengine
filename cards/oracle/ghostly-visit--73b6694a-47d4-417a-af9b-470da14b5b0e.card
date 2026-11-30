@@ -3,4 +3,6 @@
   (cost {2}{B})
   (types sorcery)
   ; Destroy target nonblack creature.
-  (spell (target t (permanents (and creature (not (color black))))) (destroy t)))
+  (spell
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t)))

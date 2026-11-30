@@ -5,7 +5,7 @@
   (subtypes myr)
   (pt 2 2)
   ; Other Myr creatures you control get +1/+1.
-  (static (affect (permanents (and creature (subtype myr) (controlled-by you) other)) (modify-pt 1 1)))
+  (static
+    (affect (permanents (and creature (subtype myr) (controlled-by you) other)) (modify-pt 1 1)))
   ; {1}, {T}: Untap each other Myr you control.
-  (activated (cost {1} (tap))
-    (untap (permanents (and (subtype myr) (controlled-by you) other)))))
+  (activated (cost {1} (tap)) (untap (permanents (and (subtype myr) (controlled-by you) other)))))

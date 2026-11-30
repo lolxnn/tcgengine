@@ -10,6 +10,4 @@
   ; {T}: Add {B}.
   (activated (cost (tap)) (add-mana you {B}))
   ; {X}{X}{B}, {T}: Amass Orcs X. Activate only if a creature died this turn.
-  (activated (cost {X}{X}{B} (tap))
-    :if (> (this-turn (dies d creature)) 0)
-    (amass you orc x)))
+  (activated (cost {X}{X}{B} (tap)) :if (> (this-turn (dies d creature)) 0) (amass you orc x)))

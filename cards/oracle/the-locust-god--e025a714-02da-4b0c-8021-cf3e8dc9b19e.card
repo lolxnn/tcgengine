@@ -10,8 +10,13 @@
   ; Whenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.
   (triggered (draws you)
     (create-tokens 1
-      (token "Insect" (types creature) (subtypes insect) (colors blue red) (pt 1 1)
-        (keyword flying) (keyword haste))))
+      (token "Insect"
+        (types creature)
+        (subtypes insect)
+        (colors blue red)
+        (pt 1 1)
+        (keyword flying)
+        (keyword haste))))
   ; {2}{U}{R}: Draw a card, then discard a card.
   (activated (cost {2}{U}{R})
     (draw you 1)

@@ -9,6 +9,5 @@
     (if (>= (count (permanents (and artifact (controlled-by you)))) 3)
       (choose c (permanents (and creature attacking (controlled-by p))) :by p :count 2)
       (sacrifice c)
-      :else
-      (choose c (permanents (and creature attacking (controlled-by p))) :by p)
+      :else (choose c (permanents (and creature attacking (controlled-by p))) :by p)
       (sacrifice c))))

@@ -5,6 +5,6 @@
   ; {2}, {T}: Draw a card. Activate only if you control three or more lands with the same name.
   (activated (cost {2} (tap))
     :if (>= (max-over l (permanents (and land (controlled-by you)))
-              (count (permanents (and land (controlled-by you) (same-name-as l)))))
-            3)
+        (count (permanents (and land (controlled-by you) (same-name-as l)))))
+      3)
     (draw you 1)))

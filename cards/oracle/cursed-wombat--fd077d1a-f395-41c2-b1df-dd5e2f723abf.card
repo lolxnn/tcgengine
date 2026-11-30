@@ -7,6 +7,7 @@
   ; {2}{B}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
   (activated (cost {2}{B}{G}) (adapt 2))
   ; Permanents you control have "Whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn."
-  (static (affect (permanents (controlled-by you))
-    (add-ability (triggered (one-or-more (counters-put x (is this) :kind +1/+1)) :once-each-turn
-      (put-counters this +1/+1 1))))))
+  (static
+    (affect (permanents (controlled-by you))
+      (add-ability (triggered (one-or-more (counters-put x (is this) :kind +1/+1)) :once-each-turn
+          (put-counters this +1/+1 1))))))

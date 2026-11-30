@@ -4,7 +4,6 @@
   (types sorcery)
   ; Return all creatures to their owners' hands except for Krakens, Leviathans, Octopuses, and Serpents.
   (spell
-    (move
-      (permanents (and creature
-        (not (or (subtype kraken) (subtype leviathan) (subtype octopus) (subtype serpent)))))
+    (move (permanents (and creature
+          (not (or (subtype kraken) (subtype leviathan) (subtype octopus) (subtype serpent)))))
       :to hand)))

@@ -9,9 +9,9 @@
   ; • It gains trample and haste until end of turn.
   ; • It fights target creature you don't control.
   (triggered (enters x (is this))
-    (choose-one
-      (mode
-        (effect :end-of-turn (affect this (add-ability (keyword trample)) (add-ability (keyword haste)))))
+    (choose-one (mode
+        (effect :end-of-turn
+          (affect this (add-ability (keyword trample)) (add-ability (keyword haste)))))
       (mode
         (target t (permanents (and creature (not (controlled-by you)))))
         (fight this t))))

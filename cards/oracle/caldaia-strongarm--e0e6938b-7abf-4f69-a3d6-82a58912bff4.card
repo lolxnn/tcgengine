@@ -5,6 +5,8 @@
   (subtypes human warrior)
   (pt 2 3)
   ; When this creature enters, put two +1/+1 counters on target creature.
-  (triggered (enters x (is this)) (target t (permanents creature)) (put-counters t +1/+1 2))
+  (triggered (enters x (is this))
+    (target t (permanents creature))
+    (put-counters t +1/+1 2))
   ; Blitz {3}{G}
   (keyword blitz (cost {3}{G})))

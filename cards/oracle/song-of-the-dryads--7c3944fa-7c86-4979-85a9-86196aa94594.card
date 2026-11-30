@@ -8,5 +8,4 @@
   ; Enchanted permanent is a colorless Forest land.
   ; (Ruling: it loses its other card types, their subtypes and its rules text's abilities, 305.7;
   ; it keeps its supertypes and the abilities other effects give it.)
-  (static (affect (enchanted)
-    (set-types land) (set-subtypes forest) (set-colors colorless))))
+  (static (affect (enchanted) (set-types land) (set-subtypes forest) (set-colors colorless))))

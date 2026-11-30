@@ -13,6 +13,6 @@
   (triggered (dies x (is this))
     (as m (exile (new-object this)))
     (if (exists m)
-      (reflexive
-        (target ts (cards-in you graveyard) :up-to (sum-over q (opponents) (count (except q (when (< (counters q poison) 3) q)))))
+      (reflexive (target ts (cards-in you graveyard)
+          :up-to (sum-over q (opponents) (count (except q (when (< (counters q poison) 3) q)))))
         (move ts :to hand)))))

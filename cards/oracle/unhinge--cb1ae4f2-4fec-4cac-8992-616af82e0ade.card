@@ -5,5 +5,7 @@
   ; Target player discards a card.
   ; Draw a card.
   (spell
-    (target p (players)) (choose c (cards-in p hand) :by p) (discard c)
+    (target p (players))
+    (choose c (cards-in p hand) :by p)
+    (discard c)
     (draw you 1)))

@@ -1,6 +1,9 @@
 ; Rise of the Witch-king
-(test "Rise of the Witch-king: each player sacrifices a creature of their choice; you return another permanent card from your graveyard"
-  (player A (hand "Rise of the Witch-king") (battlefield "Grizzly Bears" "Memnite" "Swamp" "Swamp" "Forest" "Forest") (graveyard "Serra Angel"))
+(test
+  "Rise of the Witch-king: each player sacrifices a creature of their choice; you return another permanent card from your graveyard"
+  (player A (hand "Rise of the Witch-king")
+    (battlefield "Grizzly Bears" "Memnite" "Swamp" "Swamp" "Forest" "Forest")
+    (graveyard "Serra Angel"))
   (player B (battlefield "Llanowar Elves"))
   (choice A "Grizzly Bears")
   (choice A "Serra Angel")
@@ -12,7 +15,8 @@
   (assert graveyard B "Llanowar Elves" 1)
   (stop 1 postcombat-main))
 (test "Rise of the Witch-king: the creature you sacrificed can't be the card returned (ruling)"
-  (player A (hand "Rise of the Witch-king") (battlefield "Grizzly Bears" "Swamp" "Swamp" "Forest" "Forest"))
+  (player A (hand "Rise of the Witch-king")
+    (battlefield "Grizzly Bears" "Swamp" "Swamp" "Forest" "Forest"))
   (player B (battlefield "Llanowar Elves"))
   (action 1 precombat-main A cast "Rise of the Witch-king" ())
   (action 1 precombat-main A wait)
@@ -20,8 +24,11 @@
   (assert graveyard A "Grizzly Bears" 1)
   (assert graveyard B "Llanowar Elves" 1)
   (stop 1 postcombat-main))
-(test "Rise of the Witch-king: with no creature to sacrifice you return nothing, though the opponent still sacrifices"
-  (player A (hand "Rise of the Witch-king") (battlefield "Swamp" "Swamp" "Forest" "Forest") (graveyard "Serra Angel"))
+(test
+  "Rise of the Witch-king: with no creature to sacrifice you return nothing, though the opponent still sacrifices"
+  (player A (hand "Rise of the Witch-king")
+    (battlefield "Swamp" "Swamp" "Forest" "Forest")
+    (graveyard "Serra Angel"))
   (player B (battlefield "Llanowar Elves"))
   (action 1 precombat-main A cast "Rise of the Witch-king" ())
   (action 1 precombat-main A wait)
@@ -30,8 +37,10 @@
   (assert graveyard B "Llanowar Elves" 1)
   (stop 1 postcombat-main))
 ; Grist, the Hunger Tide
-(test "Grist, the Hunger Tide: +1 mills a Grist card, an Insect off the battlefield, so a loyalty counter and again; the second mill is no Insect"
-  (player A (battlefield "Grist, the Hunger Tide") (library "Grizzly Bears" "Grist, the Hunger Tide"))
+(test
+  "Grist, the Hunger Tide: +1 mills a Grist card, an Insect off the battlefield, so a loyalty counter and again; the second mill is no Insect"
+  (player A (battlefield "Grist, the Hunger Tide")
+    (library "Grizzly Bears" "Grist, the Hunger Tide"))
   (player B)
   (action 1 precombat-main A activate "+1" ())
   (action 1 precombat-main A wait)
@@ -89,7 +98,8 @@
   (assert life B 21)
   (stop 1 postcombat-main))
 ; Food Chain
-(test "Food Chain: exiling a mana value 5 creature makes six mana of one color, enough for another Serra Angel with no land"
+(test
+  "Food Chain: exiling a mana value 5 creature makes six mana of one color, enough for another Serra Angel with no land"
   (player A (hand "Serra Angel") (battlefield "Food Chain" "Serra Angel"))
   (player B)
   (choice A "Serra Angel")
@@ -102,8 +112,10 @@
   (assert hand A - 0)
   (stop 1 postcombat-main))
 ; Winding Constrictor, Halana and Alena, Partners
-(test "Halana and Alena, Partners, Winding Constrictor: at combat two counters plus one on the Bears, which gain haste; proliferate adds two"
-  (player A (hand "Drown in Ichor") (battlefield "Halana and Alena, Partners" "Winding Constrictor" "Grizzly Bears" "Swamp" "Swamp"))
+(test
+  "Halana and Alena, Partners, Winding Constrictor: at combat two counters plus one on the Bears, which gain haste; proliferate adds two"
+  (player A (hand "Drown in Ichor")
+    (battlefield "Halana and Alena, Partners" "Winding Constrictor" "Grizzly Bears" "Swamp" "Swamp"))
   (player B (battlefield "Serra Angel"))
   (target A "Grizzly Bears")
   (choice A "Grizzly Bears")
@@ -115,7 +127,8 @@
   (assert counters "Grizzly Bears" "+1/+1" 5)
   (assert pt A "Grizzly Bears" 7 7)
   (stop 1 end))
-(test "Halana and Alena, Partners: a creature cast this turn gets two counters and haste and attacks"
+(test
+  "Halana and Alena, Partners: a creature cast this turn gets two counters and haste and attacks"
   (player A (hand "Grizzly Bears") (battlefield "Halana and Alena, Partners" "Forest" "Forest"))
   (player B)
   (target A "Grizzly Bears")
@@ -126,7 +139,8 @@
   (assert life B 16)
   (assert pt A "Grizzly Bears" 4 4)
   (stop 1 postcombat-main))
-(test "Winding Constrictor: a planeswalker is neither artifact nor creature: Grist's +1 is one counter"
+(test
+  "Winding Constrictor: a planeswalker is neither artifact nor creature: Grist's +1 is one counter"
   (player A (battlefield "Grist, the Hunger Tide" "Winding Constrictor"))
   (player B)
   (action 1 precombat-main A activate "+1" ())
@@ -135,8 +149,11 @@
   (assert permanents A "Insect" 1)
   (stop 1 postcombat-main))
 ; Glimpse the Impossible
-(test "Glimpse the Impossible: of three exiled, Memnite is cast and the Mountain played; at the end step the Bears goes to the graveyard and one Spawn is made"
-  (player A (hand "Glimpse the Impossible") (battlefield "Mountain" "Mountain" "Mountain") (library "Memnite" "Mountain" "Grizzly Bears"))
+(test
+  "Glimpse the Impossible: of three exiled, Memnite is cast and the Mountain played; at the end step the Bears goes to the graveyard and one Spawn is made"
+  (player A (hand "Glimpse the Impossible")
+    (battlefield "Mountain" "Mountain" "Mountain")
+    (library "Memnite" "Mountain" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Glimpse the Impossible" ())
   (action 1 precombat-main A wait)
@@ -151,7 +168,8 @@
   (assert exile A - 0)
   (stop 2 upkeep))
 ; Brudiclad, Telchor Engineer
-(test "Brudiclad, Telchor Engineer: the Soldiers become copies of the new Myr; all three have haste and attack"
+(test
+  "Brudiclad, Telchor Engineer: the Soldiers become copies of the new Myr; all three have haste and attack"
   (player A (hand "Raise the Alarm") (battlefield "Brudiclad, Telchor Engineer" "Plains" "Plains"))
   (player B)
   (choice A "Phyrexian Myr")
@@ -175,7 +193,8 @@
   (assert pt A "Soldier" 1 1)
   (stop 1 declare-attackers))
 ; The Council of Four
-(test "The Council of Four: your second spell makes a Knight, the third none; the opponent's second draw of their turn draws you a card"
+(test
+  "The Council of Four: your second spell makes a Knight, the third none; the opponent's second draw of their turn draws you a card"
   (player A (hand "Memnite" "Memnite" "Memnite") (battlefield "The Council of Four"))
   (player B (hand "Crash Through") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Memnite" ())
@@ -192,9 +211,11 @@
   (assert hand B - 2)
   (assert permanents A "Knight" 1)
   (stop 2 postcombat-main))
-(test "The Council of Four: the opponent's two spells on your turn make nothing, two on their own turn a Knight for you"
+(test
+  "The Council of Four: the opponent's two spells on your turn make nothing, two on their own turn a Knight for you"
   (player A (battlefield "The Council of Four"))
-  (player B (hand "Shock" "Shock" "Shock" "Shock") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Shock" "Shock" "Shock" "Shock")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main B cast "Shock" ((player A)))
   (action 1 precombat-main B wait)
   (action 1 precombat-main B cast "Shock" ((player A)))
@@ -208,7 +229,8 @@
   (assert life A 12)
   (stop 2 postcombat-main))
 ; Wild Magic Surge
-(test "Wild Magic Surge: the Bears destroyed, its controller reveals past a land and an instant to Serra Angel, which enters; the two others go to the bottom"
+(test
+  "Wild Magic Surge: the Bears destroyed, its controller reveals past a land and an instant to Serra Angel, which enters; the two others go to the bottom"
   (player A (hand "Wild Magic Surge") (battlefield "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears") (library "Serra Angel" "Shock" "Plains"))
   (action 1 precombat-main A cast "Wild Magic Surge" ("Grizzly Bears"))
@@ -218,7 +240,8 @@
   (assert library B 42)
   (assert permanents A - 2)
   (stop 1 postcombat-main))
-(test "Wild Magic Surge: an artifact creature destroyed, the first artifact revealed (Sol Ring) shares a type and enters"
+(test
+  "Wild Magic Surge: an artifact creature destroyed, the first artifact revealed (Sol Ring) shares a type and enters"
   (player A (hand "Wild Magic Surge") (battlefield "Mountain" "Mountain"))
   (player B (battlefield "Memnite") (library "Grizzly Bears" "Sol Ring" "Plains"))
   (action 1 precombat-main A cast "Wild Magic Surge" ("Memnite"))
@@ -228,8 +251,11 @@
   (assert permanents B "Grizzly Bears" 0)
   (stop 1 postcombat-main))
 ; Intuition
-(test "Intuition: three cards found, the opponent chooses one for your hand, the rest go to your graveyard"
-  (player A (hand "Intuition") (battlefield "Island" "Island" "Island") (library "Grizzly Bears" "Memnite" "Serra Angel"))
+(test
+  "Intuition: three cards found, the opponent chooses one for your hand, the rest go to your graveyard"
+  (player A (hand "Intuition")
+    (battlefield "Island" "Island" "Island")
+    (library "Grizzly Bears" "Memnite" "Serra Angel"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Memnite")
@@ -288,7 +314,8 @@
   (assert hand A - 0)
   (stop 1 postcombat-main))
 ; Sheoldred // The True Scriptures
-(test "Sheoldred // The True Scriptures: entering, the opponent sacrifices a nontoken creature, not a Soldier token"
+(test
+  "Sheoldred // The True Scriptures: entering, the opponent sacrifices a nontoken creature, not a Soldier token"
   (player A (hand "Sheoldred") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Raise the Alarm") (battlefield "Grizzly Bears" "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
@@ -299,9 +326,12 @@
   (assert permanents B "Soldier" 2)
   (assert permanents A "Sheoldred" 1)
   (stop 1 postcombat-main))
-(test "Sheoldred // The True Scriptures: with eight cards in the opponent's graveyard it becomes the Saga: I destroys the Bears, II discards three and mills three, III takes every creature card from the graveyards and returns Sheoldred, whose sacrifice finds no creature"
+(test
+  "Sheoldred // The True Scriptures: with eight cards in the opponent's graveyard it becomes the Saga: I destroys the Bears, II discards three and mills three, III takes every creature card from the graveyards and returns Sheoldred, whose sacrifice finds no creature"
   (player A (battlefield "Sheoldred" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
-  (player B (hand "Llanowar Elves" "Memnite") (battlefield "Grizzly Bears") (graveyard "Serra Angel" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Llanowar Elves" "Memnite")
+    (battlefield "Grizzly Bears")
+    (graveyard "Serra Angel" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (target A "Grizzly Bears")
   (action 1 precombat-main A activate "{4}{B}" ())
   (action 1 precombat-main A wait)
@@ -317,14 +347,17 @@
   (assert permanents A "The True Scriptures" 0)
   (assert graveyard B - 11)
   (stop 5 beginning-of-combat))
-(test "Sheoldred // The True Scriptures: with seven cards in the opponent's graveyard it can't transform"
+(test
+  "Sheoldred // The True Scriptures: with seven cards in the opponent's graveyard it can't transform"
   (player A (battlefield "Sheoldred" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A check "{4}{B}" no)
   (stop 1 postcombat-main))
 ; Electroduplicate, Agent of Treachery
-(test "Electroduplicate, Agent of Treachery: the copy's enter trigger takes Serra Angel; it attacks with haste beside the Agent; at the end step it is sacrificed, the Angel kept"
-  (player A (hand "Electroduplicate") (battlefield "Agent of Treachery" "Mountain" "Mountain" "Mountain"))
+(test
+  "Electroduplicate, Agent of Treachery: the copy's enter trigger takes Serra Angel; it attacks with haste beside the Agent; at the end step it is sacrificed, the Angel kept"
+  (player A (hand "Electroduplicate")
+    (battlefield "Agent of Treachery" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Serra Angel"))
   (target A "Serra Angel")
   (action 1 precombat-main A cast "Electroduplicate" ("Agent of Treachery"))
@@ -339,7 +372,8 @@
   (assert graveyard A "Electroduplicate" 1)
   (stop 2 upkeep))
 (test "Electroduplicate: flashback from the graveyard copies the Bears, then is exiled"
-  (player A (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Electroduplicate"))
+  (player A (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Electroduplicate"))
   (player B)
   (action 1 precombat-main A activate "Flashback" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -348,8 +382,15 @@
   (assert permanents A "Grizzly Bears" 1)
   (assert graveyard A - 0)
   (stop 2 upkeep))
-(test "Agent of Treachery: the Angel taken, and two creatures borrowed until end of turn still count at the end step: draw three"
-  (player A (hand "Agent of Treachery" "Act of Treason" "Act of Treason") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Agent of Treachery: the Angel taken, and two creatures borrowed until end of turn still count at the end step: draw three"
+  (player A (hand "Agent of Treachery" "Act of Treason" "Act of Treason")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Serra Angel" "Grizzly Bears" "Memnite"))
   (target A "Serra Angel")
   (action 1 precombat-main A cast "Agent of Treachery" ())
@@ -365,7 +406,10 @@
   (assert permanents B "Memnite" 1)
   (stop 2 upkeep))
 (test "Agent of Treachery: two permanents you don't own aren't enough"
-  (player A (hand "Agent of Treachery" "Act of Treason") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Agent of Treachery" "Act of Treason")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Serra Angel" "Grizzly Bears"))
   (target A "Serra Angel")
   (action 1 precombat-main A cast "Agent of Treachery" ())
@@ -375,8 +419,10 @@
   (assert hand A - 0)
   (stop 2 upkeep))
 ; Everybody Lives!
-(test "Everybody Lives!: your Bolt at yourself costs no life, the Shocked Bears survives, the unblocked attacker takes none from the opponent; it all ends with the turn"
-  (player A (hand "Everybody Lives!" "Shock" "Lightning Bolt") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Mountain" "Mountain"))
+(test
+  "Everybody Lives!: your Bolt at yourself costs no life, the Shocked Bears survives, the unblocked attacker takes none from the opponent; it all ends with the turn"
+  (player A (hand "Everybody Lives!" "Shock" "Lightning Bolt")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Mountain" "Mountain"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Everybody Lives!" ())
   (action 1 precombat-main A wait)
@@ -394,7 +440,8 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 2 postcombat-main))
 (test "Everybody Lives!, Overkill: indestructible doesn't save a creature with 0 toughness (704.5f)"
-  (player A (hand "Everybody Lives!" "Overkill") (battlefield "Grizzly Bears" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Everybody Lives!" "Overkill")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Everybody Lives!" ())
   (action 1 precombat-main A wait)
@@ -414,7 +461,8 @@
   (assert subtype "Serra Angel" "angel" no)
   (assert counters "Oko, Thief of Crowns" "loyalty" 5)
   (stop 1 postcombat-main))
-(test "Oko, Thief of Crowns: +2 a Food; +1 makes it an Elk, no more an artifact (ruling); -5 trades it for the opponent's Bears"
+(test
+  "Oko, Thief of Crowns: +2 a Food; +1 makes it an Elk, no more an artifact (ruling); -5 trades it for the opponent's Bears"
   (player A (battlefield "Oko, Thief of Crowns"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A activate "+2" ())
@@ -433,15 +481,19 @@
   (stop 5 postcombat-main))
 ; Koma, World-Eater
 (test "Koma, World-Eater: Counterspell doesn't counter it"
-  (player A (hand "Koma, World-Eater") (battlefield "Forest" "Forest" "Forest" "Forest" "Island" "Island" "Island"))
+  (player A (hand "Koma, World-Eater")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Island" "Island" "Island"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Koma, World-Eater" ())
-  (action 1 precombat-main B cast "Counterspell" ("Koma, World-Eater") (on-stack "Koma, World-Eater"))
+  (action 1 precombat-main B cast "Counterspell"
+    ("Koma, World-Eater")
+    (on-stack "Koma, World-Eater"))
   (action 1 precombat-main A wait)
   (assert permanents A "Koma, World-Eater" 1)
   (assert graveyard B "Counterspell" 1)
   (stop 1 postcombat-main))
-(test "Koma, World-Eater: ward counters the Shock the opponent can't pay for; blocked by the Bears, six trample over and four Coils are made"
+(test
+  "Koma, World-Eater: ward counters the Shock the opponent can't pay for; blocked by the Bears, six trample over and four Coils are made"
   (player A (battlefield "Koma, World-Eater"))
   (player B (hand "Shock") (battlefield "Grizzly Bears" "Mountain"))
   (action 1 precombat-main B cast "Shock" ("Koma, World-Eater"))
@@ -475,7 +527,9 @@
   (stop 1 postcombat-main))
 ; Body of Knowledge
 (test "Body of Knowledge: Shocked, it draws two, grows to the hand size; no discard at cleanup"
-  (player A (hand "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (battlefield "Body of Knowledge"))
+  (player A
+    (hand "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (battlefield "Body of Knowledge"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main B cast "Shock" ("Body of Knowledge"))
   (action 1 precombat-main B wait)
@@ -483,7 +537,8 @@
   (check 1 beginning-of-combat A (assert pt A "Body of Knowledge" 10 10))
   (check 2 upkeep B (assert hand A - 10))
   (stop 2 upkeep))
-(test "Body of Knowledge: lethal damage: it dies before the cards are drawn, and they're still drawn (ruling)"
+(test
+  "Body of Knowledge: lethal damage: it dies before the cards are drawn, and they're still drawn (ruling)"
   (player A (hand "Mountain" "Mountain") (battlefield "Body of Knowledge"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main B cast "Lightning Bolt" ("Body of Knowledge"))
@@ -492,7 +547,8 @@
   (assert hand A - 5)
   (stop 1 postcombat-main))
 ; Aerith Gainsborough
-(test "Aerith Gainsborough: lifelink gains 2, a counter; Bolted, it puts its one counter on each legendary creature you control, not the Bears"
+(test
+  "Aerith Gainsborough: lifelink gains 2, a counter; Bolted, it puts its one counter on each legendary creature you control, not the Bears"
   (player A (battlefield "Aerith Gainsborough" "Kwain, Itinerant Meddler" "Grizzly Bears"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 declare-attackers A attack "Aerith Gainsborough")
@@ -507,8 +563,10 @@
   (assert pt A "Grizzly Bears" 2 2)
   (stop 1 end))
 ; Liesa, Forgotten Archangel
-(test "Liesa, Forgotten Archangel: your Bears that dies returns to your hand at the end step; the opponent's Elves is exiled instead of dying"
-  (player A (hand "Shock" "Shock") (battlefield "Liesa, Forgotten Archangel" "Grizzly Bears" "Mountain" "Mountain"))
+(test
+  "Liesa, Forgotten Archangel: your Bears that dies returns to your hand at the end step; the opponent's Elves is exiled instead of dying"
+  (player A (hand "Shock" "Shock")
+    (battlefield "Liesa, Forgotten Archangel" "Grizzly Bears" "Mountain" "Mountain"))
   (player B (battlefield "Llanowar Elves"))
   (action 1 precombat-main A cast "Shock" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -520,8 +578,10 @@
   (assert exile B "Llanowar Elves" 1)
   (stop 2 upkeep))
 ; Single Combat
-(test "Single Combat: each keeps the creature chosen; no creature spells until the end of your next turn, then the opponent may again"
-  (player A (hand "Single Combat" "Memnite") (battlefield "Grizzly Bears" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Single Combat: each keeps the creature chosen; no creature spells until the end of your next turn, then the opponent may again"
+  (player A (hand "Single Combat" "Memnite")
+    (battlefield "Grizzly Bears" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Llanowar Elves") (battlefield "Serra Angel" "Llanowar Elves" "Forest"))
   (choice A "Grizzly Bears")
   (choice B "Serra Angel")
@@ -536,8 +596,10 @@
   (action 4 precombat-main B check "Cast Llanowar Elves" yes)
   (stop 4 postcombat-main))
 ; Perplexing Test
-(test "Perplexing Test: the second mode returns the nontoken creatures to their owners' hands; the Soldiers stay"
-  (player A (hand "Raise the Alarm" "Perplexing Test") (battlefield "Grizzly Bears" "Plains" "Plains" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Perplexing Test: the second mode returns the nontoken creatures to their owners' hands; the Soldiers stay"
+  (player A (hand "Raise the Alarm" "Perplexing Test")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Serra Angel"))
   (choice A "mode=2")
   (action 1 precombat-main A cast "Raise the Alarm" ())
@@ -549,7 +611,8 @@
   (assert hand B "Serra Angel" 1)
   (stop 1 postcombat-main))
 (test "Perplexing Test: the first mode returns the tokens, which cease to exist; the Bears stays"
-  (player A (hand "Raise the Alarm" "Perplexing Test") (battlefield "Grizzly Bears" "Plains" "Plains" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Raise the Alarm" "Perplexing Test")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Serra Angel"))
   (choice A "mode=1")
   (action 1 precombat-main A cast "Raise the Alarm" ())
@@ -562,7 +625,8 @@
   (assert hand A - 0)
   (stop 1 postcombat-main))
 ; Sudden Spoiling
-(test "Sudden Spoiling: no Shock in response (split second); the opponent's Angel is a 0/2 without flying until end of turn"
+(test
+  "Sudden Spoiling: no Shock in response (split second); the opponent's Angel is a 0/2 without flying until end of turn"
   (player A (hand "Sudden Spoiling") (battlefield "Swamp" "Swamp" "Swamp"))
   (player B (hand "Shock") (battlefield "Serra Angel" "Mountain"))
   (action 1 precombat-main A cast "Sudden Spoiling" ((player B)))
@@ -593,7 +657,8 @@
   (assert graveyard A "Mana Tithe" 1)
   (stop 2 postcombat-main))
 ; Rhonas's Monument
-(test "Rhonas's Monument: a green creature costs {1} less; the trigger gives the Bears on the battlefield +2/+2 and trample"
+(test
+  "Rhonas's Monument: a green creature costs {1} less; the trigger gives the Bears on the battlefield +2/+2 and trample"
   (player A (hand "Grizzly Bears") (battlefield "Rhonas's Monument" "Grizzly Bears" "Forest"))
   (player B)
   (target A "Grizzly Bears")
@@ -605,7 +670,8 @@
   (assert has A "Grizzly Bears" "trample" yes)
   (stop 1 postcombat-main))
 ; Duty Beyond Death
-(test "Duty Beyond Death: Memnite sacrificed to cast it; the Bears gets a counter and indestructible, and survives a Bolt"
+(test
+  "Duty Beyond Death: Memnite sacrificed to cast it; the Bears gets a counter and indestructible, and survives a Bolt"
   (player A (hand "Duty Beyond Death") (battlefield "Memnite" "Grizzly Bears" "Plains" "Plains"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (choice A "Memnite")
@@ -619,7 +685,8 @@
   (assert pt A "Grizzly Bears" 3 3)
   (stop 1 end))
 ; Liliana, Death's Majesty
-(test "Liliana, Death's Majesty: -3 returns the Bears as a Zombie too; next turn +1 makes a Zombie and mills two"
+(test
+  "Liliana, Death's Majesty: -3 returns the Bears as a Zombie too; next turn +1 makes a Zombie and mills two"
   (player A (battlefield "Liliana, Death's Majesty") (graveyard "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A activate "-3" ("Grizzly Bears"))
@@ -635,8 +702,10 @@
   (assert counters "Liliana, Death's Majesty" "loyalty" 3)
   (stop 3 postcombat-main))
 ; General Kreat, the Boltbringer, Goblin Warchief
-(test "General Kreat, the Boltbringer, Goblin Warchief: Kreat costs {1} less and has haste; attacking makes a Goblin tapped and attacking, whose entering deals 1"
-  (player A (hand "General Kreat, the Boltbringer") (battlefield "Goblin Warchief" "Mountain" "Mountain"))
+(test
+  "General Kreat, the Boltbringer, Goblin Warchief: Kreat costs {1} less and has haste; attacking makes a Goblin tapped and attacking, whose entering deals 1"
+  (player A (hand "General Kreat, the Boltbringer")
+    (battlefield "Goblin Warchief" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "General Kreat, the Boltbringer" ())
   (action 1 precombat-main A wait)
@@ -647,8 +716,11 @@
   (assert permanents A "Goblin" 1)
   (stop 1 postcombat-main))
 ; Diregraf Colossus
-(test "Diregraf Colossus: two Zombie cards in the graveyard, two counters; a Zombie spell cast makes a tapped Zombie, its own cast none (ruling)"
-  (player A (hand "Diregraf Colossus" "Bone Miser") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Bone Miser" "Bone Miser"))
+(test
+  "Diregraf Colossus: two Zombie cards in the graveyard, two counters; a Zombie spell cast makes a tapped Zombie, its own cast none (ruling)"
+  (player A (hand "Diregraf Colossus" "Bone Miser")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Bone Miser" "Bone Miser"))
   (player B)
   (action 1 precombat-main A cast "Diregraf Colossus" ())
   (action 1 precombat-main A wait)
@@ -661,8 +733,13 @@
   (assert pt A "Diregraf Colossus" 4 4)
   (stop 1 postcombat-main))
 ; Bone Miser, Glint-Horn Buccaneer, Laughing Mad
-(test "Bone Miser, Glint-Horn Buccaneer, Laughing Mad: discarding the Bears makes a Zombie, the Shock (flashback) draws a card; each discard deals 1"
-  (player A (hand "Laughing Mad" "Grizzly Bears" "Shock") (battlefield "Bone Miser" "Glint-Horn Buccaneer" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Bone Miser, Glint-Horn Buccaneer, Laughing Mad: discarding the Bears makes a Zombie, the Shock (flashback) draws a card; each discard deals 1"
+  (player A (hand "Laughing Mad" "Grizzly Bears" "Shock")
+    (battlefield "Bone Miser" "Glint-Horn Buccaneer" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Shock")
@@ -678,7 +755,8 @@
   (assert life B 18)
   (stop 1 postcombat-main))
 ; Stormfist Crusader, Kederekt Parasite
-(test "Stormfist Crusader, Kederekt Parasite: each upkeep both draw and lose 1; the opponent's every draw costs 1 more, the Crusader being red"
+(test
+  "Stormfist Crusader, Kederekt Parasite: each upkeep both draw and lose 1; the opponent's every draw costs 1 more, the Crusader being red"
   (player A (battlefield "Stormfist Crusader" "Kederekt Parasite"))
   (player B)
   (check 1 precombat-main A (assert life A 19))
@@ -695,7 +773,8 @@
   (assert life B 20)
   (stop 2 postcombat-main))
 ; Ogre Slumlord
-(test "Ogre Slumlord: the opponent's Bears dies: a Rat with deathtouch; the Rat token dying makes none"
+(test
+  "Ogre Slumlord: the opponent's Bears dies: a Rat with deathtouch; the Rat token dying makes none"
   (player A (hand "Shock" "Shock") (battlefield "Ogre Slumlord" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Shock" ("Grizzly Bears"))
@@ -707,7 +786,8 @@
   (assert permanents A "Rat" 0)
   (stop 1 postcombat-main))
 ; Generous Plunderer
-(test "Generous Plunderer: at upkeep a Treasure for each; attacking, 1 damage for the opponent's one artifact, then 2 combat damage"
+(test
+  "Generous Plunderer: at upkeep a Treasure for each; attacking, 1 damage for the opponent's one artifact, then 2 combat damage"
   (player A (battlefield "Generous Plunderer"))
   (player B)
   (choice A yes)
@@ -718,7 +798,8 @@
   (assert life B 17)
   (stop 1 postcombat-main))
 ; Quartzwood Crasher, Crash Through
-(test "Quartzwood Crasher, Crash Through: both attackers have trample; 5 over the chump blocker and 2 unblocked make one 7/7 Dinosaur"
+(test
+  "Quartzwood Crasher, Crash Through: both attackers have trample; 5 over the chump blocker and 2 unblocked make one 7/7 Dinosaur"
   (player A (hand "Crash Through") (battlefield "Quartzwood Crasher" "Grizzly Bears" "Mountain"))
   (player B (battlefield "Memnite"))
   (action 1 precombat-main A cast "Crash Through" ())
@@ -732,7 +813,8 @@
   (assert hand A - 1)
   (stop 1 postcombat-main))
 ; Nevinyrral's Disk
-(test "Nevinyrral's Disk: destroys itself and every artifact and creature, not lands or planeswalkers"
+(test
+  "Nevinyrral's Disk: destroys itself and every artifact and creature, not lands or planeswalkers"
   (player A (battlefield "Nevinyrral's Disk" "Grizzly Bears" "Oko, Thief of Crowns" "Mountain"))
   (player B (battlefield "Serra Angel" "Sol Ring"))
   (action 1 precombat-main A activate "{1}, {T}" ())
@@ -754,7 +836,9 @@
   (stop 1 end))
 ; Cityscape Leveler
 (test "Cityscape Leveler: cast, it destroys Serra Angel and its controller gets a tapped Powerstone"
-  (player A (hand "Cityscape Leveler") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Cityscape Leveler")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Serra Angel"))
   (target A "Serra Angel")
   (action 1 precombat-main A cast "Cityscape Leveler" ())
@@ -764,8 +848,12 @@
   (assert tapped - "Powerstone" yes)
   (assert permanents A "Cityscape Leveler" 1)
   (stop 1 postcombat-main))
-(test "Cityscape Leveler: unearthed it doesn't trigger, attacking it destroys the Bears; 8 trample damage; exiled at the end step"
-  (player A (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Cityscape Leveler"))
+(test
+  "Cityscape Leveler: unearthed it doesn't trigger, attacking it destroys the Bears; 8 trample damage; exiled at the end step"
+  (player A
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain")
+    (graveyard "Cityscape Leveler"))
   (player B (battlefield "Grizzly Bears"))
   (target A "Grizzly Bears")
   (action 1 precombat-main A activate "Unearth" ())
@@ -778,8 +866,10 @@
   (assert exile A "Cityscape Leveler" 1)
   (stop 2 upkeep))
 ; Arixmethes, Slumbering Isle
-(test "Arixmethes, Slumbering Isle: enters tapped with five slumber counters, a land, not a creature; a spell cast removes one"
-  (player A (hand "Arixmethes, Slumbering Isle" "Memnite") (battlefield "Forest" "Forest" "Forest" "Island"))
+(test
+  "Arixmethes, Slumbering Isle: enters tapped with five slumber counters, a land, not a creature; a spell cast removes one"
+  (player A (hand "Arixmethes, Slumbering Isle" "Memnite")
+    (battlefield "Forest" "Forest" "Forest" "Island"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Arixmethes, Slumbering Isle" ())
@@ -793,7 +883,8 @@
   (assert counters "Arixmethes, Slumbering Isle" "slumber" 4)
   (stop 1 postcombat-main))
 ; The Eldest Reborn
-(test "The Eldest Reborn: the opponent sacrifices Serra Angel, then discards, then the Angel comes back under your control and the Saga is sacrificed"
+(test
+  "The Eldest Reborn: the opponent sacrifices Serra Angel, then discards, then the Angel comes back under your control and the Saga is sacrificed"
   (player A (hand "The Eldest Reborn") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Shock") (battlefield "Serra Angel"))
   (choice B "Shock")
@@ -807,8 +898,10 @@
   (assert graveyard A "The Eldest Reborn" 1)
   (stop 5 beginning-of-combat))
 ; Abstergo Entertainment
-(test "Abstergo Entertainment: Memnite, an artifact, returns to the hand; then every graveyard is exiled"
-  (player A (battlefield "Abstergo Entertainment" "Mountain" "Mountain" "Mountain") (graveyard "Memnite" "Grizzly Bears"))
+(test
+  "Abstergo Entertainment: Memnite, an artifact, returns to the hand; then every graveyard is exiled"
+  (player A (battlefield "Abstergo Entertainment" "Mountain" "Mountain" "Mountain")
+    (graveyard "Memnite" "Grizzly Bears"))
   (player B (graveyard "Serra Angel"))
   (action 1 precombat-main A activate "{3}, {T}, Exile" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -819,8 +912,10 @@
   (assert graveyard A - 0)
   (stop 1 postcombat-main))
 ; Kor Spiritdancer, Strength of the Harvest
-(test "Kor Spiritdancer, Strength of the Harvest: an Aura cast draws a card; +2/+2 for the Aura and +1/+1 for each of two creatures and enchantments"
-  (player A (hand "Strength of the Harvest") (battlefield "Kor Spiritdancer" "Forest" "Forest" "Forest"))
+(test
+  "Kor Spiritdancer, Strength of the Harvest: an Aura cast draws a card; +2/+2 for the Aura and +1/+1 for each of two creatures and enchantments"
+  (player A (hand "Strength of the Harvest")
+    (battlefield "Kor Spiritdancer" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Strength of the Harvest" ("Kor Spiritdancer"))
@@ -858,8 +953,10 @@
   (assert counters "Oko, Thief of Crowns" "loyalty" 5)
   (stop 1 postcombat-main))
 ; Virtue of Persistence // Locthwain Scorn
-(test "Virtue of Persistence // Locthwain Scorn: the Adventure kills the Bears and gains 2; cast from exile, the Virtue takes the Bears from the opponent's graveyard at your upkeep"
-  (player A (hand "Virtue of Persistence") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Virtue of Persistence // Locthwain Scorn: the Adventure kills the Bears and gains 2; cast from exile, the Virtue takes the Bears from the opponent's graveyard at your upkeep"
+  (player A (hand "Virtue of Persistence")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (target A "Grizzly Bears")
   (action 1 precombat-main A cast "Locthwain Scorn" ("Grizzly Bears"))
@@ -875,7 +972,9 @@
   (stop 3 draw))
 ; Reckless Impulse
 (test "Reckless Impulse: the two exiled cards can still be played on your next turn"
-  (player A (hand "Reckless Impulse") (battlefield "Mountain" "Mountain") (library "Memnite" "Grizzly Bears"))
+  (player A (hand "Reckless Impulse")
+    (battlefield "Mountain" "Mountain")
+    (library "Memnite" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Reckless Impulse" ())
   (action 1 precombat-main A wait)
@@ -887,7 +986,8 @@
   (stop 3 postcombat-main))
 ; Fractured Sanity
 (test "Fractured Sanity: cycled, the opponent mills four and you draw; cast, fourteen"
-  (player A (hand "Fractured Sanity" "Fractured Sanity") (battlefield "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Fractured Sanity" "Fractured Sanity")
+    (battlefield "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A activate "Cycling" ())
   (action 1 precombat-main A wait)
@@ -920,7 +1020,9 @@
   (stop 1 postcombat-main))
 ; Sowing Mycospawn
 (test "Sowing Mycospawn: kicked, a land from the library enters and the opponent's Plains is exiled"
-  (player A (hand "Sowing Mycospawn") (battlefield "Forest" "Forest" "Forest" "Forest" "Wastes" "Wastes") (library "Island"))
+  (player A (hand "Sowing Mycospawn")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Wastes" "Wastes")
+    (library "Island"))
   (player B (battlefield "Plains"))
   (choice A yes)
   (choice A "Island")
@@ -932,7 +1034,9 @@
   (assert permanents A "Sowing Mycospawn" 1)
   (stop 1 postcombat-main))
 (test "Sowing Mycospawn: not kicked, the land comes but nothing is exiled"
-  (player A (hand "Sowing Mycospawn") (battlefield "Forest" "Forest" "Forest" "Forest") (library "Island"))
+  (player A (hand "Sowing Mycospawn")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Island"))
   (player B (battlefield "Plains"))
   (choice A no)
   (choice A "Island")
@@ -943,7 +1047,9 @@
   (stop 1 postcombat-main))
 ; Horn of Gondor
 (test "Horn of Gondor: a Soldier on entering; then a token for each of two Humans"
-  (player A (hand "Horn of Gondor") (battlefield "The Council of Four" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Horn of Gondor")
+    (battlefield "The Council of Four" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Horn of Gondor" ())
   (action 1 precombat-main A wait)
@@ -953,7 +1059,8 @@
   (assert permanents A "Human Soldier" 3)
   (stop 1 postcombat-main))
 ; The Cabbage Merchant
-(test "The Cabbage Merchant: the opponent's Shock makes a Food; their Bears dealing combat damage to you costs it"
+(test
+  "The Cabbage Merchant: the opponent's Shock makes a Food; their Bears dealing combat damage to you costs it"
   (player A (battlefield "The Cabbage Merchant"))
   (player B (hand "Shock") (battlefield "Grizzly Bears" "Mountain"))
   (action 2 precombat-main B cast "Shock" ((player A)))
@@ -965,7 +1072,9 @@
   (stop 2 end))
 ; Super State
 (test "Super State: Memnite is a 9/9 flier the Bears can't block"
-  (player A (hand "Super State") (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Super State")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Super State" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -976,7 +1085,9 @@
   (assert has A "Memnite" "flying" yes)
   (stop 1 postcombat-main))
 (test "Super State: blocked by Serra Angel, first strike kills it untouched and 5 trample over"
-  (player A (hand "Super State") (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Super State")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Super State" ("Memnite"))
   (action 1 precombat-main A wait)

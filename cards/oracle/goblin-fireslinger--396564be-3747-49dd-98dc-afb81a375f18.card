@@ -5,4 +5,6 @@
   (subtypes goblin warrior)
   (pt 1 1)
   ; {T}: This creature deals 1 damage to target player or planeswalker.
-  (activated (cost (tap)) (target p (players-or (permanents planeswalker))) (damage this 1 p)))
+  (activated (cost (tap))
+    (target p (players-or (permanents planeswalker)))
+    (damage this 1 p)))

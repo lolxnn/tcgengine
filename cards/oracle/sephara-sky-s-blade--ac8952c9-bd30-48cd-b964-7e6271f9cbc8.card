@@ -10,7 +10,8 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost {W} (tap-untapped c (permanents (and creature (has flying) (controlled-by you))) :count 4)))))
+        (cost {W}
+          (tap-untapped c (permanents (and creature (has flying) (controlled-by you))) :count 4)))))
   ; Flying, lifelink
   (keyword flying)
   (keyword lifelink)

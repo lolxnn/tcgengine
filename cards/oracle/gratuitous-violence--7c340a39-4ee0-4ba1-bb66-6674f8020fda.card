@@ -3,5 +3,6 @@
   (cost {2}{R}{R}{R})
   (types enchantment)
   ; If a creature you control would deal damage to a permanent or player, it deals double that damage instead.
-  (static (replace (dealt-damage :source (s (and creature (controlled-by you))) :amount n)
-    (modify (amount (* 2 n))))))
+  (static
+    (replace (dealt-damage :source (s (and creature (controlled-by you))) :amount n)
+      (modify (amount (* 2 n))))))

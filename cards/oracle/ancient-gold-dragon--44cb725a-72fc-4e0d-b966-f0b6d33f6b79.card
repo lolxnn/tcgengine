@@ -11,5 +11,9 @@
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
     (as r (roll-die you 20))
     (create-tokens r
-      (token "Faerie Dragon" (types creature) (subtypes faerie dragon) (colors blue) (pt 1 1)
+      (token "Faerie Dragon"
+        (types creature)
+        (subtypes faerie dragon)
+        (colors blue)
+        (pt 1 1)
         (keyword flying)))))

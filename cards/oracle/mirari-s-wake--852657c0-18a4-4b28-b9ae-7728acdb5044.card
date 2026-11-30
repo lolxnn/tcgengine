@@ -5,5 +5,4 @@
   ; Creatures you control get +1/+1.
   (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))
   ; Whenever you tap a land for mana, add one mana of any type that land produced.
-  (triggered (becomes-tapped x land :for-mana :by (p you))
-    (add-mana you (one-of-tapped-for x))))
+  (triggered (becomes-tapped x land :for-mana :by (p you)) (add-mana you (one-of-tapped-for x))))

@@ -7,5 +7,7 @@
   (keyword station)
   ; 3+ | Flying, haste [6/5]
   (static :if (>= (counters this charge) 3)
-    (affect this (add-types creature) (set-base-pt 6 5)
-      (add-ability (keyword flying)) (add-ability (keyword haste)))))
+    (affect this (add-types creature)
+      (set-base-pt 6 5)
+      (add-ability (keyword flying))
+      (add-ability (keyword haste)))))

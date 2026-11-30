@@ -10,7 +10,9 @@
   ; As long as your devotion to white is less than five, Heliod isn't a creature.
   (static :if (< (devotion you white) 5) (affect this (remove-types creature)))
   ; Other creatures you control have vigilance.
-  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword vigilance))))
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword vigilance))))
   ; {2}{W}{W}: Create a 2/1 white Cleric enchantment creature token.
   (activated (cost {2}{W}{W})
-    (create-tokens 1 (token "Cleric" (types enchantment creature) (subtypes cleric) (colors white) (pt 2 1)))))
+    (create-tokens 1
+      (token "Cleric" (types enchantment creature) (subtypes cleric) (colors white) (pt 2 1)))))

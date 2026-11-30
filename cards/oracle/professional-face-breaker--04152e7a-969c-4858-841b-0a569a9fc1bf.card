@@ -7,7 +7,10 @@
   ; Menace
   (keyword menace)
   ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token.
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
     (create-treasures 1))
   ; Sacrifice a Treasure: Exile the top card of your library. You may play that card this turn.
   (activated (cost (sacrifice t (permanents (and (subtype treasure) (controlled-by you)))))

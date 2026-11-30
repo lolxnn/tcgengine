@@ -9,10 +9,8 @@
   (keyword vigilance)
   ; {1}{U}, {T}: Draw a card, then discard a card. This ability costs {1}{U} less to activate if another creature with flying entered the battlefield under your control this turn.
   ; (Reduced by its whole mana part, the cost is {T}: (/ 1 (+ 1 n)) is 1 when n is 0, else 0.)
-  (activated
-    (cost
-      (mana (mana-times {1}{U}
-        (/ 1 (+ 1 (this-turn (enters e (and creature (has flying) other (controlled-by you))))))))
+  (activated (cost (mana (mana-times {1}{U}
+          (/ 1 (+ 1 (this-turn (enters e (and creature (has flying) other (controlled-by you))))))))
       (tap))
     (draw you 1)
     (choose d (cards-in you hand) :by you)

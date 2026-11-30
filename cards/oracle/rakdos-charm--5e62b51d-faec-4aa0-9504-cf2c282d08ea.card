@@ -7,7 +7,8 @@
   ; • Destroy target artifact.
   ; • Each creature deals 1 damage to its controller.
   (spell
-    (choose-one
-      (mode (target p (players)) (exile (cards-in p graveyard)))
-      (mode (target a (permanents artifact)) (destroy a))
+    (choose-one (mode (target p (players)) (exile (cards-in p graveyard)))
+      (mode
+        (target a (permanents artifact))
+        (destroy a))
       (mode (together (for-each c (permanents creature) (damage c 1 (controller-of c))))))))

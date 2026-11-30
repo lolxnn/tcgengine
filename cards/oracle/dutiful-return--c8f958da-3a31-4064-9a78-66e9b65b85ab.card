@@ -3,4 +3,6 @@
   (cost {3}{B})
   (types sorcery)
   ; Return up to two target creature cards from your graveyard to your hand.
-  (spell (target cs (cards-in you graveyard creature) :up-to 2) (move cs :to hand)))
+  (spell
+    (target cs (cards-in you graveyard creature) :up-to 2)
+    (move cs :to hand)))

@@ -7,6 +7,9 @@
   (enchant (or creature land planeswalker))
   ; Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all other card types and abilities.
   ; (It keeps its supertypes, and a land its land types without their mana abilities: rulings.)
-  (static (affect (enchanted)
-    (set-types land) (set-colors colorless)
-    (lose-all-abilities) (add-ability (activated (cost (tap)) (add-mana you {C}))))))
+  (static
+    (affect (enchanted)
+      (set-types land)
+      (set-colors colorless)
+      (lose-all-abilities)
+      (add-ability (activated (cost (tap)) (add-mana you {C}))))))

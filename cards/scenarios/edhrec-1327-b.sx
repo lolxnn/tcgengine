@@ -1,5 +1,6 @@
 ; Carpet of Flowers
-(test "Carpet of Flowers: mana added in the first main phase, no trigger in the second nor on the opponent's turn; a dual land is an Island, your own aren't counted; the next turn again"
+(test
+  "Carpet of Flowers: mana added in the first main phase, no trigger in the second nor on the opponent's turn; a dual land is an Island, your own aren't counted; the next turn again"
   (player A (hand "Treasure Nabber") (battlefield "Carpet of Flowers" "Island" "Island"))
   (player B (battlefield "Island" "Island" "Tropical Island" "Forest"))
   (choice A "Red")
@@ -13,7 +14,8 @@
   (check 2 precombat-main B (assert stack 0))
   (check 3 precombat-main A (assert stack 1))
   (stop 3 beginning-of-combat))
-(test "Carpet of Flowers: with no Island X is 0, no mana was added, so the second main phase triggers; a land made an Island meanwhile counts"
+(test
+  "Carpet of Flowers: with no Island X is 0, no mana was added, so the second main phase triggers; a land made an Island meanwhile counts"
   (player A (hand "Spreading Seas" "Disfigure") (battlefield "Carpet of Flowers" "Island" "Island"))
   (player B (battlefield "Mountain" "Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -27,9 +29,12 @@
   (assert graveyard B "Grizzly Bears" 1)
   (stop 1 end))
 ; Terastodon
-(test "Terastodon: the opponent's token and your own land make an Elephant each for their controllers, the indestructible one none (ruling)"
-  (player A (hand "Terastodon") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
-  (player B (hand "Unexpected Windfall" "Opt") (battlefield "Darksteel Ingot" "Memnite" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Terastodon: the opponent's token and your own land make an Elephant each for their controllers, the indestructible one none (ruling)"
+  (player A (hand "Terastodon")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B (hand "Unexpected Windfall" "Opt")
+    (battlefield "Darksteel Ingot" "Memnite" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 upkeep B cast "Unexpected Windfall" ())
   (check 1 precombat-main A (assert permanents B "Treasure" 2))
   (action 1 precombat-main A cast "Terastodon" ())
@@ -44,8 +49,10 @@
   (assert permanents A "Elephant" 1)
   (assert permanents B "Memnite" 1)
   (stop 1 beginning-of-combat))
-(test "Terastodon: Rest in Peace destroyed with the others, all are exiled instead: no Elephant (ruling)"
-  (player A (hand "Terastodon") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Terastodon: Rest in Peace destroyed with the others, all are exiled instead: no Elephant (ruling)"
+  (player A (hand "Terastodon")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Rest in Peace" "Sol Ring"))
   (action 1 precombat-main A cast "Terastodon" ())
   (target A "Rest in Peace")
@@ -58,7 +65,8 @@
   (assert graveyard A - 0)
   (stop 1 beginning-of-combat))
 ; Treasure Nabber
-(test "Treasure Nabber: tapped on your turn the Sol Ring is yours, still tapped, until the end of your next turn (ruling); your own artifact tapped is no trigger; a sacrificed Petal isn't taken"
+(test
+  "Treasure Nabber: tapped on your turn the Sol Ring is yours, still tapped, until the end of your next turn (ruling); your own artifact tapped is no trigger; a sacrificed Petal isn't taken"
   (player A (battlefield "Treasure Nabber" "Mind Stone"))
   (player B (battlefield "Sol Ring" "Lotus Petal"))
   (action 1 upkeep A activate "{T}: Add {C}" ())
@@ -75,7 +83,8 @@
   (check 3 end A (assert permanents A "Mind Stone" 1))
   (assert permanents B "Sol Ring" 1)
   (stop 4 upkeep))
-(test "Treasure Nabber: tapped on the opponent's turn for a spell, the Sol Ring is taken before the spell resolves and kept through your next turn though the Nabber died"
+(test
+  "Treasure Nabber: tapped on the opponent's turn for a spell, the Sol Ring is taken before the spell resolves and kept through your next turn though the Nabber died"
   (player A (hand "Murder") (battlefield "Treasure Nabber" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Mind Stone") (battlefield "Sol Ring"))
   ; Tapped while paying for it: the trigger goes on the stack above the spell.
@@ -92,8 +101,11 @@
   (assert permanents B "Sol Ring" 1)
   (stop 4 upkeep))
 ; Ad Nauseam
-(test "Ad Nauseam: one card is always revealed, the decision to go on comes after each (ruling); a card with X in its cost counts 0"
-  (player A (hand "Ad Nauseam") (library "Colossal Dreadmaw" "Walking Ballista" "Serra Angel") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Ad Nauseam: one card is always revealed, the decision to go on comes after each (ruling); a card with X in its cost counts 0"
+  (player A (hand "Ad Nauseam")
+    (library "Colossal Dreadmaw" "Walking Ballista" "Serra Angel")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A yes)
   (choice A no)
@@ -106,7 +118,10 @@
   (assert library A 41)
   (stop 1 draw))
 (test "Ad Nauseam: it goes on below 0 life (ruling); with Platinum Angel you stay in the game"
-  (player A (hand "Ad Nauseam") (library "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw") (battlefield "Platinum Angel" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Ad Nauseam")
+    (library "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw"
+      "Colossal Dreadmaw")
+    (battlefield "Platinum Angel" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A yes)
   (choice A yes)
@@ -121,7 +136,8 @@
   (assert life A -10)
   (stop 2 draw))
 ; Dark Depths
-(test "Dark Depths: a Thespian's Stage that became the opponent's has no ice counters; its trigger countered, it triggers again at once (ruling): Marit Lage"
+(test
+  "Dark Depths: a Thespian's Stage that became the opponent's has no ice counters; its trigger countered, it triggers again at once (ruling): Marit Lage"
   (player A (battlefield "Thespian's Stage" "Wastes" "Wastes"))
   (player B (hand "Dark Depths" "Stifle") (battlefield "Island"))
   (action 2 precombat-main B land "Dark Depths")
@@ -136,7 +152,8 @@
   (assert permanents B "Dark Depths" 1)
   (assert counters "Dark Depths" "ice" 10)
   (stop 3 beginning-of-combat))
-(test "Dark Depths: sacrificed in response to its trigger it makes no Marit Lage (ruling); with ten counters it isn't sacrificed, makes no mana, and only its controller removes one"
+(test
+  "Dark Depths: sacrificed in response to its trigger it makes no Marit Lage (ruling); with ten counters it isn't sacrificed, makes no mana, and only its controller removes one"
   (player A (battlefield "Thespian's Stage" "Zuran Orb" "Wastes" "Wastes" "Wastes"))
   (player B (hand "Dark Depths") (battlefield "Wastes" "Wastes" "Wastes"))
   (action 2 precombat-main B land "Dark Depths")
@@ -157,8 +174,12 @@
   (assert permanents B "Dark Depths" 1)
   (stop 3 beginning-of-combat))
 ; Forensic Gadgeteer
-(test "Forensic Gadgeteer: two of them make an Axe's equip {3} cost {1}, but a Clue or a Skullclamp's equip {1} no less than {1}; the opponent's artifact isn't helped"
-  (player A (hand "Memnite") (battlefield "Forensic Gadgeteer" "Forensic Gadgeteer" "Leyline Axe" "Skullclamp" "Island" "Island" "Island"))
+(test
+  "Forensic Gadgeteer: two of them make an Axe's equip {3} cost {1}, but a Clue or a Skullclamp's equip {1} no less than {1}; the opponent's artifact isn't helped"
+  (player A (hand "Memnite")
+    (battlefield "Forensic Gadgeteer" "Forensic Gadgeteer" "Leyline Axe" "Skullclamp" "Island"
+      "Island"
+      "Island"))
   (player B (battlefield "Burnished Hart" "Wastes" "Wastes"))
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
@@ -179,7 +200,8 @@
   (assert hand A - 2)
   (stop 1 beginning-of-combat))
 ; Mikaeus, the Unhallowed
-(test "Mikaeus, the Unhallowed: dying at the same time as he, a non-Human returns, its bonus gone; Mikaeus and a Human don't (rulings)"
+(test
+  "Mikaeus, the Unhallowed: dying at the same time as he, a non-Human returns, its bonus gone; Mikaeus and a Human don't (rulings)"
   (player A (battlefield "Mikaeus, the Unhallowed" "Grizzly Bears" "Prodigal Sorcerer"))
   (player B (hand "Day of Judgment") (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains"))
   (check 1 precombat-main A (assert pt A "Grizzly Bears" 3 3))
@@ -192,8 +214,14 @@
   (assert graveyard A "Prodigal Sorcerer" 1)
   (assert graveyard B "Memnite" 1)
   (stop 2 beginning-of-combat))
-(test "Mikaeus, the Unhallowed: your own Human's noncombat damage to you destroys it (ruling), an attacking Human too, not a Cat; with the undying counter a creature dies for good"
-  (player A (hand "Murder" "Murder") (battlefield "Mikaeus, the Unhallowed" "Grizzly Bears" "Prodigal Sorcerer" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Mikaeus, the Unhallowed: your own Human's noncombat damage to you destroys it (ruling), an attacking Human too, not a Cat; with the undying counter a creature dies for good"
+  (player A (hand "Murder" "Murder")
+    (battlefield "Mikaeus, the Unhallowed" "Grizzly Bears" "Prodigal Sorcerer" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B (battlefield "Captain Lannery Storm" "Savannah Lions"))
   (action 1 precombat-main A activate "{T}" ((player A)))
   (action 1 precombat-main A wait)
@@ -212,7 +240,8 @@
   (assert permanents B "Savannah Lions" 1)
   (stop 2 end))
 ; Sword of Fire and Ice
-(test "Sword of Fire and Ice: its target sacrificed in response, no card is drawn (ruling); with a legal one 2 damage and a card"
+(test
+  "Sword of Fire and Ice: its target sacrificed in response, no card is drawn (ruling); with a legal one 2 damage and a card"
   (player A (battlefield "Sword of Fire and Ice" "Grizzly Bears" "Wastes" "Wastes"))
   (player B (battlefield "Viscera Seer" "Ornithopter"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
@@ -231,8 +260,15 @@
   (assert life B 12)
   (stop 3 end))
 ; Palantír of Orthanc
-(test "Palantír of Orthanc: refused, one card milled, then two, for their mana values; agreed, a card and no life lost; nothing on the opponent's end step"
-  (player A (library "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel") (battlefield "Palantír of Orthanc"))
+(test
+  "Palantír of Orthanc: refused, one card milled, then two, for their mana values; agreed, a card and no life lost; nothing on the opponent's end step"
+  (player A
+    (library "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel" "Serra Angel"
+      "Serra Angel"
+      "Serra Angel"
+      "Serra Angel"
+      "Serra Angel")
+    (battlefield "Palantír of Orthanc"))
   (player B)
   (choice B no)
   (choice B no)
@@ -248,8 +284,11 @@
   (assert graveyard A - 3)
   (stop 6 upkeep))
 ; Persist
-(test "Persist: no legendary card, no opponent's; a Finks returned with the -1/-1 counter doesn't return by its own persist"
-  (player A (hand "Persist" "Murder" "Murder") (graveyard "Isshin, Two Heavens as One") (battlefield "Kitchen Finks" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Persist: no legendary card, no opponent's; a Finks returned with the -1/-1 counter doesn't return by its own persist"
+  (player A (hand "Persist" "Murder" "Murder")
+    (graveyard "Isshin, Two Heavens as One")
+    (battlefield "Kitchen Finks" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Memnite") (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A check "Cast Persist" no)
   (action 1 precombat-main A cast "Murder" ("Kitchen Finks"))
@@ -268,9 +307,17 @@
   (assert life A 24)
   (stop 1 end))
 ; Cavern-Hoard Dragon
-(test "Cavern-Hoard Dragon: the opponent's four artifacts make it cost {3}{R}{R}, your own don't count; one destroyed in response to the trigger makes no Treasure (ruling)"
-  (player A (hand "Cavern-Hoard Dragon") (battlefield "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
-  (player B (hand "Shatter") (battlefield "Memnite" "Memnite" "Sol Ring" "Darksteel Ingot" "Mountain" "Mountain"))
+(test
+  "Cavern-Hoard Dragon: the opponent's four artifacts make it cost {3}{R}{R}, your own don't count; one destroyed in response to the trigger makes no Treasure (ruling)"
+  (player A (hand "Cavern-Hoard Dragon")
+    (battlefield "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (hand "Shatter")
+    (battlefield "Memnite" "Memnite" "Sol Ring" "Darksteel Ingot" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Cavern-Hoard Dragon" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert tapped-count "Mountain" yes 5))
@@ -281,8 +328,13 @@
   (assert permanents B "Treasure" 0)
   (stop 1 end))
 ; Bulk Up
-(test "Bulk Up: power doubled as it resolves, Giant Growth in response included; its flashback countered, it is exiled (rulings)"
-  (player A (hand "Bulk Up" "Giant Growth") (battlefield "Grizzly Bears" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Bulk Up: power doubled as it resolves, Giant Growth in response included; its flashback countered, it is exiled (rulings)"
+  (player A (hand "Bulk Up" "Giant Growth")
+    (battlefield "Grizzly Bears" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Bulk Up" ("Grizzly Bears"))
   (action 1 precombat-main A cast "Giant Growth" ("Grizzly Bears"))
@@ -298,8 +350,10 @@
   (assert graveyard B "Counterspell" 1)
   (stop 1 end))
 ; Priest of Forgotten Gods
-(test "Priest of Forgotten Gods: not with one other creature; a player with no creature loses 2 life (ruling); one targeted, only that one; then {B}{B} and a card"
-  (player A (hand "Memnite" "Diabolic Edict") (battlefield "Priest of Forgotten Gods" "Grizzly Bears"))
+(test
+  "Priest of Forgotten Gods: not with one other creature; a player with no creature loses 2 life (ruling); one targeted, only that one; then {B}{B} and a card"
+  (player A (hand "Memnite" "Diabolic Edict")
+    (battlefield "Priest of Forgotten Gods" "Grizzly Bears"))
   (player B (battlefield "Sol Ring"))
   (action 1 precombat-main A check "{T}, Sacrifice" no)
   (action 1 precombat-main A cast "Memnite" ())
@@ -316,8 +370,10 @@
   (assert permanents A "Priest of Forgotten Gods" 1)
   (stop 1 beginning-of-combat))
 ; Electrodominance, Dark Deal
-(test "Electrodominance: a sorcery of mana value X cast on the opponent's turn, resolving later; Dark Deal: two cards draw one, one card draws none (ruling)"
-  (player A (hand "Electrodominance" "Dark Deal" "Forest" "Opt") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Electrodominance: a sorcery of mana value X cast on the opponent's turn, resolving later; Dark Deal: two cards draw one, one card draws none (ruling)"
+  (player A (hand "Electrodominance" "Dark Deal" "Forest" "Opt")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Opt"))
   (choice A "X=3")
   (choice A "Dark Deal")
@@ -333,7 +389,8 @@
   (assert graveyard B - 1)
   (stop 2 draw))
 ; Isshin, Two Heavens as One
-(test "Isshin, Two Heavens as One: Geist of Saint Traft makes two Angels, both exiled; Magda's becoming tapped makes one Treasure only (ruling)"
+(test
+  "Isshin, Two Heavens as One: Geist of Saint Traft makes two Angels, both exiled; Magda's becoming tapped makes one Treasure only (ruling)"
   (player A (battlefield "Isshin, Two Heavens as One" "Geist of Saint Traft" "Magda, Brazen Outlaw"))
   (player B)
   (action 1 declare-attackers A attack "Geist of Saint Traft")
@@ -344,8 +401,10 @@
   (assert permanents A "Angel" 0)
   (stop 1 end))
 ; Shiny Impetus, Isshin
-(test "Shiny Impetus: the opponent's goaded creature must attack you, the Treasure is yours (ruling), two with your Isshin; the opponent's own attack trigger is once"
-  (player A (hand "Shiny Impetus") (battlefield "Isshin, Two Heavens as One" "Mountain" "Mountain" "Mountain"))
+(test
+  "Shiny Impetus: the opponent's goaded creature must attack you, the Treasure is yours (ruling), two with your Isshin; the opponent's own attack trigger is once"
+  (player A (hand "Shiny Impetus")
+    (battlefield "Isshin, Two Heavens as One" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Captain Lannery Storm"))
   (action 1 precombat-main A cast "Shiny Impetus" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -356,8 +415,10 @@
   (assert tapped - "Grizzly Bears" yes)
   (stop 2 end))
 ; Goldvein Hydra
-(test "Goldvein Hydra: the Treasures are its last power, Giant Growth in response to Murder included, and tapped (ruling)"
-  (player A (hand "Goldvein Hydra" "Giant Growth") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Goldvein Hydra: the Treasures are its last power, Giant Growth in response to Murder included, and tapped (ruling)"
+  (player A (hand "Goldvein Hydra" "Giant Growth")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (choice A "X=3")
   (action 1 precombat-main A cast "Goldvein Hydra" ())
@@ -370,8 +431,12 @@
   (assert permanents A "Treasure" 6)
   (stop 1 end))
 ; Fake Your Own Death
-(test "Fake Your Own Death: on the opponent's creature the Treasure is theirs; a token doesn't return but makes one (rulings)"
-  (player A (hand "Fake Your Own Death" "Fake Your Own Death" "Murder" "Shock" "Raise the Alarm") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain" "Plains" "Plains"))
+(test
+  "Fake Your Own Death: on the opponent's creature the Treasure is theirs; a token doesn't return but makes one (rulings)"
+  (player A (hand "Fake Your Own Death" "Fake Your Own Death" "Murder" "Shock" "Raise the Alarm")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain"
+      "Plains"
+      "Plains"))
   (player B (battlefield "Centaur Courser"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -393,7 +458,8 @@
   (assert permanents B "Treasure" 1)
   (stop 1 beginning-of-combat))
 ; Ouroboroid
-(test "Ouroboroid: X is counted once; destroyed in response its last power counts (rulings); not on the opponent's turn"
+(test
+  "Ouroboroid: X is counted once; destroyed in response its last power counts (rulings); not on the opponent's turn"
   (player A (battlefield "Ouroboroid" "Memnite"))
   (player B (hand "Murder") (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp"))
   (check 1 postcombat-main A (assert pt A "Ouroboroid" 2 4))
@@ -405,8 +471,18 @@
   (assert pt B "Grizzly Bears" 2 2)
   (stop 3 end))
 ; Miirym, Sentinel Wyrm
-(test "Miirym, Sentinel Wyrm: a legendary Dragon's token isn't legendary and makes none itself; a Clone of a Dragon counts (ruling); ward counters an unpaid Murder"
-  (player A (hand "Atarka, World Render" "Clone") (battlefield "Miirym, Sentinel Wyrm" "Shivan Dragon" "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest" "Forest" "Forest" "Island" "Island" "Island" "Island"))
+(test
+  "Miirym, Sentinel Wyrm: a legendary Dragon's token isn't legendary and makes none itself; a Clone of a Dragon counts (ruling); ward counters an unpaid Murder"
+  (player A (hand "Atarka, World Render" "Clone")
+    (battlefield "Miirym, Sentinel Wyrm" "Shivan Dragon" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Atarka, World Render" ())
   (action 1 precombat-main A wait)
@@ -421,8 +497,11 @@
   (assert graveyard B "Murder" 1)
   (stop 2 draw))
 ; Insidious Roots
-(test "Insidious Roots: one creature card leaving for the battlefield, then several exiled at once: one Plant each time (ruling), the counter on every Plant; they tap for mana"
-  (player A (hand "Persist") (graveyard "Grizzly Bears" "Memnite" "Serra Angel" "Opt") (battlefield "Insidious Roots" "Swamp" "Swamp"))
+(test
+  "Insidious Roots: one creature card leaving for the battlefield, then several exiled at once: one Plant each time (ruling), the counter on every Plant; they tap for mana"
+  (player A (hand "Persist")
+    (graveyard "Grizzly Bears" "Memnite" "Serra Angel" "Opt")
+    (battlefield "Insidious Roots" "Swamp" "Swamp"))
   (player B (battlefield "Tormod's Crypt"))
   (action 1 precombat-main A cast "Persist" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -436,7 +515,8 @@
   (assert graveyard A - 0)
   (stop 1 end))
 ; Keeper of the Accord
-(test "Keeper of the Accord: a creature killed in response to the triggers, no Soldier though they triggered (ruling); the lands still differ, so a Plains, and then no longer"
+(test
+  "Keeper of the Accord: a creature killed in response to the triggers, no Soldier though they triggered (ruling); the lands still differ, so a Plains, and then no longer"
   (player A (hand "Shock") (library "Plains") (battlefield "Keeper of the Accord" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Memnite" "Wastes" "Wastes"))
   (check 2 end B (assert stack 2))
@@ -450,7 +530,8 @@
   (assert permanents A "Soldier" 0)
   (stop 5 upkeep))
 ; Ominous Seas
-(test "Ominous Seas: Windfall's seven cards are seven counters, not enough; the turn's draw is the eighth; the opponent's draws aren't counted"
+(test
+  "Ominous Seas: Windfall's seven cards are seven counters, not enough; the turn's draw is the eighth; the opponent's draws aren't counted"
   (player A (hand "Windfall") (battlefield "Ominous Seas" "Island" "Island" "Island"))
   (player B (hand "Opt" "Opt" "Opt" "Opt" "Opt" "Opt" "Opt"))
   (action 1 precombat-main A cast "Windfall" ())
@@ -465,9 +546,11 @@
   (assert pt A "Kraken" 8 8)
   (stop 3 beginning-of-combat))
 ; Thalia, Heretic Cathar
-(test "Thalia, Heretic Cathar: the opponent's creatures, tokens too, and nonbasic lands enter tapped, a basic land and yours don't"
+(test
+  "Thalia, Heretic Cathar: the opponent's creatures, tokens too, and nonbasic lands enter tapped, a basic land and yours don't"
   (player A (hand "Reliquary Tower" "Memnite") (battlefield "Thalia, Heretic Cathar"))
-  (player B (hand "Reliquary Tower" "Forest" "Memnite" "Raise the Alarm" "Sol Ring") (battlefield "Plains" "Plains" "Plains"))
+  (player B (hand "Reliquary Tower" "Forest" "Memnite" "Raise the Alarm" "Sol Ring")
+    (battlefield "Plains" "Plains" "Plains"))
   (action 1 precombat-main A land "Reliquary Tower")
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)

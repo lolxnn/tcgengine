@@ -7,4 +7,5 @@
   (spell
     (transform (permanents (subtype human)))
     (effect :end-of-turn
-      (prevent (dealt-damage :source (s (and creature (not (or (subtype werewolf) (subtype wolf))))) :combat)))))
+      (prevent (dealt-damage :source (s (and creature (not (or (subtype werewolf) (subtype wolf)))))
+          :combat)))))

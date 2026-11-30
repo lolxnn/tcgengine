@@ -6,4 +6,6 @@
   ; (X is fixed as the spell resolves; with no creatures it is 0, rulings 2014-09-20.)
   (spell
     (let x (max-over c (permanents (and creature (controlled-by you))) (toughness c)))
-    (create-tokens 1 (token "Spirit Warrior" (types creature) (subtypes spirit warrior) (colors black green)) :pt (x x))))
+    (create-tokens 1
+      (token "Spirit Warrior" (types creature) (subtypes spirit warrior) (colors black green))
+      :pt (x x))))

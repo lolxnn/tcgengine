@@ -12,7 +12,7 @@
   (static (affect (except (opponents) (active-player)) (cant-cast any)))
   (static
     :if (not (and (or (during precombat-main) (during postcombat-main))
-                  (not (exists (union (spells) (abilities))))))
+        (not (exists (union (spells) (abilities))))))
     (affect (opponents) (cant-cast any)))
   ; +1: Until your next turn, you may cast sorcery spells as though they had flash.
   (loyalty-ability +1 (effect :until-your-next-turn (affect you (flash-for sorcery))))

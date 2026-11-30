@@ -17,8 +17,7 @@
     (look-at you top)
     (may :by you
       (reveal top)
-      (if (exists (objects library (and (is top) creature (mana-value >= 6))))
-        (transform this))))
+      (if (exists (objects library (and (is top) creature (mana-value >= 6)))) (transform this))))
   (back-face "Krothuss, Lord of the Deep"
     (supertypes legendary)
     (types creature)
@@ -30,6 +29,7 @@
     ; Whenever Krothuss attacks, create a tapped and attacking token that's a copy of another target attacking creature. If that creature is a Kraken, Leviathan, Octopus, or Serpent, create two of those tokens instead.
     (triggered (attacks x (is this))
       (target t (permanents (and creature attacking other)))
-      (if (exists (permanents (and (is t) (or (subtype kraken) (subtype leviathan) (subtype octopus) (subtype serpent)))))
+      (if (exists (permanents (and (is t)
+              (or (subtype kraken) (subtype leviathan) (subtype octopus) (subtype serpent)))))
         (create-token-copy t :count 2 :tapped :attacking)
         :else (create-token-copy t :tapped :attacking)))))

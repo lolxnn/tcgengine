@@ -7,9 +7,7 @@
   ; Whenever this creature deals combat damage to a player, you may sacrifice it. When you do, destroy target artifact or enchantment.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
     (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
-    (if paid
-      (reflexive (target t (permanents (or artifact enchantment)))
-        (destroy t))))
+    (if paid (reflexive (target t (permanents (or artifact enchantment))) (destroy t))))
   ; Welcome Home {5}{G}{G} — Sorcery — Adventure
   (adventure "Welcome Home"
     (cost {5}{G}{G})

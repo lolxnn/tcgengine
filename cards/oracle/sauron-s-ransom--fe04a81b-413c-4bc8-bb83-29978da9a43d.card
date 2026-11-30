@@ -13,7 +13,10 @@
     (let down (objects library (and (is cards) (not (is up)))))
     (as take-up (may :by you))
     (if take-up
-      (together (move up :to hand) (move down :to graveyard))
-      :else
-      (together (move down :to hand) (move up :to graveyard)))
+      (together
+        (move up :to hand)
+        (move down :to graveyard))
+      :else (together
+        (move down :to hand)
+        (move up :to graveyard)))
     (the-ring-tempts-you)))

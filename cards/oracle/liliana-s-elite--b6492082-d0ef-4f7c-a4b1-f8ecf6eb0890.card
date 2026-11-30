@@ -5,5 +5,7 @@
   (subtypes zombie)
   (pt 1 1)
   ; This creature gets +1/+1 for each creature card in your graveyard.
-  (static (affect this
-    (modify-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature))))))
+  (static
+    (affect this
+      (modify-pt (count (cards-in you graveyard creature))
+        (count (cards-in you graveyard creature))))))

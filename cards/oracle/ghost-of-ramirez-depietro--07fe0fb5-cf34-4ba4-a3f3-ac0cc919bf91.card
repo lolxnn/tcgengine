@@ -9,7 +9,11 @@
   (static (affect this (block-restriction (not (toughness >= 3)))))
   ; Whenever Ghost of Ramirez DePietro deals combat damage to a player, choose up to one target card in a graveyard that was discarded or put there from a library this turn. Put that card into its owner's hand.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (target c (cards-in (players) graveyard (or (arrived-this-turn :discarded) (arrived-this-turn :from library))) :up-to 1)
+    (target c
+      (cards-in (players)
+        graveyard
+        (or (arrived-this-turn :discarded) (arrived-this-turn :from library)))
+      :up-to 1)
     (move c :to hand))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

@@ -5,6 +5,7 @@
   (subtypes vulcan officer)
   (pt 3 2)
   ; Strange new worlds — {4}{U}, {T}: Tap target creature. This ability costs {X} less to activate, where X is the number of differently named lands you control.
-  (activated (cost {U} (mana-x (- 4 (names-among (permanents (and land (controlled-by you)))))) (tap))
+  (activated (cost {U} (mana-x (- 4 (names-among (permanents (and land (controlled-by you))))))
+      (tap))
     (target t (permanents creature))
     (tap t)))

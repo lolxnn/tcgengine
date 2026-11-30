@@ -6,7 +6,8 @@
   ; Shatterskull Smashing deals X damage divided as you choose among up to two target creatures and/or planeswalkers. If X is 6 or more, Shatterskull Smashing deals twice X damage divided as you choose among them instead.
   ; (With X 6 or more, twice X is divided: ruling.)
   (spell
-    (target ts (permanents (or creature planeswalker)) :up-to 2
+    (target ts (permanents (or creature planeswalker))
+      :up-to 2
       :divide (* x (+ 1 (count (when (>= x 6) (except (players) (opponents)))))))
     (together (for-each t ts (damage this (share ts t) t))))
   (back-face "Shatterskull, the Hammer Pass"

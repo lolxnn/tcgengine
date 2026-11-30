@@ -6,7 +6,6 @@
   (spell
     (as e (exile (top-of-library you 3)))
     (effect :end-of-turn (affect e (may-play)))
-    (for-each c e
-      (if (holds c (has suspend)) (put-counters c time 4))))
+    (for-each c e (if (holds c (has suspend)) (put-counters c time 4))))
   ; Suspend 4—{R}
   (keyword suspend 4 (cost {R})))

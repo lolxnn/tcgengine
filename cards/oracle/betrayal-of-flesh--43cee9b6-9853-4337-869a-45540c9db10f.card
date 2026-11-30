@@ -6,8 +6,9 @@
   ; • Destroy target creature.
   ; • Return target creature card from your graveyard to the battlefield.
   (spell
-    (choose-one :entwine
-      (mode (target t creature-permanent) (destroy t))
-      (mode (target c (cards-in you graveyard creature)) (move c :to battlefield))))
+    (choose-one :entwine (mode (target t creature-permanent) (destroy t))
+      (mode
+        (target c (cards-in you graveyard creature))
+        (move c :to battlefield))))
   ; Entwine—Sacrifice three lands.
   (keyword entwine (cost (sacrifice s (permanents (and land (controlled-by you))) :count 3))))

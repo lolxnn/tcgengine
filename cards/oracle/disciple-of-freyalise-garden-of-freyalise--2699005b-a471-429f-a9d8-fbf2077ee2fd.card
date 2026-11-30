@@ -7,7 +7,9 @@
   (pt 3 3)
   ; When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.
   (triggered (enters x (is this))
-    (as paid (pay (cost (sacrifice s (permanents (and creature other (controlled-by you))))) :by you :optional))
+    (as paid
+      (pay (cost (sacrifice s (permanents (and creature other (controlled-by you)))))
+        :by you :optional))
     (if paid
       (let n (power s))
       (gain-life you n)

@@ -8,4 +8,5 @@
   ; {B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature tokens, where X is the sacrificed creature's power.
   ; (Its power as it last existed on the battlefield, 608.2h.)
   (activated (cost {B} (tap) (sacrifice c (permanents (and creature other (controlled-by you)))))
-    (create-tokens (power c) (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))
+    (create-tokens (power c)
+      (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

@@ -7,8 +7,12 @@
   ; card's own, read before it may be cast. No discovered card: no Treasure.)
   (spell
     (as found (exile (library-until you (and (not land) (mana-value <= 10)))))
-    (let difference (max-over c (objects exile (and (is found) (not land) (mana-value <= 10))) (- 10 (mana-value c))))
-    (choose hit (objects exile (and (is found) (not land) (mana-value <= 10) (as-spell (mana-value <= 10)))) :by you :up-to 1)
+    (let difference
+      (max-over c (objects exile (and (is found) (not land) (mana-value <= 10)))
+        (- 10 (mana-value c))))
+    (choose hit
+      (objects exile (and (is found) (not land) (mana-value <= 10) (as-spell (mana-value <= 10))))
+      :by you :up-to 1)
     (for-each o hit (play-free o :as-spell (mana-value <= 10)))
     (move (objects exile (and (is found) (not land) (mana-value <= 10))) :to hand)
     (let others (objects exile (is found)))
@@ -16,6 +20,9 @@
     (move order :to library :position bottom)
     (keyword-action you discover)
     (create-tokens difference
-      (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
       :tapped)))

@@ -6,7 +6,7 @@
   ; (An object with no name shares none, 201.2a. Checked again on resolution with the name it last had
   ; if it left; a new object it became counts, rulings.)
   (triggered (enters x (and creature (not token) (controlled-by you)))
-    :if (and
-          (= (count (permanents (and creature (controlled-by you) (not (is x)) (same-name-as x)))) 0)
-          (= (count (cards-in you graveyard (and creature (same-name-as x)))) 0))
+    :if (and (= (count (permanents (and creature (controlled-by you) (not (is x)) (same-name-as x))))
+        0)
+      (= (count (cards-in you graveyard (and creature (same-name-as x)))) 0))
     (draw you 1)))

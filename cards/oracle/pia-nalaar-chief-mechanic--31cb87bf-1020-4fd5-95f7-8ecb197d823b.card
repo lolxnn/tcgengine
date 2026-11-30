@@ -6,7 +6,10 @@
   (subtypes human artificer)
   (pt 2 4)
   ; Whenever one or more artifact creatures you control deal combat damage to a player, you get {E}{E} (two energy counters).
-  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
     (put-counters you energy 2))
   ; At the beginning of your end step, you may pay one or more {E}. If you do, create an X/X colorless Vehicle artifact token named Nalaar Aetherjet with flying and crew 2, where X is the amount of {E} paid this way.
   ; "One or more": the amount is chosen, from 1 up to the {E} you have (107.14); 0 is not paying.
@@ -14,4 +17,10 @@
     (choose-number n :by you :max (counters you energy))
     (if (>= n 1)
       (pay (cost (pay-energy n)) :by you)
-      (create-tokens 1 (token "Nalaar Aetherjet" (types artifact) (subtypes vehicle) (keyword flying) (keyword crew 2)) :pt (n n)))))
+      (create-tokens 1
+        (token "Nalaar Aetherjet"
+          (types artifact)
+          (subtypes vehicle)
+          (keyword flying)
+          (keyword crew 2))
+        :pt (n n)))))

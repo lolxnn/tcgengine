@@ -12,5 +12,11 @@
     (as s (sacrifice (permanents (and (is this) (controlled-by you)))))
     (if (exists s)
       (create-tokens 1
-        (token "Marit Lage" (supertypes legendary) (types creature) (subtypes avatar) (colors black) (pt 20 20)
-          (keyword flying) (keyword indestructible))))))
+        (token "Marit Lage"
+          (supertypes legendary)
+          (types creature)
+          (subtypes avatar)
+          (colors black)
+          (pt 20 20)
+          (keyword flying)
+          (keyword indestructible))))))

@@ -8,4 +8,6 @@
   ; When this creature dies, each player discards a card.
   (keyword flying)
   (triggered (dies x (is this))
-    (each-player p (choose d (cards-in p hand) :by p :hidden) (discard d))))
+    (each-player p
+      (choose d (cards-in p hand) :by p :hidden)
+      (discard d))))

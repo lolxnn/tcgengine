@@ -8,8 +8,7 @@
   ; • Destroy target land.
   ; • Search your library for a land card, put that card onto the battlefield, then shuffle.
   (spell
-    (choose-one :entwine
-      (mode (target t (permanents land)) (destroy t))
+    (choose-one :entwine (mode (target t (permanents land)) (destroy t))
       (mode
         (search c you library land 1)
         (move c :to battlefield)

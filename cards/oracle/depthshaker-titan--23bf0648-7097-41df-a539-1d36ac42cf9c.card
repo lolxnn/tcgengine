@@ -12,4 +12,6 @@
   ; Each artifact creature you control has melee, trample, and haste. (Whenever a creature with melee attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
   (static
     (affect (permanents (and artifact creature (controlled-by you)))
-      (add-ability (keyword melee)) (add-ability (keyword trample)) (add-ability (keyword haste)))))
+      (add-ability (keyword melee))
+      (add-ability (keyword trample))
+      (add-ability (keyword haste)))))

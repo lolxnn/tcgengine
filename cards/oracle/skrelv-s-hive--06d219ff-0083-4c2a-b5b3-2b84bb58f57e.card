@@ -6,7 +6,13 @@
   (triggered (step-begins upkeep :of you)
     (lose-life you 1)
     (create-tokens 1
-      (token "Phyrexian Mite" (types artifact creature) (subtypes phyrexian mite) (pt 1 1) (keyword toxic 1) (static (affect this (cant-block))))))
+      (token "Phyrexian Mite"
+        (types artifact creature)
+        (subtypes phyrexian mite)
+        (pt 1 1)
+        (keyword toxic 1)
+        (static (affect this (cant-block))))))
   ; Corrupted — As long as an opponent has three or more poison counters, creatures you control with toxic have lifelink.
   (static :if (some-player q (opponents) (>= (counters q poison) 3))
-    (affect (permanents (and creature (has toxic) (controlled-by you))) (add-ability (keyword lifelink)))))
+    (affect (permanents (and creature (has toxic) (controlled-by you)))
+      (add-ability (keyword lifelink)))))

@@ -12,5 +12,4 @@
   ; Indestructible
   (keyword indestructible)
   ; Whenever Ulamog attacks, defending player exiles the top twenty cards of their library.
-  (triggered (attacks x (is this))
-    (exile (top-of-library (defending-player x) 20))))
+  (triggered (attacks x (is this)) (exile (top-of-library (defending-player x) 20))))

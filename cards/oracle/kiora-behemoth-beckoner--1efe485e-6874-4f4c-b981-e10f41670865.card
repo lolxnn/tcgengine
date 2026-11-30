@@ -7,8 +7,7 @@
   (loyalty 7)
   ; Whenever a creature you control with power 4 or greater enters, draw a card.
   ; (Its power as it enters: ruling.)
-  (triggered (enters x (and creature (controlled-by you) (power >= 4)))
-    (draw you 1))
+  (triggered (enters x (and creature (controlled-by you) (power >= 4))) (draw you 1))
   ; −1: Untap target permanent.
   (loyalty-ability -1
     (target t (permanents any))

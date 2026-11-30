@@ -9,7 +9,8 @@
   ; resolves; it moves from the stack to its owner's hand.)
   (keyword buyback (cost {1}{U}))
   (static :zone stack
-    (replace (moves h (is this) :from stack :to battlefield :resolves) :if (holds this (cast-via buyback))
+    (replace (moves h (is this) :from stack :to battlefield :resolves)
+      :if (holds this (cast-via buyback))
       (modify (to hand))))
   ; Flash
   (keyword flash)

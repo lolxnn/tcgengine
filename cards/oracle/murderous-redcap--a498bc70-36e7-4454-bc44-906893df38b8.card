@@ -6,6 +6,8 @@
   (pt 2 2)
   ; When this creature enters, it deals damage equal to its power to any target.
   ; Power on resolution, or last known information if it left the battlefield (608.2h).
-  (triggered (enters x (is this)) (target t any-target) (damage this (power this) t))
+  (triggered (enters x (is this))
+    (target t any-target)
+    (damage this (power this) t))
   ; Persist
   (keyword persist))

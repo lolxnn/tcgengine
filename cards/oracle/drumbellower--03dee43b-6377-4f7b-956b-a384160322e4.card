@@ -7,4 +7,5 @@
   ; Flying
   (keyword flying)
   ; Untap all creatures you control during each other player's untap step.
-  (static (affect (permanents (and creature (controlled-by you))) (untaps-during-others-untap-steps))))
+  (static
+    (affect (permanents (and creature (controlled-by you))) (untaps-during-others-untap-steps))))

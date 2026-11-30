@@ -4,11 +4,15 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, it deals 3 damage to any target.
-  (triggered (enters x (is this)) (target t any-target) (damage this 3 t))
+  (triggered (enters x (is this))
+    (target t any-target)
+    (damage this 3 t))
   ; Station
   (keyword station)
   ; 8+ | Flying
   ; {1}{R}: This Spacecraft gets +2/+0 until end of turn. [1/5]
   (static :if (>= (counters this charge) 8)
-    (affect this (add-types creature) (set-base-pt 1 5) (add-ability (keyword flying))
+    (affect this (add-types creature)
+      (set-base-pt 1 5)
+      (add-ability (keyword flying))
       (add-ability (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 2 0))))))))

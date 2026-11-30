@@ -9,4 +9,5 @@
   ; {2}{G}: Each other creature you control with toxic gains toxic 1 until end of turn. Activate only once each turn. (A player dealt combat damage by a creature with toxic also gets poison counters equal to that creature's total toxic value.)
   (activated (cost {2}{G}) :once-each-turn
     (effect :end-of-turn
-      (affect (permanents (and creature other (has toxic) (controlled-by you))) (add-ability (keyword toxic 1))))))
+      (affect (permanents (and creature other (has toxic) (controlled-by you)))
+        (add-ability (keyword toxic 1))))))

@@ -7,5 +7,4 @@
     (target t (permanents (or creature planeswalker)))
     (let c (controller-of t))
     (damage this 3 t)
-    (if (exists (permanents (and creature modified (controlled-by you))))
-      (damage this 2 c))))
+    (if (exists (permanents (and creature modified (controlled-by you)))) (damage this 2 c))))

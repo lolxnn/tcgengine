@@ -8,6 +8,12 @@
   ; {3}: Return this Equipment to its owner's hand.
   ; Equip {5}
   (keyword living-weapon)
-  (static (affect (enchanted) (modify-pt 4 4) (add-ability (keyword vigilance)) (add-ability (keyword lifelink))))
+  (static
+    (affect (enchanted)
+      (modify-pt 4 4)
+      (add-ability (keyword vigilance))
+      (add-ability (keyword lifelink))))
   (activated (cost {3}) (move this :to hand))
-  (activated (cost {5}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {5}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

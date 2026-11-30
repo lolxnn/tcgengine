@@ -8,7 +8,9 @@
   ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
   (keyword toxic 1)
   ; Other Rats you control have toxic 1.
-  (static (affect (permanents (and (subtype rat) other (controlled-by you))) (add-ability (keyword toxic 1))))
+  (static
+    (affect (permanents (and (subtype rat) other (controlled-by you)))
+      (add-ability (keyword toxic 1))))
   ; When Karumonix enters, look at the top five cards of your library. You may reveal any number of Rat cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in a random order.
   (triggered (enters x (is this))
     (let top (top-of-library you 5))

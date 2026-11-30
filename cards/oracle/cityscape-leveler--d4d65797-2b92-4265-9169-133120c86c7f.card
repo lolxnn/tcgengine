@@ -15,7 +15,9 @@
       (let p (controller-of t))
       (destroy t)
       (create-tokens 1
-        (token "Powerstone" (types artifact) (subtypes powerstone)
+        (token "Powerstone"
+          (types artifact)
+          (subtypes powerstone)
           (activated (cost (tap)) (add-mana you {C} :only (not (and spell (not artifact))))))
         :tapped :under p)))
   (triggered (attacks x (is this))
@@ -24,7 +26,9 @@
       (let p (controller-of t))
       (destroy t)
       (create-tokens 1
-        (token "Powerstone" (types artifact) (subtypes powerstone)
+        (token "Powerstone"
+          (types artifact)
+          (subtypes powerstone)
           (activated (cost (tap)) (add-mana you {C} :only (not (and spell (not artifact))))))
         :tapped :under p)))
   ; Unearth {8}

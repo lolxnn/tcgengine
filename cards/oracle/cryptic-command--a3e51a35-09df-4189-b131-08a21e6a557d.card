@@ -8,14 +8,9 @@
   ; • Tap all creatures your opponents control.
   ; • Draw a card.
   (spell
-    (choose-one :count 2
-      (mode
-        (target s (spells))
-        (counter s))
+    (choose-one :count 2 (mode (target s (spells)) (counter s))
       (mode
         (target t (permanents any))
         (move t :to hand))
-      (mode
-        (tap (permanents (and creature (controlled-by (opponents))))))
-      (mode
-        (draw you 1)))))
+      (mode (tap (permanents (and creature (controlled-by (opponents))))))
+      (mode (draw you 1)))))

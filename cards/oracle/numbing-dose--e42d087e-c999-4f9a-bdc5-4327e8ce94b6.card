@@ -8,4 +8,5 @@
   ; At the beginning of the upkeep of enchanted permanent's controller, that player loses 1 life.
   (enchant (or artifact creature))
   (static (forbid (untaps u (is (enchanted)) :untap-step)))
-  (triggered (step-begins upkeep :of (controller-of (enchanted))) (lose-life (controller-of (enchanted)) 1)))
+  (triggered (step-begins upkeep :of (controller-of (enchanted)))
+    (lose-life (controller-of (enchanted)) 1)))

@@ -10,4 +10,6 @@
     (prevent (dealt-damage :to-object (o (is (enchanted))) :amount n)
       :then (put-counters o +1/+1 n)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

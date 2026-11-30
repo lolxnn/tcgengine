@@ -3,6 +3,8 @@
   (cost {3}{U}{U})
   (types instant)
   ; Counter target spell.
-  (spell (target s (spells)) (counter s))
+  (spell
+    (target s (spells))
+    (counter s))
   ; Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
   (keyword flashback {5}{U}{U}))

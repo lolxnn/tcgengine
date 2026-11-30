@@ -6,4 +6,5 @@
   (subtypes human barbarian soldier)
   (pt 4 4)
   ; Other green creatures you control get +1/+1.
-  (static (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1))))
+  (static
+    (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1))))

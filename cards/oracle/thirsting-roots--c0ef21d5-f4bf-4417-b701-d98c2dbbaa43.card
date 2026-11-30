@@ -6,8 +6,7 @@
   ; • Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
   ; • Proliferate.
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (search c you library (and land (supertype basic)) 1)
         (reveal c)
         (move c :to hand)

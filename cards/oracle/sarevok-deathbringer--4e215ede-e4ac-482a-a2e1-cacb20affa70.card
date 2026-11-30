@@ -6,8 +6,7 @@
   (subtypes human knight)
   (pt 3 4)
   ; At the beginning of each player's end step, if no permanents left the battlefield this turn, that player loses X life, where X is Sarevok's power.
-  (triggered (step-begins end)
-    :if (= (this-turn (moves x any :from battlefield)) 0)
+  (triggered (step-begins end) :if (= (this-turn (moves x any :from battlefield)) 0)
     (lose-life (active-player) (power this)))
   ; Choose a Background (You can have a Background as a second commander.)
   (keyword choose-a-background))

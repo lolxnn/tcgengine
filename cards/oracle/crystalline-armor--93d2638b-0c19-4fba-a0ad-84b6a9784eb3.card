@@ -6,6 +6,8 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature gets +1/+1 for each land you control and has trample.
-  (static (affect (enchanted)
-    (modify-pt (count (permanents (and land (controlled-by you)))) (count (permanents (and land (controlled-by you)))))
-    (add-ability (keyword trample)))))
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))
+      (add-ability (keyword trample)))))

@@ -4,8 +4,7 @@
   (types enchantment)
   (subtypes class)
   ; Whenever one or more tokens you control enter, draw a card. This ability triggers only once each turn.
-  (triggered (one-or-more (enters x (and token (controlled-by you)))) :once-each-turn
-    (draw you 1))
+  (triggered (one-or-more (enters x (and token (controlled-by you)))) :once-each-turn (draw you 1))
   ; {W}: Level 2
   ; When this Class becomes level 2, create a token that's a copy of target token you control.
   (class-level 2 (cost {W})

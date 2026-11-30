@@ -22,8 +22,5 @@
         (yield s)))
     (sacrifice (permanents (and creature (not (is spared)))))
     (let m (- 0 (max-over q (players) (- 0 (count (cards-in q hand))))))
-    (as held
-      (for-each q (players)
-        (choose h (cards-in q hand) :by q :count m)
-        (yield h)))
+    (as held (for-each q (players) (choose h (cards-in q hand) :by q :count m) (yield h)))
     (discard (objects hand (not (is held))))))

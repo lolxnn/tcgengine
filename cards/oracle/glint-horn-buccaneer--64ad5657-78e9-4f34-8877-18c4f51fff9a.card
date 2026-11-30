@@ -7,8 +7,8 @@
   ; Haste
   (keyword haste)
   ; Whenever you discard a card, this creature deals 1 damage to each opponent.
-  (triggered (discarded d (owned-by you))
-    (together (for-each p (opponents) (damage this 1 p))))
+  (triggered (discarded d (owned-by you)) (together (for-each p (opponents) (damage this 1 p))))
   ; {1}{R}, Discard a card: Draw a card. Activate only if this creature is attacking.
-  (activated (cost {1}{R} (discard d (cards-in you hand))) :if (exists (permanents (and (is this) attacking)))
+  (activated (cost {1}{R} (discard d (cards-in you hand)))
+    :if (exists (permanents (and (is this) attacking)))
     (draw you 1)))

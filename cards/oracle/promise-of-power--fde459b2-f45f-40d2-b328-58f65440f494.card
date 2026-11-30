@@ -9,8 +9,7 @@
   ; • Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.
   ; (Rulings: X is fixed as the spell resolves, after the draw when entwined.)
   (spell
-    (choose-one :entwine
-      (mode (draw you 5) (lose-life you 5))
+    (choose-one :entwine (mode (draw you 5) (lose-life you 5))
       (mode
         (let n (count (cards-in you hand)))
         (create-tokens 1

@@ -12,5 +12,9 @@
     (target p (players))
     (draw you 1)
     (move (top-of-library p 1) :to graveyard :cause mill))
-  (loyalty-ability 0 (target p (players)) (move (top-of-library p 10) :to graveyard :cause mill))
-  (loyalty-ability -7 (target ps (players) :any-number) (for-each p ps (draw p 20))))
+  (loyalty-ability 0
+    (target p (players))
+    (move (top-of-library p 10) :to graveyard :cause mill))
+  (loyalty-ability -7
+    (target ps (players) :any-number)
+    (for-each p ps (draw p 20))))

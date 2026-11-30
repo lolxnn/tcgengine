@@ -8,4 +8,5 @@
   ; Whenever Captain Vargus Wrath attacks, Pirates you control get +1/+1 until end of turn for each time you've cast a commander from the command zone this game.
   (triggered (attacks x (is this))
     (let n (commander-casts you))
-    (effect :end-of-turn (affect (permanents (and (subtype pirate) (controlled-by you))) (modify-pt n n)))))
+    (effect :end-of-turn
+      (affect (permanents (and (subtype pirate) (controlled-by you))) (modify-pt n n)))))

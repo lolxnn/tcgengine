@@ -5,4 +5,6 @@
   ; Delve
   (keyword delve)
   ; Destroy target creature.
-  (spell (target t creature-permanent) (destroy t)))
+  (spell
+    (target t creature-permanent)
+    (destroy t)))

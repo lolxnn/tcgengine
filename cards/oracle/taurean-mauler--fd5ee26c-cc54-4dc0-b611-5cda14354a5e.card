@@ -7,5 +7,4 @@
   ; Changeling (This card is every creature type.)
   (keyword changeling)
   ; Whenever an opponent casts a spell, you may put a +1/+1 counter on this creature.
-  (triggered (casts s any :by (opponents))
-    (may :by you (put-counters this +1/+1 1))))
+  (triggered (casts s any :by (opponents)) (may :by you (put-counters this +1/+1 1))))

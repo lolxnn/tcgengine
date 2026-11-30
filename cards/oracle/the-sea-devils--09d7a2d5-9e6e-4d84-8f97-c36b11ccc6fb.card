@@ -6,9 +6,17 @@
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I, II — Create a 2/2 green Alien Salamander creature token with islandwalk. (It can't be blocked as long as defending player controls an Island.)
   (chapter 1 2
-    (create-tokens 1 (token "Alien Salamander" (types creature) (subtypes alien salamander) (colors green) (pt 2 2) (keyword islandwalk))))
+    (create-tokens 1
+      (token "Alien Salamander"
+        (types creature)
+        (subtypes alien salamander)
+        (colors green)
+        (pt 2 2)
+        (keyword islandwalk))))
   ; III — Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.
   (chapter 3
-    (delayed (dealt-damage :source (s (subtype salamander)) :to-player (p (players)) :combat :amount n) :this-turn
+    (delayed (dealt-damage :source (s (subtype salamander)) :to-player (p (players)) :combat
+        :amount n)
+      :this-turn
       (target t (permanents (and creature (controlled-by p))))
       (damage s n t))))

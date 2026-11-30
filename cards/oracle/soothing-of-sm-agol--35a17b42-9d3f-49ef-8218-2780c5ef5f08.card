@@ -3,4 +3,7 @@
   (cost {1}{U})
   (types instant)
   ; Return target nontoken creature to its owner's hand. The Ring tempts you.
-  (spell (target t (permanents (and creature (not token)))) (move t :to hand) (the-ring-tempts-you)))
+  (spell
+    (target t (permanents (and creature (not token))))
+    (move t :to hand)
+    (the-ring-tempts-you)))

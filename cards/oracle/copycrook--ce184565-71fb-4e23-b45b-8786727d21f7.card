@@ -10,7 +10,5 @@
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
-          (effect :forever
-            (affect this (copy-of c :except (grant-own crook-connive))))))))
-  (hidden crook-connive
-    (triggered (attacks x (is this)) (connive this 1))))
+          (effect :forever (affect this (copy-of c :except (grant-own crook-connive))))))))
+  (hidden crook-connive (triggered (attacks x (is this)) (connive this 1))))

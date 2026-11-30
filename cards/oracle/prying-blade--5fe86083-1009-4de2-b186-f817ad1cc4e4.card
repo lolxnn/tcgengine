@@ -9,4 +9,6 @@
   (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
     (create-treasures 1))
   ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

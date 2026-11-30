@@ -5,8 +5,7 @@
   (subtypes ogre mercenary)
   (pt 4 4)
   ; When this creature enters, you become the monarch.
-  (triggered (enters x (is this))
-    (become-monarch you))
+  (triggered (enters x (is this)) (become-monarch you))
   ; This creature can't attack unless defending player is the monarch.
   ; (Checked only as attackers are declared, rulings 2016-08-23.)
   (static (affect this (cant-attack :unless d (is-monarch d)))))

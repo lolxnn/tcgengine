@@ -9,4 +9,4 @@
   (static
     (affect (enchanted)
       (modify-pt (* 2 (count (permanents (and enchantment other))))
-                 (* 2 (count (permanents (and enchantment other))))))))
+        (* 2 (count (permanents (and enchantment other))))))))

@@ -3,4 +3,5 @@
   (cost {4})
   (types artifact)
   ; Whenever another artifact is put into a graveyard from the battlefield, this artifact deals 2 damage to that artifact's controller.
-  (triggered (moves x (and artifact other) :from battlefield :to graveyard) (damage this 2 (controller-of x))))
+  (triggered (moves x (and artifact other) :from battlefield :to graveyard)
+    (damage this 2 (controller-of x))))

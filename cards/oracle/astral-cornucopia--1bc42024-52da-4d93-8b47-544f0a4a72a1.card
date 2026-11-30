@@ -5,5 +5,4 @@
   ; This artifact enters with X charge counters on it.
   (static (replace (enters h (is this)) (modify (with-counters charge x))))
   ; {T}: Choose a color. Add one mana of that color for each charge counter on this artifact.
-  (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :times (counters this charge))))
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times (counters this charge))))

@@ -54,7 +54,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-cli
 
-- **`src/main.rs`** (572 lines): `tcg pool | run | bench`
+- **`src/main.rs`** (634 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `flag`, `main`
 
 ### tcg-cr
@@ -195,9 +195,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `ability_with`, `ability_params`, `rule`, `cause_checked`
 - **`src/compile/exprs.rs`** (1076 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `zoned`, `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`, `source_pred`, `ok`
-- **`src/compile/mod.rs`** (867 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (941 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
-  - fns: `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `compile_card_inner`
+  - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `compile_card_inner`
 - **`src/compile/mods.rs`** (695 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (589 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
@@ -212,7 +212,10 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/signatures.rs`** (564 lines)
 - **`src/compile/verbs.rs`** (694 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
-- **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
+- **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/ROADMAP.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes of meaning only and a …
+  - types: `Printer`
+  - fns: `key`, `is_option`, `has_value`, `text`, `blank`, `led`, `start`, `flat`, `comments`, `lead`, `form`, `format`
+- **`src/lib.rs`** (57 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`
 - **`src/reader.rs`** (288 lines): S-expression reader (ir-v2 §2): text → generic tree with byte spans.
   - types: `Span`, `Sx`, `ReadError`, `Comment`, `Owner`
@@ -221,7 +224,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-lsp
 
 - **`src/forms.rs`** (563 lines)
-- **`src/lib.rs`** (611 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
+- **`src/lib.rs`** (628 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
   - types: `Loc`, `Sentence`, `Index`, `Server`, `Form`, `Named`
   - fns: `position`, `offset`, `range`, `range_json`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `set_root`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
 - **`src/main.rs`** (52 lines): `tcg-lsp`: the card language server over stdio (JSON-RPC with `Content-Length` framing).

@@ -13,4 +13,5 @@
   ; Aeve enters with a +1/+1 counter on it for each other Ooze you control.
   (static
     (replace (enters h (is this))
-      (modify (with-counters +1/+1 (count (permanents (and (subtype ooze) (controlled-by you) other))))))))
+      (modify (with-counters +1/+1
+          (count (permanents (and (subtype ooze) (controlled-by you) other))))))))

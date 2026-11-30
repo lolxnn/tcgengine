@@ -3,6 +3,8 @@
   (cost {W})
   (types instant)
   ; Exile target card from a graveyard.
-  (spell (target t (objects graveyard any)) (exile t))
+  (spell
+    (target t (objects graveyard any))
+    (exile t))
   ; Flashback {W}
   (flashback (cost {W})))

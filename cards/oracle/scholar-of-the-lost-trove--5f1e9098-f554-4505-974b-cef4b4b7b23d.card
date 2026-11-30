@@ -15,5 +15,4 @@
         (together
           (as s (play-free t))
           (effect :forever (replace (moves h (is s) :to graveyard) (modify (to exile)))))
-        :else
-        (play-free t)))))
+        :else (play-free t)))))

@@ -7,5 +7,4 @@
   (spell
     (if (>= (count (cards-in you graveyard any)) 7)
       (add-mana you {B}{B}{B}{B}{B})
-      :else
-      (add-mana you {B}{B}{B}))))
+      :else (add-mana you {B}{B}{B}))))

@@ -6,4 +6,6 @@
   ; Equipped creature gets +1/+0 and has first strike.
   ; Equip {1}
   (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword first-strike))))
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

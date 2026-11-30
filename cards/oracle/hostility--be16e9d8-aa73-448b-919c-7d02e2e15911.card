@@ -8,10 +8,15 @@
   (keyword haste)
   ; If a spell you control would deal damage to an opponent, prevent that damage. Create a 3/1 red
   ; Elemental Shaman creature token with haste for each 1 damage prevented this way.
-  (static (prevent (dealt-damage :source (s (and spell (controlled-by you))) :to-player (p (opponents)))
-    :then (create-tokens prevented
-            (token "Elemental Shaman" (types creature) (subtypes elemental shaman) (colors red) (pt 3 1)
-              (keyword haste)))))
+  (static
+    (prevent (dealt-damage :source (s (and spell (controlled-by you))) :to-player (p (opponents)))
+      :then (create-tokens prevented
+        (token "Elemental Shaman"
+          (types creature)
+          (subtypes elemental shaman)
+          (colors red)
+          (pt 3 1)
+          (keyword haste)))))
   ; When Hostility is put into a graveyard from anywhere, shuffle it into its owner's library.
   (triggered (moves x (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))

@@ -3,4 +3,5 @@
   (cost {1}{R})
   (types sorcery)
   ; Create two 1/1 red Goblin creature tokens.
-  (spell (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))
+  (spell
+    (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

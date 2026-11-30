@@ -10,5 +10,4 @@
     (replace (enters h (and creature face-down (controlled-by you)))
       (modify (with-counters flying 1))))
   ; At the beginning of your upkeep, you may cloak the top card of your library.
-  (triggered (step-begins upkeep :of you)
-    (may :by you (cloak (top-of-library you 1)))))
+  (triggered (step-begins upkeep :of you) (may :by you (cloak (top-of-library you 1)))))

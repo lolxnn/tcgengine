@@ -9,5 +9,6 @@
   (keyword flying)
   ; Creatures you control have "Whenever this creature becomes the target of a spell or ability
   ; for the first time each turn, counter that spell or ability."
-  (static (affect (permanents (and creature (controlled-by you)))
-    (add-ability (triggered (becomes-target t (is this) :by (s any)) :nth 1 (counter s))))))
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (triggered (becomes-target t (is this) :by (s any)) :nth 1 (counter s))))))

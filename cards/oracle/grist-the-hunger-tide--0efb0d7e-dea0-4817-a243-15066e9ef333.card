@@ -16,21 +16,19 @@
   (loyalty-ability +1
     (let before (this-turn (moves c (and (subtype insect) (owned-by you)) :from library)))
     (for-each i (+ 1 (count (cards-in you library)))
-      (if (= (this-turn (moves c (and (subtype insect) (owned-by you)) :from library)) (+ before (- i 1)))
+      (if (= (this-turn (moves c (and (subtype insect) (owned-by you)) :from library))
+          (+ before (- i 1)))
         (create-tokens 1
           (token "Insect" (types creature) (subtypes insect) (colors black green) (pt 1 1)))
         (as m (mill you 1))
-        (if (exists (objects any (and (is m) (subtype insect))))
-          (put-counters this loyalty 1)))))
+        (if (exists (objects any (and (is m) (subtype insect)))) (put-counters this loyalty 1)))))
   ; −2: You may sacrifice a creature. When you do, destroy target creature or planeswalker.
   (loyalty-ability -2
     (choose c (permanents (and creature (controlled-by you))) :by you :up-to 1)
     (as sac (sacrifice c))
     (if (> (count sac) 0)
-      (reflexive (target t (permanents (or creature planeswalker)))
-        (destroy t))))
+      (reflexive (target t (permanents (or creature planeswalker))) (destroy t))))
   ; −5: Each opponent loses life equal to the number of creature cards in your graveyard.
   (loyalty-ability -5
     (let n (count (cards-in you graveyard creature)))
-    (together
-      (for-each p (opponents) (lose-life p n)))))
+    (together (for-each p (opponents) (lose-life p n)))))

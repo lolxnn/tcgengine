@@ -3,6 +3,7 @@
   (cost {G})
   (types sorcery)
   ; Create a 1/1 green Squirrel creature token.
-  (spell (create-tokens 1 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
+  (spell
+    (create-tokens 1 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
   ; Flashback {1}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
   (keyword flashback {1}{G}))

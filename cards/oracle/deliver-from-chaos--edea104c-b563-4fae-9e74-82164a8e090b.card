@@ -7,5 +7,4 @@
   (spell
     (target t (permanents (or artifact creature)))
     (exile t)
-    (create-tokens (mana-value t)
-      (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1)))))
+    (create-tokens (mana-value t) (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1)))))

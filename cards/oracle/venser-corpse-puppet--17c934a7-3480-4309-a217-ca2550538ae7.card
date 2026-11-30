@@ -12,11 +12,15 @@
   ; • If you don't control a creature named The Hollow Sentinel, create The Hollow Sentinel, a legendary 3/3 colorless Phyrexian Golem artifact creature token.
   ; • Target artifact creature you control gains flying and lifelink until end of turn.
   (triggered (acts p you :action proliferate)
-    (choose-one
-      (mode
+    (choose-one (mode
         (if (not (exists (permanents (and creature (name "The Hollow Sentinel") (controlled-by you)))))
           (create-tokens 1
-            (token "The Hollow Sentinel" (supertypes legendary) (types artifact creature) (subtypes phyrexian golem) (pt 3 3)))))
+            (token "The Hollow Sentinel"
+              (supertypes legendary)
+              (types artifact creature)
+              (subtypes phyrexian golem)
+              (pt 3 3)))))
       (mode
         (target t (permanents (and artifact creature (controlled-by you))))
-        (effect :end-of-turn (affect t (add-ability (keyword flying)) (add-ability (keyword lifelink))))))))
+        (effect :end-of-turn
+          (affect t (add-ability (keyword flying)) (add-ability (keyword lifelink))))))))

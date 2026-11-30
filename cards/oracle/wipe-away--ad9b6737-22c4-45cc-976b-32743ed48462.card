@@ -5,4 +5,6 @@
   ; Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
   (keyword split-second)
   ; Return target permanent to its owner's hand.
-  (spell (target t (permanents any)) (move t :to hand)))
+  (spell
+    (target t (permanents any))
+    (move t :to hand)))

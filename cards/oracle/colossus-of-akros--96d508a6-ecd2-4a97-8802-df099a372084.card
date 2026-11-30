@@ -5,7 +5,8 @@
   (subtypes golem)
   (pt 10 10)
   ; Defender, indestructible
-  (keyword defender) (keyword indestructible)
+  (keyword defender)
+  (keyword indestructible)
   ; {10}: Monstrosity 10. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {10}) (monstrosity 10))
   ; As long as this creature is monstrous, it has trample and can attack as though it didn't have defender.

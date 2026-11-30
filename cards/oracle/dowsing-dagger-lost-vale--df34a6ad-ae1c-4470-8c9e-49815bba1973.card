@@ -15,7 +15,9 @@
   (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
     (may :by you (transform this)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
   (back-face "Lost Vale"
     (types land)
     ; {T}: Add three mana of any one color.

@@ -4,12 +4,17 @@
   (types artifact)
   (subtypes equipment)
   ; If equipped creature would deal combat damage, it deals double that damage instead.
-  (static (replace (dealt-damage :source (s (is (enchanted))) :combat :amount n)
-    (modify (amount (* 2 n)))))
+  (static
+    (replace (dealt-damage :source (s (is (enchanted))) :combat :amount n)
+      (modify (amount (* 2 n)))))
   ; If another creature would deal combat damage to equipped creature, it deals double that
   ; damage to equipped creature instead.
-  (static (replace (dealt-damage :source (s (and creature (not (is (enchanted)))))
-                                 :to-object (o (is (enchanted))) :combat :amount n)
-    (modify (amount (* 2 n)))))
+  (static
+    (replace (dealt-damage :source (s (and creature (not (is (enchanted)))))
+        :to-object (o (is (enchanted)))
+        :combat :amount n)
+      (modify (amount (* 2 n)))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

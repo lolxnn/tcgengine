@@ -11,7 +11,8 @@
   ; 12+ | {1}{B}, {T}, Pay 2 life, Sacrifice a creature: Draw cards equal to the sacrificed creature's power. Activate only as a sorcery.
   (static :if (>= (counters this charge) 12)
     (affect this
-      (add-ability
-        (activated (cost {1}{B} (tap) (pay-life 2) (sacrifice s (permanents (and creature (controlled-by you)))))
+      (add-ability (activated (cost {1}{B} (tap)
+            (pay-life 2)
+            (sacrifice s (permanents (and creature (controlled-by you)))))
           :sorcery
           (draw you (power s)))))))

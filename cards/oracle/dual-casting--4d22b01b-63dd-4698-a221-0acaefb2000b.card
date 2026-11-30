@@ -6,9 +6,9 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature has "{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
-  (static (affect (enchanted)
-    (add-ability
-      (activated (cost {R} (tap))
-        (target t (spells (and (or instant sorcery) (controlled-by you))))
-        (as c (copy-spell t))
-        (choose-new-targets c))))))
+  (static
+    (affect (enchanted)
+      (add-ability (activated (cost {R} (tap))
+          (target t (spells (and (or instant sorcery) (controlled-by you))))
+          (as c (copy-spell t))
+          (choose-new-targets c))))))

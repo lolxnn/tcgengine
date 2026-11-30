@@ -12,4 +12,6 @@
       (as cp (copy-spell c))
       (choose-new-targets cp)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

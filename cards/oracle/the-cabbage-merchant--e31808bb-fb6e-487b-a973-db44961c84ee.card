@@ -6,8 +6,7 @@
   (subtypes human citizen)
   (pt 2 2)
   ; Whenever an opponent casts a noncreature spell, create a Food token.
-  (triggered (casts s (not creature) :by (opponents))
-    (create-food 1))
+  (triggered (casts s (not creature) :by (opponents)) (create-food 1))
   ; Whenever a creature deals combat damage to you, sacrifice a Food token.
   (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
     (choose f (permanents (and (subtype food) token (controlled-by you))) :by you)

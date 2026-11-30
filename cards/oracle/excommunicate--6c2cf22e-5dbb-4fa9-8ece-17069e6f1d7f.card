@@ -3,4 +3,6 @@
   (cost {2}{W})
   (types sorcery)
   ; Put target creature on top of its owner's library.
-  (spell (target t creature-permanent) (move t :to library)))
+  (spell
+    (target t creature-permanent)
+    (move t :to library)))

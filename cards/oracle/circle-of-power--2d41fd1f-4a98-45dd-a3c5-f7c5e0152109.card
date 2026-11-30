@@ -8,7 +8,11 @@
     (draw you 2)
     (lose-life you 2)
     (create-tokens 1
-      (token "Wizard" (types creature) (subtypes wizard) (colors black) (pt 0 1)
+      (token "Wizard"
+        (types creature)
+        (subtypes wizard)
+        (colors black)
+        (pt 0 1)
         (triggered (casts s (not creature) :by you)
           (together (for-each p (opponents) (damage this 1 p))))))
     (effect :end-of-turn

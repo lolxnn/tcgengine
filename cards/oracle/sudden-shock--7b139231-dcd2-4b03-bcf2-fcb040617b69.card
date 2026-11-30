@@ -4,4 +4,6 @@
   (types instant)
   (keyword split-second)
   ; Sudden Shock deals 2 damage to any target.
-  (spell (target t any-target) (damage this 2 t)))
+  (spell
+    (target t any-target)
+    (damage this 2 t)))

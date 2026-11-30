@@ -6,7 +6,9 @@
   (subtypes scarecrow)
   (pt 6 6)
   ; Other Scarecrow creatures you control get +1/+1.
-  (static (affect (permanents (and creature (subtype scarecrow) other (controlled-by you))) (modify-pt 1 1)))
+  (static
+    (affect (permanents (and creature (subtype scarecrow) other (controlled-by you)))
+      (modify-pt 1 1)))
   ; Whenever another Scarecrow you control enters, destroy target permanent.
   (triggered (enters x (and (subtype scarecrow) other (controlled-by you)))
     (target t (permanents any))

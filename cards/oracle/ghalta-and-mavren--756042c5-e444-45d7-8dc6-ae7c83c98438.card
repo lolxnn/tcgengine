@@ -12,11 +12,17 @@
   ; • Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.
   ; (Rulings: X is determined as the ability resolves; with no other attackers the Dinosaur is 0/0.)
   (triggered (one-or-more (attacks x (controlled-by you)))
-    (choose-one
-      (mode
+    (choose-one (mode
         (let n (max-over c (permanents (and creature attacking other)) (power c)))
-        (create-tokens 1 (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (keyword trample))
-          :pt (n n) :tapped :attacking))
+        (create-tokens 1
+          (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (keyword trample))
+          :pt (n n)
+          :tapped :attacking))
       (mode
         (create-tokens (count (permanents (and creature attacking other)))
-          (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))))
+          (token "Vampire"
+            (types creature)
+            (subtypes vampire)
+            (colors white)
+            (pt 1 1)
+            (keyword lifelink)))))))

@@ -7,4 +7,5 @@
   (enchant creature)
   ; Enchanted creature gets +2/+2 as long as it's a Human. Otherwise, it can't attack or block.
   (static :if (holds (enchanted) (subtype human)) (affect (enchanted) (modify-pt 2 2)))
-  (static :if (not (holds (enchanted) (subtype human))) (affect (enchanted) (cant-attack) (cant-block))))
+  (static :if (not (holds (enchanted) (subtype human)))
+    (affect (enchanted) (cant-attack) (cant-block))))

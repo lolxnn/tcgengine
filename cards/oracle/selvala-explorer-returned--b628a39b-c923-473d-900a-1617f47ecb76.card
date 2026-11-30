@@ -9,7 +9,8 @@
   ; revealed this way, add {G} and you gain 1 life. Then each player draws a card.
   ; (Ruling: not a mana ability, 605.1a: its effect moves cards from libraries.)
   (activated (cost (tap))
-    (let n (sum-over q (players) (count (objects library (and (is (top-of-library q 1)) (not land))))))
+    (let n
+      (sum-over q (players) (count (objects library (and (is (top-of-library q 1)) (not land))))))
     (for-each q (players) (reveal (top-of-library q 1)))
     (add-mana you {G} :times n)
     (gain-life you n)

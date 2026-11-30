@@ -6,8 +6,9 @@
   (subtypes nightmare cat)
   (pt 2 2)
   ; Commanders you control have menace and deathtouch.
-  (static (affect (permanents (and commander (controlled-by you)))
-    (add-ability (keyword menace))
-    (add-ability (keyword deathtouch))))
+  (static
+    (affect (permanents (and commander (controlled-by you)))
+      (add-ability (keyword menace))
+      (add-ability (keyword deathtouch))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

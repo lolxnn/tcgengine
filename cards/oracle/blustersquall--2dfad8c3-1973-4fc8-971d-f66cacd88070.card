@@ -8,5 +8,4 @@
     (tap t))
   ; Overload {3}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {3}{U})
-  (spell :via overload
-    (tap (permanents (and creature (not (controlled-by you)))))))
+  (spell :via overload (tap (permanents (and creature (not (controlled-by you)))))))

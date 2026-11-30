@@ -7,15 +7,13 @@
   (pt 1 3)
   ; Whenever an opponent discards a card, exile it from their graveyard with a stash counter on it.
   (triggered (discarded d (owned-by (opponents)))
-    (if (holds d (in-zone graveyard))
-      (move d :to exile :with-counters stash 1 :cause exile)))
+    (if (holds d (in-zone graveyard)) (move d :to exile :with-counters stash 1 :cause exile)))
   ; During your turn, you may play cards you don't own with stash counters on them from exile, and mana of any type can be spent to cast those spells.
   (static :if (your-turn)
-    (affect (objects exile (and (not (owned-by you)) (counters stash >= 1))) (may-play) (spend-mana-as any-type)))
+    (affect (objects exile (and (not (owned-by you)) (counters stash >= 1)))
+      (may-play)
+      (spend-mana-as any-type)))
   ; {3}{B}, {T}: Each opponent discards a card. Activate only as a sorcery.
   (activated (cost {3}{B} (tap)) :sorcery
-    (as ds
-      (for-each q (opponents)
-        (choose d (cards-in q hand) :by q :hidden)
-        (yield d)))
+    (as ds (for-each q (opponents) (choose d (cards-in q hand) :by q :hidden) (yield d)))
     (discard ds)))

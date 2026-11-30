@@ -7,7 +7,4 @@
   (activated (cost {1})
     (effect (:next-time :this-turn)
       (replace (draws you)
-        (instead
-          (each-player q
-            (choose x (permanents (controlled-by q)) :by q)
-            (move x :to hand)))))))
+        (instead (each-player q (choose x (permanents (controlled-by q)) :by q) (move x :to hand)))))))

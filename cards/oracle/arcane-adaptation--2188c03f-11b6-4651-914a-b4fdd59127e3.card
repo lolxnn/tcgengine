@@ -6,9 +6,7 @@
   (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Creatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
   (static
-    (affect
-      (union
-        (permanents (and creature (controlled-by you)))
+    (affect (union (permanents (and creature (controlled-by you)))
         ; (A spell is a card too, 112.1: one you own, whoever controls it.)
         (spells (and creature (or (controlled-by you) (owned-by you))))
         (cards-in you hand creature)

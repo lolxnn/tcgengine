@@ -7,7 +7,6 @@
   ; {1}: Until end of turn, this artifact becomes a Construct artifact creature with "This creature's power and toughness are each equal to the number of charge counters on it."
   (activated (cost {1})
     (effect :end-of-turn
-      (affect this
-        (add-types creature)
+      (affect this (add-types creature)
         (add-subtypes construct)
         (cda-pt (counters this charge) (counters this charge))))))

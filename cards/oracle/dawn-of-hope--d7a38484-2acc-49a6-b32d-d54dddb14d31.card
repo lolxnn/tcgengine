@@ -8,4 +8,10 @@
     (if paid (draw you 1)))
   ; {3}{W}: Create a 1/1 white Soldier creature token with lifelink.
   (activated (cost {3}{W})
-    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1) (keyword lifelink)))))
+    (create-tokens 1
+      (token "Soldier"
+        (types creature)
+        (subtypes soldier)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink)))))

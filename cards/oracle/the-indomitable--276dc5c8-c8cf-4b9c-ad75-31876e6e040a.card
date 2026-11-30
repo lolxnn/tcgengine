@@ -8,11 +8,14 @@
   ; Trample
   (keyword trample)
   ; Whenever a creature you control deals combat damage to a player, draw a card.
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+      :combat)
     (draw you 1))
   ; Crew 3
   (keyword crew 3)
   ; You may cast this card from your graveyard as long as you control three or more tapped Pirates and/or Vehicles.
   (static :zone graveyard
-    :if (>= (count (permanents (and tapped (or (subtype pirate) (subtype vehicle)) (controlled-by you)))) 3)
+    :if (>= (count (permanents (and tapped (or (subtype pirate) (subtype vehicle))
+            (controlled-by you))))
+      3)
     (affect this (may-cast :from graveyard))))

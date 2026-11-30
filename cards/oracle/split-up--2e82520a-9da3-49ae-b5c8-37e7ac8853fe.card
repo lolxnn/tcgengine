@@ -6,6 +6,5 @@
   ; • Destroy all tapped creatures.
   ; • Destroy all untapped creatures.
   (spell
-    (choose-one
-      (mode (destroy (permanents (and creature tapped))))
+    (choose-one (mode (destroy (permanents (and creature tapped))))
       (mode (destroy (permanents (and creature untapped)))))))

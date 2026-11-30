@@ -1,6 +1,9 @@
 ; Etali: spells are cast as the ability resolves, in an order its controller chooses; lands stay in exile (ruling).
-(test "Etali, Primal Conqueror: a later spell cast this way can target an earlier one; exiled lands stay in exile"
-  (player A (hand "Etali, Primal Conqueror") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Lightning Bolt" "Forest"))
+(test
+  "Etali, Primal Conqueror: a later spell cast this way can target an earlier one; exiled lands stay in exile"
+  (player A (hand "Etali, Primal Conqueror")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Lightning Bolt" "Forest"))
   (player B (library "Reverberate" "Island"))
   (action 1 precombat-main A cast "Etali, Primal Conqueror" ())
   (choice A "Lightning Bolt")
@@ -18,8 +21,14 @@
   (assert library B 40)
   (stop 1 end))
 ; The game ends at 11 poison (104.3d): nobody draws again.
-(test "Etali, Primal Conqueror: transformed for 2 life, its combat damage poisons out a player at 9 life"
-  (player A (battlefield "Etali, Primal Conqueror" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Etali, Primal Conqueror: transformed for 2 life, its combat damage poisons out a player at 9 life"
+  (player A
+    (battlefield "Etali, Primal Conqueror" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{9}" ())
   (choice A yes)
@@ -33,8 +42,11 @@
   (assert library B 40)
   (stop 3 end))
 ; Buster Sword: "that damage" doesn't need the creature; the drawn card may be the one cast.
-(test "Buster Sword: the creature dies in response; the drawn four-drop is cast, the five-drop stays in hand"
-  (player A (hand "Serra Angel") (battlefield "Buster Sword" "Memnite" "Mountain" "Mountain") (library "Hill Giant"))
+(test
+  "Buster Sword: the creature dies in response; the drawn four-drop is cast, the five-drop stays in hand"
+  (player A (hand "Serra Angel")
+    (battlefield "Buster Sword" "Memnite" "Mountain" "Mountain")
+    (library "Hill Giant"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 declare-attackers A attack "Memnite")
@@ -47,9 +59,15 @@
   (assert hand A - 1)
   (stop 1 end))
 ; Cyberdrive Awakener: the set is fixed on resolution (611.2c); "artifact creature" keeps other types (205.1b).
-(test "Cyberdrive Awakener: a later artifact isn't animated; a stolen one stays 4/4 without flying; a land stays a land"
-  (player A (hand "Cyberdrive Awakener" "Howling Mine") (battlefield "Sol Ring" "Darksteel Citadel" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
-  (player B (hand "Act of Aggression") (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Cyberdrive Awakener: a later artifact isn't animated; a stolen one stays 4/4 without flying; a land stays a land"
+  (player A (hand "Cyberdrive Awakener" "Howling Mine")
+    (battlefield "Sol Ring" "Darksteel Citadel" "Island" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"))
+  (player B (hand "Act of Aggression")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Cyberdrive Awakener" ())
   (action 1 precombat-main A wait)
   (action 1 precombat-main A cast "Howling Mine" ())
@@ -69,8 +87,10 @@
   (assert type "Darksteel Citadel" "creature" no)
   (assert permanents A "Sol Ring" 1)
   (stop 2 precombat-main))
-(test "Cyberdrive Awakener: killed with its trigger on the stack, the artifacts still become 4/4s, without flying"
-  (player A (hand "Cyberdrive Awakener") (battlefield "Sol Ring" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Cyberdrive Awakener: killed with its trigger on the stack, the artifacts still become 4/4s, without flying"
+  (player A (hand "Cyberdrive Awakener")
+    (battlefield "Sol Ring" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Cyberdrive Awakener" ())
   (action 1 precombat-main A wait)
@@ -80,8 +100,10 @@
   (assert pt A "Sol Ring" 4 4)
   (assert has A "Sol Ring" "flying" no)
   (stop 1 postcombat-main))
-(test "Tataru Taru: one Treasure a turn, tapped, none for draws on the drawing player's own turn, again next turn"
-  (player A (hand "Tataru Taru" "Ancestral Recall" "Ancestral Recall" "Ancestral Recall") (battlefield "Plains" "Plains" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Tataru Taru: one Treasure a turn, tapped, none for draws on the drawing player's own turn, again next turn"
+  (player A (hand "Tataru Taru" "Ancestral Recall" "Ancestral Recall" "Ancestral Recall")
+    (battlefield "Plains" "Plains" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Tataru Taru" ())
   (choice B yes)
@@ -116,16 +138,20 @@
   (stop 1 end))
 ; Ruling: the other Retriever died at the same time; "another": not itself.
 (test "Myr Retriever: two that die together return each other"
-  (player A (hand "Day of Judgment") (battlefield "Myr Retriever" "Myr Retriever" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Day of Judgment")
+    (battlefield "Myr Retriever" "Myr Retriever" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Ornithopter"))
   (action 1 precombat-main A cast "Day of Judgment" ())
   (assert hand A "Myr Retriever" 2)
   (assert graveyard A "Myr Retriever" 0)
   (assert graveyard B "Ornithopter" 1)
   (stop 1 end))
-(test "Myr Retriever: stolen and killed, the thief returns from the thief's graveyard; it lies in its owner's"
+(test
+  "Myr Retriever: stolen and killed, the thief returns from the thief's graveyard; it lies in its owner's"
   (player A (battlefield "Myr Retriever") (graveyard "Sol Ring"))
-  (player B (hand "Act of Treason" "Lightning Bolt") (battlefield "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Memnite"))
+  (player B (hand "Act of Treason" "Lightning Bolt")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Memnite"))
   (action 2 precombat-main B cast "Act of Treason" ("Myr Retriever"))
   (action 2 precombat-main B wait)
   (action 2 precombat-main B cast "Lightning Bolt" ("Myr Retriever"))
@@ -136,8 +162,13 @@
   (assert hand A - 0)
   (stop 2 end))
 ; Ruling: not revealed, the whole library is exiled; the loss is only at the next draw.
-(test "Demonic Consultation: the name among the top six doesn't count, a later one does; none left exiles it all"
-  (player A (hand "Demonic Consultation" "Demonic Consultation") (battlefield "Swamp" "Swamp") (library "Grizzly Bears" "Divination" "Memnite" "Ornithopter" "Doom Blade" "Grizzly Bears" "Shatter" "Opt"))
+(test
+  "Demonic Consultation: the name among the top six doesn't count, a later one does; none left exiles it all"
+  (player A (hand "Demonic Consultation" "Demonic Consultation")
+    (battlefield "Swamp" "Swamp")
+    (library "Grizzly Bears" "Divination" "Memnite" "Ornithopter" "Doom Blade" "Grizzly Bears"
+      "Shatter"
+      "Opt"))
   (player B)
   (action 1 precombat-main A cast "Demonic Consultation" ())
   (choice A "Grizzly Bears")
@@ -156,11 +187,15 @@
   (assert hand A - 1)
   (assert library B 39)
   (stop 2 end))
-(test "Last March of the Ents: no creature draws nothing; creatures entering together see each other; not countered"
-  (player A (hand "Last March of the Ents" "Soul Warden" "Grizzly Bears" "Memnite") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Last March of the Ents: no creature draws nothing; creatures entering together see each other; not countered"
+  (player A (hand "Last March of the Ents" "Soul Warden" "Grizzly Bears" "Memnite")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Counterspell") (battlefield "Colossal Dreadmaw" "Island" "Island"))
   (action 1 precombat-main A cast "Last March of the Ents" ())
-  (action 1 precombat-main B cast "Counterspell" ("Last March of the Ents") (on-stack "Last March of the Ents"))
+  (action 1 precombat-main B cast "Counterspell"
+    ("Last March of the Ents")
+    (on-stack "Last March of the Ents"))
   (choice A "Soul Warden")
   (choice A "Grizzly Bears")
   (choice A no)
@@ -173,8 +208,16 @@
   (assert graveyard B "Counterspell" 1)
   (stop 1 end))
 ; 5 = Helm of the Host once (artifact and legendary) + Isamaru; not the Bears, not the opponent's Lotus.
-(test "Excalibur, Sword of Eden: a legendary artifact counts once, a legendary land for 0; equips only a legendary"
-  (player A (hand "Excalibur, Sword of Eden" "Island") (battlefield "Helm of the Host" "Isamaru, Hound of Konda" "Grizzly Bears" "Urborg, Tomb of Yawgmoth" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Excalibur, Sword of Eden: a legendary artifact counts once, a legendary land for 0; equips only a legendary"
+  (player A (hand "Excalibur, Sword of Eden" "Island")
+    (battlefield "Helm of the Host" "Isamaru, Hound of Konda" "Grizzly Bears"
+      "Urborg, Tomb of Yawgmoth"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Gilded Lotus"))
   (action 1 precombat-main A check "Cast Excalibur, Sword of Eden" no)
   (action 1 precombat-main A land "Island")
@@ -191,7 +234,8 @@
   (stop 3 end))
 ; Ruling: the cost is locked in before the historic permanent is sacrificed for mana.
 (test "Excalibur, Sword of Eden: sacrificing a counted artifact for the mana doesn't raise the cost"
-  (player A (hand "Excalibur, Sword of Eden") (battlefield "Ashnod's Altar" "Wurmcoil Engine" "Mountain"))
+  (player A (hand "Excalibur, Sword of Eden")
+    (battlefield "Ashnod's Altar" "Wurmcoil Engine" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Excalibur, Sword of Eden" ())
   (choice A "Wurmcoil Engine")
@@ -202,8 +246,10 @@
   (assert permanents A - 5)
   (stop 1 end))
 ; Ruling: one trigger each, from a dead Omnath.
-(test "Omnath, Locus of Rage: dying with another Elemental triggers for both; an opponent's Elemental doesn't count"
-  (player A (hand "Day of Judgment" "Mountain") (battlefield "Omnath, Locus of Rage" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Omnath, Locus of Rage: dying with another Elemental triggers for both; an opponent's Elemental doesn't count"
+  (player A (hand "Day of Judgment" "Mountain")
+    (battlefield "Omnath, Locus of Rage" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Air Elemental"))
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
@@ -216,8 +262,11 @@
   (assert graveyard B "Air Elemental" 1)
   (assert graveyard A "Omnath, Locus of Rage" 1)
   (stop 1 end))
-(test "Witch's Cottage: tapped with two other Swamps, no trigger; the first Cottage is the third for the second one"
-  (player A (hand "Witch's Cottage" "Witch's Cottage") (battlefield "Swamp" "Swamp") (graveyard "Grizzly Bears" "Divination"))
+(test
+  "Witch's Cottage: tapped with two other Swamps, no trigger; the first Cottage is the third for the second one"
+  (player A (hand "Witch's Cottage" "Witch's Cottage")
+    (battlefield "Swamp" "Swamp")
+    (graveyard "Grizzly Bears" "Divination"))
   (player B (graveyard "Hill Giant"))
   (action 1 precombat-main A land "Witch's Cottage")
   (check 1 postcombat-main A (assert tapped - "Witch's Cottage" yes))
@@ -232,8 +281,12 @@
   (assert graveyard B "Hill Giant" 1)
   (stop 5 precombat-main))
 ; Ruling: another effect puts it onto the battlefield tapped.
-(test "Witch's Cottage: put onto the battlefield tapped by Scapeshift with three other Swamps, it doesn't trigger"
-  (player A (hand "Scapeshift") (battlefield "Forest" "Forest" "Forest" "Forest" "Swamp" "Swamp" "Swamp") (graveyard "Grizzly Bears") (library "Witch's Cottage"))
+(test
+  "Witch's Cottage: put onto the battlefield tapped by Scapeshift with three other Swamps, it doesn't trigger"
+  (player A (hand "Scapeshift")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Swamp" "Swamp" "Swamp")
+    (graveyard "Grizzly Bears")
+    (library "Witch's Cottage"))
   (player B)
   (action 1 precombat-main A cast "Scapeshift" ())
   (choice A "Forest")
@@ -245,8 +298,23 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 1 end))
 ; The exceptions are copiable (707.9b); Giant Growth isn't.
-(test "Irenicus's Vile Duplication: a legendary's token isn't legendary, nor is a copy of it; a nonlegendary flies too"
-  (player A (hand "Irenicus's Vile Duplication" "Irenicus's Vile Duplication" "Irenicus's Vile Duplication" "Lightning Bolt" "Giant Growth") (battlefield "Krenko, Tin Street Kingpin" "Grizzly Bears" "Mountain" "Forest" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Irenicus's Vile Duplication: a legendary's token isn't legendary, nor is a copy of it; a nonlegendary flies too"
+  (player A
+    (hand "Irenicus's Vile Duplication" "Irenicus's Vile Duplication" "Irenicus's Vile Duplication"
+      "Lightning Bolt"
+      "Giant Growth")
+    (battlefield "Krenko, Tin Street Kingpin" "Grizzly Bears" "Mountain" "Forest" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A cast "Irenicus's Vile Duplication" ("Krenko, Tin Street Kingpin"))
   (action 1 precombat-main A wait)
@@ -270,7 +338,12 @@
 ; A reduction of generic mana doesn't reduce the colored part (118.7a): with only Islands the {R} can't
 ; be paid, and the ability isn't offered (v0.5 §5.8.3); with a Mountain it is.
 (test "Sokenzan, Crucible of Defiance: five legendary creatures leave {R}; the Spirits' haste ends"
-  (player A (hand "Sokenzan, Crucible of Defiance" "Mountain") (battlefield "Isamaru, Hound of Konda" "Omnath, Locus of Rage" "Krenko, Tin Street Kingpin" "Tataru Taru" "Etali, Primal Conqueror" "Island" "Island"))
+  (player A (hand "Sokenzan, Crucible of Defiance" "Mountain")
+    (battlefield "Isamaru, Hound of Konda" "Omnath, Locus of Rage" "Krenko, Tin Street Kingpin"
+      "Tataru Taru"
+      "Etali, Primal Conqueror"
+      "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
@@ -285,8 +358,11 @@
   (assert tapped-count "Island" yes 0)
   (assert has A "Spirit" "haste" no)
   (stop 2 precombat-main))
-(test "Tainted Pact: a repeated name can't be taken and ends it; another time the fourth card is taken"
-  (player A (hand "Tainted Pact" "Tainted Pact") (battlefield "Swamp" "Swamp" "Swamp" "Swamp") (library "Divination" "Grizzly Bears" "Memnite" "Sol Ring" "Ornithopter" "Sol Ring"))
+(test
+  "Tainted Pact: a repeated name can't be taken and ends it; another time the fourth card is taken"
+  (player A (hand "Tainted Pact" "Tainted Pact")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp")
+    (library "Divination" "Grizzly Bears" "Memnite" "Sol Ring" "Ornithopter" "Sol Ring"))
   (player B)
   (action 1 precombat-main A cast "Tainted Pact" ())
   (choice A no)
@@ -324,13 +400,19 @@
   (assert library A 39)
   (stop 1 end))
 (test "Curse of the Swine: a token, a stolen creature, an opponent's, and one that died in response"
-  (player A (hand "Curse of the Swine" "Raise the Alarm" "Act of Treason") (battlefield "Plains" "Plains" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island" "Island" "Island" "Island"))
-  (player B (hand "Lightning Bolt") (battlefield "Centaur Courser" "Grizzly Bears" "Hill Giant" "Mountain"))
+  (player A (hand "Curse of the Swine" "Raise the Alarm" "Act of Treason")
+    (battlefield "Plains" "Plains" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"))
+  (player B (hand "Lightning Bolt")
+    (battlefield "Centaur Courser" "Grizzly Bears" "Hill Giant" "Mountain"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
   (action 1 precombat-main A cast "Act of Treason" ("Centaur Courser"))
   (action 1 precombat-main A wait)
-  (action 1 precombat-main A cast "Curse of the Swine" ("Soldier" "Centaur Courser" "Grizzly Bears" "Hill Giant"))
+  (action 1 precombat-main A cast "Curse of the Swine"
+    ("Soldier" "Centaur Courser" "Grizzly Bears" "Hill Giant"))
   (choice A "X=4")
   (action 1 precombat-main B cast "Lightning Bolt" ("Hill Giant") (on-stack "Curse of the Swine"))
   (assert permanents A "Boar" 2)
@@ -344,7 +426,9 @@
   (stop 1 end))
 ; Rulings: triggers for each; lesser mana value.
 (test "Scrap Trawler: dying with other artifacts it triggers for each, with the lesser mana value"
-  (player A (hand "Akroma's Vengeance") (battlefield "Scrap Trawler" "Sol Ring" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Akroma's Vengeance")
+    (battlefield "Scrap Trawler" "Sol Ring" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (battlefield "Gilded Lotus"))
   (action 1 precombat-main A cast "Akroma's Vengeance" ())
   (target A "Sol Ring")
@@ -357,7 +441,13 @@
   (stop 1 end))
 ; Ruling: the mana value it last had on the battlefield.
 (test "Scrap Trawler: a Sculpting Steel counts with the copied mana value"
-  (player A (hand "Sculpting Steel" "Shatter" "Shatter") (battlefield "Scrap Trawler" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Solemn Simulacrum" "Memnite" "Mind Stone"))
+  (player A (hand "Sculpting Steel" "Shatter" "Shatter")
+    (battlefield "Scrap Trawler" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain")
+    (graveyard "Solemn Simulacrum" "Memnite" "Mind Stone"))
   (player B (battlefield "Gilded Lotus"))
   (action 1 precombat-main A cast "Sculpting Steel" ())
   (choice A "Gilded Lotus")
@@ -375,9 +465,12 @@
   (assert graveyard A "Mind Stone" 1)
   (stop 1 end))
 ; Ruling: the power as it last was; a negative one is zero (107.1b).
-(test "Krenko, Tin Street Kingpin: exiled at power 4 in response makes four Goblins, killed at power -4 none"
-  (player A (hand "Giant Growth" "Krenko, Tin Street Kingpin") (battlefield "Krenko, Tin Street Kingpin" "Forest" "Mountain" "Mountain" "Mountain"))
-  (player B (hand "Swords to Plowshares" "Dismember") (battlefield "Plains" "Swamp" "Swamp" "Swamp"))
+(test
+  "Krenko, Tin Street Kingpin: exiled at power 4 in response makes four Goblins, killed at power -4 none"
+  (player A (hand "Giant Growth" "Krenko, Tin Street Kingpin")
+    (battlefield "Krenko, Tin Street Kingpin" "Forest" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Swords to Plowshares" "Dismember")
+    (battlefield "Plains" "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Giant Growth" ("Krenko, Tin Street Kingpin"))
   (action 1 declare-attackers A attack "Krenko, Tin Street Kingpin")
   (action 1 declare-attackers B cast "Swords to Plowshares" ("Krenko, Tin Street Kingpin"))
@@ -392,7 +485,8 @@
   (assert graveyard A "Krenko, Tin Street Kingpin" 1)
   (stop 3 end))
 ; 608.2h: last known information; no counters can be put on it.
-(test "Descent into Avernus: destroyed in response with two counters, two Treasures and 2 damage again"
+(test
+  "Descent into Avernus: destroyed in response with two counters, two Treasures and 2 damage again"
   (player A (battlefield "Descent into Avernus"))
   (player B (hand "Disenchant") (battlefield "Plains" "Plains"))
   (check 1 precombat-main A (assert counters "Descent into Avernus" "descent" 2))
@@ -406,8 +500,13 @@
   (assert life B 16)
   (stop 3 precombat-main))
 ; Ruling: both enter at the same time.
-(test "Sword of Hearth and Home: the creature sees the land enter with it; an illegal target means no search"
-  (player A (battlefield "Sword of Hearth and Home" "Memnite" "Omnath, Locus of Rage" "Grizzly Bears" "Mountain" "Mountain") (library "Forest"))
+(test
+  "Sword of Hearth and Home: the creature sees the land enter with it; an illegal target means no search"
+  (player A
+    (battlefield "Sword of Hearth and Home" "Memnite" "Omnath, Locus of Rage" "Grizzly Bears"
+      "Mountain"
+      "Mountain")
+    (library "Forest"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 declare-attackers A attack "Memnite")
@@ -426,7 +525,9 @@
   (assert permanents A "Elemental" 1)
   (stop 3 end))
 (test "Sword of Hearth and Home: a token doesn't come back; with no target the land is still found"
-  (player A (hand "Raise the Alarm") (battlefield "Sword of Hearth and Home" "Memnite" "Plains" "Plains" "Mountain" "Mountain") (library "Forest"))
+  (player A (hand "Raise the Alarm")
+    (battlefield "Sword of Hearth and Home" "Memnite" "Plains" "Plains" "Mountain" "Mountain")
+    (library "Forest"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -444,8 +545,13 @@
   (assert permanents A "Mountain" 3)
   (stop 3 end))
 ; Rulings: a copy of what the Steel copied; only the copiable values, so it stays tapped.
-(test "The Mycosynth Gardens: with X=5 a copy of a Sculpting Steel that is a Gilded Lotus, tapped, for good"
-  (player A (hand "Sculpting Steel") (battlefield "The Mycosynth Gardens" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "The Mycosynth Gardens: with X=5 a copy of a Sculpting Steel that is a Gilded Lotus, tapped, for good"
+  (player A (hand "Sculpting Steel")
+    (battlefield "The Mycosynth Gardens" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Gilded Lotus"))
   (action 1 precombat-main A cast "Sculpting Steel" ())
   (choice A "Gilded Lotus")
@@ -461,8 +567,13 @@
   (assert tapped-count "Gilded Lotus" yes 0)
   (stop 3 precombat-main))
 ; Rulings.
-(test "Dragon Tempest: a Dragon that died deals the number left; a Dragon without flying gets no haste but deals damage"
-  (player A (hand "Volcanic Dragon" "Universal Automaton") (battlefield "Dragon Tempest" "Hellkite Tyrant" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Dragon Tempest: a Dragon that died deals the number left; a Dragon without flying gets no haste but deals damage"
+  (player A (hand "Volcanic Dragon" "Universal Automaton")
+    (battlefield "Dragon Tempest" "Hellkite Tyrant" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Volcanic Dragon" ())
   (target A (player B))

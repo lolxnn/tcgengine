@@ -4,4 +4,5 @@
   (types sorcery)
   ; Creatures you control gain intimidate until end of turn. (Each of those creatures can't be blocked except by artifact creatures and/or creatures that share a color with it.)
   (spell
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword intimidate))))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword intimidate))))))

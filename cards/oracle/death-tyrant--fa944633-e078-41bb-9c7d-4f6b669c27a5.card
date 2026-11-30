@@ -8,9 +8,9 @@
   (keyword menace)
   ; Negative Energy Cone — Whenever an attacking creature you control or a blocking creature an
   ; opponent controls dies, create a 2/2 black Zombie creature token.
-  (triggered (dies x (and creature
-                      (or (and attacking (controlled-by you))
-                          (and blocking (controlled-by (opponents))))))
+  (triggered (dies x
+      (and creature
+        (or (and attacking (controlled-by you)) (and blocking (controlled-by (opponents))))))
     (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
   ; {5}{B}: Return this card from your graveyard to the battlefield tapped.
   (activated (cost {5}{B}) :zone graveyard (move this :to battlefield :tapped)))

@@ -7,4 +7,5 @@
   (activated (cost {1}{B} (discard c (cards-in you hand creature)))
     (draw you 1)
     (if (> (this-turn (discarded x (and (subtype zombie) (is c)))) 0)
-      (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)) :tapped))))
+      (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+        :tapped))))

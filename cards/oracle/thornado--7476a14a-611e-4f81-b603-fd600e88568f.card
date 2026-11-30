@@ -3,6 +3,8 @@
   (cost {2}{G})
   (types instant)
   ; Destroy target creature with flying.
-  (spell (target t (permanents (and creature (has flying)))) (destroy t))
+  (spell
+    (target t (permanents (and creature (has flying))))
+    (destroy t))
   ; Cycling {1}{G} ({1}{G}, Discard this card: Draw a card.)
   (keyword cycling {1}{G}))

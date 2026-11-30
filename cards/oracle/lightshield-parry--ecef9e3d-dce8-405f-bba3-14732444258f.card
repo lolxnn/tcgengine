@@ -3,6 +3,8 @@
   (cost {W})
   (types instant)
   ; Target creature gets +2/+2 until end of turn.
-  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 2))))
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2))))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

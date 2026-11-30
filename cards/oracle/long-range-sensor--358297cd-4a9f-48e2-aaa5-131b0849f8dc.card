@@ -7,5 +7,4 @@
   (triggered (one-or-more (attacks x (controlled-by you) :defender (p (players))))
     (put-counters this charge 1))
   ; {1}, Remove two charge counters from this artifact: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
-  (activated (cost {1} (remove-counters charge 2)) :sorcery
-    (discover 4)))
+  (activated (cost {1} (remove-counters charge 2)) :sorcery (discover 4)))

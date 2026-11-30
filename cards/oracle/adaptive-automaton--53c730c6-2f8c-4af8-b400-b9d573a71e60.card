@@ -10,4 +10,5 @@
   (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   (static (affect this (add-subtype-value (chosen))))
   (static
-    (affect (permanents (and creature (controlled-by you) other (subtype-value (chosen)))) (modify-pt 1 1))))
+    (affect (permanents (and creature (controlled-by you) other (subtype-value (chosen))))
+      (modify-pt 1 1))))

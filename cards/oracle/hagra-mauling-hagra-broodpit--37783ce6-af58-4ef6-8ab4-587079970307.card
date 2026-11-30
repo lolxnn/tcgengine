@@ -7,7 +7,7 @@
   ; (Only {1}, however many opponents: ruling.)
   (static :zone stack
     :if (some-player q (opponents)
-          (not (exists (permanents (and land (supertype basic) (controlled-by q))))))
+      (not (exists (permanents (and land (supertype basic) (controlled-by q))))))
     (cost-reduction (is this) 1))
   ; Destroy target creature.
   (spell

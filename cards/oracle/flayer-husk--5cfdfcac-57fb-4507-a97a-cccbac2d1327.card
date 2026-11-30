@@ -8,4 +8,6 @@
   ; Equip {2}
   (keyword living-weapon)
   (static (affect (enchanted) (modify-pt 1 1)))
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

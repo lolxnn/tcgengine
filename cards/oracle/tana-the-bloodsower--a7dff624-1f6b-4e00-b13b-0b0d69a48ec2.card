@@ -9,6 +9,7 @@
   (keyword trample)
   ; Whenever Tana deals combat damage to a player, create that many 1/1 green Saproling creature tokens.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
-    (create-tokens n (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
+    (create-tokens n
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

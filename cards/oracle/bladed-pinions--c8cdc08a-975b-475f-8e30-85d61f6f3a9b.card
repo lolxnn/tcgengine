@@ -6,4 +6,6 @@
   ; Equipped creature has flying and first strike.
   (static (affect (enchanted) (add-ability (keyword flying)) (add-ability (keyword first-strike))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

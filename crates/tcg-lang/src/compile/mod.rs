@@ -20,6 +20,80 @@ mod verbs;
 
 use {abilities::*, exprs::*, mods::*, patterns::*, prelude::*, programs::*, verbs::*};
 
+/// For a form with a body of statements, rules or abilities (its shape has `HEADER…`, `STMT…`, `BODY…`,
+/// `THEN…`, `RULE…` or `ABILITY…`; a prelude `defverb` or `defkeyword`), how many positional arguments come before the
+/// body: a trigger's pattern, an `if`'s condition, a definition's name and parameters. The formatter
+/// keeps those on the head line and puts the body below. `None`: no body.
+pub(crate) fn body_after(head: &str) -> Option<usize> {
+    static HEADS: std::sync::OnceLock<HashMap<&'static str, usize>> = std::sync::OnceLock::new();
+    HEADS
+        .get_or_init(|| {
+            // (`effect`'s shape spells its durations as alternatives: its one argument is the duration.)
+            // (`mode`, inside `choose-one`, has no shape of its own: its targets and statements are its body.)
+            let mut m: HashMap<&'static str, usize> =
+                HashMap::from([("defverb", 2), ("defkeyword", 2), ("effect", 1), ("mode", 0)]);
+            for (_, h, s) in signatures::SIGNATURES {
+                // The shape's words after the head, groups (`[…]`, `(…)`) as one word each.
+                let mut words: Vec<String> = Vec::new();
+                let mut depth = 0;
+                let mut cur = String::new();
+                for c in s.chars().skip(1).take(s.chars().count().saturating_sub(2)) {
+                    match c {
+                        '(' | '[' => {
+                            depth += 1;
+                            cur.push(c);
+                        }
+                        ')' | ']' => {
+                            depth -= 1;
+                            cur.push(c);
+                        }
+                        c if c.is_whitespace() && depth == 0 => {
+                            if !cur.is_empty() {
+                                words.push(core::mem::take(&mut cur));
+                            }
+                        }
+                        c => cur.push(c),
+                    }
+                }
+                if !cur.is_empty() {
+                    words.push(cur);
+                }
+                let Some(body) = words
+                    .iter()
+                    .position(|w| ["HEADER…", "STMT…", "RULE…", "ABILITY…", "BODY…", "THEN…"].contains(&w.as_str()))
+                else {
+                    continue;
+                };
+                // Positional words before the body, past the head; an option's value isn't one.
+                let mut k = 0;
+                let mut i = 1;
+                while i < body {
+                    let w = &words[i];
+                    if w.starts_with(':') {
+                        i += 2;
+                        continue;
+                    }
+                    if !w.starts_with('[') {
+                        k += 1;
+                    }
+                    i += 1;
+                }
+                m.entry(h).or_insert(k);
+            }
+            m
+        })
+        .get(head)
+        .copied()
+}
+
+/// Whether option `key` (without its colon) of the form `head` takes a value, by the form's shapes:
+/// `Some(false)` for a flag (`:sorcery`), `None` when no shape of the form names it.
+pub(crate) fn option_takes_value(head: &str, key: &str) -> Option<bool> {
+    signatures::SIGNATURES.iter().filter(|(_, h, _)| *h == head).find_map(|(_, _, s)| {
+        signature::parse(s).options.into_iter().find(|(n, _)| n == key).map(|(_, t)| t != signature::Takes::Nothing)
+    })
+}
+
 /// The options a shape names (`(destroy OBJECTS [:no-regenerate])` → `no-regenerate`), as the
 /// compiler reads them: for tools that complete or explain a form (the language server).
 pub fn shape_options(shape: &str) -> Vec<String> {

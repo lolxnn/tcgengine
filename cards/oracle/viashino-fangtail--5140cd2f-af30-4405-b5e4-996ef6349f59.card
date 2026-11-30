@@ -5,4 +5,6 @@
   (subtypes lizard warrior)
   (pt 3 3)
   ; {T}: This creature deals 1 damage to any target.
-  (activated (cost (tap)) (target t any-target) (damage this 1 t)))
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t)))

@@ -14,4 +14,5 @@
     (effect :end-of-turn
       (prevent (dealt-damage :to-object (o (and creature (controlled-by you))) :combat)))
     (effect :end-of-turn
-      (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword vigilance))))))
+      (affect (permanents (and creature other (controlled-by you)))
+        (add-ability (keyword vigilance))))))

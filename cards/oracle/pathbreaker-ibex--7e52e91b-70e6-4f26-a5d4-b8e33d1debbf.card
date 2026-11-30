@@ -10,7 +10,8 @@
     (let n (max-over c (permanents (and creature (controlled-by you))) (power c)))
     (if (> n 0)
       (effect :end-of-turn
-        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)) (modify-pt n n)))
-      :else
-      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you)))
+          (add-ability (keyword trample))
+          (modify-pt n n)))
+      :else (effect :end-of-turn
         (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)))))))

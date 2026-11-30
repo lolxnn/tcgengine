@@ -3,6 +3,8 @@
   (cost {3}{R})
   (types sorcery)
   ; Create two 2/1 red Dwarf Berserker creature tokens.
-  (spell (create-tokens 2 (token "Dwarf Berserker" (types creature) (subtypes dwarf berserker) (colors red) (pt 2 1))))
+  (spell
+    (create-tokens 2
+      (token "Dwarf Berserker" (types creature) (subtypes dwarf berserker) (colors red) (pt 2 1))))
   ; Foretell {1}{R}
   (keyword foretell (cost {1}{R})))

@@ -6,4 +6,6 @@
   (spell
     (target a any-target)
     (target b any-target :other-than a)
-    (together (damage this 2 a) (damage this 1 b))))
+    (together
+      (damage this 2 a)
+      (damage this 1 b))))

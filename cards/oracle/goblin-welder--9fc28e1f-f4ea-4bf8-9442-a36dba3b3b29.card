@@ -8,7 +8,4 @@
   (activated (cost (tap))
     (target t (permanents artifact))
     (target u (cards-in (controller-of t) graveyard artifact))
-    (if (and (exists t) (exists u))
-      (together
-        (sacrifice t)
-        (move u :to battlefield)))))
+    (if (and (exists t) (exists u)) (together (sacrifice t) (move u :to battlefield)))))

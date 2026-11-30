@@ -9,6 +9,5 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, if there are three or more creature cards in your graveyard, you gain 5 life.
-  (triggered (enters x (is this))
-    :if (>= (count (cards-in you graveyard creature)) 3)
+  (triggered (enters x (is this)) :if (>= (count (cards-in you graveyard creature)) 3)
     (gain-life you 5)))

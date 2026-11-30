@@ -10,7 +10,9 @@
     (for-each i cards
       (let before (objects exile (is (linked))))
       (if (and (= (count before) (- i 1))
-               (= (sum-over a before (count (objects exile (and (is before) (not (is a)) (same-name-as a))))) 0))
+          (= (sum-over a before
+              (count (objects exile (and (is before) (not (is a)) (same-name-as a)))))
+            0))
         (as e (exile-linked (top-of-library you 1)))
         (if (= (count (objects exile (and (is before) (same-name-as e)))) 0)
           (may :by you (move e :to hand)))))))

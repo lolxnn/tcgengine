@@ -8,7 +8,8 @@
   (keyword ascend)
   ; At the beginning of each upkeep, create a 1/1 green Saproling creature token.
   (triggered (step-begins upkeep)
-    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
   ; Saprolings you control get +2/+2 as long as you have the city's blessing.
   (static :if (has-city-blessing you)
     (affect (permanents (and (subtype saproling) (controlled-by you))) (modify-pt 2 2))))

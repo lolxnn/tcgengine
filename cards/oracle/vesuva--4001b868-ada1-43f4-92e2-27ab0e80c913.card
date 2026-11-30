@@ -10,5 +10,4 @@
           (if (exists c)
             (effect :forever (affect this (copy-of c)))
             (effect :forever (affect this (grant-own enters-tapped))))))))
-  (hidden enters-tapped
-    (static (replace (enters h (is this)) (modify tapped)))))
+  (hidden enters-tapped (static (replace (enters h (is this)) (modify tapped)))))

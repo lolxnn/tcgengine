@@ -9,7 +9,6 @@
   (keyword trample)
   ; This creature gets -1/-1 for each card in your hand.
   (static
-    (affect this
-      (modify-pt (- 0 (count (cards-in you hand))) (- 0 (count (cards-in you hand))))))
+    (affect this (modify-pt (- 0 (count (cards-in you hand))) (- 0 (count (cards-in you hand))))))
   ; Plot {2}{R}
   (keyword plot (cost {2}{R})))

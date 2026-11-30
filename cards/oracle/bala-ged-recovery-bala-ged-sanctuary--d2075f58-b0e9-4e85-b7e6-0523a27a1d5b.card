@@ -4,7 +4,9 @@
   (cost {2}{G})
   (types sorcery)
   ; Return target card from your graveyard to your hand.
-  (spell (target t (cards-in you graveyard)) (move t :to hand))
+  (spell
+    (target t (cards-in you graveyard))
+    (move t :to hand))
   (back-face "Bala Ged Sanctuary"
     (types land)
     ; This land enters tapped.

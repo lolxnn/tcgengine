@@ -12,8 +12,8 @@
   (loyalty-ability -3 (destroy (permanents (and creature (power >= 4)))))
   ; −7: You get an emblem with "Creatures you control get +2/+2 and have flying."
   (loyalty-ability -7
-    (create-emblem
-      (emblem "Elspeth, Sun's Champion Emblem"
-        (static (affect (permanents (and creature (controlled-by you)))
-          (modify-pt 2 2)
-          (add-ability (keyword flying))))))))
+    (create-emblem (emblem "Elspeth, Sun's Champion Emblem"
+        (static
+          (affect (permanents (and creature (controlled-by you)))
+            (modify-pt 2 2)
+            (add-ability (keyword flying))))))))

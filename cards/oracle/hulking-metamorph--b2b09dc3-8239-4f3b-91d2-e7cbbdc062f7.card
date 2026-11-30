@@ -15,6 +15,7 @@
         (may :by you
           (choose c (permanents (and (or artifact creature) (controlled-by you))) :by you)
           (if (= (mana-value this) 4)
-            (effect :forever (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 3 3))))
-            :else
-            (effect :forever (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 7 7))))))))))
+            (effect :forever
+              (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 3 3))))
+            :else (effect :forever
+              (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 7 7))))))))))

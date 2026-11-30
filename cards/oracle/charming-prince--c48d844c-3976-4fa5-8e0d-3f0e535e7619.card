@@ -9,8 +9,7 @@
   ; • You gain 3 life.
   ; • Exile another target creature you own. Return it to the battlefield under your control at the beginning of the next end step.
   (triggered (enters x (is this))
-    (choose-one
-      (mode (scry you 2))
+    (choose-one (mode (scry you 2))
       (mode (gain-life you 3))
       (mode
         (target t (permanents (and creature other (owned-by you))))

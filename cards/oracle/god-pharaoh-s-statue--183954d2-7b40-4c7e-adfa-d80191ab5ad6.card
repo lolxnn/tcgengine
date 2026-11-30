@@ -6,5 +6,4 @@
   ; Spells your opponents cast cost {2} more to cast.
   (static (cost-increase (and spell (controlled-by (opponents))) 2))
   ; At the beginning of your end step, each opponent loses 1 life.
-  (triggered (step-begins end :of you)
-    (together (for-each p (opponents) (lose-life p 1)))))
+  (triggered (step-begins end :of you) (together (for-each p (opponents) (lose-life p 1)))))

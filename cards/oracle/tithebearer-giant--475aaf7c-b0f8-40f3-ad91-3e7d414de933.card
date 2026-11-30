@@ -5,4 +5,6 @@
   (subtypes giant warrior)
   (pt 4 5)
   ; When this creature enters, you draw a card and you lose 1 life.
-  (triggered (enters x (is this)) (draw you 1) (lose-life you 1)))
+  (triggered (enters x (is this))
+    (draw you 1)
+    (lose-life you 1)))

@@ -5,5 +5,6 @@
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G)))
   ; Tap an untapped legendary creature you control: Add one mana of any color.
-  (activated (cost (tap-untapped s (permanents (and creature (supertype legendary) (controlled-by you)))))
+  (activated (cost (tap-untapped s
+        (permanents (and creature (supertype legendary) (controlled-by you)))))
     (add-mana you (one-of W U B R G))))

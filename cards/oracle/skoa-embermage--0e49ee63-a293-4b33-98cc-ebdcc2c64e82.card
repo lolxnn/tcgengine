@@ -11,6 +11,6 @@
     (damage this 4 t))
   ; Grandeur — Discard another card named Skoa, Embermage, Sacrifice two Mountains: Skoa deals 4 damage to any target.
   (activated (cost (discard d (cards-in you hand (and (name "Skoa, Embermage") other)))
-                   (sacrifice s (permanents (and (subtype mountain) (controlled-by you))) :count 2))
+      (sacrifice s (permanents (and (subtype mountain) (controlled-by you))) :count 2))
     (target t any-target)
     (damage this 4 t)))

@@ -7,4 +7,5 @@
   ; Illusion creatures you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)
   (static
     (affect (permanents (and creature (subtype illusion) (controlled-by you)))
-      (modify-pt 1 1) (add-ability (keyword hexproof)))))
+      (modify-pt 1 1)
+      (add-ability (keyword hexproof)))))

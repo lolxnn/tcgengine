@@ -3,4 +3,6 @@
   (cost {1}{W})
   (types instant)
   ; Destroy target Spirit or enchantment.
-  (spell (target t (permanents (or (subtype spirit) enchantment))) (destroy t)))
+  (spell
+    (target t (permanents (or (subtype spirit) enchantment)))
+    (destroy t)))

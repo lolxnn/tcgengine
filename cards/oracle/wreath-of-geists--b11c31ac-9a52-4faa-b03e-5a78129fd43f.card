@@ -8,4 +8,5 @@
   ; Enchanted creature gets +X/+X, where X is the number of creature cards in your graveyard.
   (static
     (affect (enchanted)
-      (modify-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature))))))
+      (modify-pt (count (cards-in you graveyard creature))
+        (count (cards-in you graveyard creature))))))

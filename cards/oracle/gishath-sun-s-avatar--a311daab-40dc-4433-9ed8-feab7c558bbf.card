@@ -13,7 +13,9 @@
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
     (let top (top-of-library you n))
     (reveal top)
-    (choose ds (objects library (and (is top) creature (subtype dinosaur))) :by you :up-to (count top))
+    (choose ds (objects library (and (is top) creature (subtype dinosaur)))
+      :by you
+      :up-to (count top))
     (move ds :to battlefield)
     (let rest (objects library (and (is top) (not (is ds)))))
     (choose-random order rest :count (count rest))

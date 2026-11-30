@@ -10,7 +10,9 @@
   ; it's granted by an effect, so a copy of the token doesn't copy it.)
   (triggered (dies d (and creature (not token) (controlled-by you)))
     (put-counters this slime 1)
-    (as oozes (create-tokens 1 (token "Ooze" (types creature) (subtypes ooze) (colors green) (pt 0 0))))
+    (as oozes
+      (create-tokens 1 (token "Ooze" (types creature) (subtypes ooze) (colors green) (pt 0 0))))
     (effect :forever
       (affect oozes
-        (add-ability (static (affect this (cda-pt (counters granter slime) (counters granter slime)))))))))
+        (add-ability (static
+            (affect this (cda-pt (counters granter slime) (counters granter slime)))))))))

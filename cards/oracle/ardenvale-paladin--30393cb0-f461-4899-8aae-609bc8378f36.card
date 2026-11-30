@@ -5,4 +5,7 @@
   (subtypes human knight)
   (pt 2 5)
   ; Adamant — If at least three white mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
-  (static (replace (enters h (is this)) :if (>= (mana-spent this white) 3) (modify (with-counters +1/+1 1)))))
+  (static
+    (replace (enters h (is this))
+      :if (>= (mana-spent this white) 3)
+      (modify (with-counters +1/+1 1)))))

@@ -6,8 +6,6 @@
   (spell
     (target t creature-permanent)
     (effect :end-of-turn
-      (affect t
-        (modify-pt 2 0)
-        (add-ability
-          (triggered (dies x (is this))
+      (affect t (modify-pt 2 0)
+        (add-ability (triggered (dies x (is this))
             (move (new-object x) :to battlefield :tapped :under (owner-of x))))))))

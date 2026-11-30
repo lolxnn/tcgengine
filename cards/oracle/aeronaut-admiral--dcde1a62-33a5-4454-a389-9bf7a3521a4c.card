@@ -7,4 +7,5 @@
   ; Flying
   (keyword flying)
   ; Vehicles you control have flying.
-  (static (affect (permanents (and (subtype vehicle) (controlled-by you))) (add-ability (keyword flying)))))
+  (static
+    (affect (permanents (and (subtype vehicle) (controlled-by you))) (add-ability (keyword flying)))))

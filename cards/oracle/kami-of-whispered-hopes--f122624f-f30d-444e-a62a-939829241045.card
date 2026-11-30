@@ -5,6 +5,7 @@
   (subtypes spirit)
   (pt 1 1)
   ; If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on that permanent instead.
-  (static (replace (counters-put x (controlled-by you) :kind +1/+1 :amount n) (modify (amount (+ n 1)))))
+  (static
+    (replace (counters-put x (controlled-by you) :kind +1/+1 :amount n) (modify (amount (+ n 1)))))
   ; {T}: Add X mana of any one color, where X is this creature's power.
   (activated (cost (tap)) (add-mana you (one-of W U B R G) :times (power this))))

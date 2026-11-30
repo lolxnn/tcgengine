@@ -4,8 +4,9 @@
   (types sorcery)
   ; Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.
   (spell
-    (target t (cards-in you graveyard
-      (and (or artifact battle creature enchantment land planeswalker) (mana-value <= 3))))
+    (target t
+      (cards-in you graveyard
+        (and (or artifact battle creature enchantment land planeswalker) (mana-value <= 3))))
     (move t :to battlefield)
     (if (holds this (cast-from graveyard))
       (may :by you

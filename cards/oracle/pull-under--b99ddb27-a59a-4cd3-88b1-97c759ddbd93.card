@@ -4,4 +4,6 @@
   (types instant)
   (subtypes arcane)
   ; Target creature gets -5/-5 until end of turn.
-  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -5 -5)))))
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -5 -5)))))

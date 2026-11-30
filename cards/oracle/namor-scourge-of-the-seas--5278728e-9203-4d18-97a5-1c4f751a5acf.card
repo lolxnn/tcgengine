@@ -8,8 +8,9 @@
   ; Flying
   (keyword flying)
   ; Each other Merfolk you control with a +1/+1 counter on it has flying.
-  (static (affect (permanents (and (subtype merfolk) other (controlled-by you) (counters +1/+1 >= 1)))
-    (add-ability (keyword flying))))
+  (static
+    (affect (permanents (and (subtype merfolk) other (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword flying))))
   ; At the beginning of combat on your turn, target creature you control connives.
   (triggered (step-begins beginning-of-combat :of you)
     (target t (permanents (and creature (controlled-by you))))

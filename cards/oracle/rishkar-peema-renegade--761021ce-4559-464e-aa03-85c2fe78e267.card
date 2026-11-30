@@ -10,5 +10,6 @@
     (target t creature-permanent :up-to 2)
     (put-counters t +1/+1 1))
   ; Each creature you control with a counter on it has "{T}: Add {G}."
-  (static (affect (permanents (and creature (controlled-by you) (counters any >= 1)))
-    (add-ability (activated (cost (tap)) (add-mana you {G}))))))
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters any >= 1)))
+      (add-ability (activated (cost (tap)) (add-mana you {G}))))))

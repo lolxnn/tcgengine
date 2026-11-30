@@ -7,5 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals combat damage to a player or planeswalker, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o planeswalker) :combat)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+      :to-object (o planeswalker)
+      :combat)
     (proliferate you)))

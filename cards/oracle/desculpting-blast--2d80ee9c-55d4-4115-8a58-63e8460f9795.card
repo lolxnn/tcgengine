@@ -9,6 +9,9 @@
     (move t :to hand)
     (if was-attacking
       (create-tokens 1
-        (token "Drone" (types artifact creature) (subtypes drone) (pt 1 1)
+        (token "Drone"
+          (types artifact creature)
+          (subtypes drone)
+          (pt 1 1)
           (keyword flying)
           (static (affect this (can-block-only (has flying)))))))))

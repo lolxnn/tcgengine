@@ -10,6 +10,4 @@
     (as ds (for-each p (players) (may :by p (as d (draw p 1)) (yield d))))
     ; (The players gain life at the same time, 101.4.)
     (together
-      (for-each p (players)
-        (if (exists (objects any (and (is ds) (owned-by p))))
-          (gain-life p 1))))))
+      (for-each p (players) (if (exists (objects any (and (is ds) (owned-by p)))) (gain-life p 1))))))

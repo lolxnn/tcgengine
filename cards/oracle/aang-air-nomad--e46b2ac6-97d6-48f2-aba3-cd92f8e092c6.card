@@ -10,4 +10,5 @@
   ; Vigilance (Attacking doesn't cause this creature to tap.)
   (keyword vigilance)
   ; Other creatures you control have vigilance.
-  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword vigilance)))))
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword vigilance)))))

@@ -10,4 +10,7 @@
   (triggered (enters x (is this))
     (target t (permanents (not creature)))
     (create-token-copy t :count 2
-      :except ((set-base-pt 3 3) (add-types creature) (add-subtypes dragon) (add-ability (keyword flying))))))
+      :except ((set-base-pt 3 3)
+        (add-types creature)
+        (add-subtypes dragon)
+        (add-ability (keyword flying))))))

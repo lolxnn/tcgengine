@@ -7,4 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Other creatures you control get +0/+2 and have vigilance.
-  (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 0 2) (add-ability (keyword vigilance)))))
+  (static
+    (affect (permanents (and creature other (controlled-by you)))
+      (modify-pt 0 2)
+      (add-ability (keyword vigilance)))))

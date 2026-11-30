@@ -11,5 +11,7 @@
   ; When this creature dies, return another target non-Rogue creature card with equal or lesser power from your graveyard to the battlefield.
   ; (Its power as it last existed on the battlefield, ruling 2022-04-29.)
   (triggered (dies x (is this))
-    (target t (cards-in you graveyard (and creature (not (subtype rogue)) other (not (is (new-object x))) (power <= (power x)))))
+    (target t
+      (cards-in you graveyard
+        (and creature (not (subtype rogue)) other (not (is (new-object x))) (power <= (power x)))))
     (move t :to battlefield)))

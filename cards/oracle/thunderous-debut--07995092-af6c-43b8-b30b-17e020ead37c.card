@@ -10,7 +10,5 @@
     (look-at you top)
     (choose cs (objects library (and (is top) creature)) :by you :up-to 2)
     (reveal cs)
-    (if (holds this (cast-via bargain))
-      (move cs :to battlefield)
-      :else (move cs :to hand))
+    (if (holds this (cast-via bargain)) (move cs :to battlefield) :else (move cs :to hand))
     (shuffle you)))

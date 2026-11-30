@@ -6,6 +6,8 @@
   (pt 2 2)
   ; Metalcraft — This creature has protection from each color as long as you control three or more artifacts.
   (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
-    (affect this
-      (protection (color white)) (protection (color blue)) (protection (color black))
-      (protection (color red)) (protection (color green)))))
+    (affect this (protection (color white))
+      (protection (color blue))
+      (protection (color black))
+      (protection (color red))
+      (protection (color green)))))

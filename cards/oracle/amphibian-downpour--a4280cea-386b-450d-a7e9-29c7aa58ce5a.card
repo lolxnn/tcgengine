@@ -10,5 +10,10 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1.
-  (static (affect (enchanted)
-    (lose-all-abilities) (set-types creature) (set-colors blue) (set-subtypes frog) (set-base-pt 1 1))))
+  (static
+    (affect (enchanted)
+      (lose-all-abilities)
+      (set-types creature)
+      (set-colors blue)
+      (set-subtypes frog)
+      (set-base-pt 1 1))))

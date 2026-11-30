@@ -10,6 +10,5 @@
     (together
       (for-each k t
         (if (exists (objects any (and (is e) (is (new-object k)))))
-          (create-tokens 1
-            (token "Boar" (types creature) (subtypes boar) (colors green) (pt 2 2))
+          (create-tokens 1 (token "Boar" (types creature) (subtypes boar) (colors green) (pt 2 2))
             :under (controller-of k)))))))

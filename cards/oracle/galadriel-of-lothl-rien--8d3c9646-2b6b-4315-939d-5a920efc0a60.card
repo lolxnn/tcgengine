@@ -13,5 +13,4 @@
     (may :by you
       (let top (top-of-library you 1))
       (reveal top)
-      (for-each c top
-        (if (holds c land) (move c :to battlefield :tapped))))))
+      (for-each c top (if (holds c land) (move c :to battlefield :tapped))))))

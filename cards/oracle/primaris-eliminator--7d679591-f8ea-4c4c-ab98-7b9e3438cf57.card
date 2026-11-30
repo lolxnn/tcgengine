@@ -9,10 +9,7 @@
   ; • Hyperfrag Round — Creatures target player controls get -2/-2 until end of turn.
   ; (The mode names have no rules meaning.)
   (triggered (enters x (is this))
-    (choose-one
-      (mode
-        (target t (permanents creature))
-        (destroy t))
+    (choose-one (mode (target t (permanents creature)) (destroy t))
       (mode
         (target p (players))
         (effect :end-of-turn

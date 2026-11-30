@@ -4,9 +4,19 @@
   (types instant)
   (spell
     (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
-      (mode (effect :end-of-turn (affect (permanents (and creature (controlled-by you)))
-        (add-ability (keyword flying)) (add-ability (keyword vigilance)) (add-ability (keyword double-strike)))))
-      (mode (effect :end-of-turn (affect (permanents (and creature (controlled-by you)))
-        (add-ability (keyword lifelink)) (add-ability (keyword indestructible))
-        (protection (color white)) (protection (color blue)) (protection (color black))
-        (protection (color red)) (protection (color green))))))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (add-ability (keyword flying))
+            (add-ability (keyword vigilance))
+            (add-ability (keyword double-strike)))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (add-ability (keyword lifelink))
+            (add-ability (keyword indestructible))
+            (protection (color white))
+            (protection (color blue))
+            (protection (color black))
+            (protection (color red))
+            (protection (color green))))))))

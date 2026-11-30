@@ -7,4 +7,6 @@
   ; Flying
   ; When this creature dies, exile target permanent.
   (keyword flying)
-  (triggered (dies x (is this)) (target t (permanents)) (exile t)))
+  (triggered (dies x (is this))
+    (target t (permanents))
+    (exile t)))

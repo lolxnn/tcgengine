@@ -12,6 +12,17 @@
     (if (holds x (not tapped))
       (as t (may :by p (tap x)))
       (if (not t)
-        (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink))))
-      :else
-      (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink))))))
+        (create-tokens 1
+          (token "Vampire"
+            (types creature)
+            (subtypes vampire)
+            (colors white)
+            (pt 1 1)
+            (keyword lifelink))))
+      :else (create-tokens 1
+        (token "Vampire"
+          (types creature)
+          (subtypes vampire)
+          (colors white)
+          (pt 1 1)
+          (keyword lifelink))))))

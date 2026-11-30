@@ -8,8 +8,7 @@
   ; Trample
   (keyword trample)
   ; Whenever you tap a land for mana, add one mana of any type that land produced.
-  (triggered (becomes-tapped x land :for-mana :by (p you))
-    (add-mana you (one-of-tapped-for x)))
+  (triggered (becomes-tapped x land :for-mana :by (p you)) (add-mana you (one-of-tapped-for x)))
   ; Whenever an opponent taps a land for mana, that land doesn't untap during its controller's next untap step.
   ; (Not a mana ability: it uses the stack, and resolves even if Vorinclex has left, rulings.)
   (triggered (becomes-tapped x land :for-mana :by (p (opponents)))

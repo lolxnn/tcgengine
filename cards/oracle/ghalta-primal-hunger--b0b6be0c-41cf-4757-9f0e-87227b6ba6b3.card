@@ -8,6 +8,7 @@
   ; This spell costs {X} less to cast, where X is the total power of creatures you control.
   ; (A total below 0 reduces nothing: 107.1b.)
   (static :zone stack
-    (cost-reduction (is this) (sum-over c (permanents (and creature (controlled-by you))) (power c))))
+    (cost-reduction (is this)
+      (sum-over c (permanents (and creature (controlled-by you))) (power c))))
   ; Trample
   (keyword trample))

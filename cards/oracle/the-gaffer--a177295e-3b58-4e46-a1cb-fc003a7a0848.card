@@ -6,5 +6,4 @@
   (subtypes halfling peasant)
   (pt 2 3)
   ; At the beginning of each end step, if you gained 3 or more life this turn, draw a card.
-  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 3)
-    (draw you 1)))
+  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 3) (draw you 1)))

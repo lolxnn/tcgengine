@@ -7,5 +7,4 @@
   ; toughness is equal to that number plus 1.
   (static
     (affect this
-      (cda-pt (card-types-among (objects graveyard))
-              (+ (card-types-among (objects graveyard)) 1)))))
+      (cda-pt (card-types-among (objects graveyard)) (+ (card-types-among (objects graveyard)) 1)))))

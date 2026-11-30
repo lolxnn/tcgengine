@@ -1,6 +1,8 @@
 ; Niv-Mizzet, Parun
-(test "Niv-Mizzet, Parun: two cards are two triggers; killed with them on the stack it still deals the damage, with the lifelink and deathtouch it had (608.2h)"
-  (player A (hand "Divination") (battlefield "Niv-Mizzet, Parun" "Basilisk Collar" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Niv-Mizzet, Parun: two cards are two triggers; killed with them on the stack it still deals the damage, with the lifelink and deathtouch it had (608.2h)"
+  (player A (hand "Divination")
+    (battlefield "Niv-Mizzet, Parun" "Basilisk Collar" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Murder") (battlefield "Wall of Stone" "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A activate "Equip" ("Niv-Mizzet, Parun"))
   (action 1 precombat-main A wait)
@@ -18,7 +20,8 @@
   (assert hand A - 4)
   (stop 1 beginning-of-combat))
 ; Padeem, Consul of Innovation
-(test "Padeem, Consul of Innovation: tied as the upkeep begins, no artifact left as it resolves: no card (603.4)"
+(test
+  "Padeem, Consul of Innovation: tied as the upkeep begins, no artifact left as it resolves: no card (603.4)"
   (player A (battlefield "Padeem, Consul of Innovation" "Mind Stone" "Memnite" "Island"))
   (player B (battlefield "Mind Stone"))
   (action 1 upkeep A activate "{1}, {T}, Sacrifice" ())
@@ -26,7 +29,8 @@
   (check 1 upkeep A (assert graveyard A "Mind Stone" 1))
   (assert hand A - 1)
   (stop 1 upkeep))
-(test "Padeem, Consul of Innovation: mana value 0 is the greatest of the artifacts whatever other permanents there are; a tie draws; only your artifacts have hexproof, not the opponent's"
+(test
+  "Padeem, Consul of Innovation: mana value 0 is the greatest of the artifacts whatever other permanents there are; a tie draws; only your artifacts have hexproof, not the opponent's"
   (player A (battlefield "Padeem, Consul of Innovation" "Memnite"))
   (player B (hand "Shatter") (battlefield "Colossal Dreadmaw" "Ornithopter" "Mountain" "Mountain"))
   (check 1 upkeep A (assert has A "Memnite" "hexproof" yes))
@@ -39,9 +43,12 @@
   (assert graveyard B "Ornithopter" 1)
   (stop 1 beginning-of-combat))
 ; Promise of Loyalty
-(test "Promise of Loyalty: your own vowed creature, stolen, can't attack you; nor can theirs; an indestructible one is sacrificed"
-  (player A (hand "Promise of Loyalty") (battlefield "Centaur Courser" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Act of Treason" "Raging Goblin") (battlefield "Memnite" "Darksteel Myr" "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Promise of Loyalty: your own vowed creature, stolen, can't attack you; nor can theirs; an indestructible one is sacrificed"
+  (player A (hand "Promise of Loyalty")
+    (battlefield "Centaur Courser" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Act of Treason" "Raging Goblin")
+    (battlefield "Memnite" "Darksteel Myr" "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Promise of Loyalty" ())
   (choice A "Grizzly Bears")
   (choice B "Memnite")
@@ -61,9 +68,12 @@
   (assert tapped - "Grizzly Bears" no)
   (assert tapped - "Memnite" no)
   (stop 2 end))
-(test "Promise of Loyalty: the counter moved, the creature attacks and the one that got the counter too; a vowed creature its caster has taken attacks the owner (rulings)"
-  (player A (hand "Promise of Loyalty" "Act of Treason") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Mountain"))
-  (player B (hand "Raging Goblin") (battlefield "Grizzly Bears" "Memnite" "Nesting Grounds" "Mountain" "Mountain"))
+(test
+  "Promise of Loyalty: the counter moved, the creature attacks and the one that got the counter too; a vowed creature its caster has taken attacks the owner (rulings)"
+  (player A (hand "Promise of Loyalty" "Act of Treason")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Mountain"))
+  (player B (hand "Raging Goblin")
+    (battlefield "Grizzly Bears" "Memnite" "Nesting Grounds" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Promise of Loyalty" ())
   (choice B "Grizzly Bears")
   (action 3 precombat-main A cast "Act of Treason" ("Grizzly Bears"))
@@ -80,8 +90,10 @@
   (assert life A 17)
   (stop 4 end))
 ; Essence Flux
-(test "Essence Flux: a Clone that is a Spirit only after returning gets the counter; one that was a Spirit only before doesn't (ruling)"
-  (player A (hand "Clone" "Essence Flux" "Essence Flux") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Essence Flux: a Clone that is a Spirit only after returning gets the counter; one that was a Spirit only before doesn't (ruling)"
+  (player A (hand "Clone" "Essence Flux" "Essence Flux")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Grizzly Bears" "Selfless Spirit"))
   (action 1 precombat-main A cast "Clone" ())
   (choice A "Grizzly Bears")
@@ -99,7 +111,8 @@
   (assert permanents A - 7)
   (stop 1 beginning-of-combat))
 (test "Essence Flux: a stolen Spirit returns under its owner's control, with the counter"
-  (player A (hand "Act of Treason" "Essence Flux") (battlefield "Mountain" "Mountain" "Mountain" "Island"))
+  (player A (hand "Act of Treason" "Essence Flux")
+    (battlefield "Mountain" "Mountain" "Mountain" "Island"))
   (player B (battlefield "Selfless Spirit"))
   (action 1 precombat-main A cast "Act of Treason" ("Selfless Spirit"))
   (action 1 precombat-main A wait)
@@ -109,9 +122,15 @@
   (assert pt B "Selfless Spirit" 3 2)
   (stop 1 beginning-of-combat))
 ; Breach the Multiverse
-(test "Breach the Multiverse: you choose for each player, a card already there or a milled one; your creatures then are Phyrexians, not later ones, and stay so when stolen"
-  (player A (hand "Breach the Multiverse" "Elvish Mystic") (graveyard "Grizzly Bears" "Serra Angel") (battlefield "Centaur Courser" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Forest"))
-  (player B (hand "Act of Treason") (graveyard "Raging Goblin" "Elvish Warrior") (library "Colossal Dreadmaw" "Divination") (battlefield "Memnite" "Mountain" "Mountain" "Mountain"))
+(test
+  "Breach the Multiverse: you choose for each player, a card already there or a milled one; your creatures then are Phyrexians, not later ones, and stay so when stolen"
+  (player A (hand "Breach the Multiverse" "Elvish Mystic")
+    (graveyard "Grizzly Bears" "Serra Angel")
+    (battlefield "Centaur Courser" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Forest"))
+  (player B (hand "Act of Treason")
+    (graveyard "Raging Goblin" "Elvish Warrior")
+    (library "Colossal Dreadmaw" "Divination")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Breach the Multiverse" ())
   (choice A "Grizzly Bears")
   (choice A "Colossal Dreadmaw")
@@ -134,8 +153,11 @@
   (assert subtype "Centaur Courser" "phyrexian" yes)
   (assert subtype "Centaur Courser" "centaur" yes)
   (stop 2 beginning-of-combat))
-(test "Breach the Multiverse: the cards enter together, each seen by the other; no creature card in a graveyard: none for that player"
-  (player A (hand "Breach the Multiverse" "Breach the Multiverse") (graveyard "Soul Warden") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Breach the Multiverse: the cards enter together, each seen by the other; no creature card in a graveyard: none for that player"
+  (player A (hand "Breach the Multiverse" "Breach the Multiverse")
+    (graveyard "Soul Warden")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Soul Warden"))
   (action 1 precombat-main A cast "Breach the Multiverse" ())
   (action 1 precombat-main A wait)
@@ -148,9 +170,13 @@
   (assert life A 22)
   (stop 3 beginning-of-combat))
 ; Fumigate
-(test "Fumigate: counts tokens, everyone's creatures, not an indestructible or regenerated one (rulings, 701.19a)"
-  (player A (hand "Fumigate") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Raise the Alarm") (battlefield "Serra Angel" "Darksteel Myr" "Drudge Skeletons" "Swamp" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Fumigate: counts tokens, everyone's creatures, not an indestructible or regenerated one (rulings, 701.19a)"
+  (player A (hand "Fumigate")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Serra Angel" "Darksteel Myr" "Drudge Skeletons" "Swamp" "Plains" "Plains" "Plains"
+      "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (action 1 precombat-main A cast "Fumigate" ())
   (action 1 precombat-main B activate "{B}: Regenerate" ())
@@ -164,7 +190,8 @@
   (assert tapped - "Drudge Skeletons" yes)
   (stop 1 beginning-of-combat))
 (test "Fumigate: a creature destroyed but exiled instead counts (ruling)"
-  (player A (hand "Fumigate") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Fumigate")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Rest in Peace" "Serra Angel" "Darksteel Myr"))
   (action 1 precombat-main A cast "Fumigate" ())
   (action 1 precombat-main A wait)
@@ -173,7 +200,8 @@
   (assert permanents B "Darksteel Myr" 1)
   (stop 1 beginning-of-combat))
 ; Mask of Memory
-(test "Mask of Memory: double strike triggers twice, the second declined: no discard; on a stolen creature the Mask's controller draws"
+(test
+  "Mask of Memory: double strike triggers twice, the second declined: no discard; on a stolen creature the Mask's controller draws"
   (player A (battlefield "Mask of Memory" "Fencing Ace" "Plains"))
   (player B (hand "Act of Treason") (battlefield "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Fencing Ace"))
@@ -195,8 +223,11 @@
   (assert life A 18)
   (stop 2 end))
 ; Loot, Exuberant Explorer
-(test "Loot, Exuberant Explorer: lands are counted as it resolves, one sacrificed in response; the rest go to the bottom; Loot gone, no second land"
-  (player A (hand "Mountain" "Mountain") (library "Grizzly Bears") (battlefield "Loot, Exuberant Explorer" "Gilded Lotus" "Gilded Lotus" "Zuran Orb" "Plains"))
+(test
+  "Loot, Exuberant Explorer: lands are counted as it resolves, one sacrificed in response; the rest go to the bottom; Loot gone, no second land"
+  (player A (hand "Mountain" "Mountain")
+    (library "Grizzly Bears")
+    (battlefield "Loot, Exuberant Explorer" "Gilded Lotus" "Gilded Lotus" "Zuran Orb" "Plains"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A check "Play Mountain" yes)
@@ -224,7 +255,8 @@
   (assert permanents B - 2)
   (stop 1 beginning-of-combat))
 ; Archon of Cruelty
-(test "Archon of Cruelty: a planeswalker may be the one sacrificed, an indestructible creature can; the loss and the discard are the opponent's, each attack"
+(test
+  "Archon of Cruelty: a planeswalker may be the one sacrificed, an indestructible creature can; the loss and the discard are the opponent's, each attack"
   (player A (battlefield "Archon of Cruelty"))
   (player B (hand "Opt" "Unsummon") (battlefield "Darksteel Myr" "Gideon Jura"))
   (action 1 declare-attackers A attack "Archon of Cruelty")
@@ -242,9 +274,13 @@
   (assert hand A - 3)
   (stop 3 end))
 ; Nadier's Nightblade
-(test "Nadier's Nightblade: a token exiled, one bounced, not one the opponent controls; dying with two tokens it sees both (603.10a)"
-  (player A (hand "Raise the Alarm" "Raise the Alarm" "Essence Flux" "Unsummon") (battlefield "Nadier's Nightblade" "Plains" "Plains" "Plains" "Plains" "Plains" "Island" "Island"))
-  (player B (hand "Raise the Alarm" "Day of Judgment") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Nadier's Nightblade: a token exiled, one bounced, not one the opponent controls; dying with two tokens it sees both (603.10a)"
+  (player A (hand "Raise the Alarm" "Raise the Alarm" "Essence Flux" "Unsummon")
+    (battlefield "Nadier's Nightblade" "Plains" "Plains" "Plains" "Plains" "Plains" "Island"
+      "Island"))
+  (player B (hand "Raise the Alarm" "Day of Judgment")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
   (action 1 precombat-main A cast "Raise the Alarm" ())
@@ -267,8 +303,16 @@
   (assert life A 24)
   (stop 2 beginning-of-combat))
 ; Temur Ascendancy
-(test "Temur Ascendancy: a static bonus counts as it enters; the creature killed in response still draws; gone after the attack, the creature stays attacking (rulings)"
-  (player A (hand "Centaur Courser" "Grizzly Bears" "Colossal Dreadmaw") (battlefield "Temur Ascendancy" "Glorious Anthem" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Temur Ascendancy: a static bonus counts as it enters; the creature killed in response still draws; gone after the attack, the creature stays attacking (rulings)"
+  (player A (hand "Centaur Courser" "Grizzly Bears" "Colossal Dreadmaw")
+    (battlefield "Temur Ascendancy" "Glorious Anthem" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (hand "Murder" "Naturalize") (battlefield "Swamp" "Swamp" "Swamp" "Forest" "Forest"))
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -290,7 +334,8 @@
   (assert life B 13)
   (stop 1 end))
 ; Chain of Vapor
-(test "Chain of Vapor: the other player copies it with a new target, then that player's copy is declined"
+(test
+  "Chain of Vapor: the other player copies it with a new target, then that player's copy is declined"
   (player A (hand "Chain of Vapor") (battlefield "Grizzly Bears" "Island" "Island"))
   (player B (battlefield "Memnite" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Chain of Vapor" ("Memnite"))
@@ -305,7 +350,8 @@
   (assert permanents A "Island" 2)
   (assert permanents B "Swamp" 1)
   (stop 1 beginning-of-combat))
-(test "Chain of Vapor: a stolen permanent returns to its owner, its controller then may sacrifice a land and copies it"
+(test
+  "Chain of Vapor: a stolen permanent returns to its owner, its controller then may sacrifice a land and copies it"
   (player A (hand "Act of Treason") (battlefield "Mountain" "Mountain" "Mountain"))
   (player B (hand "Chain of Vapor") (battlefield "Grizzly Bears" "Ornithopter" "Island" "Island"))
   (action 1 precombat-main A cast "Act of Treason" ("Grizzly Bears"))
@@ -322,9 +368,12 @@
   (assert permanents B "Island" 2)
   (stop 1 declare-attackers))
 ; Bloodletter of Aclazotz
-(test "Bloodletter of Aclazotz: damage, lifelink unchanged, the opponent's own payment; not your own losses, not on the opponent's turn"
-  (player A (hand "Lightning Bolt" "Lightning Bolt") (battlefield "Bloodletter of Aclazotz" "Child of Night" "Mountain" "Mountain"))
-  (player B (hand "Lightning Bolt") (battlefield "Yawgmoth, Thran Physician" "Memnite" "Memnite" "Mountain"))
+(test
+  "Bloodletter of Aclazotz: damage, lifelink unchanged, the opponent's own payment; not your own losses, not on the opponent's turn"
+  (player A (hand "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Bloodletter of Aclazotz" "Child of Night" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt")
+    (battlefield "Yawgmoth, Thran Physician" "Memnite" "Memnite" "Mountain"))
   (action 1 upkeep B activate "Pay 1 life" ((skip)))
   (choice B "Memnite")
   (check 1 precombat-main A (assert life B 18))
@@ -343,8 +392,14 @@
   (assert hand B - 3)
   (stop 2 declare-attackers))
 ; The Wind Crystal
-(test "The Wind Crystal: a life total that becomes higher rises by twice the difference (119.5); the toughness takes the former total; generic mana only is reduced"
-  (player A (hand "Reanimate" "Reanimate" "Serra Angel" "White Knight") (graveyard "Colossal Dreadmaw" "Colossal Dreadmaw") (battlefield "The Wind Crystal" "Tree of Redemption" "Swamp" "Swamp" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "The Wind Crystal: a life total that becomes higher rises by twice the difference (119.5); the toughness takes the former total; generic mana only is reduced"
+  (player A (hand "Reanimate" "Reanimate" "Serra Angel" "White Knight")
+    (graveyard "Colossal Dreadmaw" "Colossal Dreadmaw")
+    (battlefield "The Wind Crystal" "Tree of Redemption" "Swamp" "Swamp" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A cast "Reanimate" ("Colossal Dreadmaw"))
   (action 1 precombat-main A wait)
@@ -363,8 +418,12 @@
   (assert tapped-count "Plains" yes 6)
   (assert permanents A "White Knight" 1)
   (stop 1 beginning-of-combat))
-(test "The Wind Crystal: lifelink it gave is doubled; a creature cast afterwards has neither; its ability isn't cheaper"
-  (player A (hand "Raging Goblin") (battlefield "The Wind Crystal" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Mountain"))
+(test
+  "The Wind Crystal: lifelink it gave is doubled; a creature cast afterwards has neither; its ability isn't cheaper"
+  (player A (hand "Raging Goblin")
+    (battlefield "The Wind Crystal" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Mountain"))
   (player B (battlefield "Centaur Courser"))
   (action 1 precombat-main A activate "{4}{W}{W}, {T}" ())
   (action 1 precombat-main A wait)
@@ -380,8 +439,10 @@
   (check 2 upkeep A (assert has A "Grizzly Bears" "flying" no))
   (stop 2 draw))
 ; Heraldic Banner
-(test "Heraldic Banner: two of them: a creature of both colors gets +2/+0, one of neither or the opponent's nothing; each adds its color; it loses the bonus when stolen"
-  (player A (hand "Heraldic Banner" "Heraldic Banner" "Watchwolf") (battlefield "Grizzly Bears" "Memnite" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"))
+(test
+  "Heraldic Banner: two of them: a creature of both colors gets +2/+0, one of neither or the opponent's nothing; each adds its color; it loses the bonus when stolen"
+  (player A (hand "Heraldic Banner" "Heraldic Banner" "Watchwolf")
+    (battlefield "Grizzly Bears" "Memnite" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"))
   (player B (hand "Act of Treason") (battlefield "Elvish Mystic" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Heraldic Banner" ())
   (choice A "Green")
@@ -400,7 +461,8 @@
   (assert pt B "Watchwolf" 3 3)
   (stop 2 beginning-of-combat))
 ; Field of Ruin
-(test "Field of Ruin: an indestructible land stays, each player still searches (ruling); the lands enter untapped"
+(test
+  "Field of Ruin: an indestructible land stays, each player still searches (ruling); the lands enter untapped"
   (player A (battlefield "Field of Ruin" "Island" "Island"))
   (player B (battlefield "Darksteel Citadel" "Lotus Field"))
   (action 1 precombat-main A activate "{2}, {T}, Sacrifice" ("Darksteel Citadel"))
@@ -414,7 +476,8 @@
   (assert tapped-count "Mountain" no 2)
   (assert graveyard A "Field of Ruin" 1)
   (stop 1 beginning-of-combat))
-(test "Field of Ruin: no target in a basic, a hexproof or one's own land; the target sacrificed in response: nobody searches (ruling, 608.2b)"
+(test
+  "Field of Ruin: no target in a basic, a hexproof or one's own land; the target sacrificed in response: nobody searches (ruling, 608.2b)"
   (player A (battlefield "Field of Ruin" "Island" "Island" "Evolving Wilds"))
   (player B (battlefield "Lotus Field" "Forest") (hand "Evolving Wilds"))
   (action 1 precombat-main A check "{2}, {T}, Sacrifice" no)
@@ -428,9 +491,11 @@
   (assert graveyard A "Field of Ruin" 1)
   (stop 3 beginning-of-combat))
 ; Coat of Arms
-(test "Coat of Arms: a changeling, two shared types count once, creatures of both players, a creature with no shared type"
+(test
+  "Coat of Arms: a changeling, two shared types count once, creatures of both players, a creature with no shared type"
   (player A (battlefield "Coat of Arms" "Grizzly Bears" "Goblin Piker" "Elvish Warrior"))
-  (player B (battlefield "Changeling Outcast" "Elvish Warrior" "Elvish Mystic" "Serra Angel" "Darksteel Myr"))
+  (player B
+    (battlefield "Changeling Outcast" "Elvish Warrior" "Elvish Mystic" "Serra Angel" "Darksteel Myr"))
   (assert pt A "Grizzly Bears" 3 3)
   (assert pt A "Goblin Piker" 5 4)
   (assert pt A "Elvish Warrior" 6 7)
@@ -441,7 +506,8 @@
   (assert pt B "Darksteel Myr" 1 2)
   (stop 1 upkeep))
 (test "Coat of Arms: one dies and the rest shrink: damage already marked kills another"
-  (player A (hand "Pyroclasm" "Lightning Bolt") (battlefield "Coat of Arms" "Elvish Mystic" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Pyroclasm" "Lightning Bolt")
+    (battlefield "Coat of Arms" "Elvish Mystic" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Elvish Mystic" "Elvish Warrior"))
   (action 1 precombat-main A cast "Pyroclasm" ())
   (action 1 precombat-main A wait)
@@ -454,7 +520,8 @@
   (assert pt B "Elvish Warrior" 2 3)
   (stop 1 beginning-of-combat))
 ; Reconnaissance
-(test "Reconnaissance: the only attacker removed: its attack trigger isn't undone, it deals no damage; in end of combat it untaps after dealing it"
+(test
+  "Reconnaissance: the only attacker removed: its attack trigger isn't undone, it deals no damage; in end of combat it untaps after dealing it"
   (player A (battlefield "Reconnaissance" "Archon of Cruelty" "Grizzly Bears"))
   (player B (hand "Opt" "Opt"))
   (action 1 declare-attackers A attack "Archon of Cruelty")
@@ -469,9 +536,16 @@
   (assert life B 15)
   (stop 3 end))
 ; The World Tree
-(test "The World Tree: the search takes a God by changeling and leaves another one; lands pay any color with six, none with five"
-  (player A (library "Changeling Outcast" "Purphoros, God of the Forge") (battlefield "The World Tree" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
-  (player B (hand "Divination" "Opt") (battlefield "The World Tree" "Mountain" "Mountain" "Mountain" "Mountain" "Strip Mine"))
+(test
+  "The World Tree: the search takes a God by changeling and leaves another one; lands pay any color with six, none with five"
+  (player A (library "Changeling Outcast" "Purphoros, God of the Forge")
+    (battlefield "The World Tree" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (hand "Divination" "Opt")
+    (battlefield "The World Tree" "Mountain" "Mountain" "Mountain" "Mountain" "Strip Mine"))
   (action 1 precombat-main A activate "{W}{W}" ())
   (target A "Changeling Outcast")
   (action 1 precombat-main A wait)
@@ -487,8 +561,10 @@
   (action 2 precombat-main B check "Cast Opt" no)
   (stop 2 beginning-of-combat))
 ; Yawgmoth, Thran Physician
-(test "Yawgmoth, Thran Physician: no target still draws, a target sacrificed for the cost doesn't (ruling); proliferate adds only where chosen"
-  (player A (hand "Opt") (battlefield "Yawgmoth, Thran Physician" "Memnite" "Ornithopter" "Grizzly Bears" "Swamp" "Swamp"))
+(test
+  "Yawgmoth, Thran Physician: no target still draws, a target sacrificed for the cost doesn't (ruling); proliferate adds only where chosen"
+  (player A (hand "Opt")
+    (battlefield "Yawgmoth, Thran Physician" "Memnite" "Ornithopter" "Grizzly Bears" "Swamp" "Swamp"))
   (player B (battlefield "Serra Angel" "Colossal Dreadmaw" "Elite Vanguard"))
   (action 1 precombat-main A activate "Pay 1 life" ((skip)))
   (choice A "Ornithopter")

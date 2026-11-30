@@ -10,6 +10,7 @@
   ; {T}: Add an amount of {R} equal to the greatest power among creatures you control that entered this turn.
   (activated (cost (tap))
     (add-mana you {R}
-      :times (max-over c (permanents (and creature (controlled-by you) (arrived-this-turn))) (power c))))
+      :times (max-over c (permanents (and creature (controlled-by you) (arrived-this-turn)))
+        (power c))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

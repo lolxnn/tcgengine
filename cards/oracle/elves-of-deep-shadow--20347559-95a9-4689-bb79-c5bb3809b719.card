@@ -5,4 +5,6 @@
   (subtypes elf druid)
   (pt 1 1)
   ; {T}: Add {B}. This creature deals 1 damage to you.
-  (activated (cost (tap)) (add-mana you {B}) (damage this 1 you)))
+  (activated (cost (tap))
+    (add-mana you {B})
+    (damage this 1 you)))

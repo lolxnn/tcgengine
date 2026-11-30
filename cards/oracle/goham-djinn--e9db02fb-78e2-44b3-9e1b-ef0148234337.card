@@ -10,7 +10,7 @@
   ; (Black is most common or tied exactly when no other color is on more permanents than black.)
   (static
     :if (and (>= (count (permanents (color black))) (count (permanents (color white))))
-             (>= (count (permanents (color black))) (count (permanents (color blue))))
-             (>= (count (permanents (color black))) (count (permanents (color red))))
-             (>= (count (permanents (color black))) (count (permanents (color green)))))
+      (>= (count (permanents (color black))) (count (permanents (color blue))))
+      (>= (count (permanents (color black))) (count (permanents (color red))))
+      (>= (count (permanents (color black))) (count (permanents (color green)))))
     (affect this (modify-pt -2 -2))))

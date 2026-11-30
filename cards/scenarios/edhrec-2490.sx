@@ -12,7 +12,8 @@
   (assert graveyard A "Wrathful Raptors" 1)
   (stop 1 postcombat-main))
 (test "Wrathful Raptors: Pyroclasm hits two Dinosaurs: two triggers, 2 each (ruling)"
-  (player A (hand "Pyroclasm") (battlefield "Wrathful Raptors" "Colossal Dreadmaw" "Mountain" "Mountain"))
+  (player A (hand "Pyroclasm")
+    (battlefield "Wrathful Raptors" "Colossal Dreadmaw" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Pyroclasm" ())
   (action 1 precombat-main A wait-one)
@@ -31,7 +32,8 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 ; Pain for All
-(test "Pain for All: entering on Siege Mastodon, 3 to the opponent; blocked by two, one trigger for the total (ruling)"
+(test
+  "Pain for All: entering on Siege Mastodon, 3 to the opponent; blocked by two, one trigger for the total (ruling)"
   (player A (hand "Pain for All") (battlefield "Siege Mastodon" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Savannah Lions"))
   (action 1 precombat-main A cast "Pain for All" ("Siege Mastodon"))
@@ -45,7 +47,8 @@
   (assert life B 13)
   (assert damage A "Siege Mastodon" 4)
   (stop 1 postcombat-main))
-(test "Pain for All: the enchanted Bears dealt lethal damage still deals it to each opponent (ruling)"
+(test
+  "Pain for All: the enchanted Bears dealt lethal damage still deals it to each opponent (ruling)"
   (player A (hand "Pain for All") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Pain for All" ("Grizzly Bears"))
@@ -117,8 +120,10 @@
   (assert counters "Grizzly Bears" "+1/+1" 1)
   (assert pt A "Grizzly Bears" 3 3)
   (stop 2 upkeep))
-(test "Teferi's Time Twist: Scholar of New Horizons, which enters with a counter, comes back with two"
-  (player A (hand "Scholar of New Horizons" "Teferi's Time Twist") (battlefield "Plains" "Plains" "Island" "Island"))
+(test
+  "Teferi's Time Twist: Scholar of New Horizons, which enters with a counter, comes back with two"
+  (player A (hand "Scholar of New Horizons" "Teferi's Time Twist")
+    (battlefield "Plains" "Plains" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Scholar of New Horizons" ())
   (action 1 precombat-main A wait)
@@ -127,8 +132,10 @@
   (assert counters "Scholar of New Horizons" "+1/+1" 2)
   (assert pt A "Scholar of New Horizons" 3 3)
   (stop 2 upkeep))
-(test "Teferi's Time Twist: Skysovereign returns as a noncreature Vehicle: no counter; its enters trigger fires"
-  (player A (hand "Teferi's Time Twist") (battlefield "Skysovereign, Consul Flagship" "Island" "Island"))
+(test
+  "Teferi's Time Twist: Skysovereign returns as a noncreature Vehicle: no counter; its enters trigger fires"
+  (player A (hand "Teferi's Time Twist")
+    (battlefield "Skysovereign, Consul Flagship" "Island" "Island"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Teferi's Time Twist" ("Skysovereign, Consul Flagship"))
   (action 1 precombat-main A wait)
@@ -138,7 +145,8 @@
   (assert graveyard B "Hill Giant" 1)
   (stop 2 upkeep))
 (test "Teferi's Time Twist: the Bears loses its Aura and its counters while exiled (ruling)"
-  (player A (hand "Teferi's Time Twist" "Ghoulish Impetus") (battlefield "Grizzly Bears" "Island" "Island" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Teferi's Time Twist" "Ghoulish Impetus")
+    (battlefield "Grizzly Bears" "Island" "Island" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Ghoulish Impetus" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -148,7 +156,8 @@
   (assert pt A "Grizzly Bears" 3 3)
   (stop 2 upkeep))
 ; Gandalf the White
-(test "Gandalf the White: Staff of the Storyteller's enters trigger twice: two Spirits, two story counters"
+(test
+  "Gandalf the White: Staff of the Storyteller's enters trigger twice: two Spirits, two story counters"
   (player A (hand "Staff of the Storyteller") (battlefield "Gandalf the White" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Staff of the Storyteller" ())
@@ -157,7 +166,8 @@
   (assert counters "Staff of the Storyteller" "story" 2)
   (stop 1 postcombat-main))
 (test "Gandalf the White: the opponent's legendary Mirri dies: Blood Artist triggers twice (ruling)"
-  (player A (hand "Murder") (battlefield "Gandalf the White" "Blood Artist" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Murder")
+    (battlefield "Gandalf the White" "Blood Artist" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Mirri, Cat Warrior"))
   (action 1 precombat-main A cast "Murder" ("Mirri, Cat Warrior"))
   (target A (player B) (player B))
@@ -166,7 +176,8 @@
   (assert life A 22)
   (stop 1 postcombat-main))
 (test "Gandalf the White: a nonlegendary Grizzly Bears dies: Blood Artist triggers once"
-  (player A (hand "Murder") (battlefield "Gandalf the White" "Blood Artist" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Murder")
+    (battlefield "Gandalf the White" "Blood Artist" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Murder" ("Grizzly Bears"))
   (target A (player B) (player B))
@@ -174,8 +185,10 @@
   (assert life B 19)
   (assert life A 21)
   (stop 1 postcombat-main))
-(test "Gandalf the White: Ornithopter and Mirri at instant speed on the opponent's turn, not Grizzly Bears"
-  (player A (hand "Ornithopter" "Mirri, Cat Warrior" "Grizzly Bears") (battlefield "Gandalf the White" "Forest" "Forest" "Forest"))
+(test
+  "Gandalf the White: Ornithopter and Mirri at instant speed on the opponent's turn, not Grizzly Bears"
+  (player A (hand "Ornithopter" "Mirri, Cat Warrior" "Grizzly Bears")
+    (battlefield "Gandalf the White" "Forest" "Forest" "Forest"))
   (player B)
   (action 2 precombat-main A check "Cast Grizzly Bears" no)
   (action 2 precombat-main A cast "Ornithopter" ())
@@ -186,9 +199,11 @@
   (assert permanents A "Mirri, Cat Warrior" 1)
   (stop 2 postcombat-main))
 ; Settle the Wreckage
-(test "Settle the Wreckage: two attackers exiled, the creature at home stays; two basic lands, tapped"
+(test
+  "Settle the Wreckage: two attackers exiled, the creature at home stays; two basic lands, tapped"
   (player A (hand "Settle the Wreckage") (battlefield "Plains" "Plains" "Plains" "Plains"))
-  (player B (battlefield "Grizzly Bears" "Savannah Lions" "Hill Giant") (library "Plains" "Forest" "Mountain"))
+  (player B (battlefield "Grizzly Bears" "Savannah Lions" "Hill Giant")
+    (library "Plains" "Forest" "Mountain"))
   (action 2 declare-attackers B attack "Grizzly Bears")
   (action 2 declare-attackers B attack "Savannah Lions")
   (action 2 declare-attackers A cast "Settle the Wreckage" ((player B)))
@@ -223,7 +238,8 @@
   (assert pt A "Hill Giant" 3 3)
   (assert counters "Hill Giant" "time" 3)
   (stop 1 postcombat-main))
-(test "Flesh Duplicate: the vanishing copy loses a counter each upkeep and is sacrificed at the third"
+(test
+  "Flesh Duplicate: the vanishing copy loses a counter each upkeep and is sacrificed at the third"
   (player A (hand "Flesh Duplicate") (battlefield "Island" "Island"))
   (player B (battlefield "Hill Giant"))
   (choice A "Hill Giant")
@@ -246,8 +262,11 @@
   (assert counters "Dreamtide Whale" "time" 1)
   (stop 2 postcombat-main))
 ; Torrential Gearhulk
-(test "Torrential Gearhulk: casts the Lightning Bolt from the graveyard for free; the Bolt is exiled after"
-  (player A (hand "Torrential Gearhulk") (graveyard "Lightning Bolt") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Torrential Gearhulk: casts the Lightning Bolt from the graveyard for free; the Bolt is exiled after"
+  (player A (hand "Torrential Gearhulk")
+    (graveyard "Lightning Bolt")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (target A "Lightning Bolt" (player B))
   (choice A yes)
@@ -259,7 +278,9 @@
   (assert permanents A "Torrential Gearhulk" 1)
   (stop 1 postcombat-main))
 (test "Torrential Gearhulk: the free Bolt countered is exiled too"
-  (player A (hand "Torrential Gearhulk") (graveyard "Lightning Bolt") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Torrential Gearhulk")
+    (graveyard "Lightning Bolt")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (target A "Lightning Bolt" (player B))
   (choice A yes)
@@ -270,8 +291,11 @@
   (assert exile - "Lightning Bolt" 1)
   (assert graveyard A "Lightning Bolt" 0)
   (stop 1 postcombat-main))
-(test "Torrential Gearhulk: flash: cast on the opponent's turn, the sorcery Divination isn't a target"
-  (player A (hand "Torrential Gearhulk") (graveyard "Divination") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Torrential Gearhulk: flash: cast on the opponent's turn, the sorcery Divination isn't a target"
+  (player A (hand "Torrential Gearhulk")
+    (graveyard "Divination")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (action 2 precombat-main A cast "Torrential Gearhulk" ())
   (action 2 precombat-main A wait)
@@ -280,8 +304,11 @@
   (assert hand A - 0)
   (stop 2 postcombat-main))
 ; Mari, the Killing Quill
-(test "Mari, the Killing Quill: the opponent's Bears dies: exiled; your own Bears goes to the graveyard"
-  (player A (hand "Murder" "Murder") (battlefield "Mari, the Killing Quill" "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Mari, the Killing Quill: the opponent's Bears dies: exiled; your own Bears goes to the graveyard"
+  (player A (hand "Murder" "Murder")
+    (battlefield "Mari, the Killing Quill" "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Murder" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -311,7 +338,8 @@
   (assert hand A - 0)
   (assert permanents A "Treasure" 0)
   (stop 1 postcombat-main))
-(test "Mari, the Killing Quill: an Assassin with deathtouch: the Serra Angel blocking it dies, and is exiled"
+(test
+  "Mari, the Killing Quill: an Assassin with deathtouch: the Serra Angel blocking it dies, and is exiled"
   (player A (battlefield "Mari, the Killing Quill"))
   (player B (battlefield "Serra Angel"))
   (action 1 declare-attackers A attack "Mari, the Killing Quill")
@@ -328,7 +356,10 @@
   (assert life B 17)
   (stop 1 postcombat-main))
 (test "Kellogg, Dangerous Mind: five Treasures sacrificed take the opponent's Hill Giant"
-  (player A (hand "Brass's Bounty") (battlefield "Kellogg, Dangerous Mind" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Brass's Bounty")
+    (battlefield "Kellogg, Dangerous Mind" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Brass's Bounty" ())
   (action 1 precombat-main A wait)
@@ -340,7 +371,10 @@
   (assert permanents A "Treasure" 2)
   (stop 1 end))
 (test "Kellogg, Dangerous Mind: bounced before the ability resolves: no control gained (ruling)"
-  (player A (hand "Brass's Bounty") (battlefield "Kellogg, Dangerous Mind" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Brass's Bounty")
+    (battlefield "Kellogg, Dangerous Mind" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Unsummon") (battlefield "Hill Giant" "Island"))
   (action 1 precombat-main A cast "Brass's Bounty" ())
   (action 1 precombat-main A wait)
@@ -379,7 +413,8 @@
   (check 2 postcombat-main B (assert library A 41))
   (check 3 precombat-main A (assert hand A "Grizzly Bears" 1))
   (stop 3 precombat-main))
-(test "Powerbalance: the opponent's Ornithopter: your Memnite cast on their turn, timing ignored (ruling)"
+(test
+  "Powerbalance: the opponent's Ornithopter: your Memnite cast on their turn, timing ignored (ruling)"
   (player A (battlefield "Powerbalance") (library "Memnite"))
   (player B (hand "Ornithopter"))
   (choice A yes)
@@ -401,7 +436,9 @@
   (stop 1 postcombat-main))
 ; Scholar of New Horizons
 (test "Scholar of New Horizons: the opponent has more lands: the Plains found enters tapped"
-  (player A (hand "Scholar of New Horizons") (battlefield "Plains" "Plains") (library "Plains" "Mountain"))
+  (player A (hand "Scholar of New Horizons")
+    (battlefield "Plains" "Plains")
+    (library "Plains" "Mountain"))
   (player B (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Scholar of New Horizons" ())
   (action 1 precombat-main A wait)
@@ -417,7 +454,9 @@
   (assert library A 40)
   (stop 3 postcombat-main))
 (test "Scholar of New Horizons: the opponent has fewer lands: the Plains goes to the hand"
-  (player A (hand "Scholar of New Horizons") (battlefield "Plains" "Plains") (library "Plains" "Mountain"))
+  (player A (hand "Scholar of New Horizons")
+    (battlefield "Plains" "Plains")
+    (library "Plains" "Mountain"))
   (player B (battlefield "Mountain"))
   (action 1 precombat-main A cast "Scholar of New Horizons" ())
   (action 1 precombat-main A wait)
@@ -429,7 +468,9 @@
   (assert hand A "Plains" 1)
   (stop 3 postcombat-main))
 (test "Scholar of New Horizons: you may take it to the hand even with fewer lands (ruling)"
-  (player A (hand "Scholar of New Horizons") (battlefield "Plains" "Plains") (library "Plains" "Mountain"))
+  (player A (hand "Scholar of New Horizons")
+    (battlefield "Plains" "Plains")
+    (library "Plains" "Mountain"))
   (player B (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Scholar of New Horizons" ())
   (action 1 precombat-main A wait)
@@ -450,7 +491,8 @@
   (assert pt A "Grizzly Bears" 4 4)
   (stop 1 postcombat-main))
 (test "Fangs of Kalonia: Scholar's counter is doubled with the new one: four"
-  (player A (hand "Scholar of New Horizons" "Fangs of Kalonia") (battlefield "Plains" "Plains" "Forest" "Forest"))
+  (player A (hand "Scholar of New Horizons" "Fangs of Kalonia")
+    (battlefield "Plains" "Plains" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Scholar of New Horizons" ())
   (action 1 precombat-main A wait)
@@ -460,7 +502,9 @@
   (assert pt A "Scholar of New Horizons" 5 5)
   (stop 1 postcombat-main))
 (test "Fangs of Kalonia: overloaded, each creature you control, not the opponent's"
-  (player A (hand "Fangs of Kalonia") (battlefield "Grizzly Bears" "Llanowar Elves" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Fangs of Kalonia")
+    (battlefield "Grizzly Bears" "Llanowar Elves" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Fangs of Kalonia with overload" ())
   (action 1 precombat-main A wait)
@@ -469,14 +513,16 @@
   (assert counters "Hill Giant" "+1/+1" 0)
   (stop 1 postcombat-main))
 (test "Fangs of Kalonia: with Hardened Scales, 2 then 3 more: five (ruling)"
-  (player A (hand "Fangs of Kalonia") (battlefield "Hardened Scales" "Grizzly Bears" "Forest" "Forest"))
+  (player A (hand "Fangs of Kalonia")
+    (battlefield "Hardened Scales" "Grizzly Bears" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Fangs of Kalonia" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
   (assert counters "Grizzly Bears" "+1/+1" 5)
   (stop 1 postcombat-main))
 ; Ilharg, the Raze-Boar
-(test "Ilharg, the Raze-Boar: Craw Wurm put in attacking from the hand; back to the hand at the end step"
+(test
+  "Ilharg, the Raze-Boar: Craw Wurm put in attacking from the hand; back to the hand at the end step"
   (player A (hand "Craw Wurm") (battlefield "Ilharg, the Raze-Boar"))
   (player B)
   (choice A "Craw Wurm")
@@ -540,8 +586,10 @@
   (check 1 postcombat-main A (assert has B "Grizzly Bears" "deathtouch" yes))
   (assert life A 17)
   (stop 2 end))
-(test "Ghoulish Impetus: the enchanted Bears dies: it returns at the end step on the Lions, which must attack"
-  (player A (hand "Ghoulish Impetus" "Murder") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Ghoulish Impetus: the enchanted Bears dies: it returns at the end step on the Lions, which must attack"
+  (player A (hand "Ghoulish Impetus" "Murder")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears" "Savannah Lions"))
   (action 1 precombat-main A cast "Ghoulish Impetus" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -554,7 +602,8 @@
   (stop 2 end))
 ; Kogla and Yidaro
 (test "Kogla and Yidaro: trample and haste: it attacks the turn it enters"
-  (player A (hand "Kogla and Yidaro") (battlefield "Mountain" "Mountain" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Kogla and Yidaro")
+    (battlefield "Mountain" "Mountain" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "mode=1")
   (action 1 precombat-main A cast "Kogla and Yidaro" ())
@@ -563,7 +612,8 @@
   (assert life B 13)
   (stop 1 postcombat-main))
 (test "Kogla and Yidaro: it fights the opponent's Craw Wurm"
-  (player A (hand "Kogla and Yidaro") (battlefield "Mountain" "Mountain" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Kogla and Yidaro")
+    (battlefield "Mountain" "Mountain" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Craw Wurm"))
   (choice A "mode=2")
   (target A "Craw Wurm")
@@ -572,7 +622,8 @@
   (assert graveyard B "Craw Wurm" 1)
   (assert damage A "Kogla and Yidaro" 6)
   (stop 1 postcombat-main))
-(test "Kogla and Yidaro: discarded, it destroys Sol Ring, is shuffled into the library, and draws a card"
+(test
+  "Kogla and Yidaro: discarded, it destroys Sol Ring, is shuffled into the library, and draws a card"
   (player A (hand "Kogla and Yidaro") (battlefield "Mountain" "Mountain" "Forest" "Forest"))
   (player B (battlefield "Sol Ring"))
   (action 1 precombat-main A activate "{2}{R}{G}, Discard this card" ("Sol Ring"))
@@ -605,7 +656,8 @@
 ; Zenith Chronicler
 (test "Zenith Chronicler: the opponent casts two Boros Charms: you draw once"
   (player A (battlefield "Zenith Chronicler"))
-  (player B (hand "Boros Charm" "Boros Charm") (battlefield "Mountain" "Mountain" "Plains" "Plains"))
+  (player B (hand "Boros Charm" "Boros Charm")
+    (battlefield "Mountain" "Mountain" "Plains" "Plains"))
   (choice B "mode=1")
   (action 2 precombat-main B cast "Boros Charm" ((player A)))
   (action 2 precombat-main B wait)
@@ -615,8 +667,10 @@
   (assert hand A - 1)
   (assert hand B - 1)
   (stop 2 postcombat-main))
-(test "Zenith Chronicler: your own Watchwolf: the opponent draws, you don't; Grizzly Bears draws nothing"
-  (player A (hand "Watchwolf" "Grizzly Bears") (battlefield "Zenith Chronicler" "Forest" "Plains" "Forest" "Forest"))
+(test
+  "Zenith Chronicler: your own Watchwolf: the opponent draws, you don't; Grizzly Bears draws nothing"
+  (player A (hand "Watchwolf" "Grizzly Bears")
+    (battlefield "Zenith Chronicler" "Forest" "Plains" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -661,7 +715,8 @@
   (assert graveyard A "Aclazotz, Deepest Betrayal" 0)
   (stop 1 postcombat-main))
 ; Jeskai Ascendancy
-(test "Jeskai Ascendancy: a Shock after combat untaps the attacker and pumps it; loot a Memnite away"
+(test
+  "Jeskai Ascendancy: a Shock after combat untaps the attacker and pumps it; loot a Memnite away"
   (player A (hand "Shock" "Memnite") (battlefield "Jeskai Ascendancy" "Grizzly Bears" "Mountain"))
   (player B)
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -686,7 +741,8 @@
   (stop 1 postcombat-main))
 ; Pemmin's Aura
 (test "Pemmin's Aura: Prodigal Sorcerer pings, untaps, pings again"
-  (player A (hand "Pemmin's Aura") (battlefield "Prodigal Sorcerer" "Island" "Island" "Island" "Island"))
+  (player A (hand "Pemmin's Aura")
+    (battlefield "Prodigal Sorcerer" "Island" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Pemmin's Aura" ("Prodigal Sorcerer"))
   (action 1 precombat-main A wait)
@@ -699,7 +755,8 @@
   (assert life B 18)
   (stop 1 postcombat-main))
 (test "Pemmin's Aura: {1}: -1/+1 in response to Shock: the 1/3 Bears survives"
-  (player A (hand "Pemmin's Aura") (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island"))
+  (player A (hand "Pemmin's Aura")
+    (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Pemmin's Aura" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -712,7 +769,8 @@
   (assert damage A "Grizzly Bears" 2)
   (stop 2 postcombat-main))
 (test "Pemmin's Aura: {1}: +1/-1 until end of turn"
-  (player A (hand "Pemmin's Aura") (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island"))
+  (player A (hand "Pemmin's Aura")
+    (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Pemmin's Aura" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -724,7 +782,9 @@
   (stop 2 upkeep))
 ; Imoti, Celebrant of Bounty
 (test "Imoti, Celebrant of Bounty: its own cascade casts the Grizzly Bears under the Mountain"
-  (player A (hand "Imoti, Celebrant of Bounty") (battlefield "Forest" "Forest" "Forest" "Island" "Island") (library "Grizzly Bears" "Mountain"))
+  (player A (hand "Imoti, Celebrant of Bounty")
+    (battlefield "Forest" "Forest" "Forest" "Island" "Island")
+    (library "Grizzly Bears" "Mountain"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Imoti, Celebrant of Bounty" ())
@@ -734,7 +794,9 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 (test "Imoti, Celebrant of Bounty: Craw Wurm, mana value 6, has cascade"
-  (player A (hand "Craw Wurm") (battlefield "Imoti, Celebrant of Bounty" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Grizzly Bears" "Mountain"))
+  (player A (hand "Craw Wurm")
+    (battlefield "Imoti, Celebrant of Bounty" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Mountain"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Craw Wurm" ())
@@ -743,7 +805,9 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 (test "Imoti, Celebrant of Bounty: Hill Giant, mana value 4, has none"
-  (player A (hand "Hill Giant") (battlefield "Imoti, Celebrant of Bounty" "Mountain" "Mountain" "Mountain" "Mountain") (library "Grizzly Bears" "Mountain"))
+  (player A (hand "Hill Giant")
+    (battlefield "Imoti, Celebrant of Bounty" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Grizzly Bears" "Mountain"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Hill Giant" ())
@@ -753,8 +817,11 @@
   (assert library A 42)
   (stop 1 postcombat-main))
 ; Chulane, Teller of Tales
-(test "Chulane, Teller of Tales: a creature spell draws the Forest, put onto the battlefield; the land play is still there (ruling)"
-  (player A (hand "Grizzly Bears" "Plains") (battlefield "Chulane, Teller of Tales" "Forest" "Forest") (library "Forest"))
+(test
+  "Chulane, Teller of Tales: a creature spell draws the Forest, put onto the battlefield; the land play is still there (ruling)"
+  (player A (hand "Grizzly Bears" "Plains")
+    (battlefield "Chulane, Teller of Tales" "Forest" "Forest")
+    (library "Forest"))
   (player B)
   (choice A "Forest")
   (action 1 precombat-main A cast "Grizzly Bears" ())
@@ -812,8 +879,11 @@
   (assert pt A "Haughty Djinn" 1 4)
   (stop 1 postcombat-main))
 ; Echo of Eons
-(test "Echo of Eons: each player shuffles hand and graveyard in and draws seven; it stays in the graveyard (ruling)"
-  (player A (hand "Echo of Eons" "Grizzly Bears") (graveyard "Shock" "Memnite") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Echo of Eons: each player shuffles hand and graveyard in and draws seven; it stays in the graveyard (ruling)"
+  (player A (hand "Echo of Eons" "Grizzly Bears")
+    (graveyard "Shock" "Memnite")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Hill Giant") (graveyard "Savannah Lions"))
   (action 1 precombat-main A cast "Echo of Eons" ())
   (action 1 precombat-main A wait)
@@ -835,8 +905,13 @@
   (assert graveyard A - 0)
   (stop 1 postcombat-main))
 ; Cursed Totem
-(test "Cursed Totem: Prodigal Sorcerer and Llanowar Elves can't activate; Aether Spellbomb and crew can (ruling)"
-  (player A (battlefield "Cursed Totem" "Prodigal Sorcerer" "Llanowar Elves" "Aether Spellbomb" "Skysovereign, Consul Flagship" "Hill Giant" "Island"))
+(test
+  "Cursed Totem: Prodigal Sorcerer and Llanowar Elves can't activate; Aether Spellbomb and crew can (ruling)"
+  (player A
+    (battlefield "Cursed Totem" "Prodigal Sorcerer" "Llanowar Elves" "Aether Spellbomb"
+      "Skysovereign, Consul Flagship"
+      "Hill Giant"
+      "Island"))
   (player B)
   (action 1 precombat-main A check "{T}: This creature deals 1 damage" no)
   (action 1 precombat-main A check "{T}: Add {G}" no)
@@ -870,8 +945,10 @@
   (assert type "Forest" "land" yes)
   (assert counters "Wrenn and Realmbreaker" "loyalty" 5)
   (stop 3 postcombat-main))
-(test "Wrenn and Realmbreaker: -2: mill three, the Grizzly Bears among them to the hand, not Divination"
-  (player A (battlefield "Wrenn and Realmbreaker") (library "Memnite" "Shock" "Grizzly Bears" "Divination"))
+(test
+  "Wrenn and Realmbreaker: -2: mill three, the Grizzly Bears among them to the hand, not Divination"
+  (player A (battlefield "Wrenn and Realmbreaker")
+    (library "Memnite" "Shock" "Grizzly Bears" "Divination"))
   (player B)
   (choice A "Grizzly Bears")
   (action 1 precombat-main A activate "-2" ())
@@ -962,7 +1039,8 @@
   (stop 1 postcombat-main))
 ; Headless Rider
 (test "Headless Rider: Pyroclasm kills it, Gravedigger and Grizzly Bears: two Zombies"
-  (player A (hand "Pyroclasm") (battlefield "Headless Rider" "Gravedigger" "Grizzly Bears" "Mountain" "Mountain"))
+  (player A (hand "Pyroclasm")
+    (battlefield "Headless Rider" "Gravedigger" "Grizzly Bears" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Pyroclasm" ())
   (action 1 precombat-main A wait)
@@ -971,7 +1049,8 @@
   (stop 1 postcombat-main))
 ; Longshot, Rebel Bowman
 (test "Longshot, Rebel Bowman: Divination for {1}{U} deals 2 to the opponent; Grizzly Bears doesn't"
-  (player A (hand "Divination" "Grizzly Bears") (battlefield "Longshot, Rebel Bowman" "Island" "Island" "Forest" "Forest"))
+  (player A (hand "Divination" "Grizzly Bears")
+    (battlefield "Longshot, Rebel Bowman" "Island" "Island" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Divination" ())
   (action 1 precombat-main A wait)
@@ -999,8 +1078,11 @@
   (assert tapped - "Gravedigger" yes)
   (stop 2 postcombat-main))
 ; Worldsoul's Rage
-(test "Worldsoul's Rage: X 2: the Bears dies; a Forest from the hand and a Mountain from the graveyard, tapped"
-  (player A (hand "Worldsoul's Rage" "Forest") (graveyard "Mountain" "Plains") (battlefield "Mountain" "Mountain" "Forest" "Forest"))
+(test
+  "Worldsoul's Rage: X 2: the Bears dies; a Forest from the hand and a Mountain from the graveyard, tapped"
+  (player A (hand "Worldsoul's Rage" "Forest")
+    (graveyard "Mountain" "Plains")
+    (battlefield "Mountain" "Mountain" "Forest" "Forest"))
   (player B (battlefield "Grizzly Bears"))
   (choice A "X=2")
   (choice A "Forest")
@@ -1049,7 +1131,8 @@
   (stop 1 postcombat-main))
 ; Kabira Takedown
 (test "Kabira Takedown: three creatures you control: 3 damage kills Hill Giant"
-  (player A (hand "Kabira Takedown") (battlefield "Grizzly Bears" "Llanowar Elves" "Memnite" "Plains" "Plains"))
+  (player A (hand "Kabira Takedown")
+    (battlefield "Grizzly Bears" "Llanowar Elves" "Memnite" "Plains" "Plains"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Kabira Takedown" ("Hill Giant"))
   (action 1 precombat-main A wait)
@@ -1074,7 +1157,8 @@
   (stop 1 postcombat-main))
 ; Bred for the Hunt
 (test "Bred for the Hunt: the Scholar with a counter connects: a card; the Bears without one: none"
-  (player A (hand "Scholar of New Horizons") (battlefield "Bred for the Hunt" "Grizzly Bears" "Plains" "Plains"))
+  (player A (hand "Scholar of New Horizons")
+    (battlefield "Bred for the Hunt" "Grizzly Bears" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Scholar of New Horizons" ())
   (action 1 precombat-main A wait)
@@ -1095,7 +1179,9 @@
   (stop 1 postcombat-main))
 ; Ascend from Avernus
 (test "Ascend from Avernus: X 2 returns Grizzly Bears and Memnite, not Hill Giant; it is exiled"
-  (player A (hand "Ascend from Avernus") (graveyard "Grizzly Bears" "Memnite" "Hill Giant") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Ascend from Avernus")
+    (graveyard "Grizzly Bears" "Memnite" "Hill Giant")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Ascend from Avernus" ())
@@ -1181,7 +1267,8 @@
   (stop 1 postcombat-main))
 ; Vraska Joins Up
 (test "Vraska Joins Up: deathtouch counters on your creatures; legendary Mirri connects: a card"
-  (player A (hand "Vraska Joins Up") (battlefield "Mirri, Cat Warrior" "Grizzly Bears" "Swamp" "Forest"))
+  (player A (hand "Vraska Joins Up")
+    (battlefield "Mirri, Cat Warrior" "Grizzly Bears" "Swamp" "Forest"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Vraska Joins Up" ())
   (action 1 precombat-main A wait)
@@ -1194,7 +1281,8 @@
   (stop 1 postcombat-main))
 ; Nadir Kraken
 (test "Nadir Kraken: Divination draws two: paid twice, two counters and two Tentacles"
-  (player A (hand "Divination") (battlefield "Nadir Kraken" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Divination")
+    (battlefield "Nadir Kraken" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (choice A yes)
   (choice A yes)
@@ -1228,7 +1316,8 @@
   (stop 1 postcombat-main))
 ; Step Through
 (test "Step Through: returns your Bears and the opponent's Hill Giant to their owners' hands"
-  (player A (hand "Step Through") (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Step Through")
+    (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Step Through" ("Grizzly Bears" "Hill Giant"))
   (action 1 precombat-main A wait)
@@ -1246,7 +1335,8 @@
   (stop 1 postcombat-main))
 ; Champion of the Perished
 (test "Champion of the Perished: Gravedigger gives a counter, Grizzly Bears none"
-  (player A (hand "Gravedigger" "Grizzly Bears") (battlefield "Champion of the Perished" "Swamp" "Swamp" "Swamp" "Swamp" "Forest" "Forest"))
+  (player A (hand "Gravedigger" "Grizzly Bears")
+    (battlefield "Champion of the Perished" "Swamp" "Swamp" "Swamp" "Swamp" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Gravedigger" ())
   (action 1 precombat-main A wait)
@@ -1256,7 +1346,9 @@
   (stop 1 postcombat-main))
 ; Indulgent Aristocrat
 (test "Indulgent Aristocrat: the Bears sacrificed: a counter on each Vampire, not on the Elves"
-  (player A (battlefield "Indulgent Aristocrat" "Child of Night" "Grizzly Bears" "Llanowar Elves" "Swamp" "Swamp"))
+  (player A
+    (battlefield "Indulgent Aristocrat" "Child of Night" "Grizzly Bears" "Llanowar Elves" "Swamp"
+      "Swamp"))
   (player B)
   (choice A "Grizzly Bears")
   (action 1 precombat-main A activate "{2}, Sacrifice a creature" ())
@@ -1267,7 +1359,8 @@
   (assert counters "Llanowar Elves" "+1/+1" 0)
   (stop 1 postcombat-main))
 ; The Jolly Balloon Man
-(test "The Jolly Balloon Man: a 1/1 flying hasty Balloon copy of Craw Wurm attacks, sacrificed at the end step"
+(test
+  "The Jolly Balloon Man: a 1/1 flying hasty Balloon copy of Craw Wurm attacks, sacrificed at the end step"
   (player A (battlefield "The Jolly Balloon Man" "Craw Wurm" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{1}, {T}" ("Craw Wurm"))
@@ -1292,7 +1385,9 @@
   (stop 3 precombat-main))
 ; Aettir and Priwen
 (test "Aettir and Priwen: the equipped Bears is X/X for your life, changing with it"
-  (player A (battlefield "Aettir and Priwen" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A
+    (battlefield "Aettir and Priwen" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (hand "Lava Spike") (battlefield "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -1334,7 +1429,8 @@
   (stop 1 postcombat-main))
 ; Blade of the Bloodchief
 (test "Blade of the Bloodchief: on Vampire Nighthawk, a creature dies: two counters"
-  (player A (hand "Shock") (battlefield "Blade of the Bloodchief" "Vampire Nighthawk" "Mountain" "Mountain"))
+  (player A (hand "Shock")
+    (battlefield "Blade of the Bloodchief" "Vampire Nighthawk" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A activate "Equip" ("Vampire Nighthawk"))
   (action 1 precombat-main A wait)
@@ -1343,7 +1439,8 @@
   (assert counters "Vampire Nighthawk" "+1/+1" 2)
   (stop 1 postcombat-main))
 (test "Blade of the Bloodchief: on Grizzly Bears, a creature dies: one counter"
-  (player A (hand "Shock") (battlefield "Blade of the Bloodchief" "Grizzly Bears" "Mountain" "Mountain"))
+  (player A (hand "Shock")
+    (battlefield "Blade of the Bloodchief" "Grizzly Bears" "Mountain" "Mountain"))
   (player B (battlefield "Savannah Lions"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -1353,7 +1450,8 @@
   (stop 1 postcombat-main))
 ; Ivy Lane Denizen
 (test "Ivy Lane Denizen: Llanowar Elves enters: a counter on target creature; Memnite gives none"
-  (player A (hand "Llanowar Elves" "Memnite") (battlefield "Ivy Lane Denizen" "Grizzly Bears" "Forest"))
+  (player A (hand "Llanowar Elves" "Memnite")
+    (battlefield "Ivy Lane Denizen" "Grizzly Bears" "Forest"))
   (player B)
   (target A "Grizzly Bears")
   (action 1 precombat-main A cast "Llanowar Elves" ())
@@ -1365,7 +1463,8 @@
   (stop 1 postcombat-main))
 ; Teval, the Balanced Scale
 (test "Teval, the Balanced Scale: it attacks, mills three, returns the Forest: a Zombie Druid"
-  (player A (battlefield "Teval, the Balanced Scale") (library "Memnite" "Forest" "Shock" "Grizzly Bears"))
+  (player A (battlefield "Teval, the Balanced Scale")
+    (library "Memnite" "Forest" "Shock" "Grizzly Bears"))
   (player B)
   (choice A "Forest")
   (action 1 declare-attackers A attack "Teval, the Balanced Scale")
@@ -1378,7 +1477,13 @@
   (stop 1 postcombat-main))
 ; Thornbite Staff
 (test "Thornbite Staff: the equipped Bears pings, a creature dies, it untaps and pings again"
-  (player A (hand "Shock") (battlefield "Thornbite Staff" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Shock")
+    (battlefield "Thornbite Staff" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Memnite"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -1392,7 +1497,8 @@
   (assert life B 18)
   (stop 1 postcombat-main))
 ; More rulings
-(test "Powerbalance: the opponent's Fireball with X 1 has mana value 2: your Grizzly Bears is cast (ruling)"
+(test
+  "Powerbalance: the opponent's Fireball with X 1 has mana value 2: your Grizzly Bears is cast (ruling)"
   (player A (battlefield "Powerbalance") (library "Grizzly Bears"))
   (player B (hand "Fireball") (battlefield "Mountain" "Mountain"))
   (choice B "X=1")
@@ -1404,7 +1510,10 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 2 postcombat-main))
 (test "Kellogg, Dangerous Mind: the Hill Giant goes back when Kellogg leaves"
-  (player A (hand "Brass's Bounty") (battlefield "Kellogg, Dangerous Mind" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Brass's Bounty")
+    (battlefield "Kellogg, Dangerous Mind" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Unsummon") (battlefield "Hill Giant" "Island"))
   (action 1 precombat-main A cast "Brass's Bounty" ())
   (action 1 precombat-main A wait)
@@ -1418,7 +1527,8 @@
   (assert permanents A "Hill Giant" 0)
   (stop 2 postcombat-main))
 (test "Mari, the Killing Quill: Kellogg, a Mercenary, gets deathtouch and the hit-counter trigger"
-  (player A (hand "Murder") (battlefield "Mari, the Killing Quill" "Kellogg, Dangerous Mind" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Murder")
+    (battlefield "Mari, the Killing Quill" "Kellogg, Dangerous Mind" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Murder" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -1429,7 +1539,8 @@
   (assert hand A - 1)
   (assert permanents A "Treasure" 3)
   (stop 1 postcombat-main))
-(test "Pain for All: the creature bounced before the enters trigger resolves: its last power is used (ruling)"
+(test
+  "Pain for All: the creature bounced before the enters trigger resolves: its last power is used (ruling)"
   (player A (hand "Pain for All") (battlefield "Siege Mastodon" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Unsummon") (battlefield "Island"))
   (action 1 precombat-main A cast "Pain for All" ("Siege Mastodon"))
@@ -1461,8 +1572,11 @@
   (assert permanents A "Aclazotz, Deepest Betrayal" 1)
   (assert permanents A "Temple of the Dead" 0)
   (stop 3 postcombat-main))
-(test "Gandalf the White: Torrential Gearhulk's enters trigger twice: Bolt and Shock cast from the graveyard"
-  (player A (hand "Torrential Gearhulk") (graveyard "Lightning Bolt" "Shock") (battlefield "Gandalf the White" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Gandalf the White: Torrential Gearhulk's enters trigger twice: Bolt and Shock cast from the graveyard"
+  (player A (hand "Torrential Gearhulk")
+    (graveyard "Lightning Bolt" "Shock")
+    (battlefield "Gandalf the White" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (target A "Lightning Bolt" "Shock" (player B) (player B))
   (choice A yes)
@@ -1474,7 +1588,8 @@
   (assert exile - "Shock" 1)
   (stop 1 postcombat-main))
 (test "Teferi's Time Twist: a Spirit token exiled ceases to exist (ruling)"
-  (player A (hand "Staff of the Storyteller" "Teferi's Time Twist") (battlefield "Plains" "Plains" "Island" "Island"))
+  (player A (hand "Staff of the Storyteller" "Teferi's Time Twist")
+    (battlefield "Plains" "Plains" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Staff of the Storyteller" ())
   (action 1 precombat-main A wait)
@@ -1504,8 +1619,10 @@
   (assert library A 41)
   (assert life A 26)
   (stop 1 postcombat-main))
-(test "Flesh Duplicate: a copy of the opponent's Aclazotz dies: it doesn't return, not being a double-faced card (ruling)"
-  (player A (hand "Flesh Duplicate") (battlefield "Indulgent Aristocrat" "Island" "Island" "Swamp" "Swamp"))
+(test
+  "Flesh Duplicate: a copy of the opponent's Aclazotz dies: it doesn't return, not being a double-faced card (ruling)"
+  (player A (hand "Flesh Duplicate")
+    (battlefield "Indulgent Aristocrat" "Island" "Island" "Swamp" "Swamp"))
   (player B (battlefield "Aclazotz, Deepest Betrayal"))
   (choice A "Aclazotz, Deepest Betrayal")
   (action 1 precombat-main A cast "Flesh Duplicate" ())

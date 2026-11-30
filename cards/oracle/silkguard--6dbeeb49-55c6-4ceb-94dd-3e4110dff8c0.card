@@ -8,5 +8,6 @@
     (target ts (permanents (and creature (controlled-by you))) :up-to x)
     (for-each t ts (put-counters t +1/+1 1))
     (effect :end-of-turn
-      (affect (permanents (and (controlled-by you) (or (subtype aura) (subtype equipment) (and creature modified))))
+      (affect (permanents (and (controlled-by you)
+            (or (subtype aura) (subtype equipment) (and creature modified))))
         (add-ability (keyword hexproof))))))

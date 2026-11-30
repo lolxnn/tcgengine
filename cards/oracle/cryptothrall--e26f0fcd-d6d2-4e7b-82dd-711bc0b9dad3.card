@@ -6,4 +6,6 @@
   (pt 3 3)
   ; Protector — Other artifact creatures you control have hexproof.
   ; ("Protector" is a flavor word: no rules meaning.)
-  (static (affect (permanents (and artifact creature other (controlled-by you))) (add-ability (keyword hexproof)))))
+  (static
+    (affect (permanents (and artifact creature other (controlled-by you)))
+      (add-ability (keyword hexproof)))))

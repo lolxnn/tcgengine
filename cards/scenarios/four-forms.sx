@@ -1,7 +1,8 @@
 ; Overload (702.96), lands played from the graveyard (305.1), triggers doubled (603.2d), mana another
 ; permanent could produce (106.7). Written with the cards in view (2026-11-25).
 (test "Cyclonic Rift: overloaded, every nonland permanent not yours, hexproof too (702.96b)"
-  (player A (hand "Cyclonic Rift") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Grizzly Bears"))
+  (player A (hand "Cyclonic Rift")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Grizzly Bears"))
   (player B (battlefield "Gladecover Scout" "Serra Angel" "Plains"))
   (choice A "Cast with alternative cost")
   (action 1 precombat-main A cast "Cyclonic Rift" ())
@@ -18,7 +19,8 @@
   (assert permanents B "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 (test "Cyclonic Rift: with no legal target it can still be cast overloaded, not otherwise"
-  (player A (hand "Cyclonic Rift") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Cyclonic Rift")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Gladecover Scout"))
   (action 1 precombat-main A cast "Cyclonic Rift" ())
   (assert permanents B "Gladecover Scout" 0)
@@ -29,7 +31,8 @@
   (action 1 precombat-main A check "Cast Cyclonic Rift" no)
   (stop 1 postcombat-main))
 (test "Reverberate copies an overloaded spell: the copy is overloaded too (707.10)"
-  (player A (hand "Cyclonic Rift") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Cyclonic Rift")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Reverberate") (battlefield "Grizzly Bears" "Mountain" "Mountain"))
   (choice A "Cast with alternative cost")
   (action 1 precombat-main A cast "Cyclonic Rift" ())
@@ -59,7 +62,8 @@
   (assert permanents A "Fell Mire" 1)
   (stop 1 postcombat-main))
 (test "Roaming Throne: another Elf's enters trigger twice; a dies trigger of its type too (603.10a)"
-  (player A (hand "Roaming Throne" "Doomed Traveler") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Roaming Throne" "Doomed Traveler")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (choice A "Human")
   (action 1 precombat-main A cast "Roaming Throne" ())
@@ -70,7 +74,8 @@
   (assert permanents A "Spirit" 2)
   (stop 1 end))
 (test "Roaming Throne: a creature of another type isn't doubled"
-  (player A (hand "Roaming Throne" "Elvish Visionary") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Roaming Throne" "Elvish Visionary")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "Human")
   (action 1 precombat-main A cast "Roaming Throne" ())
@@ -112,7 +117,9 @@
   (assert permanents B "Grizzly Bears" 0)
   (stop 1 postcombat-main))
 (test "Winds of Abandon overloaded: a land for each creature, for its controller only"
-  (player A (hand "Winds of Abandon") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Grizzly Bears") (library "Forest"))
+  (player A (hand "Winds of Abandon")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Grizzly Bears")
+    (library "Forest"))
   (player B (battlefield "Serra Angel" "Savannah Lions") (library "Island" "Island" "Island"))
   (choice A "Cast with alternative cost")
   (target B "Island")
@@ -124,7 +131,8 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 (test "Street Spasm overloaded with {X}{X}: X damage to each creature without flying"
-  (player A (hand "Street Spasm") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Street Spasm")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Savannah Lions" "Serra Angel"))
   (choice A "Cast with alternative cost")
   (choice A "X=2")

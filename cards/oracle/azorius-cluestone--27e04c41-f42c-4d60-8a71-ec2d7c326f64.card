@@ -5,5 +5,4 @@
   ; {T}: Add {W} or {U}.
   (activated (cost (tap)) (add-mana you (one-of W U)))
   ; {W}{U}, {T}, Sacrifice this artifact: Draw a card.
-  (activated (cost {W}{U} (tap) (sacrifice s (permanents (is this))))
-    (draw you 1)))
+  (activated (cost {W}{U} (tap) (sacrifice s (permanents (is this)))) (draw you 1)))

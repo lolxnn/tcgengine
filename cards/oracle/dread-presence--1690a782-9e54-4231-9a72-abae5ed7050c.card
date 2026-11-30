@@ -8,8 +8,7 @@
   ; • You draw a card and you lose 1 life.
   ; • This creature deals 2 damage to any target and you gain 2 life.
   (triggered (enters x (and land (subtype swamp) (controlled-by you)))
-    (choose-one
-      (mode (draw you 1) (lose-life you 1))
+    (choose-one (mode (draw you 1) (lose-life you 1))
       (mode
         (target t any-target)
         (damage this 2 t)

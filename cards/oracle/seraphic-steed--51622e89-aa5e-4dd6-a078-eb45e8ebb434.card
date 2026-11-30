@@ -9,6 +9,7 @@
   (keyword lifelink)
   ; Whenever this creature attacks while saddled, create a 3/3 white Angel creature token with flying.
   (triggered (attacks x (and (is this) saddled))
-    (create-tokens 1 (token "Angel" (types creature) (subtypes angel) (colors white) (pt 3 3) (keyword flying))))
+    (create-tokens 1
+      (token "Angel" (types creature) (subtypes angel) (colors white) (pt 3 3) (keyword flying))))
   ; Saddle 4
   (keyword saddle 4))

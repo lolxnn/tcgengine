@@ -12,4 +12,6 @@
     (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= n)))) :by you :up-to 1)
     (for-each o c (play-free o :as-spell (mana-value <= n))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

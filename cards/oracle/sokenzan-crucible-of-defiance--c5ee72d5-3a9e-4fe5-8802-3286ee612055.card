@@ -5,8 +5,9 @@
   ; {T}: Add {R}.
   (activated (cost (tap)) (add-mana you {R}))
   ; Channel — {3}{R}, Discard this card: Create two 1/1 colorless Spirit creature tokens. They gain haste until end of turn. This ability costs {1} less to activate for each legendary creature you control.
-  (activated (cost {R} (mana-x (- 3 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
-                   (discard d (cards-in you hand (is this))))
+  (activated (cost {R}
+      (mana-x (- 3 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
+      (discard d (cards-in you hand (is this))))
     :zone hand
     (as toks (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (pt 1 1))))
     (effect :end-of-turn (affect toks (add-ability (keyword haste))))))

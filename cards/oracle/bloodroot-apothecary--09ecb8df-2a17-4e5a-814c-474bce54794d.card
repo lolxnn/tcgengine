@@ -11,8 +11,13 @@
     (target p (opponents))
     (together
       (create-treasures 1)
-      (create-tokens 1 (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))) :under p)))
+      (create-tokens 1
+        (token "Treasure"
+          (types artifact)
+          (subtypes treasure)
+          (activated (cost (tap) (sacrifice s (permanents (is this))))
+            (add-mana you (one-of W U B R G))))
+        :under p)))
   ; Whenever an opponent sacrifices a noncreature token, that player gets two poison counters.
   (triggered (sacrificed s (and token (not creature) (controlled-by (opponents))))
     (put-counters (controller-of s) poison 2)))

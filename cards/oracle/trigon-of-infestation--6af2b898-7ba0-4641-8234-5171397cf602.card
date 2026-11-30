@@ -8,4 +8,10 @@
   (activated (cost {G}{G} (tap)) (put-counters this charge 1))
   ; {2}, {T}, Remove a charge counter from this artifact: Create a 1/1 green Phyrexian Insect creature token with infect.
   (activated (cost {2} (tap) (remove-counters charge 1))
-    (create-tokens 1 (token "Phyrexian Insect" (types creature) (subtypes phyrexian insect) (colors green) (pt 1 1) (keyword infect)))))
+    (create-tokens 1
+      (token "Phyrexian Insect"
+        (types creature)
+        (subtypes phyrexian insect)
+        (colors green)
+        (pt 1 1)
+        (keyword infect)))))

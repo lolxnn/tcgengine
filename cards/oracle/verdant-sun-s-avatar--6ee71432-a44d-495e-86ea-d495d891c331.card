@@ -6,5 +6,4 @@
   (pt 5 5)
   ; Whenever this creature or another creature you control enters, you gain life equal to that creature's toughness.
   ; (Toughness read on resolution, last known if it left; ruling 2017-09-29.)
-  (triggered (enters x (and creature (controlled-by you)))
-    (gain-life you (toughness x))))
+  (triggered (enters x (and creature (controlled-by you))) (gain-life you (toughness x))))

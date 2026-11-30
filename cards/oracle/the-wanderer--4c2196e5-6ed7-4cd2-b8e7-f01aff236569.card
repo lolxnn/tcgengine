@@ -8,4 +8,6 @@
   (static (prevent (dealt-damage :to-player (p you) :noncombat)))
   (static (prevent (dealt-damage :to-object (o (and other (controlled-by you))) :noncombat)))
   ; −2: Exile target creature with power 4 or greater.
-  (loyalty-ability -2 (target t (permanents (and creature (power >= 4)))) (exile t)))
+  (loyalty-ability -2
+    (target t (permanents (and creature (power >= 4))))
+    (exile t)))

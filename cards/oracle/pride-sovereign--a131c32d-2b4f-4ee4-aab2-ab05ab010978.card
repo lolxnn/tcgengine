@@ -5,9 +5,10 @@
   (subtypes cat)
   (pt 2 2)
   ; This creature gets +1/+1 for each other Cat you control.
-  (static (affect this
-    (modify-pt (count (permanents (and (subtype cat) other (controlled-by you))))
-               (count (permanents (and (subtype cat) other (controlled-by you)))))))
+  (static
+    (affect this
+      (modify-pt (count (permanents (and (subtype cat) other (controlled-by you))))
+        (count (permanents (and (subtype cat) other (controlled-by you)))))))
   ; {W}, {T}, Exert this creature: Create two 1/1 white Cat creature tokens with lifelink.
   (activated (cost {W} (tap) (exert))
     (create-tokens 2

@@ -12,6 +12,5 @@
       (choose ls (permanents land) :by you :up-to 5)
       (untap ls)
       (effect :forever (affect you (no-max-hand-size)))
-      :else
-      (draw you x))
+      :else (draw you x))
     (exile this)))

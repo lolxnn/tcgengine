@@ -6,6 +6,6 @@
   (spell
     (if (some-player o (opponents) (< (life you) (life o))) (gain-life you 6))
     (if (some-player o (opponents)
-          (< (count (permanents (and creature (controlled-by you))))
-             (count (permanents (and creature (controlled-by o))))))
+        (< (count (permanents (and creature (controlled-by you))))
+          (count (permanents (and creature (controlled-by o))))))
       (create-tokens 3 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))))

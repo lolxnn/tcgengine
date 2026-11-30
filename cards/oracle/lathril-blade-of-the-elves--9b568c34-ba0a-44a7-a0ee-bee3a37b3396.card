@@ -9,9 +9,11 @@
   (keyword menace)
   ; Whenever Lathril deals combat damage to a player, create that many 1/1 green Elf Warrior creature tokens.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
-    (create-tokens n (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))
+    (create-tokens n
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))
   ; {T}, Tap ten untapped Elves you control: Each opponent loses 10 life and you gain 10 life.
   ; (Lathril, tapped for {T}, isn't one of the ten, rulings 2021-02-05.)
-  (activated (cost (tap) (tap-untapped e (permanents (and (subtype elf) other (controlled-by you))) :count 10))
+  (activated (cost (tap)
+      (tap-untapped e (permanents (and (subtype elf) other (controlled-by you))) :count 10))
     (together (for-each o (opponents) (lose-life o 10)))
     (gain-life you 10)))

@@ -9,7 +9,10 @@
   ; • Until end of turn, this creature becomes a Bird with base power and toughness 2/2 and gains flying.
   ; • Until end of turn, this creature becomes a Plant with base power and toughness 0/8.
   (activated (cost {G}) :once-each-turn
-    (choose-one
-      (mode (effect :end-of-turn (affect this (set-subtypes rhino) (set-base-pt 4 4) (add-ability (keyword trample)))))
-      (mode (effect :end-of-turn (affect this (set-subtypes bird) (set-base-pt 2 2) (add-ability (keyword flying)))))
+    (choose-one (mode
+        (effect :end-of-turn
+          (affect this (set-subtypes rhino) (set-base-pt 4 4) (add-ability (keyword trample)))))
+      (mode
+        (effect :end-of-turn
+          (affect this (set-subtypes bird) (set-base-pt 2 2) (add-ability (keyword flying)))))
       (mode (effect :end-of-turn (affect this (set-subtypes plant) (set-base-pt 0 8)))))))

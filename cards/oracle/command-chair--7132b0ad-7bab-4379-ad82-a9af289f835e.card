@@ -9,4 +9,5 @@
   ; {T}: Add X mana of any one color, where X is the greatest mana value among commanders you control.
   ; (Ruling: any commanders you control, on the battlefield.)
   (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :times (max-over c (permanents (and commander (controlled-by you))) (mana-value c)))))
+    (add-mana you (one-of W U B R G)
+      :times (max-over c (permanents (and commander (controlled-by you))) (mana-value c)))))

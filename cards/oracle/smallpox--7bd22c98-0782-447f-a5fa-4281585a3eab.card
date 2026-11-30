@@ -6,6 +6,12 @@
   ; sacrifices a land of their choice.
   (spell
     (each-player p (lose-life p 1))
-    (each-player p (choose d (cards-in p hand) :by p) (discard d))
-    (each-player p (choose c (permanents (and creature (controlled-by p))) :by p) (sacrifice c))
-    (each-player p (choose l (permanents (and land (controlled-by p))) :by p) (sacrifice l))))
+    (each-player p
+      (choose d (cards-in p hand) :by p)
+      (discard d))
+    (each-player p
+      (choose c (permanents (and creature (controlled-by p))) :by p)
+      (sacrifice c))
+    (each-player p
+      (choose l (permanents (and land (controlled-by p))) :by p)
+      (sacrifice l))))

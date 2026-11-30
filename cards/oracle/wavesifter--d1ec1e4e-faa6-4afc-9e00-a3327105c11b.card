@@ -7,6 +7,8 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, investigate twice.
-  (triggered (enters x (is this)) (investigate) (investigate))
+  (triggered (enters x (is this))
+    (investigate)
+    (investigate))
   ; Evoke {G}{U}
   (keyword evoke {G}{U}))

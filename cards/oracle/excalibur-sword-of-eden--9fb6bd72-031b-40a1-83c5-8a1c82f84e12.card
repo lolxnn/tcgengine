@@ -7,9 +7,12 @@
   ; This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)
   (static :zone stack
     (cost-reduction (is this)
-      (sum-over c (permanents (and (or artifact (supertype legendary) (subtype saga)) (controlled-by you)))
+      (sum-over c
+        (permanents (and (or artifact (supertype legendary) (subtype saga)) (controlled-by you)))
         (mana-value c))))
   ; Equipped creature gets +10/+0 and has vigilance.
   (static (affect (enchanted) (modify-pt 10 0) (add-ability (keyword vigilance))))
   ; Equip legendary creature {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (supertype legendary) (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
+    (attach this t)))

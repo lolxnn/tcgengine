@@ -9,8 +9,7 @@
   (triggered (attacks x (is this))
     (target t (objects graveyard any) :up-to 1)
     (as e (exile t))
-    (if (exists (objects exile (and (is e) artifact)))
-      (create-treasures 1)))
+    (if (exists (objects exile (and (is e) artifact))) (create-treasures 1)))
   ; Whenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life.
   (triggered (casts s any :by you) :if (>= (mana-spent s :from (subtype treasure)) 1)
     (draw you 1)

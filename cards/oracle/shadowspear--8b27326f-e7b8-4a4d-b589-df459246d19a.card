@@ -5,10 +5,18 @@
   (types artifact)
   (subtypes equipment)
   ; Equipped creature gets +1/+1 and has trample and lifelink.
-  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword trample)) (add-ability (keyword lifelink))))
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (keyword trample))
+      (add-ability (keyword lifelink))))
   ; {1}: Permanents your opponents control lose hexproof and indestructible until end of turn.
   (activated (cost {1})
     (effect :end-of-turn
-      (affect (permanents (controlled-by (opponents))) (lose-ability hexproof) (lose-ability indestructible))))
+      (affect (permanents (controlled-by (opponents)))
+        (lose-ability hexproof)
+        (lose-ability indestructible))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

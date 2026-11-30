@@ -5,4 +5,5 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {3}, {T}: Add {B} for each basic Swamp you control.
   (activated (cost {3} (tap))
-    (add-mana you {B} :times (count (permanents (and (supertype basic) (subtype swamp) (controlled-by you)))))))
+    (add-mana you {B}
+      :times (count (permanents (and (supertype basic) (subtype swamp) (controlled-by you)))))))

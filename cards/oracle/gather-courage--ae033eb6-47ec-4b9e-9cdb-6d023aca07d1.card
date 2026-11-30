@@ -5,4 +5,6 @@
   ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
   (keyword convoke)
   ; Target creature gets +2/+2 until end of turn.
-  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 2)))))
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2)))))

@@ -10,4 +10,6 @@
       (choose c (cards-in you hand) :by you :hidden)
       (discard c)))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

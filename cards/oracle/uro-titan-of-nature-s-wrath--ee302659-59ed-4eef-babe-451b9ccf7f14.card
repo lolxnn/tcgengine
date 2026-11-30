@@ -6,8 +6,7 @@
   (subtypes elder giant)
   (pt 6 6)
   ; When Uro enters, sacrifice it unless it escaped.
-  (triggered (enters x (is this))
-    (if (holds this (not (cast-via escape))) (sacrifice this)))
+  (triggered (enters x (is this)) (if (holds this (not (cast-via escape))) (sacrifice this)))
   ; Whenever Uro enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.
   (triggered (enters x (is this))
     (gain-life you 3)
@@ -20,4 +19,5 @@
     (choose c (cards-in you hand land) :by you :up-to 1)
     (move c :to battlefield))
   ; Escape—{G}{G}{U}{U}, Exile five other cards from your graveyard.
-  (keyword escape (cost {G}{G}{U}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))
+  (keyword escape
+    (cost {G}{G}{U}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

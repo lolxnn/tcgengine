@@ -6,9 +6,12 @@
   ; This spell costs {X} less to cast, where X is the greatest power among creatures you control.
   ; (A negative power counts as 0, 107.1b.)
   (static :zone stack
-    (cost-reduction (is this) (max-over c (permanents (and creature (power > 0) (controlled-by you))) (power c))))
+    (cost-reduction (is this)
+      (max-over c (permanents (and creature (power > 0) (controlled-by you))) (power c))))
   ; {T}: Add {G}{G}. You gain 2 life.
-  (activated (cost (tap)) (add-mana you {G}{G}) (gain-life you 2))
+  (activated (cost (tap))
+    (add-mana you {G}{G})
+    (gain-life you 2))
   ; Whenever a nontoken creature you control enters, put a +1/+1 counter on it and draw a card.
   (triggered (enters x (and creature (not token) (controlled-by you)))
     (put-counters x +1/+1 1)

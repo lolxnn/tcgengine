@@ -7,10 +7,7 @@
   ; The spells are cast one at a time during the resolution, in any order (rulings): one chance
   ; per nonland card exiled, each among the cards still in exile.
   (spell
-    (as ex
-      (for-each p (opponents)
-        (as e (exile (library-until p (not land))))
-        (yield e)))
+    (as ex (for-each p (opponents) (as e (exile (library-until p (not land)))) (yield e)))
     (for-each i (objects exile (and (is ex) (not land)))
       (choose c (objects exile (and (is ex) (not land))) :by you :up-to 1)
       (for-each o c (play-free o))))

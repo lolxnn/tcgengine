@@ -8,4 +8,5 @@
   (keyword flying)
   ; If a triggered ability of another Elemental you control triggers, it triggers an additional time.
   (static
-    (trigger-mod any :of (permanents (and (subtype elemental) other (controlled-by you))) (additional 1))))
+    (trigger-mod any :of (permanents (and (subtype elemental) other (controlled-by you)))
+      (additional 1))))

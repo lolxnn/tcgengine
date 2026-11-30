@@ -5,4 +5,6 @@
   (subtypes sliver)
   (pt 2 2)
   ; Sliver creatures you control have menace.
-  (static (affect (permanents (and creature (subtype sliver) (controlled-by you))) (add-ability (keyword menace)))))
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword menace)))))

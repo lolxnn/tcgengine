@@ -8,8 +8,9 @@
   (keyword flying)
   ; When this creature enters, return target permanent card with mana value 2 or less from your graveyard to the battlefield.
   (triggered (enters x (is this))
-    (target t (cards-in you graveyard
-      (and (or artifact creature enchantment land planeswalker battle) (mana-value <= 2))))
+    (target t
+      (cards-in you graveyard
+        (and (or artifact creature enchantment land planeswalker battle) (mana-value <= 2))))
     (move t :to battlefield))
   ; Foretell {3}{W}
   (keyword foretell (cost {3}{W})))

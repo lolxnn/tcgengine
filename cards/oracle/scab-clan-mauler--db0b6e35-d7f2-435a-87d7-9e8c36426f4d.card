@@ -5,6 +5,9 @@
   (subtypes human berserker)
   (pt 1 1)
   ; Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)
-  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 2))))
+  (static
+    (replace (enters h (is this))
+      :if (dealt-damage-this-turn (opponents))
+      (modify (with-counters +1/+1 2))))
   ; Trample
   (keyword trample))

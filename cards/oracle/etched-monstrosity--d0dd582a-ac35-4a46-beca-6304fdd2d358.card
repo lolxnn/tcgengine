@@ -7,4 +7,6 @@
   ; This creature enters with five -1/-1 counters on it.
   ; {W}{U}{B}{R}{G}, Remove five -1/-1 counters from this creature: Target player draws three cards.
   (static (replace (enters h (is this)) (modify (with-counters -1/-1 5))))
-  (activated (cost {W}{U}{B}{R}{G} (remove-counters -1/-1 5)) (target p (players)) (draw p 3)))
+  (activated (cost {W}{U}{B}{R}{G} (remove-counters -1/-1 5))
+    (target p (players))
+    (draw p 3)))

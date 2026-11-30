@@ -11,9 +11,10 @@
   (triggered (one-or-more (dealt-damage :source (s creature) :to-player (p you) :combat))
     (together
       (for-each o (opponents)
-        (as dealt (for-each c (permanents (and creature (controlled-by o)))
-          (if (> (this-turn (dealt-damage :source (s (is c)) :to-player (p you) :combat)) 0)
-            (yield c))))
+        (as dealt
+          (for-each c (permanents (and creature (controlled-by o)))
+            (if (> (this-turn (dealt-damage :source (s (is c)) :to-player (p you) :combat)) 0)
+              (yield c))))
         (choose v dealt :by o)
         (sacrifice v)))
     (the-ring-tempts-you))

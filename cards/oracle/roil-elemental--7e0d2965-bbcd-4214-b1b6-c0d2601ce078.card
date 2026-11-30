@@ -9,5 +9,4 @@
   ; long as you control this creature.
   (triggered (enters x (and land (controlled-by you)))
     (target t creature-permanent)
-    (may :by you
-      (effect (:while (holds this (controlled-by you))) (affect t (control you))))))
+    (may :by you (effect (:while (holds this (controlled-by you))) (affect t (control you))))))

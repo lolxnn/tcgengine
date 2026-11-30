@@ -8,5 +8,4 @@
   ; Rapid Regeneration — The Swarmlord enters with two +1/+1 counters on it for each time you've cast your commander from the command zone this game.
   (static (replace (enters h (is this)) (modify (with-counters +1/+1 (* 2 (commander-casts you))))))
   ; Xenos Cunning — Whenever a creature you control with a counter on it dies, draw a card.
-  (triggered (dies x (and creature (controlled-by you) (counters any >= 1)))
-    (draw you 1)))
+  (triggered (dies x (and creature (controlled-by you) (counters any >= 1))) (draw you 1)))

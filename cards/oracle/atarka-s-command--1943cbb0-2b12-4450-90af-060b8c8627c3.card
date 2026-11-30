@@ -8,8 +8,7 @@
   ; • You may put a land card from your hand onto the battlefield.
   ; • Creatures you control get +1/+1 and gain reach until end of turn.
   (spell
-    (choose-one :count 2
-      (mode (effect :end-of-turn (affect (opponents) (cant-gain-life))))
+    (choose-one :count 2 (mode (effect :end-of-turn (affect (opponents) (cant-gain-life))))
       (mode (together (for-each p (opponents) (damage this 3 p))))
       (mode
         (choose c (cards-in you hand land) :by you :up-to 1)

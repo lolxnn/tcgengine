@@ -13,6 +13,5 @@
     (if (>= (life p) (life q))
       (create-tokens 1 (token "Horror" (types artifact creature) (subtypes horror) (pt 0 0))
         :pt ((- (life p) (life q)) (- (life p) (life q))))
-      :else
-      (create-tokens 1 (token "Horror" (types artifact creature) (subtypes horror) (pt 0 0))
+      :else (create-tokens 1 (token "Horror" (types artifact creature) (subtypes horror) (pt 0 0))
         :pt ((- (life q) (life p)) (- (life q) (life p)))))))

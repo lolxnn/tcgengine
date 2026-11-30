@@ -4,4 +4,7 @@
   (types creature)
   (subtypes phyrexian construct)
   ; Slag Fiend's power and toughness are each equal to the number of artifact cards in all graveyards.
-  (static (affect this (cda-pt (count (cards-in (players) graveyard artifact)) (count (cards-in (players) graveyard artifact))))))
+  (static
+    (affect this
+      (cda-pt (count (cards-in (players) graveyard artifact))
+        (count (cards-in (players) graveyard artifact))))))

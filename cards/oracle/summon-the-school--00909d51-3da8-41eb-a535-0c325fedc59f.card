@@ -4,7 +4,11 @@
   (types kindred sorcery)
   (subtypes merfolk)
   ; Create two 1/1 blue Merfolk Wizard creature tokens.
-  (spell (create-tokens 2 (token "Merfolk Wizard" (types creature) (subtypes merfolk wizard) (colors blue) (pt 1 1))))
+  (spell
+    (create-tokens 2
+      (token "Merfolk Wizard" (types creature) (subtypes merfolk wizard) (colors blue) (pt 1 1))))
   ; Tap four untapped Merfolk you control: Return this card from your graveyard to your hand.
-  (activated (cost (tap-untapped s (permanents (and (subtype merfolk) (controlled-by you))) :count 4)) :zone graveyard
+  (activated (cost (tap-untapped s (permanents (and (subtype merfolk) (controlled-by you)))
+        :count 4))
+    :zone graveyard
     (move this :to hand)))

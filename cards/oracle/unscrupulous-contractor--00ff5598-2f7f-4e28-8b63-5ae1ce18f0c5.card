@@ -6,10 +6,8 @@
   (pt 3 2)
   ; When this creature enters, you may sacrifice a creature. When you do, target player draws two cards and loses 2 life.
   (triggered (enters x (is this))
-    (as paid (pay (cost (sacrifice s (permanents (and creature (controlled-by you))))) :by you :optional))
-    (if paid
-      (reflexive (target p (players))
-        (draw p 2)
-        (lose-life p 2))))
+    (as paid
+      (pay (cost (sacrifice s (permanents (and creature (controlled-by you))))) :by you :optional))
+    (if paid (reflexive (target p (players)) (draw p 2) (lose-life p 2))))
   ; Plot {2}{B}
   (keyword plot (cost {2}{B})))

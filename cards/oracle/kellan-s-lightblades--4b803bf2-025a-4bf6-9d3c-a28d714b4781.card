@@ -7,7 +7,4 @@
   ; Kellan's Lightblades deals 3 damage to target attacking or blocking creature. If this spell was bargained, destroy that creature instead.
   (spell
     (target t (permanents (and creature (or attacking blocking))))
-    (if (holds this (cast-via bargain))
-      (destroy t)
-      :else
-      (damage this 3 t))))
+    (if (holds this (cast-via bargain)) (destroy t) :else (damage this 3 t))))

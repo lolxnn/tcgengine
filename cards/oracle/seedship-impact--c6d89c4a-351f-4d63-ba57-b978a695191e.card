@@ -10,7 +10,9 @@
     (destroy t)
     (if (was t (mana-value <= 2))
       (create-tokens 1
-        (token "Lander" (types artifact) (subtypes lander)
+        (token "Lander"
+          (types artifact)
+          (subtypes lander)
           (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
             (search c you library (and land (supertype basic)) 1)
             (move c :to battlefield :tapped)

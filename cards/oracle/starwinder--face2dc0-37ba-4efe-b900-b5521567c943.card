@@ -5,7 +5,8 @@
   (subtypes leviathan)
   (pt 7 7)
   ; Whenever a creature you control deals combat damage to a player, you may draw that many cards.
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+      :combat :amount n)
     (may :by you (draw you n)))
   ; Warp {2}{U}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
   (keyword warp (cost {2}{U}{U})))

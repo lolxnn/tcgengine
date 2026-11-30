@@ -5,6 +5,7 @@
   ; At the beginning of each player's upkeep, that player sacrifices a non-Zombie creature of their choice.
   ; At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
   (triggered (step-begins upkeep)
-    (choose c (permanents (and creature (not (subtype zombie)) (controlled-by (active-player)))) :by (active-player))
+    (choose c (permanents (and creature (not (subtype zombie)) (controlled-by (active-player))))
+      :by (active-player))
     (sacrifice c))
   (triggered (step-begins end) :if (not (exists (permanents creature))) (sacrifice this)))

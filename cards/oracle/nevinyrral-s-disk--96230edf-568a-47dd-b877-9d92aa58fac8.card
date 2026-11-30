@@ -5,5 +5,4 @@
   ; This artifact enters tapped.
   (static (replace (enters h (is this)) (modify tapped)))
   ; {1}, {T}: Destroy all artifacts, creatures, and enchantments.
-  (activated (cost {1} (tap))
-    (destroy (permanents (or artifact creature enchantment)))))
+  (activated (cost {1} (tap)) (destroy (permanents (or artifact creature enchantment)))))

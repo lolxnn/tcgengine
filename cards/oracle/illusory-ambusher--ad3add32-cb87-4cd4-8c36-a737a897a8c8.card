@@ -7,5 +7,4 @@
   ; Flash (You may cast this spell any time you could cast an instant.)
   (keyword flash)
   ; Whenever this creature is dealt damage, draw that many cards.
-  (triggered (dealt-damage :to-object (o (is this)) :amount n)
-    (draw you n)))
+  (triggered (dealt-damage :to-object (o (is this)) :amount n) (draw you n)))

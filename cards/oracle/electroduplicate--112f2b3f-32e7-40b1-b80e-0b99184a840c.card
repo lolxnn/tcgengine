@@ -7,6 +7,6 @@
     (target t (permanents (and creature (controlled-by you))))
     (create-token-copy t
       :except ((add-ability (keyword haste))
-               (add-ability (triggered (step-begins end) (sacrifice this))))))
+        (add-ability (triggered (step-begins end) (sacrifice this))))))
   ; Flashback {2}{R}{R}
   (keyword flashback {2}{R}{R}))

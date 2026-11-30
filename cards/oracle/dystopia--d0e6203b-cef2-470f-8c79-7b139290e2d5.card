@@ -9,5 +9,6 @@
     (if (not paid) (sacrifice this)))
   ; At the beginning of each player's upkeep, that player sacrifices a green or white permanent of their choice.
   (triggered (step-begins upkeep)
-    (choose c (permanents (and (or (color green) (color white)) (controlled-by (active-player)))) :by (active-player))
+    (choose c (permanents (and (or (color green) (color white)) (controlled-by (active-player))))
+      :by (active-player))
     (sacrifice c)))

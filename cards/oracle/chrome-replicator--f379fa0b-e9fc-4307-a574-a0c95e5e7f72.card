@@ -7,6 +7,6 @@
   ; When this creature enters, if you control two or more nonland, nontoken permanents with the same name as one another, create a 4/4 colorless Construct artifact creature token.
   (triggered (enters x (is this))
     :if (>= (max-over a (permanents (and (not land) (not token) (controlled-by you)))
-              (count (permanents (and (not land) (not token) (controlled-by you) (same-name-as a)))))
-            2)
+        (count (permanents (and (not land) (not token) (controlled-by you) (same-name-as a)))))
+      2)
     (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 4 4)))))

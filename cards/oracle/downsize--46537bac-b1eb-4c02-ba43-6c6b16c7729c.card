@@ -9,4 +9,5 @@
   ; Overload {2}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {2}{U})
   (spell :via overload
-    (effect :end-of-turn (affect (permanents (and creature (not (controlled-by you)))) (modify-pt -4 0)))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (not (controlled-by you)))) (modify-pt -4 0)))))

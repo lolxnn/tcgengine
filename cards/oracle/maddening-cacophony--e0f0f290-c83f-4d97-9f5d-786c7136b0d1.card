@@ -8,7 +8,4 @@
   (spell
     (together
       (for-each p (opponents)
-        (if (kicked)
-          (mill p (/ (+ (count (cards-in p library)) 1) 2))
-          :else
-          (mill p 8))))))
+        (if (kicked) (mill p (/ (+ (count (cards-in p library)) 1) 2)) :else (mill p 8))))))

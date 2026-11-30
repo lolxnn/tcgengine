@@ -8,4 +8,5 @@
   (triggered (enters x (and land (controlled-by you)))
     (if (>= (count (permanents (and land (controlled-by you)))) 6)
       (create-token-copy this)
-      :else (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))))
+      :else (create-tokens 1
+        (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))))

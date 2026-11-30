@@ -8,6 +8,7 @@
   ; (Promised or not is announced before the targets are chosen, 601.2b-c.)
   (spell
     (target ts (permanents (or artifact enchantment))
-      :count (+ 1 (count (when (holds this (cast-via gift)) (except (players) (except (players) you))))))
+      :count (+ 1
+        (count (when (holds this (cast-via gift)) (except (players) (except (players) you))))))
     (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
     (destroy ts)))

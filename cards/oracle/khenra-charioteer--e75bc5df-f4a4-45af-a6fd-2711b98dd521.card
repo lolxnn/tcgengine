@@ -7,4 +7,5 @@
   ; Trample
   (keyword trample)
   ; Other creatures you control have trample.
-  (static (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample)))))
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword trample)))))

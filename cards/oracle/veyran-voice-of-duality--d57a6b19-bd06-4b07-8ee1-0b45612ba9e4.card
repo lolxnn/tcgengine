@@ -12,5 +12,9 @@
     (effect :end-of-turn (affect this (modify-pt 1 1))))
   ; If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   (static
-    (trigger-mod (casts s (or instant sorcery) :by you) :of (permanents (controlled-by you)) (additional 1))
-    (trigger-mod (copies c (or instant sorcery) :by you) :of (permanents (controlled-by you)) (additional 1))))
+    (trigger-mod (casts s (or instant sorcery) :by you)
+      :of (permanents (controlled-by you))
+      (additional 1))
+    (trigger-mod (copies c (or instant sorcery) :by you)
+      :of (permanents (controlled-by you))
+      (additional 1))))

@@ -12,6 +12,6 @@
   ; (Intervening if: checked again on resolution, ruling 2021-04-16.)
   (triggered (enters x land :under (p (opponents)))
     :if (> (count (permanents (and land (controlled-by p))))
-           (count (permanents (and land (controlled-by you)))))
+      (count (permanents (and land (controlled-by you)))))
     (choose c (cards-in you hand land) :by you :up-to 1)
     (move c :to battlefield)))

@@ -6,4 +6,6 @@
   (subtypes merfolk druid)
   (pt 3 3)
   ; Landfall — Whenever a land you control enters, you gain 1 life and draw a card.
-  (triggered (enters x (and land (controlled-by you))) (gain-life you 1) (draw you 1)))
+  (triggered (enters x (and land (controlled-by you)))
+    (gain-life you 1)
+    (draw you 1)))

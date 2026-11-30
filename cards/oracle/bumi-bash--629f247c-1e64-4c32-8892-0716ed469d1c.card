@@ -6,8 +6,7 @@
   ; • Bumi Bash deals damage equal to the number of lands you control to target creature.
   ; • Destroy target land creature or nonbasic land.
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (target t creature-permanent)
         (damage this (count (permanents (and land (controlled-by you)))) t))
       (mode

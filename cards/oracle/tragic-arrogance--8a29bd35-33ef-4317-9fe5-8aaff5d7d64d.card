@@ -12,6 +12,9 @@
         (choose c (permanents (and creature (controlled-by p))) :by you)
         (choose e (permanents (and enchantment (controlled-by p))) :by you)
         (choose w (permanents (and planeswalker (controlled-by p))) :by you)
-        (sacrifice
-          (permanents
-            (and (not land) (controlled-by p) (not (is a)) (not (is c)) (not (is e)) (not (is w)))))))))
+        (sacrifice (permanents (and (not land)
+              (controlled-by p)
+              (not (is a))
+              (not (is c))
+              (not (is e))
+              (not (is w)))))))))

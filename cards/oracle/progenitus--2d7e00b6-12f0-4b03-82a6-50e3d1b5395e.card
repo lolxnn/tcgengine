@@ -10,4 +10,8 @@
   ; If Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead.
   (static :zone any
     (replace (moves h (is this) :to graveyard)
-      (instead (let o (owner-of h)) (reveal h) (move h :to library) (shuffle o)))))
+      (instead
+        (let o (owner-of h))
+        (reveal h)
+        (move h :to library)
+        (shuffle o)))))

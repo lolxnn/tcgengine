@@ -14,7 +14,9 @@
         (target e (permanents (and (subtype elf) (controlled-by you))))
         (create-token-copy e))
       (mode
-        (target cs (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)) :up-to 2 :min 1)
+        (target cs
+          (cards-in you graveyard (or artifact battle creature enchantment land planeswalker))
+          :up-to 2 :min 1)
         (move cs :to hand))
       (mode
         (target t (permanents (or creature enchantment)))

@@ -5,5 +5,6 @@
   ; Target artifact or creature gains hexproof and indestructible until end of turn. Scry 1.
   (spell
     (target t (permanents (or artifact creature)))
-    (effect :end-of-turn (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
     (scry you 1)))

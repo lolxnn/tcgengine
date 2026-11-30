@@ -8,8 +8,7 @@
   ; • Exile all enchantments.
   ; • Exile all planeswalkers.
   (spell
-    (choose-one
-      (mode (exile (permanents artifact)))
+    (choose-one (mode (exile (permanents artifact)))
       (mode (exile (permanents creature)))
       (mode (exile (permanents enchantment)))
       (mode (exile (permanents planeswalker))))))

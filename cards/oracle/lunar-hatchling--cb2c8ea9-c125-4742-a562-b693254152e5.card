@@ -11,6 +11,5 @@
   (keyword typecycling (and land (supertype basic)) {2})
   ; Escape—{4}{G}{U}, Exile a land you control, Exile five other cards from your graveyard.
   (keyword escape
-    (cost {4}{G}{U}
-      (exile-from l (permanents (and land (controlled-by you))))
+    (cost {4}{G}{U} (exile-from l (permanents (and land (controlled-by you))))
       (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

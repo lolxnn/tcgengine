@@ -9,5 +9,7 @@
   ; Lieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.
   (triggered (step-begins beginning-of-combat :of you)
     :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
-    (as tok (create-tokens 1 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
+    (as tok
+      (create-tokens 1
+        (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
     (effect :end-of-turn (affect tok (add-ability (keyword haste))))))

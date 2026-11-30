@@ -6,9 +6,13 @@
   (subtypes zombie warrior)
   (pt 3 3)
   ; Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)
-  (triggered (dies x (and (subtype zombie) other (controlled-by you))) :if (not (was x (has decayed)))
-    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2) (keyword decayed))))
+  (triggered (dies x (and (subtype zombie) other (controlled-by you)))
+    :if (not (was x (has decayed)))
+    (create-tokens 1
+      (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2) (keyword decayed))))
   ; At the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.
   (triggered (step-begins end :of you)
-    (as paid (pay (cost (sacrifice s (permanents (and (subtype zombie) (controlled-by you))))) :by you :optional))
+    (as paid
+      (pay (cost (sacrifice s (permanents (and (subtype zombie) (controlled-by you)))))
+        :by you :optional))
     (if paid (draw you 1))))

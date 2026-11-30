@@ -10,5 +10,4 @@
     (as c (copy-spell s))
     (choose-new-targets c))
   ; Whenever an opponent casts an artifact, instant, or sorcery spell, counter that spell. This ability triggers only once each turn.
-  (triggered (casts s (or artifact instant sorcery) :by (opponents)) :once-each-turn
-    (counter s)))
+  (triggered (casts s (or artifact instant sorcery) :by (opponents)) :once-each-turn (counter s)))

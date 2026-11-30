@@ -5,5 +5,4 @@
   ; Whenever a creature dies, put a charge counter on this enchantment.
   (triggered (dies x creature) (put-counters this charge 1))
   ; At the beginning of your first main phase, add {B} for each charge counter on this enchantment.
-  (triggered (step-begins precombat-main :of you)
-    (add-mana you {B} :times (counters this charge))))
+  (triggered (step-begins precombat-main :of you) (add-mana you {B} :times (counters this charge))))

@@ -8,10 +8,9 @@
   ; Zombie card in your graveyard.
   (static
     (replace (enters h (is this))
-      (modify
-        (with-counters +1/+1
+      (modify (with-counters +1/+1
           (+ (count (permanents (and (subtype zombie) (controlled-by you) other)))
-             (count (cards-in you graveyard (subtype zombie))))))))
+            (count (cards-in you graveyard (subtype zombie))))))))
   ; If this creature would be dealt damage, prevent that damage and remove a +1/+1 counter from
   ; it.
   (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))

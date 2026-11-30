@@ -12,7 +12,8 @@
     (let cs (top-of-library you n))
     (reveal cs)
     (choose p
-      (objects library (and (is cs) (or artifact battle creature enchantment planeswalker) (mana-value <= n)))
+      (objects library
+        (and (is cs) (or artifact battle creature enchantment planeswalker) (mana-value <= n)))
       :by you :up-to 1)
     (move p :to battlefield)
     (shuffle you))

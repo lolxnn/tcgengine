@@ -10,4 +10,8 @@
   (keyword flying)
   (keyword first-strike)
   ; Enchanted creature gets +4/+4 and has flying and first strike.
-  (static (affect (enchanted) (modify-pt 4 4) (add-ability (keyword flying)) (add-ability (keyword first-strike)))))
+  (static
+    (affect (enchanted)
+      (modify-pt 4 4)
+      (add-ability (keyword flying))
+      (add-ability (keyword first-strike)))))

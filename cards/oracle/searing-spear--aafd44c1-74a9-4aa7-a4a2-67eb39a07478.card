@@ -3,4 +3,6 @@
   (cost {1}{R})
   (types instant)
   ; Searing Spear deals 3 damage to any target.
-  (spell (target t any-target) (damage this 3 t)))
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

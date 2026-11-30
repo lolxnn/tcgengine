@@ -7,7 +7,9 @@
   (static (affect you (look-at-top)))
   ; You may play historic lands and cast historic spells from the top of your library. (Artifacts, legendaries, and Sagas are historic.)
   ; (700.6: historic is artifact, legendary or Saga. The land permission holds while the top card is a historic land.)
-  (static :if (exists (objects library (and (is (top-of-library you 1)) land (or artifact (supertype legendary) (subtype saga)))))
+  (static
+    :if (exists (objects library
+        (and (is (top-of-library you 1)) land (or artifact (supertype legendary) (subtype saga)))))
     (affect you (lands-from-top)))
   (static (affect you (cast-from-top (or artifact (supertype legendary) (subtype saga)))))
   ; {T}: Add {U}.

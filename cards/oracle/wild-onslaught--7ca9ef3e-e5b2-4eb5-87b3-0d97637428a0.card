@@ -8,5 +8,4 @@
   (spell
     (if (kicked)
       (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)
-      :else
-      (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))))
+      :else (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))))

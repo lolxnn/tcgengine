@@ -3,8 +3,6 @@
   (cost {1})
   (types artifact)
   ; Whenever a player casts a spell, if no mana was spent to cast it, counter that spell.
-  (triggered (casts s any) :if (= (mana-spent s) 0)
-    (counter s))
+  (triggered (casts s any) :if (= (mana-spent s) 0) (counter s))
   ; {1}, {T}, Sacrifice this artifact: Draw a card.
-  (activated (cost {1} (tap) (sacrifice b (permanents (is this))))
-    (draw you 1)))
+  (activated (cost {1} (tap) (sacrifice b (permanents (is this)))) (draw you 1)))

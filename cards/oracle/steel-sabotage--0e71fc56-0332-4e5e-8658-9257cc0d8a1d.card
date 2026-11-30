@@ -6,6 +6,7 @@
   ; • Counter target artifact spell.
   ; • Return target artifact to its owner's hand.
   (spell
-    (choose-one
-      (mode (target s (spells artifact)) (counter s))
-      (mode (target a (permanents artifact)) (move a :to hand)))))
+    (choose-one (mode (target s (spells artifact)) (counter s))
+      (mode
+        (target a (permanents artifact))
+        (move a :to hand)))))

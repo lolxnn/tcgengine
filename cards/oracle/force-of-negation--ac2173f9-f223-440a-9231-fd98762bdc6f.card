@@ -9,4 +9,6 @@
       (alternative-cost (is this)
         (cost (exile-from c (cards-in you hand (and (color blue) (not (is this)))))))))
   ; Counter target noncreature spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
-  (spell (target t (spells (not creature))) (counter t :to exile)))
+  (spell
+    (target t (spells (not creature)))
+    (counter t :to exile)))

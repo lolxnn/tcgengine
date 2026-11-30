@@ -12,5 +12,4 @@
   ; You may cast colorless spells and artifact spells as though they had flash.
   (static (affect you (flash-for (or colorless artifact))))
   ; Whenever you cast a spell, if the amount of mana spent to cast that spell is greater than Liberator's power, put a +1/+1 counter on Liberator.
-  (triggered (casts s any :by you) :if (> (mana-spent s) (power this))
-    (put-counters this +1/+1 1)))
+  (triggered (casts s any :by you) :if (> (mana-spent s) (power this)) (put-counters this +1/+1 1)))

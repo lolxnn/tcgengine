@@ -1,7 +1,8 @@
 ; Two scenarios of edhrec-389 that failed on kernel bugs, as their author wrote them (fixed 2026-11-25).
 ; 107.3m, 608.2h: an enters trigger's X after its source has left.
 (test "The Meathook Massacre: destroyed in response, X is still what was paid and nothing drains"
-  (player A (hand "The Meathook Massacre") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Memnite" "Darksteel Myr"))
+  (player A (hand "The Meathook Massacre")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Memnite" "Darksteel Myr"))
   (player B (hand "Naturalize") (battlefield "Forest" "Forest" "Grizzly Bears" "Serra Angel"))
   (action 1 precombat-main A cast "The Meathook Massacre" ())
   (choice A "X=2")
@@ -15,7 +16,8 @@
   (assert life B 20)
   (stop 1 end))
 ; 508.4, Mondrak's ruling: tokens a replacement effect adds are tapped and attacking too.
-(test "Adeline, Resplendent Cathar: under Mondrak both tokens are tapped and attacking; Adeline needn't attack"
+(test
+  "Adeline, Resplendent Cathar: under Mondrak both tokens are tapped and attacking; Adeline needn't attack"
   (player A (battlefield "Adeline, Resplendent Cathar" "Mondrak, Glory Dominus" "Memnite"))
   (player B)
   (action 1 declare-attackers A attack "Memnite")
@@ -33,8 +35,11 @@
   (check 3 upkeep A (assert tapped - "Memnite" yes))
   (check 4 upkeep A (assert tapped - "Memnite" no))
   (stop 4 end))
-(test "Wishclaw Talisman: passed back and forth for three wishes, then it stays with no use (ruling)"
-  (player A (hand "Wishclaw Talisman") (battlefield "Swamp" "Swamp" "Swamp") (library "Sol Ring" "Memnite"))
+(test
+  "Wishclaw Talisman: passed back and forth for three wishes, then it stays with no use (ruling)"
+  (player A (hand "Wishclaw Talisman")
+    (battlefield "Swamp" "Swamp" "Swamp")
+    (library "Sol Ring" "Memnite"))
   (player B (battlefield "Swamp") (library "Ornithopter"))
   (action 1 precombat-main A cast "Wishclaw Talisman" ())
   (action 1 precombat-main A wait)
@@ -55,7 +60,8 @@
   (stop 4 end))
 ; 701.9a, 702.35a: cards discarded at the same time are still discarded.
 (test "Geier Reach Sanitarium: madness"
-  (player A (hand "Fiery Temper") (battlefield "Geier Reach Sanitarium" "Island" "Island" "Mountain"))
+  (player A (hand "Fiery Temper")
+    (battlefield "Geier Reach Sanitarium" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{2}, {T}" ())
   (choice A "Fiery Temper")
@@ -63,8 +69,10 @@
   (target A (player B))
   (assert life B 17)
   (stop 1 end))
-(test "Geier Reach Sanitarium: both discard madness cards: the nonactive player's resolves first, so the active player can target it (ruling)"
-  (player A (hand "Fiery Temper") (battlefield "Geier Reach Sanitarium" "Island" "Island" "Mountain"))
+(test
+  "Geier Reach Sanitarium: both discard madness cards: the nonactive player's resolves first, so the active player can target it (ruling)"
+  (player A (hand "Fiery Temper")
+    (battlefield "Geier Reach Sanitarium" "Island" "Island" "Mountain"))
   (player B (hand "Asylum Visitor") (battlefield "Swamp" "Swamp"))
   (action 1 precombat-main A activate "{2}, {T}" ())
   (choice A "Fiery Temper")
@@ -81,7 +89,10 @@
   (stop 1 end))
 ; 601.2b, 702.51a: X is chosen before creatures are tapped for convoke, which may pay for it.
 (test "Chord of Calling: convoke pays for X"
-  (player A (hand "Chord of Calling") (battlefield "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Forest") (library "Centaur Courser"))
+  (player A (hand "Chord of Calling")
+    (battlefield "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears"
+      "Forest")
+    (library "Centaur Courser"))
   (player B)
   (action 1 precombat-main A cast "Chord of Calling" ())
   (choice A "X=3")
@@ -89,7 +100,8 @@
   (stop 1 end))
 ; 701.21a: permanents sacrificed at the same time are still sacrificed.
 (test "Accursed Marauder: sacrifices made together are sacrifices"
-  (player A (hand "Accursed Marauder") (battlefield "Swamp" "Swamp" "Memnite" "Furnace Celebration" "Wastes" "Wastes"))
+  (player A (hand "Accursed Marauder")
+    (battlefield "Swamp" "Swamp" "Memnite" "Furnace Celebration" "Wastes" "Wastes"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Accursed Marauder" ())
   (choice A "Memnite")

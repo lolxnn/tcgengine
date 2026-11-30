@@ -7,8 +7,9 @@
   ; blue 2, black 3, red 4, green 5.)
   (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
   ; Creatures you control of the chosen color get +1/+0.
-  (static (affect (permanents (and creature (controlled-by you) (color-is (- (chosen) 1)))) (modify-pt 1 0)))
+  (static
+    (affect (permanents (and creature (controlled-by you) (color-is (- (chosen) 1))))
+      (modify-pt 1 0)))
   ; {T}: Add one mana of the chosen color.
   ; (With no color chosen, no mana: ruling.)
-  (activated (cost (tap))
-    (add-mana you (color-mana (- (chosen) 1)))))
+  (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1)))))

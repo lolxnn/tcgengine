@@ -8,10 +8,7 @@
   ; • Destroy target nonbasic land.
   ; • Each player discards all the cards in their hand, then draws that many cards.
   (spell
-    (choose-one :count 2
-      (mode
-        (target t (players-or (permanents planeswalker)))
-        (damage this 4 t))
+    (choose-one :count 2 (mode (target t (players-or (permanents planeswalker))) (damage this 4 t))
       (mode (together (for-each c (permanents creature) (damage this 2 c))))
       (mode
         (target l (permanents (and land (not (supertype basic)))))

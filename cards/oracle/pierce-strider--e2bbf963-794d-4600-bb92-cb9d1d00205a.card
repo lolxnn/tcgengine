@@ -5,4 +5,6 @@
   (subtypes phyrexian construct)
   (pt 3 3)
   ; When this creature enters, target opponent loses 3 life.
-  (triggered (enters x (is this)) (target p (opponents)) (lose-life p 3)))
+  (triggered (enters x (is this))
+    (target p (opponents))
+    (lose-life p 3)))

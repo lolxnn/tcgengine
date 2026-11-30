@@ -6,10 +6,7 @@
   (pt 2 4)
   ; Devour Intellect — When this creature enters, each opponent exiles a card from their hand until this creature leaves the battlefield.
   (triggered (enters x (is this))
-    (as cs
-      (for-each p (opponents)
-        (choose c (cards-in p hand) :by p :hidden)
-        (yield c)))
+    (as cs (for-each p (opponents) (choose c (cards-in p hand) :by p :hidden) (yield c)))
     (exile-until cs))
   ; Body Thief — You may play lands and cast spells from among cards exiled with this creature. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
   (static (affect (linked) (may-play) (spend-mana-as any-color))))

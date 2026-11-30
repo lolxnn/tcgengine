@@ -8,5 +8,4 @@
     (target t creature-permanent)
     (if (> (this-turn (dies x creature)) 0)
       (effect :end-of-turn (affect t (modify-pt -13 -13)))
-      :else
-      (effect :end-of-turn (affect t (modify-pt -1 -1))))))
+      :else (effect :end-of-turn (affect t (modify-pt -1 -1))))))

@@ -1,6 +1,8 @@
 ; Return to Dust
-(test "Return to Dust: cast in your main phase it exiles both targets; in the opponent's main phase the second target can be chosen but stays (ruling)"
-  (player A (hand "Return to Dust" "Return to Dust") (battlefield "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Return to Dust: cast in your main phase it exiles both targets; in the opponent's main phase the second target can be chosen but stays (ruling)"
+  (player A (hand "Return to Dust" "Return to Dust")
+    (battlefield "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Sol Ring" "Glorious Anthem" "Mind Stone" "Pacifism" "Bottle Gnomes"))
   (action 1 precombat-main A cast "Return to Dust" ("Sol Ring" "Glorious Anthem"))
   (action 1 precombat-main A wait)
@@ -12,8 +14,10 @@
   (assert exile - "Mind Stone" 1)
   (assert permanents B "Bottle Gnomes" 1)
   (stop 4 beginning-of-combat))
-(test "Return to Dust: Twincast's copy, not cast, exiles only the first target (ruling); the original then exiles the second, its first target gone (608.2b)"
-  (player A (hand "Return to Dust" "Twincast") (battlefield "Plains" "Plains" "Plains""Plains" "Plains" "Plains" "Island" "Island"))
+(test
+  "Return to Dust: Twincast's copy, not cast, exiles only the first target (ruling); the original then exiles the second, its first target gone (608.2b)"
+  (player A (hand "Return to Dust" "Twincast")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Island" "Island"))
   (player B (battlefield "Sol Ring" "Glorious Anthem"))
   (target A "Sol Ring" "Glorious Anthem")
   (action 1 precombat-main A cast "Return to Dust" ("Sol Ring" "Glorious Anthem"))
@@ -27,9 +31,12 @@
   (assert exile - "Glorious Anthem" 1)
   (stop 1 beginning-of-combat))
 ; Massacre Girl
-(test "Massacre Girl: two creatures dying at once trigger twice (ruling), each later death once more; -6/-6 in all, she is spared"
+(test
+  "Massacre Girl: two creatures dying at once trigger twice (ruling), each later death once more; -6/-6 in all, she is spared"
   (player A (hand "Massacre Girl") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
-  (player B (battlefield "Memnite" "Memnite" "Centaur Courser" "Serra Angel" "Shivan Dragon" "Darksteel Colossus"))
+  (player B
+    (battlefield "Memnite" "Memnite" "Centaur Courser" "Serra Angel" "Shivan Dragon"
+      "Darksteel Colossus"))
   (action 1 precombat-main A cast "Massacre Girl" ())
   (action 1 precombat-main A wait-one)
   (action 1 precombat-main A wait-one)
@@ -41,8 +48,11 @@
   (check 1 precombat-main A (assert pt A "Massacre Girl" 4 4))
   (check 2 upkeep B (assert pt B "Darksteel Colossus" 11 11))
   (stop 2 draw))
-(test "Massacre Girl: creatures entering later keep their size (ruling) until another creature dies this turn, then they shrink too; not the next turn"
-  (player A (hand "Massacre Girl" "Memnite" "Ornithopter" "Shock" "Shock") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain" "Mountain"))
+(test
+  "Massacre Girl: creatures entering later keep their size (ruling) until another creature dies this turn, then they shrink too; not the next turn"
+  (player A (hand "Massacre Girl" "Memnite" "Ornithopter" "Shock" "Shock")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain"
+      "Mountain"))
   (player B (battlefield "Memnite" "Shivan Dragon" "Llanowar Elves"))
   (action 1 precombat-main A cast "Massacre Girl" ())
   (action 1 precombat-main A wait)
@@ -63,7 +73,8 @@
   (assert pt B "Shivan Dragon" 5 5)
   (assert pt A "Massacre Girl" 4 4)
   (stop 2 precombat-main))
-(test "Massacre Girl: killed with her ability on the stack her own death isn't counted, the delayed trigger is still created (rulings)"
+(test
+  "Massacre Girl: killed with her ability on the stack her own death isn't counted, the delayed trigger is still created (rulings)"
   (player A (hand "Massacre Girl") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Murder") (battlefield "Memnite" "Shivan Dragon" "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Massacre Girl" ())
@@ -75,8 +86,10 @@
   (assert pt B "Shivan Dragon" 3 3)
   (stop 1 beginning-of-combat))
 ; Jin-Gitaxias, Progress Tyrant
-(test "Jin-Gitaxias, Progress Tyrant: your first spell of the turn is copied and the opponent's first countered, not the second of each; again on the next turns; an artifact's copy is a token, a creature spell isn't copied"
-  (player A (hand "Shock" "Shock" "Grizzly Bears" "Memnite") (battlefield "Jin-Gitaxias, Progress Tyrant" "Mountain" "Mountain" "Forest" "Forest"))
+(test
+  "Jin-Gitaxias, Progress Tyrant: your first spell of the turn is copied and the opponent's first countered, not the second of each; again on the next turns; an artifact's copy is a token, a creature spell isn't copied"
+  (player A (hand "Shock" "Shock" "Grizzly Bears" "Memnite")
+    (battlefield "Jin-Gitaxias, Progress Tyrant" "Mountain" "Mountain" "Forest" "Forest"))
   (player B (hand "Shock" "Shock" "Shock") (battlefield "Mountain" "Mountain" "Mountain"))
   (choice A no)
   (action 1 precombat-main A cast "Shock" ((player B)))
@@ -102,7 +115,8 @@
   (action 3 precombat-main A wait)
   (assert permanents A "Memnite" 2)
   (stop 3 beginning-of-combat))
-(test "Jin-Gitaxias, Progress Tyrant: the copy is made though the spell was countered before the trigger resolves (ruling)"
+(test
+  "Jin-Gitaxias, Progress Tyrant: the copy is made though the spell was countered before the trigger resolves (ruling)"
   (player A (hand "Shock") (battlefield "Jin-Gitaxias, Progress Tyrant" "Mountain"))
   (player B (hand "Opt" "Counterspell") (battlefield "Island" "Island" "Island"))
   (choice A no)
@@ -115,7 +129,8 @@
   (assert graveyard A "Shock" 1)
   (assert life B 18)
   (stop 1 beginning-of-combat))
-(test "Jin-Gitaxias and Allosaurus Shepherd: the opponent's green spell isn't countered (101.2), yet the trigger has been used up: the red one resolves too"
+(test
+  "Jin-Gitaxias and Allosaurus Shepherd: the opponent's green spell isn't countered (101.2), yet the trigger has been used up: the red one resolves too"
   (player A (battlefield "Jin-Gitaxias, Progress Tyrant"))
   (player B (hand "Giant Growth" "Shock") (battlefield "Allosaurus Shepherd" "Forest" "Mountain"))
   (action 2 precombat-main B cast "Giant Growth" ("Allosaurus Shepherd"))
@@ -126,9 +141,14 @@
   (assert life A 18)
   (stop 2 beginning-of-combat))
 ; Talion, the Kindly Lord; Murderous Rider
-(test "Talion, the Kindly Lord: on 2, not Swift End (mana value 3) but Murderous Rider by its power, X counted in Walking Ballista's mana value (ruling), one trigger for a 2/2 of mana value 2; not your own spells"
-  (player A (hand "Talion, the Kindly Lord" "Grizzly Bears") (battlefield "Memnite" "Swamp" "Swamp" "Island" "Island" "Forest" "Forest"))
-  (player B (hand "Shock" "Murderous Rider" "Walking Ballista" "Grizzly Bears") (battlefield "Mountain" "Forest" "Forest" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Talion, the Kindly Lord: on 2, not Swift End (mana value 3) but Murderous Rider by its power, X counted in Walking Ballista's mana value (ruling), one trigger for a 2/2 of mana value 2; not your own spells"
+  (player A (hand "Talion, the Kindly Lord" "Grizzly Bears")
+    (battlefield "Memnite" "Swamp" "Swamp" "Island" "Island" "Forest" "Forest"))
+  (player B (hand "Shock" "Murderous Rider" "Walking Ballista" "Grizzly Bears")
+    (battlefield "Mountain" "Forest" "Forest" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"))
   ; the number 2: the runner counts the numbers from 1 as 0, 1, ...
   (choice A "X=1")
   (choice B "X=1")
@@ -155,9 +175,14 @@
   (assert hand A - 3)
   (stop 2 beginning-of-combat))
 ; Blood Money
-(test "Blood Money: no Treasure for an indestructible or regenerated creature (ruling) nor a token; one each for yours and the opponent's, though Rest in Peace exiles them; Treasures tapped"
-  (player A (hand "Blood Money") (battlefield "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
-  (player B (hand "Raise the Alarm") (battlefield "Rest in Peace" "Darksteel Myr" "Drudge Skeletons" "Grizzly Bears" "Plains" "Plains" "Swamp"))
+(test
+  "Blood Money: no Treasure for an indestructible or regenerated creature (ruling) nor a token; one each for yours and the opponent's, though Rest in Peace exiles them; Treasures tapped"
+  (player A (hand "Blood Money")
+    (battlefield "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Rest in Peace" "Darksteel Myr" "Drudge Skeletons" "Grizzly Bears" "Plains"
+      "Plains"
+      "Swamp"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (action 1 precombat-main A cast "Blood Money" ())
   (action 1 precombat-main B activate "{B}" ())
@@ -172,23 +197,29 @@
   (assert permanents B "Treasure" 0)
   (stop 1 beginning-of-combat))
 ; Eldrazi Temple
-(test "Eldrazi Temple: {C}{C} for a devoid Eldrazi spell and for Endbringer's ability, not for a colorless spell that is no Eldrazi"
-  (player A (hand "Bottle Gnomes" "Kozilek's Shrieker") (battlefield "Eldrazi Temple" "Endbringer" "Swamp"))
+(test
+  "Eldrazi Temple: {C}{C} for a devoid Eldrazi spell and for Endbringer's ability, not for a colorless spell that is no Eldrazi"
+  (player A (hand "Bottle Gnomes" "Kozilek's Shrieker")
+    (battlefield "Eldrazi Temple" "Endbringer" "Swamp"))
   (player B)
   (action 1 precombat-main A check "Cast Bottle Gnomes" no)
   (action 1 precombat-main A check "{C}{C}, {T}" yes)
   (action 1 precombat-main A check "Cast Kozilek's Shrieker" yes)
   (stop 1 beginning-of-combat))
-(test "Eldrazi Temple, Leyline of the Guildpact: Endbringer, now all colors, isn't a colorless Eldrazi for {C}{C}; the spell on the stack still is; the Temple's one {C} pays a {C} ability"
-  (player A (hand "Kozilek's Shrieker") (battlefield "Eldrazi Temple" "Endbringer" "Swamp" "Leyline of the Guildpact"))
+(test
+  "Eldrazi Temple, Leyline of the Guildpact: Endbringer, now all colors, isn't a colorless Eldrazi for {C}{C}; the spell on the stack still is; the Temple's one {C} pays a {C} ability"
+  (player A (hand "Kozilek's Shrieker")
+    (battlefield "Eldrazi Temple" "Endbringer" "Swamp" "Leyline of the Guildpact"))
   (player B)
   (action 1 precombat-main A check "{C}{C}, {T}" no)
   (action 1 precombat-main A check "{C}, {T}" yes)
   (action 1 precombat-main A check "Cast Kozilek's Shrieker" yes)
   (stop 1 beginning-of-combat))
 ; Gwenna, Eyes of Gaea; Shigeki, Jukai Visionary
-(test "Gwenna, Eyes of Gaea: her mana pays a creature spell and the channel ability of a creature card in hand, not a noncreature spell nor equip; in the pool it pays X of a creature spell"
-  (player A (hand "Llanowar Elves" "Giant Growth" "Shigeki, Jukai Visionary" "Endless One") (battlefield "Gwenna, Eyes of Gaea" "Paradise Mantle"))
+(test
+  "Gwenna, Eyes of Gaea: her mana pays a creature spell and the channel ability of a creature card in hand, not a noncreature spell nor equip; in the pool it pays X of a creature spell"
+  (player A (hand "Llanowar Elves" "Giant Growth" "Shigeki, Jukai Visionary" "Endless One")
+    (battlefield "Gwenna, Eyes of Gaea" "Paradise Mantle"))
   (player B)
   (choice A "Green")
   (choice A "Green")
@@ -204,8 +235,13 @@
   (action 1 precombat-main A wait)
   (assert pt A "Endless One" 2 2)
   (stop 1 beginning-of-combat))
-(test "Gwenna, Eyes of Gaea: casting a 6/6, countered, untaps her with a counter; Endless One for X=5 has power 0 on the stack and does nothing"
-  (player A (hand "Colossal Dreadmaw" "Endless One") (battlefield "Gwenna, Eyes of Gaea" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Gwenna, Eyes of Gaea: casting a 6/6, countered, untaps her with a counter; Endless One for X=5 has power 0 on the stack and does nothing"
+  (player A (hand "Colossal Dreadmaw" "Endless One")
+    (battlefield "Gwenna, Eyes of Gaea" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (choice A "Green")
   (choice A "Green")
@@ -225,7 +261,8 @@
   (stop 1 beginning-of-combat))
 ; Unleash Fury
 (test "Unleash Fury: a power of -2 doubles to -4 (ruling); a later Giant Growth isn't doubled"
-  (player A (hand "Unleash Fury" "Giant Growth" "Dead Weight") (battlefield "Wall of Omens" "Swamp" "Mountain" "Mountain" "Forest"))
+  (player A (hand "Unleash Fury" "Giant Growth" "Dead Weight")
+    (battlefield "Wall of Omens" "Swamp" "Mountain" "Mountain" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Dead Weight" ("Wall of Omens"))
   (action 1 precombat-main A wait)
@@ -239,9 +276,12 @@
   (assert pt A "Wall of Omens" -2 2)
   (stop 2 upkeep))
 ; Archmage's Charm
-(test "Archmage's Charm: takes a token (mana value 0) for good, and a creature with {X} in its cost (X is 0), which dies without its controller's anthem"
-  (player A (hand "Archmage's Charm" "Archmage's Charm") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
-  (player B (hand "Raise the Alarm") (battlefield "Glorious Anthem" "Endless One" "Plains" "Plains"))
+(test
+  "Archmage's Charm: takes a token (mana value 0) for good, and a creature with {X} in its cost (X is 0), which dies without its controller's anthem"
+  (player A (hand "Archmage's Charm" "Archmage's Charm")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Glorious Anthem" "Endless One" "Plains" "Plains"))
   (choice A "mode=3")
   (choice A "mode=3")
   (action 1 upkeep B cast "Raise the Alarm" ())
@@ -256,8 +296,12 @@
   (assert pt B "Soldier" 2 2)
   (stop 3 draw))
 ; Murderous Rider
-(test "Murderous Rider: Swift End with its target gone goes to the graveyard, no life lost (ruling); resolved, the Rider is cast from exile and, dead, goes to the library"
-  (player A (hand "Murderous Rider" "Murderous Rider" "Murder") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Murderous Rider: Swift End with its target gone goes to the graveyard, no life lost (ruling); resolved, the Rider is cast from exile and, dead, goes to the library"
+  (player A (hand "Murderous Rider" "Murderous Rider" "Murder")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B (hand "Unsummon") (battlefield "Serra Angel" "Grizzly Bears" "Island"))
   (action 1 precombat-main A cast "Swift End" ("Serra Angel"))
   (action 1 precombat-main B cast "Unsummon" ("Serra Angel"))
@@ -278,8 +322,10 @@
   (assert library A 41)
   (stop 1 beginning-of-combat))
 ; Massacre Girl, Known Killer
-(test "Massacre Girl, Known Killer: withered to death, an indestructible creature too, draws a card; destroyed at full toughness doesn't; nor your own creature"
-  (player A (hand "Murder") (battlefield "Massacre Girl, Known Killer" "Centaur Courser" "Memnite" "Swamp" "Swamp" "Swamp"))
+(test
+  "Massacre Girl, Known Killer: withered to death, an indestructible creature too, draws a card; destroyed at full toughness doesn't; nor your own creature"
+  (player A (hand "Murder")
+    (battlefield "Massacre Girl, Known Killer" "Centaur Courser" "Memnite" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears" "Serra Angel" "Darksteel Myr"))
   (action 1 declare-attackers A attack "Centaur Courser")
   (action 1 declare-blockers B block "Grizzly Bears" "Centaur Courser")
@@ -294,8 +340,10 @@
   (assert hand A - 3)
   (stop 3 end))
 ; Winds of Rath
-(test "Winds of Rath: the enchanted creature stays; regeneration doesn't save; an indestructible one and the creatures of both players otherwise"
-  (player A (hand "Winds of Rath" "Pacifism") (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Winds of Rath: the enchanted creature stays; regeneration doesn't save; an indestructible one and the creatures of both players otherwise"
+  (player A (hand "Winds of Rath" "Pacifism")
+    (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Serra Angel" "Drudge Skeletons" "Darksteel Myr" "Swamp"))
   (action 1 precombat-main A cast "Pacifism" ("Serra Angel"))
   (action 1 precombat-main A wait)
@@ -308,9 +356,15 @@
   (assert graveyard A "Memnite" 1)
   (stop 1 beginning-of-combat))
 ; Kaldra Compleat
-(test "Kaldra Compleat: the Germ attacks at once; the indestructible blocker is exiled; Winds of Rath doesn't destroy the Germ; a blocker killed by the first-strike damage isn't exiled from the graveyard (400.7) and deals none"
-  (player A (hand "Kaldra Compleat") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
-  (player B (hand "Winds of Rath" "Serra Angel") (battlefield "Darksteel Myr" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Kaldra Compleat: the Germ attacks at once; the indestructible blocker is exiled; Winds of Rath doesn't destroy the Germ; a blocker killed by the first-strike damage isn't exiled from the graveyard (400.7) and deals none"
+  (player A (hand "Kaldra Compleat")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Winds of Rath" "Serra Angel")
+    (battlefield "Darksteel Myr" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (action 1 precombat-main A cast "Kaldra Compleat" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert permanents A "Phyrexian Germ" 1))
@@ -328,8 +382,24 @@
   (assert damage A "Phyrexian Germ" 0)
   (stop 3 end))
 ; Vaultborn Tyrant
-(test "Vaultborn Tyrant: an anthem counts for power 4 (ruling); dead, an artifact token copy that triggers on entering; the token dead, nothing"
-  (player A (hand "Vaultborn Tyrant" "Centaur Courser" "Grizzly Bears" "Murder" "Murder") (battlefield "Glorious Anthem" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Vaultborn Tyrant: an anthem counts for power 4 (ruling); dead, an artifact token copy that triggers on entering; the token dead, nothing"
+  (player A (hand "Vaultborn Tyrant" "Centaur Courser" "Grizzly Bears" "Murder" "Murder")
+    (battlefield "Glorious Anthem" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Vaultborn Tyrant" ())
   (action 1 precombat-main A wait)
@@ -353,8 +423,10 @@
   (assert hand A - 3)
   (stop 1 beginning-of-combat))
 ; Jarad, Golgari Lich Lord
-(test "Jarad, Golgari Lich Lord: the sacrificed creature's power as it last was, with the anthem (ruling); it can't sacrifice itself; its graveyard ability isn't usable on the battlefield, then is"
-  (player A (graveyard "Grizzly Bears") (battlefield "Jarad, Golgari Lich Lord" "Serra Angel" "Glorious Anthem" "Swamp" "Swamp" "Forest"))
+(test
+  "Jarad, Golgari Lich Lord: the sacrificed creature's power as it last was, with the anthem (ruling); it can't sacrifice itself; its graveyard ability isn't usable on the battlefield, then is"
+  (player A (graveyard "Grizzly Bears")
+    (battlefield "Jarad, Golgari Lich Lord" "Serra Angel" "Glorious Anthem" "Swamp" "Swamp" "Forest"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A check "Sacrifice" no)
   (check 1 precombat-main A (assert pt A "Jarad, Golgari Lich Lord" 4 4))
@@ -372,8 +444,11 @@
   (assert graveyard A "Forest" 1)
   (assert permanents A "Swamp" 1)
   (stop 3 beginning-of-combat))
-(test "Jarad, Golgari Lich Lord: one Overgrown Tomb alone isn't a Swamp and a Forest, with a second land it is (ruling); two Swamps aren't"
-  (player A (hand "Overgrown Tomb") (graveyard "Jarad, Golgari Lich Lord") (battlefield "Swamp" "Swamp"))
+(test
+  "Jarad, Golgari Lich Lord: one Overgrown Tomb alone isn't a Swamp and a Forest, with a second land it is (ruling); two Swamps aren't"
+  (player A (hand "Overgrown Tomb")
+    (graveyard "Jarad, Golgari Lich Lord")
+    (battlefield "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A check "Sacrifice" no)
   (choice A no)
@@ -386,8 +461,10 @@
   (assert permanents A "Swamp" 1)
   (stop 1 beginning-of-combat))
 ; Aurelia, the Law Above
-(test "Aurelia, the Law Above: five attackers, a card and 3 damage to the opponent, also when the opponent attacks; three opposing attackers, a card only"
-  (player A (battlefield "Aurelia, the Law Above" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter"))
+(test
+  "Aurelia, the Law Above: five attackers, a card and 3 damage to the opponent, also when the opponent attacks; three opposing attackers, a card only"
+  (player A
+    (battlefield "Aurelia, the Law Above" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter"))
   (player B (battlefield "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter"))
   (action 1 declare-attackers A attack "Aurelia, the Law Above")
   (action 1 declare-attackers A attack "Ornithopter")
@@ -422,7 +499,8 @@
   (assert graveyard A "Humble Defector" 1)
   (assert hand A - 2)
   (stop 1 beginning-of-combat))
-(test "Humble Defector: the opponent who got it can't use it on your turn, uses it on theirs and gives it back; then you can't on their turn"
+(test
+  "Humble Defector: the opponent who got it can't use it on your turn, uses it on theirs and gives it back; then you can't on their turn"
   (player A (battlefield "Humble Defector"))
   (player B)
   (action 1 upkeep A activate "{T}" ((player B)))
@@ -438,8 +516,10 @@
   (assert permanents A "Humble Defector" 1)
   (stop 3 upkeep))
 ; Nyx Lotus, Leyline of the Guildpact
-(test "Nyx Lotus: enters tapped; Leyline's hybrid symbols are four green (ruling), the colored Lotus itself none, the opponent's Elves none"
-  (player A (hand "Nyx Lotus" "Colossal Dreadmaw" "Grizzly Bears" "Llanowar Elves") (battlefield "Leyline of the Guildpact" "Wastes" "Wastes" "Wastes" "Wastes"))
+(test
+  "Nyx Lotus: enters tapped; Leyline's hybrid symbols are four green (ruling), the colored Lotus itself none, the opponent's Elves none"
+  (player A (hand "Nyx Lotus" "Colossal Dreadmaw" "Grizzly Bears" "Llanowar Elves")
+    (battlefield "Leyline of the Guildpact" "Wastes" "Wastes" "Wastes" "Wastes"))
   (player B (battlefield "Llanowar Elves"))
   (choice A "Green")
   (action 1 precombat-main A cast "Nyx Lotus" ())
@@ -454,8 +534,11 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 3 beginning-of-combat))
 ; Shigeki, Jukai Visionary
-(test "Shigeki, Jukai Visionary: channel for X=2 returns two nonlegendary cards; the discarded Shigeki and another legendary card stay, so X=1 finds no target"
-  (player A (hand "Shigeki, Jukai Visionary") (graveyard "Talion, the Kindly Lord" "Grizzly Bears" "Memnite") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Shigeki, Jukai Visionary: channel for X=2 returns two nonlegendary cards; the discarded Shigeki and another legendary card stay, so X=1 finds no target"
+  (player A (hand "Shigeki, Jukai Visionary")
+    (graveyard "Talion, the Kindly Lord" "Grizzly Bears" "Memnite")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "X=2")
   (action 1 upkeep A activate "{X}{X}{G}{G}, Discard" ("Grizzly Bears" "Memnite"))
@@ -467,8 +550,10 @@
   (assert graveyard A "Shigeki, Jukai Visionary" 1)
   (stop 1 draw))
 ; Fable of the Mirror-Breaker
-(test "Fable of the Mirror-Breaker: the Goblin attacking makes a Treasure; two discarded, two drawn; Reflection's copy has haste and is sacrificed at the end step"
-  (player A (hand "Fable of the Mirror-Breaker" "Shock" "Shock") (battlefield "Serra Angel" "Mountain" "Mountain" "Mountain"))
+(test
+  "Fable of the Mirror-Breaker: the Goblin attacking makes a Treasure; two discarded, two drawn; Reflection's copy has haste and is sacrificed at the end step"
+  (player A (hand "Fable of the Mirror-Breaker" "Shock" "Shock")
+    (battlefield "Serra Angel" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A "Shock")
   (choice A "Shock")
@@ -493,8 +578,10 @@
   (assert has A "Serra Angel" "haste" no)
   (stop 8 upkeep))
 ; Seize the Spotlight
-(test "Seize the Spotlight: fame, a hexproof creature can be taken, untapped, with haste, until end of turn; fortune, a card and a Treasure"
-  (player A (hand "Seize the Spotlight" "Seize the Spotlight") (battlefield "Mountain" "Mountain" "Mountain"))
+(test
+  "Seize the Spotlight: fame, a hexproof creature can be taken, untapped, with haste, until end of turn; fortune, a card and a Treasure"
+  (player A (hand "Seize the Spotlight" "Seize the Spotlight")
+    (battlefield "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Slippery Bogle" "Memnite"))
   (choice B "X=0")
   (choice B "X=1")

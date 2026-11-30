@@ -11,5 +11,8 @@
   (activated (cost {3})
     (let n (max-over c (commanders-of you) (mana-value c)))
     (effect :end-of-turn
-      (affect this (add-types creature) (add-subtypes plant) (set-colors green) (set-base-pt n n)
+      (affect this (add-types creature)
+        (add-subtypes plant)
+        (set-colors green)
+        (set-base-pt n n)
         (add-ability (keyword reach))))))

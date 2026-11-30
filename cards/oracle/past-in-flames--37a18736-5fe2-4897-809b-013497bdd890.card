@@ -6,6 +6,7 @@
   ; flashback cost is equal to its mana cost.
   (spell
     (effect :end-of-turn
-      (affect (cards-in you graveyard (or instant sorcery)) (add-ability (keyword flashback (mana-cost-of it))))))
+      (affect (cards-in you graveyard (or instant sorcery))
+        (add-ability (keyword flashback (mana-cost-of it))))))
   ; Flashback {4}{R}
   (flashback (cost {4}{R})))

@@ -4,6 +4,5 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add {B} or {R}. Activate only if you control a Swamp.
-  (activated (cost (tap))
-    :if (exists (permanents (and (subtype swamp) (controlled-by you))))
+  (activated (cost (tap)) :if (exists (permanents (and (subtype swamp) (controlled-by you))))
     (add-mana you (one-of B R))))

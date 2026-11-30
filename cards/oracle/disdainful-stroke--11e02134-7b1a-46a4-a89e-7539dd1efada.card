@@ -3,4 +3,6 @@
   (cost {1}{U})
   (types instant)
   ; Counter target spell with mana value 4 or greater.
-  (spell (target s (spells (mana-value >= 4))) (counter s)))
+  (spell
+    (target s (spells (mana-value >= 4)))
+    (counter s)))

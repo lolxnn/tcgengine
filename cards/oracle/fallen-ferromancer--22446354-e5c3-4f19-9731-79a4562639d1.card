@@ -7,4 +7,6 @@
   ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
   ; {1}{R}, {T}: This creature deals 1 damage to any target.
   (keyword infect)
-  (activated (cost {1}{R} (tap)) (target t any-target) (damage this 1 t)))
+  (activated (cost {1}{R} (tap))
+    (target t any-target)
+    (damage this 1 t)))

@@ -8,7 +8,5 @@
   (spell
     (target t (permanents land))
     (put-counters t flood 1)
-    (effect (:while (holds t (counters flood >= 1)))
-      (affect t (add-subtypes island)))
-    (if (> (count (permanents (and (subtype merfolk) (controlled-by you)))) 0)
-      (draw you 1))))
+    (effect (:while (holds t (counters flood >= 1))) (affect t (add-subtypes island)))
+    (if (> (count (permanents (and (subtype merfolk) (controlled-by you)))) 0) (draw you 1))))

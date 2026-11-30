@@ -5,4 +5,6 @@
   ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
   (keyword improvise)
   ; Counter target spell unless its controller pays {3}.
-  (spell (target s (spells)) (unless-pays (controller-of s) (cost {3}) (counter s))))
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {3}) (counter s))))

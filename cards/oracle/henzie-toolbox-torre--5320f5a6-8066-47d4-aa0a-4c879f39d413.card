@@ -8,8 +8,11 @@
   ; Each creature spell you cast with mana value 4 or greater has blitz. The blitz cost is equal to its mana cost.
   ; (The spell has blitz: its sacrifice, and, through 400.7b and 611.3d, the permanent's haste and
   ; draw for the rest of the game. Cast for it: the alternative cost, its own mana cost.)
-  (static (affect you (alternative-cost (and creature (mana-value >= 4)) (cost (mana (mana-cost-of it))) :as blitz)))
-  (static (affect (spells (and creature (mana-value >= 4) (controlled-by you)))
-    (add-ability (keyword blitz (cost (mana (mana-cost-of it)))))))
+  (static
+    (affect you
+      (alternative-cost (and creature (mana-value >= 4)) (cost (mana (mana-cost-of it))) :as blitz)))
+  (static
+    (affect (spells (and creature (mana-value >= 4) (controlled-by you)))
+      (add-ability (keyword blitz (cost (mana (mana-cost-of it)))))))
   ; Blitz costs you pay cost {1} less for each time you've cast your commander from the command zone this game.
   (static (cost-reduction (and (cast-via blitz) (controlled-by you)) (commander-casts you))))

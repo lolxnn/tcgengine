@@ -6,9 +6,14 @@
   (triggered (step-begins beginning-of-combat :of you)
     (put-counters this oil 1)
     (let n (counters this oil))
-    (as t (create-tokens 1
-      (token "Phyrexian Horror" (types creature) (subtypes phyrexian horror) (colors red) (pt 0 1)
-        (keyword trample)
-        (keyword haste))
-      :pt (n 1)))
+    (as t
+      (create-tokens 1
+        (token "Phyrexian Horror"
+          (types creature)
+          (subtypes phyrexian horror)
+          (colors red)
+          (pt 0 1)
+          (keyword trample)
+          (keyword haste))
+        :pt (n 1)))
     (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

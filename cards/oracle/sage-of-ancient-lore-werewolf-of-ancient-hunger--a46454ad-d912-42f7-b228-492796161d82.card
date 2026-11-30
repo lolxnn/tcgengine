@@ -18,7 +18,8 @@
     (keyword trample)
     ; Werewolf of Ancient Hunger's power and toughness are each equal to the total number of cards
     ; in all players' hands.
-    (static (affect this (cda-pt (count (cards-in (players) hand)) (count (cards-in (players) hand)))))
+    (static
+      (affect this (cda-pt (count (cards-in (players) hand)) (count (cards-in (players) hand)))))
     ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
     ; this creature.
     (triggered (step-begins upkeep)

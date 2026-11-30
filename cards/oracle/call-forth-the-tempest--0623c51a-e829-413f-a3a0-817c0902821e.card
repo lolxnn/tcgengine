@@ -11,5 +11,4 @@
   (spell
     (let n (this-turn (casts s (not (is this)) :by you) :total (mana-value s)))
     (together
-      (for-each c (permanents (and creature (controlled-by (opponents))))
-        (damage this n c)))))
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this n c)))))

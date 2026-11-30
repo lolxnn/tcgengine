@@ -113,6 +113,8 @@ case "${1:-quick}" in
     step "language reference up to date" 30 python3 -I scripts/lang-ref.py --check
     step "card lint" 30 python3 -I scripts/card-lint.py
     step fmt 60 cargo fmt --all
+    # The cards, the prelude and the scenarios in the card language's canonical layout (tcg fmt).
+    step "card layout" 300 cargo run -q --release -p tcg-cli -- fmt --check cards
     step clippy 400 cargo clippy -q --release --workspace --all-targets -- -D warnings
     # The page's types, when it changed.
     if [ -x web/node_modules/.bin/svelte-check ] && [ -n "$(git status --porcelain -- web/src web/messages web/vite.config.ts web/package.json)" ]; then

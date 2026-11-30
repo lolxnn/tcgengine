@@ -8,6 +8,7 @@
   ; (Creatures entering at the same time aren't counted, ruling.)
   (static
     (replace (enters h (is this))
-      (modify (with-counters +1/+1 (+ 1 (count (permanents (and creature other (controlled-by you)))))))))
+      (modify (with-counters +1/+1
+          (+ 1 (count (permanents (and creature other (controlled-by you)))))))))
   ; Plot {1}{W}
   (keyword plot (cost {1}{W})))

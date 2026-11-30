@@ -5,7 +5,8 @@
   (subtypes construct)
   (pt 8 8)
   ; This spell costs {1} less to cast for each modified creature you control.
-  (static :zone stack (cost-reduction (is this) (count (permanents (and creature modified (controlled-by you))))))
+  (static :zone stack
+    (cost-reduction (is this) (count (permanents (and creature modified (controlled-by you))))))
   ; Trample
   (keyword trample)
   ; This creature has hexproof as long as it's untapped.

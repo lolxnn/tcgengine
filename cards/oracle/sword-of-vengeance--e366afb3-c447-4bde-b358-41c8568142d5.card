@@ -12,4 +12,6 @@
       (add-ability (keyword trample))
       (add-ability (keyword haste))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

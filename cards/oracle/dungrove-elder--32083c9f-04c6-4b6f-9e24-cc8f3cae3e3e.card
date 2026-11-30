@@ -9,4 +9,4 @@
   (static
     (affect this
       (cda-pt (count (permanents (and (subtype forest) (controlled-by you))))
-              (count (permanents (and (subtype forest) (controlled-by you))))))))
+        (count (permanents (and (subtype forest) (controlled-by you))))))))

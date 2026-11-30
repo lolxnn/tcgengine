@@ -5,4 +5,6 @@
   (subtypes human assassin)
   (pt 1 1)
   ; {T}: Destroy target tapped creature.
-  (activated (cost (tap)) (target t (permanents (and creature tapped))) (destroy t)))
+  (activated (cost (tap))
+    (target t (permanents (and creature tapped)))
+    (destroy t)))

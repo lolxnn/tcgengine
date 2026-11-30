@@ -3,6 +3,8 @@
   (cost {2}{R})
   (types instant)
   ; Destroy target artifact.
-  (spell (target t (permanents artifact)) (destroy t))
+  (spell
+    (target t (permanents artifact))
+    (destroy t))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

@@ -7,4 +7,5 @@
   ; Flying
   (keyword flying)
   ; Other Spirit creatures you control get +1/+0.
-  (static (affect (permanents (and creature (subtype spirit) (controlled-by you) other)) (modify-pt 1 0))))
+  (static
+    (affect (permanents (and creature (subtype spirit) (controlled-by you) other)) (modify-pt 1 0))))

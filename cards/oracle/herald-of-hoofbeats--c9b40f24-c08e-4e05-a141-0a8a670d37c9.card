@@ -7,4 +7,6 @@
   ; Horsemanship
   (keyword horsemanship)
   ; Other Knights you control have horsemanship.
-  (static (affect (permanents (and (subtype knight) other (controlled-by you))) (add-ability (keyword horsemanship)))))
+  (static
+    (affect (permanents (and (subtype knight) other (controlled-by you)))
+      (add-ability (keyword horsemanship)))))

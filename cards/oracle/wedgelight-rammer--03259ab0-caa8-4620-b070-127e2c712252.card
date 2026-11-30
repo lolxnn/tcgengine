@@ -10,5 +10,7 @@
   (keyword station)
   ; 9+ | Flying, first strike [3/4]
   (static :if (>= (counters this charge) 9)
-    (affect this (add-types creature) (set-base-pt 3 4)
-      (add-ability (keyword flying)) (add-ability (keyword first-strike)))))
+    (affect this (add-types creature)
+      (set-base-pt 3 4)
+      (add-ability (keyword flying))
+      (add-ability (keyword first-strike)))))

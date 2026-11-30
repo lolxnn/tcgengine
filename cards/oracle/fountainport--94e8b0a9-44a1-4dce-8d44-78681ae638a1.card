@@ -4,7 +4,8 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}, {T}, Sacrifice a token: Draw a card.
-  (activated (cost {2} (tap) (sacrifice s (permanents (and token (controlled-by you))))) (draw you 1))
+  (activated (cost {2} (tap) (sacrifice s (permanents (and token (controlled-by you)))))
+    (draw you 1))
   ; {3}, {T}, Pay 1 life: Create a 1/1 blue Fish creature token.
   (activated (cost {3} (tap) (pay-life 1))
     (create-tokens 1 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1))))

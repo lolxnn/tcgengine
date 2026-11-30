@@ -4,10 +4,8 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
-  (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :only (and spell creature)))
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (and spell creature)))
   ; {6}, {T}: Create a 1/1 colorless Shapeshifter creature token with changeling. (It's every creature type.)
   (activated (cost {6} (tap))
     (create-tokens 1
-      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 1 1)
-        (keyword changeling)))))
+      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 1 1) (keyword changeling)))))

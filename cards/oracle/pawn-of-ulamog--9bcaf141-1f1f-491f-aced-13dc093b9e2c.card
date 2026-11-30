@@ -9,5 +9,8 @@
   (triggered (dies x (or (is this) (and creature (not token) (controlled-by you))))
     (may :by you
       (create-tokens 1
-        (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+        (token "Eldrazi Spawn"
+          (types creature)
+          (subtypes eldrazi spawn)
+          (pt 0 1)
           (activated (cost (sacrifice t (permanents (is this)))) (add-mana you {C})))))))

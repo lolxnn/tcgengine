@@ -9,8 +9,10 @@
   (keyword vigilance)
   (keyword trample)
   ; Other modified creatures you control have vigilance and trample.
-  (static (affect (permanents (and creature modified other (controlled-by you)))
-    (add-ability (keyword vigilance)) (add-ability (keyword trample))))
+  (static
+    (affect (permanents (and creature modified other (controlled-by you)))
+      (add-ability (keyword vigilance))
+      (add-ability (keyword trample))))
   ; Cosmo Memory — When Red XIII enters, return target Aura or Equipment card from your graveyard to your hand.
   (triggered (enters x (is this))
     (target t (cards-in you graveyard (or (subtype aura) (subtype equipment))))

@@ -4,18 +4,25 @@
   (types enchantment)
   ; As this enchantment enters, choose Jeskai or Temur.
   ; (The anchor word is remembered as a number: 1 Jeskai, 2 Temur; 614.12c.)
-  (static (replace (enters h (is this))
-    (as-enters (choose-number k :by you :options ("Jeskai" "Temur")) (remember (+ k 1)))))
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose-number k :by you :options ("Jeskai" "Temur"))
+        (remember (+ k 1)))))
   ; • Jeskai — Whenever one or more creatures you control deal combat damage to a player, draw a card.
   ; (614.12c: as long as Jeskai was chosen, this permanent has the ability.)
   (hidden jeskai
-    (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+    (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
+          :to-player (p (players))
+          :combat)
+        :each-player)
       (draw you 1)))
   (static :if (= (chosen) 1) (affect this (grant-own jeskai)))
   ; • Temur — Creatures you control get +1/+0 and have trample and haste.
   (hidden temur
-    (static (affect (permanents (and creature (controlled-by you)))
-      (modify-pt 1 0)
-      (add-ability (keyword trample))
-      (add-ability (keyword haste)))))
+    (static
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0)
+        (add-ability (keyword trample))
+        (add-ability (keyword haste)))))
   (static :if (= (chosen) 2) (affect this (grant-own temur))))

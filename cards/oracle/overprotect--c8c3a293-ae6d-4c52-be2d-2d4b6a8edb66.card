@@ -6,8 +6,7 @@
   (spell
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn
-      (affect t
-        (modify-pt 3 3)
+      (affect t (modify-pt 3 3)
         (add-ability (keyword trample))
         (add-ability (keyword hexproof))
         (add-ability (keyword indestructible))))))

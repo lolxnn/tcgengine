@@ -5,7 +5,8 @@
   (subtypes equipment)
   ; Equipped creature has "{T}: Add one mana of any color."
   (static
-    (affect (enchanted)
-      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+    (affect (enchanted) (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -3,4 +3,6 @@
   (cost {2}{W})
   (types instant)
   ; Destroy target attacking creature.
-  (spell (target t (permanents (and creature attacking))) (destroy t)))
+  (spell
+    (target t (permanents (and creature attacking)))
+    (destroy t)))

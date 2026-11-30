@@ -6,17 +6,17 @@
   (pt 3 2)
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I — Crescent Fang — Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (chapter 1
-    (search c you library (and land (supertype basic)) 1)
+  (chapter 1 (search c you library (and land (supertype basic)) 1)
     (move c :to battlefield :tapped)
     (shuffle you))
   ; II — Heavenward Howl — When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it.
   ; (The spell's own entry: the effect ends with it, 400.7.)
   (chapter 2
-    (delayed (casts s creature :by you) :once :this-turn
+    (delayed (casts s creature :by you)
+      :once :this-turn
       (effect :forever (replace (enters h (is s)) (modify (with-counters +1/+1 1))))))
   ; III — Ecliptic Growl — Draw a card if you control the creature with the greatest power or tied for the greatest power.
   (chapter 3
     (if (exists (permanents (and creature (controlled-by you)
-                                 (power >= (max-over c (permanents creature) (power c))))))
+            (power >= (max-over c (permanents creature) (power c))))))
       (draw you 1))))

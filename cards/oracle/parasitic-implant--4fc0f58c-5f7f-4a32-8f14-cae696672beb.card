@@ -8,4 +8,5 @@
   (enchant creature)
   (triggered (step-begins upkeep :of you)
     (sacrifice (enchanted))
-    (create-tokens 1 (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))
+    (create-tokens 1
+      (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))

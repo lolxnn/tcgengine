@@ -7,7 +7,8 @@
 //! - references: every use of a form in the corpus;
 //! - completion: form names after `(`, a form's options after `:`;
 //! - document symbols: each card and its abilities, named by their Oracle sentence;
-//! - workspace symbols: the Oracle sentences of every card ("how is this said?"), and form names.
+//! - workspace symbols: the Oracle sentences of every card ("how is this said?"), and form names;
+//! - formatting: the canonical layout (`tcg fmt`).
 //!
 //! The protocol is JSON-RPC over stdio (`main.rs`); [`Server::handle`] takes one message and returns
 //! the messages to send.
@@ -539,6 +540,7 @@ impl Server {
                         "documentSymbolProvider": true,
                         "workspaceSymbolProvider": true,
                         "completionProvider": {"triggerCharacters": ["(", ":"]},
+                        "documentFormattingProvider": true,
                     },
                     "serverInfo": {"name": "tcg-lsp", "version": env!("CARGO_PKG_VERSION")},
                 }))
@@ -594,6 +596,21 @@ impl Server {
             "textDocument/documentSymbol" => {
                 let r = self.text(&doc(p)).map(|t| self.document_symbols(&t)).unwrap_or_default();
                 reply(Value::Array(r))
+            }
+            // The canonical layout (`tcg fmt`): one edit replacing the whole document, none if it is
+            // already formatted or doesn't read.
+            "textDocument/formatting" => {
+                let edits = match self.text(&doc(p)) {
+                    Some(t) => match tcg_lang::format(&t) {
+                        Ok(out) if out != t => {
+                            let (l, c) = position(&t, t.len());
+                            vec![json!({"range": range_json([0, 0, l, c]), "newText": out})]
+                        }
+                        _ => Vec::new(),
+                    },
+                    None => Vec::new(),
+                };
+                reply(Value::Array(edits))
             }
             "workspace/symbol" => {
                 let q = p["query"].as_str().unwrap_or("").to_string();

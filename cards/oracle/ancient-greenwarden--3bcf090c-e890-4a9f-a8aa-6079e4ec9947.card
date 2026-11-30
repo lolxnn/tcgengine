@@ -9,5 +9,4 @@
   ; You may play lands from your graveyard.
   (static (affect (cards-in you graveyard) (may-play :lands)))
   ; If a land entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  (static
-    (trigger-mod (enters x land) :of (permanents (controlled-by you)) (additional 1))))
+  (static (trigger-mod (enters x land) :of (permanents (controlled-by you)) (additional 1))))

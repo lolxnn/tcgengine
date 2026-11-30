@@ -9,7 +9,9 @@
   ; {4}, {T}: Search your library for a Mercenary permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.
   (activated (cost {4} (tap))
     (search c you library
-      (and (subtype mercenary) (or artifact creature enchantment land planeswalker battle) (mana-value <= 4))
+      (and (subtype mercenary)
+        (or artifact creature enchantment land planeswalker battle)
+        (mana-value <= 4))
       1)
     (move c :to battlefield)
     (shuffle you)))

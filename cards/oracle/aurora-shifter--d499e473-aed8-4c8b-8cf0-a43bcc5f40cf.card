@@ -12,13 +12,15 @@
     (as paid (pay (cost (pay-energy 2)) :by you :optional))
     (if paid
       (reflexive (target c (permanents (and creature other (controlled-by you))))
-        (effect :forever (affect this (copy-of c :except (grant-own become-copy) (grant-own energy-on-damage)))))))
+        (effect :forever
+          (affect this (copy-of c :except (grant-own become-copy) (grant-own energy-on-damage)))))))
   (hidden become-copy
     (triggered (step-begins beginning-of-combat :of you)
       (as paid (pay (cost (pay-energy 2)) :by you :optional))
       (if paid
         (reflexive (target c (permanents (and creature other (controlled-by you))))
-          (effect :forever (affect this (copy-of c :except (grant-own become-copy) (grant-own energy-on-damage))))))))
+          (effect :forever
+            (affect this (copy-of c :except (grant-own become-copy) (grant-own energy-on-damage))))))))
   (hidden energy-on-damage
     (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
       (put-counters you energy n))))

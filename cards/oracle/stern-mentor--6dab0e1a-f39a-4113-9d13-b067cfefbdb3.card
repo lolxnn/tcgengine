@@ -7,8 +7,6 @@
   ; Soulbond
   (keyword soulbond)
   ; As long as this creature is paired with another creature, each of those creatures has "{T}: Target player mills two cards."
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
-    (add-ability
-      (activated (cost (tap))
-        (target p (players))
-        (mill p 2))))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (activated (cost (tap)) (target p (players)) (mill p 2))))))

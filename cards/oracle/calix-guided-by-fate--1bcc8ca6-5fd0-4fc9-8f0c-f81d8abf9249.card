@@ -11,8 +11,11 @@
     (put-counters t +1/+1 1))
   ; Whenever Calix or an enchanted creature you control deals combat damage to a player, you may create a token that's a copy of a nonlegendary enchantment you control. Do this only once each turn.
   ; (The enchantment is chosen as the ability resolves, not targeted: rulings.)
-  (triggered (dealt-damage :source (s (or (is this) (and creature enchanted (controlled-by you)))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (or (is this) (and creature enchanted (controlled-by you))))
+      :to-player (p (players))
+      :combat)
     :do-once-each-turn
     (may :by you
-      (choose e (permanents (and enchantment (not (supertype legendary)) (controlled-by you))) :by you)
+      (choose e (permanents (and enchantment (not (supertype legendary)) (controlled-by you)))
+        :by you)
       (create-token-copy e))))

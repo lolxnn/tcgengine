@@ -11,8 +11,9 @@
   (activated (cost {2}{W/B}{W/B})
     (if (holds this (subtype warrior))
       (effect :forever
-        (affect this (set-subtypes human spirit warrior) (add-ability (keyword trample)) (add-ability (keyword lifelink))))))
+        (affect this (set-subtypes human spirit warrior)
+          (add-ability (keyword trample))
+          (add-ability (keyword lifelink))))))
   ; {3}{W/B}{W/B}{W/B}: If this creature is a Spirit, put five +1/+1 counters on it.
   (activated (cost {3}{W/B}{W/B}{W/B})
-    (if (holds this (subtype spirit))
-      (put-counters this +1/+1 5))))
+    (if (holds this (subtype spirit)) (put-counters this +1/+1 5))))

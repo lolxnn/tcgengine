@@ -5,12 +5,12 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own get +3/+3 and have flying, deathtouch, "Ward—Pay 3 life," and "At the beginning of your upkeep, sacrifice a creature."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (modify-pt 3 3)
-    (add-ability (keyword flying))
-    (add-ability (keyword deathtouch))
-    (add-ability (keyword ward (cost (pay-life 3))))
-    (add-ability
-      (triggered (step-begins upkeep :of you)
-        (choose c (permanents (and creature (controlled-by you))) :by you)
-        (sacrifice c))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (modify-pt 3 3)
+      (add-ability (keyword flying))
+      (add-ability (keyword deathtouch))
+      (add-ability (keyword ward (cost (pay-life 3))))
+      (add-ability (triggered (step-begins upkeep :of you)
+          (choose c (permanents (and creature (controlled-by you))) :by you)
+          (sacrifice c))))))

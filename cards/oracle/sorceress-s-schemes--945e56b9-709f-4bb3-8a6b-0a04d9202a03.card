@@ -4,8 +4,9 @@
   (types sorcery)
   ; Return target instant or sorcery card from your graveyard or exiled card with flashback you own to your hand. Add {R}.
   (spell
-    (target t (union (cards-in you graveyard (or instant sorcery))
-                     (objects exile (and (has flashback) (owned-by you)))))
+    (target t
+      (union (cards-in you graveyard (or instant sorcery))
+        (objects exile (and (has flashback) (owned-by you)))))
     (move t :to hand)
     (add-mana you {R}))
   ; Flashback {4}{R}

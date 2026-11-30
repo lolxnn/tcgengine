@@ -4,5 +4,7 @@
   (types enchantment)
   ; Whenever a creature you control with a +1/+1 counter on it deals combat damage to a player, you may draw a card.
   ; (The counter is judged as the damage is dealt: ruling 2013-04-15.)
-  (triggered (dealt-damage :source (s (and creature (controlled-by you) (counters +1/+1 >= 1))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      :to-player (p (players))
+      :combat)
     (may :by you (draw you 1))))

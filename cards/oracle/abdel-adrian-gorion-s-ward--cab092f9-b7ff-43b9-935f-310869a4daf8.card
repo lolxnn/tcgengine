@@ -11,6 +11,7 @@
     (let pool (permanents (and (not land) other (controlled-by you))))
     (choose cs pool :by you :up-to (count pool))
     (as e (exile-until cs))
-    (create-tokens (count e) (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+    (create-tokens (count e)
+      (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
   ; Choose a Background (You can have a Background as a second commander.)
   (keyword choose-a-background))

@@ -7,5 +7,4 @@
   ; {U}{U}, {T}: Put a charge counter on this artifact.
   (activated (cost {U}{U} (tap)) (put-counters this charge 1))
   ; {2}, {T}, Remove a charge counter from this artifact: Draw a card.
-  (activated (cost {2} (tap) (remove-counters charge 1))
-    (draw you 1)))
+  (activated (cost {2} (tap) (remove-counters charge 1)) (draw you 1)))

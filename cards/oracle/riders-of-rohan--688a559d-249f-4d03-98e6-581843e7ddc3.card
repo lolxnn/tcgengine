@@ -6,7 +6,13 @@
   (pt 4 4)
   ; When this creature enters, create two 2/2 red Human Knight creature tokens with trample and haste.
   (triggered (enters x (is this))
-    (create-tokens 2 (token "Human Knight" (types creature) (subtypes human knight) (colors red) (pt 2 2)
-      (keyword trample) (keyword haste))))
+    (create-tokens 2
+      (token "Human Knight"
+        (types creature)
+        (subtypes human knight)
+        (colors red)
+        (pt 2 2)
+        (keyword trample)
+        (keyword haste))))
   ; Dash {4}{R}{W}
   (keyword dash {4}{R}{W}))

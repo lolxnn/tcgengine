@@ -9,4 +9,6 @@
     (look-at you tops)
     (move tops :to exile :face-down :cause exile)
     ; (Bound first: an object is followed through its zone change only during that turn.)
-    (for-each c tops (let n (new-object c)) (effect :forever (affect n (may-play :free))))))
+    (for-each c tops
+      (let n (new-object c))
+      (effect :forever (affect n (may-play :free))))))

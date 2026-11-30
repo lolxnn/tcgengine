@@ -12,4 +12,5 @@
   ; Nontoken creatures you control are Forest lands in addition to their other types. (They're still affected by summoning sickness.)
   (static
     (affect (permanents (and creature (not token) (controlled-by you)))
-      (add-types land) (add-subtypes forest))))
+      (add-types land)
+      (add-subtypes forest))))

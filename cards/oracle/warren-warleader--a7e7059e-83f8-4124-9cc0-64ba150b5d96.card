@@ -10,8 +10,7 @@
   ; • Create a 1/1 white Rabbit creature token that's tapped and attacking.
   ; • Attacking creatures you control get +1/+1 until end of turn.
   (triggered (one-or-more (attacks x (controlled-by you)))
-    (choose-one
-      (mode
+    (choose-one (mode
         (create-tokens 1 (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1))
           :tapped :attacking))
       (mode

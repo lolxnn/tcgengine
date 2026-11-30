@@ -7,4 +7,5 @@
   ; Flying
   (keyword flying)
   ; This creature gets +1/+1 as long as there's a Lesson card in your graveyard.
-  (static :if (>= (count (cards-in you graveyard (subtype lesson))) 1) (affect this (modify-pt 1 1))))
+  (static :if (>= (count (cards-in you graveyard (subtype lesson))) 1)
+    (affect this (modify-pt 1 1))))

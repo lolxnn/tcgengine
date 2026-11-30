@@ -6,7 +6,9 @@
   (spell
     (let top (top-of-library you 5))
     (look-at you top)
-    (choose cs (objects library (and (is top) (or artifact creature enchantment land planeswalker battle))) :by you :up-to 5)
+    (choose cs
+      (objects library (and (is top) (or artifact creature enchantment land planeswalker battle)))
+      :by you :up-to 5)
     (move cs :to battlefield)
     (move (objects library (is top)) :to hand)
     (move this :to exile)))

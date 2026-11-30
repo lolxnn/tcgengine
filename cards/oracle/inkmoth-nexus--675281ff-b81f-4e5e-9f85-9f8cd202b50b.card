@@ -6,8 +6,7 @@
   (activated (cost (tap)) (add-mana you {C}))
   (activated (cost {1})
     (effect :end-of-turn
-      (affect this
-        (add-types artifact creature)
+      (affect this (add-types artifact creature)
         (add-subtypes phyrexian blinkmoth)
         (set-base-pt 1 1)
         (add-ability (keyword flying))

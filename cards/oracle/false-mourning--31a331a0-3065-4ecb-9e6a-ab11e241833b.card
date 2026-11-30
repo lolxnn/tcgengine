@@ -3,4 +3,6 @@
   (cost {G})
   (types sorcery)
   ; Put target card from your graveyard on top of your library.
-  (spell (target t (cards-in you graveyard)) (move t :to library)))
+  (spell
+    (target t (cards-in you graveyard))
+    (move t :to library)))

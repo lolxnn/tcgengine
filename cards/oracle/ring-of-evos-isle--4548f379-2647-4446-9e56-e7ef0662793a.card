@@ -4,10 +4,11 @@
   (types artifact)
   (subtypes equipment)
   ; {2}: Equipped creature gains hexproof until end of turn.
-  (activated (cost {2})
-    (effect :end-of-turn (affect (enchanted) (add-ability (keyword hexproof)))))
+  (activated (cost {2}) (effect :end-of-turn (affect (enchanted) (add-ability (keyword hexproof)))))
   ; At the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's blue.
   (triggered (step-begins upkeep :of you)
     (put-counters (permanents (and (is (enchanted)) (color blue))) +1/+1 1))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

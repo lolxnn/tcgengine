@@ -10,5 +10,4 @@
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
-          (effect :forever
-            (affect this (copy-of c :except (set-base-pt 7 7)))))))))
+          (effect :forever (affect this (copy-of c :except (set-base-pt 7 7)))))))))

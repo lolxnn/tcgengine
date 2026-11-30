@@ -11,7 +11,10 @@
   ; (Ruling: resolves even if this spell is countered in response; 608.2h reads the spell as it last existed.)
   (triggered (casts s (is this)) :zone stack :if (>= (mana-spent s colorless) 1)
     (create-tokens 2
-      (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
         (activated (cost (sacrifice t (permanents (is this)))) (add-mana you {C})))))
   (back-face "Drowned Jungle"
     (types land)

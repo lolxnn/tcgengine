@@ -6,6 +6,4 @@
   (spell
     (target ps (players) :any-number)
     (destroy (permanents creature))
-    (together
-      (for-each p ps
-        (mill p (/ (count (cards-in p library)) 2))))))
+    (together (for-each p ps (mill p (/ (count (cards-in p library)) 2))))))

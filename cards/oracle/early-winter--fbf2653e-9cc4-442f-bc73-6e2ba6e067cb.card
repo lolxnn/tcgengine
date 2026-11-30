@@ -6,8 +6,8 @@
   ; • Exile target creature.
   ; • Target opponent exiles an enchantment they control.
   (spell
-    (choose-one
-      (mode (target t (permanents creature)) (exile t))
-      (mode (target p (opponents))
+    (choose-one (mode (target t (permanents creature)) (exile t))
+      (mode
+        (target p (opponents))
         (choose e (permanents (and enchantment (controlled-by p))) :by p)
         (exile e)))))

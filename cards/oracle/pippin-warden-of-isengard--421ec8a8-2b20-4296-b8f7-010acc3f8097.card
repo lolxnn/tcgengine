@@ -10,7 +10,9 @@
   ; {1}, {T}: Create a Food token.
   (activated (cost {1} (tap)) (create-food 1))
   ; {T}, Sacrifice four Foods: Other creatures you control get +3/+3 and gain haste until end of turn. Activate only as a sorcery.
-  (activated (cost (tap) (sacrifice s (permanents (and (subtype food) (controlled-by you))) :count 4)) :sorcery
+  (activated (cost (tap)
+      (sacrifice s (permanents (and (subtype food) (controlled-by you))) :count 4))
+    :sorcery
     (effect :end-of-turn
       (affect (permanents (and creature other (controlled-by you)))
         (modify-pt 3 3)

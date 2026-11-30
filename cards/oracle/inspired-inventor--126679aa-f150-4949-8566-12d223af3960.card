@@ -9,7 +9,8 @@
   ; • Put a +1/+1 counter on target creature.
   ; • Create a 1/1 colorless Servo artifact creature token.
   (triggered (enters x (is this))
-    (choose-one
-      (mode (put-counters you energy 3))
-      (mode (target t creature-permanent) (put-counters t +1/+1 1))
+    (choose-one (mode (put-counters you energy 3))
+      (mode
+        (target t creature-permanent)
+        (put-counters t +1/+1 1))
       (mode (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1)))))))

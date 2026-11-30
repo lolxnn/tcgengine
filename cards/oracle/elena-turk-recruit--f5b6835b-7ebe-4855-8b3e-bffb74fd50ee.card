@@ -8,7 +8,9 @@
   ; When Elena enters, return target non-Assassin historic card from your graveyard to your hand.
   ; (700.6: historic is artifact, legendary or Saga.)
   (triggered (enters x (is this))
-    (target t (cards-in you graveyard (and (not (subtype assassin)) (or artifact (supertype legendary) (subtype saga)))))
+    (target t
+      (cards-in you graveyard
+        (and (not (subtype assassin)) (or artifact (supertype legendary) (subtype saga)))))
     (move t :to hand))
   ; Whenever you cast a historic spell, put a +1/+1 counter on Elena.
   (triggered (casts s (or artifact (supertype legendary) (subtype saga)) :by you)

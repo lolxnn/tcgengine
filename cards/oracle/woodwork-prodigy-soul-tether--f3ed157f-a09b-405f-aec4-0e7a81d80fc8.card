@@ -5,8 +5,7 @@
   (subtypes cat druid)
   (pt 3 3)
   ; At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.
-  (triggered (step-begins upkeep :of you) :if (not (holds this prepared))
-    (prepare this))
+  (triggered (step-begins upkeep :of you) :if (not (holds this prepared)) (prepare this))
   (prepare-spell "Soul Tether"
     (cost {2}{R/G})
     (types sorcery)
@@ -14,5 +13,8 @@
     ; (A predefined token, 111.10: a red and green Heartwood artifact.)
     (spell
       (create-tokens 1
-        (token "Heartwood" (types artifact) (subtypes heartwood) (colors red green)
+        (token "Heartwood"
+          (types artifact)
+          (subtypes heartwood)
+          (colors red green)
           (activated (cost (tap)) (add-mana you (one-of R G))))))))

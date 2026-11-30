@@ -11,6 +11,4 @@
       (exile c)))
   ; {T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.
   (activated (cost (tap))
-    (if (> (counters this luck) 0)
-      (add-mana you (one-of W U B R G))
-      :else (add-mana you {C}))))
+    (if (> (counters this luck) 0) (add-mana you (one-of W U B R G)) :else (add-mana you {C}))))

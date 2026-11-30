@@ -10,6 +10,7 @@
   ; Mentor
   (keyword mentor)
   ; Prevent all noncombat damage that would be dealt to other creatures you control.
-  (static (prevent (dealt-damage :to-object (o (and creature other (controlled-by you))) :noncombat)))
+  (static
+    (prevent (dealt-damage :to-object (o (and creature other (controlled-by you))) :noncombat)))
   ; {R}{W}: Tajic gains first strike until end of turn.
   (activated (cost {R}{W}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

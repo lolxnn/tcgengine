@@ -5,6 +5,7 @@
   ; As an additional cost to cast this spell, sacrifice a creature or planeswalker.
   ; Heartfire deals 4 damage to any target.
   (spell
-    (additional-cost (cost (sacrifice c (permanents (and (or creature planeswalker) (controlled-by you))))))
+    (additional-cost (cost (sacrifice c
+          (permanents (and (or creature planeswalker) (controlled-by you))))))
     (target t any-target)
     (damage this 4 t)))

@@ -4,13 +4,9 @@
   (types enchantment)
   (subtypes saga)
   ; I — Exile up to one target creature.
-  (chapter 1
-    (target t (permanents creature) :up-to 1)
-    (exile-linked t))
+  (chapter 1 (target t (permanents creature) :up-to 1) (exile-linked t))
   ; II — Target creature you control gets +2/+2 and gains flying until end of turn.
-  (chapter 2
-    (target t (permanents (and creature (controlled-by you))))
+  (chapter 2 (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword flying)))))
   ; III — Return the exiled card to the battlefield under its owner's control.
-  (chapter 3
-    (move (linked) :to battlefield)))
+  (chapter 3 (move (linked) :to battlefield)))

@@ -6,6 +6,7 @@
   (pt 1 2)
   ; {1}{U}, {T}: Create a 2/2 blue Homunculus creature token, then sacrifice a creature.
   (activated (cost {1}{U} (tap))
-    (create-tokens 1 (token "Homunculus" (types creature) (subtypes homunculus) (colors blue) (pt 2 2)))
+    (create-tokens 1
+      (token "Homunculus" (types creature) (subtypes homunculus) (colors blue) (pt 2 2)))
     (choose c (permanents (and creature (controlled-by you))) :by you)
     (sacrifice c)))

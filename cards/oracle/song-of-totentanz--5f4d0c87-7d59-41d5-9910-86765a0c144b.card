@@ -6,7 +6,11 @@
   ; (Ruling: only the creatures you control as it resolves, the Rats included, 611.2c.)
   (spell
     (create-tokens x
-      (token "Rat" (types creature) (subtypes rat) (colors black) (pt 1 1)
+      (token "Rat"
+        (types creature)
+        (subtypes rat)
+        (colors black)
+        (pt 1 1)
         (static (affect this (cant-block)))))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))))

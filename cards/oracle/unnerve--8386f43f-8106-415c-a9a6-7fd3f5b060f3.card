@@ -5,4 +5,6 @@
   ; Each opponent discards two cards.
   (spell
     (together
-      (for-each p (opponents) (choose d (cards-in p hand) :by p :count 2 :hidden) (discard d)))))
+      (for-each p (opponents)
+        (choose d (cards-in p hand) :by p :count 2 :hidden)
+        (discard d)))))

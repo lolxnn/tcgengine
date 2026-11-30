@@ -11,5 +11,4 @@
   (triggered (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
     (put-counters this growth n))
   ; At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the game.
-  (triggered (step-begins upkeep :of you) :if (>= (counters this growth) 20)
-    (win-game you)))
+  (triggered (step-begins upkeep :of you) :if (>= (counters this growth) 20) (win-game you)))

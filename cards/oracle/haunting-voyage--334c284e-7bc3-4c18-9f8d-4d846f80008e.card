@@ -8,8 +8,7 @@
     (let found (cards-in you graveyard (and creature (subtype-value ct))))
     (if (holds this foretold)
       (move found :to battlefield)
-      :else
-      (choose c found :by you :up-to 2)
+      :else (choose c found :by you :up-to 2)
       (move c :to battlefield)))
   ; Foretell {5}{B}{B}
   (keyword foretell (cost {5}{B}{B})))

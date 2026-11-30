@@ -3,7 +3,8 @@
 ; the counters (it has the abilities anyway: ruling). The backup target is the first queued target.
 
 ; --- Bola Slinger ---
-(test "Bola Slinger: backup on another creature: a +1/+1 counter, and it taps a creature an opponent controls when it attacks"
+(test
+  "Bola Slinger: backup on another creature: a +1/+1 counter, and it taps a creature an opponent controls when it attacks"
   (player A (hand "Bola Slinger") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Runeclaw Bear"))
   (action 1 precombat-main A cast "Bola Slinger" ())
@@ -39,8 +40,10 @@
   (stop 3 end))
 
 ; --- Bright-Palm, Soul Awakener ---
-(test "Bright-Palm, Soul Awakener: the backed-up creature doubles its counters and can't be blocked by a power-2 creature"
-  (player A (hand "Bright-Palm, Soul Awakener") (battlefield "Grizzly Bears" "Mountain" "Forest" "Plains" "Plains"))
+(test
+  "Bright-Palm, Soul Awakener: the backed-up creature doubles its counters and can't be blocked by a power-2 creature"
+  (player A (hand "Bright-Palm, Soul Awakener")
+    (battlefield "Grizzly Bears" "Mountain" "Forest" "Plains" "Plains"))
   (player B (battlefield "Runeclaw Bear"))
   (action 1 precombat-main A cast "Bright-Palm, Soul Awakener" ())
   (target A "Grizzly Bears")
@@ -52,7 +55,8 @@
   (assert permanents B "Runeclaw Bear" 1)
   (stop 1 end))
 (test "Bright-Palm, Soul Awakener: a creature with power 3 can still block it"
-  (player A (hand "Bright-Palm, Soul Awakener") (battlefield "Grizzly Bears" "Mountain" "Forest" "Plains" "Plains"))
+  (player A (hand "Bright-Palm, Soul Awakener")
+    (battlefield "Grizzly Bears" "Mountain" "Forest" "Plains" "Plains"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Bright-Palm, Soul Awakener" ())
   (target A "Grizzly Bears")
@@ -76,7 +80,8 @@
 
 ; --- Cragsmasher Yeti ---
 (test "Cragsmasher Yeti: backup 2 gives two counters and trample until end of turn"
-  (player A (hand "Cragsmasher Yeti") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Cragsmasher Yeti")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Runeclaw Bear"))
   (action 1 precombat-main A cast "Cragsmasher Yeti" ())
   (target A "Grizzly Bears")
@@ -98,9 +103,12 @@
   (stop 1 end))
 
 ; --- Doomskar Warrior ---
-(test "Doomskar Warrior: the backed-up creature deals 3: look at three, take a creature, the rest to the bottom"
-  (player A (hand "Doomskar Warrior") (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest")
-    (library "Shock" "Hill Giant" "Lightning Bolt" "Island") (no-library))
+(test
+  "Doomskar Warrior: the backed-up creature deals 3: look at three, take a creature, the rest to the bottom"
+  (player A (hand "Doomskar Warrior")
+    (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest")
+    (library "Shock" "Hill Giant" "Lightning Bolt" "Island")
+    (no-library))
   (player B)
   (action 1 precombat-main A cast "Doomskar Warrior" ())
   (target A "Grizzly Bears")
@@ -113,9 +121,12 @@
   (stop 3 precombat-main))
 
 ; --- Emergent Woodwurm ---
-(test "Emergent Woodwurm: the backed-up 5/5 looks at five and puts a mana value 4 permanent onto the battlefield"
-  (player A (hand "Emergent Woodwurm") (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
-    (library "Shock" "Shivan Dragon" "Hill Giant" "Island" "Plains" "Memnite") (no-library))
+(test
+  "Emergent Woodwurm: the backed-up 5/5 looks at five and puts a mana value 4 permanent onto the battlefield"
+  (player A (hand "Emergent Woodwurm")
+    (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Shock" "Shivan Dragon" "Hill Giant" "Island" "Plains" "Memnite")
+    (no-library))
   (player B)
   (action 1 precombat-main A cast "Emergent Woodwurm" ())
   (target A "Grizzly Bears")
@@ -126,8 +137,10 @@
   (assert life B 15)
   (stop 1 end))
 (test "Emergent Woodwurm: backup on itself makes it 7/7: a mana value 6 card qualifies"
-  (player A (hand "Emergent Woodwurm") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
-    (library "Shivan Dragon" "Island" "Island") (no-library))
+  (player A (hand "Emergent Woodwurm")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Shivan Dragon" "Island" "Island")
+    (no-library))
   (player B)
   (action 1 precombat-main A cast "Emergent Woodwurm" ())
   (target A "Emergent Woodwurm")
@@ -139,7 +152,8 @@
 
 ; --- Enduring Bondwarden ---
 (test "Enduring Bondwarden: the backed-up creature dies: its counter goes on Bondwarden"
-  (player A (hand "Enduring Bondwarden" "Murder") (battlefield "Grizzly Bears" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Enduring Bondwarden" "Murder")
+    (battlefield "Grizzly Bears" "Plains" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Enduring Bondwarden" ())
   (target A "Grizzly Bears")
@@ -150,7 +164,8 @@
   (assert pt A "Enduring Bondwarden" 1 2)
   (stop 1 end))
 (test "Enduring Bondwarden: backup on itself; when it dies its counter goes on another creature"
-  (player A (hand "Enduring Bondwarden" "Murder") (battlefield "Grizzly Bears" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Enduring Bondwarden" "Murder")
+    (battlefield "Grizzly Bears" "Plains" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Enduring Bondwarden" ())
   (target A "Enduring Bondwarden")
@@ -160,7 +175,8 @@
   (assert pt A "Grizzly Bears" 3 3)
   (stop 1 end))
 (test "Enduring Bondwarden: on a later turn the backed-up creature no longer has the ability"
-  (player A (hand "Enduring Bondwarden" "Murder") (battlefield "Grizzly Bears" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Enduring Bondwarden" "Murder")
+    (battlefield "Grizzly Bears" "Plains" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Enduring Bondwarden" ())
   (target A "Grizzly Bears")
@@ -171,7 +187,8 @@
 
 ; --- Gloomfang Mauler ---
 (test "Gloomfang Mauler: backup 2 gives menace: one blocker can't block"
-  (player A (hand "Gloomfang Mauler") (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Gloomfang Mauler")
+    (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Runeclaw Bear"))
   (action 1 precombat-main A cast "Gloomfang Mauler" ())
   (target A "Grizzly Bears")
@@ -182,7 +199,9 @@
   (assert permanents B "Runeclaw Bear" 1)
   (stop 1 end))
 (test "Gloomfang Mauler: swampcycling finds a Swamp"
-  (player A (hand "Gloomfang Mauler") (battlefield "Mountain" "Mountain") (library "Swamp" "Island"))
+  (player A (hand "Gloomfang Mauler")
+    (battlefield "Mountain" "Mountain")
+    (library "Swamp" "Island"))
   (player B)
   (action 1 precombat-main A activate "Swampcycling" ())
   (choice A "Swamp")
@@ -192,7 +211,9 @@
 
 ; --- Guardian Scalelord ---
 (test "Guardian Scalelord: the backed-up 3/3 flies and returns a mana value 2 permanent card"
-  (player A (hand "Guardian Scalelord") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Runeclaw Bear"))
+  (player A (hand "Guardian Scalelord")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Runeclaw Bear"))
   (player B)
   (action 1 precombat-main A cast "Guardian Scalelord" ())
   (target A "Grizzly Bears")
@@ -203,7 +224,9 @@
   (assert life B 17)
   (stop 1 end))
 (test "Guardian Scalelord: a mana value 4 card is too big for a 3-power attacker"
-  (player A (hand "Guardian Scalelord") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Hill Giant"))
+  (player A (hand "Guardian Scalelord")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Hill Giant"))
   (player B)
   (action 1 precombat-main A cast "Guardian Scalelord" ())
   (target A "Grizzly Bears")
@@ -212,7 +235,9 @@
   (assert permanents A "Hill Giant" 0)
   (stop 1 end))
 (test "Guardian Scalelord: backup on itself makes it 4/5: it returns a mana value 4 card"
-  (player A (hand "Guardian Scalelord") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Hill Giant"))
+  (player A (hand "Guardian Scalelord")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Hill Giant"))
   (player B)
   (action 1 precombat-main A cast "Guardian Scalelord" ())
   (target A "Guardian Scalelord")
@@ -223,8 +248,10 @@
   (stop 3 end))
 
 ; --- Hangar Scrounger ---
-(test "Hangar Scrounger: the backed-up creature attacks (becomes tapped): discard a card, draw a card"
-  (player A (hand "Hangar Scrounger" "Shock") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
+(test
+  "Hangar Scrounger: the backed-up creature attacks (becomes tapped): discard a card, draw a card"
+  (player A (hand "Hangar Scrounger" "Shock")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Hangar Scrounger" ())
   (target A "Grizzly Bears")
@@ -235,7 +262,8 @@
   (assert hand A - 1)
   (stop 1 end))
 (test "Hangar Scrounger: \"you may\": declining keeps the card and draws nothing"
-  (player A (hand "Hangar Scrounger" "Shock") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Hangar Scrounger" "Shock")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Hangar Scrounger" ())
   (target A "Grizzly Bears")
@@ -246,8 +274,11 @@
   (stop 1 end))
 
 ; --- Mirror-Style Master ---
-(test "Mirror-Style Master: copies only the modified attacker, tapped and attacking; the token is exiled at end of combat"
-  (player A (hand "Mirror-Style Master") (battlefield "Grizzly Bears" "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Mirror-Style Master: copies only the modified attacker, tapped and attacking; the token is exiled at end of combat"
+  (player A (hand "Mirror-Style Master")
+    (battlefield "Grizzly Bears" "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Mirror-Style Master" ())
   (target A "Grizzly Bears")
@@ -273,8 +304,10 @@
   (stop 1 end))
 
 ; --- Voldaren Thrillseeker ---
-(test "Voldaren Thrillseeker: the backed-up 4/4 and the 1/1 each deal damage equal to their power as sacrificed"
-  (player A (hand "Voldaren Thrillseeker") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Voldaren Thrillseeker: the backed-up 4/4 and the 1/1 each deal damage equal to their power as sacrificed"
+  (player A (hand "Voldaren Thrillseeker")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Voldaren Thrillseeker" ())
   (target A "Grizzly Bears")
@@ -285,7 +318,8 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 1 end))
 (test "Voldaren Thrillseeker: backup on itself: a 3/3 that deals 3"
-  (player A (hand "Voldaren Thrillseeker") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Voldaren Thrillseeker")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Voldaren Thrillseeker" ())
   (target A "Voldaren Thrillseeker")

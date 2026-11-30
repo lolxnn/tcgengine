@@ -9,4 +9,5 @@
   (keyword haste)
   (static
     (affect (permanents (and creature (subtype goblin) (controlled-by you) other))
-      (modify-pt 1 1) (add-ability (keyword haste)))))
+      (modify-pt 1 1)
+      (add-ability (keyword haste)))))

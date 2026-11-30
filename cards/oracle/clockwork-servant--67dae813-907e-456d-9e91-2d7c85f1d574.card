@@ -6,6 +6,9 @@
   (pt 2 3)
   ; Adamant — When this creature enters, if at least three mana of the same color was spent to cast it, draw a card.
   (triggered (enters x (is this))
-    :if (or (>= (mana-spent this white) 3) (>= (mana-spent this blue) 3) (>= (mana-spent this black) 3)
-            (>= (mana-spent this red) 3) (>= (mana-spent this green) 3))
+    :if (or (>= (mana-spent this white) 3)
+      (>= (mana-spent this blue) 3)
+      (>= (mana-spent this black) 3)
+      (>= (mana-spent this red) 3)
+      (>= (mana-spent this green) 3))
     (draw you 1)))

@@ -9,5 +9,4 @@
   (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
   ; {T}: Add one mana of the chosen color.
   ; (With no color chosen, no mana.)
-  (activated (cost (tap))
-    (add-mana you (color-mana (- (chosen) 1)))))
+  (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1)))))

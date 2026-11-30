@@ -12,5 +12,4 @@
     (as r (roll-die you 20))
     (if (<= (+ r m) 14)
       (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-color)))
-      :else
-      (effect :forever (affect e (may-cast :from exile :cost (cost {0})))))))
+      :else (effect :forever (affect e (may-cast :from exile :cost (cost {0})))))))

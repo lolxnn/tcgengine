@@ -5,9 +5,13 @@
   (subtypes equipment)
   ; Equipped creature has nonbasic landwalk.
   ; (702.14c: can't be blocked as long as the defending player controls a nonbasic land.)
-  (static (affect (enchanted)
-    (add-ability
-      (static :if (exists (permanents (and land (not (supertype basic)) (controlled-by (defending-player)))))
-        (affect this (unblockable))))))
+  (static
+    (affect (enchanted)
+      (add-ability (static
+          :if (exists (permanents (and land (not (supertype basic))
+                (controlled-by (defending-player)))))
+          (affect this (unblockable))))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

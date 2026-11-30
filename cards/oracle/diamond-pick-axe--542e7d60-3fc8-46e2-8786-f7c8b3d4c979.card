@@ -6,8 +6,11 @@
   ; Indestructible (Effects that say "destroy" don't destroy this Equipment.)
   (keyword indestructible)
   ; Equipped creature gets +1/+1 and has "Whenever this creature attacks, create a Treasure token." (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (static (affect (enchanted)
-    (modify-pt 1 1)
-    (add-ability (triggered (attacks x (is this)) (create-treasures 1)))))
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (attacks x (is this)) (create-treasures 1)))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

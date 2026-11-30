@@ -6,6 +6,10 @@
   (spell
     (target s (spells creature) :up-to 1)
     (if (>= (mana-spent this white) 1)
-      (create-tokens 2 (token "Kithkin Soldier" (types creature) (subtypes kithkin soldier) (colors white) (pt 1 1))))
-    (if (>= (mana-spent this blue) 1)
-      (for-each o s (counter o)))))
+      (create-tokens 2
+        (token "Kithkin Soldier"
+          (types creature)
+          (subtypes kithkin soldier)
+          (colors white)
+          (pt 1 1))))
+    (if (>= (mana-spent this blue) 1) (for-each o s (counter o)))))

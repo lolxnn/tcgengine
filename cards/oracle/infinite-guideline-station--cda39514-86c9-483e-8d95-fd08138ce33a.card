@@ -7,12 +7,15 @@
   ; When Infinite Guideline Station enters, create a tapped 2/2 colorless Robot artifact creature token for each multicolored permanent you control.
   (triggered (enters x (is this))
     (create-tokens (count (permanents (and multicolored (controlled-by you))))
-      (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2)) :tapped))
+      (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2))
+      :tapped))
   ; Station
   (keyword station)
   ; 12+ | Flying
   ; Whenever Infinite Guideline Station attacks, draw a card for each multicolored permanent you control. [7/15]
   (static :if (>= (counters this charge) 12)
-    (affect this (add-types creature) (set-base-pt 7 15) (add-ability (keyword flying))
+    (affect this (add-types creature)
+      (set-base-pt 7 15)
+      (add-ability (keyword flying))
       (add-ability (triggered (attacks x (is this))
-        (draw you (count (permanents (and multicolored (controlled-by you))))))))))
+          (draw you (count (permanents (and multicolored (controlled-by you))))))))))

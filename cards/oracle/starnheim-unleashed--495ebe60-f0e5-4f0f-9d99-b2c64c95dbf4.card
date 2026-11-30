@@ -6,10 +6,21 @@
   ; (X is chosen as it is cast for its foretell cost, ruling 2021-02-05.)
   (spell
     (if (holds this foretold)
-      (create-tokens x (token "Angel Warrior" (types creature) (subtypes angel warrior) (colors white) (pt 4 4)
-        (keyword flying) (keyword vigilance)))
-      :else
-      (create-tokens 1 (token "Angel Warrior" (types creature) (subtypes angel warrior) (colors white) (pt 4 4)
-        (keyword flying) (keyword vigilance)))))
+      (create-tokens x
+        (token "Angel Warrior"
+          (types creature)
+          (subtypes angel warrior)
+          (colors white)
+          (pt 4 4)
+          (keyword flying)
+          (keyword vigilance)))
+      :else (create-tokens 1
+        (token "Angel Warrior"
+          (types creature)
+          (subtypes angel warrior)
+          (colors white)
+          (pt 4 4)
+          (keyword flying)
+          (keyword vigilance)))))
   ; Foretell {X}{X}{W}
   (keyword foretell (cost {X}{X}{W})))

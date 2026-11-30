@@ -7,4 +7,6 @@
   ; Vigilance
   ; This creature can block an additional creature each combat for each Equipment attached to this creature.
   (keyword vigilance)
-  (static (affect this (block-additional (count (permanents (and (subtype equipment) (attached-to this))))))))
+  (static
+    (affect this
+      (block-additional (count (permanents (and (subtype equipment) (attached-to this))))))))

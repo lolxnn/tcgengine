@@ -8,4 +8,6 @@
   (keyword prowess)
   ; If a triggered ability of a Shaman or another Wizard you control triggers, that ability triggers an additional time.
   (static
-    (trigger-mod any :of (permanents (and (or (subtype shaman) (and (subtype wizard) other)) (controlled-by you))) (additional 1))))
+    (trigger-mod any
+      :of (permanents (and (or (subtype shaman) (and (subtype wizard) other)) (controlled-by you)))
+      (additional 1))))

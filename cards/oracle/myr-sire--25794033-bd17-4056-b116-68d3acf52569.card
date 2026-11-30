@@ -6,4 +6,5 @@
   (pt 1 1)
   ; When this creature dies, create a 1/1 colorless Phyrexian Myr artifact creature token.
   (triggered (dies x (is this))
-    (create-tokens 1 (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))
+    (create-tokens 1
+      (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))

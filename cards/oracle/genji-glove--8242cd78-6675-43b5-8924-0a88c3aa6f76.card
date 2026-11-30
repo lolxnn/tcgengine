@@ -6,8 +6,7 @@
   ; Equipped creature has double strike.
   (static (affect (enchanted) (add-ability (keyword double-strike))))
   ; Whenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.
-  (triggered (attacks x (is (enchanted)))
-    :if (= (this-turn (step-begins beginning-of-combat)) 1)
+  (triggered (attacks x (is (enchanted))) :if (= (this-turn (step-begins beginning-of-combat)) 1)
     (untap x)
     (additional-phases combat))
   ; Equip {3}

@@ -5,12 +5,12 @@
   (subtypes saga)
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I, II — Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.
-  (chapter 1 2
-    (search c you library (and creature (supertype legendary)) 1)
+  (chapter 1 2 (search c you library (and creature (supertype legendary)) 1)
     (reveal c)
     (move c :to hand)
     (shuffle you))
   ; III — Creatures you control gain double strike until end of turn. The Ring tempts you.
   (chapter 3
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword double-strike))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword double-strike))))
     (the-ring-tempts-you)))

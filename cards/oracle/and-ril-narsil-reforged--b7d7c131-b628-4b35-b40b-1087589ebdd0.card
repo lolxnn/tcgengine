@@ -10,7 +10,8 @@
   (triggered (attacks x (is (enchanted)))
     (if (has-city-blessing you)
       (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)
-      :else
-      (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))
+      :else (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

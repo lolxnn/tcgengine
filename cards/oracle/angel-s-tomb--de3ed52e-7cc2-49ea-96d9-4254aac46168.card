@@ -6,5 +6,8 @@
   (triggered (enters x (and creature (controlled-by you)))
     (may :by you
       (effect :end-of-turn
-        (affect this (set-types artifact creature) (set-subtypes angel) (set-colors white)
-          (set-base-pt 3 3) (add-ability (keyword flying)))))))
+        (affect this (set-types artifact creature)
+          (set-subtypes angel)
+          (set-colors white)
+          (set-base-pt 3 3)
+          (add-ability (keyword flying)))))))

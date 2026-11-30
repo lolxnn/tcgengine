@@ -7,4 +7,6 @@
   ; Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
   ; When this creature enters, destroy target artifact.
   (keyword infect)
-  (triggered (enters x (is this)) (target t (permanents artifact)) (destroy t)))
+  (triggered (enters x (is this))
+    (target t (permanents artifact))
+    (destroy t)))

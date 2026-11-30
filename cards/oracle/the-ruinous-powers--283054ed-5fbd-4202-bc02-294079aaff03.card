@@ -9,5 +9,6 @@
     (as e (exile (top-of-library q 1)))
     (effect :end-of-turn (affect e (may-play) (spend-mana-as any-color)))
     (for-each c e
-      (delayed (casts s (is (new-object c)) :by you) :once :this-turn
+      (delayed (casts s (is (new-object c)) :by you)
+        :once :this-turn
         (lose-life (owner-of s) (mana-value s))))))

@@ -5,7 +5,8 @@
   (subtypes lizard mutant)
   (pt 6 6)
   ; Menace, trample
-  (keyword menace) (keyword trample)
+  (keyword menace)
+  (keyword trample)
   ; When this creature enters or becomes monstrous, destroy target permanent.
   (triggered (enters x (is this))
     (target t (permanents any))

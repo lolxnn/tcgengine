@@ -4,7 +4,8 @@
   (types enchantment)
   ; Whenever a source you control deals noncombat damage to an opponent, you may exile that many cards
   ; from the top of your library. You may play those cards this turn.
-  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+      :amount n)
     (may :by you
       (as e (exile (top-of-library you n)))
       (effect :end-of-turn (affect e (may-play)))))

@@ -8,5 +8,4 @@
   ; Enchanted creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1)))
   ; {2}, Sacrifice this Aura: Draw a card.
-  (activated (cost {2} (sacrifice s (permanents (is this))))
-    (draw you 1)))
+  (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))

@@ -5,4 +5,6 @@
   ; Psionic Blast deals 4 damage to any target and 2 damage to you.
   (spell
     (target t any-target)
-    (together (damage this 4 t) (damage this 2 you))))
+    (together
+      (damage this 4 t)
+      (damage this 2 you))))

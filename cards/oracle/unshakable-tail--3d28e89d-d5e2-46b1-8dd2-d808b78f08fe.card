@@ -11,5 +11,6 @@
   (triggered (one-or-more (moves c (and creature (owned-by you)) :from library :to graveyard))
     (investigate))
   ; {2}, Sacrifice a Clue: Return this card from your graveyard to your hand.
-  (activated (cost {2} (sacrifice s (permanents (and (subtype clue) (controlled-by you))))) :zone graveyard
+  (activated (cost {2} (sacrifice s (permanents (and (subtype clue) (controlled-by you)))))
+    :zone graveyard
     (move this :to hand)))

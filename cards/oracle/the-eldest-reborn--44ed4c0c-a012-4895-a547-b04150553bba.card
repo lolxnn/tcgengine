@@ -12,9 +12,7 @@
         (sacrifice c))))
   ; II — Each opponent discards a card.
   (chapter 2
-    (together
-      (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+    (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
   ; III — Put target creature or planeswalker card from a graveyard onto the battlefield under your control.
-  (chapter 3
-    (target t (objects graveyard (or creature planeswalker)))
+  (chapter 3 (target t (objects graveyard (or creature planeswalker)))
     (move t :to battlefield :under you)))

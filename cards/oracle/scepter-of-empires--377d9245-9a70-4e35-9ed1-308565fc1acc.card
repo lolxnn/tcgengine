@@ -6,6 +6,6 @@
   (activated (cost (tap))
     (target p (players-or (permanents planeswalker)))
     (if (and (exists (permanents (and artifact (controlled-by you) (name "Crown of Empires"))))
-             (exists (permanents (and artifact (controlled-by you) (name "Throne of Empires")))))
+        (exists (permanents (and artifact (controlled-by you) (name "Throne of Empires")))))
       (damage this 3 p)
       :else (damage this 1 p))))

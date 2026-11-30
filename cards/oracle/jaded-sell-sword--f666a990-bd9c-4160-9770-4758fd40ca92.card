@@ -6,4 +6,5 @@
   (pt 4 3)
   ; When this creature enters, if mana from a Treasure was spent to cast it, it gains first strike and haste until end of turn.
   (triggered (enters x (is this)) :if (>= (mana-spent this :from (subtype treasure)) 1)
-    (effect :end-of-turn (affect this (add-ability (keyword first-strike)) (add-ability (keyword haste))))))
+    (effect :end-of-turn
+      (affect this (add-ability (keyword first-strike)) (add-ability (keyword haste))))))

@@ -11,7 +11,6 @@
     (target t (permanents artifact))
     (destroy t))
   ; Whenever this creature attacks while saddled, put a +1/+1 counter on it.
-  (triggered (attacks x (and (is this) saddled))
-    (put-counters this +1/+1 1))
+  (triggered (attacks x (and (is this) saddled)) (put-counters this +1/+1 1))
   ; Saddle 1
   (keyword saddle 1))

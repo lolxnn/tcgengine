@@ -7,8 +7,6 @@
   ; You have no maximum hand size.
   (static (affect you (no-max-hand-size)))
   ; At the beginning of your upkeep, if you have exactly thirteen cards in your hand, you win the game.
-  (triggered (step-begins upkeep :of you)
-    :if (= (count (cards-in you hand)) 13)
-    (win-game you))
+  (triggered (step-begins upkeep :of you) :if (= (count (cards-in you hand)) 13) (win-game you))
   ; {3}{U}: Draw a card.
   (activated (cost {3}{U}) (draw you 1)))

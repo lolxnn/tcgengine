@@ -9,4 +9,7 @@
   ; Overload {1}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {1}{U})
   (spell :via overload
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 0 1) (add-ability (keyword hexproof))))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 0 1)
+        (add-ability (keyword hexproof))))))

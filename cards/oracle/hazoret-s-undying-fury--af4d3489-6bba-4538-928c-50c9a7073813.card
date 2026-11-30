@@ -18,4 +18,5 @@
     (for-each o c3 (play-free o :as-spell (mana-value <= 5)))
     (choose c4 (objects exile (and (is e) (as-spell (mana-value <= 5)))) :by you :up-to 1)
     (for-each o c4 (play-free o :as-spell (mana-value <= 5)))
-    (effect (:through-next-untap-of you) (forbid (untaps x (and land (controlled-by you)) :untap-step)))))
+    (effect (:through-next-untap-of you)
+      (forbid (untaps x (and land (controlled-by you)) :untap-step)))))

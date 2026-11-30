@@ -1,7 +1,7 @@
 (card "Sibsig Muckdraggers"
   (oracle-id "423c1079-bdba-42fc-8732-59cb83ebafc3")
   (cost {8}{B})
-  
+
   (types creature)
   (subtypes zombie)
   (pt 3 6)

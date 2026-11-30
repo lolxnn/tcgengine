@@ -13,7 +13,10 @@
       (mode
         (target p (players))
         (create-tokens x
-          (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+          (token "Eldrazi Spawn"
+            (types creature)
+            (subtypes eldrazi spawn)
+            (pt 0 1)
             (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))
           :under p))
       (mode

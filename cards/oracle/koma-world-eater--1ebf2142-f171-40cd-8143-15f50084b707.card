@@ -12,4 +12,5 @@
   (keyword ward {4})
   ; Whenever Koma deals combat damage to a player, create four 3/3 blue Serpent creature tokens named Koma's Coil.
   (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (create-tokens 4 (token "Koma's Coil" (types creature) (subtypes serpent) (colors blue) (pt 3 3)))))
+    (create-tokens 4
+      (token "Koma's Coil" (types creature) (subtypes serpent) (colors blue) (pt 3 3)))))

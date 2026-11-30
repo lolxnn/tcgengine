@@ -7,4 +7,5 @@
   ; Blitz—{2}{B}{B}, Pay 2 life.
   (keyword blitz (cost {2}{B}{B} (pay-life 2)))
   ; You may cast this card from your graveyard using its blitz ability.
-  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost {2}{B}{B} (pay-life 2)) :as blitz))))
+  (static :zone graveyard
+    (affect this (may-cast :from graveyard :cost (cost {2}{B}{B} (pay-life 2)) :as blitz))))

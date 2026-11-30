@@ -1,6 +1,8 @@
 ; Additional phases (500.8, 505.1a) and skipped ones (500.11).
-(test "Relentless Assault in the first main phase: the added combat and main phase come before the regular ones"
-  (player A (hand "Relentless Assault") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Serra Angel" "Grizzly Bears"))
+(test
+  "Relentless Assault in the first main phase: the added combat and main phase come before the regular ones"
+  (player A (hand "Relentless Assault")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Serra Angel" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Relentless Assault" ())
   (action 1 declare-attackers A attack "Serra Angel")
@@ -13,7 +15,8 @@
   (action 1 declare-attackers A attack "Aurelia, the Warleader")
   (assert life B 14)
   (stop 2 upkeep))
-(test "Moraug, Fury of Akoum: a land in the first main phase gives a combat before the regular one; creatures untap only in that one; +1/+0 for each attack"
+(test
+  "Moraug, Fury of Akoum: a land in the first main phase gives a combat before the regular one; creatures untap only in that one; +1/+0 for each attack"
   (player A (hand "Forest") (battlefield "Moraug, Fury of Akoum"))
   (player B)
   (action 1 precombat-main A land "Forest")
@@ -22,7 +25,8 @@
   (assert tapped - "Moraug, Fury of Akoum" yes)
   (assert pt A "Moraug, Fury of Akoum" 7 6)
   (stop 1 end))
-(test "Moraug, Fury of Akoum: a land in the second main phase; it attacks again, untapped as that combat begins"
+(test
+  "Moraug, Fury of Akoum: a land in the second main phase; it attacks again, untapped as that combat begins"
   (player A (hand "Forest") (battlefield "Moraug, Fury of Akoum"))
   (player B)
   (action 1 declare-attackers A attack "Moraug, Fury of Akoum")
@@ -31,8 +35,11 @@
   (assert life B 5)
   (assert pt A "Moraug, Fury of Akoum" 8 6)
   (stop 1 end))
-(test "Aggravated Assault: activated in the second main phase: another combat and another main phase"
-  (player A (hand "Serra Angel") (battlefield "Aggravated Assault" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Aggravated Assault: activated in the second main phase: another combat and another main phase"
+  (player A (hand "Serra Angel")
+    (battlefield "Aggravated Assault" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 declare-attackers A attack "Grizzly Bears")
   (action 1 postcombat-main A activate "{3}{R}{R}" ())
@@ -40,8 +47,10 @@
   (action 1 declare-attackers A attack "Grizzly Bears")
   (assert life B 16)
   (stop 2 upkeep))
-(test "Moraug, Fury of Akoum: two lands in the second main phase: two combats, creatures untapped in each (ruling)"
-  (player A (hand "Forest" "Swamp") (battlefield "Moraug, Fury of Akoum" "Aesi, Tyrant of Gyre Strait"))
+(test
+  "Moraug, Fury of Akoum: two lands in the second main phase: two combats, creatures untapped in each (ruling)"
+  (player A (hand "Forest" "Swamp")
+    (battlefield "Moraug, Fury of Akoum" "Aesi, Tyrant of Gyre Strait"))
   (player B)
   (choice A no)
   (choice A no)
@@ -55,16 +64,21 @@
   (assert pt A "Moraug, Fury of Akoum" 9 6)
   (assert life B -4)
   (stop 1 end))
-(test "Stonehorn Dignitary: the player skips one combat phase, the added one that comes first, not the regular one (500.11)"
+(test
+  "Stonehorn Dignitary: the player skips one combat phase, the added one that comes first, not the regular one (500.11)"
   (player A (hand "Stonehorn Dignitary") (battlefield "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Relentless Assault") (battlefield "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Relentless Assault")
+    (battlefield "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Stonehorn Dignitary" ())
   (action 2 precombat-main B cast "Relentless Assault" ())
   (action 2 declare-attackers B attack "Serra Angel")
   (assert life A 16)
   (stop 2 end))
-(test "Day's Undoing in the first main phase: the turn ends, and the added combat doesn't happen (725.1c)"
-  (player A (hand "Relentless Assault" "Day's Undoing") (battlefield "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island"))
+(test
+  "Day's Undoing in the first main phase: the turn ends, and the added combat doesn't happen (725.1c)"
+  (player A (hand "Relentless Assault" "Day's Undoing")
+    (battlefield "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A cast "Relentless Assault" ())
   (action 1 precombat-main A wait)
@@ -72,7 +86,8 @@
   (assert life B 20)
   (assert tapped - "Serra Angel" no)
   (stop 2 upkeep))
-(test "Karlach: only in the first combat phase (intervening if), so two combats, the attackers untapped once"
+(test
+  "Karlach: only in the first combat phase (intervening if), so two combats, the attackers untapped once"
   (player A (battlefield "Karlach, Fury of Avernus" "Grizzly Bears"))
   (player B)
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -88,8 +103,10 @@
   (assert life B 13)
   (assert tapped - "Grizzly Bears" yes)
   (stop 1 postcombat-main))
-(test "Full Throttle: two combats after the main phase, untapping what attacked as each combat begins"
-  (player A (hand "Full Throttle") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Full Throttle: two combats after the main phase, untapping what attacked as each combat begins"
+  (player A (hand "Full Throttle")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Full Throttle" ())
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -105,8 +122,12 @@
   (action 1 declare-attackers A attack "Grizzly Bears")
   (assert life B 12)
   (stop 1 postcombat-main))
-(test "Hellkite Charger: the payment gives a combat each time it's made; unpaid the second time, no third"
-  (player A (battlefield "Hellkite Charger" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Hellkite Charger: the payment gives a combat each time it's made; unpaid the second time, no third"
+  (player A
+    (battlefield "Hellkite Charger" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (choice A yes)
   (action 1 declare-attackers A attack "Hellkite Charger")
@@ -115,7 +136,8 @@
   (assert tapped - "Hellkite Charger" yes)
   (stop 1 postcombat-main))
 (test "The Incredible Hulk: dealt damage while attacking, it untaps and attacks again"
-  (player A (battlefield "Bruce Banner" "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+  (player A
+    (battlefield "Bruce Banner" "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A activate "{2}{R}{R}{G}{G}" ())
   (action 1 declare-attackers A attack "The Incredible Hulk")

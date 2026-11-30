@@ -9,5 +9,6 @@
   (static (affect this (unblockable)))
   ; If a source you control would deal damage to an opponent, prevent that damage and each opponent mills that many cards.
   ; ("That many" is the damage that would be dealt, 615.12: the mill happens even if it can't be prevented.)
-  (static (prevent (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :amount n)
-    :then (together (for-each o (opponents) (mill o n))))))
+  (static
+    (prevent (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :amount n)
+      :then (together (for-each o (opponents) (mill o n))))))

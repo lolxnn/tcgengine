@@ -5,7 +5,6 @@
   (subtypes illusion warrior)
   (pt 2 3)
   ; When this creature becomes the target of a spell, sacrifice it.
-  (triggered (becomes-target x (is this) :by (s spell))
-    (sacrifice this))
+  (triggered (becomes-target x (is this) :by (s spell)) (sacrifice this))
   ; Embalm {3}{U}
   (keyword embalm {3}{U}))

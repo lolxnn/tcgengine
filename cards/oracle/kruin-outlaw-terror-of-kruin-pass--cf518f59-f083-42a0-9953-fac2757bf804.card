@@ -16,7 +16,9 @@
     ; Double strike
     (keyword double-strike)
     ; Werewolves you control have menace.
-    (static (affect (permanents (and (subtype werewolf) (controlled-by you))) (add-ability (keyword menace))))
+    (static
+      (affect (permanents (and (subtype werewolf) (controlled-by you)))
+        (add-ability (keyword menace))))
     ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
     ; this creature.
     (triggered (step-begins upkeep)

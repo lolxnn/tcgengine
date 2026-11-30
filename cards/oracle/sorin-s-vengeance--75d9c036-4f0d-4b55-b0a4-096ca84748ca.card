@@ -3,4 +3,7 @@
   (cost {4}{B}{B}{B})
   (types sorcery)
   ; Sorin's Vengeance deals 10 damage to target player or planeswalker and you gain 10 life.
-  (spell (target p (players-or (permanents planeswalker))) (damage this 10 p) (gain-life you 10)))
+  (spell
+    (target p (players-or (permanents planeswalker)))
+    (damage this 10 p)
+    (gain-life you 10)))

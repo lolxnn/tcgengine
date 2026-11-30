@@ -9,7 +9,6 @@
   (keyword vigilance)
   ; Other creatures you control have ward {2}.
   (static
-    (affect (permanents (and creature other (controlled-by you)))
-      (add-ability (keyword ward {2}))))
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword ward {2}))))
   ; Suspend 6—{1}{U}
   (keyword suspend 6 (cost {1}{U})))

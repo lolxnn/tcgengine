@@ -9,4 +9,6 @@
   ; Whenever this creature attacks, you may have it deal 1 damage to each creature defending player controls.
   (triggered (attacks x (is this))
     (may :by you
-      (together (for-each c (permanents (and creature (controlled-by (defending-player this)))) (damage this 1 c))))))
+      (together
+        (for-each c (permanents (and creature (controlled-by (defending-player this))))
+          (damage this 1 c))))))

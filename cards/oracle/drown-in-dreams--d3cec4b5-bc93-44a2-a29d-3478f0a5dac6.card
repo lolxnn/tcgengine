@@ -4,5 +4,9 @@
   (types instant)
   (spell
     (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
-      (mode (target p (players)) (draw p x))
-      (mode (target p (players)) (mill p (* 2 x))))))
+      (mode
+        (target p (players))
+        (draw p x))
+      (mode
+        (target p (players))
+        (mill p (* 2 x))))))

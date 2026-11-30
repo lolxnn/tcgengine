@@ -12,7 +12,11 @@
   (loyalty-ability +1
     (target t (permanents (or artifact creature)))
     (effect :forever
-      (affect t (lose-all-abilities) (set-types creature) (set-colors green) (set-subtypes elk) (set-base-pt 3 3))))
+      (affect t (lose-all-abilities)
+        (set-types creature)
+        (set-colors green)
+        (set-subtypes elk)
+        (set-base-pt 3 3))))
   ; −5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.
   (loyalty-ability -5
     (target t (permanents (and (or artifact creature) (controlled-by you))))

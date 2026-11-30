@@ -9,5 +9,6 @@
   ; Whenever this creature attacks, for each opponent, tap up to one target creature that player controls.
   (triggered (attacks x (is this))
     (target ts (permanents (and creature (controlled-by (opponents))))
-      :up-to (count (opponents)) :one-each controller)
+      :up-to (count (opponents))
+      :one-each controller)
     (tap ts)))

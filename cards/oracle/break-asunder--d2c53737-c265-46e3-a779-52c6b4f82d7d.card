@@ -3,6 +3,8 @@
   (cost {2}{G}{G})
   (types sorcery)
   ; Destroy target artifact or enchantment.
-  (spell (target t (permanents (or artifact enchantment))) (destroy t))
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

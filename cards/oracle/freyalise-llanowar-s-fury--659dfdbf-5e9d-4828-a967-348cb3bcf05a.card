@@ -8,7 +8,11 @@
   ; +2: Create a 1/1 green Elf Druid creature token with "{T}: Add {G}."
   (loyalty-ability +2
     (create-tokens 1
-      (token "Elf Druid" (types creature) (subtypes elf druid) (colors green) (pt 1 1)
+      (token "Elf Druid"
+        (types creature)
+        (subtypes elf druid)
+        (colors green)
+        (pt 1 1)
         (activated (cost (tap)) (add-mana you {G})))))
   ; −2: Destroy target artifact or enchantment.
   (loyalty-ability -2

@@ -9,8 +9,7 @@
   (static
     (replace (enters h (is this))
       :if (exists (permanents (and creature (controlled-by you) (subtype-value (chosen)))))
-      (modify
-        (with-counters fellowship
+      (modify (with-counters fellowship
           (count (permanents (and creature (controlled-by you) (subtype-value (chosen)))))))))
   ; Creatures you control of the chosen type get +1/+1 for each fellowship counter on this artifact.
   (static

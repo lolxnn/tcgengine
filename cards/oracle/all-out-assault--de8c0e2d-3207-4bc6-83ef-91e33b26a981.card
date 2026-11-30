@@ -3,12 +3,14 @@
   (cost {2}{R}{W}{B})
   (types enchantment)
   ; Creatures you control get +1/+1 and have deathtouch.
-  (static (affect (permanents (and creature (controlled-by you)))
-    (modify-pt 1 1)
-    (add-ability (keyword deathtouch))))
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword deathtouch))))
   ; When this enchantment enters, if it's your main phase, there is an additional combat phase after this phase followed by an additional main phase. When you next attack this turn, untap each creature you control.
   (triggered (enters x (is this))
     :if (and (your-turn) (or (during precombat-main) (during postcombat-main)))
     (additional-phases combat main)
-    (delayed (attacks a (controlled-by you)) :once :this-turn
+    (delayed (attacks a (controlled-by you))
+      :once :this-turn
       (untap (permanents (and creature (controlled-by you)))))))

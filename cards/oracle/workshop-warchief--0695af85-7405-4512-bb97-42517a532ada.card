@@ -10,6 +10,7 @@
   (triggered (enters x (is this)) (gain-life you 3))
   ; When this creature dies, create a 4/4 green Rhino Warrior creature token.
   (triggered (dies x (is this))
-    (create-tokens 1 (token "Rhino Warrior" (types creature) (subtypes rhino warrior) (colors green) (pt 4 4))))
+    (create-tokens 1
+      (token "Rhino Warrior" (types creature) (subtypes rhino warrior) (colors green) (pt 4 4))))
   ; Blitz {4}{G}{G}
   (keyword blitz (cost {4}{G}{G})))

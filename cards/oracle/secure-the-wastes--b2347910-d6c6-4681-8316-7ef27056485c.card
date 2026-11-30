@@ -3,4 +3,5 @@
   (cost {X}{W})
   (types instant)
   ; Create X 1/1 white Warrior creature tokens.
-  (spell (create-tokens x (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1)))))
+  (spell
+    (create-tokens x (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1)))))

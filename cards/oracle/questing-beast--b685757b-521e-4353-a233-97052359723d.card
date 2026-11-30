@@ -12,7 +12,8 @@
   ; Questing Beast can't be blocked by creatures with power 2 or less.
   (static (affect this (block-restriction (not (power <= 2)))))
   ; Combat damage that would be dealt by creatures you control can't be prevented.
-  (static (affect (players) (damage-cant-be-prevented :combat :source (and creature (controlled-by you)))))
+  (static
+    (affect (players) (damage-cant-be-prevented :combat :source (and creature (controlled-by you)))))
   ; Whenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.
   ; (Not combat damage, ruling; with no planeswalker it does nothing.)
   (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)) :combat :amount n)

@@ -12,4 +12,6 @@
     (cost {5}{R})
     (types sorcery)
     ; Create two 2/2 red and white Spirit creature tokens.
-    (spell (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 2 2))))))
+    (spell
+      (create-tokens 2
+        (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 2 2))))))

@@ -5,6 +5,5 @@
   (subtypes dinosaur)
   (pt 2 2)
   ; At the beginning of your end step, if a creature died this turn, create a tapped token that's a copy of this creature.
-  (triggered (step-begins end :of you)
-    :if (> (this-turn (dies d creature)) 0)
+  (triggered (step-begins end :of you) :if (> (this-turn (dies d creature)) 0)
     (create-token-copy this :tapped)))

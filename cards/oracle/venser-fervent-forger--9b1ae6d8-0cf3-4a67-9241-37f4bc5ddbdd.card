@@ -13,8 +13,7 @@
   ; • Create two tokens that are copies of target permanent an opponent controls. They gain haste.
   ;   At the beginning of the next end step, sacrifice them.
   (triggered (enters x (is this))
-    (choose-one
-      (mode
+    (choose-one (mode
         (target t (spells (and (or instant sorcery) (controlled-by (opponents)))))
         (as c1 (copy-spell t))
         (choose-new-targets c1)

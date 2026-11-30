@@ -6,5 +6,4 @@
   ; Enchant land
   (enchant land)
   ; Whenever enchanted land is tapped for mana, its controller adds an additional {G}.
-  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
-    (add-mana (controller-of l) {G})))
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana) (add-mana (controller-of l) {G})))

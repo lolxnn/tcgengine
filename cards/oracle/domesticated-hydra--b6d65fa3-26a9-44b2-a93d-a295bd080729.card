@@ -7,5 +7,4 @@
   ; {X}{G}{G}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {X}{G}{G}{G}) (monstrosity x))
   ; As long as this creature is monstrous, it has trample.
-  (static :if (holds this (designated monstrous))
-    (affect this (add-ability (keyword trample)))))
+  (static :if (holds this (designated monstrous)) (affect this (add-ability (keyword trample)))))

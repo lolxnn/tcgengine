@@ -6,9 +6,11 @@
   (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Creatures you control of the chosen type get +1/+0.
   (static
-    (affect (permanents (and creature (controlled-by you) (subtype-value (chosen)))) (modify-pt 1 0)))
+    (affect (permanents (and creature (controlled-by you) (subtype-value (chosen))))
+      (modify-pt 1 0)))
   ; At the beginning of your end step, for each token you control of the chosen type that entered this turn, create a token that's a copy of it.
   (triggered (step-begins end :of you)
     (together
-      (for-each t (permanents (and token (controlled-by you) (subtype-value (chosen)) (arrived-this-turn)))
+      (for-each t
+        (permanents (and token (controlled-by you) (subtype-value (chosen)) (arrived-this-turn)))
         (create-token-copy t)))))

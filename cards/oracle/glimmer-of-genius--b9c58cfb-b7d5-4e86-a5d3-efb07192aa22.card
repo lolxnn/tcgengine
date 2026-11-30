@@ -3,4 +3,7 @@
   (cost {3}{U})
   (types instant)
   ; Scry 2, then draw two cards. You get {E}{E} (two energy counters).
-  (spell (scry you 2) (draw you 2) (put-counters you energy 2)))
+  (spell
+    (scry you 2)
+    (draw you 2)
+    (put-counters you energy 2)))

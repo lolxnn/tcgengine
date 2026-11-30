@@ -7,7 +7,10 @@
   ; Reach
   (keyword reach)
   ; Whenever one or more creatures you control deal combat damage to a player, this creature becomes prepared.
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
     (prepare this))
   (prepare-spell "Run the Play"
     (cost {X}{G}{U})

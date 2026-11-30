@@ -9,10 +9,7 @@
   ; • Look at the top five cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.
   ; • You gain 4 life.
   (triggered (casts s creature :by you)
-    (choose-one
-      (mode
-        (target t (permanents (or artifact enchantment)))
-        (destroy t))
+    (choose-one (mode (target t (permanents (or artifact enchantment))) (destroy t))
       (mode
         (let top (top-of-library you 5))
         (look-at you top)
@@ -21,5 +18,4 @@
         (let rest (objects library (is top)))
         (choose-random order rest :count (count rest))
         (move order :to library :position bottom))
-      (mode
-        (gain-life you 4)))))
+      (mode (gain-life you 4)))))

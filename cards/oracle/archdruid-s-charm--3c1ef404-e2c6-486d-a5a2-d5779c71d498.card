@@ -7,15 +7,10 @@
   ; • Put a +1/+1 counter on target creature you control. It deals damage equal to its power to target creature you don't control.
   ; • Exile target artifact or enchantment.
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (search c you library (or creature land) 1)
         (reveal c)
-        (for-each o c
-          (if (holds o land)
-            (move o :to battlefield :tapped)
-            :else
-            (move o :to hand)))
+        (for-each o c (if (holds o land) (move o :to battlefield :tapped) :else (move o :to hand)))
         (shuffle you))
       (mode
         (target a (permanents (and creature (controlled-by you))))

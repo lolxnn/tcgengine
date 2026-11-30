@@ -15,6 +15,12 @@
         (create-token-copy t))
       (mode
         (target p (players))
-        (effect :end-of-turn (affect (permanents (and creature (controlled-by p))) (add-ability (keyword lifelink)))))
-      (mode (target q (players)) (draw q 1))
-      (mode (target u creature-permanent) (tap u) (put-counters u stun 1)))))
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by p))) (add-ability (keyword lifelink)))))
+      (mode
+        (target q (players))
+        (draw q 1))
+      (mode
+        (target u creature-permanent)
+        (tap u)
+        (put-counters u stun 1)))))

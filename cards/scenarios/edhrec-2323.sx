@@ -1,7 +1,9 @@
 ; EDHREC 2,323 batch. Written from the Oracle text, the rulings and the rules, without the card files.
 ; God-Eternal Oketra
-(test "God-Eternal Oketra: a creature spell makes a 4/4 Zombie Warrior with vigilance; a noncreature spell none"
-  (player A (hand "Grizzly Bears" "Shock") (battlefield "God-Eternal Oketra" "Forest" "Forest" "Mountain"))
+(test
+  "God-Eternal Oketra: a creature spell makes a 4/4 Zombie Warrior with vigilance; a noncreature spell none"
+  (player A (hand "Grizzly Bears" "Shock")
+    (battlefield "God-Eternal Oketra" "Forest" "Forest" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -21,8 +23,12 @@
   (assert graveyard A "Grizzly Bears" 1)
   (assert permanents A "Zombie Warrior" 1)
   (stop 1 postcombat-main))
-(test "God-Eternal Oketra: murdered, it goes third from the top: Concentrate draws it, not the card below"
-  (player A (hand "Concentrate") (battlefield "God-Eternal Oketra" "Island" "Island" "Island" "Island") (no-library) (library "Grizzly Bears" "Memnite" "Ornithopter" "Llanowar Elves"))
+(test
+  "God-Eternal Oketra: murdered, it goes third from the top: Concentrate draws it, not the card below"
+  (player A (hand "Concentrate")
+    (battlefield "God-Eternal Oketra" "Island" "Island" "Island" "Island")
+    (no-library)
+    (library "Grizzly Bears" "Memnite" "Ornithopter" "Llanowar Elves"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main B cast "Murder" ("God-Eternal Oketra"))
   (action 1 precombat-main B wait)
@@ -36,7 +42,8 @@
   (assert library A 2)
   (assert graveyard A "God-Eternal Oketra" 0)
   (stop 1 end))
-(test "God-Eternal Oketra: one card in the library: it goes to the bottom; the Shredder mills the card above it (ruling)"
+(test
+  "God-Eternal Oketra: one card in the library: it goes to the bottom; the Shredder mills the card above it (ruling)"
   (player A (battlefield "God-Eternal Oketra" "Codex Shredder") (no-library) (library "Memnite"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main B cast "Murder" ("God-Eternal Oketra"))
@@ -59,7 +66,9 @@
   (stop 1 postcombat-main))
 ; Neoform
 (test "Neoform: the Bears sacrificed finds a mana value 3 creature; it enters with a +1/+1 counter"
-  (player A (hand "Neoform") (battlefield "Grizzly Bears" "Forest" "Island") (library "Centaur Courser" "Hill Giant"))
+  (player A (hand "Neoform")
+    (battlefield "Grizzly Bears" "Forest" "Island")
+    (library "Centaur Courser" "Hill Giant"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Centaur Courser")
@@ -72,7 +81,9 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 (test "Neoform: Triskelion, which enters with three counters, enters with four"
-  (player A (hand "Neoform") (battlefield "Serra Angel" "Forest" "Island") (library "Triskelion" "Craw Wurm"))
+  (player A (hand "Neoform")
+    (battlefield "Serra Angel" "Forest" "Island")
+    (library "Triskelion" "Craw Wurm"))
   (player B)
   (choice A "Serra Angel")
   (choice A "Triskelion")
@@ -83,7 +94,9 @@
   (assert permanents A "Craw Wurm" 0)
   (stop 1 postcombat-main))
 (test "Neoform, Conclave Mentor: the one additional counter becomes two"
-  (player A (hand "Neoform") (battlefield "Conclave Mentor" "Grizzly Bears" "Forest" "Island") (library "Centaur Courser"))
+  (player A (hand "Neoform")
+    (battlefield "Conclave Mentor" "Grizzly Bears" "Forest" "Island")
+    (library "Centaur Courser"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Centaur Courser")
@@ -92,8 +105,11 @@
   (assert counters "Centaur Courser" "+1/+1" 2)
   (assert pt A "Centaur Courser" 5 5)
   (stop 1 postcombat-main))
-(test "Neoform: no creature of mana value 3 in the library: nothing found, the Bears stays sacrificed"
-  (player A (hand "Neoform") (battlefield "Grizzly Bears" "Forest" "Island") (library "Hill Giant" "Grizzly Bears"))
+(test
+  "Neoform: no creature of mana value 3 in the library: nothing found, the Bears stays sacrificed"
+  (player A (hand "Neoform")
+    (battlefield "Grizzly Bears" "Forest" "Island")
+    (library "Hill Giant" "Grizzly Bears"))
   (player B)
   (choice A "Grizzly Bears")
   (action 1 precombat-main A cast "Neoform" ())
@@ -104,8 +120,10 @@
   (assert library A 42)
   (stop 1 postcombat-main))
 ; Valgavoth, Harrower of Souls
-(test "Valgavoth, Harrower of Souls: two Shocks on the opponent's turn: only the first life loss counts"
-  (player A (hand "Shock" "Shock") (battlefield "Valgavoth, Harrower of Souls" "Mountain" "Mountain"))
+(test
+  "Valgavoth, Harrower of Souls: two Shocks on the opponent's turn: only the first life loss counts"
+  (player A (hand "Shock" "Shock")
+    (battlefield "Valgavoth, Harrower of Souls" "Mountain" "Mountain"))
   (player B)
   (action 2 precombat-main A cast "Shock" ((player B)))
   (action 2 precombat-main A wait)
@@ -135,7 +153,8 @@
   (assert life B 16)
   (assert counters "Valgavoth, Harrower of Souls" "+1/+1" 2)
   (stop 4 postcombat-main))
-(test "Valgavoth, Harrower of Souls: the 2 life paid for its ward on the opponent's turn is that turn's first loss: a counter before the Shock resolves"
+(test
+  "Valgavoth, Harrower of Souls: the 2 life paid for its ward on the opponent's turn is that turn's first loss: a counter before the Shock resolves"
   (player A (battlefield "Valgavoth, Harrower of Souls"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 2 precombat-main B cast "Shock" ("Valgavoth, Harrower of Souls"))
@@ -166,8 +185,12 @@
   (action 1 precombat-main A wait)
   (assert graveyard B "Sol Ring" 1)
   (stop 1 postcombat-main))
-(test "Manglehorn: the opponent's Ornithopter blinked by Displace with Manglehorn enters at the same time: untapped (ruling)"
-  (player A (hand "Zealous Conscripts" "Displace") (battlefield "Manglehorn" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island"))
+(test
+  "Manglehorn: the opponent's Ornithopter blinked by Displace with Manglehorn enters at the same time: untapped (ruling)"
+  (player A (hand "Zealous Conscripts" "Displace")
+    (battlefield "Manglehorn" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Island"
+      "Island"
+      "Island"))
   (player B (battlefield "Ornithopter"))
   (action 1 precombat-main A cast "Zealous Conscripts" ())
   (target A "Ornithopter")
@@ -181,7 +204,10 @@
   (assert permanents A "Manglehorn" 1)
   (stop 1 postcombat-main))
 (test "Manglehorn: the opponent's Ornithopter blinked alone by Displace returns to its owner tapped"
-  (player A (hand "Zealous Conscripts" "Displace") (battlefield "Manglehorn" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island"))
+  (player A (hand "Zealous Conscripts" "Displace")
+    (battlefield "Manglehorn" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Island"
+      "Island"
+      "Island"))
   (player B (battlefield "Ornithopter"))
   (action 1 precombat-main A cast "Zealous Conscripts" ())
   (target A "Ornithopter")
@@ -192,8 +218,10 @@
   (assert tapped - "Ornithopter" yes)
   (stop 1 postcombat-main))
 ; Zealous Conscripts
-(test "Zealous Conscripts: it may take a permanent you control: your tapped Mountain is untapped (ruling)"
-  (player A (hand "Zealous Conscripts") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Zealous Conscripts: it may take a permanent you control: your tapped Mountain is untapped (ruling)"
+  (player A (hand "Zealous Conscripts")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Zealous Conscripts" ())
   (target A "Mountain")
@@ -201,8 +229,10 @@
   (assert tapped-count "Mountain" yes 4)
   (assert tapped-count "Mountain" no 1)
   (stop 1 postcombat-main))
-(test "Zealous Conscripts: the opponent's Craw Wurm attacks for you with haste; it goes back at end of turn"
-  (player A (hand "Zealous Conscripts") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Zealous Conscripts: the opponent's Craw Wurm attacks for you with haste; it goes back at end of turn"
+  (player A (hand "Zealous Conscripts")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Craw Wurm"))
   (action 1 precombat-main A cast "Zealous Conscripts" ())
   (target A "Craw Wurm")
@@ -214,7 +244,8 @@
   (assert permanents A "Craw Wurm" 0)
   (stop 2 precombat-main))
 ; Agitator Ant
-(test "Agitator Ant: each player puts two counters on a creature; the opponent's goaded Bears must attack next turn"
+(test
+  "Agitator Ant: each player puts two counters on a creature; the opponent's goaded Bears must attack next turn"
   (player A (battlefield "Agitator Ant"))
   (player B (battlefield "Grizzly Bears"))
   (choice A "Agitator Ant")
@@ -246,7 +277,8 @@
   (action 1 precombat-main A check "{2}, {T}" no)
   (stop 1 postcombat-main))
 ; Hazel's Brewmaster
-(test "Hazel's Brewmaster: entering, it exiles the opponent's Prodigal Sorcerer and makes a Food; the Food pings"
+(test
+  "Hazel's Brewmaster: entering, it exiles the opponent's Prodigal Sorcerer and makes a Food; the Food pings"
   (player A (hand "Hazel's Brewmaster") (battlefield "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Prodigal Sorcerer"))
   (target A "Prodigal Sorcerer")
@@ -286,7 +318,8 @@
   (assert pt A "Bear" 4 4)
   (stop 1 postcombat-main))
 (test "The Earth King: four attack, two with power 4 or greater: two basic lands, tapped"
-  (player A (battlefield "The Earth King" "Craw Wurm" "Serra Angel" "Grizzly Bears") (library "Forest" "Forest" "Forest"))
+  (player A (battlefield "The Earth King" "Craw Wurm" "Serra Angel" "Grizzly Bears")
+    (library "Forest" "Forest" "Forest"))
   (player B)
   (action 1 declare-attackers A attack "Craw Wurm")
   (action 1 declare-attackers A attack "Serra Angel")
@@ -298,7 +331,8 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 (test "The Earth King: the Angel bounced in response still counts (ruling)"
-  (player A (battlefield "The Earth King" "Craw Wurm" "Serra Angel") (library "Forest" "Forest" "Forest"))
+  (player A (battlefield "The Earth King" "Craw Wurm" "Serra Angel")
+    (library "Forest" "Forest" "Forest"))
   (player B (hand "Unsummon") (battlefield "Island"))
   (action 1 declare-attackers A attack "Craw Wurm")
   (action 1 declare-attackers A attack "Serra Angel")
@@ -316,7 +350,8 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 ; Orthion, Hero of Lavabrink
-(test "Orthion, Hero of Lavabrink: a hasty copy of Craw Wurm attacks beside the original; sacrificed at the end step"
+(test
+  "Orthion, Hero of Lavabrink: a hasty copy of Craw Wurm attacks beside the original; sacrificed at the end step"
   (player A (battlefield "Orthion, Hero of Lavabrink" "Craw Wurm" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{1}{R}, {T}" ("Craw Wurm"))
@@ -336,7 +371,14 @@
   (assert permanents A "Elvish Visionary" 2)
   (stop 1 postcombat-main))
 (test "Orthion, Hero of Lavabrink: five copies of the Bears; all gone at the next end step"
-  (player A (battlefield "Orthion, Hero of Lavabrink" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A
+    (battlefield "Orthion, Hero of Lavabrink" "Grizzly Bears" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{6}{R}{R}{R}, {T}" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -346,7 +388,8 @@
   (stop 2 upkeep))
 ; Saheeli, Sublime Artificer
 (test "Saheeli, Sublime Artificer: a Servo for Shock, none for the Bears"
-  (player A (hand "Shock" "Grizzly Bears") (battlefield "Saheeli, Sublime Artificer" "Mountain" "Forest" "Forest"))
+  (player A (hand "Shock" "Grizzly Bears")
+    (battlefield "Saheeli, Sublime Artificer" "Mountain" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Shock" ((player B)))
   (action 1 precombat-main A wait)
@@ -355,7 +398,8 @@
   (assert permanents A "Servo" 1)
   (assert pt A "Servo" 1 1)
   (stop 1 postcombat-main))
-(test "Saheeli, Sublime Artificer: -2: Ornithopter becomes a Craw Wurm that's an artifact until end of turn"
+(test
+  "Saheeli, Sublime Artificer: -2: Ornithopter becomes a Craw Wurm that's an artifact until end of turn"
   (player A (battlefield "Saheeli, Sublime Artificer" "Ornithopter" "Craw Wurm"))
   (player B)
   (action 1 precombat-main A activate "-2" ("Ornithopter" "Craw Wurm"))
@@ -387,7 +431,10 @@
   (stop 1 postcombat-main))
 ; Gishath, Sun's Avatar
 (test "Gishath, Sun's Avatar: 7 damage reveals seven: both Dreadmaws among them enter"
-  (player A (battlefield "Gishath, Sun's Avatar") (library "Colossal Dreadmaw" "Grizzly Bears" "Mountain" "Colossal Dreadmaw" "Mountain" "Shivan Dragon" "Mountain"))
+  (player A (battlefield "Gishath, Sun's Avatar")
+    (library "Colossal Dreadmaw" "Grizzly Bears" "Mountain" "Colossal Dreadmaw" "Mountain"
+      "Shivan Dragon"
+      "Mountain"))
   (player B)
   (action 1 declare-attackers A attack "Gishath, Sun's Avatar")
   (choice A "Colossal Dreadmaw")
@@ -396,8 +443,10 @@
   (assert permanents A "Shivan Dragon" 0)
   (assert library A 45)
   (stop 1 postcombat-main))
-(test "Gishath, Sun's Avatar: chump-blocked, it tramples over 5: the Dreadmaw sixth from the top isn't revealed"
-  (player A (battlefield "Gishath, Sun's Avatar") (library "Colossal Dreadmaw" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Gishath, Sun's Avatar: chump-blocked, it tramples over 5: the Dreadmaw sixth from the top isn't revealed"
+  (player A (battlefield "Gishath, Sun's Avatar")
+    (library "Colossal Dreadmaw" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 declare-attackers A attack "Gishath, Sun's Avatar")
   (action 1 declare-blockers B block "Grizzly Bears" "Gishath, Sun's Avatar")
@@ -407,8 +456,10 @@
   (assert permanents A "Colossal Dreadmaw" 0)
   (assert library A 46)
   (stop 1 postcombat-main))
-(test "Gishath, Sun's Avatar, Earthshaker Dreadmaw: entering with Colossal Dreadmaw, it counts two other Dinosaurs"
-  (player A (battlefield "Gishath, Sun's Avatar") (library "Mountain" "Earthshaker Dreadmaw" "Colossal Dreadmaw"))
+(test
+  "Gishath, Sun's Avatar, Earthshaker Dreadmaw: entering with Colossal Dreadmaw, it counts two other Dinosaurs"
+  (player A (battlefield "Gishath, Sun's Avatar")
+    (library "Mountain" "Earthshaker Dreadmaw" "Colossal Dreadmaw"))
   (player B)
   (action 1 declare-attackers A attack "Gishath, Sun's Avatar")
   (choice A "Colossal Dreadmaw^Earthshaker Dreadmaw")
@@ -417,7 +468,8 @@
   (assert hand A - 2)
   (stop 1 postcombat-main))
 ; Brago, King Eternal
-(test "Brago, King Eternal: it blinks Elvish Visionary and itself: a card, and Brago untapped (ruling)"
+(test
+  "Brago, King Eternal: it blinks Elvish Visionary and itself: a card, and Brago untapped (ruling)"
   (player A (battlefield "Brago, King Eternal" "Elvish Visionary"))
   (player B)
   (action 1 declare-attackers A attack "Brago, King Eternal")
@@ -428,8 +480,10 @@
   (assert permanents A "Elvish Visionary" 1)
   (stop 1 postcombat-main))
 ; Oblivion Sower
-(test "Oblivion Sower: the opponent exiles four; you take their three lands, and a Swamp of theirs already in exile (ruling)"
-  (player A (hand "Oblivion Sower") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Oblivion Sower: the opponent exiles four; you take their three lands, and a Swamp of theirs already in exile (ruling)"
+  (player A (hand "Oblivion Sower")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (exile "Swamp") (library "Forest" "Grizzly Bears" "Island" "Plains"))
   (target A "Plains" "Island" "Forest" "Swamp")
   (action 1 precombat-main A cast "Oblivion Sower" ())
@@ -443,7 +497,8 @@
   (assert permanents A "Oblivion Sower" 1)
   (stop 1 postcombat-main))
 (test "Oblivion Sower: you may take none"
-  (player A (hand "Oblivion Sower") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Oblivion Sower")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (library "Forest" "Grizzly Bears" "Island" "Plains"))
   (choice A no)
   (action 1 precombat-main A cast "Oblivion Sower" ())
@@ -452,8 +507,10 @@
   (assert permanents A "Plains" 0)
   (stop 1 postcombat-main))
 ; Molten Echoes
-(test "Molten Echoes: Elf chosen: Elvish Visionary comes with a hasty copy, two cards; the copy is exiled at the end step"
-  (player A (hand "Molten Echoes" "Elvish Visionary") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+(test
+  "Molten Echoes: Elf chosen: Elvish Visionary comes with a hasty copy, two cards; the copy is exiled at the end step"
+  (player A (hand "Molten Echoes" "Elvish Visionary")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Molten Echoes" ())
@@ -466,7 +523,8 @@
   (assert permanents A "Elvish Visionary" 1)
   (stop 2 upkeep))
 (test "Molten Echoes: Elf chosen: the Bears isn't one: no copy"
-  (player A (hand "Molten Echoes" "Grizzly Bears") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+  (player A (hand "Molten Echoes" "Grizzly Bears")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Molten Echoes" ())
@@ -485,14 +543,16 @@
   (assert library B 39)
   (stop 1 postcombat-main))
 (test "Codex Shredder: {5}, sacrificed: Lightning Bolt back to the hand"
-  (player A (battlefield "Codex Shredder" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Lightning Bolt"))
+  (player A (battlefield "Codex Shredder" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Lightning Bolt"))
   (player B)
   (action 1 precombat-main A activate "{5}, {T}" ("Lightning Bolt"))
   (action 1 precombat-main A wait)
   (assert hand A "Lightning Bolt" 1)
   (assert graveyard A "Codex Shredder" 1)
   (stop 1 postcombat-main))
-(test "Codex Shredder: an empty graveyard: it can't target itself, so it can't be activated (ruling)"
+(test
+  "Codex Shredder: an empty graveyard: it can't target itself, so it can't be activated (ruling)"
   (player A (battlefield "Codex Shredder" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A check "{5}, {T}" no)
@@ -518,8 +578,10 @@
   (action 1 precombat-main B wait)
   (assert graveyard A "Greater Auramancy" 1)
   (stop 1 postcombat-main))
-(test "Greater Auramancy: the opponent's creature you enchanted isn't yours: no shroud, Shock kills it"
-  (player A (hand "Pacifism" "Shock") (battlefield "Greater Auramancy" "Plains" "Plains" "Mountain"))
+(test
+  "Greater Auramancy: the opponent's creature you enchanted isn't yours: no shroud, Shock kills it"
+  (player A (hand "Pacifism" "Shock")
+    (battlefield "Greater Auramancy" "Plains" "Plains" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Pacifism" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -529,7 +591,8 @@
   (stop 1 postcombat-main))
 ; Nexus of Fate
 (test "Nexus of Fate: an extra turn; it's shuffled into the library, not put into the graveyard"
-  (player A (hand "Nexus of Fate" "Forest") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Nexus of Fate" "Forest")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Plains"))
   (action 1 precombat-main A cast "Nexus of Fate" ())
   (action 1 precombat-main A wait)
@@ -540,7 +603,8 @@
   (assert permanents B "Plains" 0)
   (stop 2 postcombat-main))
 (test "Nexus of Fate: countered, it goes to the library and there's no extra turn"
-  (player A (hand "Nexus of Fate") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Nexus of Fate")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Counterspell" "Plains") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Nexus of Fate" ())
   (action 1 precombat-main B cast "Counterspell" ("Nexus of Fate"))
@@ -552,7 +616,9 @@
   (stop 2 postcombat-main))
 ; Survival of the Fittest
 (test "Survival of the Fittest: discard the Bears, find Serra Angel"
-  (player A (hand "Grizzly Bears") (battlefield "Survival of the Fittest" "Forest") (library "Serra Angel"))
+  (player A (hand "Grizzly Bears")
+    (battlefield "Survival of the Fittest" "Forest")
+    (library "Serra Angel"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Serra Angel")
@@ -563,7 +629,9 @@
   (assert library A 40)
   (stop 1 postcombat-main))
 (test "Survival of the Fittest, Worldspine Wurm: the discarded Wurm is shuffled into the library"
-  (player A (hand "Worldspine Wurm") (battlefield "Survival of the Fittest" "Forest") (library "Serra Angel"))
+  (player A (hand "Worldspine Wurm")
+    (battlefield "Survival of the Fittest" "Forest")
+    (library "Serra Angel"))
   (player B)
   (choice A "Worldspine Wurm")
   (choice A "Serra Angel")
@@ -593,7 +661,10 @@
   (stop 1 postcombat-main))
 ; Kiora, Behemoth Beckoner
 (test "Kiora, Behemoth Beckoner: Craw Wurm entering draws; the Bears doesn't"
-  (player A (hand "Craw Wurm" "Grizzly Bears") (battlefield "Kiora, Behemoth Beckoner" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Craw Wurm" "Grizzly Bears")
+    (battlefield "Kiora, Behemoth Beckoner" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
   (player B)
   (action 1 precombat-main A cast "Craw Wurm" ())
   (action 1 precombat-main A wait)
@@ -601,8 +672,12 @@
   (action 1 precombat-main A wait)
   (assert hand A - 1)
   (stop 1 postcombat-main))
-(test "Kiora, Behemoth Beckoner: Walking Ballista entering with four counters has power 4: draws (ruling)"
-  (player A (hand "Walking Ballista") (battlefield "Kiora, Behemoth Beckoner" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Kiora, Behemoth Beckoner: Walking Ballista entering with four counters has power 4: draws (ruling)"
+  (player A (hand "Walking Ballista")
+    (battlefield "Kiora, Behemoth Beckoner" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
   (player B)
   (choice A "X=4")
   (action 1 precombat-main A cast "Walking Ballista" ())
@@ -621,7 +696,8 @@
   (assert counters "Kiora, Behemoth Beckoner" "loyalty" 6)
   (stop 1 postcombat-main))
 ; Conclave Mentor
-(test "Conclave Mentor, Bow of Nylea: one counter on the Mentor is two; murdered as a 4/4, you gain 4"
+(test
+  "Conclave Mentor, Bow of Nylea: one counter on the Mentor is two; murdered as a 4/4, you gain 4"
   (player A (battlefield "Conclave Mentor" "Bow of Nylea" "Forest" "Forest"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (choice A "mode=1")
@@ -650,8 +726,10 @@
   (assert counters "Walking Ballista" "+1/+1" 2)
   (stop 1 postcombat-main))
 ; Glittering Stockpile
-(test "Glittering Stockpile: a stash counter each time it taps for red; Kiora untaps it, sacrificed for two green: with the red, Centaur Courser"
-  (player A (hand "Centaur Courser") (battlefield "Glittering Stockpile" "Kiora, Behemoth Beckoner"))
+(test
+  "Glittering Stockpile: a stash counter each time it taps for red; Kiora untaps it, sacrificed for two green: with the red, Centaur Courser"
+  (player A (hand "Centaur Courser")
+    (battlefield "Glittering Stockpile" "Kiora, Behemoth Beckoner"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {R}" ())
   (check 1 postcombat-main A (assert counters "Glittering Stockpile" "stash" 1))
@@ -667,7 +745,8 @@
   (assert graveyard A "Glittering Stockpile" 1)
   (stop 3 postcombat-main))
 ; Assemble the Legion
-(test "Assemble the Legion: one Soldier at the first upkeep, two at the second: three hasty Soldiers"
+(test
+  "Assemble the Legion: one Soldier at the first upkeep, two at the second: three hasty Soldiers"
   (player A (battlefield "Assemble the Legion"))
   (player B)
   (check 1 precombat-main A (assert permanents A "Soldier" 1))
@@ -676,7 +755,8 @@
   (assert has A "Soldier" "haste" yes)
   (assert pt A "Soldier" 1 1)
   (stop 3 precombat-main))
-(test "Assemble the Legion: destroyed in response, it makes as many as the counters it last had (ruling)"
+(test
+  "Assemble the Legion: destroyed in response, it makes as many as the counters it last had (ruling)"
   (player A (battlefield "Assemble the Legion"))
   (player B (hand "Disenchant") (battlefield "Plains" "Plains"))
   (action 3 upkeep B cast "Disenchant" ("Assemble the Legion"))
@@ -684,7 +764,8 @@
   (assert permanents A "Soldier" 2)
   (stop 3 precombat-main))
 ; Force of Despair
-(test "Force of Despair: on the opponent's turn, Murder exiled for it: the Bears that entered dies, the old Wurm stays"
+(test
+  "Force of Despair: on the opponent's turn, Murder exiled for it: the Bears that entered dies, the old Wurm stays"
   (player A (hand "Force of Despair" "Murder"))
   (player B (hand "Grizzly Bears") (battlefield "Craw Wurm" "Forest" "Forest"))
   (action 2 precombat-main B cast "Grizzly Bears" ())
@@ -716,7 +797,8 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 ; Lord Skitter, Sewer King
-(test "Lord Skitter, Sewer King: a Rat at combat; it exiles the opponent's Llanowar Elves from the graveyard"
+(test
+  "Lord Skitter, Sewer King: a Rat at combat; it exiles the opponent's Llanowar Elves from the graveyard"
   (player A (battlefield "Lord Skitter, Sewer King"))
   (player B (graveyard "Llanowar Elves" "Grizzly Bears"))
   (target A "Llanowar Elves")
@@ -765,7 +847,8 @@
   (stop 1 postcombat-main))
 ; Wrap in Vigor
 (test "Wrap in Vigor: your creatures survive Pyroclasm tapped; the opponent's Bears dies"
-  (player A (hand "Wrap in Vigor" "Pyroclasm") (battlefield "Grizzly Bears" "Llanowar Elves" "Forest" "Forest" "Mountain" "Mountain"))
+  (player A (hand "Wrap in Vigor" "Pyroclasm")
+    (battlefield "Grizzly Bears" "Llanowar Elves" "Forest" "Forest" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Wrap in Vigor" ())
   (action 1 precombat-main A wait)
@@ -790,7 +873,8 @@
   (stop 1 postcombat-main))
 ; Conduit of Ruin
 (test "Conduit of Ruin: the first creature spell costs {2} less, the second doesn't"
-  (player A (hand "Craw Wurm" "Grizzly Bears") (battlefield "Conduit of Ruin" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Craw Wurm" "Grizzly Bears")
+    (battlefield "Conduit of Ruin" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Craw Wurm" ())
   (action 1 precombat-main A wait)
@@ -799,7 +883,9 @@
   (assert tapped-count "Forest" no 1)
   (stop 1 postcombat-main))
 (test "Conduit of Ruin: cast, it finds Ulamog's Crusher and puts it on top: drawn next turn"
-  (player A (hand "Conduit of Ruin") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Ulamog's Crusher" "Serra Angel"))
+  (player A (hand "Conduit of Ruin")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Ulamog's Crusher" "Serra Angel"))
   (player B)
   (choice A yes)
   (choice A "Ulamog's Crusher")
@@ -819,7 +905,8 @@
   (stop 1 postcombat-main))
 ; Displace
 (test "Displace: two Elvish Visionaries blinked: two cards"
-  (player A (hand "Displace") (battlefield "Elvish Visionary" "Elvish Visionary" "Island" "Island" "Island"))
+  (player A (hand "Displace")
+    (battlefield "Elvish Visionary" "Elvish Visionary" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Displace" ("Elvish Visionary" "Elvish Visionary"))
   (action 1 precombat-main A wait)
@@ -828,7 +915,8 @@
   (stop 1 postcombat-main))
 ; Lys Alana Huntmaster
 (test "Lys Alana Huntmaster: an Elf spell makes an Elf Warrior; the Bears doesn't"
-  (player A (hand "Llanowar Elves" "Grizzly Bears") (battlefield "Lys Alana Huntmaster" "Forest" "Forest" "Forest"))
+  (player A (hand "Llanowar Elves" "Grizzly Bears")
+    (battlefield "Lys Alana Huntmaster" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Llanowar Elves" ())
@@ -867,7 +955,8 @@
   (stop 1 postcombat-main))
 ; Prized Statue
 (test "Prized Statue, Hull Breach: a Treasure as it enters, another as it's destroyed"
-  (player A (hand "Prized Statue" "Hull Breach") (battlefield "Plains" "Plains" "Mountain" "Forest"))
+  (player A (hand "Prized Statue" "Hull Breach")
+    (battlefield "Plains" "Plains" "Mountain" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Prized Statue" ())
   (action 1 precombat-main A wait)
@@ -899,7 +988,9 @@
   (stop 1 postcombat-main))
 ; Trophy Mage
 (test "Trophy Mage: finds the mana value 3 artifact"
-  (player A (hand "Trophy Mage") (battlefield "Island" "Island" "Island") (library "Pristine Talisman" "Sol Ring"))
+  (player A (hand "Trophy Mage")
+    (battlefield "Island" "Island" "Island")
+    (library "Pristine Talisman" "Sol Ring"))
   (player B)
   (choice A yes)
   (choice A "Pristine Talisman")
@@ -919,8 +1010,11 @@
   (assert permanents A "Walking Corpse" 1)
   (stop 1 postcombat-main))
 ; Ureni of the Unwritten
-(test "Ureni of the Unwritten: entering, it puts Shivan Dragon from the top eight onto the battlefield"
-  (player A (hand "Ureni of the Unwritten") (battlefield "Forest" "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Shivan Dragon" "Grizzly Bears" "Craw Wurm"))
+(test
+  "Ureni of the Unwritten: entering, it puts Shivan Dragon from the top eight onto the battlefield"
+  (player A (hand "Ureni of the Unwritten")
+    (battlefield "Forest" "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Shivan Dragon" "Grizzly Bears" "Craw Wurm"))
   (player B)
   (choice A "Shivan Dragon")
   (action 1 precombat-main A cast "Ureni of the Unwritten" ())
@@ -956,8 +1050,10 @@
   (assert pt B "Craw Wurm" 3 1)
   (stop 1 postcombat-main))
 ; Consuming Corruption
-(test "Consuming Corruption, Dawn of Hope: three Swamps kill Hill Giant and gain 3; Dawn of Hope paid for a card"
-  (player A (hand "Consuming Corruption") (battlefield "Dawn of Hope" "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
+(test
+  "Consuming Corruption, Dawn of Hope: three Swamps kill Hill Giant and gain 3; Dawn of Hope paid for a card"
+  (player A (hand "Consuming Corruption")
+    (battlefield "Dawn of Hope" "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
   (player B (battlefield "Hill Giant"))
   (choice A yes)
   (action 1 precombat-main A cast "Consuming Corruption" ("Hill Giant"))
@@ -967,7 +1063,8 @@
   (assert hand A - 1)
   (stop 1 postcombat-main))
 (test "Dawn of Hope: declined, no card"
-  (player A (hand "Consuming Corruption") (battlefield "Dawn of Hope" "Swamp" "Swamp" "Plains" "Plains"))
+  (player A (hand "Consuming Corruption")
+    (battlefield "Dawn of Hope" "Swamp" "Swamp" "Plains" "Plains"))
   (player B (battlefield "Craw Wurm"))
   (choice A no)
   (action 1 precombat-main A cast "Consuming Corruption" ("Craw Wurm"))
@@ -986,7 +1083,9 @@
   (stop 1 postcombat-main))
 ; Harmonized Crescendo
 (test "Harmonized Crescendo: convoked with four Elves, Elf chosen: four cards"
-  (player A (hand "Harmonized Crescendo") (battlefield "Llanowar Elves" "Llanowar Elves" "Llanowar Elves" "Elvish Mystic" "Island" "Island"))
+  (player A (hand "Harmonized Crescendo")
+    (battlefield "Llanowar Elves" "Llanowar Elves" "Llanowar Elves" "Elvish Mystic" "Island"
+      "Island"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Harmonized Crescendo" ())
@@ -1005,7 +1104,9 @@
   (stop 1 postcombat-main))
 ; Escape to the Wilds
 (test "Escape to the Wilds: two lands this turn, one from exile; the exiled Shock cast next turn"
-  (player A (hand "Escape to the Wilds" "Forest") (battlefield "Mountain" "Mountain" "Mountain" "Forest" "Forest") (library "Grizzly Bears" "Plains" "Serra Angel" "Island" "Shock"))
+  (player A (hand "Escape to the Wilds" "Forest")
+    (battlefield "Mountain" "Mountain" "Mountain" "Forest" "Forest")
+    (library "Grizzly Bears" "Plains" "Serra Angel" "Island" "Shock"))
   (player B)
   (action 1 precombat-main A cast "Escape to the Wilds" ())
   (action 1 precombat-main A wait)
@@ -1031,7 +1132,8 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 ; Pyrohemia
-(test "Pyrohemia: twice: both creatures die, each player at 18; no creature at the end step: sacrificed"
+(test
+  "Pyrohemia: twice: both creatures die, each player at 18; no creature at the end step: sacrificed"
   (player A (battlefield "Pyrohemia" "Grizzly Bears" "Mountain" "Mountain"))
   (player B (battlefield "Llanowar Elves"))
   (action 1 precombat-main A activate "{R}" ())
@@ -1099,7 +1201,8 @@
   (stop 1 postcombat-main))
 ; Whelming Wave
 (test "Whelming Wave: the Octopus and the Kraken stay; the others go home"
-  (player A (hand "Whelming Wave") (battlefield "Island" "Island" "Island" "Island" "Grizzly Bears" "Giant Octopus"))
+  (player A (hand "Whelming Wave")
+    (battlefield "Island" "Island" "Island" "Island" "Grizzly Bears" "Giant Octopus"))
   (player B (battlefield "Kraken Hatchling" "Llanowar Elves"))
   (action 1 precombat-main A cast "Whelming Wave" ())
   (action 1 precombat-main A wait)
@@ -1129,7 +1232,8 @@
   (assert hand B - 2)
   (stop 1 postcombat-main))
 (test "Your Temple Is Under Attack: Pray for Protection: your creatures survive Pyroclasm"
-  (player A (hand "Your Temple Is Under Attack" "Pyroclasm") (battlefield "Plains" "Plains" "Plains" "Mountain" "Mountain" "Grizzly Bears"))
+  (player A (hand "Your Temple Is Under Attack" "Pyroclasm")
+    (battlefield "Plains" "Plains" "Plains" "Mountain" "Mountain" "Grizzly Bears"))
   (player B (battlefield "Llanowar Elves"))
   (choice A "mode=1")
   (action 1 precombat-main A cast "Your Temple Is Under Attack" ())
@@ -1141,7 +1245,9 @@
   (stop 1 postcombat-main))
 ; Outpost Siege
 (test "Outpost Siege: Khans: at the upkeep the top card is exiled and may be played"
-  (player A (hand "Outpost Siege") (battlefield "Mountain" "Mountain" "Mountain" "Mountain") (library "Plains"))
+  (player A (hand "Outpost Siege")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Plains"))
   (player B)
   (choice A "X=0")
   (action 1 precombat-main A cast "Outpost Siege" ())
@@ -1150,7 +1256,8 @@
   (assert permanents A "Plains" 1)
   (stop 3 postcombat-main))
 (test "Outpost Siege: Dragons: your Bears murdered: 1 damage to the opponent"
-  (player A (hand "Outpost Siege") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
+  (player A (hand "Outpost Siege")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (choice A "X=1")
   (action 1 precombat-main A cast "Outpost Siege" ())
@@ -1161,8 +1268,11 @@
   (assert life B 19)
   (stop 1 end))
 ; Brilliant Restoration
-(test "Brilliant Restoration: your Sol Ring and Anthem return; the Bears and the opponent's Ornithopter stay"
-  (player A (hand "Brilliant Restoration") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Sol Ring" "Glorious Anthem" "Grizzly Bears"))
+(test
+  "Brilliant Restoration: your Sol Ring and Anthem return; the Bears and the opponent's Ornithopter stay"
+  (player A (hand "Brilliant Restoration")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Sol Ring" "Glorious Anthem" "Grizzly Bears"))
   (player B (graveyard "Ornithopter"))
   (action 1 precombat-main A cast "Brilliant Restoration" ())
   (action 1 precombat-main A wait)
@@ -1172,8 +1282,10 @@
   (assert graveyard B "Ornithopter" 1)
   (stop 1 postcombat-main))
 ; Dowsing Dagger // Lost Vale
-(test "Dowsing Dagger: two Plants for the opponent; +2/+1; combat damage transforms it into Lost Vale"
-  (player A (hand "Dowsing Dagger") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Dowsing Dagger: two Plants for the opponent; +2/+1; combat damage transforms it into Lost Vale"
+  (player A (hand "Dowsing Dagger")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Dowsing Dagger" ())
   (action 1 precombat-main A wait)
@@ -1197,8 +1309,10 @@
   (assert hand A - 2)
   (stop 3 precombat-main))
 ; Y'shtola, Night's Blessed
-(test "Y'shtola, Night's Blessed: Divination drains 2; with the Bolt the opponent lost 5: a card at the end step"
-  (player A (hand "Divination" "Lightning Bolt") (battlefield "Y'shtola, Night's Blessed" "Island" "Island" "Island" "Mountain"))
+(test
+  "Y'shtola, Night's Blessed: Divination drains 2; with the Bolt the opponent lost 5: a card at the end step"
+  (player A (hand "Divination" "Lightning Bolt")
+    (battlefield "Y'shtola, Night's Blessed" "Island" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Divination" ())
   (action 1 precombat-main A wait)
@@ -1229,7 +1343,8 @@
   (assert permanents A "Bonesplitter" 1)
   (stop 2 postcombat-main))
 (test "Cid, Freeflier Pilot: {2}, {T}: Bonesplitter back from the graveyard"
-  (player A (battlefield "Cid, Freeflier Pilot" "Plains" "Plains") (graveyard "Bonesplitter" "Grizzly Bears"))
+  (player A (battlefield "Cid, Freeflier Pilot" "Plains" "Plains")
+    (graveyard "Bonesplitter" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A activate "{2}, {T}" ("Bonesplitter"))
   (action 1 precombat-main A wait)
@@ -1289,7 +1404,9 @@
   (stop 1 postcombat-main))
 ; Animist's Awakening
 (test "Animist's Awakening: X=4: the Plains and the Island enter tapped, the rest go to the bottom"
-  (player A (hand "Animist's Awakening") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest") (library "Grizzly Bears" "Plains" "Serra Angel" "Island"))
+  (player A (hand "Animist's Awakening")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Plains" "Serra Angel" "Island"))
   (player B)
   (choice A "X=4")
   (action 1 precombat-main A cast "Animist's Awakening" ())
@@ -1301,7 +1418,10 @@
   (assert library A 42)
   (stop 1 postcombat-main))
 (test "Animist's Awakening: spell mastery: the lands enter untapped"
-  (player A (hand "Animist's Awakening") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest") (graveyard "Shock" "Lightning Bolt") (library "Grizzly Bears" "Plains" "Serra Angel" "Island"))
+  (player A (hand "Animist's Awakening")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest")
+    (graveyard "Shock" "Lightning Bolt")
+    (library "Grizzly Bears" "Plains" "Serra Angel" "Island"))
   (player B)
   (choice A "X=4")
   (action 1 precombat-main A cast "Animist's Awakening" ())
@@ -1347,7 +1467,9 @@
   (stop 3 postcombat-main))
 ; Captivating Vampire
 (test "Captivating Vampire: five Vampires tapped: Craw Wurm is yours for good, a Vampire, 7/5"
-  (player A (battlefield "Captivating Vampire" "Vampire Nighthawk" "Vampire Nighthawk" "Vampire Nighthawk" "Vampire Nighthawk"))
+  (player A
+    (battlefield "Captivating Vampire" "Vampire Nighthawk" "Vampire Nighthawk" "Vampire Nighthawk"
+      "Vampire Nighthawk"))
   (player B (battlefield "Craw Wurm"))
   (action 1 precombat-main A activate "Tap five" ("Craw Wurm"))
   (action 1 precombat-main A wait)
@@ -1367,7 +1489,8 @@
   (assert life B 16)
   (stop 1 postcombat-main))
 (test "Sweeping Cleave: double strike for the Bears; then the Axe can be cast from exile"
-  (player A (hand "Two-Handed Axe") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Two-Handed Axe")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Sweeping Cleave" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -1379,7 +1502,9 @@
   (stop 1 end))
 ; Encroaching Dragonstorm
 (test "Encroaching Dragonstorm: two basic lands, tapped"
-  (player A (hand "Encroaching Dragonstorm") (battlefield "Forest" "Forest" "Forest" "Forest") (library "Plains" "Island"))
+  (player A (hand "Encroaching Dragonstorm")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Plains" "Island"))
   (player B)
   (choice A "Plains^Island")
   (action 1 precombat-main A cast "Encroaching Dragonstorm" ())
@@ -1390,7 +1515,9 @@
   (assert library A 40)
   (stop 1 postcombat-main))
 (test "Encroaching Dragonstorm: a Dragon entering returns it to the hand"
-  (player A (hand "Shivan Dragon") (battlefield "Encroaching Dragonstorm" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Shivan Dragon")
+    (battlefield "Encroaching Dragonstorm" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Shivan Dragon" ())
   (action 1 precombat-main A wait)
@@ -1408,8 +1535,10 @@
   (assert graveyard A "Shire Terrace" 1)
   (stop 1 postcombat-main))
 ; The Regalia
-(test "The Regalia: crewed by the Bears, it attacks: cards revealed until the Plains, which enters tapped"
-  (player A (battlefield "The Regalia" "Grizzly Bears") (library "Plains" "Serra Angel" "Grizzly Bears"))
+(test
+  "The Regalia: crewed by the Bears, it attacks: cards revealed until the Plains, which enters tapped"
+  (player A (battlefield "The Regalia" "Grizzly Bears")
+    (library "Plains" "Serra Angel" "Grizzly Bears"))
   (player B)
   (choice A "Grizzly Bears")
   (action 1 precombat-main A activate "Crew 1" ())
@@ -1431,8 +1560,11 @@
   (assert library A 41)
   (assert life A 23)
   (stop 1 postcombat-main))
-(test "Gishath, Sun's Avatar: fewer cards in the library than the damage: the three there are revealed, no loss (ruling)"
-  (player A (battlefield "Gishath, Sun's Avatar") (no-library) (library "Colossal Dreadmaw" "Grizzly Bears" "Mountain"))
+(test
+  "Gishath, Sun's Avatar: fewer cards in the library than the damage: the three there are revealed, no loss (ruling)"
+  (player A (battlefield "Gishath, Sun's Avatar")
+    (no-library)
+    (library "Colossal Dreadmaw" "Grizzly Bears" "Mountain"))
   (player B)
   (action 1 declare-attackers A attack "Gishath, Sun's Avatar")
   (choice A "Colossal Dreadmaw")
@@ -1460,8 +1592,10 @@
   (assert tapped - "Master Transmuter" no)
   (assert hand A - 0)
   (stop 1 postcombat-main))
-(test "Conduit of Ruin: cast this turn, it was the first creature spell: the Bears after it isn't reduced (ruling)"
-  (player A (hand "Conduit of Ruin" "Grizzly Bears") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Conduit of Ruin: cast this turn, it was the first creature spell: the Bears after it isn't reduced (ruling)"
+  (player A (hand "Conduit of Ruin" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A no)
   (action 1 precombat-main A cast "Conduit of Ruin" ())
@@ -1472,7 +1606,10 @@
 
 ; :position N (401) and this-game: the cards that waited for them, and the pool cards rewritten.
 (test "Bury in Books: second from the top, without moving the top card (401, 400.5)"
-  (player A (hand "Bury in Books" "Divination") (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (library "Plains" "Mountain"))
+  (player A (hand "Bury in Books" "Divination")
+    (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island" "Island" "Island" "Island"
+      "Island")
+    (library "Plains" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Bury in Books" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -1493,8 +1630,24 @@
   (action 2 precombat-main B wait)
   (assert hand B "Mountain" 1)
   (stop 2 end))
-(test "Approach of the Second Sun: the first cast goes seventh from the top and gains 7 life (ruling)"
-  (player A (hand "Approach of the Second Sun" "Concentrate" "Concentrate") (battlefield "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra") (library "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains") (no-library))
+(test
+  "Approach of the Second Sun: the first cast goes seventh from the top and gains 7 life (ruling)"
+  (player A (hand "Approach of the Second Sun" "Concentrate" "Concentrate")
+    (battlefield "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra"
+      "Tundra"
+      "Tundra"
+      "Tundra"
+      "Tundra"
+      "Tundra"
+      "Tundra")
+    (library "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains")
+    (no-library))
   (player B)
   (action 1 precombat-main A cast "Approach of the Second Sun" ())
   (action 1 precombat-main A wait)
@@ -1506,8 +1659,13 @@
   (assert hand A "Approach of the Second Sun" 1)
   (assert life A 27)
   (stop 3 beginning-of-combat))
-(test "Approach of the Second Sun: with fewer than six cards in the library it goes to the bottom (ruling)"
-  (player A (hand "Approach of the Second Sun" "Divination") (battlefield "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra") (library "Plains" "Plains" "Plains") (no-library))
+(test
+  "Approach of the Second Sun: with fewer than six cards in the library it goes to the bottom (ruling)"
+  (player A (hand "Approach of the Second Sun" "Divination")
+    (battlefield "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra" "Tundra"
+      "Tundra")
+    (library "Plains" "Plains" "Plains")
+    (no-library))
   (player B)
   (action 1 precombat-main A cast "Approach of the Second Sun" ())
   (action 1 precombat-main A wait)

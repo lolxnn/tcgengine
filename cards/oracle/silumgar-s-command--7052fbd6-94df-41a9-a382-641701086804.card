@@ -8,8 +8,13 @@
   ; • Target creature gets -3/-3 until end of turn.
   ; • Destroy target planeswalker.
   (spell
-    (choose-one :count 2
-      (mode (target s (spells (not creature))) (counter s))
-      (mode (target t (permanents any)) (move t :to hand))
-      (mode (target u creature-permanent) (effect :end-of-turn (affect u (modify-pt -3 -3))))
-      (mode (target w (permanents planeswalker)) (destroy w)))))
+    (choose-one :count 2 (mode (target s (spells (not creature))) (counter s))
+      (mode
+        (target t (permanents any))
+        (move t :to hand))
+      (mode
+        (target u creature-permanent)
+        (effect :end-of-turn (affect u (modify-pt -3 -3))))
+      (mode
+        (target w (permanents planeswalker))
+        (destroy w)))))

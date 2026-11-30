@@ -8,5 +8,4 @@
   (keyword typecycling (subtype mountain) {2})
   ; Backup 2
   ; Trample
-  (backup 2
-    (keyword trample)))
+  (backup 2 (keyword trample)))

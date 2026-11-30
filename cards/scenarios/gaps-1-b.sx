@@ -1,7 +1,13 @@
 ; Classes (717), warp (702.185), gift (702.174), ascend, skulk, decayed, coven. Written from the Oracle text, rulings and CR only.
 ; Classes
-(test "Cleric Class: level 3 refused at level 1 and in the upkeep; its life is the toughness on the battlefield under Glorious Anthem (ruling), plus 1; level 2's counter still comes"
-  (player A (graveyard "Serra Angel") (battlefield "Cleric Class" "Glorious Anthem" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Cleric Class: level 3 refused at level 1 and in the upkeep; its life is the toughness on the battlefield under Glorious Anthem (ruling), plus 1; level 2's counter still comes"
+  (player A (graveyard "Serra Angel")
+    (battlefield "Cleric Class" "Glorious Anthem" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (target A "Serra Angel" "Serra Angel")
   (action 1 upkeep A check "{3}{W}" no)
@@ -16,8 +22,14 @@
   (assert pt A "Serra Angel" 6 6)
   (assert counters "Serra Angel" "+1/+1" 1)
   (stop 1 beginning-of-combat))
-(test "Two Cleric Classes: each has its own level; Angel's Mercy gains two more; only the level 2 one triggers, once"
-  (player A (hand "Angel's Mercy") (battlefield "Cleric Class" "Cleric Class" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Two Cleric Classes: each has its own level; Angel's Mercy gains two more; only the level 2 one triggers, once"
+  (player A (hand "Angel's Mercy")
+    (battlefield "Cleric Class" "Cleric Class" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A activate "{3}{W}" ())
   (action 1 precombat-main A wait)
@@ -27,8 +39,10 @@
   (assert life A 29)
   (assert pt A "Grizzly Bears" 3 3)
   (stop 1 beginning-of-combat))
-(test "Bandit's Talent: one nonland card discarded (ruling); level 2 drains in the upkeep at one card; level 3 draws at one card, not at two"
-  (player A (hand "Bandit's Talent") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Bandit's Talent: one nonland card discarded (ruling); level 2 drains in the upkeep at one card; level 3 draws at one card, not at two"
+  (player A (hand "Bandit's Talent")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Forest" "Shock"))
   (choice B yes)
   (choice B "Shock")
@@ -59,7 +73,8 @@
   (assert hand B "Memnite" 1)
   (assert graveyard B - 2)
   (stop 1 beginning-of-combat))
-(test "Two Paladin Classes: an opponent's Shock costs two more in your turn (ruling), no more in theirs; your own costs no more"
+(test
+  "Two Paladin Classes: an opponent's Shock costs two more in your turn (ruling), no more in theirs; your own costs no more"
   (player A (hand "Shock") (battlefield "Paladin Class" "Paladin Class" "Mountain"))
   (player B (hand "Shock") (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main B check "Cast Shock" no)
@@ -71,8 +86,15 @@
   (assert life B 18)
   (assert life A 18)
   (stop 2 beginning-of-combat))
-(test "Paladin Class, level 3: one of three attackers gets +2/+2 and double strike; attacking alone, double strike only (ruling)"
-  (player A (battlefield "Paladin Class" "Memnite" "Grizzly Bears" "Wind Drake" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Paladin Class, level 3: one of three attackers gets +2/+2 and double strike; attacking alone, double strike only (ruling)"
+  (player A
+    (battlefield "Paladin Class" "Memnite" "Grizzly Bears" "Wind Drake" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (target A "Memnite" "Memnite")
   (action 1 precombat-main A activate "{2}{W}" ())
@@ -90,7 +112,12 @@
   (assert life B 2)
   (stop 3 postcombat-main))
 (test "Paladin Class returned to hand in response to its level ability: recast it is level 1 again"
-  (player A (battlefield "Paladin Class" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A
+    (battlefield "Paladin Class" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B (hand "Boomerang") (battlefield "Island" "Island" "Island"))
   (action 1 precombat-main A activate "{2}{W}" ())
   (action 1 precombat-main B cast "Boomerang" ("Paladin Class"))
@@ -105,8 +132,11 @@
   (action 1 precombat-main A wait)
   (assert pt A "Grizzly Bears" 3 3)
   (stop 1 beginning-of-combat))
-(test "Artificer Class: an artifact spell cast before it entered was the turn's first; next turn Alloy Myr costs one less; level 2 finds the first artifact card"
-  (player A (hand "Artificer Class" "Memnite" "Alloy Myr") (battlefield "Island" "Island" "Island" "Island") (library "Sol Ring" "Grizzly Bears" "Forest" "Opt"))
+(test
+  "Artificer Class: an artifact spell cast before it entered was the turn's first; next turn Alloy Myr costs one less; level 2 finds the first artifact card"
+  (player A (hand "Artificer Class" "Memnite" "Alloy Myr")
+    (battlefield "Island" "Island" "Island" "Island")
+    (library "Sol Ring" "Grizzly Bears" "Forest" "Opt"))
   (player B)
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
@@ -131,8 +161,16 @@
   (action 1 precombat-main A check "Cast Alloy Myr" no)
   (assert hand A "Alloy Myr" 1)
   (stop 1 beginning-of-combat))
-(test "Artificer Class, Exalted Sunborn: level 2 with no artifact card in the library; level 3's copy is doubled"
-  (player A (battlefield "Artificer Class" "Exalted Sunborn" "Memnite" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (library "Forest" "Opt" "Grizzly Bears") (no-library))
+(test
+  "Artificer Class, Exalted Sunborn: level 2 with no artifact card in the library; level 3's copy is doubled"
+  (player A
+    (battlefield "Artificer Class" "Exalted Sunborn" "Memnite" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island")
+    (library "Forest" "Opt" "Grizzly Bears")
+    (no-library))
   (player B)
   (target A "Memnite")
   (action 1 precombat-main A activate "{1}{U}" ())
@@ -143,8 +181,13 @@
   (action 1 precombat-main A wait)
   (assert permanents A "Memnite" 3)
   (stop 2 upkeep))
-(test "Fortune Teller's Talent: gaining levels is no spell cast; after Memnite, Divination from the top for {U} and a land from the top"
-  (player A (hand "Memnite") (battlefield "Fortune Teller's Talent" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (library "Forest" "Opt" "Island" "Divination"))
+(test
+  "Fortune Teller's Talent: gaining levels is no spell cast; after Memnite, Divination from the top for {U} and a land from the top"
+  (player A (hand "Memnite")
+    (battlefield "Fortune Teller's Talent" "Island" "Island" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island")
+    (library "Forest" "Opt" "Island" "Divination"))
   (player B)
   (action 1 precombat-main A activate "{3}{U}" ())
   (action 1 precombat-main A wait)
@@ -163,8 +206,10 @@
   (assert hand A - 2)
   (assert library A 40)
   (stop 1 beginning-of-combat))
-(test "Caretaker's Talent: two tokens, one card; level 2's copy draws no second card that turn; level 3 pumps the three Soldiers"
-  (player A (hand "Raise the Alarm") (battlefield "Caretaker's Talent" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Caretaker's Talent: two tokens, one card; level 2's copy draws no second card that turn; level 3 pumps the three Soldiers"
+  (player A (hand "Raise the Alarm")
+    (battlefield "Caretaker's Talent" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (target A "Soldier Token")
   (action 1 precombat-main A cast "Raise the Alarm" ())
@@ -180,8 +225,10 @@
   (assert pt A "Soldier Token" 3 3)
   (assert hand A - 1)
   (stop 1 beginning-of-combat))
-(test "Gossip's Talent, level 2: the target's power raised above 3 in response, it can be blocked (ruling)"
-  (player A (hand "Giant Growth") (battlefield "Gossip's Talent" "Grizzly Bears" "Island" "Island" "Forest"))
+(test
+  "Gossip's Talent, level 2: the target's power raised above 3 in response, it can be blocked (ruling)"
+  (player A (hand "Giant Growth")
+    (battlefield "Gossip's Talent" "Grizzly Bears" "Island" "Island" "Forest"))
   (player B (battlefield "Memnite"))
   (target A "Grizzly Bears")
   (action 1 precombat-main A activate "{1}{U}" ())
@@ -193,8 +240,11 @@
   (assert life B 20)
   (assert graveyard B "Memnite" 1)
   (stop 1 postcombat-main))
-(test "Gossip's Talent, level 3: a double striker returned after the first damage deals no second (ruling)"
-  (player A (battlefield "Gossip's Talent" "Fencing Ace" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Gossip's Talent, level 3: a double striker returned after the first damage deals no second (ruling)"
+  (player A
+    (battlefield "Gossip's Talent" "Fencing Ace" "Island" "Island" "Island" "Island" "Island"
+      "Island"))
   (player B)
   (target A "Fencing Ace" (skip))
   (choice A yes)
@@ -207,8 +257,11 @@
   (assert permanents A "Fencing Ace" 1)
   (assert tapped - "Fencing Ace" no)
   (stop 1 postcombat-main))
-(test "Druid Class: the additional land at level 2; level 3's land is a creature with haste that grows with your lands, still a land"
-  (player A (hand "Strip Mine" "Forest") (battlefield "Druid Class" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Druid Class: the additional land at level 2; level 3's land is a creature with haste that grows with your lands, still a land"
+  (player A (hand "Strip Mine" "Forest")
+    (battlefield "Druid Class" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"))
   (player B)
   (target A "Strip Mine")
   (action 1 precombat-main A land "Strip Mine")
@@ -231,7 +284,8 @@
   (assert pt A "Strip Mine" 10 10)
   (stop 2 upkeep))
 (test "Two Druid Classes at level 2: three land plays, not four (ruling); each landfall triggers"
-  (player A (hand "Island" "Island" "Island" "Island") (battlefield "Druid Class" "Druid Class" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Island" "Island" "Island" "Island")
+    (battlefield "Druid Class" "Druid Class" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A activate "{2}{G}" ())
   (action 1 precombat-main A wait)
@@ -249,8 +303,10 @@
   (assert permanents A "Island" 3)
   (stop 1 beginning-of-combat))
 ; Warp
-(test "Haliya, Guided by Light: warped; three life gained and two lost draw a card (ruling); exiled, not castable that turn; cast from exile for its mana cost it stays"
-  (player A (hand "Haliya, Guided by Light" "Memnite" "Memnite" "Shock") (battlefield "Plains" "Plains" "Mountain"))
+(test
+  "Haliya, Guided by Light: warped; three life gained and two lost draw a card (ruling); exiled, not castable that turn; cast from exile for its mana cost it stays"
+  (player A (hand "Haliya, Guided by Light" "Memnite" "Memnite" "Shock")
+    (battlefield "Plains" "Plains" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Haliya, Guided by Light with Warp" ())
   (action 1 precombat-main A wait)
@@ -274,8 +330,10 @@
   (assert tapped - "Plains" no)
   (assert exile A - 0)
   (stop 5 precombat-main))
-(test "Haliya, Guided by Light warped, returned to hand, cast for its mana cost the same turn: not exiled"
-  (player A (hand "Haliya, Guided by Light" "Unsummon") (battlefield "Plains" "Plains" "Plains" "Plains" "Island"))
+(test
+  "Haliya, Guided by Light warped, returned to hand, cast for its mana cost the same turn: not exiled"
+  (player A (hand "Haliya, Guided by Light" "Unsummon")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Island"))
   (player B)
   (action 1 precombat-main A cast "Haliya, Guided by Light with Warp" ())
   (action 1 precombat-main A wait)
@@ -289,7 +347,8 @@
   (assert permanents A "Haliya, Guided by Light" 1)
   (assert exile A - 0)
   (stop 3 precombat-main))
-(test "Bygone Colossus warped, blinked by Cloudshift: a new object, not exiled at the end step (400.7)"
+(test
+  "Bygone Colossus warped, blinked by Cloudshift: a new object, not exiled at the end step (400.7)"
   (player A (hand "Bygone Colossus" "Cloudshift") (battlefield "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Bygone Colossus with Warp" ())
@@ -299,8 +358,10 @@
   (assert permanents A "Bygone Colossus" 1)
   (assert exile A - 0)
   (stop 3 precombat-main))
-(test "Anticausal Vestige: exiled by warp it leaves the battlefield: a card, then Serra Angel tapped; cast later for its mana cost"
-  (player A (hand "Anticausal Vestige" "Serra Angel" "Shivan Dragon") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Anticausal Vestige: exiled by warp it leaves the battlefield: a card, then Serra Angel tapped; cast later for its mana cost"
+  (player A (hand "Anticausal Vestige" "Serra Angel" "Shivan Dragon")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "Serra Angel")
   (action 1 precombat-main A cast "Anticausal Vestige with Warp" ())
@@ -316,8 +377,11 @@
   (action 3 precombat-main A wait)
   (assert permanents A "Anticausal Vestige" 1)
   (stop 4 upkeep))
-(test "Anticausal Vestige: Shivan Dragon, mana value 6, isn't put onto the battlefield with five lands"
-  (player A (hand "Anticausal Vestige" "Shivan Dragon") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest") (library "Shock"))
+(test
+  "Anticausal Vestige: Shivan Dragon, mana value 6, isn't put onto the battlefield with five lands"
+  (player A (hand "Anticausal Vestige" "Shivan Dragon")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Shock"))
   (player B)
   (choice A "Shivan Dragon")
   (action 1 precombat-main A cast "Anticausal Vestige with Warp" ())
@@ -325,10 +389,16 @@
   (assert permanents A "Shivan Dragon" 0)
   (assert hand A - 2)
   (stop 2 upkeep))
-(test "Bygone Colossus warped, an opponent gains control of it: exiled at the end step all the same; its owner, not they, may cast it later (702.185a)"
-  (player A (hand "Bygone Colossus") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
-  (player B (hand "Act of Aggression") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
-  (choice B yes) ; Phyrexian mana: 2 life each
+(test
+  "Bygone Colossus warped, an opponent gains control of it: exiled at the end step all the same; its owner, not they, may cast it later (702.185a)"
+  (player A (hand "Bygone Colossus")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B (hand "Act of Aggression")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
+  (choice B yes)
+  ; Phyrexian mana: 2 life each
   (choice B yes)
   (action 1 precombat-main A cast "Bygone Colossus with Warp" ())
   (action 1 precombat-main A wait)
@@ -341,8 +411,11 @@
   (action 3 precombat-main A wait)
   (assert permanents A "Bygone Colossus" 1)
   (stop 5 precombat-main))
-(test "Chimil, the Inner Sun: Counterspell may target but doesn't counter (ruling); its discover casts Serra Angel past Shivan Dragon"
-  (player A (hand "Grizzly Bears") (battlefield "Chimil, the Inner Sun" "Forest" "Forest") (library "Serra Angel" "Shivan Dragon" "Forest"))
+(test
+  "Chimil, the Inner Sun: Counterspell may target but doesn't counter (ruling); its discover casts Serra Angel past Shivan Dragon"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Chimil, the Inner Sun" "Forest" "Forest")
+    (library "Serra Angel" "Shivan Dragon" "Forest"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (target A "Serra Angel")
   (action 1 precombat-main A cast "Grizzly Bears" ())
@@ -354,8 +427,11 @@
   (assert library A 42)
   (stop 2 upkeep))
 ; Ascend, coven, the top of the library
-(test "Ocelot Pride: its token is the tenth permanent: copied too (ruling); next turn only the new Cat is copied"
-  (player A (battlefield "Ocelot Pride" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Ocelot Pride: its token is the tenth permanent: copied too (ruling); next turn only the new Cat is copied"
+  (player A
+    (battlefield "Ocelot Pride" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B)
   (action 1 declare-attackers A attack "Ocelot Pride")
   (check 1 postcombat-main A (assert life A 21))
@@ -363,8 +439,13 @@
   (action 3 declare-attackers A attack "Ocelot Pride")
   (assert permanents A "Cat Token" 4)
   (stop 4 upkeep))
-(test "Augur of Autumn: equal powers are no coven; Disfigure makes one negative: three different powers, a creature from the top; a land always"
-  (player A (hand "Disfigure") (battlefield "Augur of Autumn" "MacCready, Lamplight Mayor" "Korlessa, Scale Singer" "Swamp" "Forest" "Forest") (library "Forest" "Grizzly Bears"))
+(test
+  "Augur of Autumn: equal powers are no coven; Disfigure makes one negative: three different powers, a creature from the top; a land always"
+  (player A (hand "Disfigure")
+    (battlefield "Augur of Autumn" "MacCready, Lamplight Mayor" "Korlessa, Scale Singer" "Swamp"
+      "Forest"
+      "Forest")
+    (library "Forest" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A check "Cast Grizzly Bears" no)
   (action 1 precombat-main A cast "Disfigure" ("Korlessa, Scale Singer"))
@@ -377,8 +458,11 @@
   (assert permanents A "Grizzly Bears" 1)
   (assert permanents A "Forest" 3)
   (stop 1 beginning-of-combat))
-(test "Eladamri, Korvecdal: Dryad Arbor can't be cast from the top (ruling) but is put onto the battlefield; Memnite cast this turn may be tapped; refused with one other creature and in the opponent's turn"
-  (player A (hand "Memnite") (battlefield "Eladamri, Korvecdal" "Grizzly Bears" "Forest") (library "Dryad Arbor"))
+(test
+  "Eladamri, Korvecdal: Dryad Arbor can't be cast from the top (ruling) but is put onto the battlefield; Memnite cast this turn may be tapped; refused with one other creature and in the opponent's turn"
+  (player A (hand "Memnite")
+    (battlefield "Eladamri, Korvecdal" "Grizzly Bears" "Forest")
+    (library "Dryad Arbor"))
   (player B)
   (choice A "X=1")
   (action 1 precombat-main A check "Cast Dryad Arbor" no)
@@ -394,8 +478,10 @@
   (action 4 upkeep A check "{G}, {T}" no)
   (assert library A 39)
   (stop 4 draw))
-(test "Vona's Hunger: nine permanents, one creature of six; the tenth, then half of five rounded up (702.131a)"
-  (player A (hand "Vona's Hunger" "Vona's Hunger" "Swamp") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Vona's Hunger: nine permanents, one creature of six; the tenth, then half of five rounded up (702.131a)"
+  (player A (hand "Vona's Hunger" "Vona's Hunger" "Swamp")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Grizzly Bears"))
   (choice B "Grizzly Bears")
   (action 1 precombat-main A cast "Vona's Hunger" ())
@@ -408,8 +494,10 @@
   (assert permanents B "Memnite" 2)
   (stop 1 beginning-of-combat))
 ; Gift
-(test "Perch Protection, the gift promised: everything phases out, two turns of the opponent, no damage, no targeting; all back in the untap step"
-  (player A (hand "Perch Protection") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Perch Protection, the gift promised: everything phases out, two turns of the opponent, no damage, no targeting; all back in the untap step"
+  (player A (hand "Perch Protection")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Duress") (battlefield "Swamp" "Serra Angel"))
   (choice A yes)
   (action 2 upkeep A cast "Perch Protection" ())
@@ -427,8 +515,10 @@
   (action 5 declare-attackers B attack "Serra Angel")
   (assert life A 16)
   (stop 5 postcombat-main))
-(test "Perch Protection with its gift countered by Long River's Pull with its own: no extra turn, Perch Protection in the graveyard, its controller draws"
-  (player A (hand "Perch Protection") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Perch Protection with its gift countered by Long River's Pull with its own: no extra turn, Perch Protection in the graveyard, its controller draws"
+  (player A (hand "Perch Protection")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Long River's Pull") (battlefield "Island" "Island"))
   (choice A yes)
   (choice B yes)
@@ -441,8 +531,10 @@
   (check 2 precombat-main B (assert hand B - 1))
   (check 3 precombat-main A (assert hand A - 2))
   (stop 3 beginning-of-combat))
-(test "Parting Gust: cast in the end step without the gift, the card returns at the next turn's end step with a counter; with the gift it stays exiled, a tapped Fish; a token can't be targeted"
-  (player A (hand "Parting Gust" "Parting Gust" "Parting Gust") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Parting Gust: cast in the end step without the gift, the card returns at the next turn's end step with a counter; with the gift it stays exiled, a tapped Fish; a token can't be targeted"
+  (player A (hand "Parting Gust" "Parting Gust" "Parting Gust")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Grizzly Bears"))
   (choice A no)
   (choice A yes)
@@ -459,8 +551,11 @@
   (assert exile B "Grizzly Bears" 1)
   (stop 5 precombat-main))
 ; Decayed, skulk, myriad
-(test "Crowded Crypt: an opponent's creature doesn't count, two of yours make two Zombies; decayed ones can't block; one that attacked is sacrificed, the other may stay home (rulings)"
-  (player A (battlefield "Crowded Crypt" "Viscera Seer" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Crowded Crypt: an opponent's creature doesn't count, two of yours make two Zombies; decayed ones can't block; one that attacked is sacrificed, the other may stay home (rulings)"
+  (player A
+    (battlefield "Crowded Crypt" "Viscera Seer" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"))
   (player B (hand "Shock") (battlefield "Viscera Seer" "Ornithopter" "Grizzly Bears" "Mountain"))
   (choice A "Memnite")
   (choice A "Viscera Seer")
@@ -484,7 +579,8 @@
   (check 3 postcombat-main A (assert permanents A "Zombie Token" 1))
   (assert permanents A "Zombie Token" 1)
   (stop 4 upkeep))
-(test "Gisa, Glorious Resurrector: Doomed Traveler exiled doesn't trigger (ruling); it returns under your control, can't attack that turn nor block; after attacking it is sacrificed and its trigger makes a Spirit"
+(test
+  "Gisa, Glorious Resurrector: Doomed Traveler exiled doesn't trigger (ruling); it returns under your control, can't attack that turn nor block; after attacking it is sacrificed and its trigger makes a Spirit"
   (player A (hand "Murder") (battlefield "Gisa, Glorious Resurrector" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Doomed Traveler" "Memnite"))
   (action 1 precombat-main A cast "Murder" ("Doomed Traveler"))
@@ -500,8 +596,10 @@
   (check 5 postcombat-main A (assert graveyard B "Doomed Traveler" 1))
   (assert permanents A "Spirit Token" 1)
   (stop 5 postcombat-main))
-(test "Auton Soldier: a copy of a legendary creature that isn't legendary and is an artifact; attacking the only opponent makes no token (ruling)"
-  (player A (hand "Auton Soldier") (battlefield "Korlessa, Scale Singer" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Auton Soldier: a copy of a legendary creature that isn't legendary and is an artifact; attacking the only opponent makes no token (ruling)"
+  (player A (hand "Auton Soldier")
+    (battlefield "Korlessa, Scale Singer" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (choice A yes)
   (choice A "Korlessa, Scale Singer")
@@ -515,8 +613,10 @@
   (check 3 declare-blockers A (assert permanents A "Korlessa, Scale Singer" 2))
   (assert life B 18)
   (stop 3 postcombat-main))
-(test "Behind the Scenes: a creature with power -1 can't be blocked by one with power 0 (ruling); a lesser power blocks"
-  (player A (hand "Disfigure" "Giant Growth") (battlefield "Behind the Scenes" "Korlessa, Scale Singer" "Grizzly Bears" "Swamp" "Forest"))
+(test
+  "Behind the Scenes: a creature with power -1 can't be blocked by one with power 0 (ruling); a lesser power blocks"
+  (player A (hand "Disfigure" "Giant Growth")
+    (battlefield "Behind the Scenes" "Korlessa, Scale Singer" "Grizzly Bears" "Swamp" "Forest"))
   (player B (battlefield "Ornithopter" "Memnite"))
   (action 1 precombat-main A cast "Disfigure" ("Korlessa, Scale Singer"))
   (action 1 precombat-main A wait)

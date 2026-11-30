@@ -12,5 +12,7 @@
     (target t (permanents creature))
     (put-counters t +1/+1 1))
   ; Whenever a modified creature you control deals combat damage to a player, draw a card.
-  (triggered (dealt-damage :source (s (and creature modified (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature modified (controlled-by you)))
+      :to-player (p (players))
+      :combat)
     (draw you 1)))

@@ -6,6 +6,7 @@
   (subtypes background)
   ; Commander creatures you own have "When this creature enters or leaves the battlefield, draw a card."
   ; (Granted as two abilities, one per event: one event never matches both.)
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability (triggered (enters x (is this)) (draw you 1)))
-    (add-ability (triggered (moves x (is this) :from battlefield) (draw you 1))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (enters x (is this)) (draw you 1)))
+      (add-ability (triggered (moves x (is this) :from battlefield) (draw you 1))))))

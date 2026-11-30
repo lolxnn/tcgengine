@@ -5,5 +5,6 @@
   ; Counter target spell unless its controller pays {1}.
   ; Draw a card.
   (spell
-    (target s (spells)) (unless-pays (controller-of s) (cost {1}) (counter s))
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {1}) (counter s))
     (draw you 1)))

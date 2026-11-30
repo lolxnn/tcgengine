@@ -4,4 +4,6 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {1}, {T}: Untap target land.
-  (activated (cost {1} (tap)) (target t (permanents land)) (untap t)))
+  (activated (cost {1} (tap))
+    (target t (permanents land))
+    (untap t)))

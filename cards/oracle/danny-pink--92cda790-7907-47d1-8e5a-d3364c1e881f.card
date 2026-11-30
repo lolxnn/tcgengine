@@ -9,5 +9,6 @@
   (keyword mentor)
   ; Creatures you control have "Whenever one or more counters are put on this creature for the
   ; first time each turn, draw a card."
-  (static (affect (permanents (and creature (controlled-by you)))
-    (add-ability (triggered (one-or-more (counters-put x (is this))) :nth 1 (draw you 1))))))
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (triggered (one-or-more (counters-put x (is this))) :nth 1 (draw you 1))))))

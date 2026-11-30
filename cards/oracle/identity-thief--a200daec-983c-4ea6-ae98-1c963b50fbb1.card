@@ -12,5 +12,4 @@
       ; (The copy takes the values it has on the battlefield, its face and copy effects: it begins first.)
       (effect :end-of-turn (affect this (copy-of t)))
       (as e (exile t))
-      (if (exists e)
-        (delayed (step-begins end) :once (move e :to battlefield))))))
+      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield))))))

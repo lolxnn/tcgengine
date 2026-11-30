@@ -5,7 +5,8 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {5}, {T}, Pay 1 life: Create a 1/1 white and black Human Cleric creature token.
   (activated (cost {5} (tap) (pay-life 1))
-    (create-tokens 1 (token "Human Cleric" (types creature) (subtypes human cleric) (colors white black) (pt 1 1))))
+    (create-tokens 1
+      (token "Human Cleric" (types creature) (subtypes human cleric) (colors white black) (pt 1 1))))
   ; {5}, {T}, Sacrifice five creatures: Transform this land, then untap it.
   (activated (cost {5} (tap) (sacrifice s (permanents (and creature (controlled-by you))) :count 5))
     (transform this)

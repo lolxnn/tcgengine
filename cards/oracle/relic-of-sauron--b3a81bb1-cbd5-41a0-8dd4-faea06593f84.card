@@ -3,8 +3,7 @@
   (cost {4})
   (types artifact)
   ; {T}: Add two mana in any combination of {U}, {B}, and/or {R}.
-  (activated (cost (tap))
-    (for-each i 2 (add-mana you (one-of U B R))))
+  (activated (cost (tap)) (for-each i 2 (add-mana you (one-of U B R))))
   ; {3}, {T}: Draw two cards, then discard a card.
   (activated (cost {3} (tap))
     (draw you 2)

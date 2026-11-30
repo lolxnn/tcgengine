@@ -7,5 +7,4 @@
   ; {4}{G}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {4}{G}{G}) (monstrosity 3))
   ; When this creature becomes monstrous, create a token that's a copy of this creature. (The token has no counters and isn't monstrous.)
-  (triggered (performs m (is this) :action monstrosity)
-    (create-token-copy this)))
+  (triggered (performs m (is this) :action monstrosity) (create-token-copy this)))

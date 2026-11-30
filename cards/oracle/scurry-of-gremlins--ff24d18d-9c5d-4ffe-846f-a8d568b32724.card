@@ -10,4 +10,5 @@
   (activated (cost (pay-energy 4))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
-        (modify-pt 1 0) (add-ability (keyword haste))))))
+        (modify-pt 1 0)
+        (add-ability (keyword haste))))))

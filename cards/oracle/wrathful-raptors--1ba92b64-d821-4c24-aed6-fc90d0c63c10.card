@@ -9,6 +9,8 @@
   ; Whenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a Dinosaur.
   ; (Once for each Dinosaur, with the total from every source dealing damage at once: rulings
   ; 2023-11-10. A player is never a Dinosaur.)
-  (triggered (one-or-more (dealt-damage :to-object (o (and (subtype dinosaur) (controlled-by you)))) :each-object :total n)
-    (target t (players-or (permanents (and (or creature planeswalker battle) (not (subtype dinosaur))))))
+  (triggered (one-or-more (dealt-damage :to-object (o (and (subtype dinosaur) (controlled-by you))))
+      :each-object :total n)
+    (target t
+      (players-or (permanents (and (or creature planeswalker battle) (not (subtype dinosaur))))))
     (damage o n t)))

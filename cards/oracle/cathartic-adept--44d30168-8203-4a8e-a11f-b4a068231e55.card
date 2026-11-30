@@ -5,4 +5,6 @@
   (subtypes human wizard)
   (pt 1 1)
   ; {T}: Target player mills a card.
-  (activated (cost (tap)) (target p (players)) (mill p 1)))
+  (activated (cost (tap))
+    (target p (players))
+    (mill p 1)))

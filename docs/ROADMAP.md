@@ -429,9 +429,22 @@ In order, each with what makes it done:
        `extraKnownMarketplaces` alone doesn't add the marketplace.)
    - **Done 2026-11-30:** seen working through the LSP tool in a session (hover, definition, references,
      document and workspace symbols on a card). The hook and the code-search skill point to it for cards.
-5. **A formatter** with canonical option order, applied in one commit, checked by the IR hashes and by a comment
-   check (the hashes can't see comments). Then `tcg expand` (a card with its prelude definitions expanded) and
-   the prelude split into modules.
+5. **A formatter: done 2026-11-30.** `tcg fmt [--check] PATH…` (`tcg-lang` `format`), also the language
+   server's formatting (so an editor formats on save).
+   - The layout rules:
+     - a form fits on one line (100 columns) unless it has a body of two or more items, which go one per line;
+     - a broken form's head line keeps the arguments before its body (a trigger's pattern, a definition's
+       name and parameters) and its options;
+     - a top-level card or test lists its fields one per line;
+     - comments and blank lines are kept where they are.
+   - Where a body starts, and which options are flags, come from the signature table.
+   - Applied to the corpus in one commit: 2,994 files, every card's IR identical (all 8,997 compared).
+   - Checked:
+     - a gate test formats every file and checks the same forms, the same comments with the same owners and
+       blank lines, and that formatting twice changes nothing;
+     - the gate step "card layout" keeps the corpus formatted.
+   - Not done: a canonical option order (some forms read options by position: a separate change, checked
+     by the IR), `tcg expand`, the prelude split into modules.
 6. **The index and pre-fill.**
    - Per ability: its Oracle sentence, forms and IR hash. The hash groups one sentence written two ways.
    - Pre-fill only for templates repeated with identical code, every number, mana symbol and name mapping to one

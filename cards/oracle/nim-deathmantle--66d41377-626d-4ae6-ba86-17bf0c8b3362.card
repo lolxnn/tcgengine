@@ -4,7 +4,12 @@
   (types artifact)
   (subtypes equipment)
   ; Equipped creature gets +2/+2, has intimidate, and is a black Zombie.
-  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword intimidate)) (set-colors black) (set-subtypes zombie)))
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (keyword intimidate))
+      (set-colors black)
+      (set-subtypes zombie)))
   ; Whenever a nontoken creature is put into your graveyard from the battlefield, you may pay {4}. If you do, return that card to the battlefield and attach this Equipment to it.
   (triggered (dies x (and creature (not token) (owned-by you)))
     (as paid (pay (cost {4}) :by you :optional))
@@ -12,4 +17,6 @@
       (as r (move (new-object x) :to battlefield))
       (for-each o r (attach this o))))
   ; Equip {4}
-  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

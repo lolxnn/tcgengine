@@ -8,5 +8,6 @@
   (keyword toxic 1)
   ; When this creature enters, exile target artifact or creature an opponent controls with mana value 3 or less until this creature leaves the battlefield.
   (triggered (enters x (is this))
-    (target t (permanents (and (or artifact creature) (mana-value <= 3) (controlled-by (opponents)))))
+    (target t
+      (permanents (and (or artifact creature) (mana-value <= 3) (controlled-by (opponents)))))
     (exile-until t)))

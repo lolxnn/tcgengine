@@ -3,4 +3,7 @@
   (cost {2}{G})
   (types instant)
   ; Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (spell (search c you library (and land (supertype basic)) 1) (move c :to battlefield :tapped) (shuffle you)))
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

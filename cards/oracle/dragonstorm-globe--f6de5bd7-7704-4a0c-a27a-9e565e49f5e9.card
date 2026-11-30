@@ -4,7 +4,6 @@
   (types artifact)
   ; Each Dragon you control enters with an additional +1/+1 counter on it.
   (static
-    (replace (enters h (and (subtype dragon) (controlled-by you)))
-      (modify (with-counters +1/+1 1))))
+    (replace (enters h (and (subtype dragon) (controlled-by you))) (modify (with-counters +1/+1 1))))
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G))))

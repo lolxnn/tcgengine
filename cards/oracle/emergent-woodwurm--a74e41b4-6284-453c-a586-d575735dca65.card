@@ -12,7 +12,12 @@
       (let n (power this))
       (let top (top-of-library you n))
       (look-at you top)
-      (choose c (objects library (and (is top) (or artifact creature enchantment planeswalker battle land) (mana-value <= n))) :by you :up-to 1)
+      (choose c
+        (objects library
+          (and (is top)
+            (or artifact creature enchantment planeswalker battle land)
+            (mana-value <= n)))
+        :by you :up-to 1)
       (move c :to battlefield)
       (let rest (objects library (is top)))
       (choose-random order rest :count (count rest))

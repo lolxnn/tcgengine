@@ -8,7 +8,8 @@
   ; Exile Perch Protection.
   (spell
     (if (holds this (cast-via gift)) (extra-turn (cost-opponent this gift)))
-    (create-tokens 4 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying)))
+    (create-tokens 4
+      (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying)))
     (if (holds this (cast-via gift))
       (phase-out (permanents (controlled-by you)))
       (effect :until-your-next-turn (affect you (life-cant-change) (protection-from-everything))))

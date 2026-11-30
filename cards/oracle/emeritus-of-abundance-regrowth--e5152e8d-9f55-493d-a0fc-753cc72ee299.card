@@ -9,11 +9,12 @@
   ; This creature enters prepared.
   (static (replace (enters h (is this)) (modify prepared)))
   ; Whenever this creature attacks, if you control eight or more lands, this creature becomes prepared.
-  (triggered (attacks x (is this))
-    :if (>= (count (permanents (and land (controlled-by you)))) 8)
+  (triggered (attacks x (is this)) :if (>= (count (permanents (and land (controlled-by you)))) 8)
     (prepare this))
   (prepare-spell "Regrowth"
     (cost {1}{G})
     (types sorcery)
     ; Return target card from your graveyard to your hand.
-    (spell (target t (cards-in you graveyard any)) (move t :to hand))))
+    (spell
+      (target t (cards-in you graveyard any))
+      (move t :to hand))))

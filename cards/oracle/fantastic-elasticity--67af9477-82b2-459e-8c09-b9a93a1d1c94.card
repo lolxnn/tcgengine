@@ -6,8 +6,9 @@
   ; • Return target nonland permanent to its owner's hand.
   ; • Return target instant or sorcery card from your graveyard to your hand.
   (spell
-    (choose-one
-      (mode (target t (permanents (not land))) (move t :to hand))
-      (mode (target c (cards-in you graveyard (or instant sorcery))) (move c :to hand))))
+    (choose-one (mode (target t (permanents (not land))) (move t :to hand))
+      (mode
+        (target c (cards-in you graveyard (or instant sorcery)))
+        (move c :to hand))))
   ; Rebound
   (keyword rebound))

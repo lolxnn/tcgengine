@@ -9,8 +9,7 @@
     (lose-life you 2)
     (effect :end-of-turn
       (affect t
-        (add-ability
-          (triggered (dies x (is this))
+        (add-ability (triggered (dies x (is this))
             (move (new-object x) :to battlefield :tapped :under (owner-of x)))))))
   (back-face "Malakir Mire"
     (types land)

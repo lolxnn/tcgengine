@@ -7,5 +7,4 @@
   (spell
     (target t (permanents enchantment))
     (as d (destroy t))
-    (if (and (exists d) (was t (or token (controlled-by you))))
-      (draw you 1))))
+    (if (and (exists d) (was t (or token (controlled-by you)))) (draw you 1))))

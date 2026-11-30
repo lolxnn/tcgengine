@@ -3,6 +3,8 @@
   (cost {2}{R})
   (types instant)
   ; Scattershot deals 1 damage to target creature.
-  (spell (target t creature-permanent) (damage this 1 t))
+  (spell
+    (target t creature-permanent)
+    (damage this 1 t))
   ; Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
   (keyword storm))

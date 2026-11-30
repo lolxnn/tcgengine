@@ -6,4 +6,6 @@
   ; Equipped creature gets +1/+0 and has flying.
   (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword flying))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -6,6 +6,7 @@
   ; (The permanents are fixed as the spell resolves: ruling.)
   (spell
     (let ps (permanents (and (controlled-by you) (counters any >= 1))))
-    (effect :end-of-turn (affect ps (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (effect :end-of-turn
+      (affect ps (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
     (effect :end-of-turn (prevent (dealt-damage :to-object (o (is ps)))))
     (proliferate you)))

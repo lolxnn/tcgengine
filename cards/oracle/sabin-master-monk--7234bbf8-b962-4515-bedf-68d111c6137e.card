@@ -10,4 +10,6 @@
   ; Blitz—{2}{R}{R}, Discard a card.
   (keyword blitz (cost {2}{R}{R} (discard d (cards-in you hand))))
   ; You may cast this card from your graveyard using its blitz ability.
-  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost {2}{R}{R} (discard d (cards-in you hand))) :as blitz))))
+  (static :zone graveyard
+    (affect this
+      (may-cast :from graveyard :cost (cost {2}{R}{R} (discard d (cards-in you hand))) :as blitz))))

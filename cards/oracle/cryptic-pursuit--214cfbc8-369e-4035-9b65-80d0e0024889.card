@@ -3,8 +3,7 @@
   (cost {2}{U}{R})
   (types enchantment)
   ; Whenever you cast an instant or sorcery spell from your hand, manifest the top card of your library.
-  (triggered (casts s (or instant sorcery) :by you :from hand)
-    (manifest (top-of-library you 1)))
+  (triggered (casts s (or instant sorcery) :by you :from hand) (manifest (top-of-library you 1)))
   ; Whenever a face-down creature you control dies, exile it if it's an instant or sorcery card. You may cast that card until the end of your next turn.
   ; (Face down as it last existed, 708.2; the card is judged in the graveyard, face up, and only if
   ; it's still there, 400.7.)

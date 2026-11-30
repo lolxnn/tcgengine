@@ -11,7 +11,8 @@
     (choose-one :entwine
       (mode
         (target p (players))
-        (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)) :under p))
+        (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+          :under p))
       (mode
         (target c (cards-in you graveyard creature))
         (move c :to hand)))))

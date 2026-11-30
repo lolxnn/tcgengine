@@ -26,17 +26,18 @@
     ; I — For each opponent, destroy up to one target creature or planeswalker that player controls.
     (chapter 1
       (target ts (permanents (and (or creature planeswalker) (controlled-by (opponents))))
-        :up-to (count (opponents)) :one-each controller)
+        :up-to (count (opponents))
+        :one-each controller)
       (destroy ts))
     ; II — Each opponent discards three cards, then mills three cards.
     (chapter 2
       (together
-        (for-each p (opponents) (choose d (cards-in p hand) :by p :count 3 :hidden) (discard d)))
-      (together
-        (for-each p (opponents) (mill p 3))))
+        (for-each p (opponents)
+          (choose d (cards-in p hand) :by p :count 3 :hidden)
+          (discard d)))
+      (together (for-each p (opponents) (mill p 3))))
     ; III — Put all creature cards from all graveyards onto the battlefield under your control. Exile this Saga, then return it to the battlefield (front face up).
     ; (Returned under the control of the player who puts it there, 110.2a, front face up, 712.11.)
-    (chapter 3
-      (move (objects graveyard creature) :to battlefield :under you)
+    (chapter 3 (move (objects graveyard creature) :to battlefield :under you)
       (as e (exile this))
       (move e :to battlefield :under you))))

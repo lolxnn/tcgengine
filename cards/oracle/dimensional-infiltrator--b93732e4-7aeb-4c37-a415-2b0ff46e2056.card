@@ -14,5 +14,4 @@
   (activated (cost {1}{C})
     (target p (opponents))
     (as e (exile (top-of-library p 1)))
-    (if (exists (objects any (and (is e) land)))
-      (may :by you (move this :to hand)))))
+    (if (exists (objects any (and (is e) land))) (may :by you (move this :to hand)))))

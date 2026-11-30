@@ -8,7 +8,6 @@
   ; Flying
   (keyword flying)
   ; Whenever an opponent casts a spell, put a +1/+1 counter on Ishai.
-  (triggered (casts s any :by (opponents))
-    (put-counters this +1/+1 1))
+  (triggered (casts s any :by (opponents)) (put-counters this +1/+1 1))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

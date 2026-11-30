@@ -8,8 +8,7 @@
   ; Reach
   (keyword reach)
   ; Whenever your commander enters, you become the monarch.
-  (triggered (enters x (and commander (owned-by you)))
-    (become-monarch you))
+  (triggered (enters x (and commander (owned-by you))) (become-monarch you))
   ; {2}, {T}: Put two +1/+1 counters on target creature or Vehicle. Activate only as a sorcery.
   (activated (cost {2} (tap)) :sorcery
     (target t (permanents (or creature (subtype vehicle))))

@@ -5,7 +5,8 @@
   ; As an additional cost to cast this spell, discard a card and sacrifice a creature.
   ; Two target creatures each get -13/-13 until end of turn.
   (spell
-    (additional-cost (cost (discard d (cards-in you hand)) (sacrifice c (permanents (and creature (controlled-by you))))))
+    (additional-cost (cost (discard d (cards-in you hand))
+        (sacrifice c (permanents (and creature (controlled-by you))))))
     (target a creature-permanent)
     (target b creature-permanent :other-than a)
     (effect :end-of-turn (affect a (modify-pt -13 -13)) (affect b (modify-pt -13 -13)))))

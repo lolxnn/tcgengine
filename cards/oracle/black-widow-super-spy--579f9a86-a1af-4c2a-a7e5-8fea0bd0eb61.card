@@ -15,5 +15,4 @@
       (as got (may :by you (put-counters this +1/+1 1)))
       (if (not got)
         (effect :end-of-turn (affect c (may-cast :from exile) (spend-mana-as any-type))))
-      :else
-      (effect :end-of-turn (affect c (may-cast :from exile) (spend-mana-as any-type))))))
+      :else (effect :end-of-turn (affect c (may-cast :from exile) (spend-mana-as any-type))))))

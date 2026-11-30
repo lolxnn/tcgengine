@@ -13,4 +13,6 @@
     ; is the first that isn't a token.)
     (let top (objects library (and (is (library-until o (not token))) (not token))))
     (reveal top)
-    (move (objects library (and (is top) (or artifact battle creature enchantment land planeswalker))) :to battlefield :under o)))
+    (move (objects library
+        (and (is top) (or artifact battle creature enchantment land planeswalker)))
+      :to battlefield :under o)))

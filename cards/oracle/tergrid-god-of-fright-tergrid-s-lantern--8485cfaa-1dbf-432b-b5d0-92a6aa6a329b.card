@@ -12,11 +12,10 @@
   ; (Whichever graveyard it went to; if it has left the graveyard, nothing happens: rulings.)
   (triggered (sacrificed s (and (not token) (controlled-by (opponents))))
     (let c (new-object s))
-    (if (holds c (in-zone graveyard))
-      (may :by you (move c :to battlefield :under you))))
-  (triggered (discarded d (and (owned-by (opponents)) (or artifact creature enchantment land planeswalker battle)))
-    (if (holds d (in-zone graveyard))
-      (may :by you (move d :to battlefield :under you))))
+    (if (holds c (in-zone graveyard)) (may :by you (move c :to battlefield :under you))))
+  (triggered (discarded d
+      (and (owned-by (opponents)) (or artifact creature enchantment land planeswalker battle)))
+    (if (holds d (in-zone graveyard)) (may :by you (move d :to battlefield :under you))))
   (back-face "Tergrid's Lantern"
     (cost {3}{B})
     (supertypes legendary)
@@ -26,7 +25,6 @@
     (activated (cost (tap))
       (target p (players))
       (unless-pays p (cost (sacrifice s (permanents (and (not land) (controlled-by p)))))
-        (unless-pays p (cost (discard d (cards-in p hand)))
-          (lose-life p 3))))
+        (unless-pays p (cost (discard d (cards-in p hand))) (lose-life p 3))))
     ; {3}{B}: Untap Tergrid's Lantern.
     (activated (cost {3}{B}) (untap this))))

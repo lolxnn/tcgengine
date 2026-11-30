@@ -7,14 +7,13 @@
   ; permanent, as Heroic Return counts it.)
   (static :zone stack
     :if (> (sum-over a (permanents (and creature attacking))
-             (* (- 1 (count (except you (defending-player a))))
-                (- 1 (count (permanents (is (attack-target a)))))))
-           0)
+        (* (- 1 (count (except you (defending-player a))))
+          (- 1 (count (permanents (is (attack-target a)))))))
+      0)
     (cost-reduction (is this) 2))
   ; The owner of target spell or creature puts it on their choice of the top or bottom of their library.
   (spell
     (target t (union (spells) (permanents creature)))
-    (choose-number k :by (owner-of t) :options ("on top of their library" "on the bottom of their library"))
-    (if (= k 0)
-      (move t :to library)
-      :else (move t :to library :position bottom))))
+    (choose-number k :by (owner-of t)
+      :options ("on top of their library" "on the bottom of their library"))
+    (if (= k 0) (move t :to library) :else (move t :to library :position bottom))))

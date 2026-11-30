@@ -11,5 +11,8 @@
   ; When this creature leaves the battlefield, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
   (triggered (moves x (is this) :from battlefield)
     (create-tokens 1
-      (token "Eldrazi Spawn" (types creature) (subtypes eldrazi spawn) (pt 0 1)
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
         (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C}))))))

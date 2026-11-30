@@ -7,4 +7,5 @@
   (spell
     (together (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1)))
     (if (>= (mana-spent this white) 3)
-      (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance)))))))
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance)))))))

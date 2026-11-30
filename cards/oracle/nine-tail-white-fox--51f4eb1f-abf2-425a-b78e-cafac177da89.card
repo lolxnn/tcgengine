@@ -5,5 +5,4 @@
   (subtypes fox spirit)
   (pt 2 2)
   ; Whenever this creature deals combat damage to a player, draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (draw you 1)))
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) (draw you 1)))

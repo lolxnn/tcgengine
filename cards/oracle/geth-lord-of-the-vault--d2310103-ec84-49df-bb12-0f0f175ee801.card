@@ -9,7 +9,8 @@
   (keyword intimidate)
   ; {X}{B}: Put target artifact or creature card with mana value X from an opponent's graveyard onto the battlefield tapped under your control. Then that player mills X cards.
   (activated (cost {X}{B})
-    (target t (objects graveyard (and (or artifact creature) (mana-value = x) (owned-by (opponents)))))
+    (target t
+      (objects graveyard (and (or artifact creature) (mana-value = x) (owned-by (opponents)))))
     (let owner (owner-of t))
     (move t :to battlefield :tapped :under you)
     (mill owner x)))

@@ -3,4 +3,6 @@
   (cost {4}{U}{U})
   (types enchantment)
   ; At the beginning of your upkeep, put a lore counter on this enchantment, then draw a card for each lore counter on this enchantment.
-  (triggered (step-begins upkeep :of you) (put-counters this lore 1) (draw you (counters this lore))))
+  (triggered (step-begins upkeep :of you)
+    (put-counters this lore 1)
+    (draw you (counters this lore))))

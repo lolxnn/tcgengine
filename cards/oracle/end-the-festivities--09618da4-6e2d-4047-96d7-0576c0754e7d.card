@@ -6,4 +6,5 @@
   (spell
     (together
       (for-each p (opponents) (damage this 1 p))
-      (for-each c (permanents (and (or creature planeswalker) (controlled-by (opponents)))) (damage this 1 c)))))
+      (for-each c (permanents (and (or creature planeswalker) (controlled-by (opponents))))
+        (damage this 1 c)))))

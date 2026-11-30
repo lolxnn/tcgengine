@@ -5,4 +5,6 @@
   ; This artifact enters with six charge counters on it.
   ; {1}, {T}, Remove a charge counter from this artifact: Put a charge counter on target artifact.
   (static (replace (enters h (is this)) (modify (with-counters charge 6))))
-  (activated (cost {1} (tap) (remove-counters charge 1)) (target t (permanents artifact)) (put-counters t charge 1)))
+  (activated (cost {1} (tap) (remove-counters charge 1))
+    (target t (permanents artifact))
+    (put-counters t charge 1)))

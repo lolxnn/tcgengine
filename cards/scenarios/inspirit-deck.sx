@@ -1,7 +1,9 @@
 ; Improvise (702.126), sunburst (702.44), multikicker, vanishing (702.63), melee (702.121), counters doubled, moved and removed, proliferating twice. Written from the Oracle text, rulings and CR only.
 ; Improvise
-(test "Kappa Cannoneer: artifacts pay no {U}; with an Island five artifacts pay the rest; its own trigger gives a counter"
-  (player A (hand "Kappa Cannoneer" "Island") (battlefield "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Swamp"))
+(test
+  "Kappa Cannoneer: artifacts pay no {U}; with an Island five artifacts pay the rest; its own trigger gives a counter"
+  (player A (hand "Kappa Cannoneer" "Island")
+    (battlefield "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Swamp"))
   (player B)
   (action 1 precombat-main A check "Cast Kappa Cannoneer" no)
   (action 1 precombat-main A land "Island")
@@ -12,8 +14,10 @@
   (assert counters "Kappa Cannoneer" "+1/+1" 1)
   (assert tapped - "Island" yes)
   (stop 1 beginning-of-combat))
-(test "Kappa Cannoneer: summoning-sick artifact creatures, one with a mana ability it can't use yet, may be tapped for improvise; tapped ones and an opponent's can't"
-  (player A (hand "Kappa Cannoneer" "Memnite" "Memnite" "Myr Convert") (battlefield "Island" "Island" "Island" "Seat of the Synod" "Island"))
+(test
+  "Kappa Cannoneer: summoning-sick artifact creatures, one with a mana ability it can't use yet, may be tapped for improvise; tapped ones and an opponent's can't"
+  (player A (hand "Kappa Cannoneer" "Memnite" "Memnite" "Myr Convert")
+    (battlefield "Island" "Island" "Island" "Seat of the Synod" "Island"))
   (player B (battlefield "Memnite" "Memnite" "Memnite"))
   (action 1 precombat-main A check "Cast Kappa Cannoneer" no)
   (action 1 precombat-main A cast "Myr Convert" ())
@@ -31,8 +35,10 @@
   (assert tapped-count "Memnite" yes 2)
   (assert life A 20)
   (stop 1 beginning-of-combat))
-(test "Universal Surveillance: X=2 paid with artifacts, the {U}{U}{U} with Islands; not castable with two Islands and five artifacts"
-  (player A (hand "Universal Surveillance" "Island") (battlefield "Island" "Island" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
+(test
+  "Universal Surveillance: X=2 paid with artifacts, the {U}{U}{U} with Islands; not castable with two Islands and five artifacts"
+  (player A (hand "Universal Surveillance" "Island")
+    (battlefield "Island" "Island" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A check "Cast Universal Surveillance" no)
@@ -43,8 +49,10 @@
   (assert tapped-count "Memnite" yes 2)
   (assert tapped-count "Island" yes 3)
   (stop 1 beginning-of-combat))
-(test "Organic Extinction: Sol Ring's mana and six artifacts pay {8}; one artifact fewer isn't enough; artifact creatures survive, an indestructible nonartifact one too"
-  (player A (hand "Organic Extinction" "Memnite") (battlefield "Plains" "Plains" "Sol Ring" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" ))
+(test
+  "Organic Extinction: Sol Ring's mana and six artifacts pay {8}; one artifact fewer isn't enough; artifact creatures survive, an indestructible nonartifact one too"
+  (player A (hand "Organic Extinction" "Memnite")
+    (battlefield "Plains" "Plains" "Sol Ring" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
   (player B (battlefield "Grizzly Bears" "Darksteel Myr" "Ornithopter" "Blightsteel Colossus"))
   (action 1 precombat-main A check "Cast Organic Extinction" no)
   (action 1 precombat-main A cast "Memnite" ())
@@ -57,9 +65,11 @@
   (assert permanents A "Memnite" 6)
   (assert tapped-count "Memnite" yes 6)
   (stop 1 beginning-of-combat))
-(test "Kappa Cannoneer: ward {4} counters an unpaid Shock; an opponent's artifact gives no counter, another of yours gives one and it can't be blocked that turn, it can the next"
+(test
+  "Kappa Cannoneer: ward {4} counters an unpaid Shock; an opponent's artifact gives no counter, another of yours gives one and it can't be blocked that turn, it can the next"
   (player A (hand "Memnite") (battlefield "Kappa Cannoneer"))
-  (player B (hand "Shock" "Ornithopter") (battlefield "Mountain" "Mountain" "Mountain" "Darksteel Myr"))
+  (player B (hand "Shock" "Ornithopter")
+    (battlefield "Mountain" "Mountain" "Mountain" "Darksteel Myr"))
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert pt A "Kappa Cannoneer" 5 5))
@@ -77,7 +87,8 @@
   (assert life B 15)
   (stop 3 postcombat-main))
 ; Sunburst
-(test "Pentad Prism: two colors, two charge counters; its colorless-paid twin has none; empty, it stays"
+(test
+  "Pentad Prism: two colors, two charge counters; its colorless-paid twin has none; empty, it stays"
   (player A (hand "Pentad Prism" "Lightning Bolt") (battlefield "Plains" "Island"))
   (player B (hand "Pentad Prism") (battlefield "Sol Ring"))
   (choice A "Red")
@@ -106,8 +117,11 @@
   (assert graveyard A "Etched Oracle" 1)
   (assert hand B - 3)
   (stop 1 beginning-of-combat))
-(test "Reshape: X=2, Pentad Prism put onto the battlefield has no counters; no artifact to sacrifice, not castable"
-  (player A (hand "Reshape" "Memnite") (battlefield "Island" "Island" "Island" "Island") (library "Pentad Prism" "Solemn Simulacrum"))
+(test
+  "Reshape: X=2, Pentad Prism put onto the battlefield has no counters; no artifact to sacrifice, not castable"
+  (player A (hand "Reshape" "Memnite")
+    (battlefield "Island" "Island" "Island" "Island")
+    (library "Pentad Prism" "Solemn Simulacrum"))
   (player B)
   (choice A "X=2")
   (target A "Pentad Prism")
@@ -120,7 +134,8 @@
   (assert permanents A "Pentad Prism" 1)
   (assert counters "Pentad Prism" "charge" 0)
   (stop 1 beginning-of-combat))
-(test "Two Solar Arrays: their mana spent on Mind Stone itself, two instances of sunburst, two colors: four charge counters (ruling); the next artifact spell has none"
+(test
+  "Two Solar Arrays: their mana spent on Mind Stone itself, two instances of sunburst, two colors: four charge counters (ruling); the next artifact spell has none"
   (player A (hand "Mind Stone" "Sol Ring") (battlefield "Solar Array" "Solar Array" "Mountain"))
   (player B)
   (choice A "Red")
@@ -137,7 +152,8 @@
   (assert permanents A "Sol Ring" 1)
   (assert counters "Sol Ring" "charge" 0)
   (stop 1 beginning-of-combat))
-(test "Solar Array: a nonartifact spell paid with it doesn't use it up; the artifact creature cast next enters with a +1/+1 counter for each color"
+(test
+  "Solar Array: a nonartifact spell paid with it doesn't use it up; the artifact creature cast next enters with a +1/+1 counter for each color"
   (player A (hand "Shock" "Ornithopter of Paradise") (battlefield "Solar Array" "Forest" "Plains"))
   (player B)
   (choice A "Red")
@@ -152,8 +168,10 @@
   (assert counters "Ornithopter of Paradise" "+1/+1" 2)
   (assert counters "Ornithopter of Paradise" "charge" 0)
   (stop 1 beginning-of-combat))
-(test "Crystalline Crawler, Solar Array: converge and the granted sunburst each count the four colors; counters pay for Shock; no tap ability the turn it enters"
-  (player A (hand "Crystalline Crawler" "Shock") (battlefield "Solar Array" "Plains" "Island" "Swamp"))
+(test
+  "Crystalline Crawler, Solar Array: converge and the granted sunburst each count the four colors; counters pay for Shock; no tap ability the turn it enters"
+  (player A (hand "Crystalline Crawler" "Shock")
+    (battlefield "Solar Array" "Plains" "Island" "Swamp"))
   (player B)
   (choice A "Green")
   (choice A "Red")
@@ -169,8 +187,10 @@
   (action 3 precombat-main A wait)
   (assert counters "Crystalline Crawler" "+1/+1" 8)
   (stop 3 beginning-of-combat))
-(test "Sculpting Steel entering as a copy of Pentad Prism counts the three colors spent on Sculpting Steel; blinked as itself it gets none"
-  (player A (hand "Sculpting Steel" "Flicker") (battlefield "Pentad Prism" "Plains" "Island" "Swamp" "Plains" "Plains"))
+(test
+  "Sculpting Steel entering as a copy of Pentad Prism counts the three colors spent on Sculpting Steel; blinked as itself it gets none"
+  (player A (hand "Sculpting Steel" "Flicker")
+    (battlefield "Pentad Prism" "Plains" "Island" "Swamp" "Plains" "Plains"))
   (player B)
   (choice A yes)
   (choice A "Pentad Prism")
@@ -182,7 +202,9 @@
   (stop 1 beginning-of-combat))
 ; Multikicker
 (test "Everflowing Chalice: kicked zero, one and three times"
-  (player A (hand "Everflowing Chalice" "Everflowing Chalice" "Everflowing Chalice") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Everflowing Chalice" "Everflowing Chalice" "Everflowing Chalice")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (choice A "X=0")
   (choice A "X=1")
@@ -201,8 +223,10 @@
   (assert counters "Everflowing Chalice" "charge" 3)
   (assert mv "Everflowing Chalice" 0)
   (stop 1 beginning-of-combat))
-(test "Everflowing Chalice kicked twice gives {C}{C}; Sculpting Steel entering as its copy has no counter (ruling); blinked it has none either"
-  (player A (hand "Everflowing Chalice" "Sculpting Steel" "Flicker") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Plains" "Mountain" "Mountain"))
+(test
+  "Everflowing Chalice kicked twice gives {C}{C}; Sculpting Steel entering as its copy has no counter (ruling); blinked it has none either"
+  (player A (hand "Everflowing Chalice" "Sculpting Steel" "Flicker")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Plains" "Mountain" "Mountain"))
   (player B)
   (choice A "X=2")
   (choice A yes)
@@ -232,7 +256,8 @@
   (check 5 draw A (assert permanents A "Dreamtide Whale" 0))
   (assert graveyard A "Dreamtide Whale" 1)
   (stop 5 precombat-main))
-(test "Dreamtide Whale: an opponent's second spell, not the first or third, proliferates, so it stays a turn longer"
+(test
+  "Dreamtide Whale: an opponent's second spell, not the first or third, proliferates, so it stays a turn longer"
   (player A (hand "Dreamtide Whale") (battlefield "Island" "Island" "Island"))
   (player B (hand "Memnite" "Memnite" "Memnite"))
   (choice A "Dreamtide Whale")
@@ -262,8 +287,10 @@
   (assert graveyard A "Stifle" 1)
   (assert permanents A "Dreamtide Whale" 1)
   (stop 9 precombat-main))
-(test "Moxite Refinery: both time counters removed from Dreamtide Whale as a cost: it is sacrificed before the ability resolves, two +1/+1 counters put on Memnite; only as a sorcery"
-  (player A (hand "Dreamtide Whale") (battlefield "Moxite Refinery" "Memnite" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Moxite Refinery: both time counters removed from Dreamtide Whale as a cost: it is sacrificed before the ability resolves, two +1/+1 counters put on Memnite; only as a sorcery"
+  (player A (hand "Dreamtide Whale")
+    (battlefield "Moxite Refinery" "Memnite" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (choice A "mode=2")
   (choice A "X=2")
@@ -279,8 +306,10 @@
   (assert pt A "Memnite" 3 3)
   (assert tapped - "Moxite Refinery" yes)
   (stop 1 end))
-(test "Moxite Refinery: one counter of each of two kinds removed from Triskelion as the cost; two charge counters put on Insight Engine"
-  (player A (battlefield "Moxite Refinery" "Coretapper" "Triskelion" "Insight Engine" "Island" "Island"))
+(test
+  "Moxite Refinery: one counter of each of two kinds removed from Triskelion as the cost; two charge counters put on Insight Engine"
+  (player A
+    (battlefield "Moxite Refinery" "Coretapper" "Triskelion" "Insight Engine" "Island" "Island"))
   (player B)
   (action 1 precombat-main A activate "{T}" ("Triskelion"))
   (action 1 precombat-main A wait)
@@ -297,8 +326,13 @@
   (assert counters "Insight Engine" "charge" 2)
   (stop 1 beginning-of-combat))
 ; Melee
-(test "Depthshaker Titan: two noncreature artifacts become 3/3 artifact creatures with haste, trample and melee (one opponent: +1/+1); both sacrificed at the end step, the indestructible artifact land too"
-  (player A (hand "Depthshaker Titan") (battlefield "Mind Stone" "Darksteel Citadel" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Depthshaker Titan: two noncreature artifacts become 3/3 artifact creatures with haste, trample and melee (one opponent: +1/+1); both sacrificed at the end step, the indestructible artifact land too"
+  (player A (hand "Depthshaker Titan")
+    (battlefield "Mind Stone" "Darksteel Citadel" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Grizzly Bears" "Grizzly Bears"))
   (target A "Mind Stone" "Darksteel Citadel" (skip))
   (action 1 precombat-main A cast "Depthshaker Titan" ())
@@ -320,8 +354,15 @@
   (assert pt A "Depthshaker Titan" 5 5)
   (stop 2 upkeep))
 ; Counters doubled
-(test "Deepglow Skate: both kinds on Triskelion, the loyalty of an opponent's planeswalker; an untargeted permanent is unchanged"
-  (player A (hand "Deepglow Skate") (battlefield "Triskelion" "Coretapper" "Hangarback Walker" "Everflowing Chalice" "Coretapper" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Deepglow Skate: both kinds on Triskelion, the loyalty of an opponent's planeswalker; an untargeted permanent is unchanged"
+  (player A (hand "Deepglow Skate")
+    (battlefield "Triskelion" "Coretapper" "Hangarback Walker" "Everflowing Chalice" "Coretapper"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B (battlefield "Gideon Jura"))
   (target A "Triskelion" "Gideon Jura" (skip))
   (action 1 precombat-main A activate "{T}" ("Triskelion"))
@@ -336,7 +377,10 @@
   (assert counters "Everflowing Chalice" "charge" 1)
   (stop 1 beginning-of-combat))
 (test "Deepglow Skate with Doubling Season: Coretapper's counter is two, doubling puts four more"
-  (player A (hand "Deepglow Skate") (battlefield "Doubling Season" "Coretapper" "Magistrate's Scepter" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Deepglow Skate")
+    (battlefield "Doubling Season" "Coretapper" "Magistrate's Scepter" "Island" "Island" "Island"
+      "Island"
+      "Island"))
   (player B)
   (target A "Magistrate's Scepter" (skip))
   (action 1 precombat-main A activate "{T}" ("Magistrate's Scepter"))
@@ -347,7 +391,9 @@
   (assert counters "Magistrate's Scepter" "charge" 6)
   (stop 1 beginning-of-combat))
 (test "Deepglow Skate with Hardened Scales: one counter is two, doubling puts three"
-  (player A (hand "Deepglow Skate") (battlefield "Hardened Scales" "Crystalline Crawler" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Deepglow Skate")
+    (battlefield "Hardened Scales" "Crystalline Crawler" "Island" "Island" "Island" "Island"
+      "Island"))
   (player B)
   (target A "Crystalline Crawler" (skip))
   (action 1 precombat-main A activate "{T}" ())
@@ -358,8 +404,11 @@
   (assert counters "Crystalline Crawler" "+1/+1" 5)
   (stop 1 beginning-of-combat))
 ; Proliferate twice
-(test "Tekuthal, Inquiry Dominus: Kilo attacking proliferates twice, the second counting the first; Venser triggers twice"
-  (player A (battlefield "Tekuthal, Inquiry Dominus" "Kilo, Apogee Mind" "Triskelion" "Venser, Corpse Puppet"))
+(test
+  "Tekuthal, Inquiry Dominus: Kilo attacking proliferates twice, the second counting the first; Venser triggers twice"
+  (player A
+    (battlefield "Tekuthal, Inquiry Dominus" "Kilo, Apogee Mind" "Triskelion"
+      "Venser, Corpse Puppet"))
   (player B)
   (choice A "Triskelion")
   (choice A "Triskelion")
@@ -370,8 +419,11 @@
   (assert permanents A "The Hollow Sentinel" 1)
   (assert life B 17)
   (stop 1 postcombat-main))
-(test "Tekuthal, Inquiry Dominus: two from Triskelion and one from Gideon, 4 life: an indestructible counter; Murder doesn't destroy it"
-  (player A (hand "Murder") (battlefield "Tekuthal, Inquiry Dominus" "Triskelion" "Gideon Jura" "Island" "Swamp" "Swamp" "Swamp"))
+(test
+  "Tekuthal, Inquiry Dominus: two from Triskelion and one from Gideon, 4 life: an indestructible counter; Murder doesn't destroy it"
+  (player A (hand "Murder")
+    (battlefield "Tekuthal, Inquiry Dominus" "Triskelion" "Gideon Jura" "Island" "Swamp" "Swamp"
+      "Swamp"))
   (player B)
   (choice A "Triskelion")
   (choice A "Triskelion")
@@ -390,7 +442,8 @@
   (assert permanents A "Tekuthal, Inquiry Dominus" 1)
   (stop 3 beginning-of-combat))
 ; Removing a counter or paying
-(test "Gavel of the Righteous: neither payable in the first main phase; its first counter at combat pays to equip after; with five counters six power and double strike"
+(test
+  "Gavel of the Righteous: neither payable in the first main phase; its first counter at combat pays to equip after; with five counters six power and double strike"
   (player A (battlefield "Gavel of the Righteous" "Memnite" "Coretapper" "Coretapper"))
   (player B)
   (action 1 precombat-main A check "Equip" no)
@@ -409,7 +462,8 @@
   (assert life B 8)
   (stop 3 postcombat-main))
 (test "Gavel of the Righteous: {3} alone payable, then with both payable the counter is chosen"
-  (player A (battlefield "Gavel of the Righteous" "Memnite" "Ornithopter" "Mountain" "Mountain" "Mountain"))
+  (player A
+    (battlefield "Gavel of the Righteous" "Memnite" "Ornithopter" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -424,7 +478,8 @@
   (assert pt A "Ornithopter" 1 3)
   (stop 3 declare-attackers))
 ; Artifacts
-(test "Insight Engine: one card, then destroyed in response with one counter: one card more (ruling)"
+(test
+  "Insight Engine: one card, then destroyed in response with one counter: one card more (ruling)"
   (player A (battlefield "Insight Engine" "Island" "Island"))
   (player B (hand "Shatter") (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main A activate "{2}, {T}" ())
@@ -436,7 +491,8 @@
   (assert graveyard A "Insight Engine" 1)
   (assert hand A - 3)
   (stop 3 beginning-of-combat))
-(test "Magistrate's Scepter: two counters aren't enough, with three the next turn is yours, the one after the opponent's"
+(test
+  "Magistrate's Scepter: two counters aren't enough, with three the next turn is yours, the one after the opponent's"
   (player A (hand "Forest" "Forest") (battlefield "Magistrate's Scepter" "Coretapper" "Coretapper"))
   (player B (hand "Forest"))
   (action 1 precombat-main A activate "{T}" ("Magistrate's Scepter"))
@@ -454,8 +510,16 @@
   (action 3 precombat-main B check "Play Forest" yes)
   (assert library B 39)
   (stop 3 beginning-of-combat))
-(test "Darksteel Reactor: the upkeep counter may be declined; ten counters doubled to twenty win the game at once"
-  (player A (hand "Deepglow Skate") (battlefield "Darksteel Reactor" "Coretapper" "Coretapper" "Coretapper" "Coretapper" "Coretapper" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Darksteel Reactor: the upkeep counter may be declined; ten counters doubled to twenty win the game at once"
+  (player A (hand "Deepglow Skate")
+    (battlefield "Darksteel Reactor" "Coretapper" "Coretapper" "Coretapper" "Coretapper"
+      "Coretapper"
+      "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B)
   (choice A no)
   (target A "Darksteel Reactor" (skip))
@@ -474,7 +538,8 @@
   (assert counters "Darksteel Reactor" "charge" 20)
   (assert library B 40)
   (stop 3 precombat-main))
-(test "Metalworker: two artifact cards revealed, {C}{C}{C}{C}, they stay in hand; Opt isn't revealed; Thran Dynamo cast with it"
+(test
+  "Metalworker: two artifact cards revealed, {C}{C}{C}{C}, they stay in hand; Opt isn't revealed; Thran Dynamo cast with it"
   (player A (hand "Thran Dynamo" "Memnite" "Opt") (battlefield "Metalworker"))
   (player B)
   (choice A "Thran Dynamo")
@@ -487,8 +552,11 @@
   (assert permanents A "Thran Dynamo" 1)
   (assert hand A - 2)
   (stop 1 beginning-of-combat))
-(test "Mistveil Plains: enters tapped; not usable with one white permanent (it has no color itself), with two a card goes from your graveyard to the bottom"
-  (player A (hand "Mistveil Plains" "Elite Vanguard") (graveyard "Opt") (battlefield "Serra Angel" "Plains" "Plains" "Plains"))
+(test
+  "Mistveil Plains: enters tapped; not usable with one white permanent (it has no color itself), with two a card goes from your graveyard to the bottom"
+  (player A (hand "Mistveil Plains" "Elite Vanguard")
+    (graveyard "Opt")
+    (battlefield "Serra Angel" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A land "Mistveil Plains")
   (check 1 precombat-main A (assert tapped - "Mistveil Plains" yes))
@@ -501,7 +569,8 @@
   (assert library A 40)
   (stop 3 beginning-of-combat))
 ; Resourceful Defense
-(test "Resourceful Defense: Triskelion with two kinds bounced by an opponent: as many of each put on Memnite; Memnite exiled: all to Ornithopter"
+(test
+  "Resourceful Defense: Triskelion with two kinds bounced by an opponent: as many of each put on Memnite; Memnite exiled: all to Ornithopter"
   (player A (battlefield "Resourceful Defense" "Triskelion" "Coretapper" "Memnite" "Ornithopter"))
   (player B (hand "Boomerang" "Swords to Plowshares") (battlefield "Island" "Island" "Plains"))
   (target A "Memnite" "Ornithopter")
@@ -516,7 +585,14 @@
   (assert counters "Ornithopter" "charge" 1)
   (stop 1 end))
 (test "Resourceful Defense: a token dying with two counters"
-  (player A (hand "Raise the Alarm" "Murder") (battlefield "Resourceful Defense" "Moxite Refinery" "Triskelion" "Ornithopter" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Raise the Alarm" "Murder")
+    (battlefield "Resourceful Defense" "Moxite Refinery" "Triskelion" "Ornithopter" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -531,8 +607,13 @@
   (check 1 postcombat-main A (assert permanents A "Soldier Token" 1))
   (assert pt A "Ornithopter" 2 4)
   (stop 1 end))
-(test "Resourceful Defense: one of three +1/+1 counters and the two charge counters moved from Triskelion to Memnite"
-  (player A (battlefield "Resourceful Defense" "Triskelion" "Coretapper" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Resourceful Defense: one of three +1/+1 counters and the two charge counters moved from Triskelion to Memnite"
+  (player A
+    (battlefield "Resourceful Defense" "Triskelion" "Coretapper" "Memnite" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A activate "Sacrifice" ("Triskelion"))
   (action 1 precombat-main A wait)
@@ -545,13 +626,16 @@
   (assert counters "Memnite" "+1/+1" 1)
   (assert counters "Memnite" "charge" 2)
   (stop 1 beginning-of-combat))
-(test "Ripples of Potential: Triskelion, which got a counter, phases out; Ajani, which got none, can't; nor can an opponent's Gideon; back with four counters in the untap step"
-  (player A (hand "Ripples of Potential") (battlefield "Triskelion" "Ajani Goldmane" "Island" "Island"))
+(test
+  "Ripples of Potential: Triskelion, which got a counter, phases out; Ajani, which got none, can't; nor can an opponent's Gideon; back with four counters in the untap step"
+  (player A (hand "Ripples of Potential")
+    (battlefield "Triskelion" "Ajani Goldmane" "Island" "Island"))
   (player B (battlefield "Gideon Jura"))
   (choice A "Triskelion")
   (choice A "Gideon Jura")
   (choice A no)
-  (choice A "Ajani Goldmane") ; not offered
+  (choice A "Ajani Goldmane")
+  ; not offered
   (action 1 precombat-main A cast "Ripples of Potential" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert permanents A "Triskelion" 0))
@@ -562,8 +646,15 @@
   (assert pt A "Triskelion" 5 5)
   (stop 3 upkeep))
 ; All Will Be One
-(test "All Will Be One: Triskelion cast enters with three counters, Ajani with four, his +1 puts one; your own creature can't be the target"
-  (player A (hand "Triskelion" "Ajani Goldmane") (battlefield "All Will Be One" "Memnite" "Plains" "Plains" "Plains" "Plains" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "All Will Be One: Triskelion cast enters with three counters, Ajani with four, his +1 puts one; your own creature can't be the target"
+  (player A (hand "Triskelion" "Ajani Goldmane")
+    (battlefield "All Will Be One" "Memnite" "Plains" "Plains" "Plains" "Plains" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (target A "Memnite" "Memnite" "Memnite")
   (action 1 precombat-main A cast "Triskelion" ())
@@ -578,8 +669,10 @@
   (assert life A 22)
   (assert permanents A "Memnite" 1)
   (stop 1 beginning-of-combat))
-(test "All Will Be One: two toxic creatures' damage is one trigger (ruling), infect damage to a blocker another; an opponent's planeswalker as the target"
-  (player A (battlefield "All Will Be One" "Crawling Chorus" "Bilious Skulldweller" "Plague Stinger"))
+(test
+  "All Will Be One: two toxic creatures' damage is one trigger (ruling), infect damage to a blocker another; an opponent's planeswalker as the target"
+  (player A
+    (battlefield "All Will Be One" "Crawling Chorus" "Bilious Skulldweller" "Plague Stinger"))
   (player B (battlefield "Serra Angel" "Gideon Jura"))
   (target A "Gideon Jura" "Gideon Jura")
   (action 1 declare-attackers A attack "Crawling Chorus")
@@ -591,8 +684,11 @@
   (assert life B 18)
   (assert counters "Gideon Jura" "loyalty" 3)
   (stop 1 postcombat-main))
-(test "All Will Be One: Deepglow Skate doubling two kinds on Triskelion is one trigger with the total, the opponent's Gideon another"
-  (player A (hand "Deepglow Skate") (battlefield "All Will Be One" "Triskelion" "Coretapper" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "All Will Be One: Deepglow Skate doubling two kinds on Triskelion is one trigger with the total, the opponent's Gideon another"
+  (player A (hand "Deepglow Skate")
+    (battlefield "All Will Be One" "Triskelion" "Coretapper" "Island" "Island" "Island" "Island"
+      "Island"))
   (player B (battlefield "Gideon Jura"))
   (target A (player B) "Triskelion" "Gideon Jura" (skip) (player B) (player B))
   (action 1 precombat-main A activate "{T}" ("Triskelion"))
@@ -606,8 +702,10 @@
   (assert life B 9)
   (assert counters "Gideon Jura" "loyalty" 12)
   (stop 1 beginning-of-combat))
-(test "All Will Be One: a poison counter by infect, another by proliferating the player; a counter put by an opponent on their own or your permanent doesn't trigger"
-  (player A (hand "Steady Progress") (battlefield "All Will Be One" "Plague Stinger" "Island" "Island" "Island"))
+(test
+  "All Will Be One: a poison counter by infect, another by proliferating the player; a counter put by an opponent on their own or your permanent doesn't trigger"
+  (player A (hand "Steady Progress")
+    (battlefield "All Will Be One" "Plague Stinger" "Island" "Island" "Island"))
   (player B (battlefield "Coretapper" "Coretapper"))
   (action 1 declare-attackers A attack "Plague Stinger")
   (check 1 postcombat-main A (assert life B 19))
@@ -629,8 +727,11 @@
   (assert life B 18)
   (stop 3 beginning-of-combat))
 ; Entering together, attacking
-(test "Wake the Past: Surge Conductor sees three artifacts enter with it (ruling), Etched Oracle gets no counter and dies, Grizzly Bears stays in the graveyard; Memnite has haste"
-  (player A (hand "Wake the Past" "Raise the Alarm") (graveyard "Surge Conductor" "Triskelion" "Etched Oracle" "Memnite" "Grizzly Bears") (battlefield "Plains" "Plains" "Plains" "Plains" "Mountain" "Mountain" "Mountain"))
+(test
+  "Wake the Past: Surge Conductor sees three artifacts enter with it (ruling), Etched Oracle gets no counter and dies, Grizzly Bears stays in the graveyard; Memnite has haste"
+  (player A (hand "Wake the Past" "Raise the Alarm")
+    (graveyard "Surge Conductor" "Triskelion" "Etched Oracle" "Memnite" "Grizzly Bears")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A "Triskelion")
   (choice A "Triskelion")
@@ -644,7 +745,8 @@
   (action 1 declare-attackers A attack "Memnite")
   (assert life B 19)
   (stop 1 postcombat-main))
-(test "Alibou, Ancient Witness: a Memnite cast this turn attacks with it: one trigger, three for the tapped artifacts, not the opponent's"
+(test
+  "Alibou, Ancient Witness: a Memnite cast this turn attacks with it: one trigger, three for the tapped artifacts, not the opponent's"
   (player A (hand "Memnite") (battlefield "Alibou, Ancient Witness" "Sol Ring" "Mind Stone"))
   (player B (battlefield "Sol Ring"))
   (target A (player B))
@@ -659,8 +761,11 @@
   (assert life B 12)
   (stop 1 postcombat-main))
 ; Urza's Saga
-(test "Urza's Saga: I, {C}; II, a Construct counting itself; III, Sol Ring and the Saga sacrificed, a second Construct made in response"
-  (player A (hand "Urza's Saga") (battlefield "Forest" "Forest") (library "Sol Ring" "Forest" "Forest"))
+(test
+  "Urza's Saga: I, {C}; II, a Construct counting itself; III, Sol Ring and the Saga sacrificed, a second Construct made in response"
+  (player A (hand "Urza's Saga")
+    (battlefield "Forest" "Forest")
+    (library "Sol Ring" "Forest" "Forest"))
   (player B)
   (target A "Sol Ring")
   (action 1 precombat-main A land "Urza's Saga")
@@ -681,8 +786,12 @@
   (assert permanents A "Construct Token" 2)
   (assert pt A "Construct Token" 3 3)
   (stop 5 beginning-of-combat))
-(test "Urza's Saga, III: not {X}{X} Walking Ballista, not {B} Hullcarver, not the land Darksteel Citadel nor {2} Mind Stone; Memnite ({0}) is the only card found"
-  (player A (hand "Urza's Saga") (battlefield "Forest") (library "Memnite" "Walking Ballista" "Hullcarver" "Darksteel Citadel" "Mind Stone" "Forest" "Forest"))
+(test
+  "Urza's Saga, III: not {X}{X} Walking Ballista, not {B} Hullcarver, not the land Darksteel Citadel nor {2} Mind Stone; Memnite ({0}) is the only card found"
+  (player A (hand "Urza's Saga")
+    (battlefield "Forest")
+    (library "Memnite" "Walking Ballista" "Hullcarver" "Darksteel Citadel" "Mind Stone" "Forest"
+      "Forest"))
   (player B)
   (action 1 precombat-main A land "Urza's Saga")
   (assert permanents A "Memnite" 1)

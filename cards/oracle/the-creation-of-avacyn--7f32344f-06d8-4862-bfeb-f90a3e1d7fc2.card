@@ -5,16 +5,11 @@
   (subtypes saga)
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I — Search your library for a card, exile it face down, then shuffle.
-  (chapter 1
-    (search-any c you 1)
-    (look-at you c)
-    (exile-linked c :face-down)
-    (shuffle you))
+  (chapter 1 (search-any c you 1) (look-at you c) (exile-linked c :face-down) (shuffle you))
   ; II — Turn the exiled card face up. If it's a creature card, you lose life equal to its mana value.
   ; (Rulings 2024-06-07: with several exiled cards, all are turned face up, and if one is a
   ; creature card you lose life equal to their combined mana value.)
-  (chapter 2
-    (turn-face-up (linked))
+  (chapter 2 (turn-face-up (linked))
     (if (exists (objects exile (and (is (linked)) creature)))
       (lose-life you (sum-over c (objects exile (is (linked))) (mana-value c)))))
   ; III — You may put the exiled card onto the battlefield if it's a creature card. If you don't put it onto the battlefield, put it into its owner's hand.
@@ -23,5 +18,6 @@
   (chapter 3
     (if (exists (objects exile (and (is (linked)) creature)))
       (may :by you
-        (move (objects exile (and (is (linked)) (not (or instant sorcery)))) :to battlefield :under you)))
+        (move (objects exile (and (is (linked)) (not (or instant sorcery))))
+          :to battlefield :under you)))
     (move (objects exile (is (linked))) :to hand)))

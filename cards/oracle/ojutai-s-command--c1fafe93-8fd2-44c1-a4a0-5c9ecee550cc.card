@@ -13,5 +13,7 @@
         (target c (cards-in you graveyard (and creature (mana-value <= 2))))
         (move c :to battlefield))
       (mode (gain-life you 4))
-      (mode (target s (spells creature)) (counter s))
+      (mode
+        (target s (spells creature))
+        (counter s))
       (mode (draw you 1)))))

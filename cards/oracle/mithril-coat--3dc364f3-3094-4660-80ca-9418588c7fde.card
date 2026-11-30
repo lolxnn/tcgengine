@@ -15,4 +15,6 @@
   ; Equipped creature has indestructible.
   (static (affect (enchanted) (add-ability (keyword indestructible))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

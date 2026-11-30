@@ -3,4 +3,6 @@
   (cost {2}{R}{R})
   (types instant)
   ; Exile two target artifacts.
-  (spell (target ts (permanents artifact) :count 2) (exile ts)))
+  (spell
+    (target ts (permanents artifact) :count 2)
+    (exile ts)))

@@ -1,8 +1,11 @@
 ; EDHREC ranks from 389, first twenty. Expectations derived from cards/raw, cards/rulings and the CR.
 
 ; Helm of the Host: the equipped creature as the ability resolves, or as Helm last existed (608.2h).
-(test "Helm of the Host: with Helm and then the creature gone, last known information makes the token"
-  (player A (battlefield "Helm of the Host" "Isamaru, Hound of Konda" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Helm of the Host: with Helm and then the creature gone, last known information makes the token"
+  (player A
+    (battlefield "Helm of the Host" "Isamaru, Hound of Konda" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (hand "Murder" "Disenchant") (battlefield "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
   (action 1 precombat-main A activate "Equip" ("Isamaru, Hound of Konda"))
   (action 1 beginning-of-combat B cast "Murder" ("Isamaru, Hound of Konda"))
@@ -14,8 +17,10 @@
   (assert has A "Isamaru, Hound of Konda" haste yes)
   (assert life B 18)
   (stop 1 end))
-(test "Helm of the Host: the creature leaves while Helm stays, no token; the next token isn't legendary"
-  (player A (hand "Isamaru, Hound of Konda") (battlefield "Helm of the Host" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Helm of the Host: the creature leaves while Helm stays, no token; the next token isn't legendary"
+  (player A (hand "Isamaru, Hound of Konda")
+    (battlefield "Helm of the Host" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Unsummon") (battlefield "Island"))
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 beginning-of-combat B cast "Unsummon" ("Memnite"))
@@ -28,7 +33,8 @@
   (stop 3 end))
 
 ; Cursed Mirror.
-(test "Cursed Mirror: enters as a copy with haste, its enters ability triggers, then reverts (514.2)"
+(test
+  "Cursed Mirror: enters as a copy with haste, its enters ability triggers, then reverts (514.2)"
   (player A (hand "Cursed Mirror") (battlefield "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Elvish Visionary"))
   (action 1 precombat-main A cast "Cursed Mirror" ())
@@ -45,7 +51,8 @@
   (assert life B 19)
   (stop 3 end))
 (test "Cursed Mirror: a Clone of the Mirror while it's a creature stays that creature, with haste"
-  (player A (hand "Cursed Mirror" "Shock" "Clone") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island" "Island"))
+  (player A (hand "Cursed Mirror" "Shock" "Clone")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Cursed Mirror" ())
   (choice A "Grizzly Bears")
@@ -75,8 +82,17 @@
   (stop 1 end))
 
 ; Blasphemous Edict.
-(test "Blasphemous Edict: for {B} with thirteen; a player with fourteen keeps one; indestructible is no help"
-  (player A (hand "Blasphemous Edict") (battlefield "Swamp" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
+(test
+  "Blasphemous Edict: for {B} with thirteen; a player with fourteen keeps one; indestructible is no help"
+  (player A (hand "Blasphemous Edict")
+    (battlefield "Swamp" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"))
   (player B (battlefield "Darksteel Myr"))
   (action 1 precombat-main A cast "Blasphemous Edict" ())
   (assert permanents A "Memnite" 1)
@@ -85,8 +101,12 @@
   (assert tapped-count "Swamp" yes 1)
   (stop 1 end))
 (test "Blasphemous Edict: twelve creatures aren't enough, a thirteenth among both players is"
-  (player A (hand "Blasphemous Edict" "Memnite") (battlefield "Swamp" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter"))
-  (player B (battlefield "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears"))
+  (player A (hand "Blasphemous Edict" "Memnite")
+    (battlefield "Swamp" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter" "Ornithopter"
+      "Ornithopter"))
+  (player B
+    (battlefield "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears"
+      "Grizzly Bears"))
   (action 1 precombat-main A check "Cast Blasphemous Edict" no)
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
@@ -96,8 +116,10 @@
   (stop 1 end))
 
 ; The Meathook Massacre.
-(test "The Meathook Massacre: put onto the battlefield, X is 0; then each death counts for the right player"
-  (player A (hand "Show and Tell" "The Meathook Massacre" "Shock" "Shock") (battlefield "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Memnite"))
+(test
+  "The Meathook Massacre: put onto the battlefield, X is 0; then each death counts for the right player"
+  (player A (hand "Show and Tell" "The Meathook Massacre" "Shock" "Shock")
+    (battlefield "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Memnite"))
   (player B (battlefield "Ornithopter" "Grizzly Bears"))
   (action 1 precombat-main A cast "Show and Tell" ())
   (choice A "The Meathook Massacre")
@@ -109,8 +131,10 @@
   (assert life A 21)
   (assert life B 19)
   (stop 1 end))
-(test "The Meathook Massacre: X is what was paid; its controller's own creatures shrink too, and each death counts"
-  (player A (hand "The Meathook Massacre") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Memnite" "Memnite" "Darksteel Myr"))
+(test
+  "The Meathook Massacre: X is what was paid; its controller's own creatures shrink too, and each death counts"
+  (player A (hand "The Meathook Massacre")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Memnite" "Memnite" "Darksteel Myr"))
   (player B (battlefield "Grizzly Bears" "Serra Angel"))
   (action 1 precombat-main A cast "The Meathook Massacre" ())
   (choice A "X=2")
@@ -122,7 +146,8 @@
 
 ; Kami of Whispered Hopes.
 (test "Kami of Whispered Hopes: two of them add two to what another permanent enters with"
-  (player A (hand "Walking Ballista") (battlefield "Kami of Whispered Hopes" "Kami of Whispered Hopes" "Forest" "Forest"))
+  (player A (hand "Walking Ballista")
+    (battlefield "Kami of Whispered Hopes" "Kami of Whispered Hopes" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Walking Ballista" ())
   (choice A "X=1")
@@ -165,8 +190,10 @@
   (stop 2 end))
 
 ; Conjurer's Closet.
-(test "Conjurer's Closet: a creature controlled until end of turn returns under your control for good"
-  (player A (hand "Act of Treason") (battlefield "Conjurer's Closet" "Mountain" "Mountain" "Mountain"))
+(test
+  "Conjurer's Closet: a creature controlled until end of turn returns under your control for good"
+  (player A (hand "Act of Treason")
+    (battlefield "Conjurer's Closet" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Act of Treason" ("Grizzly Bears"))
   (target A "Grizzly Bears")
@@ -199,7 +226,8 @@
   (stop 1 end))
 
 ; Felidar Retreat: only the creatures there as it resolves (611.2c), with or without a counter.
-(test "Felidar Retreat: creatures that enter later get neither counter nor vigilance; not for an opponent's land"
+(test
+  "Felidar Retreat: creatures that enter later get neither counter nor vigilance; not for an opponent's land"
   (player A (hand "Mountain" "Memnite") (battlefield "Felidar Retreat" "Grizzly Bears"))
   (player B (hand "Island") (battlefield "Ornithopter"))
   (action 1 precombat-main A land "Mountain")
@@ -217,7 +245,8 @@
   (stop 2 end))
 
 ; Bident of Thassa.
-(test "Bident of Thassa: a creature with haste that enters after the ability must attack too (611.2c)"
+(test
+  "Bident of Thassa: a creature with haste that enters after the ability must attack too (611.2c)"
   (player A (battlefield "Bident of Thassa" "Island" "Island"))
   (player B (hand "Raging Goblin") (battlefield "Mountain" "Grizzly Bears"))
   (action 2 upkeep A activate "{1}{U}, {T}" ())
@@ -239,7 +268,8 @@
 
 ; Treasure Vault.
 (test "Treasure Vault: X is 2 for four mana, and Mondrak doubles the Treasures"
-  (player A (battlefield "Treasure Vault" "Mondrak, Glory Dominus" "Plains" "Plains" "Plains" "Plains"))
+  (player A
+    (battlefield "Treasure Vault" "Mondrak, Glory Dominus" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A activate "{X}{X}, {T}, Sacrifice" ())
   (choice A "X=2")
@@ -258,15 +288,20 @@
 
 ; Cabal Ritual: it isn't in the graveyard while it resolves (608.2n).
 (test "Cabal Ritual: with six cards in the graveyard it isn't the seventh, so {B}{B}{B}"
-  (player A (hand "Cabal Ritual" "Sanguine Bond") (battlefield "Swamp" "Swamp") (graveyard "Shock" "Shock" "Shock" "Memnite" "Memnite" "Memnite"))
+  (player A (hand "Cabal Ritual" "Sanguine Bond")
+    (battlefield "Swamp" "Swamp")
+    (graveyard "Shock" "Shock" "Shock" "Memnite" "Memnite" "Memnite"))
   (player B (graveyard "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock"))
   (action 1 precombat-main A cast "Cabal Ritual" ())
   (action 1 precombat-main A wait)
   (action 1 precombat-main A check "Cast Sanguine Bond" no)
   (assert graveyard A - 7)
   (stop 1 end))
-(test "Cabal Ritual: the seventh card arrives in response; threshold is checked on resolution, {B}x5 instead"
-  (player A (hand "Cabal Ritual" "Sanguine Bond" "Murder") (battlefield "Swamp" "Swamp" "Blood Pet") (graveyard "Shock" "Shock" "Shock" "Memnite" "Memnite" "Memnite"))
+(test
+  "Cabal Ritual: the seventh card arrives in response; threshold is checked on resolution, {B}x5 instead"
+  (player A (hand "Cabal Ritual" "Sanguine Bond" "Murder")
+    (battlefield "Swamp" "Swamp" "Blood Pet")
+    (graveyard "Shock" "Shock" "Shock" "Memnite" "Memnite" "Memnite"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Cabal Ritual" ())
   (action 1 precombat-main B cast "Shock" ("Blood Pet"))
@@ -279,9 +314,11 @@
   (stop 1 end))
 
 ; Mondrak, Glory Dominus.
-(test "Mondrak, Glory Dominus: 2 life for each {W/P}, two other artifacts or creatures; an opponent's tokens aren't doubled"
+(test
+  "Mondrak, Glory Dominus: 2 life for each {W/P}, two other artifacts or creatures; an opponent's tokens aren't doubled"
   (player A (battlefield "Mondrak, Glory Dominus" "Grizzly Bears" "Skullclamp" "Mountain"))
-  (player B (hand "Murder" "Raise the Alarm") (battlefield "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
+  (player B (hand "Murder" "Raise the Alarm")
+    (battlefield "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
   (action 1 precombat-main A activate "{1}{W/P}{W/P}" ())
   (choice A yes)
   (choice A yes)
@@ -295,8 +332,10 @@
   (stop 2 end))
 
 ; Relic of Legends.
-(test "Relic of Legends: taps a legendary creature that came this turn, but no other and no opponent's"
-  (player A (hand "Isamaru, Hound of Konda" "Grizzly Bears") (battlefield "Relic of Legends" "Plains" "Memnite"))
+(test
+  "Relic of Legends: taps a legendary creature that came this turn, but no other and no opponent's"
+  (player A (hand "Isamaru, Hound of Konda" "Grizzly Bears")
+    (battlefield "Relic of Legends" "Plains" "Memnite"))
   (player B (battlefield "Adeline, Resplendent Cathar"))
   (action 1 precombat-main A check "Tap" no)
   (action 1 precombat-main A cast "Isamaru, Hound of Konda" ())
@@ -314,7 +353,9 @@
 
 ; Urza's Cave: its own mana can't pay, since {T} is in the cost; any land card may be found.
 (test "Urza's Cave: needs three other mana, and finds a nonbasic land, tapped"
-  (player A (hand "Mountain") (battlefield "Urza's Cave" "Mountain" "Mountain") (library "Treasure Vault" "Plains"))
+  (player A (hand "Mountain")
+    (battlefield "Urza's Cave" "Mountain" "Mountain")
+    (library "Treasure Vault" "Plains"))
   (player B)
   (action 1 precombat-main A activate "{3}, {T}, Sacrifice" ())
   (check 1 precombat-main A (assert tapped "" "Urza's Cave" no))
@@ -328,8 +369,10 @@
   (stop 1 end))
 
 ; Tamiyo's Safekeeping.
-(test "Tamiyo's Safekeeping: a noncreature permanent has hexproof until end of turn; you, not it, gain 2"
-  (player A (hand "Tamiyo's Safekeeping" "Tamiyo's Safekeeping") (battlefield "Sanguine Bond" "Blood Pet" "Forest" "Forest"))
+(test
+  "Tamiyo's Safekeeping: a noncreature permanent has hexproof until end of turn; you, not it, gain 2"
+  (player A (hand "Tamiyo's Safekeeping" "Tamiyo's Safekeeping")
+    (battlefield "Sanguine Bond" "Blood Pet" "Forest" "Forest"))
   (player B (hand "Disenchant") (battlefield "Plains" "Plains"))
   (action 1 precombat-main A cast "Tamiyo's Safekeeping" ("Sanguine Bond"))
   (action 1 precombat-main A wait)
@@ -345,7 +388,8 @@
 
 ; Welcoming Vampire.
 (test "Welcoming Vampire: power with an anthem counts; once each turn, whoever's turn it is"
-  (player A (hand "Grizzly Bears" "Memnite" "Ornithopter" "Raise the Alarm") (battlefield "Welcoming Vampire" "Glorious Anthem" "Forest" "Forest" "Plains" "Plains"))
+  (player A (hand "Grizzly Bears" "Memnite" "Ornithopter" "Raise the Alarm")
+    (battlefield "Welcoming Vampire" "Glorious Anthem" "Forest" "Forest" "Plains" "Plains"))
   (player B (hand "Ornithopter"))
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -364,7 +408,8 @@
   (stop 2 cleanup))
 
 ; Lotho, Corrupt Shirriff.
-(test "Lotho, Corrupt Shirriff: Lotho counts as the first spell; not the third; an opponent's second on your turn"
+(test
+  "Lotho, Corrupt Shirriff: Lotho counts as the first spell; not the third; an opponent's second on your turn"
   (player A (hand "Lotho, Corrupt Shirriff" "Memnite" "Ornithopter") (battlefield "Plains" "Swamp"))
   (player B (hand "Shock" "Shock") (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Lotho, Corrupt Shirriff" ())

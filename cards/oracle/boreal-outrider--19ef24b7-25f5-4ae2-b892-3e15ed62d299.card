@@ -8,10 +8,10 @@
   ; Whenever you cast a creature spell, if {S} of any of that spell's colors was spent to cast it, that creature enters with an additional +1/+1 counter on it.
   (triggered (casts s creature :by you)
     :if (or (and (holds s (color white)) (>= (mana-spent s white :from (supertype snow)) 1))
-            (and (holds s (color blue)) (>= (mana-spent s blue :from (supertype snow)) 1))
-            (and (holds s (color black)) (>= (mana-spent s black :from (supertype snow)) 1))
-            (and (holds s (color red)) (>= (mana-spent s red :from (supertype snow)) 1))
-            (and (holds s (color green)) (>= (mana-spent s green :from (supertype snow)) 1)))
+      (and (holds s (color blue)) (>= (mana-spent s blue :from (supertype snow)) 1))
+      (and (holds s (color black)) (>= (mana-spent s black :from (supertype snow)) 1))
+      (and (holds s (color red)) (>= (mana-spent s red :from (supertype snow)) 1))
+      (and (holds s (color green)) (>= (mana-spent s green :from (supertype snow)) 1)))
     (effect :forever (affect s (grant-own enters-with-counter))))
   (hidden enters-with-counter
     (static (replace (enters h (is this)) (modify (with-counters +1/+1 1))))))

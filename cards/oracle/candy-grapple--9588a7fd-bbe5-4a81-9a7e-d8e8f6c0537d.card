@@ -9,5 +9,4 @@
     (target t creature-permanent)
     (if (holds this (cast-via bargain))
       (effect :end-of-turn (affect t (modify-pt -5 -5)))
-      :else
-      (effect :end-of-turn (affect t (modify-pt -3 -3))))))
+      :else (effect :end-of-turn (affect t (modify-pt -3 -3))))))

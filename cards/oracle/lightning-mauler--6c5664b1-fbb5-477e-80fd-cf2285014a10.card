@@ -7,4 +7,6 @@
   ; Soulbond
   (keyword soulbond)
   ; As long as this creature is paired with another creature, both creatures have haste.
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this)) (add-ability (keyword haste)))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (keyword haste)))))

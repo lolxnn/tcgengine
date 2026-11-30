@@ -5,7 +5,9 @@
   (subtypes zombie)
   (pt 2 3)
   ; Other Zombie creatures have swampwalk.
-  (static (affect (permanents (and creature (subtype zombie) other)) (add-ability (keyword swampwalk))))
+  (static
+    (affect (permanents (and creature (subtype zombie) other)) (add-ability (keyword swampwalk))))
   ; Other Zombies have "{B}: Regenerate this permanent."
-  (static (affect (permanents (and (subtype zombie) other))
-    (add-ability (activated (cost {B}) (regenerate this))))))
+  (static
+    (affect (permanents (and (subtype zombie) other))
+      (add-ability (activated (cost {B}) (regenerate this))))))

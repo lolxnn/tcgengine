@@ -9,5 +9,7 @@
   (keyword flying)
   ; Whenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.
   (triggered (attacks x (is this) :defender (p (opponents)))
-    (choose c (cards-in you hand (and creature (or (subtype angel) (subtype demon) (subtype dragon)))) :by you :up-to 1)
+    (choose c
+      (cards-in you hand (and creature (or (subtype angel) (subtype demon) (subtype dragon))))
+      :by you :up-to 1)
     (move c :to battlefield :tapped :attacks p)))

@@ -7,4 +7,9 @@
   (triggered (step-begins upkeep :of you)
     (put-counters this muster 1)
     (create-tokens (counters this muster)
-      (token "Soldier" (types creature) (subtypes soldier) (colors red white) (pt 1 1) (keyword haste)))))
+      (token "Soldier"
+        (types creature)
+        (subtypes soldier)
+        (colors red white)
+        (pt 1 1)
+        (keyword haste)))))

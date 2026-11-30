@@ -17,4 +17,5 @@
     (damage this 3 t)
     (gain-life you 3))
   ; Escape—{R}{R}{W}{W}, Exile five other cards from your graveyard.
-  (keyword escape (cost {R}{R}{W}{W} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))
+  (keyword escape
+    (cost {R}{R}{W}{W} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))

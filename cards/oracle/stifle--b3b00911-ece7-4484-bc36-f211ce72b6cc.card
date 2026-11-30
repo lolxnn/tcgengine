@@ -3,4 +3,6 @@
   (cost {U})
   (types instant)
   ; Counter target activated or triggered ability.
-  (spell (target a (abilities)) (counter a)))
+  (spell
+    (target a (abilities))
+    (counter a)))

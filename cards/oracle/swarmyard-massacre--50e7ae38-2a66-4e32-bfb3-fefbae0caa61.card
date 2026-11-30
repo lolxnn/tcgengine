@@ -6,8 +6,10 @@
   ; (Ruling: a creature of several of those types counts once. The count is fixed as it resolves, 608.2h.)
   (spell
     (create-tokens 2 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1)))
-    (let n (count (permanents (and creature (controlled-by you)
-                                   (or (subtype insect) (subtype rat) (subtype spider) (subtype squirrel))))))
+    (let n
+      (count (permanents (and creature (controlled-by you)
+            (or (subtype insect) (subtype rat) (subtype spider) (subtype squirrel))))))
     (effect :end-of-turn
-      (affect (permanents (and creature (not (or (subtype insect) (subtype rat) (subtype spider) (subtype squirrel)))))
+      (affect (permanents (and creature
+            (not (or (subtype insect) (subtype rat) (subtype spider) (subtype squirrel)))))
         (modify-pt (- 0 n) (- 0 n))))))

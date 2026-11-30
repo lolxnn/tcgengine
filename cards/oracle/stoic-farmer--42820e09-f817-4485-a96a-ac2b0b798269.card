@@ -9,11 +9,10 @@
     (search c you library (and land (supertype basic) (subtype plains)) 1)
     (reveal c)
     (if (some-player q (opponents)
-          (> (count (permanents (and land (controlled-by q))))
-             (count (permanents (and land (controlled-by you))))))
+        (> (count (permanents (and land (controlled-by q))))
+          (count (permanents (and land (controlled-by you))))))
       (move c :to battlefield :tapped)
-      :else
-      (move c :to hand))
+      :else (move c :to hand))
     (shuffle you))
   ; Foretell {1}{W}
   (keyword foretell (cost {1}{W})))

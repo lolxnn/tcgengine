@@ -14,6 +14,9 @@
     (sacrifice picked)
     (for-each m mine
       (if (not (exists (permanents (is m))))
-        (choose r (cards-in you graveyard (and (or artifact creature enchantment land planeswalker battle) (not (is (new-object m)))))
+        (choose r
+          (cards-in you graveyard
+            (and (or artifact creature enchantment land planeswalker battle)
+              (not (is (new-object m)))))
           :by you :up-to 1)
         (move r :to battlefield)))))

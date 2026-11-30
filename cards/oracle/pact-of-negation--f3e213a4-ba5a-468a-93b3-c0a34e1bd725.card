@@ -8,5 +8,4 @@
   (spell
     (target s (spells))
     (counter s)
-    (delayed (step-begins upkeep :of you) :once
-      (unless-pays you (cost {3}{U}{U}) (lose-game you)))))
+    (delayed (step-begins upkeep :of you) :once (unless-pays you (cost {3}{U}{U}) (lose-game you)))))

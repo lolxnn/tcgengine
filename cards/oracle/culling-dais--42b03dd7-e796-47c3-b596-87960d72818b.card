@@ -6,5 +6,4 @@
   (activated (cost (tap) (sacrifice c (permanents (and creature (controlled-by you)))))
     (put-counters this charge 1))
   ; {1}, Sacrifice this artifact: Draw a card for each charge counter on this artifact.
-  (activated (cost {1} (sacrifice s (permanents (is this))))
-    (draw you (counters this charge))))
+  (activated (cost {1} (sacrifice s (permanents (is this)))) (draw you (counters this charge))))

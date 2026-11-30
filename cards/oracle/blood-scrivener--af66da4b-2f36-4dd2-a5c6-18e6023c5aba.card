@@ -6,5 +6,9 @@
   (pt 2 1)
   ; If you would draw a card while you have no cards in hand, instead you draw two cards and you
   ; lose 1 life.
-  (static (replace (draws p you) :if (= (count (cards-in you hand)) 0)
-    (instead (draw p 2) (lose-life p 1)))))
+  (static
+    (replace (draws p you)
+      :if (= (count (cards-in you hand)) 0)
+      (instead
+        (draw p 2)
+        (lose-life p 1)))))

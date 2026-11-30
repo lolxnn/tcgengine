@@ -8,8 +8,7 @@
   ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
   ; whether to change it.)
   (triggered (enters l (and land (controlled-by you)))
-    (choose-one
-      (mode
+    (choose-one (mode
         (target t creature-permanent)
         (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
       (mode (scry you 1)))))

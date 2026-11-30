@@ -7,5 +7,9 @@
     (target ts (permanents (or artifact enchantment)) :up-to x)
     (destroy ts)
     (create-tokens (* 2 x)
-      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
         (triggered (dies x (is this)) (gain-life you 1))))))

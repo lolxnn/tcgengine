@@ -6,4 +6,5 @@
   (static (replace (enters h (is this)) (modify tapped)))
   ; {T}: Add one mana of any color that a basic land you control could produce.
   (activated (cost (tap))
-    (add-mana you (one-of-produced (permanents (and land (supertype basic) (controlled-by you))) :colors))))
+    (add-mana you
+      (one-of-produced (permanents (and land (supertype basic) (controlled-by you))) :colors))))

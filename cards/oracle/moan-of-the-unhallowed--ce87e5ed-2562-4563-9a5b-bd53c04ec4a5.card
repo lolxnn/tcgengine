@@ -3,6 +3,7 @@
   (cost {2}{B}{B})
   (types sorcery)
   ; Create two 2/2 black Zombie creature tokens.
-  (spell (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  (spell
+    (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
   ; Flashback {5}{B}{B}
   (flashback (cost {5}{B}{B})))

@@ -6,5 +6,6 @@
   (subtypes elf noble)
   (pt 2 1)
   ; Each other creature you control enters with a number of additional +1/+1 counters on it equal to Arwen's toughness.
-  (static (replace (enters h (and creature other (controlled-by you)))
-    (modify (with-counters +1/+1 (toughness this))))))
+  (static
+    (replace (enters h (and creature other (controlled-by you)))
+      (modify (with-counters +1/+1 (toughness this))))))

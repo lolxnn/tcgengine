@@ -5,7 +5,11 @@
   (subtypes golem)
   (pt 2 2)
   ; Adamant — If at least three mana of the same color was spent to cast this spell, this creature enters with a +1/+1 counter on it.
-  (static (replace (enters h (is this))
-    :if (or (>= (mana-spent this white) 3) (>= (mana-spent this blue) 3) (>= (mana-spent this black) 3)
-            (>= (mana-spent this red) 3) (>= (mana-spent this green) 3))
-    (modify (with-counters +1/+1 1)))))
+  (static
+    (replace (enters h (is this))
+      :if (or (>= (mana-spent this white) 3)
+        (>= (mana-spent this blue) 3)
+        (>= (mana-spent this black) 3)
+        (>= (mana-spent this red) 3)
+        (>= (mana-spent this green) 3))
+      (modify (with-counters +1/+1 1)))))

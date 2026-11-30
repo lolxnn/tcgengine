@@ -7,8 +7,7 @@
   (spell
     (effect :end-of-turn
       (prevent (dealt-damage :source (s (controlled-by (opponents))) :to-player (p you))
-        :then
-        (if (holds s creature)
-          (reflexive
-            (together (for-each c (permanents (and creature commander (controlled-by you)))
-              (damage c (power c) s)))))))))
+        :then (if (holds s creature)
+          (reflexive (together
+              (for-each c (permanents (and creature commander (controlled-by you)))
+                (damage c (power c) s)))))))))

@@ -7,6 +7,5 @@
   ; Haste
   (keyword haste)
   ; As long as this card is in your graveyard and you control a Mountain, creatures you control have haste.
-  (static :zone graveyard
-    :if (exists (permanents (and (subtype mountain) (controlled-by you))))
+  (static :zone graveyard :if (exists (permanents (and (subtype mountain) (controlled-by you))))
     (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))

@@ -13,5 +13,4 @@
     (as e (exile t))
     (delayed (step-begins end) :once
       (as r (move e :to battlefield))
-      (if (exists (permanents (and (is r) (controlled-by you))))
-        (put-counters this +1/+1 1)))))
+      (if (exists (permanents (and (is r) (controlled-by you)))) (put-counters this +1/+1 1)))))

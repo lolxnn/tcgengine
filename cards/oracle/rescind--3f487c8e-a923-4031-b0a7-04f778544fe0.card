@@ -3,6 +3,8 @@
   (cost {1}{U}{U})
   (types instant)
   ; Return target permanent to its owner's hand.
-  (spell (target t (permanents any)) (move t :to hand))
+  (spell
+    (target t (permanents any))
+    (move t :to hand))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

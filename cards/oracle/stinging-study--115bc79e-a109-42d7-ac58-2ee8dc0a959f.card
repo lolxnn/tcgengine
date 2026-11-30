@@ -5,7 +5,8 @@
   ; You draw X cards and you lose X life, where X is the mana value of a commander you own on the battlefield or in the command zone.
   ; (You choose one of them on resolution; with none, X is 0.)
   (spell
-    (choose c (union (permanents (and commander (owned-by you))) (cards-in you command commander)) :by you)
+    (choose c (union (permanents (and commander (owned-by you))) (cards-in you command commander))
+      :by you)
     (let n (mana-value c))
     (draw you n)
     (lose-life you n)))

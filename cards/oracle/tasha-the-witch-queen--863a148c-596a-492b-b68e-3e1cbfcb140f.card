@@ -10,7 +10,9 @@
     (create-tokens 1 (token "Demon" (types creature) (subtypes demon) (colors black) (pt 3 3))))
   ; +1: Draw a card. For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it.
   (loyalty-ability +1
-    (target ts (cards-in (opponents) graveyard (or instant sorcery)) :up-to (count (opponents)) :one-each owner)
+    (target ts (cards-in (opponents) graveyard (or instant sorcery))
+      :up-to (count (opponents))
+      :one-each owner)
     (draw you 1)
     (as e (exile ts))
     (put-counters e page 1))

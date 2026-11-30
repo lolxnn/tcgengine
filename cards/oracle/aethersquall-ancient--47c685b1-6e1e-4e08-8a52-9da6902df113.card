@@ -9,5 +9,4 @@
   ; At the beginning of your upkeep, you get {E}{E}{E} (three energy counters).
   (triggered (step-begins upkeep :of you) (put-counters you energy 3))
   ; Pay eight {E}: Return all other creatures to their owners' hands. Activate only as a sorcery.
-  (activated (cost (pay-energy 8)) :sorcery
-    (move (permanents (and creature other)) :to hand)))
+  (activated (cost (pay-energy 8)) :sorcery (move (permanents (and creature other)) :to hand)))

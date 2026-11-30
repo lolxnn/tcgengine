@@ -7,4 +7,5 @@
   ; Defender
   (keyword defender)
   ; Creatures with flying your opponents control get -1/-0.
-  (static (affect (permanents (and creature (has flying) (controlled-by (opponents)))) (modify-pt -1 0))))
+  (static
+    (affect (permanents (and creature (has flying) (controlled-by (opponents)))) (modify-pt -1 0))))

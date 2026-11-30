@@ -7,5 +7,4 @@
   (spell
     (target t creature-permanent)
     (destroy t)
-    (if (exists (permanents (and artifact (controlled-by you))))
-      (damage this 3 (controller-of t)))))
+    (if (exists (permanents (and artifact (controlled-by you)))) (damage this 3 (controller-of t)))))

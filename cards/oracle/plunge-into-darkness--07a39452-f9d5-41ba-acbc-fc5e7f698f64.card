@@ -12,7 +12,8 @@
   (spell
     (choose-one :entwine
       (mode
-        (choose ss (permanents (and creature (controlled-by you))) :by you
+        (choose ss (permanents (and creature (controlled-by you)))
+          :by you
           :up-to (count (permanents (and creature (controlled-by you)))))
         (as sac (sacrifice ss))
         (gain-life you (* 3 (count sac))))

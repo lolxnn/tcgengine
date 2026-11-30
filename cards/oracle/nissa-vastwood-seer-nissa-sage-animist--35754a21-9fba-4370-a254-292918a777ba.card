@@ -30,10 +30,15 @@
       (if (holds c land) (move c :to battlefield) :else (move c :to hand)))
     ; −2: Create Ashaya, the Awoken World, a legendary 4/4 green Elemental creature token.
     (loyalty-ability -2
-      (create-tokens 1 (token "Ashaya, the Awoken World" (supertypes legendary) (types creature) (subtypes elemental) (colors green) (pt 4 4))))
+      (create-tokens 1
+        (token "Ashaya, the Awoken World"
+          (supertypes legendary)
+          (types creature)
+          (subtypes elemental)
+          (colors green)
+          (pt 4 4))))
     ; −7: Untap up to six target lands. They become 6/6 Elemental creatures. They're still lands.
     (loyalty-ability -7
       (target ts (permanents land) :up-to 6)
       (untap ts)
-      (effect :forever
-        (affect ts (add-types creature) (add-subtypes elemental) (set-base-pt 6 6))))))
+      (effect :forever (affect ts (add-types creature) (add-subtypes elemental) (set-base-pt 6 6))))))

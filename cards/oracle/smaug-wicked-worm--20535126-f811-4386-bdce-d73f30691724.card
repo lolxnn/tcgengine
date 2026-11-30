@@ -10,8 +10,11 @@
   ; When Smaug enters, create X tapped Treasure tokens, where X is the number of artifacts your opponents control.
   (triggered (enters x (is this))
     (create-tokens (count (permanents (and artifact (controlled-by (opponents)))))
-      (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
       :tapped))
   ; Whenever you cast a spell, if mana from a Treasure was spent to cast it, you draw a card and lose 1 life.
   (triggered (casts s any :by you) :if (>= (mana-spent s :from (subtype treasure)) 1)

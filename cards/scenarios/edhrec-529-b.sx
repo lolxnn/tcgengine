@@ -1,6 +1,16 @@
 ; Banner of Kinship: counts creatures you control of the chosen type as it enters (not the opponent's); none is zero.
-(test "Banner of Kinship: two Elves, a changeling that enters later gets the bonus, and a second Banner naming a type nobody has"
-  (player A (hand "Banner of Kinship" "Banner of Kinship" "Raging Goblin" "Universal Automaton") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Llanowar Elves" "Elvish Mystic" "Grizzly Bears"))
+(test
+  "Banner of Kinship: two Elves, a changeling that enters later gets the bonus, and a second Banner naming a type nobody has"
+  (player A (hand "Banner of Kinship" "Banner of Kinship" "Raging Goblin" "Universal Automaton")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Llanowar Elves"
+      "Elvish Mystic"
+      "Grizzly Bears"))
   (player B (battlefield "Fyndhorn Elves"))
   (action 1 precombat-main A cast "Banner of Kinship" ())
   (choice A "Elf")
@@ -23,7 +33,8 @@
   (stop 1 end))
 ; Culling Ritual: only what was destroyed adds mana: not an indestructible permanent.
 (test "Culling Ritual: an indestructible permanent adds nothing; one of each color may be chosen"
-  (player A (hand "Culling Ritual" "Assassin's Trophy" "Centaur Courser") (battlefield "Swamp" "Swamp" "Forest" "Forest" "Memnite"))
+  (player A (hand "Culling Ritual" "Assassin's Trophy" "Centaur Courser")
+    (battlefield "Swamp" "Swamp" "Forest" "Forest" "Memnite"))
   (player B (battlefield "Darksteel Relic" "Grizzly Bears" "Centaur Courser"))
   (action 1 precombat-main A cast "Culling Ritual" ())
   (choice A "Black")
@@ -37,8 +48,10 @@
   (assert graveyard B - 2)
   (assert graveyard A "Memnite" 1)
   (stop 1 end))
-(test "Culling Ritual: permanents exiled by Rest in Peace were destroyed, and Rest in Peace is one of them"
-  (player A (hand "Culling Ritual" "Centaur Courser") (battlefield "Swamp" "Swamp" "Forest" "Forest" "Rest in Peace"))
+(test
+  "Culling Ritual: permanents exiled by Rest in Peace were destroyed, and Rest in Peace is one of them"
+  (player A (hand "Culling Ritual" "Centaur Courser")
+    (battlefield "Swamp" "Swamp" "Forest" "Forest" "Rest in Peace"))
   (player B (battlefield "Memnite" "Grizzly Bears"))
   (action 1 precombat-main A cast "Culling Ritual" ())
   (choice A "Black")
@@ -63,7 +76,8 @@
   (assert hand A - 1)
   (assert hand B - 1)
   (stop 1 end))
-(test "Plaguecrafter: killed in response, its controller can't sacrifice and discards; so does the opponent with no hand left"
+(test
+  "Plaguecrafter: killed in response, its controller can't sacrifice and discards; so does the opponent with no hand left"
   (player A (hand "Plaguecrafter" "Island" "Forest") (battlefield "Swamp" "Swamp" "Swamp"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Plaguecrafter" ())
@@ -81,8 +95,10 @@
   (stop 1 end))
 ; (The types are offered in the card's order: X=0 artifact, 1 creature, 4 sorcery.)
 ; Cloud Key: each applies to its own type; an artifact creature is of both types.
-(test "Cloud Key: two Keys naming artifact and creature both reduce an artifact creature (the first reduces the second)"
-  (player A (hand "Cloud Key" "Cloud Key" "Bottle Gnomes" "Grizzly Bears") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Cloud Key: two Keys naming artifact and creature both reduce an artifact creature (the first reduces the second)"
+  (player A (hand "Cloud Key" "Cloud Key" "Bottle Gnomes" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Cloud Key" ())
   (choice A "X=0")
@@ -98,8 +114,10 @@
   (assert permanents A "Cloud Key" 2)
   (assert tapped-count "Forest" yes 7)
   (stop 1 end))
-(test "Cloud Key: sorcery reduces generic mana only, its controller's sorceries only, and no instant"
-  (player A (hand "Cloud Key" "Divination" "Ponder" "Think Twice") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Cloud Key: sorcery reduces generic mana only, its controller's sorceries only, and no instant"
+  (player A (hand "Cloud Key" "Divination" "Ponder" "Think Twice")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Divination") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Cloud Key" ())
   (choice A "X=4")
@@ -115,8 +133,12 @@
   (assert tapped-count "Island" yes 6)
   (stop 2 end))
 ; Nesting Grounds: any kind of counter, onto any permanent, also an opponent's.
-(test "Nesting Grounds: a loyalty counter onto a creature and a trample counter onto an opponent's artifact"
-  (player A (hand "Fully Grown") (battlefield "Nesting Grounds" "Nesting Grounds" "Forest" "Forest" "Forest" "Forest" "Forest" "Grizzly Bears" "Ajani Goldmane"))
+(test
+  "Nesting Grounds: a loyalty counter onto a creature and a trample counter onto an opponent's artifact"
+  (player A (hand "Fully Grown")
+    (battlefield "Nesting Grounds" "Nesting Grounds" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Grizzly Bears"
+      "Ajani Goldmane"))
   (player B (battlefield "Sol Ring"))
   (action 1 precombat-main A cast "Fully Grown" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -131,7 +153,8 @@
   (assert counters "Grizzly Bears" "loyalty" 1)
   (stop 1 end))
 (test "Nesting Grounds: the second target left, so the counter stays"
-  (player A (hand "Battlegrowth") (battlefield "Nesting Grounds" "Forest" "Wastes" "Grizzly Bears" "Memnite"))
+  (player A (hand "Battlegrowth")
+    (battlefield "Nesting Grounds" "Forest" "Wastes" "Grizzly Bears" "Memnite"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Battlegrowth" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -168,8 +191,10 @@
   (assert has A "Grizzly Bears" "trample" no)
   (stop 3 postcombat-main))
 ; Champion of Lambholt: strictly less power, though it isn't attacking; each other creature of yours that enters.
-(test "Champion of Lambholt: two tokens are two counters; equal power may block, lesser may not; later changes don't unblock"
-  (player A (hand "Dragon Fodder" "Giant Growth") (battlefield "Champion of Lambholt" "Mountain" "Mountain" "Forest" "Grizzly Bears" "Memnite"))
+(test
+  "Champion of Lambholt: two tokens are two counters; equal power may block, lesser may not; later changes don't unblock"
+  (player A (hand "Dragon Fodder" "Giant Growth")
+    (battlefield "Champion of Lambholt" "Mountain" "Mountain" "Forest" "Grizzly Bears" "Memnite"))
   (player B (battlefield "Grizzly Bears" "Centaur Courser"))
   (action 1 precombat-main A cast "Dragon Fodder" ())
   (action 1 precombat-main A wait)
@@ -185,8 +210,10 @@
   (assert permanents B "Grizzly Bears" 1)
   (stop 1 end))
 ; The Earth Crystal: enters-with counters and moved counters are doubled, an opponent's creature's are not.
-(test "The Earth Crystal: doubles entering and moved counters on your creatures only; green spells cost less"
-  (player A (hand "Battlegrowth" "Endless One" "Grizzly Bears") (battlefield "The Earth Crystal" "Nesting Grounds" "Forest" "Forest" "Forest" "Forest" "Memnite"))
+(test
+  "The Earth Crystal: doubles entering and moved counters on your creatures only; green spells cost less"
+  (player A (hand "Battlegrowth" "Endless One" "Grizzly Bears")
+    (battlefield "The Earth Crystal" "Nesting Grounds" "Forest" "Forest" "Forest" "Forest" "Memnite"))
   (player B (battlefield "Centaur Courser"))
   (action 1 precombat-main A cast "Battlegrowth" ("Centaur Courser"))
   (action 1 precombat-main A wait)
@@ -203,7 +230,9 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 end))
 (test "The Earth Crystal: the counter for an illegal target is lost, the other is doubled (ruling)"
-  (player A (battlefield "The Earth Crystal" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Memnite" "Grizzly Bears"))
+  (player A
+    (battlefield "The Earth Crystal" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Memnite"
+      "Grizzly Bears"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A activate "{4}{G}{G}, {T}" ("Memnite" "Grizzly Bears"))
   (choice A "X=1")
@@ -213,7 +242,8 @@
   (stop 1 end))
 ; Mayhem Devil: one trigger per permanent sacrificed, its own included.
 (test "Mayhem Devil: sacrificed together with three others, it triggers four times"
-  (player A (hand "Barter in Blood") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Mayhem Devil" "Memnite"))
+  (player A (hand "Barter in Blood")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Mayhem Devil" "Memnite"))
   (player B (battlefield "Grizzly Bears" "Centaur Courser"))
   (action 1 precombat-main A cast "Barter in Blood" ())
   (target A (player B))
@@ -225,8 +255,10 @@
   (assert life B 17)
   (assert life A 19)
   (stop 1 end))
-(test "Mayhem Devil: the legend rule is no sacrifice; an opponent's cost is, and its trigger resolves first"
-  (player A (hand "Isamaru, Hound of Konda") (battlefield "Plains" "Isamaru, Hound of Konda" "Mayhem Devil"))
+(test
+  "Mayhem Devil: the legend rule is no sacrifice; an opponent's cost is, and its trigger resolves first"
+  (player A (hand "Isamaru, Hound of Konda")
+    (battlefield "Plains" "Isamaru, Hound of Konda" "Mayhem Devil"))
   (player B (battlefield "Goblin Bombardment" "Memnite"))
   (action 1 precombat-main A cast "Isamaru, Hound of Konda" ())
   (action 1 precombat-main A wait)
@@ -252,9 +284,13 @@
   (assert graveyard B "Darksteel Myr" 1)
   (assert graveyard B "Centaur Courser" 1)
   (stop 1 end))
-(test "Grave Pact: two of your creatures dying together are two triggers; the opponent's own are none"
-  (player A (hand "Languish") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Grave Pact" "Memnite" "Grizzly Bears"))
-  (player B (battlefield "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw" "Centaur Courser" "Grizzly Bears"))
+(test
+  "Grave Pact: two of your creatures dying together are two triggers; the opponent's own are none"
+  (player A (hand "Languish")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Grave Pact" "Memnite" "Grizzly Bears"))
+  (player B
+    (battlefield "Colossal Dreadmaw" "Colossal Dreadmaw" "Colossal Dreadmaw" "Centaur Courser"
+      "Grizzly Bears"))
   (action 1 precombat-main A cast "Languish" ())
   (assert permanents B "Colossal Dreadmaw" 1)
   (assert permanents B - 1)
@@ -262,7 +298,9 @@
   (stop 1 end))
 ; Tribute to the World Tree: power is read on resolution, or as it last existed.
 (test "Tribute to the World Tree: pumped in response draws; a 3/3 killed in response still draws"
-  (player A (hand "Grizzly Bears" "Giant Growth" "Centaur Courser") (battlefield "Tribute to the World Tree" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Grizzly Bears" "Giant Growth" "Centaur Courser")
+    (battlefield "Tribute to the World Tree" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait-one)
@@ -277,8 +315,10 @@
   (assert hand A - 2)
   (stop 1 end))
 ; Greater Good: power as it last existed; negative is zero (107.1b); the discard still happens.
-(test "Greater Good: a creature with negative power draws nothing and three cards are discarded; then a one-card hand is"
-  (player A (hand "Island" "Island" "Island" "Plains") (battlefield "Greater Good" "Ornithopter" "Grizzly Bears" "Glorious Anthem"))
+(test
+  "Greater Good: a creature with negative power draws nothing and three cards are discarded; then a one-card hand is"
+  (player A (hand "Island" "Island" "Island" "Plains")
+    (battlefield "Greater Good" "Ornithopter" "Grizzly Bears" "Glorious Anthem"))
   (player B (battlefield "Elesh Norn, Grand Cenobite"))
   (check 1 precombat-main A (assert pt A "Ornithopter" -1 1))
   (action 1 precombat-main A activate "Sacrifice" ())
@@ -294,7 +334,8 @@
   (assert graveyard A - 7)
   (stop 1 end))
 ; Maze of Ith
-(test "Maze of Ith: in the first-strike damage step it stops only a double striker's second hit; noncombat damage isn't prevented"
+(test
+  "Maze of Ith: in the first-strike damage step it stops only a double striker's second hit; noncombat damage isn't prevented"
   (player A (battlefield "Fencing Ace"))
   (player B (hand "Shock") (battlefield "Maze of Ith" "Mountain"))
   (action 1 declare-attackers A attack "Fencing Ace")
@@ -305,7 +346,8 @@
   (assert graveyard A "Fencing Ace" 1)
   (assert life B 19)
   (stop 1 end))
-(test "Maze of Ith: prevents damage to and by the creature, which stays blocked; your own attacker after damage only untaps"
+(test
+  "Maze of Ith: prevents damage to and by the creature, which stays blocked; your own attacker after damage only untaps"
   (player A (battlefield "Maze of Ith" "Centaur Courser" "Grizzly Bears"))
   (player B (battlefield "Maze of Ith" "Craw Wurm"))
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -321,8 +363,11 @@
   (assert life B 17)
   (stop 1 end))
 ; Elspeth, Storm Slayer
-(test "Elspeth, Storm Slayer: doubles tokens created under your control, whatever the source, not the opponent's"
-  (player A (hand "Beast Within" "Beast Within") (battlefield "Elspeth, Storm Slayer" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Wastes"))
+(test
+  "Elspeth, Storm Slayer: doubles tokens created under your control, whatever the source, not the opponent's"
+  (player A (hand "Beast Within" "Beast Within")
+    (battlefield "Elspeth, Storm Slayer" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Wastes"))
   (player B (battlefield "Island"))
   (action 1 precombat-main A activate "+1" ())
   (action 1 precombat-main A wait)
@@ -334,7 +379,8 @@
   (assert permanents B "Beast" 1)
   (assert counters "Elspeth, Storm Slayer" "loyalty" 6)
   (stop 1 end))
-(test "Elspeth, Storm Slayer: flying lasts through the opponent's turn, ends on yours, and later creatures don't get it"
+(test
+  "Elspeth, Storm Slayer: flying lasts through the opponent's turn, ends on yours, and later creatures don't get it"
   (player A (hand "Raging Goblin") (battlefield "Elspeth, Storm Slayer" "Memnite" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A activate "0" ())
@@ -348,8 +394,13 @@
   (assert pt A "Memnite" 2 2)
   (stop 3 draw))
 ; Goreclaw, Terror of Qal Sisma
-(test "Goreclaw, Terror of Qal Sisma: power is read as the trigger resolves; reduces generic mana only, of power 4 or greater"
-  (player A (hand "Giant Growth" "Leatherback Baloth" "Centaur Courser" "Craw Wurm") (battlefield "Goreclaw, Terror of Qal Sisma" "Grizzly Bears" "Memnite" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Goreclaw, Terror of Qal Sisma: power is read as the trigger resolves; reduces generic mana only, of power 4 or greater"
+  (player A (hand "Giant Growth" "Leatherback Baloth" "Centaur Courser" "Craw Wurm")
+    (battlefield "Goreclaw, Terror of Qal Sisma" "Grizzly Bears" "Memnite" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Craw Wurm"))
   (action 1 declare-attackers A attack "Goreclaw, Terror of Qal Sisma")
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -367,8 +418,11 @@
   (assert tapped-count "Forest" yes 5)
   (stop 1 end))
 ; Emry, Lurker of the Loch
-(test "Emry, Lurker of the Loch: the permission outlives her, but the card cast is a new object afterwards"
-  (player A (hand "Shock") (graveyard "Lotus Petal") (battlefield "Emry, Lurker of the Loch" "Mountain"))
+(test
+  "Emry, Lurker of the Loch: the permission outlives her, but the card cast is a new object afterwards"
+  (player A (hand "Shock")
+    (graveyard "Lotus Petal")
+    (battlefield "Emry, Lurker of the Loch" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{T}" ("Lotus Petal"))
   (action 1 precombat-main A wait)
@@ -384,7 +438,8 @@
   (assert graveyard A "Emry, Lurker of the Loch" 1)
   (stop 1 end))
 ; Deathrite Shaman: its first ability is no mana ability; with its target gone it adds nothing (ruling).
-(test "Deathrite Shaman: the opponent's Shaman takes the same land first, so no mana; the next turn's mana pays for a spell"
+(test
+  "Deathrite Shaman: the opponent's Shaman takes the same land first, so no mana; the next turn's mana pays for a spell"
   (player A (hand "Raging Goblin") (graveyard "Forest") (battlefield "Deathrite Shaman"))
   (player B (hand "Raging Goblin" "Shock") (graveyard "Plains") (battlefield "Deathrite Shaman"))
   (action 1 precombat-main A activate "{T}: Exile target land" ("Forest"))
@@ -401,8 +456,11 @@
   (assert exile - "Plains" 1)
   (stop 2 end))
 ; Growing Rites of Itlimoc: four creatures are needed when it resolves too.
-(test "Growing Rites of Itlimoc: one of four creatures dies in response: no transform; next turn it does, and is a land"
-  (player A (hand "Growing Rites of Itlimoc") (battlefield "Forest" "Forest" "Forest" "Memnite" "Memnite" "Memnite" "Memnite") (library "Ornithopter" "Island" "Island" "Grizzly Bears"))
+(test
+  "Growing Rites of Itlimoc: one of four creatures dies in response: no transform; next turn it does, and is a land"
+  (player A (hand "Growing Rites of Itlimoc")
+    (battlefield "Forest" "Forest" "Forest" "Memnite" "Memnite" "Memnite" "Memnite")
+    (library "Ornithopter" "Island" "Island" "Grizzly Bears"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Growing Rites of Itlimoc" ())
   (choice A "Ornithopter")
@@ -417,7 +475,9 @@
   (stop 4 upkeep))
 ; Rite of Flame: each graveyard; not itself, still on the stack.
 (test "Rite of Flame: one in each graveyard adds four red, and the one resolving isn't counted"
-  (player A (hand "Rite of Flame" "Hill Giant" "Fire Elemental") (graveyard "Rite of Flame") (battlefield "Mountain"))
+  (player A (hand "Rite of Flame" "Hill Giant" "Fire Elemental")
+    (graveyard "Rite of Flame")
+    (battlefield "Mountain"))
   (player B (graveyard "Rite of Flame"))
   (action 1 precombat-main A cast "Rite of Flame" ())
   (action 1 precombat-main A wait)
@@ -426,8 +486,10 @@
   (assert permanents A "Hill Giant" 1)
   (stop 1 end))
 ; Wheel of Fortune: madness.
-(test "Wheel of Fortune: a madness card discarded is cast after the draws; a player with no hand draws seven too"
-  (player A (hand "Wheel of Fortune" "Fiery Temper" "Island") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Wheel of Fortune: a madness card discarded is cast after the draws; a player with no hand draws seven too"
+  (player A (hand "Wheel of Fortune" "Fiery Temper" "Island")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Wheel of Fortune" ())
   (choice A yes)

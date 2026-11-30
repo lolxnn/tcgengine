@@ -19,5 +19,4 @@
         (shuffle you))
       (mode
         (create-tokens 2 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2))))
-      (mode
-        (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)))))
+      (mode (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)))))

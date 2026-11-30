@@ -8,7 +8,11 @@
   (chapter 1 2 3
     (let cs (library-until you (or (subtype doctor) (has doctors-companion) (subtype vehicle))))
     (reveal cs)
-    (move (objects library (and (is cs) (or (subtype doctor) (has doctors-companion) (subtype vehicle)))) :to hand)
-    (let rest (objects library (and (is cs) (not (or (subtype doctor) (has doctors-companion) (subtype vehicle))))))
+    (move (objects library
+        (and (is cs) (or (subtype doctor) (has doctors-companion) (subtype vehicle))))
+      :to hand)
+    (let rest
+      (objects library
+        (and (is cs) (not (or (subtype doctor) (has doctors-companion) (subtype vehicle))))))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom)))

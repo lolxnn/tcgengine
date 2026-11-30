@@ -7,6 +7,9 @@
   ; Whenever you sacrifice a Food, create a tapped Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
   (triggered (sacrificed f (and (subtype food) (controlled-by you)))
     (create-tokens 1
-      (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
       :tapped)))

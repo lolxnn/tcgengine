@@ -9,5 +9,5 @@
     (target t creature-permanent)
     (put-counters t -1/-1 1)
     ; Tapping a tapped creature (or untapping an untapped one) does nothing, so the choice is
-  ; whether to change it.
-  (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))))
+    ; whether to change it.
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))))

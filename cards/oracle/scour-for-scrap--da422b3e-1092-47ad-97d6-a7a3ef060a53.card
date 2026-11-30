@@ -12,4 +12,6 @@
         (reveal c)
         (move c :to hand)
         (shuffle you))
-      (mode (target a (cards-in you graveyard artifact)) (move a :to hand)))))
+      (mode
+        (target a (cards-in you graveyard artifact))
+        (move a :to hand)))))

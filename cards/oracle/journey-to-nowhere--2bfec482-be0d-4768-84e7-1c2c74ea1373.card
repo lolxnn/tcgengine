@@ -4,5 +4,7 @@
   (types enchantment)
   ; When this enchantment enters, exile target creature.
   ; When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.
-  (triggered (enters x (is this)) (target t creature-permanent) (exile-linked t))
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (exile-linked t))
   (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))

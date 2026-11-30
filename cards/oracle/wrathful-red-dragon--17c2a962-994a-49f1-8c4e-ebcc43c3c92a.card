@@ -8,5 +8,6 @@
   (keyword flying)
   ; Whenever a Dragon you control is dealt damage, it deals that much damage to any target that isn't a Dragon.
   (triggered (dealt-damage :to-object (o (and (subtype dragon) (controlled-by you))) :amount n)
-    (target t (players-or (permanents (and (or creature planeswalker battle) (not (subtype dragon))))))
+    (target t
+      (players-or (permanents (and (or creature planeswalker battle) (not (subtype dragon))))))
     (damage o n t)))

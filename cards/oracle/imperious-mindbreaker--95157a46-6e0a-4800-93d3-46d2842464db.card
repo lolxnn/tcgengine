@@ -8,7 +8,7 @@
   (keyword soulbond)
   ; As long as Imperious Mindbreaker is paired with another creature, each of those creatures has
   ; "Whenever this creature attacks, each opponent mills cards equal to its toughness."
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
-    (add-ability
-      (triggered (attacks a (is this))
-        (together (for-each p (opponents) (mill p (toughness this)))))))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (triggered (attacks a (is this))
+          (together (for-each p (opponents) (mill p (toughness this)))))))))

@@ -7,5 +7,4 @@
   ; This creature doesn't untap during your untap step.
   (static (forbid (untaps u (is this) :untap-step)))
   ; Whenever an artifact enters, you may untap this creature.
-  (triggered (enters x artifact)
-    (may :by you (untap this))))
+  (triggered (enters x artifact) (may :by you (untap this))))

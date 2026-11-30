@@ -6,8 +6,7 @@
   ; Equipped creature gets +1/+1 for each artifact you control.
   (static
     (affect (enchanted)
-      (modify-pt
-        (count (permanents (and artifact (controlled-by you))))
+      (modify-pt (count (permanents (and artifact (controlled-by you))))
         (count (permanents (and artifact (controlled-by you)))))))
   ; Whenever equipped creature attacks, look at the top six cards of your library. You may reveal an artifact card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
   (triggered (attacks x (is (enchanted)))
@@ -20,4 +19,6 @@
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

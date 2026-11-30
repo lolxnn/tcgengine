@@ -9,4 +9,5 @@
   (keyword flying)
   (triggered (enters x (is this))
     (target t (permanents other))
-    (effect (:while (holds this (controlled-by you))) (affect t (add-ability (keyword indestructible))))))
+    (effect (:while (holds this (controlled-by you)))
+      (affect t (add-ability (keyword indestructible))))))

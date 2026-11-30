@@ -6,7 +6,8 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature has flying, first strike, and vigilance.
-  (static (affect (enchanted)
-    (add-ability (keyword flying))
-    (add-ability (keyword first-strike))
-    (add-ability (keyword vigilance)))))
+  (static
+    (affect (enchanted)
+      (add-ability (keyword flying))
+      (add-ability (keyword first-strike))
+      (add-ability (keyword vigilance)))))

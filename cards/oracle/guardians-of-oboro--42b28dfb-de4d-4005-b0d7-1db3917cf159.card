@@ -7,4 +7,5 @@
   ; Defender
   (keyword defender)
   ; Modified creatures you control can attack as though they didn't have defender.
-  (static (affect (permanents (and creature modified (controlled-by you))) (attacks-despite-defender))))
+  (static
+    (affect (permanents (and creature modified (controlled-by you))) (attacks-despite-defender))))

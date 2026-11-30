@@ -10,7 +10,9 @@
     (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
     (if paid
       (reflexive (target t (permanents (and creature (controlled-by (defending-player)))))
-        (let n (+ (count (permanents (and artifact (controlled-by you)))) (count (cards-in you graveyard artifact))))
+        (let n
+          (+ (count (permanents (and artifact (controlled-by you))))
+            (count (cards-in you graveyard artifact))))
         (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n)))))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

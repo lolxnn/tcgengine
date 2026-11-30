@@ -6,7 +6,17 @@
   (subtypes background)
   ; Commander creatures you own have "Whenever one or more nontoken creatures you control deal combat damage to a player, you create a 1/1 blue Faerie Dragon creature token with flying."
   ; (Once for each player dealt combat damage at the same time, 603.2c: :each-player.)
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability
-      (triggered (one-or-more (dealt-damage :source (s (and creature (not token) (controlled-by you))) :to-player (p (players)) :combat) :each-player)
-        (create-tokens 1 (token "Faerie Dragon" (types creature) (subtypes faerie dragon) (colors blue) (pt 1 1) (keyword flying))))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (one-or-more (dealt-damage
+              :source (s (and creature (not token) (controlled-by you)))
+              :to-player (p (players))
+              :combat)
+            :each-player)
+          (create-tokens 1
+            (token "Faerie Dragon"
+              (types creature)
+              (subtypes faerie dragon)
+              (colors blue)
+              (pt 1 1)
+              (keyword flying))))))))

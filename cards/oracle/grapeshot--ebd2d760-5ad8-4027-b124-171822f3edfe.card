@@ -3,6 +3,8 @@
   (cost {1}{R})
   (types sorcery)
   ; Grapeshot deals 1 damage to any target.
-  (spell (target t any-target) (damage this 1 t))
+  (spell
+    (target t any-target)
+    (damage this 1 t))
   ; Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
   (keyword storm))

@@ -7,7 +7,11 @@
   ; • Destroy target enchantment.
   ; • Exile up to one target card from a graveyard. Draw a card.
   (spell
-    (choose-one
-      (mode (target t (permanents artifact)) (destroy t))
-      (mode (target t (permanents enchantment)) (destroy t))
-      (mode (target t (objects graveyard any) :up-to 1) (exile t) (draw you 1)))))
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target t (permanents enchantment))
+        (destroy t))
+      (mode
+        (target t (objects graveyard any) :up-to 1)
+        (exile t)
+        (draw you 1)))))

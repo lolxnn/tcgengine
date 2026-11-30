@@ -13,5 +13,4 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, return all creature cards from your graveyard to the battlefield.
-    (triggered (door-unlocked x (is this))
-      (move (cards-in you graveyard creature) :to battlefield))))
+    (triggered (door-unlocked x (is this)) (move (cards-in you graveyard creature) :to battlefield))))

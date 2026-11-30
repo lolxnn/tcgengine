@@ -17,7 +17,4 @@
       (for-each p (players)
         (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
         (sacrifice c)))
-    (together
-      (for-each p (players)
-        (choose d (cards-in p hand (is hs)) :by p :hidden)
-        (discard d)))))
+    (together (for-each p (players) (choose d (cards-in p hand (is hs)) :by p :hidden) (discard d)))))

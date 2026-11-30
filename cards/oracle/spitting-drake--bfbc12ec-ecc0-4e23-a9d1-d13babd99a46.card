@@ -7,5 +7,4 @@
   ; Flying
   (keyword flying)
   ; {R}: This creature gets +1/+0 until end of turn. Activate only once each turn.
-  (activated (cost {R}) :once-each-turn
-    (effect :end-of-turn (affect this (modify-pt 1 0)))))
+  (activated (cost {R}) :once-each-turn (effect :end-of-turn (affect this (modify-pt 1 0)))))

@@ -13,12 +13,12 @@
   ; sorcery aren't permanent types, 110.4.)
   (activated (cost {4} (tap))
     :if (>= (+ (+ (+ (max-over c (cards-in you graveyard artifact) 1)
-                     (max-over c (cards-in you graveyard battle) 1))
-                  (+ (max-over c (cards-in you graveyard creature) 1)
-                     (max-over c (cards-in you graveyard enchantment) 1)))
-               (+ (max-over c (cards-in you graveyard land) 1)
-                  (max-over c (cards-in you graveyard planeswalker) 1)))
-            4)
+            (max-over c (cards-in you graveyard battle) 1))
+          (+ (max-over c (cards-in you graveyard creature) 1)
+            (max-over c (cards-in you graveyard enchantment) 1)))
+        (+ (max-over c (cards-in you graveyard land) 1)
+          (max-over c (cards-in you graveyard planeswalker) 1)))
+      4)
     (transform this))
   (back-face "The Core"
     (supertypes legendary)
@@ -26,4 +26,5 @@
     ; Fathomless descent — {T}: Add X mana of any one color, where X is the number of permanent cards in your graveyard.
     (activated (cost (tap))
       (add-mana you (one-of W U B R G)
-        :times (count (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))))))
+        :times (count (cards-in you graveyard
+            (or artifact battle creature enchantment land planeswalker)))))))

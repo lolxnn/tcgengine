@@ -1,7 +1,13 @@
 ; Scenarios of edhrec-677 that failed on kernel bugs (fixed 2026-11-25), the first two as their author wrote them.
 ; 508.8: the steps are skipped only if no creature was declared as an attacker or put there attacking.
-(test "Purphoros, God of the Forge: devotion lost while attacking removes it from combat, and it doesn't rejoin when it is a creature again (ruling, 506.4)"
-  (player A (hand "Shared Animosity") (battlefield "Purphoros, God of the Forge" "Boggart Ram-Gang" "Raging Goblin" "Valley Floodcaller" "Mountain" "Mountain" "Mountain"))
+(test
+  "Purphoros, God of the Forge: devotion lost while attacking removes it from combat, and it doesn't rejoin when it is a creature again (ruling, 506.4)"
+  (player A (hand "Shared Animosity")
+    (battlefield "Purphoros, God of the Forge" "Boggart Ram-Gang" "Raging Goblin"
+      "Valley Floodcaller"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (check 1 upkeep A (assert pt A "Purphoros, God of the Forge" 6 5))
   (action 1 declare-attackers A attack "Purphoros, God of the Forge")
@@ -14,9 +20,11 @@
   (assert life B 20)
   (assert tapped - "Purphoros, God of the Forge" yes)
   (stop 1 end))
-(test "Imprisoned in the Moon: the only attacker stops being a creature: the declare blockers step still happens (508.8)"
+(test
+  "Imprisoned in the Moon: the only attacker stops being a creature: the declare blockers step still happens (508.8)"
   (player A (battlefield "Raging Goblin"))
-  (player B (hand "Imprisoned in the Moon") (battlefield "Valley Floodcaller" "Island" "Island" "Island"))
+  (player B (hand "Imprisoned in the Moon")
+    (battlefield "Valley Floodcaller" "Island" "Island" "Island"))
   (action 1 declare-attackers A attack "Raging Goblin")
   (action 1 declare-attackers B cast "Imprisoned in the Moon" ("Raging Goblin"))
   (check 1 declare-blockers A (assert life B 20))
@@ -32,8 +40,10 @@
   (choice A "X=1")
   (assert permanents A "Eldrazi Spawn" 1)
   (stop 1 end))
-(test "Reflections of Littjara: a kindred instant of the type is copied with its modes and X, a creature of another type isn't"
-  (player A (hand "Reflections of Littjara" "Kozilek's Command" "Memnite") (battlefield "Island" "Island" "Island" "Island" "Island" "Wastes" "Wastes" "Wastes"))
+(test
+  "Reflections of Littjara: a kindred instant of the type is copied with its modes and X, a creature of another type isn't"
+  (player A (hand "Reflections of Littjara" "Kozilek's Command" "Memnite")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Wastes" "Wastes" "Wastes"))
   (player B)
   (action 1 precombat-main A cast "Reflections of Littjara" ())
   (choice A "Eldrazi")
@@ -60,7 +70,8 @@
   (assert exile B "Grizzly Bears" 1)
   (stop 1 end))
 (test "Mishra's Command: X damage and +X/+0"
-  (player A (hand "Mishra's Command") (battlefield "Mountain" "Mountain" "Mountain" "Raging Goblin"))
+  (player A (hand "Mishra's Command")
+    (battlefield "Mountain" "Mountain" "Mountain" "Raging Goblin"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Mishra's Command" ("Grizzly Bears" "Raging Goblin"))
   (choice A "mode=2")

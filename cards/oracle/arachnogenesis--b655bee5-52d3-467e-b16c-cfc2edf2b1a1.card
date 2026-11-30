@@ -6,10 +6,9 @@
   ; (An attacker attacks you when its defending player is you and its attack target isn't a
   ; permanent, as Swat Away counts it.)
   (spell
-    (create-tokens
-      (sum-over a (permanents (and creature attacking))
+    (create-tokens (sum-over a (permanents (and creature attacking))
         (* (- 1 (count (except you (defending-player a))))
-           (- 1 (count (permanents (is (attack-target a)))))))
+          (- 1 (count (permanents (is (attack-target a)))))))
       (token "Spider" (types creature) (subtypes spider) (colors green) (pt 1 2) (keyword reach)))
     (effect :end-of-turn
       (prevent (dealt-damage :source (s (and creature (not (subtype spider)))) :combat)))))

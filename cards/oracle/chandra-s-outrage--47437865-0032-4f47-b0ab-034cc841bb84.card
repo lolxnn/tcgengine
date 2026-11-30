@@ -3,4 +3,7 @@
   (cost {2}{R}{R})
   (types instant)
   ; Chandra's Outrage deals 4 damage to target creature and 2 damage to that creature's controller.
-  (spell (target t creature-permanent) (damage this 4 t) (damage this 2 (controller-of t))))
+  (spell
+    (target t creature-permanent)
+    (damage this 4 t)
+    (damage this 2 (controller-of t))))

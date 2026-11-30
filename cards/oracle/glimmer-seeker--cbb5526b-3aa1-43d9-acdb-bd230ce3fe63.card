@@ -11,5 +11,5 @@
     :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
     (if (exists (permanents (and creature (subtype glimmer) (controlled-by you))))
       (draw you 1)
-      :else
-      (create-tokens 1 (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1))))))
+      :else (create-tokens 1
+        (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1))))))

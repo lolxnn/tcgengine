@@ -8,7 +8,6 @@
   ; You have no maximum hand size.
   (static (affect you (no-max-hand-size)))
   ; At the beginning of combat on your turn, if you've drawn more than one card this turn, put X +1/+1 counters on target creature you control, where X is the number of cards you've drawn this turn minus one.
-  (triggered (step-begins beginning-of-combat :of you)
-    :if (> (this-turn (draws you)) 1)
+  (triggered (step-begins beginning-of-combat :of you) :if (> (this-turn (draws you)) 1)
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 (- (this-turn (draws you)) 1))))

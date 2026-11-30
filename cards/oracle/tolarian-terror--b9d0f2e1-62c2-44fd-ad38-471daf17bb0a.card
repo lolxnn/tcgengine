@@ -5,6 +5,7 @@
   (subtypes serpent)
   (pt 5 5)
   ; This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
-  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard (or instant sorcery)))))
+  (static :zone stack
+    (cost-reduction (is this) (count (cards-in you graveyard (or instant sorcery)))))
   ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
   (keyword ward {2}))

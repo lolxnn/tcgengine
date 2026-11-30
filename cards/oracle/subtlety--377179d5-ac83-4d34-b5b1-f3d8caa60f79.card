@@ -12,13 +12,15 @@
   (triggered (enters x (is this))
     (target ts (spells (or creature planeswalker)) :up-to 1)
     (for-each t ts
-      (choose-number k :by (owner-of t) :options ("on top of their library" "on the bottom of their library"))
-      (if (= k 0)
-        (move t :to library)
-        :else (move t :to library :position bottom))))
+      (choose-number k :by (owner-of t)
+        :options ("on top of their library" "on the bottom of their library"))
+      (if (= k 0) (move t :to library) :else (move t :to library :position bottom))))
   ; Evoke—Exile a blue card from your hand.
   ; (702.74a, the evoke keyword with a nonmana cost: an alternative cost named evoke, and the
   ; sacrifice trigger when it enters if that cost was paid.)
   (static :zone hand
-    (affect you (alternative-cost (is this) (cost (exile-from e (cards-in you hand (and (color blue) (not (is this)))))) :as evoke)))
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from e (cards-in you hand (and (color blue) (not (is this))))))
+        :as evoke)))
   (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

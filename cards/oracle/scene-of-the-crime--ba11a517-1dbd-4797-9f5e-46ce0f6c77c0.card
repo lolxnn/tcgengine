@@ -10,5 +10,4 @@
   (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
     (add-mana you (one-of W U B R G)))
   ; {2}, Sacrifice this land: Draw a card.
-  (activated (cost {2} (sacrifice s (permanents (is this))))
-    (draw you 1)))
+  (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))

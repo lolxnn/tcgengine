@@ -10,8 +10,7 @@
   ; (106.6: as Vhal, Candlekeep Researcher: a spell cast from your hand was put onto the stack
   ; from your hand this turn, 601.2a; a card still in your hand is one you'd cast from there.)
   (activated (cost (tap))
-    (add-mana you {C}
-      :only (not (and spell (cast-from hand) (owned-by you)))))
+    (add-mana you {C} :only (not (and spell (cast-from hand) (owned-by you)))))
   (prepare-spell "Soul Tether"
     (cost {2}{R/G})
     (types sorcery)
@@ -19,5 +18,8 @@
     ; (A predefined token, 111.10: a red and green Heartwood artifact.)
     (spell
       (create-tokens 1
-        (token "Heartwood" (types artifact) (subtypes heartwood) (colors red green)
+        (token "Heartwood"
+          (types artifact)
+          (subtypes heartwood)
+          (colors red green)
           (activated (cost (tap)) (add-mana you (one-of R G))))))))

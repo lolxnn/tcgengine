@@ -1,6 +1,10 @@
 ; Death Baron, Springleaf Parade
-(test "Death Baron: two Barons raise each other; a changeling, Skeleton and Zombie, gets +1/+1 from each once; the opponent's Zombie nothing; deathtouch in combat"
-  (player A (hand "Death Baron" "Springleaf Parade") (battlefield "Death Baron" "Drudge Skeletons" "Diregraf Ghoul" "Swamp" "Swamp" "Swamp" "Forest" "Forest" "Forest"))
+(test
+  "Death Baron: two Barons raise each other; a changeling, Skeleton and Zombie, gets +1/+1 from each once; the opponent's Zombie nothing; deathtouch in combat"
+  (player A (hand "Death Baron" "Springleaf Parade")
+    (battlefield "Death Baron" "Drudge Skeletons" "Diregraf Ghoul" "Swamp" "Swamp" "Swamp" "Forest"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Diregraf Ghoul" "Shivan Dragon"))
   (choice A "X=1")
   (action 1 precombat-main A cast "Springleaf Parade" ())
@@ -21,8 +25,10 @@
   (assert graveyard A "Diregraf Ghoul" 1)
   (stop 1 postcombat-main))
 ; Springleaf Parade
-(test "Springleaf Parade: destroyed in response to its trigger, X tokens all the same (107.3m), without the mana ability; another for X=0 gives it to them, not to the opponent's token; not while summoning sick"
-  (player A (hand "Springleaf Parade" "Springleaf Parade") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Springleaf Parade: destroyed in response to its trigger, X tokens all the same (107.3m), without the mana ability; another for X=0 gives it to them, not to the opponent's token; not while summoning sick"
+  (player A (hand "Springleaf Parade" "Springleaf Parade")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Naturalize" "Raise the Alarm") (battlefield "Forest" "Forest" "Plains" "Plains"))
   (choice A "X=2")
   (choice A "X=0")
@@ -45,8 +51,10 @@
   (assert permanents B "Soldier" 2)
   (stop 3 draw))
 ; Return to Dust
-(test "Return to Dust: in the upkeep only the first target is exiled (ruling); in the main phase both; the first target sacrificed in response, the other is still exiled (608.2b)"
-  (player A (hand "Return to Dust" "Return to Dust") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Return to Dust: in the upkeep only the first target is exiled (ruling); in the main phase both; the first target sacrificed in response, the other is still exiled (608.2b)"
+  (player A (hand "Return to Dust" "Return to Dust")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Darksteel Relic" "Glorious Anthem" "Bottle Gnomes" "Sol Ring"))
   (action 1 upkeep A cast "Return to Dust" ("Darksteel Relic" "Glorious Anthem"))
   (action 1 upkeep A wait)
@@ -60,8 +68,11 @@
   (assert permanents B "Sol Ring" 1)
   (stop 1 beginning-of-combat))
 ; Metalwork Colossus
-(test "Metalwork Colossus: {0} with mana value 11 among your noncreature artifacts, not 9; two artifacts sacrificed return the one in the graveyard, the one on the battlefield has no such ability"
-  (player A (hand "Metalwork Colossus") (graveyard "Metalwork Colossus") (battlefield "Darksteel Forge" "Thran Power Suit" "Memnite"))
+(test
+  "Metalwork Colossus: {0} with mana value 11 among your noncreature artifacts, not 9; two artifacts sacrificed return the one in the graveyard, the one on the battlefield has no such ability"
+  (player A (hand "Metalwork Colossus")
+    (graveyard "Metalwork Colossus")
+    (battlefield "Darksteel Forge" "Thran Power Suit" "Memnite"))
   (player B (battlefield "Sol Ring" "Mind Stone"))
   (choice A "Thran Power Suit")
   (choice A "Memnite")
@@ -79,8 +90,10 @@
   (assert permanents B - 2)
   (stop 1 beginning-of-combat))
 ; Thran Power Suit
-(test "Thran Power Suit: ward {2} counters the opponent's Shock unpaid, not your own spell; the opponent's Pacifism, paid for, counts as an Aura attached"
-  (player A (hand "Giant Growth") (battlefield "Thran Power Suit" "Memnite" "Island" "Island" "Forest"))
+(test
+  "Thran Power Suit: ward {2} counters the opponent's Shock unpaid, not your own spell; the opponent's Pacifism, paid for, counts as an Aura attached"
+  (player A (hand "Giant Growth")
+    (battlefield "Thran Power Suit" "Memnite" "Island" "Island" "Forest"))
   (player B (hand "Pacifism" "Shock") (battlefield "Plains" "Plains" "Plains" "Plains" "Mountain"))
   (choice B no)
   (choice B yes)
@@ -103,9 +116,11 @@
   (assert tapped-count "Plains" yes 4)
   (stop 2 beginning-of-combat))
 ; Orim's Chant
-(test "Orim's Chant: kicked in the opponent's upkeep, a Shock cast in response resolves, then no spells, no attack; abilities and a land still (rulings)"
+(test
+  "Orim's Chant: kicked in the opponent's upkeep, a Shock cast in response resolves, then no spells, no attack; abilities and a land still (rulings)"
   (player A (hand "Orim's Chant") (battlefield "Plains" "Plains"))
-  (player B (hand "Shock" "Shock" "Forest") (battlefield "Air Elemental" "Bottle Gnomes" "Mountain" "Mountain"))
+  (player B (hand "Shock" "Shock" "Forest")
+    (battlefield "Air Elemental" "Bottle Gnomes" "Mountain" "Mountain"))
   (choice A yes)
   (action 2 upkeep A cast "Orim's Chant" ((player B)))
   (action 2 upkeep B cast "Shock" ((player A)) (on-stack "Orim's Chant"))
@@ -121,9 +136,11 @@
   (assert permanents B "Forest" 1)
   (stop 2 declare-attackers))
 ; Blast Zone
-(test "Blast Zone: X=1 for {X}{X} makes two counters; only nonland permanents of mana value 2 are destroyed, yours too; tokens, lands and an indestructible one stay"
+(test
+  "Blast Zone: X=1 for {X}{X} makes two counters; only nonland permanents of mana value 2 are destroyed, yours too; tokens, lands and an indestructible one stay"
   (player A (hand "Blast Zone") (battlefield "Grizzly Bears" "Forest" "Forest" "Forest"))
-  (player B (hand "Raise the Alarm") (battlefield "Mind Stone" "Sol Ring" "Glorious Anthem" "Charming Prince" "Plains" "Plains"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Mind Stone" "Sol Ring" "Glorious Anthem" "Charming Prince" "Plains" "Plains"))
   (choice A "X=1")
   (action 1 precombat-main A land "Blast Zone")
   (check 1 precombat-main A (assert counters "Blast Zone" "charge" 1))
@@ -145,8 +162,11 @@
   (assert permanents A "Forest" 3)
   (stop 3 beginning-of-combat))
 ; Flashback
-(test "Flashback: a sorcery not in the upkeep (ruling), countered it is exiled (ruling); an instant can be cast on the opponent's turn, not on the next turn"
-  (player A (hand "Flashback" "Flashback") (graveyard "Dragon Fodder" "Lightning Bolt" "Memnite") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Flashback: a sorcery not in the upkeep (ruling), countered it is exiled (ruling); an instant can be cast on the opponent's turn, not on the next turn"
+  (player A (hand "Flashback" "Flashback")
+    (graveyard "Dragon Fodder" "Lightning Bolt" "Memnite")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 upkeep A check "Flashback" no)
   (action 1 upkeep A cast "Flashback" ("Dragon Fodder"))
@@ -165,8 +185,11 @@
   (assert graveyard A "Lightning Bolt" 1)
   (stop 3 beginning-of-combat))
 ; Gwenna, Eyes of Gaea
-(test "Gwenna, Eyes of Gaea: a creature spell of power 5 gives a counter and untaps her, one of power 2 doesn't; her mana isn't for an artifact spell nor an Equipment's ability, but for a creature's"
-  (player A (hand "Shivan Dragon" "Mind Stone" "Grizzly Bears") (battlefield "Gwenna, Eyes of Gaea" "Thran Power Suit" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Gwenna, Eyes of Gaea: a creature spell of power 5 gives a counter and untaps her, one of power 2 doesn't; her mana isn't for an artifact spell nor an Equipment's ability, but for a creature's"
+  (player A (hand "Shivan Dragon" "Mind Stone" "Grizzly Bears")
+    (battlefield "Gwenna, Eyes of Gaea" "Thran Power Suit" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Shivan Dragon" ())
   (check 1 precombat-main A (assert tapped - "Gwenna, Eyes of Gaea" yes))
@@ -185,8 +208,13 @@
   (assert tapped - "Gwenna, Eyes of Gaea" yes)
   (stop 1 beginning-of-combat))
 ; Blood Money, Poison-Tip Archer
-(test "Blood Money, Poison-Tip Archer: tapped Treasures for the nontoken creatures of both players destroyed, not a regenerated nor an indestructible one (ruling); the Archer sees those dying with it (ruling), tokens too, not itself"
-  (player A (hand "Blood Money" "Raise the Alarm") (battlefield "Poison-Tip Archer" "Memnite" "Plains" "Plains" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Blood Money, Poison-Tip Archer: tapped Treasures for the nontoken creatures of both players destroyed, not a regenerated nor an indestructible one (ruling); the Archer sees those dying with it (ruling), tokens too, not itself"
+  (player A (hand "Blood Money" "Raise the Alarm")
+    (battlefield "Poison-Tip Archer" "Memnite" "Plains" "Plains" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B (battlefield "Serra Angel" "Grizzly Bears" "Darksteel Myr" "Drudge Skeletons" "Swamp"))
   (action 1 upkeep A cast "Raise the Alarm" ())
   (action 1 upkeep A wait)
@@ -202,8 +230,12 @@
   (assert life A 20)
   (stop 1 beginning-of-combat))
 ; Nissa, Who Shakes the World, Tomb of the Spirit Dragon
-(test "Nissa, Who Shakes the World: a Forest pays {2} for Tomb of the Spirit Dragon, which, animated and colorless, counts itself; it is still a creature on later turns (ruling); the opponent's Forest adds one"
-  (player A (battlefield "Nissa, Who Shakes the World" "Tomb of the Spirit Dragon" "Overgrown Tomb" "Memnite" "Grizzly Bears"))
+(test
+  "Nissa, Who Shakes the World: a Forest pays {2} for Tomb of the Spirit Dragon, which, animated and colorless, counts itself; it is still a creature on later turns (ruling); the opponent's Forest adds one"
+  (player A
+    (battlefield "Nissa, Who Shakes the World" "Tomb of the Spirit Dragon" "Overgrown Tomb"
+      "Memnite"
+      "Grizzly Bears"))
   (player B (hand "Grizzly Bears") (battlefield "Forest" "Ornithopter"))
   (action 1 precombat-main A check "{2}, {T}" yes)
   (action 1 precombat-main A activate "+1" ("Tomb of the Spirit Dragon"))
@@ -224,8 +256,10 @@
   (assert counters "Nissa, Who Shakes the World" "loyalty" 6)
   (stop 3 end))
 ; Soulherder
-(test "Soulherder: the opponent's creature you took is blinked back to its owner; a token doesn't return (ruling); a counter for each"
-  (player A (hand "Act of Treason" "Raise the Alarm") (battlefield "Soulherder" "Mountain" "Mountain" "Mountain" "Plains" "Plains"))
+(test
+  "Soulherder: the opponent's creature you took is blinked back to its owner; a token doesn't return (ruling); a counter for each"
+  (player A (hand "Act of Treason" "Raise the Alarm")
+    (battlefield "Soulherder" "Mountain" "Mountain" "Mountain" "Plains" "Plains"))
   (player B (battlefield "Serra Angel"))
   (target A "Serra Angel")
   (target A "Soldier")
@@ -241,7 +275,8 @@
   (assert permanents B "Serra Angel" 1)
   (stop 4 upkeep))
 ; The Scarab God
-(test "The Scarab God: X is counted as the upkeep trigger resolves, a token made in response counts (ruling); the copy of the opponent's Elvish Visionary is a 4/4 Zombie and not an Elf, its enters ability triggers"
+(test
+  "The Scarab God: X is counted as the upkeep trigger resolves, a token made in response counts (ruling); the copy of the opponent's Elvish Visionary is a 4/4 Zombie and not an Elf, its enters ability triggers"
   (player A (battlefield "The Scarab God" "Diregraf Ghoul" "Island" "Island" "Swamp" "Swamp"))
   (player B (graveyard "Elvish Visionary") (battlefield "Diregraf Ghoul"))
   (action 1 upkeep A activate "{2}{U}{B}" ("Elvish Visionary"))
@@ -257,9 +292,12 @@
   (check 3 draw A (assert life B 16))
   (assert life A 20)
   (stop 3 precombat-main))
-(test "The Scarab God: killed in combat it returns to hand at that turn's end step; exiled from the graveyard before, it stays in exile; killed during an end step, at the next turn's (513.2)"
-  (player A (hand "The Scarab God") (battlefield "The Scarab God" "Island" "Island" "Island" "Swamp" "Swamp"))
-  (player B (hand "Murder" "Murder" "Murder") (battlefield "Tormod's Crypt" "Swamp" "Swamp" "Swamp"))
+(test
+  "The Scarab God: killed in combat it returns to hand at that turn's end step; exiled from the graveyard before, it stays in exile; killed during an end step, at the next turn's (513.2)"
+  (player A (hand "The Scarab God")
+    (battlefield "The Scarab God" "Island" "Island" "Island" "Swamp" "Swamp"))
+  (player B (hand "Murder" "Murder" "Murder")
+    (battlefield "Tormod's Crypt" "Swamp" "Swamp" "Swamp"))
   (action 1 beginning-of-combat B cast "Murder" ("The Scarab God"))
   (check 1 postcombat-main A (assert graveyard A "The Scarab God" 1))
   (check 2 upkeep B (assert hand A "The Scarab God" 2))
@@ -276,8 +314,12 @@
   (assert exile - "The Scarab God" 1)
   (stop 7 upkeep))
 ; The Locust God
-(test "The Locust God: an Insect for the activated draw and none for the opponent's draw; it dies under the opponent's control and returns to its owner's hand at that end step"
-  (player A (hand "Murder") (battlefield "The Locust God" "Island" "Island" "Island" "Island" "Island" "Mountain" "Swamp" "Swamp" "Swamp"))
+(test
+  "The Locust God: an Insect for the activated draw and none for the opponent's draw; it dies under the opponent's control and returns to its owner's hand at that end step"
+  (player A (hand "Murder")
+    (battlefield "The Locust God" "Island" "Island" "Island" "Island" "Island" "Mountain" "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B (hand "Act of Treason") (battlefield "Mountain" "Mountain" "Mountain"))
   (choice A "Mountain")
   (action 1 precombat-main A activate "{2}{U}{R}" ())
@@ -296,8 +338,10 @@
   (assert hand A - 2)
   (stop 3 precombat-main))
 ; Molten Duplication, Undead Augur
-(test "Molten Duplication, Undead Augur: the artifact copy of Death Baron has haste; sacrificed at the end step it is a Zombie dying: a card and 1 life"
-  (player A (hand "Molten Duplication") (battlefield "Death Baron" "Undead Augur" "Mountain" "Mountain"))
+(test
+  "Molten Duplication, Undead Augur: the artifact copy of Death Baron has haste; sacrificed at the end step it is a Zombie dying: a card and 1 life"
+  (player A (hand "Molten Duplication")
+    (battlefield "Death Baron" "Undead Augur" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Molten Duplication" ("Death Baron"))
   (action 1 precombat-main A wait)
@@ -315,8 +359,11 @@
   (assert pt A "Undead Augur" 3 3)
   (stop 2 draw))
 ; Undead Augur
-(test "Undead Augur: dying together with two other Zombies, three triggers (ruling); not for a non-Zombie nor the opponent's Zombie"
-  (player A (hand "Day of Judgment") (battlefield "Undead Augur" "Death Baron" "Diregraf Ghoul" "Memnite" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Undead Augur: dying together with two other Zombies, three triggers (ruling); not for a non-Zombie nor the opponent's Zombie"
+  (player A (hand "Day of Judgment")
+    (battlefield "Undead Augur" "Death Baron" "Diregraf Ghoul" "Memnite" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (battlefield "Diregraf Ghoul"))
   (action 1 precombat-main A cast "Day of Judgment" ())
   (action 1 precombat-main A wait)
@@ -326,7 +373,8 @@
   (assert life B 20)
   (stop 1 beginning-of-combat))
 ; Retreat to Coralhelm
-(test "Retreat to Coralhelm: a land taps the opponent's creature before blocks; their land doesn't trigger it"
+(test
+  "Retreat to Coralhelm: a land taps the opponent's creature before blocks; their land doesn't trigger it"
   (player A (hand "Forest") (battlefield "Retreat to Coralhelm" "Memnite"))
   (player B (hand "Forest") (battlefield "Air Elemental"))
   (choice A "mode=1")
@@ -343,9 +391,11 @@
   (assert tapped - "Air Elemental" no)
   (stop 2 beginning-of-combat))
 ; Jin-Gitaxias, Progress Tyrant
-(test "Jin-Gitaxias, Progress Tyrant: the first artifact spell is copied, the second isn't; the opponent's creature spell is left alone, their first instant is countered, the second not; again the next turn"
+(test
+  "Jin-Gitaxias, Progress Tyrant: the first artifact spell is copied, the second isn't; the opponent's creature spell is left alone, their first instant is countered, the second not; again the next turn"
   (player A (hand "Memnite" "Memnite") (battlefield "Jin-Gitaxias, Progress Tyrant"))
-  (player B (hand "Grizzly Bears" "Shock" "Shock" "Shock") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Grizzly Bears" "Shock" "Shock" "Shock")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Memnite" ())
   (check 1 precombat-main A (assert stack 2))
   (action 1 precombat-main A wait)
@@ -369,7 +419,8 @@
   (assert life A 18)
   (assert permanents B "Grizzly Bears" 1)
   (stop 3 precombat-main))
-(test "Jin-Gitaxias, Progress Tyrant: the spell countered in response, the copy still resolves (ruling), with a new target"
+(test
+  "Jin-Gitaxias, Progress Tyrant: the spell countered in response, the copy still resolves (ruling), with a new target"
   (player A (hand "Shock") (battlefield "Jin-Gitaxias, Progress Tyrant" "Mountain"))
   (player B (hand "Opt" "Counterspell") (battlefield "Grizzly Bears" "Island" "Island" "Island"))
   (choice A yes)
@@ -386,9 +437,11 @@
   (assert life B 20)
   (stop 1 beginning-of-combat))
 ; Charming Prince
-(test "Charming Prince: a creature you own that the opponent controls is exiled (ruling), back under your control at the end step, the opponent's Aura in the graveyard"
+(test
+  "Charming Prince: a creature you own that the opponent controls is exiled (ruling), back under your control at the end step, the opponent's Aura in the graveyard"
   (player A (hand "Charming Prince") (battlefield "Serra Angel" "Plains" "Plains"))
-  (player B (hand "Control Magic") (battlefield "Island" "Island" "Island" "Island" "Grizzly Bears"))
+  (player B (hand "Control Magic")
+    (battlefield "Island" "Island" "Island" "Island" "Grizzly Bears"))
   (choice A "mode=3")
   (target A "Serra Angel")
   (action 2 precombat-main B cast "Control Magic" ("Serra Angel"))
@@ -402,8 +455,10 @@
   (assert permanents B "Grizzly Bears" 1)
   (stop 4 upkeep))
 ; Supernatural Stamina
-(test "Supernatural Stamina: on the opponent's creature you took, it returns tapped under its owner's control; dying again it stays (ruling)"
-  (player A (hand "Act of Treason" "Supernatural Stamina" "Shock" "Shock") (battlefield "Swamp" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Supernatural Stamina: on the opponent's creature you took, it returns tapped under its owner's control; dying again it stays (ruling)"
+  (player A (hand "Act of Treason" "Supernatural Stamina" "Shock" "Shock")
+    (battlefield "Swamp" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Act of Treason" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -421,8 +476,13 @@
   (assert permanents B "Grizzly Bears" 0)
   (stop 1 beginning-of-combat))
 ; Riptide Laboratory
-(test "Riptide Laboratory: no Wizard, or only the opponent's, no activation; their Death Baron, taken, goes to its owner's hand; a changeling token is a Wizard and ceases to exist"
-  (player A (hand "Act of Treason" "Springleaf Parade") (battlefield "Riptide Laboratory" "Memnite" "Island" "Island" "Mountain" "Mountain" "Mountain" "Forest" "Forest" "Forest"))
+(test
+  "Riptide Laboratory: no Wizard, or only the opponent's, no activation; their Death Baron, taken, goes to its owner's hand; a changeling token is a Wizard and ceases to exist"
+  (player A (hand "Act of Treason" "Springleaf Parade")
+    (battlefield "Riptide Laboratory" "Memnite" "Island" "Island" "Mountain" "Mountain" "Mountain"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Death Baron"))
   (action 1 precombat-main A check "{1}{U}, {T}" no)
   (action 1 precombat-main A cast "Act of Treason" ("Death Baron"))
@@ -440,10 +500,14 @@
   (assert hand A - 1)
   (stop 3 beginning-of-combat))
 ; Talion, the Kindly Lord
-(test "Talion, the Kindly Lord: with 3 chosen, Centaur Courser's mana value, power and toughness trigger once; {X}{R} with X=2 triggers (ruling), a 2/2 for two doesn't, nor your own spell"
-  (player A (hand "Talion, the Kindly Lord" "Centaur Courser") (battlefield "Island" "Island" "Swamp" "Swamp" "Forest" "Forest" "Forest"))
-  (player B (hand "Centaur Courser" "Blaze" "Grizzly Bears") (battlefield "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
-  (choice A "X=2") ; the third of the numbers 1 to 10
+(test
+  "Talion, the Kindly Lord: with 3 chosen, Centaur Courser's mana value, power and toughness trigger once; {X}{R} with X=2 triggers (ruling), a 2/2 for two doesn't, nor your own spell"
+  (player A (hand "Talion, the Kindly Lord" "Centaur Courser")
+    (battlefield "Island" "Island" "Swamp" "Swamp" "Forest" "Forest" "Forest"))
+  (player B (hand "Centaur Courser" "Blaze" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+  (choice A "X=2")
+  ; the third of the numbers 1 to 10
   (choice B "X=2")
   (action 1 precombat-main A cast "Talion, the Kindly Lord" ())
   (action 1 precombat-main A wait)
@@ -466,9 +530,11 @@
   (assert hand A - 2)
   (stop 2 beginning-of-combat))
 ; Massacre Girl
-(test "Massacre Girl: a creature dying in response doesn't count, two dying together trigger twice, though she is bounced in response (rulings)"
+(test
+  "Massacre Girl: a creature dying in response doesn't count, two dying together trigger twice, though she is bounced in response (rulings)"
   (player A (hand "Massacre Girl") (battlefield "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
-  (player B (hand "Shock" "Unsummon") (battlefield "Savannah Lions" "Grizzly Bears" "Shivan Dragon" "Mountain" "Island"))
+  (player B (hand "Shock" "Unsummon")
+    (battlefield "Savannah Lions" "Grizzly Bears" "Shivan Dragon" "Mountain" "Island"))
   (action 1 precombat-main B wait-one)
   (action 1 precombat-main B cast "Shock" ("Grizzly Bears"))
   (action 1 precombat-main B cast "Unsummon" ("Massacre Girl"))
@@ -481,7 +547,8 @@
   (assert pt B "Shivan Dragon" 2 2)
   (stop 1 beginning-of-combat))
 ; Psychic Corrosion, Kami of the Crescent Moon
-(test "Psychic Corrosion, Kami of the Crescent Moon: the opponent's two draws mill nothing, your two mill four; a card put into your hand by Satyr Wayfinder isn't drawn (ruling)"
+(test
+  "Psychic Corrosion, Kami of the Crescent Moon: the opponent's two draws mill nothing, your two mill four; a card put into your hand by Satyr Wayfinder isn't drawn (ruling)"
   (player A (hand "Satyr Wayfinder") (battlefield "Psychic Corrosion" "Forest" "Forest"))
   (player B (battlefield "Kami of the Crescent Moon"))
   (action 1 precombat-main A cast "Satyr Wayfinder" ())
@@ -497,8 +564,11 @@
   (assert library A 34)
   (stop 3 beginning-of-combat))
 ; Jarad, Golgari Lich Lord
-(test "Jarad, Golgari Lich Lord: one Overgrown Tomb alone doesn't pay for a Swamp and a Forest, nor with a Plains; a second one does (rulings); then the sacrificed creature's last power counts"
-  (player A (hand "Overgrown Tomb" "Giant Growth") (graveyard "Jarad, Golgari Lich Lord" "Grizzly Bears") (battlefield "Overgrown Tomb" "Plains" "Memnite"))
+(test
+  "Jarad, Golgari Lich Lord: one Overgrown Tomb alone doesn't pay for a Swamp and a Forest, nor with a Plains; a second one does (rulings); then the sacrificed creature's last power counts"
+  (player A (hand "Overgrown Tomb" "Giant Growth")
+    (graveyard "Jarad, Golgari Lich Lord" "Grizzly Bears")
+    (battlefield "Overgrown Tomb" "Plains" "Memnite"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A check "Sacrifice" no)
@@ -511,8 +581,13 @@
   (assert permanents A "Plains" 1)
   (assert life A 18)
   (stop 1 beginning-of-combat))
-(test "Jarad, Golgari Lich Lord: raised by creature cards in the graveyard, himself not sacrificed; the creature's power after Giant Growth, then his own power grows by it"
-  (player A (hand "Giant Growth") (graveyard "Grizzly Bears" "Opt") (battlefield "Jarad, Golgari Lich Lord" "Memnite" "Swamp" "Forest" "Forest" "Forest" "Swamp" "Swamp" "Forest"))
+(test
+  "Jarad, Golgari Lich Lord: raised by creature cards in the graveyard, himself not sacrificed; the creature's power after Giant Growth, then his own power grows by it"
+  (player A (hand "Giant Growth")
+    (graveyard "Grizzly Bears" "Opt")
+    (battlefield "Jarad, Golgari Lich Lord" "Memnite" "Swamp" "Forest" "Forest" "Forest" "Swamp"
+      "Swamp"
+      "Forest"))
   (player B (graveyard "Serra Angel"))
   (check 1 upkeep A (assert pt A "Jarad, Golgari Lich Lord" 3 3))
   (action 1 precombat-main A cast "Giant Growth" ("Memnite"))
@@ -526,8 +601,10 @@
   (assert pt A "Jarad, Golgari Lich Lord" 4 4)
   (stop 1 beginning-of-combat))
 ; Seize the Spotlight, Grand Arbiter Augustin IV
-(test "Seize the Spotlight: fame takes a hexproof creature, untapped and hasty, until end of turn; fortune draws a card and makes a Treasure"
-  (player A (hand "Seize the Spotlight" "Seize the Spotlight") (battlefield "Mountain" "Mountain" "Mountain"))
+(test
+  "Seize the Spotlight: fame takes a hexproof creature, untapped and hasty, until end of turn; fortune draws a card and makes a Treasure"
+  (player A (hand "Seize the Spotlight" "Seize the Spotlight")
+    (battlefield "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Slippery Bogle"))
   (choice B "X=0")
   (choice B "X=1")
@@ -545,7 +622,8 @@
   (assert hand A - 2)
   (assert permanents B "Slippery Bogle" 1)
   (stop 3 beginning-of-combat))
-(test "Grand Arbiter Augustin IV: a white and blue {1}{W}{U} costs {W}{U} (ruling), a colorless spell no less; the opponent's cost {1} more, a {0} spell too"
+(test
+  "Grand Arbiter Augustin IV: a white and blue {1}{W}{U} costs {W}{U} (ruling), a colorless spell no less; the opponent's cost {1} more, a {0} spell too"
   (player A (hand "Soulherder" "Mind Stone") (battlefield "Grand Arbiter Augustin IV" "Plains"))
   (player B (hand "Memnite" "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A check "Cast Soulherder" no)

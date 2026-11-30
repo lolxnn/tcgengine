@@ -13,6 +13,6 @@
         (may :by you
           (choose c creature-permanent :by you)
           (effect :forever
-            (affect this (copy-of c :except (add-subtypes illusion) (grant-own sacrifice-when-targeted))))))))
-  (hidden sacrifice-when-targeted
-    (triggered (becomes-target t (is this)) (sacrifice this))))
+            (affect this
+              (copy-of c :except (add-subtypes illusion) (grant-own sacrifice-when-targeted))))))))
+  (hidden sacrifice-when-targeted (triggered (becomes-target t (is this)) (sacrifice this))))

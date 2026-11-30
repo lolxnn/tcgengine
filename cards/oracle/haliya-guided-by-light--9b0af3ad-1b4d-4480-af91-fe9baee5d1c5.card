@@ -10,7 +10,6 @@
     (gain-life you 1))
   ; At the beginning of your end step, draw a card if you've gained 3 or more life this turn.
   ; (Not an intervening if, 603.4: checked only on resolution, ruling.)
-  (triggered (step-begins end :of you)
-    (if (>= (life-gained-this-turn you) 3) (draw you 1)))
+  (triggered (step-begins end :of you) (if (>= (life-gained-this-turn you) 3) (draw you 1)))
   ; Warp {W} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
   (keyword warp (cost {W})))

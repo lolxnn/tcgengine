@@ -7,7 +7,8 @@
       (as-enters
         (choose c (cards-in you hand (subtype dragon)) :by you :up-to 1)
         (reveal c)
-        (if (and (= (count c) 0) (not (exists (permanents (and (subtype dragon) (controlled-by you))))))
+        (if (and (= (count c) 0)
+            (not (exists (permanents (and (subtype dragon) (controlled-by you))))))
           (enter-tapped)))))
   ; As this land enters, choose a color.
   ; (Remembered as the color's number plus one, so that 0 means no color was chosen: white 1,
@@ -15,5 +16,4 @@
   (static (replace (enters h (is this)) (as-enters (choose-color k :by you) (remember (+ k 1)))))
   ; {T}: Add one mana of the chosen color.
   ; (With no color chosen, no mana.)
-  (activated (cost (tap))
-    (add-mana you (color-mana (- (chosen) 1)))))
+  (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1)))))

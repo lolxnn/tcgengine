@@ -8,7 +8,8 @@
   ; Each other creature you control that's a Zombie or Mutant gets +X/+X, where X is the number of
   ; counters on Hancock.
   (static
-    (affect (permanents (and creature other (controlled-by you) (or (subtype zombie) (subtype mutant))))
+    (affect (permanents (and creature other (controlled-by you)
+          (or (subtype zombie) (subtype mutant))))
       (modify-pt (counters this any) (counters this any))))
   ; Undying
   (keyword undying))

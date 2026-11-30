@@ -5,6 +5,7 @@
   ; At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value.
   ; (The lowest is minus the greatest of the negated mana values.)
   (triggered (step-begins upkeep :of you)
-    (target t (permanents (and (not land)
-      (mana-value = (- 0 (max-over c (permanents (not land)) (- 0 (mana-value c))))))))
+    (target t
+      (permanents (and (not land)
+          (mana-value = (- 0 (max-over c (permanents (not land)) (- 0 (mana-value c))))))))
     (destroy t)))

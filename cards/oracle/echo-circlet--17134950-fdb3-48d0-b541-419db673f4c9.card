@@ -6,4 +6,6 @@
   ; Equipped creature can block an additional creature each combat.
   (static (affect (enchanted) (block-additional 1)))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

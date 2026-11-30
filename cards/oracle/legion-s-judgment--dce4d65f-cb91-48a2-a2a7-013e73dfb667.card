@@ -3,4 +3,6 @@
   (cost {2}{W})
   (types sorcery)
   ; Destroy target creature with power 4 or greater.
-  (spell (target t (permanents (and creature (power >= 4)))) (destroy t)))
+  (spell
+    (target t (permanents (and creature (power >= 4))))
+    (destroy t)))

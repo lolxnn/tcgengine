@@ -26,8 +26,11 @@
   (assert life A 20)
   (assert tapped - "Watery Grave" yes)
   (stop 1 postcombat-main))
-(test "Watery Grave put in tapped by an effect: the 2 life can be paid, and it still enters tapped (ruling)"
-  (player A (hand "Splendid Reclamation") (graveyard "Watery Grave") (battlefield "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Watery Grave put in tapped by an effect: the 2 life can be paid, and it still enters tapped (ruling)"
+  (player A (hand "Splendid Reclamation")
+    (graveyard "Watery Grave")
+    (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Splendid Reclamation" ())
@@ -50,7 +53,9 @@
   (assert tapped - "Choked Estuary" yes)
   (stop 1 postcombat-main))
 (test "Two shock lands put onto the battlefield at once: each payment is its own"
-  (player A (hand "Splendid Reclamation") (graveyard "Watery Grave" "Temple Garden") (battlefield "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Splendid Reclamation")
+    (graveyard "Watery Grave" "Temple Garden")
+    (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
   (choice A no)
@@ -68,7 +73,9 @@
   (assert tapped - "Fell Mire" no)
   (stop 1 postcombat-main))
 (test "Shatterskull Smashing: X 6 divides 12 (ruling)"
-  (player A (hand "Shatterskull Smashing") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Shatterskull Smashing")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Savannah Lions" "Platinum Emperion"))
   (choice A "X=6")
   (action 1 precombat-main A cast "Shatterskull Smashing" ("Savannah Lions" "Platinum Emperion"))
@@ -76,13 +83,16 @@
   (assert graveyard B "Platinum Emperion" 1)
   (stop 1 postcombat-main))
 (test "Sea Gate Restoration: with an empty hand, one card (ruling)"
-  (player A (hand "Sea Gate Restoration") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Sea Gate Restoration")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Sea Gate Restoration" ())
   (assert hand A - 1)
   (stop 1 postcombat-main))
 (test "Turntimber Symbiosis: mana value 3 or less gets three counters"
-  (player A (hand "Turntimber Symbiosis") (library "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Grizzly Bears") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Turntimber Symbiosis")
+    (library "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (target A "Grizzly Bears")
   (action 1 precombat-main A cast "Turntimber Symbiosis" ())
@@ -95,8 +105,10 @@
   (assert pt A "Grizzly Bears" 4 4)
   (assert permanents B "Savannah Lions" 1)
   (stop 1 postcombat-main))
-(test "Sundering Eruption on an indestructible land: its controller searches, and no ground creature blocks (ruling)"
-  (player A (hand "Sundering Eruption") (battlefield "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
+(test
+  "Sundering Eruption on an indestructible land: its controller searches, and no ground creature blocks (ruling)"
+  (player A (hand "Sundering Eruption")
+    (battlefield "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
   (player B (battlefield "Darksteel Citadel" "Savannah Lions"))
   (choice B no)
   (action 1 precombat-main A cast "Sundering Eruption" ("Darksteel Citadel"))

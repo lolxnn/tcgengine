@@ -3,4 +3,6 @@
   (cost {G})
   (types instant)
   ; Hornet Sting deals 1 damage to any target.
-  (spell (target t any-target) (damage this 1 t)))
+  (spell
+    (target t any-target)
+    (damage this 1 t)))

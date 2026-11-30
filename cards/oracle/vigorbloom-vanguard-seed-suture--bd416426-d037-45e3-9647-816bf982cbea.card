@@ -7,10 +7,14 @@
   ; This creature enters prepared.
   (static (replace (enters h (is this)) (modify prepared)))
   ; Each creature you control with a +1/+1 counter on it has vigilance.
-  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
-    (add-ability (keyword vigilance))))
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword vigilance))))
   (prepare-spell "Seed Suture"
     (cost {G/W})
     (types sorcery)
     ; Put a +1/+1 counter on target creature. You gain 1 life.
-    (spell (target t creature-permanent) (put-counters t +1/+1 1) (gain-life you 1))))
+    (spell
+      (target t creature-permanent)
+      (put-counters t +1/+1 1)
+      (gain-life you 1))))

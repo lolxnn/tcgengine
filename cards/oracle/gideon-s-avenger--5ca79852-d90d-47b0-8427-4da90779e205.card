@@ -5,4 +5,5 @@
   (subtypes human soldier)
   (pt 2 2)
   ; Whenever a creature an opponent controls becomes tapped, put a +1/+1 counter on this creature.
-  (triggered (becomes-tapped x (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1)))
+  (triggered (becomes-tapped x (and creature (controlled-by (opponents))))
+    (put-counters this +1/+1 1)))

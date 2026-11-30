@@ -6,10 +6,12 @@
   (subtypes cat avatar)
   (pt 5 5)
   ; Eminence — At the beginning of combat on your turn, if Arahbo is in the command zone or on the battlefield, another target Cat you control gets +3/+3 until end of turn.
-  (triggered (step-begins beginning-of-combat :of you) :if (holds this (or (in-zone battlefield) (in-zone command)))
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
     (target t (permanents (and (subtype cat) other (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 3 3))))
-  (triggered (step-begins beginning-of-combat :of you) :zone command :if (holds this (or (in-zone battlefield) (in-zone command)))
+  (triggered (step-begins beginning-of-combat :of you) :zone command
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
     (target t (permanents (and (subtype cat) other (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 3 3))))
   ; Whenever another Cat you control attacks, you may pay {1}{G}{W}. If you do, it gains trample and gets +X/+X until end of turn, where X is its power.

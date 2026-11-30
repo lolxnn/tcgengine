@@ -8,8 +8,14 @@
   ; with "When this token dies, it deals 1 damage to any target."
   (triggered (attacks x (is this))
     (create-tokens 1
-      (token "Devil" (types creature) (subtypes devil) (colors red) (pt 1 1)
-        (triggered (dies y (is this)) (target t any-target) (damage this 1 t)))
+      (token "Devil"
+        (types creature)
+        (subtypes devil)
+        (colors red)
+        (pt 1 1)
+        (triggered (dies y (is this))
+          (target t any-target)
+          (damage this 1 t)))
       :tapped :attacking))
   ; Blitz {3}{R}
   (keyword blitz (cost {3}{R})))

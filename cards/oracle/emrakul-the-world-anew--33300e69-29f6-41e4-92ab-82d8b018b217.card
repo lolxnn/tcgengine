@@ -13,12 +13,15 @@
   ; Flying, protection from spells and from permanents that were cast this turn
   ; (A permanent that was cast this turn entered this turn as a resolved spell.)
   (keyword flying)
-  (static (affect this
-    (protection
-      (or spell
+  (static
+    (affect this
+      (protection (or spell
           (and (arrived-this-turn)
-               (or (cast-from hand) (cast-from graveyard) (cast-from exile) (cast-from library)
-                   (cast-from command)))))))
+            (or (cast-from hand)
+              (cast-from graveyard)
+              (cast-from exile)
+              (cast-from library)
+              (cast-from command)))))))
   ; When Emrakul leaves the battlefield, sacrifice all creatures you control.
   (triggered (moves x (is this) :from battlefield)
     (sacrifice (permanents (and creature (controlled-by you)))))

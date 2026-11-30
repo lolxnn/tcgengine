@@ -15,4 +15,5 @@
   ; Whenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.
   ; (Any zone change from your graveyard, casting included: 601.2a moves the card to the stack.)
   (triggered (one-or-more (moves x (owned-by you) :from graveyard))
-    (create-tokens 1 (token "Zombie Druid" (types creature) (subtypes zombie druid) (colors black) (pt 2 2)))))
+    (create-tokens 1
+      (token "Zombie Druid" (types creature) (subtypes zombie druid) (colors black) (pt 2 2)))))

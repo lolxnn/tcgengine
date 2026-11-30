@@ -10,4 +10,8 @@
     (target t (permanents (and (not land) (controlled-by (opponents)))))
     (exile-until t))
   ; Enchanted creature gets +1/+0 and has lifelink and ward {2}.
-  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword lifelink)) (add-ability (keyword ward {2})))))
+  (static
+    (affect (enchanted)
+      (modify-pt 1 0)
+      (add-ability (keyword lifelink))
+      (add-ability (keyword ward {2})))))

@@ -6,6 +6,7 @@
   ; • Counter target multicolored spell.
   ; • Destroy target multicolored permanent.
   (spell
-    (choose-one
-      (mode (target s (spells multicolored)) (counter s))
-      (mode (target p (permanents multicolored)) (destroy p)))))
+    (choose-one (mode (target s (spells multicolored)) (counter s))
+      (mode
+        (target p (permanents multicolored))
+        (destroy p)))))

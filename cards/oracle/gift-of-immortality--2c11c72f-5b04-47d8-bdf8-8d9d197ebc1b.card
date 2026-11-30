@@ -10,7 +10,8 @@
   (triggered (dies d (and creature (is (enchanted))))
     (let aura (new-object this))
     (as m (move (new-object d) :to battlefield :under (owner-of d)))
-    (delayed (step-begins end) :once
+    (delayed (step-begins end)
+      :once
       (for-each k m
         (if (and (holds k (and creature (in-zone battlefield))) (holds aura (in-zone graveyard)))
           (move aura :to battlefield :attached-to k))))))

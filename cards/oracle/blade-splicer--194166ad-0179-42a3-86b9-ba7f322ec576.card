@@ -7,5 +7,8 @@
   ; When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
   ; Golems you control have first strike.
   (triggered (enters x (is this))
-    (create-tokens 1 (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
-  (static (affect (permanents (and (subtype golem) (controlled-by you))) (add-ability (keyword first-strike)))))
+    (create-tokens 1
+      (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
+  (static
+    (affect (permanents (and (subtype golem) (controlled-by you)))
+      (add-ability (keyword first-strike)))))

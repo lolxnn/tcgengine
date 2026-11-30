@@ -9,4 +9,9 @@
   (keyword infect)
   (triggered (step-begins upkeep :of you)
     (create-tokens (sum-over p (opponents) (counters p poison))
-      (token "Phyrexian Insect" (types creature) (subtypes phyrexian insect) (colors green) (pt 1 1) (keyword infect)))))
+      (token "Phyrexian Insect"
+        (types creature)
+        (subtypes phyrexian insect)
+        (colors green)
+        (pt 1 1)
+        (keyword infect)))))

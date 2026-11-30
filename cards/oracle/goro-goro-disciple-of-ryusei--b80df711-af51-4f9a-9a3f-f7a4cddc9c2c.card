@@ -7,7 +7,15 @@
   (pt 2 2)
   ; {R}: Creatures you control gain haste until end of turn.
   (activated (cost {R})
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste)))))
   ; {3}{R}{R}: Create a 5/5 red Dragon Spirit creature token with flying. Activate only if you control an attacking modified creature.
-  (activated (cost {3}{R}{R}) :if (exists (permanents (and creature attacking modified (controlled-by you))))
-    (create-tokens 1 (token "Dragon Spirit" (types creature) (subtypes dragon spirit) (colors red) (pt 5 5) (keyword flying)))))
+  (activated (cost {3}{R}{R})
+    :if (exists (permanents (and creature attacking modified (controlled-by you))))
+    (create-tokens 1
+      (token "Dragon Spirit"
+        (types creature)
+        (subtypes dragon spirit)
+        (colors red)
+        (pt 5 5)
+        (keyword flying)))))

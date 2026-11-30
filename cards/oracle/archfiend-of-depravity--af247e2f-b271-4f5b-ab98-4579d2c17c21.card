@@ -9,5 +9,7 @@
   ; At the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.
   ; (The end step's player is the active player, 500.1.)
   (triggered (step-begins end :of (opponents))
-    (choose kept (permanents (and creature (controlled-by (active-player)))) :by (active-player) :up-to 2)
+    (choose kept (permanents (and creature (controlled-by (active-player))))
+      :by (active-player)
+      :up-to 2)
     (sacrifice (permanents (and creature (controlled-by (active-player)) (not (is kept)))))))

@@ -5,8 +5,6 @@
   ; At the beginning of each player's upkeep, this enchantment deals 1 damage to them.
   (triggered (step-begins upkeep) (damage this 1 (active-player)))
   ; Whenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player.
-  (triggered (casts s any :caster p) :if (= (mana-spent s) 0)
-    (damage this 5 p))
+  (triggered (casts s any :caster p) :if (= (mana-spent s) 0) (damage this 5 p))
   ; {R}: Your opponents can't gain life this turn.
-  (activated (cost {R})
-    (effect :end-of-turn (affect (opponents) (cant-gain-life)))))
+  (activated (cost {R}) (effect :end-of-turn (affect (opponents) (cant-gain-life)))))

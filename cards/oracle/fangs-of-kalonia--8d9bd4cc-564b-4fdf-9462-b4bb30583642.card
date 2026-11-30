@@ -11,5 +11,7 @@
   ; Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {4}{G}{G})
   (spell :via overload
-    (as g (together (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1))))
+    (as g
+      (together
+        (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1))))
     (together (for-each c g (double-counters c +1/+1)))))

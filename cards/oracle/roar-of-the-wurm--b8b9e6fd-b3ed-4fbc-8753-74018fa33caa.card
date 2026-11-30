@@ -3,7 +3,6 @@
   (cost {6}{G})
   (types sorcery)
   ; Create a 6/6 green Wurm creature token.
-  (spell
-    (create-tokens 1 (token "Wurm" (types creature) (subtypes wurm) (colors green) (pt 6 6))))
+  (spell (create-tokens 1 (token "Wurm" (types creature) (subtypes wurm) (colors green) (pt 6 6))))
   ; Flashback {3}{G}
   (keyword flashback {3}{G}))

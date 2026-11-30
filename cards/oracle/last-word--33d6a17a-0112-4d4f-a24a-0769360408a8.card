@@ -5,4 +5,6 @@
   ; This spell can't be countered.
   (static :zone stack (affect this (cant-be-countered)))
   ; Counter target spell.
-  (spell (target s (spells)) (counter s)))
+  (spell
+    (target s (spells))
+    (counter s)))

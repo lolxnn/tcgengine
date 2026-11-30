@@ -2,9 +2,12 @@
   (oracle-id "c733873e-77db-471f-8061-139db24f7e7c")
   (types land)
   ; {T}: Add {U}. This land deals 1 damage to you.
-  (activated (cost (tap)) (add-mana you {U}) (damage this 1 you))
+  (activated (cost (tap))
+    (add-mana you {U})
+    (damage this 1 you))
   ; Threshold — {U}, {T}, Sacrifice this land: Target player draws three cards, then discards three cards. Activate only if there are seven or more cards in your graveyard.
-  (activated (cost {U} (tap) (sacrifice s (permanents (is this)))) :if (>= (count (cards-in you graveyard any)) 7)
+  (activated (cost {U} (tap) (sacrifice s (permanents (is this))))
+    :if (>= (count (cards-in you graveyard any)) 7)
     (target p (players))
     (draw p 3)
     (choose d (cards-in p hand) :by p :count 3 :hidden)

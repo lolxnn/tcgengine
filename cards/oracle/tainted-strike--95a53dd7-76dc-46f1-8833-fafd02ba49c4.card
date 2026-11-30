@@ -3,5 +3,6 @@
   (cost {B})
   (types instant)
   ; Target creature gets +1/+0 and gains infect until end of turn.
-  (spell (target t creature-permanent)
+  (spell
+    (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword infect))))))

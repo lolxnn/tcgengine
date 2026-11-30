@@ -9,8 +9,7 @@
     (choose c (objects library (and (is top) land)) :by you :up-to 1)
     (if (> (count c) 0)
       (move c :to battlefield :tapped)
-      :else
-      (choose d top :by you)
+      :else (choose d top :by you)
       (move d :to hand))
     (let rest (objects library (is top)))
     (choose-random order rest :count (count rest))

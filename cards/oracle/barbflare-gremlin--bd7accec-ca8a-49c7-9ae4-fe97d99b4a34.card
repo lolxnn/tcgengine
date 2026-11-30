@@ -8,7 +8,6 @@
   (keyword first-strike)
   (keyword haste)
   ; Whenever a player taps a land for mana, if this creature is tapped, that player adds one mana of any type that land produced. Then that land deals 1 damage to that player.
-  (triggered (becomes-tapped x land :for-mana :by (p (players)))
-    :if (holds this tapped)
+  (triggered (becomes-tapped x land :for-mana :by (p (players))) :if (holds this tapped)
     (add-mana p (one-of-tapped-for x))
     (damage x 1 p)))

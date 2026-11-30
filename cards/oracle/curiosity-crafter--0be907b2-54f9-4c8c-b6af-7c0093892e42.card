@@ -9,5 +9,7 @@
   ; You have no maximum hand size.
   (static (affect you (no-max-hand-size)))
   ; Whenever a creature token you control deals combat damage to a player, draw a card.
-  (triggered (dealt-damage :source (s (and creature token (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature token (controlled-by you)))
+      :to-player (p (players))
+      :combat)
     (draw you 1)))

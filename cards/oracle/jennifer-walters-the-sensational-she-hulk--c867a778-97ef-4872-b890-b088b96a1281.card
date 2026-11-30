@@ -9,8 +9,7 @@
   ; Your opponents can't cast spells during your turn.
   (static :if (your-turn) (affect (opponents) (cant-cast any)))
   ; {3}{G}{W}{W}: Transform Jennifer Walters. Activate only as a sorcery.
-  (activated (cost {3}{G}{W}{W}) :sorcery
-    (transform this))
+  (activated (cost {3}{G}{W}{W}) :sorcery (transform this))
   (back-face "The Sensational She-Hulk"
     (cost {3}{G}{W}{W})
     (supertypes legendary)
@@ -24,7 +23,8 @@
     (static :if (your-turn) (affect (opponents) (cant-cast any)))
     ; Whenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn.
     ; (Once for each creature dealt damage at the same time, with the damage from all its sources.)
-    (triggered (one-or-more (dealt-damage :to-object (o (and creature (controlled-by you)))) :each-object :total n)
+    (triggered (one-or-more (dealt-damage :to-object (o (and creature (controlled-by you))))
+        :each-object :total n)
       :do-once-each-turn
       (target t any-target)
       (may :by you (damage this n t)))))

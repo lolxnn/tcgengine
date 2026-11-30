@@ -3,6 +3,9 @@
   (cost {2}{G})
   (types sorcery)
   ; Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
-  (spell (search c you library (and land (supertype basic)) 1) (move c :to battlefield :tapped) (shuffle you))
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
   ; Flashback {4}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
   (keyword flashback {4}{G}))

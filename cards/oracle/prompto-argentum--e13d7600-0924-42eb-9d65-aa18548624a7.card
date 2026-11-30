@@ -8,5 +8,4 @@
   ; Haste
   (keyword haste)
   ; Selfie Shot — Whenever you cast a noncreature spell, if at least four mana was spent to cast it, create a Treasure token.
-  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4)
-    (create-treasures 1)))
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 4) (create-treasures 1)))

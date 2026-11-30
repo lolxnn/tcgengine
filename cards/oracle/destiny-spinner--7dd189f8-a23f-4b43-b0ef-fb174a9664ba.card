@@ -12,5 +12,8 @@
     (target t (permanents (and land (controlled-by you))))
     (let n (count (permanents (and enchantment (controlled-by you)))))
     (effect :end-of-turn
-      (affect t (add-types creature) (add-subtypes elemental) (set-base-pt n n)
-        (add-ability (keyword trample)) (add-ability (keyword haste))))))
+      (affect t (add-types creature)
+        (add-subtypes elemental)
+        (set-base-pt n n)
+        (add-ability (keyword trample))
+        (add-ability (keyword haste))))))

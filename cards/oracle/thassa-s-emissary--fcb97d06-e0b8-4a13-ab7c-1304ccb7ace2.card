@@ -7,7 +7,8 @@
   ; Bestow {5}{U}
   (bestow (cost {5}{U}))
   ; Whenever this creature or enchanted creature deals combat damage to a player, draw a card.
-  (triggered (dealt-damage :source (s (or (is this) (is (enchanted)))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (or (is this) (is (enchanted)))) :to-player (p (players))
+      :combat)
     (draw you 1))
   ; Enchanted creature gets +3/+3.
   (static (affect (enchanted) (modify-pt 3 3))))

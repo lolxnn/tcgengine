@@ -9,5 +9,4 @@
   ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
   (keyword lifelink)
   ; At the beginning of your upkeep, if you have 40 or more life, you win the game.
-  (triggered (step-begins upkeep :of you) :if (>= (life you) 40)
-    (win-game you)))
+  (triggered (step-begins upkeep :of you) :if (>= (life you) 40) (win-game you)))

@@ -10,5 +10,7 @@
     (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 1)))
   ; 12+ | Flying, lifelink [3/5]
   (static :if (>= (counters this charge) 12)
-    (affect this (add-types creature) (set-base-pt 3 5)
-      (add-ability (keyword flying)) (add-ability (keyword lifelink)))))
+    (affect this (add-types creature)
+      (set-base-pt 3 5)
+      (add-ability (keyword flying))
+      (add-ability (keyword lifelink)))))

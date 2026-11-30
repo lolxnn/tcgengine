@@ -6,4 +6,6 @@
   ; Equipped creature gets +1/+2 and has hexproof.
   (static (affect (enchanted) (modify-pt 1 2) (add-ability (keyword hexproof))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

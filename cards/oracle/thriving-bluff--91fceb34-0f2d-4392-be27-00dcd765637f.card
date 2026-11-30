@@ -5,12 +5,18 @@
   ; (Remembered as one more than its place: 1 white, 2 blue, 3 black, 4 green; 0
   ; means no color was chosen.)
   (static (replace (enters h (is this)) (modify tapped)))
-  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :options ("white" "blue" "black" "green")) (remember (+ k 1)))))
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose-number k :by you :options ("white" "blue" "black" "green"))
+        (remember (+ k 1)))))
   ; {T}: Add {R} or one mana of the chosen color.
   ; (With no color chosen, only {R}.)
   (activated (cost (tap))
-    (if (= (chosen) 1) (add-mana you (color-mana {R} 0))
-      :else (if (= (chosen) 2) (add-mana you (color-mana {R} 1))
-        :else (if (= (chosen) 3) (add-mana you (color-mana {R} 2))
-          :else (if (= (chosen) 4) (add-mana you (color-mana {R} 4))
-            :else (add-mana you {R})))))))
+    (if (= (chosen) 1)
+      (add-mana you (color-mana {R} 0))
+      :else (if (= (chosen) 2)
+        (add-mana you (color-mana {R} 1))
+        :else (if (= (chosen) 3)
+          (add-mana you (color-mana {R} 2))
+          :else (if (= (chosen) 4) (add-mana you (color-mana {R} 4)) :else (add-mana you {R})))))))

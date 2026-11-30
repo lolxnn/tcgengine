@@ -5,7 +5,8 @@
   (subtypes class)
   ; When this Class enters, create a 1/1 blue and red Otter creature token with prowess.
   (triggered (enters x (is this))
-    (create-tokens 1 (token "Otter" (types creature) (subtypes otter) (colors blue red) (pt 1 1) (keyword prowess))))
+    (create-tokens 1
+      (token "Otter" (types creature) (subtypes otter) (colors blue red) (pt 1 1) (keyword prowess))))
   ; {3}{U}: Level 2
   (class-level 2 (cost {3}{U})
     ; When this Class becomes level 2, return target instant or sorcery card from your graveyard to your hand.
@@ -16,4 +17,10 @@
   (class-level 3 (cost {5}{U})
     ; Whenever you cast an instant or sorcery spell, create a 1/1 blue and red Otter creature token with prowess.
     (triggered (casts s (or instant sorcery) :by you)
-      (create-tokens 1 (token "Otter" (types creature) (subtypes otter) (colors blue red) (pt 1 1) (keyword prowess))))))
+      (create-tokens 1
+        (token "Otter"
+          (types creature)
+          (subtypes otter)
+          (colors blue red)
+          (pt 1 1)
+          (keyword prowess))))))

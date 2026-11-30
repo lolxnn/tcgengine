@@ -13,4 +13,5 @@
   (triggered (performs x (and creature (controlled-by you)) :action connive)
     (as paid (pay (cost {1}) :by you :optional))
     (if paid
-      (create-tokens 1 (token "Robot Villain" (types artifact creature) (subtypes robot villain) (pt 2 2))))))
+      (create-tokens 1
+        (token "Robot Villain" (types artifact creature) (subtypes robot villain) (pt 2 2))))))

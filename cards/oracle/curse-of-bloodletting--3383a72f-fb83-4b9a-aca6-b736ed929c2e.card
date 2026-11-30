@@ -6,5 +6,5 @@
   ; Enchant player
   (enchant player)
   ; If a source would deal damage to enchanted player, it deals double that damage to that player instead.
-  (static (replace (dealt-damage :to-player (p (enchanted-player)) :amount n)
-    (modify (amount (* 2 n))))))
+  (static
+    (replace (dealt-damage :to-player (p (enchanted-player)) :amount n) (modify (amount (* 2 n))))))

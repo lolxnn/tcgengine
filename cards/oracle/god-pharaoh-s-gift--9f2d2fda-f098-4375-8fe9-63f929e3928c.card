@@ -6,5 +6,6 @@
   (triggered (step-begins beginning-of-combat :of you)
     (as paid (pay (cost (exile-from c (cards-in you graveyard creature))) :by you :optional))
     (if paid
-      (as t (create-token-copy c :except ((set-base-pt 4 4) (set-colors black) (set-subtypes zombie))))
+      (as t
+        (create-token-copy c :except ((set-base-pt 4 4) (set-colors black) (set-subtypes zombie))))
       (effect :end-of-turn (affect t (add-ability (keyword haste)))))))

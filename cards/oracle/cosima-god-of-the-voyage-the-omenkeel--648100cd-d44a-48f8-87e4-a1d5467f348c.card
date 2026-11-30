@@ -13,8 +13,7 @@
       (as e (exile this))
       (effect :forever
         (affect e
-          (add-ability
-            (triggered (enters l (and land (controlled-by you))) :zone exile
+          (add-ability (triggered (enters l (and land (controlled-by you))) :zone exile
               :if (holds this (in-zone exile))
               (as did (may :by you (put-counters this voyage 1)))
               (if (not did)
@@ -28,7 +27,9 @@
     (subtypes vehicle)
     (pt 3 3)
     ; Whenever a Vehicle you control deals combat damage to a player, that player exiles that many cards from the top of their library. You may play lands from among those cards for as long as they remain exiled.
-    (triggered (dealt-damage :source (s (and (subtype vehicle) (controlled-by you))) :to-player (p (players)) :combat :amount n)
+    (triggered (dealt-damage :source (s (and (subtype vehicle) (controlled-by you)))
+        :to-player (p (players))
+        :combat :amount n)
       (as e (exile (top-of-library p n)))
       (effect :forever (affect (objects exile (and (is e) land)) (may-play))))
     ; Crew 1

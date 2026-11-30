@@ -5,5 +5,4 @@
   (subtypes cat)
   (pt 2 2)
   ; Whenever this creature deals damage, you gain that much life.
-  (triggered (dealt-damage :source (s (is this)) :amount n)
-    (gain-life you n)))
+  (triggered (dealt-damage :source (s (is this)) :amount n) (gain-life you n)))

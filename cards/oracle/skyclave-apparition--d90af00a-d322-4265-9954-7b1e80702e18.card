@@ -6,7 +6,8 @@
   (pt 2 2)
   ; When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less.
   (triggered (enters x (is this))
-    (target t (permanents (and (not land) (not token) (not (controlled-by you)) (mana-value <= 4))) :up-to 1)
+    (target t (permanents (and (not land) (not token) (not (controlled-by you)) (mana-value <= 4)))
+      :up-to 1)
     (exile-linked t))
   ; When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.
   ; (Ruling: with more than one exiled card, each owner creates one token, and X is the sum of
@@ -15,4 +16,6 @@
     (let n (sum-over c (linked) (mana-value c)))
     (each-player p
       (if (exists (objects exile (and (is (linked)) (owned-by p))))
-        (create-tokens 1 (token "Illusion" (types creature) (subtypes illusion) (colors blue)) :pt (n n) :under p)))))
+        (create-tokens 1 (token "Illusion" (types creature) (subtypes illusion) (colors blue))
+          :pt (n n)
+          :under p)))))

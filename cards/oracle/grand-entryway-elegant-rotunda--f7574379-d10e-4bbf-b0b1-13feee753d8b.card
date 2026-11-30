@@ -6,7 +6,8 @@
     (subtypes room)
     ; When you unlock this door, create a 1/1 white Glimmer enchantment creature token.
     (triggered (door-unlocked x (is this))
-      (create-tokens 1 (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1)))))
+      (create-tokens 1
+        (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1)))))
   (half "Elegant Rotunda"
     (cost {2}{W})
     (types enchantment)

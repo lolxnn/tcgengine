@@ -8,8 +8,9 @@
   ; Entwine {2}{G}
   (keyword entwine (cost {2}{G}))
   (spell
-    (choose-one :entwine
-      (mode (untap (permanents (and land (controlled-by you)))))
+    (choose-one :entwine (mode (untap (permanents (and land (controlled-by you)))))
       (mode
         (effect :end-of-turn
-          (affect (permanents (and land (controlled-by you))) (add-types creature) (set-base-pt 2 2)))))))
+          (affect (permanents (and land (controlled-by you)))
+            (add-types creature)
+            (set-base-pt 2 2)))))))

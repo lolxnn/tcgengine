@@ -9,5 +9,15 @@
   (keyword lifelink)
   ; When this creature dies, create a 3/3 colorless Phyrexian Wurm artifact creature token with deathtouch and a 3/3 colorless Phyrexian Wurm artifact creature token with lifelink.
   (triggered (dies x (is this))
-    (create-tokens 1 (token "Phyrexian Wurm" (types artifact creature) (subtypes phyrexian wurm) (pt 3 3) (keyword deathtouch)))
-    (create-tokens 1 (token "Phyrexian Wurm" (types artifact creature) (subtypes phyrexian wurm) (pt 3 3) (keyword lifelink)))))
+    (create-tokens 1
+      (token "Phyrexian Wurm"
+        (types artifact creature)
+        (subtypes phyrexian wurm)
+        (pt 3 3)
+        (keyword deathtouch)))
+    (create-tokens 1
+      (token "Phyrexian Wurm"
+        (types artifact creature)
+        (subtypes phyrexian wurm)
+        (pt 3 3)
+        (keyword lifelink)))))

@@ -10,9 +10,10 @@
     (create-tokens n (token "Survivor" (types creature) (subtypes survivor) (colors red) (pt 1 1))
       :under p))
   ; Survivors your opponents control can't block, and they can't attack you or planeswalkers you control.
-  (static (affect (permanents (and creature (subtype survivor) (controlled-by (opponents))))
-    (cant-block)
-    (cant-attack :unless d (exists (except d you)))))
+  (static
+    (affect (permanents (and creature (subtype survivor) (controlled-by (opponents))))
+      (cant-block)
+      (cant-attack :unless d (exists (except d you)))))
   ; When Varchild leaves the battlefield, gain control of all Survivors.
   ; (The Survivors are fixed as the ability resolves, 611.2c.)
   (triggered (moves x (is this) :from battlefield)

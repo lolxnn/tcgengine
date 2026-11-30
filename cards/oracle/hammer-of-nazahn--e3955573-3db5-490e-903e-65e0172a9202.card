@@ -11,4 +11,6 @@
   ; Equipped creature gets +2/+0 and has indestructible.
   (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword indestructible))))
   ; Equip {4}
-  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

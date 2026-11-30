@@ -12,5 +12,9 @@
   ; blocked by non-Spirit creatures."
   (activated (cost {3}{B} (tap))
     (create-tokens 1
-      (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)
-        (static (affect this (can-block-only (subtype spirit)) (block-restriction (subtype spirit))))))))
+      (token "Spirit"
+        (types creature)
+        (subtypes spirit)
+        (pt 1 1)
+        (static
+          (affect this (can-block-only (subtype spirit)) (block-restriction (subtype spirit))))))))

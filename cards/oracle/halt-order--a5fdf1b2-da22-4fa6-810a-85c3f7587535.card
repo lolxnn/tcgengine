@@ -4,4 +4,7 @@
   (types instant)
   ; Counter target artifact spell.
   ; Draw a card.
-  (spell (target t (spells artifact)) (counter t) (draw you 1)))
+  (spell
+    (target t (spells artifact))
+    (counter t)
+    (draw you 1)))

@@ -6,4 +6,10 @@
   (pt 3 2)
   ; When this creature enters, create a 1/1 white Vampire creature token with lifelink.
   (triggered (enters x (is this))
-    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))
+    (create-tokens 1
+      (token "Vampire"
+        (types creature)
+        (subtypes vampire)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink)))))

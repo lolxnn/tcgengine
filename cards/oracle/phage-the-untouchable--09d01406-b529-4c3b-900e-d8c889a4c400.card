@@ -12,5 +12,4 @@
   (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
     (destroy o :no-regenerate))
   ; Whenever Phage deals combat damage to a player, that player loses the game.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (lose-game p)))
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) (lose-game p)))

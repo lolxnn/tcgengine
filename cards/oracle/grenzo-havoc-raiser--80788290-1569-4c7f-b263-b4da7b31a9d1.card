@@ -8,11 +8,9 @@
   ; Whenever a creature you control deals combat damage to a player, choose one —
   ; • Goad target creature that player controls.
   ; • Exile the top card of that player's library. Until end of turn, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat)
-    (choose-one
-      (mode
-        (target t (permanents (and creature (controlled-by p))))
-        (goad t))
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+      :combat)
+    (choose-one (mode (target t (permanents (and creature (controlled-by p)))) (goad t))
       (mode
         (as e (exile (top-of-library p 1)))
         (effect :end-of-turn (affect e (may-cast :from exile) (spend-mana-as any-color)))))))

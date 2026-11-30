@@ -6,6 +6,7 @@
   (pt 3 3)
   ; As long as this creature is enchanted, it gets +2/+2 and has flying, first strike, and trample.
   (static :if (exists (permanents (and (is this) enchanted)))
-    (affect this
-      (modify-pt 2 2) (add-ability (keyword flying)) (add-ability (keyword first-strike))
+    (affect this (modify-pt 2 2)
+      (add-ability (keyword flying))
+      (add-ability (keyword first-strike))
       (add-ability (keyword trample)))))

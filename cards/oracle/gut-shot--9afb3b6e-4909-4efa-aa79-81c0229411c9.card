@@ -4,4 +4,6 @@
   (types instant)
   ; ({R/P} can be paid with either {R} or 2 life.)
   ; Gut Shot deals 1 damage to any target.
-  (spell (target t any-target) (damage this 1 t)))
+  (spell
+    (target t any-target)
+    (damage this 1 t)))

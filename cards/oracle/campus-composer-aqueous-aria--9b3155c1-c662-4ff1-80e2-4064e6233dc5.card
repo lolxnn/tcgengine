@@ -14,4 +14,9 @@
     ; Create a 3/3 blue and red Elemental creature token with flying.
     (spell
       (create-tokens 1
-        (token "Elemental" (types creature) (subtypes elemental) (colors blue red) (pt 3 3) (keyword flying))))))
+        (token "Elemental"
+          (types creature)
+          (subtypes elemental)
+          (colors blue red)
+          (pt 3 3)
+          (keyword flying))))))

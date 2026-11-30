@@ -7,5 +7,7 @@
   ; Lifelink
   (keyword lifelink)
   ; {2}{W}, Exile this card from your graveyard: Create two 1/1 white Spirit creature tokens with flying. Activate only as a sorcery.
-  (activated (cost {2}{W} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard :sorcery
-    (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))
+  (activated (cost {2}{W} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+    :sorcery
+    (create-tokens 2
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

@@ -6,4 +6,6 @@
   (static :zone stack :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (cost-reduction (is this) 1))
   ; Counter target spell.
-  (spell (target t (spells)) (counter t)))
+  (spell
+    (target t (spells))
+    (counter t)))

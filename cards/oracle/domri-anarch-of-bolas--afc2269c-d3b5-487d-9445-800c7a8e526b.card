@@ -11,8 +11,7 @@
   ; (A rule effect, not a characteristic: it covers creature spells cast later this turn too, 611.2c.)
   (loyalty-ability +1
     (add-mana you (one-of R G))
-    (effect :end-of-turn
-      (affect (spells (and creature (controlled-by you))) (cant-be-countered))))
+    (effect :end-of-turn (affect (spells (and creature (controlled-by you))) (cant-be-countered))))
   ; −2: Target creature you control fights target creature you don't control.
   (loyalty-ability -2
     (target a (permanents (and creature (controlled-by you))))

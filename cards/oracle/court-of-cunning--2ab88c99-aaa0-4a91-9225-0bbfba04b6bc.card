@@ -9,5 +9,4 @@
     (target ps (players) :any-number)
     (if (is-monarch you)
       (together (for-each p ps (mill p 10)))
-      :else
-      (together (for-each p ps (mill p 2))))))
+      :else (together (for-each p ps (mill p 2))))))

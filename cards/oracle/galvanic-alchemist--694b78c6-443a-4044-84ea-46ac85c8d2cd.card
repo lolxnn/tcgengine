@@ -8,5 +8,6 @@
   (keyword soulbond)
   ; As long as this creature is paired with another creature, each of those creatures has
   ; "{2}{U}: Untap this creature."
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
-    (add-ability (activated (cost {2}{U}) (untap this))))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (activated (cost {2}{U}) (untap this))))))

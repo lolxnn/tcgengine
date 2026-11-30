@@ -1,5 +1,6 @@
 ; Teysa Karlov
-(test "Teysa Karlov: the opponent's creature dying triggers your Blood Artist twice, their own once (603.2d)"
+(test
+  "Teysa Karlov: the opponent's creature dying triggers your Blood Artist twice, their own once (603.2d)"
   (player A (hand "Shock") (battlefield "Teysa Karlov" "Blood Artist" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Blood Artist"))
   (target A (player B) (player B))
@@ -9,8 +10,10 @@
   (assert life A 21)
   (assert life B 19)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: Disciple of the Vault triggers twice for an artifact creature, once for Sol Ring (ruling)"
-  (player A (hand "Shatter" "Shatter") (battlefield "Teysa Karlov" "Disciple of the Vault" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Teysa Karlov: Disciple of the Vault triggers twice for an artifact creature, once for Sol Ring (ruling)"
+  (player A (hand "Shatter" "Shatter")
+    (battlefield "Teysa Karlov" "Disciple of the Vault" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Ornithopter" "Sol Ring"))
   (target A (player B) (player B) (player B))
   (choice A yes)
@@ -23,16 +26,21 @@
   (action 1 precombat-main A wait)
   (assert life B 17)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: creatures dying with her and Zulaport Cutthroat, each twice, hers and its own too (rulings); the opponent's Cutthroat once"
-  (player A (hand "Day of Judgment") (battlefield "Teysa Karlov" "Zulaport Cutthroat" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Teysa Karlov: creatures dying with her and Zulaport Cutthroat, each twice, hers and its own too (rulings); the opponent's Cutthroat once"
+  (player A (hand "Day of Judgment")
+    (battlefield "Teysa Karlov" "Zulaport Cutthroat" "Grizzly Bears" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (battlefield "Zulaport Cutthroat"))
   (action 1 precombat-main A cast "Day of Judgment" ())
   (action 1 precombat-main A wait)
   (assert life A 25)
   (assert life B 15)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: one put into the graveyard by the legend rule triggers Zulaport Cutthroat three times (ruling), a later death twice"
-  (player A (hand "Teysa Karlov" "Shock") (battlefield "Teysa Karlov" "Zulaport Cutthroat" "Plains" "Plains" "Swamp" "Swamp" "Mountain"))
+(test
+  "Teysa Karlov: one put into the graveyard by the legend rule triggers Zulaport Cutthroat three times (ruling), a later death twice"
+  (player A (hand "Teysa Karlov" "Shock")
+    (battlefield "Teysa Karlov" "Zulaport Cutthroat" "Plains" "Plains" "Swamp" "Swamp" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Teysa Karlov" ())
   (action 1 precombat-main A wait)
@@ -42,8 +50,11 @@
   (assert life B 15)
   (assert life A 25)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: two creatures dying at once trigger a one-or-more ability twice, not four times (603.2c, 603.2d); the opponent's don't"
-  (player A (hand "Pyroclasm" "Shock") (battlefield "Teysa Karlov" "Vengeful Townsfolk" "Memnite" "Memnite" "Mountain" "Mountain" "Mountain"))
+(test
+  "Teysa Karlov: two creatures dying at once trigger a one-or-more ability twice, not four times (603.2c, 603.2d); the opponent's don't"
+  (player A (hand "Pyroclasm" "Shock")
+    (battlefield "Teysa Karlov" "Vengeful Townsfolk" "Memnite" "Memnite" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Memnite" "Centaur Courser"))
   (action 1 precombat-main A cast "Pyroclasm" ())
   (action 1 precombat-main A wait)
@@ -53,8 +64,18 @@
   (assert graveyard B "Centaur Courser" 1)
   (assert counters "Vengeful Townsfolk" "+1/+1" 2)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: Seer of Stolen Sight triggers once for a Sol Ring alone, twice for a batch with creatures in it, all leaving together (603.2d)"
-  (player A (hand "Shatter" "Akroma's Vengeance") (battlefield "Teysa Karlov" "Seer of Stolen Sight" "Sol Ring" "Altar of the Brood" "Memnite" "Mountain" "Mountain" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Teysa Karlov: Seer of Stolen Sight triggers once for a Sol Ring alone, twice for a batch with creatures in it, all leaving together (603.2d)"
+  (player A (hand "Shatter" "Akroma's Vengeance")
+    (battlefield "Teysa Karlov" "Seer of Stolen Sight" "Sol Ring" "Altar of the Brood" "Memnite"
+      "Mountain"
+      "Mountain"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A cast "Shatter" ("Sol Ring"))
   (action 1 precombat-main A wait-one)
@@ -67,8 +88,10 @@
   (action 1 precombat-main A wait)
   (assert permanents A "Seer of Stolen Sight" 0)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: a whenever-you-sacrifice ability triggers once (ruling), Zulaport Cutthroat twice"
-  (player A (battlefield "Teysa Karlov" "Gixian Infiltrator" "Zulaport Cutthroat" "Viscera Seer" "Memnite"))
+(test
+  "Teysa Karlov: a whenever-you-sacrifice ability triggers once (ruling), Zulaport Cutthroat twice"
+  (player A
+    (battlefield "Teysa Karlov" "Gixian Infiltrator" "Zulaport Cutthroat" "Viscera Seer" "Memnite"))
   (player B)
   (choice A "Memnite")
   (action 1 precombat-main A activate "Sacrifice" ())
@@ -77,8 +100,10 @@
   (assert counters "Gixian Infiltrator" "+1/+1" 1)
   (assert life B 18)
   (stop 1 beginning-of-combat))
-(test "Teysa Karlov: a leaves-the-battlefield ability is doubled for a creature that died, not one returned to hand (ruling)"
-  (player A (hand "Shock" "Unsummon") (battlefield "Teysa Karlov" "Splinter, the Mentor" "Memnite" "Ornithopter" "Mountain" "Island"))
+(test
+  "Teysa Karlov: a leaves-the-battlefield ability is doubled for a creature that died, not one returned to hand (ruling)"
+  (player A (hand "Shock" "Unsummon")
+    (battlefield "Teysa Karlov" "Splinter, the Mentor" "Memnite" "Ornithopter" "Mountain" "Island"))
   (player B)
   (action 1 precombat-main A cast "Shock" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -88,7 +113,8 @@
   (assert permanents A "Mutagen" 3)
   (stop 1 beginning-of-combat))
 ; Butcher of Malakir
-(test "Butcher of Malakir: with Teysa Karlov one death is two sacrifices; the opponent's deaths add none"
+(test
+  "Butcher of Malakir: with Teysa Karlov one death is two sacrifices; the opponent's deaths add none"
   (player A (hand "Shock") (battlefield "Teysa Karlov" "Butcher of Malakir" "Memnite" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Ornithopter" "Serra Angel"))
   (choice B "Grizzly Bears")
@@ -99,17 +125,22 @@
   (assert graveyard B - 2)
   (assert permanents A "Butcher of Malakir" 1)
   (stop 1 beginning-of-combat))
-(test "Butcher of Malakir: dying with another creature triggers for both (ruling); indestructible creatures are sacrificed"
+(test
+  "Butcher of Malakir: dying with another creature triggers for both (ruling); indestructible creatures are sacrificed"
   (player A (battlefield "Butcher of Malakir" "Memnite"))
-  (player B (hand "Day of Judgment") (battlefield "Darksteel Myr" "Darksteel Myr" "Darksteel Myr" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Day of Judgment")
+    (battlefield "Darksteel Myr" "Darksteel Myr" "Darksteel Myr" "Plains" "Plains" "Plains" "Plains"))
   (action 2 precombat-main B cast "Day of Judgment" ())
   (action 2 precombat-main B wait)
   (assert permanents B "Darksteel Myr" 1)
   (assert graveyard A - 2)
   (stop 2 beginning-of-combat))
 ; Atsushi, the Blazing Sky
-(test "Atsushi, the Blazing Sky: with Teysa Karlov a different mode each time (ruling); the exiled cards last to the end of your next turn"
-  (player A (hand "Murder") (library "Opt" "Forest" "Swamp") (battlefield "Teysa Karlov" "Atsushi, the Blazing Sky" "Swamp" "Swamp" "Swamp"))
+(test
+  "Atsushi, the Blazing Sky: with Teysa Karlov a different mode each time (ruling); the exiled cards last to the end of your next turn"
+  (player A (hand "Murder")
+    (library "Opt" "Forest" "Swamp")
+    (battlefield "Teysa Karlov" "Atsushi, the Blazing Sky" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A "mode=1")
   (choice A "mode=2")
@@ -128,8 +159,11 @@
   (assert exile - "Swamp" 1)
   (stop 5 beginning-of-combat))
 ; Isshin, Two Heavens as One
-(test "Isshin, Two Heavens as One: Adeline not attacking makes two Humans; a becomes-tapped ability triggers once (ruling)"
-  (player A (battlefield "Isshin, Two Heavens as One" "Adeline, Resplendent Cathar" "Wanderbrine Preacher" "Memnite"))
+(test
+  "Isshin, Two Heavens as One: Adeline not attacking makes two Humans; a becomes-tapped ability triggers once (ruling)"
+  (player A
+    (battlefield "Isshin, Two Heavens as One" "Adeline, Resplendent Cathar" "Wanderbrine Preacher"
+      "Memnite"))
   (player B)
   (action 1 declare-attackers A attack "Wanderbrine Preacher")
   (action 1 declare-attackers A attack "Memnite")
@@ -138,7 +172,8 @@
   (assert permanents A "Human" 2)
   (assert pt A "Adeline, Resplendent Cathar" 6 4)
   (stop 1 end))
-(test "Isshin, Two Heavens as One: a one-or-more attack trigger with two attackers is two triggers, Anim Pakal makes one Gnome then two; the opponent's Isshin does nothing"
+(test
+  "Isshin, Two Heavens as One: a one-or-more attack trigger with two attackers is two triggers, Anim Pakal makes one Gnome then two; the opponent's Isshin does nothing"
   (player A (battlefield "Isshin, Two Heavens as One" "Anim Pakal, Thousandth Moon" "Memnite"))
   (player B (battlefield "Isshin, Two Heavens as One"))
   (action 1 declare-attackers A attack "Isshin, Two Heavens as One")
@@ -148,7 +183,8 @@
   (assert life B 13)
   (stop 1 end))
 ; Ulamog, the Ceaseless Hunger
-(test "Ulamog, the Ceaseless Hunger: with Isshin the defending player exiles forty; an empty library isn't a loss yet"
+(test
+  "Ulamog, the Ceaseless Hunger: with Isshin the defending player exiles forty; an empty library isn't a loss yet"
   (player A (battlefield "Isshin, Two Heavens as One" "Ulamog, the Ceaseless Hunger"))
   (player B (library "Opt"))
   (action 1 declare-attackers A attack "Ulamog, the Ceaseless Hunger")
@@ -157,9 +193,19 @@
   (assert life B 10)
   (assert library A 40)
   (stop 1 end))
-(test "Ulamog, the Ceaseless Hunger: countered, its cast trigger still exiles two permanents (ruling), an indestructible one too; a small library is exiled whole"
-  (player A (hand "Ulamog, the Ceaseless Hunger") (battlefield "Ulamog, the Ceaseless Hunger" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
-  (player B (hand "Counterspell") (battlefield "Darksteel Myr" "Serra Angel" "Island" "Island") (library "Opt" "Opt" "Opt") (no-library))
+(test
+  "Ulamog, the Ceaseless Hunger: countered, its cast trigger still exiles two permanents (ruling), an indestructible one too; a small library is exiled whole"
+  (player A (hand "Ulamog, the Ceaseless Hunger")
+    (battlefield "Ulamog, the Ceaseless Hunger" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
+  (player B (hand "Counterspell")
+    (battlefield "Darksteel Myr" "Serra Angel" "Island" "Island")
+    (library "Opt" "Opt" "Opt")
+    (no-library))
   (target A "Darksteel Myr" "Serra Angel")
   (action 1 precombat-main A cast "Ulamog, the Ceaseless Hunger" ())
   (action 1 precombat-main B cast "Counterspell" ("Ulamog, the Ceaseless Hunger"))
@@ -173,8 +219,14 @@
   (assert exile - "Opt" 3)
   (stop 1 end))
 ; Mirage Mirror
-(test "Mirage Mirror: activated in response to itself, the last to resolve wins; counters aren't copied; no longer has the ability; a Mirror again next turn (rulings)"
-  (player A (hand "Gaea's Gift") (battlefield "Mirage Mirror" "Grizzly Bears" "Serra Angel" "Forest" "Forest" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Mirage Mirror: activated in response to itself, the last to resolve wins; counters aren't copied; no longer has the ability; a Mirror again next turn (rulings)"
+  (player A (hand "Gaea's Gift")
+    (battlefield "Mirage Mirror" "Grizzly Bears" "Serra Angel" "Forest" "Forest" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A cast "Gaea's Gift" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -195,8 +247,10 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 2 upkeep))
 ; Awaken the Woods, Altar of the Brood, Corpse Knight
-(test "Awaken the Woods: each token triggers Corpse Knight and Altar of the Brood, the sorcery doesn't; summoning-sick, no mana this turn; they die to Pyroclasm"
-  (player A (hand "Awaken the Woods" "Llanowar Elves") (battlefield "Altar of the Brood" "Corpse Knight" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Awaken the Woods: each token triggers Corpse Knight and Altar of the Brood, the sorcery doesn't; summoning-sick, no mana this turn; they die to Pyroclasm"
+  (player A (hand "Awaken the Woods" "Llanowar Elves")
+    (battlefield "Altar of the Brood" "Corpse Knight" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Pyroclasm") (battlefield "Mountain" "Mountain"))
   (choice A "X=2")
   (action 1 precombat-main A cast "Awaken the Woods" ())
@@ -212,9 +266,22 @@
   (assert life A 20)
   (stop 2 beginning-of-combat))
 ; Staff of Compleation
-(test "Staff of Compleation: destroys your own creature under the opponent's control on their turn; untapped, draws for 4 life; no activation costing more life than you have"
-  (player A (hand "Lava Axe") (battlefield "Staff of Compleation" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
-  (player B (hand "Act of Treason" "Lava Axe" "Lava Axe" "Shock" "Shock" "Shock") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Staff of Compleation: destroys your own creature under the opponent's control on their turn; untapped, draws for 4 life; no activation costing more life than you have"
+  (player A (hand "Lava Axe")
+    (battlefield "Staff of Compleation" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
+  (player B (hand "Act of Treason" "Lava Axe" "Lava Axe" "Shock" "Shock" "Shock")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (action 2 precombat-main B cast "Act of Treason" ("Grizzly Bears"))
   (action 2 precombat-main B wait)
   (action 2 beginning-of-combat A activate "{T}, Pay 1 life" ("Grizzly Bears"))
@@ -237,8 +304,12 @@
   (assert life A 3)
   (stop 3 draw))
 ; Scroll Rack
-(test "Scroll Rack: with one card in the library you get only it, the two exiled cards go on top (ruling); the kept card stays"
-  (player A (hand "Opt" "Grizzly Bears" "Shock") (library "Swamp") (no-library) (battlefield "Scroll Rack" "Mountain"))
+(test
+  "Scroll Rack: with one card in the library you get only it, the two exiled cards go on top (ruling); the kept card stays"
+  (player A (hand "Opt" "Grizzly Bears" "Shock")
+    (library "Swamp")
+    (no-library)
+    (battlefield "Scroll Rack" "Mountain"))
   (player B)
   (choice A "Opt")
   (choice A "Grizzly Bears")
@@ -251,8 +322,11 @@
   (assert library A 2)
   (stop 1 beginning-of-combat))
 ; Ad Nauseam
-(test "Ad Nauseam: on the opponent's turn, X is 0 in the mana value, stops when you choose (rulings)"
-  (player A (hand "Ad Nauseam") (library "Serra Angel" "Forest" "Walking Ballista" "Grizzly Bears") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Ad Nauseam: on the opponent's turn, X is 0 in the mana value, stops when you choose (rulings)"
+  (player A (hand "Ad Nauseam")
+    (library "Serra Angel" "Forest" "Walking Ballista" "Grizzly Bears")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A yes)
   (choice A yes)
@@ -266,7 +340,8 @@
   (assert library A 41)
   (stop 2 beginning-of-combat))
 ; Carpet of Flowers
-(test "Carpet of Flowers: mana once used in the first main phase, no trigger in the second; declined in the first, it triggers in the second; not on the opponent's turn"
+(test
+  "Carpet of Flowers: mana once used in the first main phase, no trigger in the second; declined in the first, it triggers in the second; not on the opponent's turn"
   (player A (hand "Centaur Courser") (battlefield "Carpet of Flowers" "Island"))
   (player B (battlefield "Island" "Island" "Island"))
   (choice A yes)
@@ -289,8 +364,10 @@
   (assert permanents A "Centaur Courser" 1)
   (stop 3 end))
 ; Chronicle of Victory
-(test "Chronicle of Victory: the draw comes even if the Elf spell is countered (ruling); a Bear spell draws nothing; the opponent's Elf gets nothing"
-  (player A (hand "Chronicle of Victory" "Llanowar Elves" "Grizzly Bears") (battlefield "Fauna Shaman" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Chronicle of Victory: the draw comes even if the Elf spell is countered (ruling); a Bear spell draws nothing; the opponent's Elf gets nothing"
+  (player A (hand "Chronicle of Victory" "Llanowar Elves" "Grizzly Bears")
+    (battlefield "Fauna Shaman" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Counterspell") (battlefield "Elvish Visionary" "Island" "Island"))
   (choice A "Elf")
   (action 1 precombat-main A cast "Chronicle of Victory" ())
@@ -309,8 +386,11 @@
   (assert pt A "Grizzly Bears" 2 2)
   (stop 3 beginning-of-combat))
 ; Atarka, World Render, Bonehoard Dracosaur
-(test "Bonehoard Dracosaur: two lands make one Dinosaur and no Treasure, one may be played, in the main phase only (rulings); Atarka gives it double strike without attacking; the opponent's turn exiles nothing"
-  (player A (hand "Mountain") (library "Forest" "Swamp") (battlefield "Atarka, World Render" "Bonehoard Dracosaur"))
+(test
+  "Bonehoard Dracosaur: two lands make one Dinosaur and no Treasure, one may be played, in the main phase only (rulings); Atarka gives it double strike without attacking; the opponent's turn exiles nothing"
+  (player A (hand "Mountain")
+    (library "Forest" "Swamp")
+    (battlefield "Atarka, World Render" "Bonehoard Dracosaur"))
   (player B)
   (action 1 upkeep A wait)
   (check 1 upkeep A (assert permanents A "Dinosaur" 1))
@@ -327,8 +407,11 @@
   (assert exile - "Swamp" 1)
   (stop 3 beginning-of-combat))
 ; Binding the Old Gods
-(test "Binding the Old Gods: the opponent's permanent; a Forest card that is a creature, tapped; deathtouch for creatures you control, the Saga sacrificed"
-  (player A (hand "Binding the Old Gods") (library "Dryad Arbor" "Opt" "Opt" "Opt") (battlefield "Memnite" "Swamp" "Swamp" "Forest" "Forest"))
+(test
+  "Binding the Old Gods: the opponent's permanent; a Forest card that is a creature, tapped; deathtouch for creatures you control, the Saga sacrificed"
+  (player A (hand "Binding the Old Gods")
+    (library "Dryad Arbor" "Opt" "Opt" "Opt")
+    (battlefield "Memnite" "Swamp" "Swamp" "Forest" "Forest"))
   (player B (battlefield "Serra Angel" "Grizzly Bears"))
   (target A "Serra Angel")
   (choice A "Dryad Arbor")
@@ -346,8 +429,11 @@
   (assert has A "Dryad Arbor" "deathtouch" no)
   (stop 6 upkeep))
 ; Embercleave
-(test "Embercleave: costs {2} less with two attackers, not castable before them; first-strike and regular damage trample over a blocker"
-  (player A (hand "Embercleave") (battlefield "Memnite" "Grizzly Bears" "Savannah Lions" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Embercleave: costs {2} less with two attackers, not castable before them; first-strike and regular damage trample over a blocker"
+  (player A (hand "Embercleave")
+    (battlefield "Memnite" "Grizzly Bears" "Savannah Lions" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Ornithopter"))
   (target A "Grizzly Bears")
   (action 1 beginning-of-combat A check "Cast Embercleave" no)
@@ -361,8 +447,10 @@
   (assert mv "Embercleave" 6)
   (stop 1 end))
 ; Feign Death, Wave Goodbye
-(test "Feign Death: returns tapped with a counter; with Teysa Karlov the second trigger returns nothing more; Wave Goodbye leaves it and returns the others"
-  (player A (hand "Feign Death" "Shock" "Wave Goodbye") (battlefield "Teysa Karlov" "Memnite" "Swamp" "Mountain" "Island" "Island" "Island" "Island"))
+(test
+  "Feign Death: returns tapped with a counter; with Teysa Karlov the second trigger returns nothing more; Wave Goodbye leaves it and returns the others"
+  (player A (hand "Feign Death" "Shock" "Wave Goodbye")
+    (battlefield "Teysa Karlov" "Memnite" "Swamp" "Mountain" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Feign Death" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -377,7 +465,8 @@
   (assert hand B "Serra Angel" 1)
   (stop 1 beginning-of-combat))
 ; Flare of Denial
-(test "Flare of Denial: the Bolt's target sacrificed counters it, on the opponent's turn; a colorless creature can't pay"
+(test
+  "Flare of Denial: the Bolt's target sacrificed counters it, on the opponent's turn; a colorless creature can't pay"
   (player A (hand "Flare of Denial" "Flare of Denial") (battlefield "Storm Crow" "Memnite"))
   (player B (hand "Lightning Bolt" "Lightning Bolt") (battlefield "Mountain" "Mountain"))
   (choice A "Cast with alternative cost")
@@ -392,8 +481,10 @@
   (assert permanents A "Memnite" 1)
   (stop 2 end))
 ; Terastodon
-(test "Terastodon: an Elephant for each one put into a graveyard, for its controller, your own land too; none for the indestructible one (ruling)"
-  (player A (hand "Terastodon") (battlefield "Swamp" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Terastodon: an Elephant for each one put into a graveyard, for its controller, your own land too; none for the indestructible one (ruling)"
+  (player A (hand "Terastodon")
+    (battlefield "Swamp" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Sol Ring" "Darksteel Citadel"))
   (target A "Sol Ring" "Darksteel Citadel" "Swamp")
   (choice A yes)
@@ -406,7 +497,8 @@
   (assert pt B "Elephant" 3 3)
   (stop 1 beginning-of-combat))
 ; Koma, Cosmos Serpent
-(test "Koma, Cosmos Serpent: it can't be sacrificed itself (ruling); a Coil each upkeep; a tapped creature's abilities can't be activated this turn, next turn they can; indestructible saves it"
+(test
+  "Koma, Cosmos Serpent: it can't be sacrificed itself (ruling); a Coil each upkeep; a tapped creature's abilities can't be activated this turn, next turn they can; indestructible saves it"
   (player A (battlefield "Koma, Cosmos Serpent"))
   (player B (hand "Murder") (battlefield "Shivan Dragon" "Mountain" "Swamp" "Swamp" "Swamp"))
   (action 1 upkeep A check "Sacrifice" no)
@@ -425,7 +517,8 @@
   (assert permanents A "Koma's Coil" 2)
   (stop 4 beginning-of-combat))
 ; Iroas, God of Victory
-(test "Iroas, God of Victory: one creature can't block; blocked by two, the attacker takes no damage and deals its own; Iroas is no creature"
+(test
+  "Iroas, God of Victory: one creature can't block; blocked by two, the attacker takes no damage and deals its own; Iroas is no creature"
   (player A (battlefield "Iroas, God of Victory" "Grizzly Bears"))
   (player B (hand "Memnite") (battlefield "Savannah Lions"))
   (action 2 precombat-main B cast "Memnite" ())

@@ -3,4 +3,5 @@
   (cost {3})
   (types artifact)
   ; Sacrifice a creature: Add one mana of any color.
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) (add-mana you (one-of W U B R G))))
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

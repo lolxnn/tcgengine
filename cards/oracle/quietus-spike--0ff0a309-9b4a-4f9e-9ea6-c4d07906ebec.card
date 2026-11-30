@@ -11,4 +11,6 @@
   (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
     (lose-life p (/ (+ (life p) 1) 2)))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

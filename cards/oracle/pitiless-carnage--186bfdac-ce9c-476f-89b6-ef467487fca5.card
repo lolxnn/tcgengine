@@ -4,7 +4,9 @@
   (types sorcery)
   ; Sacrifice any number of permanents you control, then draw that many cards.
   (spell
-    (choose ss (permanents (controlled-by you)) :by you :up-to (count (permanents (controlled-by you))))
+    (choose ss (permanents (controlled-by you))
+      :by you
+      :up-to (count (permanents (controlled-by you))))
     (as sac (sacrifice ss))
     (draw you (count sac)))
   ; Plot {1}{B}{B}

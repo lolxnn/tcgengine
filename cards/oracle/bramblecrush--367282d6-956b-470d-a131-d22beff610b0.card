@@ -3,4 +3,6 @@
   (cost {2}{G}{G})
   (types sorcery)
   ; Destroy target noncreature permanent.
-  (spell (target t (permanents (not creature))) (destroy t)))
+  (spell
+    (target t (permanents (not creature)))
+    (destroy t)))

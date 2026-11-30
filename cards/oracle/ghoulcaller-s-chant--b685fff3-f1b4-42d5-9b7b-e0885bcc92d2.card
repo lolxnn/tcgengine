@@ -6,10 +6,7 @@
   ; • Return target creature card from your graveyard to your hand.
   ; • Return two target Zombie cards from your graveyard to your hand.
   (spell
-    (choose-one
-      (mode
-        (target c (cards-in you graveyard creature))
-        (move c :to hand))
+    (choose-one (mode (target c (cards-in you graveyard creature)) (move c :to hand))
       (mode
         (target zs (cards-in you graveyard (subtype zombie)) :count 2)
         (move zs :to hand)))))

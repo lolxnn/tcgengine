@@ -6,20 +6,23 @@
   (subtypes nissa)
   (loyalty 4)
   ; Landfall — Whenever a land you control enters, put a loyalty counter on Nissa.
-  (triggered (enters x (and land (controlled-by you)))
-    (put-counters this loyalty 1))
+  (triggered (enters x (and land (controlled-by you))) (put-counters this loyalty 1))
   ; +1: Untap target land you control. You may have it become a 3/3 Elemental creature with haste and menace until end of turn. It's still a land.
   (loyalty-ability +1
     (target t (permanents (and land (controlled-by you))))
     (untap t)
     (may :by you
       (effect :end-of-turn
-        (affect t (add-types creature) (add-subtypes elemental) (set-base-pt 3 3)
-          (add-ability (keyword haste)) (add-ability (keyword menace))))))
+        (affect t (add-types creature)
+          (add-subtypes elemental)
+          (set-base-pt 3 3)
+          (add-ability (keyword haste))
+          (add-ability (keyword menace))))))
   ; −5: You may put a creature card with mana value less than or equal to the number of lands you control onto the battlefield from your hand or graveyard with two +1/+1 counters on it.
   (loyalty-ability -5
     (let n (count (permanents (and land (controlled-by you)))))
-    (choose c (union (cards-in you hand (and creature (mana-value <= n)))
-                     (cards-in you graveyard (and creature (mana-value <= n))))
+    (choose c
+      (union (cards-in you hand (and creature (mana-value <= n)))
+        (cards-in you graveyard (and creature (mana-value <= n))))
       :by you :up-to 1)
     (move c :to battlefield :with-counters +1/+1 2)))

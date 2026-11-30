@@ -9,13 +9,13 @@
   (static :zone stack (affect this (cant-be-countered)))
   ; At the beginning of each upkeep, create a 3/3 blue Serpent creature token named Koma's Coil.
   (triggered (step-begins upkeep)
-    (create-tokens 1 (token "Koma's Coil" (types creature) (subtypes serpent) (colors blue) (pt 3 3))))
+    (create-tokens 1
+      (token "Koma's Coil" (types creature) (subtypes serpent) (colors blue) (pt 3 3))))
   ; Sacrifice another Serpent: Choose one —
   ; • Tap target permanent. Its activated abilities can't be activated this turn.
   ; • Koma gains indestructible until end of turn.
   (activated (cost (sacrifice s (permanents (and (subtype serpent) other (controlled-by you)))))
-    (choose-one
-      (mode
+    (choose-one (mode
         (target t (permanents))
         (tap t)
         (effect :end-of-turn (affect t (cant-activate))))

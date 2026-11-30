@@ -6,5 +6,6 @@
   (pt 2 1)
   ; Nonbasic landwalk
   ; (702.14c: can't be blocked as long as the defending player controls a nonbasic land.)
-  (static :if (exists (permanents (and land (not (supertype basic)) (controlled-by (defending-player)))))
+  (static
+    :if (exists (permanents (and land (not (supertype basic)) (controlled-by (defending-player)))))
     (affect this (unblockable))))

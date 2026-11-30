@@ -11,7 +11,8 @@
   (assert permanents B "Drudge Skeletons" 1)
   (stop 1 end))
 ; 502.1, 502.3: what phases in untaps with the rest.
-(test "Talon Gates of Madara: a tapped attacker that phased out phases in and then untaps (502.1, 502.3)"
+(test
+  "Talon Gates of Madara: a tapped attacker that phased out phases in and then untaps (502.1, 502.3)"
   (player A (hand "Talon Gates of Madara") (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Grizzly Bears"))
   (action 2 declare-attackers B attack "Grizzly Bears")
@@ -21,7 +22,8 @@
   (assert tapped - "Grizzly Bears" no)
   (assert life A 20)
   (stop 4 upkeep))
-(test "Clever Concealment: a creature tapped for convoke, phased out, untaps as it phases in (ruling)"
+(test
+  "Clever Concealment: a creature tapped for convoke, phased out, untaps as it phases in (ruling)"
   (player A (hand "Clever Concealment") (battlefield "Plains" "Plains" "Plains" "Memnite"))
   (player B)
   (action 2 upkeep A cast "Clever Concealment" ("Memnite" (skip)))

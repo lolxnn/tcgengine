@@ -7,8 +7,7 @@
   (pt 2 3)
   ; {T}: Add two mana in any combination of colors. Spend this mana only to cast creature spells or activate abilities of creature sources.
   ; (A creature source may be in any zone.)
-  (activated (cost (tap))
-    (for-each i 2 (add-mana you (one-of W U B R G) :only creature)))
+  (activated (cost (tap)) (for-each i 2 (add-mana you (one-of W U B R G) :only creature)))
   ; Whenever you cast a creature spell with power 5 or greater, put a +1/+1 counter on Gwenna and untap it.
   (triggered (casts s (and creature (power >= 5)) :by you)
     (put-counters this +1/+1 1)

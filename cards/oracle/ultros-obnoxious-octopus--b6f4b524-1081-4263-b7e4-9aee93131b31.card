@@ -11,5 +11,4 @@
     (tap t)
     (put-counters t stun 1))
   ; Whenever you cast a noncreature spell, if at least eight mana was spent to cast it, put eight +1/+1 counters on Ultros.
-  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 8)
-    (put-counters this +1/+1 8)))
+  (triggered (casts s (not creature) :by you) :if (>= (mana-spent s) 8) (put-counters this +1/+1 8)))

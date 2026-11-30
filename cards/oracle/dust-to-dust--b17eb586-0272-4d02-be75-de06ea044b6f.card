@@ -3,4 +3,6 @@
   (cost {1}{W}{W})
   (types sorcery)
   ; Exile two target artifacts.
-  (spell (target ts (permanents artifact) :count 2) (exile ts)))
+  (spell
+    (target ts (permanents artifact) :count 2)
+    (exile ts)))

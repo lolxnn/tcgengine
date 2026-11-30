@@ -5,9 +5,7 @@
   ; You may discard a Plains card rather than pay this spell's mana cost.
   ; (113.6d: it functions wherever the card could be cast from.)
   (static :zone any
-    (affect you
-      (alternative-cost (is this)
-        (cost (discard d (cards-in you hand (subtype plains)))))))
+    (affect you (alternative-cost (is this) (cost (discard d (cards-in you hand (subtype plains)))))))
   ; Destroy target artifact or enchantment.
   (spell
     (target t (permanents (or artifact enchantment)))

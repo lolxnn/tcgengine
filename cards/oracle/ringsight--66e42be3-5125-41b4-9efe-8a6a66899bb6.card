@@ -5,8 +5,9 @@
   ; The Ring tempts you. Search your library for a card that shares a color with a legendary creature you control, reveal it, put it into your hand, then shuffle.
   (spell
     (the-ring-tempts-you)
-    (as shared (for-each l (permanents (and creature (supertype legendary) (controlled-by you)))
-      (yield (cards-in you library (shares-color-with l)))))
+    (as shared
+      (for-each l (permanents (and creature (supertype legendary) (controlled-by you)))
+        (yield (cards-in you library (shares-color-with l)))))
     (search c you library (is shared) 1)
     (reveal c)
     (move c :to hand)

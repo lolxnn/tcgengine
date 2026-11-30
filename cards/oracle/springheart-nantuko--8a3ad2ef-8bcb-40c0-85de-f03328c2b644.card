@@ -15,6 +15,10 @@
       (as paid (pay (cost {1}{G}) :by you :optional))
       (if paid
         (as made (create-token-copy c))
-        (if (= (count made) 0) (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
-        :else (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
-      :else (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))))
+        (if (= (count made) 0)
+          (create-tokens 1
+            (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
+        :else (create-tokens 1
+          (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))
+      :else (create-tokens 1
+        (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))))

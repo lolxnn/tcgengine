@@ -5,4 +5,6 @@
   ; Creatures you control have hexproof.
   (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword hexproof))))
   ; {1}{G}: Regenerate target creature.
-  (activated (cost {1}{G}) (target t creature-permanent) (regenerate t)))
+  (activated (cost {1}{G})
+    (target t creature-permanent)
+    (regenerate t)))

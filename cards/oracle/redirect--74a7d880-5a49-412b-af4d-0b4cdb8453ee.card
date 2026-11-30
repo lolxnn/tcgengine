@@ -3,4 +3,6 @@
   (cost {U}{U})
   (types instant)
   ; You may choose new targets for target spell.
-  (spell (target t (spells)) (choose-new-targets t)))
+  (spell
+    (target t (spells))
+    (choose-new-targets t)))

@@ -10,7 +10,6 @@
       (search c you library (and land (supertype basic)) 3)
       (move c :to battlefield :tapped)
       (shuffle you)
-      :else
-      (search d you library (and land (supertype basic)) 2)
+      :else (search d you library (and land (supertype basic)) 2)
       (move d :to battlefield :tapped)
       (shuffle you))))

@@ -13,7 +13,8 @@
   (keyword ward (cost (sacrifice c (permanents (controlled-by you)) :count 2)))
   ; Ulamog enters with a number of +1/+1 counters on it equal to the greatest mana value among
   ; cards in exile.
-  (static (replace (enters h (is this))
-    (modify (with-counters +1/+1 (max-over c (objects exile any) (mana-value c))))))
+  (static
+    (replace (enters h (is this))
+      (modify (with-counters +1/+1 (max-over c (objects exile any) (mana-value c))))))
   ; Ulamog has annihilator X, where X is the number of +1/+1 counters on it.
   (static (affect this (add-ability (keyword annihilator (counters this +1/+1))))))

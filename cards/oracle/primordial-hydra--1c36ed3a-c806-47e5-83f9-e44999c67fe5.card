@@ -9,4 +9,5 @@
   ; At the beginning of your upkeep, double the number of +1/+1 counters on this creature.
   (triggered (step-begins upkeep :of you) (double-counters this +1/+1))
   ; This creature has trample as long as it has ten or more +1/+1 counters on it.
-  (static (affect (permanents (and (is this) (counters +1/+1 >= 10))) (add-ability (keyword trample)))))
+  (static
+    (affect (permanents (and (is this) (counters +1/+1 >= 10))) (add-ability (keyword trample)))))

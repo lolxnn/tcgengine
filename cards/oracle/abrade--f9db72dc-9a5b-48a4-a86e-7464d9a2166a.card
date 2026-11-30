@@ -6,6 +6,7 @@
   ; • Abrade deals 3 damage to target creature.
   ; • Destroy target artifact.
   (spell
-    (choose-one
-      (mode (target t creature-permanent) (damage this 3 t))
-      (mode (target a (permanents artifact)) (destroy a)))))
+    (choose-one (mode (target t creature-permanent) (damage this 3 t))
+      (mode
+        (target a (permanents artifact))
+        (destroy a)))))

@@ -7,4 +7,6 @@
     (target t (permanents (or creature planeswalker)))
     (let p (controller-of t))
     (exile t)
-    (create-tokens 1 (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying)) :under p)))
+    (create-tokens 1
+      (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying))
+      :under p)))

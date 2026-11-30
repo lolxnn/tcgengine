@@ -4,7 +4,8 @@
   (types sorcery)
   ; Create two 1/1 blue Bird creature tokens with flying. Take an extra turn after this one. Exile Alrund's Epiphany.
   (spell
-    (create-tokens 2 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 1 1) (keyword flying)))
+    (create-tokens 2
+      (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 1 1) (keyword flying)))
     (extra-turn you)
     (move this :to exile))
   ; Foretell {4}{U}{U}

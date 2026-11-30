@@ -3,4 +3,6 @@
   (cost {3}{W}{W})
   (types instant)
   ; Put target artifact, creature, or enchantment on top of its owner's library.
-  (spell (target t (permanents (or artifact creature enchantment))) (move t :to library)))
+  (spell
+    (target t (permanents (or artifact creature enchantment)))
+    (move t :to library)))

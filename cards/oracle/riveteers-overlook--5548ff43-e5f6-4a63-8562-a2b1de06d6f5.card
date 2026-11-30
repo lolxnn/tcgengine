@@ -5,8 +5,9 @@
   (triggered (enters x (is this))
     (as s (sacrifice this))
     (if (exists s)
-      (reflexive
-        (search c you library (and (supertype basic) (or (subtype swamp) (subtype mountain) (subtype forest))) 1)
+      (reflexive (search c you library
+          (and (supertype basic) (or (subtype swamp) (subtype mountain) (subtype forest)))
+          1)
         (move c :to battlefield :tapped)
         (shuffle you)
         (gain-life you 1)))))

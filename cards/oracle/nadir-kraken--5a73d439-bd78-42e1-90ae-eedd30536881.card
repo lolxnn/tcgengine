@@ -9,4 +9,5 @@
     (as paid (pay (cost {1}) :by you :optional))
     (if paid
       (put-counters this +1/+1 1)
-      (create-tokens 1 (token "Tentacle" (types creature) (subtypes tentacle) (colors blue) (pt 1 1))))))
+      (create-tokens 1
+        (token "Tentacle" (types creature) (subtypes tentacle) (colors blue) (pt 1 1))))))

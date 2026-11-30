@@ -5,7 +5,8 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own have "Whenever an artifact or creature you control is put into a graveyard from the battlefield, each opponent loses 1 life."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability
-      (triggered (moves x (and (or artifact creature) (controlled-by you)) :from battlefield :to graveyard)
-        (together (for-each o (opponents) (lose-life o 1))))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (moves x (and (or artifact creature) (controlled-by you))
+            :from battlefield :to graveyard)
+          (together (for-each o (opponents) (lose-life o 1))))))))

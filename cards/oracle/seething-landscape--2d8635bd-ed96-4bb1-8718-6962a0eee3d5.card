@@ -5,7 +5,9 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}, Sacrifice this land: Search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.
   (activated (cost (tap) (sacrifice s (permanents (is this))))
-    (search c you library (and (supertype basic) (or (subtype island) (subtype swamp) (subtype mountain))) 1)
+    (search c you library
+      (and (supertype basic) (or (subtype island) (subtype swamp) (subtype mountain)))
+      1)
     (move c :to battlefield :tapped)
     (shuffle you))
   ; Cycling {U}{B}{R} ({U}{B}{R}, Discard this card: Draw a card.)

@@ -1,7 +1,10 @@
 ; Torment of Hailfire
-(test "Torment of Hailfire: X=5 with mixed choices: an Aura is sacrificed after its creature, Blood Artist sees only the deaths before and its own (rulings)"
-  (player A (hand "Torment of Hailfire") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
-  (player B (hand "Rancor" "Sol Ring") (battlefield "Forest" "Memnite" "Blood Artist" "Ornithopter"))
+(test
+  "Torment of Hailfire: X=5 with mixed choices: an Aura is sacrificed after its creature, Blood Artist sees only the deaths before and its own (rulings)"
+  (player A (hand "Torment of Hailfire")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Rancor" "Sol Ring")
+    (battlefield "Forest" "Memnite" "Blood Artist" "Ornithopter"))
   (action 2 precombat-main B cast "Rancor" ("Memnite"))
   (action 2 precombat-main B wait)
   (action 2 precombat-main B land "Mountain")
@@ -24,7 +27,8 @@
   (assert life A 18)
   (assert life B 19)
   (stop 3 end))
-(test "Torment of Hailfire: a land creature is no nonland permanent: with only lands and no hand, 3 life each time"
+(test
+  "Torment of Hailfire: a land creature is no nonland permanent: with only lands and no hand, 3 life each time"
   (player A (hand "Torment of Hailfire") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Memnite"))
   (player B (battlefield "Dryad Arbor" "Forest"))
   (action 1 precombat-main A cast "Torment of Hailfire" ())
@@ -45,8 +49,11 @@
   (assert pt A "Wall of Stone" -2 2)
   (assert has A "Wall of Stone" "defender" yes)
   (stop 1 precombat-main))
-(test "Saw in Half: the controller, not the owner, gets the tokens; Tarmogoyf's last power and toughness are used and its ability isn't copied (rulings)"
-  (player A (hand "Saw in Half" "Act of Treason") (graveyard "Forest" "Divination" "Sol Ring") (battlefield "Swamp" "Swamp" "Swamp" "Mountain" "Mountain" "Mountain"))
+(test
+  "Saw in Half: the controller, not the owner, gets the tokens; Tarmogoyf's last power and toughness are used and its ability isn't copied (rulings)"
+  (player A (hand "Saw in Half" "Act of Treason")
+    (graveyard "Forest" "Divination" "Sol Ring")
+    (battlefield "Swamp" "Swamp" "Swamp" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Tarmogoyf"))
   (check 1 upkeep A (assert pt B "Tarmogoyf" 3 4))
   (action 1 precombat-main A cast "Act of Treason" ("Tarmogoyf"))
@@ -59,7 +66,8 @@
   (assert has A "Tarmogoyf" "haste" no)
   (stop 1 end))
 (test "Saw in Half: exiled instead of dying, or indestructible: no tokens (ruling)"
-  (player A (hand "Saw in Half" "Saw in Half") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Saw in Half" "Saw in Half")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Rest in Peace" "Centaur Courser" "Darksteel Myr"))
   (action 1 precombat-main A cast "Saw in Half" ("Centaur Courser"))
   (action 1 precombat-main A wait)
@@ -71,8 +79,11 @@
   (assert permanents A - 6)
   (stop 1 end))
 ; Thespian's Stage
-(test "Thespian's Stage: copies a second time, and a Stage copying that copy has the ability too (707.9b)"
-  (player A (battlefield "Thespian's Stage" "Thespian's Stage" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Thespian's Stage: copies a second time, and a Stage copying that copy has the ability too (707.9b)"
+  (player A
+    (battlefield "Thespian's Stage" "Thespian's Stage" "Island" "Island" "Island" "Island" "Island"
+      "Island"))
   (player B (battlefield "Swamp" "Evolving Wilds"))
   (action 1 precombat-main A activate "{2}, {T}" ("Swamp"))
   (action 1 precombat-main A wait)
@@ -96,8 +107,11 @@
   (assert permanents A - 8)
   (stop 5 end))
 ; Ozolith, the Shattered Spire
-(test "Ozolith, the Shattered Spire: a copy of it entering with a counter doesn't add one to itself, the first does; two add two (rulings)"
-  (player A (hand "Spark Double" "Walking Ballista") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "March of the Machines" "Ozolith, the Shattered Spire"))
+(test
+  "Ozolith, the Shattered Spire: a copy of it entering with a counter doesn't add one to itself, the first does; two add two (rulings)"
+  (player A (hand "Spark Double" "Walking Ballista")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "March of the Machines"
+      "Ozolith, the Shattered Spire"))
   (player B)
   (action 1 precombat-main A cast "Spark Double" ())
   (choice A yes)
@@ -110,8 +124,11 @@
   (choice A "X=1")
   (assert counters "Walking Ballista" "+1/+1" 3)
   (stop 1 end))
-(test "Ozolith, the Shattered Spire: on itself, not a creature, Hardened Scales doesn't add; zero counters stay zero; with one, both add"
-  (player A (hand "Walking Ballista" "Walking Ballista") (battlefield "Ozolith, the Shattered Spire" "Hardened Scales" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Ozolith, the Shattered Spire: on itself, not a creature, Hardened Scales doesn't add; zero counters stay zero; with one, both add"
+  (player A (hand "Walking Ballista" "Walking Ballista")
+    (battlefield "Ozolith, the Shattered Spire" "Hardened Scales" "Forest" "Forest" "Forest"
+      "Forest"))
   (player B (hand "Walking Ballista") (battlefield "Forest" "Forest"))
   (action 1 precombat-main A activate "{1}{G}, {T}" ("Ozolith, the Shattered Spire"))
   (action 1 precombat-main A wait)
@@ -139,9 +156,11 @@
   (assert hand B "Memnite" 1)
   (assert permanents B "Ornithopter" 1)
   (stop 1 end))
-(test "Archdruid's Charm: your creature changed control, so it is illegal: no counter and no damage (ruling)"
+(test
+  "Archdruid's Charm: your creature changed control, so it is illegal: no counter and no damage (ruling)"
   (player A (hand "Archdruid's Charm") (battlefield "Forest" "Forest" "Forest" "Grizzly Bears"))
-  (player B (hand "Act of Aggression") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Serra Angel"))
+  (player B (hand "Act of Aggression")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Serra Angel"))
   (action 1 precombat-main A cast "Archdruid's Charm" ("Grizzly Bears" "Serra Angel"))
   (choice A "mode=2")
   (action 1 precombat-main B cast "Act of Aggression" ("Grizzly Bears"))
@@ -152,8 +171,10 @@
   (assert counters "Grizzly Bears" "+1/+1" 0)
   (stop 1 end))
 ; Talon Gates of Madara
-(test "Talon Gates of Madara: activated twice from the hand, put onto the battlefield once; the land drop is still there (ruling)"
-  (player A (hand "Talon Gates of Madara" "Forest") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Talon Gates of Madara: activated twice from the hand, put onto the battlefield once; the land drop is still there (ruling)"
+  (player A (hand "Talon Gates of Madara" "Forest")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Grizzly Bears" "Centaur Courser"))
   (action 1 precombat-main A activate "{4}" ())
   (action 1 precombat-main A activate "{4}" ())
@@ -168,7 +189,8 @@
   (assert permanents B "Centaur Courser" 1)
   (assert permanents A "Forest" 9)
   (stop 1 end))
-(test "Talon Gates of Madara: an attacker phases out of combat with its Aura, and both are back in its controller's untap step (rulings)"
+(test
+  "Talon Gates of Madara: an attacker phases out of combat with its Aura, and both are back in its controller's untap step (rulings)"
   (player A (hand "Talon Gates of Madara") (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Rancor") (battlefield "Forest" "Serra Angel"))
   (action 2 precombat-main B cast "Rancor" ("Serra Angel"))
@@ -186,9 +208,14 @@
   (assert life A 14)
   (stop 4 end))
 ; Altar of Dementia
-(test "Altar of Dementia: a negative power mills nothing; a power above the library's size mills it all, and nobody loses yet"
-  (player A (hand "Giant Growth") (battlefield "Forest" "Altar of Dementia" "Wall of Stone" "Serra Angel"))
-  (player B (hand "Dismember") (battlefield "Swamp" "Swamp" "Swamp") (library "Island" "Island" "Island" "Island" "Island") (no-library))
+(test
+  "Altar of Dementia: a negative power mills nothing; a power above the library's size mills it all, and nobody loses yet"
+  (player A (hand "Giant Growth")
+    (battlefield "Forest" "Altar of Dementia" "Wall of Stone" "Serra Angel"))
+  (player B (hand "Dismember")
+    (battlefield "Swamp" "Swamp" "Swamp")
+    (library "Island" "Island" "Island" "Island" "Island")
+    (no-library))
   (action 1 upkeep B cast "Dismember" ("Wall of Stone"))
   (check 1 precombat-main A (assert pt A "Wall of Stone" -5 3))
   (action 1 precombat-main A activate "Sacrifice" ((player B)))
@@ -205,8 +232,10 @@
   (assert life B 16)
   (stop 1 end))
 ; Unbreakable Formation
-(test "Unbreakable Formation: only your own main phase counts, and only creatures there as it resolves (rulings)"
-  (player A (hand "Unbreakable Formation" "Unbreakable Formation" "Ornithopter") (battlefield "Plains" "Plains" "Plains" "Grizzly Bears"))
+(test
+  "Unbreakable Formation: only your own main phase counts, and only creatures there as it resolves (rulings)"
+  (player A (hand "Unbreakable Formation" "Unbreakable Formation" "Ornithopter")
+    (battlefield "Plains" "Plains" "Plains" "Grizzly Bears"))
   (player B (hand "Day of Judgment") (battlefield "Plains" "Plains" "Plains" "Plains" "Memnite"))
   (action 1 precombat-main A cast "Unbreakable Formation" ())
   (action 1 precombat-main A wait)
@@ -226,9 +255,13 @@
   (assert graveyard B "Memnite" 1)
   (stop 4 end))
 ; Reprieve
-(test "Reprieve: two of them on one spell, only one resolves and draws; a spell cast with flashback is exiled (702.34a)"
-  (player A (hand "Reprieve" "Reprieve" "Reprieve") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Divination") (graveyard "Think Twice") (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Reprieve: two of them on one spell, only one resolves and draws; a spell cast with flashback is exiled (702.34a)"
+  (player A (hand "Reprieve" "Reprieve" "Reprieve")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Divination")
+    (graveyard "Think Twice")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
   (action 2 precombat-main B cast "Divination" ())
   (action 2 precombat-main A cast "Reprieve" ("Divination"))
   (action 2 precombat-main A cast "Reprieve" ("Divination"))
@@ -243,9 +276,25 @@
   (assert hand B - 2)
   (stop 2 end))
 ; Snuff Out
-(test "Snuff Out: your own Swamp, a nonbasic one too, and at least 4 life to pay (119.4); no regeneration"
+(test
+  "Snuff Out: your own Swamp, a nonbasic one too, and at least 4 life to pay (119.4); no regeneration"
   (player A (hand "Snuff Out" "Snuff Out" "Underground Sea"))
-  (player B (hand "Lava Axe" "Lava Axe" "Lava Axe") (battlefield "Swamp" "Memnite" "Cudgel Troll" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Lava Axe" "Lava Axe" "Lava Axe")
+    (battlefield "Swamp" "Memnite" "Cudgel Troll" "Forest" "Forest" "Forest" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (action 1 precombat-main A check "Cast Snuff Out" no)
   (action 1 precombat-main A land "Underground Sea")
   (action 1 precombat-main A check "Cast Snuff Out" yes)
@@ -267,9 +316,12 @@
   (assert tapped - "Underground Sea" no)
   (stop 2 cleanup))
 ; Hexing Squelcher
-(test "Hexing Squelcher: two of them, each has ward twice: both must be paid; your creature spells can't be countered"
-  (player A (hand "Centaur Courser") (battlefield "Hexing Squelcher" "Hexing Squelcher" "Forest" "Forest" "Forest"))
-  (player B (hand "Lightning Bolt" "Lightning Bolt" "Counterspell") (battlefield "Mountain" "Mountain" "Island" "Island"))
+(test
+  "Hexing Squelcher: two of them, each has ward twice: both must be paid; your creature spells can't be countered"
+  (player A (hand "Centaur Courser")
+    (battlefield "Hexing Squelcher" "Hexing Squelcher" "Forest" "Forest" "Forest"))
+  (player B (hand "Lightning Bolt" "Lightning Bolt" "Counterspell")
+    (battlefield "Mountain" "Mountain" "Island" "Island"))
   (action 1 precombat-main A cast "Centaur Courser" ())
   (action 1 precombat-main B cast "Counterspell" ("Centaur Courser"))
   (action 1 precombat-main A wait)
@@ -287,7 +339,8 @@
   (assert permanents A "Hexing Squelcher" 1)
   (assert life B 14)
   (stop 2 end))
-(test "Hexing Squelcher: gone while the ward trigger of another creature waits: the trigger still counters the spell"
+(test
+  "Hexing Squelcher: gone while the ward trigger of another creature waits: the trigger still counters the spell"
   (player A (battlefield "Hexing Squelcher" "Altar of Dementia" "Memnite"))
   (player B (hand "Lightning Bolt" "Lightning Bolt") (battlefield "Mountain" "Mountain"))
   (action 2 precombat-main B cast "Lightning Bolt" ("Memnite"))
@@ -302,8 +355,16 @@
   (assert life B 20)
   (stop 2 end))
 ; Second Harvest
-(test "Second Harvest: halved tokens are copied as halved (2/2), a Treasure too, counters aren't (ruling)"
-  (player A (hand "Saw in Half" "Second Harvest" "Strike It Rich") (battlefield "Centaur Courser" "Ozolith, the Shattered Spire" "Swamp" "Swamp" "Swamp" "Mountain" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Second Harvest: halved tokens are copied as halved (2/2), a Treasure too, counters aren't (ruling)"
+  (player A (hand "Saw in Half" "Second Harvest" "Strike It Rich")
+    (battlefield "Centaur Courser" "Ozolith, the Shattered Spire" "Swamp" "Swamp" "Swamp" "Mountain"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (hand "Raise the Alarm") (battlefield "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (action 1 precombat-main A cast "Strike It Rich" ())
@@ -323,8 +384,10 @@
   (assert permanents A - 17)
   (stop 1 end))
 ; Displacer Kitten
-(test "Displacer Kitten: a stolen creature returns under its owner's control; choosing no target is possible"
-  (player A (hand "Control Magic" "Opt") (battlefield "Displacer Kitten" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Displacer Kitten: a stolen creature returns under its owner's control; choosing no target is possible"
+  (player A (hand "Control Magic" "Opt")
+    (battlefield "Displacer Kitten" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Control Magic" ("Serra Angel"))
   (target A (skip))
@@ -337,8 +400,10 @@
   (assert graveyard A "Control Magic" 1)
   (assert permanents A "Displacer Kitten" 1)
   (stop 1 end))
-(test "Displacer Kitten: killed in response, the ability still resolves; a token doesn't come back (ruling); a creature spell doesn't trigger it"
-  (player A (hand "Raise the Alarm" "Opt" "Memnite") (battlefield "Displacer Kitten" "Plains" "Plains" "Island"))
+(test
+  "Displacer Kitten: killed in response, the ability still resolves; a token doesn't come back (ruling); a creature spell doesn't trigger it"
+  (player A (hand "Raise the Alarm" "Opt" "Memnite")
+    (battlefield "Displacer Kitten" "Plains" "Plains" "Island"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Memnite" ())
   (check 1 precombat-main A (assert stack 1))
@@ -356,8 +421,12 @@
   (assert permanents A "Memnite" 1)
   (stop 1 end))
 ; Clever Concealment
-(test "Clever Concealment: a token phases out with its Aura, misses Second Harvest, and both are back untapped (702.26d, 702.26g)"
-  (player A (hand "Clever Concealment" "Raise the Alarm" "Rancor" "Second Harvest" "Memnite") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Clever Concealment: a token phases out with its Aura, misses Second Harvest, and both are back untapped (702.26d, 702.26g)"
+  (player A (hand "Clever Concealment" "Raise the Alarm" "Rancor" "Second Harvest" "Memnite")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
   (player B (hand "Day of Judgment") (battlefield "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -379,9 +448,16 @@
   (assert permanents A "Rancor" 1)
   (assert permanents A "Soldier" 2)
   (stop 3 precombat-main))
-(test "Clever Concealment: one target bounced, the other phases out of combat with the opponent's Aura on it; counters stay"
-  (player A (hand "Clever Concealment") (battlefield "Plains" "Plains" "Plains" "Plains" "Walking Ballista" "Serra Angel" "Ajani's Pridemate" "Ozolith, the Shattered Spire" "Forest" "Forest"))
-  (player B (hand "Unsummon" "Pacifism") (battlefield "Island" "Plains" "Plains" "Plains" "Centaur Courser"))
+(test
+  "Clever Concealment: one target bounced, the other phases out of combat with the opponent's Aura on it; counters stay"
+  (player A (hand "Clever Concealment")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Walking Ballista" "Serra Angel"
+      "Ajani's Pridemate"
+      "Ozolith, the Shattered Spire"
+      "Forest"
+      "Forest"))
+  (player B (hand "Unsummon" "Pacifism")
+    (battlefield "Island" "Plains" "Plains" "Plains" "Centaur Courser"))
   (action 1 precombat-main A activate "{1}{G}, {T}" ("Ajani's Pridemate"))
   (action 2 precombat-main B cast "Pacifism" ("Ajani's Pridemate"))
   (action 2 precombat-main B wait)
@@ -398,7 +474,8 @@
   (assert permanents B "Centaur Courser" 1)
   (stop 3 precombat-main))
 ; Trailblazer's Boots
-(test "Trailblazer's Boots: only the defending player's nonbasic lands count, a land creature among them"
+(test
+  "Trailblazer's Boots: only the defending player's nonbasic lands count, a land creature among them"
   (player A (battlefield "Trailblazer's Boots" "Evolving Wilds" "Forest" "Forest" "Centaur Courser"))
   (player B (hand "Dryad Arbor") (battlefield "Forest" "Wall of Stone"))
   (action 1 precombat-main A activate "Equip" ("Centaur Courser"))
@@ -412,9 +489,13 @@
   (assert life B 17)
   (stop 3 end))
 ; Sculpting Steel
-(test "Sculpting Steel: a copy of a copy; entering and dying trigger, and the cards go to the graveyard as themselves (rulings)"
-  (player A (hand "Sculpting Steel" "Sculpting Steel") (battlefield "Island" "Island" "Island" "Island" "Island" "Island") (library "Forest" "Forest" "Plains" "Plains"))
-  (player B (hand "Lightning Bolt" "Day of Judgment") (battlefield "Solemn Simulacrum" "Mountain" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Sculpting Steel: a copy of a copy; entering and dying trigger, and the cards go to the graveyard as themselves (rulings)"
+  (player A (hand "Sculpting Steel" "Sculpting Steel")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island")
+    (library "Forest" "Forest" "Plains" "Plains"))
+  (player B (hand "Lightning Bolt" "Day of Judgment")
+    (battlefield "Solemn Simulacrum" "Mountain" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A cast "Sculpting Steel" ())
   (choice A yes)
   (choice A yes)
@@ -435,8 +516,17 @@
   (assert hand A - 2)
   (stop 2 end))
 ; Emergence Zone
-(test "Emergence Zone: spells from the hand and graveyard, not lands, sorcery-speed abilities or foretelling; only this turn"
-  (player A (hand "Divination" "Forest" "Memnite" "Ornithopter") (graveyard "Faithless Looting") (battlefield "Emergence Zone" "Ozolith, the Shattered Spire" "Island" "Island" "Island" "Mountain" "Mountain" "Mountain" "Forest" "Forest" "Forest"))
+(test
+  "Emergence Zone: spells from the hand and graveyard, not lands, sorcery-speed abilities or foretelling; only this turn"
+  (player A (hand "Divination" "Forest" "Memnite" "Ornithopter")
+    (graveyard "Faithless Looting")
+    (battlefield "Emergence Zone" "Ozolith, the Shattered Spire" "Island" "Island" "Island"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B)
   (action 2 upkeep A check "Cast Divination" no)
   (action 2 upkeep A activate "{1}, {T}, Sacrifice" ())
@@ -456,8 +546,10 @@
   (assert exile - "Faithless Looting" 1)
   (stop 3 upkeep))
 ; Ophiomancer
-(test "Ophiomancer: each upkeep; two triggers make one Snake; one flashed in makes none; the opponent's Snake doesn't count (rulings)"
-  (player A (hand "Ambush Viper" "Lightning Bolt" "Lightning Bolt") (battlefield "Ophiomancer" "Ophiomancer" "Forest" "Forest" "Mountain" "Mountain"))
+(test
+  "Ophiomancer: each upkeep; two triggers make one Snake; one flashed in makes none; the opponent's Snake doesn't count (rulings)"
+  (player A (hand "Ambush Viper" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Ophiomancer" "Ophiomancer" "Forest" "Forest" "Mountain" "Mountain"))
   (player B (battlefield "Ambush Viper"))
   (check 1 upkeep A (assert stack 2))
   (check 1 precombat-main A (assert permanents A "Snake" 1))
@@ -472,8 +564,13 @@
   (assert permanents B - 1)
   (stop 3 draw))
 ; Aftermath Analyst
-(test "Aftermath Analyst: two cards milled of a two-card library; all land cards of your graveyard, a land creature but no modal card whose back is a land; a returned land's trigger"
-  (player A (hand "Aftermath Analyst" "Memnite") (graveyard "Dryad Arbor" "Valakut Awakening" "Talon Gates of Madara" "Sol Ring") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Evolving Wilds" "Grizzly Bears") (no-library))
+(test
+  "Aftermath Analyst: two cards milled of a two-card library; all land cards of your graveyard, a land creature but no modal card whose back is a land; a returned land's trigger"
+  (player A (hand "Aftermath Analyst" "Memnite")
+    (graveyard "Dryad Arbor" "Valakut Awakening" "Talon Gates of Madara" "Sol Ring")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Evolving Wilds" "Grizzly Bears")
+    (no-library))
   (player B (graveyard "Swamp") (battlefield "Centaur Courser"))
   (action 1 precombat-main A cast "Aftermath Analyst" ())
   (action 1 precombat-main A wait)
@@ -493,7 +590,8 @@
   (stop 1 end))
 ; Springleaf Drum
 (test "Springleaf Drum: a creature that just came, not a tapped one, not the opponent's (ruling)"
-  (player A (hand "Memnite" "Llanowar Elves" "Savannah Lions") (battlefield "Springleaf Drum" "Springleaf Drum"))
+  (player A (hand "Memnite" "Llanowar Elves" "Savannah Lions")
+    (battlefield "Springleaf Drum" "Springleaf Drum"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A check "{T}, Tap" no)
   (action 1 precombat-main A check "Cast Llanowar Elves" no)

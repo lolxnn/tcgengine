@@ -9,5 +9,4 @@
   (keyword cascade)
   ; Spells you cast with mana value 6 or greater have cascade.
   (static
-    (affect (spells (and (mana-value >= 6) (controlled-by you)))
-      (add-ability (keyword cascade)))))
+    (affect (spells (and (mana-value >= 6) (controlled-by you))) (add-ability (keyword cascade)))))

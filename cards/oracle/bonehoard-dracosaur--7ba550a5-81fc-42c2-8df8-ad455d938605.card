@@ -13,5 +13,4 @@
     (effect :end-of-turn (affect e (may-play)))
     (if (exists (objects exile (and (is e) land)))
       (create-tokens 1 (token "Dinosaur" (types creature) (subtypes dinosaur) (colors red) (pt 3 1))))
-    (if (exists (objects exile (and (is e) (not land))))
-      (create-treasures 1))))
+    (if (exists (objects exile (and (is e) (not land)))) (create-treasures 1))))

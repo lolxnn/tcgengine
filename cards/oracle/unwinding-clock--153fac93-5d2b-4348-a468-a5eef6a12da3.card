@@ -3,4 +3,5 @@
   (cost {4})
   (types artifact)
   ; Untap all artifacts you control during each other player's untap step.
-  (static (affect (permanents (and artifact (controlled-by you))) (untaps-during-others-untap-steps))))
+  (static
+    (affect (permanents (and artifact (controlled-by you))) (untaps-during-others-untap-steps))))

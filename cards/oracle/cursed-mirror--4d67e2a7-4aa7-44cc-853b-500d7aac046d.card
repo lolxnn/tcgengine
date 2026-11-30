@@ -10,5 +10,4 @@
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
-          (effect :end-of-turn
-            (affect this (copy-of c :except (add-ability (keyword haste))))))))))
+          (effect :end-of-turn (affect this (copy-of c :except (add-ability (keyword haste))))))))))

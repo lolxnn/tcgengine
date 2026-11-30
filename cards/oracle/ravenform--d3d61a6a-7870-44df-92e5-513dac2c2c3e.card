@@ -7,6 +7,8 @@
     (target t (permanents (or artifact creature)))
     (let p (controller-of t))
     (exile t)
-    (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 1 1) (keyword flying)) :under p))
+    (create-tokens 1
+      (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 1 1) (keyword flying))
+      :under p))
   ; Foretell {U}
   (keyword foretell (cost {U})))

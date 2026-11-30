@@ -10,5 +10,4 @@
   (triggered (dies c (and creature (controlled-by you)))
     (together (for-each o (opponents) (lose-life o 1))))
   ; Whenever a creature an opponent controls dies, you gain 1 life.
-  (triggered (dies c (and creature (controlled-by (opponents))))
-    (gain-life you 1)))
+  (triggered (dies c (and creature (controlled-by (opponents)))) (gain-life you 1)))

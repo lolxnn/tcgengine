@@ -10,7 +10,8 @@
   ; (No targets: the creature is chosen on resolution; rulings.)
   (spell
     (choose-one :count 2
-      (mode (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 2 2))))
+      (mode
+        (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 2 2))))
       (mode
         (choose c (permanents (and creature (controlled-by you))) :by you)
         (put-counters c +1/+1 1)
@@ -20,4 +21,6 @@
         (reveal c)
         (move c :to hand)
         (shuffle you))
-      (mode (gain-life you 2) (scry you 2)))))
+      (mode
+        (gain-life you 2)
+        (scry you 2)))))

@@ -12,4 +12,5 @@
     (types sorcery)
     ; Create a 3/3 green Elephant creature token.
     (spell
-      (create-tokens 1 (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3))))))
+      (create-tokens 1
+        (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3))))))

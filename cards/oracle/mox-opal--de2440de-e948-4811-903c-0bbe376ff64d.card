@@ -4,4 +4,5 @@
   (supertypes legendary)
   (types artifact)
   ; Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.
-  (activated (cost (tap)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3) (add-mana you (one-of W U B R G))))
+  (activated (cost (tap)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+    (add-mana you (one-of W U B R G))))

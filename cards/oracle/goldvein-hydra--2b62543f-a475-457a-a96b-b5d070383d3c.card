@@ -13,6 +13,9 @@
   ; When this creature dies, create a number of tapped Treasure tokens equal to its power.
   (triggered (dies d (is this))
     (create-tokens (power d)
-      (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
       :tapped)))

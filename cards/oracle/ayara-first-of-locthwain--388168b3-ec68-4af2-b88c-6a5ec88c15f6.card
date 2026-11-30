@@ -10,5 +10,6 @@
     (together (for-each o (opponents) (lose-life o 1)))
     (gain-life you 1))
   ; {T}, Sacrifice another black creature: Draw a card.
-  (activated (cost (tap) (sacrifice s (permanents (and other creature (color black) (controlled-by you)))))
+  (activated (cost (tap)
+      (sacrifice s (permanents (and other creature (color black) (controlled-by you)))))
     (draw you 1)))

@@ -7,5 +7,4 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever one or more +1/+1 counters are put on this creature, draw a card. This ability triggers only once each turn.
-  (triggered (one-or-more (counters-put x (is this) :kind +1/+1)) :once-each-turn
-    (draw you 1)))
+  (triggered (one-or-more (counters-put x (is this) :kind +1/+1)) :once-each-turn (draw you 1)))

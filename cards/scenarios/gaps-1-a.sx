@@ -1,6 +1,12 @@
 ; Realmwalker
-(test "Realmwalker: Giant chosen: Bonecrusher Giant from the top, not its Adventure Stomp (601.3e); then a changeling; not a Bear"
-  (player A (hand "Realmwalker") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Mountain") (library "Grizzly Bears" "Woodland Changeling" "Bonecrusher Giant"))
+(test
+  "Realmwalker: Giant chosen: Bonecrusher Giant from the top, not its Adventure Stomp (601.3e); then a changeling; not a Bear"
+  (player A (hand "Realmwalker")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain")
+    (library "Grizzly Bears" "Woodland Changeling" "Bonecrusher Giant"))
   (player B (battlefield "Serra Angel"))
   (choice A "Giant")
   (action 1 precombat-main A check "Cast Bonecrusher Giant" no)
@@ -18,8 +24,11 @@
   (action 1 precombat-main A check "Cast Grizzly Bears" no)
   (assert library A 41)
   (stop 1 beginning-of-combat))
-(test "Realmwalker, Augur of Autumn: Dryad Arbor of the chosen type can't be cast, with the Augur it is played; coven with two equal powers among three no, with three different ones a creature spell from the top"
-  (player A (hand "Realmwalker" "Augur of Autumn" "Giant Growth") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Grizzly Bears" "Dryad Arbor"))
+(test
+  "Realmwalker, Augur of Autumn: Dryad Arbor of the chosen type can't be cast, with the Augur it is played; coven with two equal powers among three no, with three different ones a creature spell from the top"
+  (player A (hand "Realmwalker" "Augur of Autumn" "Giant Growth")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Dryad Arbor"))
   (player B)
   (choice A "Dryad")
   (action 1 precombat-main A cast "Realmwalker" ())
@@ -41,8 +50,13 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 beginning-of-combat))
 ; Mystic Forge
-(test "Mystic Forge: Monster Manual from the top, not its green Adventure; an artifact land neither cast nor played (ruling); exiled for 1 life; a devoid creature cast, a Bear not"
-  (player A (battlefield "Mystic Forge" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Grizzly Bears" "Chittering Dispatcher" "Darksteel Citadel" "Monster Manual"))
+(test
+  "Mystic Forge: Monster Manual from the top, not its green Adventure; an artifact land neither cast nor played (ruling); exiled for 1 life; a devoid creature cast, a Bear not"
+  (player A
+    (battlefield "Mystic Forge" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest")
+    (library "Grizzly Bears" "Chittering Dispatcher" "Darksteel Citadel" "Monster Manual"))
   (player B)
   (action 1 upkeep A check "Cast Monster Manual" no)
   (action 1 precombat-main A check "Cast Zoological Study" no)
@@ -63,8 +77,16 @@
   (action 1 precombat-main A check "Cast Grizzly Bears" no)
   (stop 1 beginning-of-combat))
 ; Korlessa, Scale Singer
-(test "Korlessa, Scale Singer: a Dragon only when a sorcery could be cast, then a changeling, not a Bear, and nothing in the opponent's turn"
-  (player A (battlefield "Korlessa, Scale Singer" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest") (library "Shivan Dragon" "Grizzly Bears" "Woodland Changeling" "Shivan Dragon"))
+(test
+  "Korlessa, Scale Singer: a Dragon only when a sorcery could be cast, then a changeling, not a Bear, and nothing in the opponent's turn"
+  (player A
+    (battlefield "Korlessa, Scale Singer" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Forest"
+      "Forest")
+    (library "Shivan Dragon" "Grizzly Bears" "Woodland Changeling" "Shivan Dragon"))
   (player B)
   (action 1 upkeep A check "Cast Shivan Dragon" no)
   (action 1 precombat-main A check "Cast Shivan Dragon" yes)
@@ -82,8 +104,14 @@
   (assert permanents A "Shivan Dragon" 1)
   (stop 4 beginning-of-combat))
 ; Crystal Skull, Isu Spyglass
-(test "Crystal Skull, Isu Spyglass: an artifact land played, a Saga cast, an artifact adventurer cast but not its sorcery; Dryad Arbor not cast; a Mountain on top not played"
-  (player A (battlefield "Crystal Skull, Isu Spyglass" "Plains" "Plains" "Plains" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Dryad Arbor" "Monster Manual" "History of Benalia" "Darksteel Citadel"))
+(test
+  "Crystal Skull, Isu Spyglass: an artifact land played, a Saga cast, an artifact adventurer cast but not its sorcery; Dryad Arbor not cast; a Mountain on top not played"
+  (player A
+    (battlefield "Crystal Skull, Isu Spyglass" "Plains" "Plains" "Plains" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest")
+    (library "Dryad Arbor" "Monster Manual" "History of Benalia" "Darksteel Citadel"))
   (player B)
   (action 1 precombat-main A check "Cast Darksteel Citadel" no)
   (action 1 precombat-main A check "Play Darksteel Citadel" yes)
@@ -102,8 +130,10 @@
   (assert permanents A "Darksteel Citadel" 1)
   (assert hand A "Dryad Arbor" 1)
   (stop 3 beginning-of-combat))
-(test "Crystal Skull, Isu Spyglass: Dryad Arbor on top, land play unused, is neither played nor cast; a Bear on the next turn neither; the Skull taps for {U}"
-  (player A (battlefield "Crystal Skull, Isu Spyglass" "Island" "Forest" "Forest") (library "Grizzly Bears" "Dryad Arbor"))
+(test
+  "Crystal Skull, Isu Spyglass: Dryad Arbor on top, land play unused, is neither played nor cast; a Bear on the next turn neither; the Skull taps for {U}"
+  (player A (battlefield "Crystal Skull, Isu Spyglass" "Island" "Forest" "Forest")
+    (library "Grizzly Bears" "Dryad Arbor"))
   (player B)
   (action 1 precombat-main A check "Play Dryad Arbor" no)
   (action 1 precombat-main A check "Cast Dryad Arbor" no)
@@ -113,7 +143,8 @@
   (assert permanents A - 4)
   (stop 3 beginning-of-combat))
 ; Into the Flood Maw
-(test "Into the Flood Maw: no gift promised, an artifact is no legal target: the creature returns, no Fish"
+(test
+  "Into the Flood Maw: no gift promised, an artifact is no legal target: the creature returns, no Fish"
   (player A (hand "Into the Flood Maw") (battlefield "Island" "Memnite"))
   (player B (battlefield "Grizzly Bears" "Sol Ring" "Forest"))
   (choice A no)
@@ -124,7 +155,8 @@
   (assert permanents B "Fish" 0)
   (assert permanents A "Memnite" 1)
   (stop 1 beginning-of-combat))
-(test "Into the Flood Maw: against lands only it can't be cast, promised or not; promised, with an artifact, it returns that, not the land nor your own; the Fish comes tapped"
+(test
+  "Into the Flood Maw: against lands only it can't be cast, promised or not; promised, with an artifact, it returns that, not the land nor your own; the Fish comes tapped"
   (player A (hand "Into the Flood Maw") (battlefield "Island" "Memnite"))
   (player B (hand "Sol Ring") (battlefield "Forest"))
   (choice A yes)
@@ -146,7 +178,8 @@
   (assert permanents B "Fish" 1)
   (assert tapped - "Fish" yes)
   (stop 3 beginning-of-combat))
-(test "Into the Flood Maw: promised, its only target sacrificed in response, no Fish; promised again and countered, no Fish (702.174j)"
+(test
+  "Into the Flood Maw: promised, its only target sacrificed in response, no Fish; promised again and countered, no Fish (702.174j)"
   (player A (hand "Into the Flood Maw" "Into the Flood Maw") (battlefield "Island" "Island"))
   (player B (hand "Counterspell") (battlefield "Bottle Gnomes" "Grizzly Bears" "Island" "Island"))
   (choice A yes)
@@ -164,8 +197,10 @@
   (assert graveyard A "Into the Flood Maw" 2)
   (stop 1 end))
 ; Sazacap's Brew
-(test "Sazacap's Brew: not castable with no card to discard; no gift, no creature pumped; promised, your creature +2/+0, the opponent's refused, a tapped Fish"
-  (player A (hand "Sazacap's Brew" "Sazacap's Brew" "Forest") (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Sazacap's Brew: not castable with no card to discard; no gift, no creature pumped; promised, your creature +2/+0, the opponent's refused, a tapped Fish"
+  (player A (hand "Sazacap's Brew" "Sazacap's Brew" "Forest")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Sazacap's Brew") (battlefield "Grizzly Bears" "Mountain" "Mountain"))
   (choice A no)
   (choice A "Forest")
@@ -189,8 +224,10 @@
   (assert hand A - 1)
   (assert pt A "Memnite" 1 1)
   (stop 2 upkeep))
-(test "Sazacap's Brew: promised, the creature killed in response: the player still draws two and the Fish comes (608.2b); countered: no Fish, no cards, the discard stays paid"
-  (player A (hand "Sazacap's Brew" "Sazacap's Brew" "Forest" "Plains") (battlefield "Memnite" "Ornithopter" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Sazacap's Brew: promised, the creature killed in response: the player still draws two and the Fish comes (608.2b); countered: no Fish, no cards, the discard stays paid"
+  (player A (hand "Sazacap's Brew" "Sazacap's Brew" "Forest" "Plains")
+    (battlefield "Memnite" "Ornithopter" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Shock" "Counterspell") (battlefield "Mountain" "Island" "Island"))
   (choice A yes)
   (choice A "Forest")
@@ -211,7 +248,8 @@
   (assert pt A "Ornithopter" 0 2)
   (stop 1 end))
 ; Long River's Pull
-(test "Long River's Pull: no gift, the instant is no legal target, the creature spell below it is countered, no card"
+(test
+  "Long River's Pull: no gift, the instant is no legal target, the creature spell below it is countered, no card"
   (player A (hand "Long River's Pull") (battlefield "Island" "Island"))
   (player B (hand "Grizzly Bears" "Shock") (battlefield "Forest" "Forest" "Mountain"))
   (choice A no)
@@ -224,7 +262,8 @@
   (assert permanents B "Grizzly Bears" 0)
   (assert hand B - 1)
   (stop 2 beginning-of-combat))
-(test "Long River's Pull: promised, an instant is countered and its controller draws; a triggered ability is no spell"
+(test
+  "Long River's Pull: promised, an instant is countered and its controller draws; a triggered ability is no spell"
   (player A (hand "Long River's Pull") (battlefield "Island" "Island"))
   (player B (hand "Elvish Visionary" "Shock") (battlefield "Forest" "Forest" "Mountain"))
   (choice A yes)
@@ -248,15 +287,19 @@
   (action 1 precombat-main B wait)
   (action 2 precombat-main B cast "Shock" ((player A)))
   (action 2 precombat-main A cast "Long River's Pull" ("Shock") (on-stack "Shock"))
-  (action 2 precombat-main B cast "Counterspell" ("Long River's Pull") (on-stack "Long River's Pull"))
+  (action 2 precombat-main B cast "Counterspell"
+    ("Long River's Pull")
+    (on-stack "Long River's Pull"))
   (action 2 precombat-main B wait)
   (assert life A 18)
   (assert graveyard A "Long River's Pull" 1)
   (assert hand B - 1)
   (stop 2 beginning-of-combat))
 ; Wear Down
-(test "Wear Down: no gift, one target of two; a creature is never one; promised, two destroyed, your own among them, and the opponent draws"
-  (player A (hand "Wear Down" "Wear Down") (battlefield "Grizzly Bears" "Sol Ring" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Wear Down: no gift, one target of two; a creature is never one; promised, two destroyed, your own among them, and the opponent draws"
+  (player A (hand "Wear Down" "Wear Down")
+    (battlefield "Grizzly Bears" "Sol Ring" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Shivan Dragon" "Courser of Kruphix" "Bottle Gnomes"))
   (choice A no)
   (choice A yes)
@@ -273,9 +316,14 @@
   (assert permanents B "Shivan Dragon" 1)
   (assert hand B - 1)
   (stop 1 beginning-of-combat))
-(test "Wear Down: promised, one of two targets sacrificed in response: the other is destroyed and the card drawn; promised and countered: no card"
+(test
+  "Wear Down: promised, one of two targets sacrificed in response: the other is destroyed and the card drawn; promised and countered: no card"
   (player A (hand "Wear Down" "Wear Down") (battlefield "Forest" "Forest" "Forest" "Forest"))
-  (player B (hand "Counterspell") (battlefield "Bottle Gnomes" "Courser of Kruphix" "Sol Ring" "Mystic Forge" "Crystal Skull, Isu Spyglass" "Island" "Island"))
+  (player B (hand "Counterspell")
+    (battlefield "Bottle Gnomes" "Courser of Kruphix" "Sol Ring" "Mystic Forge"
+      "Crystal Skull, Isu Spyglass"
+      "Island"
+      "Island"))
   (choice A yes)
   (choice A yes)
   (action 1 precombat-main A cast "Wear Down" ("Bottle Gnomes" "Mystic Forge"))
@@ -293,9 +341,12 @@
   (assert hand B - 1)
   (stop 1 end))
 ; Gisa, Glorious Resurrector
-(test "Gisa, Glorious Resurrector: the opponent's three creatures dying at once, a token too, are exiled, yours isn't; at your upkeep the cards return under you, decayed: no attack that turn, no block; having attacked, sacrificed to their owner's graveyard"
-  (player A (hand "Pyroclasm") (battlefield "Gisa, Glorious Resurrector" "Memnite" "Mountain" "Mountain"))
-  (player B (hand "Raise the Alarm") (battlefield "Grizzly Bears" "Elvish Visionary" "Serra Angel" "Plains" "Plains"))
+(test
+  "Gisa, Glorious Resurrector: the opponent's three creatures dying at once, a token too, are exiled, yours isn't; at your upkeep the cards return under you, decayed: no attack that turn, no block; having attacked, sacrificed to their owner's graveyard"
+  (player A (hand "Pyroclasm")
+    (battlefield "Gisa, Glorious Resurrector" "Memnite" "Mountain" "Mountain"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Grizzly Bears" "Elvish Visionary" "Serra Angel" "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (action 1 precombat-main A cast "Pyroclasm" ())
   (action 1 precombat-main A wait)
@@ -317,8 +368,10 @@
   (assert permanents A "Elvish Visionary" 1)
   (assert exile - - 0)
   (stop 5 postcombat-main))
-(test "Gisa, Glorious Resurrector: decayed creatures can't block a ground attacker; Gisa dying in the same Day of Judgment, the opponent's creatures are exiled and stay there"
-  (player A (hand "Shock" "Day of Judgment") (battlefield "Gisa, Glorious Resurrector" "Plains" "Plains" "Plains" "Plains" "Mountain"))
+(test
+  "Gisa, Glorious Resurrector: decayed creatures can't block a ground attacker; Gisa dying in the same Day of Judgment, the opponent's creatures are exiled and stay there"
+  (player A (hand "Shock" "Day of Judgment")
+    (battlefield "Gisa, Glorious Resurrector" "Plains" "Plains" "Plains" "Plains" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Centaur Courser" "Shivan Dragon"))
   (action 1 precombat-main A cast "Shock" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -337,8 +390,18 @@
   (assert graveyard B - 1)
   (stop 7 precombat-main))
 ; Auton Soldier
-(test "Auton Soldier: a copy of your Gisa is an artifact and not legendary; with one opponent no token; Naturalize destroys it; not copying, it dies"
-  (player A (hand "Auton Soldier" "Auton Soldier" "Naturalize") (battlefield "Gisa, Glorious Resurrector" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Forest" "Forest" "Island" "Island" "Island" "Island"))
+(test
+  "Auton Soldier: a copy of your Gisa is an artifact and not legendary; with one opponent no token; Naturalize destroys it; not copying, it dies"
+  (player A (hand "Auton Soldier" "Auton Soldier" "Naturalize")
+    (battlefield "Gisa, Glorious Resurrector" "Island" "Island" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island"
+      "Forest"
+      "Forest"
+      "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Auton Soldier" ())
@@ -362,8 +425,11 @@
   (assert permanents A "Gisa, Glorious Resurrector" 1)
   (stop 5 beginning-of-combat))
 ; Starfall Invocation
-(test "Starfall Invocation: promised, of your creature cards only one put there this way returns, not one already there; the opponent draws and their Angel stays dead; not promised none returns"
-  (player A (hand "Starfall Invocation" "Starfall Invocation") (graveyard "Shivan Dragon") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Starfall Invocation: promised, of your creature cards only one put there this way returns, not one already there; the opponent draws and their Angel stays dead; not promised none returns"
+  (player A (hand "Starfall Invocation" "Starfall Invocation")
+    (graveyard "Shivan Dragon")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Serra Angel"))
   (choice A yes)
   (choice A "Shivan Dragon")
@@ -381,8 +447,11 @@
   (assert hand B - 2)
   (stop 3 beginning-of-combat))
 ; Hit the Mother Lode
-(test "Hit the Mother Lode: Emrakul (15) passed over, Ulamog (10) cast, its cast trigger, no Treasure"
-  (player A (hand "Hit the Mother Lode") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Ulamog, the Ceaseless Hunger" "Emrakul, the Aeons Torn"))
+(test
+  "Hit the Mother Lode: Emrakul (15) passed over, Ulamog (10) cast, its cast trigger, no Treasure"
+  (player A (hand "Hit the Mother Lode")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Ulamog, the Ceaseless Hunger" "Emrakul, the Aeons Torn"))
   (player B (battlefield "Sol Ring" "Island" "Forest"))
   (target A "Sol Ring" "Forest")
   (choice A "Ulamog, the Ceaseless Hunger")
@@ -394,8 +463,11 @@
   (assert permanents B - 1)
   (assert library A 41)
   (stop 1 beginning-of-combat))
-(test "Hit the Mother Lode: Pacifism with no creature can't be cast and goes to hand (ruling); eight tapped Treasures all the same"
-  (player A (hand "Hit the Mother Lode") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Pacifism" "Forest"))
+(test
+  "Hit the Mother Lode: Pacifism with no creature can't be cast and goes to hand (ruling); eight tapped Treasures all the same"
+  (player A (hand "Hit the Mother Lode")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Pacifism" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Hit the Mother Lode" ())
   (action 1 precombat-main A wait)
@@ -405,8 +477,15 @@
   (assert library A 41)
   (stop 1 beginning-of-combat))
 ; Monstrous Vortex
-(test "Monstrous Vortex: not for a power 4 spell; a power 5 spell countered still discovers (6 for Shivan Dragon), the Dragon found, cast, discovers again"
-  (player A (hand "Serra Angel" "Colossal Dreadmaw") (battlefield "Monstrous Vortex" "Plains" "Plains" "Plains" "Plains" "Plains" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Elvish Visionary" "Emrakul, the Aeons Torn" "Forest" "Shivan Dragon"))
+(test
+  "Monstrous Vortex: not for a power 4 spell; a power 5 spell countered still discovers (6 for Shivan Dragon), the Dragon found, cast, discovers again"
+  (player A (hand "Serra Angel" "Colossal Dreadmaw")
+    (battlefield "Monstrous Vortex" "Plains" "Plains" "Plains" "Plains" "Plains" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest")
+    (library "Elvish Visionary" "Emrakul, the Aeons Torn" "Forest" "Shivan Dragon"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Serra Angel" ())
   (check 1 precombat-main A (assert stack 1))
@@ -415,7 +494,9 @@
   (choice A "Elvish Visionary")
   (action 1 precombat-main A cast "Colossal Dreadmaw" ())
   (check 1 precombat-main A (assert stack 2))
-  (action 1 precombat-main B cast "Counterspell" ("Colossal Dreadmaw") (on-stack "Colossal Dreadmaw"))
+  (action 1 precombat-main B cast "Counterspell"
+    ("Colossal Dreadmaw")
+    (on-stack "Colossal Dreadmaw"))
   (action 1 precombat-main A wait)
   (assert graveyard A "Colossal Dreadmaw" 1)
   (assert permanents A "Shivan Dragon" 1)
@@ -423,8 +504,12 @@
   (assert hand A - 1)
   (stop 1 beginning-of-combat))
 ; Caretaker's Talent
-(test "Caretaker's Talent: two tokens at once one card, no more that turn, again in the opponent's; level 2 copies a token; level 3 pumps creature tokens, not the creature card"
-  (player A (hand "Raise the Alarm" "Raise the Alarm" "Raise the Alarm") (battlefield "Caretaker's Talent" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Caretaker's Talent: two tokens at once one card, no more that turn, again in the opponent's; level 2 copies a token; level 3 pumps creature tokens, not the creature card"
+  (player A (hand "Raise the Alarm" "Raise the Alarm" "Raise the Alarm")
+    (battlefield "Caretaker's Talent" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (target A "Soldier")
   (action 1 precombat-main A check "{3}{W}" no)
@@ -450,8 +535,10 @@
   (assert pt A "Grizzly Bears" 2 2)
   (stop 3 beginning-of-combat))
 ; Ocelot Pride
-(test "Ocelot Pride: the Cat is the tenth permanent, the blessing comes before the check (ruling): each token that entered this turn is copied, the older ones not next time"
-  (player A (hand "Raise the Alarm" "Revitalize" "Revitalize") (battlefield "Ocelot Pride" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Ocelot Pride: the Cat is the tenth permanent, the blessing comes before the check (ruling): each token that entered this turn is copied, the older ones not next time"
+  (player A (hand "Raise the Alarm" "Revitalize" "Revitalize")
+    (battlefield "Ocelot Pride" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -466,7 +553,8 @@
   (assert permanents A "Soldier" 4)
   (stop 6 upkeep))
 (test "Ocelot Pride: nine permanents with the Cat, no copies; no life gained, no Cat"
-  (player A (hand "Raise the Alarm" "Revitalize") (battlefield "Ocelot Pride" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Raise the Alarm" "Revitalize")
+    (battlefield "Ocelot Pride" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -477,8 +565,14 @@
   (assert permanents A "Cat" 1)
   (stop 4 upkeep))
 ; Artist's Talent
-(test "Artist's Talent: the level 2 reduction is of generic mana only; level 3 adds 2 to Shock on the opponent and their creature, not on your own creature, not to combat damage"
-  (player A (hand "Shock" "Shock" "Shock" "Divination") (battlefield "Artist's Talent" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Island" "Grizzly Bears" "Wall of Omens"))
+(test
+  "Artist's Talent: the level 2 reduction is of generic mana only; level 3 adds 2 to Shock on the opponent and their creature, not on your own creature, not to combat damage"
+  (player A (hand "Shock" "Shock" "Shock" "Divination")
+    (battlefield "Artist's Talent" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Island"
+      "Grizzly Bears"
+      "Wall of Omens"))
   (player B (battlefield "Serra Angel"))
   (choice A no)
   (choice A no)
@@ -508,8 +602,11 @@
   (stop 3 end))
 ; Vona's Hunger
 (test "Vona's Hunger: nine permanents, one creature; with ten, half of three rounded up"
-  (player A (hand "Vona's Hunger" "Vona's Hunger" "Swamp") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Sol Ring" "Memnite" "Grizzly Bears"))
-  (player B (hand "Shock") (battlefield "Llanowar Elves" "Elvish Visionary" "Serra Angel" "Centaur Courser" "Mountain"))
+  (player A (hand "Vona's Hunger" "Vona's Hunger" "Swamp")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Sol Ring" "Memnite"
+      "Grizzly Bears"))
+  (player B (hand "Shock")
+    (battlefield "Llanowar Elves" "Elvish Visionary" "Serra Angel" "Centaur Courser" "Mountain"))
   (choice B "Llanowar Elves")
   (choice B "Elvish Visionary")
   (choice B "Serra Angel")
@@ -526,9 +623,11 @@
   (assert permanents A "Memnite" 1)
   (stop 3 beginning-of-combat))
 ; Bilbo's Gambit
-(test "Bilbo's Gambit: promised: the Angel to its owner's hand, a Treasure, no player casts spells that turn, abilities and lands are still fine; the next turn they cast"
+(test
+  "Bilbo's Gambit: promised: the Angel to its owner's hand, a Treasure, no player casts spells that turn, abilities and lands are still fine; the next turn they cast"
   (player A (hand "Bilbo's Gambit" "Shock") (battlefield "Plains" "Plains" "Mountain"))
-  (player B (hand "Serra Angel" "Memnite" "Forest") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Bottle Gnomes"))
+  (player B (hand "Serra Angel" "Memnite" "Forest")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Bottle Gnomes"))
   (choice A yes)
   (action 2 precombat-main B cast "Serra Angel" ())
   (action 2 precombat-main A cast "Bilbo's Gambit" ("Serra Angel") (on-stack "Serra Angel"))
@@ -544,8 +643,10 @@
   (assert permanents B "Forest" 1)
   (stop 4 beginning-of-combat))
 ; Parting Gust
-(test "Parting Gust: no gift, the opponent's creature returns to its owner at the next end step with a counter, entering again; a token is no target; promised, exiled for good and a tapped Fish"
-  (player A (hand "Parting Gust" "Parting Gust" "Raise the Alarm") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Parting Gust: no gift, the opponent's creature returns to its owner at the next end step with a counter, entering again; a token is no target; promised, exiled for good and a tapped Fish"
+  (player A (hand "Parting Gust" "Parting Gust" "Raise the Alarm")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Elvish Visionary"))
   (choice A no)
   (choice A yes)
@@ -563,8 +664,10 @@
   (assert permanents B "Fish" 1)
   (stop 4 precombat-main))
 ; Perch Protection
-(test "Perch Protection: promised: the opponent takes the next two turns; your permanents, Birds too, are phased out; Shock can't target you, attack and Revitalize change nothing; all back on your turn"
-  (player A (hand "Perch Protection" "Revitalize") (battlefield "Serra Angel" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Perch Protection: promised: the opponent takes the next two turns; your permanents, Birds too, are phased out; Shock can't target you, attack and Revitalize change nothing; all back on your turn"
+  (player A (hand "Perch Protection" "Revitalize")
+    (battlefield "Serra Angel" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Shock") (battlefield "Grizzly Bears" "Mountain"))
   (choice A yes)
   (action 1 precombat-main A cast "Perch Protection" ())
@@ -589,8 +692,10 @@
   (assert life B 12)
   (stop 4 end))
 ; Starfield Vocalist, Mightform Harmonizer
-(test "Starfield Vocalist: Elvish Visionary draws two, Soul Warden gains two for each player's creature, the Harmonizer's landfall doubles power twice; not for the opponent's Warden"
-  (player A (hand "Elvish Visionary" "Forest") (battlefield "Starfield Vocalist" "Soul Warden" "Mightform Harmonizer" "Forest" "Forest"))
+(test
+  "Starfield Vocalist: Elvish Visionary draws two, Soul Warden gains two for each player's creature, the Harmonizer's landfall doubles power twice; not for the opponent's Warden"
+  (player A (hand "Elvish Visionary" "Forest")
+    (battlefield "Starfield Vocalist" "Soul Warden" "Mightform Harmonizer" "Forest" "Forest"))
   (player B (hand "Memnite") (battlefield "Soul Warden"))
   (target A "Mightform Harmonizer" "Mightform Harmonizer")
   (action 1 precombat-main A cast "Elvish Visionary" ())
@@ -608,8 +713,10 @@
   (assert life B 22)
   (stop 2 beginning-of-combat))
 ; Bandit's Talent
-(test "Bandit's Talent: a hand of three lands loses two; at level 2 the opponent loses 2 with one card, not you; at level 3 an additional card while they have one"
-  (player A (hand "Bandit's Talent") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Bandit's Talent: a hand of three lands loses two; at level 2 the opponent loses 2 with one card, not you; at level 3 an additional card while they have one"
+  (player A (hand "Bandit's Talent")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Forest" "Forest" "Forest"))
   (action 1 precombat-main A check "{B}" no)
   (action 1 precombat-main A cast "Bandit's Talent" ())
@@ -627,7 +734,8 @@
   (assert hand A - 3)
   (stop 5 precombat-main))
 ; Timeline Culler
-(test "Timeline Culler: from the graveyard only for its warp cost, {B} and 2 life; exiled at the end step, not castable that turn; later from exile for {B}{B}"
+(test
+  "Timeline Culler: from the graveyard only for its warp cost, {B} and 2 life; exiled at the end step, not castable that turn; later from exile for {B}{B}"
   (player A (graveyard "Timeline Culler") (battlefield "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Timeline Culler" ())

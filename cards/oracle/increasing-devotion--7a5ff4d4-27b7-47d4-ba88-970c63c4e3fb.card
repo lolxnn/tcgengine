@@ -7,7 +7,7 @@
   (spell
     (if (holds this (cast-from graveyard))
       (create-tokens 10 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))
-      :else
-      (create-tokens 5 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))))
+      :else (create-tokens 5
+        (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))))
   ; Flashback {7}{W}{W}
   (flashback (cost {7}{W}{W})))

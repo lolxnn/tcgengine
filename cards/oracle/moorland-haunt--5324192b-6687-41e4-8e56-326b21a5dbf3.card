@@ -5,4 +5,5 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {W}{U}, {T}, Exile a creature card from your graveyard: Create a 1/1 white Spirit creature token with flying.
   (activated (cost {W}{U} (tap) (exile-from g (cards-in you graveyard creature)))
-    (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

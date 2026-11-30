@@ -9,6 +9,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (sacrifice s (permanents (and (subtype eldrazi) (subtype spawn) (controlled-by you))) :count 4)))))
+        (cost (sacrifice s (permanents (and (subtype eldrazi) (subtype spawn) (controlled-by you)))
+            :count 4)))))
   ; Annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)
   (keyword annihilator 1))

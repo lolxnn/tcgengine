@@ -7,8 +7,7 @@
   ; • Each opponent sacrifices a creature token of their choice.
   ; • Each opponent sacrifices a planeswalker of their choice.
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (together
           (for-each p (opponents)
             (choose c (permanents (and creature (not token) (controlled-by p))) :by p)

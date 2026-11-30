@@ -10,7 +10,8 @@
   ; • Goad target creature.
   ; • Draw a card.
   (activated (cost {2} (sacrifice s (permanents (is this))))
-    (choose-one
-      (mode (cloak (top-of-library you 1)))
-      (mode (target t (permanents creature)) (goad t))
+    (choose-one (mode (cloak (top-of-library you 1)))
+      (mode
+        (target t (permanents creature))
+        (goad t))
       (mode (draw you 1)))))

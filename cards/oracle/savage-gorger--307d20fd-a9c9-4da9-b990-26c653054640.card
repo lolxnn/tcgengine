@@ -8,6 +8,5 @@
   (keyword flying)
   ; At the beginning of your end step, if an opponent lost life this turn, put a +1/+1 counter on
   ; this creature.
-  (triggered (step-begins end :of you)
-    :if (> (this-turn (loses-life q (opponents))) 0)
+  (triggered (step-begins end :of you) :if (> (this-turn (loses-life q (opponents))) 0)
     (put-counters this +1/+1 1)))

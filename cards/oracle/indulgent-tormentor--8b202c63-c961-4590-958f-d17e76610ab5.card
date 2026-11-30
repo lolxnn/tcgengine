@@ -12,5 +12,4 @@
   (triggered (step-begins upkeep :of you)
     (target o (opponents))
     (unless-pays o (cost (sacrifice c (permanents (and creature (controlled-by o)))))
-      (unless-pays o (cost (pay-life 3))
-        (draw you 1)))))
+      (unless-pays o (cost (pay-life 3)) (draw you 1)))))

@@ -7,6 +7,5 @@
     (target t creature-permanent)
     (effect :end-of-turn
       (affect t
-        (add-ability
-          (triggered (dies x (is this))
+        (add-ability (triggered (dies x (is this))
             (move (new-object x) :to battlefield :tapped :under (owner-of x) :with-counters +1/+1 1)))))))

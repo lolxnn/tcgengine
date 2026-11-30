@@ -2,9 +2,6 @@
   (oracle-id "45fe016e-1a09-410c-bbe3-4663ba06c5b7")
   (types land)
   ; This land enters tapped unless you have two or more opponents.
-  (static
-    (replace (enters x (is this))
-      :if (< (count (opponents)) 2)
-      (modify tapped)))
+  (static (replace (enters x (is this)) :if (< (count (opponents)) 2) (modify tapped)))
   ; {T}: Add {R} or {G}.
   (activated (cost (tap)) (add-mana you (one-of R G))))

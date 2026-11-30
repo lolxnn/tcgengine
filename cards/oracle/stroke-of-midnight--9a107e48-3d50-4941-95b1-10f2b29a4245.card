@@ -7,4 +7,5 @@
     (target t (permanents (not land)))
     (let p (controller-of t))
     (destroy t)
-    (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)) :under p)))
+    (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1))
+      :under p)))

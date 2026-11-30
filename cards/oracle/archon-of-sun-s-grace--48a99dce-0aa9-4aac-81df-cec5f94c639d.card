@@ -9,8 +9,10 @@
   ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
   (keyword lifelink)
   ; Pegasus creatures you control have lifelink.
-  (static (affect (permanents (and creature (subtype pegasus) (controlled-by you)))
-    (add-ability (keyword lifelink))))
+  (static
+    (affect (permanents (and creature (subtype pegasus) (controlled-by you)))
+      (add-ability (keyword lifelink))))
   ; Constellation — Whenever an enchantment you control enters, create a 2/2 white Pegasus creature token with flying.
   (triggered (enters x (and enchantment (controlled-by you)))
-    (create-tokens 1 (token "Pegasus" (types creature) (subtypes pegasus) (colors white) (pt 2 2) (keyword flying)))))
+    (create-tokens 1
+      (token "Pegasus" (types creature) (subtypes pegasus) (colors white) (pt 2 2) (keyword flying)))))

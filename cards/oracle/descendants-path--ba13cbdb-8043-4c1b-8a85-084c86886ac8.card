@@ -7,7 +7,9 @@
   (triggered (step-begins upkeep :of you)
     (let top (top-of-library you 1))
     (reveal top)
-    (if (exists (objects library (and (is top) creature
-                                      (shares-creature-type-with (permanents (and creature (controlled-by you)))))))
+    (if (exists (objects library
+          (and (is top)
+            creature
+            (shares-creature-type-with (permanents (and creature (controlled-by you)))))))
       (for-each o top (may :by you (play-free o :as-spell creature))))
     (move (objects library (is top)) :to library :position bottom)))

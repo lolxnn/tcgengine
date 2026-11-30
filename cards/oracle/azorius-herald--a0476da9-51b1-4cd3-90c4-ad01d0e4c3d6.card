@@ -9,5 +9,4 @@
   ; When this creature enters, you gain 4 life.
   (triggered (enters x (is this)) (gain-life you 4))
   ; When this creature enters, sacrifice it unless {U} was spent to cast it.
-  (triggered (enters x (is this))
-    (if (= (mana-spent this blue) 0) (sacrifice this))))
+  (triggered (enters x (is this)) (if (= (mana-spent this blue) 0) (sacrifice this))))

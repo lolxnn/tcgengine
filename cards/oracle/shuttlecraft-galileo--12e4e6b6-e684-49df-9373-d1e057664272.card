@@ -13,8 +13,9 @@
   ; Whenever Shuttlecraft Galileo attacks, up to seven target attacking creatures gain flying until end of turn.
   ; [3/3]
   (static :if (>= (counters this charge) 6)
-    (affect this (add-types creature) (set-base-pt 3 3) (add-ability (keyword flying))
-      (add-ability
-        (triggered (attacks x (is this))
+    (affect this (add-types creature)
+      (set-base-pt 3 3)
+      (add-ability (keyword flying))
+      (add-ability (triggered (attacks x (is this))
           (target t (permanents (and creature attacking)) :up-to 7)
           (effect :end-of-turn (affect t (add-ability (keyword flying)))))))))

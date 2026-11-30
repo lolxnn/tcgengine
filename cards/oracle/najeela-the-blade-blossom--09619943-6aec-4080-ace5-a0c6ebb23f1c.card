@@ -9,16 +9,19 @@
   (triggered (attacks x (subtype warrior))
     (may :by you
       (create-tokens 1 (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1))
-        :under (controller-of x) :tapped :attacking)))
+        :under (controller-of x)
+        :tapped :attacking)))
   ; {W}{U}{B}{R}{G}: Untap all attacking creatures. They gain trample, lifelink, and haste until end of turn. After this phase, there is an additional combat phase. Activate only during combat.
   (activated (cost {W}{U}{B}{R}{G})
-    :if (or (during beginning-of-combat) (during declare-attackers) (during declare-blockers)
-            (during combat-damage) (during end-of-combat))
+    :if (or (during beginning-of-combat)
+      (during declare-attackers)
+      (during declare-blockers)
+      (during combat-damage)
+      (during end-of-combat))
     (let ats (permanents (and creature attacking)))
     (untap ats)
     (effect :end-of-turn
-      (affect ats
-        (add-ability (keyword trample))
+      (affect ats (add-ability (keyword trample))
         (add-ability (keyword lifelink))
         (add-ability (keyword haste))))
     (additional-phases combat)))

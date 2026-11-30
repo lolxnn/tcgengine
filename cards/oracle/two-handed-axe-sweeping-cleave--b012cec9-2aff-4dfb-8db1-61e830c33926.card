@@ -8,7 +8,9 @@
     (let n (power x))
     (effect :end-of-turn (affect x (modify-pt n 0))))
   ; Equip {1}{R}
-  (activated (cost {1}{R}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  (activated (cost {1}{R}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
   ; Sweeping Cleave {1}{R} — Instant — Adventure
   (adventure "Sweeping Cleave"
     (cost {1}{R})

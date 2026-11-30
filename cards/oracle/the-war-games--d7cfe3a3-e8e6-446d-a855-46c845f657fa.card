@@ -9,16 +9,15 @@
     (as made
       (together
         (for-each p (players)
-          (create-tokens 3 (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1))
+          (create-tokens 3
+            (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1))
             :under p :tapped))))
     (effect (:while (holds this any)) (affect made (goaded you))))
   ; II, III — Put a +1/+1 counter on each Warrior creature.
-  (chapter 2 3
-    (put-counters (permanents (and creature (subtype warrior))) +1/+1 1))
+  (chapter 2 3 (put-counters (permanents (and creature (subtype warrior))) +1/+1 1))
   ; IV — You may exile a nontoken creature you control. When you do, exile all Warriors.
   (chapter 4
     (may :by you
       (choose c (permanents (and creature (not token) (controlled-by you))) :by you)
       (as e (exile c))
-      (if (exists e)
-        (reflexive (exile (permanents (subtype warrior))))))))
+      (if (exists e) (reflexive (exile (permanents (subtype warrior))))))))

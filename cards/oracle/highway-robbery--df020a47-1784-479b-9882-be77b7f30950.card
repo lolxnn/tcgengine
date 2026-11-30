@@ -8,8 +8,8 @@
     (as a (pay (cost (discard d (cards-in you hand))) :by you :optional))
     (if a
       (draw you 2)
-      :else
-      (as b (pay (cost (sacrifice s (permanents (and land (controlled-by you))))) :by you :optional))
+      :else (as b
+        (pay (cost (sacrifice s (permanents (and land (controlled-by you))))) :by you :optional))
       (if b (draw you 2))))
   ; Plot {1}{R}
   (keyword plot (cost {1}{R})))

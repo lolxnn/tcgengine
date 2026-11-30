@@ -7,5 +7,4 @@
   ; Whenever this creature attacks, you may mill three cards.
   (triggered (attacks x (is this)) (may :by you (mill you 3)))
   ; When this creature dies, return all land cards from your graveyard to the battlefield tapped.
-  (triggered (dies x (is this))
-    (move (cards-in you graveyard land) :to battlefield :tapped)))
+  (triggered (dies x (is this)) (move (cards-in you graveyard land) :to battlefield :tapped)))

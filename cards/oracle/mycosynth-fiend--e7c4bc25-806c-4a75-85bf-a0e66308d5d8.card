@@ -5,5 +5,7 @@
   (subtypes phyrexian horror)
   (pt 2 2)
   ; This creature gets +1/+1 for each poison counter your opponents have.
-  (static (affect this
-    (modify-pt (sum-over p (opponents) (counters p poison)) (sum-over p (opponents) (counters p poison))))))
+  (static
+    (affect this
+      (modify-pt (sum-over p (opponents) (counters p poison))
+        (sum-over p (opponents) (counters p poison))))))

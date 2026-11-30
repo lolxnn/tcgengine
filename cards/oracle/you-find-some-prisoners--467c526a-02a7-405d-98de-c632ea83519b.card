@@ -6,10 +6,7 @@
   ; • Break Their Chains — Destroy target artifact.
   ; • Interrogate Them — Exile the top three cards of target opponent's library. Choose one of them. Until the end of your next turn, you may play that card, and you may spend mana as though it were mana of any color to cast it.
   (spell
-    (choose-one
-      (mode
-        (target t (permanents artifact))
-        (destroy t))
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
       (mode
         (target o (opponents))
         (as e (exile (top-of-library o 3)))

@@ -8,5 +8,4 @@
     (target t creature-permanent)
     (if (>= (this-turn (enters e (and land (controlled-by you)))) 1)
       (effect :end-of-turn (affect t (modify-pt 4 4)))
-      :else
-      (effect :end-of-turn (affect t (modify-pt 2 2))))))
+      :else (effect :end-of-turn (affect t (modify-pt 2 2))))))

@@ -3,7 +3,9 @@
   (cost {1})
   (types artifact)
   ; When this artifact enters, exile target card from a graveyard.
-  (triggered (enters x (is this)) (target t (objects graveyard any)) (exile t))
+  (triggered (enters x (is this))
+    (target t (objects graveyard any))
+    (exile t))
   ; {1}, {T}, Exile this artifact: Exile all cards from all graveyards, then draw a card.
   (activated (cost {1} (tap) (exile-from e (permanents (is this))))
     (exile (objects graveyard any))

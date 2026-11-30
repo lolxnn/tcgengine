@@ -6,7 +6,6 @@
   (pt 1 2)
   ; Whenever an opponent casts a noncreature spell, this creature deals damage equal to its power
   ; to that player.
-  (triggered (casts s (not creature) :by (opponents) :caster p)
-    (damage this (power this) p))
+  (triggered (casts s (not creature) :by (opponents) :caster p) (damage this (power this) p))
   ; Undying
   (keyword undying))

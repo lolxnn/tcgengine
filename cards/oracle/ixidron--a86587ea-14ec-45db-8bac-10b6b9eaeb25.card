@@ -12,4 +12,5 @@
   ; Ixidron's power and toughness are each equal to the number of face-down creatures on the battlefield.
   (static
     (affect this
-      (cda-pt (count (permanents (and creature face-down))) (count (permanents (and creature face-down)))))))
+      (cda-pt (count (permanents (and creature face-down)))
+        (count (permanents (and creature face-down)))))))

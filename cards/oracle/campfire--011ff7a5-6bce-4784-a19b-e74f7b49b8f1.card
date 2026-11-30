@@ -6,6 +6,8 @@
   (activated (cost {1} (tap)) (gain-life you 2))
   ; {2}, {T}, Exile this artifact: Put all commanders you own from the command zone and from your graveyard into your hand. Then shuffle your graveyard into your library.
   (activated (cost {2} (tap) (exile-from e (permanents (is this))))
-    (move (union (objects command (is (commanders-of you))) (cards-in you graveyard (is (commanders-of you)))) :to hand)
+    (move (union (objects command (is (commanders-of you)))
+        (cards-in you graveyard (is (commanders-of you))))
+      :to hand)
     (move (cards-in you graveyard) :to library)
     (shuffle you)))

@@ -7,9 +7,10 @@
   (static (affect (enchanted) (modify-pt 1 0)))
   ; Whenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It
   ; can't be regenerated.
-  (triggered (blocks b (is (enchanted)) :attacker (a (subtype vampire)))
-    (destroy a :no-regenerate))
+  (triggered (blocks b (is (enchanted)) :attacker (a (subtype vampire))) (destroy a :no-regenerate))
   (triggered (blocked-by a (is (enchanted)) :blocker (v (subtype vampire)))
     (destroy v :no-regenerate))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

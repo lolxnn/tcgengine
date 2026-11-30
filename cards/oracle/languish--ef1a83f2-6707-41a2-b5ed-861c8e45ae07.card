@@ -3,5 +3,4 @@
   (cost {2}{B}{B})
   (types sorcery)
   ; All creatures get -4/-4 until end of turn.
-  (spell
-    (effect :end-of-turn (affect (permanents creature) (modify-pt -4 -4)))))
+  (spell (effect :end-of-turn (affect (permanents creature) (modify-pt -4 -4)))))

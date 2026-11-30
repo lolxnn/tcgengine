@@ -6,4 +6,5 @@
   (pt 1 1)
   ; Heroic — Whenever you cast a spell that targets this creature, create a 1/1 red Soldier creature token with haste.
   (triggered (casts s (targets (is this)) :by you)
-    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors red) (pt 1 1) (keyword haste)))))
+    (create-tokens 1
+      (token "Soldier" (types creature) (subtypes soldier) (colors red) (pt 1 1) (keyword haste)))))

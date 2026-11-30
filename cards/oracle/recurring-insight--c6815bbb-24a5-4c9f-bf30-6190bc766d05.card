@@ -3,6 +3,8 @@
   (cost {4}{U}{U})
   (types sorcery)
   ; Draw cards equal to the number of cards in target opponent's hand.
-  (spell (target p (opponents)) (draw you (count (cards-in p hand))))
+  (spell
+    (target p (opponents))
+    (draw you (count (cards-in p hand))))
   ; Rebound
   (keyword rebound))

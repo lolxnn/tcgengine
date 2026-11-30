@@ -32,7 +32,8 @@
   (action 1 precombat-main A wait)
   (assert permanents A "Inversion Behemoth" 1)
   (stop 1 postcombat-main))
-(test "Mana Flare: Azorius Chancery taps for WU, the extra is the chosen Blue (UU for Lord of the Unreal)"
+(test
+  "Mana Flare: Azorius Chancery taps for WU, the extra is the chosen Blue (UU for Lord of the Unreal)"
   (player A (hand "Lord of the Unreal") (battlefield "Mana Flare" "Azorius Chancery"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {W}{U}" ())
@@ -52,7 +53,8 @@
   (assert tapped-count "Swamp" yes 1)
   (assert pt A "Nantuko Shade" 4 3)
   (stop 1 postcombat-main))
-(test "Mana Flare and Heartbeat of Spring: two such permanents, one Swamp makes BBB for Phyrexian Arena"
+(test
+  "Mana Flare and Heartbeat of Spring: two such permanents, one Swamp makes BBB for Phyrexian Arena"
   (player A (hand "Phyrexian Arena") (battlefield "Mana Flare" "Heartbeat of Spring" "Swamp"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {B}" ())
@@ -62,7 +64,8 @@
   (stop 1 postcombat-main))
 
 ; Heartbeat of Spring
-(test "Heartbeat of Spring: Simic Growth Chamber taps for GU, Green chosen: GG for Garruk's Companion"
+(test
+  "Heartbeat of Spring: Simic Growth Chamber taps for GU, Green chosen: GG for Garruk's Companion"
   (player A (hand "Garruk's Companion") (battlefield "Heartbeat of Spring" "Simic Growth Chamber"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {G}{U}" ())
@@ -170,7 +173,9 @@
 
 ; Zendikar Resurgent
 (test "Zendikar Resurgent: a Swamp makes BB for Nantuko Shade, and casting it draws a card"
-  (player A (hand "Nantuko Shade") (battlefield "Zendikar Resurgent" "Swamp") (library "Island" "Island"))
+  (player A (hand "Nantuko Shade")
+    (battlefield "Zendikar Resurgent" "Swamp")
+    (library "Island" "Island"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {B}" ())
   (action 1 precombat-main A cast "Nantuko Shade" ())
@@ -178,7 +183,8 @@
   (assert permanents A "Nantuko Shade" 1)
   (assert hand A - 1)
   (stop 1 postcombat-main))
-(test "Zendikar Resurgent and Mirari's Wake: two such permanents, one Swamp makes BBB for Phyrexian Arena"
+(test
+  "Zendikar Resurgent and Mirari's Wake: two such permanents, one Swamp makes BBB for Phyrexian Arena"
   (player A (hand "Phyrexian Arena") (battlefield "Zendikar Resurgent" "Mirari's Wake" "Swamp"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {B}" ())
@@ -234,7 +240,8 @@
   (stop 1 end))
 
 ; Kinnan, Bonder Prodigy
-(test "Kinnan, Bonder Prodigy: Llanowar Elves tapped for G adds another G (GG for Garruk's Companion)"
+(test
+  "Kinnan, Bonder Prodigy: Llanowar Elves tapped for G adds another G (GG for Garruk's Companion)"
   (player A (hand "Garruk's Companion") (battlefield "Kinnan, Bonder Prodigy" "Llanowar Elves"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {G}" ())
@@ -243,7 +250,8 @@
   (assert permanents A "Garruk's Companion" 1)
   (stop 1 postcombat-main))
 (test "Kinnan, Bonder Prodigy: two Mind Stones make CCCC for Inversion Behemoth"
-  (player A (hand "Inversion Behemoth") (battlefield "Kinnan, Bonder Prodigy" "Mind Stone" "Mind Stone"))
+  (player A (hand "Inversion Behemoth")
+    (battlefield "Kinnan, Bonder Prodigy" "Mind Stone" "Mind Stone"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {C}" ())
   (action 1 precombat-main A activate "{T}: Add {C}" ())
@@ -271,7 +279,8 @@
   (action 1 precombat-main A wait)
   (assert permanents A "Nantuko Shade" 1)
   (stop 1 postcombat-main))
-(test "Vorinclex, Voice of Hunger: an opponent's land tapped for mana stays tapped through their next untap step"
+(test
+  "Vorinclex, Voice of Hunger: an opponent's land tapped for mana stays tapped through their next untap step"
   (player A (battlefield "Vorinclex, Voice of Hunger"))
   (player B (battlefield "Swamp" "Plains"))
   (action 2 precombat-main B activate "{T}: Add {B}" ())
@@ -283,7 +292,8 @@
 
 ; Extraplanar Lens
 (test "Extraplanar Lens: a Forest imprinted, another Forest makes GG for Garruk's Companion"
-  (player A (hand "Extraplanar Lens" "Garruk's Companion") (battlefield "Plains" "Plains" "Plains" "Forest" "Forest"))
+  (player A (hand "Extraplanar Lens" "Garruk's Companion")
+    (battlefield "Plains" "Plains" "Plains" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {W}" ())
   (action 1 precombat-main A activate "{T}: Add {W}" ())
@@ -311,7 +321,8 @@
   (assert permanents B "Garruk's Companion" 1)
   (stop 2 postcombat-main))
 
-(test "Kinnan, Bonder Prodigy: Golden Egg sacrificed as it's tapped for R still gives another R (Hovermyr)"
+(test
+  "Kinnan, Bonder Prodigy: Golden Egg sacrificed as it's tapped for R still gives another R (Hovermyr)"
   (player A (hand "Hovermyr") (battlefield "Kinnan, Bonder Prodigy" "Golden Egg" "Forest"))
   (player B)
   (action 1 precombat-main A activate "{1}," ())

@@ -5,8 +5,7 @@
   ; Whenever you discard a card, you may exile that card from your graveyard.
   ; (A discarded card leaves its owner's hand, 400.3: "you discard" is a card you own.)
   (triggered (discarded d (owned-by you))
-    (if (holds d (in-zone graveyard))
-      (may :by you (exile-linked d))))
+    (if (holds d (in-zone graveyard)) (may :by you (exile-linked d))))
   ; {2}, {T}: Draw a card, then discard a card.
   (activated (cost {2} (tap))
     (draw you 1)
@@ -22,4 +21,5 @@
       (move k :to graveyard)
       (if l
         (create-treasures 1)
-        :else (create-tokens 1 (token "Rogue" (types creature) (subtypes rogue) (colors black) (pt 2 2)))))))
+        :else (create-tokens 1
+          (token "Rogue" (types creature) (subtypes rogue) (colors black) (pt 2 2)))))))

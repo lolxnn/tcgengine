@@ -10,4 +10,6 @@
       (add-ability (keyword first-strike))
       (modify-pt (count (cards-in you graveyard (or instant sorcery))) 0)))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

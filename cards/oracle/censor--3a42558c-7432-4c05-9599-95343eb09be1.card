@@ -3,6 +3,8 @@
   (cost {1}{U})
   (types instant)
   ; Counter target spell unless its controller pays {1}.
-  (spell (target s (spells)) (unless-pays (controller-of s) (cost {1}) (counter s)))
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {1}) (counter s)))
   ; Cycling {U} ({U}, Discard this card: Draw a card.)
   (keyword cycling {U}))

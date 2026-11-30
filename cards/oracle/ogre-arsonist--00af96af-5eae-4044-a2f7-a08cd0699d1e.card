@@ -5,4 +5,6 @@
   (subtypes ogre)
   (pt 3 3)
   ; When this creature enters, destroy target land.
-  (triggered (enters x (is this)) (target t (permanents land)) (destroy t)))
+  (triggered (enters x (is this))
+    (target t (permanents land))
+    (destroy t)))

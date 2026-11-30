@@ -11,4 +11,6 @@
         (reveal c)
         (if (= (count c) 0) (enter-tapped)))))
   ; {T}: Add {W} or {B}. This land deals 1 damage to you.
-  (activated (cost (tap)) (add-mana you (one-of W B)) (damage this 1 you)))
+  (activated (cost (tap))
+    (add-mana you (one-of W B))
+    (damage this 1 you)))

@@ -5,5 +5,12 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}, {T}: Regenerate target Shade, Skeleton, Specter, Spirit, Vampire, Wraith, or Zombie.
   (activated (cost {2} (tap))
-    (target t (permanents (or (subtype shade) (subtype skeleton) (subtype specter) (subtype spirit) (subtype vampire) (subtype wraith) (subtype zombie))))
+    (target t
+      (permanents (or (subtype shade)
+          (subtype skeleton)
+          (subtype specter)
+          (subtype spirit)
+          (subtype vampire)
+          (subtype wraith)
+          (subtype zombie))))
     (regenerate t)))

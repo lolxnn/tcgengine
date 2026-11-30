@@ -10,4 +10,6 @@
     (as t (create-token-copy (enchanted) :except ((remove-supertypes legendary))))
     (effect :forever (affect t (add-ability (keyword haste)))))
   ; Equip {5}
-  (activated (cost {5}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {5}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

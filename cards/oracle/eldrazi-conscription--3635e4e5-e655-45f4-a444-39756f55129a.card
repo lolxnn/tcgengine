@@ -6,7 +6,8 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature gets +10/+10 and has trample and annihilator 2. (Whenever it attacks, defending player sacrifices two permanents of their choice.)
-  (static (affect (enchanted)
-    (modify-pt 10 10)
-    (add-ability (keyword trample))
-    (add-ability (keyword annihilator 2)))))
+  (static
+    (affect (enchanted)
+      (modify-pt 10 10)
+      (add-ability (keyword trample))
+      (add-ability (keyword annihilator 2)))))

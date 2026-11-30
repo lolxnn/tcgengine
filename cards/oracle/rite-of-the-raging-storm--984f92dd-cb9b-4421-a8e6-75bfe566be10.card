@@ -4,12 +4,17 @@
   (types enchantment)
   ; Creatures named Lightning Rager can't attack you or planeswalkers you control.
   ; (A defending player d is forbidden unless d is a player other than you.)
-  (static (affect (permanents (and creature (name "Lightning Rager")))
-    (cant-attack :unless d (exists (except d you)))))
+  (static
+    (affect (permanents (and creature (name "Lightning Rager")))
+      (cant-attack :unless d (exists (except d you)))))
   ; At the beginning of each player's upkeep, that player creates a 5/1 red Elemental creature token named Lightning Rager. It has trample, haste, and "At the beginning of the end step, sacrifice this token."
   (triggered (step-begins upkeep)
     (create-tokens 1
-      (token "Lightning Rager" (types creature) (subtypes elemental) (colors red) (pt 5 1)
+      (token "Lightning Rager"
+        (types creature)
+        (subtypes elemental)
+        (colors red)
+        (pt 5 1)
         (keyword trample)
         (keyword haste)
         (triggered (step-begins end) (sacrifice this)))

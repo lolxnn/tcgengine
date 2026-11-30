@@ -7,5 +7,4 @@
     (target p (players))
     (for-each c (permanents (and creature (controlled-by p)))
       (as d (damage this 1 c))
-      (if (> d 0)
-        (effect :end-of-turn (affect c (must-attack)))))))
+      (if (> d 0) (effect :end-of-turn (affect c (must-attack)))))))

@@ -12,4 +12,5 @@
   (activated (cost {4}{G}{G})
     (effect :end-of-turn
       (affect (permanents (and creature (subtype elf) (controlled-by you)))
-        (set-base-pt 5 5) (add-subtypes dinosaur)))))
+        (set-base-pt 5 5)
+        (add-subtypes dinosaur)))))

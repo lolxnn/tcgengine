@@ -9,6 +9,7 @@
     (choose ps
       (objects library
         (and (is cs) (or artifact battle creature enchantment land planeswalker) (mana-value <= x)))
-      :by you :up-to (count cs))
+      :by you
+      :up-to (count cs))
     (move ps :to battlefield)
     (move (objects library (is cs)) :to graveyard)))

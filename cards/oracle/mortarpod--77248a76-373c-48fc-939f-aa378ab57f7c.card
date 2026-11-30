@@ -7,7 +7,12 @@
   ; Equipped creature gets +0/+1 and has "Sacrifice this creature: This creature deals 1 damage to any target."
   ; Equip {2}
   (keyword living-weapon)
-  (static (affect (enchanted)
-    (modify-pt 0 1)
-    (add-ability (activated (cost (sacrifice s (permanents (is this)))) (target t any-target) (damage this 1 t)))))
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (static
+    (affect (enchanted)
+      (modify-pt 0 1)
+      (add-ability (activated (cost (sacrifice s (permanents (is this))))
+          (target t any-target)
+          (damage this 1 t)))))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

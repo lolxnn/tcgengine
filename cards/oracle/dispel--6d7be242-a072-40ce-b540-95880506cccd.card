@@ -3,4 +3,6 @@
   (cost {U})
   (types instant)
   ; Counter target instant spell.
-  (spell (target t (spells instant)) (counter t)))
+  (spell
+    (target t (spells instant))
+    (counter t)))

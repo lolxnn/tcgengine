@@ -8,5 +8,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever a creature you control with deathtouch deals combat damage to a player, that player gets two poison counters.
-  (triggered (dealt-damage :source (s (and creature (has deathtouch) (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature (has deathtouch) (controlled-by you)))
+      :to-player (p (players))
+      :combat)
     (put-counters p poison 2)))

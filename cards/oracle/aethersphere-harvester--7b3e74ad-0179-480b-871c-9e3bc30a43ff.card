@@ -9,6 +9,7 @@
   ; When this Vehicle enters, you get {E}{E} (two energy counters).
   (triggered (enters x (is this)) (put-counters you energy 2))
   ; Pay {E}: This Vehicle gains lifelink until end of turn.
-  (activated (cost (pay-energy 1)) (effect :end-of-turn (affect this (add-ability (keyword lifelink)))))
+  (activated (cost (pay-energy 1))
+    (effect :end-of-turn (affect this (add-ability (keyword lifelink)))))
   ; Crew 1
   (keyword crew 1))

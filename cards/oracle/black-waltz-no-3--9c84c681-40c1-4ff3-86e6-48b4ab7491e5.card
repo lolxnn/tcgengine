@@ -9,5 +9,4 @@
   (keyword flying)
   (keyword deathtouch)
   ; Whenever you cast a noncreature spell, Black Waltz No. 3 deals 2 damage to each opponent.
-  (triggered (casts s (not creature) :by you)
-    (together (for-each p (opponents) (damage this 2 p)))))
+  (triggered (casts s (not creature) :by you) (together (for-each p (opponents) (damage this 2 p)))))

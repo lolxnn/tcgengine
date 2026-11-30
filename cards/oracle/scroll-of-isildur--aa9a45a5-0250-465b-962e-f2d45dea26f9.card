@@ -5,16 +5,11 @@
   (subtypes saga)
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I — Gain control of up to one target artifact for as long as you control this Saga. The Ring tempts you.
-  (chapter 1
-    (target t (permanents artifact) :up-to 1)
+  (chapter 1 (target t (permanents artifact) :up-to 1)
     (effect (:while (holds this (controlled-by you))) (affect t (control you)))
     (the-ring-tempts-you))
   ; II — Tap up to two target creatures. Put a stun counter on each of them.
-  (chapter 2
-    (target ts creature-permanent :up-to 2)
-    (tap ts)
-    (put-counters ts stun 1))
+  (chapter 2 (target ts creature-permanent :up-to 2) (tap ts) (put-counters ts stun 1))
   ; III — Draw a card for each tapped creature target opponent controls.
-  (chapter 3
-    (target o (opponents))
+  (chapter 3 (target o (opponents))
     (draw you (count (permanents (and creature tapped (controlled-by o)))))))

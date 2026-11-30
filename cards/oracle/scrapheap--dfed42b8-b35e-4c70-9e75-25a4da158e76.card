@@ -3,5 +3,6 @@
   (cost {3})
   (types artifact)
   ; Whenever an artifact or enchantment is put into your graveyard from the battlefield, you gain 1 life.
-  (triggered (moves x (and (or artifact enchantment) (owned-by you)) :from battlefield :to graveyard)
+  (triggered (moves x (and (or artifact enchantment) (owned-by you))
+      :from battlefield :to graveyard)
     (gain-life you 1)))

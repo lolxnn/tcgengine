@@ -4,5 +4,6 @@
   (types sorcery)
   ; Return all creature and planeswalker cards with mana value X or less from your graveyard to the battlefield. Exile Ascend from Avernus.
   (spell
-    (move (cards-in you graveyard (and (or creature planeswalker) (mana-value <= x))) :to battlefield)
+    (move (cards-in you graveyard (and (or creature planeswalker) (mana-value <= x)))
+      :to battlefield)
     (exile this)))

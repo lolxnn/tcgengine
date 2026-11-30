@@ -13,4 +13,6 @@
     (cost {1}{W/B})
     (types sorcery)
     ; Put a +1/+1 counter on target creature.
-    (spell (target t creature-permanent) (put-counters t +1/+1 1))))
+    (spell
+      (target t creature-permanent)
+      (put-counters t +1/+1 1))))

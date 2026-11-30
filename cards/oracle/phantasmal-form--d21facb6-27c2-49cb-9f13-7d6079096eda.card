@@ -7,5 +7,8 @@
   (spell
     (target ts creature-permanent :up-to 2)
     (effect :end-of-turn
-      (affect ts (set-base-pt 3 3) (add-ability (keyword flying)) (add-colors blue) (add-subtypes illusion)))
+      (affect ts (set-base-pt 3 3)
+        (add-ability (keyword flying))
+        (add-colors blue)
+        (add-subtypes illusion)))
     (draw you 1)))

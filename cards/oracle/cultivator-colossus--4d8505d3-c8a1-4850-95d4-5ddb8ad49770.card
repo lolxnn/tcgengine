@@ -15,12 +15,17 @@
   ; yours. It goes on while each repetition so far has put one: the cards of yours that left a hand
   ; during it without being discarded, wherever a replacement effect sent them, 118.12.)
   (triggered (enters x (is this))
-    (let left (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you)))))
-    (for-each i (+ (count (cards-in you hand)) (+ (count (cards-in you library)) (count (cards-in you graveyard))))
-      (if (= (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you))))
-             (+ left (- i 1)))
+    (let left
+      (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you)))))
+    (for-each i
+      (+ (count (cards-in you hand))
+        (+ (count (cards-in you library)) (count (cards-in you graveyard))))
+      (if (= (- (this-turn (moves c (owned-by you) :from hand))
+            (this-turn (discarded d (owned-by you))))
+          (+ left (- i 1)))
         (choose l (cards-in you hand land) :by you :up-to 1)
         (move l :to battlefield :tapped)
-        (if (= (- (this-turn (moves c (owned-by you) :from hand)) (this-turn (discarded d (owned-by you))))
-               (+ left i))
+        (if (= (- (this-turn (moves c (owned-by you) :from hand))
+              (this-turn (discarded d (owned-by you))))
+            (+ left i))
           (draw you 1))))))

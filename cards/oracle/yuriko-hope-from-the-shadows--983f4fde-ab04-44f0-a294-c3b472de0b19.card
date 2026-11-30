@@ -11,8 +11,7 @@
   ; • Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard.
   ; • Surveil 2.
   (triggered (enters x (is this))
-    (choose-one
-      (mode
+    (choose-one (mode
         (target t creature-permanent)
         (let n (count (cards-in you graveyard any)))
         (effect :end-of-turn (affect t (modify-pt (- 0 n) 0))))

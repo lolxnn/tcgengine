@@ -8,14 +8,12 @@
   ; • Pick a Perk — Put a +1/+1 counter on that creature.
   ; • Check Map — Untap up to two target lands.
   (triggered (attacks x (is (enchanted)))
-    (choose-one
-      (mode
-        (draw you 1)
-        (choose d (cards-in you hand) :by you)
-        (discard d))
+    (choose-one (mode (draw you 1) (choose d (cards-in you hand) :by you) (discard d))
       (mode (put-counters x +1/+1 1))
       (mode
         (target t (permanents land) :up-to 2)
         (untap t))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -11,5 +11,4 @@
       (choose b (objects graveyard (and (is t) (mana-value <= 4))) :by you :up-to 1)
       (move b :to battlefield)
       (move (objects graveyard (and (is t) (not (is b)))) :to hand)
-      :else
-      (move t :to hand))))
+      :else (move t :to hand))))

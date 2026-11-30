@@ -7,5 +7,6 @@
     (target t (permanents (and creature (controlled-by (opponents)))))
     (damage this 4 t)
     (if (exists (permanents (and creature (controlled-by you) (power >= 4))))
-      (together (for-each c (permanents (and creature (controlled-by (controller-of t)) (not (is t))))
-        (damage this 2 c))))))
+      (together
+        (for-each c (permanents (and creature (controlled-by (controller-of t)) (not (is t))))
+          (damage this 2 c))))))

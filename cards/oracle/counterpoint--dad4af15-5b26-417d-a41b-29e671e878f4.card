@@ -8,6 +8,8 @@
     (let n (mana-value t))
     (counter t)
     (may :by you
-      (choose c (cards-in you graveyard
-        (as-spell (and (or creature instant sorcery planeswalker) (mana-value <= n)))) :by you)
+      (choose c
+        (cards-in you graveyard
+          (as-spell (and (or creature instant sorcery planeswalker) (mana-value <= n))))
+        :by you)
       (play-free c :as-spell (and (or creature instant sorcery planeswalker) (mana-value <= n))))))

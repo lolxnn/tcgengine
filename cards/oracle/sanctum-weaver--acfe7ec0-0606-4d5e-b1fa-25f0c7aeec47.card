@@ -6,4 +6,5 @@
   (pt 0 2)
   ; {T}: Add X mana of any one color, where X is the number of enchantments you control.
   (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :times (count (permanents (and enchantment (controlled-by you)))))))
+    (add-mana you (one-of W U B R G)
+      :times (count (permanents (and enchantment (controlled-by you)))))))

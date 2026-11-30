@@ -9,10 +9,7 @@
     (as marks
       (for-each q (opponents)
         (choose-number k :by q :options ("fame" "fortune"))
-        (if (= k 0)
-          (yield (permanents (and creature (controlled-by q))))
-          :else
-          (yield this))))
+        (if (= k 0) (yield (permanents (and creature (controlled-by q)))) :else (yield this))))
     (let pool (permanents (is marks)))
     (let fortunes (- (count marks) (count pool)))
     (as taken

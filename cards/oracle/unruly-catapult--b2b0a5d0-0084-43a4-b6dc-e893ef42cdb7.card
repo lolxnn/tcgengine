@@ -7,7 +7,6 @@
   ; Defender
   (keyword defender)
   ; {T}: This creature deals 1 damage to each opponent.
-  (activated (cost (tap))
-    (together (for-each p (opponents) (damage this 1 p))))
+  (activated (cost (tap)) (together (for-each p (opponents) (damage this 1 p))))
   ; Whenever you cast an instant or sorcery spell, untap this creature.
   (triggered (casts s (or instant sorcery) :by you) (untap this)))

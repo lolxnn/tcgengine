@@ -13,7 +13,9 @@
       (mode
         (target t (permanents (and (subtype elemental) (controlled-by you))))
         (create-token-copy t))
-      (mode (target p (players)) (draw p 2))
+      (mode
+        (target p (players))
+        (draw p 2))
       (mode
         (target q (players))
         (together (for-each c (permanents (and creature (controlled-by q))) (damage this 2 c))))
@@ -21,6 +23,9 @@
         (target r (players))
         ; 111.10a: a Treasure is a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one mana of any color."
         (create-tokens 2
-          (token "Treasure" (types artifact) (subtypes treasure)
-            (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice s (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
           :under r)))))

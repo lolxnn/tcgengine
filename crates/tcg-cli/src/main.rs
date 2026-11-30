@@ -11,6 +11,9 @@ const USAGE: &str = "\
 usage:
   tcg pool                         the card pool, with capability status
   tcg check FILE...                compile card files; report errors or the capability status
+  tcg fmt [--check] PATH...        rewrite card, prelude and scenario files in the canonical layout
+                                   (a directory: its .card and .sx files; --check: change nothing,
+                                   list the files that would change)
   tcg ir FILE...                   the compiled IR of card files (names of bindings and prelude
                                    definitions gone: two files with the same IR mean the same)
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
@@ -77,6 +80,65 @@ fn flag(args: &[String], name: &str) -> Option<u64> {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        // The canonical layout (tcg-lang `format`): meaning and comments kept, checked by its tests.
+        Some("fmt") => {
+            let check = args.iter().any(|a| a == "--check");
+            let mut changed = 0;
+            let mut failed = false;
+            // A directory stands for its `.card` and `.sx` files, at any depth.
+            fn walk(p: &std::path::Path, out: &mut Vec<String>) {
+                if p.is_dir() {
+                    let mut entries: Vec<_> =
+                        std::fs::read_dir(p).into_iter().flatten().filter_map(|e| e.ok().map(|e| e.path())).collect();
+                    entries.sort();
+                    entries.iter().for_each(|e| walk(e, out));
+                } else if p.extension().is_some_and(|x| x == "card" || x == "sx") {
+                    out.push(p.to_string_lossy().to_string());
+                }
+            }
+            let mut files = Vec::new();
+            for a in args[1..].iter().filter(|a| *a != "--check") {
+                let p = std::path::Path::new(a);
+                if p.is_dir() { walk(p, &mut files) } else { files.push(a.clone()) }
+            }
+            for file in &files {
+                let src = match std::fs::read_to_string(file) {
+                    Ok(s) => s,
+                    Err(e) => {
+                        println!("{file}: {e}");
+                        failed = true;
+                        continue;
+                    }
+                };
+                match tcg_lang::format(&src) {
+                    Ok(out) if out != src => {
+                        changed += 1;
+                        if check {
+                            println!("{file}: not in the canonical layout (tcg fmt FILE)");
+                        } else if let Err(e) = std::fs::write(file, out) {
+                            println!("{file}: {e}");
+                            failed = true;
+                        }
+                    }
+                    Ok(_) => {}
+                    Err(e) => {
+                        println!("{file}: {e:?}");
+                        failed = true;
+                    }
+                }
+            }
+            if check {
+                if changed > 0 {
+                    println!("{changed} files not in the canonical layout");
+                    return ExitCode::FAILURE;
+                }
+            } else if changed > 0 {
+                println!("{changed} files formatted");
+            }
+            if failed {
+                return ExitCode::FAILURE;
+            }
+        }
         Some("ir") => {
             let root = tcg_harness::repo_root();
             let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("prelude");

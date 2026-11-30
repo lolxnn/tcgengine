@@ -7,5 +7,6 @@
   ; Flying
   (keyword flying)
   ; Each creature you control with a +1/+1 counter on it has flying.
-  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
-    (add-ability (keyword flying)))))
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword flying)))))

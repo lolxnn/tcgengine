@@ -9,7 +9,12 @@
   (keyword reach)
   ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent
   ; controls, instead it deals that much damage plus X, where X is Hawkeye's power.
-  (static (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
-    (modify (amount (+ n (power this))))))
-  (static (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :noncombat :amount n)
-    (modify (amount (+ n (power this)))))))
+  (static
+    (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+        :amount n)
+      (modify (amount (+ n (power this))))))
+  (static
+    (replace (dealt-damage :source (s (controlled-by you))
+        :to-object (o (controlled-by (opponents)))
+        :noncombat :amount n)
+      (modify (amount (+ n (power this)))))))

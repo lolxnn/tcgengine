@@ -12,8 +12,7 @@
   ; • Double the number of +1/+1 counters on this creature.
   ; • This creature fights target creature you don't control.
   (triggered (enters x (is this))
-    (choose-one
-      (mode (double-counters this +1/+1))
+    (choose-one (mode (double-counters this +1/+1))
       (mode
         (target t (permanents (and creature (not (controlled-by you)))))
         (fight this t)))))

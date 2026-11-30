@@ -14,5 +14,4 @@
         (reveal c)
         (move c :to hand)
         (shuffle you))
-      (mode
-        (effect :end-of-turn (affect you (extra-land-drops 2)))))))
+      (mode (effect :end-of-turn (affect you (extra-land-drops 2)))))))

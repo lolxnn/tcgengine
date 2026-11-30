@@ -7,8 +7,8 @@
   ; Backup 1
   ; Deathtouch
   ; Whenever this creature deals combat damage to a player or battle, return target creature card from your graveyard to the battlefield.
-  (backup 1
-    (keyword deathtouch)
-    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o battle) :combat)
+  (backup 1 (keyword deathtouch)
+    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o battle)
+        :combat)
       (target t (cards-in you graveyard creature))
       (move t :to battlefield))))

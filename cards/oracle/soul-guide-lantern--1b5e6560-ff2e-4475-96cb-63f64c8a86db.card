@@ -3,7 +3,9 @@
   (cost {1})
   (types artifact)
   ; When this artifact enters, exile target card from a graveyard.
-  (triggered (enters x (is this)) (target t (objects graveyard any)) (exile t))
+  (triggered (enters x (is this))
+    (target t (objects graveyard any))
+    (exile t))
   ; {T}, Sacrifice this artifact: Exile each opponent's graveyard.
   (activated (cost (tap) (sacrifice s (permanents (is this))))
     (exile (cards-in (opponents) graveyard)))

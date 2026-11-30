@@ -3,4 +3,6 @@
   (cost {4}{U})
   (types instant)
   ; Return up to two target nonland permanents to their owners' hands.
-  (spell (target ts (permanents (not land)) :up-to 2) (move ts :to hand)))
+  (spell
+    (target ts (permanents (not land)) :up-to 2)
+    (move ts :to hand)))

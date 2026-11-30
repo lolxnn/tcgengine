@@ -10,7 +10,6 @@
     (if (>= (mana-spent this green) 3)
       (move a :to hand)
       (move b :to hand)
-      :else
-      (move a :to hand)
+      :else (move a :to hand)
       (move b :to library))
     (move this :to exile)))

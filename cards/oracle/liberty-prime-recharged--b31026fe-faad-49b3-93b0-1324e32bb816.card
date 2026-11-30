@@ -10,10 +10,8 @@
   (keyword trample)
   (keyword haste)
   ; Whenever Liberty Prime attacks or blocks, sacrifice it unless you pay {E}{E} (two energy counters).
-  (triggered (attacks x (is this))
-    (unless-pays you (cost (pay-energy 2)) (sacrifice this)))
-  (triggered (blocks x (is this))
-    (unless-pays you (cost (pay-energy 2)) (sacrifice this)))
+  (triggered (attacks x (is this)) (unless-pays you (cost (pay-energy 2)) (sacrifice this)))
+  (triggered (blocks x (is this)) (unless-pays you (cost (pay-energy 2)) (sacrifice this)))
   ; {2}, {T}, Sacrifice an artifact: You get {E}{E} and draw a card.
   (activated (cost {2} (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
     (put-counters you energy 2)

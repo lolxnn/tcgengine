@@ -9,9 +9,6 @@
       (instead
         (choose d (cards-in you hand land) :by you :up-to 1)
         (as dd (discard d))
-        (if (exists dd)
-          (move h :to battlefield :under you)
-          :else
-          (move h :to graveyard)))))
+        (if (exists dd) (move h :to battlefield :under you) :else (move h :to graveyard)))))
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G))))

@@ -13,4 +13,6 @@
   ; One replacement: the object is judged in the zone it's moving from (ruling), so from the
   ; battlefield it is a nontoken creature permanent and elsewhere a creature card; a card goes to
   ; its owner's graveyard (404.2).
-  (static (replace (moves x (and creature (not token) (owned-by (opponents))) :to graveyard) (modify (to exile)))))
+  (static
+    (replace (moves x (and creature (not token) (owned-by (opponents))) :to graveyard)
+      (modify (to exile)))))

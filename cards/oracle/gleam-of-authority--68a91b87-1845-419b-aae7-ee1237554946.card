@@ -6,11 +6,14 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature gets +1/+1 for each +1/+1 counter on other creatures you control.
-  (static (affect (enchanted)
-    (modify-pt
-      (sum-over c (permanents (and creature (controlled-by you) (not (is (enchanted))))) (counters c +1/+1))
-      (sum-over c (permanents (and creature (controlled-by you) (not (is (enchanted))))) (counters c +1/+1)))))
+  (static
+    (affect (enchanted)
+      (modify-pt (sum-over c (permanents (and creature (controlled-by you) (not (is (enchanted)))))
+          (counters c +1/+1))
+        (sum-over c (permanents (and creature (controlled-by you) (not (is (enchanted)))))
+          (counters c +1/+1)))))
   ; Enchanted creature has vigilance and "{W}, {T}: Bolster 1."
-  (static (affect (enchanted)
-    (add-ability (keyword vigilance))
-    (add-ability (activated (cost {W} (tap)) (bolster 1))))))
+  (static
+    (affect (enchanted)
+      (add-ability (keyword vigilance))
+      (add-ability (activated (cost {W} (tap)) (bolster 1))))))

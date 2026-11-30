@@ -4,10 +4,12 @@
   (supertypes legendary)
   (types artifact)
   ; Each legendary creature you control gets +1/+1 for each other legendary creature you control.
-  (static (affect (permanents (and creature (supertype legendary) (controlled-by you)))
-    (modify-pt
-      (count (permanents (and creature (supertype legendary) (controlled-by you) (not (is it)))))
-      (count (permanents (and creature (supertype legendary) (controlled-by you) (not (is it))))))))
+  (static
+    (affect (permanents (and creature (supertype legendary) (controlled-by you)))
+      (modify-pt (count (permanents (and creature (supertype legendary)
+              (controlled-by you)
+              (not (is it)))))
+        (count (permanents (and creature (supertype legendary) (controlled-by you) (not (is it))))))))
   ; {X}, {T}: Look at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
   (activated (cost {X} (tap))
     (let top (top-of-library you x))

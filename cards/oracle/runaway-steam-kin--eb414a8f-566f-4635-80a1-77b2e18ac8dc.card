@@ -5,8 +5,7 @@
   (subtypes elemental)
   (pt 1 1)
   ; Whenever you cast a red spell, if this creature has fewer than three +1/+1 counters on it, put a +1/+1 counter on this creature.
-  (triggered (casts s (color red) :by you)
-    :if (< (counters this +1/+1) 3)
+  (triggered (casts s (color red) :by you) :if (< (counters this +1/+1) 3)
     (put-counters this +1/+1 1))
   ; Remove three +1/+1 counters from this creature: Add {R}{R}{R}.
   (activated (cost (remove-counters +1/+1 3)) (add-mana you {R}{R}{R})))

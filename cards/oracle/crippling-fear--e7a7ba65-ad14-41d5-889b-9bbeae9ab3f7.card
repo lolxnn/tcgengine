@@ -5,4 +5,5 @@
   ; Choose a creature type. Creatures that aren't of the chosen type get -3/-3 until end of turn.
   (spell
     (choose-creature-type ct :by you)
-    (effect :end-of-turn (affect (permanents (and creature (not (subtype-value ct)))) (modify-pt -3 -3)))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (not (subtype-value ct)))) (modify-pt -3 -3)))))

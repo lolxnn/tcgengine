@@ -9,4 +9,6 @@
   ; Historic spells you cast cost {1} less to cast.
   ; (700.6: historic is artifact, legendary or Saga.)
   (static
-    (cost-reduction (and spell (or artifact (supertype legendary) (subtype saga)) (controlled-by you)) 1)))
+    (cost-reduction (and spell (or artifact (supertype legendary) (subtype saga))
+        (controlled-by you))
+      1)))

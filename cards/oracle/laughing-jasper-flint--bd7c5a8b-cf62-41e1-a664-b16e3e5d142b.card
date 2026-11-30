@@ -6,11 +6,19 @@
   (subtypes lizard rogue)
   (pt 4 3)
   ; Creatures you control but don't own are Mercenaries in addition to their other types.
-  (static (affect (permanents (and creature (controlled-by you) (not (owned-by you)))) (add-subtypes mercenary)))
+  (static
+    (affect (permanents (and creature (controlled-by you) (not (owned-by you))))
+      (add-subtypes mercenary)))
   ; At the beginning of your upkeep, exile the top X cards of target opponent's library, where X is the number of outlaws you control. Until end of turn, you may cast spells from among those cards, and mana of any type can be spent to cast those spells.
   ; (X is determined as the ability resolves, ruling.)
   (triggered (step-begins upkeep :of you)
     (target o (opponents))
-    (as e (exile (top-of-library o (count (permanents (and (controlled-by you)
-      (or (subtype assassin) (subtype mercenary) (subtype pirate) (subtype rogue) (subtype warlock))))))))
+    (as e
+      (exile (top-of-library o
+          (count (permanents (and (controlled-by you)
+                (or (subtype assassin)
+                  (subtype mercenary)
+                  (subtype pirate)
+                  (subtype rogue)
+                  (subtype warlock))))))))
     (effect :end-of-turn (affect e (may-cast :from exile) (spend-mana-as any-type)))))

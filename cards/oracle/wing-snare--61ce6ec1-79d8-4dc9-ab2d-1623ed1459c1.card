@@ -3,4 +3,6 @@
   (cost {2}{G})
   (types sorcery)
   ; Destroy target creature with flying.
-  (spell (target t (permanents (and creature (has flying)))) (destroy t)))
+  (spell
+    (target t (permanents (and creature (has flying))))
+    (destroy t)))

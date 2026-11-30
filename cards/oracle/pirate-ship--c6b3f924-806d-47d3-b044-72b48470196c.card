@@ -5,10 +5,13 @@
   (subtypes human pirate)
   (pt 4 3)
   ; This creature can't attack unless defending player controls an Island.
-  (static (affect this
-    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  (static
+    (affect this
+      (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
   ; {T}: This creature deals 1 damage to any target.
-  (activated (cost (tap)) (target t any-target) (damage this 1 t))
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t))
   ; When you control no Islands, sacrifice this creature.
   (triggered (state (not (exists (permanents (and land (subtype island) (controlled-by you))))))
     (sacrifice this)))

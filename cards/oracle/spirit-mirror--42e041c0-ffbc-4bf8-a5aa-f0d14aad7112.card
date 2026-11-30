@@ -5,7 +5,8 @@
   ; At the beginning of your upkeep, if there are no Reflection tokens on the battlefield, create a 2/2 white Reflection creature token.
   (triggered (step-begins upkeep :of you)
     :if (not (exists (permanents (and token (subtype reflection)))))
-    (create-tokens 1 (token "Reflection" (types creature) (subtypes reflection) (colors white) (pt 2 2))))
+    (create-tokens 1
+      (token "Reflection" (types creature) (subtypes reflection) (colors white) (pt 2 2))))
   ; {0}: Destroy target Reflection.
   (activated (cost {0})
     (target t (permanents (subtype reflection)))

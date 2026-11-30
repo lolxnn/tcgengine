@@ -5,8 +5,7 @@
   (subtypes saga)
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I — Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.
-  (chapter 1
-    (each-player p (mill p 4))
+  (chapter 1 (each-player p (mill p 4))
     (as cs
       (for-each p (players)
         (choose c (cards-in p graveyard (or creature planeswalker)) :by you :up-to 1)

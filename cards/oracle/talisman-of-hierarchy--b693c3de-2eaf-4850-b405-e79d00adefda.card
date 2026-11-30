@@ -5,4 +5,6 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add {W} or {B}. This artifact deals 1 damage to you.
-  (activated (cost (tap)) (add-mana you (one-of W B)) (damage this 1 you)))
+  (activated (cost (tap))
+    (add-mana you (one-of W B))
+    (damage this 1 you)))

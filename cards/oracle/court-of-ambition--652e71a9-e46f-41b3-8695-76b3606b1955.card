@@ -3,8 +3,7 @@
   (cost {2}{B}{B})
   (types enchantment)
   ; When this enchantment enters, you become the monarch.
-  (triggered (enters x (is this))
-    (become-monarch you))
+  (triggered (enters x (is this)) (become-monarch you))
   ; At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.
   (triggered (step-begins upkeep :of you)
     ; (101.4: every opponent chooses, in turn order; then they discard or lose life at once.)
@@ -12,13 +11,14 @@
       (as chosen
         (for-each o (opponents)
           (if (>= (count (cards-in o hand)) 2)
-            (may :by o (choose d (cards-in o hand) :by o :count 2 :hidden) (yield d)))))
+            (may :by o
+              (choose d (cards-in o hand) :by o :count 2 :hidden)
+              (yield d)))))
       (together
         (discard (objects hand (is chosen)))
         (for-each o (opponents)
           (if (not (exists (objects hand (and (is chosen) (owned-by o))))) (lose-life o 6))))
-      :else
-      (as chosen1
+      :else (as chosen1
         (for-each o (opponents)
           (choose d1 (cards-in o hand) :by o :up-to 1 :hidden)
           (yield d1)))

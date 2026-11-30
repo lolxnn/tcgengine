@@ -6,7 +6,8 @@
   (pt 5 4)
   ; When this creature enters, create a number of 1/1 red Goblin creature tokens equal to the number of opponents you have.
   (triggered (enters x (is this))
-    (create-tokens (count (opponents)) (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
+    (create-tokens (count (opponents))
+      (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
   ; {3}{R}, {T}: If a source you control would deal damage to an opponent this turn, it deals double that damage to that player instead.
   (activated (cost {3}{R} (tap))
     (effect :end-of-turn

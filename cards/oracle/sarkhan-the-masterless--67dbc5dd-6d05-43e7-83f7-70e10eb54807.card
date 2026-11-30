@@ -13,8 +13,12 @@
   (loyalty-ability +1
     (effect :end-of-turn
       (affect (permanents (and planeswalker (controlled-by you)))
-        (set-types creature) (set-subtypes dragon) (set-colors red) (set-base-pt 4 4)
+        (set-types creature)
+        (set-subtypes dragon)
+        (set-colors red)
+        (set-base-pt 4 4)
         (add-ability (keyword flying)))))
   ; −3: Create a 4/4 red Dragon creature token with flying.
   (loyalty-ability -3
-    (create-tokens 1 (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 4 4) (keyword flying)))))
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 4 4) (keyword flying)))))

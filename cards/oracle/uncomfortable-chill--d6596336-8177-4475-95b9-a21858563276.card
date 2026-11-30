@@ -5,5 +5,6 @@
   ; Creatures your opponents control get -2/-0 until end of turn.
   ; Draw a card.
   (spell
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -2 0)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -2 0)))
     (draw you 1)))

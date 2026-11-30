@@ -8,10 +8,8 @@
   ; Menace
   (keyword menace)
   ; Creatures you control have wither. (They deal damage to creatures in the form of -1/-1 counters.)
-  (static
-    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword wither))))
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword wither))))
   ; Whenever a creature an opponent controls dies, if its toughness was less than 1, draw a card.
   ; (Its toughness as it last existed on the battlefield: ruling.)
-  (triggered (dies x (and creature (controlled-by (opponents))))
-    :if (was x (toughness < 1))
+  (triggered (dies x (and creature (controlled-by (opponents)))) :if (was x (toughness < 1))
     (draw you 1)))

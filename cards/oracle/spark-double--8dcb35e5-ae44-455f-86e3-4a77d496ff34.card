@@ -15,7 +15,6 @@
           (choose c (permanents (and (or creature planeswalker) (controlled-by you))) :by you)
           (if (exists c)
             (effect :forever
-              (affect this
-                (copy-of c :except (remove-supertypes legendary))
+              (affect this (copy-of c :except (remove-supertypes legendary))
                 (copy-enters-with +1/+1 1 :if creature)
                 (copy-enters-with loyalty 1 :if planeswalker)))))))))

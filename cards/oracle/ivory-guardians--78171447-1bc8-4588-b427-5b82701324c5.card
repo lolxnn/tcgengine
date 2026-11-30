@@ -7,6 +7,5 @@
   ; Protection from red
   (static (affect this (protection (color red))))
   ; Creatures named Ivory Guardians get +1/+1 as long as an opponent controls a nontoken red permanent.
-  (static
-    :if (exists (permanents (and (not token) (color red) (controlled-by (opponents)))))
+  (static :if (exists (permanents (and (not token) (color red) (controlled-by (opponents)))))
     (affect (permanents (and creature (name "Ivory Guardians"))) (modify-pt 1 1))))

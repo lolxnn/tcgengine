@@ -7,7 +7,10 @@
   ; Escape—{5}{B}, Exile three other cards from your graveyard.
   (keyword escape (cost {5}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 3)))
   ; This creature escapes with two +1/+1 counters on it. When it enters this way, each opponent sacrifices a non-Gorgon creature of their choice.
-  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 2))))
+  (static
+    (replace (enters h (is this))
+      :if (holds this (cast-via escape))
+      (modify (with-counters +1/+1 2))))
   (triggered (enters x (and (is this) (cast-via escape)))
     (together
       (for-each p (opponents)

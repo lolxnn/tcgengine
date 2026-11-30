@@ -7,6 +7,8 @@
   ; until end of turn.
   (triggered (enters x (or (is this) (and enchantment (controlled-by you))))
     (effect :end-of-turn
-      (affect this
-        (add-types creature) (add-subtypes demon) (set-base-pt 5 5)
-        (add-ability (keyword flying)) (add-ability (keyword haste))))))
+      (affect this (add-types creature)
+        (add-subtypes demon)
+        (set-base-pt 5 5)
+        (add-ability (keyword flying))
+        (add-ability (keyword haste))))))

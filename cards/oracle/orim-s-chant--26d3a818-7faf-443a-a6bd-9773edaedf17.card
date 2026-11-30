@@ -8,5 +8,4 @@
   (spell
     (target p (players))
     (effect :end-of-turn (affect p (cant-cast any)))
-    (if (kicked)
-      (effect :end-of-turn (affect (permanents creature) (cant-attack))))))
+    (if (kicked) (effect :end-of-turn (affect (permanents creature) (cant-attack))))))

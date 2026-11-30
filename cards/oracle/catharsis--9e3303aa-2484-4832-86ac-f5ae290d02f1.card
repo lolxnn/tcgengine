@@ -6,10 +6,13 @@
   (pt 3 4)
   ; When this creature enters, if {W}{W} was spent to cast it, create two 1/1 green and white Kithkin creature tokens.
   (triggered (enters x (is this)) :if (>= (mana-spent this white) 2)
-    (create-tokens 2 (token "Kithkin" (types creature) (subtypes kithkin) (colors green white) (pt 1 1))))
+    (create-tokens 2
+      (token "Kithkin" (types creature) (subtypes kithkin) (colors green white) (pt 1 1))))
   ; When this creature enters, if {R}{R} was spent to cast it, creatures you control get +1/+1 and gain haste until end of turn.
   (triggered (enters x (is this)) :if (>= (mana-spent this red) 2)
     (effect :end-of-turn
-      (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1) (add-ability (keyword haste)))))
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 1)
+        (add-ability (keyword haste)))))
   ; Evoke {R/W}{R/W}
   (keyword evoke {R/W}{R/W}))

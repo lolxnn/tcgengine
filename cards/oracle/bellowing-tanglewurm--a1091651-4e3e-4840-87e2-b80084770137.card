@@ -7,4 +7,6 @@
   ; Intimidate
   (keyword intimidate)
   ; Other green creatures you control have intimidate.
-  (static (affect (permanents (and other creature (color green) (controlled-by you))) (add-ability (keyword intimidate)))))
+  (static
+    (affect (permanents (and other creature (color green) (controlled-by you)))
+      (add-ability (keyword intimidate)))))

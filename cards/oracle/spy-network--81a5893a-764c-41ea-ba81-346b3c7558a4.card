@@ -5,7 +5,10 @@
   ; Look at target player's hand, the top card of that player's library, and any face-down creatures they control. Look at the top four cards of your library, then put them back in any order.
   (spell
     (target p (players))
-    (look-at you (union (cards-in p hand) (top-of-library p 1) (permanents (and creature face-down (controlled-by p)))))
+    (look-at you
+      (union (cards-in p hand)
+        (top-of-library p 1)
+        (permanents (and creature face-down (controlled-by p)))))
     (look-at you (top-of-library you 4))
     (choose cs (top-of-library you 4) :by you :count 4 :hidden :in-order)
     (move cs :to library)))

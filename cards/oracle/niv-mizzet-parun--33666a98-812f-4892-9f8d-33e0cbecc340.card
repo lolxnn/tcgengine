@@ -14,5 +14,4 @@
     (target t any-target)
     (damage this 1 t))
   ; Whenever a player casts an instant or sorcery spell, you draw a card.
-  (triggered (casts s (or instant sorcery))
-    (draw you 1)))
+  (triggered (casts s (or instant sorcery)) (draw you 1)))

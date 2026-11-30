@@ -8,12 +8,13 @@
   ; • Put two +1/+1 counters on target creature.
   ; • Target player shuffles up to three target cards from their graveyard into their library.
   (spell
-    (choose-one :count 2
+    (choose-one :count 2 (mode (target t (permanents (or creature planeswalker))) (move t :to hand))
       (mode
-        (target t (permanents (or creature planeswalker)))
-        (move t :to hand))
-      (mode (target s (spells (or artifact enchantment))) (counter s))
-      (mode (target u creature-permanent) (put-counters u +1/+1 2))
+        (target s (spells (or artifact enchantment)))
+        (counter s))
+      (mode
+        (target u creature-permanent)
+        (put-counters u +1/+1 2))
       (mode
         (target p (players))
         (target ts (cards-in p graveyard) :up-to 3)

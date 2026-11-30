@@ -3,4 +3,5 @@
   (cost {9})
   (types artifact)
   ; Artifacts you control have indestructible. (Effects that say "destroy" don't destroy them. Artifact creatures with indestructible can't be destroyed by damage.)
-  (static (affect (permanents (and artifact (controlled-by you))) (add-ability (keyword indestructible)))))
+  (static
+    (affect (permanents (and artifact (controlled-by you))) (add-ability (keyword indestructible)))))

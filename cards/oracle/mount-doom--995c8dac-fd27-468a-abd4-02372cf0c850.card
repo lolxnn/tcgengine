@@ -5,11 +5,11 @@
   ; {T}, Pay 1 life: Add {B} or {R}.
   (activated (cost (tap) (pay-life 1)) (add-mana you (one-of B R)))
   ; {1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent.
-  (activated (cost {1}{B}{R} (tap))
-    (together (for-each p (opponents) (damage this 1 p))))
+  (activated (cost {1}{B}{R} (tap)) (together (for-each p (opponents) (damage this 1 p))))
   ; {5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then destroy the rest. Activate only as a sorcery.
   ; (The artifact is another permanent, even if Mount Doom is an artifact.)
-  (activated (cost {5}{B}{R} (tap) (sacrifice s (permanents (is this)))
+  (activated (cost {5}{B}{R} (tap)
+      (sacrifice s (permanents (is this)))
       (sacrifice a (permanents (and artifact (supertype legendary) other (controlled-by you)))))
     :sorcery
     (choose kept (permanents creature) :by you :up-to 2)

@@ -1,6 +1,11 @@
 ; Class levels (717.2), discover (701.57), warp (702.185). Written with the cards in view (2026-11-25).
-(test "Wizard Class: levels in order, only as a sorcery; becoming level 2 draws two; level 3's ability only at level 3 (717.2a)"
-  (player A (battlefield "Wizard Class" "Grizzly Bears" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Wizard Class: levels in order, only as a sorcery; becoming level 2 draws two; level 3's ability only at level 3 (717.2a)"
+  (player A
+    (battlefield "Wizard Class" "Grizzly Bears" "Island" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island"
+      "Island"))
   (player B)
   (action 1 upkeep A check "{2}{U}" no)
   (action 1 precombat-main A check "{4}{U}" no)
@@ -15,8 +20,11 @@
   (assert pt A "Grizzly Bears" 3 3)
   (assert hand A - 3)
   (stop 3 precombat-main))
-(test "Trumpeting Carnosaur: discover 5 casts the card found, the land before it goes to the bottom (701.57a)"
-  (player A (hand "Trumpeting Carnosaur") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Serra Angel" "Forest"))
+(test
+  "Trumpeting Carnosaur: discover 5 casts the card found, the land before it goes to the bottom (701.57a)"
+  (player A (hand "Trumpeting Carnosaur")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Serra Angel" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Trumpeting Carnosaur" ())
   (target A "Serra Angel")
@@ -24,7 +32,9 @@
   (assert exile A - 0)
   (stop 1 postcombat-main))
 (test "Trumpeting Carnosaur: the card found, not cast, goes to hand (701.57a)"
-  (player A (hand "Trumpeting Carnosaur") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Serra Angel" "Forest"))
+  (player A (hand "Trumpeting Carnosaur")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Serra Angel" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Trumpeting Carnosaur" ())
   (target A (skip))
@@ -32,7 +42,8 @@
   (assert hand A "Serra Angel" 1)
   (assert exile A - 0)
   (stop 1 postcombat-main))
-(test "Weftstalker Ardent: warped, exiled at the end step, not castable that turn, castable for its mana cost on a later one (702.185a)"
+(test
+  "Weftstalker Ardent: warped, exiled at the end step, not castable that turn, castable for its mana cost on a later one (702.185a)"
   (player A (hand "Weftstalker Ardent") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A "Cast with alternative cost")
@@ -65,7 +76,8 @@
   (assert permanents A "Treasure" 1)
   (stop 1 postcombat-main))
 (test "Dawn's Truce: the gift promised, the opponent draws, permanents are indestructible (702.174)"
-  (player A (hand "Dawn's Truce" "Murder") (battlefield "Plains" "Plains" "Swamp" "Swamp" "Swamp" "Grizzly Bears"))
+  (player A (hand "Dawn's Truce" "Murder")
+    (battlefield "Plains" "Plains" "Swamp" "Swamp" "Swamp" "Grizzly Bears"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (choice A yes)
   (action 1 precombat-main A cast "Dawn's Truce" ())
@@ -82,7 +94,8 @@
   (action 1 precombat-main A cast "Dawn's Truce" ())
   (assert hand B - 0)
   (stop 1 beginning-of-combat))
-(test "Octomancer: the gift promised, the opponent gets the Octopus, copied at the end step for its controller (702.174b, 702.174i)"
+(test
+  "Octomancer: the gift promised, the opponent gets the Octopus, copied at the end step for its controller (702.174b, 702.174i)"
   (player A (hand "Octomancer") (battlefield "Forest" "Forest" "Forest" "Forest" "Island"))
   (player B)
   (choice A yes)
@@ -92,7 +105,9 @@
   (assert permanents A "Octopus" 1)
   (stop 2 upkeep))
 (test "Arch of Orazca: the blessing with ten permanents, kept with fewer (702.131b)"
-  (player A (hand "Forest" "Crop Rotation") (battlefield "Arch of Orazca" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Grizzly Bears"))
+  (player A (hand "Forest" "Crop Rotation")
+    (battlefield "Arch of Orazca" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Grizzly Bears"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A check "{5}" no)
   (action 1 precombat-main A land "Forest")
@@ -103,7 +118,8 @@
   (assert permanents A "Grizzly Bears" 0)
   (stop 1 end))
 (test "Mystic Forge: an artifact spell from the top of the library, not a green creature"
-  (player A (battlefield "Mystic Forge" "Forest" "Forest" "Forest") (library "Grizzly Bears" "Sol Ring"))
+  (player A (battlefield "Mystic Forge" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Sol Ring"))
   (player B)
   (action 1 precombat-main A check "Cast Grizzly Bears" no)
   (action 1 precombat-main A check "Cast Sol Ring" yes)

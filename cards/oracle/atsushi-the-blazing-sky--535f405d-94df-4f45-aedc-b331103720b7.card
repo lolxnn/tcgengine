@@ -12,8 +12,7 @@
   ; • Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
   ; • Create three Treasure tokens.
   (triggered (dies x (is this))
-    (choose-one
-      (mode
+    (choose-one (mode
         (as e (exile (top-of-library you 2)))
         (effect :until-end-of-your-next-turn (affect e (may-play))))
       (mode (create-treasures 3)))))

@@ -23,7 +23,8 @@
     (colors black green)
     ; +1: Create a 1/1 black Wolf creature token with deathtouch.
     (loyalty-ability +1
-      (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors black) (pt 1 1) (keyword deathtouch))))
+      (create-tokens 1
+        (token "Wolf" (types creature) (subtypes wolf) (colors black) (pt 1 1) (keyword deathtouch))))
     ; −1: Sacrifice a creature. If you do, search your library for a creature card, reveal it,
     ; put it into your hand, then shuffle.
     (loyalty-ability -1
@@ -39,4 +40,6 @@
     (loyalty-ability -3
       (let n (count (cards-in you graveyard creature)))
       (effect :end-of-turn
-        (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)) (modify-pt n n))))))
+        (affect (permanents (and creature (controlled-by you)))
+          (add-ability (keyword trample))
+          (modify-pt n n))))))

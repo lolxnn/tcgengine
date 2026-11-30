@@ -3,8 +3,14 @@
   (cost {2}{G})
   (types sorcery)
   ; Create a 3/3 green Phyrexian Beast creature token with toxic 1. (Players dealt combat damage by it also get a poison counter.)
-  (spell (create-tokens 1
-    (token "Phyrexian Beast" (types creature) (subtypes phyrexian beast) (colors green) (pt 3 3) (keyword toxic 1))))
+  (spell
+    (create-tokens 1
+      (token "Phyrexian Beast"
+        (types creature)
+        (subtypes phyrexian beast)
+        (colors green)
+        (pt 3 3)
+        (keyword toxic 1))))
   ; Corrupted — As long as an opponent has three or more poison counters and this card is in your graveyard, it has flashback {2}{G}. (You may cast this card from your graveyard for its flashback cost. Then exile it.)
   (static :zone graveyard :if (some-player q (opponents) (>= (counters q poison) 3))
     (affect this (add-ability (keyword flashback {2}{G})))))

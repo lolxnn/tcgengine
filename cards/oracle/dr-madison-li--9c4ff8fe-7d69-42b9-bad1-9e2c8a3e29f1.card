@@ -10,7 +10,8 @@
   ; {T}, Pay {E}: Target creature gets +1/+0 and gains trample and haste until end of turn.
   (activated (cost (tap) (pay-energy 1))
     (target t creature-permanent)
-    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword trample)) (add-ability (keyword haste)))))
+    (effect :end-of-turn
+      (affect t (modify-pt 1 0) (add-ability (keyword trample)) (add-ability (keyword haste)))))
   ; {T}, Pay {E}{E}{E}: Draw a card.
   (activated (cost (tap) (pay-energy 3)) (draw you 1))
   ; {T}, Pay {E}{E}{E}{E}{E}: Return target artifact card from your graveyard to the battlefield tapped.

@@ -10,7 +10,8 @@
   ; Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.
   (triggered (attacks a (is this))
     (choose ms (permanents (and (subtype myr) untapped (controlled-by you)))
-      :by you :up-to (count (permanents (and (subtype myr) untapped (controlled-by you)))))
+      :by you
+      :up-to (count (permanents (and (subtype myr) untapped (controlled-by you)))))
     (tap ms)
     (let n (count ms))
     (if (> n 0)

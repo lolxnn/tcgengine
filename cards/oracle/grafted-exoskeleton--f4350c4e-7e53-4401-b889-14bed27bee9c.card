@@ -6,7 +6,8 @@
   ; Equipped creature gets +2/+2 and has infect.
   (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword infect))))
   ; Whenever this Equipment becomes unattached from a permanent, sacrifice that permanent.
-  (triggered (unattached x (is this) :host (h any))
-    (sacrifice h))
+  (triggered (unattached x (is this) :host (h any)) (sacrifice h))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

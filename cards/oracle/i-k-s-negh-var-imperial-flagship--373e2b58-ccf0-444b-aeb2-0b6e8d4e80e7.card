@@ -5,11 +5,14 @@
   (types artifact)
   (subtypes spacecraft)
   ; Klingons and Warriors you control have vigilance.
-  (static (affect (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you)))
-    (add-ability (keyword vigilance))))
+  (static
+    (affect (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you)))
+      (add-ability (keyword vigilance))))
   ; Station
   (keyword station)
   ; 10+ | Flying, vigilance [6/6]
   (static :if (>= (counters this charge) 10)
-    (affect this (add-types creature) (set-base-pt 6 6)
-      (add-ability (keyword flying)) (add-ability (keyword vigilance)))))
+    (affect this (add-types creature)
+      (set-base-pt 6 6)
+      (add-ability (keyword flying))
+      (add-ability (keyword vigilance)))))

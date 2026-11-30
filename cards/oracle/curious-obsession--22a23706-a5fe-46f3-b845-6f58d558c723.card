@@ -6,13 +6,12 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, you may draw a card."
-  (static (affect (enchanted)
-    (modify-pt 1 1)
-    (add-ability
-      (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-        (may :by you (draw you 1))))))
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+          (may :by you (draw you 1))))))
   ; At the beginning of your end step, if you didn't attack with a creature this turn, sacrifice this Aura.
   ; Any creature you attacked with counts (ruling).
-  (triggered (step-begins end :of you)
-    :if (= (this-turn (attacks a (controlled-by you))) 0)
+  (triggered (step-begins end :of you) :if (= (this-turn (attacks a (controlled-by you))) 0)
     (sacrifice this)))

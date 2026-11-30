@@ -10,19 +10,18 @@
   ; (One shuffle, after both searches, if there was at least one.)
   (triggered (enters x (is this))
     :if (some-player q (opponents)
-          (> (count (permanents (and land (controlled-by q))))
-             (count (permanents (and land (controlled-by you))))))
+      (> (count (permanents (and land (controlled-by q))))
+        (count (permanents (and land (controlled-by you))))))
     (as first
       (may :by you
         (search c you library (subtype plains) 1)
         (move c :to battlefield :tapped)))
     (if (some-player q (opponents)
-          (> (count (permanents (and land (controlled-by q))))
-             (count (permanents (and land (controlled-by you))))))
+        (> (count (permanents (and land (controlled-by q))))
+          (count (permanents (and land (controlled-by you))))))
       (as second
         (may :by you
           (search d you library (subtype plains) 1)
           (move d :to battlefield :tapped)))
       (if (or first second) (shuffle you))
-      :else
-      (if first (shuffle you)))))
+      :else (if first (shuffle you)))))

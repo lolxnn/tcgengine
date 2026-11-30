@@ -9,5 +9,4 @@
     (target t any-target)
     (if (> (this-turn (attacks a (controlled-by you))) 0)
       (damage this 5 t :unpreventable)
-      :else
-      (damage this 4 t))))
+      :else (damage this 4 t))))

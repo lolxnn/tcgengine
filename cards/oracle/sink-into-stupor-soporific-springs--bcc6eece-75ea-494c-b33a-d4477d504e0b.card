@@ -5,8 +5,9 @@
   (types instant)
   ; Return target spell or nonland permanent an opponent controls to its owner's hand.
   (spell
-    (target t (union (spells (controlled-by (opponents)))
-                     (permanents (and (not land) (controlled-by (opponents))))))
+    (target t
+      (union (spells (controlled-by (opponents)))
+        (permanents (and (not land) (controlled-by (opponents))))))
     (move t :to hand))
   (back-face "Soporific Springs"
     (types land)

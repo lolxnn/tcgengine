@@ -12,5 +12,7 @@
   (keyword station)
   ; 8+ | Flying, lifelink [3/2]
   (static :if (>= (counters this charge) 8)
-    (affect this (add-types creature) (set-base-pt 3 2)
-      (add-ability (keyword flying)) (add-ability (keyword lifelink)))))
+    (affect this (add-types creature)
+      (set-base-pt 3 2)
+      (add-ability (keyword flying))
+      (add-ability (keyword lifelink)))))

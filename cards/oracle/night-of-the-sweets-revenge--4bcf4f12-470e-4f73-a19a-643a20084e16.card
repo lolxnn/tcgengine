@@ -5,8 +5,9 @@
   ; When this enchantment enters, create a Food token.
   (triggered (enters x (is this)) (create-food 1))
   ; Foods you control have "{T}: Add {G}."
-  (static (affect (permanents (and (subtype food) (controlled-by you)))
-    (add-ability (activated (cost (tap)) (add-mana you {G})))))
+  (static
+    (affect (permanents (and (subtype food) (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you {G})))))
   ; {5}{G}{G}, Sacrifice this enchantment: Creatures you control get +X/+X until end of turn, where X is the number of Foods you control. Activate only as a sorcery.
   ; (X is fixed as the ability resolves; only creatures you control then are affected: rulings.)
   (activated (cost {5}{G}{G} (sacrifice s (permanents (is this)))) :sorcery

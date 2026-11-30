@@ -11,5 +11,4 @@
   (triggered (enters x (and creature (controlled-by (opponents))))
     (damage this 1 (controller-of x)))
   ; Whenever an opponent activates a loyalty ability, Gideon deals 1 damage to that player.
-  (triggered (activates a :by (opponents) :activator q :loyalty)
-    (damage this 1 q)))
+  (triggered (activates a :by (opponents) :activator q :loyalty) (damage this 1 q)))

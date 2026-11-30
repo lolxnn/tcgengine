@@ -7,8 +7,7 @@
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
         (add-ability (keyword menace))
-        (add-ability
-          (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+        (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
             (as e (move (top-of-library p 1) :to exile :face-down :cause exile))
             (look-at you e)
             (effect :forever (affect e (may-play) (spend-mana-as any-color)))))))))

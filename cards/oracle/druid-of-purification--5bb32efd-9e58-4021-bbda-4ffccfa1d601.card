@@ -10,6 +10,7 @@
   (triggered (enters x (is this))
     (as chosen
       (for-each p (players-from you)
-        (choose c (permanents (and (or artifact enchantment) (not (controlled-by you)))) :by p :up-to 1)
+        (choose c (permanents (and (or artifact enchantment) (not (controlled-by you))))
+          :by p :up-to 1)
         (yield c)))
     (destroy chosen)))

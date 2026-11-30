@@ -8,12 +8,10 @@
   ; Enchanted planeswalker has "[+1]: Up to one target creature gets +2/+0 and gains first strike and trample until end of turn."
   (static
     (affect (enchanted)
-      (add-ability
-        (loyalty-ability +1
+      (add-ability (loyalty-ability +1
           (target t creature-permanent :up-to 1)
           (effect :end-of-turn
-            (affect t
-              (modify-pt 2 0)
+            (affect t (modify-pt 2 0)
               (add-ability (keyword first-strike))
               (add-ability (keyword trample))))))))
   ; Whenever you activate a loyalty ability of enchanted planeswalker, copy that ability. You may choose new targets for the copy.

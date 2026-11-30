@@ -7,12 +7,14 @@
   (pt 3 3)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it, where X is that spell's mana value.
   (triggered (casts s (or instant sorcery) :by you)
-    (as f (create-tokens 1
-      (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0))))
+    (as f
+      (create-tokens 1
+        (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0))))
     (put-counters f +1/+1 (mana-value s)))
   (triggered (copies c (or instant sorcery) :by you)
-    (as f (create-tokens 1
-      (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0))))
+    (as f
+      (create-tokens 1
+        (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0))))
     (put-counters f +1/+1 (mana-value c)))
   ; {3}{U}: Target creature token can't be blocked this turn.
   (activated (cost {3}{U})

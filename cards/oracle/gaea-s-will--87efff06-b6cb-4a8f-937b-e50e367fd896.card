@@ -11,5 +11,4 @@
   (spell
     (effect :end-of-turn (affect (cards-in you graveyard) (may-play)))
     (effect :end-of-turn
-      (replace (moves h (and (not token) (owned-by you)) :to graveyard)
-        (modify (to exile))))))
+      (replace (moves h (and (not token) (owned-by you)) :to graveyard) (modify (to exile))))))

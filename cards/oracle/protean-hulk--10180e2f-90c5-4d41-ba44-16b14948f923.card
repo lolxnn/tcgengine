@@ -7,7 +7,9 @@
   ; When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.
   ; (The search verb, with the total: 701.23; {X} in a mana cost is 0 there, ruling.)
   (triggered (dies x (is this))
-    (choose c (cards-in (can-search you) library creature) :by you
-      :up-to (count (cards-in you library creature)) :total-mana-value-at-most 6 :hidden)
+    (choose c (cards-in (can-search you) library creature)
+      :by you
+      :up-to (count (cards-in you library creature))
+      :total-mana-value-at-most 6 :hidden)
     (move c :to battlefield)
     (shuffle you)))

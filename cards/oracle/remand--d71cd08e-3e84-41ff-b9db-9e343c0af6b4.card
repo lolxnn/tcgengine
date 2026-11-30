@@ -5,4 +5,7 @@
   ; Counter target spell. If that spell is countered this way, put it into its owner's hand
   ; instead of into that player's graveyard.
   ; Draw a card.
-  (spell (target t (spells any)) (counter t :to hand) (draw you 1)))
+  (spell
+    (target t (spells any))
+    (counter t :to hand)
+    (draw you 1)))

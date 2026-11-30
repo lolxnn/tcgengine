@@ -10,6 +10,7 @@
   ; • Tap target permanent an opponent controls.
   (keyword flash)
   (triggered (enters x (is this))
-    (choose-one
-      (mode (target t (permanents (controlled-by you))) (untap t))
-      (mode (target t (permanents (controlled-by (opponents)))) (tap t)))))
+    (choose-one (mode (target t (permanents (controlled-by you))) (untap t))
+      (mode
+        (target t (permanents (controlled-by (opponents))))
+        (tap t)))))

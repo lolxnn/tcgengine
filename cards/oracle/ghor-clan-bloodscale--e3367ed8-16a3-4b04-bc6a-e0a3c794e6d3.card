@@ -7,5 +7,4 @@
   ; First strike
   (keyword first-strike)
   ; {3}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
-  (activated (cost {3}{G}) :once-each-turn
-    (effect :end-of-turn (affect this (modify-pt 2 2)))))
+  (activated (cost {3}{G}) :once-each-turn (effect :end-of-turn (affect this (modify-pt 2 2)))))

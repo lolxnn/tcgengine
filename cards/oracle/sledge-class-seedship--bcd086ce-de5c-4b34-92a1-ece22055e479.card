@@ -9,8 +9,9 @@
   ; Whenever this Spacecraft attacks, you may put a creature card from your hand onto the battlefield.
   ; [4/5]
   (static :if (>= (counters this charge) 7)
-    (affect this (add-types creature) (set-base-pt 4 5) (add-ability (keyword flying))
-      (add-ability
-        (triggered (attacks x (is this))
+    (affect this (add-types creature)
+      (set-base-pt 4 5)
+      (add-ability (keyword flying))
+      (add-ability (triggered (attacks x (is this))
           (choose c (cards-in you hand creature) :by you :up-to 1)
           (move c :to battlefield))))))

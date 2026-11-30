@@ -7,7 +7,8 @@
   (pt 1 1)
   ; When Ich-Tekik enters, create a 3/3 colorless Phyrexian Golem artifact creature token.
   (triggered (enters x (is this))
-    (create-tokens 1 (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
+    (create-tokens 1
+      (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
   ; Whenever an artifact is put into a graveyard from the battlefield, put a +1/+1 counter on Ich-Tekik and a +1/+1 counter on each Golem you control.
   (triggered (moves x artifact :from battlefield :to graveyard)
     (together

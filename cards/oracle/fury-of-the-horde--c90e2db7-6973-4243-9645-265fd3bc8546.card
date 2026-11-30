@@ -12,6 +12,5 @@
   ; (The phases are added only if it resolves during a main phase: ruling.)
   (spell
     (together
-      (for-each c (permanents creature)
-        (if (> (this-turn (attacks a (is c))) 0) (untap c))))
+      (for-each c (permanents creature) (if (> (this-turn (attacks a (is c))) 0) (untap c))))
     (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main))))

@@ -9,10 +9,7 @@
   ; • Creatures don't untap during target player's next untap step.
   ; (Ruling: every creature in that untap step, whoever controls it, those that arrive later too.)
   (spell
-    (choose-one :entwine
-      (mode
-        (target t (permanents creature) :count 2)
-        (tap t))
+    (choose-one :entwine (mode (target t (permanents creature) :count 2) (tap t))
       (mode
         (target p (players))
         (effect (:through-next-untap-of p) (forbid (untaps x creature :untap-step-of p)))))))

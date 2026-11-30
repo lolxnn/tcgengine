@@ -9,4 +9,5 @@
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt 2 2)))
     (if (holds this (cast-via bargain))
-      (effect :end-of-turn (affect t (add-ability (keyword flying)) (add-ability (keyword lifelink)))))))
+      (effect :end-of-turn
+        (affect t (add-ability (keyword flying)) (add-ability (keyword lifelink)))))))

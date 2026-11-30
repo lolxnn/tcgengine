@@ -10,4 +10,6 @@
     (choose c (objects library (and (is top) land)) :by you :up-to 1)
     (move c :to battlefield :tapped))
   ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

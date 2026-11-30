@@ -10,4 +10,7 @@
     (cost {B})
     (types instant)
     ; Target player draws three cards and loses 3 life.
-    (spell (target p (players)) (draw p 3) (lose-life p 3))))
+    (spell
+      (target p (players))
+      (draw p 3)
+      (lose-life p 3))))

@@ -3,6 +3,8 @@
   (cost {2}{G})
   (types sorcery)
   ; Return target card from your graveyard to your hand.
-  (spell (target t (cards-in you graveyard any)) (move t :to hand))
+  (spell
+    (target t (cards-in you graveyard any))
+    (move t :to hand))
   ; Flashback {4}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
   (keyword flashback {4}{G}))

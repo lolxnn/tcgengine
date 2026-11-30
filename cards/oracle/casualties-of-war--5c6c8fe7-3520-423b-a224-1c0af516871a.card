@@ -9,9 +9,16 @@
   ; • Destroy target land.
   ; • Destroy target planeswalker.
   (spell
-    (choose-one :one-or-more
-      (mode (target a (permanents artifact)) (destroy a))
-      (mode (target c (permanents creature)) (destroy c))
-      (mode (target e (permanents enchantment)) (destroy e))
-      (mode (target l (permanents land)) (destroy l))
-      (mode (target p (permanents planeswalker)) (destroy p)))))
+    (choose-one :one-or-more (mode (target a (permanents artifact)) (destroy a))
+      (mode
+        (target c (permanents creature))
+        (destroy c))
+      (mode
+        (target e (permanents enchantment))
+        (destroy e))
+      (mode
+        (target l (permanents land))
+        (destroy l))
+      (mode
+        (target p (permanents planeswalker))
+        (destroy p)))))

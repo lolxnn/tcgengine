@@ -12,6 +12,6 @@
   (triggered (enters x (or (is this) (and (subtype bird) (controlled-by you))))
     (target t (permanents (and creature (controlled-by you) (not (has flying)))) :up-to 1)
     (as e (exile t))
-    (delayed (step-begins end) :once
-      (for-each k e
-        (move k :to battlefield :under (owner-of k) :with-counters flying 1)))))
+    (delayed (step-begins end)
+      :once
+      (for-each k e (move k :to battlefield :under (owner-of k) :with-counters flying 1)))))

@@ -10,5 +10,6 @@
       (search-any c you 1)
       (move c :to graveyard)
       (shuffle you))
-    (choose r (cards-in you graveyard (or artifact creature enchantment land planeswalker battle)) :by you :up-to 2)
+    (choose r (cards-in you graveyard (or artifact creature enchantment land planeswalker battle))
+      :by you :up-to 2)
     (move r :to hand)))

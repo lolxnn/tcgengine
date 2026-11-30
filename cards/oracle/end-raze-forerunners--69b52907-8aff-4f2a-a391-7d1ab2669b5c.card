@@ -12,4 +12,6 @@
   (triggered (enters x (is this))
     (effect :end-of-turn
       (affect (permanents (and creature other (controlled-by you)))
-        (modify-pt 2 2) (add-ability (keyword vigilance)) (add-ability (keyword trample))))))
+        (modify-pt 2 2)
+        (add-ability (keyword vigilance))
+        (add-ability (keyword trample))))))

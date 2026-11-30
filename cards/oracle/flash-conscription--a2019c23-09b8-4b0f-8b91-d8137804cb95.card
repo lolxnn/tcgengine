@@ -11,6 +11,5 @@
     (if (>= (mana-spent this white) 1)
       (effect :end-of-turn
         (affect t
-          (add-ability
-            (triggered (dealt-damage :source (s (is this)) :amount n :combat)
+          (add-ability (triggered (dealt-damage :source (s (is this)) :amount n :combat)
               (gain-life you n))))))))

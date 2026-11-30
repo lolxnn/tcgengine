@@ -12,6 +12,7 @@
     (replace (enters h (is this))
       (as-enters
         (may :by you
-          (choose c (cards-in (players) graveyard (and creature (arrived-this-turn :from battlefield)))
+          (choose c
+            (cards-in (players) graveyard (and creature (arrived-this-turn :from battlefield)))
             :by you)
           (effect :forever (affect this (copy-of c :except (add-subtypes phyrexian)))))))))

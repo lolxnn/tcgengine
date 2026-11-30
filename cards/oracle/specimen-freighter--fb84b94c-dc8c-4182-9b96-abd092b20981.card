@@ -13,7 +13,7 @@
   ; Whenever this Spacecraft attacks, defending player mills four cards.
   ; [4/7]
   (static :if (>= (counters this charge) 9)
-    (affect this (add-types creature) (set-base-pt 4 7) (add-ability (keyword flying))
-      (add-ability
-        (triggered (attacks x (is this))
-          (mill (defending-player x) 4))))))
+    (affect this (add-types creature)
+      (set-base-pt 4 7)
+      (add-ability (keyword flying))
+      (add-ability (triggered (attacks x (is this)) (mill (defending-player x) 4))))))

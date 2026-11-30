@@ -20,5 +20,8 @@
   ; (702.74a, the evoke keyword with a nonmana cost: an alternative cost named evoke, and the
   ; sacrifice trigger when it enters if that cost was paid.)
   (static :zone hand
-    (affect you (alternative-cost (is this) (cost (exile-from e (cards-in you hand (and (color white) (not (is this)))))) :as evoke)))
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from e (cards-in you hand (and (color white) (not (is this))))))
+        :as evoke)))
   (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

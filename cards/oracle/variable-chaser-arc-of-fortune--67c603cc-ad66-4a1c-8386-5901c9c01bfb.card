@@ -14,8 +14,4 @@
     (types sorcery)
     ; Each player may discard their hand and draw seven cards.
     ; (101.4: the choices are made in APNAP order, then the actions happen at once.)
-    (spell
-      (each-player p
-        (may :by p
-          (discard (cards-in p hand))
-          (draw p 7))))))
+    (spell (each-player p (may :by p (discard (cards-in p hand)) (draw p 7))))))

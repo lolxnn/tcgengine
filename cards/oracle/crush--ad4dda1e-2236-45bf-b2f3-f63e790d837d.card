@@ -3,4 +3,6 @@
   (cost {R})
   (types instant)
   ; Destroy target noncreature artifact.
-  (spell (target t (permanents (and artifact (not creature)))) (destroy t)))
+  (spell
+    (target t (permanents (and artifact (not creature))))
+    (destroy t)))

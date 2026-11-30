@@ -7,5 +7,4 @@
   ; Devoid (This card has no color.)
   (keyword devoid)
   ; {C}: This creature gains deathtouch until end of turn.
-  (activated (cost {C})
-    (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))
+  (activated (cost {C}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

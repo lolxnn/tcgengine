@@ -6,8 +6,7 @@
   (spell
     (target c creature-permanent :up-to 1)
     (target p (players))
-    (if (>= (mana-spent this blue) 1)
-      (for-each d c (move d :to hand)))
+    (if (>= (mana-spent this blue) 1) (for-each d c (move d :to hand)))
     (if (>= (mana-spent this black) 1)
       (reveal (cards-in p hand))
       (choose k (cards-in p hand (not land)) :by you)

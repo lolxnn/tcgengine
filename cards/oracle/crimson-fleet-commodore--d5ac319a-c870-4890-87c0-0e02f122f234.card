@@ -7,5 +7,4 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, you become the monarch.
-  (triggered (enters x (is this))
-    (become-monarch you)))
+  (triggered (enters x (is this)) (become-monarch you)))

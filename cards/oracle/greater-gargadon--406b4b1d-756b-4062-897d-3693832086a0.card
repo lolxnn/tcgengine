@@ -9,5 +9,6 @@
   ; Sacrifice an artifact, creature, or land: Remove a time counter from this card. Activate only if this card is suspended.
   ; (Suspended: a card with suspend in exile with a time counter on it, 702.62b.)
   (activated (cost (sacrifice s (permanents (and (or artifact creature land) (controlled-by you)))))
-    :zone exile :if (> (counters this time) 0)
+    :zone exile
+    :if (> (counters this time) 0)
     (remove-counters this time 1)))

@@ -5,8 +5,11 @@
   ; Cast this spell only during combat on your turn.
   (static :zone any
     :if (not (and (your-turn)
-                  (or (during beginning-of-combat) (during declare-attackers) (during declare-blockers)
-                      (during combat-damage) (during end-of-combat))))
+        (or (during beginning-of-combat)
+          (during declare-attackers)
+          (during declare-blockers)
+          (during combat-damage)
+          (during end-of-combat))))
     (affect (players) (cant-cast (is this))))
   ; Choose one —
   ; • Creatures you control gain double strike until end of turn.
@@ -17,7 +20,8 @@
     (choose-one :entwine
       (mode
         (effect :end-of-turn
-          (affect (permanents (and creature (controlled-by you))) (add-ability (keyword double-strike)))))
+          (affect (permanents (and creature (controlled-by you)))
+            (add-ability (keyword double-strike)))))
       (mode
         (untap (permanents (and creature (controlled-by you))))
         (additional-phases combat)))))

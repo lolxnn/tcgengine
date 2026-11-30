@@ -7,5 +7,4 @@
   ; This spell costs {1} less to cast for each creature card in your graveyard.
   (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard creature))))
   ; {7}{G}{G}: Monstrosity 5. This ability costs {1} less to activate for each creature card in your graveyard. (If this creature isn't monstrous, put five +1/+1 counters on it and it becomes monstrous.)
-  (activated (cost {G}{G} (mana-x (- 7 (count (cards-in you graveyard creature)))))
-    (monstrosity 5)))
+  (activated (cost {G}{G} (mana-x (- 7 (count (cards-in you graveyard creature))))) (monstrosity 5)))

@@ -7,5 +7,4 @@
   ; Devoid (This card has no color.)
   (keyword devoid)
   ; {C}: This creature gets +2/-2 until end of turn.
-  (activated (cost {C})
-    (effect :end-of-turn (affect this (modify-pt 2 -2)))))
+  (activated (cost {C}) (effect :end-of-turn (affect this (modify-pt 2 -2)))))

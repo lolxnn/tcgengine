@@ -3,6 +3,7 @@
   (cost {1}{W})
   (types enchantment)
   ; Creature tokens you control get +1/+1 and have vigilance.
-  (static (affect (permanents (and creature token (controlled-by you)))
-    (modify-pt 1 1)
-    (add-ability (keyword vigilance)))))
+  (static
+    (affect (permanents (and creature token (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword vigilance)))))

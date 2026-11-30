@@ -9,6 +9,7 @@
   ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
   (keyword ward {2})
   ; Other artifacts you control have ward {2}.
-  (static (affect (permanents (and artifact other (controlled-by you))) (add-ability (keyword ward {2}))))
+  (static
+    (affect (permanents (and artifact other (controlled-by you))) (add-ability (keyword ward {2}))))
   ; Bronze Guardian's power is equal to the number of artifacts you control.
   (static (affect this (cda-pt (count (permanents (and artifact (controlled-by you)))) 5))))

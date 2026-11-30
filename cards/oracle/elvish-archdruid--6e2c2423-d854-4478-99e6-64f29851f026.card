@@ -6,5 +6,7 @@
   (pt 2 2)
   ; Other Elf creatures you control get +1/+1.
   ; {T}: Add {G} for each Elf you control.
-  (static (affect (permanents (and creature (subtype elf) (controlled-by you) other)) (modify-pt 1 1)))
-  (activated (cost (tap)) (add-mana you {G} :times (count (permanents (and (subtype elf) (controlled-by you)))))))
+  (static
+    (affect (permanents (and creature (subtype elf) (controlled-by you) other)) (modify-pt 1 1)))
+  (activated (cost (tap))
+    (add-mana you {G} :times (count (permanents (and (subtype elf) (controlled-by you)))))))

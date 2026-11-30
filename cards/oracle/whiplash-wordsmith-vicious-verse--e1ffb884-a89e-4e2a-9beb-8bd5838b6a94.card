@@ -10,8 +10,8 @@
   ; (Noncombat damage events to opponents this turn: all damage events to them less the combat ones.)
   (static
     :if (> (- (this-turn (dealt-damage :to-player (p (opponents))))
-              (this-turn (dealt-damage :to-player (p (opponents)) :combat)))
-           0)
+        (this-turn (dealt-damage :to-player (p (opponents)) :combat)))
+      0)
     (affect this (add-ability (keyword flying)) (add-ability (keyword haste))))
   (prepare-spell "Vicious Verse"
     (cost {B/R})

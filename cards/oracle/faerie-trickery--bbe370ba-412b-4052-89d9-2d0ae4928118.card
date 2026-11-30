@@ -4,4 +4,6 @@
   (types kindred instant)
   (subtypes faerie)
   ; Counter target non-Faerie spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
-  (spell (target s (spells (not (subtype faerie)))) (counter s :to exile)))
+  (spell
+    (target s (spells (not (subtype faerie))))
+    (counter s :to exile)))

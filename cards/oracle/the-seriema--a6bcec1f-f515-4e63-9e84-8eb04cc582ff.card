@@ -16,8 +16,9 @@
   ; Other tapped legendary creatures you control have indestructible.
   ; [5/5]
   (static :if (>= (counters this charge) 7)
-    (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying))
-      (add-ability
-        (static
+    (affect this (add-types creature)
+      (set-base-pt 5 5)
+      (add-ability (keyword flying))
+      (add-ability (static
           (affect (permanents (and creature (supertype legendary) tapped other (controlled-by you)))
             (add-ability (keyword indestructible))))))))

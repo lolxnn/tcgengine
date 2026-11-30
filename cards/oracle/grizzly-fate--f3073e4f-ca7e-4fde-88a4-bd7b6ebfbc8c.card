@@ -8,7 +8,6 @@
   (spell
     (if (>= (count (cards-in you graveyard any)) 7)
       (create-tokens 4 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))
-      :else
-      (create-tokens 2 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))))
+      :else (create-tokens 2 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))))
   ; Flashback {5}{G}{G}
   (flashback (cost {5}{G}{G})))

@@ -12,7 +12,8 @@
   (triggered (attacks x (is this))
     (let top (top-of-library you 6))
     (look-at you top)
-    (choose c (objects library (and (is top) (or (subtype aura) (subtype equipment)))) :by you :up-to 1)
+    (choose c (objects library (and (is top) (or (subtype aura) (subtype equipment))))
+      :by you :up-to 1)
     (as m (move c :to battlefield))
     (for-each e m
       (if (holds e (subtype equipment))

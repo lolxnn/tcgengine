@@ -6,8 +6,7 @@
   ; {1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.
   (activated (cost {1})
     (effect :end-of-turn
-      (affect this
-        (add-types artifact creature)
+      (affect this (add-types artifact creature)
         (add-subtypes blinkmoth)
         (set-base-pt 1 1)
         (add-ability (keyword flying)))))

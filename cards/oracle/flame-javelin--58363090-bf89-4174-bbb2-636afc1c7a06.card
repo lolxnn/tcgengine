@@ -3,4 +3,6 @@
   (cost {2/R}{2/R}{2/R})
   (types instant)
   ; Flame Javelin deals 4 damage to any target.
-  (spell (target t any-target) (damage this 4 t)))
+  (spell
+    (target t any-target)
+    (damage this 4 t)))

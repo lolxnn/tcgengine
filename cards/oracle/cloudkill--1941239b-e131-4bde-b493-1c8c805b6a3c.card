@@ -4,5 +4,9 @@
   (types sorcery)
   ; All creatures get -X/-X until end of turn, where X is the greatest mana value of a commander you own on the battlefield or in the command zone.
   (spell
-    (let n (max-over c (union (objects battlefield (is (commanders-of you))) (objects command (is (commanders-of you)))) (mana-value c)))
+    (let n
+      (max-over c
+        (union (objects battlefield (is (commanders-of you)))
+          (objects command (is (commanders-of you))))
+        (mana-value c)))
     (effect :end-of-turn (affect (permanents creature) (modify-pt (- 0 n) (- 0 n))))))

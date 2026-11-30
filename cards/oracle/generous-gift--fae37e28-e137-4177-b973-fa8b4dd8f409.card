@@ -7,4 +7,5 @@
     (target t (permanents any))
     (let p (controller-of t))
     (destroy t)
-    (create-tokens 1 (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3)) :under p)))
+    (create-tokens 1 (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3))
+      :under p)))

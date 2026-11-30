@@ -4,10 +4,8 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add {W}. Activate only if you control an Island.
-  (activated (cost (tap))
-    :if (exists (permanents (and (subtype island) (controlled-by you))))
+  (activated (cost (tap)) :if (exists (permanents (and (subtype island) (controlled-by you))))
     (add-mana you {W}))
   ; {T}: Add {U}. Activate only if you control a Plains.
-  (activated (cost (tap))
-    :if (exists (permanents (and (subtype plains) (controlled-by you))))
+  (activated (cost (tap)) :if (exists (permanents (and (subtype plains) (controlled-by you))))
     (add-mana you {U})))

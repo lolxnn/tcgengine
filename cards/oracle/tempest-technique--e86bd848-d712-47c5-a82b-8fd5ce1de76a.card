@@ -12,4 +12,4 @@
   (static
     (affect (enchanted)
       (modify-pt (count (permanents (and enchantment (controlled-by you))))
-                 (count (permanents (and enchantment (controlled-by you))))))))
+        (count (permanents (and enchantment (controlled-by you))))))))

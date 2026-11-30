@@ -14,8 +14,7 @@
       (let rest (objects library (and (is top) (not (is kept)))))
       (choose-random order rest :count (count rest))
       (move order :to library :position bottom)
-      :else
-      (let top (top-of-library you 4))
+      :else (let top (top-of-library you 4))
       (look-at you top)
       (choose kept top :by you :count 2 :hidden)
       (move kept :to hand)

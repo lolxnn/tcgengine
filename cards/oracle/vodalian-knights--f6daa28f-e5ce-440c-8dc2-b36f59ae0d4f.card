@@ -7,8 +7,9 @@
   ; First strike
   (keyword first-strike)
   ; This creature can't attack unless defending player controls an Island.
-  (static (affect this
-    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  (static
+    (affect this
+      (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
   ; When you control no Islands, sacrifice this creature.
   (triggered (state (not (exists (permanents (and land (subtype island) (controlled-by you))))))
     (sacrifice this))

@@ -17,11 +17,12 @@
     (target t creature-permanent)
     (let n (count (permanents (and (subtype swamp) (controlled-by you)))))
     (choose-number k :by you :options ("+X/+X" "-X/-X"))
-    (if (= k 0) (effect :end-of-turn (affect t (modify-pt n n)))
+    (if (= k 0)
+      (effect :end-of-turn (affect t (modify-pt n n)))
       :else (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n))))))
   ; −6: You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B}.'"
   (loyalty-ability -6
-    (create-emblem
-      (emblem "Liliana of the Dark Realms Emblem"
+    (create-emblem (emblem "Liliana of the Dark Realms Emblem"
         (hidden swamp-mana (activated (cost (tap)) (add-mana you {B}{B}{B}{B})))
-        (static (affect (permanents (and (subtype swamp) (controlled-by you))) (grant-own swamp-mana)))))))
+        (static
+          (affect (permanents (and (subtype swamp) (controlled-by you))) (grant-own swamp-mana)))))))

@@ -10,5 +10,4 @@
   (keyword indestructible)
   (keyword haste)
   ; Whenever Smaug is dealt noncombat damage, create that many Treasure tokens.
-  (triggered (dealt-damage :to-object (o (is this)) :noncombat :amount n)
-    (create-treasures n)))
+  (triggered (dealt-damage :to-object (o (is this)) :noncombat :amount n) (create-treasures n)))

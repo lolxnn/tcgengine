@@ -7,13 +7,14 @@
   (keyword trample)
   ; As this creature enters, pay any amount of life.
   ; (No more than your life total can be paid, 119.4; what was actually paid is remembered.)
-  (static (replace (enters h (is this))
-    (as-enters
-      (if (> (life you) 0)
-        (choose-number n :by you :max (life you))
-        (as paid (pay (cost (pay-life n)) :by you))
-        (if paid (remember n) :else (remember 0))
-        :else (remember 0)))))
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (if (> (life you) 0)
+          (choose-number n :by you :max (life you))
+          (as paid (pay (cost (pay-life n)) :by you))
+          (if paid (remember n) :else (remember 0))
+          :else (remember 0)))))
   ; Minion of the Wastes's power and toughness are each equal to the life paid as it entered.
   ; (A characteristic-defining ability, 604.3a.)
   (static (affect this (cda-pt (chosen) (chosen)))))

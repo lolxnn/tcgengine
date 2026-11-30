@@ -7,10 +7,10 @@
   ; • Strike a Deal — You and target opponent each draw two cards.
   ; (In turn order, the active player first, 121.2c.)
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (effect :end-of-turn
-          (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible)))))
+          (affect (permanents (and creature (controlled-by you)))
+            (add-ability (keyword indestructible)))))
       (mode
         (target o (opponents))
         (together (for-each p (except (players) (except (opponents) o)) (draw p 2)))))))

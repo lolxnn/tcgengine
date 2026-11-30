@@ -4,6 +4,12 @@
   (types artifact)
   (subtypes equipment)
   ; Equipped creature gets +3/+0 and has trample and lifelink.
-  (static (affect (enchanted) (modify-pt 3 0) (add-ability (keyword trample)) (add-ability (keyword lifelink))))
+  (static
+    (affect (enchanted)
+      (modify-pt 3 0)
+      (add-ability (keyword trample))
+      (add-ability (keyword lifelink))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -5,5 +5,6 @@
   ; When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)
   (triggered (enters x (is this))
     (target ts (permanents (and (not land) (controlled-by (opponents))))
-      :up-to (count (opponents)) :one-each controller)
+      :up-to (count (opponents))
+      :one-each controller)
     (exile-until ts)))

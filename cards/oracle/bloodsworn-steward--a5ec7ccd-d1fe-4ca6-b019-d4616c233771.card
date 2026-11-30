@@ -7,5 +7,7 @@
   ; Flying
   (keyword flying)
   ; Commander creatures you control get +2/+2 and have haste.
-  (static (affect (permanents (and creature commander (controlled-by you)))
-    (modify-pt 2 2) (add-ability (keyword haste)))))
+  (static
+    (affect (permanents (and creature commander (controlled-by you)))
+      (modify-pt 2 2)
+      (add-ability (keyword haste)))))

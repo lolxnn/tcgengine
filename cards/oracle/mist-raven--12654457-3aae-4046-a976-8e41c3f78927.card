@@ -7,4 +7,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, return target creature to its owner's hand.
-  (triggered (enters x (is this)) (target t creature-permanent) (move t :to hand)))
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (move t :to hand)))

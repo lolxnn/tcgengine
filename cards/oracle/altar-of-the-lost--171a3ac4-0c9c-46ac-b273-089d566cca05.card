@@ -6,4 +6,5 @@
   (static (replace (enters h (is this)) (modify tapped)))
   ; {T}: Add two mana in any combination of colors. Spend this mana only to cast spells with flashback from a graveyard.
   (activated (cost (tap))
-    (for-each i 2 (add-mana you (one-of W U B R G) :only (and spell (has flashback) (cast-from graveyard))))))
+    (for-each i 2
+      (add-mana you (one-of W U B R G) :only (and spell (has flashback) (cast-from graveyard))))))

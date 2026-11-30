@@ -1,13 +1,17 @@
 ; Scute Swarm
-(test "Scute Swarm: the entering land counts as the sixth, so the token is a copy instead of an Insect"
-  (player A (hand "Forest") (battlefield "Scute Swarm" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Scute Swarm: the entering land counts as the sixth, so the token is a copy instead of an Insect"
+  (player A (hand "Forest")
+    (battlefield "Scute Swarm" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A land "Forest")
   (assert permanents A "Scute Swarm" 2)
   (assert permanents A - 8)
   (stop 1 end))
-(test "Scute Swarm: it left before the ability resolved, and the token is still a copy of it (ruling)"
-  (player A (hand "Forest") (battlefield "Scute Swarm" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Scute Swarm: it left before the ability resolved, and the token is still a copy of it (ruling)"
+  (player A (hand "Forest")
+    (battlefield "Scute Swarm" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A land "Forest")
   (action 1 precombat-main B cast "Shock" ("Scute Swarm"))
@@ -15,8 +19,10 @@
   (assert graveyard A "Scute Swarm" 1)
   (assert pt A "Scute Swarm" 1 1)
   (stop 1 end))
-(test "Scute Swarm: the lands are counted on resolution, so a sixth one bounced in response gives an Insect"
-  (player A (hand "Forest") (battlefield "Scute Swarm" "Forest" "Forest" "Forest" "Forest" "Island"))
+(test
+  "Scute Swarm: the lands are counted on resolution, so a sixth one bounced in response gives an Insect"
+  (player A (hand "Forest")
+    (battlefield "Scute Swarm" "Forest" "Forest" "Forest" "Forest" "Island"))
   (player B (hand "Boomerang") (battlefield "Island" "Island"))
   (action 1 precombat-main A land "Forest")
   (action 1 precombat-main B cast "Boomerang" ("Forest"))
@@ -26,7 +32,8 @@
   (stop 1 end))
 ; Bloom Tender
 (test "Bloom Tender: blue, black and green from a blue-black permanent and itself (ruling)"
-  (player A (hand "Baleful Strix" "Llanowar Elves") (battlefield "Bloom Tender" "Baleful Strix" "Memnite"))
+  (player A (hand "Baleful Strix" "Llanowar Elves")
+    (battlefield "Bloom Tender" "Baleful Strix" "Memnite"))
   (player B)
   (action 1 precombat-main A activate "{T}" ())
   (action 1 precombat-main A cast "Baleful Strix" ())
@@ -35,7 +42,8 @@
   (assert permanents A "Baleful Strix" 2)
   (assert permanents A "Llanowar Elves" 1)
   (stop 1 end))
-(test "Bloom Tender: one green mana for two green permanents, nothing for lands or the opponent's permanents"
+(test
+  "Bloom Tender: one green mana for two green permanents, nothing for lands or the opponent's permanents"
   (player A (hand "Grizzly Bears") (battlefield "Bloom Tender" "Grizzly Bears" "Memnite"))
   (player B (battlefield "Serra Angel" "Goblin Piker"))
   (action 1 precombat-main A check "Cast Grizzly Bears" no)
@@ -72,7 +80,8 @@
   (assert life A 21)
   (stop 1 end))
 (test "Basilisk Collar: the creature it moved away from has neither ability"
-  (player A (battlefield "Basilisk Collar" "Island" "Island" "Island" "Island" "Grizzly Bears" "Memnite"))
+  (player A
+    (battlefield "Basilisk Collar" "Island" "Island" "Island" "Island" "Grizzly Bears" "Memnite"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -102,7 +111,10 @@
   (assert life A 20)
   (stop 1 end))
 (test "Inventors' Fair: an artifact destroyed in response doesn't stop the search (ruling)"
-  (player A (battlefield "Inventors' Fair" "Memnite" "Ornithopter" "Bonesplitter" "Island" "Island" "Island" "Island") (library "Sol Ring" "Grizzly Bears"))
+  (player A
+    (battlefield "Inventors' Fair" "Memnite" "Ornithopter" "Bonesplitter" "Island" "Island" "Island"
+      "Island")
+    (library "Sol Ring" "Grizzly Bears"))
   (player B (hand "Shatter") (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main A activate "{4}, {T}, Sacrifice" ())
   (choice A "Sol Ring")
@@ -112,7 +124,8 @@
   (assert hand A "Sol Ring" 1)
   (stop 1 end))
 ; Force of Negation
-(test "Force of Negation: free on the opponent's turn by exiling a blue card, and the countered spell is exiled"
+(test
+  "Force of Negation: free on the opponent's turn by exiling a blue card, and the countered spell is exiled"
   (player A (hand "Lightning Bolt") (battlefield "Mountain"))
   (player B (hand "Force of Negation" "Divination" "Grizzly Bears"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
@@ -126,7 +139,8 @@
   (assert graveyard B "Force of Negation" 1)
   (assert hand B "Grizzly Bears" 1)
   (stop 1 end))
-(test "Force of Negation: not free during your own turn, here with your own Lightning Bolt to target"
+(test
+  "Force of Negation: not free during your own turn, here with your own Lightning Bolt to target"
   (player A (hand "Lightning Bolt" "Force of Negation" "Divination") (battlefield "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
@@ -136,7 +150,8 @@
   (assert hand A - 2)
   (stop 1 end))
 (test "Force of Negation: a spell that can't be countered resolves and isn't exiled"
-  (player A (hand "Banefire") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Banefire")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Force of Negation") (battlefield "Island" "Island" "Island"))
   (action 1 precombat-main A cast "Banefire" ((player B)))
   (choice A "X=5")
@@ -205,7 +220,8 @@
   (assert tapped-count "Mountain" no 3)
   (stop 1 end))
 ; Faerie Mastermind
-(test "Faerie Mastermind: the opponent's first draw may come before it is there; not the third (ruling)"
+(test
+  "Faerie Mastermind: the opponent's first draw may come before it is there; not the third (ruling)"
   (player A (hand "Faerie Mastermind") (battlefield "Island" "Island"))
   (player B (hand "Divination") (battlefield "Island" "Island" "Island"))
   (action 2 draw A cast "Faerie Mastermind" ())
@@ -214,8 +230,11 @@
   (assert hand A - 1)
   (assert hand B - 3)
   (stop 2 end))
-(test "Faerie Mastermind: each player draws; the opponent's second draw triggers and your own doesn't"
-  (player A (battlefield "Faerie Mastermind" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Faerie Mastermind: each player draws; the opponent's second draw triggers and your own doesn't"
+  (player A
+    (battlefield "Faerie Mastermind" "Island" "Island" "Island" "Island" "Island" "Island" "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A activate "{3}{U}" ())
   (action 1 precombat-main A wait)
@@ -226,8 +245,10 @@
   (assert hand B - 2)
   (stop 1 end))
 ; Mana Geyser
-(test "Mana Geyser: one red mana for each tapped land of the opponent's, not for untapped ones or tapped artifacts"
-  (player A (hand "Mana Geyser" "Lightning Bolt" "Lightning Bolt" "Lightning Bolt") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Mana Geyser: one red mana for each tapped land of the opponent's, not for untapped ones or tapped artifacts"
+  (player A (hand "Mana Geyser" "Lightning Bolt" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Mountain" "Mountain" "Island" "Sol Ring"))
   (action 1 upkeep B activate "{T}: Add {R}" ())
   (action 1 upkeep B activate "{T}: Add {R}" ())
@@ -243,7 +264,8 @@
   (assert hand A "Lightning Bolt" 1)
   (stop 1 end))
 (test "Mana Geyser: no mana for your own tapped lands"
-  (player A (hand "Mana Geyser" "Shock") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Mana Geyser" "Shock")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Mana Geyser" ())
   (action 1 precombat-main A wait)
@@ -254,7 +276,10 @@
   (stop 1 end))
 ; Craterhoof Behemoth
 (test "Craterhoof Behemoth: X is fixed and a later creature gets nothing (rulings)"
-  (player A (hand "Craterhoof Behemoth" "Ornithopter") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Grizzly Bears" "Memnite"))
+  (player A (hand "Craterhoof Behemoth" "Ornithopter")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Grizzly Bears"
+      "Memnite"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Craterhoof Behemoth" ())
   (action 1 precombat-main A wait)
@@ -268,24 +293,31 @@
   (assert pt B "Serra Angel" 4 4)
   (stop 1 postcombat-main))
 (test "Craterhoof Behemoth: exiled in response, the others still get X, without it counted"
-  (player A (hand "Craterhoof Behemoth") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Grizzly Bears" "Memnite"))
+  (player A (hand "Craterhoof Behemoth")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Grizzly Bears"
+      "Memnite"))
   (player B (hand "Swords to Plowshares") (battlefield "Plains"))
   (action 1 precombat-main A cast "Craterhoof Behemoth" ())
-  (action 1 precombat-main B cast "Swords to Plowshares" ("Craterhoof Behemoth") (on-stack "When this creature enters"))
+  (action 1 precombat-main B cast "Swords to Plowshares"
+    ("Craterhoof Behemoth")
+    (on-stack "When this creature enters"))
   (assert exile - "Craterhoof Behemoth" 1)
   (assert pt A "Grizzly Bears" 4 4)
   (assert pt A "Memnite" 3 3)
   (assert life A 25)
   (stop 1 postcombat-main))
 ; Authority of the Consuls
-(test "Authority of the Consuls: two creature tokens of the opponent's enter tapped, 1 life for each"
+(test
+  "Authority of the Consuls: two creature tokens of the opponent's enter tapped, 1 life for each"
   (player A (battlefield "Authority of the Consuls"))
   (player B (hand "Raise the Alarm") (battlefield "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (assert tapped-count "Soldier" yes 2)
   (assert life A 22)
   (stop 1 end))
-(test "Authority of the Consuls: an opponent's card entering under your control enters untapped, with no life gained"
+(test
+  "Authority of the Consuls: an opponent's card entering under your control enters untapped, with no life gained"
   (player A (hand "Reanimate") (battlefield "Authority of the Consuls" "Swamp"))
   (player B (graveyard "Grizzly Bears"))
   (action 1 precombat-main A cast "Reanimate" ("Grizzly Bears"))
@@ -295,7 +327,8 @@
   (stop 1 end))
 ; Phyrexian Altar
 (test "Phyrexian Altar: no tap cost and no stack, a different color each time"
-  (player A (hand "Baleful Strix") (battlefield "Phyrexian Altar" "Grizzly Bears" "Memnite" "Ornithopter"))
+  (player A (hand "Baleful Strix")
+    (battlefield "Phyrexian Altar" "Grizzly Bears" "Memnite" "Ornithopter"))
   (player B)
   (action 1 precombat-main A activate "Sacrifice" ())
   (choice A "Grizzly Bears")
@@ -340,8 +373,10 @@
   (assert permanents A "Black Knight" 1)
   (stop 1 end))
 ; Dryad of the Ilysian Grove
-(test "Dryad of the Ilysian Grove: two of them are cumulative, three lands and not a fourth (ruling)"
-  (player A (hand "Forest" "Plains" "Swamp" "Island") (battlefield "Dryad of the Ilysian Grove" "Dryad of the Ilysian Grove"))
+(test
+  "Dryad of the Ilysian Grove: two of them are cumulative, three lands and not a fourth (ruling)"
+  (player A (hand "Forest" "Plains" "Swamp" "Island")
+    (battlefield "Dryad of the Ilysian Grove" "Dryad of the Ilysian Grove"))
   (player B)
   (action 1 precombat-main A land "Forest")
   (action 1 precombat-main A land "Plains")
@@ -349,7 +384,8 @@
   (action 1 precombat-main A check "Play Island" no)
   (assert permanents A - 5)
   (stop 1 end))
-(test "Dryad of the Ilysian Grove: a nonbasic land has every basic type, taps for red, and keeps its own ability (ruling)"
+(test
+  "Dryad of the Ilysian Grove: a nonbasic land has every basic type, taps for red, and keeps its own ability (ruling)"
   (player A (hand "Lightning Bolt") (battlefield "Dryad of the Ilysian Grove" "Reliquary Tower"))
   (player B (battlefield "Ghost Quarter"))
   (check 1 upkeep A (assert subtype "Reliquary Tower" "forest" yes))
@@ -382,7 +418,9 @@
   (stop 1 end))
 ; Lotus Cobra
 (test "Lotus Cobra: a land put onto the battlefield by a spell, one mana of any color"
-  (player A (hand "Rampant Growth" "Unsummon") (battlefield "Lotus Cobra" "Forest" "Forest") (library "Plains"))
+  (player A (hand "Rampant Growth" "Unsummon")
+    (battlefield "Lotus Cobra" "Forest" "Forest")
+    (library "Plains"))
   (player B (battlefield "Memnite"))
   (action 1 precombat-main A cast "Rampant Growth" ())
   (choice A "Plains")
@@ -444,8 +482,11 @@
   (assert hand B - 1)
   (stop 1 end))
 ; Sevinne's Reclamation
-(test "Sevinne's Reclamation: cast from the hand there is no copy; a land card is a permanent card (ruling)"
-  (player A (hand "Sevinne's Reclamation") (battlefield "Plains" "Plains" "Plains") (graveyard "Ghost Quarter" "Memnite"))
+(test
+  "Sevinne's Reclamation: cast from the hand there is no copy; a land card is a permanent card (ruling)"
+  (player A (hand "Sevinne's Reclamation")
+    (battlefield "Plains" "Plains" "Plains")
+    (graveyard "Ghost Quarter" "Memnite"))
   (player B)
   (action 1 precombat-main A cast "Sevinne's Reclamation" ("Ghost Quarter"))
   (choice A yes)
@@ -454,8 +495,10 @@
   (assert graveyard A "Memnite" 1)
   (assert graveyard A "Sevinne's Reclamation" 1)
   (stop 1 end))
-(test "Sevinne's Reclamation: from the graveyard, the copy returns a second card and makes no third (ruling)"
-  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Sevinne's Reclamation" "Grizzly Bears" "Memnite" "Ornithopter"))
+(test
+  "Sevinne's Reclamation: from the graveyard, the copy returns a second card and makes no third (ruling)"
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Sevinne's Reclamation" "Grizzly Bears" "Memnite" "Ornithopter"))
   (player B)
   (action 1 precombat-main A activate "Flashback" ("Grizzly Bears"))
   (choice A yes)
@@ -466,8 +509,10 @@
   (assert graveyard A "Ornithopter" 1)
   (assert exile - "Sevinne's Reclamation" 1)
   (stop 1 end))
-(test "Sevinne's Reclamation: from the graveyard with its target gone, no copy, and still exiled (ruling)"
-  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Sevinne's Reclamation" "Grizzly Bears" "Memnite"))
+(test
+  "Sevinne's Reclamation: from the graveyard with its target gone, no copy, and still exiled (ruling)"
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Sevinne's Reclamation" "Grizzly Bears" "Memnite"))
   (player B (hand "Coffin Purge") (battlefield "Swamp"))
   (action 1 precombat-main A activate "Flashback" ("Grizzly Bears"))
   (action 1 precombat-main B cast "Coffin Purge" ("Grizzly Bears"))
@@ -481,7 +526,8 @@
   (stop 1 end))
 ; Utopia Sprawl
 (test "Utopia Sprawl: a nonbasic Forest, tapped for mana, adds the chosen color besides its own"
-  (player A (hand "Utopia Sprawl" "Llanowar Elves" "Shock") (battlefield "Forest" "Tropical Island"))
+  (player A (hand "Utopia Sprawl" "Llanowar Elves" "Shock")
+    (battlefield "Forest" "Tropical Island"))
   (player B)
   (action 1 precombat-main A activate "{T}: Add {G}" ())
   (action 1 precombat-main A cast "Utopia Sprawl" ("Tropical Island"))
@@ -510,7 +556,8 @@
 (test "Goldspan Dragon: one spell targeting it twice triggers once (ruling)"
   (player A (hand "Seeds of Strength") (battlefield "Goldspan Dragon" "Forest" "Plains"))
   (player B)
-  (action 1 precombat-main A cast "Seeds of Strength" ("Goldspan Dragon" "Goldspan Dragon" "Goldspan Dragon"))
+  (action 1 precombat-main A cast "Seeds of Strength"
+    ("Goldspan Dragon" "Goldspan Dragon" "Goldspan Dragon"))
   (assert permanents A "Treasure" 1)
   (assert pt A "Goldspan Dragon" 7 7)
   (stop 1 postcombat-main))
@@ -521,7 +568,8 @@
   (assert damage A "Goldspan Dragon" 1)
   (assert permanents A "Treasure" 0)
   (stop 1 postcombat-main))
-(test "Goldspan Dragon: the Treasure comes before the spell resolves, though that spell is countered (ruling)"
+(test
+  "Goldspan Dragon: the Treasure comes before the spell resolves, though that spell is countered (ruling)"
   (player A (hand "Counterspell") (battlefield "Goldspan Dragon" "Island" "Island"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 upkeep B cast "Lightning Bolt" ("Goldspan Dragon"))
@@ -538,13 +586,18 @@
   (assert pt A "Isamaru, Hound of Konda" 5 5)
   (stop 1 end))
 (test "Blackblade Reforged: a nonlegendary creature can't be equipped with six lands"
-  (player A (battlefield "Blackblade Reforged" "Memnite" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A
+    (battlefield "Blackblade Reforged" "Memnite" "Island" "Island" "Island" "Island" "Island"
+      "Island"))
   (player B (battlefield "Isamaru, Hound of Konda"))
   (action 1 precombat-main A check "Equip {3}" no)
   (assert pt A "Memnite" 1 1)
   (stop 1 end))
 (test "Blackblade Reforged: a nonlegendary creature for {7}, and the bonus shrinks as a land leaves"
-  (player A (battlefield "Blackblade Reforged" "Memnite" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A
+    (battlefield "Blackblade Reforged" "Memnite" "Island" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island"))
   (player B (hand "Boomerang") (battlefield "Island" "Island"))
   (action 1 precombat-main A activate "Equip {7}" ("Memnite"))
   (check 1 beginning-of-combat A (assert pt A "Memnite" 8 8))
@@ -564,8 +617,10 @@
   (action 1 precombat-main A land "Shifting Woodland")
   (assert tapped - "Shifting Woodland" yes)
   (stop 1 end))
-(test "Shifting Woodland: an artifact creature counts for two types; the copy has no enters trigger and ends with the turn (ruling)"
-  (player A (battlefield "Shifting Woodland" "Forest" "Forest" "Forest" "Forest") (graveyard "Baleful Strix" "Lightning Bolt" "Divination"))
+(test
+  "Shifting Woodland: an artifact creature counts for two types; the copy has no enters trigger and ends with the turn (ruling)"
+  (player A (battlefield "Shifting Woodland" "Forest" "Forest" "Forest" "Forest")
+    (graveyard "Baleful Strix" "Lightning Bolt" "Divination"))
   (player B)
   (action 1 precombat-main A activate "{2}{G}{G}" ("Baleful Strix"))
   (check 1 postcombat-main A (assert permanents A "Baleful Strix" 1))
@@ -576,8 +631,10 @@
   (assert type "Shifting Woodland" "land" yes)
   (assert graveyard A "Baleful Strix" 1)
   (stop 2 precombat-main))
-(test "Shifting Woodland: three types in your graveyard aren't enough, whatever is in the opponent's"
-  (player A (battlefield "Shifting Woodland" "Forest" "Forest" "Forest" "Forest") (graveyard "Grizzly Bears" "Serra Angel" "Lightning Bolt" "Divination"))
+(test
+  "Shifting Woodland: three types in your graveyard aren't enough, whatever is in the opponent's"
+  (player A (battlefield "Shifting Woodland" "Forest" "Forest" "Forest" "Forest")
+    (graveyard "Grizzly Bears" "Serra Angel" "Lightning Bolt" "Divination"))
   (player B (graveyard "Sol Ring" "Ghost Quarter" "Authority of the Consuls"))
   (action 1 precombat-main A check "{2}{G}{G}" no)
   (stop 1 end))
@@ -600,8 +657,10 @@
   (assert life B 20)
   (stop 1 end))
 ; Eiganjo, Seat of the Empire
-(test "Eiganjo, Seat of the Empire: {1} less for your legendary creature, and 4 damage to an attacking creature"
-  (player A (hand "Eiganjo, Seat of the Empire") (battlefield "Plains" "Plains" "Isamaru, Hound of Konda"))
+(test
+  "Eiganjo, Seat of the Empire: {1} less for your legendary creature, and 4 damage to an attacking creature"
+  (player A (hand "Eiganjo, Seat of the Empire")
+    (battlefield "Plains" "Plains" "Isamaru, Hound of Konda"))
   (player B (battlefield "Serra Angel"))
   (action 2 declare-attackers B attack "Serra Angel")
   (action 2 declare-attackers A activate "{2}{W}" ("Serra Angel"))
@@ -611,7 +670,8 @@
   (assert life A 20)
   (stop 2 end))
 (test "Eiganjo, Seat of the Empire: three legendary creatures don't reduce the white mana"
-  (player A (hand "Eiganjo, Seat of the Empire") (battlefield "Plains" "Isamaru, Hound of Konda" "Loran of the Third Path" "Etali, Primal Storm"))
+  (player A (hand "Eiganjo, Seat of the Empire")
+    (battlefield "Plains" "Isamaru, Hound of Konda" "Loran of the Third Path" "Etali, Primal Storm"))
   (player B (battlefield "Grizzly Bears"))
   (action 2 declare-attackers B attack "Grizzly Bears")
   (action 2 declare-attackers A activate "{2}{W}" ("Grizzly Bears"))
@@ -634,8 +694,10 @@
   (assert life A 20)
   (stop 1 end))
 ; Vanquisher's Banner
-(test "Vanquisher's Banner: draws though the creature spell is countered; only your creatures get +1/+1 (ruling)"
-  (player A (hand "Vanquisher's Banner" "Llanowar Elves") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Elvish Visionary"))
+(test
+  "Vanquisher's Banner: draws though the creature spell is countered; only your creatures get +1/+1 (ruling)"
+  (player A (hand "Vanquisher's Banner" "Llanowar Elves")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Elvish Visionary"))
   (player B (hand "Counterspell") (battlefield "Island" "Island" "Elvish Visionary"))
   (action 1 precombat-main A cast "Vanquisher's Banner" ())
   (choice A "Elf")
@@ -648,7 +710,9 @@
   (assert pt B "Elvish Visionary" 1 1)
   (stop 1 end))
 (test "Vanquisher's Banner: marked damage becomes lethal when it leaves (ruling)"
-  (player A (hand "Vanquisher's Banner" "Shatter") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Elvish Visionary"))
+  (player A (hand "Vanquisher's Banner" "Shatter")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Elvish Visionary"))
   (player B (battlefield "Prodigal Pyromancer"))
   (action 1 precombat-main A cast "Vanquisher's Banner" ())
   (choice A "Elf")

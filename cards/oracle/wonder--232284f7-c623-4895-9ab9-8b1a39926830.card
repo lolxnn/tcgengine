@@ -7,6 +7,5 @@
   ; Flying
   (keyword flying)
   ; As long as this card is in your graveyard and you control an Island, creatures you control have flying.
-  (static :zone graveyard
-    :if (exists (permanents (and (subtype island) (controlled-by you))))
+  (static :zone graveyard :if (exists (permanents (and (subtype island) (controlled-by you))))
     (affect (permanents (and creature (controlled-by you))) (add-ability (keyword flying)))))

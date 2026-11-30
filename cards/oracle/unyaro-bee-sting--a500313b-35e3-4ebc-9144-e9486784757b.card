@@ -3,4 +3,6 @@
   (cost {3}{G})
   (types sorcery)
   ; Unyaro Bee Sting deals 2 damage to any target.
-  (spell (target t any-target) (damage this 2 t)))
+  (spell
+    (target t any-target)
+    (damage this 2 t)))

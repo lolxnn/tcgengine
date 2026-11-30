@@ -4,4 +4,7 @@
   (types artifact)
   ; If an artifact or creature entering causes a triggered ability of a permanent you control to
   ; trigger, that ability triggers an additional time.
-  (static (trigger-mod (enters x (or artifact creature)) :of (permanents (controlled-by you)) (additional 1))))
+  (static
+    (trigger-mod (enters x (or artifact creature))
+      :of (permanents (controlled-by you))
+      (additional 1))))

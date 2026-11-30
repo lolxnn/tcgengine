@@ -9,7 +9,8 @@
   (static
     (affect this
       (cda-pt (count (permanents (and creature (controlled-by you))))
-              (count (permanents (and creature (controlled-by you)))))))
+        (count (permanents (and creature (controlled-by you)))))))
   ; When this creature enters, create two 1/1 white Spirit creature tokens with flying.
   (triggered (enters x (is this))
-    (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))
+    (create-tokens 2
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

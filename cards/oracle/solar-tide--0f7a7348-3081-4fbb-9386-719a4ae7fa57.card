@@ -8,6 +8,5 @@
   ; Entwine—Sacrifice two lands.
   (keyword entwine (cost (sacrifice s (permanents (and land (controlled-by you))) :count 2)))
   (spell
-    (choose-one :entwine
-      (mode (destroy (permanents (and creature (power <= 2)))))
+    (choose-one :entwine (mode (destroy (permanents (and creature (power <= 2)))))
       (mode (destroy (permanents (and creature (power >= 3))))))))

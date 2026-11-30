@@ -4,4 +4,5 @@
   (types instant)
   ; Create two 1/1 white Spirit creature tokens with flying.
   (spell
-    (create-tokens 2 (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))
+    (create-tokens 2
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

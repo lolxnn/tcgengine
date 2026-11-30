@@ -9,5 +9,4 @@
     (let p (active-player))
     (may :by p
       (as d (draw p 1))
-      (if (exists d)
-        (effect :end-of-turn (cost-increase (and spell (controlled-by p)) 2))))))
+      (if (exists d) (effect :end-of-turn (cost-increase (and spell (controlled-by p)) 2))))))

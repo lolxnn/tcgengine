@@ -6,10 +6,7 @@
   ; • Destroy X target artifacts and/or enchantments.
   ; • Target player gains twice X life.
   (spell
-    (choose-one
-      (mode
-        (target ts (permanents (or artifact enchantment)) :count x)
-        (destroy ts))
+    (choose-one (mode (target ts (permanents (or artifact enchantment)) :count x) (destroy ts))
       (mode
         (target p (players))
         (gain-life p (* 2 x))))))

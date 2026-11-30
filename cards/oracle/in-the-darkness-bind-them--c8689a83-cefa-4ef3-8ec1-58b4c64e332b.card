@@ -5,11 +5,14 @@
   (subtypes saga)
   ; I, II, III — Create a 3/3 black Wraith creature token with menace. The Ring tempts you.
   (chapter 1 2 3
-    (create-tokens 1 (token "Wraith" (types creature) (subtypes wraith) (colors black) (pt 3 3) (keyword menace)))
+    (create-tokens 1
+      (token "Wraith" (types creature) (subtypes wraith) (colors black) (pt 3 3) (keyword menace)))
     (the-ring-tempts-you))
   ; IV — For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn. The Ring tempts you.
   (chapter 4
-    (target ts (permanents (and creature (controlled-by (opponents)))) :up-to (count (opponents)) :one-each controller)
+    (target ts (permanents (and creature (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
     (effect :end-of-turn (affect ts (control you)))
     (untap ts)
     (effect :end-of-turn (affect ts (add-ability (keyword haste))))

@@ -3,4 +3,6 @@
   (cost {4}{U})
   (types instant)
   ; Put target nonland permanent on top of its owner's library.
-  (spell (target t (permanents (not land))) (move t :to library)))
+  (spell
+    (target t (permanents (not land)))
+    (move t :to library)))

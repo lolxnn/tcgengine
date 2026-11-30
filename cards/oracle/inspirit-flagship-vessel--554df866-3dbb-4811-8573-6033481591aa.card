@@ -11,13 +11,13 @@
   (static :if (>= (counters this charge) 1)
     (affect this
       (add-ability (triggered (step-begins beginning-of-combat :of you)
-        (target t (permanents (and artifact other)) :up-to 1)
-        (choose-number k :by you :options ("a +1/+1 counter" "two charge counters"))
-        (for-each o t
-          (if (= k 0) (put-counters o +1/+1 1) :else (put-counters o charge 2)))))))
+          (target t (permanents (and artifact other)) :up-to 1)
+          (choose-number k :by you :options ("a +1/+1 counter" "two charge counters"))
+          (for-each o t (if (= k 0) (put-counters o +1/+1 1) :else (put-counters o charge 2)))))))
   ; 8+ | Flying
   ; Other artifacts you control have hexproof and indestructible. [5/5]
   (static :if (>= (counters this charge) 8)
     (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying)))
     (affect (permanents (and artifact other (controlled-by you)))
-      (add-ability (keyword hexproof)) (add-ability (keyword indestructible)))))
+      (add-ability (keyword hexproof))
+      (add-ability (keyword indestructible)))))

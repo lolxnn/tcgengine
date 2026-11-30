@@ -6,6 +6,7 @@
   (pt 3 2)
   ; Whenever this creature dies or another artifact you control is put into a graveyard from the battlefield, return to your hand target artifact card in your graveyard with lesser mana value.
   ; (Ruling: lesser than the mana value of the artifact that caused it to trigger, as it last existed on the battlefield.)
-  (triggered (moves x (or (is this) (and artifact (controlled-by you))) :from battlefield :to graveyard)
+  (triggered (moves x (or (is this) (and artifact (controlled-by you)))
+      :from battlefield :to graveyard)
     (target t (cards-in you graveyard (and artifact (mana-value < (mana-value x)))))
     (move t :to hand)))

@@ -7,5 +7,10 @@
   ; Bestow {1}{G}
   (bestow (cost {1}{G}))
   ; Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3.
-  (static (affect (enchanted)
-    (lose-all-abilities) (set-types creature) (set-colors green) (set-subtypes elk) (set-base-pt 3 3))))
+  (static
+    (affect (enchanted)
+      (lose-all-abilities)
+      (set-types creature)
+      (set-colors green)
+      (set-subtypes elk)
+      (set-base-pt 3 3))))

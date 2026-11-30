@@ -7,9 +7,10 @@
   ; reduction is of the X part only, so castability doesn't depend on it.)
   (static :zone stack
     (cost-reduction (is this)
-      (* 3 (sum-over q (players)
-             (count (when (>= (count (cards-in q graveyard)) 8)
-                      (spells (and (is this) (targets (and creature (controlled-by q)))))))))))
+      (* 3
+        (sum-over q (players)
+          (count (when (>= (count (cards-in q graveyard)) 8)
+              (spells (and (is this) (targets (and creature (controlled-by q)))))))))))
   ; Gain control of target creature with mana value X.
   (spell
     (target t (permanents (and creature (mana-value = x))))

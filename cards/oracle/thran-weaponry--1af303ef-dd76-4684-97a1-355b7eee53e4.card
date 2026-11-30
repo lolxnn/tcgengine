@@ -8,5 +8,4 @@
   (static (replace (untaps u (is this) :untap-step) :may you (instead)))
   ; {2}, {T}: All creatures get +2/+2 for as long as this artifact remains tapped.
   (activated (cost {2} (tap))
-    (effect (:while (holds this tapped))
-      (affect (permanents creature) (modify-pt 2 2)))))
+    (effect (:while (holds this tapped)) (affect (permanents creature) (modify-pt 2 2)))))

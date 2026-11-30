@@ -4,4 +4,6 @@
   (types instant)
   ; Scry 1.
   ; Draw a card.
-  (spell (scry you 1) (draw you 1)))
+  (spell
+    (scry you 1)
+    (draw you 1)))

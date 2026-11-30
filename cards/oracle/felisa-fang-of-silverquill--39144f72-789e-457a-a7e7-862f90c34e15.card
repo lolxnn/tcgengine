@@ -14,4 +14,10 @@
   ; had on it.
   (triggered (dies x (and creature (not token) (controlled-by you) (counters any >= 1)))
     (create-tokens (counters x any)
-      (token "Inkling" (types creature) (subtypes inkling) (colors white black) (pt 2 1) (keyword flying)) :tapped)))
+      (token "Inkling"
+        (types creature)
+        (subtypes inkling)
+        (colors white black)
+        (pt 2 1)
+        (keyword flying))
+      :tapped)))

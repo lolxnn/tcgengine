@@ -7,7 +7,8 @@
   ; Infect
   (keyword infect)
   ; Other creatures you control with infect get +1/+1.
-  (static (affect (permanents (and creature (has infect) (controlled-by you) other)) (modify-pt 1 1)))
+  (static
+    (affect (permanents (and creature (has infect) (controlled-by you) other)) (modify-pt 1 1)))
   ; Whenever you cast a creature spell with infect, target player gets a poison counter.
   (triggered (casts s (and creature (has infect)) :by you)
     (target p (players))

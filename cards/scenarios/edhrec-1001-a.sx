@@ -1,6 +1,8 @@
 ; Vivi Ornitier
-(test "Vivi Ornitier: X is its power as the mana ability resolves, once a turn and only on your turn (602.5b); its trigger comes before the spell, on the opponent's turn too"
-  (player A (hand "Giant Growth" "Lightning Bolt" "Opt") (battlefield "Vivi Ornitier" "Forest" "Island"))
+(test
+  "Vivi Ornitier: X is its power as the mana ability resolves, once a turn and only on your turn (602.5b); its trigger comes before the spell, on the opponent's turn too"
+  (player A (hand "Giant Growth" "Lightning Bolt" "Opt")
+    (battlefield "Vivi Ornitier" "Forest" "Island"))
   (player B)
   (action 1 precombat-main A cast "Giant Growth" ("Vivi Ornitier"))
   (action 1 precombat-main A wait-one)
@@ -26,7 +28,8 @@
   (assert life B 14)
   (stop 3 draw))
 ; Scarecrow Guide
-(test "Scarecrow Guide: once a turn each; on a stolen one the restriction still applies (602.5b); again the next turn"
+(test
+  "Scarecrow Guide: once a turn each; on a stolen one the restriction still applies (602.5b); again the next turn"
   (player A (hand "Opt") (battlefield "Scarecrow Guide" "Forest" "Forest"))
   (player B (hand "Act of Treason") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A activate "{1}" ())
@@ -44,7 +47,8 @@
   (assert graveyard A "Opt" 1)
   (stop 3 draw))
 ; Three Tree Mascot
-(test "Three Tree Mascot: used, then returned as a new object it can be used again (400.7); it is a Spirit"
+(test
+  "Three Tree Mascot: used, then returned as a new object it can be used again (400.7); it is a Spirit"
   (player A (hand "Essence Flux") (battlefield "Three Tree Mascot" "Forest" "Forest"))
   (player B)
   (choice A "Blue")
@@ -57,7 +61,8 @@
   (assert subtype "Three Tree Mascot" "goblin" yes)
   (stop 1 beginning-of-combat))
 ; Training Grounds
-(test "Training Grounds: {X} is reduced: X=3 for one mana; X=0 costs nothing, not one mana (601.2f, rulings)"
+(test
+  "Training Grounds: {X} is reduced: X=3 for one mana; X=0 costs nothing, not one mana (601.2f, rulings)"
   (player A (battlefield "Training Grounds" "Mirror Entity" "Grizzly Bears" "Plains"))
   (player B)
   (choice A "X=3")
@@ -73,8 +78,12 @@
   (assert graveyard A "Mirror Entity" 1)
   (assert graveyard A "Grizzly Bears" 1)
   (stop 1 end))
-(test "Training Grounds: two of them: {1}{R} costs {R}, {2} and {1} still one mana; not the opponent's creatures"
-  (player A (battlefield "Training Grounds" "Training Grounds" "Shivan Hellkite" "Dragon Engine" "Scarecrow Guide" "Mountain"))
+(test
+  "Training Grounds: two of them: {1}{R} costs {R}, {2} and {1} still one mana; not the opponent's creatures"
+  (player A
+    (battlefield "Training Grounds" "Training Grounds" "Shivan Hellkite" "Dragon Engine"
+      "Scarecrow Guide"
+      "Mountain"))
   (player B (battlefield "Dragon Engine" "Forest"))
   (action 1 precombat-main A check "{2}" yes)
   (action 1 precombat-main A check "{1}{R}" yes)
@@ -87,9 +96,14 @@
   (assert tapped - "Mountain" yes)
   (stop 2 beginning-of-combat))
 ; Marvin, Murderous Mimic
-(test "Marvin, Murderous Mimic: the ability resolves though its donor died in response (ruling); then Marvin lacks it; never the opponent's creatures' abilities"
-  (player A (battlefield "Marvin, Murderous Mimic" "Royal Assassin" "Dragon Engine" "Forest" "Forest" "Forest" "Forest"))
-  (player B (hand "Lightning Bolt" "Doom Blade") (battlefield "Mother of Runes" "Grizzly Bears" "Mountain"))
+(test
+  "Marvin, Murderous Mimic: the ability resolves though its donor died in response (ruling); then Marvin lacks it; never the opponent's creatures' abilities"
+  (player A
+    (battlefield "Marvin, Murderous Mimic" "Royal Assassin" "Dragon Engine" "Forest" "Forest"
+      "Forest"
+      "Forest"))
+  (player B (hand "Lightning Bolt" "Doom Blade")
+    (battlefield "Mother of Runes" "Grizzly Bears" "Mountain"))
   (action 2 declare-attackers B attack "Grizzly Bears")
   (action 1 precombat-main A activate "{2}" ())
   (action 1 precombat-main A wait)
@@ -104,8 +118,11 @@
   (assert has A "Marvin, Murderous Mimic" "flying" no)
   (stop 3 beginning-of-combat))
 ; Kalonian Hydra
-(test "Kalonian Hydra: every creature of yours with +1/+1 counters, not one without any, not the opponent's"
-  (player A (hand "Memnite") (battlefield "Kalonian Hydra" "Grizzly Bears" "Abandoned Air Temple" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Kalonian Hydra: every creature of yours with +1/+1 counters, not one without any, not the opponent's"
+  (player A (hand "Memnite")
+    (battlefield "Kalonian Hydra" "Grizzly Bears" "Abandoned Air Temple" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (battlefield "Kalonian Hydra"))
   (action 1 precombat-main A activate "{3}{W}, {T}" ())
   (action 1 precombat-main A wait)
@@ -119,8 +136,10 @@
   (assert life B 10)
   (stop 1 end))
 ; Arasta of the Endless Web, Managorger Hydra, Swarmyard
-(test "Arasta of the Endless Web: the opponent's countered instant still makes a Spider, which Swarmyard regenerates; Managorger Hydra counts everyone's spells; not A's own instant"
-  (player A (hand "Counterspell") (battlefield "Arasta of the Endless Web" "Managorger Hydra" "Swarmyard" "Island" "Island"))
+(test
+  "Arasta of the Endless Web: the opponent's countered instant still makes a Spider, which Swarmyard regenerates; Managorger Hydra counts everyone's spells; not A's own instant"
+  (player A (hand "Counterspell")
+    (battlefield "Arasta of the Endless Web" "Managorger Hydra" "Swarmyard" "Island" "Island"))
   (player B (hand "Opt" "Murder" "Memnite") (battlefield "Island" "Swamp" "Swamp" "Swamp"))
   (action 2 upkeep B cast "Opt" ())
   (action 2 upkeep A cast "Counterspell" ("Opt"))
@@ -139,9 +158,12 @@
   (assert counters "Managorger Hydra" "+1/+1" 4)
   (stop 2 beginning-of-combat))
 ; Noxious Gearhulk
-(test "Noxious Gearhulk: toughness as it last was, exiled instead of dying still counts; an indestructible creature gives nothing (rulings)"
-  (player A (hand "Noxious Gearhulk" "Essence Flux") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Island"))
-  (player B (hand "Giant Growth") (battlefield "Rest in Peace" "Serra Angel" "Darksteel Myr" "Forest"))
+(test
+  "Noxious Gearhulk: toughness as it last was, exiled instead of dying still counts; an indestructible creature gives nothing (rulings)"
+  (player A (hand "Noxious Gearhulk" "Essence Flux")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Island"))
+  (player B (hand "Giant Growth")
+    (battlefield "Rest in Peace" "Serra Angel" "Darksteel Myr" "Forest"))
   (action 1 precombat-main A cast "Noxious Gearhulk" ())
   (target A "Serra Angel")
   (choice A yes)
@@ -158,8 +180,22 @@
   (assert life A 27)
   (stop 1 beginning-of-combat))
 ; Luminous Broodmoth
-(test "Luminous Broodmoth: a stolen creature returns to its owner; killed again it stays dead, with flying; a token doesn't return; dying with them it sees them (rulings)"
-  (player A (hand "Act of Treason" "Raise the Alarm" "Lightning Bolt" "Lightning Bolt" "Lightning Bolt" "Day of Judgment") (battlefield "Luminous Broodmoth" "Memnite" "Grizzly Bears" "Serra Angel" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Luminous Broodmoth: a stolen creature returns to its owner; killed again it stays dead, with flying; a token doesn't return; dying with them it sees them (rulings)"
+  (player A
+    (hand "Act of Treason" "Raise the Alarm" "Lightning Bolt" "Lightning Bolt" "Lightning Bolt"
+      "Day of Judgment")
+    (battlefield "Luminous Broodmoth" "Memnite" "Grizzly Bears" "Serra Angel" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Centaur Courser"))
   (action 1 precombat-main A cast "Act of Treason" ("Centaur Courser"))
   (action 1 precombat-main A wait)
@@ -184,8 +220,11 @@
   (assert permanents B "Centaur Courser" 0)
   (stop 1 beginning-of-combat))
 ; Heliod, Sun-Crowned
-(test "Heliod, Sun-Crowned: two lifelinkers are two triggers, the counters wait on the noncreature Heliod; devotion five makes it a creature with them"
-  (player A (hand "Healer's Hawk") (battlefield "Heliod, Sun-Crowned" "Healer's Hawk" "Vampire of the Dire Moon" "Glorious Anthem" "Plains"))
+(test
+  "Heliod, Sun-Crowned: two lifelinkers are two triggers, the counters wait on the noncreature Heliod; devotion five makes it a creature with them"
+  (player A (hand "Healer's Hawk")
+    (battlefield "Heliod, Sun-Crowned" "Healer's Hawk" "Vampire of the Dire Moon" "Glorious Anthem"
+      "Plains"))
   (player B)
   (action 1 declare-attackers A attack "Healer's Hawk")
   (action 1 declare-attackers A attack "Vampire of the Dire Moon")
@@ -200,8 +239,17 @@
   (assert pt A "Heliod, Sun-Crowned" 8 8)
   (stop 1 end))
 ; Loxodon Warhammer, Well of Lost Dreams
-(test "Well of Lost Dreams: X at most the life gained (2 asked, 1 gained); then a Warhammer trampler through a blocker is one event: X=2 paid once; its creature dies, the counter is too late (Heliod's rulings)"
-  (player A (hand "Opt") (battlefield "Well of Lost Dreams" "Loxodon Warhammer" "Heliod, Sun-Crowned" "Grizzly Bears" "Healer's Hawk" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Well of Lost Dreams: X at most the life gained (2 asked, 1 gained); then a Warhammer trampler through a blocker is one event: X=2 paid once; its creature dies, the counter is too late (Heliod's rulings)"
+  (player A (hand "Opt")
+    (battlefield "Well of Lost Dreams" "Loxodon Warhammer" "Heliod, Sun-Crowned" "Grizzly Bears"
+      "Healer's Hawk"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 declare-attackers A attack "Healer's Hawk")
   (target A "Healer's Hawk")
@@ -225,8 +273,12 @@
   (assert life A 26)
   (stop 3 end))
 ; Serra Ascendant
-(test "Serra Ascendant: its own lifelink reaches 30 before the damage dealt to it is judged (ruling); back below 30 that damage kills it"
-  (player A (hand "Angel's Mercy") (battlefield "Serra Ascendant" "Loxodon Warhammer" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Serra Ascendant: its own lifelink reaches 30 before the damage dealt to it is judged (ruling); back below 30 that damage kills it"
+  (player A (hand "Angel's Mercy")
+    (battlefield "Serra Ascendant" "Loxodon Warhammer" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"))
   (player B (hand "Lightning Bolt") (battlefield "Grizzly Bears" "Mountain"))
   (action 1 precombat-main A cast "Angel's Mercy" ())
   (action 1 precombat-main A wait)
@@ -243,8 +295,16 @@
   (assert graveyard A "Serra Ascendant" 1)
   (stop 1 end))
 ; Torbran, Thane of Red Fell
-(test "Torbran, Thane of Red Fell: your red sources against the opponent and theirs, lifelink with it; not your own creatures, not a colorless source, not the opponent's red spell"
-  (player A (hand "Pyroclasm") (battlefield "Torbran, Thane of Red Fell" "Raging Goblin" "Ornithopter" "Loxodon Warhammer" "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Torbran, Thane of Red Fell: your red sources against the opponent and theirs, lifelink with it; not your own creatures, not a colorless source, not the opponent's red spell"
+  (player A (hand "Pyroclasm")
+    (battlefield "Torbran, Thane of Red Fell" "Raging Goblin" "Ornithopter" "Loxodon Warhammer"
+      "Memnite"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Lightning Bolt") (battlefield "Serra Angel" "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Raging Goblin"))
   (action 1 precombat-main A wait)
@@ -261,9 +321,12 @@
   (assert life A 23)
   (stop 1 end))
 ; Monologue Tax
-(test "Monologue Tax: the first spell was cast before it entered (ruling); not the third, not yours; on their turn again"
-  (player A (hand "Monologue Tax" "Opt" "Opt") (battlefield "Plains" "Plains" "Plains" "Island" "Island"))
-  (player B (hand "Shock" "Shock" "Shock" "Memnite" "Memnite") (battlefield "Mountain" "Mountain" "Mountain"))
+(test
+  "Monologue Tax: the first spell was cast before it entered (ruling); not the third, not yours; on their turn again"
+  (player A (hand "Monologue Tax" "Opt" "Opt")
+    (battlefield "Plains" "Plains" "Plains" "Island" "Island"))
+  (player B (hand "Shock" "Shock" "Shock" "Memnite" "Memnite")
+    (battlefield "Mountain" "Mountain" "Mountain"))
   (action 1 upkeep B cast "Shock" ((player A)))
   (action 1 precombat-main A cast "Monologue Tax" ())
   (action 1 precombat-main A wait)
@@ -283,9 +346,11 @@
   (assert permanents B "Treasure" 0)
   (stop 2 beginning-of-combat))
 ; Charismatic Conqueror
-(test "Charismatic Conqueror: tapped, no Vampire; not tapped, one; gone in response, one (ruling); a land and your own creature don't count"
+(test
+  "Charismatic Conqueror: tapped, no Vampire; not tapped, one; gone in response, one (ruling); a land and your own creature don't count"
   (player A (hand "Lightning Bolt" "Memnite") (battlefield "Charismatic Conqueror" "Mountain"))
-  (player B (hand "Memnite" "Grizzly Bears" "Savannah Lions" "Plains") (battlefield "Forest" "Forest" "Plains"))
+  (player B (hand "Memnite" "Grizzly Bears" "Savannah Lions" "Plains")
+    (battlefield "Forest" "Forest" "Plains"))
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert permanents A "Vampire" 0))
@@ -326,8 +391,13 @@
   (assert permanents B - 1)
   (stop 1 beginning-of-combat))
 ; Destiny Spinner, Enchantress's Presence, Sythis
-(test "Destiny Spinner: Sythis can't be countered, Presence draws and Sythis not for itself; the land's X is kept when an enchantment goes (rulings)"
-  (player A (hand "Sythis, Harvest's Hand") (battlefield "Destiny Spinner" "Enchantress's Presence" "Swarmyard" "Forest" "Forest" "Forest" "Forest" "Forest" "Plains"))
+(test
+  "Destiny Spinner: Sythis can't be countered, Presence draws and Sythis not for itself; the land's X is kept when an enchantment goes (rulings)"
+  (player A (hand "Sythis, Harvest's Hand")
+    (battlefield "Destiny Spinner" "Enchantress's Presence" "Swarmyard" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Plains"))
   (player B (hand "Counterspell" "Naturalize") (battlefield "Island" "Island" "Forest" "Forest"))
   (action 1 precombat-main A cast "Sythis, Harvest's Hand" ())
   (action 1 precombat-main B cast "Counterspell" ("Sythis, Harvest's Hand"))
@@ -346,8 +416,10 @@
   (assert life B 17)
   (stop 1 end))
 ; Door of Destinies
-(test "Door of Destinies: the counter comes before the creature enters; a changeling spell counts; another type and the opponent's Bear don't"
-  (player A (hand "Door of Destinies" "Grizzly Bears" "Three Tree Mascot" "Elvish Mystic") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Door of Destinies: the counter comes before the creature enters; a changeling spell counts; another type and the opponent's Bear don't"
+  (player A (hand "Door of Destinies" "Grizzly Bears" "Three Tree Mascot" "Elvish Mystic")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Grizzly Bears") (battlefield "Forest" "Forest"))
   (action 1 precombat-main A cast "Door of Destinies" ())
   (choice A "Bear")
@@ -370,7 +442,8 @@
   (assert pt B "Grizzly Bears" 2 2)
   (stop 2 beginning-of-combat))
 ; Krenko, Mob Boss
-(test "Krenko, Mob Boss: Goblins are counted on resolution, Krenko gone; a changeling counts, the opponent's Goblin doesn't"
+(test
+  "Krenko, Mob Boss: Goblins are counted on resolution, Krenko gone; a changeling counts, the opponent's Goblin doesn't"
   (player A (battlefield "Krenko, Mob Boss" "Three Tree Mascot" "Raging Goblin"))
   (player B (hand "Lightning Bolt") (battlefield "Raging Goblin" "Mountain"))
   (action 1 precombat-main A activate "{T}" ())
@@ -380,8 +453,17 @@
   (assert graveyard A "Krenko, Mob Boss" 1)
   (stop 1 beginning-of-combat))
 ; Damning Verdict
-(test "Damning Verdict: any counter spares a creature, yours or not; Broodmoth dies and returns what has no flying, which survives a second one; planeswalkers stay"
-  (player A (hand "Damning Verdict" "Damning Verdict") (battlefield "Luminous Broodmoth" "Grizzly Bears" "Darksteel Myr" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Damning Verdict: any counter spares a creature, yours or not; Broodmoth dies and returns what has no flying, which survives a second one; planeswalkers stay"
+  (player A (hand "Damning Verdict" "Damning Verdict")
+    (battlefield "Luminous Broodmoth" "Grizzly Bears" "Darksteel Myr" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B (battlefield "Kalonian Hydra" "Serra Angel" "Gideon Jura"))
   (action 1 precombat-main A cast "Damning Verdict" ())
   (action 1 precombat-main A wait)
@@ -397,9 +479,12 @@
   (assert permanents B "Gideon Jura" 1)
   (stop 1 beginning-of-combat))
 ; Teferi, Time Raveler
-(test "Teferi, Time Raveler: the opponent only at sorcery timing, Orrery or not; +1 until your next turn; -3 with no target draws"
-  (player A (hand "Divination" "Divination") (battlefield "Teferi, Time Raveler" "Island" "Island" "Island"))
-  (player B (hand "Shock" "Shock" "Memnite") (battlefield "Vedalken Orrery" "Elvish Mystic" "Mountain" "Mountain"))
+(test
+  "Teferi, Time Raveler: the opponent only at sorcery timing, Orrery or not; +1 until your next turn; -3 with no target draws"
+  (player A (hand "Divination" "Divination")
+    (battlefield "Teferi, Time Raveler" "Island" "Island" "Island"))
+  (player B (hand "Shock" "Shock" "Memnite")
+    (battlefield "Vedalken Orrery" "Elvish Mystic" "Mountain" "Mountain"))
   (action 1 precombat-main A activate "+1" ())
   (action 1 precombat-main A wait)
   (action 1 precombat-main B check "Cast Shock" no)
@@ -418,7 +503,8 @@
   (assert permanents B "Memnite" 1)
   (stop 3 beginning-of-combat))
 ; Nezahal, Primal Tide
-(test "Nezahal, Primal Tide: the card drawn for the removal spell pays its ability (ruling); back tapped at the end step; a creature spell draws nothing"
+(test
+  "Nezahal, Primal Tide: the card drawn for the removal spell pays its ability (ruling); back tapped at the end step; a creature spell draws nothing"
   (player A (hand "Opt" "Opt") (battlefield "Nezahal, Primal Tide"))
   (player B (hand "Memnite" "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 2 precombat-main B cast "Memnite" ())
@@ -437,9 +523,12 @@
   (assert graveyard A - 3)
   (stop 2 cleanup))
 ; Grasp of Fate
-(test "Grasp of Fate: gone before its trigger resolves, nothing is exiled; otherwise it returns with it gone (rulings)"
-  (player A (hand "Grasp of Fate" "Grasp of Fate" "Raise the Alarm") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Naturalize" "Naturalize" "Act of Treason") (battlefield "Serra Angel" "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain"))
+(test
+  "Grasp of Fate: gone before its trigger resolves, nothing is exiled; otherwise it returns with it gone (rulings)"
+  (player A (hand "Grasp of Fate" "Grasp of Fate" "Raise the Alarm")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Naturalize" "Naturalize" "Act of Treason")
+    (battlefield "Serra Angel" "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Grasp of Fate" ())
   (target A "Serra Angel")
   (action 1 precombat-main A wait-one)
@@ -456,9 +545,12 @@
   (assert exile - "Serra Angel" 0)
   (stop 1 end))
 ; Sheoldred's Edict
-(test "Sheoldred's Edict: a token only, a nontoken only, a planeswalker only; an opponent without one loses nothing; hexproof is no help"
-  (player A (hand "Sheoldred's Edict" "Sheoldred's Edict" "Sheoldred's Edict" "Sheoldred's Edict") (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
-  (player B (hand "Raise the Alarm") (battlefield "Gladecover Scout" "Gideon Jura" "Plains" "Plains"))
+(test
+  "Sheoldred's Edict: a token only, a nontoken only, a planeswalker only; an opponent without one loses nothing; hexproof is no help"
+  (player A (hand "Sheoldred's Edict" "Sheoldred's Edict" "Sheoldred's Edict" "Sheoldred's Edict")
+    (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Gladecover Scout" "Gideon Jura" "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (choice A "mode=1")
   (action 1 precombat-main A cast "Sheoldred's Edict" ())
@@ -480,8 +572,13 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 beginning-of-combat))
 ; Up the Beanstalk
-(test "Up the Beanstalk: it draws as it enters; X counts in the mana value of the spell: five draws, four doesn't (ruling); not the opponent's"
-  (player A (hand "Up the Beanstalk" "Blaze" "Blaze") (battlefield "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Up the Beanstalk: it draws as it enters; X counts in the mana value of the spell: five draws, four doesn't (ruling); not the opponent's"
+  (player A (hand "Up the Beanstalk" "Blaze" "Blaze")
+    (battlefield "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Serra Angel") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A cast "Up the Beanstalk" ())
   (action 1 precombat-main A wait)
@@ -500,9 +597,12 @@
   (assert life B 13)
   (stop 2 beginning-of-combat))
 ; Glasspool Mimic
-(test "Glasspool Mimic: a copy of your Hydra, not of its doubled counters, enters with four and is a Rogue too; with only the opponent's creatures it dies as a 0/0; the land face enters tapped"
-  (player A (hand "Glasspool Mimic" "Glasspool Mimic" "Glasspool Mimic") (battlefield "Kalonian Hydra" "Island" "Island" "Island" "Island" "Island" "Island"))
-  (player B (hand "Day of Judgment") (battlefield "Darksteel Myr" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Glasspool Mimic: a copy of your Hydra, not of its doubled counters, enters with four and is a Rogue too; with only the opponent's creatures it dies as a 0/0; the land face enters tapped"
+  (player A (hand "Glasspool Mimic" "Glasspool Mimic" "Glasspool Mimic")
+    (battlefield "Kalonian Hydra" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B (hand "Day of Judgment")
+    (battlefield "Darksteel Myr" "Plains" "Plains" "Plains" "Plains"))
   (action 1 declare-attackers A attack "Kalonian Hydra")
   (choice A yes)
   (choice A "Kalonian Hydra")
@@ -524,8 +624,12 @@
   (assert life B 12)
   (stop 3 beginning-of-combat))
 ; Lumra, Bellow of the Woods
-(test "Lumra, Bellow of the Woods: milled lands return too, tapped; a Pathway front face up; Glasspool Mimic in the graveyard is no land card (712.8); its size counts them"
-  (player A (hand "Lumra, Bellow of the Woods") (graveyard "Cragcrown Pathway" "Glasspool Mimic") (library "Plains" "Grizzly Bears" "Swamp" "Swarmyard" "Opt") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Lumra, Bellow of the Woods: milled lands return too, tapped; a Pathway front face up; Glasspool Mimic in the graveyard is no land card (712.8); its size counts them"
+  (player A (hand "Lumra, Bellow of the Woods")
+    (graveyard "Cragcrown Pathway" "Glasspool Mimic")
+    (library "Plains" "Grizzly Bears" "Swamp" "Swarmyard" "Opt")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (graveyard "Island"))
   (action 1 precombat-main A cast "Lumra, Bellow of the Woods" ())
   (action 1 precombat-main A wait)
@@ -541,7 +645,8 @@
   (assert pt A "Lumra, Bellow of the Woods" 9 9)
   (stop 1 beginning-of-combat))
 ; Jace, Wielder of Mysteries
-(test "Jace, Wielder of Mysteries: unable to win, you don't lose for the replaced draw either (ruling)"
+(test
+  "Jace, Wielder of Mysteries: unable to win, you don't lose for the replaced draw either (ruling)"
   (player A (battlefield "Jace, Wielder of Mysteries") (no-library))
   (player B (battlefield "Platinum Angel"))
   (action 1 precombat-main A activate "+1" ((player B)))
@@ -553,7 +658,8 @@
   (assert life A 20)
   (stop 3 beginning-of-combat))
 ; Tezzeret, Cruel Captain
-(test "Tezzeret, Cruel Captain: loyalty for each artifact; the emblem the same turn makes Sol Ring a 3/3 that can attack (ruling) and stays so; an artifact creature keeps its size"
+(test
+  "Tezzeret, Cruel Captain: loyalty for each artifact; the emblem the same turn makes Sol Ring a 3/3 that can attack (ruling) and stays so; an artifact creature keeps its size"
   (player A (hand "Memnite" "Memnite" "Memnite") (battlefield "Tezzeret, Cruel Captain" "Sol Ring"))
   (player B (hand "Memnite"))
   (action 1 precombat-main A cast "Memnite" ())

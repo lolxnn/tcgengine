@@ -13,4 +13,6 @@
     (as e (move (new-object x) :to battlefield :under you))
     (for-each c e (attach this c)))
   ; Equip {4}
-  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

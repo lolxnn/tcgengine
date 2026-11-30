@@ -6,6 +6,4 @@
   (pt 0 1)
   ; Backup 1
   ; {1}, Sacrifice this creature: Draw a card.
-  (backup 1
-    (activated (cost {1} (sacrifice s (permanents (is this))))
-      (draw you 1))))
+  (backup 1 (activated (cost {1} (sacrifice s (permanents (is this)))) (draw you 1))))

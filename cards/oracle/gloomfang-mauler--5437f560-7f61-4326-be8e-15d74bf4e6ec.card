@@ -8,5 +8,4 @@
   (keyword typecycling (subtype swamp) {2})
   ; Backup 2
   ; Menace
-  (backup 2
-    (keyword menace)))
+  (backup 2 (keyword menace)))

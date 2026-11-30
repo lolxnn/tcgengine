@@ -6,4 +6,5 @@
   (pt 1 1)
   ; {T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to cast Vampire, Cleric, and/or Demon spells.
   (activated (cost (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
-    (add-mana you {B}{B}{B} :only (and spell (or (subtype vampire) (subtype cleric) (subtype demon))))))
+    (add-mana you {B}{B}{B}
+      :only (and spell (or (subtype vampire) (subtype cleric) (subtype demon))))))

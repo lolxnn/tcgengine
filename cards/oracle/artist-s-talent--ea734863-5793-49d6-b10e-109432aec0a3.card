@@ -14,7 +14,12 @@
   ; {2}{R}: Level 3
   ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.
   (class-level 3 (cost {2}{R})
-    (static (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
-      (modify (amount (+ n 2)))))
-    (static (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :noncombat :amount n)
-      (modify (amount (+ n 2)))))))
+    (static
+      (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+          :amount n)
+        (modify (amount (+ n 2)))))
+    (static
+      (replace (dealt-damage :source (s (controlled-by you))
+          :to-object (o (controlled-by (opponents)))
+          :noncombat :amount n)
+        (modify (amount (+ n 2)))))))

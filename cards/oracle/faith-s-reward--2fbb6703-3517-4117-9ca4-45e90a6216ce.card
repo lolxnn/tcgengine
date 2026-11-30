@@ -5,6 +5,6 @@
   ; Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.
   (spell
     (move (cards-in you graveyard
-            (and (or creature artifact enchantment land planeswalker battle)
-                 (arrived-this-turn :from battlefield)))
+        (and (or creature artifact enchantment land planeswalker battle)
+          (arrived-this-turn :from battlefield)))
       :to battlefield)))

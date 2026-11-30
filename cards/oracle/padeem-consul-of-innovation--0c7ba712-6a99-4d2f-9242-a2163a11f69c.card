@@ -10,5 +10,5 @@
   ; At the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.
   (triggered (step-begins upkeep :of you)
     :if (exists (permanents (and artifact (controlled-by you)
-      (mana-value >= (max-over a (permanents artifact) (mana-value a))))))
+          (mana-value >= (max-over a (permanents artifact) (mana-value a))))))
     (draw you 1)))

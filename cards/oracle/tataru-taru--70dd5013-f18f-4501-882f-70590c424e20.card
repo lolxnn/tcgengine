@@ -11,9 +11,11 @@
     (draw you 1)
     (may :by q (draw q 1)))
   ; Scions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.
-  (triggered (draws p (opponents)) :once-each-turn
-    :if (exists (except p (active-player)))
+  (triggered (draws p (opponents)) :once-each-turn :if (exists (except p (active-player)))
     (create-tokens 1
-      (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
       :tapped)))

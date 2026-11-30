@@ -13,4 +13,7 @@
   ; Escape—{3}{B}{B}, Exile four other cards from your graveyard.
   (keyword escape (cost {3}{B}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 4)))
   ; This creature escapes with two +1/+1 counters on it.
-  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 2)))))
+  (static
+    (replace (enters h (is this))
+      :if (holds this (cast-via escape))
+      (modify (with-counters +1/+1 2)))))

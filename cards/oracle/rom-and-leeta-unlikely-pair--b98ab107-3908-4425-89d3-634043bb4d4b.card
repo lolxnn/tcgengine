@@ -8,6 +8,9 @@
   ; Seek out — Whenever you draw your second card each turn, create two tapped Treasure tokens.
   (triggered (draws you) :nth 2
     (create-tokens 2
-      (token "Treasure" (types artifact) (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice s (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
       :tapped)))

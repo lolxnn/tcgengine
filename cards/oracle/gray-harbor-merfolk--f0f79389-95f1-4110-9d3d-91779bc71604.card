@@ -7,5 +7,6 @@
   ; This creature can't be blocked.
   (static (affect this (unblockable)))
   ; This creature gets +2/+0 as long as you control a commander that's a creature or planeswalker.
-  (static :if (> (count (permanents (and commander (or creature planeswalker) (controlled-by you)))) 0)
+  (static
+    :if (> (count (permanents (and commander (or creature planeswalker) (controlled-by you)))) 0)
     (affect this (modify-pt 2 0))))

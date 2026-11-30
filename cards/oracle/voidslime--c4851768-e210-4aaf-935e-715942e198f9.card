@@ -3,4 +3,6 @@
   (cost {G}{U}{U})
   (types instant)
   ; Counter target spell, activated ability, or triggered ability.
-  (spell (target s (union (spells) (abilities))) (counter s)))
+  (spell
+    (target s (union (spells) (abilities)))
+    (counter s)))

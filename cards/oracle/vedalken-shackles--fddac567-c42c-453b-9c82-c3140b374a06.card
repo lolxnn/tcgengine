@@ -8,6 +8,7 @@
   ; (Ruling: the power and the Islands matter only on activation and resolution; then only that
   ; this artifact remains tapped.)
   (activated (cost {2} (tap))
-    (target t (permanents (and creature (power <= (count (permanents (and (subtype island) (controlled-by you))))))))
-    (effect (:while (holds this tapped))
-      (affect t (control you)))))
+    (target t
+      (permanents (and creature
+          (power <= (count (permanents (and (subtype island) (controlled-by you))))))))
+    (effect (:while (holds this tapped)) (affect t (control you)))))

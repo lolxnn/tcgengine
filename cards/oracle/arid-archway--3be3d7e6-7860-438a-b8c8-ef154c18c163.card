@@ -9,7 +9,6 @@
   (triggered (enters x (is this))
     (choose c (permanents (and land (controlled-by you))) :by you)
     (as m (move c :to hand))
-    (if (and (exists (objects hand (is m))) (was c (and (subtype desert) other)))
-      (surveil you 1)))
+    (if (and (exists (objects hand (is m))) (was c (and (subtype desert) other))) (surveil you 1)))
   ; {T}: Add {C}{C}.
   (activated (cost (tap)) (add-mana you {C}{C})))

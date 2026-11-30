@@ -11,5 +11,4 @@
         (choose c (permanents (and (or creature planeswalker) (controlled-by q))) :by q)
         (yield (permanents (is c)))))
     (sacrifice (permanents (and (or creature planeswalker) (not (is kept)))))
-    (effect :until-end-of-your-next-turn
-      (affect (players) (cant-cast (or creature planeswalker))))))
+    (effect :until-end-of-your-next-turn (affect (players) (cant-cast (or creature planeswalker))))))

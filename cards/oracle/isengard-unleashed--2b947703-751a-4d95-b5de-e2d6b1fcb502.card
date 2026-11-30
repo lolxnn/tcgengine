@@ -9,7 +9,9 @@
       (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :amount n)
         (modify (amount (* 3 n)))))
     (effect :end-of-turn
-      (replace (dealt-damage :source (s (controlled-by you)) :to-object (o (controlled-by (opponents))) :amount n)
+      (replace (dealt-damage :source (s (controlled-by you))
+          :to-object (o (controlled-by (opponents)))
+          :amount n)
         (modify (amount (* 3 n))))))
   ; Flashback {4}{R}{R}{R}
   (keyword flashback {4}{R}{R}{R}))

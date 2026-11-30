@@ -3,4 +3,6 @@
   (cost {2}{W})
   (types instant)
   ; You gain 4 life. Bolster 2.
-  (spell (gain-life you 4) (bolster 2)))
+  (spell
+    (gain-life you 4)
+    (bolster 2)))

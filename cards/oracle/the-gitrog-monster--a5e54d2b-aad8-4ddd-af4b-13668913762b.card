@@ -9,7 +9,8 @@
   (keyword deathtouch)
   ; At the beginning of your upkeep, sacrifice The Gitrog Monster unless you sacrifice a land.
   (triggered (step-begins upkeep :of you)
-    (unless-pays you (cost (sacrifice s (permanents (and land (controlled-by you))))) (sacrifice this)))
+    (unless-pays you (cost (sacrifice s (permanents (and land (controlled-by you)))))
+      (sacrifice this)))
   ; You may play an additional land on each of your turns.
   (static (affect you (extra-land-drops 1)))
   ; Whenever one or more land cards are put into your graveyard from anywhere, draw a card.

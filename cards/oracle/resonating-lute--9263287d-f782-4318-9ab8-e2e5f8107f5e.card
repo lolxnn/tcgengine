@@ -3,9 +3,9 @@
   (cost {2}{U}{R})
   (types artifact)
   ; Lands you control have "{T}: Add two mana of any one color. Spend this mana only to cast instant and sorcery spells."
-  (static (affect (permanents (and land (controlled-by you)))
-    (add-ability (activated (cost (tap))
-      (add-mana you (one-of W U B R G) :times 2 :only (and spell (or instant sorcery)))))))
+  (static
+    (affect (permanents (and land (controlled-by you)))
+      (add-ability (activated (cost (tap))
+          (add-mana you (one-of W U B R G) :times 2 :only (and spell (or instant sorcery)))))))
   ; {T}: Draw a card. Activate only if you have seven or more cards in your hand.
-  (activated (cost (tap)) :if (>= (count (cards-in you hand)) 7)
-    (draw you 1)))
+  (activated (cost (tap)) :if (>= (count (cards-in you hand)) 7) (draw you 1)))

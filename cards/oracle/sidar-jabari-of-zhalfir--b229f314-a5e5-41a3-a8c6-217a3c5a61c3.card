@@ -6,11 +6,13 @@
   (subtypes human knight)
   (pt 4 3)
   ; Eminence — Whenever you attack with one or more Knights, if Sidar Jabari is in the command zone or on the battlefield, draw a card, then discard a card.
-  (triggered (one-or-more (attacks x (and (subtype knight) (controlled-by you)))) :if (holds this (or (in-zone battlefield) (in-zone command)))
+  (triggered (one-or-more (attacks x (and (subtype knight) (controlled-by you))))
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
     (draw you 1)
     (choose c (cards-in you hand) :by you)
     (discard c))
-  (triggered (one-or-more (attacks x (and (subtype knight) (controlled-by you)))) :zone command :if (holds this (or (in-zone battlefield) (in-zone command)))
+  (triggered (one-or-more (attacks x (and (subtype knight) (controlled-by you)))) :zone command
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
     (draw you 1)
     (choose c (cards-in you hand) :by you)
     (discard c))

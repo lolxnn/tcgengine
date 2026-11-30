@@ -5,6 +5,4 @@
   ; Whenever a creature you control enters, draw a card if its power is 3 or greater. Otherwise, put two +1/+1 counters on it.
   ; (Its power as the ability resolves or, if it has left, as it last existed, 608.2h.)
   (triggered (enters x (and creature (controlled-by you)))
-    (if (>= (power x) 3)
-      (draw you 1)
-      :else (put-counters x +1/+1 2))))
+    (if (>= (power x) 3) (draw you 1) :else (put-counters x +1/+1 2))))

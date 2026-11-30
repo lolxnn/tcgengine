@@ -103,7 +103,9 @@
   (assert library A 40)
   (stop 1 end))
 (test "Sakura-Tribe Elder: a nonbasic land can't be found"
-  (player A (battlefield "Sakura-Tribe Elder") (library "Command Tower" "Mana Confluence") (no-library))
+  (player A (battlefield "Sakura-Tribe Elder")
+    (library "Command Tower" "Mana Confluence")
+    (no-library))
   (player B)
   (action 1 precombat-main A activate "Sacrifice" ())
   (target A "Command Tower")
@@ -178,7 +180,10 @@
   (stop 2 precombat-main))
 (test "Enlightened Tutor: a creature that isn't an artifact can't be found, an Aura can"
   (player A)
-  (player B (hand "Enlightened Tutor") (battlefield "Plains") (library "Pacifism" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears") (no-library))
+  (player B (hand "Enlightened Tutor")
+    (battlefield "Plains")
+    (library "Pacifism" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears")
+    (no-library))
   (action 1 precombat-main B cast "Enlightened Tutor" ())
   (target B "Grizzly Bears")
   (assert hand B "Pacifism" 1)
@@ -246,7 +251,8 @@
 
 ; Big Score.
 (test "Big Score: discard a card, draw two, two Treasures"
-  (player A (hand "Big Score" "Grizzly Bears") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Big Score" "Grizzly Bears")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Big Score" ())
   (assert graveyard A "Grizzly Bears" 1)
@@ -263,7 +269,8 @@
   (assert tapped-count "Mountain" yes 0)
   (stop 1 end))
 (test "Big Score: the discard is a cost, paid though the spell is countered"
-  (player A (hand "Big Score" "Grizzly Bears") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Big Score" "Grizzly Bears")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Big Score" ())
   (action 1 precombat-main B cast "Counterspell" ("Big Score"))
@@ -358,7 +365,8 @@
   (stop 1 end))
 
 ; Dreamroot Cascade.
-(test "Dreamroot Cascade: with one other land it enters tapped (the opponent's and itself don't count)"
+(test
+  "Dreamroot Cascade: with one other land it enters tapped (the opponent's and itself don't count)"
   (player A (hand "Dreamroot Cascade") (battlefield "Forest"))
   (player B (battlefield "Forest" "Forest" "Forest"))
   (action 1 precombat-main A land "Dreamroot Cascade")
@@ -410,7 +418,10 @@
 
 ; Three Tree City.
 (test "Three Tree City: one mana of the color for each creature you control of the chosen type"
-  (player A (hand "Three Tree City" "Fyndhorn Elves" "Fyndhorn Elves" "Fyndhorn Elves" "Fyndhorn Elves") (battlefield "Mountain" "Mountain" "Elvish Warrior" "Elvish Warrior" "Elvish Warrior" "Grizzly Bears"))
+  (player A
+    (hand "Three Tree City" "Fyndhorn Elves" "Fyndhorn Elves" "Fyndhorn Elves" "Fyndhorn Elves")
+    (battlefield "Mountain" "Mountain" "Elvish Warrior" "Elvish Warrior" "Elvish Warrior"
+      "Grizzly Bears"))
   (player B (battlefield "Elvish Warrior"))
   (action 1 precombat-main A land "Three Tree City")
   (choice A "Elf")
@@ -437,7 +448,9 @@
 
 ; Farewell.
 (test "Farewell: artifacts and creatures; enchantments, lands and graveyards stay"
-  (player A (hand "Farewell") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Skullclamp" "Grizzly Bears") (graveyard "Shock"))
+  (player A (hand "Farewell")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Skullclamp" "Grizzly Bears")
+    (graveyard "Shock"))
   (player B (battlefield "Darksteel Myr" "Phyrexian Arena" "Forest") (graveyard "Serra Angel"))
   (action 1 precombat-main A cast "Farewell" ())
   (choice A "mode=1")
@@ -451,8 +464,11 @@
   (assert graveyard A "Shock" 1)
   (assert graveyard B "Serra Angel" 1)
   (stop 1 end))
-(test "Farewell: enchantments and all graveyards are exiled, and Farewell itself goes to the graveyard afterwards"
-  (player A (hand "Farewell") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Skullclamp" "Grizzly Bears") (graveyard "Shock" "Forest"))
+(test
+  "Farewell: enchantments and all graveyards are exiled, and Farewell itself goes to the graveyard afterwards"
+  (player A (hand "Farewell")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Skullclamp" "Grizzly Bears")
+    (graveyard "Shock" "Forest"))
   (player B (battlefield "Grizzly Bears") (graveyard "Serra Angel"))
   (action 1 precombat-main A cast "Farewell" ())
   (choice A "mode=3")
@@ -465,7 +481,10 @@
   (assert permanents B - 1)
   (stop 1 end))
 (test "Farewell: all four modes leave only lands"
-  (player A (hand "Farewell") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Skullclamp" "Phyrexian Arena") (graveyard "Shock"))
+  (player A (hand "Farewell")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Skullclamp"
+      "Phyrexian Arena")
+    (graveyard "Shock"))
   (player B (battlefield "Darksteel Myr" "Forest" "Phyrexian Arena") (graveyard "Serra Angel"))
   (action 1 precombat-main A cast "Farewell" ())
   (choice A "mode=1")
@@ -481,7 +500,8 @@
 
 ; Idol of Oblivion.
 (test "Idol of Oblivion: a token created before it entered counts"
-  (player A (hand "Idol of Oblivion" "Raise the Alarm") (battlefield "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Idol of Oblivion" "Raise the Alarm")
+    (battlefield "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -490,7 +510,8 @@
   (action 1 precombat-main A activate "{T}" ())
   (assert hand A - 1)
   (stop 1 end))
-(test "Idol of Oblivion: no token this turn, an opponent's token, or one of an earlier turn don't allow it"
+(test
+  "Idol of Oblivion: no token this turn, an opponent's token, or one of an earlier turn don't allow it"
   (player A (hand "Raise the Alarm") (battlefield "Idol of Oblivion" "Plains" "Plains"))
   (player B (hand "Raise the Alarm") (battlefield "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
@@ -502,7 +523,8 @@
   (action 3 precombat-main A check "{T}" no)
   (stop 3 end))
 (test "Idol of Oblivion: the token may have left the battlefield"
-  (player A (hand "Deadly Dispute") (battlefield "Idol of Oblivion" "Swamp" "Swamp" "Grizzly Bears"))
+  (player A (hand "Deadly Dispute")
+    (battlefield "Idol of Oblivion" "Swamp" "Swamp" "Grizzly Bears"))
   (player B (hand "Shatter") (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Deadly Dispute" ())
   (choice A "Grizzly Bears")
@@ -512,7 +534,9 @@
   (assert hand A - 3)
   (stop 1 end))
 (test "Idol of Oblivion: {8}, {T}, Sacrifice: a 10/10 Eldrazi"
-  (player A (battlefield "Idol of Oblivion" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A
+    (battlefield "Idol of Oblivion" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A activate "{8}, {T}, Sacrifice" ())
   (assert graveyard A "Idol of Oblivion" 1)
@@ -559,7 +583,8 @@
 
 ; Patchwork Banner.
 (test "Patchwork Banner: only your creatures of the chosen type get +1/+1"
-  (player A (hand "Patchwork Banner") (battlefield "Mountain" "Mountain" "Mountain" "Grizzly Bears" "Elvish Warrior"))
+  (player A (hand "Patchwork Banner")
+    (battlefield "Mountain" "Mountain" "Mountain" "Grizzly Bears" "Elvish Warrior"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Patchwork Banner" ())
   (choice A "Bear")
@@ -568,7 +593,8 @@
   (assert pt B "Grizzly Bears" 2 2)
   (stop 1 end))
 (test "Patchwork Banner: adds one mana of any color the turn it enters"
-  (player A (hand "Patchwork Banner" "Fyndhorn Elves") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Patchwork Banner" "Fyndhorn Elves")
+    (battlefield "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Patchwork Banner" ())
   (action 1 precombat-main A wait)
@@ -614,7 +640,8 @@
   (assert permanents B "Treasure" 0)
   (stop 2 end))
 (test "Professional Face-Breaker: a land exiled may be played, this turn only"
-  (player A (battlefield "Professional Face-Breaker" "Grizzly Bears") (library "Plains" "Island" "Forest"))
+  (player A (battlefield "Professional Face-Breaker" "Grizzly Bears")
+    (library "Plains" "Island" "Forest"))
   (player B)
   (action 1 declare-attackers A attack "Grizzly Bears")
   (action 1 end-of-combat A activate "Sacrifice" ())
@@ -629,7 +656,8 @@
   (assert exile - "Plains" 1)
   (stop 5 beginning-of-combat))
 (test "Professional Face-Breaker: the exiled spell still costs its mana"
-  (player A (battlefield "Professional Face-Breaker" "Grizzly Bears" "Forest") (library "Fyndhorn Elves"))
+  (player A (battlefield "Professional Face-Breaker" "Grizzly Bears" "Forest")
+    (library "Fyndhorn Elves"))
   (player B)
   (action 1 declare-attackers A attack "Grizzly Bears")
   (action 1 end-of-combat A activate "Sacrifice" ())
@@ -725,7 +753,8 @@
   (stop 3 end))
 
 ; Ornithopter of Paradise.
-(test "Ornithopter of Paradise: a ground creature can't block it, it blocks a flyer, and has summoning sickness"
+(test
+  "Ornithopter of Paradise: a ground creature can't block it, it blocks a flyer, and has summoning sickness"
   (player A (hand "Ornithopter of Paradise") (battlefield "Forest" "Forest"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Ornithopter of Paradise" ())
@@ -799,7 +828,8 @@
   (assert graveyard A "Night's Whisper" 1)
   (stop 1 end))
 (test "Dovin's Veto: a Counterspell may target it but doesn't counter it"
-  (player A (hand "Night's Whisper" "Counterspell") (battlefield "Swamp" "Swamp" "Island" "Island" "Island"))
+  (player A (hand "Night's Whisper" "Counterspell")
+    (battlefield "Swamp" "Swamp" "Island" "Island" "Island"))
   (player B (hand "Dovin's Veto") (battlefield "Plains" "Island"))
   (action 1 precombat-main A cast "Night's Whisper" ())
   (action 1 precombat-main B cast "Dovin's Veto" ("Night's Whisper"))
@@ -828,7 +858,8 @@
   (check 1 precombat-main A (assert permanents A - 0))
   (assert hand A "Sensei's Divining Top" 1)
   (stop 3 precombat-main))
-(test "Sensei's Divining Top: destroyed in response, the card is drawn and the Top stays in the graveyard"
+(test
+  "Sensei's Divining Top: destroyed in response, the card is drawn and the Top stays in the graveyard"
   (player A (battlefield "Sensei's Divining Top"))
   (player B (hand "Shatter") (battlefield "Mountain" "Mountain"))
   (action 1 precombat-main A activate "{T}" ())
@@ -852,7 +883,8 @@
   (assert hand A - 2)
   (stop 3 precombat-main))
 (test "Sensei's Divining Top: {1}: exactly the top three, in any order"
-  (player A (battlefield "Sensei's Divining Top" "Mountain") (library "Plains" "Swamp" "Island" "Forest"))
+  (player A (battlefield "Sensei's Divining Top" "Mountain")
+    (library "Plains" "Swamp" "Island" "Forest"))
   (player B)
   (action 1 precombat-main A activate "{1}" ())
   (choice A "Forest")
@@ -886,7 +918,8 @@
 
 ; Sword of the Animist.
 (test "Sword of the Animist: +1/+1, and the attack finds a basic land that enters tapped"
-  (player A (battlefield "Sword of the Animist" "Grizzly Bears" "Mountain" "Mountain") (library "Plains"))
+  (player A (battlefield "Sword of the Animist" "Grizzly Bears" "Mountain" "Mountain")
+    (library "Plains"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -909,7 +942,8 @@
   (assert library A 40)
   (stop 1 end))
 (test "Sword of the Animist: another creature attacking doesn't trigger it"
-  (player A (battlefield "Sword of the Animist" "Grizzly Bears" "Elvish Warrior" "Mountain" "Mountain"))
+  (player A
+    (battlefield "Sword of the Animist" "Grizzly Bears" "Elvish Warrior" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 declare-attackers A attack "Elvish Warrior")
@@ -933,7 +967,8 @@
   (assert permanents A "Forest" 4)
   (stop 1 end))
 (test "Explore: two in a turn are cumulative"
-  (player A (hand "Explore" "Explore" "Plains" "Plains" "Plains" "Plains") (battlefield "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Explore" "Explore" "Plains" "Plains" "Plains" "Plains")
+    (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Explore" ())
   (action 1 precombat-main A wait)
@@ -956,8 +991,10 @@
   (stop 3 end))
 
 ; Gray Merchant of Asphodel.
-(test "Gray Merchant of Asphodel: counts itself and an Aura on an opponent's permanent, not the opponent's permanents"
-  (player A (hand "Gray Merchant of Asphodel" "Unholy Strength") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Blood Pet"))
+(test
+  "Gray Merchant of Asphodel: counts itself and an Aura on an opponent's permanent, not the opponent's permanents"
+  (player A (hand "Gray Merchant of Asphodel" "Unholy Strength")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Blood Pet"))
   (player B (battlefield "Blood Pet" "Grizzly Bears"))
   (action 1 precombat-main A cast "Unholy Strength" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -966,16 +1003,20 @@
   (assert life A 24)
   (stop 1 end))
 (test "Gray Merchant of Asphodel: devotion is counted on resolution; it left, so it isn't counted"
-  (player A (hand "Gray Merchant of Asphodel") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Blood Pet"))
+  (player A (hand "Gray Merchant of Asphodel")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Blood Pet"))
   (player B (hand "Swords to Plowshares") (battlefield "Plains"))
   (action 1 precombat-main A cast "Gray Merchant of Asphodel" ())
-  (action 1 precombat-main B cast "Swords to Plowshares" ("Gray Merchant of Asphodel") (on-stack "When {this} enters"))
+  (action 1 precombat-main B cast "Swords to Plowshares"
+    ("Gray Merchant of Asphodel")
+    (on-stack "When {this} enters"))
   (assert exile A "Gray Merchant of Asphodel" 1)
   (assert life B 19)
   (assert life A 23)
   (stop 1 end))
 (test "Gray Merchant of Asphodel: a hybrid symbol counts"
-  (player A (hand "Gray Merchant of Asphodel") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Nightsky Mimic"))
+  (player A (hand "Gray Merchant of Asphodel")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Nightsky Mimic"))
   (player B)
   (action 1 precombat-main A cast "Gray Merchant of Asphodel" ())
   (assert life B 17)

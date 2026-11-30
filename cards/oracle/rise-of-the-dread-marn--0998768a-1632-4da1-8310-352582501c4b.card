@@ -5,6 +5,10 @@
   ; Create X 2/2 black Zombie Berserker creature tokens, where X is the number of nontoken creatures that died this turn.
   (spell
     (create-tokens (this-turn (dies x (and creature (not token))))
-      (token "Zombie Berserker" (types creature) (subtypes zombie berserker) (colors black) (pt 2 2))))
+      (token "Zombie Berserker"
+        (types creature)
+        (subtypes zombie berserker)
+        (colors black)
+        (pt 2 2))))
   ; Foretell {B}
   (keyword foretell (cost {B})))

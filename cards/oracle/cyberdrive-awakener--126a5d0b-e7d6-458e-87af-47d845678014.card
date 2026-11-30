@@ -7,7 +7,9 @@
   ; Flying
   (keyword flying)
   ; Other artifact creatures you control have flying.
-  (static (affect (permanents (and artifact creature other (controlled-by you))) (add-ability (keyword flying))))
+  (static
+    (affect (permanents (and artifact creature other (controlled-by you)))
+      (add-ability (keyword flying))))
   ; When this creature enters, each noncreature artifact you control becomes a 4/4 artifact creature until end of turn.
   ; (205.1b: "becomes an artifact creature" keeps its other types.)
   (triggered (enters x (is this))

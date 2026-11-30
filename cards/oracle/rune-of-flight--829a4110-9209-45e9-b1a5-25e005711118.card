@@ -10,5 +10,6 @@
   ; As long as enchanted permanent is a creature, it has flying.
   (static (affect (permanents (and (is (enchanted)) creature)) (add-ability (keyword flying))))
   ; As long as enchanted permanent is an Equipment, it has "Equipped creature has flying."
-  (static (affect (permanents (and (is (enchanted)) (subtype equipment)))
-    (add-ability (static (affect (enchanted) (add-ability (keyword flying))))))))
+  (static
+    (affect (permanents (and (is (enchanted)) (subtype equipment)))
+      (add-ability (static (affect (enchanted) (add-ability (keyword flying))))))))

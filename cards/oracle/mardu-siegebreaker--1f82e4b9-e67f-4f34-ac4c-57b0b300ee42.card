@@ -13,6 +13,9 @@
     (exile-until t))
   ; Whenever this creature attacks, for each opponent, create a tapped token that's a copy of the exiled card attacking that opponent. At the beginning of your next end step, sacrifice those tokens.
   (triggered (attacks x (is this))
-    (as ts (together (for-each o (opponents)
-      (for-each e (linked) (create-token-copy e :tapped :attacks o)))))
-    (delayed (step-begins end :of you) :once (sacrifice (permanents (and (is ts) (controlled-by you)))))))
+    (as ts
+      (together
+        (for-each o (opponents) (for-each e (linked) (create-token-copy e :tapped :attacks o)))))
+    (delayed (step-begins end :of you)
+      :once
+      (sacrifice (permanents (and (is ts) (controlled-by you)))))))

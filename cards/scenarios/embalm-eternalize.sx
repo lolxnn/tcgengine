@@ -41,7 +41,8 @@
   (assert permanents A "Sacred Cat" 0)
   (stop 1 end))
 
-(test "Sacred Cat: the card is exiled as a cost, so it can't be exiled from the graveyard in response"
+(test
+  "Sacred Cat: the card is exiled as a cost, so it can't be exiled from the graveyard in response"
   (player A (battlefield "Plains") (graveyard "Sacred Cat"))
   (player B (hand "Purify the Grave") (battlefield "Plains"))
   (action 1 precombat-main A activate "Embalm" ())
@@ -52,7 +53,8 @@
   (assert hand B "Purify the Grave" 1)
   (stop 1 postcombat-main))
 
-(test "Sacred Cat: the embalmed token is white, so Doom Blade destroys it, and it doesn't stay in the graveyard"
+(test
+  "Sacred Cat: the embalmed token is white, so Doom Blade destroys it, and it doesn't stay in the graveyard"
   (player A (battlefield "Plains") (graveyard "Sacred Cat"))
   (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
   (action 1 precombat-main A activate "Embalm" ())
@@ -62,8 +64,13 @@
   (assert graveyard B "Doom Blade" 1)
   (stop 1 end))
 
-(test "Aven Initiate: the embalmed token is white instead of blue (Honor of the Pure yes, Grand Architect no)"
-  (player A (battlefield "Honor of the Pure" "Grand Architect" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (graveyard "Aven Initiate"))
+(test
+  "Aven Initiate: the embalmed token is white instead of blue (Honor of the Pure yes, Grand Architect no)"
+  (player A
+    (battlefield "Honor of the Pure" "Grand Architect" "Island" "Island" "Island" "Island" "Island"
+      "Island"
+      "Island")
+    (graveyard "Aven Initiate"))
   (player B)
   (action 1 precombat-main A activate "Embalm" ())
   (assert pt A "Aven Initiate" 4 3)
@@ -75,7 +82,8 @@
 ; Eternalize: "... except it's black, it's 4/4, it has no mana cost, and it's a Zombie in
 ; addition to its other types." (702.129a)
 (test "Proven Combatant: the eternalized token is black, so Doom Blade has no legal target"
-  (player A (battlefield "Island" "Island" "Island" "Island" "Island" "Island") (graveyard "Proven Combatant"))
+  (player A (battlefield "Island" "Island" "Island" "Island" "Island" "Island")
+    (graveyard "Proven Combatant"))
   (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
   (action 1 precombat-main A activate "Eternalize" ())
   (action 1 postcombat-main B check "Cast Doom Blade" no)
@@ -85,8 +93,10 @@
   (assert subtype "Proven Combatant" "warrior" yes)
   (stop 1 end))
 
-(test "Adorned Pouncer: the eternalized 4/4 keeps double strike and deals 8 when it attacks next turn"
-  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Adorned Pouncer"))
+(test
+  "Adorned Pouncer: the eternalized 4/4 keeps double strike and deals 8 when it attacks next turn"
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Adorned Pouncer"))
   (player B)
   (action 1 precombat-main A activate "Eternalize" ())
   (action 1 declare-attackers A check "Eternalize" no)
@@ -99,8 +109,10 @@
   (stop 3 end))
 
 ; Angel of Sanctions
-(test "Angel of Sanctions: the embalmed token's enters trigger exiles an opponent's nonland permanent"
-  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Angel of Sanctions"))
+(test
+  "Angel of Sanctions: the embalmed token's enters trigger exiles an opponent's nonland permanent"
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Angel of Sanctions"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A activate "Embalm" ())
   (target A "Grizzly Bears")
@@ -122,7 +134,8 @@
   (stop 1 postcombat-main))
 
 (test "Angel of Sanctions: the exiled permanent returns when the Angel leaves the battlefield"
-  (player A (hand "Angel of Sanctions" "Doom Blade") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
+  (player A (hand "Angel of Sanctions" "Doom Blade")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Angel of Sanctions" ())
   (target A "Grizzly Bears")
@@ -135,7 +148,8 @@
 
 ; Anointer Priest
 (test "Anointer Priest: creature tokens you control entering gain life, a nontoken creature doesn't"
-  (player A (hand "Raise the Alarm" "Savannah Lions") (battlefield "Anointer Priest" "Plains" "Plains" "Plains"))
+  (player A (hand "Raise the Alarm" "Savannah Lions")
+    (battlefield "Anointer Priest" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -152,8 +166,10 @@
   (stop 1 postcombat-main))
 
 ; Aven Wind Guide
-(test "Aven Wind Guide: creature tokens you control have flying and vigilance, nontoken creatures don't"
-  (player A (hand "Raise the Alarm") (battlefield "Aven Wind Guide" "Savannah Lions" "Plains" "Plains"))
+(test
+  "Aven Wind Guide: creature tokens you control have flying and vigilance, nontoken creatures don't"
+  (player A (hand "Raise the Alarm")
+    (battlefield "Aven Wind Guide" "Savannah Lions" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (assert has A "Soldier Token" "flying" yes)
@@ -162,7 +178,8 @@
   (stop 1 postcombat-main))
 
 (test "Aven Wind Guide: the embalmed token attacks without tapping"
-  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Island") (graveyard "Aven Wind Guide"))
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Island")
+    (graveyard "Aven Wind Guide"))
   (player B)
   (action 1 precombat-main A activate "Embalm" ())
   (action 3 declare-attackers A attack "Aven Wind Guide" B)
@@ -173,7 +190,8 @@
 
 ; Champion of Wits
 (test "Champion of Wits: draw cards equal to its power (2), then discard two"
-  (player A (hand "Champion of Wits" "Memnite" "Ornithopter") (battlefield "Island" "Island" "Island"))
+  (player A (hand "Champion of Wits" "Memnite" "Ornithopter")
+    (battlefield "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Champion of Wits" ())
   (choice A yes)
@@ -182,7 +200,8 @@
   (stop 1 postcombat-main))
 
 (test "Champion of Wits: declining draws nothing and discards nothing"
-  (player A (hand "Champion of Wits" "Memnite" "Ornithopter") (battlefield "Island" "Island" "Island"))
+  (player A (hand "Champion of Wits" "Memnite" "Ornithopter")
+    (battlefield "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Champion of Wits" ())
   (choice A no)
@@ -190,8 +209,11 @@
   (assert graveyard A - 0)
   (stop 1 postcombat-main))
 
-(test "Champion of Wits: the eternalized token's power under Glorious Anthem is 5: draw five, discard two"
-  (player A (battlefield "Glorious Anthem" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (graveyard "Champion of Wits"))
+(test
+  "Champion of Wits: the eternalized token's power under Glorious Anthem is 5: draw five, discard two"
+  (player A
+    (battlefield "Glorious Anthem" "Island" "Island" "Island" "Island" "Island" "Island" "Island")
+    (graveyard "Champion of Wits"))
   (player B)
   (action 1 precombat-main A activate "Eternalize" ())
   (choice A yes)
@@ -211,7 +233,8 @@
   (stop 1 end))
 
 (test "Dreamstealer: the eternalized 4/4 makes them discard four"
-  (player A (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Dreamstealer"))
+  (player A (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Dreamstealer"))
   (player B (hand "Divination" "Divination" "Divination" "Divination" "Divination"))
   (action 1 precombat-main A activate "Eternalize" ())
   (action 3 declare-attackers A attack "Dreamstealer" B)
@@ -233,7 +256,8 @@
   (stop 1 end))
 
 (test "Earthshaker Khenra: the eternalized 4/4 with haste can stop a 3-power creature from blocking"
-  (player A (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Earthshaker Khenra"))
+  (player A (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Earthshaker Khenra"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A activate "Eternalize" ())
   (target A "Hill Giant")
@@ -253,14 +277,17 @@
   (stop 1 postcombat-main))
 
 (test "Fanatic of Rhonas: without a power-4 creature it adds only one (its own power is 1)"
-  (player A (hand "Honored Hydra") (battlefield "Fanatic of Rhonas" "Grizzly Bears" "Forest" "Forest"))
+  (player A (hand "Honored Hydra")
+    (battlefield "Fanatic of Rhonas" "Grizzly Bears" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A check "{T}: Add {G}{G}{G}{G}" no)
   (action 1 precombat-main A check "{T}: Add {G}" yes)
   (stop 1 postcombat-main))
 
 (test "Fanatic of Rhonas: the eternalized 4/4 enables its own ferocious ability"
-  (player A (hand "Honored Hydra") (battlefield "Forest" "Forest" "Forest" "Forest") (graveyard "Fanatic of Rhonas"))
+  (player A (hand "Honored Hydra")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (graveyard "Fanatic of Rhonas"))
   (player B)
   (action 1 precombat-main A activate "Eternalize" ())
   (action 3 precombat-main A activate "{T}: Add {G}{G}{G}{G}" ())
@@ -283,7 +310,8 @@
   (stop 1 end))
 
 (test "Glyph Keeper: the embalmed token counters the first spell targeting it"
-  (player A (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island") (graveyard "Glyph Keeper"))
+  (player A (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island")
+    (graveyard "Glyph Keeper"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 postcombat-main A activate "Embalm" ())
   (action 1 postcombat-main B cast "Shock" ("Glyph Keeper"))
@@ -294,7 +322,8 @@
 
 ; Heart-Piercer Manticore
 (test "Heart-Piercer Manticore: sacrifice another creature; deals damage equal to its power"
-  (player A (hand "Heart-Piercer Manticore") (battlefield "Hill Giant" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Heart-Piercer Manticore")
+    (battlefield "Hill Giant" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Heart-Piercer Manticore" ())
   (choice A yes)
@@ -305,7 +334,8 @@
   (stop 1 postcombat-main))
 
 (test "Heart-Piercer Manticore: declining sacrifices nothing and deals nothing"
-  (player A (hand "Heart-Piercer Manticore") (battlefield "Hill Giant" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Heart-Piercer Manticore")
+    (battlefield "Hill Giant" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Heart-Piercer Manticore" ())
   (choice A no)
@@ -347,7 +377,8 @@
 
 ; Oketra's Attendant
 (test "Oketra's Attendant: cycle it, then embalm it from the graveyard"
-  (player A (hand "Oketra's Attendant") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Oketra's Attendant")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A activate "Cycling" ())
   (action 1 precombat-main A wait)
@@ -371,7 +402,8 @@
   (stop 2 upkeep))
 
 (test "Resilient Khenra: the eternalized token gives +4/+4"
-  (player A (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (graveyard "Resilient Khenra"))
+  (player A (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (graveyard "Resilient Khenra"))
   (player B)
   (action 1 precombat-main A activate "Eternalize" ())
   (target A "Grizzly Bears")
@@ -395,8 +427,11 @@
   (stop 3 end))
 
 ; Timeless Dragon
-(test "Timeless Dragon: plainscycling finds a Plains, then the card is eternalized as a black 4/4 flier"
-  (player A (hand "Timeless Dragon") (library "Plains") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Timeless Dragon: plainscycling finds a Plains, then the card is eternalized as a black 4/4 flier"
+  (player A (hand "Timeless Dragon")
+    (library "Plains")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A activate "Plainscycling" ())
   (choice A "Plains")
@@ -423,7 +458,8 @@
 
 ; Unwavering Initiate, Tah-Crop Skirmisher
 (test "Unwavering Initiate: the embalmed 3/2 keeps vigilance"
-  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains") (graveyard "Unwavering Initiate"))
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Unwavering Initiate"))
   (player B)
   (action 1 precombat-main A activate "Embalm" ())
   (action 3 declare-attackers A attack "Unwavering Initiate" B)

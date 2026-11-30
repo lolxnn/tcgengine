@@ -3,4 +3,6 @@
   (cost {1}{U})
   (types instant)
   ; Counter target spell unless its controller pays {X}, where X is your devotion to blue.
-  (spell (target s (spells)) (unless-pays (controller-of s) (cost (mana-x (devotion you blue))) (counter s))))
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost (mana-x (devotion you blue))) (counter s))))

@@ -5,5 +5,4 @@
   (subtypes otter)
   (pt 2 2)
   ; Whenever this creature deals damage to an opponent, draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
-    (draw you 1)))
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents))) (draw you 1)))

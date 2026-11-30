@@ -10,6 +10,7 @@
   (keyword haste)
   ; At the beginning of each end step, if you control no other colorless creatures, return this creature to its owner's hand.
   (triggered (step-begins end)
-    :if (not (exists (permanents (and creature (controlled-by you) other
-                                      (not (or (color white) (color blue) (color black) (color red) (color green)))))))
+    :if (not (exists (permanents (and creature (controlled-by you)
+            other
+            (not (or (color white) (color blue) (color black) (color red) (color green)))))))
     (move this :to hand)))

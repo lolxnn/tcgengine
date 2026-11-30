@@ -10,6 +10,10 @@
   ; (Once for damage from several sources at once, with the total, 603.2c; it triggers on lethal damage too: ruling.)
   (triggered (one-or-more (dealt-damage :to-object (o (is this))) :total n)
     (create-tokens n
-      (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)
+      (token "Insect"
+        (types creature)
+        (subtypes insect)
+        (colors green)
+        (pt 1 1)
         (keyword flying)
         (keyword deathtouch)))))

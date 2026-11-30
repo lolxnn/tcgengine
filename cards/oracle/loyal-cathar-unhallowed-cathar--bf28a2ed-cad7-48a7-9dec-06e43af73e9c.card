@@ -11,9 +11,9 @@
   ; object, 400.7. It enters back face up, it doesn't transform after entering, ruling.)
   (triggered (dies x (is this))
     (let card (new-object x))
-    (delayed (step-begins end) :once
-      (if (holds card (in-zone graveyard))
-        (move card :to battlefield :transformed :under you))))
+    (delayed (step-begins end)
+      :once
+      (if (holds card (in-zone graveyard)) (move card :to battlefield :transformed :under you))))
   (back-face "Unhallowed Cathar"
     (types creature)
     (subtypes zombie soldier)

@@ -10,8 +10,7 @@
     (discard c)
     (draw you 1))
   ; Delirium — Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.
-  (triggered (attacks x (is this)) :nth 1
-    :if (>= (card-types-among (cards-in you graveyard)) 4)
+  (triggered (attacks x (is this)) :nth 1 :if (>= (card-types-among (cards-in you graveyard)) 4)
     (target t (permanents creature))
     (untap t)
     (additional-phases combat)))

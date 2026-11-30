@@ -12,5 +12,4 @@
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
-          (effect :forever
-            (affect this (copy-of c))))))))
+          (effect :forever (affect this (copy-of c))))))))

@@ -13,12 +13,12 @@
   ; • You gain 3 life.
   ; • Draw a card.
   (triggered (attacks x (is this))
-    (choose-one
-      (mode (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+    (choose-one (mode
+        (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
       (mode (gain-life you 3))
       (mode (draw you 1))))
   (triggered (blocks x (is this))
-    (choose-one
-      (mode (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+    (choose-one (mode
+        (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
       (mode (gain-life you 3))
       (mode (draw you 1)))))

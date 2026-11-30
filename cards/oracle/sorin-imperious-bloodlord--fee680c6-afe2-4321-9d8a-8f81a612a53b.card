@@ -8,15 +8,15 @@
   ; +1: Target creature you control gains deathtouch and lifelink until end of turn. If it's a Vampire, put a +1/+1 counter on it.
   (loyalty-ability +1
     (target t (permanents (and creature (controlled-by you))))
-    (effect :end-of-turn (affect t (add-ability (keyword deathtouch)) (add-ability (keyword lifelink))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword deathtouch)) (add-ability (keyword lifelink))))
     (if (holds t (subtype vampire)) (put-counters t +1/+1 1)))
   ; +1: You may sacrifice a Vampire. When you do, Sorin deals 3 damage to any target and you gain 3 life.
   (loyalty-ability +1
-    (as paid (pay (cost (sacrifice v (permanents (and (subtype vampire) (controlled-by you))))) :by you :optional))
-    (if paid
-      (reflexive (target t any-target)
-        (damage this 3 t)
-        (gain-life you 3))))
+    (as paid
+      (pay (cost (sacrifice v (permanents (and (subtype vampire) (controlled-by you)))))
+        :by you :optional))
+    (if paid (reflexive (target t any-target) (damage this 3 t) (gain-life you 3))))
   ; −3: You may put a Vampire creature card from your hand onto the battlefield.
   (loyalty-ability -3
     (choose c (cards-in you hand (and creature (subtype vampire))) :by you :up-to 1)

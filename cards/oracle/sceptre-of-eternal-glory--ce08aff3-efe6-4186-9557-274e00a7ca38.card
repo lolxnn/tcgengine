@@ -8,6 +8,6 @@
   ; {T}: Add three mana of any one color. Activate only if you control three or more lands with the same name.
   (activated (cost (tap))
     :if (>= (max-over a (permanents (and land (controlled-by you)))
-              (count (permanents (and land (controlled-by you) (same-name-as a)))))
-            3)
+        (count (permanents (and land (controlled-by you) (same-name-as a)))))
+      3)
     (add-mana you (one-of W U B R G) :times 3)))

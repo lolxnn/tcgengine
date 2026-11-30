@@ -8,10 +8,7 @@
   ; • Foot Toss — Target creature you control deals damage equal to its power to any other target. Then sacrifice it.
   ; (The mode names have no rules meaning.)
   (spell
-    (choose-one :count 2
-      (mode
-        (target a (permanents artifact))
-        (destroy a))
+    (choose-one :count 2 (mode (target a (permanents artifact)) (destroy a))
       (mode
         (target b (permanents (and creature (controlled-by you) (or attacking blocking))))
         (put-counters b +1/+1 2))

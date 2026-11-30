@@ -3,6 +3,8 @@
   (cost {4}{B}{B})
   (types instant)
   ; Destroy target nonblack creature.
-  (spell (target t (permanents (and creature (not (color black))))) (destroy t))
+  (spell
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t))
   ; Madness {B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
   (keyword madness {B}))

@@ -3,4 +3,6 @@
   (cost {1}{U}{U})
   (types instant)
   ; Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)
-  (spell (target s (union (spells) (abilities))) (counter s)))
+  (spell
+    (target s (union (spells) (abilities)))
+    (counter s)))

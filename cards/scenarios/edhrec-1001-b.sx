@@ -1,6 +1,7 @@
 ; Written from the Oracle texts, rulings and rules only (2026-11-25).
 ; 307.5: priority, a main phase of their own turn, an empty stack.
-(test "Teferi, Time Raveler: an opponent's instant only in their own main phases with an empty stack"
+(test
+  "Teferi, Time Raveler: an opponent's instant only in their own main phases with an empty stack"
   (player A (battlefield "Teferi, Time Raveler"))
   (player B (hand "Lightning Bolt" "Shock") (battlefield "Memnite" "Mountain" "Mountain"))
   (action 1 precombat-main B check "Cast Lightning Bolt" no)
@@ -18,8 +19,10 @@
   (action 2 postcombat-main B cast "Lightning Bolt" ((player A)))
   (assert life A 14)
   (stop 2 end))
-(test "Teferi, Time Raveler: no response to a spell, theirs or yours; your sorceries have flash until your next turn"
-  (player A (hand "Grizzly Bears" "Divination" "Divination") (battlefield "Teferi, Time Raveler" "Forest" "Forest" "Island" "Island" "Island"))
+(test
+  "Teferi, Time Raveler: no response to a spell, theirs or yours; your sorceries have flash until your next turn"
+  (player A (hand "Grizzly Bears" "Divination" "Divination")
+    (battlefield "Teferi, Time Raveler" "Forest" "Forest" "Island" "Island" "Island"))
   (player B (hand "Counterspell" "Memnite") (battlefield "Island" "Island"))
   (action 1 upkeep A check "Cast Divination" no)
   (action 1 precombat-main A cast "Grizzly Bears" ())
@@ -39,7 +42,9 @@
   (stop 3 draw))
 ; Ruling; 608.2b.
 (test "Teferi, Time Raveler: its target gone, no card is drawn; without a target it is"
-  (player A (hand "Teferi, Time Raveler" "Shock") (battlefield "Teferi, Time Raveler" "Memnite" "Ashnod's Altar" "Mountain" "Plains" "Island" "Island"))
+  (player A (hand "Teferi, Time Raveler" "Shock")
+    (battlefield "Teferi, Time Raveler" "Memnite" "Ashnod's Altar" "Mountain" "Plains" "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A activate "-3" ("Memnite"))
   (action 1 precombat-main A activate "Sacrifice" ())
@@ -56,8 +61,10 @@
   (assert hand A - 2)
   (assert permanents A "Ashnod's Altar" 1)
   (stop 3 postcombat-main))
-(test "The Darkness Crystal: a killed creature is exiled, returned tapped under your control, two more counters; black costs less"
-  (player A (hand "Lightning Bolt" "Doom Blade") (battlefield "The Darkness Crystal" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain"))
+(test
+  "The Darkness Crystal: a killed creature is exiled, returned tapped under your control, two more counters; black costs less"
+  (player A (hand "Lightning Bolt" "Doom Blade")
+    (battlefield "The Darkness Crystal" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Mountain"))
   (player B (battlefield "Grizzly Bears") (graveyard "Hill Giant"))
   (action 1 precombat-main A check "{4}{B}{B}, {T}" no)
   (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
@@ -79,7 +86,8 @@
   (stop 3 end))
 ; Rulings: tokens die; an exiled creature doesn't die. Blood Artist: itself and two Soldiers.
 (test "The Darkness Crystal: several at once, 2 life each; a token and your own creature die"
-  (player A (hand "Day of Judgment") (battlefield "The Darkness Crystal" "Blood Artist" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Day of Judgment")
+    (battlefield "The Darkness Crystal" "Blood Artist" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Raise the Alarm") (battlefield "Grizzly Bears" "Hill Giant" "Plains" "Plains"))
   (action 1 upkeep B cast "Raise the Alarm" ())
   (action 1 precombat-main A cast "Day of Judgment" ())
@@ -94,7 +102,8 @@
   (stop 1 end))
 ; Ruling.
 (test "The Darkness Crystal: destroyed at the same time it still exiles, creatures only"
-  (player A (hand "Akroma's Vengeance") (battlefield "The Darkness Crystal" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Akroma's Vengeance")
+    (battlefield "The Darkness Crystal" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Grizzly Bears" "Memnite" "Sol Ring"))
   (action 1 precombat-main A cast "Akroma's Vengeance" ())
   (assert exile - "Grizzly Bears" 1)
@@ -104,8 +113,11 @@
   (assert life A 24)
   (stop 1 end))
 ; Rulings. Ghalta's entering is seen once by each Soul Warden, before Elesh Norn is there.
-(test "Elesh Norn, Mother of Machines: permanents entering with it, and itself, trigger twice; the opponent's not at all"
-  (player A (hand "Ghalta, Stampede Tyrant" "Elesh Norn, Mother of Machines" "Elvish Visionary") (battlefield "Soul Warden" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Elesh Norn, Mother of Machines: permanents entering with it, and itself, trigger twice; the opponent's not at all"
+  (player A (hand "Ghalta, Stampede Tyrant" "Elesh Norn, Mother of Machines" "Elvish Visionary")
+    (battlefield "Soul Warden" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"))
   (player B (battlefield "Soul Warden"))
   (action 1 precombat-main A cast "Ghalta, Stampede Tyrant" ())
   (choice A "Elesh Norn, Mother of Machines")
@@ -116,8 +128,12 @@
   (assert life B 21)
   (assert hand A - 2)
   (stop 1 end))
-(test "Elesh Norn, Mother of Machines: an opponent's creature triggers your ability twice, its own not; a dies trigger once"
-  (player A (hand "Elesh Norn, Mother of Machines") (battlefield "Soul Warden" "Moldervine Reclamation" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Elesh Norn, Mother of Machines: an opponent's creature triggers your ability twice, its own not; a dies trigger once"
+  (player A (hand "Elesh Norn, Mother of Machines")
+    (battlefield "Soul Warden" "Moldervine Reclamation" "Memnite" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"))
   (player B (hand "Elvish Visionary" "Shock") (battlefield "Forest" "Forest" "Mountain"))
   (action 1 precombat-main A cast "Elesh Norn, Mother of Machines" ())
   (check 1 postcombat-main A (assert life A 22))
@@ -131,7 +147,8 @@
   (stop 2 end))
 ; Ruling (linked): both cards come back, 610.3.
 (test "Elesh Norn, Mother of Machines: Brain Maggot takes two cards, both return to the hand"
-  (player A (hand "Brain Maggot" "Lightning Bolt") (battlefield "Elesh Norn, Mother of Machines" "Swamp" "Swamp" "Mountain"))
+  (player A (hand "Brain Maggot" "Lightning Bolt")
+    (battlefield "Elesh Norn, Mother of Machines" "Swamp" "Swamp" "Mountain"))
   (player B (hand "Grizzly Bears" "Divination" "Forest"))
   (choice A "Grizzly Bears")
   (choice A "Divination")
@@ -145,7 +162,8 @@
   (assert exile - - 0)
   (assert graveyard B - 0)
   (stop 1 end))
-(test "Brain Maggot: only a nonland card; it returns to its owner's hand, not the battlefield or graveyard (610.3)"
+(test
+  "Brain Maggot: only a nonland card; it returns to its owner's hand, not the battlefield or graveyard (610.3)"
   (player A (hand "Brain Maggot" "Brain Maggot") (battlefield "Swamp" "Swamp"))
   (player B (hand "Forest" "Memnite" "Lightning Bolt") (battlefield "Mountain"))
   (choice A "Memnite")
@@ -173,11 +191,13 @@
   (assert graveyard A "Brain Maggot" 1)
   (stop 1 end))
 ; 115.3, ruling; Moldervine Reclamation's ruling: leaving at the same time, it triggers.
-(test "Decimate: an artifact creature chosen twice; Moldervine Reclamation sees the creature die with it"
+(test
+  "Decimate: an artifact creature chosen twice; Moldervine Reclamation sees the creature die with it"
   (player A (hand "Decimate") (battlefield "Mountain" "Forest" "Forest" "Forest"))
   (player B (battlefield "Ornithopter" "Moldervine Reclamation" "Swamp"))
   (action 1 precombat-main A check "Cast Decimate" yes)
-  (action 1 precombat-main A cast "Decimate" ("Ornithopter" "Ornithopter" "Moldervine Reclamation" "Swamp"))
+  (action 1 precombat-main A cast "Decimate"
+    ("Ornithopter" "Ornithopter" "Moldervine Reclamation" "Swamp"))
   (assert graveyard B "Ornithopter" 1)
   (assert graveyard B "Moldervine Reclamation" 1)
   (assert graveyard B "Swamp" 1)
@@ -185,21 +205,26 @@
   (assert life B 21)
   (assert hand B - 1)
   (stop 1 end))
-(test "Decimate: without an enchantment it can't be cast; a target that died meanwhile doesn't save the others"
-  (player A (hand "Decimate" "Moldervine Reclamation") (battlefield "Mountain" "Swamp" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Decimate: without an enchantment it can't be cast; a target that died meanwhile doesn't save the others"
+  (player A (hand "Decimate" "Moldervine Reclamation")
+    (battlefield "Mountain" "Swamp" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Lightning Bolt") (battlefield "Sol Ring" "Grizzly Bears" "Mountain"))
   (action 1 precombat-main A check "Cast Decimate" no)
   (action 1 precombat-main A cast "Moldervine Reclamation" ())
   (action 1 precombat-main A wait)
-  (action 1 precombat-main A cast "Decimate" ("Sol Ring" "Grizzly Bears" "Moldervine Reclamation" "Mountain"))
+  (action 1 precombat-main A cast "Decimate"
+    ("Sol Ring" "Grizzly Bears" "Moldervine Reclamation" "Mountain"))
   (action 1 precombat-main B cast "Lightning Bolt" ("Grizzly Bears") (on-stack "Decimate"))
   (assert graveyard B "Sol Ring" 1)
   (assert graveyard A "Moldervine Reclamation" 1)
   (assert life A 20)
   (stop 1 end))
 ; Rulings: X is reduced too; not below one mana.
-(test "Training Grounds: Mirror Entity's X=5 for three mana, X=2 for one; 611.2c, 613.4b: a later creature isn't affected"
-  (player A (hand "Ornithopter") (battlefield "Training Grounds" "Mirror Entity" "Grizzly Bears" "Plains" "Plains" "Plains"))
+(test
+  "Training Grounds: Mirror Entity's X=5 for three mana, X=2 for one; 611.2c, 613.4b: a later creature isn't affected"
+  (player A (hand "Ornithopter")
+    (battlefield "Training Grounds" "Mirror Entity" "Grizzly Bears" "Plains" "Plains" "Plains"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A activate "{X}" ())
   (choice A "X=5")
@@ -249,7 +274,8 @@
   (stop 2 postcombat-main))
 ; Ruling: attached before state-based actions; moved, the Germ dies.
 (test "Nettlecyst: it counts itself and the enchantment; moved to another creature, the Germ dies"
-  (player A (hand "Nettlecyst") (battlefield "Moldervine Reclamation" "Sol Ring" "Grizzly Bears" "Plains" "Plains" "Plains"))
+  (player A (hand "Nettlecyst")
+    (battlefield "Moldervine Reclamation" "Sol Ring" "Grizzly Bears" "Plains" "Plains" "Plains"))
   (player B (battlefield "Mind Stone"))
   (action 1 precombat-main A cast "Nettlecyst" ())
   (action 1 precombat-main A wait)
@@ -264,7 +290,9 @@
   (stop 3 postcombat-main))
 ; Ruling: X is 0. 2 + 3 + 2.
 (test "Combustible Gearhulk: declined, three milled, damage by their mana values with X zero"
-  (player A (hand "Combustible Gearhulk") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain") (library "Grizzly Bears" "Nettlecyst" "Crackle with Power"))
+  (player A (hand "Combustible Gearhulk")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain")
+    (library "Grizzly Bears" "Nettlecyst" "Crackle with Power"))
   (player B)
   (action 1 precombat-main A cast "Combustible Gearhulk" ())
   (choice B no)
@@ -301,7 +329,8 @@
   (assert permanents B "Sol Ring" 1)
   (stop 3 postcombat-main))
 ; The counter is put on in the declare attackers step.
-(test "Herald of Secret Streams: Anim Pakal, with its counter, can't be blocked; Gnomes attacking alone don't trigger it"
+(test
+  "Herald of Secret Streams: Anim Pakal, with its counter, can't be blocked; Gnomes attacking alone don't trigger it"
   (player A (battlefield "Herald of Secret Streams" "Anim Pakal, Thousandth Moon"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 declare-attackers A attack "Anim Pakal, Thousandth Moon")
@@ -317,12 +346,18 @@
   (stop 3 end))
 ; 8 to the player by the triggers, 7 combat damage.
 (test "Windcrag Siege: Mardu doubles Drakuseth's attack trigger, with separate targets"
-  (player A (hand "Windcrag Siege") (battlefield "Drakuseth, Maw of Flames" "Mountain" "Mountain" "Plains"))
+  (player A (hand "Windcrag Siege")
+    (battlefield "Drakuseth, Maw of Flames" "Mountain" "Mountain" "Plains"))
   (player B (battlefield "Grizzly Bears" "Hill Giant" "Colossal Dreadmaw"))
   (choice A "X=0")
   (action 1 precombat-main A cast "Windcrag Siege" ())
   (action 1 declare-attackers A attack "Drakuseth, Maw of Flames")
-  (target A (player B) "Grizzly Bears" "Colossal Dreadmaw" (player B) "Hill Giant" "Colossal Dreadmaw")
+  (target A (player B)
+    "Grizzly Bears"
+    "Colossal Dreadmaw"
+    (player B)
+    "Hill Giant"
+    "Colossal Dreadmaw")
   (assert life B 5)
   (assert graveyard B "Grizzly Bears" 1)
   (assert graveyard B "Hill Giant" 1)
@@ -341,9 +376,12 @@
   (assert life B 16)
   (stop 3 end))
 ; Rulings: an Aura that doesn't resolve doesn't enter; the Champion gone, the card is still drawn.
-(test "Setessan Champion: an Aura whose target died doesn't trigger it; killed in response it still draws; the opponent's count"
-  (player A (hand "Ethereal Armor" "Ethereal Armor" "Ethereal Armor") (battlefield "Setessan Champion" "Memnite" "Training Grounds" "Plains" "Plains" "Plains"))
-  (player B (hand "Shock" "Doom Blade") (battlefield "Mesmeric Orb" "Dictate of Erebos" "Mountain" "Swamp" "Swamp"))
+(test
+  "Setessan Champion: an Aura whose target died doesn't trigger it; killed in response it still draws; the opponent's count"
+  (player A (hand "Ethereal Armor" "Ethereal Armor" "Ethereal Armor")
+    (battlefield "Setessan Champion" "Memnite" "Training Grounds" "Plains" "Plains" "Plains"))
+  (player B (hand "Shock" "Doom Blade")
+    (battlefield "Mesmeric Orb" "Dictate of Erebos" "Mountain" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Ethereal Armor" ("Memnite"))
   (action 1 precombat-main B cast "Shock" ("Memnite") (on-stack "Ethereal Armor"))
   (action 1 precombat-main A wait)
@@ -362,7 +400,8 @@
   (assert library A 38)
   (stop 1 end))
 ; Ruling: the cards are drawn before the ability resolves.
-(test "Vilis, Broker of Blood: the life paid draws two before the ability resolves; damage draws that many"
+(test
+  "Vilis, Broker of Blood: the life paid draws two before the ability resolves; damage draws that many"
   (player A (battlefield "Vilis, Broker of Blood" "Swamp"))
   (player B (hand "Lightning Bolt") (battlefield "Memnite" "Mountain"))
   (action 1 precombat-main A activate "{B}, Pay 2 life" ("Memnite"))
@@ -375,8 +414,10 @@
   (assert hand A - 5)
   (stop 1 end))
 ; Rulings: the copy has X=1. Only a red nontoken creature can be sacrificed.
-(test "Flare of Duplication: a red creature sacrificed, a copy of Crackle with Power with the same X"
-  (player A (hand "Crackle with Power" "Flare of Duplication") (battlefield "Memnite" "Hill Giant" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Flare of Duplication: a red creature sacrificed, a copy of Crackle with Power with the same X"
+  (player A (hand "Crackle with Power" "Flare of Duplication")
+    (battlefield "Memnite" "Hill Giant" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Flare of Duplication") (battlefield "Memnite" "Grizzly Bears"))
   (choice A "X=1")
   (choice A "Cast with alternative cost")
@@ -388,9 +429,13 @@
   (assert life B 10)
   (stop 1 end))
 ; Rulings.
-(test "Ugin, the Ineffable: the exiled card comes to hand when the Spirit leaves, Ugin gone or not; colorless spells cost less"
-  (player A (hand "Manifold Key" "Nettlecyst" "Lightning Bolt") (battlefield "Ugin, the Ineffable" "Mountain") (library "Divination"))
-  (player B (hand "Lightning Bolt" "Shock") (battlefield "Memnite" "Mountain" "Mountain" "Mountain"))
+(test
+  "Ugin, the Ineffable: the exiled card comes to hand when the Spirit leaves, Ugin gone or not; colorless spells cost less"
+  (player A (hand "Manifold Key" "Nettlecyst" "Lightning Bolt")
+    (battlefield "Ugin, the Ineffable" "Mountain")
+    (library "Divination"))
+  (player B (hand "Lightning Bolt" "Shock")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A check "Cast Nettlecyst" yes)
   (action 1 precombat-main A cast "Manifold Key" ())
   (action 1 precombat-main A wait)
@@ -411,7 +456,8 @@
   (assert exile - - 0)
   (stop 2 end))
 ; Rulings.
-(test "Slip Out the Back: an attacker leaves combat with its Aura; both are back on its controller's next turn, counter kept"
+(test
+  "Slip Out the Back: an attacker leaves combat with its Aura; both are back on its controller's next turn, counter kept"
   (player A (hand "Ethereal Armor") (battlefield "Grizzly Bears" "Plains" "Setessan Champion"))
   (player B (hand "Slip Out the Back") (battlefield "Island"))
   (action 1 precombat-main A cast "Ethereal Armor" ("Grizzly Bears"))
@@ -446,7 +492,10 @@
   (assert pt A "Vivi Ornitier" 2 5)
   (stop 3 postcombat-main))
 (test "Grim Haruspex: dying with others it draws for the nontoken ones you control, not for itself"
-  (player A (hand "Day of Judgment" "Raise the Alarm") (battlefield "Grim Haruspex" "Memnite" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Day of Judgment" "Raise the Alarm")
+    (battlefield "Grim Haruspex" "Memnite" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)

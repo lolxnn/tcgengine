@@ -12,16 +12,14 @@
   ; • Turn People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with base power and toughness 5/5 for as long as it has a saurian counter on it.
   ; (205.1a: "a Dinosaur" replaces its creature types; it keeps its other types.)
   (triggered (enters x (is this))
-    (choose-one
-      (mode (gain-life you 3))
+    (choose-one (mode (gain-life you 3))
       (mode
         (target t (permanents (and creature other)))
         (put-counters t saurian 1)
         (effect (:while (holds t (counters saurian >= 1)))
           (affect t (set-subtypes dinosaur) (set-colors green) (set-base-pt 5 5))))))
   (triggered (attacks x (is this))
-    (choose-one
-      (mode (gain-life you 3))
+    (choose-one (mode (gain-life you 3))
       (mode
         (target t (permanents (and creature other)))
         (put-counters t saurian 1)

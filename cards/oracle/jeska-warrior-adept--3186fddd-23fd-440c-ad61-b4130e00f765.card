@@ -9,4 +9,6 @@
   (keyword first-strike)
   (keyword haste)
   ; {T}: Jeska deals 1 damage to any target.
-  (activated (cost (tap)) (target t any-target) (damage this 1 t)))
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t)))

@@ -8,5 +8,8 @@
   (keyword menace)
   ; Whenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of modified creatures you control.
   (triggered (attacks x (is this))
-    (target t (cards-in you graveyard (and creature (mana-value <= (count (permanents (and creature modified (controlled-by you))))))))
+    (target t
+      (cards-in you graveyard
+        (and creature
+          (mana-value <= (count (permanents (and creature modified (controlled-by you))))))))
     (move t :to battlefield)))

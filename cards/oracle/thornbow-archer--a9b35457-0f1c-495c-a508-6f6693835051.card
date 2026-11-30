@@ -8,5 +8,4 @@
   (triggered (attacks x (is this))
     (together
       (for-each p (opponents)
-        (if (not (exists (permanents (and (subtype elf) (controlled-by p)))))
-          (lose-life p 1))))))
+        (if (not (exists (permanents (and (subtype elf) (controlled-by p))))) (lose-life p 1))))))

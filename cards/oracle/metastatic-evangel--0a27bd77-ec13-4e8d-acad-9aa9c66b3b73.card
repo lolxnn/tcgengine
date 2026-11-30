@@ -5,5 +5,4 @@
   (subtypes phyrexian human cleric)
   (pt 3 1)
   ; Whenever another nontoken creature you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (triggered (enters x (and creature (not token) other (controlled-by you)))
-    (proliferate you)))
+  (triggered (enters x (and creature (not token) other (controlled-by you))) (proliferate you)))

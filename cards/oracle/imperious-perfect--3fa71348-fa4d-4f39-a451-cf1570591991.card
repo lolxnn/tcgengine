@@ -8,4 +8,5 @@
   (static (affect (permanents (and (subtype elf) other (controlled-by you))) (modify-pt 1 1)))
   ; {G}, {T}: Create a 1/1 green Elf Warrior creature token.
   (activated (cost {G} (tap))
-    (create-tokens 1 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))
+    (create-tokens 1
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))

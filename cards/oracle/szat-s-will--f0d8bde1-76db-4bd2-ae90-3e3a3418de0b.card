@@ -10,8 +10,9 @@
       (mode
         (as kept
           (for-each p (opponents)
-            (choose c (permanents (and creature (controlled-by p)
-                                       (power = (max-over d (permanents (and creature (controlled-by p))) (power d)))))
+            (choose c
+              (permanents (and creature (controlled-by p)
+                  (power = (max-over d (permanents (and creature (controlled-by p))) (power d)))))
               :by p)
             (yield c)))
         (sacrifice kept))
@@ -19,5 +20,4 @@
         ; (Their powers in the graveyard, and no token: rulings, 111.8.)
         (let n (max-over c (cards-in (opponents) graveyard (and creature (not token))) (power c)))
         (exile (cards-in (opponents) graveyard (not token)))
-        (create-tokens n
-          (token "Thrull" (types creature) (subtypes thrull) (colors black) (pt 0 1)))))))
+        (create-tokens n (token "Thrull" (types creature) (subtypes thrull) (colors black) (pt 0 1)))))))

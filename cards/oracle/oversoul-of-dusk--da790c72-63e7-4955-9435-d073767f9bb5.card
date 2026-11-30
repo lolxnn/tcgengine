@@ -5,4 +5,5 @@
   (subtypes spirit avatar)
   (pt 5 5)
   ; Protection from blue, from black, and from red
-  (static (affect this (protection (color blue)) (protection (color black)) (protection (color red)))))
+  (static
+    (affect this (protection (color blue)) (protection (color black)) (protection (color red)))))

@@ -4,7 +4,13 @@
   (types sorcery)
   ; Create a 4/4 red Dragon Elemental creature token with flying and prowess.
   (spell
-    (create-tokens 1 (token "Dragon Elemental" (types creature) (subtypes dragon elemental) (colors red) (pt 4 4)
-      (keyword flying) (keyword prowess))))
+    (create-tokens 1
+      (token "Dragon Elemental"
+        (types creature)
+        (subtypes dragon elemental)
+        (colors red)
+        (pt 4 4)
+        (keyword flying)
+        (keyword prowess))))
   ; Storm
   (keyword storm))

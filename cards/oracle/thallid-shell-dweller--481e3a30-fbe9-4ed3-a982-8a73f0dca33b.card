@@ -10,4 +10,5 @@
   (triggered (step-begins upkeep :of you) (put-counters this spore 1))
   ; Remove three spore counters from this creature: Create a 1/1 green Saproling creature token.
   (activated (cost (remove-counters spore 3))
-    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

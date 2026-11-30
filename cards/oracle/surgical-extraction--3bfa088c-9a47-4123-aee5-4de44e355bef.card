@@ -7,7 +7,9 @@
   (spell
     (target t (cards-in (players) graveyard (not (and land (supertype basic)))))
     (let o (owner-of t))
-    (choose cs (union (cards-in o graveyard (same-name-as t)) (cards-in o hand (same-name-as t))
+    (choose cs
+      (union (cards-in o graveyard (same-name-as t))
+        (cards-in o hand (same-name-as t))
         (cards-in (when (some-player sq (can-search you) true) o) library (same-name-as t)))
       :by you :up-to 250 :hidden)
     (exile cs)

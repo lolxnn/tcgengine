@@ -7,9 +7,12 @@
   ; This creature enters with a +1/+1 counter on it if you control a modified creature. (Equipment, Auras you control, and counters are modifications.)
   ; 700.9: modified is having a counter, being equipped, or being enchanted by an Aura its
   ; controller controls.
-  (static (replace (enters h (is this))
-    :if (or (exists (permanents (and creature (controlled-by you) (counters any >= 1))))
-            (exists (permanents (and (subtype equipment) (attached-to (permanents (and creature (controlled-by you)))))))
-            (exists (permanents (and (subtype aura) (controlled-by you)
-                                     (attached-to (permanents (and creature (controlled-by you))))))))
-    (modify (with-counters +1/+1 1)))))
+  (static
+    (replace (enters h (is this))
+      :if (or (exists (permanents (and creature (controlled-by you) (counters any >= 1))))
+        (exists (permanents (and (subtype equipment)
+              (attached-to (permanents (and creature (controlled-by you)))))))
+        (exists (permanents (and (subtype aura)
+              (controlled-by you)
+              (attached-to (permanents (and creature (controlled-by you))))))))
+      (modify (with-counters +1/+1 1)))))

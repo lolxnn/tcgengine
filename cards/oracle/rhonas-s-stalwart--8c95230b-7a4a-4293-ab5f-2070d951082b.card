@@ -8,5 +8,4 @@
   ; (A blocker whose power changes after it blocked stays blocking: ruling 2017-07-14, 509.1h.)
   (static (affect this (may-exert-as-attacks)))
   (triggered (performs x (is this) :action exert)
-    (effect :end-of-turn
-      (affect this (modify-pt 1 1) (block-restriction (not (power <= 2)))))))
+    (effect :end-of-turn (affect this (modify-pt 1 1) (block-restriction (not (power <= 2)))))))

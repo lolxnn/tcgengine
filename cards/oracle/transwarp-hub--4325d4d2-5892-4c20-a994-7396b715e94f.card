@@ -13,7 +13,6 @@
   ; 3+ | {T}: Target creature can't be blocked this turn.
   (static :if (>= (counters this charge) 3)
     (affect this
-      (add-ability
-        (activated (cost (tap))
+      (add-ability (activated (cost (tap))
           (target t creature-permanent)
           (effect :end-of-turn (affect t (unblockable))))))))

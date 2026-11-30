@@ -7,4 +7,5 @@
   (triggered (step-begins upkeep :of you) (put-counters this charge 1))
   (triggered (casts s (color white) :by you) (put-counters this charge 1))
   (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
-    (create-tokens (counters s charge) (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))
+    (create-tokens (counters s charge)
+      (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))

@@ -3,4 +3,6 @@
   (cost {G})
   (types instant)
   ; Create a 1/1 green Saproling creature token.
-  (spell (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))
+  (spell
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

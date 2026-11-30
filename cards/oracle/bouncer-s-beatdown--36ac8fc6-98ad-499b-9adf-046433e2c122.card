@@ -9,5 +9,4 @@
     (target t (permanents (or creature planeswalker)))
     (damage this (max-over c (permanents (and creature (controlled-by you))) (power c)) t)
     (effect :end-of-turn
-      (replace (moves h (is t) :from battlefield :to graveyard)
-        (modify (to exile))))))
+      (replace (moves h (is t) :from battlefield :to graveyard) (modify (to exile))))))

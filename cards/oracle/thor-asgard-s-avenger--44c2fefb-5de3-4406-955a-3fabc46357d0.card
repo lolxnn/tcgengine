@@ -8,7 +8,12 @@
   ; Flying
   (keyword flying)
   ; If another source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
-  (static (replace (dealt-damage :source (s (and (controlled-by you) other)) :to-player (p (opponents)) :amount n)
-    (modify (amount (+ n 1)))))
-  (static (replace (dealt-damage :source (s (and (controlled-by you) other)) :to-object (o (controlled-by (opponents))) :amount n)
-    (modify (amount (+ n 1))))))
+  (static
+    (replace (dealt-damage :source (s (and (controlled-by you) other)) :to-player (p (opponents))
+        :amount n)
+      (modify (amount (+ n 1)))))
+  (static
+    (replace (dealt-damage :source (s (and (controlled-by you) other))
+        :to-object (o (controlled-by (opponents)))
+        :amount n)
+      (modify (amount (+ n 1))))))

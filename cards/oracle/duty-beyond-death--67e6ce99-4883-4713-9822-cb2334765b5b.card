@@ -7,6 +7,6 @@
   (spell
     (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
     (effect :end-of-turn
-      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword indestructible))))
-    (for-each x (permanents (and creature (controlled-by you)))
-      (put-counters x +1/+1 1))))
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword indestructible))))
+    (for-each x (permanents (and creature (controlled-by you))) (put-counters x +1/+1 1))))

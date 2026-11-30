@@ -7,8 +7,8 @@
   ; {W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you.
   (activated (cost {W} (tap))
     :if (some-player q (opponents)
-          (> (count (permanents (and land (controlled-by q))))
-             (count (permanents (and land (controlled-by you))))))
+      (> (count (permanents (and land (controlled-by q))))
+        (count (permanents (and land (controlled-by you))))))
     (search c you library land 1)
     (reveal c)
     (move c :to hand)

@@ -15,7 +15,9 @@
       (let q (controller-of u))
       (destroy u)
       (create-tokens 1
-        (token "Junk" (types artifact) (subtypes junk)
+        (token "Junk"
+          (types artifact)
+          (subtypes junk)
           (activated (cost (tap) (sacrifice s (permanents (is this)))) :sorcery
             (as e (exile (top-of-library you 1)))
             (effect :end-of-turn (affect e (may-play)))))

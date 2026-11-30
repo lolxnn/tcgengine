@@ -3,6 +3,8 @@
   (cost {1}{U}{U})
   (types instant)
   ; Counter target spell.
-  (spell (target s (spells)) (counter s))
+  (spell
+    (target s (spells))
+    (counter s))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

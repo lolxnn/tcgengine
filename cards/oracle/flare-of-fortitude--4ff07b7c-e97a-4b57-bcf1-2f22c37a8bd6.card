@@ -10,6 +10,7 @@
         (cost (sacrifice s (permanents (and creature (not token) (color white) (controlled-by you))))))))
   ; Until end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.
   (spell
-    (effect :end-of-turn
-      (affect you (life-cant-change))
-      (affect (permanents (controlled-by you)) (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))))
+    (effect :end-of-turn (affect you (life-cant-change))
+      (affect (permanents (controlled-by you))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

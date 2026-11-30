@@ -10,4 +10,6 @@
   ; Bushido 2
   (keyword bushido 2)
   ; {2}: Regenerate target Samurai.
-  (activated (cost {2}) (target t (permanents (subtype samurai))) (regenerate t)))
+  (activated (cost {2})
+    (target t (permanents (subtype samurai)))
+    (regenerate t)))

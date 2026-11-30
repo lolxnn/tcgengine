@@ -43,7 +43,8 @@
   (stop 1 postcombat-main))
 ; Fated Firepower
 (test "Fated Firepower: X=2, a Bolt to the opponent deals 5"
-  (player A (hand "Fated Firepower" "Lightning Bolt") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Fated Firepower" "Lightning Bolt")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Fated Firepower" ())
@@ -53,8 +54,12 @@
   (action 1 precombat-main A wait)
   (assert life B 15)
   (stop 1 postcombat-main))
-(test "Fated Firepower: a Bolt to your own creature is not increased; to the opponent's creature it is"
-  (player A (hand "Fated Firepower" "Lightning Bolt" "Lightning Bolt") (battlefield "Colossal Dreadmaw" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Fated Firepower: a Bolt to your own creature is not increased; to the opponent's creature it is"
+  (player A (hand "Fated Firepower" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Colossal Dreadmaw" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Craw Wurm"))
   (choice A "X=2")
   (action 1 precombat-main A cast "Fated Firepower" ())
@@ -94,9 +99,11 @@
   (assert life B 17)
   (assert life A 20)
   (stop 1 postcombat-main))
-(test "Kaervek the Merciless: an X spell's mana value uses the X chosen: X=2 Fated Firepower deals 5 (ruling)"
+(test
+  "Kaervek the Merciless: an X spell's mana value uses the X chosen: X=2 Fated Firepower deals 5 (ruling)"
   (player A (battlefield "Kaervek the Merciless"))
-  (player B (hand "Fated Firepower") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Fated Firepower")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (choice B "X=2")
   (action 2 precombat-main B cast "Fated Firepower" ())
   (target A (player B))
@@ -139,7 +146,8 @@
   (assert life A 23)
   (assert permanents A "Angel" 0)
   (stop 2 upkeep))
-(test "Valkyrie Harbinger: life gained blocking on the opponent's turn: an Angel at that end step, and Youthful Valkyrie grows"
+(test
+  "Valkyrie Harbinger: life gained blocking on the opponent's turn: an Angel at that end step, and Youthful Valkyrie grows"
   (player A (battlefield "Valkyrie Harbinger" "Youthful Valkyrie"))
   (player B (battlefield "Hill Giant"))
   (action 2 declare-attackers B attack "Hill Giant")
@@ -151,7 +159,8 @@
   (stop 3 upkeep))
 ; Youthful Valkyrie
 (test "Youthful Valkyrie: your Serra Angel enters: a counter"
-  (player A (hand "Serra Angel") (battlefield "Youthful Valkyrie" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Serra Angel")
+    (battlefield "Youthful Valkyrie" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Serra Angel" ())
   (action 1 precombat-main A wait)
@@ -167,7 +176,8 @@
   (stop 2 postcombat-main))
 ; Expel the Interlopers
 (test "Expel the Interlopers: 3 chosen: power 3 and more die, both players' creatures"
-  (player A (hand "Expel the Interlopers") (battlefield "Savannah Lions" "Hill Giant" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Expel the Interlopers")
+    (battlefield "Savannah Lions" "Hill Giant" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Grizzly Bears" "Craw Wurm"))
   (choice A "X=3")
   (action 1 precombat-main A cast "Expel the Interlopers" ())
@@ -178,7 +188,8 @@
   (assert permanents B "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 (test "Expel the Interlopers: 0 chosen destroys a 0-power creature too (ruling)"
-  (player A (hand "Expel the Interlopers") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Expel the Interlopers")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Ornithopter" "Grizzly Bears"))
   (choice A "X=0")
   (action 1 precombat-main A cast "Expel the Interlopers" ())
@@ -187,8 +198,10 @@
   (assert graveyard B "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 ; Tragic Arrogance
-(test "Tragic Arrogance: you choose the opponent's creature; its other creature goes, the artifact creature stays as the artifact; lands stay"
-  (player A (hand "Tragic Arrogance") (battlefield "Craw Wurm" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Tragic Arrogance: you choose the opponent's creature; its other creature goes, the artifact creature stays as the artifact; lands stay"
+  (player A (hand "Tragic Arrogance")
+    (battlefield "Craw Wurm" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Memnite" "Grizzly Bears" "Hill Giant" "Mountain"))
   (choice A "Hill Giant")
   (action 1 precombat-main A cast "Tragic Arrogance" ())
@@ -214,7 +227,9 @@
   (stop 1 postcombat-main))
 ; Raise the Past
 (test "Raise the Past: creature cards of mana value 2 or less come back; Hill Giant and Bolt stay"
-  (player A (hand "Raise the Past") (graveyard "Grizzly Bears" "Savannah Lions" "Hill Giant" "Lightning Bolt") (battlefield "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Raise the Past")
+    (graveyard "Grizzly Bears" "Savannah Lions" "Hill Giant" "Lightning Bolt")
+    (battlefield "Plains" "Plains" "Plains" "Plains"))
   (player B (graveyard "Grizzly Bears"))
   (action 1 precombat-main A cast "Raise the Past" ())
   (action 1 precombat-main A wait)
@@ -247,7 +262,8 @@
   (assert permanents A "Sengir Vampire" 1)
   (stop 1 precombat-main))
 ; Murkfiend Liege
-(test "Murkfiend Liege: green and blue creatures get +1/+1 each, itself and red ones nothing, the opponent's nothing"
+(test
+  "Murkfiend Liege: green and blue creatures get +1/+1 each, itself and red ones nothing, the opponent's nothing"
   (player A (battlefield "Murkfiend Liege" "Grizzly Bears" "Fog Bank" "Hill Giant"))
   (player B (battlefield "Grizzly Bears"))
   (assert pt A "Murkfiend Liege" 4 4)
@@ -303,7 +319,8 @@
   (assert permanents A "Savannah Lions" 1)
   (stop 1 postcombat-main))
 ; Overgrown Battlement
-(test "Overgrown Battlement: three of your defenders, GGG casts Centaur Courser; the opponent's Wall doesn't count"
+(test
+  "Overgrown Battlement: three of your defenders, GGG casts Centaur Courser; the opponent's Wall doesn't count"
   (player A (hand "Centaur Courser") (battlefield "Overgrown Battlement" "Fog Bank" "Wall of Wood"))
   (player B (battlefield "Wall of Stone"))
   (action 1 precombat-main A cast "Centaur Courser" ())
@@ -377,7 +394,9 @@
   (stop 1 postcombat-main))
 ; Collective Inferno
 (test "Collective Inferno: Bear chosen: Grizzly Bears deals 4, Savannah Lions 2"
-  (player A (hand "Collective Inferno") (battlefield "Grizzly Bears" "Savannah Lions" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Collective Inferno")
+    (battlefield "Grizzly Bears" "Savannah Lions" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (choice A "Bear")
   (action 1 precombat-main A cast "Collective Inferno" ())
@@ -387,7 +406,8 @@
   (assert life B 14)
   (stop 1 postcombat-main))
 (test "Collective Inferno: the opponent's Bear isn't doubled"
-  (player A (hand "Collective Inferno") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Collective Inferno")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (choice A "Bear")
   (action 1 precombat-main A cast "Collective Inferno" ())
@@ -397,7 +417,9 @@
   (stop 2 postcombat-main))
 ; Genesis Hydra
 (test "Genesis Hydra: X=2 reveals Grizzly Bears: onto the battlefield; Hydra is 2/2"
-  (player A (hand "Genesis Hydra") (library "Grizzly Bears" "Island") (battlefield "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Genesis Hydra")
+    (library "Grizzly Bears" "Island")
+    (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "X=2")
   (choice A "Grizzly Bears")
@@ -408,7 +430,9 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 (test "Genesis Hydra: X=2 reveals only Hill Giant (mana value 4) and a land: nothing enters"
-  (player A (hand "Genesis Hydra") (library "Hill Giant" "Island") (battlefield "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Genesis Hydra")
+    (library "Hill Giant" "Island")
+    (battlefield "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Genesis Hydra" ())
@@ -444,7 +468,8 @@
   (stop 1 postcombat-main))
 ; Semester's End
 (test "Semester's End: the Bears returns at the end step with a +1/+1 counter"
-  (player A (hand "Semester's End") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Semester's End")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Semester's End" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -454,7 +479,9 @@
   (stop 2 upkeep))
 ; Storm Herd
 (test "Storm Herd: at 20 life, 20 Pegasus"
-  (player A (hand "Storm Herd") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Storm Herd")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A cast "Storm Herd" ())
   (action 1 precombat-main A wait)
@@ -463,7 +490,8 @@
   (stop 1 postcombat-main))
 ; Preposterous Proportions
 (test "Preposterous Proportions: your creatures +10/+10; one cast later and the opponent's are not"
-  (player A (hand "Preposterous Proportions" "Memnite") (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Preposterous Proportions" "Memnite")
+    (battlefield "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Preposterous Proportions" ())
   (action 1 precombat-main A wait)
@@ -524,7 +552,9 @@
   (assert has A "Grizzly Bears" "double-strike" no)
   (stop 1 postcombat-main))
 (test "Spectacular Showdown: overloaded, every creature gets double strike"
-  (player A (hand "Spectacular Showdown") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Spectacular Showdown")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Spectacular Showdown with overload" ())
   (action 1 precombat-main A wait)
@@ -533,14 +563,16 @@
   (stop 1 postcombat-main))
 ; Firdoch Core and Chief of the Foundry
 (test "Firdoch Core: {4} makes it a 4/4 artifact creature; Chief of the Foundry makes it 5/5"
-  (player A (battlefield "Firdoch Core" "Chief of the Foundry" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A
+    (battlefield "Firdoch Core" "Chief of the Foundry" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{4}" ())
   (action 1 precombat-main A wait)
   (assert type "Firdoch Core" "Creature" yes)
   (assert pt A "Firdoch Core" 5 5)
   (stop 1 postcombat-main))
-(test "Chief of the Foundry: other artifact creatures you control +1/+1, not itself, not Bears, not the opponent's"
+(test
+  "Chief of the Foundry: other artifact creatures you control +1/+1, not itself, not Bears, not the opponent's"
   (player A (battlefield "Chief of the Foundry" "Memnite" "Grizzly Bears"))
   (player B (battlefield "Ornithopter"))
   (assert pt A "Chief of the Foundry" 2 3)
@@ -592,7 +624,8 @@
   (assert graveyard A "Memorial to Folly" 1)
   (stop 1 postcombat-main))
 ; Virtue of Loyalty
-(test "Virtue of Loyalty: at your end step, a counter on each creature you control and the attacker untaps"
+(test
+  "Virtue of Loyalty: at your end step, a counter on each creature you control and the attacker untaps"
   (player A (battlefield "Virtue of Loyalty" "Grizzly Bears" "Hill Giant"))
   (player B (battlefield "Savannah Lions"))
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -602,7 +635,8 @@
   (assert tapped "" "Grizzly Bears" no)
   (stop 2 upkeep))
 (test "Virtue of Loyalty: Ardenvale Fealty makes a Knight, then the enchantment is cast from exile"
-  (player A (hand "Virtue of Loyalty") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Virtue of Loyalty")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Ardenvale Fealty" ())
   (action 1 precombat-main A wait)
@@ -615,7 +649,8 @@
   (assert pt A "Knight" 3 3)
   (stop 2 upkeep))
 ; Brokers Ascendancy
-(test "Brokers Ascendancy: a counter on your creature and a loyalty counter on your planeswalker, not the opponent's"
+(test
+  "Brokers Ascendancy: a counter on your creature and a loyalty counter on your planeswalker, not the opponent's"
   (player A (battlefield "Brokers Ascendancy" "Grizzly Bears" "Domri, Anarch of Bolas"))
   (player B (battlefield "Savannah Lions"))
   (assert counters "Grizzly Bears" "+1/+1" 1)
@@ -623,8 +658,11 @@
   (assert counters "Savannah Lions" "+1/+1" 0)
   (stop 2 upkeep))
 ; Clifftop Lookout
-(test "Clifftop Lookout: reveals Bears and Hill Giant, puts the Forest under them onto the battlefield tapped"
-  (player A (hand "Clifftop Lookout") (library "Forest" "Hill Giant" "Grizzly Bears") (battlefield "Forest" "Mountain" "Mountain"))
+(test
+  "Clifftop Lookout: reveals Bears and Hill Giant, puts the Forest under them onto the battlefield tapped"
+  (player A (hand "Clifftop Lookout")
+    (library "Forest" "Hill Giant" "Grizzly Bears")
+    (battlefield "Forest" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Clifftop Lookout" ())
   (action 1 precombat-main A wait)
@@ -710,7 +748,8 @@
   (assert counters "Khalni Heart Expedition" "quest" 0)
   (stop 1 postcombat-main))
 ; Volatile Fault
-(test "Volatile Fault: destroys the opponent's Raging Ravine; they fetch a basic; you get a Treasure"
+(test
+  "Volatile Fault: destroys the opponent's Raging Ravine; they fetch a basic; you get a Treasure"
   (player A (battlefield "Volatile Fault" "Mountain"))
   (player B (battlefield "Raging Ravine"))
   (action 1 precombat-main A activate "{1}, {T}, Sacrifice" ("Raging Ravine"))
@@ -725,14 +764,18 @@
   (stop 1 postcombat-main))
 ; Turbulent Springs
 (test "Turbulent Springs: the opponent has 7 lands (you 8): enters tapped"
-  (player A (hand "Turbulent Springs") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
-  (player B (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Turbulent Springs")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A land "Turbulent Springs")
   (assert tapped "" "Turbulent Springs" yes)
   (stop 1 postcombat-main))
 (test "Turbulent Springs: the opponent has 8 lands: enters untapped"
   (player A (hand "Turbulent Springs"))
-  (player B (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (action 1 precombat-main A land "Turbulent Springs")
   (assert tapped "" "Turbulent Springs" no)
   (stop 1 postcombat-main))
@@ -758,7 +801,8 @@
   (stop 1 postcombat-main))
 ; Time Sieve
 (test "Time Sieve: sacrificing itself and four Memnites: the next turn is yours again (ruling)"
-  (player A (hand "Grizzly Bears") (battlefield "Time Sieve" "Memnite" "Memnite" "Memnite" "Memnite" "Forest" "Forest"))
+  (player A (hand "Grizzly Bears")
+    (battlefield "Time Sieve" "Memnite" "Memnite" "Memnite" "Memnite" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A activate "{T}, Sacrifice five artifacts" ())
   (choice A "Time Sieve^Memnite^Memnite^Memnite^Memnite")
@@ -790,7 +834,8 @@
   (stop 1 postcombat-main))
 ; Double Vision
 (test "Double Vision: the first Bolt is copied, the second isn't"
-  (player A (hand "Lightning Bolt" "Lightning Bolt") (battlefield "Double Vision" "Mountain" "Mountain"))
+  (player A (hand "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Double Vision" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (choice A no)
@@ -806,13 +851,16 @@
   (player B (hand "Hill Giant") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (choice A "X=1")
   (action 2 precombat-main B cast "Hill Giant" ())
-  (action 2 precombat-main A cast "Repulsive Mutation" ("Grizzly Bears" "Hill Giant") (on-stack "Hill Giant"))
+  (action 2 precombat-main A cast "Repulsive Mutation"
+    ("Grizzly Bears" "Hill Giant")
+    (on-stack "Hill Giant"))
   (action 2 precombat-main B wait)
   (assert graveyard B "Hill Giant" 1)
   (assert pt A "Grizzly Bears" 3 3)
   (stop 2 postcombat-main))
 (test "Repulsive Mutation: up to one spell: with none, only the counters"
-  (player A (hand "Repulsive Mutation") (battlefield "Grizzly Bears" "Forest" "Island" "Island" "Island"))
+  (player A (hand "Repulsive Mutation")
+    (battlefield "Grizzly Bears" "Forest" "Island" "Island" "Island"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Repulsive Mutation" ("Grizzly Bears" (skip)))
@@ -872,7 +920,8 @@
   (assert graveyard B - 2)
   (stop 3 precombat-main))
 ; Queen Marchesa
-(test "Queen Marchesa: you become the monarch: a card at your end step; no Assassin while you're the monarch"
+(test
+  "Queen Marchesa: you become the monarch: a card at your end step; no Assassin while you're the monarch"
   (player A (hand "Queen Marchesa") (battlefield "Mountain" "Plains" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Queen Marchesa" ())
@@ -891,7 +940,8 @@
   (assert has A "Assassin" "deathtouch" yes)
   (stop 3 precombat-main))
 ; Sire of Stagnation
-(test "Sire of Stagnation: the opponent's land: they exile two, you draw two; your own land does nothing"
+(test
+  "Sire of Stagnation: the opponent's land: they exile two, you draw two; your own land does nothing"
   (player A (hand "Forest") (battlefield "Sire of Stagnation"))
   (player B (hand "Mountain"))
   (action 1 precombat-main A land "Forest")
@@ -903,8 +953,10 @@
   (assert library B 37)
   (stop 2 postcombat-main))
 ; Kefka, Court Mage
-(test "Kefka, Court Mage: discarded an instant and an artifact creature: three card types, three cards"
-  (player A (hand "Kefka, Court Mage" "Lightning Bolt") (battlefield "Island" "Swamp" "Mountain" "Mountain" "Mountain"))
+(test
+  "Kefka, Court Mage: discarded an instant and an artifact creature: three card types, three cards"
+  (player A (hand "Kefka, Court Mage" "Lightning Bolt")
+    (battlefield "Island" "Swamp" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Memnite"))
   (action 1 precombat-main A cast "Kefka, Court Mage" ())
   (action 1 precombat-main A wait)
@@ -914,7 +966,8 @@
   (stop 1 postcombat-main))
 ; Estrid's Invocation
 (test "Estrid's Invocation: enters as a copy of Glorious Anthem: Bears gets +2/+2"
-  (player A (hand "Estrid's Invocation") (battlefield "Glorious Anthem" "Grizzly Bears" "Island" "Island" "Island"))
+  (player A (hand "Estrid's Invocation")
+    (battlefield "Glorious Anthem" "Grizzly Bears" "Island" "Island" "Island"))
   (player B)
   (choice A "Glorious Anthem")
   (action 1 precombat-main A cast "Estrid's Invocation" ())
@@ -922,7 +975,8 @@
   (assert pt A "Grizzly Bears" 4 4)
   (stop 1 postcombat-main))
 (test "Estrid's Invocation: you may decline: no copy, Bears gets +1/+1"
-  (player A (hand "Estrid's Invocation") (battlefield "Glorious Anthem" "Grizzly Bears" "Island" "Island" "Island"))
+  (player A (hand "Estrid's Invocation")
+    (battlefield "Glorious Anthem" "Grizzly Bears" "Island" "Island" "Island"))
   (player B)
   (choice A no)
   (action 1 precombat-main A cast "Estrid's Invocation" ())
@@ -952,7 +1006,9 @@
   (stop 1 postcombat-main))
 ; Overlord of the Balemurk
 (test "Overlord of the Balemurk: mills four and returns the Bears among them"
-  (player A (hand "Overlord of the Balemurk") (library "Grizzly Bears" "Island" "Island" "Island") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Overlord of the Balemurk")
+    (library "Grizzly Bears" "Island" "Island" "Island")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A "Grizzly Bears")
   (action 1 precombat-main A cast "Overlord of the Balemurk" ())
@@ -960,7 +1016,8 @@
   (assert hand A "Grizzly Bears" 1)
   (assert graveyard A "Island" 3)
   (stop 1 postcombat-main))
-(test "Overlord of the Balemurk: impending: not a creature, five time counters, one removed at your end step"
+(test
+  "Overlord of the Balemurk: impending: not a creature, five time counters, one removed at your end step"
   (player A (hand "Overlord of the Balemurk") (battlefield "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Overlord of the Balemurk with Impending" ())
@@ -972,7 +1029,9 @@
   (stop 2 upkeep))
 ; Lich-Knights' Conquest
 (test "Lich-Knights' Conquest: two artifacts sacrificed, two creature cards return"
-  (player A (hand "Lich-Knights' Conquest") (graveyard "Hill Giant" "Craw Wurm") (battlefield "Memnite" "Darksteel Relic" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Lich-Knights' Conquest")
+    (graveyard "Hill Giant" "Craw Wurm")
+    (battlefield "Memnite" "Darksteel Relic" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A "Memnite^Darksteel Relic")
   (action 1 precombat-main A cast "Lich-Knights' Conquest" ())
@@ -983,7 +1042,8 @@
   (assert graveyard A "Darksteel Relic" 1)
   (stop 1 postcombat-main))
 ; Rionya, Fire Dancer
-(test "Rionya, Fire Dancer: after one sorcery-or-instant, two hasty copies of the Bears, exiled at the end step"
+(test
+  "Rionya, Fire Dancer: after one sorcery-or-instant, two hasty copies of the Bears, exiled at the end step"
   (player A (hand "Lightning Bolt") (battlefield "Rionya, Fire Dancer" "Grizzly Bears" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
@@ -994,7 +1054,11 @@
   (stop 2 upkeep))
 ; Dragonstorm Globe
 (test "Dragonstorm Globe: Shivan Dragon enters with a counter; Bears doesn't"
-  (player A (hand "Shivan Dragon" "Grizzly Bears") (battlefield "Dragonstorm Globe" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+  (player A (hand "Shivan Dragon" "Grizzly Bears")
+    (battlefield "Dragonstorm Globe" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Forest"
+      "Forest"))
   (player B)
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -1005,7 +1069,10 @@
   (stop 1 postcombat-main))
 ; Venat, Heart of Hydaelyn
 (test "Venat, Heart of Hydaelyn: two legendary spells: one card (once each turn)"
-  (player A (hand "Isamaru, Hound of Konda" "Jedit Ojanen") (battlefield "Venat, Heart of Hydaelyn" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Island"))
+  (player A (hand "Isamaru, Hound of Konda" "Jedit Ojanen")
+    (battlefield "Venat, Heart of Hydaelyn" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Island"))
   (player B)
   (action 1 precombat-main A cast "Isamaru, Hound of Konda" ())
   (action 1 precombat-main A wait)

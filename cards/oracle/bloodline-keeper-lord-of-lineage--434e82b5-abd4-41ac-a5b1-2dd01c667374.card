@@ -8,7 +8,8 @@
   (keyword flying)
   ; {T}: Create a 2/2 black Vampire creature token with flying.
   (activated (cost (tap))
-    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 2 2) (keyword flying))))
+    (create-tokens 1
+      (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 2 2) (keyword flying))))
   ; {B}: Transform this creature. Activate only if you control five or more Vampires.
   (activated (cost {B}) :if (>= (count (permanents (and (subtype vampire) (controlled-by you)))) 5)
     (transform this))
@@ -20,7 +21,15 @@
     ; Flying
     (keyword flying)
     ; Other Vampire creatures you control get +2/+2.
-    (static (affect (permanents (and creature (subtype vampire) (controlled-by you) other)) (modify-pt 2 2)))
+    (static
+      (affect (permanents (and creature (subtype vampire) (controlled-by you) other))
+        (modify-pt 2 2)))
     ; {T}: Create a 2/2 black Vampire creature token with flying.
     (activated (cost (tap))
-      (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 2 2) (keyword flying))))))
+      (create-tokens 1
+        (token "Vampire"
+          (types creature)
+          (subtypes vampire)
+          (colors black)
+          (pt 2 2)
+          (keyword flying))))))

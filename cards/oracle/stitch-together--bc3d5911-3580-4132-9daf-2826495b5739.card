@@ -8,5 +8,4 @@
     (target t (cards-in you graveyard creature))
     (if (>= (count (cards-in you graveyard any)) 7)
       (move t :to battlefield)
-      :else
-      (move t :to hand))))
+      :else (move t :to hand))))

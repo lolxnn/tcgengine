@@ -8,5 +8,4 @@
     (move t :to hand))
   ; Overload {6}{U} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {6}{U})
-  (spell :via overload
-    (move (permanents (and (not land) (not (controlled-by you)))) :to hand)))
+  (spell :via overload (move (permanents (and (not land) (not (controlled-by you)))) :to hand)))

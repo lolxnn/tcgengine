@@ -6,5 +6,7 @@
   (pt 1 4)
   ; Imprint — {T}: Exile target artifact card from a graveyard.
   ; This creature has all activated abilities of all cards exiled with it.
-  (activated (cost (tap)) (target c (cards-in (players) graveyard artifact)) (exile-linked c))
+  (activated (cost (tap))
+    (target c (cards-in (players) graveyard artifact))
+    (exile-linked c))
   (static (affect this (activated-abilities-of (linked)))))

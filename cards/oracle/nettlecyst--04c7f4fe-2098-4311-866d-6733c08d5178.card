@@ -6,8 +6,11 @@
   ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
   (keyword living-weapon)
   ; Equipped creature gets +1/+1 for each artifact and/or enchantment you control.
-  (static (affect (enchanted)
-    (modify-pt (count (permanents (and (or artifact enchantment) (controlled-by you))))
-               (count (permanents (and (or artifact enchantment) (controlled-by you)))))))
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and (or artifact enchantment) (controlled-by you))))
+        (count (permanents (and (or artifact enchantment) (controlled-by you)))))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

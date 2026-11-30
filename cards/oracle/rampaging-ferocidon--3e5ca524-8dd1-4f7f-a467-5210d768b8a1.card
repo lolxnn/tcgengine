@@ -9,5 +9,4 @@
   ; Players can't gain life.
   (static (affect (players) (cant-gain-life)))
   ; Whenever another creature enters, this creature deals 1 damage to that creature's controller.
-  (triggered (enters x (and creature other))
-    (damage this 1 (controller-of x))))
+  (triggered (enters x (and creature other)) (damage this 1 (controller-of x))))

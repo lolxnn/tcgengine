@@ -3,4 +3,6 @@
   (cost {X}{U})
   (types instant)
   ; Counter target spell with mana value X. (For example, if that spell's mana cost is {3}{U}{U}, X is 5.)
-  (spell (target s (spells (mana-value = x))) (counter s)))
+  (spell
+    (target s (spells (mana-value = x)))
+    (counter s)))

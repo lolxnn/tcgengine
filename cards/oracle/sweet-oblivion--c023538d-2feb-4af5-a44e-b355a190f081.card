@@ -3,6 +3,8 @@
   (cost {1}{U})
   (types sorcery)
   ; Target player mills four cards.
-  (spell (target p (players)) (mill p 4))
+  (spell
+    (target p (players))
+    (mill p 4))
   ; Escape—{3}{U}, Exile four other cards from your graveyard.
   (keyword escape (cost {3}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 4))))

@@ -9,8 +9,10 @@
   (keyword flash)
   ; When Samwise enters, choose up to one target permanent card in your graveyard that was put there from the battlefield this turn. Return it to your hand. Then the Ring tempts you.
   (triggered (enters x (is this))
-    (target t (cards-in you graveyard
-        (and (or creature artifact enchantment land planeswalker battle) (arrived-this-turn :from battlefield)))
+    (target t
+      (cards-in you graveyard
+        (and (or creature artifact enchantment land planeswalker battle)
+          (arrived-this-turn :from battlefield)))
       :up-to 1)
     (move t :to hand)
     (the-ring-tempts-you)))

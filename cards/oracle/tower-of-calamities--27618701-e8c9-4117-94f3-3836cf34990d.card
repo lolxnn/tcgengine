@@ -3,4 +3,6 @@
   (cost {4})
   (types artifact)
   ; {8}, {T}: This artifact deals 12 damage to target creature.
-  (activated (cost {8} (tap)) (target t creature-permanent) (damage this 12 t)))
+  (activated (cost {8} (tap))
+    (target t creature-permanent)
+    (damage this 12 t)))

@@ -11,7 +11,8 @@
   (spell
     (choose-one :entwine
       (mode
-        (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
+        (target t
+          (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
         (move t :to hand))
       (mode
         (choose c (cards-in you command commander) :by you)

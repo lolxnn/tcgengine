@@ -12,5 +12,6 @@
   ; {4}{G}{U}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
   (activated (cost {4}{G}{U}) (adapt 4))
   ; Each creature you control with a +1/+1 counter on it has trample.
-  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
-    (add-ability (keyword trample)))))
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword trample)))))

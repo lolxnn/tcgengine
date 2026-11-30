@@ -4,4 +4,6 @@
   (types instant)
   ; Counter target spell. If that spell is countered this way, exile it instead of putting it
   ; into its owner's graveyard.
-  (spell (target t (spells any)) (counter t :to exile)))
+  (spell
+    (target t (spells any))
+    (counter t :to exile)))

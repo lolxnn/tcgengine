@@ -5,4 +5,6 @@
   ; This artifact enters with three charge counters on it.
   ; {T}, Remove a charge counter from this artifact: Target player mills two cards.
   (static (replace (enters h (is this)) (modify (with-counters charge 3))))
-  (activated (cost (tap) (remove-counters charge 1)) (target p (players)) (mill p 2)))
+  (activated (cost (tap) (remove-counters charge 1))
+    (target p (players))
+    (mill p 2)))

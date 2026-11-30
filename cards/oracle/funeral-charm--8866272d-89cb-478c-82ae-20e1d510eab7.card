@@ -7,11 +7,7 @@
   ; • Target creature gets +2/-1 until end of turn.
   ; • Target creature gains swampwalk until end of turn.
   (spell
-    (choose-one
-      (mode
-        (target p (players))
-        (choose d (cards-in p hand) :by p :hidden)
-        (discard d))
+    (choose-one (mode (target p (players)) (choose d (cards-in p hand) :by p :hidden) (discard d))
       (mode
         (target t creature-permanent)
         (effect :end-of-turn (affect t (modify-pt 2 -1))))

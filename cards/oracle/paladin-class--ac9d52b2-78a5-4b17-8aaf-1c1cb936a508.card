@@ -4,8 +4,7 @@
   (types enchantment)
   (subtypes class)
   ; Spells your opponents cast during your turn cost {1} more to cast.
-  (static :if (your-turn)
-    (cost-increase (and spell (controlled-by (opponents))) 1))
+  (static :if (your-turn) (cost-increase (and spell (controlled-by (opponents))) 1))
   ; {2}{W}: Level 2
   ; Creatures you control get +1/+1.
   (class-level 2 (cost {2}{W})

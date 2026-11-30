@@ -8,9 +8,7 @@
   ; and creature cards you own that aren't on the battlefield.
   ; (They lose their other creature types, ruling 2013-09-20; other subtypes stay, 205.1b.)
   (static
-    (affect
-      (union
-        (permanents (and creature (controlled-by you)))
+    (affect (union (permanents (and creature (controlled-by you)))
         ; (A spell is a card too, 112.1: one you own, whoever controls it.)
         (spells (and creature (or (controlled-by you) (owned-by you))))
         (cards-in you hand creature)

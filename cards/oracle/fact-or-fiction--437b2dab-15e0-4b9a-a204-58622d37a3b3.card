@@ -13,7 +13,6 @@
       (together
         (move pile :to hand)
         (move (objects library (and (is cards) (not (is pile)))) :to graveyard))
-      :else
-      (together
+      :else (together
         (move (objects library (and (is cards) (not (is pile)))) :to hand)
         (move pile :to graveyard)))))

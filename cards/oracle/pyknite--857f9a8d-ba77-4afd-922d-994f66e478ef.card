@@ -5,5 +5,4 @@
   (subtypes ouphe)
   (pt 1 1)
   ; When this creature enters, draw a card at the beginning of the next turn's upkeep.
-  (triggered (enters x (is this))
-    (delayed (step-begins upkeep) :next-turn (draw you 1))))
+  (triggered (enters x (is this)) (delayed (step-begins upkeep) :next-turn (draw you 1))))

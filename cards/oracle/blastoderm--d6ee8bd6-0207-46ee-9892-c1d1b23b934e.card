@@ -10,7 +10,4 @@
   ; (702.32a, the keyword's two abilities written out: the prelude has no fading keyword yet.)
   (static (replace (enters h (is this)) (modify (with-counters fade 3))))
   (triggered (step-begins upkeep :of you)
-    (if (>= (counters this fade) 1)
-      (remove-counters this fade 1)
-      :else
-      (sacrifice this))))
+    (if (>= (counters this fade) 1) (remove-counters this fade 1) :else (sacrifice this))))

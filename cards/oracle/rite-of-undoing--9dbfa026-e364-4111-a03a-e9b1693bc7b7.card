@@ -8,4 +8,6 @@
   (spell
     (target a (permanents (and (not land) (controlled-by you))))
     (target b (permanents (and (not land) (not (controlled-by you)))))
-    (together (move a :to hand) (move b :to hand))))
+    (together
+      (move a :to hand)
+      (move b :to hand))))

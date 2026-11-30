@@ -9,4 +9,4 @@
   (static
     (affect this
       (cda-pt (count (permanents (and (color black) (controlled-by you))))
-              (count (permanents (and (color black) (controlled-by you))))))))
+        (count (permanents (and (color black) (controlled-by you))))))))

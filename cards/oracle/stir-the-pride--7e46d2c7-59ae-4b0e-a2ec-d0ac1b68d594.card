@@ -10,10 +10,11 @@
   (keyword entwine (cost {1}{W}))
   (spell
     (choose-one :entwine
-      (mode (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 2 2))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you))) (modify-pt 2 2))))
       (mode
         (effect :end-of-turn
           (affect (permanents (and creature (controlled-by you)))
-            (add-ability
-              (triggered (dealt-damage :source (s (is this)) :amount n)
+            (add-ability (triggered (dealt-damage :source (s (is this)) :amount n)
                 (gain-life you n)))))))))

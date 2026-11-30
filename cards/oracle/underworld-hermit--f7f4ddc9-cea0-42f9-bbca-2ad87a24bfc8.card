@@ -6,4 +6,5 @@
   (pt 3 3)
   ; When this creature enters, create a number of 1/1 green Squirrel creature tokens equal to your devotion to black.
   (triggered (enters x (is this))
-    (create-tokens (devotion you black) (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1)))))
+    (create-tokens (devotion you black)
+      (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1)))))

@@ -9,4 +9,6 @@
   (static (affect (enchanted) (grant-own ping)))
   (hidden ping (activated (cost (tap)) (target t any-target) (damage this 2 t)))
   ; Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {4}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

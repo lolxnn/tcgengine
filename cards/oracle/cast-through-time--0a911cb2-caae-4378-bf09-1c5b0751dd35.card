@@ -3,4 +3,5 @@
   (cost {4}{U}{U}{U})
   (types enchantment)
   ; Instant and sorcery spells you control have rebound. (Exile the spell as it resolves if you cast it from your hand. At the beginning of your next upkeep, you may cast that card from exile without paying its mana cost.)
-  (static (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability (keyword rebound)))))
+  (static
+    (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability (keyword rebound)))))

@@ -9,4 +9,6 @@
       (alternative-cost (is this)
         (cost (sacrifice s (permanents (and creature (not token) (color blue) (controlled-by you))))))))
   ; Counter target spell.
-  (spell (target s (spells)) (counter s)))
+  (spell
+    (target s (spells))
+    (counter s)))

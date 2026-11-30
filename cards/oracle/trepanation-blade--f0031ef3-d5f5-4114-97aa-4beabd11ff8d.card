@@ -12,4 +12,6 @@
     (effect :end-of-turn (affect x (modify-pt n 0)))
     (move cs :to graveyard))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

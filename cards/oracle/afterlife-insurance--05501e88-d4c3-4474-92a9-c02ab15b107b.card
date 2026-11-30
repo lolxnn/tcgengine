@@ -4,5 +4,6 @@
   (types instant)
   ; Creatures you control gain afterlife 1 until end of turn. Draw a card.
   (spell
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (add-ability (keyword afterlife 1))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword afterlife 1))))
     (draw you 1)))

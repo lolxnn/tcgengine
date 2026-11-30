@@ -9,9 +9,11 @@
   ; Whenever this permanent enters or attacks, mill four cards, then you may return a non-Avatar creature card or a planeswalker card from your graveyard to your hand.
   (triggered (enters x (is this))
     (mill you 4)
-    (choose c (cards-in you graveyard (or (and creature (not (subtype avatar))) planeswalker)) :by you :up-to 1)
+    (choose c (cards-in you graveyard (or (and creature (not (subtype avatar))) planeswalker))
+      :by you :up-to 1)
     (move c :to hand))
   (triggered (attacks x (is this))
     (mill you 4)
-    (choose c (cards-in you graveyard (or (and creature (not (subtype avatar))) planeswalker)) :by you :up-to 1)
+    (choose c (cards-in you graveyard (or (and creature (not (subtype avatar))) planeswalker))
+      :by you :up-to 1)
     (move c :to hand)))

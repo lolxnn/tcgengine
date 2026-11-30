@@ -7,7 +7,11 @@
   ; • Target creature gets +3/+3 until end of turn.
   (spell
     (choose-one :entwine
-      (mode (target t (permanents (and creature (has flying)))) (damage this 5 t))
-      (mode (target u creature-permanent) (effect :end-of-turn (affect u (modify-pt 3 3))))))
+      (mode
+        (target t (permanents (and creature (has flying))))
+        (damage this 5 t))
+      (mode
+        (target u creature-permanent)
+        (effect :end-of-turn (affect u (modify-pt 3 3))))))
   ; Entwine {2}{G}
   (keyword entwine (cost {2}{G})))

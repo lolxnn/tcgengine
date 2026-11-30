@@ -5,4 +5,5 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}{G}{W}, {T}: Create a 1/1 green Saproling creature token.
   (activated (cost {2}{G}{W} (tap))
-    (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

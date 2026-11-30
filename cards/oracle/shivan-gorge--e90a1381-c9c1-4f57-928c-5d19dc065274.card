@@ -5,5 +5,4 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}{R}, {T}: Shivan Gorge deals 1 damage to each opponent.
-  (activated (cost {2}{R} (tap))
-    (together (for-each p (opponents) (damage this 1 p)))))
+  (activated (cost {2}{R} (tap)) (together (for-each p (opponents) (damage this 1 p)))))

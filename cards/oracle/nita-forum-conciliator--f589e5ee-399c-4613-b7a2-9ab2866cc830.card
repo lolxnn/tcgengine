@@ -14,7 +14,6 @@
     (target t (cards-in (opponents) graveyard (or instant sorcery)))
     (as e (exile t))
     (for-each c e
-      (effect :end-of-turn
-        (affect c (may-cast :from exile) (spend-mana-as any-type))
+      (effect :end-of-turn (affect c (may-cast :from exile) (spend-mana-as any-type))
         (replace (moves h (and (is (new-object c)) (controlled-by you)) :from stack :to graveyard)
           (modify (to exile)))))))

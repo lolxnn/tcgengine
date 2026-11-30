@@ -8,8 +8,7 @@
       (together
         (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 5 c))
         (for-each p (opponents) (damage this 5 p)))
-      :else
-      (together
+      :else (together
         (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 2 c))
         (for-each p (opponents) (damage this 2 p)))))
   ; Foretell {4}{R}{R}

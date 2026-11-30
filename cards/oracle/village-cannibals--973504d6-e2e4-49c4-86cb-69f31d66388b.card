@@ -5,5 +5,4 @@
   (subtypes human)
   (pt 2 2)
   ; Whenever another Human creature dies, put a +1/+1 counter on this creature.
-  (triggered (dies x (and creature (subtype human) other))
-    (put-counters this +1/+1 1)))
+  (triggered (dies x (and creature (subtype human) other)) (put-counters this +1/+1 1)))

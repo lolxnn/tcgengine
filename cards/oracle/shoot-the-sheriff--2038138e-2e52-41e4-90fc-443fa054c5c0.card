@@ -5,6 +5,11 @@
   ; Destroy target non-outlaw creature.
   ; (Outlaws: Assassins, Mercenaries, Pirates, Rogues and Warlocks, ruling 2024-04-12.)
   (spell
-    (target t (permanents (and creature
-      (not (or (subtype assassin) (subtype mercenary) (subtype pirate) (subtype rogue) (subtype warlock))))))
+    (target t
+      (permanents (and creature
+          (not (or (subtype assassin)
+              (subtype mercenary)
+              (subtype pirate)
+              (subtype rogue)
+              (subtype warlock))))))
     (destroy t)))

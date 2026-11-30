@@ -14,4 +14,5 @@
   (triggered (step-begins beginning-of-combat)
     (let n (power this))
     (if (> n 0)
-      (effect :end-of-turn (affect (permanents (and land creature (controlled-by you))) (modify-pt n n))))))
+      (effect :end-of-turn
+        (affect (permanents (and land creature (controlled-by you))) (modify-pt n n))))))

@@ -3,4 +3,6 @@
   (cost {4}{R})
   (types instant)
   ; Sarkhan's Catharsis deals 5 damage to target player or planeswalker.
-  (spell (target p (players-or (permanents planeswalker))) (damage this 5 p)))
+  (spell
+    (target p (players-or (permanents planeswalker)))
+    (damage this 5 p)))

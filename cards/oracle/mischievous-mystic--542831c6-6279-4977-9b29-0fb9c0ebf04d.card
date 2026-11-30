@@ -8,4 +8,5 @@
   (keyword flying)
   ; Whenever you draw your second card each turn, create a 1/1 blue Faerie creature token with flying.
   (triggered (draws you) :nth 2
-    (create-tokens 1 (token "Faerie" (types creature) (subtypes faerie) (colors blue) (pt 1 1) (keyword flying)))))
+    (create-tokens 1
+      (token "Faerie" (types creature) (subtypes faerie) (colors blue) (pt 1 1) (keyword flying)))))

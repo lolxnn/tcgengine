@@ -9,5 +9,4 @@
   ; {7}{U}: Adapt 4. This ability costs {1} less to activate for each instant and sorcery card in your graveyard.
   ; (Adapt 4, 701.46a: if this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
   (activated (cost {U} (mana-x (- 7 (count (cards-in you graveyard (or instant sorcery))))))
-    (if (= (counters this +1/+1) 0)
-      (put-counters this +1/+1 4))))
+    (if (= (counters this +1/+1) 0) (put-counters this +1/+1 4))))

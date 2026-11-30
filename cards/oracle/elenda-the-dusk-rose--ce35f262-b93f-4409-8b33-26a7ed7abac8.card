@@ -13,4 +13,9 @@
   ; Elenda's power.
   (triggered (dies x (is this))
     (create-tokens (power x)
-      (token "Vampire" (types creature) (subtypes vampire) (colors white) (pt 1 1) (keyword lifelink)))))
+      (token "Vampire"
+        (types creature)
+        (subtypes vampire)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink)))))

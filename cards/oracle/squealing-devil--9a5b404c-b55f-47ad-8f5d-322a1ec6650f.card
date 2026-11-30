@@ -13,5 +13,4 @@
     (as paid (pay (cost (mana-x n)) :by you :optional))
     (if paid (effect :end-of-turn (affect t (modify-pt n 0)))))
   ; When this creature enters, sacrifice it unless {B} was spent to cast it.
-  (triggered (enters x (is this))
-    (if (< (mana-spent this black) 1) (sacrifice this))))
+  (triggered (enters x (is this)) (if (< (mana-spent this black) 1) (sacrifice this))))

@@ -6,5 +6,4 @@
   (pt 2 3)
   ; Whenever you scry, this creature gets +2/+0 and gains first strike until end of turn.
   (triggered (acts p you :action scry)
-    (effect :end-of-turn
-      (affect this (modify-pt 2 0) (add-ability (keyword first-strike))))))
+    (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword first-strike))))))

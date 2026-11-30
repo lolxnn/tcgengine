@@ -3,5 +3,6 @@
   (cost {2}{W}{W})
   (types enchantment)
   ; Creatures you control get +1/+1 for each time you've cast your commander from the command zone this game.
-  (static (affect (permanents (and creature (controlled-by you)))
-    (modify-pt (commander-casts you) (commander-casts you)))))
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (modify-pt (commander-casts you) (commander-casts you)))))

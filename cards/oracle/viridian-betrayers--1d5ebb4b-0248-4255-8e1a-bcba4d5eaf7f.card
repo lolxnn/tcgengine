@@ -5,4 +5,5 @@
   (subtypes phyrexian elf warrior)
   (pt 3 1)
   ; This creature has infect as long as an opponent is poisoned. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)
-  (static :if (some-player q (opponents) (> (counters q poison) 0)) (affect this (add-ability (keyword infect)))))
+  (static :if (some-player q (opponents) (> (counters q poison) 0))
+    (affect this (add-ability (keyword infect)))))

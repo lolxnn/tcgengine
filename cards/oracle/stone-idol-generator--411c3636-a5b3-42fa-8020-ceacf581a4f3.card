@@ -6,4 +6,5 @@
   (triggered (attacks x (and creature (controlled-by you))) (put-counters you energy 1))
   ; {T}, Pay six {E}: Create a 6/12 colorless Construct artifact creature token with trample. Activate only as a sorcery.
   (activated (cost (tap) (pay-energy 6)) :sorcery
-    (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 6 12) (keyword trample)))))
+    (create-tokens 1
+      (token "Construct" (types artifact creature) (subtypes construct) (pt 6 12) (keyword trample)))))

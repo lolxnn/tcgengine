@@ -13,5 +13,4 @@
     (target p (opponents))
     (let before (life you))
     (may :by you (exchange-life you p))
-    (if (> before (life you))
-      (draw you (- before (life you))))))
+    (if (> before (life you)) (draw you (- before (life you))))))

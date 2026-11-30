@@ -4,4 +4,6 @@
   (types instant)
   (subtypes arcane)
   ; Destroy target enchantment.
-  (spell (target t (permanents enchantment)) (destroy t)))
+  (spell
+    (target t (permanents enchantment))
+    (destroy t)))

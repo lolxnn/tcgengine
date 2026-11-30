@@ -3,6 +3,8 @@
   (cost {1}{R})
   (types instant)
   ; Target creature gains double strike until end of turn.
-  (spell (target t creature-permanent) (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

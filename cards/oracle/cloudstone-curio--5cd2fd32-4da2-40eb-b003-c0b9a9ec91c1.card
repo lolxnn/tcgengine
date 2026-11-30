@@ -7,8 +7,7 @@
   ; that can be shared; judged as it last existed if it has left.)
   (triggered (enters x (and (not artifact) (controlled-by you)))
     (let ps
-      (union
-        (when (was x creature) (permanents (and creature (not (is x)) (controlled-by you))))
+      (union (when (was x creature) (permanents (and creature (not (is x)) (controlled-by you))))
         (when (was x enchantment) (permanents (and enchantment (not (is x)) (controlled-by you))))
         (when (was x land) (permanents (and land (not (is x)) (controlled-by you))))
         (when (was x planeswalker) (permanents (and planeswalker (not (is x)) (controlled-by you))))

@@ -2,4 +2,6 @@
   (oracle-id "23467047-6dba-4498-b783-1ebc4f74b8c2")
   (types land)
   ; {T}: Add {C}{C}. This land deals 2 damage to you.
-  (activated (cost (tap)) (add-mana you {C}{C}) (damage this 2 you)))
+  (activated (cost (tap))
+    (add-mana you {C}{C})
+    (damage this 2 you)))

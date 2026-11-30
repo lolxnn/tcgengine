@@ -11,4 +11,5 @@
   ; If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   (static
     (trigger-mod (enters x (and (or land (subtype bird)) (controlled-by you)))
-      :of (permanents (controlled-by you)) (additional 1))))
+      :of (permanents (controlled-by you))
+      (additional 1))))

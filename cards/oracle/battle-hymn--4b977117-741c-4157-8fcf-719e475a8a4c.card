@@ -3,5 +3,4 @@
   (cost {1}{R})
   (types instant)
   ; Add {R} for each creature you control.
-  (spell
-    (add-mana you {R} :times (count (permanents (and creature (controlled-by you)))))))
+  (spell (add-mana you {R} :times (count (permanents (and creature (controlled-by you)))))))

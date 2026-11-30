@@ -11,5 +11,4 @@
   ; equal to this creature's power.
   (activated (cost (tap))
     (target t (permanents (and creature (power <= (power this)))))
-    (effect (:while (and (holds this tapped) (<= (power t) (power this))))
-      (affect t (control you)))))
+    (effect (:while (and (holds this tapped) (<= (power t) (power this)))) (affect t (control you)))))

@@ -15,5 +15,4 @@
         (yield c)))
     (move returned :to battlefield))
   ; When this creature enters, sacrifice it unless {R} was spent to cast it.
-  (triggered (enters x (is this))
-    (if (< (mana-spent this red) 1) (sacrifice this))))
+  (triggered (enters x (is this)) (if (< (mana-spent this red) 1) (sacrifice this))))

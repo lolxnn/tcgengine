@@ -9,5 +9,6 @@
   (keyword first-strike)
   ; Creatures and nonbasic lands your opponents control enter tapped.
   (static
-    (replace (enters h (and (or creature (and land (not (supertype basic)))) (controlled-by (opponents))))
+    (replace (enters h
+        (and (or creature (and land (not (supertype basic)))) (controlled-by (opponents))))
       (modify tapped))))

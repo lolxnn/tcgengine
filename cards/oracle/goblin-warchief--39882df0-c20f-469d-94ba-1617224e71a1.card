@@ -7,4 +7,5 @@
   ; Goblin spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell (subtype goblin) (controlled-by you)) 1))
   ; Goblins you control have haste.
-  (static (affect (permanents (and (subtype goblin) (controlled-by you))) (add-ability (keyword haste)))))
+  (static
+    (affect (permanents (and (subtype goblin) (controlled-by you))) (add-ability (keyword haste)))))

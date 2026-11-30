@@ -8,6 +8,6 @@
   ; of a spell, which wasn't cast, 707.10.)
   (triggered (enters x (and creature (not token)) :from stack)
     (as e (exile-linked x))
-    (move (objects exile (and (is (linked)) (not (is e))
-                              (or artifact creature enchantment land planeswalker battle)))
+    (move (objects exile
+        (and (is (linked)) (not (is e)) (or artifact creature enchantment land planeswalker battle)))
       :to battlefield)))

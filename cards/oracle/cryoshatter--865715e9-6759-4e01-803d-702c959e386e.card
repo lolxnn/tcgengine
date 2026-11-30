@@ -10,7 +10,5 @@
   ; When enchanted creature becomes tapped or is dealt damage, destroy it.
   ; (Two triggers, one per event, as Grave Titan's "enters or attacks". The creature is
   ; destroyed even if this Aura has left by then: ruling 2025-07-25.)
-  (triggered (becomes-tapped x (is (enchanted)))
-    (destroy x))
-  (triggered (dealt-damage :to-object (o (is (enchanted))))
-    (destroy o)))
+  (triggered (becomes-tapped x (is (enchanted))) (destroy x))
+  (triggered (dealt-damage :to-object (o (is (enchanted)))) (destroy o)))

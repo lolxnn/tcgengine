@@ -6,6 +6,6 @@
   (activated (cost {3} (tap))
     (target t creature-permanent)
     (if (and (exists (permanents (and artifact (controlled-by you) (name "Scepter of Empires"))))
-             (exists (permanents (and artifact (controlled-by you) (name "Throne of Empires")))))
+        (exists (permanents (and artifact (controlled-by you) (name "Throne of Empires")))))
       (effect :forever (affect t (control you)))
       :else (tap t))))

@@ -9,9 +9,10 @@
     (target t (permanents (and creature (not token))))
     (if (holds this (cast-via gift))
       (create-tokens 1 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1))
-        :under (cost-opponent this gift) :tapped))
+        :under (cost-opponent this gift)
+        :tapped))
     (as e (exile t))
     (if (not (holds this (cast-via gift)))
-      (delayed (step-begins end) :once
-        (for-each k e
-          (move k :to battlefield :under (owner-of k) :with-counters +1/+1 1))))))
+      (delayed (step-begins end)
+        :once
+        (for-each k e (move k :to battlefield :under (owner-of k) :with-counters +1/+1 1))))))

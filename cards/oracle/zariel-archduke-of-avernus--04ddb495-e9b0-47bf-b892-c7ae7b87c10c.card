@@ -14,14 +14,17 @@
   ; 0: Create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
   (loyalty-ability 0
     (create-tokens 1
-      (token "Devil" (types creature) (subtypes devil) (colors red) (pt 1 1)
+      (token "Devil"
+        (types creature)
+        (subtypes devil)
+        (colors red)
+        (pt 1 1)
         (triggered (dies x (is this))
           (target t any-target)
           (damage this 1 t)))))
   ; −6: You get an emblem with "At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase."
   (loyalty-ability -6
-    (create-emblem
-      (emblem "Zariel Emblem"
+    (create-emblem (emblem "Zariel Emblem"
         (triggered (step-begins end-of-combat :of you)
           :if (= (this-turn (step-begins beginning-of-combat)) 1)
           (target t (permanents (and creature (controlled-by you))))

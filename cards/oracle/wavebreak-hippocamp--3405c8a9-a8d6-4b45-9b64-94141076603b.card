@@ -7,5 +7,4 @@
   ; Whenever you cast your first spell during each opponent's turn, draw a card.
   ; (Every other player is an opponent: an opponent's turn is a turn that isn't yours. The turn
   ; can't change while the trigger waits on the stack, so the 603.4 recheck changes nothing.)
-  (triggered (casts s any :by you) :nth 1 :if (not (your-turn))
-    (draw you 1)))
+  (triggered (casts s any :by you) :nth 1 :if (not (your-turn)) (draw you 1)))

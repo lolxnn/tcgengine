@@ -3,6 +3,5 @@
   (cost {3})
   (types artifact)
   ; At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, this artifact deals 2 damage to that player.
-  (triggered (step-begins upkeep :of (opponents))
-    :if (<= (count (cards-in (active-player) hand)) 2)
+  (triggered (step-begins upkeep :of (opponents)) :if (<= (count (cards-in (active-player) hand)) 2)
     (damage this 2 (active-player))))

@@ -8,5 +8,4 @@
     (move c :to battlefield :tapped)
     (shuffle you))
   ; When a Dragon you control enters, return this enchantment to its owner's hand.
-  (triggered (enters x (and (subtype dragon) (controlled-by you)))
-    (move this :to hand)))
+  (triggered (enters x (and (subtype dragon) (controlled-by you))) (move this :to hand)))

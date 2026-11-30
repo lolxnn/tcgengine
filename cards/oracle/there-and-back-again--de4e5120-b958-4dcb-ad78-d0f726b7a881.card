@@ -5,19 +5,20 @@
   (subtypes saga)
   ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
   ; I — Up to one target creature can't block for as long as you control this Saga. The Ring tempts you.
-  (chapter 1
-    (target t creature-permanent :up-to 1)
+  (chapter 1 (target t creature-permanent :up-to 1)
     (effect (:while (holds this (controlled-by you))) (affect t (cant-block)))
     (the-ring-tempts-you))
   ; II — Search your library for a Mountain card, put it onto the battlefield, then shuffle.
-  (chapter 2
-    (search c you library (subtype mountain) 1)
-    (move c :to battlefield)
-    (shuffle you))
+  (chapter 2 (search c you library (subtype mountain) 1) (move c :to battlefield) (shuffle you))
   ; III — Create Smaug, a legendary 6/6 red Dragon creature token with flying, haste, and "When Smaug dies, create fourteen Treasure tokens."
   (chapter 3
     (create-tokens 1
-      (token "Smaug" (supertypes legendary) (types creature) (subtypes dragon) (colors red) (pt 6 6)
+      (token "Smaug"
+        (supertypes legendary)
+        (types creature)
+        (subtypes dragon)
+        (colors red)
+        (pt 6 6)
         (keyword flying)
         (keyword haste)
         (triggered (dies x (is this)) (create-treasures 14))))))

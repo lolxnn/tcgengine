@@ -15,4 +15,5 @@
     (as e (exile (top-of-library (defending-player) 1)))
     (effect :forever
       (affect (when (>= (this-turn (attacks a (and (subtype rogue) (controlled-by you)))) 1) e)
-        (may-cast :from exile) (spend-mana-as any-color)))))
+        (may-cast :from exile)
+        (spend-mana-as any-color)))))

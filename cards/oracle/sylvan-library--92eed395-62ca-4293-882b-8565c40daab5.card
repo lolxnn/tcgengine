@@ -9,5 +9,4 @@
     (as drew (may :by you (draw you 2)))
     (if drew
       (choose cs (cards-in you hand drawn-this-turn) :by you :count 2 :hidden)
-      (for-each c cs
-        (unless-pays you (cost (pay-life 4)) (move c :to library))))))
+      (for-each c cs (unless-pays you (cost (pay-life 4)) (move c :to library))))))

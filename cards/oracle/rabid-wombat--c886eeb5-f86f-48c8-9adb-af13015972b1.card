@@ -7,6 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; This creature gets +2/+2 for each Aura attached to it.
-  (static (affect this
-    (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
-               (* 2 (count (permanents (and (subtype aura) (attached-to this)))))))))
+  (static
+    (affect this
+      (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
+        (* 2 (count (permanents (and (subtype aura) (attached-to this)))))))))

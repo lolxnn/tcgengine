@@ -6,5 +6,6 @@
   ; (700.6: historic is artifact, legendary or Saga.)
   (spell
     (draw you
-      (max-over c (permanents (and (or artifact (supertype legendary) (subtype saga)) (controlled-by you)))
+      (max-over c
+        (permanents (and (or artifact (supertype legendary) (subtype saga)) (controlled-by you)))
         (mana-value c)))))

@@ -5,6 +5,8 @@
   (subtypes zombie horror)
   (pt 5 5)
   ; When this creature enters, target player mills five cards.
-  (triggered (enters x (is this)) (target p (players)) (mill p 5))
+  (triggered (enters x (is this))
+    (target p (players))
+    (mill p 5))
   ; Undying
   (keyword undying))

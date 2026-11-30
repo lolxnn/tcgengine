@@ -4,6 +4,12 @@
   (types sorcery)
   ; Create a 2/2 blue Djinn Monk creature token with flying.
   (spell
-    (create-tokens 1 (token "Djinn Monk" (types creature) (subtypes djinn monk) (colors blue) (pt 2 2) (keyword flying))))
+    (create-tokens 1
+      (token "Djinn Monk"
+        (types creature)
+        (subtypes djinn monk)
+        (colors blue)
+        (pt 2 2)
+        (keyword flying))))
   ; Rebound
   (keyword rebound))

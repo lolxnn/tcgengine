@@ -9,9 +9,10 @@
   ; • Return another target nonland permanent to its owner's hand.
   ; • Draw a card.
   (triggered (enters x (is this))
-    (choose-one
-      (mode
+    (choose-one (mode
         (create-tokens 1
           (token "Bird" (types creature) (subtypes bird) (colors white) (pt 1 1) (keyword flying))))
-      (mode (target t (permanents (and other (not land)))) (move t :to hand))
+      (mode
+        (target t (permanents (and other (not land))))
+        (move t :to hand))
       (mode (draw you 1)))))

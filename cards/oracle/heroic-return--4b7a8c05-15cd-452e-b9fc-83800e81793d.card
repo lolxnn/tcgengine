@@ -7,9 +7,9 @@
   ; permanent, as Mirkwood Trapper counts it.)
   (static :zone stack
     :if (> (sum-over a (permanents (and creature attacking))
-             (* (- 1 (count (except you (defending-player a))))
-                (- 1 (count (permanents (is (attack-target a)))))))
-           0)
+        (* (- 1 (count (except you (defending-player a))))
+          (- 1 (count (permanents (is (attack-target a)))))))
+      0)
     (cost-reduction (is this) 2))
   ; Return target creature card from your graveyard to the battlefield. If a Hero enters this way, it enters with two additional +1/+1 counters on it.
   (spell

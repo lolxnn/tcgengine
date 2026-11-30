@@ -7,4 +7,5 @@
     (target t (permanents (or artifact enchantment)))
     (destroy t)
     (if (>= (mana-spent this green) 1)
-      (create-tokens 2 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))))
+      (create-tokens 2
+        (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))))

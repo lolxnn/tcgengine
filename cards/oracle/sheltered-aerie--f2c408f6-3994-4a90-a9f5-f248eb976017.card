@@ -6,5 +6,6 @@
   ; Enchant land
   (enchant land)
   ; Enchanted land has "{T}: Add two mana of any one color."
-  (static (affect (enchanted)
-    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 2))))))
+  (static
+    (affect (enchanted)
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 2))))))

@@ -6,7 +6,8 @@
   (pt 2 2)
   ; When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying.
   (triggered (enters x (is this))
-    (create-tokens 2 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
+    (create-tokens 2
+      (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
   ; Tap two untapped artifacts you control: Target creature can't be blocked this turn.
   (activated (cost (tap-untapped a (permanents (and artifact (controlled-by you))) :count 2))
     (target t creature-permanent)

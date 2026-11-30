@@ -12,5 +12,6 @@
   (static (affect this (add-subtype-value (chosen))))
   ; If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.
   (static
-    (trigger-mod any :of (permanents (and creature other (subtype-value (chosen)) (controlled-by you)))
+    (trigger-mod any
+      :of (permanents (and creature other (subtype-value (chosen)) (controlled-by you)))
       (additional 1))))

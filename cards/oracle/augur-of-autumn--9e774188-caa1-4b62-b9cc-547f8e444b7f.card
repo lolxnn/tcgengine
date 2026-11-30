@@ -13,5 +13,6 @@
   (static
     :if (exists (permanents (and creature (controlled-by you)
           (power < (max-over q (permanents (and creature (controlled-by you))) (power q)))
-          (power > (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
+          (power >
+            (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
     (affect you (cast-from-top creature))))

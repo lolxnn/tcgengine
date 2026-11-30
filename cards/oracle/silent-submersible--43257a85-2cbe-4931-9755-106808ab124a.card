@@ -5,7 +5,9 @@
   (subtypes vehicle)
   (pt 2 3)
   ; Whenever this Vehicle deals combat damage to a player or planeswalker, draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o planeswalker) :combat)
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+      :to-object (o planeswalker)
+      :combat)
     (draw you 1))
   ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
   (keyword crew 2))

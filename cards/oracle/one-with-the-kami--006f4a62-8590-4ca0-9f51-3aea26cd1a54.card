@@ -8,5 +8,6 @@
   ; Enchant creature you control
   (enchant (and creature (controlled-by you)))
   ; Whenever enchanted creature or another modified creature you control dies, create X 1/1 colorless Spirit creature tokens, where X is that creature's power.
-  (triggered (dies x (or (and creature (is (enchanted))) (and creature modified (controlled-by you))))
+  (triggered (dies x
+      (or (and creature (is (enchanted))) (and creature modified (controlled-by you))))
     (create-tokens (power x) (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)))))

@@ -3,5 +3,4 @@
   (cost {2})
   (types artifact)
   ; Whenever a player casts a spell, if no colored mana was spent to cast it, counter that spell.
-  (triggered (casts s any) :if (= (- (mana-spent s) (mana-spent s colorless)) 0)
-    (counter s)))
+  (triggered (casts s any) :if (= (- (mana-spent s) (mana-spent s colorless)) 0) (counter s)))

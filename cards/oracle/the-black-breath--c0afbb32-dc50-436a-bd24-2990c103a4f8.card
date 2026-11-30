@@ -4,5 +4,6 @@
   (types sorcery)
   ; Creatures your opponents control get -1/-1 until end of turn. The Ring tempts you.
   (spell
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 -1)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 -1)))
     (the-ring-tempts-you)))

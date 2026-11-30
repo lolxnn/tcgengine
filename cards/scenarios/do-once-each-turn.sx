@@ -2,8 +2,10 @@
 ; and the rules: the ability triggers only if its action hasn't been taken this turn; declining leaves
 ; it free to trigger again; an instance resolving after the action was taken does nothing (rulings).
 ; Nykthos Paragon
-(test "Nykthos Paragon: two Paragons are each once: both put 5 counters, a second life gain triggers neither (ruling)"
-  (player A (hand "Whitesun's Passage" "Whitesun's Passage") (battlefield "Plains" "Plains" "Plains" "Plains" "Nykthos Paragon" "Nykthos Paragon"))
+(test
+  "Nykthos Paragon: two Paragons are each once: both put 5 counters, a second life gain triggers neither (ruling)"
+  (player A (hand "Whitesun's Passage" "Whitesun's Passage")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Nykthos Paragon" "Nykthos Paragon"))
   (player B)
   (action 1 precombat-main A cast "Whitesun's Passage" ())
   (action 1 precombat-main A wait-one)
@@ -18,7 +20,8 @@
   (assert pt A "Nykthos Paragon" 14 16)
   (stop 1 postcombat-main))
 (test "Nykthos Paragon: done on your turn, it triggers again on the opponent's turn"
-  (player A (hand "Whitesun's Passage" "Whitesun's Passage") (battlefield "Plains" "Plains" "Plains" "Plains" "Nykthos Paragon" "Grizzly Bears"))
+  (player A (hand "Whitesun's Passage" "Whitesun's Passage")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Nykthos Paragon" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Whitesun's Passage" ())
   (action 1 precombat-main A wait-one)
@@ -34,7 +37,8 @@
   (assert pt A "Nykthos Paragon" 14 16)
   (stop 2 postcombat-main))
 ; Leonardo, the Balance
-(test "Leonardo, the Balance: two tokens at once: two triggers, the second does nothing once the first was done (ruling)"
+(test
+  "Leonardo, the Balance: two tokens at once: two triggers, the second does nothing once the first was done (ruling)"
   (player A (hand "Raise the Alarm") (battlefield "Plains" "Plains" "Leonardo, the Balance"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
@@ -46,7 +50,8 @@
   (assert pt A "Leonardo, the Balance" 4 4)
   (stop 1 postcombat-main))
 (test "Leonardo, the Balance: declined for the first two tokens, done for the next ones"
-  (player A (hand "Raise the Alarm" "Raise the Alarm") (battlefield "Plains" "Plains" "Plains" "Plains" "Leonardo, the Balance"))
+  (player A (hand "Raise the Alarm" "Raise the Alarm")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Leonardo, the Balance"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait-one)
@@ -71,7 +76,8 @@
   (assert permanents B "Soldier" 2)
   (stop 2 postcombat-main))
 ; Ondu Spiritdancer
-(test "Ondu Spiritdancer: copies the Anthem; the token copy entering doesn't trigger it again (ruling)"
+(test
+  "Ondu Spiritdancer: copies the Anthem; the token copy entering doesn't trigger it again (ruling)"
   (player A (hand "Glorious Anthem") (battlefield "Plains" "Plains" "Plains" "Ondu Spiritdancer"))
   (player B)
   (action 1 precombat-main A cast "Glorious Anthem" ())
@@ -83,7 +89,8 @@
   (assert pt A "Ondu Spiritdancer" 5 5)
   (stop 1 postcombat-main))
 (test "Ondu Spiritdancer: declined for the first Anthem, done for the second"
-  (player A (hand "Glorious Anthem" "Glorious Anthem") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Ondu Spiritdancer"))
+  (player A (hand "Glorious Anthem" "Glorious Anthem")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Ondu Spiritdancer"))
   (player B)
   (action 1 precombat-main A cast "Glorious Anthem" ())
   (action 1 precombat-main A wait-one)
@@ -98,7 +105,8 @@
   (assert pt A "Ondu Spiritdancer" 6 6)
   (stop 1 postcombat-main))
 (test "Ondu Spiritdancer: done on turn 1, it works again on turn 3"
-  (player A (hand "Glorious Anthem" "Glorious Anthem") (battlefield "Plains" "Plains" "Plains" "Ondu Spiritdancer"))
+  (player A (hand "Glorious Anthem" "Glorious Anthem")
+    (battlefield "Plains" "Plains" "Plains" "Ondu Spiritdancer"))
   (player B)
   (action 1 precombat-main A cast "Glorious Anthem" ())
   (action 1 precombat-main A wait-one)
@@ -113,8 +121,10 @@
   (assert pt A "Ondu Spiritdancer" 7 7)
   (stop 3 postcombat-main))
 ; Ancient Cornucopia
-(test "Ancient Cornucopia: a colorless spell doesn't trigger; the red spell gains 1; the next spell doesn't trigger"
-  (player A (hand "Ornithopter" "Lightning Bolt" "Shock") (battlefield "Mountain" "Mountain" "Ancient Cornucopia"))
+(test
+  "Ancient Cornucopia: a colorless spell doesn't trigger; the red spell gains 1; the next spell doesn't trigger"
+  (player A (hand "Ornithopter" "Lightning Bolt" "Shock")
+    (battlefield "Mountain" "Mountain" "Ancient Cornucopia"))
   (player B)
   (action 1 precombat-main A cast "Ornithopter" ())
   (action 1 precombat-main A wait-one)
@@ -131,7 +141,8 @@
   (assert life B 15)
   (stop 1 postcombat-main))
 (test "Ancient Cornucopia: declined for the Bolt, done for the Shock"
-  (player A (hand "Lightning Bolt" "Shock") (battlefield "Mountain" "Mountain" "Ancient Cornucopia"))
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Mountain" "Mountain" "Ancient Cornucopia"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A wait-one)
@@ -146,7 +157,9 @@
   (stop 1 postcombat-main))
 ; Krile Baldesion
 (test "Krile Baldesion: Opt returns a mana value 1 creature card; a second Opt doesn't trigger"
-  (player A (hand "Opt" "Opt") (battlefield "Island" "Island" "Krile Baldesion") (graveyard "Llanowar Elves" "Llanowar Elves" "Grizzly Bears"))
+  (player A (hand "Opt" "Opt")
+    (battlefield "Island" "Island" "Krile Baldesion")
+    (graveyard "Llanowar Elves" "Llanowar Elves" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
   (target A "Llanowar Elves")
@@ -161,7 +174,9 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 (test "Krile Baldesion: declined for the first Opt, the second returns the card"
-  (player A (hand "Opt" "Opt") (battlefield "Island" "Island" "Krile Baldesion") (graveyard "Llanowar Elves"))
+  (player A (hand "Opt" "Opt")
+    (battlefield "Island" "Island" "Krile Baldesion")
+    (graveyard "Llanowar Elves"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
   (target A "Llanowar Elves")
@@ -178,8 +193,10 @@
   (assert graveyard A "Llanowar Elves" 0)
   (stop 1 postcombat-main))
 ; Irreverent Gremlin
-(test "Irreverent Gremlin: Elves enters, discard Shock and draw; the Goblin entering next doesn't trigger"
-  (player A (hand "Llanowar Elves" "Raging Goblin" "Shock") (battlefield "Forest" "Mountain" "Irreverent Gremlin"))
+(test
+  "Irreverent Gremlin: Elves enters, discard Shock and draw; the Goblin entering next doesn't trigger"
+  (player A (hand "Llanowar Elves" "Raging Goblin" "Shock")
+    (battlefield "Forest" "Mountain" "Irreverent Gremlin"))
   (player B)
   (action 1 precombat-main A cast "Llanowar Elves" ())
   (action 1 precombat-main A wait-one)
@@ -195,7 +212,9 @@
   (assert permanents A "Raging Goblin" 1)
   (stop 1 postcombat-main))
 (test "Irreverent Gremlin: a 3-power creature doesn't trigger it and doesn't use it up"
-  (player A (hand "Hill Giant" "Llanowar Elves" "Shock") (battlefield "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Irreverent Gremlin"))
+  (player A (hand "Hill Giant" "Llanowar Elves" "Shock")
+    (battlefield "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Irreverent Gremlin"))
   (player B)
   (action 1 precombat-main A cast "Hill Giant" ())
   (action 1 precombat-main A wait-one)
@@ -209,7 +228,8 @@
   (assert hand A - 1)
   (stop 1 postcombat-main))
 ; Legolas, Counter of Kills
-(test "Legolas, Counter of Kills: scrying while untapped doesn't trigger; tapped after attacking, a scry untaps it"
+(test
+  "Legolas, Counter of Kills: scrying while untapped doesn't trigger; tapped after attacking, a scry untaps it"
   (player A (hand "Opt" "Opt") (battlefield "Island" "Island" "Legolas, Counter of Kills"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
@@ -252,8 +272,10 @@
   (assert counters "Legolas, Counter of Kills" "+1/+1" 1)
   (stop 1 postcombat-main))
 ; Baron Strucker, HYDRA Overlord
-(test "Baron Strucker, HYDRA Overlord: Crooks cost {B}; the first connives, the second doesn't trigger"
-  (player A (hand "Common Crook" "Common Crook") (battlefield "Swamp" "Swamp" "Baron Strucker, HYDRA Overlord"))
+(test
+  "Baron Strucker, HYDRA Overlord: Crooks cost {B}; the first connives, the second doesn't trigger"
+  (player A (hand "Common Crook" "Common Crook")
+    (battlefield "Swamp" "Swamp" "Baron Strucker, HYDRA Overlord"))
   (player B)
   (action 1 precombat-main A cast "Common Crook" ())
   (action 1 precombat-main A wait-one)
@@ -269,7 +291,8 @@
   (assert graveyard A "Mountain" 1)
   (stop 1 postcombat-main))
 (test "Baron Strucker, HYDRA Overlord: declined for the first Villain, the second connives"
-  (player A (hand "Common Crook" "Common Crook") (battlefield "Swamp" "Swamp" "Baron Strucker, HYDRA Overlord"))
+  (player A (hand "Common Crook" "Common Crook")
+    (battlefield "Swamp" "Swamp" "Baron Strucker, HYDRA Overlord"))
   (player B)
   (action 1 precombat-main A cast "Common Crook" ())
   (action 1 precombat-main A wait-one)
@@ -285,8 +308,10 @@
   (assert hand A - 0)
   (stop 1 postcombat-main))
 ; Calix, Guided by Fate
-(test "Calix, Guided by Fate: Calix and an enchanted creature connect: one Anthem copy, the second instance does nothing"
-  (player A (hand "Rancor") (battlefield "Forest" "Calix, Guided by Fate" "Grizzly Bears" "Glorious Anthem"))
+(test
+  "Calix, Guided by Fate: Calix and an enchanted creature connect: one Anthem copy, the second instance does nothing"
+  (player A (hand "Rancor")
+    (battlefield "Forest" "Calix, Guided by Fate" "Grizzly Bears" "Glorious Anthem"))
   (player B)
   (action 1 precombat-main A cast "Rancor" ("Grizzly Bears"))
   (action 1 precombat-main A wait-one)
@@ -314,7 +339,8 @@
   (stop 1 postcombat-main))
 ; Chekov and McCoy
 (test "Chekov and McCoy: two counters draw two; the next counter doesn't trigger"
-  (player A (hand "Dragonscale Boon" "Travel Preparations") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Chekov and McCoy"))
+  (player A (hand "Dragonscale Boon" "Travel Preparations")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Chekov and McCoy"))
   (player B)
   (action 1 precombat-main A cast "Dragonscale Boon" ("Chekov and McCoy"))
   (action 1 precombat-main A wait-one)
@@ -328,7 +354,8 @@
   (assert hand A - 2)
   (stop 1 postcombat-main))
 (test "Chekov and McCoy: declined once, it draws for the next counters"
-  (player A (hand "Travel Preparations" "Dragonscale Boon") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Chekov and McCoy"))
+  (player A (hand "Travel Preparations" "Dragonscale Boon")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Chekov and McCoy"))
   (player B)
   (action 1 precombat-main A cast "Travel Preparations" ("Chekov and McCoy"))
   (action 1 precombat-main A wait-one)
@@ -343,7 +370,8 @@
   (stop 1 postcombat-main))
 ; Terrasymbiosis
 (test "Terrasymbiosis: counters on two creatures: two triggers, one draw (the second does nothing)"
-  (player A (hand "Travel Preparations") (battlefield "Forest" "Forest" "Terrasymbiosis" "Grizzly Bears" "Llanowar Elves"))
+  (player A (hand "Travel Preparations")
+    (battlefield "Forest" "Forest" "Terrasymbiosis" "Grizzly Bears" "Llanowar Elves"))
   (player B)
   (action 1 precombat-main A cast "Travel Preparations" ("Grizzly Bears" "Llanowar Elves"))
   (action 1 precombat-main A wait-one)
@@ -363,8 +391,13 @@
   (assert hand A - 0)
   (stop 1 postcombat-main))
 ; Puca's Covenant
-(test "Puca's Covenant: a creature with one counter dies: return a mana value 1 card; the second death doesn't trigger"
-  (player A (hand "Travel Preparations" "Lightning Bolt" "Lightning Bolt") (battlefield "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Puca's Covenant" "Ornithopter" "Memnite") (graveyard "Llanowar Elves" "Llanowar Elves"))
+(test
+  "Puca's Covenant: a creature with one counter dies: return a mana value 1 card; the second death doesn't trigger"
+  (player A (hand "Travel Preparations" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Puca's Covenant"
+      "Ornithopter"
+      "Memnite")
+    (graveyard "Llanowar Elves" "Llanowar Elves"))
   (player B)
   (action 1 precombat-main A cast "Travel Preparations" ("Ornithopter" "Memnite"))
   (action 1 precombat-main A wait)
@@ -382,7 +415,9 @@
   (assert graveyard A "Ornithopter" 1)
   (stop 1 postcombat-main))
 (test "Puca's Covenant: 'another': the dying creature's own card can't be returned"
-  (player A (hand "Travel Preparations" "Lightning Bolt") (battlefield "Forest" "Forest" "Mountain" "Puca's Covenant" "Ornithopter") (graveyard "Grizzly Bears"))
+  (player A (hand "Travel Preparations" "Lightning Bolt")
+    (battlefield "Forest" "Forest" "Mountain" "Puca's Covenant" "Ornithopter")
+    (graveyard "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Travel Preparations" ("Ornithopter"))
   (action 1 precombat-main A wait)
@@ -393,8 +428,10 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 ; The Reaper, King No More
-(test "The Reaper, King No More: the Lions dies with a -1/-1 counter and comes to you; the Bears dying next doesn't trigger"
-  (player A (hand "The Reaper, King No More" "Shock") (battlefield "Swamp" "Forest" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "The Reaper, King No More: the Lions dies with a -1/-1 counter and comes to you; the Bears dying next doesn't trigger"
+  (player A (hand "The Reaper, King No More" "Shock")
+    (battlefield "Swamp" "Forest" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Savannah Lions"))
   (action 1 precombat-main A cast "The Reaper, King No More" ())
   (action 1 precombat-main A wait-one)
@@ -410,7 +447,8 @@
   (assert pt A "Savannah Lions" 2 1)
   (stop 1 postcombat-main))
 (test "The Reaper, King No More: declined for the Lions, it takes the Bears"
-  (player A (hand "The Reaper, King No More" "Shock") (battlefield "Swamp" "Forest" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "The Reaper, King No More" "Shock")
+    (battlefield "Swamp" "Forest" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Savannah Lions"))
   (action 1 precombat-main A cast "The Reaper, King No More" ())
   (action 1 precombat-main A wait-one)
@@ -427,8 +465,10 @@
   (assert pt A "Grizzly Bears" 2 2)
   (stop 1 postcombat-main))
 ; Lucy MacLean, Positively Armed
-(test "Lucy MacLean, Positively Armed: the opponent copies your Soldier and you draw; the second instance does nothing"
-  (player A (hand "Raise the Alarm") (battlefield "Plains" "Plains" "Lucy MacLean, Positively Armed"))
+(test
+  "Lucy MacLean, Positively Armed: the opponent copies your Soldier and you draw; the second instance does nothing"
+  (player A (hand "Raise the Alarm")
+    (battlefield "Plains" "Plains" "Lucy MacLean, Positively Armed"))
   (player B)
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait-one)
@@ -454,7 +494,8 @@
   (assert hand A - 0)
   (stop 2 postcombat-main))
 ; G'raha Tia, Scion Reborn
-(test "G'raha Tia, Scion Reborn: pay 1 life for a Hero with a counter; the second Opt doesn't trigger"
+(test
+  "G'raha Tia, Scion Reborn: pay 1 life for a Hero with a counter; the second Opt doesn't trigger"
   (player A (hand "Opt" "Opt") (battlefield "Island" "Island" "G'raha Tia, Scion Reborn"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
@@ -468,8 +509,10 @@
   (assert permanents A "Hero" 1)
   (assert pt A "Hero" 2 2)
   (stop 1 postcombat-main))
-(test "G'raha Tia, Scion Reborn: declined for Opt, done for the Anthem: 3 life, a Hero with three counters"
-  (player A (hand "Opt" "Glorious Anthem") (battlefield "Island" "Plains" "Plains" "Plains" "G'raha Tia, Scion Reborn"))
+(test
+  "G'raha Tia, Scion Reborn: declined for Opt, done for the Anthem: 3 life, a Hero with three counters"
+  (player A (hand "Opt" "Glorious Anthem")
+    (battlefield "Island" "Plains" "Plains" "Plains" "G'raha Tia, Scion Reborn"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
   (action 1 precombat-main A wait-one)
@@ -499,8 +542,13 @@
   (assert life B 12)
   (stop 1 end))
 ; The Sensational She-Hulk
-(test "Jennifer Walters: transformed, the Giant dealt damage: 2 to the opponent; the second time doesn't trigger"
-  (player A (hand "Shock" "Shock") (battlefield "Jennifer Walters" "Hill Giant" "Plains" "Plains" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Jennifer Walters: transformed, the Giant dealt damage: 2 to the opponent; the second time doesn't trigger"
+  (player A (hand "Shock" "Shock")
+    (battlefield "Jennifer Walters" "Hill Giant" "Plains" "Plains" "Forest" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{3}{G}{W}{W}" ())
   (action 1 precombat-main A wait)
@@ -518,7 +566,11 @@
   (assert graveyard A "Hill Giant" 1)
   (stop 1 postcombat-main))
 (test "Jennifer Walters: declined the first time, the lethal Shock still triggers it"
-  (player A (hand "Shock" "Shock") (battlefield "Jennifer Walters" "Hill Giant" "Plains" "Plains" "Forest" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Shock" "Shock")
+    (battlefield "Jennifer Walters" "Hill Giant" "Plains" "Plains" "Forest" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{3}{G}{W}{W}" ())
   (action 1 precombat-main A wait)

@@ -6,8 +6,7 @@
   (subtypes elf cleric)
   (pt 2 3)
   ; At the beginning of your upkeep, if there are four or more creature cards in your graveyard, return a creature card at random from your graveyard to your hand.
-  (triggered (step-begins upkeep :of you)
-    :if (>= (count (cards-in you graveyard creature)) 4)
+  (triggered (step-begins upkeep :of you) :if (>= (count (cards-in you graveyard creature)) 4)
     (choose-random c (cards-in you graveyard creature))
     (move c :to hand))
   ; Choose a Background (You can have a Background as a second commander.)

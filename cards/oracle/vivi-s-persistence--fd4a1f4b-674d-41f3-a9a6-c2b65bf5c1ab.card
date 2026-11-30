@@ -5,7 +5,11 @@
   ; Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
   (spell
     (create-tokens 1
-      (token "Wizard" (types creature) (subtypes wizard) (colors black) (pt 0 1)
+      (token "Wizard"
+        (types creature)
+        (subtypes wizard)
+        (colors black)
+        (pt 0 1)
         (triggered (casts s (not creature) :by you)
           (together (for-each p (opponents) (damage this 1 p)))))))
   ; Whenever your commander enters or attacks, you may pay {2}. If you do, return this card from your graveyard to your hand.

@@ -4,7 +4,9 @@
   (types creature)
   (subtypes horror)
   ; Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.
-  (static (affect this (cda-pt (count (cards-in (opponents) graveyard)) (count (cards-in (opponents) graveyard)))))
+  (static
+    (affect this
+      (cda-pt (count (cards-in (opponents) graveyard)) (count (cards-in (opponents) graveyard)))))
   ; Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.
   (triggered (casts s any :by you)
     (together

@@ -6,4 +6,9 @@
   (pt 4 2)
   ; Whenever a source deals damage to this creature, create a 2/2 black Phyrexian Zombie creature token.
   (triggered (dealt-damage :source (s any) :to-object (o (is this)))
-    (create-tokens 1 (token "Phyrexian Zombie" (types creature) (subtypes phyrexian zombie) (colors black) (pt 2 2)))))
+    (create-tokens 1
+      (token "Phyrexian Zombie"
+        (types creature)
+        (subtypes phyrexian zombie)
+        (colors black)
+        (pt 2 2)))))

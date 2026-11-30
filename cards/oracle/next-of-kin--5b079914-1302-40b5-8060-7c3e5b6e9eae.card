@@ -10,10 +10,15 @@
     (let n (mana-value d))
     (let aura (new-object this))
     (may :by you
-      (choose c (union (cards-in you hand (and creature (mana-value < n))) (cards-in you command (and creature (mana-value < n)))) :by you)
+      (choose c
+        (union (cards-in you hand (and creature (mana-value < n)))
+          (cards-in you command (and creature (mana-value < n))))
+        :by you)
       (as m (move c :to battlefield))
       (if (> (count m) 0)
-        (delayed (step-begins end) :once
+        (delayed (step-begins end)
+          :once
           (for-each k m
-            (if (and (holds k (and creature (in-zone battlefield))) (holds aura (in-zone graveyard)))
+            (if (and (holds k (and creature (in-zone battlefield)))
+                (holds aura (in-zone graveyard)))
               (move aura :to battlefield :attached-to k))))))))

@@ -6,7 +6,4 @@
   ; Draw two cards. If the sacrificed creature was legendary, draw three cards instead.
   (spell
     (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
-    (if (was s (supertype legendary))
-      (draw you 3)
-      :else
-      (draw you 2))))
+    (if (was s (supertype legendary)) (draw you 3) :else (draw you 2))))

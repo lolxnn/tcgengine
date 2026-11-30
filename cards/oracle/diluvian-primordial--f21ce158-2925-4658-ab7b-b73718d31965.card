@@ -11,7 +11,8 @@
   ; be put into a graveyard, exile it instead.
   (triggered (enters x (is this))
     (target ts (cards-in (opponents) graveyard (or instant sorcery))
-      :up-to (count (opponents)) :one-each owner)
+      :up-to (count (opponents))
+      :one-each owner)
     (for-each o ts
       (may :by you
         (as s (play-free o))

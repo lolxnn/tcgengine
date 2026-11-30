@@ -7,7 +7,6 @@
   ; • Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)
   ; • Each opponent loses 1 life.
   (triggered (step-begins upkeep :of you)
-    (choose-one
-      (mode (gain-life you 2))
+    (choose-one (mode (gain-life you 2))
       (mode (surveil you 1))
       (mode (together (for-each p (opponents) (lose-life p 1)))))))

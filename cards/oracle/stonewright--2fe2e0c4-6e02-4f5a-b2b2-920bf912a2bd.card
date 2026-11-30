@@ -7,7 +7,6 @@
   ; Soulbond
   (keyword soulbond)
   ; As long as Stonewright is paired with another creature, each of those creatures has "{R}: This creature gets +1/+0 until end of turn."
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
-    (add-ability
-      (activated (cost {R})
-        (effect :end-of-turn (affect this (modify-pt 1 0))))))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))))))

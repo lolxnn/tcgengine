@@ -5,8 +5,7 @@
   (subtypes vampire wizard)
   (pt 3 1)
   ; At the beginning of each player's upkeep, if that player has no cards in hand, you draw a card and you lose 1 life.
-  (triggered (step-begins upkeep)
-    :if (= (count (cards-in (active-player) hand)) 0)
+  (triggered (step-begins upkeep) :if (= (count (cards-in (active-player) hand)) 0)
     (draw you 1)
     (lose-life you 1))
   ; Madness {1}{B}

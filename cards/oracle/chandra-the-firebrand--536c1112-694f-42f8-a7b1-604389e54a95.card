@@ -8,9 +8,13 @@
   ; −2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
   ; −6: Chandra deals 6 damage to each of up to six targets.
   (loyalty 3)
-  (loyalty-ability +1 (target t any-target) (damage this 1 t))
+  (loyalty-ability +1
+    (target t any-target)
+    (damage this 1 t))
   (loyalty-ability -2
     (delayed (casts s (or instant sorcery) :by you) :once :this-turn
       (as c (copy-spell s))
       (choose-new-targets c)))
-  (loyalty-ability -6 (target ts any-target :up-to 6) (together (for-each t ts (damage this 6 t)))))
+  (loyalty-ability -6
+    (target ts any-target :up-to 6)
+    (together (for-each t ts (damage this 6 t)))))

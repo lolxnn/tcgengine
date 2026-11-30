@@ -10,11 +10,14 @@
   ; III — Create a 6/6 black Demon creature token with flying, trample, and "At the beginning of your upkeep, sacrifice another creature. If you can't, this token deals 6 damage to you."
   (chapter 3
     (create-tokens 1
-      (token "Demon" (types creature) (subtypes demon) (colors black) (pt 6 6)
+      (token "Demon"
+        (types creature)
+        (subtypes demon)
+        (colors black)
+        (pt 6 6)
         (keyword flying)
         (keyword trample)
         (triggered (step-begins upkeep :of you)
           (choose h (permanents (and creature other (controlled-by you))) :by you)
           (as s (sacrifice h))
-          (if (not (exists s))
-            (damage this 6 you)))))))
+          (if (not (exists s)) (damage this 6 you)))))))

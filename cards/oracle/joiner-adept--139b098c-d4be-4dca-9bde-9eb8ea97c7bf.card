@@ -5,5 +5,6 @@
   (subtypes elf druid)
   (pt 2 1)
   ; Lands you control have "{T}: Add one mana of any color."
-  (static (affect (permanents (and land (controlled-by you)))
-    (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))
+  (static
+    (affect (permanents (and land (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

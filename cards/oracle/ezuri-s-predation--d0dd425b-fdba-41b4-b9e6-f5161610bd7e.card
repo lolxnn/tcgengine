@@ -8,8 +8,13 @@
   ; the fights: the Nth creature and the token chosen for it are both given the number N.)
   (spell
     (let cs (permanents (and creature (controlled-by (opponents)))))
-    (as ts (create-tokens (count cs)
-      (token "Phyrexian Beast" (types creature) (subtypes phyrexian beast) (colors green) (pt 4 4))))
+    (as ts
+      (create-tokens (count cs)
+        (token "Phyrexian Beast"
+          (types creature)
+          (subtypes phyrexian beast)
+          (colors green)
+          (pt 4 4))))
     (for-each c cs
       (choose t (permanents (and (is ts) (not (designated fight-pair)))) :by you)
       (let n (+ (count (permanents (and (is cs) (designated fight-pair)))) 1))
@@ -18,6 +23,5 @@
     (together
       (for-each c cs
         (for-each t (permanents (and (is ts) (designated fight-pair)))
-          (if (= (designation-value t fight-pair) (designation-value c fight-pair))
-            (fight t c)))))
+          (if (= (designation-value t fight-pair) (designation-value c fight-pair)) (fight t c)))))
     (undesignate (permanents (designated fight-pair)) fight-pair)))

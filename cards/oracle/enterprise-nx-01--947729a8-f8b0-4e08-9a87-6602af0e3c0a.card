@@ -13,5 +13,7 @@
   (keyword station)
   ; 6+ | Flying, vigilance [4/3]
   (static :if (>= (counters this charge) 6)
-    (affect this (add-types creature) (set-base-pt 4 3)
-      (add-ability (keyword flying)) (add-ability (keyword vigilance)))))
+    (affect this (add-types creature)
+      (set-base-pt 4 3)
+      (add-ability (keyword flying))
+      (add-ability (keyword vigilance)))))

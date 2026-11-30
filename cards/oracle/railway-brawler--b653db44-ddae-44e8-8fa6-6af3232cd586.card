@@ -9,7 +9,6 @@
   (keyword trample)
   ; Whenever another creature you control enters, put X +1/+1 counters on it, where X is its power.
   ; (X is its power as the ability resolves, ruling.)
-  (triggered (enters x (and creature other (controlled-by you)))
-    (put-counters x +1/+1 (power x)))
+  (triggered (enters x (and creature other (controlled-by you))) (put-counters x +1/+1 (power x)))
   ; Plot {3}{G}
   (keyword plot (cost {3}{G})))

@@ -3,4 +3,6 @@
   (cost {4}{G}{G})
   (types sorcery)
   ; Destroy target permanent.
-  (spell (target t (permanents)) (destroy t)))
+  (spell
+    (target t (permanents))
+    (destroy t)))

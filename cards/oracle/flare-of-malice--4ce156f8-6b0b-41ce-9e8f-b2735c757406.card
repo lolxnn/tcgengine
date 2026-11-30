@@ -13,8 +13,12 @@
   (spell
     (as picked
       (for-each p (opponents)
-        (choose c (permanents (and (or creature planeswalker) (controlled-by p)
-                                   (mana-value = (max-over d (permanents (and (or creature planeswalker) (controlled-by p))) (mana-value d)))))
+        (choose c
+          (permanents (and (or creature planeswalker)
+              (controlled-by p)
+              (mana-value =
+                (max-over d (permanents (and (or creature planeswalker) (controlled-by p)))
+                  (mana-value d)))))
           :by p)
         (yield c)))
     (sacrifice picked)))

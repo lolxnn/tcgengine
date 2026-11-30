@@ -5,4 +5,6 @@
   ; Delve
   (keyword delve)
   ; Create X tapped 2/2 black Zombie creature tokens.
-  (spell (create-tokens x (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)) :tapped)))
+  (spell
+    (create-tokens x (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped)))

@@ -9,7 +9,9 @@
   ; Landfall — Whenever a land you control enters, you may return target nonland permanent card from your graveyard to your hand. If that land is a Plains, you may return that nonland permanent card to the battlefield instead.
   ; (The land is judged as the ability resolves, or as it last existed if it has left: 608.2h.)
   (triggered (enters x (and land (controlled-by you)))
-    (target t (cards-in you graveyard (and (or artifact creature enchantment planeswalker battle) (not land))))
+    (target t
+      (cards-in you graveyard
+        (and (or artifact creature enchantment planeswalker battle) (not land))))
     (if (was x (subtype plains))
       (as onto (may :by you (move t :to battlefield)))
       (if (not onto) (may :by you (move t :to hand)))

@@ -3,5 +3,6 @@
   (cost {2}{W})
   (types enchantment)
   ; Whenever one or more creatures you control with mana value 3 or less enter, draw a card. This ability triggers only once each turn.
-  (triggered (one-or-more (enters x (and creature (mana-value <= 3) (controlled-by you)))) :once-each-turn
+  (triggered (one-or-more (enters x (and creature (mana-value <= 3) (controlled-by you))))
+    :once-each-turn
     (draw you 1)))

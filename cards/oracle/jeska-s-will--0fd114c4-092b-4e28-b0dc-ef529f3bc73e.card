@@ -7,7 +7,8 @@
   ; • Exile the top three cards of your library. You may play them this turn.
   (spell
     (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
-      (mode (target p (opponents))
+      (mode
+        (target p (opponents))
         (add-mana you {R} :times (count (cards-in p hand))))
       (mode
         (as e (exile (top-of-library you 3)))

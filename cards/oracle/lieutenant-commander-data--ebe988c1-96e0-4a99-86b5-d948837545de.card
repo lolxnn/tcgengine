@@ -6,8 +6,7 @@
   (subtypes android scientist)
   (pt 2 2)
   ; Whenever a player casts a noncreature spell, put a +1/+1 counter on Lieutenant Commander Data.
-  (triggered (casts s (not creature) :by (players))
-    (put-counters this +1/+1 1))
+  (triggered (casts s (not creature) :by (players)) (put-counters this +1/+1 1))
   ; {1}, Remove three counters from among creatures you control: Draw a card.
   (activated (cost {1} (remove-counters-from (permanents (and creature (controlled-by you))) 3))
     (draw you 1)))

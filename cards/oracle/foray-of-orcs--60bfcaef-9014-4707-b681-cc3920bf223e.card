@@ -5,10 +5,10 @@
   ; Amass Orcs 2. When you do, Foray of Orcs deals X damage to target creature an opponent controls, where X is the amassed Army's power.
   (spell
     (if (= (count (permanents (and creature (subtype army) (controlled-by you)))) 0)
-      (create-tokens 1 (token "Army" (types creature) (subtypes orc army) (colors black) (pt 0 0)) :under you))
+      (create-tokens 1 (token "Army" (types creature) (subtypes orc army) (colors black) (pt 0 0))
+        :under you))
     (choose a (permanents (and creature (subtype army) (controlled-by you))) :by you)
     (put-counters a +1/+1 2)
     (effect :forever (affect a (add-subtypes orc)))
-    (reflexive
-      (target t (permanents (and creature (controlled-by (opponents)))))
+    (reflexive (target t (permanents (and creature (controlled-by (opponents)))))
       (damage this (power a) t))))

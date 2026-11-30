@@ -5,4 +5,6 @@
   (subtypes human soldier)
   (pt 0 3)
   ; {1}{U}, {T}: Tap target creature.
-  (activated (cost {1}{U} (tap)) (target t creature-permanent) (tap t)))
+  (activated (cost {1}{U} (tap))
+    (target t creature-permanent)
+    (tap t)))

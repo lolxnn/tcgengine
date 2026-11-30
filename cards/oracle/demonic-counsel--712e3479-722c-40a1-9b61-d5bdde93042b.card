@@ -9,8 +9,7 @@
       (search-any c you 1)
       (move c :to hand)
       (shuffle you)
-      :else
-      (search d you library (subtype demon) 1)
+      :else (search d you library (subtype demon) 1)
       (reveal d)
       (move d :to hand)
       (shuffle you))))

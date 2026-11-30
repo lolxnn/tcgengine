@@ -11,9 +11,17 @@
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
   (triggered (casts s (or instant sorcery) :by you)
     (create-tokens 1
-      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
         (triggered (dies x (is this)) (gain-life you 1)))))
   (triggered (copies c (or instant sorcery) :by you)
     (create-tokens 1
-      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
         (triggered (dies x (is this)) (gain-life you 1))))))

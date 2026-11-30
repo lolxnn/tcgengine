@@ -3,4 +3,5 @@
   (cost {3}{U})
   (types enchantment)
   ; Instant and sorcery spells you cast cost {1} less to cast for each time you've cast a commander from the command zone this game.
-  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) (commander-casts you))))
+  (static
+    (cost-reduction (and spell (or instant sorcery) (controlled-by you)) (commander-casts you))))

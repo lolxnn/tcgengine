@@ -9,4 +9,5 @@
     (damage this 5 t))
   ; If a triggered ability of a legendary creature you control triggers, that ability triggers an additional time.
   (static
-    (trigger-mod any :of (permanents (and creature (supertype legendary) (controlled-by you))) (additional 1))))
+    (trigger-mod any :of (permanents (and creature (supertype legendary) (controlled-by you)))
+      (additional 1))))

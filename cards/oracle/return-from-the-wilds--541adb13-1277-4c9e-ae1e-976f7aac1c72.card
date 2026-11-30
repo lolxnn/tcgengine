@@ -14,5 +14,4 @@
         (shuffle you))
       (mode
         (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1))))
-      (mode
-        (create-food 1)))))
+      (mode (create-food 1)))))

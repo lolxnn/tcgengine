@@ -5,7 +5,5 @@
   (subtypes ogre warrior)
   (pt 4 4)
   ; When this creature attacks or blocks, sacrifice it at end of combat.
-  (triggered (attacks x (is this))
-    (delayed (step-begins end-of-combat) :once (sacrifice this)))
-  (triggered (blocks x (is this))
-    (delayed (step-begins end-of-combat) :once (sacrifice this))))
+  (triggered (attacks x (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this)))
+  (triggered (blocks x (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this))))

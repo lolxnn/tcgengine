@@ -4,4 +4,6 @@
   (types instant)
   ; Surveil 1.
   ; Draw a card.
-  (spell (surveil you 1) (draw you 1)))
+  (spell
+    (surveil you 1)
+    (draw you 1)))

@@ -6,8 +6,7 @@
   ; • Target creature you control gets +1/+2 until end of turn.
   ; • Return target creature you control to its owner's hand.
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (target t (permanents (and creature (controlled-by you))))
         (effect :end-of-turn (affect t (modify-pt 1 2))))
       (mode

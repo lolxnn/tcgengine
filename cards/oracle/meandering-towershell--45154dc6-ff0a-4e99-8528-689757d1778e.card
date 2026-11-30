@@ -11,6 +11,8 @@
   ; combat later this turn doesn't return it. It isn't declared as an attacker then, ruling.)
   (triggered (attacks x (is this))
     (as e (exile this))
-    (delayed (step-begins upkeep :of you) :once
-      (delayed (step-begins declare-attackers :of you) :once :this-turn
+    (delayed (step-begins upkeep :of you)
+      :once
+      (delayed (step-begins declare-attackers :of you)
+        :once :this-turn
         (move e :to battlefield :under you :tapped :attacking)))))

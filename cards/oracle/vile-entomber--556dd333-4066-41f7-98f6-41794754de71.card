@@ -7,4 +7,7 @@
   ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
   (keyword deathtouch)
   ; When this creature enters, search your library for a card, put that card into your graveyard, then shuffle.
-  (triggered (enters x (is this)) (search-any c you 1) (move c :to graveyard) (shuffle you)))
+  (triggered (enters x (is this))
+    (search-any c you 1)
+    (move c :to graveyard)
+    (shuffle you)))

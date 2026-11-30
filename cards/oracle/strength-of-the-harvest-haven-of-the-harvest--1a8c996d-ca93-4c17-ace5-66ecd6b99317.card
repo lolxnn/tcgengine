@@ -7,9 +7,10 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature gets +1/+1 for each creature and/or enchantment you control.
-  (static (affect (enchanted)
-    (modify-pt (count (permanents (and (or creature enchantment) (controlled-by you))))
-               (count (permanents (and (or creature enchantment) (controlled-by you)))))))
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and (or creature enchantment) (controlled-by you))))
+        (count (permanents (and (or creature enchantment) (controlled-by you)))))))
   (back-face "Haven of the Harvest"
     (types land)
     ; This land enters tapped.

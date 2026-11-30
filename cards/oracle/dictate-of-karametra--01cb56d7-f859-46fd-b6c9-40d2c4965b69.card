@@ -5,5 +5,4 @@
   ; Flash
   (keyword flash)
   ; Whenever a player taps a land for mana, that player adds one mana of any type that land produced.
-  (triggered (becomes-tapped x land :for-mana :by (p (players)))
-    (add-mana p (one-of-tapped-for x))))
+  (triggered (becomes-tapped x land :for-mana :by (p (players))) (add-mana p (one-of-tapped-for x))))

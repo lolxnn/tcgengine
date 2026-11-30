@@ -5,4 +5,6 @@
   ; Delve
   (keyword delve)
   ; Counter target spell unless its controller pays {X}.
-  (spell (target s (spells)) (unless-pays (controller-of s) (cost (mana-x x)) (counter s))))
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost (mana-x x)) (counter s))))

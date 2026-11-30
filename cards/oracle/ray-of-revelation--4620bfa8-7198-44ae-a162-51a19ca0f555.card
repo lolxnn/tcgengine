@@ -3,6 +3,8 @@
   (cost {1}{W})
   (types instant)
   ; Destroy target enchantment.
-  (spell (target t (permanents enchantment)) (destroy t))
+  (spell
+    (target t (permanents enchantment))
+    (destroy t))
   ; Flashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
   (keyword flashback {G}))

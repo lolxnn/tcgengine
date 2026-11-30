@@ -7,12 +7,18 @@
   ; As this land enters, choose a color other than blue.
   ; (Remembered as one more than its place: 1 white, 2 black, 3 red, 4 green; 0
   ; means no color was chosen.)
-  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :options ("white" "black" "red" "green")) (remember (+ k 1)))))
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose-number k :by you :options ("white" "black" "red" "green"))
+        (remember (+ k 1)))))
   ; {T}: Add {U} or one mana of the chosen color.
   ; (With no color chosen, only {U}.)
   (activated (cost (tap))
-    (if (= (chosen) 1) (add-mana you (color-mana {U} 0))
-      :else (if (= (chosen) 2) (add-mana you (color-mana {U} 2))
-        :else (if (= (chosen) 3) (add-mana you (color-mana {U} 3))
-          :else (if (= (chosen) 4) (add-mana you (color-mana {U} 4))
-            :else (add-mana you {U})))))))
+    (if (= (chosen) 1)
+      (add-mana you (color-mana {U} 0))
+      :else (if (= (chosen) 2)
+        (add-mana you (color-mana {U} 2))
+        :else (if (= (chosen) 3)
+          (add-mana you (color-mana {U} 3))
+          :else (if (= (chosen) 4) (add-mana you (color-mana {U} 4)) :else (add-mana you {U})))))))

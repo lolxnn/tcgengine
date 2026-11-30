@@ -5,7 +5,9 @@
   (subtypes human knight)
   (pt 3 1)
   ; Instant and sorcery spells you control have lifelink.
-  (static (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability (keyword lifelink))))
+  (static
+    (affect (spells (and (or instant sorcery) (controlled-by you)))
+      (add-ability (keyword lifelink))))
   ; Heartflame Slash {2}{R} — Instant — Adventure
   (adventure "Heartflame Slash"
     (cost {2}{R})

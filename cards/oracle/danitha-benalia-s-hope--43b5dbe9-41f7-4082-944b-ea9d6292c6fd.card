@@ -13,7 +13,8 @@
   ; (An Aura that can't be attached stays where it is (303.4g); an Equipment that can't enters
   ; unattached: rulings.)
   (triggered (enters x (is this))
-    (choose c (union (cards-in you hand (or (subtype aura) (subtype equipment)))
-                     (cards-in you graveyard (or (subtype aura) (subtype equipment))))
+    (choose c
+      (union (cards-in you hand (or (subtype aura) (subtype equipment)))
+        (cards-in you graveyard (or (subtype aura) (subtype equipment))))
       :by you :up-to 1)
     (move c :to battlefield :attached-to this)))

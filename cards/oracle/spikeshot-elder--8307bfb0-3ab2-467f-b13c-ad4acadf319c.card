@@ -6,4 +6,6 @@
   (pt 1 1)
   ; {1}{R}{R}: This creature deals damage equal to its power to any target.
   ; Power on resolution, or last known information if it left the battlefield (608.2h).
-  (activated (cost {1}{R}{R}) (target t any-target) (damage this (power this) t)))
+  (activated (cost {1}{R}{R})
+    (target t any-target)
+    (damage this (power this) t)))

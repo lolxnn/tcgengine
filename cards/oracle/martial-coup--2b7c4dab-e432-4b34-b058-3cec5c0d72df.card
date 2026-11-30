@@ -4,6 +4,6 @@
   (types sorcery)
   ; Create X 1/1 white Soldier creature tokens. If X is 5 or more, destroy all other creatures.
   (spell
-    (as made (create-tokens x (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
-    (if (>= x 5)
-      (destroy (permanents (and creature (not (is made))))))))
+    (as made
+      (create-tokens x (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+    (if (>= x 5) (destroy (permanents (and creature (not (is made))))))))

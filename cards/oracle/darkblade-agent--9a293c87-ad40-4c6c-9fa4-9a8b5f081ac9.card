@@ -7,7 +7,6 @@
   ; As long as you've surveilled this turn, this creature has deathtouch and "Whenever this
   ; creature deals combat damage to a player, you draw a card."
   (static :if (> (this-turn (acts p you :action surveil)) 0)
-    (affect this
-      (add-ability (keyword deathtouch))
+    (affect this (add-ability (keyword deathtouch))
       (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (q (players)) :combat)
-        (draw you 1))))))
+          (draw you 1))))))

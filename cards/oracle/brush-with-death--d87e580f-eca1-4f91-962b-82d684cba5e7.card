@@ -5,4 +5,7 @@
   ; Buyback {2}{B}{B} (You may pay an additional {2}{B}{B} as you cast this spell. If you do, put this card into your hand as it resolves.)
   (keyword buyback (cost {2}{B}{B}))
   ; Target opponent loses 2 life. You gain 2 life.
-  (spell (target p (opponents)) (lose-life p 2) (gain-life you 2)))
+  (spell
+    (target p (opponents))
+    (lose-life p 2)
+    (gain-life you 2)))

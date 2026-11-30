@@ -3,5 +3,4 @@
   (cost {3}{W})
   (types enchantment)
   ; Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (triggered (draws p (opponents))
-    (unless-pays p (cost {2}) (create-treasures 1))))
+  (triggered (draws p (opponents)) (unless-pays p (cost {2}) (create-treasures 1))))

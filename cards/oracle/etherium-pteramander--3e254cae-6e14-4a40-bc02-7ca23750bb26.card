@@ -9,4 +9,5 @@
   ; This creature can block only creatures with flying.
   (static (affect this (can-block-only (has flying))))
   ; {6}{B}: Adapt 4. This ability costs {1} less to activate for each other artifact you control. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)
-  (activated (cost {B} (mana-x (- 6 (count (permanents (and artifact other (controlled-by you))))))) (adapt 4)))
+  (activated (cost {B} (mana-x (- 6 (count (permanents (and artifact other (controlled-by you)))))))
+    (adapt 4)))

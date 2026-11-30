@@ -11,7 +11,10 @@
     (effect :end-of-turn (affect t (add-ability (keyword deathtouch)))))
   ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token, then look at the top card of that player's library and exile it face down. You may cast that card for as long as it remains exiled.
   ; (The permission is the effect's controller's, also after Rev leaves, rulings.)
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat) :each-player)
+  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
     (create-treasures 1)
     (let c (top-of-library p 1))
     (look-at you c)

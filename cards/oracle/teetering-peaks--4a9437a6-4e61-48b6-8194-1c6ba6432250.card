@@ -4,6 +4,8 @@
   ; This land enters tapped.
   (static (replace (enters x (is this)) (modify tapped)))
   ; When this land enters, target creature gets +2/+0 until end of turn.
-  (triggered (enters x (is this)) (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt 2 0))))
+  (triggered (enters x (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 0))))
   ; {T}: Add {R}.
   (activated (cost (tap)) (add-mana you {R})))

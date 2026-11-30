@@ -3,4 +3,6 @@
   (cost {1}{R})
   (types sorcery)
   ; Explosive Shot deals 4 damage to target creature.
-  (spell (target t creature-permanent) (damage this 4 t)))
+  (spell
+    (target t creature-permanent)
+    (damage this 4 t)))

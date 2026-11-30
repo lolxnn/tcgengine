@@ -10,5 +10,4 @@
     (counter t))
   ; Overload {1}{U}{U}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {1}{U}{U}{R})
-  (spell :via overload
-    (together (for-each s (spells (not (controlled-by you))) (counter s)))))
+  (spell :via overload (together (for-each s (spells (not (controlled-by you))) (counter s)))))

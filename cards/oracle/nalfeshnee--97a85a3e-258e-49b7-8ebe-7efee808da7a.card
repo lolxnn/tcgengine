@@ -13,6 +13,5 @@
     (choose-new-targets c)
     (if (holds c (or artifact battle creature enchantment planeswalker))
       (effect :forever
-        (affect c
-          (add-ability (keyword haste))
+        (affect c (add-ability (keyword haste))
           (add-ability (triggered (step-begins end) (sacrifice this))))))))

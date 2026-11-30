@@ -9,7 +9,8 @@
   (activated (cost {X}{X}{G}) (monstrosity x))
   ; When Polukranos becomes monstrous, it deals X damage divided as you choose among any number of target creatures your opponents control. Each of those creatures deals damage equal to its power to Polukranos.
   (triggered (performs m (is this) :action monstrosity)
-    (target ts (permanents (and creature (controlled-by (opponents)))) :any-number
+    (target ts (permanents (and creature (controlled-by (opponents))))
+      :any-number
       :divide (designation-value this monstrous))
     (together (for-each t ts (damage this (share ts t) t)))
     (together (for-each t ts (damage t (power t) this)))))

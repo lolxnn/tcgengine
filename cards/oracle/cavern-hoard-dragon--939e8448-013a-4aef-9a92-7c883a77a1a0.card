@@ -6,7 +6,8 @@
   (pt 6 6)
   ; This spell costs {X} less to cast, where X is the greatest number of artifacts an opponent controls.
   (static :zone stack
-    (cost-reduction (is this) (max-over p (opponents) (count (permanents (and artifact (controlled-by p)))))))
+    (cost-reduction (is this)
+      (max-over p (opponents) (count (permanents (and artifact (controlled-by p)))))))
   ; Flying, trample, haste
   (keyword flying)
   (keyword trample)

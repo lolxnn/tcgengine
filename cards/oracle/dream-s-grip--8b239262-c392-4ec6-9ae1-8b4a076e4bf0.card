@@ -6,8 +6,9 @@
   ; • Tap target permanent.
   ; • Untap target permanent.
   (spell
-    (choose-one :entwine
-      (mode (target t (permanents)) (tap t))
-      (mode (target u (permanents)) (untap u))))
+    (choose-one :entwine (mode (target t (permanents)) (tap t))
+      (mode
+        (target u (permanents))
+        (untap u))))
   ; Entwine {1}
   (keyword entwine (cost {1})))

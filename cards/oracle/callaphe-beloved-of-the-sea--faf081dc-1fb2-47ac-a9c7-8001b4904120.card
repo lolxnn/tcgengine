@@ -8,7 +8,7 @@
   ; Callaphe's power is equal to your devotion to blue.
   (static (affect this (cda-pt (devotion you blue) 3)))
   ; Creatures and enchantments you control have "Spells your opponents cast that target this permanent cost {1} more to cast."
-  (static (affect (permanents (and (or creature enchantment) (controlled-by you)))
-    (add-ability (static (cost-increase
-      (and spell (controlled-by (opponents)) (targets (is this)))
-      1))))))
+  (static
+    (affect (permanents (and (or creature enchantment) (controlled-by you)))
+      (add-ability (static
+          (cost-increase (and spell (controlled-by (opponents)) (targets (is this))) 1))))))

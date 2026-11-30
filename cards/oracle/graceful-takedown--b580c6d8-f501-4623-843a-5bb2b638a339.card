@@ -9,5 +9,4 @@
     (target a (permanents (and creature enchanted (controlled-by you))) :any-number)
     (target b (permanents (and creature (controlled-by you))) :up-to 1 :other-than a)
     (target c (permanents (and creature (not (controlled-by you)))))
-    (if (exists c)
-      (together (for-each x (union a b) (damage x (power x) c))))))
+    (if (exists c) (together (for-each x (union a b) (damage x (power x) c))))))

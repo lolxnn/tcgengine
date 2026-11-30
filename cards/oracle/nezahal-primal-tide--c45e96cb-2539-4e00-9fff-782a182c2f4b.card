@@ -14,5 +14,6 @@
   ; Discard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step.
   (activated (cost (discard c (cards-in you hand) :count 3))
     (as e (exile this))
-    (delayed (step-begins end) :once
+    (delayed (step-begins end)
+      :once
       (for-each k e (move k :to battlefield :tapped :under (owner-of k))))))

@@ -10,8 +10,7 @@
     (choose c (cards-in you hand) :by you)
     (as d (discard c))
     (draw you 1)
-    (if (exists (objects any (and (is d) land)))
-      (draw you 1)))
+    (if (exists (objects any (and (is d) land))) (draw you 1)))
   ; −3: Return up to two target land cards from your graveyard to the battlefield.
   (loyalty-ability -3
     (target ts (cards-in you graveyard land) :up-to 2)
@@ -20,6 +19,12 @@
   (loyalty-ability -11
     (target ts (permanents (not land)) :up-to 6)
     (destroy ts)
-    (create-tokens 6 (token "Cat Warrior" (types creature) (subtypes cat warrior) (colors green) (pt 2 2) (keyword forestwalk))))
+    (create-tokens 6
+      (token "Cat Warrior"
+        (types creature)
+        (subtypes cat warrior)
+        (colors green)
+        (pt 2 2)
+        (keyword forestwalk))))
   ; Lord Windgrace can be your commander.
   (keyword can-be-your-commander))

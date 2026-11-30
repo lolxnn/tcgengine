@@ -6,7 +6,9 @@
   (spell
     (as kept
       (for-each p (players)
-        (choose k (permanents (and creature (controlled-by p))) :by p
-          :up-to (count (permanents (and creature (controlled-by p)))) :total-power-at-most 4)
+        (choose k (permanents (and creature (controlled-by p)))
+          :by p
+          :up-to (count (permanents (and creature (controlled-by p))))
+          :total-power-at-most 4)
         (yield k)))
     (sacrifice (permanents (and creature (not (is kept)))))))

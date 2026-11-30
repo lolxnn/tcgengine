@@ -11,7 +11,9 @@
     (untap t)
     (effect :end-of-turn
       (affect t (set-base-pt 10 10)
-        (add-ability (keyword trample)) (add-ability (keyword annihilator 2)) (add-ability (keyword haste)))))
+        (add-ability (keyword trample))
+        (add-ability (keyword annihilator 2))
+        (add-ability (keyword haste)))))
   ; Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)
   (keyword annihilator 2)
   ; Trample

@@ -7,6 +7,7 @@
   ; Whenever this creature or another creature you control with mana value 4 or greater dies,
   ; create two 1/1 green and white Citizen creature tokens.
   (triggered (dies x (or (is this) (and creature (controlled-by you) (mana-value >= 4))))
-    (create-tokens 2 (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1))))
+    (create-tokens 2
+      (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1))))
   ; Blitz {2}{G}
   (keyword blitz (cost {2}{G})))

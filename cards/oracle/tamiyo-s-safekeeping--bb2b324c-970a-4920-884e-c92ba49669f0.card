@@ -5,5 +5,6 @@
   ; Target permanent you control gains hexproof and indestructible until end of turn. You gain 2 life.
   (spell
     (target t (permanents (controlled-by you)))
-    (effect :end-of-turn (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
     (gain-life you 2)))

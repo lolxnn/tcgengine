@@ -12,7 +12,9 @@
   ; hand at the beginning of the next end step.
   ; (The replacement applies to that spell only as it resolves, 608.2n, and only to a card you
   ; own going to your graveyard: rulings.)
-  (triggered (casts s (and (or instant sorcery) (targets (and creature (in-zone battlefield) (controlled-by you)))) :by you)
+  (triggered (casts s
+      (and (or instant sorcery) (targets (and creature (in-zone battlefield) (controlled-by you))))
+      :by you)
     (effect :forever
       (replace (moves h (and (is s) (owned-by you)) :from stack :to graveyard :resolves)
         (instead

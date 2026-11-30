@@ -8,6 +8,7 @@
     (target t (cards-in you graveyard creature))
     (as e (move t :to battlefield))
     (if (> (count (permanents (and (is e) (subtype elf)))) 0)
-      (create-tokens 2 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))
+      (create-tokens 2
+        (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))
   ; Foretell {3}{B}
   (keyword foretell (cost {3}{B})))

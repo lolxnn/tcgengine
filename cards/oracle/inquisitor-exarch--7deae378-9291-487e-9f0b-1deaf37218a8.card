@@ -8,6 +8,4 @@
   ; • You gain 2 life.
   ; • Target opponent loses 2 life.
   (triggered (enters x (is this))
-    (choose-one
-      (mode (gain-life you 2))
-      (mode (target p (opponents)) (lose-life p 2)))))
+    (choose-one (mode (gain-life you 2)) (mode (target p (opponents)) (lose-life p 2)))))

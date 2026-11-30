@@ -7,5 +7,4 @@
   ; Flying
   (keyword flying)
   ; {1}{R}: This creature gains first strike until end of turn.
-  (activated (cost {1}{R})
-    (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

@@ -5,8 +5,10 @@
 
 ; Kadena, Slinking Sorcerer: The first face-down creature spell you cast each turn costs {3} less to
 ; cast. Whenever a face-down creature you control enters, draw a card.
-(test "Kadena, Slinking Sorcerer: the first face-down spell costs {0}, the second {3}; a card for each; the next turn the first is free again"
-  (player A (hand "Glacial Stalker" "Glacial Stalker" "Glacial Stalker") (battlefield "Kadena, Slinking Sorcerer" "Island" "Island" "Island"))
+(test
+  "Kadena, Slinking Sorcerer: the first face-down spell costs {0}, the second {3}; a card for each; the next turn the first is free again"
+  (player A (hand "Glacial Stalker" "Glacial Stalker" "Glacial Stalker")
+    (battlefield "Kadena, Slinking Sorcerer" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Glacial Stalker" ())
   (action 1 precombat-main A wait)
@@ -24,7 +26,8 @@
   (assert pt A "" 2 2)
   (assert hand A - 4)
   (stop 3 beginning-of-combat))
-(test "Kadena, Slinking Sorcerer: an opponent's face-down creature entering draws nothing, nor does its cast cost less"
+(test
+  "Kadena, Slinking Sorcerer: an opponent's face-down creature entering draws nothing, nor does its cast cost less"
   (player A (battlefield "Kadena, Slinking Sorcerer"))
   (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
   (action 2 precombat-main B cast "Glacial Stalker" ())
@@ -45,8 +48,10 @@
   (assert tapped-count "Forest" yes 0)
   (assert permanents A "" 1)
   (stop 1 beginning-of-combat))
-(test "Obscuring Aether: turned face down it is a 2/2 creature with no text, and no longer reduces anything"
-  (player A (hand "Glacial Stalker") (battlefield "Obscuring Aether" "Forest" "Island" "Island" "Island" "Island"))
+(test
+  "Obscuring Aether: turned face down it is a 2/2 creature with no text, and no longer reduces anything"
+  (player A (hand "Glacial Stalker")
+    (battlefield "Obscuring Aether" "Forest" "Island" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A activate "{1}{G}" ())
   (action 1 precombat-main A wait)
@@ -76,8 +81,10 @@
 ; Veiled Ascension: When this enchantment enters, put a flying counter on each face-down creature
 ; you control. Face-down creatures you control enter with a flying counter on them. At the
 ; beginning of your upkeep, you may cloak the top card of your library.
-(test "Veiled Ascension: entering, a flying counter on your face-down creature, not on the opponent's"
-  (player A (hand "Glacial Stalker" "Veiled Ascension") (battlefield "Island" "Island" "Island" "Island" "Plains"))
+(test
+  "Veiled Ascension: entering, a flying counter on your face-down creature, not on the opponent's"
+  (player A (hand "Glacial Stalker" "Veiled Ascension")
+    (battlefield "Island" "Island" "Island" "Island" "Plains"))
   (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
   (choice A no)
   (action 1 precombat-main A cast "Glacial Stalker" ())
@@ -90,7 +97,8 @@
   (assert has B "" flying no)
   (assert counters "" "flying" 1)
   (stop 3 beginning-of-combat))
-(test "Veiled Ascension: a face-down creature cast enters with one flying counter; the opponent's doesn't"
+(test
+  "Veiled Ascension: a face-down creature cast enters with one flying counter; the opponent's doesn't"
   (player A (hand "Glacial Stalker") (battlefield "Veiled Ascension" "Island" "Island" "Island"))
   (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
   (choice A no)
@@ -102,7 +110,8 @@
   (assert has A "" flying yes)
   (assert has B "" flying no)
   (stop 2 beginning-of-combat))
-(test "Veiled Ascension: the upkeep cloak, agreed: a 2/2 with ward and one flying counter; refused next time: nothing"
+(test
+  "Veiled Ascension: the upkeep cloak, agreed: a 2/2 with ward and one flying counter; refused next time: nothing"
   (player A (battlefield "Veiled Ascension") (library "Grizzly Bears"))
   (player B)
   (choice A yes)
@@ -117,7 +126,8 @@
 
 ; Ixidor, Reality Sculptor: Face-down creatures get +1/+1. {2}{U}: Turn target face-down creature face up.
 (test "Ixidor, Reality Sculptor: every face-down creature is 3/3, the opponent's too"
-  (player A (hand "Glacial Stalker") (battlefield "Ixidor, Reality Sculptor" "Island" "Island" "Island"))
+  (player A (hand "Glacial Stalker")
+    (battlefield "Ixidor, Reality Sculptor" "Island" "Island" "Island"))
   (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
   (action 1 precombat-main A cast "Glacial Stalker" ())
   (action 1 precombat-main A wait)
@@ -128,7 +138,8 @@
   (assert pt A "Ixidor, Reality Sculptor" 3 4)
   (stop 2 beginning-of-combat))
 (test "Ixidor, Reality Sculptor: turned face up by its ability, the Stalker is 4/5, not 5/6"
-  (player A (hand "Glacial Stalker") (battlefield "Ixidor, Reality Sculptor" "Island" "Island" "Island"))
+  (player A (hand "Glacial Stalker")
+    (battlefield "Ixidor, Reality Sculptor" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Glacial Stalker" ())
   (action 1 precombat-main A wait)
@@ -140,8 +151,10 @@
 
 ; Ixidron: As this creature enters, turn all other nontoken creatures face down. Ixidron's power
 ; and toughness are each equal to the number of face-down creatures on the battlefield.
-(test "Ixidron: both players' nontoken creatures turned face down, the token not; Ixidron counts them: 2/2"
-  (player A (hand "Ixidron") (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Ixidron: both players' nontoken creatures turned face down, the token not; Ixidron counts them: 2/2"
+  (player A (hand "Ixidron")
+    (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Pact of the Titan") (battlefield "Hill Giant"))
   (action 1 upkeep B cast "Pact of the Titan" ())
   (action 1 upkeep B wait)
@@ -160,7 +173,8 @@
 ; Lightning Bolt is cast, then Twincast copying it: three triggers (the cast of each, the copy).
 
 ; Archmage Emeritus: Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.
-(test "Archmage Emeritus: Opt, Twincast and Twincast's copy of Opt: three cards, two more from the Opts"
+(test
+  "Archmage Emeritus: Opt, Twincast and Twincast's copy of Opt: three cards, two more from the Opts"
   (player A (hand "Opt" "Twincast") (battlefield "Archmage Emeritus" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
@@ -184,7 +198,8 @@
 
 ; Witherbloom Apprentice: Magecraft — each opponent loses 1 life and you gain 1 life.
 (test "Witherbloom Apprentice: Bolt and Twincast's copy of it: three drains"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Witherbloom Apprentice" "Island" "Island" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Witherbloom Apprentice" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -195,7 +210,8 @@
 
 ; Storm-Kiln Artist: This creature gets +1/+0 for each artifact you control. Magecraft — create a Treasure token.
 (test "Storm-Kiln Artist: three Treasures, and the Artist is 5/2 for them"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Storm-Kiln Artist" "Island" "Island" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Storm-Kiln Artist" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -207,7 +223,8 @@
 
 ; Leonin Lightscribe: Magecraft — creatures you control get +1/+1 until end of turn.
 (test "Leonin Lightscribe: three times +1/+1 for your creatures, not the opponent's; gone next turn"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Leonin Lightscribe" "Grizzly Bears" "Island" "Island" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Leonin Lightscribe" "Grizzly Bears" "Island" "Island" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -221,7 +238,8 @@
 ; Quandrix Apprentice: Magecraft — look at the top three cards of your library. You may reveal a
 ; land card from among them and put that card into your hand. Put the rest on the bottom.
 (test "Quandrix Apprentice: three looks, a land each time"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Quandrix Apprentice" "Island" "Island" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Quandrix Apprentice" "Island" "Island" "Mountain"))
   (player B)
   (choice A "Mountain")
   (choice A "Mountain")
@@ -233,7 +251,9 @@
   (assert library A 37)
   (stop 1 beginning-of-combat))
 (test "Quandrix Apprentice: no land among the three: nothing taken, the three go to the bottom"
-  (player A (hand "Opt") (battlefield "Quandrix Apprentice" "Island") (library "Grizzly Bears" "Hill Giant" "Shivan Dragon"))
+  (player A (hand "Opt")
+    (battlefield "Quandrix Apprentice" "Island")
+    (library "Grizzly Bears" "Hill Giant" "Shivan Dragon"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
   (action 1 precombat-main A wait)
@@ -246,7 +266,11 @@
 
 ; Dragonsguard Elite: Magecraft — put a +1/+1 counter on this creature. {4}{G}{G}: Double the number of +1/+1 counters on this creature.
 (test "Dragonsguard Elite: three counters, then doubled to six: 8/8"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Dragonsguard Elite" "Island" "Island" "Mountain" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Dragonsguard Elite" "Island" "Island" "Mountain" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -260,7 +284,8 @@
 
 ; Sedgemoor Witch: Magecraft — create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
 (test "Sedgemoor Witch: three Pests; one dying gains 1 life"
-  (player A (hand "Lightning Bolt" "Twincast" "Shock") (battlefield "Sedgemoor Witch" "Island" "Island" "Mountain" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast" "Shock")
+    (battlefield "Sedgemoor Witch" "Island" "Island" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -274,8 +299,10 @@
 
 ; Deekah, Fractal Theorist: Magecraft — create a 0/0 Fractal token. Put X +1/+1 counters on it,
 ; where X is that spell's mana value.
-(test "Deekah, Fractal Theorist: Fractals for Bolt (1), Twincast (2) and the copy of Bolt (1, its copied mana cost)"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Deekah, Fractal Theorist" "Island" "Island" "Mountain"))
+(test
+  "Deekah, Fractal Theorist: Fractals for Bolt (1), Twincast (2) and the copy of Bolt (1, its copied mana cost)"
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Deekah, Fractal Theorist" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -288,7 +315,8 @@
 ; Spell Satchel: Magecraft — put a book counter on this artifact. {T}, Remove a book counter: Add
 ; {C}. {3}, {T}, Remove three book counters: Draw a card.
 (test "Spell Satchel: three book counters, then three removed for a card"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Spell Satchel" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Spell Satchel" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -300,7 +328,8 @@
   (assert hand A - 1)
   (stop 1 beginning-of-combat))
 (test "Spell Satchel: with two book counters, no card"
-  (player A (hand "Lightning Bolt" "Shock") (battlefield "Spell Satchel" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Spell Satchel" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A wait)
@@ -312,8 +341,16 @@
 
 ; Zaffai, Thunder Conductor: Magecraft — scry 1. If that spell's mana value is 5 or greater,
 ; create a 4/4 Elemental token. If 10 or greater, Zaffai deals 10 damage to an opponent at random.
-(test "Zaffai, Thunder Conductor: Lava Axe and its copy (mana value 5) make two Elementals; Twincast (2) none"
-  (player A (hand "Lava Axe" "Twincast") (battlefield "Zaffai, Thunder Conductor" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Zaffai, Thunder Conductor: Lava Axe and its copy (mana value 5) make two Elementals; Twincast (2) none"
+  (player A (hand "Lava Axe" "Twincast")
+    (battlefield "Zaffai, Thunder Conductor" "Island" "Island" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lava Axe" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lava Axe"))
@@ -324,7 +361,8 @@
   (stop 1 beginning-of-combat))
 
 ; Mage Hunter: Whenever an opponent casts or copies an instant or sorcery spell, they lose 1 life.
-(test "Mage Hunter: the opponent's Bolt, Twincast and its copy: 3 life; the controller's own spell nothing"
+(test
+  "Mage Hunter: the opponent's Bolt, Twincast and its copy: 3 life; the controller's own spell nothing"
   (player A (hand "Shock") (battlefield "Mage Hunter" "Mountain"))
   (player B (hand "Lightning Bolt" "Twincast") (battlefield "Island" "Island" "Mountain"))
   (action 1 precombat-main A cast "Shock" ((player B)))
@@ -339,7 +377,8 @@
 
 ; Professor Onyx: Magecraft — each opponent loses 2 life and you gain 2 life.
 (test "Professor Onyx: Bolt and its copy by Twincast: three times 2"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "Professor Onyx" "Island" "Island" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "Professor Onyx" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -347,7 +386,8 @@
   (assert life B 8)
   (assert life A 26)
   (stop 1 beginning-of-combat))
-(test "Professor Onyx: +1: 1 life lost, one of the top three to the hand, the others to the graveyard"
+(test
+  "Professor Onyx: +1: 1 life lost, one of the top three to the hand, the others to the graveyard"
   (player A (battlefield "Professor Onyx") (library "Grizzly Bears" "Hill Giant" "Shivan Dragon"))
   (player B)
   (choice A "Hill Giant")
@@ -362,8 +402,11 @@
 
 ; Octavia, Living Thesis: costs {8} less with eight or more instant and/or sorcery cards in your
 ; graveyard. Magecraft — target creature has base power and toughness 8/8 until end of turn.
-(test "Octavia, Living Thesis: for {U}{U} with eight instants in the graveyard; Bolt makes the Bears 8/8, then 3 damage"
-  (player A (hand "Octavia, Living Thesis" "Lightning Bolt") (battlefield "Island" "Island" "Mountain" "Grizzly Bears") (graveyard "Shock" "Shock" "Shock" "Shock" "Opt" "Opt" "Opt" "Opt"))
+(test
+  "Octavia, Living Thesis: for {U}{U} with eight instants in the graveyard; Bolt makes the Bears 8/8, then 3 damage"
+  (player A (hand "Octavia, Living Thesis" "Lightning Bolt")
+    (battlefield "Island" "Island" "Mountain" "Grizzly Bears")
+    (graveyard "Shock" "Shock" "Shock" "Shock" "Opt" "Opt" "Opt" "Opt"))
   (player B (battlefield "Hill Giant"))
   (target A "Grizzly Bears")
   (action 1 precombat-main A cast "Octavia, Living Thesis" ())
@@ -374,7 +417,9 @@
   (assert graveyard B "Hill Giant" 1)
   (stop 1 beginning-of-combat))
 (test "Octavia, Living Thesis: with seven instants it costs all ten"
-  (player A (hand "Octavia, Living Thesis") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (graveyard "Shock" "Shock" "Shock" "Opt" "Opt" "Opt" "Opt"))
+  (player A (hand "Octavia, Living Thesis")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island")
+    (graveyard "Shock" "Shock" "Shock" "Opt" "Opt" "Opt" "Opt"))
   (player B)
   (action 1 precombat-main A check "Cast Octavia, Living Thesis" no)
   (stop 1 beginning-of-combat))
@@ -405,7 +450,8 @@
   (assert life A 22)
   (stop 1 beginning-of-combat))
 (test "Veyran, Voice of Duality: a creature spell's trigger isn't doubled"
-  (player A (hand "Grizzly Bears") (battlefield "Veyran, Voice of Duality" "Soul Warden" "Forest" "Forest"))
+  (player A (hand "Grizzly Bears")
+    (battlefield "Veyran, Voice of Duality" "Soul Warden" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -414,8 +460,10 @@
 
 ; Kalamax, the Stormsire: Whenever you cast your first instant spell each turn, if Kalamax is
 ; tapped, copy that spell. Whenever you copy an instant spell, put a +1/+1 counter on Kalamax.
-(test "Kalamax, the Stormsire: tapped by attacking, the first instant is copied and Kalamax gets a counter; the second isn't"
-  (player A (hand "Lightning Bolt" "Shock") (battlefield "Kalamax, the Stormsire" "Mountain" "Mountain"))
+(test
+  "Kalamax, the Stormsire: tapped by attacking, the first instant is copied and Kalamax gets a counter; the second isn't"
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Kalamax, the Stormsire" "Mountain" "Mountain"))
   (player B)
   (action 1 declare-attackers A attack "Kalamax, the Stormsire")
   (action 1 declare-attackers A cast "Lightning Bolt" ((player B)))
@@ -437,7 +485,8 @@
 
 ; The Twelfth Doctor: Whenever you copy a spell, put a +1/+1 counter on The Twelfth Doctor.
 (test "The Twelfth Doctor: Twincast copying Bolt: one counter; casting adds none"
-  (player A (hand "Lightning Bolt" "Twincast") (battlefield "The Twelfth Doctor" "Island" "Island" "Mountain"))
+  (player A (hand "Lightning Bolt" "Twincast")
+    (battlefield "The Twelfth Doctor" "Island" "Island" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
@@ -456,7 +505,9 @@
   (assert permanents A "Forest" 1)
   (stop 1 beginning-of-combat))
 (test "Jadzi, Oracle of Arcavios: Shivan Dragon on top cast for {1}"
-  (player A (hand "Opt") (battlefield "Jadzi, Oracle of Arcavios" "Island" "Mountain") (library "Shivan Dragon"))
+  (player A (hand "Opt")
+    (battlefield "Jadzi, Oracle of Arcavios" "Island" "Mountain")
+    (library "Shivan Dragon"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Opt" ())
@@ -471,8 +522,10 @@
 
 ; Pact of the Titan: Create a 4/4 red Giant creature token. At the beginning of your next upkeep,
 ; pay {4}{R}. If you don't, you lose the game.
-(test "Pact of the Titan: a 4/4 Giant; nothing asked in the opponent's upkeep; paid in the next upkeep of yours, the game goes on"
-  (player A (hand "Pact of the Titan") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Pact of the Titan: a 4/4 Giant; nothing asked in the opponent's upkeep; paid in the next upkeep of yours, the game goes on"
+  (player A (hand "Pact of the Titan")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Pact of the Titan" ())
@@ -484,7 +537,8 @@
   (assert permanents A "Giant" 1)
   (stop 5 precombat-main))
 (test "Pact of the Titan: not paid, the game is lost in that upkeep: no draw for it"
-  (player A (hand "Pact of the Titan") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Pact of the Titan")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A no)
   (action 1 precombat-main A cast "Pact of the Titan" ())
@@ -494,7 +548,8 @@
   (assert tapped-count "Mountain" yes 0)
   (stop 4 precombat-main))
 (test "Pact of the Titan: cast in the opponent's turn, it is paid in your next upkeep"
-  (player A (hand "Pact of the Titan") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Pact of the Titan")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A yes)
   (action 2 precombat-main A cast "Pact of the Titan" ())
@@ -532,7 +587,9 @@
 ; Summoner's Pact: Search your library for a green creature card, reveal it, put it into your
 ; hand, then shuffle. At the beginning of your next upkeep, pay {2}{G}{G}.
 (test "Summoner's Pact: a green creature card found, the red one not offered; paid"
-  (player A (hand "Summoner's Pact") (battlefield "Forest" "Forest" "Forest" "Forest") (library "Grizzly Bears" "Hill Giant"))
+  (player A (hand "Summoner's Pact")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Grizzly Bears" "Hill Giant"))
   (player B)
   (choice A "Hill Giant")
   (choice A yes)
@@ -560,14 +617,20 @@
 ; Door to Nothingness: This artifact enters tapped. {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice
 ; this artifact: Target player loses the game.
 (test "Door to Nothingness: cast, it enters tapped"
-  (player A (hand "Door to Nothingness") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Door to Nothingness")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Door to Nothingness" ())
   (action 1 precombat-main A wait)
   (assert tapped - "Door to Nothingness" yes)
   (stop 1 beginning-of-combat))
 (test "Door to Nothingness: activated at the opponent, who loses: no draw in their turn"
-  (player A (battlefield "Door to Nothingness" "Plains" "Plains" "Island" "Island" "Swamp" "Swamp" "Mountain" "Mountain" "Forest" "Forest"))
+  (player A
+    (battlefield "Door to Nothingness" "Plains" "Plains" "Island" "Island" "Swamp" "Swamp"
+      "Mountain"
+      "Mountain"
+      "Forest"
+      "Forest"))
   (player B)
   (action 1 precombat-main A activate "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}" ((player B)))
   (action 1 precombat-main A wait)
@@ -578,8 +641,11 @@
 ; Forbidden Crypt: If you would draw a card, return a card from your graveyard to your hand
 ; instead. If you can't, you lose the game. If a card would be put into your graveyard from
 ; anywhere, exile that card instead.
-(test "Forbidden Crypt: the draw returns the Bears from the graveyard; the Bolt cast is exiled, not put into the graveyard"
-  (player A (hand "Lightning Bolt") (battlefield "Forbidden Crypt" "Mountain") (graveyard "Grizzly Bears"))
+(test
+  "Forbidden Crypt: the draw returns the Bears from the graveyard; the Bolt cast is exiled, not put into the graveyard"
+  (player A (hand "Lightning Bolt")
+    (battlefield "Forbidden Crypt" "Mountain")
+    (graveyard "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A wait)
@@ -600,7 +666,8 @@
 ; game. Whenever Phage deals combat damage to a creature, destroy that creature. It can't be
 ; regenerated. Whenever Phage deals combat damage to a player, that player loses the game.
 (test "Phage the Untouchable: cast from the hand, the game goes on"
-  (player A (hand "Phage the Untouchable") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Phage the Untouchable")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Phage the Untouchable" ())
   (action 1 precombat-main A wait)
@@ -646,7 +713,8 @@
   (assert hand B - 4)
   (stop 10 precombat-main))
 (test "Archfiend of the Dross: the opponent's Bears dies: they lose 2; your own creature: nothing"
-  (player A (hand "Lightning Bolt" "Shock") (battlefield "Archfiend of the Dross" "Savannah Lions" "Mountain" "Mountain"))
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Archfiend of the Dross" "Savannah Lions" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -659,7 +727,8 @@
 ; Vorpal Sword: Equipped creature gets +2/+0 and has deathtouch. {5}{B}{B}{B}: Until end of turn,
 ; this Equipment gains "Whenever equipped creature deals combat damage to a player, that player
 ; loses the game." Equip {B}{B}
-(test "Vorpal Sword: equipped, the Bears is 4/2 with deathtouch; without the activation its damage is only damage"
+(test
+  "Vorpal Sword: equipped, the Bears is 4/2 with deathtouch; without the activation its damage is only damage"
   (player A (battlefield "Vorpal Sword" "Grizzly Bears" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
@@ -670,7 +739,12 @@
   (check 2 precombat-main B (assert life B 16))
   (stop 2 postcombat-main))
 (test "Vorpal Sword: activated, the equipped Bears' combat damage makes the opponent lose"
-  (player A (battlefield "Vorpal Sword" "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A
+    (battlefield "Vorpal Sword" "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -682,8 +756,10 @@
   (stop 2 postcombat-main))
 
 ; Glorious End: End the turn. At the beginning of your next end step, you lose the game.
-(test "Glorious End: the turn ends with the Bolt exiled from the stack; this end step is skipped, the next turn's of yours loses"
-  (player A (hand "Lightning Bolt" "Glorious End") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Glorious End: the turn ends with the Bolt exiled from the stack; this end step is skipped, the next turn's of yours loses"
+  (player A (hand "Lightning Bolt" "Glorious End")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Glorious End" ())
@@ -695,7 +771,8 @@
   (assert hand B - 1)
   (stop 4 precombat-main))
 (test "Glorious End: Giant Growth's +3/+3 ends with the turn"
-  (player A (hand "Giant Growth" "Glorious End") (battlefield "Grizzly Bears" "Forest" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Giant Growth" "Glorious End")
+    (battlefield "Grizzly Bears" "Forest" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Giant Growth" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -716,7 +793,8 @@
   (assert graveyard A - 2)
   (assert exile - "Forest" 3)
   (stop 3 postcombat-main))
-(test "Immortal Coil: all 3 prevented though only two cards are exiled (ruling); the empty graveyard loses"
+(test
+  "Immortal Coil: all 3 prevented though only two cards are exiled (ruling); the empty graveyard loses"
   (player A (battlefield "Immortal Coil") (graveyard "Forest" "Forest"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 2 precombat-main B cast "Lightning Bolt" ((player A)))
@@ -737,7 +815,9 @@
 ; Nefarious Lich: If damage would be dealt to you, exile that many cards from your graveyard
 ; instead. If you can't, you lose the game. If you would gain life, draw that many cards instead.
 (test "Nefarious Lich: Bolt exiles three cards instead; 5 life gained is five cards drawn"
-  (player A (hand "Chaplain's Blessing") (battlefield "Nefarious Lich" "Plains") (graveyard "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Chaplain's Blessing")
+    (battlefield "Nefarious Lich" "Plains")
+    (graveyard "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Chaplain's Blessing" ())
   (action 1 precombat-main A wait)
@@ -760,8 +840,11 @@
 ; Lich's Mastery: You can't lose the game. Whenever you lose life, for each 1 life you lost, exile
 ; a permanent you control or a card from your hand or graveyard. When Lich's Mastery leaves the
 ; battlefield, you lose the game.
-(test "Lich's Mastery: drawing from an empty library doesn't lose; Bolt: three cards exiled, chosen from the graveyard"
-  (player A (battlefield "Lich's Mastery") (graveyard "Forest" "Forest" "Forest" "Forest") (no-library))
+(test
+  "Lich's Mastery: drawing from an empty library doesn't lose; Bolt: three cards exiled, chosen from the graveyard"
+  (player A (battlefield "Lich's Mastery")
+    (graveyard "Forest" "Forest" "Forest" "Forest")
+    (no-library))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (choice A "Forest")
   (choice A "Forest")
@@ -792,7 +875,6 @@
   (assert hand A - 0)
   (stop 4 precombat-main))
 
-
 ; Nine Lives: If a source would deal damage to you, prevent that damage and put an incarnation
 ; counter on this enchantment.
 (test "Nine Lives: Bolt prevented, one counter for 3 damage; then a lone attacker's 3, one more"
@@ -812,9 +894,11 @@
 
 ; Harsh Mentor: Whenever an opponent activates an ability of an artifact, creature, or land on
 ; the battlefield, if it isn't a mana ability, this creature deals 2 damage to that player.
-(test "Harsh Mentor: the opponent's Pyromancer and Mind Stone (sacrificed for it) each 2; cycling from the hand and a mana ability nothing"
+(test
+  "Harsh Mentor: the opponent's Pyromancer and Mind Stone (sacrificed for it) each 2; cycling from the hand and a mana ability nothing"
   (player A (battlefield "Harsh Mentor"))
-  (player B (hand "Striped Riverwinder") (battlefield "Prodigal Pyromancer" "Mind Stone" "Llanowar Elves" "Island" "Island"))
+  (player B (hand "Striped Riverwinder")
+    (battlefield "Prodigal Pyromancer" "Mind Stone" "Llanowar Elves" "Island" "Island"))
   (action 2 precombat-main B activate "Cycling" ())
   (action 2 precombat-main B wait)
   (check 2 precombat-main B (assert life B 20))
@@ -838,7 +922,8 @@
 
 ; Immolation Shaman: Whenever an opponent activates an ability of an artifact, creature, or land
 ; that isn't a mana ability, this creature deals 1 damage to that player. {3}{R}{R}: +3/+3 and menace.
-(test "Immolation Shaman: the opponent's Ghost Quarter 1; cycling from the hand nothing; its own pump +3/+3 and menace"
+(test
+  "Immolation Shaman: the opponent's Ghost Quarter 1; cycling from the hand nothing; its own pump +3/+3 and menace"
   (player A (battlefield "Immolation Shaman" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Striped Riverwinder") (battlefield "Ghost Quarter" "Island" "Forest"))
   (action 1 precombat-main A activate "{3}{R}{R}" ())
@@ -856,8 +941,11 @@
 
 ; Crackdown Construct: Whenever you activate an ability of an artifact or creature that isn't a
 ; mana ability, this creature gets +1/+1 until end of turn.
-(test "Crackdown Construct: the Pyromancer and Mind Stone sacrificed for its own ability each +1/+1; a mana ability and cycling a creature card nothing"
-  (player A (hand "Striped Riverwinder") (battlefield "Crackdown Construct" "Prodigal Pyromancer" "Mind Stone" "Llanowar Elves" "Island" "Island"))
+(test
+  "Crackdown Construct: the Pyromancer and Mind Stone sacrificed for its own ability each +1/+1; a mana ability and cycling a creature card nothing"
+  (player A (hand "Striped Riverwinder")
+    (battlefield "Crackdown Construct" "Prodigal Pyromancer" "Mind Stone" "Llanowar Elves" "Island"
+      "Island"))
   (player B)
   (action 1 precombat-main A activate "Cycling" ())
   (action 1 precombat-main A wait)
@@ -883,9 +971,12 @@
 
 ; Runic Armasaur: Whenever an opponent activates an ability of a creature or land that isn't a
 ; mana ability, you may draw a card.
-(test "Runic Armasaur: the opponent's land and creature abilities draw; their artifact's and a mana ability don't; declined, none"
+(test
+  "Runic Armasaur: the opponent's land and creature abilities draw; their artifact's and a mana ability don't; declined, none"
   (player A (battlefield "Runic Armasaur" "Mountain"))
-  (player B (battlefield "Ghost Quarter" "Prodigal Pyromancer" "Mind Stone" "Llanowar Elves" "Forest" "Prodigal Pyromancer"))
+  (player B
+    (battlefield "Ghost Quarter" "Prodigal Pyromancer" "Mind Stone" "Llanowar Elves" "Forest"
+      "Prodigal Pyromancer"))
   (choice A yes)
   (choice A yes)
   (choice A no)
@@ -906,9 +997,11 @@
 
 ; Wizened Mentor: Whenever an opponent activates an ability of a permanent that isn't a mana
 ; ability, you create a 1/1 white Zombie creature token. This ability triggers only once each turn.
-(test "Wizened Mentor: two activations in a turn, one Zombie; the next turn another; cycling and your own, none"
+(test
+  "Wizened Mentor: two activations in a turn, one Zombie; the next turn another; cycling and your own, none"
   (player A (battlefield "Wizened Mentor" "Prodigal Pyromancer"))
-  (player B (hand "Striped Riverwinder") (battlefield "Prodigal Pyromancer" "Mind Stone" "Island" "Island"))
+  (player B (hand "Striped Riverwinder")
+    (battlefield "Prodigal Pyromancer" "Mind Stone" "Island" "Island"))
   (action 1 precombat-main A activate "{T}" ((player B)))
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert permanents A "Zombie" 0))
@@ -927,8 +1020,10 @@
 
 ; Kurkesh, Onakke Ancient: Whenever you activate an ability of an artifact, if it isn't a mana
 ; ability, you may pay {R}. If you do, copy that ability.
-(test "Kurkesh, Onakke Ancient: Mind Stone's draw, {R} paid, copied: two cards; a creature's ability not offered"
-  (player A (battlefield "Kurkesh, Onakke Ancient" "Mind Stone" "Prodigal Pyromancer" "Mountain" "Mountain"))
+(test
+  "Kurkesh, Onakke Ancient: Mind Stone's draw, {R} paid, copied: two cards; a creature's ability not offered"
+  (player A
+    (battlefield "Kurkesh, Onakke Ancient" "Mind Stone" "Prodigal Pyromancer" "Mountain" "Mountain"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A activate "{T}" ((player B)))
@@ -952,7 +1047,8 @@
 ; Gideon the Oathless: Ward—Discard a card. Whenever a creature an opponent controls enters,
 ; Gideon deals 1 damage to that player. Whenever an opponent activates a loyalty ability, Gideon
 ; deals 1 damage to that player.
-(test "Gideon the Oathless: the opponent's creature 1, their loyalty ability 1; your own creature nothing"
+(test
+  "Gideon the Oathless: the opponent's creature 1, their loyalty ability 1; your own creature nothing"
   (player A (hand "Savannah Lions") (battlefield "Gideon the Oathless" "Plains"))
   (player B (hand "Grizzly Bears") (battlefield "Ajani Goldmane" "Forest" "Forest"))
   (action 1 precombat-main A cast "Savannah Lions" ())
@@ -998,7 +1094,8 @@
   (assert pt A "Grizzly Bears" 3 2)
   (assert counters "Ajani Unrelenting" "loyalty" 6)
   (stop 1 beginning-of-combat))
-(test "Ajani Unrelenting: −3: your nontoken Bears and the opponent's Giant die, the Cadet survives"
+(test
+  "Ajani Unrelenting: −3: your nontoken Bears and the opponent's Giant die, the Cadet survives"
   (player A (battlefield "Ajani Unrelenting" "Grizzly Bears"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A activate "-3" ())
@@ -1012,8 +1109,10 @@
 ; Elspeth's Talent: Enchanted planeswalker has "[+1]: Create three 1/1 white Soldier creature
 ; tokens." Whenever you activate a loyalty ability of enchanted planeswalker, creatures you
 ; control get +2/+2 and gain vigilance until end of turn.
-(test "Elspeth's Talent: Gideon Jura's granted +1: the Bears pumped by the trigger, the Soldiers made after it are 1/1"
-  (player A (hand "Elspeth's Talent") (battlefield "Gideon Jura" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Elspeth's Talent: Gideon Jura's granted +1: the Bears pumped by the trigger, the Soldiers made after it are 1/1"
+  (player A (hand "Elspeth's Talent")
+    (battlefield "Gideon Jura" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A cast "Elspeth's Talent" ("Gideon Jura"))
   (action 1 precombat-main A wait)
@@ -1025,8 +1124,10 @@
   (assert has A "Grizzly Bears" vigilance yes)
   (assert counters "Gideon Jura" "loyalty" 7)
   (stop 1 beginning-of-combat))
-(test "Elspeth's Talent: the enchanted Gideon Jura's own 0 triggers it too; another planeswalker's ability doesn't"
-  (player A (hand "Elspeth's Talent") (battlefield "Gideon Jura" "Ajani Goldmane" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Elspeth's Talent: the enchanted Gideon Jura's own 0 triggers it too; another planeswalker's ability doesn't"
+  (player A (hand "Elspeth's Talent")
+    (battlefield "Gideon Jura" "Ajani Goldmane" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Elspeth's Talent" ("Gideon Jura"))
   (action 1 precombat-main A wait)
@@ -1043,7 +1144,8 @@
 ; Rowan's Talent: Whenever you activate a loyalty ability of enchanted planeswalker, copy that
 ; ability.
 (test "Rowan's Talent: Ajani Goldmane's +1 copied: 4 life, loyalty 5 (the copy costs nothing)"
-  (player A (hand "Rowan's Talent") (battlefield "Ajani Goldmane" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Rowan's Talent")
+    (battlefield "Ajani Goldmane" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Rowan's Talent" ("Ajani Goldmane"))
   (action 1 precombat-main A wait)
@@ -1054,7 +1156,8 @@
   (stop 1 beginning-of-combat))
 
 ; Chandra's Regulator: {1}, {T}, Discard a Mountain card or a red card: Draw a card.
-(test "Chandra's Regulator: a Mountain discarded for a card; with only a green card in hand, not activatable"
+(test
+  "Chandra's Regulator: a Mountain discarded for a card; with only a green card in hand, not activatable"
   (player A (hand "Mountain" "Grizzly Bears") (battlefield "Chandra's Regulator" "Forest" "Forest"))
   (player B)
   (choice A "Mountain")
@@ -1089,8 +1192,10 @@
 
 ; Secret Plans: Face-down creatures you control get +0/+1. Whenever a permanent you control is
 ; turned face up, draw a card.
-(test "Secret Plans: your face-down creature 2/3, the opponent's 2/2; turned face up, a card and a 4/5"
-  (player A (hand "Glacial Stalker" "Expose the Culprit") (battlefield "Secret Plans" "Island" "Island" "Island" "Island" "Mountain"))
+(test
+  "Secret Plans: your face-down creature 2/3, the opponent's 2/2; turned face up, a card and a 4/5"
+  (player A (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Secret Plans" "Island" "Island" "Island" "Island" "Mountain"))
   (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
   (choice A "mode=1")
   (action 1 precombat-main A cast "Glacial Stalker" ())
@@ -1108,8 +1213,11 @@
 ; Trail of Mystery: Whenever a face-down creature you control enters, you may search your library
 ; for a basic land card, reveal it, put it into your hand, then shuffle. Whenever a permanent you
 ; control is turned face up, if it's a creature, it gets +2/+2 until end of turn.
-(test "Trail of Mystery: a face-down creature enters, a basic land found; turned face up, the Stalker is 6/7 this turn"
-  (player A (hand "Glacial Stalker" "Expose the Culprit") (battlefield "Trail of Mystery" "Island" "Island" "Island" "Island" "Mountain") (library "Forest"))
+(test
+  "Trail of Mystery: a face-down creature enters, a basic land found; turned face up, the Stalker is 6/7 this turn"
+  (player A (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Trail of Mystery" "Island" "Island" "Island" "Island" "Mountain")
+    (library "Forest"))
   (player B)
   (choice A yes)
   (choice A "Forest")
@@ -1125,8 +1233,10 @@
 
 ; Cryptid Inspector: Whenever a face-down permanent you control enters and whenever this creature
 ; or another permanent you control is turned face up, put a +1/+1 counter on this creature.
-(test "Cryptid Inspector: one counter as your face-down creature enters, none for the opponent's, one as it turns face up"
-  (player A (hand "Glacial Stalker" "Expose the Culprit") (battlefield "Cryptid Inspector" "Island" "Island" "Island" "Island" "Mountain"))
+(test
+  "Cryptid Inspector: one counter as your face-down creature enters, none for the opponent's, one as it turns face up"
+  (player A (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Cryptid Inspector" "Island" "Island" "Island" "Island" "Mountain"))
   (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
   (choice A "mode=1")
   (action 1 precombat-main A cast "Glacial Stalker" ())
@@ -1144,8 +1254,11 @@
 ; Roshan, Hidden Magister: Other creatures you control are Assassins in addition to their other
 ; types. Face-down creatures you control have menace. Whenever a permanent you control is turned
 ; face up, you draw a card and you lose 1 life.
-(test "Roshan, Hidden Magister: the Bears is an Assassin, the opponent's not; the face-down creature has menace; turned face up, a card and 1 life"
-  (player A (hand "Glacial Stalker" "Expose the Culprit") (battlefield "Roshan, Hidden Magister" "Grizzly Bears" "Island" "Island" "Island" "Island" "Mountain"))
+(test
+  "Roshan, Hidden Magister: the Bears is an Assassin, the opponent's not; the face-down creature has menace; turned face up, a card and 1 life"
+  (player A (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Roshan, Hidden Magister" "Grizzly Bears" "Island" "Island" "Island" "Island"
+      "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A "mode=1")
   (action 1 precombat-main A cast "Glacial Stalker" ())
@@ -1163,7 +1276,8 @@
 
 ; Tunnel Tipster: At the beginning of your end step, if a face-down creature entered the
 ; battlefield under your control this turn, put a +1/+1 counter on this creature.
-(test "Tunnel Tipster: a counter at the end of the turn a face-down creature entered, none the next turn of yours"
+(test
+  "Tunnel Tipster: a counter at the end of the turn a face-down creature entered, none the next turn of yours"
   (player A (hand "Glacial Stalker") (battlefield "Tunnel Tipster" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Glacial Stalker" ())
@@ -1177,7 +1291,8 @@
 ; face up. If you can't, exile it, then you may cast the exiled card without paying its mana
 ; cost." Whenever an Assassin you control deals combat damage to an opponent, cloak the top card
 ; of that player's library.
-(test "Etrata, Deadly Fugitive: its combat damage cloaks the opponent's top card under your control, a 2/2 with ward"
+(test
+  "Etrata, Deadly Fugitive: its combat damage cloaks the opponent's top card under your control, a 2/2 with ward"
   (player A (battlefield "Etrata, Deadly Fugitive"))
   (player B (library "Grizzly Bears"))
   (action 1 declare-attackers A attack "Etrata, Deadly Fugitive")
@@ -1188,7 +1303,8 @@
   (assert library B 40)
   (stop 1 postcombat-main))
 (test "Etrata, Deadly Fugitive: the granted ability turns your face-down Stalker face up"
-  (player A (hand "Glacial Stalker") (battlefield "Etrata, Deadly Fugitive" "Island" "Island" "Island" "Island" "Swamp"))
+  (player A (hand "Glacial Stalker")
+    (battlefield "Etrata, Deadly Fugitive" "Island" "Island" "Island" "Island" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Glacial Stalker" ())
   (action 1 precombat-main A wait)
@@ -1197,7 +1313,8 @@
   (assert pt A "Glacial Stalker" 4 5)
   (assert permanents A "" 0)
   (stop 3 beginning-of-combat))
-(test "Etrata, Deadly Fugitive: a cloaked Bolt can't be turned face up: exiled and cast for free at the opponent"
+(test
+  "Etrata, Deadly Fugitive: a cloaked Bolt can't be turned face up: exiled and cast for free at the opponent"
   (player A (battlefield "Etrata, Deadly Fugitive" "Island" "Island" "Swamp" "Swamp"))
   (player B (library "Lightning Bolt"))
   (choice A yes)
@@ -1214,7 +1331,8 @@
 ; exile target creature that player controls and put a hit counter on that card. That player
 ; loses the game if they own three or more exiled cards with hit counters on them. Etrata's
 ; owner shuffles Etrata into their library.
-(test "Etrata, the Silencer: unblockable; the Bears exiled and Etrata shuffled into the library; the game goes on with one hit"
+(test
+  "Etrata, the Silencer: unblockable; the Bears exiled and Etrata shuffled into the library; the game goes on with one hit"
   (player A (battlefield "Etrata, the Silencer"))
   (player B (battlefield "Grizzly Bears" "Hill Giant"))
   (target A "Grizzly Bears")
@@ -1227,7 +1345,8 @@
   (assert permanents B "Hill Giant" 1)
   (assert hand B - 1)
   (stop 2 postcombat-main))
-(test "Etrata, the Silencer: the player has no creature: no target, Etrata stays and isn't shuffled (ruling)"
+(test
+  "Etrata, the Silencer: the player has no creature: no target, Etrata stays and isn't shuffled (ruling)"
   (player A (battlefield "Etrata, the Silencer"))
   (player B)
   (action 1 declare-attackers A attack "Etrata, the Silencer")
@@ -1256,8 +1375,11 @@
 ; Cryptic Pursuit: Whenever you cast an instant or sorcery spell from your hand, manifest the top
 ; card of your library. Whenever a face-down creature you control dies, exile it if it's an
 ; instant or sorcery card. You may cast that card until the end of your next turn.
-(test "Cryptic Pursuit: Bolt from the hand manifests the top card; a manifested Shock that dies is exiled and cast"
-  (player A (hand "Lightning Bolt") (battlefield "Cryptic Pursuit" "Mountain" "Mountain") (library "Shock"))
+(test
+  "Cryptic Pursuit: Bolt from the hand manifests the top card; a manifested Shock that dies is exiled and cast"
+  (player A (hand "Lightning Bolt")
+    (battlefield "Cryptic Pursuit" "Mountain" "Mountain")
+    (library "Shock"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A wait)
@@ -1351,7 +1473,9 @@
 ; from your graveyard to the battlefield. Put a +2/+2 counter on that creature if the exiled
 ; creature was a Thrull.
 (test "Soul Exchange: a Thrull exiled: the Giant returns with a +2/+2 counter"
-  (player A (hand "Soul Exchange") (battlefield "Blood Pet" "Grizzly Bears" "Swamp" "Swamp") (graveyard "Hill Giant"))
+  (player A (hand "Soul Exchange")
+    (battlefield "Blood Pet" "Grizzly Bears" "Swamp" "Swamp")
+    (graveyard "Hill Giant"))
   (player B)
   (choice A "Blood Pet")
   (action 1 precombat-main A cast "Soul Exchange" ("Hill Giant"))
@@ -1361,7 +1485,9 @@
   (assert pt A "Hill Giant" 5 5)
   (stop 1 beginning-of-combat))
 (test "Soul Exchange: the Bears exiled: the Giant returns without a counter"
-  (player A (hand "Soul Exchange") (battlefield "Blood Pet" "Grizzly Bears" "Swamp" "Swamp") (graveyard "Hill Giant"))
+  (player A (hand "Soul Exchange")
+    (battlefield "Blood Pet" "Grizzly Bears" "Swamp" "Swamp")
+    (graveyard "Hill Giant"))
   (player B)
   (choice A "Grizzly Bears")
   (action 1 precombat-main A cast "Soul Exchange" ("Hill Giant"))
@@ -1371,7 +1497,8 @@
   (stop 1 beginning-of-combat))
 
 ; Lu Xun, Scholar General: Horsemanship. Whenever Lu Xun deals damage to an opponent, you may draw a card.
-(test "Lu Xun, Scholar General: a block by a creature without horsemanship is refused; 1 damage and a card"
+(test
+  "Lu Xun, Scholar General: a block by a creature without horsemanship is refused; 1 damage and a card"
   (player A (battlefield "Lu Xun, Scholar General"))
   (player B (battlefield "Grizzly Bears"))
   (choice A yes)
@@ -1390,7 +1517,8 @@
   (stop 1 postcombat-main))
 
 ; Herald of Hoofbeats: Horsemanship. Other Knights you control have horsemanship.
-(test "Herald of Hoofbeats: your White Knight has horsemanship and can't be blocked by the Bears; the opponent's Knight hasn't"
+(test
+  "Herald of Hoofbeats: your White Knight has horsemanship and can't be blocked by the Bears; the opponent's Knight hasn't"
   (player A (battlefield "Herald of Hoofbeats" "White Knight" "Grizzly Bears"))
   (player B (battlefield "Grizzly Bears" "Silver Knight"))
   (action 1 declare-attackers A attack "White Knight")
@@ -1422,7 +1550,8 @@
 
 ; Sidar Kondo of Jamuraa: Flanking. Creatures your opponents control without flying or reach can't
 ; block creatures with power 2 or less.
-(test "Sidar Kondo of Jamuraa: the Bears can't block the 2/1 Lions, the Ogre can block the 3/3 Giant"
+(test
+  "Sidar Kondo of Jamuraa: the Bears can't block the 2/1 Lions, the Ogre can block the 3/3 Giant"
   (player A (battlefield "Sidar Kondo of Jamuraa" "Savannah Lions" "Hill Giant"))
   (player B (battlefield "Grizzly Bears" "Gray Ogre"))
   (action 1 declare-attackers A attack "Savannah Lions")
@@ -1447,7 +1576,8 @@
 ; Thief of Hope: Whenever you cast a Spirit or Arcane spell, target opponent loses 1 life and you
 ; gain 1 life. Soulshift 2.
 (test "Thief of Hope: a Spirit spell and an Arcane spell drain 1 each; a Bear nothing"
-  (player A (hand "Bile Urchin" "Quiet Purity" "Grizzly Bears") (battlefield "Thief of Hope" "Swamp" "Plains" "Forest" "Forest" "Forest"))
+  (player A (hand "Bile Urchin" "Quiet Purity" "Grizzly Bears")
+    (battlefield "Thief of Hope" "Swamp" "Plains" "Forest" "Forest" "Forest"))
   (player B (battlefield "Secret Plans"))
   (action 1 precombat-main A cast "Bile Urchin" ())
   (action 1 precombat-main A wait)
@@ -1472,8 +1602,11 @@
 
 ; Elder Pine of Jukai: Whenever you cast a Spirit or Arcane spell, reveal the top three cards of
 ; your library. Put all land cards revealed this way into your hand and the rest on the bottom.
-(test "Elder Pine of Jukai: a Spirit cast: the land of the top three to the hand, the others to the bottom"
-  (player A (hand "Bile Urchin") (battlefield "Elder Pine of Jukai" "Swamp") (library "Grizzly Bears" "Forest" "Hill Giant"))
+(test
+  "Elder Pine of Jukai: a Spirit cast: the land of the top three to the hand, the others to the bottom"
+  (player A (hand "Bile Urchin")
+    (battlefield "Elder Pine of Jukai" "Swamp")
+    (library "Grizzly Bears" "Forest" "Hill Giant"))
   (player B)
   (action 1 precombat-main A cast "Bile Urchin" ())
   (action 1 precombat-main A wait)
@@ -1506,8 +1639,11 @@
 ; Hidetsugu Consumes All: I — Destroy each nonland permanent with mana value 1 or less.
 ; II — Exile all graveyards. III — Exile this Saga, then return it to the battlefield transformed.
 ; Vessel of the All-Consuming: 3/3 Trample.
-(test "Hidetsugu Consumes All: I destroys Memnite and the Elves, not the Bears nor lands; II exiles both graveyards; III a 3/3 Vessel"
-  (player A (hand "Hidetsugu Consumes All") (battlefield "Memnite" "Swamp" "Mountain" "Mountain") (graveyard "Grizzly Bears"))
+(test
+  "Hidetsugu Consumes All: I destroys Memnite and the Elves, not the Bears nor lands; II exiles both graveyards; III a 3/3 Vessel"
+  (player A (hand "Hidetsugu Consumes All")
+    (battlefield "Memnite" "Swamp" "Mountain" "Mountain")
+    (graveyard "Grizzly Bears"))
   (player B (battlefield "Llanowar Elves" "Grizzly Bears" "Forest"))
   (action 1 precombat-main A cast "Hidetsugu Consumes All" ())
   (action 1 precombat-main A wait)
@@ -1526,8 +1662,10 @@
 ; Summon: Primal Odin: I — Destroy target creature an opponent controls. II — This creature gains
 ; "Whenever this creature deals combat damage to a player, that player loses the game."
 ; III — Draw two cards. Each player loses 2 life.
-(test "Summon: Primal Odin: I destroys the opponent's Giant; at II its combat damage makes them lose"
-  (player A (hand "Summon: Primal Odin") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Summon: Primal Odin: I destroys the opponent's Giant; at II its combat damage makes them lose"
+  (player A (hand "Summon: Primal Odin")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Hill Giant"))
   (target A "Hill Giant")
   (action 1 precombat-main A cast "Summon: Primal Odin" ())
@@ -1543,7 +1681,8 @@
 ; the beginning of your end step, draw a card, then discard a card. Then if there are fifteen or
 ; more artifact cards in your graveyard, target opponent loses the game.
 (test "Mirrodin Besieged: Mirran: Memnite cast makes a Myr, a Bear not; no loot at the end step"
-  (player A (hand "Mirrodin Besieged" "Memnite" "Grizzly Bears") (battlefield "Island" "Island" "Island" "Forest" "Forest"))
+  (player A (hand "Mirrodin Besieged" "Memnite" "Grizzly Bears")
+    (battlefield "Island" "Island" "Island" "Forest" "Forest"))
   (player B)
   (choice A "Mirran")
   (action 1 precombat-main A cast "Mirrodin Besieged" ())
@@ -1555,8 +1694,18 @@
   (assert permanents A "Myr" 1)
   (assert hand A - 0)
   (stop 2 precombat-main))
-(test "Mirrodin Besieged: Phyrexian: a loot at the end step; with fifteen artifact cards in the graveyard the opponent loses"
-  (player A (hand "Mirrodin Besieged") (battlefield "Island" "Island" "Island") (graveyard "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
+(test
+  "Mirrodin Besieged: Phyrexian: a loot at the end step; with fifteen artifact cards in the graveyard the opponent loses"
+  (player A (hand "Mirrodin Besieged")
+    (battlefield "Island" "Island" "Island")
+    (graveyard "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"))
   (player B)
   (choice A "Phyrexian")
   (action 1 precombat-main A cast "Mirrodin Besieged" ())
@@ -1565,7 +1714,15 @@
   (assert hand B - 0)
   (stop 2 postcombat-main))
 (test "Mirrodin Besieged: Phyrexian with fourteen: the loot only"
-  (player A (hand "Mirrodin Besieged") (battlefield "Island" "Island" "Island") (graveyard "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
+  (player A (hand "Mirrodin Besieged")
+    (battlefield "Island" "Island" "Island")
+    (graveyard "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"))
   (player B)
   (choice A "Phyrexian")
   (action 1 precombat-main A cast "Mirrodin Besieged" ())
@@ -1646,7 +1803,8 @@
 ; deals combat damage to you, remove a point counter. Whenever a creature you control deals combat
 ; damage to an opponent, put a point counter on this artifact. Then if it has ten or more, remove
 ; them all and that player loses the game.
-(test "Strixhaven Stadium: its mana ability a counter, the Bears' combat damage another; the opponent's Giant's damage removes one"
+(test
+  "Strixhaven Stadium: its mana ability a counter, the Bears' combat damage another; the opponent's Giant's damage removes one"
   (player A (hand "Grizzly Bears") (battlefield "Strixhaven Stadium" "Forest" "Savannah Lions"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Grizzly Bears" ())
@@ -1662,7 +1820,8 @@
 ; Frodo, Sauron's Bane: {W/B}{W/B}: If Frodo is a Citizen, it becomes a Halfling Scout with base
 ; power and toughness 2/3 and lifelink. {B}{B}{B}: If Frodo is a Scout, it becomes a Halfling Rogue
 ; with "Whenever this creature deals combat damage to a player, …"
-(test "Frodo, Sauron's Bane: {B}{B}{B} as a Citizen does nothing; {W/B}{W/B}: a 2/3 Scout with lifelink; then {B}{B}{B}: a Rogue, no longer a Scout"
+(test
+  "Frodo, Sauron's Bane: {B}{B}{B} as a Citizen does nothing; {W/B}{W/B}: a 2/3 Scout with lifelink; then {B}{B}{B}: a Rogue, no longer a Scout"
   (player A (battlefield "Frodo, Sauron's Bane" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A activate "{B}{B}{B}" ())
@@ -1687,7 +1846,8 @@
 ; counter on this enchantment. When there are nine or more incarnation counters on it, exile it.
 ; When it leaves the battlefield, you lose the game. (These failed at first: the card's prevention
 ; wasn't per source, as the ruling asks; fixed with `:source`.)
-(test "Nine Lives: Bolt prevented, one counter for 3 damage; two attackers at once, two more (ruling)"
+(test
+  "Nine Lives: Bolt prevented, one counter for 3 damage; two attackers at once, two more (ruling)"
   (player A (battlefield "Nine Lives"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain" "Grizzly Bears" "Savannah Lions"))
   (action 2 precombat-main B cast "Lightning Bolt" ((player A)))
@@ -1700,7 +1860,13 @@
   (stop 3 postcombat-main))
 (test "Nine Lives: nine attackers at once, nine counters: exiled, the game is lost"
   (player A (battlefield "Nine Lives"))
-  (player B (battlefield "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions"))
+  (player B
+    (battlefield "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"))
   (action 2 declare-attackers B attack "Savannah Lions")
   (action 2 declare-attackers B attack "Savannah Lions")
   (action 2 declare-attackers B attack "Savannah Lions")
@@ -1716,7 +1882,12 @@
   (stop 3 postcombat-main))
 (test "Nine Lives: eight attackers, eight counters: it stays and the game goes on"
   (player A (battlefield "Nine Lives"))
-  (player B (battlefield "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions"))
+  (player B
+    (battlefield "Savannah Lions" "Savannah Lions" "Savannah Lions" "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"
+      "Savannah Lions"))
   (action 2 declare-attackers B attack "Savannah Lions")
   (action 2 declare-attackers B attack "Savannah Lions")
   (action 2 declare-attackers B attack "Savannah Lions")

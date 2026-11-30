@@ -6,5 +6,6 @@
   (pt 3 2)
   ; When this creature enters, destroy target creature or planeswalker an opponent controls that was dealt damage this turn.
   (triggered (enters x (is this))
-    (target t (permanents (and (or creature planeswalker) (controlled-by (opponents)) damaged-this-turn)))
+    (target t
+      (permanents (and (or creature planeswalker) (controlled-by (opponents)) damaged-this-turn)))
     (destroy t)))

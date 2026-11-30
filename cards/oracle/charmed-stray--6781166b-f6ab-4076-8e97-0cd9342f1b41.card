@@ -8,4 +8,6 @@
   (keyword lifelink)
   ; When this creature enters, put a +1/+1 counter on each other creature you control named Charmed Stray.
   (triggered (enters x (is this))
-    (put-counters (permanents (and creature (controlled-by you) other (name "Charmed Stray"))) +1/+1 1)))
+    (put-counters (permanents (and creature (controlled-by you) other (name "Charmed Stray")))
+      +1/+1
+      1)))

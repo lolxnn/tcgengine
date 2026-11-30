@@ -3,4 +3,6 @@
   (cost {2})
   (types artifact)
   ; {3}, {T}: Untap target creature.
-  (activated (cost {3} (tap)) (target t creature-permanent) (untap t)))
+  (activated (cost {3} (tap))
+    (target t creature-permanent)
+    (untap t)))

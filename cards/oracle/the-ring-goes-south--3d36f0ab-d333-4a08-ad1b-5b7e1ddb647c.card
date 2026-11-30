@@ -8,9 +8,10 @@
   (spell
     (the-ring-tempts-you)
     (let n (count (permanents (and creature (supertype legendary) (controlled-by you)))))
-    (as cs (for-each c (cards-in you library)
-      (let upto (library-until you (is c)))
-      (if (< (count (objects library (and land (not (is c)) (is upto)))) n) (yield c))))
+    (as cs
+      (for-each c (cards-in you library)
+        (let upto (library-until you (is c)))
+        (if (< (count (objects library (and land (not (is c)) (is upto)))) n) (yield c))))
     (reveal cs)
     (let lands (objects library (and (is cs) land)))
     (let rest (objects library (and (is cs) (not land))))

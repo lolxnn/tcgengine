@@ -8,5 +8,6 @@
   (keyword deathtouch)
   ; This creature enters with a +1/+1 counter on it if a creature died this turn.
   (static
-    (replace (enters h (is this)) :if (> (this-turn (dies d creature)) 0)
+    (replace (enters h (is this))
+      :if (> (this-turn (dies d creature)) 0)
       (modify (with-counters +1/+1 1)))))

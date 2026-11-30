@@ -127,4 +127,10 @@ fn the_protocol_answers_initialize_and_publishes_diagnostics() {
     let h = s.handle(&json!({"jsonrpc": "2.0", "id": 2, "method": "textDocument/hover",
         "params": {"textDocument": {"uri": uri}, "position": {"line": 0, "character": 11}}}));
     assert!(h[0]["result"]["contents"]["value"].as_str().unwrap().contains("(pt"), "{h:?}");
+    // Formatting: one edit with the canonical layout.
+    s.handle(&json!({"jsonrpc": "2.0", "method": "textDocument/didChange",
+        "params": {"textDocument": {"uri": uri}, "contentChanges": [{"text": "(card \"X\"   (types creature) (pt 1 1))"}]}}));
+    let f = s.handle(&json!({"jsonrpc": "2.0", "id": 3, "method": "textDocument/formatting",
+        "params": {"textDocument": {"uri": uri}, "options": {"tabSize": 2, "insertSpaces": true}}}));
+    assert_eq!(f[0]["result"][0]["newText"], "(card \"X\"\n  (types creature)\n  (pt 1 1))\n");
 }

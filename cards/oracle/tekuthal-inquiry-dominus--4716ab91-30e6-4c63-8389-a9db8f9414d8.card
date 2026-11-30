@@ -10,6 +10,9 @@
   ; If you would proliferate, proliferate twice instead.
   (static (affect you (repeat-action proliferate 2)))
   ; {1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers you control: Put an indestructible counter on Tekuthal. ({U/P} can be paid with either {U} or 2 life.)
-  (activated
-    (cost {1}{U/P}{U/P} (remove-counters-from (permanents (and (or artifact creature planeswalker) other (controlled-by you))) 3))
+  (activated (cost {1}{U/P}{U/P}
+      (remove-counters-from (permanents (and (or artifact creature planeswalker)
+            other
+            (controlled-by you)))
+        3))
     (put-counters this indestructible 1)))

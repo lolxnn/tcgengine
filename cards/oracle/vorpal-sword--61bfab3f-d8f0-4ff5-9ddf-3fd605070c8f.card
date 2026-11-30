@@ -9,8 +9,10 @@
   (activated (cost {5}{B}{B}{B})
     (effect :end-of-turn
       (affect this
-        (add-ability
-          (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+        (add-ability (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players))
+              :combat)
             (lose-game p))))))
   ; Equip {B}{B}
-  (activated (cost {B}{B}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {B}{B}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

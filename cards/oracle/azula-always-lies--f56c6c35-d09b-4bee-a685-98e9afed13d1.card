@@ -8,5 +8,9 @@
   ; • Put a +1/+1 counter on target creature.
   (spell
     (choose-one :one-or-more
-      (mode (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -1 -1))))
-      (mode (target u creature-permanent) (put-counters u +1/+1 1)))))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt -1 -1))))
+      (mode
+        (target u creature-permanent)
+        (put-counters u +1/+1 1)))))

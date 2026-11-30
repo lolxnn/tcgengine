@@ -13,5 +13,8 @@
     ; 111.10x Heartwood: a red and green Heartwood artifact token with "{T}: Add {R} or {G}."
     (spell
       (create-tokens 1
-        (token "Heartwood" (types artifact) (subtypes heartwood) (colors red green)
+        (token "Heartwood"
+          (types artifact)
+          (subtypes heartwood)
+          (colors red green)
           (activated (cost (tap)) (add-mana you (one-of R G))))))))

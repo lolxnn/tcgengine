@@ -8,6 +8,5 @@
   (keyword flying)
   (keyword haste)
   ; When you cast your commander, return this card from your graveyard to the battlefield.
-  (triggered (casts s (and commander (owned-by you)) :by you)
-    :zone graveyard
+  (triggered (casts s (and commander (owned-by you)) :by you) :zone graveyard
     (move this :to battlefield)))

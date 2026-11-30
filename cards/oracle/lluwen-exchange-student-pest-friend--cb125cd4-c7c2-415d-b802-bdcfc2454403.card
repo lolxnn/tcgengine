@@ -8,13 +8,16 @@
   ; Lluwen enters prepared.
   (static (replace (enters h (is this)) (modify prepared)))
   ; Exile a creature card from your graveyard: Lluwen becomes prepared. Activate only as a sorcery.
-  (activated (cost (exile-from c (cards-in you graveyard creature))) :sorcery
-    (prepare this))
+  (activated (cost (exile-from c (cards-in you graveyard creature))) :sorcery (prepare this))
   (prepare-spell "Pest Friend"
     (cost {B/G})
     (types sorcery)
     ; Create a 1/1 black and green Pest creature token with "Whenever this token attacks, you gain 1 life."
     (spell
       (create-tokens 1
-        (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+        (token "Pest"
+          (types creature)
+          (subtypes pest)
+          (colors black green)
+          (pt 1 1)
           (triggered (attacks a (is this)) (gain-life you 1)))))))

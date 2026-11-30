@@ -7,4 +7,6 @@
     (target t (spells (or artifact creature planeswalker)))
     (let p (controller-of t))
     (counter t)
-    (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying)) :under p)))
+    (create-tokens 1
+      (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying))
+      :under p)))

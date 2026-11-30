@@ -1,6 +1,11 @@
 ; Wild-Magic Sorcerer
-(test "Wild-Magic Sorcerer: a spell from hand doesn't count; the first spell from exile has cascade (ruling), the second doesn't"
-  (player A (hand "Mountain" "Mountain" "Shock") (library "Memnite" "Forest" "Krenko's Command" "Dragon Fodder") (battlefield "Wild-Magic Sorcerer" "Valakut Exploration" "Exploration" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Wild-Magic Sorcerer: a spell from hand doesn't count; the first spell from exile has cascade (ruling), the second doesn't"
+  (player A (hand "Mountain" "Mountain" "Shock")
+    (library "Memnite" "Forest" "Krenko's Command" "Dragon Fodder")
+    (battlefield "Wild-Magic Sorcerer" "Valakut Exploration" "Exploration" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
@@ -21,8 +26,13 @@
   (assert library A 41)
   (assert exile - "Forest" 0)
   (stop 1 beginning-of-combat))
-(test "Wild-Magic Sorcerer: coming after a spell cast from exile, it gives the next one no cascade that turn (ruling)"
-  (player A (hand "Mountain" "Mountain" "Wild-Magic Sorcerer") (library "Memnite" "Krenko's Command" "Dragon Fodder") (battlefield "Valakut Exploration" "Exploration" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Wild-Magic Sorcerer: coming after a spell cast from exile, it gives the next one no cascade that turn (ruling)"
+  (player A (hand "Mountain" "Mountain" "Wild-Magic Sorcerer")
+    (library "Memnite" "Krenko's Command" "Dragon Fodder")
+    (battlefield "Valakut Exploration" "Exploration" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
@@ -39,8 +49,12 @@
   (assert permanents A "Memnite" 0)
   (assert library A 41)
   (stop 1 beginning-of-combat))
-(test "Wild-Magic Sorcerer: two of them, two cascades (702.85c); the spell countered, both still resolve (ruling); the spells they cast don't cascade"
-  (player A (hand "Mountain") (library "Memnite" "Ornithopter" "Dragon Fodder") (battlefield "Wild-Magic Sorcerer" "Wild-Magic Sorcerer" "Valakut Exploration" "Mountain" "Mountain"))
+(test
+  "Wild-Magic Sorcerer: two of them, two cascades (702.85c); the spell countered, both still resolve (ruling); the spells they cast don't cascade"
+  (player A (hand "Mountain")
+    (library "Memnite" "Ornithopter" "Dragon Fodder")
+    (battlefield "Wild-Magic Sorcerer" "Wild-Magic Sorcerer" "Valakut Exploration" "Mountain"
+      "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
@@ -54,8 +68,12 @@
   (assert library A 40)
   (stop 1 beginning-of-combat))
 ; Cultivator Colossus
-(test "Cultivator Colossus: the process repeats with a land just drawn; Valakut Exploration's triggers wait for the whole ability (ruling); two damage at the end step"
-  (player A (hand "Cultivator Colossus" "Forest" "Opt") (library "Shock" "Shock" "Opt" "Island") (battlefield "Valakut Exploration" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Cultivator Colossus: the process repeats with a land just drawn; Valakut Exploration's triggers wait for the whole ability (ruling); two damage at the end step"
+  (player A (hand "Cultivator Colossus" "Forest" "Opt")
+    (library "Shock" "Shock" "Opt" "Island")
+    (battlefield "Valakut Exploration" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"))
   (player B)
   (choice A "Forest")
   (choice A "Island")
@@ -72,8 +90,11 @@
   (assert life B 18)
   (assert graveyard A "Shock" 2)
   (stop 2 upkeep))
-(test "Cultivator Colossus: Dryad Arbor is a land card, put in tapped; declining then ends the process, a land still in hand"
-  (player A (hand "Cultivator Colossus" "Forest" "Dryad Arbor") (library "Opt") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Cultivator Colossus: Dryad Arbor is a land card, put in tapped; declining then ends the process, a land still in hand"
+  (player A (hand "Cultivator Colossus" "Forest" "Dryad Arbor")
+    (library "Opt")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "Dryad Arbor")
   (choice A no)
@@ -86,8 +107,10 @@
   (assert pt A "Cultivator Colossus" 8 8)
   (stop 1 beginning-of-combat))
 ; Malcolm, Alluring Scoundrel
-(test "Malcolm, Alluring Scoundrel: no free cast with two counters; with four, the instant front of a modal double-faced card; with five, a Pathway isn't played (ruling)"
-  (player A (hand "Forest" "Forest" "Dragon Fodder" "Fell the Profane" "Clearwater Pathway") (battlefield "Malcolm, Alluring Scoundrel" "Reliquary Tower"))
+(test
+  "Malcolm, Alluring Scoundrel: no free cast with two counters; with four, the instant front of a modal double-faced card; with five, a Pathway isn't played (ruling)"
+  (player A (hand "Forest" "Forest" "Dragon Fodder" "Fell the Profane" "Clearwater Pathway")
+    (battlefield "Malcolm, Alluring Scoundrel" "Reliquary Tower"))
   (player B (battlefield "Grizzly Bears"))
   (choice A "Forest")
   (choice A "Dragon Fodder")
@@ -112,8 +135,10 @@
   (assert permanents A - 2)
   (assert life B 10)
   (stop 9 end))
-(test "Malcolm, Alluring Scoundrel: destroyed in response with four counters, it still draws, discards and casts the sorcery (ruling)"
-  (player A (hand "Forest" "Forest" "Forest" "Forest" "Dragon Fodder") (battlefield "Malcolm, Alluring Scoundrel" "Reliquary Tower"))
+(test
+  "Malcolm, Alluring Scoundrel: destroyed in response with four counters, it still draws, discards and casts the sorcery (ruling)"
+  (player A (hand "Forest" "Forest" "Forest" "Forest" "Dragon Fodder")
+    (battlefield "Malcolm, Alluring Scoundrel" "Reliquary Tower"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (choice A "Forest")
   (choice A "Forest")
@@ -133,8 +158,16 @@
   (assert life B 10)
   (stop 9 end))
 ; Aetherworks Marvel
-(test "Aetherworks Marvel: not with five energy, yes after a sixth permanent; from six cards the instant front of a modal double-faced card is cast, a Pathway isn't played"
-  (player A (hand "Day of Judgment") (library "Fell the Profane" "Clearwater Pathway" "Forest" "Island" "Swamp" "Wastes" "Opt") (battlefield "Aetherworks Marvel" "Lotus Petal" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Aetherworks Marvel: not with five energy, yes after a sixth permanent; from six cards the instant front of a modal double-faced card is cast, a Pathway isn't played"
+  (player A (hand "Day of Judgment")
+    (library "Fell the Profane" "Clearwater Pathway" "Forest" "Island" "Swamp" "Wastes" "Opt")
+    (battlefield "Aetherworks Marvel" "Lotus Petal" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B (hand "Grizzly Bears") (battlefield "Memnite" "Forest" "Forest"))
   (target A "Grizzly Bears")
   (action 1 precombat-main A cast "Day of Judgment" ())
@@ -153,8 +186,13 @@
   (assert library A 45)
   (stop 3 beginning-of-combat))
 ; Frostcliff Siege
-(test "Frostcliff Siege: Jeskai, two creatures dealing combat damage together draw one card; Temur, +1/+0, trample and haste for yours only"
-  (player A (hand "Frostcliff Siege" "Frostcliff Siege" "Grizzly Bears") (battlefield "Memnite" "Ornithopter" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+(test
+  "Frostcliff Siege: Jeskai, two creatures dealing combat damage together draw one card; Temur, +1/+0, trample and haste for yours only"
+  (player A (hand "Frostcliff Siege" "Frostcliff Siege" "Grizzly Bears")
+    (battlefield "Memnite" "Ornithopter" "Island" "Island" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Memnite"))
   (choice A "X=0")
   (choice A "X=1")
@@ -177,8 +215,11 @@
   (assert hand A - 1)
   (stop 1 end))
 ; Giada, Font of Hope, Corpsejack Menace
-(test "Giada, Font of Hope: her mana isn't for a sorcery; Angels enter with a counter for each Angel already there, doubled by Corpsejack Menace; the opponent's doesn't"
-  (player A (hand "Akroma's Vengeance" "Serra Angel" "Serra Angel") (battlefield "Giada, Font of Hope" "Corpsejack Menace" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Giada, Font of Hope: her mana isn't for a sorcery; Angels enter with a counter for each Angel already there, doubled by Corpsejack Menace; the opponent's doesn't"
+  (player A (hand "Akroma's Vengeance" "Serra Angel" "Serra Angel")
+    (battlefield "Giada, Font of Hope" "Corpsejack Menace" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (hand "Serra Angel") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A check "Cast Akroma's Vengeance" no)
   (action 1 precombat-main A cast "Serra Angel" ())
@@ -194,8 +235,11 @@
   (assert pt A "Giada, Font of Hope" 2 2)
   (stop 3 beginning-of-combat))
 ; Patriarch's Bidding, Giada
-(test "Patriarch's Bidding: two Angels entering together each get one counter for Giada, not for each other; the other player's type counts for your graveyard too (ruling)"
-  (player A (hand "Patriarch's Bidding") (graveyard "Serra Angel" "Serra Angel" "Grizzly Bears" "Memnite") (battlefield "Giada, Font of Hope" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Patriarch's Bidding: two Angels entering together each get one counter for Giada, not for each other; the other player's type counts for your graveyard too (ruling)"
+  (player A (hand "Patriarch's Bidding")
+    (graveyard "Serra Angel" "Serra Angel" "Grizzly Bears" "Memnite")
+    (battlefield "Giada, Font of Hope" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Serra Angel" "Centaur Courser"))
   (choice A "Angel")
   (choice B "Bear")
@@ -210,7 +254,8 @@
   (assert graveyard B "Centaur Courser" 1)
   (stop 1 beginning-of-combat))
 ; Valakut Exploration
-(test "Valakut Exploration: destroyed, the exiled card stays exiled and playable on a later turn; no damage at the end step (ruling)"
+(test
+  "Valakut Exploration: destroyed, the exiled card stays exiled and playable on a later turn; no damage at the end step (ruling)"
   (player A (hand "Forest") (library "Shock") (battlefield "Valakut Exploration" "Mountain"))
   (player B (hand "Naturalize") (battlefield "Forest" "Forest"))
   (action 1 precombat-main A land "Forest")
@@ -224,8 +269,11 @@
   (assert life B 18)
   (assert graveyard A "Shock" 1)
   (stop 3 draw))
-(test "Valakut Exploration: an exiled land isn't played without a land play; a card cast in response to the end step trigger isn't counted (rulings)"
-  (player A (hand "Mountain" "Mountain") (library "Swamp" "Shock") (battlefield "Valakut Exploration" "Exploration"))
+(test
+  "Valakut Exploration: an exiled land isn't played without a land play; a card cast in response to the end step trigger isn't counted (rulings)"
+  (player A (hand "Mountain" "Mountain")
+    (library "Swamp" "Shock")
+    (battlefield "Valakut Exploration" "Exploration"))
   (player B)
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
@@ -240,7 +288,8 @@
   (assert graveyard A "Shock" 1)
   (stop 2 upkeep))
 ; Arid Archway
-(test "Arid Archway: with no other land it returns itself and doesn't surveil (ruling); returning another Desert it surveils 1"
+(test
+  "Arid Archway: with no other land it returns itself and doesn't surveil (ruling); returning another Desert it surveils 1"
   (player A (hand "Arid Archway" "Scavenger Grounds") (library "Opt" "Island" "Shock"))
   (player B)
   (action 1 precombat-main A land "Arid Archway")
@@ -258,8 +307,16 @@
   (assert graveyard A "Opt" 1)
   (stop 5 beginning-of-combat))
 ; Meren of Clan Nel Toth
-(test "Meren of Clan Nel Toth: leaving with two creatures, two experience (ruling), not for the opponent's; a card of mana value 2 comes back, one of 3 goes to hand"
-  (player A (hand "Day of Judgment" "Meren of Clan Nel Toth") (graveyard "Grizzly Bears" "Centaur Courser") (battlefield "Meren of Clan Nel Toth" "Memnite" "Ornithopter" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp" "Forest" "Forest"))
+(test
+  "Meren of Clan Nel Toth: leaving with two creatures, two experience (ruling), not for the opponent's; a card of mana value 2 comes back, one of 3 goes to hand"
+  (player A (hand "Day of Judgment" "Meren of Clan Nel Toth")
+    (graveyard "Grizzly Bears" "Centaur Courser")
+    (battlefield "Meren of Clan Nel Toth" "Memnite" "Ornithopter" "Plains" "Plains" "Plains"
+      "Plains"
+      "Swamp"
+      "Swamp"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Serra Angel"))
   (target A "Grizzly Bears")
   (target A "Centaur Courser")
@@ -272,8 +329,10 @@
   (assert permanents A "Centaur Courser" 0)
   (stop 6 upkeep))
 ; Unstoppable Slasher
-(test "Unstoppable Slasher: half of 17 rounded up is 9; dead without counters it returns tapped with two stun counters, stays tapped, and dies for good with one"
-  (player A (hand "Murder" "Murder") (battlefield "Unstoppable Slasher" "Memnite" "Swamp" "Swamp" "Swamp"))
+(test
+  "Unstoppable Slasher: half of 17 rounded up is 9; dead without counters it returns tapped with two stun counters, stays tapped, and dies for good with one"
+  (player A (hand "Murder" "Murder")
+    (battlefield "Unstoppable Slasher" "Memnite" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 declare-attackers A attack "Unstoppable Slasher")
   (action 1 declare-attackers A attack "Memnite")
@@ -290,7 +349,8 @@
   (assert permanents A "Unstoppable Slasher" 0)
   (stop 3 beginning-of-combat))
 ; Goblin Welder
-(test "Goblin Welder: the artifact sacrificed in response, nothing returns (ruling); otherwise the opponent's Wellspring is sacrificed, they draw; an artifact and another player's card can't be welded"
+(test
+  "Goblin Welder: the artifact sacrificed in response, nothing returns (ruling); otherwise the opponent's Wellspring is sacrificed, they draw; an artifact and another player's card can't be welded"
   (player A (graveyard "Memnite") (battlefield "Goblin Welder"))
   (player B (hand "Shatter") (graveyard "Sol Ring") (battlefield "Lotus Petal" "Ichor Wellspring"))
   (action 1 precombat-main A activate "{T}" ("Lotus Petal" "Sol Ring"))
@@ -310,15 +370,18 @@
   (player B (graveyard "Sol Ring"))
   (action 1 precombat-main A check "{T}" no)
   (stop 1 beginning-of-combat))
-(test "Grab the Prize: not castable alone in hand, it can't be discarded to itself (601.2a); castable with another card"
+(test
+  "Grab the Prize: not castable alone in hand, it can't be discarded to itself (601.2a); castable with another card"
   (player A (hand "Grab the Prize") (battlefield "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A check "Cast Grab the Prize" no)
   (action 3 precombat-main A check "Cast Grab the Prize" yes)
   (stop 3 beginning-of-combat))
 ; Temur Battle Rage
-(test "Temur Battle Rage: ferocious as it resolves, trample stays though the 4-power creature dies; the blocker killed by first-strike damage, all normal damage goes to the player (rulings)"
-  (player A (hand "Temur Battle Rage") (battlefield "Grizzly Bears" "Serra Angel" "Mountain" "Mountain"))
+(test
+  "Temur Battle Rage: ferocious as it resolves, trample stays though the 4-power creature dies; the blocker killed by first-strike damage, all normal damage goes to the player (rulings)"
+  (player A (hand "Temur Battle Rage")
+    (battlefield "Grizzly Bears" "Serra Angel" "Mountain" "Mountain"))
   (player B (hand "Murder") (battlefield "Savannah Lions" "Swamp" "Swamp" "Swamp"))
   (action 1 declare-attackers A attack "Grizzly Bears")
   (action 1 declare-blockers B block "Savannah Lions" "Grizzly Bears")
@@ -333,8 +396,10 @@
   (assert life B 17)
   (stop 1 end))
 ; Sneak Attack
-(test "Sneak Attack: a creature blinked isn't sacrificed (ruling), another is; one put in during the end step stays until the next one; the blinked one has lost haste"
-  (player A (hand "Serra Angel" "Grizzly Bears" "Centaur Courser" "Cloudshift") (battlefield "Sneak Attack" "Mountain" "Mountain" "Mountain" "Plains"))
+(test
+  "Sneak Attack: a creature blinked isn't sacrificed (ruling), another is; one put in during the end step stays until the next one; the blinked one has lost haste"
+  (player A (hand "Serra Angel" "Grizzly Bears" "Centaur Courser" "Cloudshift")
+    (battlefield "Sneak Attack" "Mountain" "Mountain" "Mountain" "Plains"))
   (player B)
   (choice A "Serra Angel")
   (choice A "Grizzly Bears")
@@ -355,7 +420,8 @@
   (assert permanents A "Serra Angel" 1)
   (stop 3 upkeep))
 ; Twitching Doll
-(test "Twitching Doll: a mana ability without the stack (ruling); any counter counts, a +1/+1 one too; not at the upkeep"
+(test
+  "Twitching Doll: a mana ability without the stack (ruling); any counter counts, a +1/+1 one too; not at the upkeep"
   (player A (battlefield "Twitching Doll" "Ouroboroid"))
   (player B)
   (choice A "Green")
@@ -372,8 +438,13 @@
   (assert has A "Spider" "reach" yes)
   (stop 3 beginning-of-combat))
 ; Natural Order
-(test "Natural Order: the green creature is sacrificed though it is countered (ruling); with only a colorless creature it can't be cast"
-  (player A (hand "Natural Order" "Natural Order") (library "Terastodon") (battlefield "Memnite" "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Natural Order: the green creature is sacrificed though it is countered (ruling); with only a colorless creature it can't be cast"
+  (player A (hand "Natural Order" "Natural Order")
+    (library "Terastodon")
+    (battlefield "Memnite" "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
   (player B (hand "Counterspell") (battlefield "Llanowar Elves" "Island" "Island"))
   (action 1 precombat-main A cast "Natural Order" ())
   (check 1 precombat-main A (assert graveyard A "Grizzly Bears" 1))
@@ -385,8 +456,10 @@
   (assert library A 41)
   (stop 1 beginning-of-combat))
 ; Tortured Existence
-(test "Tortured Existence: the card to discard can't be the target (ruling); a creature card only; returned and discarded in turn"
-  (player A (hand "Grizzly Bears" "Opt" "Murder") (battlefield "Tortured Existence" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Tortured Existence: the card to discard can't be the target (ruling); a creature card only; returned and discarded in turn"
+  (player A (hand "Grizzly Bears" "Opt" "Murder")
+    (battlefield "Tortured Existence" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Memnite")
@@ -405,8 +478,10 @@
   (assert graveyard A "Memnite" 1)
   (stop 1 beginning-of-combat))
 ; Surrak and Goreclaw, Corpsejack Menace
-(test "Surrak and Goreclaw: a nontoken creature gets a counter, doubled by Corpsejack Menace, and haste this turn; tokens only trample"
-  (player A (hand "Grizzly Bears" "Dragon Fodder") (battlefield "Surrak and Goreclaw" "Corpsejack Menace" "Forest" "Forest" "Mountain" "Mountain"))
+(test
+  "Surrak and Goreclaw: a nontoken creature gets a counter, doubled by Corpsejack Menace, and haste this turn; tokens only trample"
+  (player A (hand "Grizzly Bears" "Dragon Fodder")
+    (battlefield "Surrak and Goreclaw" "Corpsejack Menace" "Forest" "Forest" "Mountain" "Mountain"))
   (player B (hand "Memnite") (battlefield "Ornithopter"))
   (action 1 precombat-main A cast "Dragon Fodder" ())
   (action 1 precombat-main A wait)
@@ -425,7 +500,8 @@
   (assert has A "Grizzly Bears" "haste" no)
   (stop 2 beginning-of-combat))
 ; Utvara Hellkite, Isshin
-(test "Utvara Hellkite: with Isshin two Dragons attacking make four; the tokens aren't attacking; the opponent's Hellkite makes none"
+(test
+  "Utvara Hellkite: with Isshin two Dragons attacking make four; the tokens aren't attacking; the opponent's Hellkite makes none"
   (player A (battlefield "Isshin, Two Heavens as One" "Utvara Hellkite" "Shivan Dragon" "Memnite"))
   (player B (battlefield "Utvara Hellkite"))
   (action 1 declare-attackers A attack "Utvara Hellkite")
@@ -437,8 +513,11 @@
   (assert life B 8)
   (stop 1 end))
 ; World Shaper
-(test "World Shaper: a Dryad Arbor that died with it and a Pathway come back tapped, a modal double-faced card with an instant front stays"
-  (player A (hand "Day of Judgment") (graveyard "Forest" "Fell the Profane" "Clearwater Pathway") (battlefield "World Shaper" "Dryad Arbor" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "World Shaper: a Dryad Arbor that died with it and a Pathway come back tapped, a modal double-faced card with an instant front stays"
+  (player A (hand "Day of Judgment")
+    (graveyard "Forest" "Fell the Profane" "Clearwater Pathway")
+    (battlefield "World Shaper" "Dryad Arbor" "Plains" "Plains" "Plains" "Plains"))
   (player B (graveyard "Island"))
   (action 1 precombat-main A cast "Day of Judgment" ())
   (action 1 precombat-main A wait)
@@ -450,7 +529,8 @@
   (assert graveyard B "Island" 1)
   (stop 1 beginning-of-combat))
 ; Monastery Mentor
-(test "Monastery Mentor: a countered spell still makes a Monk; a Monk already there has prowess, the new one isn't raised; a creature spell does nothing"
+(test
+  "Monastery Mentor: a countered spell still makes a Monk; a Monk already there has prowess, the new one isn't raised; a creature spell does nothing"
   (player A (hand "Opt" "Shock" "Memnite") (battlefield "Monastery Mentor" "Island" "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Opt" ())
@@ -468,8 +548,11 @@
   (assert pt A "Monastery Mentor" 4 4)
   (stop 1 beginning-of-combat))
 ; Renewed Solidarity
-(test "Renewed Solidarity: each Goblin token that entered this turn is copied, not a Goblin card nor one killed; the next turn none; +1/+0"
-  (player A (hand "Renewed Solidarity" "Dragon Fodder" "Goblin Welder" "Shock") (battlefield "Memnite" "Plains" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Renewed Solidarity: each Goblin token that entered this turn is copied, not a Goblin card nor one killed; the next turn none; +1/+0"
+  (player A (hand "Renewed Solidarity" "Dragon Fodder" "Goblin Welder" "Shock")
+    (battlefield "Memnite" "Plains" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (choice A "Goblin")
   (action 1 precombat-main A cast "Renewed Solidarity" ())
@@ -487,9 +570,11 @@
   (assert permanents A "Goblin Welder" 1)
   (stop 4 upkeep))
 ; Golgari Charm, Crux of Fate
-(test "Golgari Charm: regenerating in response to Crux of Fate's non-Dragons saves your creatures, tapped; your Dragon, not destroyed, isn't tapped"
+(test
+  "Golgari Charm: regenerating in response to Crux of Fate's non-Dragons saves your creatures, tapped; your Dragon, not destroyed, isn't tapped"
   (player A (hand "Golgari Charm") (battlefield "Grizzly Bears" "Shivan Dragon" "Swamp" "Forest"))
-  (player B (hand "Crux of Fate") (battlefield "Serra Angel" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Crux of Fate")
+    (battlefield "Serra Angel" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (choice B "mode=2")
   (choice A "mode=3")
   (action 2 precombat-main B cast "Crux of Fate" ())
@@ -502,7 +587,8 @@
   (assert graveyard B "Serra Angel" 1)
   (stop 2 beginning-of-combat))
 ; Smuggler's Share, Gleaming Splendor
-(test "Gleaming Splendor and Smuggler's Share: the opponent's second draw makes one Treasure, the third none; at the end step a card and a Treasure for two lands"
+(test
+  "Gleaming Splendor and Smuggler's Share: the opponent's second draw makes one Treasure, the third none; at the end step a card and a Treasure for two lands"
   (player A (battlefield "Gleaming Splendor" "Smuggler's Share" "Plains" "Plains" "Plains"))
   (player B (hand "Opt" "Island" "Island") (battlefield "Exploration" "Island"))
   (check 2 upkeep B (assert hand A - 0))

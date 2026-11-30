@@ -7,4 +7,6 @@
   ; Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)
   (keyword buyback (cost {3}))
   ; Create a 1/1 green Saproling creature token.
-  (spell (create-tokens 1 (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))
+  (spell
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

@@ -11,8 +11,7 @@
   (chapter 2 (move (cards-in you graveyard land) :to battlefield :tapped))
   ; III — Until end of turn, another target creature you control gains trample and gets +X/+X, where X is the number of lands you control.
   ; (X is calculated only once, as the ability resolves: ruling.)
-  (chapter 3
-    (target t (permanents (and creature other (controlled-by you))))
+  (chapter 3 (target t (permanents (and creature other (controlled-by you))))
     (let n (count (permanents (and land (controlled-by you)))))
     (effect :end-of-turn (affect t (add-ability (keyword trample)) (modify-pt n n))))
   ; Reach, trample

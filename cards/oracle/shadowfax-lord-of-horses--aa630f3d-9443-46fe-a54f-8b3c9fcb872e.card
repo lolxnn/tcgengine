@@ -6,7 +6,8 @@
   (subtypes horse)
   (pt 4 4)
   ; Horses you control have haste.
-  (static (affect (permanents (and (subtype horse) (controlled-by you))) (add-ability (keyword haste))))
+  (static
+    (affect (permanents (and (subtype horse) (controlled-by you))) (add-ability (keyword haste))))
   ; Whenever Shadowfax attacks, you may put a creature card with lesser power from your hand onto the battlefield tapped and attacking.
   (triggered (attacks x (is this))
     (choose c (cards-in you hand (and creature (power < (power this)))) :by you :up-to 1)

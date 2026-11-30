@@ -5,6 +5,8 @@
   (subtypes human shaman)
   (pt 0 1)
   ; {T}: This creature deals 1 damage to any target.
-  (activated (cost (tap)) (target t any-target) (damage this 1 t))
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t))
   ; Unearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
   (keyword unearth {1}{R}))

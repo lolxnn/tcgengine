@@ -7,6 +7,5 @@
   ; This creature can't block.
   (static (affect this (cant-block)))
   ; You may cast this card from your graveyard as long as you control a Zombie.
-  (static :zone graveyard
-    :if (exists (permanents (and (subtype zombie) (controlled-by you))))
+  (static :zone graveyard :if (exists (permanents (and (subtype zombie) (controlled-by you))))
     (affect this (may-cast :from graveyard))))

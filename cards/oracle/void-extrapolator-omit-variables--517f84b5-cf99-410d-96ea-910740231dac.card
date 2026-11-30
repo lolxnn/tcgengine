@@ -7,8 +7,7 @@
   ; This creature enters prepared.
   (static (replace (enters h (is this)) (modify prepared)))
   ; Threshold — This creature gets +1/+1 as long as there are seven or more cards in your graveyard.
-  (static :if (>= (count (cards-in you graveyard any)) 7)
-    (affect this (modify-pt 1 1)))
+  (static :if (>= (count (cards-in you graveyard any)) 7) (affect this (modify-pt 1 1)))
   (prepare-spell "Omit Variables"
     (cost {U/B})
     (types sorcery)

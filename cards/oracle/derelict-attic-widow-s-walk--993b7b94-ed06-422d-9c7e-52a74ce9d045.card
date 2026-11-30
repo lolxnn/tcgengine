@@ -14,5 +14,4 @@
     (subtypes room)
     ; Whenever a creature you control attacks alone, it gets +1/+0 and gains deathtouch until end of turn.
     (triggered (attacks x (and creature (controlled-by you)) :alone)
-      (effect :end-of-turn
-        (affect x (modify-pt 1 0) (add-ability (keyword deathtouch)))))))
+      (effect :end-of-turn (affect x (modify-pt 1 0) (add-ability (keyword deathtouch)))))))

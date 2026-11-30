@@ -9,9 +9,14 @@
       (mode
         (target ts (permanents (and land (controlled-by you))) :any-number)
         (effect :end-of-turn
-          (affect ts (add-types creature) (add-subtypes elemental) (set-base-pt 1 1)
-            (add-ability (keyword vigilance)) (add-ability (keyword indestructible)) (add-ability (keyword haste)))))
+          (affect ts (add-types creature)
+            (add-subtypes elemental)
+            (set-base-pt 1 1)
+            (add-ability (keyword vigilance))
+            (add-ability (keyword indestructible))
+            (add-ability (keyword haste)))))
       ; • Choose target creature you don't control. Each creature you control deals damage equal to its power to that creature.
       (mode
         (target t (permanents (and creature (not (controlled-by you)))))
-        (together (for-each c (permanents (and creature (controlled-by you))) (damage c (power c) t)))))))
+        (together
+          (for-each c (permanents (and creature (controlled-by you))) (damage c (power c) t)))))))

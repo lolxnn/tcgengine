@@ -6,13 +6,16 @@
   ; (If no card of that kind is there, the whole library is revealed and put
   ; back in any order: ruling.)
   (static
-    (replace (draws p you) :may you
+    (replace (draws p you)
+      :may you
       (instead
         (choose-number k :by you :options ("land" "nonland"))
-        (let cs (union (when (= k 0) (library-until you land))
-                       (when (= k 1) (library-until you (not land)))))
-        (let found (union (when (= k 0) (objects library (and (is cs) land)))
-                          (when (= k 1) (objects library (and (is cs) (not land))))))
+        (let cs
+          (union (when (= k 0) (library-until you land))
+            (when (= k 1) (library-until you (not land)))))
+        (let found
+          (union (when (= k 0) (objects library (and (is cs) land)))
+            (when (= k 1) (objects library (and (is cs) (not land))))))
         (reveal cs)
         (move found :to hand)
         (let rest (objects library (and (is cs) (not (is found)))))

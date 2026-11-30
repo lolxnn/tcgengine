@@ -3,6 +3,9 @@
   (cost {1}{W})
   (types enchantment)
   ; Other enchantments you control have shroud.
-  (static (affect (permanents (and enchantment other (controlled-by you))) (add-ability (keyword shroud))))
+  (static
+    (affect (permanents (and enchantment other (controlled-by you))) (add-ability (keyword shroud))))
   ; Enchanted creatures you control have shroud.
-  (static (affect (permanents (and creature enchanted (controlled-by you))) (add-ability (keyword shroud)))))
+  (static
+    (affect (permanents (and creature enchanted (controlled-by you)))
+      (add-ability (keyword shroud)))))

@@ -7,24 +7,19 @@
   (subtypes human wizard)
   (pt 5 5)
   ; Discard a card: Return Jadzi to its owner's hand.
-  (activated (cost (discard d (cards-in you hand)))
-    (move this :to hand))
+  (activated (cost (discard d (cards-in you hand))) (move this :to hand))
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, reveal the top card of your library. If it's a nonland card, you may cast it by paying {1} rather than paying its mana cost. If it's a land card, put it onto the battlefield.
   ; (A card not cast stays on top, rulings.)
   (triggered (casts s (or instant sorcery) :by you)
     (let top (top-of-library you 1))
     (reveal top)
     (for-each c top
-      (if (holds c land)
-        (move c :to battlefield)
-        :else (may :by you (cast-paying c (cost {1}))))))
+      (if (holds c land) (move c :to battlefield) :else (may :by you (cast-paying c (cost {1}))))))
   (triggered (copies s (or instant sorcery) :by you)
     (let top (top-of-library you 1))
     (reveal top)
     (for-each c top
-      (if (holds c land)
-        (move c :to battlefield)
-        :else (may :by you (cast-paying c (cost {1}))))))
+      (if (holds c land) (move c :to battlefield) :else (may :by you (cast-paying c (cost {1}))))))
   (back-face "Journey to the Oracle"
     (cost {2}{G}{G})
     (types sorcery)

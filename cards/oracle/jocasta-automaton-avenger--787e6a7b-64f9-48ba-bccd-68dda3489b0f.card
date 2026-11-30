@@ -8,9 +8,12 @@
   ; Flying
   (keyword flying)
   ; Whenever your commander deals combat damage to a player, put a +1/+1 counter on Jocasta.
-  (triggered (dealt-damage :source (s (and commander (owned-by you) (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and commander (owned-by you) (controlled-by you)))
+      :to-player (p (players))
+      :combat)
     (put-counters this +1/+1 1))
   ; Whenever you attack with your commander, if this card is in your graveyard, you may return it to the battlefield tapped and attacking.
-  (triggered (one-or-more (attacks x (and commander (owned-by you) (controlled-by you)))) :zone graveyard
+  (triggered (one-or-more (attacks x (and commander (owned-by you) (controlled-by you))))
+    :zone graveyard
     :if (holds this (in-zone graveyard))
     (may :by you (move this :to battlefield :tapped :attacking))))

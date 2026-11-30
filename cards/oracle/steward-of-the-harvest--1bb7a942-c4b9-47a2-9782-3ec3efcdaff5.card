@@ -9,4 +9,5 @@
     (target t (cards-in you graveyard land) :up-to 3)
     (exile-linked t))
   ; Creatures you control have all activated abilities of all land cards exiled with this creature.
-  (static (affect (permanents (and creature (controlled-by you))) (activated-abilities-of (linked)))))
+  (static
+    (affect (permanents (and creature (controlled-by you))) (activated-abilities-of (linked)))))

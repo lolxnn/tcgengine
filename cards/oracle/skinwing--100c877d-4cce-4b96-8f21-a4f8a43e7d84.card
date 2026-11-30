@@ -8,4 +8,6 @@
   ; Equip {6}
   (keyword living-weapon)
   (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword flying))))
-  (activated (cost {6}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {6}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -6,9 +6,11 @@
   ; • Draw cards equal to the greatest power among non-Human creatures you control.
   ; • Non-Human creatures you control get +3/+3 until end of turn.
   (spell
-    (choose-one
-      (mode
-        (draw you (max-over c (permanents (and creature (not (subtype human)) (controlled-by you))) (power c))))
+    (choose-one (mode
+        (draw you
+          (max-over c (permanents (and creature (not (subtype human)) (controlled-by you)))
+            (power c))))
       (mode
         (effect :end-of-turn
-          (affect (permanents (and creature (not (subtype human)) (controlled-by you))) (modify-pt 3 3)))))))
+          (affect (permanents (and creature (not (subtype human)) (controlled-by you)))
+            (modify-pt 3 3)))))))

@@ -8,9 +8,11 @@
   ; (Promised or not is announced before the targets are chosen, 601.2b-c: exactly one target, of the
   ; slot that applies.)
   (spell
-    (target c (spells creature) :count (count (when (not (holds this (cast-via gift))) (except (players) (except (players) you)))))
-    (target s (spells any) :count (count (when (holds this (cast-via gift)) (except (players) (except (players) you)))))
-    (if (holds this (cast-via gift))
-      (draw (cost-opponent this gift) 1))
+    (target c (spells creature)
+      :count (count (when (not (holds this (cast-via gift)))
+          (except (players) (except (players) you)))))
+    (target s (spells any)
+      :count (count (when (holds this (cast-via gift)) (except (players) (except (players) you)))))
+    (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
     (for-each x c (counter x))
     (for-each x s (counter x))))

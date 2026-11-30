@@ -2,5 +2,4 @@
   (oracle-id "0baabe39-72ae-47bd-a095-cbf7eb8a6361")
   (types land)
   ; {T}: Add one mana of any color. Spend this mana only to cast a creature spell.
-  (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :only (and spell creature))))
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (and spell creature))))

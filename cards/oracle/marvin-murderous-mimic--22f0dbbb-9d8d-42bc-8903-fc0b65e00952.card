@@ -8,4 +8,5 @@
   ; Marvin has all activated abilities of creatures you control that don't have the same name as this creature.
   (static
     (affect this
-      (abilities-of (permanents (and creature (controlled-by you) (not (same-name-as this)))) :kind activated))))
+      (abilities-of (permanents (and creature (controlled-by you) (not (same-name-as this))))
+        :kind activated))))

@@ -8,4 +8,6 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.
   (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :only (and (supertype legendary) spell) :rider ((and (supertype legendary) spell) (cant-be-countered)))))
+    (add-mana you (one-of W U B R G)
+      :only (and (supertype legendary) spell)
+      :rider ((and (supertype legendary) spell) (cant-be-countered)))))

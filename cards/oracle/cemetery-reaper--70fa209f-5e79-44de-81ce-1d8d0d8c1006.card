@@ -6,7 +6,8 @@
   (pt 2 2)
   ; Other Zombie creatures you control get +1/+1.
   ; {2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token.
-  (static (affect (permanents (and creature (subtype zombie) (controlled-by you) other)) (modify-pt 1 1)))
+  (static
+    (affect (permanents (and creature (subtype zombie) (controlled-by you) other)) (modify-pt 1 1)))
   (activated (cost {2}{B} (tap))
     (target t (objects graveyard creature))
     (exile t)

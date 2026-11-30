@@ -5,9 +5,12 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, for each opponent, create a 1/1 white Soldier creature token that's tapped and attacking that opponent."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability
-      (triggered (attacks x (is this) :defender (p (players)))
-        :if (not (some-player q (opponents) (> (life q) (life p))))
-        (together (for-each o (opponents)
-          (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)) :attacks o))))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (attacks x (is this) :defender (p (players)))
+          :if (not (some-player q (opponents) (> (life q) (life p))))
+          (together
+            (for-each o (opponents)
+              (create-tokens 1
+                (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))
+                :attacks o))))))))

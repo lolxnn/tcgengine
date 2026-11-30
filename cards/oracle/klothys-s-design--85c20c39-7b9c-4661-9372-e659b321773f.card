@@ -5,4 +5,5 @@
   ; Creatures you control get +X/+X until end of turn, where X is your devotion to green.
   (spell
     (effect :end-of-turn
-      (affect (permanents (and creature (controlled-by you))) (modify-pt (devotion you green) (devotion you green))))))
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt (devotion you green) (devotion you green))))))

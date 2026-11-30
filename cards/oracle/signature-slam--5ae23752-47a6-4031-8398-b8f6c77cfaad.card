@@ -7,4 +7,5 @@
     (target a (permanents (and creature (controlled-by you))))
     (target b (permanents (and creature (not (controlled-by you)))))
     (put-counters a +1/+1 1)
-    (together (for-each c (permanents (and creature modified (controlled-by you))) (damage c (power c) b)))))
+    (together
+      (for-each c (permanents (and creature modified (controlled-by you))) (damage c (power c) b)))))

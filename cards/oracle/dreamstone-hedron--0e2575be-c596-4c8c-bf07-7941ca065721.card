@@ -5,5 +5,4 @@
   ; {T}: Add {C}{C}{C}.
   (activated (cost (tap)) (add-mana you {C}{C}{C}))
   ; {3}, {T}, Sacrifice this artifact: Draw three cards.
-  (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
-    (draw you 3)))
+  (activated (cost {3} (tap) (sacrifice s (permanents (is this)))) (draw you 3)))

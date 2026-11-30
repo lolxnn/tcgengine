@@ -9,4 +9,5 @@
     (target t (permanents (and land (controlled-by you))))
     (earthbend t 2))
   ; Land creatures you control have vigilance.
-  (static (affect (permanents (and land creature (controlled-by you))) (add-ability (keyword vigilance)))))
+  (static
+    (affect (permanents (and land creature (controlled-by you))) (add-ability (keyword vigilance)))))

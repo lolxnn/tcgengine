@@ -3,6 +3,8 @@
   (cost {B})
   (types sorcery)
   ; Target opponent loses 3 life.
-  (spell (target p (opponents)) (lose-life p 3))
+  (spell
+    (target p (opponents))
+    (lose-life p 3))
   ; Flashback {5}{R}
   (flashback (cost {5}{R})))

@@ -14,4 +14,9 @@
     ; Create a 2/2 white Knight creature token with vigilance. (Then exile this card. You may cast the enchantment later from exile.)
     (spell
       (create-tokens 1
-        (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2) (keyword vigilance))))))
+        (token "Knight"
+          (types creature)
+          (subtypes knight)
+          (colors white)
+          (pt 2 2)
+          (keyword vigilance))))))

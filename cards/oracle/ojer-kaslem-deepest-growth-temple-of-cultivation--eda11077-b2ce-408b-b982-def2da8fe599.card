@@ -25,6 +25,5 @@
     ; {T}: Add {G}.
     (activated (cost (tap)) (add-mana you {G}))
     ; {2}{G}, {T}: Transform this land. Activate only if you control ten or more permanents and only as a sorcery.
-    (activated (cost {2}{G} (tap)) :sorcery
-      :if (>= (count (permanents (controlled-by you))) 10)
+    (activated (cost {2}{G} (tap)) :sorcery :if (>= (count (permanents (controlled-by you))) 10)
       (transform this))))

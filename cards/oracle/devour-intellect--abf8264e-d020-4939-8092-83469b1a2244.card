@@ -9,6 +9,5 @@
       (reveal (cards-in p hand))
       (choose k (cards-in p hand (not land)) :by you)
       (discard k)
-      :else
-      (choose d (cards-in p hand) :by p :hidden)
+      :else (choose d (cards-in p hand) :by p :hidden)
       (discard d))))

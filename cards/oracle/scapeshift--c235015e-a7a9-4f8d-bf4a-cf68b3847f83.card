@@ -4,7 +4,8 @@
   (types sorcery)
   ; Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.
   (spell
-    (choose ls (permanents (and land (controlled-by you))) :by you
+    (choose ls (permanents (and land (controlled-by you)))
+      :by you
       :up-to (count (permanents (and land (controlled-by you)))))
     (as sac (sacrifice ls))
     (search c you library land (count sac))

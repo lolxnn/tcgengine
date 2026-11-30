@@ -5,5 +5,4 @@
   (subtypes human archer)
   (pt 2 1)
   ; Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.
-  (triggered (casts s (not creature) :by you)
-    (together (for-each p (opponents) (damage this 1 p)))))
+  (triggered (casts s (not creature) :by you) (together (for-each p (opponents) (damage this 1 p)))))

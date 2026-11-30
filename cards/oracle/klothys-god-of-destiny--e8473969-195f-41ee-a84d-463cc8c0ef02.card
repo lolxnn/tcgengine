@@ -16,6 +16,5 @@
     (exile t)
     (if land?
       (add-mana you (one-of R G))
-      :else
-      (gain-life you 2)
+      :else (gain-life you 2)
       (together (for-each p (opponents) (damage this 2 p))))))

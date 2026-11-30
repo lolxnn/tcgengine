@@ -3,6 +3,7 @@
   (cost {1}{W})
   (types enchantment)
   ; Creatures you control have vigilance.
-  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance))))
+  (static
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance))))
   ; Each creature you control can block an additional creature each combat.
   (static (affect (permanents (and creature (controlled-by you))) (block-additional 1))))

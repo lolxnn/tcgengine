@@ -8,5 +8,5 @@
   ; Enchanted creature can't attack or block.
   (static (affect (enchanted) (cant-attack) (cant-block)))
   ; Enchanted creature has "At the beginning of your upkeep, you lose 1 life."
-  (static (affect (enchanted)
-    (add-ability (triggered (step-begins upkeep :of you) (lose-life you 1))))))
+  (static
+    (affect (enchanted) (add-ability (triggered (step-begins upkeep :of you) (lose-life you 1))))))

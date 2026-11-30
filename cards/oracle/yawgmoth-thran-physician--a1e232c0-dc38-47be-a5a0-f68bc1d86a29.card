@@ -13,5 +13,4 @@
     (put-counters t -1/-1 1)
     (draw you 1))
   ; {B}{B}, Discard a card: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (activated (cost {B}{B} (discard d (cards-in you hand)))
-    (proliferate you)))
+  (activated (cost {B}{B} (discard d (cards-in you hand))) (proliferate you)))

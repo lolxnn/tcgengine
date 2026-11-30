@@ -12,12 +12,12 @@
     (gain-life you (- before (sum-over p (opponents) (life p)))))
   ; −2: Create a 5/5 black Demon creature token with flying. You lose 2 life.
   (loyalty-ability -2
-    (create-tokens 1 (token "Demon" (types creature) (subtypes demon) (colors black) (pt 5 5) (keyword flying)))
+    (create-tokens 1
+      (token "Demon" (types creature) (subtypes demon) (colors black) (pt 5 5) (keyword flying)))
     (lose-life you 2))
   ; −8: You get an emblem with "{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power."
   (loyalty-ability -8
-    (create-emblem
-      (emblem "Ob Nixilis Emblem"
+    (create-emblem (emblem "Ob Nixilis Emblem"
         (activated (cost {1}{B} (sacrifice c (permanents (and creature (controlled-by you)))))
           (let n (power c))
           (gain-life you n)

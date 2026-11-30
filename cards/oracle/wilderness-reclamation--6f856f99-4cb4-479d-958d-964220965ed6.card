@@ -3,5 +3,4 @@
   (cost {3}{G})
   (types enchantment)
   ; At the beginning of your end step, untap all lands you control.
-  (triggered (step-begins end :of you)
-    (untap (permanents (and land (controlled-by you))))))
+  (triggered (step-begins end :of you) (untap (permanents (and land (controlled-by you))))))

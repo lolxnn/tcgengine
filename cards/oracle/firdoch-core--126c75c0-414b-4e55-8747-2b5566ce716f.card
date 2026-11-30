@@ -10,5 +10,4 @@
   ; {4}: This artifact becomes a 4/4 artifact creature until end of turn.
   ; (205.1b: "becomes an artifact creature" keeps its other types.)
   (activated (cost {4})
-    (effect :end-of-turn
-      (affect this (add-types artifact creature) (set-base-pt 4 4)))))
+    (effect :end-of-turn (affect this (add-types artifact creature) (set-base-pt 4 4)))))

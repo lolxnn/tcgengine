@@ -9,7 +9,5 @@
   (spell
     (target a (permanents (and creature (controlled-by you))))
     (target b (permanents (and creature (controlled-by (opponents)))))
-    (if (>= (card-types-among (cards-in you graveyard)) 4)
-      (put-counters a +1/+1 2))
-    (if (and (exists a) (exists b))
-      (damage a (power a) b))))
+    (if (>= (card-types-among (cards-in you graveyard)) 4) (put-counters a +1/+1 2))
+    (if (and (exists a) (exists b)) (damage a (power a) b))))

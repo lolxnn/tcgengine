@@ -11,4 +11,5 @@
     (choose-number n :by you :max (counters you energy))
     (if (>= n 1)
       (pay (cost (pay-energy n)) :by you)
-      (create-tokens 1 (token "Aetherborn" (types creature) (subtypes aetherborn) (colors black)) :pt (n n)))))
+      (create-tokens 1 (token "Aetherborn" (types creature) (subtypes aetherborn) (colors black))
+        :pt (n n)))))

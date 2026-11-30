@@ -7,10 +7,7 @@
   ; • Target player draws two cards.
   ; • Gain control of target nonland permanent with mana value 1 or less.
   (spell
-    (choose-one
-      (mode
-        (target s (spells))
-        (counter s))
+    (choose-one (mode (target s (spells)) (counter s))
       (mode
         (target p (players))
         (draw p 2))

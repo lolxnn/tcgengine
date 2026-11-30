@@ -5,8 +5,7 @@
   (subtypes goblin sorcerer)
   (pt 1 2)
   ; At the beginning of your upkeep, if this creature isn't prepared, it becomes prepared.
-  (triggered (step-begins upkeep :of you) :if (not (holds this prepared))
-    (prepare this))
+  (triggered (step-begins upkeep :of you) :if (not (holds this prepared)) (prepare this))
   (prepare-spell "Vicious Verse"
     (cost {B/R})
     (types sorcery)

@@ -3,6 +3,7 @@
   (types land)
   (subtypes forest island)
   ; This land enters tapped unless your opponents control eight or more lands.
-  (static (replace (enters x (is this))
-    :if (< (count (permanents (and land (controlled-by (opponents))))) 8)
-    (modify tapped))))
+  (static
+    (replace (enters x (is this))
+      :if (< (count (permanents (and land (controlled-by (opponents))))) 8)
+      (modify tapped))))

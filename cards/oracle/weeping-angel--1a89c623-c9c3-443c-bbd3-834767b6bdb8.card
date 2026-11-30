@@ -16,7 +16,6 @@
   ; If this creature would deal combat damage to a creature, prevent that damage and that creature's owner shuffles it into their library.
   (static
     (prevent (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
-      :then
-      (let p (owner-of o))
+      :then (let p (owner-of o))
       (move o :to library)
       (shuffle p))))

@@ -11,7 +11,11 @@
   ; target."
   (loyalty-ability -2
     (create-tokens 1
-      (token "Devil" (types creature) (subtypes devil) (colors red) (pt 1 1)
+      (token "Devil"
+        (types creature)
+        (subtypes devil)
+        (colors red)
+        (pt 1 1)
         (triggered (dies x (is this))
           (target t any-target)
           (damage this 1 t))))))

@@ -5,14 +5,13 @@
   (subtypes saga)
   ; I — For each player, exile up to one other target enchantment or creature that player controls until this Saga leaves the battlefield.
   (chapter 1
-    (target ts (permanents (and (or enchantment creature) other)) :up-to (count (players)) :one-each controller)
+    (target ts (permanents (and (or enchantment creature) other))
+      :up-to (count (players))
+      :one-each controller)
     (exile-until ts))
   ; II — You gain 2 life and scry 2.
-  (chapter 2
-    (gain-life you 2)
-    (scry you 2))
+  (chapter 2 (gain-life you 2) (scry you 2))
   ; III — Return two cards exiled with this Saga to the battlefield under their owners' control and put the rest on the bottom of their owners' libraries.
-  (chapter 3
-    (choose two (linked) :by you :count 2)
+  (chapter 3 (choose two (linked) :by you :count 2)
     (move two :to battlefield)
     (move (objects exile (and (is (linked)) (not (is two)))) :to library :position bottom)))

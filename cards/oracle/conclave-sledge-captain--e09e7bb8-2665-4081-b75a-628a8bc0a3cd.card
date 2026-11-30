@@ -13,28 +13,28 @@
     (put-counters t +1/+1 1)
     (if (holds t (not (is this)))
       (effect :end-of-turn
-        (affect t
-          (add-ability (keyword trample))
-          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
-            (put-counters this +1/+1 n)))))))
+        (affect t (add-ability (keyword trample))
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+                :combat :amount n)
+              (put-counters this +1/+1 n)))))))
   (triggered (enters x (is this))
     (target t creature-permanent)
     (put-counters t +1/+1 1)
     (if (holds t (not (is this)))
       (effect :end-of-turn
-        (affect t
-          (add-ability (keyword trample))
-          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
-            (put-counters this +1/+1 n)))))))
+        (affect t (add-ability (keyword trample))
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+                :combat :amount n)
+              (put-counters this +1/+1 n)))))))
   (triggered (enters x (is this))
     (target t creature-permanent)
     (put-counters t +1/+1 1)
     (if (holds t (not (is this)))
       (effect :end-of-turn
-        (affect t
-          (add-ability (keyword trample))
-          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
-            (put-counters this +1/+1 n)))))))
+        (affect t (add-ability (keyword trample))
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+                :combat :amount n)
+              (put-counters this +1/+1 n)))))))
   ; Trample
   (keyword trample)
   ; Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.

@@ -8,7 +8,8 @@
   (keyword flying)
   ; If noncombat damage would be dealt to you, prevent that damage. You gain life equal to the damage
   ; prevented this way.
-  (static (prevent (dealt-damage :to-player (p you) :noncombat :amount n) :then (gain-life you prevented)))
+  (static
+    (prevent (dealt-damage :to-player (p you) :noncombat :amount n) :then (gain-life you prevented)))
   ; When Purity is put into a graveyard from anywhere, shuffle it into its owner's library.
   (triggered (moves x (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))

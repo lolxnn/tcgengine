@@ -7,5 +7,6 @@
   ; If an instant or sorcery spell of the chosen color would deal damage to you, it deals that
   ; damage to its controller instead.
   (static
-    (replace (dealt-damage :source (s (and spell (or instant sorcery) (color-is (chosen)))) :to-player (p you))
+    (replace (dealt-damage :source (s (and spell (or instant sorcery) (color-is (chosen))))
+        :to-player (p you))
       (modify (to-player (controller-of s))))))

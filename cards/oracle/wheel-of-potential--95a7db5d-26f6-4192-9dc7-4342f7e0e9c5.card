@@ -11,11 +11,7 @@
     (put-counters you energy 3)
     (choose-number n :by you :max (counters you energy))
     (pay (cost (pay-energy n)) :by you)
-    (as moved
-      (each-player p
-        (may :by p
-          (exile (cards-in p hand))
-          (draw p n))))
+    (as moved (each-player p (may :by p (exile (cards-in p hand)) (draw p n))))
     (if (>= n 7)
       (effect :until-end-of-your-next-turn
         (affect (objects exile (and (is moved) (owned-by you))) (may-play))))))

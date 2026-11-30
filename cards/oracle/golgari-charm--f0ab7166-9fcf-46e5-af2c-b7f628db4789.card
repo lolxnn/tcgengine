@@ -7,7 +7,8 @@
   ; • Destroy target enchantment.
   ; • Regenerate each creature you control.
   (spell
-    (choose-one
-      (mode (effect :end-of-turn (affect (permanents creature) (modify-pt -1 -1))))
-      (mode (target t (permanents enchantment)) (destroy t))
+    (choose-one (mode (effect :end-of-turn (affect (permanents creature) (modify-pt -1 -1))))
+      (mode
+        (target t (permanents enchantment))
+        (destroy t))
       (mode (for-each c (permanents (and creature (controlled-by you))) (regenerate c))))))

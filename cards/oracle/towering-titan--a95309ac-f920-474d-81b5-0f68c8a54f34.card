@@ -8,7 +8,7 @@
   (static
     (replace (enters h (is this))
       (modify (with-counters +1/+1
-        (sum-over c (permanents (and creature (controlled-by you) other)) (toughness c))))))
+          (sum-over c (permanents (and creature (controlled-by you) other)) (toughness c))))))
   ; Sacrifice a creature with defender: All creatures gain trample until end of turn.
   (activated (cost (sacrifice d (permanents (and creature (has defender) (controlled-by you)))))
     (effect :end-of-turn (affect (permanents creature) (add-ability (keyword trample))))))

@@ -5,5 +5,8 @@
   ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
   (spell
     (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
-      (mode (together (for-each c (permanents (and creature (not (has flying)))) (damage this x c))))
-      (mode (target ts (permanents (or artifact enchantment)) :up-to x) (destroy ts)))))
+      (mode
+        (together (for-each c (permanents (and creature (not (has flying)))) (damage this x c))))
+      (mode
+        (target ts (permanents (or artifact enchantment)) :up-to x)
+        (destroy ts)))))

@@ -14,7 +14,6 @@
       (choose c (cards-in (opponents) graveyard creature) :by you)
       (choose d (cards-in you graveyard creature) :by (owner-of c))
       (may :by you (together (move c :to battlefield) (move d :to battlefield)))
-      :else
-      (choose-player p (opponents) :by you)
+      :else (choose-player p (opponents) :by you)
       (choose d (cards-in you graveyard creature) :by p)
       (may :by you (move d :to battlefield)))))

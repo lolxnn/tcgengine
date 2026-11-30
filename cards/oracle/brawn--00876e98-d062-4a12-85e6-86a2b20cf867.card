@@ -7,6 +7,5 @@
   ; Trample
   (keyword trample)
   ; As long as this card is in your graveyard and you control a Forest, creatures you control have trample.
-  (static :zone graveyard
-    :if (exists (permanents (and (subtype forest) (controlled-by you))))
+  (static :zone graveyard :if (exists (permanents (and (subtype forest) (controlled-by you))))
     (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample)))))

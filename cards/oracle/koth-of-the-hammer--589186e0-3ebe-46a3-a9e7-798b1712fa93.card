@@ -16,7 +16,6 @@
     (add-mana you {R} :times (count (permanents (and (subtype mountain) (controlled-by you))))))
   ; −5: You get an emblem with "Mountains you control have '{T}: This land deals 1 damage to any target.'"
   (loyalty-ability -5
-    (create-emblem
-      (emblem "Koth Emblem"
+    (create-emblem (emblem "Koth Emblem"
         (hidden ping (activated (cost (tap)) (target t any-target) (damage this 1 t)))
         (static (affect (permanents (and (subtype mountain) (controlled-by you))) (grant-own ping)))))))

@@ -9,7 +9,8 @@
   ; Delirium — Whenever a source you control deals noncombat damage to an opponent, if there are
   ; four or more card types among cards in your graveyard, this creature deals that amount of
   ; damage to target creature that player controls.
-  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat :amount n)
+  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+      :amount n)
     :if (>= (card-types-among (cards-in you graveyard)) 4)
     (target t (permanents (and creature (controlled-by p))))
     (damage this n t)))

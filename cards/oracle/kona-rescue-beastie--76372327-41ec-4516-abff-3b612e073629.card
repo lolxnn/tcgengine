@@ -10,5 +10,6 @@
   ; is the first of them this turn (as Glimmer Seeker).
   (triggered (step-begins postcombat-main :of you)
     :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
-    (choose c (cards-in you hand (or artifact creature enchantment land planeswalker battle)) :by you :up-to 1)
+    (choose c (cards-in you hand (or artifact creature enchantment land planeswalker battle))
+      :by you :up-to 1)
     (move c :to battlefield)))

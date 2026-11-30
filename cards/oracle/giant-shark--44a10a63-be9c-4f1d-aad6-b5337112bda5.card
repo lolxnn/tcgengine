@@ -5,8 +5,9 @@
   (subtypes shark)
   (pt 4 4)
   ; This creature can't attack unless defending player controls an Island.
-  (static (affect this
-    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
+  (static
+    (affect this
+      (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
   ; Whenever this creature blocks or becomes blocked by a creature that has been dealt damage this turn, this creature gets +2/+0 and gains trample until end of turn.
   (triggered (blocks b (is this) :attacker (a (and creature damaged-this-turn)))
     (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword trample)))))

@@ -7,9 +7,10 @@
   ; • Destroy target enchantment.
   ; • Destroy target artifact and target enchantment.
   (spell
-    (choose-one
-      (mode (target t (permanents artifact)) (destroy t))
-      (mode (target t (permanents enchantment)) (destroy t))
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target t (permanents enchantment))
+        (destroy t))
       (mode
         (target a (permanents artifact))
         (target e (permanents enchantment))

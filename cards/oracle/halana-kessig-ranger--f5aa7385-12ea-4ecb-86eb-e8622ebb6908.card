@@ -10,8 +10,6 @@
   ; Whenever another creature you control enters, you may pay {2}. When you do, that creature deals damage equal to its power to target creature.
   (triggered (enters x (and creature other (controlled-by you)))
     (as paid (pay (cost {2}) :by you :optional))
-    (if paid
-      (reflexive (target t creature-permanent)
-        (damage x (power x) t))))
+    (if paid (reflexive (target t creature-permanent) (damage x (power x) t))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

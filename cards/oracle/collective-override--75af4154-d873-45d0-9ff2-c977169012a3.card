@@ -7,6 +7,7 @@
   ; • Draw a card for each attacking creature.
   (spell
     (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
-      (mode (create-tokens (count (permanents (and creature attacking)))
-        (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1))))
+      (mode
+        (create-tokens (count (permanents (and creature attacking)))
+          (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1))))
       (mode (draw you (count (permanents (and creature attacking))))))))

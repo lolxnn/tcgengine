@@ -9,5 +9,4 @@
   ; You may play lands from the top of your library.
   (static (affect you (lands-from-top)))
   ; Landfall — Whenever a land you control enters, you gain 1 life.
-  (triggered (enters x (and land (controlled-by you)))
-    (gain-life you 1)))
+  (triggered (enters x (and land (controlled-by you))) (gain-life you 1)))

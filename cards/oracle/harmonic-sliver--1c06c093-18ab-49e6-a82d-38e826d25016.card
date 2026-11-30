@@ -7,7 +7,6 @@
   ; All Slivers have "When this permanent enters, destroy target artifact or enchantment."
   (static
     (affect (permanents (subtype sliver))
-      (add-ability
-        (triggered (enters x (is this))
+      (add-ability (triggered (enters x (is this))
           (target t (permanents (or artifact enchantment)))
           (destroy t))))))

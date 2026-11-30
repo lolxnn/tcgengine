@@ -8,10 +8,7 @@
   ; • Target player shuffles their graveyard into their library.
   ; • Search your library for a creature card, reveal it, put it into your hand, then shuffle.
   (spell
-    (choose-one :count 2
-      (mode
-        (target p (players))
-        (gain-life p 7))
+    (choose-one :count 2 (mode (target p (players)) (gain-life p 7))
       (mode
         (target t (permanents (not creature)))
         (move t :to library))

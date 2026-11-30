@@ -5,5 +5,7 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own have "Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability (triggered (casts s (shares-creature-type-with this) :by you) :once-each-turn (draw you 1))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (casts s (shares-creature-type-with this) :by you) :once-each-turn
+          (draw you 1))))))

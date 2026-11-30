@@ -3,8 +3,7 @@
   (cost {3}{B})
   (types instant)
   ; You may pay {1}{B} rather than pay this spell's mana cost.
-  (static :zone any
-    (affect you (alternative-cost (is this) (cost {1}{B}) :as mastery)))
+  (static :zone any (affect you (alternative-cost (is this) (cost {1}{B}) :as mastery)))
   ; If the {1}{B} cost was paid, an opponent draws a card.
   ; Exile target creature or planeswalker.
   ; (In multiplayer, you choose the opponent as it resolves: ruling.)

@@ -8,6 +8,7 @@
   ; • Destroy target artifact.
   ; • Destroy target land.
   (spell
-    (choose-one :entwine
-      (mode (target t (permanents artifact)) (destroy t))
-      (mode (target u (permanents land)) (destroy u)))))
+    (choose-one :entwine (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target u (permanents land))
+        (destroy u)))))

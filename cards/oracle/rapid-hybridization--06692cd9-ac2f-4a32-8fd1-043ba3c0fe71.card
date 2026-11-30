@@ -8,4 +8,5 @@
     (let p (controller-of t))
     (destroy t :no-regenerate)
     (create-tokens 1
-      (token "Frog Lizard" (types creature) (subtypes frog lizard) (colors green) (pt 3 3)) :under p)))
+      (token "Frog Lizard" (types creature) (subtypes frog lizard) (colors green) (pt 3 3))
+      :under p)))

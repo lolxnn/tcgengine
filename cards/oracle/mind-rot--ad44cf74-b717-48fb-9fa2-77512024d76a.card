@@ -3,4 +3,7 @@
   (cost {2}{B})
   (types sorcery)
   ; Target player discards two cards.
-  (spell (target p (players)) (choose c (cards-in p hand) :by p :count 2) (discard c)))
+  (spell
+    (target p (players))
+    (choose c (cards-in p hand) :by p :count 2)
+    (discard c)))

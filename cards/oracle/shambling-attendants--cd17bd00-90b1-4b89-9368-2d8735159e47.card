@@ -1,7 +1,7 @@
 (card "Shambling Attendants"
   (oracle-id "cd17bd00-90b1-4b89-9368-2d8735159e47")
   (cost {7}{B})
-  
+
   (types creature)
   (subtypes zombie)
   (pt 3 5)

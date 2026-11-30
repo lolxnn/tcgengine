@@ -6,7 +6,9 @@
   ; (Ruling: a commander you control is a permanent on the battlefield; checked as it resolves.)
   (spell
     (target t (spells))
-    (let bonus (exists (spells (and (is t) (targets (and (in-zone battlefield) commander (controlled-by you)))))))
+    (let bonus
+      (exists (spells (and (is t)
+            (targets (and (in-zone battlefield) commander (controlled-by you)))))))
     (counter t)
     (if bonus
       (scry you 2)

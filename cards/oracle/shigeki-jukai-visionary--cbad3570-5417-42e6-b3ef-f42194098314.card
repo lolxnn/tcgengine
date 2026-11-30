@@ -13,7 +13,6 @@
     (move c :to battlefield :tapped)
     (move (objects library (is top)) :to graveyard))
   ; Channel — {X}{X}{G}{G}, Discard this card: Return X target nonlegendary cards from your graveyard to your hand.
-  (activated (cost {X}{X}{G}{G} (discard d (cards-in you hand (is this))))
-    :zone hand
+  (activated (cost {X}{X}{G}{G} (discard d (cards-in you hand (is this)))) :zone hand
     (target ts (cards-in you graveyard (not (supertype legendary))) :count x)
     (move ts :to hand)))

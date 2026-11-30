@@ -3,6 +3,8 @@
   (cost {2}{R})
   (types sorcery)
   ; Rift Bolt deals 3 damage to any target.
-  (spell (target t any-target) (damage this 3 t))
+  (spell
+    (target t any-target)
+    (damage this 3 t))
   ; Suspend 1—{R}
   (keyword suspend 1 (cost {R})))

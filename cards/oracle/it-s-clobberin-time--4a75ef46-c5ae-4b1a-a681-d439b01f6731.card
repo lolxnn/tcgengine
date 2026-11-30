@@ -6,8 +6,7 @@
   ; • Target creature you control deals damage equal to its power to target creature an opponent controls.
   ; • Destroy target artifact or enchantment.
   (spell
-    (choose-one
-      (mode
+    (choose-one (mode
         (target a (permanents (and creature (controlled-by you))))
         (target b (permanents (and creature (controlled-by (opponents)))))
         (damage a (power a) b))

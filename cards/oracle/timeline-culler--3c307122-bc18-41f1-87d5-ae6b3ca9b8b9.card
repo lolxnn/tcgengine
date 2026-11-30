@@ -7,6 +7,7 @@
   ; Haste
   (keyword haste)
   ; You may cast this card from your graveyard using its warp ability.
-  (static :zone graveyard (affect this (may-cast :from graveyard :cost (cost {B} (pay-life 2)) :as warp)))
+  (static :zone graveyard
+    (affect this (may-cast :from graveyard :cost (cost {B} (pay-life 2)) :as warp)))
   ; Warp—{B}, Pay 2 life. (You may cast this card from your hand or graveyard for its warp cost. If you do, exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
   (keyword warp (cost {B} (pay-life 2))))

@@ -6,5 +6,4 @@
   ; Boneyard Wurm's power and toughness are each equal to the number of creature cards in your graveyard.
   (static
     (affect this
-      (cda-pt (count (cards-in you graveyard creature))
-              (count (cards-in you graveyard creature))))))
+      (cda-pt (count (cards-in you graveyard creature)) (count (cards-in you graveyard creature))))))

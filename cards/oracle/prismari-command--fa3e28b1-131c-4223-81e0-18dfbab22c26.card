@@ -8,8 +8,7 @@
   ; • Target player creates a Treasure token.
   ; • Destroy target artifact.
   (spell
-    (choose-one :count 2
-      (mode (target t any-target) (damage this 2 t))
+    (choose-one :count 2 (mode (target t any-target) (damage this 2 t))
       (mode
         (target p (players))
         (draw p 2)
@@ -19,8 +18,12 @@
       (mode
         (target p (players))
         (create-tokens 1
-          (token "Treasure" (types artifact) (subtypes treasure)
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
             (activated (cost (tap) (sacrifice s (permanents (is this))))
               (add-mana you (one-of W U B R G))))
           :under p))
-      (mode (target a (permanents artifact)) (destroy a)))))
+      (mode
+        (target a (permanents artifact))
+        (destroy a)))))

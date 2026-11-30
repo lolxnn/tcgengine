@@ -12,4 +12,7 @@
     (put-counters ts awakening 1)
     (for-each t ts
       (effect (:while (holds t (counters awakening >= 1)))
-        (affect t (add-types creature) (add-subtypes elemental) (set-colors green) (set-base-pt 8 8))))))
+        (affect t (add-types creature)
+          (add-subtypes elemental)
+          (set-colors green)
+          (set-base-pt 8 8))))))

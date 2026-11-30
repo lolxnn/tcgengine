@@ -10,6 +10,9 @@
   (keyword trample)
   ; When this creature dies, create a 3/3 colorless Golem artifact creature token with flying, a 3/3 colorless Golem artifact creature token with vigilance, and a 3/3 colorless Golem artifact creature token with trample.
   (triggered (dies x (is this))
-    (create-tokens 1 (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3) (keyword flying)))
-    (create-tokens 1 (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3) (keyword vigilance)))
-    (create-tokens 1 (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3) (keyword trample)))))
+    (create-tokens 1
+      (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3) (keyword flying)))
+    (create-tokens 1
+      (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3) (keyword vigilance)))
+    (create-tokens 1
+      (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3) (keyword trample)))))

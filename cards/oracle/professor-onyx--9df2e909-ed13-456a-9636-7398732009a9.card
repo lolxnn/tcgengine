@@ -26,7 +26,7 @@
       (for-each p (opponents)
         (choose c
           (permanents (and creature (controlled-by p)
-            (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+              (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
           :by p)
         (sacrifice c))))
   ; −8: Each opponent may discard a card. If they don't, they lose 3 life. Repeat this process six more times.
@@ -43,5 +43,4 @@
       (as gone (discard chosen))
       (together
         (for-each o (opponents)
-          (if (not (exists (objects any (and (is gone) (owned-by o)))))
-            (lose-life o 3)))))))
+          (if (not (exists (objects any (and (is gone) (owned-by o))))) (lose-life o 3)))))))

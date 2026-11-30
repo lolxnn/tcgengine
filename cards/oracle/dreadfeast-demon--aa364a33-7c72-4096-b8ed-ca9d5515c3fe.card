@@ -10,5 +10,4 @@
   (triggered (step-begins end :of you)
     (choose c (permanents (and creature (not (subtype demon)) (controlled-by you))) :by you)
     (as s (sacrifice c))
-    (if (exists s)
-      (create-token-copy this))))
+    (if (exists s) (create-token-copy this))))

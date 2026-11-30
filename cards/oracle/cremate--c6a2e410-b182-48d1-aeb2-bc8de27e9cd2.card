@@ -5,5 +5,6 @@
   ; Exile target card from a graveyard.
   ; Draw a card.
   (spell
-    (target t (objects graveyard any)) (exile t)
+    (target t (objects graveyard any))
+    (exile t)
     (draw you 1)))

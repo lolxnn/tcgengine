@@ -3,4 +3,5 @@
   (cost {1}{W})
   (types instant)
   ; Create two 1/1 white Soldier creature tokens.
-  (spell (create-tokens 2 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))
+  (spell
+    (create-tokens 2 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

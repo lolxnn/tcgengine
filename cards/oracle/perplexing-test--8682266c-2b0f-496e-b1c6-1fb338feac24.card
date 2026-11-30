@@ -6,6 +6,5 @@
   ; • Return all creature tokens to their owners' hands.
   ; • Return all nontoken creatures to their owners' hands.
   (spell
-    (choose-one
-      (mode (move (permanents (and creature token)) :to hand))
+    (choose-one (mode (move (permanents (and creature token)) :to hand))
       (mode (move (permanents (and creature (not token))) :to hand)))))

@@ -1,6 +1,9 @@
 ; Mockingbird
-(test "Mockingbird: not cast, no mana was spent: only a creature with mana value 0 can be copied: none, then a token"
-  (player A (hand "Reanimate" "Reanimate") (graveyard "Mockingbird" "Mockingbird") (battlefield "Swamp" "Elvish Mystic" "Grizzly Bears"))
+(test
+  "Mockingbird: not cast, no mana was spent: only a creature with mana value 0 can be copied: none, then a token"
+  (player A (hand "Reanimate" "Reanimate")
+    (graveyard "Mockingbird" "Mockingbird")
+    (battlefield "Swamp" "Elvish Mystic" "Grizzly Bears"))
   (player B (hand "Raise the Alarm") (battlefield "Plains" "Plains"))
   (action 1 precombat-main A cast "Reanimate" ("Mockingbird"))
   (action 1 precombat-main A wait)
@@ -18,9 +21,14 @@
   (assert subtype "Soldier" "bird" yes)
   (assert life A 18)
   (stop 3 end))
-(test "Mockingbird: the mana of a cost increase counts (X=1, {1} more: three mana); pumps aren't copied; Clone copies the Bird and flying too (rulings, 707.3)"
-  (player A (hand "Mockingbird") (battlefield "Sphere of Resistance" "Glorious Anthem" "Island" "Island" "Island"))
-  (player B (hand "Clone" "Giant Growth") (battlefield "Altar of Dementia" "Centaur Courser" "Forest" "Forest" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Mockingbird: the mana of a cost increase counts (X=1, {1} more: three mana); pumps aren't copied; Clone copies the Bird and flying too (rulings, 707.3)"
+  (player A (hand "Mockingbird")
+    (battlefield "Sphere of Resistance" "Glorious Anthem" "Island" "Island" "Island"))
+  (player B (hand "Clone" "Giant Growth")
+    (battlefield "Altar of Dementia" "Centaur Courser" "Forest" "Forest" "Island" "Island" "Island"
+      "Island"
+      "Island"))
   (action 1 upkeep B cast "Giant Growth" ("Centaur Courser"))
   (action 1 precombat-main A cast "Mockingbird" ())
   (choice A "X=1")
@@ -40,9 +48,12 @@
   (assert subtype "Centaur Courser" "centaur" yes)
   (stop 2 end))
 ; Inkshield
-(test "Inkshield: unequal unblocked attackers and double strike: an Inkling for each damage to you, none for a blocked attacker; noncombat damage isn't prevented"
-  (player A (hand "Inkshield") (battlefield "Plains" "Plains" "Plains" "Swamp" "Swamp" "Wall of Stone"))
-  (player B (hand "Lightning Bolt") (battlefield "Mountain" "Grizzly Bears" "Centaur Courser" "Fencing Ace" "Serra Angel"))
+(test
+  "Inkshield: unequal unblocked attackers and double strike: an Inkling for each damage to you, none for a blocked attacker; noncombat damage isn't prevented"
+  (player A (hand "Inkshield")
+    (battlefield "Plains" "Plains" "Plains" "Swamp" "Swamp" "Wall of Stone"))
+  (player B (hand "Lightning Bolt")
+    (battlefield "Mountain" "Grizzly Bears" "Centaur Courser" "Fencing Ace" "Serra Angel"))
   (action 2 declare-attackers B attack "Grizzly Bears")
   (action 2 declare-attackers B attack "Centaur Courser")
   (action 2 declare-attackers B attack "Fencing Ace")
@@ -57,7 +68,9 @@
   (assert permanents B "Inkling" 0)
   (stop 2 end))
 (test "Inkshield: two of them: each damage is prevented by only one of them"
-  (player A (hand "Inkshield" "Inkshield") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Inkshield" "Inkshield")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"))
   (player B (battlefield "Grizzly Bears" "Centaur Courser"))
   (action 2 declare-attackers B attack "Grizzly Bears")
   (action 2 declare-attackers B attack "Centaur Courser")
@@ -78,8 +91,14 @@
   (assert permanents A "Inkling" 0)
   (stop 2 end))
 ; Valley Floodcaller
-(test "Valley Floodcaller: on the opponent's turn a sorcery from the graveyard but no artifact creature and no equip (rulings); a changeling gets +1/+1 once"
-  (player A (hand "Memnite" "Grizzly Bears") (graveyard "Faithless Looting") (battlefield "Valley Floodcaller" "Changeling Outcast" "Skullclamp" "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+(test
+  "Valley Floodcaller: on the opponent's turn a sorcery from the graveyard but no artifact creature and no equip (rulings); a changeling gets +1/+1 once"
+  (player A (hand "Memnite" "Grizzly Bears")
+    (graveyard "Faithless Looting")
+    (battlefield "Valley Floodcaller" "Changeling Outcast" "Skullclamp" "Mountain" "Mountain"
+      "Mountain"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Changeling Outcast"))
   (action 1 declare-attackers A attack "Changeling Outcast")
   (check 2 upkeep A (assert tapped-count "Changeling Outcast" yes 1))
@@ -97,8 +116,15 @@
   (assert graveyard A - 2)
   (stop 2 end))
 ; Purphoros, God of the Forge
-(test "Purphoros, God of the Forge: devotion lost while attacking removes it from combat, and it doesn't rejoin when it is a creature again (ruling, 506.4)"
-  (player A (hand "Shared Animosity") (battlefield "Purphoros, God of the Forge" "Boggart Ram-Gang" "Raging Goblin" "Valley Floodcaller" "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
+(test
+  "Purphoros, God of the Forge: devotion lost while attacking removes it from combat, and it doesn't rejoin when it is a creature again (ruling, 506.4)"
+  (player A (hand "Shared Animosity")
+    (battlefield "Purphoros, God of the Forge" "Boggart Ram-Gang" "Raging Goblin"
+      "Valley Floodcaller"
+      "Grizzly Bears"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (check 1 upkeep A (assert pt A "Purphoros, God of the Forge" 6 5))
   (action 1 declare-attackers A attack "Purphoros, God of the Forge")
@@ -113,9 +139,12 @@
   (assert tapped - "Purphoros, God of the Forge" yes)
   (stop 1 end))
 ; Black Market
-(test "Black Market: every creature's death counts, tokens and simultaneous ones; destroyed in response, its last counters give the mana (608.2h)"
-  (player A (hand "Phyrexian Rager") (battlefield "Black Market" "Grizzly Bears" "Purphoros, God of the Forge"))
-  (player B (hand "Raise the Alarm" "Day of Judgment" "Disenchant") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Black Market: every creature's death counts, tokens and simultaneous ones; destroyed in response, its last counters give the mana (608.2h)"
+  (player A (hand "Phyrexian Rager")
+    (battlefield "Black Market" "Grizzly Bears" "Purphoros, God of the Forge"))
+  (player B (hand "Raise the Alarm" "Day of Judgment" "Disenchant")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 2 precombat-main B cast "Raise the Alarm" ())
   (action 2 precombat-main B wait)
   (action 2 precombat-main B cast "Day of Judgment" ())
@@ -128,7 +157,8 @@
   (assert permanents A "Phyrexian Rager" 1)
   (stop 3 end))
 ; Changeling Outcast
-(test "Changeling Outcast: without its abilities it is no changeling and can be blocked; with them it can't block"
+(test
+  "Changeling Outcast: without its abilities it is no changeling and can be blocked; with them it can't block"
   (player A (battlefield "Changeling Outcast" "Memnite"))
   (player B (hand "Turn to Frog") (battlefield "Island" "Island" "Changeling Outcast" "Memnite"))
   (check 1 upkeep A (assert subtype "Changeling Outcast" "goblin" yes))
@@ -143,8 +173,16 @@
   (assert life B 19)
   (stop 1 end))
 ; Colossus Hammer
-(test "Colossus Hammer: flying gained later is kept, gained before is lost; moved away, the flier flies again (ruling)"
-  (player A (hand "Jump" "Jump") (battlefield "Colossus Hammer" "Serra Angel" "Grizzly Bears" "Island" "Island" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Colossus Hammer: flying gained later is kept, gained before is lost; moved away, the flier flies again (ruling)"
+  (player A (hand "Jump" "Jump")
+    (battlefield "Colossus Hammer" "Serra Angel" "Grizzly Bears" "Island" "Island" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Serra Angel"))
   (action 1 precombat-main A wait)
@@ -165,8 +203,17 @@
   (assert has A "Serra Angel" "flying" yes)
   (assert pt A "Serra Angel" 4 4)
   (stop 3 beginning-of-combat))
-(test "Colossus Hammer: a condition coming true afterwards gives no flying, though it gives its other part (ruling)"
-  (player A (hand "Memnite") (battlefield "Colossus Hammer" "Auriok Sunchaser" "Auriok Sunchaser" "Skullclamp" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Colossus Hammer: a condition coming true afterwards gives no flying, though it gives its other part (ruling)"
+  (player A (hand "Memnite")
+    (battlefield "Colossus Hammer" "Auriok Sunchaser" "Auriok Sunchaser" "Skullclamp" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (action 1 precombat-main A activate "Equip {8}" ("Auriok Sunchaser"))
   (action 1 precombat-main A wait)
@@ -190,9 +237,11 @@
   (assert permanents A "Squid" 2)
   (assert pt A "Squid" 1 1)
   (stop 1 end))
-(test "Chasm Skulker: stolen, the new controller's draws count and the Squids are theirs; the owner's draws don't"
+(test
+  "Chasm Skulker: stolen, the new controller's draws count and the Squids are theirs; the owner's draws don't"
   (player A (hand "Opt") (battlefield "Chasm Skulker" "Island"))
-  (player B (hand "Act of Treason" "Divination") (battlefield "Altar of Dementia" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island"))
+  (player B (hand "Act of Treason" "Divination")
+    (battlefield "Altar of Dementia" "Mountain" "Mountain" "Mountain" "Island" "Island" "Island"))
   (action 2 precombat-main B cast "Act of Treason" ("Chasm Skulker"))
   (action 2 precombat-main B wait)
   (check 2 precombat-main B (assert counters "Chasm Skulker" "+1/+1" 0))
@@ -208,7 +257,10 @@
   (stop 2 end))
 ; Shared Animosity
 (test "Shared Animosity: the five attackers of the ruling, one with all creature types"
-  (player A (battlefield "Shared Animosity" "Goblin Piker" "Elvish Mystic" "Elvish Warrior" "Grizzly Bears" "Changeling Outcast" "Centaur Courser"))
+  (player A
+    (battlefield "Shared Animosity" "Goblin Piker" "Elvish Mystic" "Elvish Warrior" "Grizzly Bears"
+      "Changeling Outcast"
+      "Centaur Courser"))
   (player B (battlefield "Elvish Mystic"))
   (action 1 declare-attackers A attack "Goblin Piker")
   (action 1 declare-attackers A attack "Elvish Mystic")
@@ -235,9 +287,17 @@
   (assert life B 17)
   (stop 1 end))
 ; Bloodchief Ascension
-(test "Bloodchief Ascension: no trigger for a token, or for your cards; a card of an opponent's under your control goes to their graveyard"
-  (player A (hand "Lightning Bolt" "Lightning Bolt" "Lightning Bolt" "Lightning Bolt" "Disfigure" "Control Magic") (battlefield "Bloodchief Ascension" "Altar of Dementia" "Mountain" "Mountain" "Swamp" "Island" "Island" "Island" "Island"))
-  (player B (hand "Raise the Alarm") (battlefield "Grizzly Bears" "Centaur Courser" "Plains" "Plains"))
+(test
+  "Bloodchief Ascension: no trigger for a token, or for your cards; a card of an opponent's under your control goes to their graveyard"
+  (player A
+    (hand "Lightning Bolt" "Lightning Bolt" "Lightning Bolt" "Lightning Bolt" "Disfigure"
+      "Control Magic")
+    (battlefield "Bloodchief Ascension" "Altar of Dementia" "Mountain" "Mountain" "Swamp" "Island"
+      "Island"
+      "Island"
+      "Island"))
+  (player B (hand "Raise the Alarm")
+    (battlefield "Grizzly Bears" "Centaur Courser" "Plains" "Plains"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 postcombat-main B cast "Raise the Alarm" ())
   (action 3 precombat-main A cast "Lightning Bolt" ((player B)))
@@ -262,9 +322,12 @@
   (assert life B 7)
   (assert life A 24)
   (stop 7 end))
-(test "Bloodchief Ascension: life lost counts though as much was gained; destroyed together with the opponent's permanents it doesn't trigger (rulings, 603.6c)"
-  (player A (hand "Lightning Bolt" "Lightning Bolt" "Lightning Bolt") (battlefield "Bloodchief Ascension" "Mountain" "Mountain"))
-  (player B (hand "Akroma's Vengeance" "Chaplain's Blessing") (battlefield "Grizzly Bears" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Bloodchief Ascension: life lost counts though as much was gained; destroyed together with the opponent's permanents it doesn't trigger (rulings, 603.6c)"
+  (player A (hand "Lightning Bolt" "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Bloodchief Ascension" "Mountain" "Mountain"))
+  (player B (hand "Akroma's Vengeance" "Chaplain's Blessing")
+    (battlefield "Grizzly Bears" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 2 upkeep A cast "Lightning Bolt" ((player B)))
   (action 2 precombat-main B cast "Chaplain's Blessing" ())
@@ -278,9 +341,12 @@
   (assert life A 20)
   (stop 4 end))
 ; Imprisoned in the Moon
-(test "Imprisoned in the Moon: a planeswalker keeps its loyalty but is a land; tapped for mana and freed, its loyalty ability can be activated tapped (ruling)"
-  (player A (hand "Imprisoned in the Moon" "Lightning Bolt") (battlefield "Island" "Island" "Island" "Mountain" "Grizzly Bears"))
-  (player B (hand "Disenchant" "Sol Ring") (battlefield "Elspeth, Sun's Champion" "Plains" "Plains"))
+(test
+  "Imprisoned in the Moon: a planeswalker keeps its loyalty but is a land; tapped for mana and freed, its loyalty ability can be activated tapped (ruling)"
+  (player A (hand "Imprisoned in the Moon" "Lightning Bolt")
+    (battlefield "Island" "Island" "Island" "Mountain" "Grizzly Bears"))
+  (player B (hand "Disenchant" "Sol Ring")
+    (battlefield "Elspeth, Sun's Champion" "Plains" "Plains"))
   (check 1 upkeep A (assert counters "Elspeth, Sun's Champion" "loyalty" 4))
   (action 1 precombat-main A cast "Imprisoned in the Moon" ("Elspeth, Sun's Champion"))
   (action 1 precombat-main A wait)
@@ -302,7 +368,8 @@
   (assert type "Elspeth, Sun's Champion" "land" no)
   (assert permanents B "Soldier" 3)
   (stop 2 end))
-(test "Imprisoned in the Moon: a basic land keeps its type but not its mana ability, and it lets Castle Garenbrig enter untapped (ruling, 305.6)"
+(test
+  "Imprisoned in the Moon: a basic land keeps its type but not its mana ability, and it lets Castle Garenbrig enter untapped (ruling, 305.6)"
   (player A (hand "Imprisoned in the Moon") (battlefield "Island" "Island" "Island"))
   (player B (hand "Elvish Mystic" "Sol Ring" "Castle Garenbrig") (battlefield "Forest"))
   (action 1 precombat-main A cast "Imprisoned in the Moon" ("Forest"))
@@ -316,9 +383,15 @@
   (assert tapped - "Castle Garenbrig" no)
   (assert permanents B "Sol Ring" 1)
   (stop 2 end))
-(test "Imprisoned in the Moon: a legendary creature with an Aura and an Equipment: the Aura goes, the Equipment stays unattached, it is no creature and still legendary (rulings)"
+(test
+  "Imprisoned in the Moon: a legendary creature with an Aura and an Equipment: the Aura goes, the Equipment stays unattached, it is no creature and still legendary (rulings)"
   (player A (hand "Imprisoned in the Moon") (battlefield "Island" "Island" "Island"))
-  (player B (hand "Pacifism" "Isamaru, Hound of Konda" "Day of Judgment") (battlefield "Isamaru, Hound of Konda" "Skullclamp" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Pacifism" "Isamaru, Hound of Konda" "Day of Judgment")
+    (battlefield "Isamaru, Hound of Konda" "Skullclamp" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (action 2 precombat-main B cast "Pacifism" ("Isamaru, Hound of Konda"))
   (action 2 precombat-main B wait)
   (action 2 precombat-main B activate "Equip" ("Isamaru, Hound of Konda"))
@@ -339,8 +412,12 @@
   (assert graveyard B "Isamaru, Hound of Konda" 1)
   (stop 4 end))
 ; Castle Garenbrig
-(test "Castle Garenbrig: its six mana pay creature spells and abilities of creatures on the battlefield, not a sorcery or a creature card's forestcycling (ruling)"
-  (player A (hand "Rampant Growth" "Wirewood Guardian" "Elvish Mystic" "Grizzly Bears") (battlefield "Castle Garenbrig" "Forest" "Forest" "Forest" "Forest" "Walking Ballista" "Ozolith, the Shattered Spire" "Gilded Goose"))
+(test
+  "Castle Garenbrig: its six mana pay creature spells and abilities of creatures on the battlefield, not a sorcery or a creature card's forestcycling (ruling)"
+  (player A (hand "Rampant Growth" "Wirewood Guardian" "Elvish Mystic" "Grizzly Bears")
+    (battlefield "Castle Garenbrig" "Forest" "Forest" "Forest" "Forest" "Walking Ballista"
+      "Ozolith, the Shattered Spire"
+      "Gilded Goose"))
   (player B)
   (action 1 precombat-main A activate "{2}{G}{G}, {T}" ())
   (action 1 precombat-main A check "Cast Rampant Growth" no)
@@ -359,8 +436,11 @@
   (assert hand A "Rampant Growth" 1)
   (stop 1 end))
 ; Springbloom Druid
-(test "Springbloom Druid: sacrificing a land creature, up to two basics tapped, Wastes too, no nonbasic"
-  (player A (hand "Springbloom Druid") (library "Wastes" "Bayou") (battlefield "Forest" "Forest" "Forest" "Dryad Arbor"))
+(test
+  "Springbloom Druid: sacrificing a land creature, up to two basics tapped, Wastes too, no nonbasic"
+  (player A (hand "Springbloom Druid")
+    (library "Wastes" "Bayou")
+    (battlefield "Forest" "Forest" "Forest" "Dryad Arbor"))
   (player B)
   (action 1 precombat-main A cast "Springbloom Druid" ())
   (choice A yes)
@@ -374,7 +454,8 @@
   (assert library A 40)
   (stop 1 end))
 ; Aqueous Form
-(test "Aqueous Form: on an opponent's creature its controller still scries; it can't be blocked by that player"
+(test
+  "Aqueous Form: on an opponent's creature its controller still scries; it can't be blocked by that player"
   (player A (hand "Aqueous Form") (library "Island") (battlefield "Island" "Wall of Stone"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Aqueous Form" ("Grizzly Bears"))
@@ -386,8 +467,14 @@
   (assert hand A "Mountain" 1)
   (stop 3 precombat-main))
 ; Tocasia's Welcome
-(test "Tocasia's Welcome: mana value 4 or more and the opponent's creature don't use it up, two tokens draw once, X is 0 on the battlefield, once each turn"
-  (player A (hand "Serra Angel" "Walking Ballista" "Memnite" "Raise the Alarm") (battlefield "Tocasia's Welcome" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Tocasia's Welcome: mana value 4 or more and the opponent's creature don't use it up, two tokens draw once, X is 0 on the battlefield, once each turn"
+  (player A (hand "Serra Angel" "Walking Ballista" "Memnite" "Raise the Alarm")
+    (battlefield "Tocasia's Welcome" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B (hand "Memnite"))
   (action 1 precombat-main A cast "Serra Angel" ())
   (action 1 precombat-main A wait)
@@ -407,7 +494,8 @@
   (assert permanents A "Soldier" 2)
   (stop 2 end))
 ; Gilded Goose
-(test "Gilded Goose: summoning sick it makes no mana; a Food already tapped can be sacrificed for it"
+(test
+  "Gilded Goose: summoning sick it makes no mana; a Food already tapped can be sacrificed for it"
   (player A (hand "Gilded Goose" "Lightning Bolt") (battlefield "Forest"))
   (player B)
   (action 1 precombat-main A cast "Gilded Goose" ())
@@ -424,8 +512,12 @@
   (assert life B 17)
   (stop 3 end))
 ; Dramatic Reversal
-(test "Dramatic Reversal: attackers untap and stay in combat; a land creature and a creature that became a land don't untap"
-  (player A (hand "Dramatic Reversal" "Imprisoned in the Moon") (battlefield "Grizzly Bears" "Centaur Courser" "Dryad Arbor" "Island" "Island" "Island" "Island" "Island" "Valley Floodcaller"))
+(test
+  "Dramatic Reversal: attackers untap and stay in combat; a land creature and a creature that became a land don't untap"
+  (player A (hand "Dramatic Reversal" "Imprisoned in the Moon")
+    (battlefield "Grizzly Bears" "Centaur Courser" "Dryad Arbor" "Island" "Island" "Island" "Island"
+      "Island"
+      "Valley Floodcaller"))
   (player B)
   (action 1 declare-attackers A attack "Grizzly Bears")
   (action 1 declare-attackers A attack "Centaur Courser")
@@ -441,7 +533,8 @@
   (stop 1 end))
 ; Castle Locthwain
 (test "Castle Locthwain: the hand is counted as it resolves, the drawn card included"
-  (player A (hand "Lightning Bolt" "Memnite" "Ornithopter") (battlefield "Castle Locthwain" "Swamp" "Swamp" "Swamp" "Mountain"))
+  (player A (hand "Lightning Bolt" "Memnite" "Ornithopter")
+    (battlefield "Castle Locthwain" "Swamp" "Swamp" "Swamp" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{1}{B}{B}, {T}" ())
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
@@ -452,16 +545,24 @@
   (assert graveyard A - 1)
   (stop 1 end))
 ; Soul's Attendant
-(test "Soul's Attendant: entering together with other creatures, anyone's, it triggers for each of them, not for itself (ruling)"
-  (player A (hand "Living Death") (graveyard "Soul's Attendant" "Memnite") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Soul's Attendant: entering together with other creatures, anyone's, it triggers for each of them, not for itself (ruling)"
+  (player A (hand "Living Death")
+    (graveyard "Soul's Attendant" "Memnite")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Grizzly Bears"))
   (action 1 precombat-main A cast "Living Death" ())
   (assert permanents B "Grizzly Bears" 1)
   (assert life A 22)
   (stop 1 end))
-(test "Soul's Attendant: a God that is a creature as it enters triggers it, one that isn't doesn't (ruling)"
-  (player A (hand "Purphoros, God of the Forge") (battlefield "Soul's Attendant" "Boggart Ram-Gang" "Raging Goblin" "Mountain" "Mountain" "Mountain" "Mountain"))
-  (player B (hand "Purphoros, God of the Forge") (battlefield "Soul's Attendant" "Boggart Ram-Gang" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Soul's Attendant: a God that is a creature as it enters triggers it, one that isn't doesn't (ruling)"
+  (player A (hand "Purphoros, God of the Forge")
+    (battlefield "Soul's Attendant" "Boggart Ram-Gang" "Raging Goblin" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (hand "Purphoros, God of the Forge")
+    (battlefield "Soul's Attendant" "Boggart Ram-Gang" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Purphoros, God of the Forge" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert life A 21))
@@ -471,8 +572,10 @@
   (assert life B 21)
   (stop 2 end))
 ; Sai, Master Thopterist
-(test "Sai, Master Thopterist: the Thopter comes though the artifact is countered or Sai has left; Thopters are artifacts to sacrifice; not itself"
-  (player A (hand "Sol Ring" "Memnite") (battlefield "Sai, Master Thopterist" "Island" "Island" "Island"))
+(test
+  "Sai, Master Thopterist: the Thopter comes though the artifact is countered or Sai has left; Thopters are artifacts to sacrifice; not itself"
+  (player A (hand "Sol Ring" "Memnite")
+    (battlefield "Sai, Master Thopterist" "Island" "Island" "Island"))
   (player B (hand "Counterspell" "Unsummon") (battlefield "Island" "Island" "Island"))
   (action 1 precombat-main A cast "Sol Ring" ())
   (action 1 precombat-main B cast "Counterspell" ("Sol Ring"))

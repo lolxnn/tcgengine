@@ -7,4 +7,6 @@
   ; Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
   (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
     (destroy (permanents (not (is this)))))
-  (activated (cost {5}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {5}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

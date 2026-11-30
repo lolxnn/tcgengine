@@ -11,12 +11,16 @@
     (if (exists (permanents (and (not land) (not token) (controlled-by p))))
       (choose c (permanents (and (not land) (not token) (controlled-by p))) :by p)
       (sacrifice c)
-      :else
-      (choose d (cards-in p hand) :by p)
+      :else (choose d (cards-in p hand) :by p)
       (discard d)
       (lose-life p 2)
       (draw you 1)
       (gain-life you 2)
-      (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2)
-        (keyword vigilance)))
+      (create-tokens 1
+        (token "Knight"
+          (types creature)
+          (subtypes knight)
+          (colors white)
+          (pt 2 2)
+          (keyword vigilance)))
       (sacrifice (permanents (and (is this) (controlled-by you)))))))

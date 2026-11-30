@@ -6,6 +6,5 @@
   ; • Destroy all creatures.
   ; • Destroy all artifacts and enchantments.
   (spell
-    (choose-one
-      (mode (destroy (permanents creature)))
+    (choose-one (mode (destroy (permanents creature)))
       (mode (destroy (permanents (or artifact enchantment)))))))

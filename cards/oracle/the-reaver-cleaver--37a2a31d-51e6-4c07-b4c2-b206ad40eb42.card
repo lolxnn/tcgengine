@@ -9,8 +9,11 @@
     (affect (enchanted)
       (modify-pt 1 1)
       (add-ability (keyword trample))
-      (add-ability
-        (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o planeswalker) :combat :amount n)
+      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+            :to-object (o planeswalker)
+            :combat :amount n)
           (create-treasures n)))))
   ; Equip {3}
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

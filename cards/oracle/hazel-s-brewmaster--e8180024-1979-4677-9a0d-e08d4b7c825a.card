@@ -16,5 +16,6 @@
     (exile-linked t)
     (create-food 1))
   ; Foods you control have all activated abilities of all creature cards exiled with this creature.
-  (static (affect (permanents (and (subtype food) (controlled-by you)))
-    (activated-abilities-of (objects exile (and (is (linked)) creature))))))
+  (static
+    (affect (permanents (and (subtype food) (controlled-by you)))
+      (activated-abilities-of (objects exile (and (is (linked)) creature))))))

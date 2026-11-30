@@ -11,7 +11,8 @@
   (assert permanents B "Loxodon Warhammer" 1)
   (stop 3 postcombat-main))
 (test "Song of the Dryads on an Aura: a Forest, it stays when its host leaves (704.5p)"
-  (player A (hand "Song of the Dryads" "Pacifism" "Murder") (battlefield "Forest" "Forest" "Forest" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Song of the Dryads" "Pacifism" "Murder")
+    (battlefield "Forest" "Forest" "Forest" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Pacifism" ("Grizzly Bears"))
   (action 3 precombat-main A cast "Song of the Dryads" ("Pacifism"))

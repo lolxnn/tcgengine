@@ -12,7 +12,6 @@
       (as exiled (move t :to exile :cause exile))
       (put-counters exiled aegis 1)))
   ; {2}{W}, {T}: Return all exiled cards with aegis counters on them to the battlefield under their owners' control.
-  (activated (cost {2}{W} (tap))
-    (move (objects exile (counters aegis >= 1)) :to battlefield))
+  (activated (cost {2}{W} (tap)) (move (objects exile (counters aegis >= 1)) :to battlefield))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

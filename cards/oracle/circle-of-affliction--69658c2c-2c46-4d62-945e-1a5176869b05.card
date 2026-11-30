@@ -8,4 +8,6 @@
   (triggered (dealt-damage :source (s (color-is (chosen))) :to-player (p you))
     (target t (players))
     (as paid (pay (cost {1}) :by you :optional))
-    (if paid (lose-life t 1) (gain-life you 1))))
+    (if paid
+      (lose-life t 1)
+      (gain-life you 1))))

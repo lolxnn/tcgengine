@@ -8,4 +8,6 @@
   ; Whenever equipped creature dies, you gain 3 life.
   (triggered (dies d (and creature (is (enchanted)))) (gain-life you 3))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

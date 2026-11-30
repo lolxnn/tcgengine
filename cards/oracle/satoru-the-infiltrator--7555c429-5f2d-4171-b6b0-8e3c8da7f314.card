@@ -11,7 +11,6 @@
   ; were cast or no mana was spent to cast them, draw a card.
   ; (A permanent that wasn't cast had no mana spent to cast it, as Court Hussar's ruling reads
   ; it; a creature cast with mana enters alone, so the batch's first creature decides.)
-  (triggered
-    (one-or-more (enters x (or (is this) (and creature (not token) (controlled-by you)))))
+  (triggered (one-or-more (enters x (or (is this) (and creature (not token) (controlled-by you)))))
     :if (= (mana-spent x) 0)
     (draw you 1)))

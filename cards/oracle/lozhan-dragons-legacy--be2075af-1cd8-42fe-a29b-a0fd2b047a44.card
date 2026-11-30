@@ -10,5 +10,7 @@
   ; Whenever you cast an Adventure or Dragon spell, Lozhan deals damage equal to that spell's mana value to any target that isn't a commander.
   ; (An Adventure spell is the Adventure half cast as such: on the stack it has only the Adventure's characteristics, subtype Adventure, 716.3b.)
   (triggered (casts s (or (subtype adventure) (subtype dragon)) :by you)
-    (target t (players-or (permanents (and (or (type creature) (type planeswalker) (type battle)) (not commander)))))
+    (target t
+      (players-or (permanents (and (or (type creature) (type planeswalker) (type battle))
+            (not commander)))))
     (damage this (mana-value s) t)))

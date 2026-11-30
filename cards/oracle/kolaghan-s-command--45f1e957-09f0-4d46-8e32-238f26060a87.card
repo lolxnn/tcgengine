@@ -8,10 +8,7 @@
   ; • Destroy target artifact.
   ; • Kolaghan's Command deals 2 damage to any target.
   (spell
-    (choose-one :count 2
-      (mode
-        (target c (cards-in you graveyard creature))
-        (move c :to hand))
+    (choose-one :count 2 (mode (target c (cards-in you graveyard creature)) (move c :to hand))
       (mode
         (target p (players))
         (choose d (cards-in p hand) :by p :hidden)

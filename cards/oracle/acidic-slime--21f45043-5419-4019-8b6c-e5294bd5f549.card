@@ -7,4 +7,6 @@
   ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
   ; When this creature enters, destroy target artifact, enchantment, or land.
   (keyword deathtouch)
-  (triggered (enters x (is this)) (target t (permanents (or artifact enchantment land))) (destroy t)))
+  (triggered (enters x (is this))
+    (target t (permanents (or artifact enchantment land)))
+    (destroy t)))

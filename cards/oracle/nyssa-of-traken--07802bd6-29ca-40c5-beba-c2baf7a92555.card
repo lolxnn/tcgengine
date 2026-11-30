@@ -9,13 +9,11 @@
   (static (affect you (no-max-hand-size)))
   ; Sonic Booster — Whenever Nyssa of Traken attacks, sacrifice any number of artifacts. When you sacrifice one or more artifacts this way, tap up to that many target creatures and draw that many cards.
   (triggered (attacks x (is this))
-    (choose ss (permanents (and artifact (controlled-by you))) :by you
+    (choose ss (permanents (and artifact (controlled-by you)))
+      :by you
       :up-to (count (permanents (and artifact (controlled-by you)))))
     (as sac (sacrifice ss))
     (let n (count sac))
-    (if (> n 0)
-      (reflexive (target ts creature-permanent :up-to n)
-        (tap ts)
-        (draw you n))))
+    (if (> n 0) (reflexive (target ts creature-permanent :up-to n) (tap ts) (draw you n))))
   ; Doctor's companion
   (keyword doctors-companion))

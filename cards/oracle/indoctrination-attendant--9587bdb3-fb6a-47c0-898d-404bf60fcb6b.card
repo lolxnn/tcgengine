@@ -8,6 +8,13 @@
   (keyword toxic 1)
   ; When this creature enters, you may return another permanent you control to its owner's hand. If you do, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
   (triggered (enters x (is this))
-    (as paid (pay (cost (return-to-hand r (permanents (and other (controlled-by you))))) :by you :optional))
-    (if paid (create-tokens 1
-      (token "Phyrexian Mite" (types artifact creature) (subtypes phyrexian mite) (pt 1 1) (keyword toxic 1) (static (affect this (cant-block))))))))
+    (as paid
+      (pay (cost (return-to-hand r (permanents (and other (controlled-by you))))) :by you :optional))
+    (if paid
+      (create-tokens 1
+        (token "Phyrexian Mite"
+          (types artifact creature)
+          (subtypes phyrexian mite)
+          (pt 1 1)
+          (keyword toxic 1)
+          (static (affect this (cant-block))))))))

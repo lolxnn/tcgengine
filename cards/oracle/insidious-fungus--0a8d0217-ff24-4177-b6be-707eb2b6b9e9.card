@@ -9,9 +9,10 @@
   ; • Destroy target enchantment.
   ; • Draw a card. Then you may put a land card from your hand onto the battlefield tapped.
   (activated (cost {2} (sacrifice s (permanents (is this))))
-    (choose-one
-      (mode (target t (permanents artifact)) (destroy t))
-      (mode (target t (permanents enchantment)) (destroy t))
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target t (permanents enchantment))
+        (destroy t))
       (mode
         (draw you 1)
         (choose c (cards-in you hand land) :by you :up-to 1)

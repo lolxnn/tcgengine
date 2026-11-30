@@ -8,5 +8,4 @@
   (static :if (= (this-turn (casts s creature :by you)) 0)
     (cost-reduction (and creature (controlled-by you)) 2))
   ; Whenever an opponent casts their first noncreature spell each turn, this enchantment deals 2 damage to that player.
-  (triggered (casts s (not creature) :by (opponents) :caster q) :nth 1
-    (damage this 2 q)))
+  (triggered (casts s (not creature) :by (opponents) :caster q) :nth 1 (damage this 2 q)))

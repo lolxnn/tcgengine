@@ -6,5 +6,4 @@
   ; Enchant creature
   (enchant creature)
   ; At the beginning of your upkeep, create a token that's a copy of enchanted creature.
-  (triggered (step-begins upkeep :of you)
-    (create-token-copy (enchanted))))
+  (triggered (step-begins upkeep :of you) (create-token-copy (enchanted))))

@@ -5,5 +5,4 @@
   ; At the beginning of each end step, each opponent loses life equal to the life they lost this turn. (Damage causes loss of life.)
   ; (Ruling: the amount is read as the ability resolves.)
   (triggered (step-begins end)
-    (together (for-each p (opponents)
-      (lose-life p (life-lost-this-turn p))))))
+    (together (for-each p (opponents) (lose-life p (life-lost-this-turn p))))))

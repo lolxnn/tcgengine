@@ -6,6 +6,7 @@
   ; (X is fixed as it resolves; 0 if you control no creatures, ruling.)
   (spell
     (let x (max-over c (permanents (and creature (controlled-by you))) (power c)))
-    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors green)) :pt (x x)))
+    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors green))
+      :pt (x x)))
   ; Plot {2}{G}
   (keyword plot (cost {2}{G})))

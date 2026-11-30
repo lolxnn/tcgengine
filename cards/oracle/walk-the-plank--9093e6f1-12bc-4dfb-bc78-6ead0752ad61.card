@@ -3,4 +3,6 @@
   (cost {B}{B})
   (types sorcery)
   ; Destroy target non-Merfolk creature.
-  (spell (target t (permanents (and creature (not (subtype merfolk))))) (destroy t)))
+  (spell
+    (target t (permanents (and creature (not (subtype merfolk)))))
+    (destroy t)))

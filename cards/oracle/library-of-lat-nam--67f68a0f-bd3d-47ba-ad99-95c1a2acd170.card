@@ -7,10 +7,11 @@
   ; • You search your library for a card, put that card into your hand, then shuffle.
   (spell
     (choose-player o (opponents) :by you)
-    (choose-number k :by o :options ("its caster draws three cards at the next turn's upkeep" "its caster searches their library for a card to put into their hand"))
+    (choose-number k :by o
+      :options ("its caster draws three cards at the next turn's upkeep"
+        "its caster searches their library for a card to put into their hand"))
     (if (= k 0)
       (delayed (step-begins upkeep) :next-turn (draw you 3))
-      :else
-      (search-any c you 1)
+      :else (search-any c you 1)
       (move c :to hand)
       (shuffle you))))

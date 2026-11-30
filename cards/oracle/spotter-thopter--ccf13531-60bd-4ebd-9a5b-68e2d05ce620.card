@@ -10,5 +10,4 @@
   (keyword flying)
   ; When this creature enters, scry X, where X is its power.
   ; (Its power as the ability resolves, or as it last existed on the battlefield: ruling.)
-  (triggered (enters x (is this))
-    (scry you (power this))))
+  (triggered (enters x (is this)) (scry you (power this))))

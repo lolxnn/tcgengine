@@ -1,7 +1,10 @@
 //! The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
 
 mod compile;
+pub mod format;
 pub mod reader;
+
+pub use format::format;
 
 pub use compile::{Error, Prelude, compile_card, shape_options};
 pub use reader::{Comment, Owner, Span, Sx, attach, read, read_with_comments};

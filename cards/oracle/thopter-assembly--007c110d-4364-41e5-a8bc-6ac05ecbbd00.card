@@ -10,4 +10,5 @@
   (triggered (step-begins upkeep :of you)
     :if (not (exists (permanents (and (subtype thopter) other (controlled-by you)))))
     (move this :to hand)
-    (create-tokens 5 (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))
+    (create-tokens 5
+      (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))

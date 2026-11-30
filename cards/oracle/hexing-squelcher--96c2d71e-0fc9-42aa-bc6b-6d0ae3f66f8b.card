@@ -11,5 +11,6 @@
   ; Spells you control can't be countered.
   (static (affect (spells (controlled-by you)) (cant-be-countered)))
   ; Other creatures you control have "Ward—Pay 2 life."
-  (static (affect (permanents (and creature other (controlled-by you)))
-    (add-ability (keyword ward (cost (pay-life 2)))))))
+  (static
+    (affect (permanents (and creature other (controlled-by you)))
+      (add-ability (keyword ward (cost (pay-life 2)))))))

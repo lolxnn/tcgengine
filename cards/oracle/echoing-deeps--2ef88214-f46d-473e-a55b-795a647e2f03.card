@@ -14,5 +14,4 @@
             (effect :forever (affect this (grant-own enters-tapped))))))))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
-  (hidden enters-tapped
-    (static (replace (enters h (is this)) (modify tapped)))))
+  (hidden enters-tapped (static (replace (enters h (is this)) (modify tapped)))))

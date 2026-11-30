@@ -12,7 +12,7 @@
           (for-each p ps
             (choose c
               (permanents (and creature (controlled-by p)
-                (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+                  (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
               :by p)
             (sacrifice c)))
         (together (for-each p ps (lose-life p 3))))

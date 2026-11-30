@@ -9,6 +9,7 @@
     (as doomed
       (for-each q (players)
         (choose-color c :by q)
-        (yield (permanents (and (controlled-by q) (not colorless)
-                                (not (and monocolored (color-is c))))))))
+        (yield (permanents (and (controlled-by q)
+              (not colorless)
+              (not (and monocolored (color-is c))))))))
     (exile doomed)))

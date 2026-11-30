@@ -5,5 +5,6 @@
   (subtypes serpent)
   (pt 5 5)
   ; This creature can't attack unless defending player controls an Island.
-  (static (affect this
-    (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d))))))))
+  (static
+    (affect this
+      (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d))))))))

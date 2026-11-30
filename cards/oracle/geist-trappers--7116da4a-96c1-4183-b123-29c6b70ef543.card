@@ -7,5 +7,6 @@
   ; Soulbond
   (keyword soulbond)
   ; As long as this creature is paired with another creature, both creatures have reach.
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
-    (add-ability (keyword reach)))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (keyword reach)))))

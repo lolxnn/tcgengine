@@ -1,11 +1,16 @@
 ; Abundance
-(test "Abundance: two draws replaced each on its own, land then nonland, the rest on the bottom; nothing triggers on a draw (rulings)"
-  (player A (hand "Divination") (battlefield "Abundance" "Psychic Corrosion" "Island" "Island" "Island") (library "Forest" "Memnite" "Shivan Dragon" "Island" "Grizzly Bears"))
+(test
+  "Abundance: two draws replaced each on its own, land then nonland, the rest on the bottom; nothing triggers on a draw (rulings)"
+  (player A (hand "Divination")
+    (battlefield "Abundance" "Psychic Corrosion" "Island" "Island" "Island")
+    (library "Forest" "Memnite" "Shivan Dragon" "Island" "Grizzly Bears"))
   (player B)
   (choice A yes)
-  (choice A "X=0") ; land
+  (choice A "X=0")
+  ; land
   (choice A yes)
-  (choice A "X=1") ; nonland
+  (choice A "X=1")
+  ; nonland
   (action 1 precombat-main A cast "Divination" ())
   (action 1 precombat-main A wait)
   (assert hand A "Island" 1)
@@ -14,8 +19,12 @@
   (assert library A 43)
   (assert library B 40)
   (stop 1 beginning-of-combat))
-(test "Abundance: no land in the library, no card (ruling); the second draw not replaced; then on an empty library the draws are replaced and the game goes on (ruling)"
-  (player A (hand "Divination" "Divination") (battlefield "Abundance" "Island" "Island" "Island") (library "Memnite" "Grizzly Bears") (no-library))
+(test
+  "Abundance: no land in the library, no card (ruling); the second draw not replaced; then on an empty library the draws are replaced and the game goes on (ruling)"
+  (player A (hand "Divination" "Divination")
+    (battlefield "Abundance" "Island" "Island" "Island")
+    (library "Memnite" "Grizzly Bears")
+    (no-library))
   (player B)
   (choice A yes)
   (choice A "X=0")
@@ -40,8 +49,12 @@
   (assert permanents A "Abundance" 1)
   (stop 5 beginning-of-combat))
 ; Claim Jumper
-(test "Claim Jumper: three lands against five, two Plains cards tapped, Temple Garden among them; later five against six, only one"
-  (player A (hand "Claim Jumper" "Claim Jumper") (battlefield "Plains" "Plains" "Plains") (library "Plains" "Plains" "Plains" "Plains" "Temple Garden") (no-library))
+(test
+  "Claim Jumper: three lands against five, two Plains cards tapped, Temple Garden among them; later five against six, only one"
+  (player A (hand "Claim Jumper" "Claim Jumper")
+    (battlefield "Plains" "Plains" "Plains")
+    (library "Plains" "Plains" "Plains" "Plains" "Temple Garden")
+    (no-library))
   (player B (hand "Forest") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
   (choice A "Temple Garden")
   (choice A no)
@@ -58,8 +71,11 @@
   (assert permanents A "Plains" 5)
   (assert library A 1)
   (stop 3 beginning-of-combat))
-(test "Claim Jumper: no opponent with more lands when the ability resolves, no search; none as it enters, no trigger (ruling)"
-  (player A (hand "Claim Jumper" "Claim Jumper") (battlefield "Plains" "Plains" "Plains") (library "Plains" "Plains" "Opt"))
+(test
+  "Claim Jumper: no opponent with more lands when the ability resolves, no search; none as it enters, no trigger (ruling)"
+  (player A (hand "Claim Jumper" "Claim Jumper")
+    (battlefield "Plains" "Plains" "Plains")
+    (library "Plains" "Plains" "Opt"))
   (player B (battlefield "Strip Mine" "Forest" "Forest" "Forest"))
   (action 1 precombat-main A cast "Claim Jumper" ())
   (action 1 precombat-main A wait-one)
@@ -76,10 +92,12 @@
   (assert permanents A "Plains" 3)
   (stop 3 beginning-of-combat))
 ; Multiversal Passage
-(test "Multiversal Passage: an Island tapped without paying; another, a Forest, untapped for 2 life, its green mana at once, no other"
+(test
+  "Multiversal Passage: an Island tapped without paying; another, a Forest, untapped for 2 life, its green mana at once, no other"
   (player A (hand "Multiversal Passage" "Multiversal Passage" "Llanowar Elves" "Shock"))
   (player B)
-  (choice A "X=1") ; Plains, Island, Swamp, Mountain, Forest
+  (choice A "X=1")
+  ; Plains, Island, Swamp, Mountain, Forest
   (choice A no)
   (choice A "X=4")
   (choice A yes)
@@ -96,7 +114,8 @@
   (action 3 precombat-main A wait)
   (assert permanents A "Llanowar Elves" 1)
   (stop 3 beginning-of-combat))
-(test "Multiversal Passage, Blood Moon: a Passage chosen as an Island is a Mountain only; one entering later is an untapped Mountain with no life paid (614.12)"
+(test
+  "Multiversal Passage, Blood Moon: a Passage chosen as an Island is a Mountain only; one entering later is an untapped Mountain with no life paid (614.12)"
   (player A (hand "Multiversal Passage" "Multiversal Passage"))
   (player B (hand "Blood Moon") (battlefield "Mountain" "Mountain" "Mountain"))
   (choice A "X=1")
@@ -112,8 +131,10 @@
   (assert subtype "Multiversal Passage" "mountain" yes)
   (stop 3 beginning-of-combat))
 ; Summon: Fenrir
-(test "Summon: Fenrir: II, an instant doesn't use it up, the next creature spell gets the counter, the second doesn't; III, no card against a greater power"
-  (player A (hand "Summon: Fenrir" "Giant Growth" "Grizzly Bears" "Memnite") (battlefield "Forest" "Forest" "Forest"))
+(test
+  "Summon: Fenrir: II, an instant doesn't use it up, the next creature spell gets the counter, the second doesn't; III, no card against a greater power"
+  (player A (hand "Summon: Fenrir" "Giant Growth" "Grizzly Bears" "Memnite")
+    (battlefield "Forest" "Forest" "Forest"))
   (player B (battlefield "Serra Angel"))
   (choice A "Mountain")
   (action 1 precombat-main A cast "Summon: Fenrir" ())
@@ -135,8 +156,10 @@
   (assert graveyard A "Summon: Fenrir" 1)
   (assert hand A - 2)
   (stop 5 beginning-of-combat))
-(test "Summon: Fenrir: II, the next creature spell countered, the one after it gets no counter; III, tied for the greatest power, a card"
-  (player A (hand "Summon: Fenrir" "Grizzly Bears" "Memnite") (battlefield "Forest" "Forest" "Forest"))
+(test
+  "Summon: Fenrir: II, the next creature spell countered, the one after it gets no counter; III, tied for the greatest power, a card"
+  (player A (hand "Summon: Fenrir" "Grizzly Bears" "Memnite")
+    (battlefield "Forest" "Forest" "Forest"))
   (player B (hand "Counterspell") (battlefield "Claim Jumper" "Island" "Island"))
   (choice A "Mountain")
   (action 1 precombat-main A cast "Summon: Fenrir" ())
@@ -154,9 +177,11 @@
   (assert hand A - 3)
   (stop 5 beginning-of-combat))
 ; Maha, Its Feathers Night
-(test "Maha, Its Feathers Night: base toughness 1 under counters and Giant Growth (ruling), Walking Ballista for X=0 lives; your Ornithopter is spared; ward, no discard, counters Shock"
+(test
+  "Maha, Its Feathers Night: base toughness 1 under counters and Giant Growth (ruling), Walking Ballista for X=0 lives; your Ornithopter is spared; ward, no discard, counters Shock"
   (player A (battlefield "Maha, Its Feathers Night" "Ornithopter"))
-  (player B (hand "Walking Ballista" "Walking Ballista" "Giant Growth" "Shock" "Forest") (battlefield "Serra Angel" "Forest" "Forest" "Forest" "Mountain"))
+  (player B (hand "Walking Ballista" "Walking Ballista" "Giant Growth" "Shock" "Forest")
+    (battlefield "Serra Angel" "Forest" "Forest" "Forest" "Mountain"))
   (choice B "X=1")
   (choice B "X=0")
   (choice B no)
@@ -179,8 +204,11 @@
   (assert hand B - 2)
   (stop 2 beginning-of-combat))
 ; Drivnod, Carnage Dominus
-(test "Drivnod, Carnage Dominus: a creature sacrificed triggers Blood Artist twice, Korvold's sacrifice trigger once (rulings); Drivnod's own death twice too"
-  (player A (battlefield "Drivnod, Carnage Dominus" "Korvold, Fae-Cursed King" "Blood Artist" "Viscera Seer" "Memnite"))
+(test
+  "Drivnod, Carnage Dominus: a creature sacrificed triggers Blood Artist twice, Korvold's sacrifice trigger once (rulings); Drivnod's own death twice too"
+  (player A
+    (battlefield "Drivnod, Carnage Dominus" "Korvold, Fae-Cursed King" "Blood Artist" "Viscera Seer"
+      "Memnite"))
   (player B)
   (choice A "Memnite")
   (choice A "Drivnod, Carnage Dominus")
@@ -199,8 +227,10 @@
   (assert pt A "Korvold, Fae-Cursed King" 6 6)
   (assert hand A - 2)
   (stop 1 beginning-of-combat))
-(test "Drivnod, Carnage Dominus: two creature cards don't pay, three do, with 4 life for the Phyrexian mana; indestructible it survives Murder; no second activation"
-  (player A (graveyard "Grizzly Bears" "Serra Angel" "Shock") (battlefield "Drivnod, Carnage Dominus" "Viscera Seer" "Memnite"))
+(test
+  "Drivnod, Carnage Dominus: two creature cards don't pay, three do, with 4 life for the Phyrexian mana; indestructible it survives Murder; no second activation"
+  (player A (graveyard "Grizzly Bears" "Serra Angel" "Shock")
+    (battlefield "Drivnod, Carnage Dominus" "Viscera Seer" "Memnite"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (choice A "Memnite")
   (choice A yes)
@@ -220,8 +250,11 @@
   (assert graveyard B "Murder" 1)
   (stop 1 end-of-combat))
 ; Sunbird's Invocation
-(test "Sunbird's Invocation: the spell countered, Shock from the top two is cast all the same (ruling), without another trigger; for a spell of mana value 0 nothing is revealed (ruling)"
-  (player A (hand "Grizzly Bears" "Memnite") (battlefield "Sunbird's Invocation" "Forest" "Forest") (library "Shivan Dragon" "Shock"))
+(test
+  "Sunbird's Invocation: the spell countered, Shock from the top two is cast all the same (ruling), without another trigger; for a spell of mana value 0 nothing is revealed (ruling)"
+  (player A (hand "Grizzly Bears" "Memnite")
+    (battlefield "Sunbird's Invocation" "Forest" "Forest")
+    (library "Shivan Dragon" "Shock"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (choice A "Shock")
   (target A (player B))
@@ -239,8 +272,11 @@
   (assert permanents A "Memnite" 1)
   (assert library A 41)
   (stop 1 beginning-of-combat))
-(test "Sunbird's Invocation: Blaze for X=2 reveals three (ruling), Walking Ballista is cast for X=0 (ruling); another Blaze: Serra Angel, mana value 5, can't be cast"
-  (player A (hand "Blaze" "Blaze") (battlefield "Sunbird's Invocation" "Mountain" "Mountain" "Mountain") (library "Serra Angel" "Forest" "Forest" "Opt" "Forest" "Forest" "Walking Ballista"))
+(test
+  "Sunbird's Invocation: Blaze for X=2 reveals three (ruling), Walking Ballista is cast for X=0 (ruling); another Blaze: Serra Angel, mana value 5, can't be cast"
+  (player A (hand "Blaze" "Blaze")
+    (battlefield "Sunbird's Invocation" "Mountain" "Mountain" "Mountain")
+    (library "Serra Angel" "Forest" "Forest" "Opt" "Forest" "Forest" "Walking Ballista"))
   (player B)
   (choice A "X=2")
   (choice A "Walking Ballista")
@@ -260,7 +296,8 @@
   (assert life B 16)
   (stop 3 beginning-of-combat))
 ; Drumbellower
-(test "Drumbellower: your attackers untap in the opponent's untap step, not your land; a creature under Claustrophobia untaps then (ruling), not in yours"
+(test
+  "Drumbellower: your attackers untap in the opponent's untap step, not your land; a creature under Claustrophobia untaps then (ruling), not in yours"
   (player A (hand "Shock") (battlefield "Drumbellower" "Grizzly Bears" "Mountain"))
   (player B (hand "Claustrophobia") (battlefield "Island" "Island" "Island"))
   (action 1 precombat-main A cast "Shock" ((player B)))
@@ -279,8 +316,11 @@
   (assert permanents B "Claustrophobia" 1)
   (stop 4 draw))
 ; Matzalantli, the Great Door
-(test "Matzalantli, the Great Door: three permanent types and an instant aren't enough, Memnite discarded makes four; it transforms tapped (ruling); The Core's mana counts the four permanent cards"
-  (player A (hand "Memnite" "Colossal Dreadmaw") (graveyard "Shock" "Grizzly Bears" "Glorious Anthem" "Mountain") (battlefield "Matzalantli, the Great Door" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Matzalantli, the Great Door: three permanent types and an instant aren't enough, Memnite discarded makes four; it transforms tapped (ruling); The Core's mana counts the four permanent cards"
+  (player A (hand "Memnite" "Colossal Dreadmaw")
+    (graveyard "Shock" "Grizzly Bears" "Glorious Anthem" "Mountain")
+    (battlefield "Matzalantli, the Great Door" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (graveyard "Sol Ring"))
   (choice A "Memnite")
   (choice A "Green")
@@ -300,7 +340,8 @@
   (assert tapped-count "Mountain" yes 2)
   (stop 5 beginning-of-combat))
 ; Korvold, Fae-Cursed King
-(test "Korvold, Fae-Cursed King: sacrificed in response to its attack trigger, a card (ruling); the trigger still takes another permanent, with no further card"
+(test
+  "Korvold, Fae-Cursed King: sacrificed in response to its attack trigger, a card (ruling); the trigger still takes another permanent, with no further card"
   (player A (battlefield "Korvold, Fae-Cursed King" "Viscera Seer"))
   (player B)
   (choice A "Korvold, Fae-Cursed King")
@@ -313,7 +354,8 @@
   (assert life B 20)
   (stop 1 end))
 ; Bartolomé del Presidio, Cordial Vampire
-(test "Bartolomé del Presidio, Cordial Vampire: an artifact is no creature dying; the Vampire sacrificed triggers on its own death; alone with a land, nothing to sacrifice"
+(test
+  "Bartolomé del Presidio, Cordial Vampire: an artifact is no creature dying; the Vampire sacrificed triggers on its own death; alone with a land, nothing to sacrifice"
   (player A (battlefield "Bartolomé del Presidio" "Cordial Vampire" "Memnite" "Sol Ring" "Swamp"))
   (player B)
   (choice A "Memnite")
@@ -333,8 +375,18 @@
   (assert pt A "Bartolomé del Presidio" 7 6)
   (stop 1 beginning-of-combat))
 ; Zacama, Primal Calamity; Monster Manual; Temur Sabertooth
-(test "Zacama, Primal Calamity: put onto the battlefield by Monster Manual it untaps nothing (ruling); returned by Temur Sabertooth, now indestructible, and cast, it untaps your lands, not the Manual"
-  (player A (hand "Zacama, Primal Calamity") (battlefield "Monster Manual" "Temur Sabertooth" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain" "Mountain" "Mountain" "Plains" "Plains" "Plains"))
+(test
+  "Zacama, Primal Calamity: put onto the battlefield by Monster Manual it untaps nothing (ruling); returned by Temur Sabertooth, now indestructible, and cast, it untaps your lands, not the Manual"
+  (player A (hand "Zacama, Primal Calamity")
+    (battlefield "Monster Manual" "Temur Sabertooth" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B)
   (choice A yes)
   (choice A "Zacama, Primal Calamity")
@@ -356,8 +408,12 @@
   (assert tapped - "Monster Manual" yes)
   (stop 1 beginning-of-combat))
 ; Monster Manual // Zoological Study
-(test "Zoological Study: only a creature card milled this way returns; Monster Manual, cast later from exile, puts it onto the battlefield at once"
-  (player A (hand "Monster Manual") (graveyard "Serra Angel") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Opt" "Shock" "Memnite" "Grizzly Bears" "Forest" "Forest"))
+(test
+  "Zoological Study: only a creature card milled this way returns; Monster Manual, cast later from exile, puts it onto the battlefield at once"
+  (player A (hand "Monster Manual")
+    (graveyard "Serra Angel")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Opt" "Shock" "Memnite" "Grizzly Bears" "Forest" "Forest"))
   (player B)
   (choice A "Serra Angel")
   (choice A "Memnite")
@@ -375,8 +431,10 @@
   (assert hand A - 1)
   (stop 3 beginning-of-combat))
 ; White Sun's Twilight
-(test "White Sun's Twilight: X=4 destroys nothing, X=5 everything but the five new Mites, earlier Mites too"
-  (player A (hand "White Sun's Twilight" "White Sun's Twilight") (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "White Sun's Twilight: X=4 destroys nothing, X=5 everything but the five new Mites, earlier Mites too"
+  (player A (hand "White Sun's Twilight" "White Sun's Twilight")
+    (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Serra Angel" "Darksteel Myr"))
   (choice A "X=4")
   (choice A "X=5")
@@ -394,8 +452,10 @@
   (assert permanents B "Darksteel Myr" 1)
   (stop 3 beginning-of-combat))
 ; Containment Construct
-(test "Containment Construct: two discarded cards exiled, the land played and Memnite castable this turn, no longer the next"
-  (player A (hand "Faithless Looting" "Memnite" "Forest") (battlefield "Containment Construct" "Mountain"))
+(test
+  "Containment Construct: two discarded cards exiled, the land played and Memnite castable this turn, no longer the next"
+  (player A (hand "Faithless Looting" "Memnite" "Forest")
+    (battlefield "Containment Construct" "Mountain"))
   (player B)
   (choice A "Memnite")
   (choice A "Forest")
@@ -412,7 +472,8 @@
   (assert exile - "Memnite" 1)
   (stop 3 beginning-of-combat))
 ; Skrelv's Hive
-(test "Skrelv's Hive: a Mite and 1 life each upkeep; the hit that makes three poison counters has no lifelink yet, the next one has; a Mite can't block"
+(test
+  "Skrelv's Hive: a Mite and 1 life each upkeep; the hit that makes three poison counters has no lifelink yet, the next one has; a Mite can't block"
   (player A (battlefield "Skrelv's Hive"))
   (player B (battlefield "Grizzly Bears"))
   (check 1 precombat-main A (assert permanents A "Phyrexian Mite" 1))
@@ -434,9 +495,12 @@
   (assert life B 14)
   (stop 7 end))
 ; Song of the Dryads
-(test "Song of the Dryads: an Equipment comes off (ruling) and can't equip; the Angel, a Forest land and no creature, makes green mana for its controller"
-  (player A (hand "Song of the Dryads" "Song of the Dryads") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
-  (player B (hand "Llanowar Elves") (battlefield "Serra Angel" "Goldvein Pick" "Grizzly Bears" "Mountain"))
+(test
+  "Song of the Dryads: an Equipment comes off (ruling) and can't equip; the Angel, a Forest land and no creature, makes green mana for its controller"
+  (player A (hand "Song of the Dryads" "Song of the Dryads")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B (hand "Llanowar Elves")
+    (battlefield "Serra Angel" "Goldvein Pick" "Grizzly Bears" "Mountain"))
   (action 2 precombat-main B check "Cast Llanowar Elves" no)
   (action 2 precombat-main B activate "Equip {1}" ("Grizzly Bears"))
   (action 2 precombat-main B wait)
@@ -458,7 +522,8 @@
   (assert permanents B "Llanowar Elves" 1)
   (stop 4 beginning-of-combat))
 ; Power Fist, Goldvein Pick
-(test "Power Fist, Goldvein Pick: 3 combat damage to the player, three counters and one Treasure; none when all of it goes to a blocker"
+(test
+  "Power Fist, Goldvein Pick: 3 combat damage to the player, three counters and one Treasure; none when all of it goes to a blocker"
   (player A (battlefield "Grizzly Bears" "Power Fist" "Goldvein Pick" "Forest" "Forest" "Forest"))
   (player B (battlefield "Darksteel Colossus"))
   (action 1 precombat-main A activate "Equip {2}" ("Grizzly Bears"))
@@ -478,8 +543,10 @@
   (assert permanents A "Treasure" 1)
   (stop 3 end))
 ; Hero's Blade, Breena, the Demagogue
-(test "Hero's Blade, Breena, the Demagogue: attached to a legendary creature entering, declined for the next, not offered for a nonlegendary; with one opponent Breena never triggers"
-  (player A (hand "Bartolomé del Presidio" "Breena, the Demagogue" "Ornithopter") (battlefield "Hero's Blade" "Memnite" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
+(test
+  "Hero's Blade, Breena, the Demagogue: attached to a legendary creature entering, declined for the next, not offered for a nonlegendary; with one opponent Breena never triggers"
+  (player A (hand "Bartolomé del Presidio" "Breena, the Demagogue" "Ornithopter")
+    (battlefield "Hero's Blade" "Memnite" "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A yes)
   (choice A no)
@@ -500,8 +567,10 @@
   (assert pt A "Memnite" 1 1)
   (stop 1 end))
 ; Threefold Thunderhulk
-(test "Threefold Thunderhulk: killed in response, three Gnomes by its last power (ruling); another, a Gnome sacrificed, attacks with power 4 for four"
-  (player A (hand "Threefold Thunderhulk" "Threefold Thunderhulk") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Threefold Thunderhulk: killed in response, three Gnomes by its last power (ruling); another, a Gnome sacrificed, attacks with power 4 for four"
+  (player A (hand "Threefold Thunderhulk" "Threefold Thunderhulk")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Threefold Thunderhulk" ())
   (action 1 precombat-main B cast "Murder" ("Threefold Thunderhulk") (on-stack "When"))
@@ -520,8 +589,10 @@
   (assert permanents A "Gnome" 9)
   (stop 5 end))
 ; Casualties of War
-(test "Casualties of War: three modes; the artifact sacrificed in response, the creature and the land are destroyed all the same (608.2b)"
-  (player A (hand "Casualties of War") (battlefield "Swamp" "Swamp" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Casualties of War: three modes; the artifact sacrificed in response, the creature and the land are destroyed all the same (608.2b)"
+  (player A (hand "Casualties of War")
+    (battlefield "Swamp" "Swamp" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Bottle Gnomes" "Serra Angel" "Glorious Anthem" "Island"))
   (choice A "mode=1")
   (choice A "mode=2")
@@ -536,8 +607,10 @@
   (assert permanents B "Glorious Anthem" 1)
   (stop 1 beginning-of-combat))
 ; Fists of Flame
-(test "Fists of Flame: counts its own draw and Opt's before, not a later one (ruling); its target gone, no card (ruling)"
-  (player A (hand "Opt" "Opt" "Fists of Flame" "Fists of Flame") (battlefield "Grizzly Bears" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Fists of Flame: counts its own draw and Opt's before, not a later one (ruling); its target gone, no card (ruling)"
+  (player A (hand "Opt" "Opt" "Fists of Flame" "Fists of Flame")
+    (battlefield "Grizzly Bears" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Unsummon") (battlefield "Island"))
   (action 1 precombat-main A cast "Opt" ())
   (action 1 precombat-main A wait)
@@ -556,9 +629,11 @@
   (assert graveyard A "Fists of Flame" 2)
   (stop 1 end-of-combat))
 ; Bronze Guardian
-(test "Bronze Guardian: power counts your artifacts only; Sol Ring's ward, triggered, counters an unpaid Naturalize though the Guardian is sacrificed in response (ruling)"
+(test
+  "Bronze Guardian: power counts your artifacts only; Sol Ring's ward, triggered, counters an unpaid Naturalize though the Guardian is sacrificed in response (ruling)"
   (player A (battlefield "Bronze Guardian" "Sol Ring" "Memnite" "Viscera Seer"))
-  (player B (hand "Naturalize" "Naturalize") (battlefield "Forest" "Forest" "Forest" "Forest" "Mind Stone"))
+  (player B (hand "Naturalize" "Naturalize")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Mind Stone"))
   (choice A "Bronze Guardian")
   (choice B no)
   (check 1 precombat-main A (assert pt A "Bronze Guardian" 3 5))
@@ -575,8 +650,11 @@
   (assert graveyard A "Sol Ring" 1)
   (stop 2 beginning-of-combat))
 ; Cauldron of Essence
-(test "Cauldron of Essence: with no creature card in the graveyard it can't be activated, the sacrificed one is no target (ruling); then it can, only as a sorcery; a life for each death"
-  (player A (hand "Shock") (battlefield "Cauldron of Essence" "Memnite" "Grizzly Bears" "Mountain" "Swamp" "Forest" "Forest"))
+(test
+  "Cauldron of Essence: with no creature card in the graveyard it can't be activated, the sacrificed one is no target (ruling); then it can, only as a sorcery; a life for each death"
+  (player A (hand "Shock")
+    (battlefield "Cauldron of Essence" "Memnite" "Grizzly Bears" "Mountain" "Swamp" "Forest"
+      "Forest"))
   (player B (battlefield "Serra Angel"))
   (choice A "Grizzly Bears")
   (action 1 precombat-main A check "{1}{B}{G}, {T}, Sacrifice" no)
@@ -593,8 +671,10 @@
   (assert life B 18)
   (stop 1 end))
 ; Resplendent Angel
-(test "Resplendent Angel: 6 life gained on the opponent's turn, though some is lost, one token (rulings); 3 life and 3 more during the end step, none (ruling)"
-  (player A (battlefield "Resplendent Angel" "Bottle Gnomes" "Bottle Gnomes" "Bottle Gnomes" "Bottle Gnomes"))
+(test
+  "Resplendent Angel: 6 life gained on the opponent's turn, though some is lost, one token (rulings); 3 life and 3 more during the end step, none (ruling)"
+  (player A
+    (battlefield "Resplendent Angel" "Bottle Gnomes" "Bottle Gnomes" "Bottle Gnomes" "Bottle Gnomes"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 2 upkeep A activate "Sacrifice" ())
   (action 2 upkeep A wait)
@@ -612,7 +692,8 @@
   (assert pt A "Angel" 4 4)
   (stop 5 draw))
 ; Mutavault
-(test "Mutavault: animated the turn it comes, it can't tap for mana (ruling); a Vampire, it gets Cordial Vampire's counter, kept when it is a creature again"
+(test
+  "Mutavault: animated the turn it comes, it can't tap for mana (ruling); a Vampire, it gets Cordial Vampire's counter, kept when it is a creature again"
   (player A (hand "Mutavault") (battlefield "Cordial Vampire" "Viscera Seer" "Memnite" "Mountain"))
   (player B)
   (choice A "Memnite")
@@ -634,7 +715,8 @@
   (assert type "Mutavault" "land" yes)
   (stop 3 upkeep))
 ; Wound Reflection
-(test "Wound Reflection: two of them, 2 life lost becomes 2 and then 4 more, though 3 were gained (rulings); life you lost doesn't count"
+(test
+  "Wound Reflection: two of them, 2 life lost becomes 2 and then 4 more, though 3 were gained (rulings); life you lost doesn't count"
   (player A (hand "Shock") (battlefield "Wound Reflection" "Wound Reflection" "Mountain"))
   (player B (hand "Shock") (battlefield "Bottle Gnomes" "Mountain"))
   (action 1 precombat-main A cast "Shock" ((player B)))
@@ -647,9 +729,13 @@
   (assert life B 15)
   (stop 3 upkeep))
 ; Venser, Shaper Savant
-(test "Venser, Shaper Savant: a flashback spell returned is exiled instead (ruling); a spell that can't be countered is returned to its owner's hand (ruling)"
-  (player A (hand "Venser, Shaper Savant" "Venser, Shaper Savant") (battlefield "Island" "Island" "Island" "Island"))
-  (player B (hand "Allosaurus Shepherd") (graveyard "Faithless Looting") (battlefield "Mountain" "Mountain" "Mountain" "Forest"))
+(test
+  "Venser, Shaper Savant: a flashback spell returned is exiled instead (ruling); a spell that can't be countered is returned to its owner's hand (ruling)"
+  (player A (hand "Venser, Shaper Savant" "Venser, Shaper Savant")
+    (battlefield "Island" "Island" "Island" "Island"))
+  (player B (hand "Allosaurus Shepherd")
+    (graveyard "Faithless Looting")
+    (battlefield "Mountain" "Mountain" "Mountain" "Forest"))
   (target A "Faithless Looting")
   (target A "Allosaurus Shepherd")
   (action 2 precombat-main B activate "Flashback" ())

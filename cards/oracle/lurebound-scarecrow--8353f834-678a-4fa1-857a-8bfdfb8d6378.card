@@ -11,5 +11,5 @@
   ; (With no color chosen, as for a permanent that became a copy of it, the condition is
   ; undefined and it never triggers, ruling.)
   (triggered (state (and (> (chosen) 0)
-                         (not (exists (permanents (and (color-is (- (chosen) 1)) (controlled-by you)))))))
+        (not (exists (permanents (and (color-is (- (chosen) 1)) (controlled-by you)))))))
     (sacrifice this)))

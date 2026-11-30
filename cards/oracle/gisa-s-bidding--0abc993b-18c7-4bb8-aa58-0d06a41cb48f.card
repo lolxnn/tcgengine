@@ -3,6 +3,7 @@
   (cost {2}{B}{B})
   (types sorcery)
   ; Create two 2/2 black Zombie creature tokens.
-  (spell (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  (spell
+    (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
   ; Madness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
   (keyword madness {2}{B}))

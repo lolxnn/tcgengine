@@ -6,8 +6,7 @@
   (subtypes liliana)
   (loyalty 3)
   ; +1: Each player discards a card.
-  (loyalty-ability +1
-    (each-player p (choose d (cards-in p hand) :by p :hidden) (discard d)))
+  (loyalty-ability +1 (each-player p (choose d (cards-in p hand) :by p :hidden) (discard d)))
   ; −2: Target player sacrifices a creature.
   (loyalty-ability -2
     (target t (players))
@@ -16,9 +15,10 @@
   ; −6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.
   (loyalty-ability -6
     (target t (players))
-    (choose pile (permanents (controlled-by t)) :by you :up-to (count (permanents (controlled-by t))))
+    (choose pile (permanents (controlled-by t))
+      :by you
+      :up-to (count (permanents (controlled-by t))))
     (as first (may :by t))
     (if first
       (sacrifice pile)
-      :else
-      (sacrifice (permanents (and (controlled-by t) (not (is pile))))))))
+      :else (sacrifice (permanents (and (controlled-by t) (not (is pile))))))))

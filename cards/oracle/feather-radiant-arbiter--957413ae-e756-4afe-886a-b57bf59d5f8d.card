@@ -16,7 +16,4 @@
     (choose cs cands :by you :up-to (count cands))
     (if (> (count cs) 0)
       (as paid (pay (cost (mana-x (* 2 (count cs)))) :by you :optional))
-      (if paid
-        (for-each g cs
-          (as c (copy-spell s))
-          (retarget c g :all))))))
+      (if paid (for-each g cs (as c (copy-spell s)) (retarget c g :all))))))

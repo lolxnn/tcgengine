@@ -13,8 +13,4 @@
     (if (holds this (in-zone graveyard))
       (if (<= r 9)
         (move this :to library :position top)
-        :else
-        (if (<= r 19)
-          (move this :to hand)
-          :else
-          (move this :to battlefield :tapped))))))
+        :else (if (<= r 19) (move this :to hand) :else (move this :to battlefield :tapped))))))

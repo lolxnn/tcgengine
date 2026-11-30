@@ -7,4 +7,6 @@
     (target t (permanents (or artifact creature)))
     (let p (controller-of t))
     (exile t)
-    (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors blue red) (pt 4 4)) :under p)))
+    (create-tokens 1
+      (token "Elemental" (types creature) (subtypes elemental) (colors blue red) (pt 4 4))
+      :under p)))

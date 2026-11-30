@@ -14,4 +14,5 @@
         (may :by you
           (choose c (cards-in (players) graveyard creature) :by you)
           (effect :forever
-            (affect this (copy-of c :except (add-subtypes klingon spy) (add-ability (keyword menace))))))))))
+            (affect this
+              (copy-of c :except (add-subtypes klingon spy) (add-ability (keyword menace))))))))))

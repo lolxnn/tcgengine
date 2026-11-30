@@ -12,5 +12,7 @@
     (as paid (pay (cost (pay-energy 3)) :by you :optional))
     (if paid
       (reflexive (target t (permanents (controlled-by you)))
-        (as c (create-token-copy t :except ((set-base-pt 5 5) (add-types artifact creature) (add-ability (keyword haste)))))
+        (as c
+          (create-token-copy t
+            :except ((set-base-pt 5 5) (add-types artifact creature) (add-ability (keyword haste)))))
         (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you)))))))))

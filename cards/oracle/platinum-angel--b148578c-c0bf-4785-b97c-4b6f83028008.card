@@ -6,4 +6,6 @@
   (pt 4 4)
   (keyword flying)
   ; You can't lose the game and your opponents can't win the game.
-  (static (forbid (loses-game you)) (forbid (wins-game (opponents)))))
+  (static
+    (forbid (loses-game you))
+    (forbid (wins-game (opponents)))))

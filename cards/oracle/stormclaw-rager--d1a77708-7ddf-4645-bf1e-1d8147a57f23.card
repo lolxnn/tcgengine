@@ -6,6 +6,8 @@
   (pt 2 2)
   ; {1}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature and draw a
   ; card. Activate only as a sorcery.
-  (activated (cost {1} (sacrifice s (permanents (and (or creature artifact) other (controlled-by you))))) :sorcery
+  (activated (cost {1}
+      (sacrifice s (permanents (and (or creature artifact) other (controlled-by you)))))
+    :sorcery
     (put-counters this +1/+1 1)
     (draw you 1)))

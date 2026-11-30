@@ -5,9 +5,7 @@
   ; Creatures you control are every creature type. The same is true for creature spells you
   ; control and creature cards you own that aren't on the battlefield.
   (static
-    (affect
-      (union
-        (permanents (and creature (controlled-by you)))
+    (affect (union (permanents (and creature (controlled-by you)))
         ; (A spell is a card too, 112.1: one you own, whoever controls it.)
         (spells (and creature (or (controlled-by you) (owned-by you))))
         (cards-in you hand creature)
@@ -19,5 +17,9 @@
   ; {3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling.
   (activated (cost {3} (tap))
     (create-tokens 1
-      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (colors blue) (pt 2 2)
+      (token "Shapeshifter"
+        (types creature)
+        (subtypes shapeshifter)
+        (colors blue)
+        (pt 2 2)
         (keyword changeling)))))

@@ -3,4 +3,6 @@
   (cost {R})
   (types sorcery)
   ; Target creature gains double strike until end of turn.
-  (spell (target t creature-permanent) (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))

@@ -10,4 +10,5 @@
   (keyword vigilance)
   (keyword lifelink)
   ; Aura and Equipment spells you cast cost {1} less to cast.
-  (static (cost-reduction (and spell (or (subtype aura) (subtype equipment)) (controlled-by you)) 1)))
+  (static
+    (cost-reduction (and spell (or (subtype aura) (subtype equipment)) (controlled-by you)) 1)))

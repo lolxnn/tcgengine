@@ -7,4 +7,6 @@
   ; Trample
   ; This creature gets +2/+0 for each Equipment attached to it.
   (keyword trample)
-  (static (affect this (modify-pt (* 2 (count (permanents (and (subtype equipment) (attached-to this))))) 0))))
+  (static
+    (affect this
+      (modify-pt (* 2 (count (permanents (and (subtype equipment) (attached-to this))))) 0))))

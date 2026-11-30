@@ -8,9 +8,11 @@
   (spell
     (choose-creature-type ct :by you)
     (let n (count (permanents (and creature (subtype-value ct) (controlled-by you)))))
-    (as cs (for-each c (cards-in you library)
-      (let upto (library-until you (is c)))
-      (if (< (count (objects library (and creature (subtype-value ct) (not (is c)) (is upto)))) n) (yield c))))
+    (as cs
+      (for-each c (cards-in you library)
+        (let upto (library-until you (is c)))
+        (if (< (count (objects library (and creature (subtype-value ct) (not (is c)) (is upto)))) n)
+          (yield c))))
     (reveal cs)
     (move (objects library (and (is cs) creature (subtype-value ct))) :to battlefield)
     (shuffle you)))

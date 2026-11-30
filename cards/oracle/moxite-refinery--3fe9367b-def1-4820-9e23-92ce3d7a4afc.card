@@ -5,7 +5,10 @@
   ; {2}, {T}, Remove X counters from an artifact or creature you control: Choose one. Activate only as a sorcery.
   ; • Put X charge counters on target artifact.
   ; • Put X +1/+1 counters on target creature.
-  (activated (cost {2} (tap) (remove-counters-from (permanents (and (or artifact creature) (controlled-by you))) x :one)) :sorcery
-    (choose-one
-      (mode (target a (permanents artifact)) (put-counters a charge x))
-      (mode (target c (permanents creature)) (put-counters c +1/+1 x)))))
+  (activated (cost {2} (tap)
+      (remove-counters-from (permanents (and (or artifact creature) (controlled-by you))) x :one))
+    :sorcery
+    (choose-one (mode (target a (permanents artifact)) (put-counters a charge x))
+      (mode
+        (target c (permanents creature))
+        (put-counters c +1/+1 x)))))

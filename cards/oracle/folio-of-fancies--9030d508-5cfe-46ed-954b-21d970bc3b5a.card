@@ -6,8 +6,7 @@
   ; Players have no maximum hand size.
   (static (affect (players) (no-max-hand-size)))
   ; {X}{X}, {T}: Each player draws X cards.
-  (activated (cost {X}{X} (tap))
-    (each-player p (draw p x)))
+  (activated (cost {X}{X} (tap)) (each-player p (draw p x)))
   ; {2}{U}, {T}: Each opponent mills cards equal to the number of cards in their hand.
   (activated (cost {2}{U} (tap))
     (together (for-each p (opponents) (mill p (count (cards-in p hand)))))))

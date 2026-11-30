@@ -8,6 +8,7 @@
   ; Enchanted creature can't be blocked except by creatures with flying or reach.
   ; Enchanted creature can't be the target of spells or abilities your opponents control.
   ; ("Your opponents": the Aura's controller's, not hexproof: ruling.)
-  (static (affect (enchanted)
-    (block-restriction (or (has flying) (has reach)))
-    (cant-be-targeted-by (controlled-by (opponents))))))
+  (static
+    (affect (enchanted)
+      (block-restriction (or (has flying) (has reach)))
+      (cant-be-targeted-by (controlled-by (opponents))))))

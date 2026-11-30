@@ -7,10 +7,7 @@
   ; • Destroy target artifact or enchantment.
   ; • Put a +1/+1 counter on target creature you control. It gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
   (spell
-    (choose-one
-      (mode
-        (target t (permanents (or artifact enchantment)))
-        (destroy t))
+    (choose-one (mode (target t (permanents (or artifact enchantment))) (destroy t))
       (mode
         (target c (permanents (and creature (controlled-by you))))
         (put-counters c +1/+1 1)

@@ -8,4 +8,5 @@
     (target t (players-or (permanents planeswalker)))
     (damage this 4 t)
     (if (>= (count (permanents (and artifact (controlled-by you)))) 3)
-      (effect :end-of-turn (affect (permanents (and creature (controlled-by (controller-of t)))) (cant-block))))))
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by (controller-of t)))) (cant-block))))))

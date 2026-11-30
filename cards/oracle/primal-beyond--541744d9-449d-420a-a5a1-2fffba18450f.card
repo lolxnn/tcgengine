@@ -13,4 +13,5 @@
   ; {T}: Add one mana of any color. Spend this mana only to cast an Elemental spell or activate an ability of an Elemental.
   ; (Not abilities of Elemental cards that aren't on the battlefield: ruling.)
   (activated (cost (tap))
-    (add-mana you (one-of W U B R G) :only (and (subtype elemental) (or spell (in-zone battlefield))))))
+    (add-mana you (one-of W U B R G)
+      :only (and (subtype elemental) (or spell (in-zone battlefield))))))

@@ -3,4 +3,6 @@
   (cost {1}{G/W})
   (types instant)
   ; Destroy target artifact or enchantment.
-  (spell (target t (permanents (or artifact enchantment))) (destroy t)))
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

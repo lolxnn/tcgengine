@@ -10,5 +10,4 @@
     (untap (permanents (and creature (controlled-by you))))
     (additional-phases combat))
   ; {3}{R}{R}{G}{G}: Anzrag must be blocked each combat this turn if able.
-  (activated (cost {3}{R}{R}{G}{G})
-    (effect :end-of-turn (affect this (must-be-blocked)))))
+  (activated (cost {3}{R}{R}{G}{G}) (effect :end-of-turn (affect this (must-be-blocked)))))

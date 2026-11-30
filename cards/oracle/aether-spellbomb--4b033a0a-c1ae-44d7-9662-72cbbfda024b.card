@@ -7,5 +7,4 @@
     (target t creature-permanent)
     (move t :to hand))
   ; {1}, Sacrifice this artifact: Draw a card.
-  (activated (cost {1} (sacrifice s (permanents (is this))))
-    (draw you 1)))
+  (activated (cost {1} (sacrifice s (permanents (is this)))) (draw you 1)))

@@ -5,9 +5,12 @@
   (subtypes horror)
   (pt 4 4)
   ; Other green creatures you control get +1/+1.
-  (static (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1)))
+  (static
+    (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1)))
   ; Other blue creatures you control get +1/+1.
-  (static (affect (permanents (and creature (color blue) other (controlled-by you))) (modify-pt 1 1)))
+  (static
+    (affect (permanents (and creature (color blue) other (controlled-by you))) (modify-pt 1 1)))
   ; Untap all green and/or blue creatures you control during each other player's untap step.
-  (static (affect (permanents (and creature (or (color green) (color blue)) (controlled-by you)))
-    (untaps-during-others-untap-steps))))
+  (static
+    (affect (permanents (and creature (or (color green) (color blue)) (controlled-by you)))
+      (untaps-during-others-untap-steps))))

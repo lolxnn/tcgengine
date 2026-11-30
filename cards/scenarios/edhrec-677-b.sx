@@ -13,8 +13,10 @@
   (assert permanents A "Dualcaster Mage" 1)
   (assert permanents B "Centaur Courser" 0)
   (stop 2 end))
-(test "Dualcaster Mage: two of them; the spell countered between the triggers leaves only the second one's copy"
-  (player A (hand "Dualcaster Mage" "Dualcaster Mage" "Lightning Bolt") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Dualcaster Mage: two of them; the spell countered between the triggers leaves only the second one's copy"
+  (player A (hand "Dualcaster Mage" "Dualcaster Mage" "Lightning Bolt")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Dualcaster Mage" ())
@@ -41,7 +43,9 @@
   (player A (hand "Lightning Bolt" "Narset's Reversal") (battlefield "Mountain" "Island" "Island"))
   (player B (hand "Narset's Reversal") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
-  (action 1 precombat-main B cast "Narset's Reversal" ("Lightning Bolt") (on-stack "Lightning Bolt"))
+  (action 1 precombat-main B cast "Narset's Reversal"
+    ("Lightning Bolt")
+    (on-stack "Lightning Bolt"))
   (choice B yes)
   (target B (player A))
   (action 1 precombat-main A wait-one)
@@ -58,9 +62,13 @@
   (assert graveyard B - 1)
   (stop 1 end))
 ; Narset's Reversal: 702.34a, a spell cast with flashback is exiled instead of going to the hand; X is copied.
-(test "Narset's Reversal: a flashed-back spell is exiled, not returned; the copy of a Blaze has its X"
-  (player A (hand "Blaze") (battlefield "Island" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain") (graveyard "Think Twice"))
-  (player B (hand "Narset's Reversal" "Narset's Reversal") (battlefield "Island" "Island" "Island" "Island"))
+(test
+  "Narset's Reversal: a flashed-back spell is exiled, not returned; the copy of a Blaze has its X"
+  (player A (hand "Blaze")
+    (battlefield "Island" "Island" "Island" "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Think Twice"))
+  (player B (hand "Narset's Reversal" "Narset's Reversal")
+    (battlefield "Island" "Island" "Island" "Island"))
   (action 1 precombat-main A activate "Flashback" ())
   (action 1 precombat-main B cast "Narset's Reversal" ("Think Twice") (on-stack "Think Twice"))
   (action 1 precombat-main A wait)
@@ -77,7 +85,8 @@
   (assert hand A "Blaze" 1)
   (stop 1 end))
 ; Riveteers Overlook: "when you do" (603.12): sacrificed, wherever it goes; destroyed in response, it isn't sacrificed.
-(test "Riveteers Overlook: destroyed in response nothing is searched; exiled by Rest in Peace it was still sacrificed"
+(test
+  "Riveteers Overlook: destroyed in response nothing is searched; exiled by Rest in Peace it was still sacrificed"
   (player A (hand "Riveteers Overlook" "Riveteers Overlook") (battlefield "Rest in Peace"))
   (player B (battlefield "Strip Mine"))
   (action 1 precombat-main A land "Riveteers Overlook")
@@ -95,7 +104,8 @@
   (stop 3 end))
 ; Howling Mine: checked again on resolution, with the last known tapped state if it left (ruling).
 (test "Howling Mine: tapped, then destroyed in response: nothing; destroyed while untapped: a card"
-  (player A (hand "Shatter" "Shatter" "Howling Mine") (battlefield "Howling Mine" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Shatter" "Shatter" "Howling Mine")
+    (battlefield "Howling Mine" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Deceiver Exarch") (battlefield "Island" "Island" "Island"))
   (action 2 draw B cast "Deceiver Exarch" ())
   (choice B "mode=2")
@@ -113,13 +123,34 @@
   (assert graveyard A "Shatter" 2)
   (stop 4 end))
 ; Hellkite Tyrant: the upkeep ability checks again; the damage trigger doesn't need the Tyrant.
-(test "Hellkite Tyrant: nineteen artifacts on resolution isn't a win; exiled in response it still takes every artifact, lands too"
-  (player A (battlefield "Hellkite Tyrant" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
-  (player B (hand "Shatter" "Swords to Plowshares") (battlefield "Plains" "Plains" "Mountain" "Mountain" "Sol Ring" "Darksteel Citadel" "Ornithopter" "Grizzly Bears"))
+(test
+  "Hellkite Tyrant: nineteen artifacts on resolution isn't a win; exiled in response it still takes every artifact, lands too"
+  (player A
+    (battlefield "Hellkite Tyrant" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"))
+  (player B (hand "Shatter" "Swords to Plowshares")
+    (battlefield "Plains" "Plains" "Mountain" "Mountain" "Sol Ring" "Darksteel Citadel"
+      "Ornithopter"
+      "Grizzly Bears"))
   (check 1 upkeep A (assert stack 1))
   (action 1 upkeep B cast "Shatter" ("Memnite"))
   (action 1 declare-attackers A attack "Hellkite Tyrant")
-  (action 1 combat-damage B cast "Swords to Plowshares" ("Hellkite Tyrant") (on-stack "Hellkite Tyrant"))
+  (action 1 combat-damage B cast "Swords to Plowshares"
+    ("Hellkite Tyrant")
+    (on-stack "Hellkite Tyrant"))
   (assert life A 26)
   (assert life B 14)
   (assert exile B "Hellkite Tyrant" 0)
@@ -131,9 +162,12 @@
   (assert permanents B - 5)
   (stop 2 end))
 ; Flare of Fortitude: the damage is dealt (lifelink), the life stays; a token can't pay for it.
-(test "Flare of Fortitude: a lifelinker still gains its controller life; hexproof and indestructible; tokens don't pay"
-  (player A (hand "Flare of Fortitude" "Flare of Fortitude" "Raise the Alarm") (battlefield "Savannah Lions" "Grizzly Bears" "Plains" "Plains"))
-  (player B (hand "Day of Judgment" "Doom Blade") (battlefield "Vampire Nighthawk" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
+(test
+  "Flare of Fortitude: a lifelinker still gains its controller life; hexproof and indestructible; tokens don't pay"
+  (player A (hand "Flare of Fortitude" "Flare of Fortitude" "Raise the Alarm")
+    (battlefield "Savannah Lions" "Grizzly Bears" "Plains" "Plains"))
+  (player B (hand "Day of Judgment" "Doom Blade")
+    (battlefield "Vampire Nighthawk" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 2 declare-attackers B attack "Vampire Nighthawk" A)
   (action 2 declare-attackers B check "Cast Doom Blade" yes)
@@ -152,8 +186,17 @@
   (assert graveyard B "Vampire Nighthawk" 1)
   (assert permanents B - 6)
   (stop 2 end))
-(test "Flare of Fortitude: no life payment (119.8), no gain, no loss to see; later permanents aren't indestructible (611.2c)"
-  (player A (hand "Flare of Fortitude" "Angel's Mercy" "Memnite" "Day of Judgment") (battlefield "Windswept Heath" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Flare of Fortitude: no life payment (119.8), no gain, no loss to see; later permanents aren't indestructible (611.2c)"
+  (player A (hand "Flare of Fortitude" "Angel's Mercy" "Memnite" "Day of Judgment")
+    (battlefield "Windswept Heath" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
   (player B (hand "Lightning Bolt") (battlefield "Bloodthirsty Conqueror" "Mountain"))
   (action 1 precombat-main A check "{T}, Pay 1 life, Sacrifice" yes)
   (action 1 precombat-main A cast "Flare of Fortitude" ())
@@ -174,7 +217,8 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 2 precombat-main))
 ; Forbidden Orchard: tapped for mana while casting, the trigger resolves before the spell; tapped by an effect, none.
-(test "Forbidden Orchard: the Spirit comes before the spell it paid for; Deceiver Exarch's tap is not for mana"
+(test
+  "Forbidden Orchard: the Spirit comes before the spell it paid for; Deceiver Exarch's tap is not for mana"
   (player A (hand "Lightning Bolt") (battlefield "Forbidden Orchard"))
   (player B (hand "Deceiver Exarch") (battlefield "Island" "Island" "Island"))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
@@ -204,8 +248,12 @@
   (assert graveyard B "Centaur Courser" 1)
   (assert permanents A "Colossal Dreadmaw" 1)
   (stop 1 end))
-(test "Twinflame Tyrant: two of them quadruple, also a Walking Ballista's that died of its cost; your own creature takes one"
-  (player A (hand "Arc Trail" "Walking Ballista") (battlefield "Twinflame Tyrant" "Twinflame Tyrant" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Twinflame Tyrant: two of them quadruple, also a Walking Ballista's that died of its cost; your own creature takes one"
+  (player A (hand "Arc Trail" "Walking Ballista")
+    (battlefield "Twinflame Tyrant" "Twinflame Tyrant" "Grizzly Bears" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Arc Trail" ((player B) "Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -219,8 +267,10 @@
   (assert life A 20)
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 end))
-(test "Elspeth, Sun's Champion: the emblem outlives her, for later creatures of yours and those you gain control of"
-  (player A (hand "Memnite" "Act of Treason") (battlefield "Elspeth, Sun's Champion" "Mountain" "Mountain" "Mountain"))
+(test
+  "Elspeth, Sun's Champion: the emblem outlives her, for later creatures of yours and those you gain control of"
+  (player A (hand "Memnite" "Act of Treason")
+    (battlefield "Elspeth, Sun's Champion" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Centaur Courser"))
   (action 1 precombat-main A activate "+1" ())
   (action 3 precombat-main A activate "+1" ())
@@ -241,8 +291,19 @@
   (assert pt B "Centaur Courser" 3 3)
   (stop 8 precombat-main))
 ; Kaya's Ghostform: leaving together with the enchanted permanent; not a token; a creature you don't own.
-(test "Kaya's Ghostform: destroyed together with a stolen creature it returns it to you; a token doesn't return"
-  (player A (hand "Act of Treason" "Kaya's Ghostform" "Kaya's Ghostform" "Raise the Alarm" "Akroma's Vengeance") (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
+(test
+  "Kaya's Ghostform: destroyed together with a stolen creature it returns it to you; a token doesn't return"
+  (player A
+    (hand "Act of Treason" "Kaya's Ghostform" "Kaya's Ghostform" "Raise the Alarm"
+      "Akroma's Vengeance")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Swamp"
+      "Swamp"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Act of Treason" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -261,8 +322,10 @@
   (assert graveyard A "Kaya's Ghostform" 2)
   (assert graveyard A "Memnite" 1)
   (stop 2 precombat-main))
-(test "Kaya's Ghostform: an immediate return makes it do nothing; a later one is forestalled (ruling)"
-  (player A (hand "Cloudshift" "Flickerwisp" "Kaya's Ghostform" "Kaya's Ghostform") (battlefield "Elvish Visionary" "Plains" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
+(test
+  "Kaya's Ghostform: an immediate return makes it do nothing; a later one is forestalled (ruling)"
+  (player A (hand "Cloudshift" "Flickerwisp" "Kaya's Ghostform" "Kaya's Ghostform")
+    (battlefield "Elvish Visionary" "Plains" "Plains" "Plains" "Plains" "Plains" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Kaya's Ghostform" ("Elvish Visionary"))
   (action 1 precombat-main A wait)
@@ -283,9 +346,14 @@
   (assert graveyard A "Kaya's Ghostform" 2)
   (stop 2 precombat-main))
 ; Drannith Magistrate: opponents only, spells only.
-(test "Drannith Magistrate: its controller flashes back; an opponent doesn't, nor casts a cascaded card"
-  (player A (battlefield "Drannith Magistrate" "Island" "Island" "Island") (graveyard "Think Twice"))
-  (player B (hand "Bloodbraid Elf") (battlefield "Island" "Island" "Island" "Mountain" "Forest") (graveyard "Think Twice") (library "Lightning Bolt" "Island"))
+(test
+  "Drannith Magistrate: its controller flashes back; an opponent doesn't, nor casts a cascaded card"
+  (player A (battlefield "Drannith Magistrate" "Island" "Island" "Island")
+    (graveyard "Think Twice"))
+  (player B (hand "Bloodbraid Elf")
+    (battlefield "Island" "Island" "Island" "Mountain" "Forest")
+    (graveyard "Think Twice")
+    (library "Lightning Bolt" "Island"))
   (action 1 precombat-main A activate "Flashback" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert exile A "Think Twice" 1))
@@ -301,7 +369,9 @@
   (stop 2 end))
 ; Fact or Fiction: piles may be empty (ruling). (B, unscripted, picks every card; "no" takes the other pile.)
 (test "Fact or Fiction: one pile of everything, and the empty one is taken"
-  (player A (hand "Fact or Fiction") (battlefield "Island" "Island" "Island" "Island") (library "Memnite" "Sol Ring" "Forest" "Shatter" "Shock"))
+  (player A (hand "Fact or Fiction")
+    (battlefield "Island" "Island" "Island" "Island")
+    (library "Memnite" "Sol Ring" "Forest" "Shatter" "Shock"))
   (player B)
   (action 1 precombat-main A cast "Fact or Fiction" ())
   (choice A no)
@@ -310,8 +380,10 @@
   (assert library A 40)
   (stop 1 end))
 ; Reflections of Littjara: a kindred spell; a spell that left the stack.
-(test "Reflections of Littjara: a kindred enchantment's copy becomes a token, a creature of another type isn't copied"
-  (player A (hand "Reflections of Littjara" "Bitterblossom" "Memnite") (battlefield "Island" "Island" "Island" "Island" "Island" "Swamp" "Swamp"))
+(test
+  "Reflections of Littjara: a kindred enchantment's copy becomes a token, a creature of another type isn't copied"
+  (player A (hand "Reflections of Littjara" "Bitterblossom" "Memnite")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Reflections of Littjara" ())
   (choice A "Faerie")
@@ -324,8 +396,10 @@
   (assert permanents A "Memnite" 1)
   (assert life A 18)
   (stop 3 precombat-main))
-(test "Reflections of Littjara: the spell countered in response, its copy has the X and becomes a token"
-  (player A (hand "Reflections of Littjara" "Endless One") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Reflections of Littjara: the spell countered in response, its copy has the X and becomes a token"
+  (player A (hand "Reflections of Littjara" "Endless One")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Reflections of Littjara" ())
   (choice A "Eldrazi")
@@ -340,7 +414,8 @@
   (stop 1 end))
 ; Whip of Erebos: wherever it would go from the battlefield, exile; it never dies (ruling).
 (test "Whip of Erebos: a bounced creature is exiled, and one destroyed doesn't die"
-  (player A (battlefield "Whip of Erebos" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Grizzly Bears" "Doomed Traveler"))
+  (player A (battlefield "Whip of Erebos" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Grizzly Bears" "Doomed Traveler"))
   (player B (hand "Unsummon" "Lightning Bolt") (battlefield "Island" "Mountain"))
   (action 1 precombat-main A activate "{2}{B}{B}, {T}" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -355,8 +430,11 @@
   (assert permanents A "Spirit" 0)
   (assert graveyard A - 0)
   (stop 4 precombat-main))
-(test "Whip of Erebos: a blinked creature is a new object and stays; the delayed exile doesn't need the Whip"
-  (player A (hand "Cloudshift" "Shatter") (battlefield "Whip of Erebos" "Swamp" "Swamp" "Swamp" "Swamp" "Plains" "Mountain" "Mountain") (graveyard "Grizzly Bears" "Centaur Courser"))
+(test
+  "Whip of Erebos: a blinked creature is a new object and stays; the delayed exile doesn't need the Whip"
+  (player A (hand "Cloudshift" "Shatter")
+    (battlefield "Whip of Erebos" "Swamp" "Swamp" "Swamp" "Swamp" "Plains" "Mountain" "Mountain")
+    (graveyard "Grizzly Bears" "Centaur Courser"))
   (player B)
   (action 1 precombat-main A activate "{2}{B}{B}, {T}" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -391,7 +469,12 @@
   (assert has A "Grizzly Bears" "indestructible" no)
   (stop 1 end))
 (test "Hammer of Nazahn: attached to another creature, the marked damage becomes lethal (ruling)"
-  (player A (battlefield "Hammer of Nazahn" "Grizzly Bears" "Memnite" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player A
+    (battlefield "Hammer of Nazahn" "Grizzly Bears" "Memnite" "Wastes" "Wastes" "Wastes" "Wastes"
+      "Wastes"
+      "Wastes"
+      "Wastes"
+      "Wastes"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -405,7 +488,12 @@
 ; Liliana, Dreadhorde General: one of each permanent type; a permanent of two types may be spared as either (ruling).
 (test "Liliana, Dreadhorde General: -9 with an artifact creature spared as the artifact"
   (player A (battlefield "Liliana, Dreadhorde General" "Memnite" "Sol Ring" "Sol Ring"))
-  (player B (battlefield "Memnite" "Sol Ring" "Grizzly Bears" "Centaur Courser" "Glorious Anthem" "Rest in Peace" "Forest" "Island" "Ajani Goldmane"))
+  (player B
+    (battlefield "Memnite" "Sol Ring" "Grizzly Bears" "Centaur Courser" "Glorious Anthem"
+      "Rest in Peace"
+      "Forest"
+      "Island"
+      "Ajani Goldmane"))
   (action 1 precombat-main A activate "+1" ())
   (action 3 precombat-main A activate "+1" ())
   (action 5 precombat-main A activate "+1" ())
@@ -425,9 +513,14 @@
   (assert permanents A "Sol Ring" 2)
   (assert permanents A "Liliana, Dreadhorde General" 0)
   (stop 7 end))
-(test "Liliana, Dreadhorde General: -4 draws for yours only; destroyed together with two creatures, she sees both (ruling; an artifact under Mycosynth Lattice)"
-  (player A (battlefield "Liliana, Dreadhorde General" "Mycosynth Lattice" "Memnite" "Memnite" "Grizzly Bears" "Centaur Courser"))
-  (player B (hand "Akroma's Vengeance") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Liliana, Dreadhorde General: -4 draws for yours only; destroyed together with two creatures, she sees both (ruling; an artifact under Mycosynth Lattice)"
+  (player A
+    (battlefield "Liliana, Dreadhorde General" "Mycosynth Lattice" "Memnite" "Memnite"
+      "Grizzly Bears"
+      "Centaur Courser"))
+  (player B (hand "Akroma's Vengeance")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A activate "-4" ())
   (choice A "Memnite")
   (choice A "Memnite")
@@ -439,15 +532,20 @@
   (assert hand A - 4)
   (stop 2 end))
 ; Eldritch Evolution: exiled only by resolving; a battlefield creature's X is 0 (ruling).
-(test "Eldritch Evolution: countered it goes to the graveyard; a sacrificed Endless One has mana value 0"
-  (player A (hand "Eldritch Evolution" "Eldritch Evolution" "Endless One") (battlefield "Memnite" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Centaur Courser" "Grizzly Bears"))
+(test
+  "Eldritch Evolution: countered it goes to the graveyard; a sacrificed Endless One has mana value 0"
+  (player A (hand "Eldritch Evolution" "Eldritch Evolution" "Endless One")
+    (battlefield "Memnite" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Centaur Courser" "Grizzly Bears"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A cast "Endless One" ())
   (choice A "X=2")
   (action 1 precombat-main A wait)
   (action 1 precombat-main A cast "Eldritch Evolution" ())
   (choice A "Memnite")
-  (action 1 precombat-main B cast "Counterspell" ("Eldritch Evolution") (on-stack "Eldritch Evolution"))
+  (action 1 precombat-main B cast "Counterspell"
+    ("Eldritch Evolution")
+    (on-stack "Eldritch Evolution"))
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert graveyard A "Eldritch Evolution" 1))
   (check 1 precombat-main A (assert graveyard A "Memnite" 1))
@@ -462,8 +560,14 @@
   (assert library A 41)
   (stop 1 end))
 ; Urza, Lord High Artificer: a summoning-sick Construct pays; X is 0 (rulings).
-(test "Urza, Lord High Artificer: five artifacts pay for the shuffle; a free Walking Ballista has X=0 though mana is left"
-  (player A (hand "Urza, Lord High Artificer") (battlefield "Memnite" "Bonesplitter" "Darksteel Relic" "Darksteel Relic" "Island" "Island" "Island" "Island") (no-library) (library "Walking Ballista"))
+(test
+  "Urza, Lord High Artificer: five artifacts pay for the shuffle; a free Walking Ballista has X=0 though mana is left"
+  (player A (hand "Urza, Lord High Artificer")
+    (battlefield "Memnite" "Bonesplitter" "Darksteel Relic" "Darksteel Relic" "Island" "Island"
+      "Island"
+      "Island")
+    (no-library)
+    (library "Walking Ballista"))
   (player B)
   (action 1 precombat-main A cast "Urza, Lord High Artificer" ())
   (action 1 precombat-main A wait)
@@ -479,8 +583,11 @@
   (assert pt A "Construct" 5 5)
   (stop 1 end))
 ; The Soul Stone: the trigger doesn't need the Stone; replayed it isn't harnessed (400.7).
-(test "The Soul Stone: bounced in response to its ability it still returns a creature; replayed it isn't harnessed"
-  (player A (battlefield "The Soul Stone" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Grizzly Bears" "Centaur Courser"))
+(test
+  "The Soul Stone: bounced in response to its ability it still returns a creature; replayed it isn't harnessed"
+  (player A
+    (battlefield "The Soul Stone" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Grizzly Bears" "Centaur Courser"))
   (player B (hand "Boomerang") (battlefield "Island" "Island"))
   (action 1 precombat-main A activate "{6}{B}, {T}, Exile" ())
   (check 2 precombat-main B (assert exile A "Memnite" 1))
@@ -494,8 +601,12 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 5 precombat-main))
 (test "The Soul Stone: an opponent's copy of the harnessed one isn't harnessed (ruling)"
-  (player A (battlefield "The Soul Stone" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Grizzly Bears"))
-  (player B (hand "Phyrexian Metamorph") (battlefield "Island" "Island" "Island" "Island") (graveyard "Centaur Courser"))
+  (player A
+    (battlefield "The Soul Stone" "Memnite" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Grizzly Bears"))
+  (player B (hand "Phyrexian Metamorph")
+    (battlefield "Island" "Island" "Island" "Island")
+    (graveyard "Centaur Courser"))
   (action 1 precombat-main A activate "{6}{B}, {T}, Exile" ())
   (action 2 precombat-main B cast "Phyrexian Metamorph" ())
   (choice B "The Soul Stone")
@@ -506,8 +617,10 @@
   (assert permanents B "The Soul Stone" 1)
   (stop 4 precombat-main))
 ; Bloodthirsty Conqueror: losing life by damage or payment; infect damage is no life loss.
-(test "Bloodthirsty Conqueror: an opponent's payment counts, infect's damage doesn't, your own loss doesn't"
-  (player A (hand "Night's Whisper") (battlefield "Bloodthirsty Conqueror" "Glistener Elf" "Grizzly Bears" "Swamp" "Swamp"))
+(test
+  "Bloodthirsty Conqueror: an opponent's payment counts, infect's damage doesn't, your own loss doesn't"
+  (player A (hand "Night's Whisper")
+    (battlefield "Bloodthirsty Conqueror" "Glistener Elf" "Grizzly Bears" "Swamp" "Swamp"))
   (player B (battlefield "Windswept Heath"))
   (action 1 precombat-main A cast "Night's Whisper" ())
   (action 1 declare-attackers A attack "Glistener Elf")

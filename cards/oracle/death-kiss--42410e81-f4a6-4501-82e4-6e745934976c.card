@@ -12,5 +12,6 @@
   (activated (cost {X}{X}{R}) (monstrosity x))
   ; When this creature becomes monstrous, goad up to X target creatures your opponents control.
   (triggered (performs m (is this) :action monstrosity)
-    (target t (permanents (and creature (controlled-by (opponents)))) :up-to (designation-value this monstrous))
+    (target t (permanents (and creature (controlled-by (opponents))))
+      :up-to (designation-value this monstrous))
     (goad t)))

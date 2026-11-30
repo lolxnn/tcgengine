@@ -5,7 +5,12 @@
   ; You gain X life. Create X 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't block." If X is 5 or more, destroy all other creatures. (Players dealt combat damage by a creature with toxic 1 also get a poison counter.)
   (spell
     (gain-life you x)
-    (as made (create-tokens x
-      (token "Phyrexian Mite" (types artifact creature) (subtypes phyrexian mite) (pt 1 1) (keyword toxic 1) (static (affect this (cant-block))))))
-    (if (>= x 5)
-      (destroy (permanents (and creature (not (is made))))))))
+    (as made
+      (create-tokens x
+        (token "Phyrexian Mite"
+          (types artifact creature)
+          (subtypes phyrexian mite)
+          (pt 1 1)
+          (keyword toxic 1)
+          (static (affect this (cant-block))))))
+    (if (>= x 5) (destroy (permanents (and creature (not (is made))))))))

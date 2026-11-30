@@ -7,4 +7,9 @@
   ; Whenever you cast an instant or sorcery spell, create a 1/1 blue Bird Illusion creature token with flying.
   (triggered (casts s (or instant sorcery) :by you)
     (create-tokens 1
-      (token "Bird Illusion" (types creature) (subtypes bird illusion) (colors blue) (pt 1 1) (keyword flying)))))
+      (token "Bird Illusion"
+        (types creature)
+        (subtypes bird illusion)
+        (colors blue)
+        (pt 1 1)
+        (keyword flying)))))

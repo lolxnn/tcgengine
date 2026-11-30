@@ -5,4 +5,5 @@
   ; Creatures you control have haste.
   (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
   ; Legendary creatures you control get +1/+0.
-  (static (affect (permanents (and creature (supertype legendary) (controlled-by you))) (modify-pt 1 0))))
+  (static
+    (affect (permanents (and creature (supertype legendary) (controlled-by you))) (modify-pt 1 0))))

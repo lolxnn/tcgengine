@@ -7,6 +7,5 @@
   ; Swampwalk
   (keyword swampwalk)
   ; As long as this card is in your graveyard and you control a Swamp, creatures you control have swampwalk.
-  (static :zone graveyard
-    :if (exists (permanents (and (subtype swamp) (controlled-by you))))
+  (static :zone graveyard :if (exists (permanents (and (subtype swamp) (controlled-by you))))
     (affect (permanents (and creature (controlled-by you))) (add-ability (keyword swampwalk)))))

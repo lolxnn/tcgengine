@@ -3,4 +3,6 @@
   (cost {W})
   (types instant)
   ; Counter target spell unless its controller pays {1}.
-  (spell (target s (spells)) (unless-pays (controller-of s) (cost {1}) (counter s))))
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {1}) (counter s))))

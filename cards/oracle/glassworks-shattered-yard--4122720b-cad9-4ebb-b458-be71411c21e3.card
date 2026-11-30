@@ -13,5 +13,4 @@
     (types enchantment)
     (subtypes room)
     ; At the beginning of your end step, this Room deals 1 damage to each opponent.
-    (triggered (step-begins end :of you)
-      (together (for-each p (opponents) (damage this 1 p))))))
+    (triggered (step-begins end :of you) (together (for-each p (opponents) (damage this 1 p))))))

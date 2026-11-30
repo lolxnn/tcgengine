@@ -9,6 +9,9 @@
   ; (You are the defending player if it attacks you or a planeswalker you control: ruling. The player it
   ; attacked stays its defending player even after it leaves combat, 508.5, so the condition can't
   ; stop being true before the ability resolves.)
-  (triggered (attacks x (and creature (controlled-by (opponents))) :defender (p you) :or-planeswalkers)
-    (unless-pays (controller-of x) (cost {3})
+  (triggered (attacks x (and creature (controlled-by (opponents)))
+      :defender (p you)
+      :or-planeswalkers)
+    (unless-pays (controller-of x)
+      (cost {3})
       (create-tokens 1 (token "Ogre" (types creature) (subtypes ogre) (colors red) (pt 3 3))))))

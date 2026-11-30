@@ -6,10 +6,11 @@
   (subtypes gorgon wizard)
   (pt 4 3)
   ; Landfall — Whenever a land you control enters, Tam becomes prepared.
-  (triggered (enters x (and land (controlled-by you)))
-    (prepare this))
+  (triggered (enters x (and land (controlled-by you))) (prepare this))
   (prepare-spell "Deep Sight"
     (cost {G}{U})
     (types sorcery)
     ; You draw a card and gain 1 life.
-    (spell (draw you 1) (gain-life you 1))))
+    (spell
+      (draw you 1)
+      (gain-life you 1))))

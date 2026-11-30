@@ -7,10 +7,12 @@
   (static (affect (enchanted) (block-restriction (not (or (subtype vampire) (subtype zombie))))))
   ; Equipped creature has "{T}, Sacrifice Blazing Torch: Blazing Torch deals 2 damage to any target."
   ; (`granter` is the Torch: the captured referent; `this` is the creature that has it.)
-  (static (affect (enchanted)
-    (add-ability
-      (activated (cost (tap) (sacrifice b (permanents (is granter))))
-        (target t any-target)
-        (damage b 2 t)))))
+  (static
+    (affect (enchanted)
+      (add-ability (activated (cost (tap) (sacrifice b (permanents (is granter))))
+          (target t any-target)
+          (damage b 2 t)))))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

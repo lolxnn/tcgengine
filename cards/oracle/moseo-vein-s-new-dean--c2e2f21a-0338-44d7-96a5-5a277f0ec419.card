@@ -11,11 +11,16 @@
   ; token attacks, you gain 1 life."
   (triggered (enters x (is this))
     (create-tokens 1
-      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
         (triggered (attacks a (is this)) (gain-life you 1)))))
   ; Infusion — At the beginning of your end step, if you gained life this turn, return up to one
   ; target creature card with mana value X or less from your graveyard to the battlefield, where
   ; X is the amount of life you gained this turn.
   (triggered (step-begins end :of you) :if (> (life-gained-this-turn you) 0)
-    (target t (cards-in you graveyard (and creature (mana-value <= (life-gained-this-turn you)))) :up-to 1)
+    (target t (cards-in you graveyard (and creature (mana-value <= (life-gained-this-turn you))))
+      :up-to 1)
     (move t :to battlefield)))

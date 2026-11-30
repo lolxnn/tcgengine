@@ -8,4 +8,5 @@
   ; Defender
   (keyword defender)
   ; Other permanents you control have indestructible.
-  (static (affect (permanents (and other (controlled-by you))) (add-ability (keyword indestructible)))))
+  (static
+    (affect (permanents (and other (controlled-by you))) (add-ability (keyword indestructible)))))

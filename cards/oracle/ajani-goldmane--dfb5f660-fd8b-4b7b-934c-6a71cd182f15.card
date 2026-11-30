@@ -15,5 +15,9 @@
   ; −6: Create a white Avatar creature token. It has "This token's power and toughness are each equal to your life total."
   (loyalty-ability -6
     (create-tokens 1
-      (token "Avatar" (types creature) (subtypes avatar) (colors white) (pt 0 0)
+      (token "Avatar"
+        (types creature)
+        (subtypes avatar)
+        (colors white)
+        (pt 0 0)
         (static (affect this (cda-pt (life you) (life you))))))))

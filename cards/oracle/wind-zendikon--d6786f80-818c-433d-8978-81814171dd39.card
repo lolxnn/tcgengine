@@ -6,11 +6,12 @@
   ; Enchant land
   (enchant land)
   ; Enchanted land is a 2/2 blue Elemental creature with flying. It's still a land.
-  (static (affect (enchanted)
-    (add-types creature)
-    (add-subtypes elemental)
-    (set-colors blue)
-    (set-base-pt 2 2)
-    (add-ability (keyword flying))))
+  (static
+    (affect (enchanted)
+      (add-types creature)
+      (add-subtypes elemental)
+      (set-colors blue)
+      (set-base-pt 2 2)
+      (add-ability (keyword flying))))
   ; When enchanted land dies, return that card to its owner's hand.
   (triggered (dies d (is (enchanted))) (move (new-object d) :to hand)))

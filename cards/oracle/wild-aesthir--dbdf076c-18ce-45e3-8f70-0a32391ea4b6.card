@@ -8,5 +8,4 @@
   (keyword flying)
   (keyword first-strike)
   ; {W}{W}: This creature gets +2/+0 until end of turn. Activate only once each turn.
-  (activated (cost {W}{W}) :once-each-turn
-    (effect :end-of-turn (affect this (modify-pt 2 0)))))
+  (activated (cost {W}{W}) :once-each-turn (effect :end-of-turn (affect this (modify-pt 2 0)))))

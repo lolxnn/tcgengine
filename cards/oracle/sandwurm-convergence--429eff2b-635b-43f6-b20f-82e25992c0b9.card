@@ -4,8 +4,9 @@
   (types enchantment)
   ; Creatures with flying can't attack you or planeswalkers you control.
   ; (A defending player d is forbidden unless d is a player other than you.)
-  (static (affect (permanents (and creature (has flying)))
-    (cant-attack :unless d (exists (except d you)))))
+  (static
+    (affect (permanents (and creature (has flying)))
+      (cant-attack :unless d (exists (except d you)))))
   ; At the beginning of your end step, create a 5/5 green Wurm creature token.
   (triggered (step-begins end :of you)
     (create-tokens 1 (token "Wurm" (types creature) (subtypes wurm) (colors green) (pt 5 5)))))

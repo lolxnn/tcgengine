@@ -8,5 +8,7 @@
   (keyword first-strike)
   (keyword vigilance)
   ; Protection from Vampires, from Werewolves, and from Zombies
-  (static (affect this
-    (protection (subtype vampire)) (protection (subtype werewolf)) (protection (subtype zombie)))))
+  (static
+    (affect this (protection (subtype vampire))
+      (protection (subtype werewolf))
+      (protection (subtype zombie)))))

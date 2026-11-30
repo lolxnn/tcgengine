@@ -11,4 +11,6 @@
         (may :by you
           (choose c creature-permanent :by you)
           (effect :forever
-            (affect this (copy-of c :except (remove-supertypes legendary) (add-types artifact) (add-ability (keyword myriad))))))))))
+            (affect this
+              (copy-of c :except (remove-supertypes legendary) (add-types artifact)
+                (add-ability (keyword myriad))))))))))

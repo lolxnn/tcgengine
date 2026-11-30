@@ -5,6 +5,7 @@
   (subtypes elf ranger)
   (pt 1 1)
   ; Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.
-  (activated (cost (return-to-hand r (permanents (and (subtype forest) (controlled-by you))))) :once-each-turn
+  (activated (cost (return-to-hand r (permanents (and (subtype forest) (controlled-by you)))))
+    :once-each-turn
     (target t creature-permanent)
     (untap t)))

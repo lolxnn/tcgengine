@@ -3,4 +3,6 @@
   (cost {B})
   (types sorcery)
   ; Destroy target green or white creature.
-  (spell (target t (permanents (and creature (or (color green) (color white))))) (destroy t)))
+  (spell
+    (target t (permanents (and creature (or (color green) (color white)))))
+    (destroy t)))

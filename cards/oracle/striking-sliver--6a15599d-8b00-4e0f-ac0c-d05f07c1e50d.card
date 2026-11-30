@@ -5,4 +5,6 @@
   (subtypes sliver)
   (pt 1 1)
   ; Sliver creatures you control have first strike.
-  (static (affect (permanents (and creature (subtype sliver) (controlled-by you))) (add-ability (keyword first-strike)))))
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword first-strike)))))

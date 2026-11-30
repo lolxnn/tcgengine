@@ -8,8 +8,7 @@
       (as-enters
         (may :by you
           (choose c (permanents (and enchantment (controlled-by you))) :by you)
-          (effect :forever
-            (affect this (copy-of c :except (grant-own upkeep-flicker))))))))
+          (effect :forever (affect this (copy-of c :except (grant-own upkeep-flicker))))))))
   (hidden upkeep-flicker
     (triggered (step-begins upkeep :of you)
       (may :by you

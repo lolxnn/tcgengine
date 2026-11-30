@@ -6,4 +6,6 @@
   ; Equipped creature gets +10/+10 and loses flying.
   (static (affect (enchanted) (modify-pt 10 10) (lose-ability flying)))
   ; Equip {8} ({8}: Attach to target creature you control. Equip only as a sorcery.)
-  (activated (cost {8}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {8}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

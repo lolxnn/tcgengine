@@ -8,10 +8,19 @@
     (target t (permanents (controlled-by (opponents))))
     (let p (controller-of t))
     (destroy t)
-    (let cs (library-until p (and (or artifact creature enchantment land planeswalker battle) (shares-type-with t))))
+    (let cs
+      (library-until p
+        (and (or artifact creature enchantment land planeswalker battle) (shares-type-with t))))
     (reveal cs)
-    (move (objects library (and (is cs) (or artifact creature enchantment land planeswalker battle) (shares-type-with t)))
+    (move (objects library
+        (and (is cs)
+          (or artifact creature enchantment land planeswalker battle)
+          (shares-type-with t)))
       :to battlefield :under p)
-    (let rest (objects library (and (is cs) (not (and (or artifact creature enchantment land planeswalker battle) (shares-type-with t))))))
+    (let rest
+      (objects library
+        (and (is cs)
+          (not (and (or artifact creature enchantment land planeswalker battle)
+              (shares-type-with t))))))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom)))

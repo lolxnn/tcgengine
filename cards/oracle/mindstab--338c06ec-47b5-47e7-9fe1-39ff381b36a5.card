@@ -3,6 +3,9 @@
   (cost {5}{B})
   (types sorcery)
   ; Target player discards three cards.
-  (spell (target p (players)) (choose c (cards-in p hand) :by p :count 3) (discard c))
+  (spell
+    (target p (players))
+    (choose c (cards-in p hand) :by p :count 3)
+    (discard c))
   ; Suspend 4—{B}
   (keyword suspend 4 (cost {B})))

@@ -9,5 +9,4 @@
   ; You may play an additional land on each of your turns.
   (static (affect you (extra-land-drops 1)))
   ; This creature can't attack or block unless you have the city's blessing.
-  (static :if (not (has-city-blessing you))
-    (affect this (cant-attack) (cant-block))))
+  (static :if (not (has-city-blessing you)) (affect this (cant-attack) (cant-block))))

@@ -8,8 +8,5 @@
   (keyword hexproof)
   ; Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature becomes blocked, you may draw two cards."
   (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
-    (affect this
-      (modify-pt 2 2)
-      (add-ability
-        (triggered (becomes-blocked a (is this))
-          (may :by you (draw you 2)))))))
+    (affect this (modify-pt 2 2)
+      (add-ability (triggered (becomes-blocked a (is this)) (may :by you (draw you 2)))))))

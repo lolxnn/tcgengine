@@ -16,7 +16,9 @@
     (pt 3 3)
     ; Each other creature you control that's a Werewolf or a Wolf gets +1/+1.
     (static
-      (affect (permanents (and creature (controlled-by you) other (or (subtype werewolf) (subtype wolf))))
+      (affect (permanents (and creature (controlled-by you)
+            other
+            (or (subtype werewolf) (subtype wolf))))
         (modify-pt 1 1)))
     ; At the beginning of your end step, create a 2/2 green Wolf creature token.
     (triggered (step-begins end :of you)

@@ -7,10 +7,18 @@
   ; When this creature enters, return target outlaw card from your graveyard to your hand.
   ; (700.12: an outlaw has the Assassin, Mercenary, Pirate, Rogue and/or Warlock creature types.)
   (triggered (enters x (is this))
-    (target t (cards-in you graveyard
-      (or (subtype assassin) (subtype mercenary) (subtype pirate) (subtype rogue) (subtype warlock))))
+    (target t
+      (cards-in you graveyard
+        (or (subtype assassin)
+          (subtype mercenary)
+          (subtype pirate)
+          (subtype rogue)
+          (subtype warlock))))
     (move t :to hand))
   ; Escape—{3}{B}{B}, Exile four other cards from your graveyard.
   (keyword escape (cost {3}{B}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 4)))
   ; This creature escapes with a +1/+1 counter on it.
-  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 1)))))
+  (static
+    (replace (enters h (is this))
+      :if (holds this (cast-via escape))
+      (modify (with-counters +1/+1 1)))))

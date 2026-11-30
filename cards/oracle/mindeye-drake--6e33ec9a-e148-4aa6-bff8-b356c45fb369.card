@@ -7,4 +7,6 @@
   ; Flying
   (keyword flying)
   ; When this creature dies, target player mills five cards.
-  (triggered (dies x (is this)) (target p (players)) (mill p 5)))
+  (triggered (dies x (is this))
+    (target p (players))
+    (mill p 5)))

@@ -19,5 +19,5 @@
         (discard (objects hand (is chosen)))
         (for-each o (opponents)
           (if (not (or (exists (permanents (and (is chosen) (controlled-by o))))
-                       (exists (objects hand (and (is chosen) (owned-by o))))))
+                (exists (objects hand (and (is chosen) (owned-by o))))))
             (lose-life o 3)))))))

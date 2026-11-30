@@ -6,5 +6,6 @@
   (pt 3 4)
   ; If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.
   (static
-    (prevent (dealt-damage :to-object (o (and (subtype dinosaur) other (controlled-by you))) :amount n)
+    (prevent (dealt-damage :to-object (o (and (subtype dinosaur) other (controlled-by you)))
+        :amount n)
       :amount (- n 1))))

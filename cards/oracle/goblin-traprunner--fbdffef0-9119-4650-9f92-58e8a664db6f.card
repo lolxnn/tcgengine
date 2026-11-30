@@ -14,11 +14,9 @@
     (if (and w1 w2 w3)
       (create-tokens 3 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
         :tapped :attacking)
-      :else
-      (if (or (and w1 w2) (and w1 w3) (and w2 w3))
+      :else (if (or (and w1 w2) (and w1 w3) (and w2 w3))
         (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
           :tapped :attacking)
-        :else
-        (if (or w1 w2 w3)
+        :else (if (or w1 w2 w3)
           (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
             :tapped :attacking))))))

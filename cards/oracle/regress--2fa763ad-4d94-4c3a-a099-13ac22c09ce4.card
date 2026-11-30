@@ -3,4 +3,6 @@
   (cost {2}{U})
   (types instant)
   ; Return target permanent to its owner's hand.
-  (spell (target t (permanents any)) (move t :to hand)))
+  (spell
+    (target t (permanents any))
+    (move t :to hand)))

@@ -13,5 +13,4 @@
   (triggered (casts s (or instant sorcery) :by you)
     (if (>= (mana-spent s) 5)
       (effect :end-of-turn (affect this (modify-pt 2 2)))
-      :else
-      (effect :end-of-turn (affect this (modify-pt 1 1))))))
+      :else (effect :end-of-turn (affect this (modify-pt 1 1))))))

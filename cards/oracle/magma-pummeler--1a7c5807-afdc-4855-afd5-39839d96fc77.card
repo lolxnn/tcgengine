@@ -10,6 +10,5 @@
   ; (Ruling: more damage than counters removes them all, and the whole amount is still dealt.)
   (static :if (>= (counters this +1/+1) 1)
     (prevent (dealt-damage :to-object (o (is this)) :amount n)
-      :then
-      (remove-counters this +1/+1 n)
+      :then (remove-counters this +1/+1 n)
       (reflexive (target t any-target) (damage this n t)))))

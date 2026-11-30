@@ -10,6 +10,8 @@
     (target t (permanents (and creature attacking)))
     (put-counters t +1/+1 1))
   ; Whenever a modified creature you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.
-  (triggered (dealt-damage :source (s (and creature modified (controlled-by you))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (s (and creature modified (controlled-by you)))
+      :to-player (p (players))
+      :combat)
     (as e (exile (top-of-library you 1)))
     (effect :end-of-turn (affect e (may-play)))))

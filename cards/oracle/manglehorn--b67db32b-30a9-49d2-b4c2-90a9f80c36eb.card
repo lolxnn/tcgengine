@@ -5,6 +5,8 @@
   (subtypes beast)
   (pt 2 2)
   ; When this creature enters, you may destroy target artifact.
-  (triggered (enters x (is this)) (target t (permanents artifact)) (may :by you (destroy t)))
+  (triggered (enters x (is this))
+    (target t (permanents artifact))
+    (may :by you (destroy t)))
   ; Artifacts your opponents control enter tapped.
   (static (replace (enters h (and artifact (controlled-by (opponents)))) (modify tapped))))

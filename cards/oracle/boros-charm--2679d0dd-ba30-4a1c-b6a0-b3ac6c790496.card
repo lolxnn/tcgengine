@@ -7,9 +7,10 @@
   ; • Permanents you control gain indestructible until end of turn.
   ; • Target creature gains double strike until end of turn.
   (spell
-    (choose-one
-      (mode (target p (players-or (permanents planeswalker))) (damage this 4 p))
-      (mode (effect :end-of-turn (affect (permanents (controlled-by you)) (add-ability (keyword indestructible)))))
+    (choose-one (mode (target p (players-or (permanents planeswalker))) (damage this 4 p))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (controlled-by you)) (add-ability (keyword indestructible)))))
       (mode
         (target t creature-permanent)
         (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))))

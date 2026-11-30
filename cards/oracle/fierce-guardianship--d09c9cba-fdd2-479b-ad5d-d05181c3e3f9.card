@@ -7,4 +7,6 @@
   (static :zone any :if (> (count (permanents (and commander (controlled-by you)))) 0)
     (affect you (alternative-cost (is this) (cost {0}))))
   ; Counter target noncreature spell.
-  (spell (target t (spells (not creature))) (counter t)))
+  (spell
+    (target t (spells (not creature)))
+    (counter t)))

@@ -4,4 +4,6 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add {G} or {W}. This land deals 1 damage to you.
-  (activated (cost (tap)) (add-mana you (one-of G W)) (damage this 1 you)))
+  (activated (cost (tap))
+    (add-mana you (one-of G W))
+    (damage this 1 you)))

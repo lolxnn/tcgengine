@@ -4,7 +4,8 @@
   (types enchantment)
   ; At the beginning of your end step, you may sacrifice a creature. If you do, look at the top X cards of your library, where X is that creature's mana value. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
   (triggered (step-begins end :of you)
-    (as paid (pay (cost (sacrifice s (permanents (and creature (controlled-by you))))) :by you :optional))
+    (as paid
+      (pay (cost (sacrifice s (permanents (and creature (controlled-by you))))) :by you :optional))
     (if paid
       (let top (top-of-library you (mana-value s)))
       (look-at you top)

@@ -3,4 +3,6 @@
   (cost {3}{W})
   (types sorcery)
   ; Destroy target tapped creature.
-  (spell (target t (permanents (and creature tapped))) (destroy t)))
+  (spell
+    (target t (permanents (and creature tapped)))
+    (destroy t)))

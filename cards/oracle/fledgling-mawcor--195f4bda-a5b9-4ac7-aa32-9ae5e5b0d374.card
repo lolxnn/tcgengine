@@ -7,6 +7,8 @@
   ; Flying
   (keyword flying)
   ; {T}: This creature deals 1 damage to any target.
-  (activated (cost (tap)) (target t any-target) (damage this 1 t))
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t))
   ; Morph {U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
   (keyword morph {U}{U}))

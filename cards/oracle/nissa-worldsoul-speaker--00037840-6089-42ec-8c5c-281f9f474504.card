@@ -8,4 +8,7 @@
   ; Landfall — Whenever a land you control enters, you get {E}{E} (two energy counters).
   (triggered (enters x (and land (controlled-by you))) (put-counters you energy 2))
   ; You may pay eight {E} rather than pay the mana cost for permanent spells you cast.
-  (static (affect you (alternative-cost (or artifact creature enchantment planeswalker battle) (cost (pay-energy 8))))))
+  (static
+    (affect you
+      (alternative-cost (or artifact creature enchantment planeswalker battle)
+        (cost (pay-energy 8))))))

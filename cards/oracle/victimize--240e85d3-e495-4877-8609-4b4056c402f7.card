@@ -7,5 +7,4 @@
     (target ts (cards-in you graveyard creature) :count 2)
     (choose c (permanents (and creature (controlled-by you))) :by you)
     (as s (sacrifice c))
-    (if (exists s)
-      (move ts :to battlefield :tapped))))
+    (if (exists s) (move ts :to battlefield :tapped))))

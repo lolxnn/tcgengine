@@ -6,8 +6,8 @@
   (subtypes background)
   ; Commander creatures you own have "{2}{U}: This creature becomes a copy of another target creature."
   ; (The copy effect has no duration: it lasts until the creature leaves the battlefield.)
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability
-      (activated (cost {2}{U})
-        (target c (permanents (and creature other)))
-        (effect :forever (affect this (copy-of c))))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (activated (cost {2}{U})
+          (target c (permanents (and creature other)))
+          (effect :forever (affect this (copy-of c))))))))

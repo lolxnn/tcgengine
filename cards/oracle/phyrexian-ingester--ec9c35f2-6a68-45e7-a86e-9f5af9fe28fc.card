@@ -13,4 +13,4 @@
   (static
     (affect this
       (modify-pt (sum-over c (objects exile (and (is (linked)) (power >= 0))) (power c))
-                 (sum-over c (objects exile (and (is (linked)) (toughness >= 0))) (toughness c))))))
+        (sum-over c (objects exile (and (is (linked)) (toughness >= 0))) (toughness c))))))

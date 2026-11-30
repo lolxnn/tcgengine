@@ -11,5 +11,4 @@
     (let rest (objects library (and (is top) (not land))))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom)
-    (if (>= (count (cards-in you graveyard (or instant sorcery))) 2)
-      (untap ls))))
+    (if (>= (count (cards-in you graveyard (or instant sorcery))) 2) (untap ls))))

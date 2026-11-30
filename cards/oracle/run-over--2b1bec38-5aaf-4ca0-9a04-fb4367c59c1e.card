@@ -3,7 +3,10 @@
   (cost {1}{G})
   (types instant)
   ; This spell costs {1} less to cast if it targets a Mount or Vehicle you control.
-  (static :zone stack (cost-reduction (and (is this) (targets (and (or (subtype mount) (subtype vehicle)) (controlled-by you)))) 1))
+  (static :zone stack
+    (cost-reduction (and (is this)
+        (targets (and (or (subtype mount) (subtype vehicle)) (controlled-by you))))
+      1))
   ; Target creature you control deals damage equal to its power to target creature an opponent controls.
   (spell
     (target a (permanents (and creature (controlled-by you))))

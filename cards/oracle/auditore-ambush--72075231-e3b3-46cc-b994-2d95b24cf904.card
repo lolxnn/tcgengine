@@ -8,9 +8,9 @@
   ;   Vengeance, reveals it, and puts it into their hand. If they search their library this way,
   ;   they shuffle.
   (spell
-    (choose-one :one-or-more
-      (mode (target t creature-permanent) (move t :to hand))
-      (mode (target p (players))
+    (choose-one :one-or-more (mode (target t creature-permanent) (move t :to hand))
+      (mode
+        (target p (players))
         (search-library-graveyard a searched p (name "Ezio, Blade of Vengeance"))
         (reveal a)
         (move a :to hand)

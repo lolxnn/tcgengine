@@ -23,6 +23,6 @@
           (for-each p (opponents)
             (choose d
               (permanents (and creature (controlled-by p)
-                (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+                  (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
               :by p)
             (sacrifice d)))))))

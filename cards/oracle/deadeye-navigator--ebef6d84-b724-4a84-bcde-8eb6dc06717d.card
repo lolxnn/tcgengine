@@ -8,8 +8,6 @@
   (keyword soulbond)
   ; As long as Deadeye Navigator is paired with another creature, each of those creatures has
   ; "{1}{U}: Exile this creature, then return it to the battlefield under your control."
-  (static (affect (union (permanents (and (is this) paired)) (paired-with this))
-    (add-ability
-      (activated (cost {1}{U})
-        (as e (exile this))
-        (move e :to battlefield :under you))))))
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (activated (cost {1}{U}) (as e (exile this)) (move e :to battlefield :under you))))))

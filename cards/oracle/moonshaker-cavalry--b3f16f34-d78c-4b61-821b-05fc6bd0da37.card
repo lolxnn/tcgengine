@@ -10,4 +10,6 @@
   (triggered (enters x (is this))
     (let n (count (permanents (and creature (controlled-by you)))))
     (effect :end-of-turn
-      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword flying)) (modify-pt n n)))))
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword flying))
+        (modify-pt n n)))))

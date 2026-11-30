@@ -9,4 +9,5 @@
   (keyword myriad)
   ; As long as this creature is attacking, it gets +X/+0, where X is the number of lands defending player controls.
   (static :if (holds this attacking)
-    (affect this (modify-pt (count (permanents (and land (controlled-by (defending-player this))))) 0))))
+    (affect this
+      (modify-pt (count (permanents (and land (controlled-by (defending-player this))))) 0))))

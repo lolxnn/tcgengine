@@ -3,6 +3,8 @@
   (cost {R})
   (types instant)
   ; Geistflame deals 1 damage to any target.
-  (spell (target t any-target) (damage this 1 t))
+  (spell
+    (target t any-target)
+    (damage this 1 t))
   ; Flashback {3}{R}
   (flashback (cost {3}{R})))

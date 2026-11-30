@@ -11,5 +11,4 @@
     (damage this 1 p)
     (gain-life you 1))
   ; Whenever an opponent is dealt noncombat damage, put a +1/+1 counter on Massacre Girl.
-  (triggered (dealt-damage :to-player (p (opponents)) :noncombat)
-    (put-counters this +1/+1 1)))
+  (triggered (dealt-damage :to-player (p (opponents)) :noncombat) (put-counters this +1/+1 1)))

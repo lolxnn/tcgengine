@@ -12,5 +12,7 @@
   (keyword station)
   ; 5+ | Flying, trample [10/10]
   (static :if (>= (counters this charge) 5)
-    (affect this (add-types creature) (set-base-pt 10 10)
-      (add-ability (keyword flying)) (add-ability (keyword trample)))))
+    (affect this (add-types creature)
+      (set-base-pt 10 10)
+      (add-ability (keyword flying))
+      (add-ability (keyword trample)))))

@@ -17,6 +17,9 @@
         (choose w (permanents (and planeswalker (controlled-by o))) :by you :up-to 1)
         (if (exists w)
           (for-each v w
-            (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)) :attacks v))
-          :else
-          (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)) :attacks o))))))
+            (create-tokens 1
+              (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1))
+              :attacks v))
+          :else (create-tokens 1
+            (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1))
+            :attacks o))))))

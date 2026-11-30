@@ -10,7 +10,8 @@
   (spell
     (choose-one :count 2
       (mode
-        (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 3 2))))
+        (create-tokens 1
+          (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 3 2))))
       (mode
         (effect :end-of-turn
           (affect (permanents (and creature (controlled-by you)))

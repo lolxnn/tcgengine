@@ -1,5 +1,6 @@
 ; Wedding Ring
-(test "Wedding Ring: cast, the opponent gets a token, which makes no other; on the opponent's turn their draws and life gain are yours too, on your turn your draw is theirs; nothing for their draw and life gain on your turn"
+(test
+  "Wedding Ring: cast, the opponent gets a token, which makes no other; on the opponent's turn their draws and life gain are yours too, on your turn your draw is theirs; nothing for their draw and life gain on your turn"
   (player A (hand "Wedding Ring") (battlefield "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Revitalize" "Revitalize") (battlefield "Plains" "Plains" "Plains" "Plains"))
   (action 1 precombat-main A cast "Wedding Ring" ())
@@ -24,7 +25,8 @@
   (assert life A 23)
   (stop 3 beginning-of-combat))
 ; Wedding Ring, Touch the Spirit Realm
-(test "Wedding Ring, Touch the Spirit Realm: the opponent's nontoken Ring counts too (ruling); yours, channeled away in your upkeep, gives them no card for your draw, and returned without being cast makes no token"
+(test
+  "Wedding Ring, Touch the Spirit Realm: the opponent's nontoken Ring counts too (ruling); yours, channeled away in your upkeep, gives them no card for your draw, and returned without being cast makes no token"
   (player A (hand "Touch the Spirit Realm") (battlefield "Wedding Ring" "Plains" "Plains"))
   (player B (battlefield "Wedding Ring"))
   (check 2 precombat-main B (assert hand A - 2))
@@ -39,7 +41,8 @@
   (assert hand A - 3)
   (stop 4 precombat-main))
 ; Gift of Immortality
-(test "Gift of Immortality: the creature returns at once, the Gift at the end step, attached; on the next turn again, but killed once more before the end step both stay in the graveyard (ruling)"
+(test
+  "Gift of Immortality: the creature returns at once, the Gift at the end step, attached; on the next turn again, but killed once more before the end step both stay in the graveyard (ruling)"
   (player A (hand "Gift of Immortality") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains"))
   (player B (hand "Shock" "Shock" "Shock") (battlefield "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A cast "Gift of Immortality" ("Grizzly Bears"))
@@ -58,8 +61,18 @@
   (assert graveyard A "Gift of Immortality" 1)
   (assert permanents A "Gift of Immortality" 0)
   (stop 3 upkeep))
-(test "Gift of Immortality: the opponent's creature you took returns under its owner's control, your Gift attached to it at the end step; on a token neither returns (ruling)"
-  (player A (hand "Act of Treason" "Gift of Immortality" "Gift of Immortality" "Raise the Alarm" "Shock" "Shock" "Shock") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Gift of Immortality: the opponent's creature you took returns under its owner's control, your Gift attached to it at the end step; on a token neither returns (ruling)"
+  (player A
+    (hand "Act of Treason" "Gift of Immortality" "Gift of Immortality" "Raise the Alarm" "Shock"
+      "Shock"
+      "Shock")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Act of Treason" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -84,8 +97,10 @@
   (assert permanents B "Grizzly Bears" 1)
   (stop 4 upkeep))
 ; Song of the Dryads
-(test "Song of the Dryads: Serra Angel is a Forest land, not a creature, without flying; its controller taps it for {G}; the Song destroyed, it is a 4/4 flier again"
-  (player A (hand "Song of the Dryads" "Naturalize") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Song of the Dryads: Serra Angel is a Forest land, not a creature, without flying; its controller taps it for {G}; the Song destroyed, it is a 4/4 flier again"
+  (player A (hand "Song of the Dryads" "Naturalize")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Llanowar Elves" "Savannah Lions") (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Song of the Dryads" ("Serra Angel"))
   (action 1 precombat-main A wait)
@@ -106,9 +121,15 @@
   (assert has B "Serra Angel" "flying" yes)
   (assert type "Serra Angel" "land" no)
   (stop 3 beginning-of-combat))
-(test "Song of the Dryads: on an Equipment, it becomes unattached (ruling) and can't equip; on Juri, still legendary and named so: with another Juri the legend rule applies (704.5j)"
-  (player A (hand "Song of the Dryads" "Song of the Dryads") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
-  (player B (hand "Juri, Master of the Revue") (battlefield "Sword of Forge and Frontier" "Grizzly Bears" "Juri, Master of the Revue" "Swamp" "Mountain" "Wastes" "Wastes"))
+(test
+  "Song of the Dryads: on an Equipment, it becomes unattached (ruling) and can't equip; on Juri, still legendary and named so: with another Juri the legend rule applies (704.5j)"
+  (player A (hand "Song of the Dryads" "Song of the Dryads")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B (hand "Juri, Master of the Revue")
+    (battlefield "Sword of Forge and Frontier" "Grizzly Bears" "Juri, Master of the Revue" "Swamp"
+      "Mountain"
+      "Wastes"
+      "Wastes"))
   (target B (player A))
   (action 2 precombat-main B activate "Equip" ("Grizzly Bears"))
   (action 2 precombat-main B wait)
@@ -128,7 +149,8 @@
   (assert graveyard B "Juri, Master of the Revue" 1)
   (stop 4 beginning-of-combat))
 ; Korvold, Fae-Cursed King
-(test "Korvold, Fae-Cursed King: attacking, another permanent is sacrificed: a counter before damage and a card; sacrificed himself for Viscera Seer's cost, a card before the scry (rulings)"
+(test
+  "Korvold, Fae-Cursed King: attacking, another permanent is sacrificed: a counter before damage and a card; sacrificed himself for Viscera Seer's cost, a card before the scry (rulings)"
   (player A (battlefield "Korvold, Fae-Cursed King" "Memnite" "Viscera Seer"))
   (player B)
   (choice A "Memnite")
@@ -149,7 +171,8 @@
   (assert hand A - 2)
   (stop 1 end))
 ; Teferi's Puzzle Box
-(test "Teferi's Puzzle Box: after the normal draw (ruling), three cards to the bottom in the order chosen, three drawn; on the next turn the first one put there comes back first; nothing on the starting player's first turn"
+(test
+  "Teferi's Puzzle Box: after the normal draw (ruling), three cards to the bottom in the order chosen, three drawn; on the next turn the first one put there comes back first; nothing on the starting player's first turn"
   (player A (hand "Opt") (battlefield "Teferi's Puzzle Box"))
   (player B (hand "Memnite" "Shock") (no-library) (library "Plains" "Forest" "Island" "Swamp"))
   (choice B "Shock")
@@ -172,8 +195,10 @@
   (assert library B 2)
   (stop 4 precombat-main))
 ; Twincast, Arc Trail
-(test "Twincast on Arc Trail: the copy's two targets exchanged are a legal new choice (707.10c): 3 damage in all to the creature and 3 to the player"
-  (player A (hand "Arc Trail" "Twincast") (battlefield "Mountain" "Mountain" "Mountain" "Island" "Island"))
+(test
+  "Twincast on Arc Trail: the copy's two targets exchanged are a legal new choice (707.10c): 3 damage in all to the creature and 3 to the player"
+  (player A (hand "Arc Trail" "Twincast")
+    (battlefield "Mountain" "Mountain" "Mountain" "Island" "Island"))
   (player B (battlefield "Centaur Courser" "Grizzly Bears"))
   (target A (player B) "Centaur Courser")
   (action 1 precombat-main A cast "Arc Trail" ("Centaur Courser" (player B)))
@@ -187,8 +212,10 @@
   (assert permanents B "Grizzly Bears" 1)
   (assert life B 17)
   (stop 1 beginning-of-combat))
-(test "Twincast on Arc Trail: the copy's first target changed to its second, the second can't stay the same (707.10c, 115.7d): the copy deals the player 2, not 3"
-  (player A (hand "Arc Trail" "Twincast") (battlefield "Mountain" "Mountain" "Mountain" "Island" "Island"))
+(test
+  "Twincast on Arc Trail: the copy's first target changed to its second, the second can't stay the same (707.10c, 115.7d): the copy deals the player 2, not 3"
+  (player A (hand "Arc Trail" "Twincast")
+    (battlefield "Mountain" "Mountain" "Mountain" "Island" "Island"))
   (player B (battlefield "Centaur Courser"))
   (target A (player B) (player B))
   (action 1 precombat-main A cast "Arc Trail" ("Centaur Courser" (player B)))
@@ -200,8 +227,11 @@
   (assert life B 17)
   (stop 1 beginning-of-combat))
 ; Claim Jumper
-(test "Claim Jumper: two lands behind, it finds a Plains and, repeating, a nonbasic Plains card, both tapped; with as many lands as the opponent nothing"
-  (player A (hand "Claim Jumper" "Claim Jumper") (battlefield "Plains" "Plains" "Plains") (library "Plains" "Plains" "Hallowed Fountain"))
+(test
+  "Claim Jumper: two lands behind, it finds a Plains and, repeating, a nonbasic Plains card, both tapped; with as many lands as the opponent nothing"
+  (player A (hand "Claim Jumper" "Claim Jumper")
+    (battlefield "Plains" "Plains" "Plains")
+    (library "Plains" "Plains" "Hallowed Fountain"))
   (player B (battlefield "Island" "Island" "Island" "Island" "Island"))
   (choice A "Plains")
   (choice A "Hallowed Fountain")
@@ -218,8 +248,11 @@
   (assert permanents A "Plains" 4)
   (assert permanents A "Hallowed Fountain" 1)
   (stop 3 beginning-of-combat))
-(test "Claim Jumper: one land behind, the first Plains makes the numbers equal and the process isn't repeated"
-  (player A (hand "Claim Jumper") (battlefield "Plains" "Plains" "Plains") (library "Plains" "Plains"))
+(test
+  "Claim Jumper: one land behind, the first Plains makes the numbers equal and the process isn't repeated"
+  (player A (hand "Claim Jumper")
+    (battlefield "Plains" "Plains" "Plains")
+    (library "Plains" "Plains"))
   (player B (battlefield "Island" "Island" "Island" "Island"))
   (choice A "Plains")
   (choice A "Plains")
@@ -229,8 +262,10 @@
   (assert library A 41)
   (stop 1 beginning-of-combat))
 ; Juri, Master of the Revue; Nasty End
-(test "Juri, Master of the Revue, Nasty End: a counter for a sacrificed creature; Juri sacrificed deals damage equal to his last power and, legendary, draws three, not two"
-  (player A (hand "Nasty End") (battlefield "Juri, Master of the Revue" "Memnite" "Viscera Seer" "Swamp" "Swamp"))
+(test
+  "Juri, Master of the Revue, Nasty End: a counter for a sacrificed creature; Juri sacrificed deals damage equal to his last power and, legendary, draws three, not two"
+  (player A (hand "Nasty End")
+    (battlefield "Juri, Master of the Revue" "Memnite" "Viscera Seer" "Swamp" "Swamp"))
   (player B)
   (choice A "Memnite")
   (choice A "Juri, Master of the Revue")
@@ -246,8 +281,10 @@
   (assert permanents A "Viscera Seer" 1)
   (stop 1 beginning-of-combat))
 ; Doom Whisperer, Dragon's Rage Channeler
-(test "Doom Whisperer, Dragon's Rage Channeler: surveil for 2 life each; three types in your graveyard aren't four, the opponent's don't count; with four it is a 3/3 flier that must attack"
-  (player A (battlefield "Dragon's Rage Channeler" "Doom Whisperer") (library "Opt" "Forest" "Memnite" "Swamp"))
+(test
+  "Doom Whisperer, Dragon's Rage Channeler: surveil for 2 life each; three types in your graveyard aren't four, the opponent's don't count; with four it is a 3/3 flier that must attack"
+  (player A (battlefield "Dragon's Rage Channeler" "Doom Whisperer")
+    (library "Opt" "Forest" "Memnite" "Swamp"))
   (player B (graveyard "Pacifism" "Shock") (battlefield "Centaur Courser"))
   (target A "Memnite" "Forest" "Opt")
   (action 1 precombat-main A activate "Pay 2 life" ())
@@ -269,8 +306,10 @@
   (assert tapped - "Doom Whisperer" no)
   (stop 1 end))
 ; Elenda's Hierophant
-(test "Elenda's Hierophant: a counter when you gain life, not when the opponent does; dead with a Giant Growth, as many lifelink Vampires as its last power"
-  (player A (hand "Revitalize" "Giant Growth") (battlefield "Elenda's Hierophant" "Plains" "Plains" "Forest"))
+(test
+  "Elenda's Hierophant: a counter when you gain life, not when the opponent does; dead with a Giant Growth, as many lifelink Vampires as its last power"
+  (player A (hand "Revitalize" "Giant Growth")
+    (battlefield "Elenda's Hierophant" "Plains" "Plains" "Forest"))
   (player B (hand "Revitalize" "Murder") (battlefield "Plains" "Plains" "Swamp" "Swamp" "Swamp"))
   (action 1 upkeep B cast "Revitalize" ())
   (action 1 upkeep B wait)
@@ -290,9 +329,12 @@
   (assert permanents B "Vampire" 0)
   (stop 1 end))
 ; Angel of Vitality
-(test "Angel of Vitality: two make 3 life into 5 (ruling), at 25 both are 4/4; 3 damage on one is lethal when the life total falls below 25 (ruling); the opponent's life gain isn't raised"
-  (player A (hand "Revitalize") (battlefield "Angel of Vitality" "Angel of Vitality" "Plains" "Plains"))
-  (player B (hand "Lightning Bolt" "Shock" "Revitalize") (battlefield "Mountain" "Mountain" "Plains" "Plains"))
+(test
+  "Angel of Vitality: two make 3 life into 5 (ruling), at 25 both are 4/4; 3 damage on one is lethal when the life total falls below 25 (ruling); the opponent's life gain isn't raised"
+  (player A (hand "Revitalize")
+    (battlefield "Angel of Vitality" "Angel of Vitality" "Plains" "Plains"))
+  (player B (hand "Lightning Bolt" "Shock" "Revitalize")
+    (battlefield "Mountain" "Mountain" "Plains" "Plains"))
   (action 1 precombat-main A cast "Revitalize" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert life A 25))
@@ -311,8 +353,11 @@
   (assert pt A "Angel of Vitality" 2 2)
   (stop 1 end))
 ; Matzalantli, the Great Door
-(test "Matzalantli, the Great Door: artifact, creature and land cards and an instant aren't four permanent types, with a discarded enchantment they are; The Core makes three mana of one color for the three permanent cards"
-  (player A (hand "Pacifism" "Divination") (graveyard "Memnite" "Forest" "Opt") (battlefield "Matzalantli, the Great Door" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Matzalantli, the Great Door: artifact, creature and land cards and an instant aren't four permanent types, with a discarded enchantment they are; The Core makes three mana of one color for the three permanent cards"
+  (player A (hand "Pacifism" "Divination")
+    (graveyard "Memnite" "Forest" "Opt")
+    (battlefield "Matzalantli, the Great Door" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (hand "Shock"))
   (choice A "Pacifism")
   (action 1 precombat-main A check "{4}, {T}" no)
@@ -334,8 +379,10 @@
   (assert tapped-count "Swamp" yes 0)
   (stop 5 beginning-of-combat))
 ; Lazotep Quarry
-(test "Lazotep Quarry: not in the upkeep; X=2, itself the sacrificed Desert: a 4/4 Zombie copy of Elvish Visionary, no Elf, whose enters ability triggers (rulings); the card is exiled"
-  (player A (graveyard "Elvish Visionary" "Centaur Courser") (battlefield "Lazotep Quarry" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Lazotep Quarry: not in the upkeep; X=2, itself the sacrificed Desert: a 4/4 Zombie copy of Elvish Visionary, no Elf, whose enters ability triggers (rulings); the card is exiled"
+  (player A (graveyard "Elvish Visionary" "Centaur Courser")
+    (battlefield "Lazotep Quarry" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (graveyard "Grizzly Bears"))
   (choice A "X=2")
   (action 1 upkeep A check "{X}{2}, {T}" no)
@@ -350,7 +397,8 @@
   (assert graveyard B "Grizzly Bears" 1)
   (stop 1 beginning-of-combat))
 ; Dictate of Kruphix, Fate Unraveler
-(test "Dictate of Kruphix, Fate Unraveler: cast in the opponent's upkeep, they draw two and take 1 for each; your own two draws do no damage"
+(test
+  "Dictate of Kruphix, Fate Unraveler: cast in the opponent's upkeep, they draw two and take 1 for each; your own two draws do no damage"
   (player A (hand "Dictate of Kruphix") (battlefield "Fate Unraveler" "Island" "Island" "Island"))
   (player B)
   (action 2 upkeep A cast "Dictate of Kruphix" ())
@@ -362,7 +410,8 @@
   (assert life B 18)
   (stop 3 beginning-of-combat))
 ; Homunculus Horde
-(test "Homunculus Horde: with the opponent's Dictate of Kruphix a copy on your turn's second draw, not on the third, nor on one draw in their turn or their own two; the copies copy themselves"
+(test
+  "Homunculus Horde: with the opponent's Dictate of Kruphix a copy on your turn's second draw, not on the third, nor on one draw in their turn or their own two; the copies copy themselves"
   (player A (hand "Opt" "Opt") (battlefield "Homunculus Horde" "Island" "Island"))
   (player B (battlefield "Dictate of Kruphix"))
   (check 3 upkeep A (assert permanents A "Homunculus Horde" 1))
@@ -374,8 +423,10 @@
   (check 4 precombat-main B (assert permanents A "Homunculus Horde" 2))
   (assert permanents A "Homunculus Horde" 4)
   (stop 5 precombat-main))
-(test "Homunculus Horde: cast after the turn's first draw it triggers on Opt's, the second (ruling); destroyed in response, the token still enters (ruling)"
-  (player A (hand "Homunculus Horde" "Opt") (battlefield "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Homunculus Horde: cast after the turn's first draw it triggers on Opt's, the second (ruling); destroyed in response, the token still enters (ruling)"
+  (player A (hand "Homunculus Horde" "Opt")
+    (battlefield "Island" "Island" "Island" "Island" "Island"))
   (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
   (action 3 precombat-main A cast "Homunculus Horde" ())
   (action 3 precombat-main A wait)
@@ -387,8 +438,10 @@
   (assert hand A - 2)
   (stop 3 beginning-of-combat))
 ; Touch the Spirit Realm
-(test "Touch the Spirit Realm: destroyed with its trigger on the stack, nothing is exiled (ruling); another one exiles until it is destroyed, the Aura on the creature to the graveyard (ruling)"
-  (player A (hand "Touch the Spirit Realm" "Touch the Spirit Realm" "Pacifism") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Touch the Spirit Realm: destroyed with its trigger on the stack, nothing is exiled (ruling); another one exiles until it is destroyed, the Aura on the creature to the graveyard (ruling)"
+  (player A (hand "Touch the Spirit Realm" "Touch the Spirit Realm" "Pacifism")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Disenchant" "Disenchant") (battlefield "Serra Angel" "Plains" "Plains"))
   (target A "Serra Angel" "Serra Angel")
   (action 1 precombat-main A cast "Pacifism" ("Serra Angel"))
@@ -408,9 +461,13 @@
   (assert graveyard A "Touch the Spirit Realm" 2)
   (stop 2 beginning-of-combat))
 ; Sage's Reverie
-(test "Sage's Reverie: your Aura on the opponent's creature counts, your Aura on a land and the opponent's Aura don't: two cards and +2/+2, one less when that Aura is gone"
-  (player A (hand "Sage's Reverie" "Pacifism" "Song of the Dryads") (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Forest" "Forest" "Forest"))
-  (player B (hand "Holy Strength" "Disenchant") (battlefield "Grizzly Bears" "Island" "Plains" "Plains" "Plains"))
+(test
+  "Sage's Reverie: your Aura on the opponent's creature counts, your Aura on a land and the opponent's Aura don't: two cards and +2/+2, one less when that Aura is gone"
+  (player A (hand "Sage's Reverie" "Pacifism" "Song of the Dryads")
+    (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Forest" "Forest"
+      "Forest"))
+  (player B (hand "Holy Strength" "Disenchant")
+    (battlefield "Grizzly Bears" "Island" "Plains" "Plains" "Plains"))
   (action 1 upkeep A wait)
   (action 2 precombat-main B cast "Holy Strength" ("Grizzly Bears"))
   (action 2 precombat-main B wait)
@@ -428,8 +485,11 @@
   (assert pt A "Memnite" 2 2)
   (stop 4 beginning-of-combat))
 ; Arwen, Weaver of Hope; Garruk's Packleader
-(test "Arwen, Weaver of Hope, Garruk's Packleader: counters equal to her toughness at that time (ruling), tokens too, not the opponent's; a 2/2 entering as a 3/3 draws, a 1/1 entering as a 2/2 doesn't"
-  (player A (hand "Memnite" "Grizzly Bears" "Giant Growth" "Raise the Alarm") (battlefield "Arwen, Weaver of Hope" "Garruk's Packleader" "Forest" "Forest" "Forest" "Plains" "Plains"))
+(test
+  "Arwen, Weaver of Hope, Garruk's Packleader: counters equal to her toughness at that time (ruling), tokens too, not the opponent's; a 2/2 entering as a 3/3 draws, a 1/1 entering as a 2/2 doesn't"
+  (player A (hand "Memnite" "Grizzly Bears" "Giant Growth" "Raise the Alarm")
+    (battlefield "Arwen, Weaver of Hope" "Garruk's Packleader" "Forest" "Forest" "Forest" "Plains"
+      "Plains"))
   (player B (hand "Memnite"))
   (choice A yes)
   (choice A no)
@@ -455,8 +515,11 @@
   (assert counters "Arwen, Weaver of Hope" "+1/+1" 0)
   (stop 2 beginning-of-combat))
 ; Sword of Forge and Frontier
-(test "Sword of Forge and Frontier: a red creature can't block its bearer; of two exiled lands and one in hand two can be played that turn; the third isn't playable from exile on later turns"
-  (player A (hand "Swamp") (battlefield "Memnite" "Sword of Forge and Frontier" "Plains" "Plains") (library "Forest" "Island"))
+(test
+  "Sword of Forge and Frontier: a red creature can't block its bearer; of two exiled lands and one in hand two can be played that turn; the third isn't playable from exile on later turns"
+  (player A (hand "Swamp")
+    (battlefield "Memnite" "Sword of Forge and Frontier" "Plains" "Plains")
+    (library "Forest" "Island"))
   (player B (battlefield "Shivan Dragon"))
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -474,9 +537,12 @@
   (assert permanents A "Island" 1)
   (stop 3 beginning-of-combat))
 ; Dragonlord Dromoka
-(test "Dragonlord Dromoka: Counterspell may target it but doesn't counter it; on your turn the opponent can't cast, but can activate; on their own turn they can"
-  (player A (hand "Dragonlord Dromoka") (battlefield "Forest" "Forest" "Forest" "Plains" "Plains" "Plains"))
-  (player B (hand "Counterspell" "Shock") (battlefield "Island" "Island" "Mountain" "Bottle Gnomes"))
+(test
+  "Dragonlord Dromoka: Counterspell may target it but doesn't counter it; on your turn the opponent can't cast, but can activate; on their own turn they can"
+  (player A (hand "Dragonlord Dromoka")
+    (battlefield "Forest" "Forest" "Forest" "Plains" "Plains" "Plains"))
+  (player B (hand "Counterspell" "Shock")
+    (battlefield "Island" "Island" "Mountain" "Bottle Gnomes"))
   (action 1 precombat-main A cast "Dragonlord Dromoka" ())
   (action 1 precombat-main B cast "Counterspell" ("Dragonlord Dromoka"))
   (action 1 precombat-main A wait)
@@ -490,8 +556,10 @@
   (assert life B 15)
   (stop 3 end))
 ; Sticky Fingers
-(test "Sticky Fingers: on the opponent's creature, they get the Treasure, menace included; when it dies you draw the card"
-  (player A (hand "Sticky Fingers" "Murder") (battlefield "Mountain" "Swamp" "Swamp" "Swamp" "Air Elemental"))
+(test
+  "Sticky Fingers: on the opponent's creature, they get the Treasure, menace included; when it dies you draw the card"
+  (player A (hand "Sticky Fingers" "Murder")
+    (battlefield "Mountain" "Swamp" "Swamp" "Swamp" "Air Elemental"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A cast "Sticky Fingers" ("Serra Angel"))
   (action 1 precombat-main A wait)
@@ -508,8 +576,11 @@
   (assert graveyard A "Sticky Fingers" 1)
   (stop 3 draw))
 ; Razaketh, the Foulblooded; Harvester of Souls
-(test "Razaketh, the Foulblooded, Harvester of Souls: the sacrificed nontoken creature draws a card, a token doesn't, nor the Harvester itself; Razaketh can't be sacrificed"
-  (player A (hand "Raise the Alarm") (battlefield "Razaketh, the Foulblooded" "Harvester of Souls" "Memnite" "Plains" "Plains") (library "Opt" "Shock" "Swamp"))
+(test
+  "Razaketh, the Foulblooded, Harvester of Souls: the sacrificed nontoken creature draws a card, a token doesn't, nor the Harvester itself; Razaketh can't be sacrificed"
+  (player A (hand "Raise the Alarm")
+    (battlefield "Razaketh, the Foulblooded" "Harvester of Souls" "Memnite" "Plains" "Plains")
+    (library "Opt" "Shock" "Swamp"))
   (player B)
   (choice A "Memnite")
   (choice A yes)
@@ -543,8 +614,10 @@
   (assert permanents A "Razaketh, the Foulblooded" 1)
   (stop 1 beginning-of-combat))
 ; Junk Winder
-(test "Junk Winder: with two tokens five lands pay for it; each token taps a nonland permanent of the opponent, which stays tapped through their next untap step only"
-  (player A (hand "Raise the Alarm" "Junk Winder") (battlefield "Junk Winder" "Plains" "Plains" "Island" "Island" "Island" "Island" "Island"))
+(test
+  "Junk Winder: with two tokens five lands pay for it; each token taps a nonland permanent of the opponent, which stays tapped through their next untap step only"
+  (player A (hand "Raise the Alarm" "Junk Winder")
+    (battlefield "Junk Winder" "Plains" "Plains" "Island" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Serra Angel" "Sol Ring" "Island"))
   (target A "Serra Angel" "Sol Ring")
   (action 1 precombat-main A cast "Raise the Alarm" ())
@@ -560,7 +633,8 @@
   (assert tapped - "Sol Ring" no)
   (stop 4 precombat-main))
 ; Kazuul, Tyrant of the Cliffs
-(test "Kazuul, Tyrant of the Cliffs: one trigger for each of two attackers; {3} paid for one, the Ogre made for the other blocks in the same combat; none for your own attack"
+(test
+  "Kazuul, Tyrant of the Cliffs: one trigger for each of two attackers; {3} paid for one, the Ogre made for the other blocks in the same combat; none for your own attack"
   (player A (battlefield "Kazuul, Tyrant of the Cliffs"))
   (player B (battlefield "Grizzly Bears" "Grizzly Bears" "Forest" "Forest" "Forest"))
   (choice B yes)
@@ -576,11 +650,15 @@
   (assert life B 15)
   (stop 2 end))
 ; Abundance
-(test "Abundance: of two draws the first is replaced, the land cards above the nonland one go to the bottom; it isn't a draw for the opponent's Fate Unraveler (ruling), the second is"
-  (player A (hand "Divination") (battlefield "Abundance" "Island" "Island" "Island") (library "Island" "Grizzly Bears" "Forest" "Plains"))
+(test
+  "Abundance: of two draws the first is replaced, the land cards above the nonland one go to the bottom; it isn't a draw for the opponent's Fate Unraveler (ruling), the second is"
+  (player A (hand "Divination")
+    (battlefield "Abundance" "Island" "Island" "Island")
+    (library "Island" "Grizzly Bears" "Forest" "Plains"))
   (player B (battlefield "Fate Unraveler"))
   (choice A yes)
-  (choice A "X=1") ; nonland
+  (choice A "X=1")
+  ; nonland
   (choice A no)
   (action 1 precombat-main A cast "Divination" ())
   (action 1 precombat-main A wait)
@@ -591,9 +669,12 @@
   (assert life A 19)
   (stop 1 beginning-of-combat))
 ; Mutational Advantage
-(test "Mutational Advantage: in response to Day of Judgment only the creature with a counter survives, proliferated; damage to you isn't prevented; hexproof ends with the turn"
-  (player A (hand "Mutational Advantage" "Memnite") (battlefield "Arwen, Weaver of Hope" "Grizzly Bears" "Forest" "Island" "Island"))
-  (player B (hand "Day of Judgment" "Shock") (battlefield "Plains" "Plains" "Plains" "Plains" "Mountain"))
+(test
+  "Mutational Advantage: in response to Day of Judgment only the creature with a counter survives, proliferated; damage to you isn't prevented; hexproof ends with the turn"
+  (player A (hand "Mutational Advantage" "Memnite")
+    (battlefield "Arwen, Weaver of Hope" "Grizzly Bears" "Forest" "Island" "Island"))
+  (player B (hand "Day of Judgment" "Shock")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Mountain"))
   (target A "Memnite")
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
@@ -612,8 +693,10 @@
   (assert pt A "Memnite" 3 3)
   (stop 3 draw))
 ; Brave the Sands, Split Up
-(test "Brave the Sands, Split Up: one creature blocks two attackers and attacks without tapping; the tapped creatures destroyed are only your own attacker, not the untapped ones"
-  (player A (hand "Split Up") (battlefield "Memnite" "Memnite" "Grizzly Bears" "Plains" "Plains" "Plains"))
+(test
+  "Brave the Sands, Split Up: one creature blocks two attackers and attacks without tapping; the tapped creatures destroyed are only your own attacker, not the untapped ones"
+  (player A (hand "Split Up")
+    (battlefield "Memnite" "Memnite" "Grizzly Bears" "Plains" "Plains" "Plains"))
   (player B (battlefield "Brave the Sands" "Serra Angel" "Colossal Dreadmaw"))
   (choice A "mode=1")
   (action 1 declare-attackers A attack "Memnite")
@@ -634,8 +717,10 @@
   (assert life B 18)
   (stop 3 end))
 ; Guardian of Faith
-(test "Guardian of Faith: in response to the opponent's Day of Judgment the creature phases out with its Aura; both are back at your untap step, and it can attack"
-  (player A (hand "Guardian of Faith" "Holy Strength") (battlefield "Serra Angel" "Memnite" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Guardian of Faith: in response to the opponent's Day of Judgment the creature phases out with its Aura; both are back at your untap step, and it can attack"
+  (player A (hand "Guardian of Faith" "Holy Strength")
+    (battlefield "Serra Angel" "Memnite" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Day of Judgment") (battlefield "Plains" "Plains" "Plains" "Plains"))
   (target A "Serra Angel" (skip))
   (action 1 precombat-main A cast "Holy Strength" ("Serra Angel"))

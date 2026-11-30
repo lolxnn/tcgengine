@@ -14,6 +14,5 @@
       (let b (mana-value c))
       (if (>= a b)
         (together (for-each p (opponents) (damage this (- a b) p)))
-        :else
-        (together (for-each p (opponents) (damage this (- b a) p))))
+        :else (together (for-each p (opponents) (damage this (- b a) p))))
       (may :by you (play-free c)))))

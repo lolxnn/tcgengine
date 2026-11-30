@@ -3,5 +3,4 @@
   (cost {3}{G})
   (types enchantment)
   ; Whenever you cast a creature spell with power 5 or greater, discover X, where X is that spell's mana value. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
-  (triggered (casts s (and creature (power >= 5)) :by you)
-    (discover (mana-value s))))
+  (triggered (casts s (and creature (power >= 5)) :by you) (discover (mana-value s))))

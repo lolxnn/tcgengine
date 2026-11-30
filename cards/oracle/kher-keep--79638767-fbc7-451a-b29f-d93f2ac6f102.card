@@ -6,4 +6,5 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {1}{R}, {T}: Create a 0/1 red Kobold creature token named Kobolds of Kher Keep.
   (activated (cost {1}{R} (tap))
-    (create-tokens 1 (token "Kobolds of Kher Keep" (types creature) (subtypes kobold) (colors red) (pt 0 1)))))
+    (create-tokens 1
+      (token "Kobolds of Kher Keep" (types creature) (subtypes kobold) (colors red) (pt 0 1)))))

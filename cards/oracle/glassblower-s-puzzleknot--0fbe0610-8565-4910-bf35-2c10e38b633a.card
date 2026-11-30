@@ -3,6 +3,10 @@
   (cost {2})
   (types artifact)
   ; When this artifact enters, scry 2, then you get {E}{E}.
-  (triggered (enters x (is this)) (scry you 2) (put-counters you energy 2))
+  (triggered (enters x (is this))
+    (scry you 2)
+    (put-counters you energy 2))
   ; {2}{U}, Sacrifice this artifact: Scry 2, then you get {E}{E}.
-  (activated (cost {2}{U} (sacrifice s (permanents (is this)))) (scry you 2) (put-counters you energy 2)))
+  (activated (cost {2}{U} (sacrifice s (permanents (is this))))
+    (scry you 2)
+    (put-counters you energy 2)))

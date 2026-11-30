@@ -5,10 +5,14 @@
   (subtypes spacecraft)
   ; During your turn, this Spacecraft and creatures you control have hexproof.
   (static :if (your-turn)
-    (affect (permanents (or (is this) (and creature (controlled-by you)))) (add-ability (keyword hexproof))))
+    (affect (permanents (or (is this) (and creature (controlled-by you))))
+      (add-ability (keyword hexproof))))
   ; Station
   (keyword station)
   ; 4+ | Flying, menace, haste [5/3]
   (static :if (>= (counters this charge) 4)
-    (affect this (add-types creature) (set-base-pt 5 3)
-      (add-ability (keyword flying)) (add-ability (keyword menace)) (add-ability (keyword haste)))))
+    (affect this (add-types creature)
+      (set-base-pt 5 3)
+      (add-ability (keyword flying))
+      (add-ability (keyword menace))
+      (add-ability (keyword haste)))))

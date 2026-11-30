@@ -10,5 +10,6 @@
     (target ts creature-permanent :up-to 2)
     (put-counters ts -1/-1 1))
   ; Whenever a creature an opponent controls with a -1/-1 counter on it dies, you may put that card onto the battlefield under your control. Do this only once each turn.
-  (triggered (dies x (and creature (controlled-by (opponents)) (counters -1/-1 >= 1))) :do-once-each-turn
+  (triggered (dies x (and creature (controlled-by (opponents)) (counters -1/-1 >= 1)))
+    :do-once-each-turn
     (may :by you (move (new-object x) :to battlefield :under you))))

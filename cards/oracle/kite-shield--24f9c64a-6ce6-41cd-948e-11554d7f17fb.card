@@ -6,4 +6,6 @@
   ; Equipped creature gets +0/+3.
   ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
   (static (affect (enchanted) (modify-pt 0 3)))
-  (activated (cost {3}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

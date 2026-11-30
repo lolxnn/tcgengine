@@ -5,6 +5,7 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own have "Creature tokens you control get +2/+2."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability
-      (static (affect (permanents (and creature token (controlled-by you))) (modify-pt 2 2)))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (static
+          (affect (permanents (and creature token (controlled-by you))) (modify-pt 2 2)))))))

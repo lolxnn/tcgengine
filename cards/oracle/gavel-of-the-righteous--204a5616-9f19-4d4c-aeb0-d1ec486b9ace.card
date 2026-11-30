@@ -10,6 +10,7 @@
   ; As long as this Equipment has four or more counters on it, equipped creature has double strike.
   (static :if (>= (counters this any) 4) (affect (enchanted) (add-ability (keyword double-strike))))
   ; Equip—Pay {3} or remove a counter from this Equipment.
-  (activated (cost (one-of (cost {3}) (cost (remove-counters-from (permanents (is this)) 1)))) :sorcery
+  (activated (cost (one-of (cost {3}) (cost (remove-counters-from (permanents (is this)) 1))))
+    :sorcery
     (target t (permanents (and creature (controlled-by you))))
     (attach this t)))

@@ -1,7 +1,10 @@
 ; Heliod's Intervention
-(test "Heliod's Intervention: X=0 needs no target (601.2c); X=2 with one target gone destroys the other (608.2b); X=1 spares the rest"
-  (player A (hand "Heliod's Intervention" "Heliod's Intervention" "Heliod's Intervention") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Pacifism") (battlefield "Bottle Gnomes" "Glorious Anthem" "Sol Ring" "Darksteel Relic"))
+(test
+  "Heliod's Intervention: X=0 needs no target (601.2c); X=2 with one target gone destroys the other (608.2b); X=1 spares the rest"
+  (player A (hand "Heliod's Intervention" "Heliod's Intervention" "Heliod's Intervention")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Pacifism")
+    (battlefield "Bottle Gnomes" "Glorious Anthem" "Sol Ring" "Darksteel Relic"))
   (choice A "mode=1")
   (choice A "X=0")
   (choice A "mode=1")
@@ -24,8 +27,10 @@
   (assert permanents B "Darksteel Relic" 1)
   (stop 1 beginning-of-combat))
 ; The Gaffer
-(test "The Gaffer: Heliod's Intervention for X=1 gains 2, no draw; for X=2 gains 4, one card at the opponent's end step though more life was lost (rulings)"
-  (player A (hand "Heliod's Intervention" "Heliod's Intervention") (battlefield "The Gaffer" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "The Gaffer: Heliod's Intervention for X=1 gains 2, no draw; for X=2 gains 4, one card at the opponent's end step though more life was lost (rulings)"
+  (player A (hand "Heliod's Intervention" "Heliod's Intervention")
+    (battlefield "The Gaffer" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Lava Axe") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (choice A "mode=2")
   (choice A "X=1")
@@ -44,8 +49,10 @@
   (assert hand A - 1)
   (stop 3 upkeep))
 ; Curse of the Swine
-(test "Curse of the Swine: X=0 with no creatures at all; X=1 on a creature taken from the opponent, its controller gets the Boar"
-  (player A (hand "Curse of the Swine" "Curse of the Swine" "Act of Treason") (battlefield "Island" "Island" "Island" "Island" "Island" "Mountain" "Mountain" "Mountain"))
+(test
+  "Curse of the Swine: X=0 with no creatures at all; X=1 on a creature taken from the opponent, its controller gets the Boar"
+  (player A (hand "Curse of the Swine" "Curse of the Swine" "Act of Treason")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Grizzly Bears") (battlefield "Forest" "Forest"))
   (choice A "X=0")
   (choice A "X=1")
@@ -64,8 +71,10 @@
   (assert permanents B "Boar" 0)
   (assert pt A "Boar" 2 2)
   (stop 3 beginning-of-combat))
-(test "Curse of the Swine: X=2, one target bounced in response makes no Boar, an indestructible one of yours is exiled for a Boar; another creature stays"
-  (player A (hand "Curse of the Swine") (battlefield "Darksteel Myr" "Island" "Island" "Island" "Island"))
+(test
+  "Curse of the Swine: X=2, one target bounced in response makes no Boar, an indestructible one of yours is exiled for a Boar; another creature stays"
+  (player A (hand "Curse of the Swine")
+    (battlefield "Darksteel Myr" "Island" "Island" "Island" "Island"))
   (player B (hand "Unsummon") (battlefield "Serra Angel" "Grizzly Bears" "Island"))
   (choice A "X=2")
   (action 1 precombat-main A cast "Curse of the Swine" ("Serra Angel" "Darksteel Myr"))
@@ -78,8 +87,15 @@
   (assert permanents A "Boar" 1)
   (stop 1 beginning-of-combat))
 ; Spinning Wheel Kick
-(test "Spinning Wheel Kick: X=0 deals nothing; X=2 a creature and a planeswalker, each the whole power; X=1 the same creature for both targets (601.2c)"
-  (player A (hand "Spinning Wheel Kick" "Spinning Wheel Kick" "Spinning Wheel Kick") (battlefield "Air Elemental" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Spinning Wheel Kick: X=0 deals nothing; X=2 a creature and a planeswalker, each the whole power; X=1 the same creature for both targets (601.2c)"
+  (player A (hand "Spinning Wheel Kick" "Spinning Wheel Kick" "Spinning Wheel Kick")
+    (battlefield "Air Elemental" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Gideon Jura" "Serra Angel" "Grizzly Bears"))
   (choice A "X=0")
   (choice A "X=2")
@@ -88,7 +104,8 @@
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert graveyard A "Spinning Wheel Kick" 1))
   (check 1 precombat-main A (assert damage A "Air Elemental" 0))
-  (action 1 precombat-main A cast "Spinning Wheel Kick" ("Air Elemental" "Gideon Jura" "Serra Angel"))
+  (action 1 precombat-main A cast "Spinning Wheel Kick"
+    ("Air Elemental" "Gideon Jura" "Serra Angel"))
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert counters "Gideon Jura" "loyalty" 2))
   (check 1 precombat-main A (assert graveyard B "Serra Angel" 1))
@@ -98,8 +115,10 @@
   (action 1 precombat-main A wait)
   (assert graveyard A "Air Elemental" 1)
   (stop 1 beginning-of-combat))
-(test "Spinning Wheel Kick: the creature dealing the damage bounced in response: no damage, the other targets still legal (608.2b)"
-  (player A (hand "Spinning Wheel Kick") (battlefield "Air Elemental" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Spinning Wheel Kick: the creature dealing the damage bounced in response: no damage, the other targets still legal (608.2b)"
+  (player A (hand "Spinning Wheel Kick")
+    (battlefield "Air Elemental" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (hand "Unsummon") (battlefield "Grizzly Bears" "Memnite" "Island"))
   (choice A "X=2")
   (action 1 precombat-main A cast "Spinning Wheel Kick" ("Air Elemental" "Grizzly Bears" "Memnite"))
@@ -111,7 +130,8 @@
   (assert graveyard A "Spinning Wheel Kick" 1)
   (stop 1 beginning-of-combat))
 ; Galadriel's Dismissal
-(test "Galadriel's Dismissal: with no creature to target it can be cast kicked, a player its only target (601.2c)"
+(test
+  "Galadriel's Dismissal: with no creature to target it can be cast kicked, a player its only target (601.2c)"
   (player A (hand "Galadriel's Dismissal") (battlefield "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (action 1 precombat-main A check "Cast Galadriel's Dismissal" yes)
@@ -121,8 +141,10 @@
   (assert graveyard A "Galadriel's Dismissal" 1)
   (assert tapped-count "Plains" yes 4)
   (stop 1 beginning-of-combat))
-(test "Galadriel's Dismissal: kicked, all the attackers leave combat, a hexproof one too, back on their controller's next turn able to attack (rulings); not kicked, one creature of yours in response to Doom Blade"
-  (player A (hand "Galadriel's Dismissal" "Galadriel's Dismissal") (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Galadriel's Dismissal: kicked, all the attackers leave combat, a hexproof one too, back on their controller's next turn able to attack (rulings); not kicked, one creature of yours in response to Doom Blade"
+  (player A (hand "Galadriel's Dismissal" "Galadriel's Dismissal")
+    (battlefield "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Doom Blade") (battlefield "Grizzly Bears" "Slippery Bogle" "Swamp" "Swamp"))
   (choice A yes)
   (choice A no)
@@ -147,7 +169,8 @@
   (assert permanents B "Grizzly Bears" 1)
   (stop 5 upkeep))
 ; Goblin Welder
-(test "Goblin Welder: the artifact sacrificed in response, nothing returns and your own artifact stays (ruling)"
+(test
+  "Goblin Welder: the artifact sacrificed in response, nothing returns and your own artifact stays (ruling)"
   (player A (battlefield "Goblin Welder" "Darksteel Relic"))
   (player B (battlefield "Bottle Gnomes") (graveyard "Memnite"))
   (action 1 precombat-main A activate "{T}:" ("Bottle Gnomes" "Memnite"))
@@ -167,7 +190,8 @@
   (assert exile - "Memnite" 1)
   (assert permanents B "Darksteel Relic" 1)
   (stop 1 beginning-of-combat))
-(test "Goblin Welder, Mazirek, Kraul Death Priest: the opponent's indestructible artifact is sacrificed for their own card, which they control; their sacrifice gives your creatures counters"
+(test
+  "Goblin Welder, Mazirek, Kraul Death Priest: the opponent's indestructible artifact is sacrificed for their own card, which they control; their sacrifice gives your creatures counters"
   (player A (battlefield "Goblin Welder" "Mazirek, Kraul Death Priest"))
   (player B (battlefield "Darksteel Relic") (graveyard "Bottle Gnomes"))
   (action 1 precombat-main A activate "{T}:" ("Darksteel Relic" "Bottle Gnomes"))
@@ -179,8 +203,10 @@
   (assert counters "Bottle Gnomes" "+1/+1" 0)
   (stop 1 beginning-of-combat))
 ; Necromancer's Stockpile
-(test "Necromancer's Stockpile: the Zombie card exiled from the graveyard in response still makes a tapped Zombie; another creature card doesn't; a noncreature card can't pay"
-  (player A (hand "Diregraf Ghoul" "Grizzly Bears" "Opt") (battlefield "Necromancer's Stockpile" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Necromancer's Stockpile: the Zombie card exiled from the graveyard in response still makes a tapped Zombie; another creature card doesn't; a noncreature card can't pay"
+  (player A (hand "Diregraf Ghoul" "Grizzly Bears" "Opt")
+    (battlefield "Necromancer's Stockpile" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Tormod's Crypt"))
   (choice A "Diregraf Ghoul")
   (choice A "Grizzly Bears")
@@ -199,8 +225,10 @@
   (assert hand A - 3)
   (stop 1 beginning-of-combat))
 ; Grab the Prize
-(test "Grab the Prize: the nonland card exiled from the graveyard in response, still 2 damage; a land discarded, none"
-  (player A (hand "Grab the Prize" "Grab the Prize" "Memnite") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Grab the Prize: the nonland card exiled from the graveyard in response, still 2 damage; a land discarded, none"
+  (player A (hand "Grab the Prize" "Grab the Prize" "Memnite")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Tormod's Crypt"))
   (choice A "Memnite")
   (choice A "Mountain")
@@ -217,9 +245,11 @@
   (assert graveyard A "Mountain" 1)
   (stop 1 beginning-of-combat))
 ; Diamond Pick-Axe
-(test "Diamond Pick-Axe: on your creature taken by the opponent, the attack makes the Treasure theirs; Shatter doesn't destroy it; the equipment stays yours"
+(test
+  "Diamond Pick-Axe: on your creature taken by the opponent, the attack makes the Treasure theirs; Shatter doesn't destroy it; the equipment stays yours"
   (player A (battlefield "Diamond Pick-Axe" "Memnite" "Mountain" "Mountain"))
-  (player B (hand "Act of Treason" "Shatter") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Act of Treason" "Shatter")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 precombat-main A wait)
   (action 2 precombat-main B cast "Act of Treason" ("Memnite"))
@@ -236,8 +266,10 @@
   (assert life B 18)
   (stop 3 end))
 ; Bloodforged Battle-Axe, Masterwork of Ingenuity
-(test "Bloodforged Battle-Axe, Masterwork of Ingenuity: the copy enters unattached (ruling); the token is the Axe's controller's, also when the opponent attacks with the creature"
-  (player A (hand "Masterwork of Ingenuity") (battlefield "Bloodforged Battle-Axe" "Memnite" "Mountain" "Mountain" "Mountain"))
+(test
+  "Bloodforged Battle-Axe, Masterwork of Ingenuity: the copy enters unattached (ruling); the token is the Axe's controller's, also when the opponent attacks with the creature"
+  (player A (hand "Masterwork of Ingenuity")
+    (battlefield "Bloodforged Battle-Axe" "Memnite" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Act of Treason") (battlefield "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -257,8 +289,10 @@
   (assert permanents B "Bloodforged Battle-Axe" 0)
   (stop 2 end))
 ; Apex Altisaur
-(test "Apex Altisaur: fights several times in a row, its own damage triggering it (ruling); after the fight it dies of, the last target isn't dealt damage (ruling)"
-  (player A (hand "Apex Altisaur") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Apex Altisaur: fights several times in a row, its own damage triggering it (ruling); after the fight it dies of, the last target isn't dealt damage (ruling)"
+  (player A (hand "Apex Altisaur")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B (battlefield "Serra Angel" "Air Elemental" "Shivan Dragon" "Grizzly Bears"))
   (target A "Serra Angel" "Air Elemental" "Shivan Dragon" "Grizzly Bears")
   (action 1 precombat-main A cast "Apex Altisaur" ())
@@ -269,8 +303,10 @@
   (assert damage B "Grizzly Bears" 0)
   (stop 1 beginning-of-combat))
 ; Pawn of Ulamog
-(test "Pawn of Ulamog: dying together, it and your nontoken creature trigger, your token and the opponent's creature don't (ruling); each is a separate may"
-  (player A (hand "Raise the Alarm" "Wrath of God" "Wrath of God") (battlefield "Pawn of Ulamog" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+(test
+  "Pawn of Ulamog: dying together, it and your nontoken creature trigger, your token and the opponent's creature don't (ruling); each is a separate may"
+  (player A (hand "Raise the Alarm" "Wrath of God" "Wrath of God")
+    (battlefield "Pawn of Ulamog" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (battlefield "Grizzly Bears"))
   (action 1 precombat-main A cast "Raise the Alarm" ())
   (action 1 precombat-main A wait)
@@ -285,9 +321,17 @@
   (assert permanents B "Eldrazi Spawn" 0)
   (stop 1 beginning-of-combat))
 ; Westvale Abbey, In Garruk's Wake
-(test "Westvale Abbey, In Garruk's Wake: four creatures don't pay; Ormendahl untaps and attacks the same turn, lifelink; then the opponent's Wake destroys your planeswalker, not him nor their creature"
-  (player A (hand "Memnite") (battlefield "Westvale Abbey" "Gideon Jura" "Memnite" "Memnite" "Memnite" "Memnite" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "In Garruk's Wake") (battlefield "Serra Angel" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Westvale Abbey, In Garruk's Wake: four creatures don't pay; Ormendahl untaps and attacks the same turn, lifelink; then the opponent's Wake destroys your planeswalker, not him nor their creature"
+  (player A (hand "Memnite")
+    (battlefield "Westvale Abbey" "Gideon Jura" "Memnite" "Memnite" "Memnite" "Memnite" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
+  (player B (hand "In Garruk's Wake")
+    (battlefield "Serra Angel" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"))
   (action 1 precombat-main A check "{5}, {T}, Sacrifice" no)
   (action 1 precombat-main A cast "Memnite" ())
   (action 1 precombat-main A wait)
@@ -306,8 +350,11 @@
   (assert permanents B "Serra Angel" 1)
   (stop 2 beginning-of-combat))
 ; Metastatic Evangel, Replicating Ring
-(test "Metastatic Evangel, Replicating Ring: tokens don't proliferate; the eighth counter from proliferating makes no Rings until the next upkeep (ruling), then all are removed"
-  (player A (hand "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Raise the Alarm") (battlefield "Metastatic Evangel" "Replicating Ring" "Plains" "Plains"))
+(test
+  "Metastatic Evangel, Replicating Ring: tokens don't proliferate; the eighth counter from proliferating makes no Rings until the next upkeep (ruling), then all are removed"
+  (player A
+    (hand "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Raise the Alarm")
+    (battlefield "Metastatic Evangel" "Replicating Ring" "Plains" "Plains"))
   (player B)
   (choice A "Replicating Ring")
   (choice A "Replicating Ring")
@@ -342,9 +389,18 @@
   (assert permanents A "Replicated Ring" 8)
   (stop 3 beginning-of-combat))
 ; Fell the Mighty
-(test "Fell the Mighty: the target bounced, nothing is destroyed (ruling); else its power as it resolves counts (ruling), an equal power survives, hexproof is no help and yours die too"
-  (player A (hand "Fell the Mighty" "Fell the Mighty") (battlefield "Memnite" "Grizzly Bears" "Grave Titan" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
-  (player B (hand "Unsummon" "Giant Growth") (battlefield "Shivan Dragon" "Akroma, Angel of Wrath" "Serra Angel" "Island" "Forest"))
+(test
+  "Fell the Mighty: the target bounced, nothing is destroyed (ruling); else its power as it resolves counts (ruling), an equal power survives, hexproof is no help and yours die too"
+  (player A (hand "Fell the Mighty" "Fell the Mighty")
+    (battlefield "Memnite" "Grizzly Bears" "Grave Titan" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
+  (player B (hand "Unsummon" "Giant Growth")
+    (battlefield "Shivan Dragon" "Akroma, Angel of Wrath" "Serra Angel" "Island" "Forest"))
   (action 1 precombat-main A cast "Fell the Mighty" ("Memnite"))
   (action 1 precombat-main B cast "Unsummon" ("Memnite"))
   (action 1 precombat-main A wait)
@@ -360,9 +416,12 @@
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 end))
 ; Stubborn Denial
-(test "Stubborn Denial: with a power 4 creature no payment; the creature bounced in response, {1} saves the spell (ruling); a creature spell is no target"
-  (player A (hand "Stubborn Denial" "Stubborn Denial" "Stubborn Denial") (battlefield "Air Elemental" "Island" "Island" "Island"))
-  (player B (hand "Lightning Bolt" "Lightning Bolt" "Unsummon" "Memnite") (battlefield "Mountain" "Mountain" "Mountain" "Island"))
+(test
+  "Stubborn Denial: with a power 4 creature no payment; the creature bounced in response, {1} saves the spell (ruling); a creature spell is no target"
+  (player A (hand "Stubborn Denial" "Stubborn Denial" "Stubborn Denial")
+    (battlefield "Air Elemental" "Island" "Island" "Island"))
+  (player B (hand "Lightning Bolt" "Lightning Bolt" "Unsummon" "Memnite")
+    (battlefield "Mountain" "Mountain" "Mountain" "Island"))
   (action 2 upkeep B cast "Lightning Bolt" ((player A)))
   (action 2 upkeep A cast "Stubborn Denial" ("Lightning Bolt"))
   (check 2 draw B (assert life A 20))
@@ -380,9 +439,11 @@
   (assert permanents B "Memnite" 1)
   (stop 2 beginning-of-combat))
 ; Myrel, Shield of Argive
-(test "Myrel, Shield of Argive: on your turn the opponent can't cast, use artifacts or creatures, a mana ability too, but a land's ability is fine; X counts Myrel and the Soldiers made before"
+(test
+  "Myrel, Shield of Argive: on your turn the opponent can't cast, use artifacts or creatures, a mana ability too, but a land's ability is fine; X counts Myrel and the Soldiers made before"
   (player A (battlefield "Myrel, Shield of Argive" "Bottle Gnomes"))
-  (player B (hand "Lightning Bolt") (battlefield "Bottle Gnomes" "Sol Ring" "Silent Clearing" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt")
+    (battlefield "Bottle Gnomes" "Sol Ring" "Silent Clearing" "Mountain" "Mountain"))
   (action 1 upkeep B check "Cast Lightning Bolt" no)
   (action 1 upkeep B check "Sacrifice" no)
   (action 1 upkeep B check "{T}: Add {C}{C}" no)
@@ -399,8 +460,12 @@
   (assert type "Soldier" "artifact" yes)
   (stop 3 end))
 ; Dragonmaster Outcast
-(test "Dragonmaster Outcast: the sixth land destroyed in response, no Dragon (603.4); none in the opponent's upkeep; six again, a Dragon"
-  (player A (hand "Mountain") (battlefield "Dragonmaster Outcast" "Silent Clearing" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Dragonmaster Outcast: the sixth land destroyed in response, no Dragon (603.4); none in the opponent's upkeep; six again, a Dragon"
+  (player A (hand "Mountain")
+    (battlefield "Dragonmaster Outcast" "Silent Clearing" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Wasteland"))
   (check 1 upkeep A (assert stack 1))
   (action 1 upkeep B activate "{T}, Sacrifice" ("Silent Clearing"))
@@ -413,7 +478,8 @@
   (assert has A "Dragon" "flying" yes)
   (stop 3 precombat-main))
 ; Mazirek, Kraul Death Priest
-(test "Mazirek, Kraul Death Priest: a sacrifice for a cost, its trigger resolves first (ruling); sacrificed together with the opponent's creature, it triggers for that one only (ruling)"
+(test
+  "Mazirek, Kraul Death Priest: a sacrifice for a cost, its trigger resolves first (ruling); sacrificed together with the opponent's creature, it triggers for that one only (ruling)"
   (player A (battlefield "Mazirek, Kraul Death Priest" "Viscera Seer" "Memnite"))
   (player B (hand "Fleshbag Marauder") (battlefield "Swamp" "Swamp" "Swamp"))
   (choice A "Memnite")
@@ -430,7 +496,8 @@
   (assert counters "Viscera Seer" "+1/+1" 2)
   (stop 2 beginning-of-combat))
 ; Archfiend of Depravity
-(test "Archfiend of Depravity: the opponent spares one (ruling), an indestructible one is sacrificed, at their end step only; your creatures stay"
+(test
+  "Archfiend of Depravity: the opponent spares one (ruling), an indestructible one is sacrificed, at their end step only; your creatures stay"
   (player A (battlefield "Archfiend of Depravity" "Memnite" "Memnite" "Memnite"))
   (player B (battlefield "Serra Angel" "Darksteel Myr" "Grizzly Bears"))
   (check 1 end A (assert stack 0))
@@ -444,7 +511,8 @@
   (stop 4 upkeep))
 ; Hydroid Krasis
 (test "Hydroid Krasis: X=3, countered, still 1 life and 1 card (ruling); X=1, nothing but a counter"
-  (player A (hand "Hydroid Krasis" "Hydroid Krasis") (battlefield "Forest" "Forest" "Forest" "Forest" "Island" "Island" "Island" "Island"))
+  (player A (hand "Hydroid Krasis" "Hydroid Krasis")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Island" "Island" "Island" "Island"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (choice A "X=3")
   (choice A "X=1")
@@ -461,8 +529,10 @@
   (assert hand A - 1)
   (stop 1 end))
 ; Malcolm, Alluring Scoundrel
-(test "Malcolm, Alluring Scoundrel: one counter casts nothing; proliferated to four, the next combat damage casts the discarded creature free in combat (ruling)"
-  (player A (hand "Memnite" "Memnite" "Memnite" "Serra Angel" "Grizzly Bears") (battlefield "Malcolm, Alluring Scoundrel" "Metastatic Evangel"))
+(test
+  "Malcolm, Alluring Scoundrel: one counter casts nothing; proliferated to four, the next combat damage casts the discarded creature free in combat (ruling)"
+  (player A (hand "Memnite" "Memnite" "Memnite" "Serra Angel" "Grizzly Bears")
+    (battlefield "Malcolm, Alluring Scoundrel" "Metastatic Evangel"))
   (player B)
   (choice A "Grizzly Bears")
   (choice A "Malcolm, Alluring Scoundrel")
@@ -488,8 +558,11 @@
   (assert graveyard A "Serra Angel" 0)
   (stop 3 postcombat-main))
 ; Stitch Together
-(test "Stitch Together: six cards, to the hand; the seventh put there in response, to the battlefield (ruling)"
-  (player A (hand "Stitch Together" "Stitch Together" "Dark Ritual") (graveyard "Serra Angel" "Air Elemental" "Opt" "Opt" "Opt" "Opt") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Stitch Together: six cards, to the hand; the seventh put there in response, to the battlefield (ruling)"
+  (player A (hand "Stitch Together" "Stitch Together" "Dark Ritual")
+    (graveyard "Serra Angel" "Air Elemental" "Opt" "Opt" "Opt" "Opt")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (action 1 precombat-main A cast "Stitch Together" ("Serra Angel"))
   (action 1 precombat-main A wait)
@@ -502,8 +575,11 @@
   (assert hand A "Air Elemental" 0)
   (stop 1 beginning-of-combat))
 ; Alesha, Who Laughs at Fate
-(test "Alesha, Who Laughs at Fate: bounced in response at your end step, its power as it last existed counts (608.2h); no raid, no trigger in a turn without attacking"
-  (player A (hand "Memnite") (graveyard "Centaur Courser" "Serra Angel" "Grizzly Bears") (battlefield "Alesha, Who Laughs at Fate"))
+(test
+  "Alesha, Who Laughs at Fate: bounced in response at your end step, its power as it last existed counts (608.2h); no raid, no trigger in a turn without attacking"
+  (player A (hand "Memnite")
+    (graveyard "Centaur Courser" "Serra Angel" "Grizzly Bears")
+    (battlefield "Alesha, Who Laughs at Fate"))
   (player B (hand "Unsummon") (battlefield "Island"))
   (target A "Centaur Courser")
   (action 1 declare-attackers A attack "Alesha, Who Laughs at Fate")
@@ -517,8 +593,10 @@
   (assert graveyard A "Grizzly Bears" 1)
   (stop 4 upkeep))
 ; Ugin, Eye of the Storms
-(test "Ugin, Eye of the Storms: casting it exiles one only; each colorless spell then exiles one, not a hexproof nor a colorless permanent; {C}{C}{C} casts one more with nothing to target"
-  (player A (hand "Ugin, Eye of the Storms" "Memnite" "Mind Stone") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Ugin, Eye of the Storms: casting it exiles one only; each colorless spell then exiles one, not a hexproof nor a colorless permanent; {C}{C}{C} casts one more with nothing to target"
+  (player A (hand "Ugin, Eye of the Storms" "Memnite" "Mind Stone")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Serra Angel" "Glorious Anthem" "Slippery Bogle" "Sol Ring"))
   (target A "Serra Angel" "Glorious Anthem")
   (action 1 precombat-main A cast "Ugin, Eye of the Storms" ())

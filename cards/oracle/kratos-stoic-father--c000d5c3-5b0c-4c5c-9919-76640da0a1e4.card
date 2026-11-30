@@ -8,8 +8,7 @@
   ; Whenever you attack with one or more Gods and whenever a God dies, you get an experience counter.
   (triggered (one-or-more (attacks x (and (subtype god) (controlled-by you))))
     (put-counters you experience 1))
-  (triggered (dies x (subtype god))
-    (put-counters you experience 1))
+  (triggered (dies x (subtype god)) (put-counters you experience 1))
   ; At the beginning of your end step, put a number of +1/+1 counters on target creature equal to the number of experience counters you have.
   (triggered (step-begins end :of you)
     (target t (permanents creature))

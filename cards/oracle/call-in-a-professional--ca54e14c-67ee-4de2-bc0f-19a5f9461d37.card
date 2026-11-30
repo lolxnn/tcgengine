@@ -5,7 +5,6 @@
   ; Players can't gain life this turn. Damage can't be prevented this turn. Call In a Professional deals 3 damage to any target.
   (spell
     (target t any-target)
-    (effect :end-of-turn
-      (affect (players) (cant-gain-life))
+    (effect :end-of-turn (affect (players) (cant-gain-life))
       (affect (players) (damage-cant-be-prevented)))
     (damage this 3 t)))

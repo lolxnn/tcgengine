@@ -8,5 +8,6 @@
   (keyword menace)
   ; Whenever one or more artifacts and/or creatures you control are put into a graveyard from the
   ; battlefield, surveil 1.
-  (triggered (one-or-more (moves x (and (or artifact creature) (controlled-by you)) :from battlefield :to graveyard))
+  (triggered (one-or-more (moves x (and (or artifact creature) (controlled-by you))
+        :from battlefield :to graveyard))
     (surveil you 1)))

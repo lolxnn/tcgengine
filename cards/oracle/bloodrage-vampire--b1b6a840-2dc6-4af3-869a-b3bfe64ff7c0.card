@@ -5,4 +5,7 @@
   (subtypes vampire)
   (pt 3 1)
   ; Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)
-  (static (replace (enters h (is this)) :if (dealt-damage-this-turn (opponents)) (modify (with-counters +1/+1 1)))))
+  (static
+    (replace (enters h (is this))
+      :if (dealt-damage-this-turn (opponents))
+      (modify (with-counters +1/+1 1)))))

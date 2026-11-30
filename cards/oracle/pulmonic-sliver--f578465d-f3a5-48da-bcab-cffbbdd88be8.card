@@ -9,5 +9,7 @@
   ; All Slivers have "If this permanent would be put into a graveyard, you may put it on top of its owner's library instead."
   (static
     (affect (permanents (subtype sliver))
-      (add-ability
-        (static (replace (moves h (is this) :from battlefield :to graveyard) :may you (modify (to library))))))))
+      (add-ability (static
+          (replace (moves h (is this) :from battlefield :to graveyard)
+            :may you
+            (modify (to library))))))))

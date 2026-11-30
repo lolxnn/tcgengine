@@ -8,4 +8,6 @@
   ; As long as equipped creature is a Human, it gets +1/+1.
   (static :if (holds (enchanted) (subtype human)) (affect (enchanted) (modify-pt 1 1)))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

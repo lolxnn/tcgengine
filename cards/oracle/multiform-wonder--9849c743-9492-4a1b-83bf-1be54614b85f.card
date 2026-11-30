@@ -17,4 +17,6 @@
   ; The choice is made on resolution.
   (activated (cost (pay-energy 1))
     (choose-number k :by you :options ("+2/-2" "-2/+2"))
-    (if (= k 0) (effect :end-of-turn (affect this (modify-pt 2 -2))) :else (effect :end-of-turn (affect this (modify-pt -2 2))))))
+    (if (= k 0)
+      (effect :end-of-turn (affect this (modify-pt 2 -2)))
+      :else (effect :end-of-turn (affect this (modify-pt -2 2))))))

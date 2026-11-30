@@ -5,5 +5,4 @@
   (subtypes aura)
   (enchant land)
   ; Whenever enchanted land is tapped for mana, its controller adds an additional {G}{G}.
-  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
-    (add-mana (controller-of l) {G}{G})))
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana) (add-mana (controller-of l) {G}{G})))

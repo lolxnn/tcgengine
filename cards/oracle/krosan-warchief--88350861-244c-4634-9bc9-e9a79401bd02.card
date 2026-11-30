@@ -7,4 +7,6 @@
   ; Beast spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell (subtype beast) (controlled-by you)) 1))
   ; {1}{G}: Regenerate target Beast.
-  (activated (cost {1}{G}) (target t (permanents (subtype beast))) (regenerate t)))
+  (activated (cost {1}{G})
+    (target t (permanents (subtype beast)))
+    (regenerate t)))

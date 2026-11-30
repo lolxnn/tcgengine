@@ -7,7 +7,8 @@
   (static (cost-reduction (and spell (color black) (controlled-by you)) 1))
   ; If a nontoken creature an opponent controls would die, instead exile it and you gain 2 life.
   (static
-    (replace (moves h (and creature (not token) (controlled-by (opponents))) :from battlefield :to graveyard)
+    (replace (moves h (and creature (not token) (controlled-by (opponents)))
+        :from battlefield :to graveyard)
       (instead
         (exile-linked h)
         (gain-life you 2))))

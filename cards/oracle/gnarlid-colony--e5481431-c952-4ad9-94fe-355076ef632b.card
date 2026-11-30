@@ -9,5 +9,6 @@
   ; If this creature was kicked, it enters with two +1/+1 counters on it.
   (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2))))
   ; Each creature you control with a +1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)
-  (static (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
-    (add-ability (keyword trample)))))
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword trample)))))

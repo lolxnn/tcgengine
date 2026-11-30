@@ -9,7 +9,6 @@
   ; {T}: Add {G}.
   (activated (cost (tap)) (add-mana you {G}))
   ; Delirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.
-  (activated (cost {2}{G}{G})
-    :if (>= (card-types-among (cards-in you graveyard)) 4)
+  (activated (cost {2}{G}{G}) :if (>= (card-types-among (cards-in you graveyard)) 4)
     (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
     (effect :end-of-turn (affect this (copy-of t)))))

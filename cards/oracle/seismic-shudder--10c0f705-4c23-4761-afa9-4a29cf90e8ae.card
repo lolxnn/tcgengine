@@ -3,5 +3,4 @@
   (cost {1}{R})
   (types instant)
   ; Seismic Shudder deals 1 damage to each creature without flying.
-  (spell
-    (together (for-each c (permanents (and creature (not (has flying)))) (damage this 1 c)))))
+  (spell (together (for-each c (permanents (and creature (not (has flying)))) (damage this 1 c)))))

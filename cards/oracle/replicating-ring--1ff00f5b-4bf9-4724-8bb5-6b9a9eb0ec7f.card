@@ -11,5 +11,7 @@
     (if (>= (counters this night) 8)
       (remove-counters this night (counters this night))
       (create-tokens 8
-        (token "Replicated Ring" (supertypes snow) (types artifact)
+        (token "Replicated Ring"
+          (supertypes snow)
+          (types artifact)
           (activated (cost (tap)) (add-mana you (one-of W U B R G))))))))

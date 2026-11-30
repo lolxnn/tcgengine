@@ -7,5 +7,6 @@
   ; When this creature enters, you may sacrifice an artifact. If you do, this creature deals 4 damage divided as you choose among any number of targets.
   (triggered (enters x (is this))
     (target ts any-target :any-number :min 1 :divide 4)
-    (as paid (pay (cost (sacrifice a (permanents (and artifact (controlled-by you))))) :by you :optional))
+    (as paid
+      (pay (cost (sacrifice a (permanents (and artifact (controlled-by you))))) :by you :optional))
     (if paid (together (for-each t ts (damage this (share ts t) t))))))

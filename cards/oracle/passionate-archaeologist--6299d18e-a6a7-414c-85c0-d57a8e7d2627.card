@@ -5,8 +5,8 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own have "Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability
-      (triggered (casts s any :by you :from exile)
-        (target t (opponents))
-        (damage this (mana-value s) t))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (casts s any :by you :from exile)
+          (target t (opponents))
+          (damage this (mana-value s) t))))))

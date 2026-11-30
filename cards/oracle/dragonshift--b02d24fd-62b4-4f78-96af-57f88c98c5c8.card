@@ -5,8 +5,19 @@
   ; Until end of turn, target creature you control becomes a blue and red Dragon with base power and toughness 4/4, loses all abilities, and gains flying.
   (spell
     (target t (permanents (and creature (controlled-by you))))
-    (effect :end-of-turn (affect t (set-colors blue red) (set-subtypes dragon) (lose-all-abilities) (add-ability (keyword flying)) (set-base-pt 4 4))))
+    (effect :end-of-turn
+      (affect t (set-colors blue red)
+        (set-subtypes dragon)
+        (lose-all-abilities)
+        (add-ability (keyword flying))
+        (set-base-pt 4 4))))
   ; Overload {3}{U}{U}{R}{R} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
   (keyword overload {3}{U}{U}{R}{R})
   (spell :via overload
-    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (set-colors blue red) (set-subtypes dragon) (lose-all-abilities) (add-ability (keyword flying)) (set-base-pt 4 4)))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (set-colors blue red)
+        (set-subtypes dragon)
+        (lose-all-abilities)
+        (add-ability (keyword flying))
+        (set-base-pt 4 4)))))

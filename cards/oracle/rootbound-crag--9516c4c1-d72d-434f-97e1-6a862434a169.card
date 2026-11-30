@@ -5,6 +5,7 @@
   ; {T}: Add {R} or {G}.
   (static
     (replace (enters x (is this))
-      :if (not (exists (permanents (and (controlled-by you) (or (subtype mountain) (subtype forest))))))
+      :if (not (exists (permanents (and (controlled-by you)
+              (or (subtype mountain) (subtype forest))))))
       (modify tapped)))
   (activated (cost (tap)) (add-mana you (one-of R G))))

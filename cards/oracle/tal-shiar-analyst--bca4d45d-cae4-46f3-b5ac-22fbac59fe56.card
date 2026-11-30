@@ -5,7 +5,6 @@
   (subtypes romulan scientist)
   (pt 3 2)
   ; {T}: This creature deals 1 damage to each opponent.
-  (activated (cost (tap))
-    (together (for-each p (opponents) (damage this 1 p))))
+  (activated (cost (tap)) (together (for-each p (opponents) (damage this 1 p))))
   ; Whenever you cast a noncreature spell, untap this creature.
   (triggered (casts s (not creature) :by you) (untap this)))

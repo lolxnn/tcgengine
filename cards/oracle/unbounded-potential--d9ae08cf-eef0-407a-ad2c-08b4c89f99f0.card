@@ -9,8 +9,5 @@
   ; (Entwined, the counters of the first mode may be proliferated: ruling 2021-06-18.)
   (keyword entwine (cost {3}{W}))
   (spell
-    (choose-one :entwine
-      (mode
-        (target t creature-permanent :up-to 2)
-        (put-counters t +1/+1 1))
+    (choose-one :entwine (mode (target t creature-permanent :up-to 2) (put-counters t +1/+1 1))
       (mode (proliferate you)))))

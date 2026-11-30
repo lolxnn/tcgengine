@@ -13,7 +13,6 @@
       (choose c (cards-in you command commander) :by you)
       (as m (move c :to battlefield))
       (effect :forever (affect m (add-ability (keyword haste))))
-      (delayed (step-begins end) :once
-        (for-each k m
-          (if (holds k (in-zone battlefield))
-            (move k :to command)))))))
+      (delayed (step-begins end)
+        :once
+        (for-each k m (if (holds k (in-zone battlefield)) (move k :to command)))))))

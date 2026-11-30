@@ -8,8 +8,7 @@
   ; • Exile all enchantments.
   ; • Exile all graveyards.
   (spell
-    (choose-one :one-or-more
-      (mode (exile (permanents artifact)))
+    (choose-one :one-or-more (mode (exile (permanents artifact)))
       (mode (exile (permanents creature)))
       (mode (exile (permanents enchantment)))
       (mode (exile (objects graveyard any))))))

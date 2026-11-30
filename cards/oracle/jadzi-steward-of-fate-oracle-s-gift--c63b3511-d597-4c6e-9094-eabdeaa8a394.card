@@ -17,5 +17,6 @@
     (types sorcery)
     ; Create X 0/0 green and blue Fractal creature tokens, then put X +1/+1 counters on each Fractal you control.
     (spell
-      (create-tokens x (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0)))
+      (create-tokens x
+        (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0)))
       (put-counters (permanents (and (subtype fractal) (controlled-by you))) +1/+1 x))))

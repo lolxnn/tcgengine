@@ -6,7 +6,8 @@
   (subtypes human warrior pilot)
   (pt 2 2)
   ; Equipment and Vehicle spells you cast cost {1} less to cast.
-  (static (cost-reduction (and spell (or (subtype equipment) (subtype vehicle)) (controlled-by you)) 1))
+  (static
+    (cost-reduction (and spell (or (subtype equipment) (subtype vehicle)) (controlled-by you)) 1))
   ; Jump — During your turn, Cid has flying.
   (static :if (your-turn) (affect this (add-ability (keyword flying))))
   ; {2}, {T}: Return target Equipment or Vehicle card from your graveyard to your hand.

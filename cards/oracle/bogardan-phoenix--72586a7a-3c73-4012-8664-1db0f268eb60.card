@@ -10,6 +10,5 @@
   (triggered (dies x (is this))
     (if (> (counters x death) 0)
       (exile (new-object x))
-      :else
-      (as r (move (new-object x) :to battlefield :under you))
+      :else (as r (move (new-object x) :to battlefield :under you))
       (put-counters r death 1))))

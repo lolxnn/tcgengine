@@ -9,4 +9,5 @@
   ; Commander creatures you control get +2/+2.
   (static (affect (permanents (and creature commander (controlled-by you))) (modify-pt 2 2)))
   ; Commanders you control have hexproof.
-  (static (affect (permanents (and commander (controlled-by you))) (add-ability (keyword hexproof)))))
+  (static
+    (affect (permanents (and commander (controlled-by you))) (add-ability (keyword hexproof)))))

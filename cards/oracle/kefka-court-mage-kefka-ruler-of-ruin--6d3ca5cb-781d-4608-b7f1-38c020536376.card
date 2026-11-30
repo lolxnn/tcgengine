@@ -29,5 +29,4 @@
     ; Flying
     (keyword flying)
     ; Whenever an opponent loses life during your turn, you draw that many cards.
-    (triggered (loses-life q (opponents) :amount n) :if (your-turn)
-      (draw you n))))
+    (triggered (loses-life q (opponents) :amount n) :if (your-turn) (draw you n))))

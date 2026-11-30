@@ -10,11 +10,10 @@
         (choose c (cards-in you graveyard (or instant sorcery)) :by you)
         (exile-linked c))))
   ; Living Lore's power and toughness are each equal to the exiled card's mana value.
-  (static (affect this (cda-pt (sum-over c (linked) (mana-value c)) (sum-over c (linked) (mana-value c)))))
+  (static
+    (affect this (cda-pt (sum-over c (linked) (mana-value c)) (sum-over c (linked) (mana-value c)))))
   ; Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.
   ; (Once however many things it damages, ruling 2018-12-07.)
   (triggered (one-or-more (dealt-damage :source (s (is this)) :combat))
     (as paid (pay (cost (sacrifice s (permanents (is this)))) :by you :optional))
-    (if paid
-      (for-each c (linked)
-        (may :by you (play-free c))))))
+    (if paid (for-each c (linked) (may :by you (play-free c))))))

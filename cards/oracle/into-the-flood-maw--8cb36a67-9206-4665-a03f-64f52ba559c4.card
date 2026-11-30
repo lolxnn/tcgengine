@@ -8,13 +8,12 @@
   ; (Promised or not is announced before the targets are chosen, 601.2b-c: exactly one slot takes a target.)
   (spell
     (target t (permanents (and creature (controlled-by (opponents))))
-      :count (count (when (not (holds this (cast-via gift))) (except (players) (except (players) you)))))
+      :count (count (when (not (holds this (cast-via gift)))
+          (except (players) (except (players) you)))))
     (target u (permanents (and (not land) (controlled-by (opponents))))
       :count (count (when (holds this (cast-via gift)) (except (players) (except (players) you)))))
     (if (holds this (cast-via gift))
       (create-tokens 1 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1))
-        :under (cost-opponent this gift) :tapped))
-    (if (holds this (cast-via gift))
-      (move u :to hand)
-      :else
-      (move t :to hand))))
+        :under (cost-opponent this gift)
+        :tapped))
+    (if (holds this (cast-via gift)) (move u :to hand) :else (move t :to hand))))

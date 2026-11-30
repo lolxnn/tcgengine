@@ -9,6 +9,7 @@
   ; Trample
   (keyword trample)
   ; Whenever a creature you control becomes the target of a spell or ability an opponent controls, put a +1/+1 counter on target creature you control other than that creature.
-  (triggered (becomes-target t (and creature (controlled-by you)) :by (s (controlled-by (opponents))))
+  (triggered (becomes-target t (and creature (controlled-by you))
+      :by (s (controlled-by (opponents))))
     (target u (permanents (and creature (controlled-by you) (not (is t)))))
     (put-counters u +1/+1 1)))

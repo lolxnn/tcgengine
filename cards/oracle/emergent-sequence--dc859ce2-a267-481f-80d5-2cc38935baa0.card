@@ -11,5 +11,8 @@
     (as l (move c :to battlefield :tapped))
     (shuffle you)
     (effect :forever
-      (affect l (add-types creature) (add-subtypes fractal) (set-colors green blue) (set-base-pt 0 0)))
+      (affect l (add-types creature)
+        (add-subtypes fractal)
+        (set-colors green blue)
+        (set-base-pt 0 0)))
     (put-counters l +1/+1 (this-turn (enters e (and land (controlled-by you)))))))

@@ -8,6 +8,7 @@
   ; (The promise is announced before the targets are chosen, 601.2b-c: one target, or two if it was made.)
   (spell
     (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker))
-      :count (+ 1 (count (when (holds this (cast-via gift)) (except (players) (except (players) you))))))
+      :count (+ 1
+        (count (when (holds this (cast-via gift)) (except (players) (except (players) you))))))
     (if (holds this (cast-via gift)) (draw (cost-opponent this gift) 1))
     (move t :to hand)))

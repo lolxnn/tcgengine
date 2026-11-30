@@ -8,6 +8,8 @@
   ; Haste
   (keyword haste)
   ; Whenever one or more other attacking legendary creatures you control die, untap all creatures you control. After this phase, there is an additional combat phase. This ability triggers only once each turn.
-  (triggered (one-or-more (dies x (and creature other attacking (supertype legendary) (controlled-by you)))) :once-each-turn
+  (triggered (one-or-more (dies x
+        (and creature other attacking (supertype legendary) (controlled-by you))))
+    :once-each-turn
     (untap (permanents (and creature (controlled-by you))))
     (additional-phases combat)))

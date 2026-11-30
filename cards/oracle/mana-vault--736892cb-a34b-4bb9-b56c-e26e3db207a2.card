@@ -10,7 +10,6 @@
     (if paid (untap this)))
   ; At the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.
   ; (On resolution, as it last existed if it has left, 608.2h.)
-  (triggered (step-begins draw :of you) :if (was this tapped)
-    (damage this 1 you))
+  (triggered (step-begins draw :of you) :if (was this tapped) (damage this 1 you))
   ; {T}: Add {C}{C}{C}.
   (activated (cost (tap)) (add-mana you {C}{C}{C})))

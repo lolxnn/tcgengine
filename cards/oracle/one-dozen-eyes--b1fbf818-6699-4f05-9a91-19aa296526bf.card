@@ -9,5 +9,7 @@
   ; • Create five 1/1 green Insect creature tokens.
   (spell
     (choose-one :entwine
-      (mode (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 5 5))))
-      (mode (create-tokens 5 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)))))))
+      (mode
+        (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 5 5))))
+      (mode
+        (create-tokens 5 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)))))))

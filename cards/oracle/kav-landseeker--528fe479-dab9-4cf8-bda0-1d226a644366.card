@@ -12,11 +12,17 @@
   ; Your next turn is found as its untap step begins; if that turn ends without an end step,
   ; the token stays, 725.1.)
   (triggered (enters x (is this))
-    (as tok (create-tokens 1
-      (token "Lander" (types artifact) (subtypes lander)
-        (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
-          (search c you library (and land (supertype basic)) 1)
-          (move c :to battlefield :tapped)
-          (shuffle you)))))
-    (delayed (step-begins untap :of you) :once
-      (delayed (step-begins end :of you) :once :this-turn (sacrifice (permanents (and (is tok) (controlled-by you))))))))
+    (as tok
+      (create-tokens 1
+        (token "Lander"
+          (types artifact)
+          (subtypes lander)
+          (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+            (search c you library (and land (supertype basic)) 1)
+            (move c :to battlefield :tapped)
+            (shuffle you)))))
+    (delayed (step-begins untap :of you)
+      :once
+      (delayed (step-begins end :of you)
+        :once :this-turn
+        (sacrifice (permanents (and (is tok) (controlled-by you))))))))

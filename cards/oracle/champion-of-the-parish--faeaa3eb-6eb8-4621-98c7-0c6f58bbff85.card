@@ -5,5 +5,4 @@
   (subtypes human soldier)
   (pt 1 1)
   ; Whenever another Human you control enters, put a +1/+1 counter on this creature.
-  (triggered (enters x (and (subtype human) (controlled-by you) other))
-    (put-counters this +1/+1 1)))
+  (triggered (enters x (and (subtype human) (controlled-by you) other)) (put-counters this +1/+1 1)))

@@ -6,7 +6,12 @@
   ; Create two 4/4 white Angel Warrior creature tokens with flying. Non-Angel creatures you control gain indestructible until your next turn.
   (spell
     (create-tokens 2
-      (token "Angel Warrior" (types creature) (subtypes angel warrior) (colors white) (pt 4 4) (keyword flying)))
+      (token "Angel Warrior"
+        (types creature)
+        (subtypes angel warrior)
+        (colors white)
+        (pt 4 4)
+        (keyword flying)))
     (effect :until-your-next-turn
       (affect (permanents (and creature (not (subtype angel)) (controlled-by you)))
         (add-ability (keyword indestructible)))))

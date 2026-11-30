@@ -1,7 +1,8 @@
 ; EDHREC 2,174 batch. Written from the Oracle text, the rulings and the rules, without the card files.
 ; Comet Storm
 (test "Comet Storm: X=2 kicked twice: three targets, two damage to each"
-  (player A (hand "Comet Storm") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Comet Storm")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Grizzly Bears" "Llanowar Elves" "Serra Angel"))
   (choice A "X=2")
   (choice A "X=2")
@@ -26,7 +27,8 @@
   (assert tapped-count "Mountain" yes 4)
   (stop 1 postcombat-main))
 (test "Comet Storm: kicked once, one target bounced in response: the other still takes X (ruling)"
-  (player A (hand "Comet Storm") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Comet Storm")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (hand "Unsummon") (battlefield "Grizzly Bears" "Island"))
   (choice A "X=1")
   (choice A "X=3")
@@ -38,8 +40,10 @@
   (assert tapped-count "Mountain" yes 6)
   (stop 1 postcombat-main))
 ; Sword of Light and Shadow
-(test "Sword of Light and Shadow: +2/+2, the white Angel can't block it; 3 life and a creature card back"
-  (player A (battlefield "Sword of Light and Shadow" "Grizzly Bears" "Mountain" "Mountain") (graveyard "Serra Angel"))
+(test
+  "Sword of Light and Shadow: +2/+2, the white Angel can't block it; 3 life and a creature card back"
+  (player A (battlefield "Sword of Light and Shadow" "Grizzly Bears" "Mountain" "Mountain")
+    (graveyard "Serra Angel"))
   (player B (battlefield "Serra Angel"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -53,7 +57,8 @@
   (assert damage B "Serra Angel" 0)
   (stop 1 postcombat-main))
 (test "Sword of Light and Shadow: the chosen card exiled in response: no life gained (ruling)"
-  (player A (battlefield "Sword of Light and Shadow" "Grizzly Bears" "Mountain" "Mountain") (graveyard "Serra Angel"))
+  (player A (battlefield "Sword of Light and Shadow" "Grizzly Bears" "Mountain" "Mountain")
+    (graveyard "Serra Angel"))
   (player B (battlefield "Tormod's Crypt"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -66,7 +71,8 @@
   (assert hand A "Serra Angel" 0)
   (stop 1 postcombat-main))
 (test "Sword of Light and Shadow: no creature card to choose: 3 life all the same (ruling)"
-  (player A (battlefield "Sword of Light and Shadow" "Grizzly Bears" "Mountain" "Mountain") (graveyard "Mountain"))
+  (player A (battlefield "Sword of Light and Shadow" "Grizzly Bears" "Mountain" "Mountain")
+    (graveyard "Mountain"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -77,7 +83,8 @@
   (stop 1 postcombat-main))
 ; Sword of Wealth and Power
 (test "Sword of Wealth and Power: a Treasure, and the next instant this turn is copied"
-  (player A (hand "Lightning Bolt") (battlefield "Sword of Wealth and Power" "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Lightning Bolt")
+    (battlefield "Sword of Wealth and Power" "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -87,9 +94,12 @@
   (assert permanents A "Treasure" 1)
   (assert life B 10)
   (stop 1 end))
-(test "Sword of Wealth and Power: protection from instants and sorceries: Electrickery overloaded and Pyroclasm deal it nothing"
-  (player A (battlefield "Sword of Wealth and Power" "Grizzly Bears" "Llanowar Elves" "Mountain" "Mountain"))
-  (player B (hand "Electrickery" "Pyroclasm") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Sword of Wealth and Power: protection from instants and sorceries: Electrickery overloaded and Pyroclasm deal it nothing"
+  (player A
+    (battlefield "Sword of Wealth and Power" "Grizzly Bears" "Llanowar Elves" "Mountain" "Mountain"))
+  (player B (hand "Electrickery" "Pyroclasm")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
   (action 1 postcombat-main B cast "Electrickery with overload" ())
@@ -102,8 +112,10 @@
   (assert damage A "Grizzly Bears" 0)
   (stop 2 postcombat-main))
 ; Ral, Crackling Wit
-(test "Ral, Crackling Wit: a loyalty counter for Opt, none for the Bears; +1 makes an Otter with prowess"
-  (player A (hand "Opt" "Grizzly Bears") (battlefield "Ral, Crackling Wit" "Island" "Forest" "Forest"))
+(test
+  "Ral, Crackling Wit: a loyalty counter for Opt, none for the Bears; +1 makes an Otter with prowess"
+  (player A (hand "Opt" "Grizzly Bears")
+    (battlefield "Ral, Crackling Wit" "Island" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Opt" ())
   (action 1 precombat-main A wait)
@@ -128,8 +140,11 @@
   (assert graveyard A "Mountain" 2)
   (assert counters "Ral, Crackling Wit" "loyalty" 1)
   (stop 1 postcombat-main))
-(test "Ral, Crackling Wit, Lae'zel: 5, Opt 7, +1 9; next turn Opt 11, -10: the emblem gives Lightning Bolt storm, one copy for the Opt"
-  (player A (hand "Ral, Crackling Wit" "Opt" "Opt" "Lightning Bolt") (battlefield "Lae'zel, Vlaakith's Champion" "Island" "Island" "Island" "Island" "Mountain" "Mountain"))
+(test
+  "Ral, Crackling Wit, Lae'zel: 5, Opt 7, +1 9; next turn Opt 11, -10: the emblem gives Lightning Bolt storm, one copy for the Opt"
+  (player A (hand "Ral, Crackling Wit" "Opt" "Opt" "Lightning Bolt")
+    (battlefield "Lae'zel, Vlaakith's Champion" "Island" "Island" "Island" "Island" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Ral, Crackling Wit" ())
   (action 1 precombat-main A wait)
@@ -152,7 +167,8 @@
   (assert counters "Ral, Crackling Wit" "loyalty" 3)
   (stop 3 postcombat-main))
 ; Nine-Lives Familiar
-(test "Nine-Lives Familiar: cast, it has eight revival counters; killed, it returns at the end step with seven"
+(test
+  "Nine-Lives Familiar: cast, it has eight revival counters; killed, it returns at the end step with seven"
   (player A (hand "Nine-Lives Familiar" "Shock") (battlefield "Swamp" "Swamp" "Swamp" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Nine-Lives Familiar" ())
@@ -172,7 +188,8 @@
   (assert graveyard A "Nine-Lives Familiar" 1)
   (assert permanents A "Nine-Lives Familiar" 0)
   (stop 2 upkeep))
-(test "Nine-Lives Familiar: returned it was not cast: killed on the next turn it comes back with six at that turn's end step"
+(test
+  "Nine-Lives Familiar: returned it was not cast: killed on the next turn it comes back with six at that turn's end step"
   (player A (hand "Nine-Lives Familiar" "Shock") (battlefield "Swamp" "Swamp" "Swamp" "Mountain"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A cast "Nine-Lives Familiar" ())
@@ -186,7 +203,9 @@
   (stop 3 upkeep))
 ; Grafdigger's Cage
 (test "Grafdigger's Cage: Zombify can't bring the Angel back from the graveyard"
-  (player A (hand "Zombify") (battlefield "Grafdigger's Cage" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Serra Angel"))
+  (player A (hand "Zombify")
+    (battlefield "Grafdigger's Cage" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Serra Angel"))
   (player B)
   (action 1 precombat-main A cast "Zombify" ("Serra Angel"))
   (action 1 precombat-main A wait)
@@ -195,12 +214,17 @@
   (assert graveyard A "Zombify" 1)
   (stop 1 postcombat-main))
 (test "Grafdigger's Cage: no flashback from the graveyard"
-  (player A (battlefield "Grafdigger's Cage" "Mountain" "Mountain" "Mountain") (graveyard "Faithless Looting"))
+  (player A (battlefield "Grafdigger's Cage" "Mountain" "Mountain" "Mountain")
+    (graveyard "Faithless Looting"))
   (player B)
   (action 1 precombat-main A check "Flashback" no)
   (stop 1 postcombat-main))
 (test "Grafdigger's Cage: Kindred Summons can't put the Elf from the library onto the battlefield"
-  (player A (hand "Kindred Summons") (battlefield "Grafdigger's Cage" "Llanowar Elves" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Elvish Visionary"))
+  (player A (hand "Kindred Summons")
+    (battlefield "Grafdigger's Cage" "Llanowar Elves" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest")
+    (library "Elvish Visionary"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Kindred Summons" ())
@@ -209,7 +233,9 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 (test "Grafdigger's Cage, Fierce Empath: a search to the hand is no entering"
-  (player A (hand "Fierce Empath") (battlefield "Grafdigger's Cage" "Forest" "Forest" "Forest") (library "Craw Wurm" "Serra Angel"))
+  (player A (hand "Fierce Empath")
+    (battlefield "Grafdigger's Cage" "Forest" "Forest" "Forest")
+    (library "Craw Wurm" "Serra Angel"))
   (player B)
   (choice A yes)
   (choice A "Craw Wurm")
@@ -228,8 +254,10 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 ; Vorinclex, Monstrous Raider
-(test "Vorinclex, Monstrous Raider, Hydra's Growth: two counters on entering; the upkeep doubling is a putting, doubled: six (ruling)"
-  (player A (hand "Hydra's Growth") (battlefield "Vorinclex, Monstrous Raider" "Grizzly Bears" "Forest" "Forest" "Forest"))
+(test
+  "Vorinclex, Monstrous Raider, Hydra's Growth: two counters on entering; the upkeep doubling is a putting, doubled: six (ruling)"
+  (player A (hand "Hydra's Growth")
+    (battlefield "Vorinclex, Monstrous Raider" "Grizzly Bears" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Hydra's Growth" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -247,7 +275,10 @@
   (stop 2 postcombat-main))
 ; Lae'zel, Vlaakith's Champion
 (test "Lae'zel, Vlaakith's Champion: Hydra's Growth gives your creature two, the opponent's one"
-  (player A (hand "Hydra's Growth" "Hydra's Growth") (battlefield "Lae'zel, Vlaakith's Champion" "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Hydra's Growth" "Hydra's Growth")
+    (battlefield "Lae'zel, Vlaakith's Champion" "Grizzly Bears" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"))
   (player B (battlefield "Llanowar Elves"))
   (action 1 precombat-main A cast "Hydra's Growth" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -257,7 +288,8 @@
   (assert counters "Llanowar Elves" "+1/+1" 1)
   (stop 1 postcombat-main))
 (test "Lae'zel, Vlaakith's Champion: Ral enters with five loyalty, +1 makes seven"
-  (player A (hand "Ral, Crackling Wit") (battlefield "Lae'zel, Vlaakith's Champion" "Island" "Island" "Mountain" "Mountain"))
+  (player A (hand "Ral, Crackling Wit")
+    (battlefield "Lae'zel, Vlaakith's Champion" "Island" "Island" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Ral, Crackling Wit" ())
   (action 1 precombat-main A wait)
@@ -280,7 +312,8 @@
   (assert counters "Grizzly Bears" "+1/+1" 1)
   (assert pt A "Grizzly Bears" 3 3)
   (stop 1 declare-attackers))
-(test "Innkeeper's Talent: level 2: the Bears with a counter has ward {1}: the opponent's Shock is countered"
+(test
+  "Innkeeper's Talent: level 2: the Bears with a counter has ward {1}: the opponent's Shock is countered"
   (player A (battlefield "Innkeeper's Talent" "Grizzly Bears" "Forest"))
   (player B (hand "Shock") (battlefield "Mountain"))
   (action 1 precombat-main A activate "{G}" ())
@@ -293,7 +326,8 @@
   (assert has A "Grizzly Bears" "ward" yes)
   (stop 1 end))
 (test "Innkeeper's Talent: level 3 doubles its own combat counter"
-  (player A (battlefield "Innkeeper's Talent" "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A
+    (battlefield "Innkeeper's Talent" "Grizzly Bears" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A activate "{G}" ())
   (action 1 precombat-main A wait)
@@ -304,7 +338,9 @@
   (stop 1 declare-attackers))
 ; The Ozolith
 (test "The Ozolith: a dead Ballista's two counters go on it; at combat they move to the Bears"
-  (player A (hand "Walking Ballista" "Shock") (battlefield "The Ozolith" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Walking Ballista" "Shock")
+    (battlefield "The Ozolith" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Walking Ballista" ())
@@ -318,7 +354,9 @@
   (assert pt A "Grizzly Bears" 4 4)
   (stop 1 declare-attackers))
 (test "The Ozolith: declining keeps all the counters on it"
-  (player A (hand "Walking Ballista" "Shock") (battlefield "The Ozolith" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Walking Ballista" "Shock")
+    (battlefield "The Ozolith" "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Walking Ballista" ())
@@ -387,7 +425,8 @@
   (assert exile A - 0)
   (stop 1 postcombat-main))
 ; Plargg and Nassari
-(test "Plargg and Nassari: the opponent picks your Bears; you cast their Angel free; the Forest stays exiled (ruling)"
+(test
+  "Plargg and Nassari: the opponent picks your Bears; you cast their Angel free; the Forest stays exiled (ruling)"
   (player A (battlefield "Plargg and Nassari") (library "Grizzly Bears" "Forest"))
   (player B (library "Serra Angel"))
   (choice B "Grizzly Bears")
@@ -399,7 +438,11 @@
   (stop 1 precombat-main))
 ; Kindred Summons
 (test "Kindred Summons: two Elves, so revealed until two Elf cards; the rest shuffled back"
-  (player A (hand "Kindred Summons") (battlefield "Llanowar Elves" "Elvish Mystic" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Elvish Visionary" "Grizzly Bears" "Llanowar Elves" "Forest"))
+  (player A (hand "Kindred Summons")
+    (battlefield "Llanowar Elves" "Elvish Mystic" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest")
+    (library "Elvish Visionary" "Grizzly Bears" "Llanowar Elves" "Forest"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Kindred Summons" ())
@@ -410,7 +453,14 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 (test "Kindred Summons: fewer Elves in the library than needed: those revealed enter (ruling)"
-  (player A (hand "Kindred Summons") (battlefield "Llanowar Elves" "Elvish Mystic" "Fyndhorn Elves" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (no-library) (library "Grizzly Bears" "Llanowar Elves" "Forest"))
+  (player A (hand "Kindred Summons")
+    (battlefield "Llanowar Elves" "Elvish Mystic" "Fyndhorn Elves" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"
+      "Forest")
+    (no-library)
+    (library "Grizzly Bears" "Llanowar Elves" "Forest"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Kindred Summons" ())
@@ -418,8 +468,11 @@
   (assert permanents A "Llanowar Elves" 2)
   (assert library A 2)
   (stop 1 postcombat-main))
-(test "Kindred Summons, Chomping Changeling: a changeling is an Elf; it destroys the opponent's Sol Ring"
-  (player A (hand "Kindred Summons") (battlefield "Llanowar Elves" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Chomping Changeling" "Grizzly Bears" "Forest"))
+(test
+  "Kindred Summons, Chomping Changeling: a changeling is an Elf; it destroys the opponent's Sol Ring"
+  (player A (hand "Kindred Summons")
+    (battlefield "Llanowar Elves" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Chomping Changeling" "Grizzly Bears" "Forest"))
   (player B (battlefield "Sol Ring"))
   (choice A "Elf")
   (target A "Sol Ring")
@@ -464,7 +517,8 @@
   (assert pt A "Grizzly Bears" 4 4)
   (stop 3 precombat-main))
 ; Toxrill, the Corrosive
-(test "Toxrill, the Corrosive: a slime counter at the end step on the opponent's creatures: the Elves die and make a Slug"
+(test
+  "Toxrill, the Corrosive: a slime counter at the end step on the opponent's creatures: the Elves die and make a Slug"
   (player A (battlefield "Toxrill, the Corrosive" "Grizzly Bears"))
   (player B (battlefield "Grizzly Bears" "Llanowar Elves"))
   (assert counters "Grizzly Bears" "slime" 1)
@@ -494,7 +548,8 @@
   (assert life B 15)
   (assert life A 25)
   (stop 1 postcombat-main))
-(test "Kokusho, the Evening Star: an opponent whose life can't change loses nothing, so you gain nothing"
+(test
+  "Kokusho, the Evening Star: an opponent whose life can't change loses nothing, so you gain nothing"
   (player A (battlefield "Kokusho, the Evening Star"))
   (player B (hand "Murder") (battlefield "Platinum Emperion" "Swamp" "Swamp" "Swamp"))
   (action 1 precombat-main B cast "Murder" ("Kokusho, the Evening Star"))
@@ -520,7 +575,8 @@
   (action 1 precombat-main A wait)
   (assert hand A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
-(test "Risen Reef, Zendikar's Roil: a land makes an Elemental, Reef puts a Mountain in, another Elemental; the next Mountain declined goes to the hand"
+(test
+  "Risen Reef, Zendikar's Roil: a land makes an Elemental, Reef puts a Mountain in, another Elemental; the next Mountain declined goes to the hand"
   (player A (hand "Forest") (battlefield "Risen Reef" "Zendikar's Roil"))
   (player B)
   (choice A "Mountain")
@@ -542,7 +598,8 @@
   (assert graveyard B "Serra Angel" 1)
   (assert graveyard A "Rev, Tithe Extractor" 1)
   (stop 1 postcombat-main))
-(test "Rev, Tithe Extractor: two attackers connect: one Treasure, the opponent's top card exiled, cast by you"
+(test
+  "Rev, Tithe Extractor: two attackers connect: one Treasure, the opponent's top card exiled, cast by you"
   (player A (battlefield "Rev, Tithe Extractor" "Grizzly Bears" "Mountain"))
   (player B (library "Lightning Bolt"))
   (action 1 declare-attackers A attack "Rev, Tithe Extractor")
@@ -577,7 +634,8 @@
   (stop 1 postcombat-main))
 ; Song of Totentanz
 (test "Song of Totentanz: X=2: two Rats, and the Bears cast this turn has haste too: all attack"
-  (player A (hand "Song of Totentanz" "Grizzly Bears") (battlefield "Forest" "Forest" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Song of Totentanz" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -591,7 +649,8 @@
   (assert permanents A "Rat" 2)
   (stop 1 postcombat-main))
 (test "Song of Totentanz: a creature cast afterwards has no haste (ruling); the Rat can't block"
-  (player A (hand "Song of Totentanz" "Grizzly Bears") (battlefield "Forest" "Forest" "Mountain" "Mountain"))
+  (player A (hand "Song of Totentanz" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Mountain" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A "X=1")
   (action 1 precombat-main A cast "Song of Totentanz" ())
@@ -648,8 +707,10 @@
   (assert graveyard A "Glacial Chasm" 1)
   (stop 1 precombat-main))
 ; Hermit Druid
-(test "Hermit Druid: revealed down to the Forest: the nonbasic Lighthouse and the Bears to the graveyard"
-  (player A (battlefield "Hermit Druid" "Forest") (library "Forest" "Desolate Lighthouse" "Grizzly Bears"))
+(test
+  "Hermit Druid: revealed down to the Forest: the nonbasic Lighthouse and the Bears to the graveyard"
+  (player A (battlefield "Hermit Druid" "Forest")
+    (library "Forest" "Desolate Lighthouse" "Grizzly Bears"))
   (player B)
   (action 1 precombat-main A activate "{G}, {T}" ())
   (action 1 precombat-main A wait)
@@ -659,7 +720,9 @@
   (assert library A 40)
   (stop 1 postcombat-main))
 (test "Hermit Druid: no basic land: the whole library goes to the graveyard (ruling)"
-  (player A (battlefield "Hermit Druid" "Forest") (no-library) (library "Grizzly Bears" "Desolate Lighthouse"))
+  (player A (battlefield "Hermit Druid" "Forest")
+    (no-library)
+    (library "Grizzly Bears" "Desolate Lighthouse"))
   (player B)
   (action 1 precombat-main A activate "{G}, {T}" ())
   (action 1 precombat-main A wait)
@@ -668,8 +731,10 @@
   (assert hand A - 0)
   (stop 1 postcombat-main))
 ; Circle of Power
-(test "Circle of Power: two cards, 2 life; the Wizard is 1/1 with lifelink; Opt makes it deal 1, and you gain 1"
-  (player A (hand "Circle of Power" "Opt") (battlefield "Tribute Mage" "Swamp" "Swamp" "Swamp" "Swamp" "Island"))
+(test
+  "Circle of Power: two cards, 2 life; the Wizard is 1/1 with lifelink; Opt makes it deal 1, and you gain 1"
+  (player A (hand "Circle of Power" "Opt")
+    (battlefield "Tribute Mage" "Swamp" "Swamp" "Swamp" "Swamp" "Island"))
   (player B)
   (action 1 precombat-main A cast "Circle of Power" ())
   (action 1 precombat-main A wait)
@@ -683,7 +748,8 @@
   (assert hand A - 3)
   (stop 1 postcombat-main))
 (test "Circle of Power: a Wizard entering afterwards isn't pumped"
-  (player A (hand "Circle of Power" "Tribute Mage") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Island" "Island" "Island"))
+  (player A (hand "Circle of Power" "Tribute Mage")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Island" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Circle of Power" ())
   (action 1 precombat-main A wait)
@@ -695,7 +761,9 @@
   (stop 1 postcombat-main))
 ; Tribute Mage
 (test "Tribute Mage: finds the mana value 2 artifact, not the 1"
-  (player A (hand "Tribute Mage") (battlefield "Island" "Island" "Island") (library "Mind Stone" "Sol Ring"))
+  (player A (hand "Tribute Mage")
+    (battlefield "Island" "Island" "Island")
+    (library "Mind Stone" "Sol Ring"))
   (player B)
   (choice A yes)
   (choice A "Mind Stone")
@@ -705,8 +773,11 @@
   (assert library A 41)
   (stop 1 postcombat-main))
 ; Exemplar of Light, Circuit Mender
-(test "Exemplar of Light, Circuit Mender: each Mender's 2 life is a counter; only the first draws this turn"
-  (player A (hand "Circuit Mender" "Circuit Mender") (battlefield "Exemplar of Light" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Exemplar of Light, Circuit Mender: each Mender's 2 life is a counter; only the first draws this turn"
+  (player A (hand "Circuit Mender" "Circuit Mender")
+    (battlefield "Exemplar of Light" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Circuit Mender" ())
   (action 1 precombat-main A wait)
@@ -769,8 +840,10 @@
   (action 1 precombat-main A wait)
   (assert permanents A "Hill Giant" 1)
   (stop 1 postcombat-main))
-(test "Temur Battlecrier: Lightning Strike for {R} on your turn; on the opponent's, one Mountain isn't enough"
-  (player A (hand "Lightning Strike" "Lightning Strike") (battlefield "Temur Battlecrier" "Mountain" "Mountain"))
+(test
+  "Temur Battlecrier: Lightning Strike for {R} on your turn; on the opponent's, one Mountain isn't enough"
+  (player A (hand "Lightning Strike" "Lightning Strike")
+    (battlefield "Temur Battlecrier" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Lightning Strike" ((player B)))
   (action 1 precombat-main A wait)
@@ -865,7 +938,8 @@
   (stop 2 postcombat-main))
 ; Kitsa, Otterball Elite
 (test "Kitsa, Otterball Elite: at power 1 no copy; grown, it copies the Bolt"
-  (player A (hand "Giant Growth" "Lightning Bolt") (battlefield "Kitsa, Otterball Elite" "Forest" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Giant Growth" "Lightning Bolt")
+    (battlefield "Kitsa, Otterball Elite" "Forest" "Mountain" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A check "{2}, {T}" no)
   (action 1 precombat-main A cast "Giant Growth" ("Kitsa, Otterball Elite"))
@@ -902,7 +976,8 @@
   (assert graveyard B - 13)
   (stop 1 end))
 ; Lier, Disciple of the Drowned
-(test "Lier, Disciple of the Drowned: the Bolt flashed back for {R}, and Counterspell can't counter it"
+(test
+  "Lier, Disciple of the Drowned: the Bolt flashed back for {R}, and Counterspell can't counter it"
   (player A (battlefield "Lier, Disciple of the Drowned" "Mountain") (graveyard "Lightning Bolt"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
   (action 1 precombat-main A activate "Flashback" ((player B)))
@@ -913,8 +988,10 @@
   (assert graveyard B "Counterspell" 1)
   (stop 1 postcombat-main))
 ; Primeval Bounty
-(test "Primeval Bounty: a creature spell makes a Beast, Giant Growth puts three counters, a land gains 3"
-  (player A (hand "Grizzly Bears" "Giant Growth" "Forest") (battlefield "Primeval Bounty" "Forest" "Forest" "Forest"))
+(test
+  "Primeval Bounty: a creature spell makes a Beast, Giant Growth puts three counters, a land gains 3"
+  (player A (hand "Grizzly Bears" "Giant Growth" "Forest")
+    (battlefield "Primeval Bounty" "Forest" "Forest" "Forest"))
   (player B)
   (action 1 precombat-main A cast "Grizzly Bears" ())
   (action 1 precombat-main A wait)
@@ -930,7 +1007,8 @@
   (stop 1 postcombat-main))
 ; Swarmyard Massacre
 (test "Swarmyard Massacre: two Squirrels, so -2/-2 to every other creature"
-  (player A (hand "Swarmyard Massacre") (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Swarmyard Massacre")
+    (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Hill Giant" "Llanowar Elves"))
   (action 1 precombat-main A cast "Swarmyard Massacre" ())
   (action 1 precombat-main A wait)
@@ -942,7 +1020,10 @@
   (stop 1 postcombat-main))
 ; Scour for Scrap
 (test "Scour for Scrap: both modes: Sol Ring found, Mind Stone back"
-  (player A (hand "Scour for Scrap") (battlefield "Island" "Island" "Island" "Island") (graveyard "Mind Stone") (library "Sol Ring"))
+  (player A (hand "Scour for Scrap")
+    (battlefield "Island" "Island" "Island" "Island")
+    (graveyard "Mind Stone")
+    (library "Sol Ring"))
   (player B)
   (choice A "mode=1")
   (choice A "mode=2")
@@ -989,7 +1070,8 @@
   (stop 1 postcombat-main))
 ; Season of Growth
 (test "Season of Growth: Giant Growth on your Bears draws; Shock at their Elves doesn't"
-  (player A (hand "Giant Growth" "Shock") (battlefield "Season of Growth" "Grizzly Bears" "Forest" "Mountain"))
+  (player A (hand "Giant Growth" "Shock")
+    (battlefield "Season of Growth" "Grizzly Bears" "Forest" "Mountain"))
   (player B (battlefield "Llanowar Elves"))
   (action 1 precombat-main A cast "Giant Growth" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
@@ -999,7 +1081,8 @@
   (stop 1 postcombat-main))
 ; Spiteful Banditry
 (test "Spiteful Banditry: X=1 kills two of theirs: one Treasure; another death this turn: no second"
-  (player A (hand "Spiteful Banditry" "Shock") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Spiteful Banditry" "Shock")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Llanowar Elves" "Elvish Mystic" "Grizzly Bears"))
   (choice A "X=1")
   (action 1 precombat-main A cast "Spiteful Banditry" ())
@@ -1079,7 +1162,8 @@
   (stop 1 postcombat-main))
 ; Whirler Rogue
 (test "Whirler Rogue: two Thopters; tapped, they make the Bears unblockable"
-  (player A (hand "Whirler Rogue") (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island"))
+  (player A (hand "Whirler Rogue")
+    (battlefield "Grizzly Bears" "Island" "Island" "Island" "Island"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A cast "Whirler Rogue" ())
   (action 1 precombat-main A wait)
@@ -1119,7 +1203,9 @@
   (stop 1 postcombat-main))
 ; Bloodline Bidding
 (test "Bloodline Bidding: Elf named: both Elf cards return, the Bears stays"
-  (player A (hand "Bloodline Bidding") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Llanowar Elves" "Elvish Visionary" "Grizzly Bears"))
+  (player A (hand "Bloodline Bidding")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Llanowar Elves" "Elvish Visionary" "Grizzly Bears"))
   (player B)
   (choice A "Elf")
   (action 1 precombat-main A cast "Bloodline Bidding" ())
@@ -1174,7 +1260,8 @@
   (assert hand A - 1)
   (stop 1 postcombat-main))
 ; Qarsi Revenant
-(test "Qarsi Revenant: renewed from the graveyard: flying, deathtouch and lifelink counters on the Bears"
+(test
+  "Qarsi Revenant: renewed from the graveyard: flying, deathtouch and lifelink counters on the Bears"
   (player A (battlefield "Grizzly Bears" "Swamp" "Swamp" "Swamp") (graveyard "Qarsi Revenant"))
   (player B)
   (action 1 precombat-main A activate "{2}{B}, Exile" ("Grizzly Bears"))
@@ -1186,8 +1273,10 @@
   (assert exile A "Qarsi Revenant" 1)
   (stop 1 postcombat-main))
 ; Combat Research
-(test "Combat Research: the legendary Bugenhagen gets +1/+1 and draws on damage; a plain Bears only draws"
-  (player A (hand "Combat Research" "Combat Research") (battlefield "Bugenhagen, Wise Elder" "Grizzly Bears" "Island" "Island"))
+(test
+  "Combat Research: the legendary Bugenhagen gets +1/+1 and draws on damage; a plain Bears only draws"
+  (player A (hand "Combat Research" "Combat Research")
+    (battlefield "Bugenhagen, Wise Elder" "Grizzly Bears" "Island" "Island"))
   (player B)
   (action 1 precombat-main A cast "Combat Research" ("Bugenhagen, Wise Elder"))
   (action 1 precombat-main A wait)
@@ -1237,7 +1326,9 @@
   (stop 2 postcombat-main))
 ; Ondu Inversion
 (test "Ondu Inversion: all nonland permanents destroyed, lands stay"
-  (player A (hand "Ondu Inversion") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Ondu Inversion")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (battlefield "Sol Ring" "Hill Giant" "Island"))
   (action 1 precombat-main A cast "Ondu Inversion" ())
   (action 1 precombat-main A wait)
@@ -1249,7 +1340,9 @@
   (stop 1 postcombat-main))
 ; Whir of Invention
 (test "Whir of Invention: X=2 improvised with two artifacts: Mind Stone onto the battlefield"
-  (player A (hand "Whir of Invention") (battlefield "Memnite" "Ornithopter" "Island" "Island" "Island") (library "Mind Stone"))
+  (player A (hand "Whir of Invention")
+    (battlefield "Memnite" "Ornithopter" "Island" "Island" "Island")
+    (library "Mind Stone"))
   (player B)
   (choice A "X=2")
   (choice A "Mind Stone")
@@ -1263,7 +1356,8 @@
 ; Re-added after the fixes: counters an object enters with (122.6), a manifest a
 ; prohibition stops (701.40f), last known information of a card leaving exile or a graveyard.
 (test "Vorinclex, Monstrous Raider: your Ral enters with twice its loyalty (122.6, 306.5b)"
-  (player A (hand "Ral, Crackling Wit") (battlefield "Vorinclex, Monstrous Raider" "Island" "Island" "Mountain" "Mountain"))
+  (player A (hand "Ral, Crackling Wit")
+    (battlefield "Vorinclex, Monstrous Raider" "Island" "Island" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A cast "Ral, Crackling Wit" ())
   (action 1 precombat-main A wait)
@@ -1276,8 +1370,11 @@
   (action 2 precombat-main B wait)
   (assert counters "Ral, Crackling Wit" "loyalty" 2)
   (stop 2 postcombat-main))
-(test "Vorinclex, Monstrous Raider: Walking Ballista X=2 enters with four; Nine-Lives Familiar with sixteen"
-  (player A (hand "Walking Ballista" "Nine-Lives Familiar") (battlefield "Vorinclex, Monstrous Raider" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Vorinclex, Monstrous Raider: Walking Ballista X=2 enters with four; Nine-Lives Familiar with sixteen"
+  (player A (hand "Walking Ballista" "Nine-Lives Familiar")
+    (battlefield "Vorinclex, Monstrous Raider" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"))
   (player B)
   (choice A "X=2")
   (action 1 precombat-main A cast "Walking Ballista" ())
@@ -1288,7 +1385,10 @@
   (assert counters "Nine-Lives Familiar" "revival" 16)
   (stop 1 postcombat-main))
 (test "Innkeeper's Talent: at level 3, Ral enters with eight"
-  (player A (hand "Ral, Crackling Wit") (battlefield "Innkeeper's Talent" "Forest" "Forest" "Forest" "Forest" "Forest" "Island" "Island" "Mountain" "Mountain"))
+  (player A (hand "Ral, Crackling Wit")
+    (battlefield "Innkeeper's Talent" "Forest" "Forest" "Forest" "Forest" "Forest" "Island" "Island"
+      "Mountain"
+      "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{G}" ())
   (action 1 precombat-main A wait)
@@ -1298,8 +1398,11 @@
   (action 1 precombat-main A wait)
   (assert counters "Ral, Crackling Wit" "loyalty" 8)
   (stop 1 postcombat-main))
-(test "Grafdigger's Cage: a noncreature card can't be manifested from a library (ruling; 701.40a, 701.40f)"
-  (player A (battlefield "Grafdigger's Cage" "Plains" "Plains") (hand "Soul Summons") (library "Island" "Island" "Ornithopter" "Cancel"))
+(test
+  "Grafdigger's Cage: a noncreature card can't be manifested from a library (ruling; 701.40a, 701.40f)"
+  (player A (battlefield "Grafdigger's Cage" "Plains" "Plains")
+    (hand "Soul Summons")
+    (library "Island" "Island" "Ornithopter" "Cancel"))
   (player B)
   (action 1 precombat-main A cast "Soul Summons" ())
   (action 1 precombat-main A wait)
@@ -1313,8 +1416,10 @@
   (assert life A 23)
   (assert hand A - 0)
   (stop 1 end))
-(test "Currency Converter, Desolate Lighthouse: the discarded Mountain exiled; tapped, it returns and makes a Treasure"
-  (player A (hand "Grizzly Bears") (battlefield "Currency Converter" "Desolate Lighthouse" "Island" "Mountain" "Mountain"))
+(test
+  "Currency Converter, Desolate Lighthouse: the discarded Mountain exiled; tapped, it returns and makes a Treasure"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Currency Converter" "Desolate Lighthouse" "Island" "Mountain" "Mountain"))
   (player B)
   (action 1 precombat-main A activate "{1}{U}{R}, {T}" ())
   (choice A "Mountain")
@@ -1330,7 +1435,12 @@
   (assert hand A "Grizzly Bears" 1)
   (stop 1 postcombat-main))
 (test "Innkeeper's Talent: at level 3, a creature enters with twice its counters"
-  (player A (battlefield "Innkeeper's Talent" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (hand "Adaptive Shimmerer"))
+  (player A
+    (battlefield "Innkeeper's Talent" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest")
+    (hand "Adaptive Shimmerer"))
   (player B)
   (action 1 precombat-main A activate "{G}: Level 2" ())
   (action 1 precombat-main A wait)

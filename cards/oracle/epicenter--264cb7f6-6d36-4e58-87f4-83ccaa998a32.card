@@ -8,6 +8,5 @@
     (target p (players))
     (if (>= (count (cards-in you graveyard any)) 7)
       (sacrifice (permanents land))
-      :else
-      (choose l (permanents (and land (controlled-by p))) :by p)
+      :else (choose l (permanents (and land (controlled-by p))) :by p)
       (sacrifice l))))

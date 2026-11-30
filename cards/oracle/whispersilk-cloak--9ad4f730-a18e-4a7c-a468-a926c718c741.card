@@ -6,4 +6,6 @@
   ; Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)
   (static (affect (enchanted) (unblockable) (add-ability (keyword shroud))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

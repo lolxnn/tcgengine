@@ -8,7 +8,8 @@
   ; Brave Heart — Whenever you attack, target attacking historic creature gets +1/+1 and gains indestructible until end of turn. (Artifacts, legendaries, and Sagas are historic.)
   ; (700.6: historic is artifact, legendary or Saga.)
   (triggered (one-or-more (attacks x (controlled-by you)))
-    (target t (permanents (and creature attacking (or artifact (supertype legendary) (subtype saga)))))
+    (target t
+      (permanents (and creature attacking (or artifact (supertype legendary) (subtype saga)))))
     (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword indestructible)))))
   ; Doctor's companion (You can have two commanders if the other is the Doctor.)
   (keyword doctors-companion))

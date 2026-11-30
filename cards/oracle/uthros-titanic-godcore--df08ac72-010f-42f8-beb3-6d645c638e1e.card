@@ -11,6 +11,5 @@
   ; 12+ | {U}, {T}: Add {U} for each artifact you control.
   (static :if (>= (counters this charge) 12)
     (affect this
-      (add-ability
-        (activated (cost {U} (tap))
+      (add-ability (activated (cost {U} (tap))
           (add-mana you {U} :times (count (permanents (and artifact (controlled-by you))))))))))

@@ -8,8 +8,7 @@
   ; Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.
   ; (One ability for each event and each zone a card can come from: no one move matches two. A token
   ; or a copy of a spell isn't a card. A card that left the graveyard is read as it was there, 603.10a.)
-  (triggered (dies x (and creature other))
-    (together (for-each p (opponents) (damage this 1 p))))
+  (triggered (dies x (and creature other)) (together (for-each p (opponents) (damage this 1 p))))
   (triggered (moves x (and creature (not token)) :from library :to graveyard)
     (together (for-each p (opponents) (damage this 1 p))))
   (triggered (moves x (and creature (not token)) :from hand :to graveyard)

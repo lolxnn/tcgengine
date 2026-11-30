@@ -3,4 +3,6 @@
   (cost {2}{W}{U})
   (types artifact)
   ; {T}: Untap another target permanent.
-  (activated (cost (tap)) (target t (permanents other)) (untap t)))
+  (activated (cost (tap))
+    (target t (permanents other))
+    (untap t)))

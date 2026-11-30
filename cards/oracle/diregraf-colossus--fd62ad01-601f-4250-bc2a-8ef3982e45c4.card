@@ -5,8 +5,10 @@
   (subtypes zombie giant)
   (pt 2 2)
   ; This creature enters with a +1/+1 counter on it for each Zombie card in your graveyard.
-  (static (replace (enters h (is this))
-    (modify (with-counters +1/+1 (count (cards-in you graveyard (subtype zombie)))))))
+  (static
+    (replace (enters h (is this))
+      (modify (with-counters +1/+1 (count (cards-in you graveyard (subtype zombie)))))))
   ; Whenever you cast a Zombie spell, create a tapped 2/2 black Zombie creature token.
   (triggered (casts s (subtype zombie) :by you)
-    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)) :tapped)))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped)))

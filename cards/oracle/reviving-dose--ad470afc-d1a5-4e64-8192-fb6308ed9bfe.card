@@ -4,4 +4,6 @@
   (types instant)
   ; You gain 3 life.
   ; Draw a card.
-  (spell (gain-life you 3) (draw you 1)))
+  (spell
+    (gain-life you 3)
+    (draw you 1)))

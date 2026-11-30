@@ -11,6 +11,5 @@
   ; 20+ | {T}: Add X mana of any one color, where X is the number of charge counters on The Eternity Elevator.
   (static :if (>= (counters this charge) 20)
     (affect this
-      (add-ability
-        (activated (cost (tap))
+      (add-ability (activated (cost (tap))
           (add-mana you (one-of W U B R G) :times (counters this charge)))))))

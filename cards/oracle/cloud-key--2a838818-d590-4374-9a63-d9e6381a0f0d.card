@@ -5,7 +5,11 @@
   ; As this artifact enters, choose artifact, creature, enchantment, instant, or sorcery.
   ; (Remembered as one more than its place: 1 artifact, 2 creature, 3 enchantment, 4 instant,
   ; 5 sorcery; no choice made is 0.)
-  (static (replace (enters h (is this)) (as-enters (choose-number k :by you :options ("artifact" "creature" "enchantment" "instant" "sorcery")) (remember (+ k 1)))))
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose-number k :by you :options ("artifact" "creature" "enchantment" "instant" "sorcery"))
+        (remember (+ k 1)))))
   ; Spells you cast of the chosen type cost {1} less to cast.
   (static :if (= (chosen) 1) (cost-reduction (and spell artifact (controlled-by you)) 1))
   (static :if (= (chosen) 2) (cost-reduction (and spell creature (controlled-by you)) 1))

@@ -10,5 +10,6 @@
   ; When Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.
   (triggered (enters x (is this))
     (effect :end-of-turn (affect (permanents (and creature other)) (modify-pt -1 -1)))
-    (delayed (dies d creature) :this-turn
+    (delayed (dies d creature)
+      :this-turn
       (effect :end-of-turn (affect (permanents (and creature other)) (modify-pt -1 -1))))))

@@ -8,4 +8,6 @@
   ; (Ruling: everyone draws, then each chooses in turn order, then the cards are discarded at once.)
   (activated (cost {2} (tap))
     (each-player p (draw p 1))
-    (each-player q (choose d (cards-in q hand) :by q :hidden) (discard d))))
+    (each-player q
+      (choose d (cards-in q hand) :by q :hidden)
+      (discard d))))

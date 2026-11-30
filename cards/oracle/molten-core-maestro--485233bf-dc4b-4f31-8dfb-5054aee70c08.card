@@ -9,5 +9,4 @@
   ; Opus — Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, add an amount of {R} equal to this creature's power.
   (triggered (casts s (or instant sorcery) :by you)
     (put-counters this +1/+1 1)
-    (if (>= (mana-spent s) 5)
-      (add-mana you {R} :times (power this)))))
+    (if (>= (mana-spent s) 5) (add-mana you {R} :times (power this)))))

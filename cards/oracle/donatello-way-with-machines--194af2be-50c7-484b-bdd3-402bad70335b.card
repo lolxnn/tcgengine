@@ -8,5 +8,4 @@
   ; Flying
   (keyword flying)
   ; Whenever an artifact you control enters, put a +1/+1 counter on Donatello.
-  (triggered (enters x (and artifact (controlled-by you)))
-    (put-counters this +1/+1 1)))
+  (triggered (enters x (and artifact (controlled-by you))) (put-counters this +1/+1 1)))

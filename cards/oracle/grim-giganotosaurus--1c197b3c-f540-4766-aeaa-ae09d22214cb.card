@@ -5,7 +5,8 @@
   (subtypes dinosaur)
   (pt 10 10)
   ; {10}{B}{G}: Monstrosity 10. This ability costs {1} less to activate for each creature with power 4 or greater your opponents control. (If this creature isn't monstrous, put ten +1/+1 counters on it and it becomes monstrous.)
-  (activated (cost {B}{G} (mana-x (- 10 (count (permanents (and creature (power >= 4) (controlled-by (opponents))))))))
+  (activated (cost {B}{G}
+      (mana-x (- 10 (count (permanents (and creature (power >= 4) (controlled-by (opponents))))))))
     (monstrosity 10))
   ; When this creature becomes monstrous, destroy all artifacts and creatures other than this creature.
   (triggered (performs m (is this) :action monstrosity)

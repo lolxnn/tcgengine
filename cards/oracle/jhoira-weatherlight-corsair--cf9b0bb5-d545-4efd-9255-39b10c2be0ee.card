@@ -10,18 +10,34 @@
   ; enchantment, land, planeswalker or battle card, 110.4b.)
   (triggered (enters x (is this))
     (target o (opponents))
-    (let cs (library-until o (or artifact (subtype saga) (and (supertype legendary) (or creature enchantment land planeswalker battle)))))
+    (let cs
+      (library-until o
+        (or artifact (subtype saga)
+          (and (supertype legendary) (or creature enchantment land planeswalker battle)))))
     (reveal cs)
-    (as m (move (objects library (and (is cs) (or artifact (subtype saga) (and (supertype legendary) (or creature enchantment land planeswalker battle))))) :to battlefield :under you))
+    (as m
+      (move (objects library
+          (and (is cs)
+            (or artifact (subtype saga)
+              (and (supertype legendary) (or creature enchantment land planeswalker battle)))))
+        :to battlefield :under you))
     (lose-life you (sum-over c m (mana-value c)))
     (let rest (objects library (is cs)))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom))
   (triggered (attacks x (is this))
     (target o (opponents))
-    (let cs (library-until o (or artifact (subtype saga) (and (supertype legendary) (or creature enchantment land planeswalker battle)))))
+    (let cs
+      (library-until o
+        (or artifact (subtype saga)
+          (and (supertype legendary) (or creature enchantment land planeswalker battle)))))
     (reveal cs)
-    (as m (move (objects library (and (is cs) (or artifact (subtype saga) (and (supertype legendary) (or creature enchantment land planeswalker battle))))) :to battlefield :under you))
+    (as m
+      (move (objects library
+          (and (is cs)
+            (or artifact (subtype saga)
+              (and (supertype legendary) (or creature enchantment land planeswalker battle)))))
+        :to battlefield :under you))
     (lose-life you (sum-over c m (mana-value c)))
     (let rest (objects library (is cs)))
     (choose-random order rest :count (count rest))

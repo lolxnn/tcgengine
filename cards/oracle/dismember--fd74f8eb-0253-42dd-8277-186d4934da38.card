@@ -4,4 +4,6 @@
   (types instant)
   ; ({B/P} can be paid with either {B} or 2 life.)
   ; Target creature gets -5/-5 until end of turn.
-  (spell (target t creature-permanent) (effect :end-of-turn (affect t (modify-pt -5 -5)))))
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -5 -5)))))

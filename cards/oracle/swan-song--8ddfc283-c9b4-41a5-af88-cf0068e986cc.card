@@ -7,4 +7,6 @@
     (target s (spells (or enchantment instant sorcery)))
     (let p (controller-of s))
     (counter s)
-    (create-tokens 1 (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying)) :under p)))
+    (create-tokens 1
+      (token "Bird" (types creature) (subtypes bird) (colors blue) (pt 2 2) (keyword flying))
+      :under p)))

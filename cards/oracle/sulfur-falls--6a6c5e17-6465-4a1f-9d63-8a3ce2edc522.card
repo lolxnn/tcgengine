@@ -4,7 +4,8 @@
   ; This land enters tapped unless you control an Island or a Mountain.
   (static
     (replace (enters x (is this))
-      :if (not (exists (permanents (and (or (subtype island) (subtype mountain)) (controlled-by you)))))
+      :if (not (exists (permanents (and (or (subtype island) (subtype mountain))
+              (controlled-by you)))))
       (modify tapped)))
   ; {T}: Add {U} or {R}.
   (activated (cost (tap)) (add-mana you (one-of U R))))

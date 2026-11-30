@@ -4,4 +4,6 @@
   (types instant)
   (subtypes lesson)
   ; Counter target spell unless its controller pays {2}.
-  (spell (target s (spells)) (unless-pays (controller-of s) (cost {2}) (counter s))))
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {2}) (counter s))))

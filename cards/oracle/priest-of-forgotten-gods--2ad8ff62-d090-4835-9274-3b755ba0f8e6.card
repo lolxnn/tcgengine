@@ -6,7 +6,8 @@
   (pt 1 2)
   ; {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)
   ; (The reminder text: it isn't a mana ability, because it may have targets, ruling 2019-01-25.)
-  (activated (cost (tap) (sacrifice s (permanents (and creature other (controlled-by you))) :count 2))
+  (activated (cost (tap)
+      (sacrifice s (permanents (and creature other (controlled-by you))) :count 2))
     (target ps (players) :any-number)
     (together (for-each p ps (lose-life p 2)))
     (together

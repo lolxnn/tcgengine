@@ -12,5 +12,8 @@
   ; {3}, Remove three counters from among creatures you control: Mill three cards, then return a permanent card with mana value 3 or less from your graveyard to the battlefield.
   (activated (cost {3} (remove-counters-from (permanents (and creature (controlled-by you))) 3))
     (mill you 3)
-    (choose c (cards-in you graveyard (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3))) :by you)
+    (choose c
+      (cards-in you graveyard
+        (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3)))
+      :by you)
     (move c :to battlefield)))

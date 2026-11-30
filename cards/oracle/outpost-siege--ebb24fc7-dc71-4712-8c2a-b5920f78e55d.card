@@ -4,8 +4,11 @@
   (types enchantment)
   ; As this enchantment enters, choose Khans or Dragons.
   ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
-  (static (replace (enters h (is this))
-    (as-enters (choose-number k :by you :options ("Khans" "Dragons")) (remember (+ k 1)))))
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose-number k :by you :options ("Khans" "Dragons"))
+        (remember (+ k 1)))))
   ; • Khans — At the beginning of your upkeep, exile the top card of your library. Until end of turn, you may play that card.
   ; (614.12c: as long as Khans was chosen, this permanent has the ability.)
   (hidden khans

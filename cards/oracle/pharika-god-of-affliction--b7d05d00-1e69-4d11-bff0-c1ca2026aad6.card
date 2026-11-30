@@ -14,5 +14,10 @@
     (target t (cards-in (players) graveyard creature))
     (exile t)
     (create-tokens 1
-      (token "Snake" (types enchantment creature) (subtypes snake) (colors black green) (pt 1 1) (keyword deathtouch))
+      (token "Snake"
+        (types enchantment creature)
+        (subtypes snake)
+        (colors black green)
+        (pt 1 1)
+        (keyword deathtouch))
       :under (owner-of t))))

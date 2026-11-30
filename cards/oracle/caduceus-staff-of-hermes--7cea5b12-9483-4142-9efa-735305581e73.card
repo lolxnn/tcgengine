@@ -13,4 +13,6 @@
       (add-ability (keyword indestructible))
       (add-ability (static (prevent (dealt-damage :to-object (o (is this))))))))
   ; Equip {W}{W}
-  (activated (cost {W}{W}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {W}{W}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

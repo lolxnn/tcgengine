@@ -18,8 +18,6 @@
           (for-each v w
             (as m (move c :to battlefield :tapped :attacks v))
             (if (exists m) (reflexive (for-each u m (fight u this)))))
-          :else
-          (as m (move c :to battlefield :tapped :attacks dp))
+          :else (as m (move c :to battlefield :tapped :attacks dp))
           (if (exists m) (reflexive (for-each u m (fight u this)))))
-        :else
-        (move c :to hand)))))
+        :else (move c :to hand)))))

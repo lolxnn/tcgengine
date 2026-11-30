@@ -6,6 +6,4 @@
   ; Enchant creature
   (enchant creature)
   ; Enchanted creature gets +2/+2 and has haste.
-  (static (affect (enchanted)
-    (modify-pt 2 2)
-    (add-ability (keyword haste)))))
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword haste)))))

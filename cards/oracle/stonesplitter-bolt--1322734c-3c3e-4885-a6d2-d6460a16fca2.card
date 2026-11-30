@@ -7,6 +7,4 @@
   ; Stonesplitter Bolt deals X damage to target creature or planeswalker. If this spell was bargained, it deals twice X damage to that permanent instead.
   (spell
     (target t (permanents (or creature planeswalker)))
-    (if (holds this (cast-via bargain))
-      (damage this (* 2 x) t)
-      :else (damage this x t))))
+    (if (holds this (cast-via bargain)) (damage this (* 2 x) t) :else (damage this x t))))

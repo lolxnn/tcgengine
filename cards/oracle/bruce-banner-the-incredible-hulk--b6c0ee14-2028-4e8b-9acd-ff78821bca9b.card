@@ -7,11 +7,9 @@
   (subtypes human scientist hero)
   (pt 1 1)
   ; {X}{X}, {T}: Draw X cards. Activate only as a sorcery.
-  (activated (cost {X}{X} (tap)) :sorcery
-    (draw you x))
+  (activated (cost {X}{X} (tap)) :sorcery (draw you x))
   ; {2}{R}{R}{G}{G}: Transform Bruce Banner. Activate only as a sorcery.
-  (activated (cost {2}{R}{R}{G}{G}) :sorcery
-    (transform this))
+  (activated (cost {2}{R}{R}{G}{G}) :sorcery (transform this))
   (back-face "The Incredible Hulk"
     (cost {2}{R}{R}{G}{G})
     (supertypes legendary)

@@ -6,11 +6,7 @@
     (choose c (cards-in you hand (and colorless (mana-value >= 7))) :by you :up-to 1)
     (exile-linked c))
   ; {T}: Add {C}. If a card is exiled with this land, add {C}{C} instead.
-  (activated (cost (tap))
-    (if (exists (linked))
-      (add-mana you {C}{C})
-      :else (add-mana you {C})))
+  (activated (cost (tap)) (if (exists (linked)) (add-mana you {C}{C}) :else (add-mana you {C})))
   ; {T}: Return the exiled card to its owner's hand.
   ; (Every card exiled with it, ruling 2024-06-07.)
-  (activated (cost (tap))
-    (move (linked) :to hand)))
+  (activated (cost (tap)) (move (linked) :to hand)))

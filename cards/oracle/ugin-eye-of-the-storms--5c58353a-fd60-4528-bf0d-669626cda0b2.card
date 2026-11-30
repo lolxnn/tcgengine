@@ -14,12 +14,15 @@
     (target t (permanents (not colorless)) :up-to 1)
     (exile t))
   ; +2: You gain 3 life and draw a card.
-  (loyalty-ability +2 (gain-life you 3) (draw you 1))
+  (loyalty-ability +2
+    (gain-life you 3)
+    (draw you 1))
   ; 0: Add {C}{C}{C}.
   (loyalty-ability 0 (add-mana you {C}{C}{C}))
   ; −11: Search your library for any number of colorless nonland cards, exile them, then shuffle. Until end of turn, you may cast those cards without paying their mana costs.
   (loyalty-ability -11
-    (search c you library (and colorless (not land)) (count (cards-in you library (and colorless (not land)))))
+    (search c you library (and colorless (not land))
+      (count (cards-in you library (and colorless (not land)))))
     (as e (exile c))
     (shuffle you)
     (effect :end-of-turn (affect e (may-cast :from exile :cost (cost {0}))))))

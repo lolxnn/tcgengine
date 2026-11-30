@@ -9,7 +9,8 @@
   ; • Destroy target enchantment.
   ; • Proliferate.
   (activated (cost {1} (sacrifice s (permanents (is this))))
-    (choose-one
-      (mode (target t (permanents artifact)) (destroy t))
-      (mode (target t (permanents enchantment)) (destroy t))
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target t (permanents enchantment))
+        (destroy t))
       (mode (proliferate you)))))

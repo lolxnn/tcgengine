@@ -5,7 +5,11 @@
   ; Whenever you cast your second spell each turn, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
   (triggered (casts s any :by you) :nth 2
     (create-tokens 1
-      (token "Mercenary" (types creature) (subtypes mercenary) (colors red) (pt 1 1)
+      (token "Mercenary"
+        (types creature)
+        (subtypes mercenary)
+        (colors red)
+        (pt 1 1)
         (activated (cost (tap)) :sorcery
           (target t (permanents (and creature (controlled-by you))))
           (effect :end-of-turn (affect t (modify-pt 1 0)))))))

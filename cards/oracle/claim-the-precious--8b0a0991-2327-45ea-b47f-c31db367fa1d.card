@@ -3,4 +3,7 @@
   (cost {1}{B}{B})
   (types sorcery)
   ; Destroy target creature. The Ring tempts you.
-  (spell (target t (permanents creature)) (destroy t) (the-ring-tempts-you)))
+  (spell
+    (target t (permanents creature))
+    (destroy t)
+    (the-ring-tempts-you)))

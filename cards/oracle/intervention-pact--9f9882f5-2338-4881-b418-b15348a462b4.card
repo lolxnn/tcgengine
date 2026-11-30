@@ -9,5 +9,4 @@
     (choose s (union (permanents) (spells)) :by you)
     (effect (:next-time :this-turn)
       (prevent (dealt-damage :source (d (is s)) :to-player (p you)) :then (gain-life you prevented)))
-    (delayed (step-begins upkeep :of you) :once
-      (unless-pays you (cost {1}{W}{W}) (lose-game you)))))
+    (delayed (step-begins upkeep :of you) :once (unless-pays you (cost {1}{W}{W}) (lose-game you)))))

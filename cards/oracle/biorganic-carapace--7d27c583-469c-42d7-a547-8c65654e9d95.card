@@ -4,11 +4,15 @@
   (types artifact)
   (subtypes equipment)
   ; When this Equipment enters, attach it to target creature you control.
-  (triggered (enters x (is this)) (target t (permanents (and creature (controlled-by you)))) (attach this t))
+  (triggered (enters x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
   ; Equipped creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, draw a card for each modified creature you control."
   (static (affect (enchanted) (modify-pt 2 2) (grant-own bio)))
   (hidden bio
     (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
       (draw you (count (permanents (and creature modified (controlled-by you)))))))
   ; Equip {2}
-  (activated (cost {2}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

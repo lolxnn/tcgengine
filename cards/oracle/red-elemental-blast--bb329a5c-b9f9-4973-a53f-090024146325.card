@@ -6,6 +6,7 @@
   ; • Counter target blue spell.
   ; • Destroy target blue permanent.
   (spell
-    (choose-one
-      (mode (target t (spells (color blue))) (counter t))
-      (mode (target t (permanents (color blue))) (destroy t)))))
+    (choose-one (mode (target t (spells (color blue))) (counter t))
+      (mode
+        (target t (permanents (color blue)))
+        (destroy t)))))

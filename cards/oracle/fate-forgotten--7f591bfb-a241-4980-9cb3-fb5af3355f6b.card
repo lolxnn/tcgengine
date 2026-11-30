@@ -3,4 +3,6 @@
   (cost {2}{W})
   (types instant)
   ; Exile target artifact or enchantment.
-  (spell (target t (permanents (or artifact enchantment))) (exile t)))
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (exile t)))

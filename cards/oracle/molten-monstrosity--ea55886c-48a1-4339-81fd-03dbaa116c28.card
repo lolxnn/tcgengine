@@ -6,6 +6,7 @@
   (pt 5 5)
   ; This spell costs {X} less to cast, where X is the greatest power among creatures you control.
   (static :zone stack
-    (cost-reduction (is this) (max-over c (permanents (and creature (power > 0) (controlled-by you))) (power c))))
+    (cost-reduction (is this)
+      (max-over c (permanents (and creature (power > 0) (controlled-by you))) (power c))))
   ; Trample
   (keyword trample))

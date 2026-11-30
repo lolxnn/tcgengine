@@ -7,4 +7,5 @@
     (target s (spells any))
     (let n (mana-value s))
     (counter s)
-    (create-tokens n (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))
+    (create-tokens n
+      (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))

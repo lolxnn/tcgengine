@@ -9,8 +9,7 @@
   ; • Destroy all creatures with mana value 4 or greater.
   ; (The chosen modes happen in order, one after the other: ruling.)
   (spell
-    (choose-one :count 2
-      (mode (destroy (permanents artifact)))
+    (choose-one :count 2 (mode (destroy (permanents artifact)))
       (mode (destroy (permanents enchantment)))
       (mode (destroy (permanents (and creature (mana-value <= 3)))))
       (mode (destroy (permanents (and creature (mana-value >= 4))))))))

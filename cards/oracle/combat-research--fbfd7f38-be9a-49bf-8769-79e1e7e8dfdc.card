@@ -8,8 +8,7 @@
   ; Enchanted creature has "Whenever this creature deals combat damage to a player, draw a card."
   (static
     (affect (enchanted)
-      (add-ability
-        (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
           (draw you 1)))))
   ; As long as enchanted creature is legendary, it gets +1/+1 and has ward {1}. (Whenever enchanted creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
   (static

@@ -6,6 +6,4 @@
   ; Adamant — If at least three red mana was spent to cast this spell, it deals 4 damage instead.
   (spell
     (target t any-target)
-    (if (>= (mana-spent this red) 3)
-      (damage this 4 t)
-      :else (damage this 3 t))))
+    (if (>= (mana-spent this red) 3) (damage this 4 t) :else (damage this 3 t))))

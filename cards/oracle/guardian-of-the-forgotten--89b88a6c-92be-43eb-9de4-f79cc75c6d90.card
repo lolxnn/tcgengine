@@ -7,5 +7,4 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever a modified creature you control dies, manifest the top card of your library.
-  (triggered (dies x (and creature modified (controlled-by you)))
-    (manifest (top-of-library you 1))))
+  (triggered (dies x (and creature modified (controlled-by you))) (manifest (top-of-library you 1))))

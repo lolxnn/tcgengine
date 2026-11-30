@@ -11,9 +11,9 @@
   ; (Targets are chosen before the total cost, 601.2c/601.2f; {3} once however many it targets.
   ; "A commander you control" is a permanent on the battlefield, never a spell: Bane's
   ; Contingency's ruling, 2022-06-10.)
-  (static (cost-increase
-    (and spell (controlled-by (opponents))
-      (targets (and (in-zone battlefield) commander (controlled-by you))))
-    3))
+  (static
+    (cost-increase (and spell (controlled-by (opponents))
+        (targets (and (in-zone battlefield) commander (controlled-by you))))
+      3))
   ; Partner
   (keyword partner))

@@ -9,6 +9,6 @@
   (triggered (step-begins upkeep :of you)
     (create-token-copy (enchanted))
     (if (>= (max-over a (permanents (and artifact (controlled-by you)))
-              (count (permanents (and artifact (controlled-by you) (same-name-as a)))))
-            8)
+          (count (permanents (and artifact (controlled-by you) (same-name-as a)))))
+        8)
       (win-game you))))

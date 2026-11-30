@@ -5,7 +5,12 @@
   ; Create a 1/1 green Wolf creature token. It has "This token gets +1/+1 for each card named Sound the Call in each graveyard."
   (spell
     (create-tokens 1
-      (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 1 1)
-        (static (affect this
-          (modify-pt (count (cards-in (players) graveyard (name "Sound the Call")))
-                     (count (cards-in (players) graveyard (name "Sound the Call"))))))))))
+      (token "Wolf"
+        (types creature)
+        (subtypes wolf)
+        (colors green)
+        (pt 1 1)
+        (static
+          (affect this
+            (modify-pt (count (cards-in (players) graveyard (name "Sound the Call")))
+              (count (cards-in (players) graveyard (name "Sound the Call"))))))))))

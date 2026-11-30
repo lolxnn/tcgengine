@@ -7,4 +7,5 @@
   ; Whenever you cast an Elf spell, you may create a 1/1 green Elf Warrior creature token.
   (triggered (casts s (subtype elf) :by you)
     (may :by you
-      (create-tokens 1 (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))
+      (create-tokens 1
+        (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))

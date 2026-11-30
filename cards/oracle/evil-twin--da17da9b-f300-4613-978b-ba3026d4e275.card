@@ -11,8 +11,7 @@
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
-          (effect :forever
-            (affect this (copy-of c :except (grant-own destroy-twin))))))))
+          (effect :forever (affect this (copy-of c :except (grant-own destroy-twin))))))))
   (hidden destroy-twin
     (activated (cost {U}{B} (tap))
       (target t (permanents (and creature (same-name-as this))))

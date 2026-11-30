@@ -9,5 +9,4 @@
   ; This creature attacks each combat if able.
   (static (affect this (must-attack)))
   ; {2}, Sacrifice this creature: Draw a card.
-  (activated (cost {2} (sacrifice s (permanents (is this))))
-    (draw you 1)))
+  (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))

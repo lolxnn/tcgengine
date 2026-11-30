@@ -12,5 +12,9 @@
   ; If a legendary permanent or an artifact entering or leaving the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   ; (Entering and leaving are separate events, so each Gandalf adds one time, ruling 2023-06-16.)
   (static
-    (trigger-mod (enters x (or (supertype legendary) artifact)) :of (permanents (controlled-by you)) (additional 1))
-    (trigger-mod (moves x (or (supertype legendary) artifact) :from battlefield) :of (permanents (controlled-by you)) (additional 1))))
+    (trigger-mod (enters x (or (supertype legendary) artifact))
+      :of (permanents (controlled-by you))
+      (additional 1))
+    (trigger-mod (moves x (or (supertype legendary) artifact) :from battlefield)
+      :of (permanents (controlled-by you))
+      (additional 1))))

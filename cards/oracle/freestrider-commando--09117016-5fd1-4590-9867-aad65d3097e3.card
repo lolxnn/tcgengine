@@ -8,7 +8,6 @@
   ; (A permanent that wasn't cast had no mana spent to cast it: both cases are "no mana spent",
   ; as Court Hussar's ruling reads it.)
   (static
-    (replace (enters h (is this)) :if (= (mana-spent this) 0)
-      (modify (with-counters +1/+1 2))))
+    (replace (enters h (is this)) :if (= (mana-spent this) 0) (modify (with-counters +1/+1 2))))
   ; Plot {3}{G}
   (keyword plot (cost {3}{G})))

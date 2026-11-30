@@ -7,4 +7,5 @@
   ; During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.
   (static :if (your-turn)
     (affect (opponents) (cant-cast any))
-    (affect (permanents (and (controlled-by (opponents)) (or artifact creature enchantment))) (cant-activate))))
+    (affect (permanents (and (controlled-by (opponents)) (or artifact creature enchantment)))
+      (cant-activate))))

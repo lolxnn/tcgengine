@@ -14,6 +14,5 @@
   ; Artifacts you control have "{T}: Add {U}. Spend this mana only to cast a spell from anywhere other than your hand."
   (static
     (affect (permanents (and artifact (controlled-by you)))
-      (add-ability
-        (activated (cost (tap))
+      (add-ability (activated (cost (tap))
           (add-mana you {U} :only (and spell (not (and (cast-from hand) (owned-by you))))))))))

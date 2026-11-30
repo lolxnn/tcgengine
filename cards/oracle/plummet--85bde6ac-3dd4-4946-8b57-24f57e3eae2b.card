@@ -3,4 +3,6 @@
   (cost {1}{G})
   (types instant)
   ; Destroy target creature with flying.
-  (spell (target t (permanents (and creature (has flying)))) (destroy t)))
+  (spell
+    (target t (permanents (and creature (has flying))))
+    (destroy t)))

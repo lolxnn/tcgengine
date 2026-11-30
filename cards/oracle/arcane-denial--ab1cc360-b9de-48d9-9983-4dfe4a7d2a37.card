@@ -7,8 +7,6 @@
     (target s (spells any))
     (let p (controller-of s))
     (counter s)
-    (delayed (step-begins upkeep) :next-turn
-      (choose-number n :by p :max 2)
-      (draw p n))
-  ; You draw a card at the beginning of the next turn's upkeep.
+    (delayed (step-begins upkeep) :next-turn (choose-number n :by p :max 2) (draw p n))
+    ; You draw a card at the beginning of the next turn's upkeep.
     (delayed (step-begins upkeep) :next-turn (draw you 1))))

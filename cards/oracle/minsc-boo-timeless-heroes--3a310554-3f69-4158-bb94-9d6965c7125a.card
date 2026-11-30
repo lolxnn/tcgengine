@@ -9,13 +9,25 @@
   (triggered (enters x (is this))
     (may :by you
       (create-tokens 1
-        (token "Boo" (supertypes legendary) (types creature) (subtypes hamster) (colors red) (pt 1 1)
-          (keyword trample) (keyword haste)))))
+        (token "Boo"
+          (supertypes legendary)
+          (types creature)
+          (subtypes hamster)
+          (colors red)
+          (pt 1 1)
+          (keyword trample)
+          (keyword haste)))))
   (triggered (step-begins upkeep :of you)
     (may :by you
       (create-tokens 1
-        (token "Boo" (supertypes legendary) (types creature) (subtypes hamster) (colors red) (pt 1 1)
-          (keyword trample) (keyword haste)))))
+        (token "Boo"
+          (supertypes legendary)
+          (types creature)
+          (subtypes hamster)
+          (colors red)
+          (pt 1 1)
+          (keyword trample)
+          (keyword haste)))))
   ; +1: Put three +1/+1 counters on up to one target creature with trample or haste.
   (loyalty-ability +1
     (target t (permanents (and creature (or (has trample) (has haste)))) :up-to 1)

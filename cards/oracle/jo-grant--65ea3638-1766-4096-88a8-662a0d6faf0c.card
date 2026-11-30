@@ -7,8 +7,9 @@
   (pt 3 2)
   ; Each historic card in your hand has cycling {2}{W}. ({2}{W}, Discard that card: Draw a card.)
   ; (700.6: historic is artifact, legendary or Saga.)
-  (static (affect (cards-in you hand (or artifact (supertype legendary) (subtype saga)))
-    (add-ability (keyword cycling {2}{W}))))
+  (static
+    (affect (cards-in you hand (or artifact (supertype legendary) (subtype saga)))
+      (add-ability (keyword cycling {2}{W}))))
   ; Whenever you cycle a card, put a +1/+1 counter on Jo Grant.
   (triggered (cycles x (owned-by you)) (put-counters this +1/+1 1))
   ; Doctor's companion (You can have two commanders if the other is the Doctor.)

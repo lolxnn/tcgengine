@@ -10,8 +10,7 @@
       (if (exists (permanents (and (subtype demon) (controlled-by you))))
         (together (for-each p (opponents) (lose-life p 2)))
         (gain-life you 2)
-        :else
-        (lose-life you 2))))
+        :else (lose-life you 2))))
   (half "Ritual Chamber"
     (cost {3}{B}{B})
     (types enchantment)
@@ -19,5 +18,4 @@
     ; When you unlock this door, create a 6/6 black Demon creature token with flying.
     (triggered (door-unlocked x (is this))
       (create-tokens 1
-        (token "Demon" (types creature) (subtypes demon) (colors black) (pt 6 6)
-          (keyword flying))))))
+        (token "Demon" (types creature) (subtypes demon) (colors black) (pt 6 6) (keyword flying))))))

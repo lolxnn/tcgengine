@@ -9,5 +9,6 @@
   (triggered (enters x (and (subtype equipment) (controlled-by you))) (may :by you (draw you 1)))
   (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (affect (permanents (and (subtype equipment) (controlled-by you)))
-      (add-ability
-        (activated (cost {0}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t))))))
+      (add-ability (activated (cost {0}) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (attach this t))))))

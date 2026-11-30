@@ -10,5 +10,10 @@
   ; When this creature enters, create four 1/1 green Insect creature tokens with flying and deathtouch.
   (triggered (enters x (is this))
     (create-tokens 4
-      (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)
-        (keyword flying) (keyword deathtouch)))))
+      (token "Insect"
+        (types creature)
+        (subtypes insect)
+        (colors green)
+        (pt 1 1)
+        (keyword flying)
+        (keyword deathtouch)))))

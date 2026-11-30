@@ -5,6 +5,5 @@
   (subtypes horror)
   (pt 1 1)
   ; Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.
-  (triggered (draws p (opponents))
-    :if (exists (permanents (and (color red) (controlled-by you))))
+  (triggered (draws p (opponents)) :if (exists (permanents (and (color red) (controlled-by you))))
     (may :by you (damage this 1 p))))

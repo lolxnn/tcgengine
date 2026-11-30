@@ -11,4 +11,5 @@
     (draw you 1))
   ; Whenever the Ring tempts you, if you chose a creature other than Faramir as your Ring-bearer, create a 1/1 white Human Soldier creature token.
   (triggered (performs x (and (not (is this)) (controlled-by you)) :action the-ring-tempts)
-    (create-tokens 1 (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))
+    (create-tokens 1
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))

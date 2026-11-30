@@ -5,5 +5,6 @@
   ; Playful Shove deals 1 damage to any target.
   ; Draw a card.
   (spell
-    (target t any-target) (damage this 1 t)
+    (target t any-target)
+    (damage this 1 t)
     (draw you 1)))

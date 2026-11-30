@@ -7,5 +7,4 @@
   ; Ward {2}
   (keyword ward {2})
   ; At the beginning of your first main phase, add {G}{G}.
-  (triggered (step-begins precombat-main :of you)
-    (add-mana you {G}{G})))
+  (triggered (step-begins precombat-main :of you) (add-mana you {G}{G})))

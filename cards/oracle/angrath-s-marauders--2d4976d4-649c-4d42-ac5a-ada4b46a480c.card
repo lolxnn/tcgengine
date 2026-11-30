@@ -5,4 +5,5 @@
   (subtypes human pirate)
   (pt 4 4)
   ; If a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.
-  (static (replace (dealt-damage :source (s (controlled-by you)) :amount n) (modify (amount (* 2 n))))))
+  (static
+    (replace (dealt-damage :source (s (controlled-by you)) :amount n) (modify (amount (* 2 n))))))

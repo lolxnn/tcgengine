@@ -3,5 +3,4 @@
   (cost {1}{B})
   (types enchantment)
   ; Whenever an opponent discards a card, that player loses 2 life.
-  (triggered (discarded d (owned-by (opponents)))
-    (lose-life (owner-of d) 2)))
+  (triggered (discarded d (owned-by (opponents))) (lose-life (owner-of d) 2)))

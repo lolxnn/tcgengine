@@ -6,6 +6,7 @@
   ; • Rip Apart deals 3 damage to target creature or planeswalker.
   ; • Destroy target artifact or enchantment.
   (spell
-    (choose-one
-      (mode (target t (permanents (or creature planeswalker))) (damage this 3 t))
-      (mode (target t (permanents (or artifact enchantment))) (destroy t)))))
+    (choose-one (mode (target t (permanents (or creature planeswalker))) (damage this 3 t))
+      (mode
+        (target t (permanents (or artifact enchantment)))
+        (destroy t)))))

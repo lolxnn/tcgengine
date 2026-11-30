@@ -7,7 +7,6 @@
   ; Trample
   (keyword trample)
   ; Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature.
-  (triggered (one-or-more (moves x (owned-by you) :from graveyard))
-    (put-counters this +1/+1 1))
+  (triggered (one-or-more (moves x (owned-by you) :from graveyard)) (put-counters this +1/+1 1))
   ; When this creature dies, you gain life equal to its power.
   (triggered (dies x (is this)) (gain-life you (power x))))

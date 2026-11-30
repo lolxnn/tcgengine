@@ -10,5 +10,4 @@
     (target q (except (players) (controller-of x)))
     (may :by you
       (as k (create-token-copy x :under q))
-      (if (exists (permanents (and (is k) (controlled-by (opponents)))))
-        (draw you 1)))))
+      (if (exists (permanents (and (is k) (controlled-by (opponents))))) (draw you 1)))))

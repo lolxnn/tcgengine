@@ -5,7 +5,10 @@
   (subtypes horror)
   (pt 3 3)
   ; Each spell you cast that's a Demon, Horror, or Nightmare costs {1} less to cast.
-  (static (cost-reduction (and spell (or (subtype demon) (subtype horror) (subtype nightmare)) (controlled-by you)) 1))
+  (static
+    (cost-reduction (and spell (or (subtype demon) (subtype horror) (subtype nightmare))
+        (controlled-by you))
+      1))
   ; Whenever you cast a spell, if the amount of mana spent to cast it was less than its mana value, target opponent loses life equal to the difference.
   (triggered (casts s any :by you) :if (< (mana-spent s) (mana-value s))
     (target p (opponents))

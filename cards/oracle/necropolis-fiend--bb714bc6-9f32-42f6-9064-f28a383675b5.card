@@ -1,7 +1,7 @@
 (card "Necropolis Fiend"
   (oracle-id "bb714bc6-9f32-42f6-9064-f28a383675b5")
   (cost {7}{B}{B})
-  
+
   (types creature)
   (subtypes demon)
   (pt 4 5)

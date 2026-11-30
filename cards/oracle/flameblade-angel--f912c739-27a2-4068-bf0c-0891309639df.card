@@ -10,5 +10,6 @@
   ; have this creature deal 1 damage to that source's controller.
   (triggered (dealt-damage :source (s (controlled-by (opponents))) :to-player (p you))
     (may :by you (damage this 1 (controller-of s))))
-  (triggered (dealt-damage :source (s (controlled-by (opponents))) :to-object (o (controlled-by you)))
+  (triggered (dealt-damage :source (s (controlled-by (opponents)))
+      :to-object (o (controlled-by you)))
     (may :by you (damage this 1 (controller-of s)))))

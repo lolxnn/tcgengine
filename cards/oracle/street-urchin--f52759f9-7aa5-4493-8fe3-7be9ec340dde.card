@@ -5,7 +5,9 @@
   (types enchantment)
   (subtypes background)
   ; Commander creatures you own have "{1}, Sacrifice another creature or an artifact: This creature deals 1 damage to any target."
-  (static (affect (permanents (and creature commander (owned-by you)))
-    (add-ability (activated (cost {1} (sacrifice s (permanents (and (or (and creature other) artifact) (controlled-by you)))))
-      (target t any-target)
-      (damage this 1 t))))))
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (activated (cost {1}
+            (sacrifice s (permanents (and (or (and creature other) artifact) (controlled-by you)))))
+          (target t any-target)
+          (damage this 1 t))))))

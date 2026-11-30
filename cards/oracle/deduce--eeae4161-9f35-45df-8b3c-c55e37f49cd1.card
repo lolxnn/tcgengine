@@ -3,4 +3,6 @@
   (cost {1}{U})
   (types instant)
   ; Draw a card. Investigate.
-  (spell (draw you 1) (investigate)))
+  (spell
+    (draw you 1)
+    (investigate)))

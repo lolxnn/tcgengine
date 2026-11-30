@@ -5,7 +5,8 @@
 ; entwine cost has its modes alone ("mode=N"), with a "no" written when a later yes/no is queued.
 
 ; --- Exert as it attacks: the untap steps (701.43a) ---
-(test "Hooded Brawler: exerted, +2/+2; it stays tapped in the next untap step and untaps in the one after (701.43a)"
+(test
+  "Hooded Brawler: exerted, +2/+2; it stays tapped in the next untap step and untaps in the one after (701.43a)"
   (player A (battlefield "Hooded Brawler"))
   (player B)
   (choice A yes)
@@ -24,7 +25,8 @@
   (assert life B 17)
   (assert tapped - "Hooded Brawler" no)
   (stop 3 precombat-main))
-(test "Hooded Brawler: exert stops only the untap step; Dream's Grip untaps it, and it attacks again on the next turn (ruling)"
+(test
+  "Hooded Brawler: exert stops only the untap step; Dream's Grip untaps it, and it attacks again on the next turn (ruling)"
   (player A (hand "Dream's Grip") (battlefield "Hooded Brawler" "Island"))
   (player B)
   (choice A yes)
@@ -36,7 +38,8 @@
   (action 3 declare-attackers A attack "Hooded Brawler")
   (assert life B 12)
   (stop 3 end))
-(test "Hooded Brawler: exert covers only your own next untap step; Seedborn Muse untaps it in the opponent's (701.43a)"
+(test
+  "Hooded Brawler: exert covers only your own next untap step; Seedborn Muse untaps it in the opponent's (701.43a)"
   (player A (battlefield "Hooded Brawler" "Seedborn Muse"))
   (player B)
   (choice A yes)
@@ -132,7 +135,8 @@
   (assert permanents B "Shivan Dragon" 1)
   (assert life B 16)
   (stop 1 end))
-(test "Glorybringer: may be exerted with no legal target for its trigger; it still won't untap (ruling)"
+(test
+  "Glorybringer: may be exerted with no legal target for its trigger; it still won't untap (ruling)"
   (player A (battlefield "Glorybringer"))
   (player B (battlefield "Shivan Dragon"))
   (choice A yes)
@@ -213,7 +217,8 @@
   (check 1 end A (assert pt A "Grizzly Bears" 3 3))
   (assert life B 14)
   (stop 1 end))
-(test "Champion of Rhonas: exerted: a creature card from your hand onto the battlefield, not attacking"
+(test
+  "Champion of Rhonas: exerted: a creature card from your hand onto the battlefield, not attacking"
   (player A (hand "Craw Wurm") (battlefield "Champion of Rhonas"))
   (player B)
   (choice A yes)
@@ -222,7 +227,8 @@
   (assert permanents A "Craw Wurm" 1)
   (assert life B 17)
   (stop 1 end))
-(test "Devoted Crop-Mate: exerted: a creature card with mana value 2 or less returns from your graveyard"
+(test
+  "Devoted Crop-Mate: exerted: a creature card with mana value 2 or less returns from your graveyard"
   (player A (battlefield "Devoted Crop-Mate") (graveyard "Grizzly Bears" "Hill Giant"))
   (player B)
   (choice A yes)
@@ -232,7 +238,8 @@
   (assert graveyard A "Hill Giant" 1)
   (assert life B 17)
   (stop 1 end))
-(test "Hydra Trainer: adapted, exerted, targeting itself: +X/+X where X is the counters on your permanents"
+(test
+  "Hydra Trainer: adapted, exerted, targeting itself: +X/+X where X is the counters on your permanents"
   (player A (battlefield "Hydra Trainer" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
@@ -242,7 +249,8 @@
   (check 1 end A (assert pt A "Hydra Trainer" 5 5))
   (assert life B 15)
   (stop 1 end))
-(test "Anep, Vizier of Hazoret: exerted: the top two cards exiled; a land and a spell played from exile"
+(test
+  "Anep, Vizier of Hazoret: exerted: the top two cards exiled; a land and a spell played from exile"
   (player A (battlefield "Anep, Vizier of Hazoret" "Mountain") (library "Swamp" "Lightning Bolt"))
   (player B)
   (choice A yes)
@@ -252,7 +260,8 @@
   (assert life B 13)
   (assert permanents A "Swamp" 1)
   (stop 1 end))
-(test "Sandstorm Crasher: exerted: a tapped and attacking token copy of a creature you control, sacrificed at the end step"
+(test
+  "Sandstorm Crasher: exerted: a tapped and attacking token copy of a creature you control, sacrificed at the end step"
   (player A (battlefield "Sandstorm Crasher" "Hill Giant"))
   (player B)
   (choice A yes)
@@ -272,7 +281,8 @@
   (stop 1 end))
 
 ; --- Combat Celebrant ---
-(test "Combat Celebrant: exerted: the others untap and a second combat follows; it can't be exerted again that turn"
+(test
+  "Combat Celebrant: exerted: the others untap and a second combat follows; it can't be exerted again that turn"
   (player A (hand "Dream's Grip") (battlefield "Combat Celebrant" "Grizzly Bears" "Island"))
   (player B)
   (choice A yes)
@@ -336,8 +346,10 @@
   (assert tapped-count "Forest" yes 1)
   (assert permanents A "Grizzly Bears" 1)
   (stop 1 end))
-(test "Angel of Condemnation: {2}{W}, {T}, Exert: exiled until the Angel leaves; it returns when the Angel dies"
-  (player A (hand "Lightning Bolt") (battlefield "Angel of Condemnation" "Plains" "Plains" "Plains" "Mountain"))
+(test
+  "Angel of Condemnation: {2}{W}, {T}, Exert: exiled until the Angel leaves; it returns when the Angel dies"
+  (player A (hand "Lightning Bolt")
+    (battlefield "Angel of Condemnation" "Plains" "Plains" "Plains" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (action 1 precombat-main A activate "{2}{W}, {T}, Exert" ("Hill Giant"))
   (action 1 precombat-main A wait)
@@ -365,8 +377,11 @@
   (assert hand A "Hill Giant" 1)
   (assert hand A - 1)
   (stop 1 end))
-(test "Battlefield Scavenger: triggers on exerting another creature, the Scavenger not attacking (ruling)"
-  (player A (hand "Lightning Bolt") (battlefield "Battlefield Scavenger" "Hooded Brawler") (library "Hill Giant"))
+(test
+  "Battlefield Scavenger: triggers on exerting another creature, the Scavenger not attacking (ruling)"
+  (player A (hand "Lightning Bolt")
+    (battlefield "Battlefield Scavenger" "Hooded Brawler")
+    (library "Hill Giant"))
   (player B)
   (choice A yes)
   (choice A yes)
@@ -375,7 +390,8 @@
   (assert hand A "Hill Giant" 1)
   (assert life B 15)
   (stop 1 end))
-(test "Resolute Survivors: two creatures exerted: two triggers, 1 damage to each opponent and 1 life each"
+(test
+  "Resolute Survivors: two creatures exerted: two triggers, 1 damage to each opponent and 1 life each"
   (player A (battlefield "Resolute Survivors" "Hooded Brawler"))
   (player B)
   (choice A yes)
@@ -393,7 +409,8 @@
   (action 1 declare-attackers A attack "Grizzly Bears")
   (assert life B 12)
   (stop 1 end))
-(test "Trueheart Twins: exerting as a cost triggers it too; the Warrior made after doesn't get +1/+0"
+(test
+  "Trueheart Twins: exerting as a cost triggers it too; the Warrior made after doesn't get +1/+0"
   (player A (battlefield "Trueheart Twins" "Steward of Solidarity"))
   (player B)
   (action 1 precombat-main A activate "{T}, Exert" ())
@@ -401,7 +418,8 @@
   (assert pt A "Steward of Solidarity" 3 2)
   (assert pt A "Warrior" 1 1)
   (stop 1 end))
-(test "Vizier of the True: exerted: the target creature an opponent controls is tapped and can't block"
+(test
+  "Vizier of the True: exerted: the target creature an opponent controls is tapped and can't block"
   (player A (battlefield "Vizier of the True"))
   (player B (battlefield "Grizzly Bears"))
   (choice A yes)
@@ -411,7 +429,8 @@
   (assert tapped - "Grizzly Bears" yes)
   (assert life B 17)
   (stop 1 end))
-(test "Rohirrim Chargers: exerted: the first Equipment revealed enters attached to it, the rest go to the bottom"
+(test
+  "Rohirrim Chargers: exerted: the first Equipment revealed enters attached to it, the rest go to the bottom"
   (player A (battlefield "Rohirrim Chargers") (library "Bonesplitter" "Hill Giant"))
   (player B)
   (choice A yes)
@@ -431,8 +450,11 @@
   (stop 1 end))
 
 ; --- Entwine ---
-(test "Grab the Reins: entwined: you gain control of the creature and sacrifice it, its power to any target (ruling)"
-  (player A (hand "Grab the Reins") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+(test
+  "Grab the Reins: entwined: you gain control of the creature and sacrifice it, its power to any target (ruling)"
+  (player A (hand "Grab the Reins")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A yes)
   (choice A "Hill Giant")
@@ -442,7 +464,8 @@
   (assert permanents A "Grizzly Bears" 1)
   (assert tapped-count "Mountain" yes 7)
   (stop 1 end))
-(test "Grab the Reins: the first mode alone: the creature attacks for you with haste, then goes back"
+(test
+  "Grab the Reins: the first mode alone: the creature attacks for you with haste, then goes back"
   (player A (hand "Grab the Reins") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A "mode=1")
@@ -452,7 +475,8 @@
   (assert permanents B "Hill Giant" 1)
   (stop 2 upkeep))
 (test "Grab the Reins: the second mode alone: sacrifice your own creature, its power to the player"
-  (player A (hand "Grab the Reins") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Grab the Reins")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A "mode=2")
   (action 1 precombat-main A cast "Grab the Reins" ((player B)))
@@ -461,7 +485,8 @@
   (assert permanents B "Hill Giant" 1)
   (stop 1 end))
 (test "Barbed Lightning: entwined: 3 to the creature and 3 to the player; the entwine mana paid"
-  (player A (hand "Barbed Lightning") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Barbed Lightning")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A yes)
   (action 1 precombat-main A cast "Barbed Lightning" ("Hill Giant" (player B)))
@@ -470,7 +495,8 @@
   (assert tapped-count "Mountain" yes 5)
   (stop 1 end))
 (test "Barbed Lightning: one mode: only the player, and only the spell's cost paid"
-  (player A (hand "Barbed Lightning") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Barbed Lightning")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Hill Giant"))
   (choice A "mode=2")
   (action 1 precombat-main A cast "Barbed Lightning" ((player B)))
@@ -479,7 +505,9 @@
   (assert tapped-count "Mountain" yes 3)
   (stop 1 end))
 (test "Betrayal of Flesh: entwined by sacrificing three lands: destroy, then return a creature card"
-  (player A (hand "Betrayal of Flesh") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Grizzly Bears"))
+  (player A (hand "Betrayal of Flesh")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Grizzly Bears"))
   (player B (battlefield "Hill Giant"))
   (choice A yes)
   (choice A "Swamp")
@@ -498,7 +526,9 @@
   (assert permanents B "Hill Giant" 1)
   (stop 1 end))
 (test "Solar Tide: entwined by sacrificing two lands: every creature"
-  (player A (hand "Solar Tide") (battlefield "Savannah Lions" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Solar Tide")
+    (battlefield "Savannah Lions" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"
+      "Plains"))
   (player B (battlefield "Grizzly Bears" "Hill Giant"))
   (choice A yes)
   (choice A "Plains")
@@ -509,7 +539,8 @@
   (assert permanents A "Plains" 6)
   (stop 1 end))
 (test "Abuna's Chant: entwined: 5 life, and the next 5 damage to the creature this turn prevented"
-  (player A (hand "Abuna's Chant") (battlefield "Hill Giant" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Abuna's Chant")
+    (battlefield "Hill Giant" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B (hand "Lightning Bolt") (battlefield "Mountain"))
   (choice A yes)
   (action 1 precombat-main A cast "Abuna's Chant" ("Hill Giant"))
@@ -518,7 +549,8 @@
   (assert permanents A "Hill Giant" 1)
   (assert graveyard B "Lightning Bolt" 1)
   (stop 2 upkeep))
-(test "Kaya's Guile: two modes chosen: the opponent sacrifices and you gain 4; no token, graveyards stay"
+(test
+  "Kaya's Guile: two modes chosen: the opponent sacrifices and you gain 4; no token, graveyards stay"
   (player A (hand "Kaya's Guile") (battlefield "Plains" "Swamp" "Swamp"))
   (player B (battlefield "Hill Giant") (graveyard "Grizzly Bears"))
   (choice A "mode=1")
@@ -528,8 +560,11 @@
   (assert life A 24)
   (assert permanents A "Spirit" 0)
   (stop 1 end))
-(test "Kaya's Guile: entwined: all four in order; the sacrificed creature is exiled with the graveyard (ruling)"
-  (player A (hand "Kaya's Guile") (battlefield "Plains" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Craw Wurm"))
+(test
+  "Kaya's Guile: entwined: all four in order; the sacrificed creature is exiled with the graveyard (ruling)"
+  (player A (hand "Kaya's Guile")
+    (battlefield "Plains" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Craw Wurm"))
   (player B (battlefield "Hill Giant") (graveyard "Grizzly Bears"))
   (choice A yes)
   (action 1 precombat-main A cast "Kaya's Guile" ())
@@ -552,7 +587,9 @@
   (assert life A 20)
   (stop 1 end))
 (test "Tooth and Nail: entwined: the two creature cards found are then put onto the battlefield"
-  (player A (hand "Tooth and Nail") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Craw Wurm" "Hill Giant"))
+  (player A (hand "Tooth and Nail")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Craw Wurm" "Hill Giant"))
   (player B)
   (choice A yes)
   (target A "Craw Wurm" "Hill Giant")
@@ -562,8 +599,10 @@
   (assert permanents A "Hill Giant" 1)
   (assert hand A - 0)
   (stop 1 end))
-(test "Tooth and Nail: the second mode alone: two creature cards from your hand onto the battlefield"
-  (player A (hand "Tooth and Nail" "Craw Wurm" "Hill Giant" "Grizzly Bears") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+(test
+  "Tooth and Nail: the second mode alone: two creature cards from your hand onto the battlefield"
+  (player A (hand "Tooth and Nail" "Craw Wurm" "Hill Giant" "Grizzly Bears")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A "mode=2")
   (choice A "Craw Wurm^Hill Giant")
@@ -572,8 +611,11 @@
   (assert permanents A "Hill Giant" 1)
   (assert hand A "Grizzly Bears" 1)
   (stop 1 end))
-(test "Tooth and Nail: the first mode alone: the creature card found goes to the hand, not the battlefield"
-  (player A (hand "Tooth and Nail") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Craw Wurm"))
+(test
+  "Tooth and Nail: the first mode alone: the creature card found goes to the hand, not the battlefield"
+  (player A (hand "Tooth and Nail")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Craw Wurm"))
   (player B)
   (choice A "mode=1")
   (target A "Craw Wurm")
@@ -582,7 +624,8 @@
   (assert permanents A "Craw Wurm" 0)
   (stop 1 end))
 (test "Goblin War Party: entwined: the three Goblins made get +1/+1 and haste, and attack (ruling)"
-  (player A (hand "Goblin War Party") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Goblin War Party")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Goblin War Party" ())
@@ -599,8 +642,11 @@
   (assert permanents A "Goblin" 3)
   (assert pt A "Goblin" 1 1)
   (stop 1 end))
-(test "Gravedig: entwined: the target opponent creates the Zombie; a creature card returns to your hand"
-  (player A (hand "Gravedig") (battlefield "Swamp" "Swamp" "Swamp" "Swamp") (graveyard "Hill Giant"))
+(test
+  "Gravedig: entwined: the target opponent creates the Zombie; a creature card returns to your hand"
+  (player A (hand "Gravedig")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp")
+    (graveyard "Hill Giant"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Gravedig" ((player B) "Hill Giant"))
@@ -617,15 +663,18 @@
   (assert tapped-count "Island" yes 1)
   (stop 1 end))
 (test "One Dozen Eyes: entwined: a 5/5 Beast and five Insects"
-  (player A (hand "One Dozen Eyes") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "One Dozen Eyes")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "One Dozen Eyes" ())
   (assert permanents A "Beast" 1)
   (assert permanents A "Insect" 5)
   (stop 1 end))
-(test "Promise of Power: entwined: draw five and lose 5, then the Demon counts the five cards (ruling)"
-  (player A (hand "Promise of Power") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+(test
+  "Promise of Power: entwined: draw five and lose 5, then the Demon counts the five cards (ruling)"
+  (player A (hand "Promise of Power")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Promise of Power" ())
@@ -634,7 +683,8 @@
   (assert pt A "Demon" 5 5)
   (stop 1 end))
 (test "Promise of Power: the second mode alone: X is the cards in hand as it resolves"
-  (player A (hand "Promise of Power" "Hill Giant" "Craw Wurm") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player A (hand "Promise of Power" "Hill Giant" "Craw Wurm")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B)
   (choice A "mode=2")
   (action 1 precombat-main A cast "Promise of Power" ())
@@ -643,15 +693,21 @@
   (assert has A "Demon" flying yes)
   (stop 1 end))
 (test "Rain of Rust: entwined: an artifact and a land destroyed"
-  (player A (hand "Rain of Rust") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Rain of Rust")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
   (player B (battlefield "Sol Ring" "Forest"))
   (choice A yes)
   (action 1 precombat-main A cast "Rain of Rust" ("Sol Ring" "Forest"))
   (assert graveyard B "Sol Ring" 1)
   (assert graveyard B "Forest" 1)
   (stop 1 end))
-(test "Reap and Sow: entwined: destroy a land, then a land card from your library onto the battlefield"
-  (player A (hand "Reap and Sow") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Plains"))
+(test
+  "Reap and Sow: entwined: destroy a land, then a land card from your library onto the battlefield"
+  (player A (hand "Reap and Sow")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Plains"))
   (player B (battlefield "Island"))
   (choice A yes)
   (action 1 precombat-main A cast "Reap and Sow" ("Island"))
@@ -660,7 +716,8 @@
   (assert permanents A "Plains" 1)
   (stop 1 end))
 (test "Roar of the Kha: entwined during combat: +1/+1 and the attackers untapped"
-  (player A (hand "Roar of the Kha") (battlefield "Grizzly Bears" "Savannah Lions" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Roar of the Kha")
+    (battlefield "Grizzly Bears" "Savannah Lions" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (choice A yes)
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -670,7 +727,8 @@
   (assert tapped - "Grizzly Bears" no)
   (assert tapped - "Savannah Lions" no)
   (stop 1 end))
-(test "Twisted Reflection: entwined: -6/-0, then power and toughness switched: a 6/4 becomes 4/0 and dies"
+(test
+  "Twisted Reflection: entwined: -6/-0, then power and toughness switched: a 6/4 becomes 4/0 and dies"
   (player A (hand "Twisted Reflection") (battlefield "Island" "Island" "Swamp"))
   (player B (battlefield "Craw Wurm"))
   (choice A yes)
@@ -685,7 +743,9 @@
   (assert pt B "Craw Wurm" 4 6)
   (stop 1 end))
 (test "Savage Beating: entwined in combat: double strike, untap, and another combat"
-  (player A (hand "Savage Beating") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Savage Beating")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
   (player B)
   (choice A yes)
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -694,7 +754,8 @@
   (assert life B 12)
   (stop 1 end))
 (test "Savage Beating: the first mode alone: double strike, one combat"
-  (player A (hand "Savage Beating") (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player A (hand "Savage Beating")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B)
   (choice A "mode=1")
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -703,7 +764,8 @@
   (assert tapped - "Grizzly Bears" yes)
   (stop 1 end))
 (test "Stir the Pride: entwined: +2/+2 and the damage dealt gained as life"
-  (player A (hand "Stir the Pride") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player A (hand "Stir the Pride")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
   (player B)
   (choice A yes)
   (action 1 declare-attackers A attack "Grizzly Bears")
@@ -711,7 +773,8 @@
   (assert life B 16)
   (assert life A 24)
   (stop 1 end))
-(test "Wail of the Nim: entwined: your creatures regenerate before the 1 damage to each creature and player"
+(test
+  "Wail of the Nim: entwined: your creatures regenerate before the 1 damage to each creature and player"
   (player A (hand "Wail of the Nim") (battlefield "Llanowar Elves" "Swamp" "Swamp" "Swamp" "Swamp"))
   (player B (battlefield "Llanowar Elves"))
   (choice A yes)
@@ -722,7 +785,9 @@
   (assert life B 19)
   (stop 1 end))
 (test "Journey of Discovery: entwined: two basic lands found, and two extra land plays"
-  (player A (hand "Journey of Discovery" "Swamp") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest") (library "Plains" "Island"))
+  (player A (hand "Journey of Discovery" "Swamp")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Plains" "Island"))
   (player B)
   (choice A yes)
   (target A "Plains" "Island")
@@ -736,7 +801,8 @@
   (assert permanents A "Swamp" 1)
   (stop 1 end))
 (test "Mirage Mockery: entwined: a copy of an artifact creature and of a nonartifact creature"
-  (player A (hand "Mirage Mockery") (battlefield "Ornithopter" "Grizzly Bears" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player A (hand "Mirage Mockery")
+    (battlefield "Ornithopter" "Grizzly Bears" "Island" "Island" "Island" "Island" "Island" "Island"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Mirage Mockery" ("Ornithopter" "Grizzly Bears"))
@@ -744,7 +810,9 @@
   (assert permanents A "Grizzly Bears" 2)
   (stop 1 end))
 (test "Temporal Cascade: entwined: hands and graveyards shuffled in, then each player draws seven"
-  (player A (hand "Temporal Cascade" "Hill Giant") (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island") (graveyard "Craw Wurm"))
+  (player A (hand "Temporal Cascade" "Hill Giant")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island")
+    (graveyard "Craw Wurm"))
   (player B (hand "Grizzly Bears") (graveyard "Savannah Lions"))
   (choice A yes)
   (action 1 precombat-main A cast "Temporal Cascade" ())
@@ -755,7 +823,8 @@
   (assert graveyard B - 0)
   (stop 1 end))
 (test "Rude Awakening: entwined: the lands untap, then are 2/2 creatures"
-  (player A (hand "Rude Awakening") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player A (hand "Rude Awakening")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
   (player B)
   (choice A yes)
   (action 1 precombat-main A cast "Rude Awakening" ())
@@ -765,7 +834,8 @@
 
 ; Found by this file's author: an exerted creature stayed tapped in its owner's untap step after
 ; control returned (fixed: the exert's untap step is the exerting player's, 701.43a).
-(test "Hooded Brawler: exerted while under another player's control; it untaps in its owner's untap step (ruling)"
+(test
+  "Hooded Brawler: exerted while under another player's control; it untaps in its owner's untap step (ruling)"
   (player A (hand "Grab the Reins") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
   (player B (battlefield "Hooded Brawler"))
   (choice A "mode=1")

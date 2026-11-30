@@ -14,6 +14,7 @@
     (as e (move t :to exile))
     (plot e))
   ; Spells your opponents cast from graveyards or from exile cost {2} more to cast.
-  (static (cost-increase
-    (and spell (controlled-by (opponents)) (or (cast-from graveyard) (cast-from exile)))
-    2)))
+  (static
+    (cost-increase (and spell (controlled-by (opponents))
+        (or (cast-from graveyard) (cast-from exile)))
+      2)))

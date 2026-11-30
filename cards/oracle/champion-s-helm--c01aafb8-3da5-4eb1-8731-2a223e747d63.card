@@ -6,6 +6,9 @@
   ; Equipped creature gets +2/+2.
   (static (affect (enchanted) (modify-pt 2 2)))
   ; As long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)
-  (static :if (holds (enchanted) (supertype legendary)) (affect (enchanted) (add-ability (keyword hexproof))))
+  (static :if (holds (enchanted) (supertype legendary))
+    (affect (enchanted) (add-ability (keyword hexproof))))
   ; Equip {1}
-  (activated (cost {1}) :sorcery (target t (permanents (and creature (controlled-by you)))) (attach this t)))
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

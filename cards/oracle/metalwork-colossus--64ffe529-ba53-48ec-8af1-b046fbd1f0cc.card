@@ -9,5 +9,6 @@
     (cost-reduction (is this)
       (sum-over a (permanents (and artifact (not creature) (controlled-by you))) (mana-value a))))
   ; Sacrifice two artifacts: Return this card from your graveyard to your hand.
-  (activated (cost (sacrifice s (permanents (and artifact (controlled-by you))) :count 2)) :zone graveyard
+  (activated (cost (sacrifice s (permanents (and artifact (controlled-by you))) :count 2))
+    :zone graveyard
     (move this :to hand)))
