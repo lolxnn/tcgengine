@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""PreToolUse hook on Bash: CLAUDE.md's "Searching and editing" rules, enforced.
+"""PreToolUse hook on Bash: CLAUDE.md's "Searching and editing" rules, enforced (for subagents too).
+Also the SessionStart and SubagentStart hook: it tells Claude, and each subagent, to load the LSP tool
+(deferred, so not there until asked for) first.
 
 Refuses, with the reason (which reaches Claude):
 - rg/grep over Rust, TypeScript or Python code: the LSP tool or ast-grep first;
@@ -15,9 +17,15 @@ import re
 import sys
 
 SEARCH = re.compile(
-    r"(?<![\w-])(rg|grep)\b[^|;&]*(\.rs\b|\.tsx?\b|\.mjs\b|\.py\b|-t\s*(rust|ts|js|py)\b|--type[= ](rust|ts|js|py)\b"
-    r"|crates/|web/src/(lib|net|routes)|scripts/)"
+    r"(?<![\w-])(rg|grep)\b[^|;&]*(\.rs\b|\.tsx?\b|\.m?[jt]s\b|\.d\.m?ts\b|\.py\b|-t\s*(rust|ts|js|py)\b|--type[= ](rust|ts|js|py)\b"
+    r"|crates/|web/src/(lib|net|routes)|scripts/|node_modules/)"
 )
+
+LSP_FIRST = """The LSP tool is deferred: load it before any code work with ToolSearch, query "select:LSP"
+(once a session; again after a summary if it is gone). Then: Rust (rust-analyzer), TypeScript
+(typescript-lsp: also web/src/net and the .svelte.ts stores), Python (pyright). A dependency's types:
+`hover` on its use in our code; for its declarations, Read the .d.ts/.d.mts (goToDefinition doesn't
+reach node_modules). ast-grep for code shapes, Read and Edit/Write for files; rg for text only."""
 SHELL_FILE = re.compile(
     r"(\b(cat|head|tail|sed\s+-n|less|more)\b[^|;&]*\.(rs|ts|svelte|py|md|card|mjs|css|toml)\b"
     r"|\b(sed|perl)\s+-[a-zA-Z]*i"
@@ -30,6 +38,8 @@ SEARCH_MSG = """Refused: rg/grep over code. Use the better tool:
   workspaceSymbol. Code shapes and bulk rewrites: ast-grep (skill code-search).
 - TypeScript/JS (.ts, .mjs, web/src/lib, net, routes): the LSP tool (typescript-lsp), or ast-grep --lang ts.
 - Python (scripts/, .py): the LSP tool (pyright), or ast-grep --lang python.
+- A dependency (node_modules): `hover` where our code uses it; Read its .d.ts/.d.mts.
+Not loaded yet? ToolSearch, query "select:LSP".
 rg is right for text (.card files, docs, messages, gaps.tsv, .svelte components) and when LSP fails:
 then rerun with a `# why: <reason>` comment at the end of the command, and say so in the reply."""
 
@@ -43,6 +53,12 @@ def main() -> None:
     try:
         data = json.load(sys.stdin)
     except ValueError:
+        return
+    # A session (startup, resume, after a summary) or a subagent starts: load the LSP tool before
+    # going back to rg.
+    event = data.get("hook_event_name")
+    if event in ("SessionStart", "SubagentStart"):
+        json.dump({"hookSpecificOutput": {"hookEventName": event, "additionalContext": LSP_FIRST}}, sys.stdout)
         return
     if data.get("tool_name") != "Bash":
         return

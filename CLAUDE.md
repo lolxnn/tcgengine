@@ -62,7 +62,9 @@ renumber or delete a section; add to it or mark it.
   rewrites, `rg` only as the fallback** (say when LSP or `ast-grep` failed). `rg` is the tool for text:
   `.card` files, docs, scenarios, messages, `gaps.tsv`, `.svelte`. How, with patterns that work here:
   skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it refuses `rg` over
-  code and shell reads and edits of source files, unless the command carries a `# why: <reason>`.
+  code (and over `node_modules`) and shell reads and edits of source files, unless the command
+  carries a `# why: <reason>`; at the start of a session, after a summary and for each subagent it
+  says to load the LSP tool, which is deferred (ToolSearch `select:LSP`).
 
 ## Writing documents
 
