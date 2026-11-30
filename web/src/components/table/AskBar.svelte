@@ -14,6 +14,7 @@
   import { game } from '../../lib/game.svelte';
   import { ui } from '../../lib/ui.svelte';
   import { online } from '../../net/online.svelte';
+  import { m } from '#lib/paraglide/messages.js';
   import { confirmTableChoice, selection, tableChoice, usualAnswer } from '../../lib/select.svelte';
 
   const a = new Ask();
@@ -43,6 +44,12 @@
   {:else if game.passTurn && p.decider === game.passTurn.seat}
     <p>{passing}…<small class="usual">Stops if anything goes on the stack or you need to decide something.</small></p>
     <div class="btns"><Button onclick={() => (game.passTurn = null)}>Stop</Button></div>
+  {:else if game.held}
+    <!-- Online, this page can't answer: catching up with the room, or the game out of step. -->
+    <p class="wait">
+      {game.held === 'trouble' ? m.online_held_trouble() : m.online_held_catching_up()}{#if game.held === 'catching-up'}<span class="dots"><i>.</i><i>.</i><i>.</i></span>{/if}
+      <small>{game.held === 'trouble' ? m.online_held_trouble_hint() : m.online_held_catching_up_hint()}</small>
+    </p>
   {:else if game.othersDecide || game.computerDecides}
     <p class="wait">
       {who(p.decider)} is deciding<span class="dots"><i>.</i><i>.</i><i>.</i></span>

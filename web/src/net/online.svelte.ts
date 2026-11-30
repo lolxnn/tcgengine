@@ -36,8 +36,11 @@ class Online {
   connected = $state.raw<ReadonlySet<string>>(new Set());
   seats = $state.raw<string[]>([]);
   entries = $state(0);
-  /** A problem with the game itself (a desync, an engine failure): the way back is a rewind. */
+  /** A problem with the game itself (a desync, an engine failure): the way back is a rewind. The
+   * board is locked meanwhile (Remote.held): an answer would run the engine ahead of the history. */
   trouble = $state('');
+  /** Caught up with the room since joining (sync.ts): until then this page writes nothing. */
+  ready = $state(false);
   name = $state(localStorage.getItem(NAME) ?? '');
   /** How each peer is connected and what failed, looked at every two seconds while in a room. */
   net = $state.raw<Net | null>(null);
@@ -153,6 +156,7 @@ class Online {
   /** Why the game can't start yet ("" when it can). */
   get blocked(): string {
     const players = this.players;
+    if (!this.ready) return m.online_catching_up();
     if (players.length < 2) return 'Waiting for players: send them the link.';
     const other = players.find((x) => x[1].version !== players[0][1].version);
     if (other) return `${players[0][1].name} and ${other[1].name} have different versions: reload both pages.`;
@@ -226,7 +230,17 @@ class Online {
     this.members = [...r.members()];
     this.connected = r.connected();
     this.entries = r.entries().size;
+    const caughtUp = !this.ready && r.ready();
+    this.ready = r.ready();
     this.sync();
+    // Caught up: this player's automations may answer what waited for them.
+    if (caughtUp && this.stage === 'playing' && !this.trouble && !this.#busy && !game.history) this.#auto();
+  }
+
+  /** This player's automations on the decision now, if it is theirs. */
+  #auto(): void {
+    const decider = call<Applied>('hash').decider;
+    if (game.remote?.playing && decider === game.remote.seat) game.shown(true, false);
   }
 
   /** Bring the engine to the current branch. */
@@ -265,6 +279,7 @@ class Online {
         rewound: () => this.#rewound(),
         back: () => this.sync(),
         panicked: () => void this.#rescue('That crashed the engine, so it was not sent. Choose something else.'),
+        held: () => (this.trouble ? 'trouble' : this.ready ? '' : 'catching-up'),
       };
       this.stage = 'playing';
     }
@@ -308,7 +323,7 @@ class Online {
     const went = this.#applied.length > before || fresh || back;
     if (!went) return;
     // Automations for this player only, and not over a rewind (it would undo itself).
-    const auto = !trouble && !back && !fresh && !this.#careful;
+    const auto = !trouble && !back && !fresh && !this.#careful && this.ready;
     game.shown(auto && now.decider === game.remote?.seat && !!game.remote.playing, back || fresh);
   }
 
@@ -344,7 +359,7 @@ class Online {
 
   rewindTo(target: string): void {
     const r = this.#room;
-    if (!r) return;
+    if (!r || !this.ready) return;
     this.trouble = '';
     r.write({ id: newId(), parent: target, epoch: nextEpoch(r.entries()), author: this.me, kind: 'rewind' });
     this.sync();

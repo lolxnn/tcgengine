@@ -1,6 +1,6 @@
 // The convergence test (ROADMAP, netcode review 1; multiplayer.md phase B): simulated peers through
-// every fault end on the same branch, holding the same entries, and none that another peer had
-// received is lost. A failure names its scenario and seed: `SEED=… SCENARIO=… npm run test:net`.
+// every fault end on the same branch, holding the same entries, none that another peer had
+// received is lost, and no answer is written twice at one place. A failure names its scenario and seed: `SEED=… SCENARIO=… npm run test:net`.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { faults, SCENARIOS } from './scenarios.ts';
@@ -21,6 +21,12 @@ for (const name of Object.keys(SCENARIOS)) {
       const w = new World({ seed, peers, play: 90_000, faults: faults(name) });
       const o = await w.run();
       assert.ok(o.converged, `${name}, seed ${seed}, ${peers} peers: ${o.why}`);
+      // Saved, then sent, and caught up before answering: nobody answers twice at one place. A page
+      // that lost its storage can't know who holds what it wrote, so it can; then the answer it
+      // forgot is all that is undone, never what was played after the second (history.ts).
+      const f = faults(name);
+      if (!f.wipeEvery) assert.equal(o.doubleWriters, 0, `${name}, seed ${seed}, ${peers} peers: double writers`);
+      assert.ok(o.undone <= o.doubleWriters, `${name}, seed ${seed}, ${peers} peers: ${o.undone} answers undone by ${o.doubleWriters} double writers`);
       doubleWriters += o.doubleWriters;
       undone += o.undone;
       answers += o.answers;

@@ -83,6 +83,8 @@ export interface Room {
   entries(): ReadonlyMap<string, Entry>;
   members(): ReadonlyMap<string, Member>;
   connected(): ReadonlySet<string>;
+  /** Caught up with the peers since joining (sync.ts): until then, this page writes no entry. */
+  ready(): boolean;
   /** How each peer is connected, and what failed (multiplayer.md §1). */
   net(): Promise<Net>;
   write(e: Entry): void;
@@ -231,6 +233,7 @@ export async function openRoom(id: string): Promise<Room> {
   const actions = {
     update: room.makeAction<Uint8Array>('update'),
     have: room.makeAction<Uint8Array>('have'),
+    diff: room.makeAction<Uint8Array>('diff'),
   } satisfies Record<Kind, unknown>;
   wire = (kind, data, to) => void actions[kind].send(data, to ? { target: to } : undefined).catch(() => {});
   for (const kind of Object.keys(actions) as Kind[]) actions[kind].onMessage((data, { peerId }) => sync.receive(kind, data, peerId));
@@ -243,7 +246,10 @@ export async function openRoom(id: string): Promise<Room> {
     },
     { replay: true },
   );
-  room.onPeerLeave(changed);
+  room.onPeerLeave(({ peerId }) => {
+    sync.left(peerId);
+    changed();
+  });
   const timer = setInterval(() => sync.tick(), 5000);
 
   return {
@@ -258,6 +264,7 @@ export async function openRoom(id: string): Promise<Room> {
       );
       return { ice, turn: turn.length > 0, log: served.log, signalling: relay ? 'own' : 'public', ip: served.ip, peers, failures };
     },
+    ready: () => sync.ready,
     write: (e) => sync.write(e),
     setMember: (m) => sync.setMember(me, m),
     onChange: (f) => void listeners.push(f),

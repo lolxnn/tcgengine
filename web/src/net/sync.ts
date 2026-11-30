@@ -14,19 +14,24 @@ export interface Store {
   compact(state: Uint8Array): Promise<void>;
 }
 
-/** update: Yjs updates; have: a state vector, answered with what the sender misses. */
-export type Kind = 'update' | 'have';
+/** update: Yjs updates; have: a state vector; diff: the answer to one, what the asker misses. */
+export type Kind = 'update' | 'have' | 'diff';
 /** To one peer, or (no `to`) to every peer connected. */
 export type Send = (kind: Kind, data: Uint8Array, to?: string) => void;
 
 export interface Options {
   /** Randomness for Yjs client ids (the simulator's is seeded). */
   random?: () => number;
+  /** Runs `f` after `ms` (the simulator's clock is virtual). */
+  later?: (ms: number, f: () => void) => void;
 }
 
 /** Updates saved one by one before they are merged into one (as y-indexeddb did). */
 const COMPACT_AFTER = 500;
+/** With no peer connected this long after loading, the page is caught up with what it has. */
+export const ALONE_MS = 5000;
 const LOADED = Symbol('loaded');
+const MINE = Symbol('mine');
 
 export class Sync {
   readonly doc = new Y.Doc();
@@ -37,11 +42,19 @@ export class Sync {
   #random: () => number;
   #saved = 0;
   #listeners: (() => void)[] = [];
+  /** Caught up (section 5: a peer answers nothing until it has synchronized); then for good. */
+  #ready = false;
+  /** Peers connected whose answer to this page's first question hasn't come. */
+  #waiting = new Set<string>();
+  #answered = false;
 
   private constructor(store: Store, send: Send, o: Options) {
     this.#store = store;
     this.#send = send;
     this.#random = o.random ?? Math.random;
+    (o.later ?? ((ms, f) => void setTimeout(f, ms)))(ALONE_MS, () => {
+      if (!this.#waiting.size) this.#caughtUp();
+    });
   }
 
   /** The document as saved, then kept saved and sent. */
@@ -55,10 +68,21 @@ export class Sync {
 
   #updated(u: Uint8Array, origin: unknown): void {
     if (origin === LOADED) return;
-    void this.#save(u);
-    // What a peer brought is passed on too: two who can't connect directly play through a third.
-    // (Nothing new makes no update, so this ends.)
-    this.#send('update', u);
+    if (origin === MINE) {
+      // Saved, then sent (the guarantee, 3): a reload in between can't leave a peer holding an
+      // answer this page has forgotten, and would write again. Sent if saving fails all the same:
+      // then the peers' copies are the only ones.
+      void this.#save(u).finally(() => this.#send('update', u));
+    } else {
+      void this.#save(u);
+      // What a peer brought is passed on too: two who can't connect directly play through a third.
+      // (Nothing new makes no update, so this ends.)
+      this.#send('update', u);
+    }
+    this.#changed();
+  }
+
+  #changed(): void {
     this.#listeners.forEach((f) => f());
   }
 
@@ -75,13 +99,34 @@ export class Sync {
   }
 
   receive(kind: Kind, data: Uint8Array, from: string): void {
-    if (kind === 'update') Y.applyUpdate(this.doc, data, from);
-    else this.#send('update', Y.encodeStateAsUpdate(this.doc, data), from);
+    if (kind === 'have') return this.#send('diff', Y.encodeStateAsUpdate(this.doc, data), from);
+    Y.applyUpdate(this.doc, data, from);
+    if (kind === 'diff' && this.#waiting.delete(from)) {
+      this.#answered = true;
+      if (!this.#waiting.size) this.#caughtUp();
+    }
+  }
+
+  /** Whether this page has what its peers had when it joined, so it may write. */
+  get ready(): boolean {
+    return this.#ready;
+  }
+
+  #caughtUp(): void {
+    if (this.#ready) return;
+    this.#ready = true;
+    this.#changed();
   }
 
   /** A peer connected: what it has that this page misses is asked for. */
   joined(peer: string): void {
+    if (!this.#ready) this.#waiting.add(peer);
     this.#ask(peer);
+  }
+
+  /** A peer went: no answer is awaited from it. (Caught up only if another one answered.) */
+  left(peer: string): void {
+    if (this.#waiting.delete(peer) && !this.#waiting.size && this.#answered) this.#caughtUp();
   }
 
   /** Every few seconds: whatever was lost on the way is asked for again. */
@@ -101,12 +146,12 @@ export class Sync {
 
   write(e: Entry): void {
     this.#newClient();
-    this.entries.set(e.id, e);
+    this.doc.transact(() => this.entries.set(e.id, e), MINE);
   }
 
   setMember(user: string, m: Member): void {
     this.#newClient();
-    this.members.set(user, m);
+    this.doc.transact(() => this.members.set(user, m), MINE);
   }
 
   onChange(f: () => void): void {

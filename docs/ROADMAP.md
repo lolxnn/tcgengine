@@ -383,15 +383,13 @@ makes it done:
   `Member.ip`, when testing ends.
 - Netcode review (2026-11-29), in this order. Convergence (every peer ends on the same branch) is what the rest of
   `multiplayer.md` stands on, and nothing reproducible shows it: the simulation of 2026-11-25 was never committed.
-  1. The convergence test in the gate (phase B's condition): simulated peers in Node over `history.ts` and Yjs, with
-     loss, repeats, reordering, splits, reloads, lost storage, racing rewinds and double writers; all end on the
-     same branch, and no entry a peer held is lost.
-  2. The board locks while `online.trouble` is set: today the player can go on answering, `#wrote` drops what they
-     do, and their engine runs ahead of the history.
-  3. Saved, then sent (§ "The guarantee", 3), for real: y-indexeddb's write and the send leave in the same tick. A
-     reload in between, then an answer at the same place, makes a double writer decided by the smaller random id
-     (`current()`), which can undo everything the table did since. With it: a page that joins catches up (a state
-     vector round) before it answers (§5).
+  1. Done 2026-11-30: the convergence test in the gate (`web/src/net/sim/`, `multiplayer.md` §8), over the page's own
+     replication (`sync.ts`). Baseline it measured: a reload while an answer is saved made double writers.
+  2. Done 2026-11-30: the board locks while `online.trouble` is set, and while a page catches up (`Remote.held`);
+     only a rewind goes on from trouble. Checked in `online-e2e.mjs`.
+  3. Done 2026-11-30: saved, then sent (`store.ts` says when a write is done; y-indexeddb didn't); a page catches up
+     before it answers (§5). After lost storage a double writer can remain: the answer more follow wins (`current()`),
+     so only the forgotten answer is undone, never the table's play since.
   4. No idle traffic: every 5 s each peer sends its whole state vector to each other (35 KB at 4,000 entries);
      a digest instead, the vector only when digests differ.
   5. Yjs's own client id per page load, not one per entry (`room.ts`): the history is a chain, so an entry after a

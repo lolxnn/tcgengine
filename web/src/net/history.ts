@@ -48,9 +48,27 @@ export function pathTo(all: ReadonlyMap<string, Entry>, id: string): Entry[] | n
 
 const text = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+/** How many answers of `epoch` follow `id` at most (iterative: a game has thousands). */
+function heights(children: ReadonlyMap<string, Entry[]>, from: string, epoch: number, memo: Map<string, number>): number {
+  const stack: [string, boolean][] = [[from, false]];
+  while (stack.length) {
+    const [id, done] = stack.pop()!;
+    if (memo.has(id)) continue;
+    const next = (children.get(id) ?? []).filter((e) => e.epoch === epoch);
+    if (done) memo.set(id, next.reduce((m, e) => Math.max(m, 1 + memo.get(e.id)!), 0));
+    else {
+      stack.push([id, true]);
+      for (const e of next) if (!memo.has(e.id)) stack.push([e.id, false]);
+    }
+  }
+  return memo.get(from)!;
+}
+
 /** The branch that is the game now. Starts and rewinds begin an epoch; the greatest (epoch, author,
  * id) of those whose history is complete wins, so every peer with the same entries picks the same
- * one. Then its answers, in order (of two at one place, the smaller id: section 7, double writer). */
+ * one. Then its answers, in order. Of two at one place (section 7, double writer), the one more
+ * answers follow wins, then the smaller id: an answer a page forgot and wrote again, reaching the
+ * table late, doesn't undo what was played after the second. */
 export function current(all: ReadonlyMap<string, Entry>): Branch | null {
   const children = new Map<string, Entry[]>();
   const roots: Entry[] = [];
@@ -67,8 +85,11 @@ export function current(all: ReadonlyMap<string, Entry>): Branch | null {
     const path = pathTo(all, root.id);
     if (!path) continue;
     let tip = root.id;
+    const memo = new Map<string, number>();
     for (;;) {
-      const next = (children.get(tip) ?? []).filter((e) => e.epoch === root.epoch).sort((a, b) => text(a.id, b.id))[0];
+      const here = (children.get(tip) ?? []).filter((e) => e.epoch === root.epoch);
+      const height = (e: Entry) => (here.length > 1 ? heights(children, e.id, root.epoch, memo) : 0);
+      const next = here.sort((a, b) => height(b) - height(a) || text(a.id, b.id))[0];
       if (!next) return { path, tip, epoch: root.epoch };
       path.push(next);
       tip = next.id;

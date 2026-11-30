@@ -10,9 +10,13 @@ const [name, n] = process.argv.slice(2);
 if (name) {
   if (!SCENARIOS[name]) throw new Error(`no scenario ${name}: ${Object.keys(SCENARIOS).join(', ')}`);
   console.log('seed peers converged entries answers double undone lost why');
-  for (let seed = 1; seed <= Number(n ?? 12); seed++) {
+  // `SEED=19 TRACE=1`: one seed, with what happened.
+  const seeds = process.env.SEED ? [Number(process.env.SEED)] : Array.from({ length: Number(n ?? 12) }, (_, i) => i + 1);
+  for (const seed of seeds) {
     const peers = 2 + (seed % 3);
-    const o = await new World({ seed, peers, play: 90_000, faults: faults(name) }).run();
+    const w = new World({ seed, peers, play: 90_000, faults: faults(name) });
+    if (process.env.TRACE) w.trace = (l) => console.log(l);
+    const o = await w.run();
     console.log(seed, peers, o.converged, o.entries, o.answers, o.doubleWriters, o.undone, o.lost.length, o.why);
   }
 } else {

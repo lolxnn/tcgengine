@@ -25,6 +25,8 @@ export interface Faults {
   rewindEvery: number;
   /** Chance a page reloads right after answering, while the answer is being saved. */
   reloadAfterAnswer: number;
+  /** Players answer before their page has caught up (to show what waiting prevents). */
+  unready?: boolean;
   /** A player's time to answer; a reloaded page's time to load; a connection's time to come up. */
   think: [number, number];
   load: [number, number];
@@ -150,6 +152,7 @@ class Peer {
   saved: Uint8Array[] = [];
   /** Which side of a split it is on. */
   side = 0;
+  wasReady = false;
   constructor(user: string) {
     this.user = user;
   }
@@ -168,7 +171,7 @@ function rootOf(all: ReadonlyMap<string, Entry>, id: string): string {
 export class World {
   now = 0;
   readonly peers: Peer[];
-  readonly bytes: Record<Kind, number> = { update: 0, have: 0 };
+  readonly bytes: Record<Kind, number> = { update: 0, have: 0, diff: 0 };
   #q = new Queue();
   #r: () => number;
   #s: Scenario;
@@ -189,6 +192,12 @@ export class World {
     this.#f = s.faults;
     this.#r = rng(s.seed);
     this.peers = Array.from({ length: s.peers }, (_, i) => new Peer(`p${i}`));
+  }
+
+  /** What happens, for a failing seed (the report's TRACE=1). */
+  trace: ((line: string) => void) | null = null;
+  #trace(line: string): void {
+    this.trace?.(`${(this.now / 1000).toFixed(3).padStart(8)}  ${line}`);
   }
 
   random = (): number => this.#r();
@@ -251,6 +260,7 @@ export class World {
     const [lp, lq] = [p.life, q.life];
     this.at(this.#between(this.#f.connect), () => {
       if (p.life !== lp || q.life !== lq || !p.sync || !q.sync || p.side !== q.side || p.links.has(q.user)) return;
+      this.#trace(`${p.user}-${q.user} connected`);
       p.links.add(q.user);
       q.links.add(p.user);
       p.sync.joined(q.user);
@@ -259,16 +269,21 @@ export class World {
   }
 
   #disconnect(p: Peer, q: Peer): void {
-    p.links.delete(q.user);
-    q.links.delete(p.user);
+    if (p.links.delete(q.user)) p.sync?.left(q.user);
+    if (q.links.delete(p.user)) q.sync?.left(p.user);
   }
 
   /** The page loads: the saved document, the room joined, connections made, play. */
   async #open(p: Peer): Promise<void> {
     const life = p.life;
-    const sync = await Sync.open(this.#store(p), (k, d, to) => this.#send(p, k, d, to), { random: this.random });
+    const sync = await Sync.open(this.#store(p), (k, d, to) => this.#send(p, k, d, to), {
+      random: this.random,
+      later: (ms, f) => this.at(ms, () => p.life === life && f()),
+    });
     if (p.life !== life) return;
     p.sync = sync;
+    this.#trace(`${p.user} loaded ${sync.entries.size} entries`);
+    sync.onChange(() => sync.ready && !p.wasReady && ((p.wasReady = true), this.#trace(`${p.user} ready with ${sync.entries.size}`)));
     for (const id of sync.entries.keys()) this.#hold(p, id);
     sync.entries.observe((ev) => ev.keysChanged.forEach((id) => this.#hold(p, id)));
     sync.onChange(() => this.#look(p));
@@ -306,6 +321,8 @@ export class World {
   /** The page goes; it comes back after a while, with what it had saved (or nothing: `wipe`). */
   #reload(p: Peer, wipe: boolean): void {
     if (!p.sync) return;
+    this.#trace(`${p.user} ${wipe ? 'loses its storage' : 'reloads'}`);
+    p.wasReady = false;
     p.life++;
     p.sync.destroy();
     p.sync = null;
@@ -320,6 +337,7 @@ export class World {
   /** A player whose seat decides answers; the first page starts the game. */
   #act(p: Peer): void {
     const s = p.sync!;
+    if (!s.ready && !this.#f.unready) return;
     const b = current(view(s));
     if (!b) {
       // (Once: a page that lost its storage starting another game is the lobby's business.)
@@ -331,6 +349,7 @@ export class World {
     if (start.seats![decider] !== p.user) return;
     const e: Entry = { id: this.#id(), parent: b.tip, epoch: b.epoch, author: p.user, kind: 'answer', seat: decider, option: Math.floor(this.#r() * 4), human: true };
     if (!allowed(e, start, decider)) return;
+    this.#trace(`${p.user} answers ${e.id.slice(0, 6)} after ${b.tip.slice(0, 6)} (#${b.path.length})`);
     s.write(e);
     if (this.#r() < this.#f.reloadAfterAnswer) this.at(this.#between([0, this.#f.save[1]]), () => this.#reload(p, false));
   }

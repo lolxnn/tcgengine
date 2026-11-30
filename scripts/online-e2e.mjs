@@ -110,6 +110,8 @@ const main=async()=>{
  const feed=async(n)=>{ let k=0; for(let i=0;i<400&&k<n;i++){ k+=(await B.move().catch(()=>0))||0; if(!(await A.info()).trouble) await A.move().catch(()=>0); await sleep(40) } return k }
  await A.ev('window.__corrupt=1'); ok(await feed(8)>3,'B moved'); await sleep(3000); ok(await A.ev('window.__corrupt===0'),'(the wrong hash was seen)'); await same('one wrong hash: healed by rebuilding')
  await A.ev('window.__corrupt=1000000'); await feed(4); await sleep(4000); const tr=await A.info(); console.log('lasting desync ->',tr.trouble); ok(/differ/.test(tr.trouble),'a lasting desync is shown')
+ // the board is locked meanwhile (netcode review 2): an answer would run the engine ahead of the history
+ ok(await A.ev("tcg.game.held==='trouble'&&tcg.game.locked"),'the board is locked while out of step'); const e1=(await A.info()).entries; await A.move().catch(()=>{}); await sleep(400); ok((await A.info()).entries===e1,'no answer is taken while out of step')
  await A.ev('window.__corrupt=0'); await A.ev('tcg.online.rewindBy(2)'); await sleep(1500); await same('after the rewind, both agree'); const ee=(await A.info()).entries; console.log('moves',await play(30)); ok((await A.info()).entries>ee+5,'and play on'); await same('end')
  console.log('errors',(await A.info()).errs,(await B.info()).errs, 'ui',(await A.info()).uierr,(await B.info()).uierr)
 }

@@ -60,6 +60,9 @@ export interface Remote {
   /** Back from history mode. */
   back(): void;
   panicked(): void;
+  /** Why this page can't answer now: it is catching up with the room (multiplayer.md section 5), or
+   * the game is in trouble, where only a rewind goes on (section 7); '' when it can. */
+  held(): '' | 'catching-up' | 'trouble';
 }
 
 class Game {
@@ -140,8 +143,10 @@ class Game {
   othersDecide = $derived(
     !!this.state?.pending && !!this.remote && (!this.remote.playing || this.state.pending.decider !== this.remote.seat),
   );
+  /** Online: why this page can't answer at all now (Remote.held). */
+  held = $derived(this.remote?.held() ?? '');
   /** The page can't answer the pending decision. */
-  locked = $derived(this.computerDecides || this.othersDecide);
+  locked = $derived(this.computerDecides || this.othersDecide || !!this.held);
 
   /** Watch mode: the computer plays both seats, game after game. */
   watch = $state<{ paused: boolean; games: number; speed: number; crash: string } | null>(null);
@@ -382,7 +387,9 @@ class Game {
     if (!this.state || this.history) return;
     const remote = this.remote;
     const rewind = REWIND.test(command);
-    if (remote && !rewind && this.othersDecide) return;
+    if (remote && !rewind && (this.othersDecide || this.held)) return;
+    // Trouble's way back is a rewind; while catching up, not even that (its epoch could be stale).
+    if (remote && this.held === 'catching-up') return;
     if (remote && /^(redo|jump|before)\b/.test(command)) return this.showError('Online, only undo rewinds (for everyone).');
     try {
       this.#run(command, rewind, remote);

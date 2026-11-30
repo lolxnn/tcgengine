@@ -36,10 +36,12 @@ Netcode isn't ours. Checked 2026-11-25 (npm registry and the libraries' document
 | Rooms, signalling, WebRTC mesh, requests, chunking, TURN | **Trystero** 0.27.0 (2026-11-11, MIT), about 46 KB compressed |
 | Identity (a verified user id, kept over reloads, one for two tabs), the lobby's state, presence | Trystero (`userId`, `makeState`, `makeUserState`) |
 | Merging the history in any order, with gaps and repeats, and catching up from a peer | **Yjs** 13.6.33 (2026-09-23, MIT) |
-| Saving it in the browser | **y-indexeddb** 9.0.12 (2023: small and stable; replaceable) |
+| Saving it in the browser | ours since 2026-11-30 (`net/store.ts`, about 50 lines, in y-indexeddb's layout): y-indexeddb (9.0.12) gave no way to wait for a write, and the guarantee's "saved, then sent" needs one |
 
 Ours: what an entry is, which branch is current (section 4), `allowed` (section 6), the recovery ladder
-(section 7), and about a page that carries Yjs updates over Trystero's actions.
+(section 7), and about a page that carries Yjs updates over Trystero's actions. The replication
+(`net/sync.ts`: the document, the store, the messages, catching up) knows neither the network nor
+IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
 
 - **The relay is Trystero's `ws-relay`**, in the small Node server that serves the page (`Dockerfile`,
   `web/server.mjs`, `/relay`). A build without one (`VITE_RELAY` unset, as `scripts/web.sh` makes) uses
@@ -172,7 +174,11 @@ usually only its tail is sent. Measured 2026-11-25, natively,
 in random games: 4,000 answers of a two-seat game are about 14 KB; replaying 3,500–6,000 answers of a
 four-seat game took 0.4–1.5 s; the state hash takes 0.04 ms, so it goes with every entry.
 
-A peer answers nothing until it has synchronized.
+A peer answers nothing until it has synchronized. Built 2026-11-30 (`sync.ts`): a page that loads
+asks each peer that connects for what it misses (`have`, answered by `diff`); it is caught up once
+every peer connected has answered, or after 5 s with nobody there, and until then its board is
+locked (`Remote.held`) and it writes nothing, not even a rewind. A page that lost its storage can
+still miss what only a peer not yet connected holds; section 7, double writer, settles that.
 
 ## 6. Permissions
 
@@ -188,7 +194,8 @@ drop a player, clocks) are added there, and nowhere else.
 | **Desync** (a state hash differs) | The recovery ladder below |
 | **Engine panic, own answer** | It was never sent: rebuild the engine, choose again; a report is saved |
 | **Engine panic, another's answer** (it worked for its writer) | The recovery ladder below |
-| **Double writer** (two tabs, or a reload that answers again) | A tab lock; an entry is saved before it is sent; a peer synchronizes before answering. If it still happens, both answers are kept as branches, and any player's rewind (a new epoch) settles it |
+| **Double writer** (two tabs, or a reload that answers again) | A tab lock; an entry is saved before it is sent; a peer synchronizes before answering. If it still happens (a page that lost its storage, section 5), both answers are kept, and the one more answers follow is current (then the smaller id): the forgotten answer, arriving late, never undoes what the table played after the second. Any player's rewind (a new epoch) can go back to the other |
+| **The game out of step** (`online.trouble`: a desync that a rebuild didn't heal, an answer that can't be applied) | The board is locked (`Remote.held`): an answer would run this engine ahead of the history. A rewind is the way on |
 | **Reload, crash** | The history in IndexedDB (y-indexeddb) after each entry; rejoin by replay |
 | **Storage lost or refused** (a private window, eviction) | The other peers' copies; the page asks for persistent storage and says when it has none |
 | **Everyone leaves** | Any one of them reopens the room from its saved history; the link stays the same |
@@ -216,8 +223,14 @@ and the STUN server's operator sees theirs.
 ## 8. Where it lives
 
 - `web/src/net/`: the history's rules (pure functions from the set of entries to the current branch, and
-  `allowed`), the recovery ladder, and the module that reaches Trystero and Yjs. The rules have no I/O
-  and are tested in Node over simulated peers.
+  `allowed`: `history.ts`), the replication (`sync.ts`), the recovery ladder (`online.svelte.ts`), and
+  the modules that reach Trystero (`room.ts`) and IndexedDB (`store.ts`). The rules and the replication
+  have no I/O and are tested in Node over simulated peers (`net/sim/`, 2026-11-30): seeded, on a virtual
+  clock, through loss, repeats, reordering, splits, reloads, lost storage, racing rewinds and reloads
+  while saving; every peer must end on the same branch with the same entries, nothing received lost, no
+  double writer but after lost storage. `npm run test:net` (in the commit gate when `web/src` changed);
+  `node src/net/sim/report.ts` measures a long game (sizes, idle traffic, a rejoin);
+  `node src/net/sim/report.ts SCENARIO`, and `SEED=n TRACE=1`, one seed's events.
 - `tcg-play`: the n-seat session.
 - `web/`: the lobby, the board.
 
