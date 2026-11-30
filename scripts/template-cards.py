@@ -3,6 +3,16 @@
 
     scripts/template-cards.py [--reuse] [--top N] [--write] [--list NAME]
     scripts/template-cards.py --selftest
+    scripts/template-cards.py --draft NAME… | --draft --file NAMES   drafts for an agent (target/drafts/)
+    scripts/template-cards.py --line-selftest    drafts of converted abilities: coverage and precision
+    scripts/template-cards.py --two-ways         ability texts converted cards say with different code
+
+Drafts (toolchain step 6): each ability whose code is known is filled in under its Oracle text, the
+others are a `; TODO` line, in target/drafts/, never cards/oracle. A text is known when it is a keyword
+of the tables, when two converted cards or more have it and all say it the same way, or from its
+shape's template (three cards or more, all given back by it); never from one example, never a text
+linked to another ability (607). Filled-in lines are reviewed like the rest: they stay in the blind
+check.
 
 Considers the in-scope cards (target/corpus/cards.jsonl) not played, not named by an open or
 quarantined gap, with the normal layout (--top: of EDHREC rank N or better). A card qualifies when
@@ -94,6 +104,8 @@ LINKED_CODE = re.compile(r'\((linked|chosen|remember|grant-own|hidden|exile-link
 
 
 LEARNED_BY_SHAPE = collections.defaultdict(set)
+# (ability text, code) -> the card files that say it so: for the report of texts written two ways.
+WHERE = collections.defaultdict(list)
 
 
 def groups(text):
@@ -153,6 +165,7 @@ def learn():
                     or LINKED.search(key) or LINKED_CODE.search(b)):
                 continue
             found[key][b] += 1
+            WHERE[(key, b)].append(os.path.basename(path))
     for key in found:
         LEARNED_BY_SHAPE[shape(key)[0]].add(key)
     return found
@@ -232,6 +245,132 @@ def pick(learned, key, but=None, shapes=None):
     if any(v not in s and len(s) < 3 for v, s in zip(values, seen)):
         return None
     return fill(t, values)
+
+
+def pick_strict(learned, key, but=None, shapes=None):
+    """`pick` as a draft for an agent may use it (toolchain step 6): a text is filled in only when at
+    least two converted cards have it and every one says it with the same code (one example could be
+    the wrong one), or from its shape's template (three cards or more, every one given back by it).
+    `but`: one card's own block doesn't count (the self-test)."""
+    have = collections.Counter((learned or {}).get(key, {}))
+    if but in have:
+        have[but] -= 1
+    codes = [b for b, n in have.items() if n > 0]
+    if len(codes) == 1 and have[codes[0]] >= 2:
+        return codes[0]
+    if codes:
+        return None
+    return pick(None, key, None, shapes)
+
+
+def draft(c, learned, shapes):
+    """A draft of a card for an agent to complete: the fields, then each ability's Oracle text, with its
+    code under it when a keyword or `pick_strict` knows it, else a TODO line. (lines, known, total)."""
+    # (A power or toughness that isn't a number, `*`: left to the agent.)
+    out = fields(c) or (fields({**c, 'power': '0', 'toughness': '0'}) or []) + ['  ; TODO: the power and toughness']
+    known = total = 0
+    for g in groups(c.get('oracle_text') or ''):
+        bare = re.sub(r'\s*\([^()]*\)', '', g[0]).strip()
+        if not bare:
+            continue
+        total += 1
+        out += [f'  ; {line}' for line in g]
+        ks = [keyword(k) for k in split(bare)] if len(g) == 1 else [None]
+        body = ['  ' + x for k in ks for x in k] if all(ks) else None
+        if body is None:
+            key = normal(g, c['name'])
+            b = None if LINKED.search(key) else pick_strict(learned, key, None, shapes)
+            body = b.split('\n') if b else None
+        if body:
+            known += 1
+            out += body
+        else:
+            out.append('  ; TODO: write this ability')
+    return out, known, total
+
+
+def same_meaning(a, b, types='instant'):
+    """Whether two blocks of ability code compile to the same IR (binding names and prelude selectors
+    don't count), each as the one ability of a test card of these types."""
+    tmp = os.path.join(ROOT, 'target/template-selftest')
+    os.makedirs(tmp, exist_ok=True)
+    out = []
+    for i, body in enumerate((a, b)):
+        p = os.path.join(tmp, f'meaning-{i}.card')
+        with open(p, 'w') as f:
+            f.write(f'(card "Test" (types {types})\n{body})\n')
+        r = subprocess.run(['./target/release/tcg', 'ir', p], cwd=ROOT, capture_output=True, text=True, timeout=60)
+        out.append(r.stdout if 'error' not in r.stdout[:200] else None)
+    return out[0] is not None and out[0] == out[1]
+
+
+def line_selftest():
+    """Each ability of each converted card drafted from the other cards' lines: how many a draft fills
+    in (coverage), and how many of those are the card's own code (precision; each one that isn't is
+    listed)."""
+    learned = learn()
+    shapes = templates(learned)
+    cards = {c['id']: c for c in corpus.load()}
+    filled = right = total = 0
+    wrong = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'cards/oracle/*.card'))):
+        c = cards.get(os.path.basename(path).rsplit('--', 1)[1][:-5])
+        if not c or c['layout'] != 'normal' or len(c['faces']) != 1:
+            continue
+        bs = blocks(path)
+        for i, (text, body) in enumerate(bs):
+            b = '\n'.join(body).rstrip()
+            if i == len(bs) - 1 and b.endswith(')'):
+                b = b[:-1].rstrip()
+            key = normal(text, c['name'])
+            if not b or LINKED.search(key) or all(keyword(k) for k in split(key)):
+                continue
+            total += 1
+            use = shapes
+            if (learned.get(key) or {}).get(b):
+                near = {k: v for k, v in learned.items() if k in LEARNED_BY_SHAPE.get(shape(key)[0], ())}
+                use = templates(near, (key, b))
+            got = pick_strict(learned, key, b, use)
+            if got is None:
+                continue
+            filled += 1
+            types = ' '.join(w.lower() for w in c['type_line'].partition(' — ')[0].split()
+                             if w.lower() in ('artifact', 'creature', 'enchantment', 'land', 'planeswalker',
+                                              'instant', 'sorcery', 'battle'))
+            if got == b or same_meaning(got, b, types or 'instant'):
+                right += 1
+            else:
+                wrong.append((os.path.basename(path), key))
+    print(f'{total} abilities (keywords aside): a draft fills in {filled} ({100 * filled / max(total, 1):.1f}%), '
+          f'{right} of them meaning what the card\'s own code means, by compiled IR '
+          f'({100 * right / max(filled, 1):.2f}%)')
+    for f, k in wrong:
+        print(f'  differs in meaning: {f}: {k[:100]}')
+
+
+def two_ways():
+    """Ability texts that converted cards say with code of different meaning (by compiled IR): each is
+    two readings of the text, at least one of them wrong, or a case the text alone doesn't settle.
+    Texts written differently with the same meaning are counted, not listed."""
+    learned = learn()
+    n = same = 0
+    for key, bodies in sorted(learned.items()):
+        if len(bodies) < 2:
+            continue
+        ways = bodies.most_common()
+        top = ways[0][0]
+        differ = [(b, k) for b, k in ways[1:] if not same_meaning(top, b, 'creature')]
+        if not differ:
+            same += 1
+            continue
+        n += 1
+        print(f'## {key}')
+        for b, count in [(top, ways[0][1])] + differ:
+            files = WHERE[(key, b)]
+            print(f'  {count}x ({", ".join(files[:3])}{", …" if len(files) > 3 else ""}):')
+            print('    ' + b.strip().replace('\n', '\n    '))
+    print(f'{n} ability texts said with different meanings (listed); {same} more written differently with '
+          f'the same meaning')
 
 
 def one_spell(out):
@@ -366,6 +505,40 @@ def selftest():
 def main():
     if '--selftest' in sys.argv:
         return selftest()
+    if '--line-selftest' in sys.argv:
+        return line_selftest()
+    if '--two-ways' in sys.argv:
+        return two_ways()
+    if '--draft' in sys.argv:
+        # Drafts for an agent: target/drafts/<stem>.card, never cards/oracle (a card with a TODO line would
+        # compile as a smaller card).
+        names = sys.argv[sys.argv.index('--draft') + 1:]
+        if names[:1] == ['--file']:
+            names = [l.strip() for l in open(names[1]) if l.strip() and not l.startswith('#')]
+        want = set(names)
+        learned = learn()
+        shapes = templates(learned)
+        out_dir = os.path.join(ROOT, 'target/drafts')
+        os.makedirs(out_dir, exist_ok=True)
+        known = total = 0
+        found = set()
+        for c in scryfall_bulk.records('oracle_cards'):
+            if c.get('name') not in want or c['layout'] != 'normal':
+                continue
+            found.add(c['name'])
+            lines, k, t = draft(c, learned, shapes)
+            known += k
+            total += t
+            path = os.path.join(out_dir, f'{imp.slug(c["name"])}--{c["oracle_id"]}.card')
+            # (A last line that is a comment would swallow the card's closing parenthesis.)
+            close = '\n)\n' if lines[-1].lstrip().startswith(';') else ')\n'
+            with open(path, 'w') as f:
+                f.write('\n'.join(lines) + close)
+            print(f'{k}/{t} abilities filled in: target/drafts/{os.path.basename(path)}')
+        for n in sorted(want - found):
+            print(f'not drafted (unknown name, or not the normal layout): {n}')
+        print(f'{known} of {total} abilities filled in')
+        return
     blocked = set()
     for l in open(os.path.join(ROOT, 'cards/gaps.tsv')):
         f = l.rstrip('\n').split('\t')

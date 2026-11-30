@@ -60,6 +60,14 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
    `layout: art_series`) aren't cards: don't import or convert them.
 2. **Rulings** are in `cards/rulings/` (same file name) when there are any: read them, they
    settle interactions the text leaves implicit.
+   **Start from a draft** when the card has lines converted cards already say:
+   `python3 -I scripts/template-cards.py --draft "Card Name" …` (or `--draft --file NAMES`) writes
+   `target/drafts/<stem>.card`: the fields, each ability's Oracle text, and under it the code when two
+   converted cards or more say that text the same way (or its shape's template does, from three), else
+   `; TODO: write this ability`. Copy it to `cards/oracle/`, write every TODO, and read the filled-in
+   lines against the card's own text and rulings like any other: a draft is right about 99.8% of the
+   time (`--line-selftest`), not always. Never leave a TODO in a card: it would compile as a smaller
+   card.
 3. **Output** `cards/oracle/<same stem>.card`, one card per file, header first, then the Oracle
    text as comments, each followed by its code (as in the examples of section 4). Reminder text
    (in parentheses) is ignored; rules come from the Oracle text. Vanilla cards and basic lands
@@ -570,7 +578,8 @@ The coordinator then:
   a copy without them (`scripts/census-blind.py`; the list leaves out every card of the batch, and the
   agent looks forms up with `lang-ref.py --cards COPY NAME`, whose examples come from that copy; it may
   read the compiler and `docs/language-reference.md`, which hold no card); compare with `tcg ir` and judge each difference by
-  the rules. Search the pool for the pattern of each mistake found, and make it a rule of
+  the rules. The blind agent writes from scratch, **never from a draft**: a line filled in by a draft
+  in both conversions would agree with itself, and a wrong draft would go unseen. Search the pool for the pattern of each mistake found, and make it a rule of
   `scripts/card-lint.py` when it can be seen mechanically.
 - `scripts/check.sh commit` (the test-loop skill): random games over the whole pool exercise
   every playable card, and the XMage ratchet checks that no passing test was lost.

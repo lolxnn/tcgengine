@@ -445,11 +445,22 @@ In order, each with what makes it done:
      - the gate step "card layout" keeps the corpus formatted.
    - Not done: a canonical option order (some forms read options by position: a separate change, checked
      by the IR), `tcg expand`, the prelude split into modules.
-6. **The index and pre-fill.**
-   - Per ability: its Oracle sentence, forms and IR hash. The hash groups one sentence written two ways.
-   - Pre-fill only for templates repeated with identical code, every number, mana symbol and name mapping to one
-     place.
-   - Pre-filled lines stay in the blind check.
+6. **The index and pre-fill: done 2026-12-01.**
+   - The index agents query is the language server's: Oracle sentences as workspace symbols, every use of a form
+     as references (step 4).
+   - **Drafts** (`scripts/template-cards.py --draft NAME…`, in `target/drafts/`, never `cards/oracle/`): each
+     ability's code is filled in when it is a keyword, when two converted cards or more say its text and all
+     the same way, or from its shape's template (three cards or more, every one given back, numbers, mana and
+     colors each mapping to one place). Otherwise it is a TODO line. Never a text linked to another ability
+     (607).
+   - **Measured** by `--line-selftest`, each converted ability drafted with its own card hidden:
+     - drafts fill in 38.3% of the 11,030 non-keyword abilities;
+     - 99.79% of those mean what the card's own code means, by compiled IR.
+   - **`--two-ways`**: texts converted cards say with code of different meaning, by IR (14; 28 more only
+     written differently). Most are one text shared by cards whose code rightly differs, or the same meaning in
+     another IR (`and` in another order). To review: Mind Rake's discard choice is `:hidden`, Mind Rot's isn't.
+   - The blind check converts from scratch, never from a draft (card-conversion skill), so drafted lines are
+     checked too.
 7. **The conversion batch as the measurement.**
    - About 200 cards: snow, power-up and earthbend, plus the 95 left from `gaps-2`; Wonder Man, Kang and Hulk's
      pieces with them.
