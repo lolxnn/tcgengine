@@ -1,6 +1,9 @@
 /target
-# The Zed extension's own build (tools/zed-card, built by Zed or cargo check there).
+# The Zed extension's own build (tools/zed-card, built by Zed or cargo there): its target, the grammar
+# Zed checks out, and the compiled extension.
 /tools/zed-card/target
+/tools/zed-card/grammars
+/tools/zed-card/extension.wasm
 # Scryfall bulk downloads are cached in target/scryfall/ (scripts/scryfall_bulk.py).
 /data
 # macOS Finder metadata.
