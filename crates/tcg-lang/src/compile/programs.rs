@@ -112,17 +112,27 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         cx.shares.push((bind, s));
         s
     });
-    // (… :one-each controller|owner): "for each player, up to one target … that player controls".
-    let one_each = match named.get("one-each").copied().flatten().map(|v| atom(v, "controller or owner")).transpose()? {
+    // (… :one-each controller|owner): "for each player, up to one target … that player controls
+    // (owns)"; `different-controllers`: "… controlled by different players" (Protector of the
+    // Wastes). 608.2b: each target's player as it was targeted is kept (`whose`), for the recheck.
+    let one_each = match named
+        .get("one-each")
+        .copied()
+        .flatten()
+        .map(|v| atom(v, "controller, owner or different-controllers"))
+        .transpose()?
+    {
         None => 0,
         Some("controller") => 1,
         Some("owner") => 2,
-        Some(_) => return err(f, ":one-each controller | owner"),
+        Some("different-controllers") => 3,
+        Some(_) => return err(f, ":one-each controller | owner | different-controllers"),
     };
+    let whose = (one_each != 0).then(|| cx.bind(&format!("{name}%whose"), Ty::Players, BindKind::Result));
     let total = total_option(&named, f, cx)?;
     // An unknown option was once silently dropped (`:if` on Unstable Footing's target).
     named.finish(f)?;
-    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each, total })
+    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each, whose, total })
 }
 
 /// Header forms first (targets, additional costs), then the body.

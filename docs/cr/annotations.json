@@ -2562,9 +2562,10 @@
     {
       "rule": "608.2b",
       "status": "implemented",
-      "reasoning": "A spell or ability whose chosen targets are all illegal doesn't resolve, also when every slot is 'up to' (it resolved until 2026-11-24); with no target chosen it resolves (115.6).",
+      "reasoning": "A spell or ability whose chosen targets are all illegal doesn't resolve, also when every slot is 'up to' (it resolved until 2026-11-24); with no target chosen it resolves (115.6). One target for each player (:one-each, Target::whose keeps each target's player as targeted): illegal if no longer that player's; 'controlled by different players' (:one-each different-controllers): illegal if its controller changed and it now shares one with another target (the owner's decision 2026-11-30; the CR doesn't say). Test k9_pieces_2::one_target_for_each_player_is_rechecked.",
       "code": [
-        "crates/tcg-kernel/src/cast/resolve.rs"
+        "crates/tcg-kernel/src/cast/resolve.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
       ],
       "tags": [
         "k2"

@@ -486,13 +486,7 @@ impl Game {
                     // "For each player, up to one target that player controls (owns)": not one whose
                     // player already has a target in this slot.
                     if t.one_each != 0 {
-                        let whose = |x: &TargetChoice| match x {
-                            TargetChoice::Object(o) => self
-                                .state
-                                .object(*o)
-                                .map(|ob| if t.one_each == 2 { ob.owner } else { self.controller(*o) }),
-                            TargetChoice::Player(p) => Some(*p),
-                        };
+                        let whose = |x: &TargetChoice| self.target_whose(t.one_each, x);
                         let taken: Vec<PlayerId> = c.picked.iter().filter_map(whose).collect();
                         among.retain(|x| whose(x).is_none_or(|p| !taken.contains(&p)));
                     }
@@ -789,6 +783,17 @@ impl Game {
         }
     }
 
+    /// 601.2c, 608.2b: the player a target of a `:one-each` slot belongs to: its owner (2), else its
+    /// controller; a player target, that player.
+    pub(crate) fn target_whose(&self, one_each: u8, x: &TargetChoice) -> Option<PlayerId> {
+        match x {
+            TargetChoice::Object(o) => {
+                self.state.object(*o).map(|ob| if one_each == 2 { ob.owner } else { self.controller(*o) })
+            }
+            TargetChoice::Player(p) => Some(*p),
+        }
+    }
+
     /// 601.2c–d: a multi-target slot is complete: bind its targets, then its division.
     pub(super) fn finish_slot(&mut self, mut c: Box<CastFrame>, object: ObjectId) -> Next {
         let t = self.frame_targets(&c)[c.slot as usize].clone();
@@ -796,6 +801,11 @@ impl Game {
         let slot = c.slot;
         c.slot += 1;
         let mut events = vec![Event::Bound { object, slot: t.bind.0, value: Value::Targets(picked.clone()) }];
+        // 608.2b: whose each target was as it was targeted, for the recheck on resolution.
+        if let Some(w) = t.whose {
+            let whose = picked.iter().map(|x| self.target_whose(t.one_each, x).unwrap_or(c.player)).collect();
+            events.push(Event::Bound { object, slot: w.0, value: Value::Players(whose) });
+        }
         if let (Some(q), Some(sh)) = (&t.divide, t.shares) {
             let this = if c.ability.is_some() { c.from } else { object };
             let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();

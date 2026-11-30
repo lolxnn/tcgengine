@@ -291,6 +291,7 @@ impl Game {
                 mode: None,
                 count: None,
                 one_each: 0,
+                whose: None,
                 total: None,
             }],
             _ => self
@@ -312,6 +313,7 @@ impl Game {
                         mode: None,
                         count: None,
                         one_each: 0,
+                        whose: None,
                         total: None,
                     }]
                 })

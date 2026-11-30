@@ -129,9 +129,10 @@ the engine can express far more cards than are written.
    on kicker: the other cards of `prose/kicker-dependent-target` may too. Ranks 1,652–1,819 (`edhrec-1652`): 84 of 100;
    conversion 589,000, blind check of 14 174,000 and 60 scenarios 390,000 (one wrong card, The Scarab God, which copied
    the card in the graveyard it had left: the blind form was right). Fixed: a copy's new targets could repeat "another
-   target" (707.10c); restricted mana already in the pool didn't count for the largest X (106.6). Open: one target for
-   each player (`:one-each`) isn't checked again on resolution (608.2b): Protector of the Wastes, and "for each opponent"
-   cards when a target changes hands between opponents; tokens' names leave out "Token" (111.4); with Nissa, Who Shakes
+   target" (707.10c); restricted mana already in the pool didn't count for the largest X (106.6). (One target for
+   each player, `:one-each`, rechecked on resolution since 2026-11-30, 608.2b: a target no longer its player's is
+   illegal; for Protector of the Wastes' "controlled by different players", `:one-each different-controllers`, the one
+   whose controller changed and now shares one, the owner's decision.) Open: tokens' names leave out "Token" (111.4); with Nissa, Who Shakes
    the World, an opponent is offered spells their Forests can't pay for. Ranks 1,820–2,000 (`edhrec-1820`, the last of
    the top 2,000): 108 of 120; conversion 735,000, blind check of 14 188,000, 68 scenarios 364,000 and two more. Fixed:
    what is attached and no longer an Aura, Equipment or Fortification becomes unattached (704.5p; closes

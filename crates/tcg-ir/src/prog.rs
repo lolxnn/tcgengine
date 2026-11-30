@@ -1007,8 +1007,14 @@ pub struct Target {
     /// with X = 0 it has no targets, 115.1).
     pub count: Option<(Expr, bool)>,
     /// 601.2c: "for each player, up to one target … that player controls (or owns)": no two
-    /// targets with the same controller (1) or owner (2); 0: no such rule.
+    /// targets with the same controller (1) or owner (2); "controlled by different players" (3);
+    /// 0: no such rule.
     pub one_each: u8,
+    /// 608.2b: with `one_each`, the binding of each target's player as it was targeted (in the
+    /// targets' order). On resolution a target of 1 or 2 is illegal if it isn't that player's now;
+    /// of 3, if its controller changed and it now shares one with another target (the owner's
+    /// decision, 2026-11-30: the one that changed; the CR doesn't say).
+    pub whose: Option<Bind>,
     /// "Any number of target … with total mana value N or less": the targets' total stays at
     /// most N.
     pub total: Option<(TotalOf, Expr)>,
@@ -1055,6 +1061,9 @@ impl core::fmt::Debug for Target {
         }
         if self.one_each != 0 {
             d.field("one_each", &self.one_each);
+        }
+        if let Some(w) = &self.whose {
+            d.field("whose", w);
         }
         d.finish()
     }

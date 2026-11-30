@@ -32,6 +32,40 @@ fn counters(d: &Driver, o: ObjectId, kind: &str) -> u32 {
         .map_or(0, |x| x.counters.iter().filter(|(k, _)| k == kind).map(|(_, n)| *n).sum())
 }
 
+// ---- One target for each player, rechecked (608.2b) ------------------------------------------
+
+/// "For each player, … target creature that player controls": a target whose controller changed
+/// before resolution isn't that player's any more and is illegal (the spell, with no other target,
+/// doesn't resolve). "Creatures controlled by different players": the target that changed is illegal
+/// only if it now shares a controller with another target (the owner's decision, 2026-11-30), so
+/// here it is still exiled.
+/// CR: 608.2b, 601.2c
+#[test]
+fn one_target_for_each_player_is_rechecked() {
+    let src = r#"(card "Test Each" (cost {0}) (types instant)
+  (spell (target ts (permanents creature) :up-to 3 :one-each controller) (exile ts)))
+(card "Test Apart" (cost {0}) (types instant)
+  (spell (target ts (permanents creature) :up-to 2 :one-each different-controllers) (exile ts)))
+(card "Test Steal" (cost {0}) (types instant)
+  (spell (target t creature-permanent) (effect :forever (affect t (control you)))))"#;
+    for (spell, exiled) in [("Test Each", false), ("Test Apart", true)] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { hand: vec![spell, "Test Steal"], ..Spec::default() },
+            Spec { battlefield: vec!["Grizzly Bears"], ..Spec::default() },
+        );
+        let bears = named(&d, "Grizzly Bears").unwrap();
+        let o = d.find(P0, spell, false);
+        d.answer(Response::Cast(o));
+        d.answer(Response::Target(TargetChoice::Object(bears)));
+        // (The only creature: the slot closes, and the {0} spell is cast.)
+        assert_eq!(d.game.stack_len(), 1);
+        d.cast(P0, "Test Steal", &[TargetChoice::Object(bears)], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        assert_eq!(named(&d, "Grizzly Bears").is_none(), exiled, "{spell}");
+    }
+}
+
 // ---- Earthbend -------------------------------------------------------------------------------
 
 /// Pass priority, choosing `target` whenever it is offered as a target, until the stack is empty.

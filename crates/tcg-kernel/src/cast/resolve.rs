@@ -165,7 +165,29 @@ impl Game {
                 let kept: Vec<TargetChoice> = match &env[t.bind.0 as usize] {
                     Value::Targets(v) => {
                         untargeted &= v.is_empty() && t.min == 0;
-                        v.iter().copied().filter(|x| candidates.contains(x)).collect()
+                        // 608.2b, "for each player, … that player controls": a target that isn't its
+                        // player's now is illegal; "controlled by different players": one whose
+                        // controller changed and now shares one with another target (`Target::whose`).
+                        let was = t.whose.and_then(|w| match env.get(w.0 as usize) {
+                            Some(Value::Players(ps)) if ps.len() == v.len() => Some(ps.clone()),
+                            _ => None,
+                        });
+                        let now: Vec<Option<PlayerId>> = v.iter().map(|x| self.target_whose(t.one_each, x)).collect();
+                        v.iter()
+                            .enumerate()
+                            .filter(|&(i, x)| {
+                                candidates.contains(x)
+                                    && was.as_ref().is_none_or(|was| {
+                                        let changed = now[i] != Some(was[i]);
+                                        if t.one_each == 3 {
+                                            !(changed && now.iter().enumerate().any(|(j, p)| j != i && *p == now[i]))
+                                        } else {
+                                            !changed
+                                        }
+                                    })
+                            })
+                            .map(|(_, x)| *x)
+                            .collect()
                     }
                     _ => {
                         untargeted &= t.min == 0;
