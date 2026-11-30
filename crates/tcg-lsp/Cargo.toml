@@ -1,0 +1,14 @@
+[package]
+name = "tcg-lsp"
+description = "A language server for the card language (.card cards and prelude, .sx scenarios)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tcg-lsp"
+path = "src/main.rs"
+
+[dependencies]
+tcg-lang = { path = "../tcg-lang" }
+serde_json = "1"

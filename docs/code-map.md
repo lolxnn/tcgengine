@@ -195,9 +195,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `ability_with`, `ability_params`, `rule`, `cause_checked`
 - **`src/compile/exprs.rs`** (1076 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `zoned`, `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`, `source_pred`, `ok`
-- **`src/compile/mod.rs`** (861 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (867 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
-  - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `compile_card_inner`
+  - fns: `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `compile_card_inner`
 - **`src/compile/mods.rs`** (695 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (589 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
@@ -217,6 +217,15 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/reader.rs`** (288 lines): S-expression reader (ir-v2 §2): text → generic tree with byte spans.
   - types: `Span`, `Sx`, `ReadError`, `Comment`, `Owner`
   - fns: `span`, `atom`, `list`, `head`, `fmt`, `read`, `read_with_comments`, `attach`, `starting_at`, `closing`, `read_inner`, `reads_forms_atoms_strings_mana`, `comments_lead_the_form_after_them`, `errors_have_spans`
+
+### tcg-lsp
+
+- **`src/forms.rs`** (563 lines)
+- **`src/lib.rs`** (608 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
+  - types: `Loc`, `Sentence`, `Index`, `Server`, `Named`
+  - fns: `position`, `offset`, `range`, `range_json`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `set_root`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
+- **`src/main.rs`** (52 lines): `tcg-lsp`: the card language server over stdio (JSON-RPC with `Content-Length` framing).
+  - fns: `main`
 
 ### tcg-play
 

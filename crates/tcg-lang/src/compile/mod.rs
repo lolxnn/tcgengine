@@ -20,6 +20,12 @@ mod verbs;
 
 use {abilities::*, exprs::*, mods::*, patterns::*, prelude::*, programs::*, verbs::*};
 
+/// The options a shape names (`(destroy OBJECTS [:no-regenerate])` → `no-regenerate`), as the
+/// compiler reads them: for tools that complete or explain a form (the language server).
+pub fn shape_options(shape: &str) -> Vec<String> {
+    signature::parse(shape).options.into_iter().map(|(n, _)| n).collect()
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Error {
     pub message: String,

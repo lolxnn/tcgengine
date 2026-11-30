@@ -192,6 +192,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "tcg-lsp"
+version = "0.2.0"
+dependencies = [
+ "serde_json",
+ "tcg-lang",
+]
+
+[[package]]
 name = "tcg-play"
 version = "0.2.0"
 dependencies = [
