@@ -380,7 +380,11 @@ In order, each with what makes it done:
        unchanged: the errors it found were doc shapes behind the code (`spell :via`, `enchant player`,
        `activated :power-up`), now corrected.
      - Signatures, the core of step 2, came forward for this.
-   - Open: the reader attaches leading comments to the next form.
+   - **Lossless reader: done 2026-11-30.**
+     - `read_with_comments` keeps every comment with its span; `attach` gives each its owner: the form it
+       leads, or the list it trails. `Sx` is unchanged.
+     - A gate test (`tcg-lang` `lossless`) checks every card, scenario and the prelude: every byte is in a
+       form, a comment or whitespace, and every comment inside a form has an owner.
 2. **Signatures.**
    - The `//:` shape line becomes a formal signature (positional arguments, binders, typed options, exclusive
      groups), checked by the compiler against its own form.

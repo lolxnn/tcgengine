@@ -4,7 +4,7 @@ mod compile;
 pub mod reader;
 
 pub use compile::{Error, Prelude, compile_card};
-pub use reader::{Span, Sx, read};
+pub use reader::{Comment, Owner, Span, Sx, attach, read, read_with_comments};
 
 use tcg_ir::CardDef;
 

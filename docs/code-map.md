@@ -214,9 +214,9 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
   - fns: `load_prelude`, `compile_source`, `alloc_debug_has_renamed_word`, `line_col`
-- **`src/reader.rs`** (179 lines): S-expression reader (ir-v2 §2): text → generic tree with byte spans.
-  - types: `Span`, `Sx`, `ReadError`
-  - fns: `span`, `atom`, `list`, `head`, `fmt`, `read`, `reads_forms_atoms_strings_mana`, `errors_have_spans`
+- **`src/reader.rs`** (288 lines): S-expression reader (ir-v2 §2): text → generic tree with byte spans.
+  - types: `Span`, `Sx`, `ReadError`, `Comment`, `Owner`
+  - fns: `span`, `atom`, `list`, `head`, `fmt`, `read`, `read_with_comments`, `attach`, `starting_at`, `closing`, `read_inner`, `reads_forms_atoms_strings_mana`, `comments_lead_the_form_after_them`, `errors_have_spans`
 
 ### tcg-play
 

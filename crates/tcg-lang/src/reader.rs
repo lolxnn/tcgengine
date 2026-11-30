@@ -72,6 +72,89 @@ pub struct ReadError {
 const MAX_DEPTH: usize = 128;
 
 pub fn read(src: &str) -> Result<Vec<Sx>, ReadError> {
+    read_inner(src, None)
+}
+
+/// A `;` comment: its text after the `;` (one leading space dropped), and its span (`;` to the end of
+/// the line, the newline excluded).
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Comment {
+    pub text: String,
+    pub span: Span,
+}
+
+/// The forms and every comment. With the source, the forms' spans and the comments' spans cover every
+/// byte that isn't whitespace: nothing of the file is lost (toolchain step 1, `docs/ROADMAP.md`).
+pub fn read_with_comments(src: &str) -> Result<(Vec<Sx>, Vec<Comment>), ReadError> {
+    let mut comments = Vec::new();
+    let forms = read_inner(src, Some(&mut comments))?;
+    Ok((forms, comments))
+}
+
+/// Where a comment belongs.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Owner {
+    /// Above (or before, on its line) the form starting at this span: an Oracle sentence leads the
+    /// code that says it.
+    Leads(Span),
+    /// After the last element of the list with this span, before its `)`.
+    Trails(Span),
+    /// After every form of the file.
+    End,
+}
+
+/// Each comment's owner: the form that starts at the next token after it, or, when that token is a
+/// `)`, the list it closes.
+pub fn attach(src: &str, forms: &[Sx], comments: &[Comment]) -> Vec<Owner> {
+    fn starting_at(xs: &[Sx], pos: u32) -> Option<Span> {
+        for x in xs {
+            let s = x.span();
+            if s.start == pos {
+                return Some(s);
+            }
+            if s.start < pos && pos < s.end {
+                return x.list().and_then(|l| starting_at(l, pos));
+            }
+        }
+        None
+    }
+    fn closing(xs: &[Sx], pos: u32) -> Option<Span> {
+        for x in xs {
+            let s = x.span();
+            if s.start < pos && pos < s.end {
+                return x.list().and_then(|l| closing(l, pos)).or(Some(s));
+            }
+        }
+        None
+    }
+    let bytes = src.as_bytes();
+    comments
+        .iter()
+        .map(|c| {
+            // The next token: past whitespace and other comments.
+            let mut pos = c.span.end as usize;
+            loop {
+                while pos < bytes.len() && matches!(bytes[pos], b' ' | b'\t' | b'\n' | b'\r') {
+                    pos += 1;
+                }
+                if bytes.get(pos) == Some(&b';') {
+                    while pos < bytes.len() && bytes[pos] != b'\n' {
+                        pos += 1;
+                    }
+                    continue;
+                }
+                break;
+            }
+            match bytes.get(pos) {
+                None => Owner::End,
+                Some(b')') => closing(forms, pos as u32).map_or(Owner::End, Owner::Trails),
+                Some(_) => starting_at(forms, pos as u32).map_or(Owner::End, Owner::Leads),
+            }
+        })
+        .collect()
+}
+
+fn read_inner(src: &str, mut comments: Option<&mut Vec<Comment>>) -> Result<Vec<Sx>, ReadError> {
     let bytes = src.as_bytes();
     let mut pos = 0usize;
     let mut stack: Vec<(Vec<Sx>, u32)> = Vec::new();
@@ -85,8 +168,16 @@ pub fn read(src: &str) -> Result<Vec<Sx>, ReadError> {
         match c {
             b' ' | b'\t' | b'\n' | b'\r' => pos += 1,
             b';' => {
+                let start = pos;
                 while pos < bytes.len() && bytes[pos] != b'\n' {
                     pos += 1;
+                }
+                if let Some(out) = comments.as_deref_mut() {
+                    let text = src[start + 1..pos].trim_end_matches('\r');
+                    out.push(Comment {
+                        text: text.strip_prefix(' ').unwrap_or(text).to_string(),
+                        span: Span { start: start as u32, end: pos as u32 },
+                    });
                 }
             }
             b'(' => {
@@ -167,6 +258,24 @@ mod tests {
         assert_eq!(t[0].to_string(), "(card \"Shock\" (cost {R}) (spell (target t any-target) (damage this 2 t)))");
         let mana = &t[0].list().unwrap()[2].list().unwrap()[1];
         assert_eq!(mana.atom(), Some("{R}"));
+    }
+
+    #[test]
+    fn comments_lead_the_form_after_them() {
+        let src = "; top\n(card \"X\"\n  ; When it enters, draw.\n  (triggered (enters x (is this)) (draw you 1))\n  (pt 1 1) ; trailing\n)\n; end";
+        let (forms, comments) = read_with_comments(src).unwrap();
+        assert_eq!(
+            comments.iter().map(|c| c.text.as_str()).collect::<Vec<_>>(),
+            ["top", "When it enters, draw.", "trailing", "end"]
+        );
+        let owners = attach(src, &forms, &comments);
+        assert_eq!(owners[0], Owner::Leads(forms[0].span()));
+        let trig = forms[0].list().unwrap()[2].span();
+        assert_eq!(owners[1], Owner::Leads(trig));
+        assert_eq!(owners[2], Owner::Trails(forms[0].span()));
+        assert_eq!(owners[3], Owner::End);
+        // `read` gives the same forms.
+        assert_eq!(read(src).unwrap(), forms);
     }
 
     #[test]
