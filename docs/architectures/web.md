@@ -478,7 +478,11 @@ The game screen on a wide window is `components/table/`: the whole window is the
   piled tokens were counted card by card and shrank the whole side to slivers.
 - **Cards**: counters as a list on the art (an icon for +1/+1, −1/−1 and charge, the kind's name for
   others), loyalty as a badge in the corner, P/T, damage. What you can play is outlined in the accent;
-  in the hand (fanned, overlapping only when it must) it is also raised. A token shows Scryfall's art for
+  in the hand (fanned, overlapping only when it must) it is also raised. After the hand, as MTG Arena
+  shows them (2026-11-30): up to ten cards you may play now from another zone (the top of your
+  library, exile, a graveyard), see-through and dashed, each labelled with where it is and what lets
+  you ("Exile · Gonti, Canny Acquisitor"; the session's `pending.from`, `lib/ghosts.ts`); played
+  from there, not from the picker, which keeps the rest. A token shows Scryfall's art for
   a token with its name, type line, P/T and colors, when every such Scryfall token has one rules text
   (`cards/token-images.tsv`, `scripts/scryfall-token-images.py`); a token with no abilities, else, the
   art of a printing with no rules text (the `|vanilla` keys: a white 1/1 Soldier); otherwise its face

@@ -44,6 +44,17 @@ impl Session {
             .unwrap_or_else(|| format!("object {}", oid(id)))
     }
 
+    /// The card a cast or play option plays: as `name_now`, and a card exiled face down that the
+    /// decider may play (Gonti's) by its printed name: face-down characteristics have none (708.2),
+    /// and a player offered to play a card sees it (the page draws it).
+    pub(super) fn playable_name(&self, g: &Game, id: ObjectId) -> String {
+        let n = self.name_now(g, id);
+        if !n.is_empty() {
+            return n;
+        }
+        g.chars(id).and_then(|c| self.pool.db.get(c.card)).map_or(n, |d| d.name.clone())
+    }
+
     pub(super) fn name(&self, id: ObjectId) -> String {
         self.names.get(&id).cloned().unwrap_or_else(|| format!("object {}", oid(id)))
     }
@@ -179,8 +190,11 @@ impl Session {
             Response::Bool(b) => (if *b { "Yes" } else { "No" }).into(),
             Response::Player(p) => format!("Player {}", p.0 + 1),
             Response::Object(o) => self.name_now(g, *o),
-            Response::PlayLand(o) => format!("Play {}", self.name(*o)),
-            Response::PlayLandBack(o) => format!("Play {} (back face)", self.name(*o)),
+            // A card the page hasn't been shown (the top of a library the decider may look at, a
+            // card exiled face down they may play) is named from the game: options reach only the
+            // decider (view.rs), who sees the card they would play.
+            Response::PlayLand(o) => format!("Play {}", self.playable_name(g, *o)),
+            Response::PlayLandBack(o) => format!("Play {} (back face)", self.playable_name(g, *o)),
             Response::TurnFaceUp(o) => format!("Turn {} face up", self.name(*o)),
             // 709.5e: named by the half's own name.
             Response::UnlockDoor { object, half } => {
@@ -199,7 +213,7 @@ impl Session {
                     .unwrap_or_else(|| "a door".into());
                 format!("Unlock {door} ({})", self.name(*object))
             }
-            Response::Cast(o) => format!("Cast {}", self.name(*o)),
+            Response::Cast(o) => format!("Cast {}", self.playable_name(g, *o)),
             Response::Activate { source, card, ability, .. } => {
                 format!("Activate {}: {}", self.name(*source), self.ability_text(*card, *ability))
             }

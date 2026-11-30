@@ -105,6 +105,7 @@
     kind: 'Priority',
     type: 'priority',
     cards: [],
+    from: {},
     options: [{ i: 0, label: 'Pass priority', cat: 'pass', obj: null, num: null, to: null }],
     frame: null,
     select: null,

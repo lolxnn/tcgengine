@@ -661,7 +661,7 @@ impl Session {
             Some(p) if view.starts_with("seat") && audience != Audience::Player(p.decider) => {
                 let _ = write!(
                     o,
-                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":\"\",\"type\":\"waiting\",\"cards\":[],\"options\":[],\"frame\":null,\"select\":null,\"about\":[]}},",
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":\"\",\"type\":\"waiting\",\"cards\":[],\"from\":{{}},\"options\":[],\"frame\":null,\"select\":null,\"about\":[]}},",
                     p.decider.0, p.for_player.0
                 );
             }
@@ -727,9 +727,33 @@ impl Session {
                         cards.push(self.card_json(g, *id));
                     }
                 }
+                // Cards the decider may cast or play from outside their hand: the zone each is in and
+                // what lets them (601.3), so the page can show them with the hand and say why.
+                let mut from: Vec<String> = Vec::new();
+                for r in &legal {
+                    let (Response::Cast(id) | Response::PlayLand(id) | Response::PlayLandBack(id)) = r else {
+                        continue;
+                    };
+                    let key = esc(&oid(*id));
+                    if from.iter().any(|f| f.starts_with(&format!("{key}:"))) {
+                        continue;
+                    }
+                    if let Some((zone, sources)) = g.play_from(p.decider, *id) {
+                        let via: Vec<String> =
+                            sources.iter().map(|s| esc(self.name_now(g, *s).trim_end_matches(" (ability)"))).collect();
+                        // Its name too: a card exiled face down that the decider may play has none of
+                        // its own there (708.2), and they see it (labels.rs `playable_name`).
+                        from.push(format!(
+                            "{key}:[{},[{}],{}]",
+                            esc(&format!("{zone:?}").to_lowercase()),
+                            via.join(","),
+                            esc(&self.playable_name(g, *id))
+                        ));
+                    }
+                }
                 let _ = write!(
                     o,
-                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"options\":[{}],\"frame\":{},\"select\":{},\"about\":[{}]}},",
+                    "\"pending\":{{\"decider\":{},\"for\":{},\"kind\":{},\"type\":\"{}\",\"cards\":[{}],\"from\":{{{}}},\"options\":[{}],\"frame\":{},\"select\":{},\"about\":[{}]}},",
                     p.decider.0,
                     p.for_player.0,
                     esc(&self.kind_text(g, &p.kind)),
@@ -743,6 +767,7 @@ impl Session {
                         _ => "choose",
                     },
                     cards.join(","),
+                    from.join(","),
                     opts.join(","),
                     self.frame_json(g, &p.kind),
                     self.select_json(g, &p.kind),

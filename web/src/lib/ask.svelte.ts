@@ -5,6 +5,7 @@
 import { game } from './game.svelte';
 import { settings } from './settings.svelte';
 import { ui } from './ui.svelte';
+import { ghostIds } from './ghosts';
 
 const PRIMARY: Record<string, string> = {
   priority: 'Pass priority',
@@ -26,7 +27,6 @@ const HINT: Record<string, string> = {
 };
 /** Past this many loose options, a search box. */
 export const LONG = 12;
-
 /** One per component that shows the decision (`search` is its own). */
 export class Ask {
   search = $state('');
@@ -38,11 +38,19 @@ export class Ask {
   primaryLabel = $derived(this.p ? (PRIMARY[this.p.type] ?? this.primary?.label ?? '') : '');
   /** Declaring attackers or blockers with no confirm offered: a requirement comes first. */
   mustFirst = $derived(!!this.p && !this.primary && (this.p.type === 'attackers' || this.p.type === 'blockers'));
-  // Cards the board doesn't show (a library looked at, a graveyard, exile) come with a picker.
-  #pickIds = $derived(new Set((this.p?.cards ?? []).map((c) => c.id)));
+  // Cards the board doesn't show (a library looked at, a graveyard, exile) come with a picker; those
+  // the hand shows as ghosts (`ghostIds`) are played from there instead.
+  #ghosts = $derived(new Set(ghostIds(this.p)));
+  #pickIds = $derived(new Set((this.p?.cards ?? []).map((c) => c.id).filter((id) => !this.#ghosts.has(id))));
+  /** The picker's cards: the decision's cards the hand doesn't show as ghosts. */
+  pickCards = $derived((this.p?.cards ?? []).filter((c) => !this.#ghosts.has(c.id)));
   pickOpts = $derived(this.p ? this.p.options.filter((o) => o.obj && this.#pickIds.has(o.obj)) : []);
   loose = $derived(
-    this.p ? this.p.options.filter((o) => !game.onBoard(o) && o !== this.primary && !(o.obj && this.#pickIds.has(o.obj))) : [],
+    this.p
+      ? this.p.options.filter(
+          (o) => !game.onBoard(o) && o !== this.primary && !(o.obj && (this.#pickIds.has(o.obj) || this.#ghosts.has(o.obj))),
+        )
+      : [],
   );
   shownLoose = $derived.by(() => {
     if (this.loose.length <= LONG) return this.loose;

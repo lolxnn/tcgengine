@@ -638,10 +638,52 @@ fn off_board_choices_carry_their_cards() {
         }
     }
     let st = alchemy.expect("Forbidden Alchemy asked for its choice");
-    let cards = &st[st.find("\"cards\":[").unwrap()..st.find("],\"options\"").unwrap()];
+    let cards = &st[st.find("\"cards\":[").unwrap()..st.find("],\"from\"").unwrap()];
     assert_eq!(cards.matches("\"id\":").count(), 4, "{cards}");
     assert!(cards.contains("\"name\":\"Island\"") || cards.contains("\"name\":\"Forbidden Alchemy\""), "{cards}");
     assert!(!st.contains("\"label\":\"object "), "unnamed option in {st}");
+}
+
+/// A card the decider may play from another zone is named in its option (not "object …"), and
+/// `pending.from` says where it is and what lets them, for the hand's ghosts (web: lib/ghosts): the
+/// top card of a library with Courser of Kruphix out. Played, the log says where it came from.
+/// CR: 401.5, 305.1
+#[test]
+fn cards_playable_from_another_zone_say_where_and_why() {
+    let mut s = Session::new(pool());
+    s.command("new 5\n30 Courser of Kruphix\n30 Forest\n---\n60 Forest");
+    let mut seen = None;
+    for _ in 0..3000 {
+        let st = s.command("state");
+        if !st.contains("\"pending\":{") {
+            break;
+        }
+        // The top card, playable through Courser: its option and its `from` entry.
+        if let Some(at) = st.find("\"from\":{\"")
+            && st[at..].contains("[\"library\",[\"Courser of Kruphix\"],\"Forest\"]")
+        {
+            seen = Some(st.clone());
+            break;
+        }
+        let cast = st.find("\"label\":\"Cast Courser of Kruphix\"").map(|at| {
+            let i = st[..at].rfind("{\"i\":").unwrap() + 5;
+            st[i..].split(',').next().unwrap().to_string()
+        });
+        match cast {
+            Some(i) => s.command(&format!("respond {i} all")),
+            None => s.command("agent 1"),
+        };
+    }
+    let st = seen.expect("the top card was offered through Courser of Kruphix");
+    assert!(!st.contains("\"label\":\"object ") && !st.contains("\"label\":\"Play \""), "unnamed option in {st}");
+    // Play the top card: the log says it came from the top of the library.
+    let from = &st[st.find("\"from\":{\"").unwrap() + 9..];
+    let id = &from[..from.find('"').unwrap()];
+    let at = st.find(&format!("\"cat\":\"play\",\"obj\":\"{id}\"")).expect("the top card's play option");
+    let i = st[..at].rfind("{\"i\":").unwrap() + 5;
+    let i = st[i..].split(',').next().unwrap().to_string();
+    let after = s.command(&format!("respond {i} all"));
+    assert!(after.contains("plays Forest from the top of their library"), "{after}");
 }
 
 /// Online play: a player's own view has neither another's decision nor their hand, and automation

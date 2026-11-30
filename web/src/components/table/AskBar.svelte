@@ -94,8 +94,8 @@
           {#if a.sources}<small>{a.sources} mana source{a.sources > 1 ? 's' : ''} can still help: they are outlined.</small>{/if}
         </div>
       {/if}
-      {#if p.cards?.length}
-        <div class="pick"><Picker cards={p.cards} options={a.pickOpts} /></div>
+      {#if a.pickCards.length}
+        <div class="pick"><Picker cards={a.pickCards} options={a.pickOpts} /></div>
       {/if}
       {#if a.loose.length > LONG}
         <TextInput placeholder="Search {a.loose.length} choices…" bind:value={a.search} />

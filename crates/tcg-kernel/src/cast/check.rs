@@ -354,6 +354,48 @@ impl Game {
             .any(|(m, ctx, _)| matches!(m, Mod::MayPlay | Mod::MayPlayFree | Mod::MayPlayLand) && ctx.you == p)
     }
 
+    /// For a page: the zone a card `p` may play from outside their hand is in, and the objects whose
+    /// effects let them (601.3 permissions to cast or play it; 401.5, 601.3e: the top of their
+    /// library). The sources are empty when a rule of the card itself lets them (flashback,
+    /// foretell, plot, a commander). None for a card in a hand.
+    pub fn play_from(&self, p: PlayerId, o: ObjectId) -> Option<(crate::state::Zone, Vec<ObjectId>)> {
+        let zone = self.state.object(o)?.zone;
+        if zone == crate::state::Zone::Hand {
+            return None;
+        }
+        let mut sources: Vec<ObjectId> = self
+            .legal_mods_env(Subject::Object(o))
+            .into_iter()
+            .filter(|(m, ctx, _)| {
+                ctx.you == p
+                    && matches!(
+                        m,
+                        Mod::MayCast { .. }
+                            | Mod::MayCastNamed { .. }
+                            | Mod::MayPlay
+                            | Mod::MayPlayFree
+                            | Mod::MayPlayLand
+                    )
+            })
+            .map(|(_, ctx, _)| ctx.this)
+            .collect();
+        if self.state.player(p).library.last() == Some(&o) {
+            sources.extend(
+                self.legal_mods_env(Subject::Player(p))
+                    .into_iter()
+                    .filter(|(m, ..)| matches!(m, Mod::PlayFromTop(_) | Mod::CastFromTop(_) | Mod::LandsFromTop))
+                    .map(|(_, ctx, _)| ctx.this),
+            );
+        }
+        let mut seen = alloc::vec::Vec::new();
+        sources.retain(|s| {
+            let new = !seen.contains(s);
+            seen.push(*s);
+            new
+        });
+        Some((zone, sources))
+    }
+
     /// 601.3: the permissions to cast `o` from the zone it's in, for `p` (its owner): each
     /// with the alternative cost it requires, if any, and its exile rider.
     pub(super) fn permissions(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {

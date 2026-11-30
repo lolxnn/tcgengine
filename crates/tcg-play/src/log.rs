@@ -156,10 +156,18 @@ impl Session {
                     match (from, to) {
                         // A token entering after its creation (logged as created).
                         (Staging, _) | (_, Staging) => None,
-                        (Hand, Battlefield) if cause == Cause::PlayLand => {
+                        // 305.1: a land played, from the hand or from where an effect lets them (the
+                        // top of their library, 401.5; exile, as Gonti's), which is then said.
+                        (_, Battlefield) if cause == Cause::PlayLand => {
                             tapped.clear();
                             let p = controller.map_or_else(|| who(&now), |p| format!("{} ", player(&p)));
-                            Some(("head", format!("{p}plays {name}"), "305.1", id))
+                            let place = match from {
+                                Library => " from the top of their library",
+                                Exile => " from exile",
+                                Graveyard => " from a graveyard",
+                                _ => "",
+                            };
+                            Some(("head", format!("{p}plays {name}{place}"), "305.1", id))
                         }
                         (_, Stack) => Some(("quiet", format!("{name} goes on the stack"), "601.2a", id)),
                         (Stack, Battlefield) => Some(("head", format!("{name} resolves"), "608.3", id)),

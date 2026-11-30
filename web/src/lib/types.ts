@@ -115,6 +115,11 @@ export interface Pending {
   type: DecisionType;
   /** Cards behind options that aren't on the board (shown in the picker instead). */
   cards: PickCard[];
+  /** Cards the decider may cast or play from outside their hand, by id: the zone each is in
+   * ("exile", "library", "graveyard", "command"), the names of what lets them (601.3; empty when
+   * the card's own rule does: flashback, foretell), and the card's name (also for one exiled face
+   * down, which the decider sees). The hand shows them as ghosts (lib/ghosts). */
+  from: Record<string, [string, string[], string]>;
   options: Option[];
   frame: Frame | null;
   /** A choice of objects all on the table, made there (web.md §6.5): how many, whether fewer may

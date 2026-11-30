@@ -3,6 +3,7 @@
 import { call, EnginePanic, isError, loadEngine } from './engine';
 import { settings } from './settings.svelte';
 import { chooseFor } from './ai';
+import { ghostIds } from './ghosts';
 import type { Debug, Inspect, Option, PathNode, PoolCard, Recent, Seat, State, TreeNode } from './types';
 
 const REWIND = /^(undo|redo|jump|before)\b/;
@@ -169,8 +170,10 @@ class Game {
   /** Players are clicked on the board only as targets; other player choices are buttons. */
   onBoard(o: Option): boolean {
     if (!o.obj) return false;
-    // Cards the board doesn't show are offered in the decision's picker instead.
-    if (this.state?.pending?.cards?.some((c) => c.id === o.obj)) return false;
+    // Cards the board doesn't show are offered in the decision's picker instead; those the hand shows
+    // as ghosts (lib/ghosts) are played there.
+    const p = this.state?.pending;
+    if (p?.cards?.some((c) => c.id === o.obj) && !ghostIds(p).includes(o.obj)) return false;
     return !o.obj.startsWith('p') || this.state?.pending?.type === 'target';
   }
 
