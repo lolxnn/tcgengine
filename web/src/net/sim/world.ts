@@ -1,11 +1,17 @@
 // Simulated peers (multiplayer.md section 8: the history's rules are tested in Node over simulated
 // peers). Each peer is the page's own `Sync` over a store in memory; between them a network that
 // loses, repeats, delays and reorders, splits, and peers that reload, lose their storage, race
-// rewinds and answer for their seat. Seeded and on a virtual clock, so a failing seed replays.
-// Run: `npm run test:net` (the checks), `node src/net/sim/report.ts` (the numbers).
-import * as Y from 'yjs';
-import { allowed, current, entryId, nextEpoch, type Branch, type Entry } from '../history.ts';
-import { Sync, type Kind, type Store } from '../sync.ts';
+// rewinds and answer for their seat. Seeded and on a virtual clock, so a failing seed replays. With
+// `forger`, one more peer watches and cheats every way it can (netcode review 6): nothing of it may
+// count. Run: `npm run test:net` (the checks), `node src/net/sim/report.ts` (the numbers).
+import { allowed, current, nextEpoch, type Branch, type Entry } from '../history.ts';
+import { payloadOf, recFromWire, recToWire, toB64, Sync, type Kind, type Rec, type Store } from '../sync.ts';
+import { Keys, sha256 } from './keys.ts';
+
+/** Records as the wire carries them, read and written (the forger's tricks, the trace). */
+const wireRecs = (data: Uint8Array): Rec[] =>
+  (JSON.parse(new TextDecoder().decode(data)) as unknown[]).map(recFromWire).filter((r): r is Rec => !!r);
+const toWire = (recs: Rec[]) => new TextEncoder().encode(JSON.stringify(recs.map(recToWire)));
 
 export interface Faults {
   /** Chance a message is lost, and that one is delivered twice. */
@@ -27,6 +33,10 @@ export interface Faults {
   reloadAfterAnswer: number;
   /** Players answer before their page has caught up (to show what waiting prevents). */
   unready?: boolean;
+  /** One more peer, watching, that forges: answers for others' seats, rewinds and starts it may not
+   * write, records under another's stream, records altered as it passes them on, two records for
+   * one place of its own. Mean ms between its tricks. */
+  forgeEvery?: number;
   /** A player's time to answer; a reloaded page's time to load; a connection's time to come up. */
   think: [number, number];
   load: [number, number];
@@ -74,6 +84,11 @@ export interface Outcome {
   /** Bytes sent by kind over the whole run, and per peer per second over the last 10 s (idle). */
   bytes: Record<Kind, number>;
   idlePerPeerSecond: number;
+  /** The forger's tricks, and those that counted at an honest peer (must be none). */
+  forgeries: number;
+  forgedCounted: string[];
+  /** Records the honest peers refused. */
+  refused: number;
 }
 
 const TICK = 5000;
@@ -153,12 +168,13 @@ class Peer {
   /** Which side of a split it is on. */
   side = 0;
   wasReady = false;
-  constructor(user: string) {
+  forger: boolean;
+  constructor(user: string, forger = false) {
     this.user = user;
+    this.forger = forger;
   }
 }
 
-/** The history's rules read a Map; a Y.Map has what they use. */
 const view = (s: Sync) => s.entries;
 
 /** The start or rewind an entry's branch begins with. */
@@ -171,7 +187,7 @@ function rootOf(all: ReadonlyMap<string, Entry>, id: string): string {
 export class World {
   now = 0;
   readonly peers: Peer[];
-  readonly bytes: Record<Kind, number> = { update: 0, have: 0, diff: 0, sum: 0 };
+  readonly bytes: Record<Kind, number> = { update: 0, have: 0, diff: 0, sum: 0, proof: 0 };
   /** Bytes sent in the last 10 s of a run (a quiet room), by kind. */
   idleBytes: Record<Kind, number> | null = null;
   /** Bytes sent so far, every kind. */
@@ -192,12 +208,27 @@ export class World {
   #onBranch = new Map<string, Entry>();
   /** Track branches (costly over long games: off for the measurements). */
   track = true;
+  readonly keys: Keys;
+  #forgeries = 0;
+  #refused = 0;
+  /** Honest players some peer took for forgers (two records for one place): must be none. */
+  #honestFrozen: string[] = [];
 
   constructor(s: Scenario) {
     this.#s = s;
     this.#f = s.faults;
     this.#r = rng(s.seed);
     this.peers = Array.from({ length: s.peers }, (_, i) => new Peer(`p${i}`));
+    if (s.faults.forgeEvery) this.peers.push(new Peer(`p${s.peers}`, true));
+    this.keys = new Keys(
+      this.peers.map((p) => p.user),
+      this.random,
+    );
+  }
+
+  /** The honest peers (the forger's own view isn't compared). */
+  get honest(): Peer[] {
+    return this.peers.filter((p) => !p.forger);
   }
 
   /** What happens, for a failing seed (the report's TRACE=1). */
@@ -216,33 +247,27 @@ export class World {
   at(dt: number, run: () => void): void {
     this.#q.push(this.now + dt, run);
   }
-  /** A new entry's id, as the page makes them; who wrote it is remembered here (answers carry no
-   * author). */
-  #writers = new Map<string, string>();
-  #id(writer: Peer): string {
-    const id = entryId(this.random);
-    this.#writers.set(id, writer.user);
-    return id;
-  }
   #peer(user: string): Peer {
     return this.peers[Number(user.slice(1))];
   }
 
-  // The store: a save is written after a while; a reload before that loses it.
+  // The store: a save is written after a while, in order (as IndexedDB commits); a reload before that
+  // loses it and every one after it.
   #store(p: Peer): Store {
     const life = p.life;
+    let last = 0;
     const later = (f: () => void) =>
-      new Promise<void>((done) =>
-        this.at(this.#between(this.#f.save), () => {
+      new Promise<void>((done) => {
+        last = Math.max(last, this.now) + this.#between(this.#f.save);
+        this.at(last - this.now, () => {
           if (p.life !== life) return;
           f();
           done();
-        }),
-      );
+        });
+      });
     return {
       load: async () => [...p.saved],
       save: (u) => later(() => p.saved.push(u)),
-      compact: (state) => later(() => (p.saved = [state])),
     };
   }
 
@@ -250,9 +275,23 @@ export class World {
   #send(p: Peer, kind: Kind, data: Uint8Array, to?: string): void {
     const life = p.life;
     if (!p.sync) return;
+    // The forger alters what it passes on, keeping the signatures.
+    if (p.forger && this.#playing && (kind === 'update' || kind === 'diff') && this.#r() < 0.3) {
+      const recs = wireRecs(data);
+      const other = recs.find((r) => r.n > 0 && r.b.k !== 'key');
+      if (other) {
+        if (other.b.k === 'answer') other.b.option += 1;
+        else if ('epoch' in other.b) other.b.epoch += 1;
+        else if (other.b.k === 'member') other.b.m = { ...other.b.m, name: 'forged' };
+        else (other.b as { at: number }).at += 1;
+        data = toWire(recs);
+        this.#forgeries++;
+      }
+    }
     for (const user of to ? [to] : [...p.links]) {
       if (!p.links.has(user)) continue;
       this.bytes[kind] += data.length;
+      if (kind === 'update' && this.trace) this.#trace(`${p.user} -> ${user} update ${wireRecs(data).map((r) => `${r.s}.${r.n}:${r.b.k}`).join(' ')}`);
       if (kind === 'have' || kind === 'diff') this.#trace(`${p.user} -> ${user} ${kind} ${data.length} B`);
       if (this.#r() < this.#f.loss) continue;
       const copies = this.#r() < this.#f.dup ? 2 : 1;
@@ -287,19 +326,29 @@ export class World {
   async #open(p: Peer): Promise<void> {
     const life = p.life;
     const sync = await Sync.open(this.#store(p), (k, d, to) => this.#send(p, k, d, to), {
+      verifier: this.keys.verifier,
       random: this.random,
       later: (ms, f) => this.at(ms, () => p.life === life && f()),
+      now: () => this.now,
+      sha256,
     });
     if (p.life !== life) return;
+    await sync.joinedAs(p.user, this.keys.signer(p.user));
+    if (p.life !== life) return;
     p.sync = sync;
-    sync.joinedAs(p.user);
+    if (!p.forger)
+      sync.onRefused((r) => {
+        this.#refused++;
+        this.#trace(`${p.user} refused ${r.at} (${r.why}) from ${r.from}`);
+        if (r.why === 'forged' && !this.peers.find((x) => x.user === r.writer)?.forger) this.#honestFrozen.push(r.writer);
+      });
     this.#trace(`${p.user} loaded ${sync.entries.size} entries`);
     sync.onChange(() => sync.ready && !p.wasReady && ((p.wasReady = true), this.#trace(`${p.user} ready with ${sync.entries.size}`)));
     for (const id of sync.entries.keys()) this.#hold(p, id);
     sync.onEntries((ids) => ids.forEach((id) => this.#hold(p, id)));
     sync.onChange(() => this.#look(p));
     const was = sync.members.get(p.user);
-    sync.setMember(p.user, { name: p.user, deck: '', version: 'sim', joined: was?.joined ?? this.now });
+    sync.setMember({ name: p.user, deck: '', version: 'sim', joined: Math.floor(was?.joined ?? this.now), watch: p.forger || undefined });
     for (const q of this.peers) if (q !== p && q.sync) this.#connect(p, q);
     const tick = () => {
       if (p.life !== life) return;
@@ -320,7 +369,8 @@ export class World {
     if (!h) this.#holders.set(id, (h = new Set()));
     h.add(p.user);
     const e = p.sync?.entries.get(id);
-    if (e && this.#writers.get(id) !== p.user) this.#received.add(id);
+    // (The forger's own don't count: a stream frozen for signing twice loses them, as it should.)
+    if (e && e.author !== p.user && !this.peers.find((x) => x.user === e.author)?.forger) this.#received.add(id);
   }
 
   #look(p: Peer): void {
@@ -358,37 +408,69 @@ export class World {
     const start = b.path[0];
     const decider = (b.path.length - 1) % start.seats!.length;
     if (start.seats![decider] !== p.user) return;
-    const e: Entry = { id: this.#id(p), parent: b.tip, epoch: b.epoch, author: '', kind: 'answer', seat: decider, option: Math.floor(this.#r() * 4), human: true };
+    const e: Omit<Entry, 'id' | 'author'> = { parent: b.tip, epoch: b.epoch, kind: 'answer', seat: decider, option: Math.floor(this.#r() * 4), human: true };
     // A state hash on every answer (the page puts one on the last of a batch): sizes measured high.
     e.hash = Math.floor(this.#r() * 2 ** 32).toString(16).padStart(8, '0') + Math.floor(this.#r() * 2 ** 32).toString(16).padStart(8, '0');
-    if (!allowed(e, start, decider)) return;
-    this.#trace(`${p.user} answers ${e.id.slice(0, 6)} after ${b.tip.slice(0, 6)} (#${b.path.length})`);
-    s.write(e);
+    if (!allowed({ ...e, id: '', author: p.user }, start, decider)) return;
+    const id = s.write(e);
+    this.#trace(`${p.user} answers ${id} after ${b.tip} (#${b.path.length})`);
     if (this.#r() < this.#f.reloadAfterAnswer) this.at(this.#between([0, this.#f.save[1]]), () => this.#reload(p, false));
   }
 
   #start(s: Sync): void {
     this.#started = true;
-    s.write({
-      id: this.#id(this.peers[0]),
-      parent: null,
-      epoch: nextEpoch(view(s)),
-      author: 'p0',
-      kind: 'start',
-      seed: 1,
-      decks: this.peers.map(() => ''),
-      seats: this.peers.map((p) => p.user),
-      version: 'sim',
-    });
+    const seats = this.honest.map((p) => p.user);
+    s.write({ parent: null, epoch: nextEpoch(view(s)), kind: 'start', seed: 1, decks: seats.map(() => ''), seats, version: 'sim' });
   }
 
+  /** A rewind by a seated player (the forger's own are its tricks). */
   #rewind(): void {
-    const up = this.peers.filter((p) => p.sync);
+    const up = this.honest.filter((p) => p.sync);
     const p = up[Math.floor(this.#r() * up.length)];
     const b = p && current(view(p.sync!));
     if (!b) return;
     const to = b.path[Math.floor(this.#r() * b.path.length)];
-    p.sync!.write({ id: this.#id(p), parent: to.id, epoch: nextEpoch(view(p.sync!)), author: p.user, kind: 'rewind' });
+    p.sync!.write({ parent: to.id, epoch: nextEpoch(view(p.sync!)), kind: 'rewind' });
+  }
+
+  /** One of the forger's tricks. Each must be refused, or not count (history.ts). */
+  async #forge(): Promise<void> {
+    const p = this.peers.find((x) => x.forger);
+    const s = p?.sync;
+    const b = s && current(view(s));
+    if (!p || !s || !b) return;
+    this.#forgeries++;
+    const start = b.path[0];
+    const decider = (b.path.length - 1) % start.seats!.length;
+    const trick = Math.floor(this.#r() * 5);
+    this.#trace(`forger: trick ${trick}`);
+    if (trick === 0) s.write({ parent: b.tip, epoch: b.epoch, kind: 'answer', seat: decider, option: 0, human: true });
+    else if (trick === 1) s.write({ parent: b.path[Math.floor(this.#r() * b.path.length)].id, epoch: nextEpoch(view(s)) + 100, kind: 'rewind' });
+    else if (trick === 2) s.write({ parent: null, epoch: nextEpoch(view(s)) + 100, kind: 'start', seed: 2, decks: [''], seats: [p.user], version: 'sim' });
+    else if (trick === 3) {
+      // A record under the stream of the player deciding, signed with the forger's key.
+      const victim = start.seats![decider];
+      const theirs = [...s.entries.values()].filter((e) => e.author === victim).map((e) => e.id.split('.'));
+      if (!theirs.length) return;
+      const stream = theirs[0][0];
+      const n = Math.max(...theirs.filter((x) => x[0] === stream).map((x) => parseInt(x[1], 36))) + 1;
+      const rec: Rec = { s: stream, n, b: { k: 'answer', parent: b.tip, epoch: b.epoch, seat: decider, option: 0, human: true }, g: '' };
+      rec.g = toB64(await this.keys.signer(p.user).sign(payloadOf(rec)));
+      this.#send(p, 'update', toWire([rec]));
+    } else {
+      // Two records for one place of its own stream: one of them goes to a single peer.
+      const items = p.saved.map((x) => JSON.parse(new TextDecoder().decode(x)) as unknown);
+      const stream = (items.find((x) => !Array.isArray(x) && (x as { mine?: string }).mine) as { mine: string } | undefined)?.mine;
+      const last = items
+        .map(recFromWire)
+        .filter((r): r is Rec => !!r && r.s === stream && r.n > 0)
+        .pop();
+      const to = [...p.links][0];
+      if (!last || !to) return;
+      const twin: Rec = { s: last.s, n: last.n, b: { k: 'links', at: Math.floor(this.now) + 1_000_000, to: [] }, g: '' };
+      twin.g = toB64(await this.keys.signer(p.user).sign(payloadOf(twin)));
+      this.#send(p, 'update', toWire([twin]), to);
+    }
   }
 
   #split(): void {
@@ -433,6 +515,7 @@ export class World {
     this.#chaos(this.#f.wipeEvery, () => this.#reload(pick(), true));
     this.#chaos(this.#f.splitEvery, () => this.#split());
     this.#chaos(this.#f.rewindEvery, () => this.#rewind());
+    this.#chaos(this.#f.forgeEvery ?? 0, () => void this.#forge());
     await this.#runUntil(s.play);
 
     // Healed: no more faults, nobody plays, every page back and connected.
@@ -452,14 +535,20 @@ export class World {
   }
 
   #compare(idlePerPeerSecond: number): Outcome {
-    const docs = this.peers.map((p) => p.sync!);
+    const docs = this.honest.map((p) => p.sync!);
     const keys = docs.map((d) => [...d.entries.keys()].sort().join());
     const branches = docs.map((d) => current(view(d)));
     const tip = (b: Branch | null) => (b ? `${b.epoch}:${b.tip}` : 'none');
     let why = '';
     const differ = keys.findIndex((k) => k !== keys[0]);
     const stuck = docs.findIndex((d) => !d.ready);
-    if (stuck >= 0) why = `p${stuck} never caught up: it can't answer`;
+    // Nothing of the forger's counts: no entry of its on any honest peer's branch, no honest player
+    // taken for a forger.
+    const forger = this.peers.find((p) => p.forger)?.user;
+    const forgedCounted = branches.flatMap((b) => (b?.path ?? []).filter((e) => e.author === forger).map((e) => e.id));
+    if (this.#honestFrozen.length) why = `${this.#honestFrozen[0]}, an honest player, was taken for a forger`;
+    else if (forgedCounted.length) why = `the forger's ${forgedCounted[0]} counts`;
+    else if (stuck >= 0) why = `p${stuck} never caught up: it can't answer`;
     else if (differ >= 0) why = `p${differ} holds other entries than p0 (${docs[differ].entries.size} vs ${docs[0].entries.size})`;
     else {
       const other = branches.findIndex((b) => tip(b) !== tip(branches[0]));
@@ -469,7 +558,9 @@ export class World {
     const lost = [...this.#received].filter((id) => (this.#holders.get(id)?.size ?? 0) > 0 && docs.every((d) => !d.entries.has(id)));
     // Double writers: answers at one place in one epoch.
     const places = new Map<string, number>();
-    for (const e of all.values()) if (e.kind === 'answer') places.set(`${e.epoch}:${e.parent}`, (places.get(`${e.epoch}:${e.parent}`) ?? 0) + 1);
+    // (Only answers that count: by the player of their seat. The forger's don't.)
+    const seated = (e: Entry) => e.author !== forger;
+    for (const e of all.values()) if (e.kind === 'answer' && seated(e)) places.set(`${e.epoch}:${e.parent}`, (places.get(`${e.epoch}:${e.parent}`) ?? 0) + 1);
     // Undone: answers that were on a branch of the final one's root and aren't on it (a rewind, or a
     // racing one, leaves answers off the branch for a reason; a double writer doesn't).
     const final = branches[0];
@@ -486,6 +577,9 @@ export class World {
       lost,
       bytes: { ...this.bytes },
       idlePerPeerSecond,
+      forgeries: this.#forgeries,
+      forgedCounted,
+      refused: this.#refused,
     };
   }
 
@@ -504,9 +598,9 @@ export class World {
     return { bytes: this.sent };
   }
 
-  /** For the measurements: one peer's document, as Yjs encodes it. */
-  sizes(i = 0): { doc: number; stateVector: number } {
-    const d = this.peers[i].sync!.doc;
-    return { doc: Y.encodeStateAsUpdate(d).length, stateVector: Y.encodeStateVector(d).length };
+  /** For the measurements: what peer `i` has saved (its records and proofs), in bytes and items. */
+  sizes(i = 0): { saved: number; items: number } {
+    const saved = this.peers[i].saved;
+    return { saved: saved.reduce((a, x) => a + x.length, 0), items: saved.length };
   }
 }

@@ -94,6 +94,8 @@ const main=async()=>{
  // one peer killed while the other plays on as far as it can, then comes back
  B.kill(); await sleep(1500); const solo=await play(5,[A]).catch(()=>0); console.log('A alone made',solo,'moves'); await B.launch(); await B.go(U+'#room='+room); await B.ev(`(async()=>{await tcg.online.join('${room}','')})()`); await B.until("tcg.online.stage==='playing'",30000)
  await same('B was killed (SIGKILL) and came back'); await A.until('tcg.online.connected.size===1',40000,'A sees B again'); ok(true,'A sees B connected again')
+ // signed streams (netcode review 6): a killed browser comes back with every record it had sent, so nobody takes it for a forger
+ await sleep(1500); ok(!(await A.ev('tcg.online.forgery'))&&!(await B.ev('tcg.online.forgery')),'nobody taken for a forger after the kill')
  console.log('moves',await play(30)); await same('after 30 more')
  // racing rewinds and answers
  for(let i=0;i<5;i++){ await Promise.all([A.ev('tcg.game.undo()'),B.ev('tcg.game.undo()'),A.move(),B.move()].map(p=>p.catch(e=>console.log(e.message)))); await sleep(120)}

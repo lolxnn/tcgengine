@@ -8,8 +8,10 @@ import { resolve } from '$app/paths';
 import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
 import { game } from '../lib/game.svelte';
 import type { Seat, State } from '../lib/types';
-import { allowed, current, entryId, nextEpoch, type Entry } from './history';
-import { clientId, newId, openRoom, type Member, type Net, type Room } from './room';
+import { allowed, current, nextEpoch, type Entry } from './history';
+import { clientId, newId, OldRoom, openRoom, type Member, type Net, type Room } from './room';
+import { deleteOldRoom } from './store';
+import type { Refusal } from './sync';
 
 interface Applied {
   hash: string;
@@ -41,6 +43,30 @@ class Online {
   trouble = $state('');
   /** Caught up with the room since joining (sync.ts): until then this page writes nothing. */
   ready = $state(false);
+  /** A record was refused (forged, or not its writer's): said once, quietly (multiplayer.md §2). */
+  forgery = $state('');
+  /** The room the last join found in the old format ('' if none): the page offers to delete it. */
+  oldRoom = $state('');
+
+  #refused(r: Refusal): void {
+    if (this.forgery) return;
+    const name = (id: string) => this.members.find((x) => x[0] === id)?.[1].name ?? 'someone not in the room';
+    this.forgery =
+      r.why === 'forged'
+        ? m.online_forged_twice({ writer: name(r.writer) })
+        : m.online_forged_refused({ from: name(r.from) });
+    console.warn('room: refused', r);
+  }
+
+  /** Deletes this browser's copy of the old-format room, then joins it anew. */
+  async deleteOldRoom(deck: string): Promise<void> {
+    const room = this.oldRoom;
+    if (!room) return;
+    await deleteOldRoom(room);
+    this.oldRoom = '';
+    this.error = '';
+    await this.join(room, deck);
+  }
   name = $state(localStorage.getItem(NAME) ?? '');
   /** How each peer is connected and what failed, looked at every two seconds while in a room. */
   net = $state.raw<Net | null>(null);
@@ -74,10 +100,12 @@ class Online {
     } catch (e) {
       this.stage = 'off';
       this.error = e instanceof Error ? e.message : String(e);
+      this.oldRoom = e instanceof OldRoom ? e.room : '';
       return;
     }
     this.roomId = roomId;
     this.me = this.#room.me;
+    this.#room.onRefused((r) => this.#refused(r));
     // The room's own page (from a game's page, or /play): /play/room#room=….
     const here = resolve('/play/room');
     if (location.pathname === here) void goto(`#room=${roomId}`, { shallow: true, replace: true });
@@ -157,6 +185,8 @@ class Online {
   get blocked(): string {
     const players = this.players;
     if (!this.ready) return m.online_catching_up();
+    // Section 6: the next game is started by a player of this one (history.ts, `permitted`).
+    if (this.seats.length && !this.seats.includes(this.me)) return m.online_start_not_seated();
     if (players.length < 2) return 'Waiting for players: send them the link.';
     const other = players.find((x) => x[1].version !== players[0][1].version);
     if (other) return `${players[0][1].name} and ${other[1].name} have different versions: reload both pages.`;
@@ -194,10 +224,8 @@ class Online {
     if (!r || this.blocked || this.leader !== this.me) return;
     const players = this.players;
     r.write({
-      id: entryId(),
       parent: null,
       epoch: nextEpoch(r.entries()),
-      author: this.me,
       kind: 'start',
       seed: crypto.getRandomValues(new Uint32Array(1))[0],
       decks: players.map((x) => x[1].deck),
@@ -219,6 +247,8 @@ class Online {
     this.trouble = '';
     this.#applied = [];
     game.remote = null;
+    // What this player wrote last is signed and saved before the room closes.
+    await r?.settled();
     await r?.leave();
     // Back to the games, loading the page anew: the lock on the room goes with the page.
     location.replace(`${resolve('/play')}${location.search}`);
@@ -338,11 +368,12 @@ class Online {
     const wasBusy = this.#busy;
     this.#busy = true;
     list.forEach(([option, seat, human], i) => {
-      const e: Entry = { id: entryId(), parent: this.#tip, epoch: this.#epoch, author: '', kind: 'answer', seat, option, human };
+      const e: Omit<Entry, 'id' | 'author'> = { parent: this.#tip, epoch: this.#epoch, kind: 'answer', seat, option, human };
       if (i === list.length - 1) e.hash = hash;
-      this.#applied.push(e.id);
-      this.#tip = e.id;
-      r.write(e);
+      // In the room's entries at once (it is this player's); signed, saved and sent after.
+      const id = r.write(e);
+      this.#applied.push(id);
+      this.#tip = id;
     });
     this.#busy = wasBusy;
   }
@@ -360,8 +391,10 @@ class Online {
   rewindTo(target: string): void {
     const r = this.#room;
     if (!r || !this.ready) return;
+    // Section 6: a rewind counts only from a player of the game (history.ts, `permitted`).
+    if (!this.seats.includes(this.me)) return game.notify(m.online_rewind_not_seated());
     this.trouble = '';
-    r.write({ id: entryId(), parent: target, epoch: nextEpoch(r.entries()), author: this.me, kind: 'rewind' });
+    r.write({ parent: target, epoch: nextEpoch(r.entries()), kind: 'rewind' });
     this.sync();
   }
 

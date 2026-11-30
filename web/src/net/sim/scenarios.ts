@@ -9,6 +9,7 @@ export const SCENARIOS: Record<string, Partial<Faults>> = {
   splits: { splitEvery: 15_000, splitFor: [2000, 20_000] },
   rewinds: { rewindEvery: 4000 },
   'reload while saving': { reloadAfterAnswer: 0.05 },
+  forger: { forgeEvery: 1500 },
   everything: {
     loss: 0.15,
     dup: 0.1,
@@ -19,6 +20,7 @@ export const SCENARIOS: Record<string, Partial<Faults>> = {
     splitFor: [2000, 15_000],
     rewindEvery: 6000,
     reloadAfterAnswer: 0.02,
+    forgeEvery: 5000,
   },
 };
 

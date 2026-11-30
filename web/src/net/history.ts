@@ -6,8 +6,8 @@ export interface Entry {
   /** The entry it follows: for a rewind, the one play goes back to (that entry stays). */
   parent: string | null;
   epoch: number;
-  /** The writer's user id; '' for an answer (its seat says who: `allowed`). Nothing verifies it
-   * yet (netcode review 6, signed entries). */
+  /** The writer's user id: the key that signed the entry's record says it (sync.ts). An entry's id
+   * is its writer's stream and number there, so no one can write one under another's id. */
   author: string;
   kind: 'start' | 'answer' | 'rewind';
   /** start: the game, and who sits where (user ids). */
@@ -65,11 +65,34 @@ function heights(children: ReadonlyMap<string, Entry[]>, from: string, epoch: nu
   return memo.get(from)!;
 }
 
+/** Section 6: the starts and rewinds that count, taken in epoch order. A start counts when no game
+ * has begun, or when its writer sits in the game that counted last (the room's next game); a rewind
+ * when its writer sits in the game it goes back into, and that game's start counts. Watchers, and
+ * anyone else, can't take a game over. (Authors are verified: sync.ts.) */
+function permitted(all: ReadonlyMap<string, Entry>, roots: Entry[]): Set<string> {
+  const ok = new Set<string>();
+  let seats: string[] | null = null;
+  for (const root of [...roots].sort(order).reverse()) {
+    const path = pathTo(all, root.id);
+    if (!path) continue;
+    const game = path[0];
+    const yes = root.kind === 'start' ? seats === null || seats.includes(root.author) : ok.has(game.id) && !!game.seats?.includes(root.author);
+    if (!yes) continue;
+    ok.add(root.id);
+    seats = game.seats ?? [];
+  }
+  return ok;
+}
+
+/** Starts and rewinds, greatest first: (epoch, author, id). */
+const order = (a: Entry, b: Entry) => b.epoch - a.epoch || text(b.author, a.author) || text(b.id, a.id);
+
 /** The branch that is the game now. Starts and rewinds begin an epoch; the greatest (epoch, author,
- * id) of those whose history is complete wins, so every peer with the same entries picks the same
- * one. Then its answers, in order. Of two at one place (section 7, double writer), the one more
- * answers follow wins, then the smaller id: an answer a page forgot and wrote again, reaching the
- * table late, doesn't undo what was played after the second. */
+ * id) of those that count and whose history is complete wins, so every peer with the same entries
+ * picks the same one. Then its answers, in order: only those written by the player of their seat.
+ * Of two at one place (section 7, double writer), the one more answers follow wins, then the smaller
+ * id: an answer a page forgot and wrote again, reaching the table late, doesn't undo what was played
+ * after the second. */
 export function current(all: ReadonlyMap<string, Entry>): Branch | null {
   const children = new Map<string, Entry[]>();
   const roots: Entry[] = [];
@@ -81,14 +104,17 @@ export function current(all: ReadonlyMap<string, Entry>): Branch | null {
       else children.set(e.parent, [e]);
     }
   }
-  roots.sort((a, b) => b.epoch - a.epoch || text(b.author, a.author) || text(b.id, a.id));
+  roots.sort(order);
+  const ok = permitted(all, roots);
   for (const root of roots) {
+    if (!ok.has(root.id)) continue;
     const path = pathTo(all, root.id);
     if (!path) continue;
+    const seats = path[0].seats ?? [];
     let tip = root.id;
     const memo = new Map<string, number>();
     for (;;) {
-      const here = (children.get(tip) ?? []).filter((e) => e.epoch === root.epoch);
+      const here = (children.get(tip) ?? []).filter((e) => e.epoch === root.epoch && seats[e.seat ?? -1] === e.author);
       const height = (e: Entry) => (here.length > 1 ? heights(children, e.id, root.epoch, memo) : 0);
       const next = here.sort((a, b) => height(b) - height(a) || text(a.id, b.id))[0];
       if (!next) return { path, tip, epoch: root.epoch };
@@ -106,17 +132,10 @@ export function nextEpoch(all: ReadonlyMap<string, Entry>): number {
   return m + 1;
 }
 
-/** Section 6: for now, only an answer for a seat that isn't deciding is refused. (Who wrote it isn't
- * known yet: until entries are signed, an author field would be the writer's word anyway.) */
-export function allowed(e: Entry, _start: Entry, decider: number): boolean {
+/** Section 6: an answer counts only from the player of the seat that is deciding (the decider is the
+ * engine's to say, so this is checked as the engine applies the branch; `current` already keeps only
+ * answers by their seat's player). Starts and rewinds: `permitted`. */
+export function allowed(e: Entry, start: Entry, decider: number): boolean {
   if (e.kind !== 'answer') return true;
-  return e.seat === decider;
-}
-
-/** A new entry's id: 72 random bits, 12 characters (base64url). */
-export function entryId(random: () => number = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32): string {
-  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  let s = '';
-  for (let i = 0; i < 12; i++) s += abc[Math.floor(random() * 64)];
-  return s;
+  return e.seat === decider && start.seats?.[decider] === e.author;
 }

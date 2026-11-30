@@ -34,14 +34,28 @@ Netcode isn't ours. Checked 2026-11-25 (npm registry and the libraries' document
 | Piece | Who does it |
 |---|---|
 | Rooms, signalling, WebRTC mesh, requests, chunking, TURN | **Trystero** 0.27.0 (2026-11-11, MIT), about 46 KB compressed |
-| Identity (a verified user id, kept over reloads, one for two tabs), the lobby's state, presence | Trystero (`userId`, `makeState`, `makeUserState`) |
-| Merging the history in any order, with gaps and repeats, and catching up from a peer | **Yjs** 13.6.33 (2026-09-23, MIT) |
-| Saving it in the browser | ours since 2026-11-30 (`net/store.ts`, about 50 lines, in y-indexeddb's layout): y-indexeddb (9.0.12) gave no way to wait for a write, and the guarantee's "saved, then sent" needs one |
+| Identity (a verified user id, kept over reloads, one for two tabs), the lobby's state, presence | Trystero (`userId`, `makeState`, `makeUserState`); its key also signs the history (`net/sign.ts`, section 2) |
+| Merging the history in any order, with gaps and repeats, and catching up from a peer | ours since 2026-11-30 (`net/sync.ts`: signed append-only streams). **Yjs** (13.6.33) did it until then; any peer could delete or overwrite anything in a Yjs document, which signatures can't prevent (netcode review 6) |
+| Saving it in the browser | ours since 2026-11-30 (`net/store.ts`, about 60 lines): y-indexeddb (9.0.12) gave no way to wait for a write, and the guarantee's "saved, then sent" needs one |
 
-Ours: what an entry is, which branch is current (section 4), `allowed` (section 6), the recovery ladder
-(section 7), and about a page that carries Yjs updates over Trystero's actions. The replication
-(`net/sync.ts`: the document, the store, the messages, catching up) knows neither the network nor
-IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
+Ours: what an entry is, which branch is current (section 4), `allowed` and `permitted` (section 6), the
+recovery ladder (section 7), and the replication: `net/sync.ts` (the streams, the store, the messages,
+catching up) knows neither the network nor IndexedDB, so the simulator (`net/sim/`, section 8) runs the
+page's own code.
+
+- **Signed streams** (netcode review 6, 2026-11-30). Each page writes one stream of records, numbered from
+  0, each signed with its player's key: record 0 holds the key and a nonce, the stream's id is a hash of
+  both (nobody can claim another's) and its writer is the user id the key hashes to. A record is taken
+  only in order, only if its signature is its writer's, whoever passes it on, and never changed or
+  deleted after. The records are the history's entries (start, answer, rewind; an entry's id is its
+  stream and number), the player's member record and their links (the latest of each counts).
+- **A page that lost its storage starts a new stream**, so a player never signs two records for one
+  place. One who does is a forger: the two records, passed on as a proof, freeze that stream at the
+  place for everyone (section 7). A page's own records are saved with IndexedDB's `strict` durability
+  before they are sent: Chrome otherwise reports a write done before it reaches the disk, and a browser
+  killed then came back without records its peers held, wrote them again differently, and was frozen
+  as a forger (found by `online-e2e.mjs`'s SIGKILL step).
+- **Rooms saved before the streams** (Yjs, `tcg-room-<id>`) don't open; the page offers to delete them.
 
 - **The relay is Trystero's `ws-relay`**, in the small Node server that serves the page (`Dockerfile`,
   `web/server.mjs`, `/relay`). A build without one (`VITE_RELAY` unset, as `scripts/web.sh` makes) uses
@@ -66,15 +80,14 @@ IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
   admin there is one key, and the leader's role passes on.
 - **Not `y-webrtc`:** its last release is of 2023 and it stands on `simple-peer` (2022).
 - **Not Trystero's shared state for the history:** it keeps the last write of a slot, with quotas.
-- **One Yjs client id per page load** (32 random bits, since 2026-11-30). Yjs applies one client's
-  updates in order, so a lost update holds back that page's later ones until the next digest round
-  (below) finds it; they wait anyway, since each entry follows the one before. Until 2026-11-30 each
-  entry had a client id of its own, after a test of 2026-11-25 (never committed) in which one id per
-  player lost entries; the convergence test (section 8) finds none lost with one per page load, through
-  every fault. One id per entry made the state vector grow with the game: 35 KB at 4,000 answers.
-- **What goes over the wire** (`sync.ts`): `update` (a Yjs update: this page's own once saved, a peer's
-  passed on), `have` (a state vector) answered by `diff` (what the asker misses; not passed on), and
-  every 5 s `sum`, 8 bytes digesting the state vector, answered with `have` by a peer whose own differs.
+- **One stream per page load's storage.** A stream's records wait for the ones before them, so a lost
+  record holds back its page's later ones until the next digest round (below) finds it; they wait
+  anyway, since each entry follows the one before. (With Yjs, the same held for its client ids; one
+  per entry, until 2026-11-30, made the state vector grow with the game: 35 KB at 4,000 answers.)
+- **What goes over the wire** (`sync.ts`): `update` (records: this page's own once saved, a peer's
+  passed on), `have` (per stream, how many records and a running hash of their signatures) answered by
+  `diff` (the records the asker misses, a stream whose records differ whole; not passed on), every 5 s
+  `sum`, 8 bytes digesting the `have`, answered with `have` by a peer whose own differs, and `proof`.
   A quiet room sends about 5 bytes a second per peer.
 - **Passed on only where needed** (2026-11-30): each page writes the users it is connected to in the
   document (`links`), and passes a peer's update only to its own peers that the sender's record
@@ -83,12 +96,12 @@ IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
   dropped) leaves a peer without an update until the next digest, 5 s at most; so does a lost
   message, which flooding used to make up for (the simulator's 20% loss plays half as fast; WebRTC's
   data channels are reliable, so a real loss is a dropped connection).
-- **Entries are stored packed** (`sync.ts`: an array by kind, ids of 12 characters; answers carry no
-  author, their seat says who): 69 bytes an answer with its state hash, 189 as an object. Entries
-  stored as objects are still read.
-- **Measured** (`node src/net/sim/report.ts`, 2026-11-30, a four-player game of 3,800 answers): the
-  document 258 KB; a page that lost its storage gets it back from one peer, then only the rest from
-  the others: 255 KB, 2.5 s through TURN at 100 KB/s (1.6 MB, 16 s, before).
+- **Records are packed** (`sync.ts`: `[stream, n, body, signature]`, the body an array by kind): about
+  160 bytes an answer with its state hash and its 64-byte signature (base64).
+- **Measured** (`node src/net/sim/report.ts`, 2026-11-30, a four-player game of 3,700 answers, a state
+  hash on every answer): 587 KB saved; a page that lost its storage gets it back from one peer, then only
+  the rest from the others: 594 KB, 5.9 s through TURN at 100 KB/s. (Unsigned in Yjs, the same day:
+  258 KB and 2.5 s; before the netcode review, 1.6 MB and 16 s.)
 - Exact versions are pinned in `package.json`; Trystero is young (0.x, breaking changes) and is reached
   through one small module.
 
@@ -102,8 +115,8 @@ IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
   takes over.
 - **WebRTC data channels, full mesh** (6 connections for four players), STUN, and TURN when the server
   offers it (Trystero's `turnConfig`, from `/api/ice`; "What we don't write" above).
-- **Anyone passes anything on.** Yjs updates are the same whoever brings them, so two players who
-  can't connect directly still play together through a third.
+- **Anyone passes anything on.** Records are signed by their writers, so they are the same whoever
+  brings them, and two players who can't connect directly still play together through a third.
 - A room is only a name while someone is in it; signalling holds no game data.
 - Four seats on the board first, up to six in the protocol, seats as data everywhere (the engine is
   n-player).
@@ -112,6 +125,11 @@ IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
 
 - Trystero's `userId`: a key pair in the browser, verified by every peer. No scheme of ours, and a seat
   belongs to a `userId`. The username is presence data.
+- The same key signs every record a player writes (2026-11-30, `net/sign.ts`): the page reads
+  Trystero's identity from its IndexedDB (`trystero_identity_v1`, under the app id; the private key
+  can't be exported but signs), and the user id is a hash of the public key, as Trystero derives it
+  (`sim/sign.test.ts` checks the derivation against Trystero's own). So a record proves who wrote it,
+  whoever passes it on.
 - A room is a random id in the link's fragment: `/b/<build>/#room=<id>`.
 - A player who lost their storage has a new `userId`: anyone may give them the seat (section 6).
 
@@ -187,7 +205,7 @@ current everywhere, the page says so, and the other is kept.
 4. All agree: rejoin. A peer only behind agrees, since its chain is a prefix.
 5. Otherwise pause, show who differs and from where, and climb the recovery ladder (section 7).
 
-Steps 1–3 are Yjs's state vector and update, plus our hashes: the peer's own saved history means that
+Steps 1–3 are `have` and `diff` (`sync.ts`; Yjs's state vector and update until 2026-11-30), plus our hashes: the peer's own saved history means that
 usually only its tail is sent. Measured 2026-11-25, natively,
 in random games: 4,000 answers of a two-seat game are about 14 KB; replaying 3,500–6,000 answers of a
 four-seat game took 0.4–1.5 s; the state hash takes 0.04 ms, so it goes with every entry.
@@ -201,10 +219,17 @@ still miss what only a peer not yet connected holds; section 7, double writer, s
 
 ## 6. Permissions
 
-For now everything is allowed: any player may rewind to any entry and concede for any seat, with no
-vote and no clock. Every entry passes one function, `allowed(body, author, state)`, which today
-refuses only an answer by someone who isn't the decider. Restrictions (consent to rewinds, votes to
-drop a player, clocks) are added there, and nowhere else.
+Authors are verified (section 2), so permissions mean something. Since 2026-11-30 (`history.ts`):
+
+- **An answer** counts only from the player of the seat that decides (`allowed`; `current` keeps only
+  answers by their seat's player, so a forged one can't even win a place).
+- **A start** counts when no game has begun, or when its writer sits in the game that counted last: the
+  room's next game is started by a player of this one (`permitted`).
+- **A rewind** counts when its writer sits in the game it goes back into, and that game's start counts.
+
+So a watcher, or anyone else in the room, can't take a game over. No vote and no clock yet: any player
+of a game may rewind it to any entry. Restrictions (consent to rewinds, votes to drop a player, clocks)
+are added in `allowed` and `permitted`, and nowhere else.
 
 ## 7. Safety nets
 
@@ -215,7 +240,8 @@ drop a player, clocks) are added there, and nowhere else.
 | **Engine panic, another's answer** (it worked for its writer) | The recovery ladder below |
 | **Double writer** (two tabs, or a reload that answers again) | A tab lock; an entry is saved before it is sent; a peer synchronizes before answering. If it still happens (a page that lost its storage, section 5), both answers are kept, and the one more answers follow is current (then the smaller id): the forgotten answer, arriving late, never undoes what the table played after the second. Any player's rewind (a new epoch) can go back to the other |
 | **The game out of step** (`online.trouble`: a desync that a rebuild didn't heal, an answer that can't be applied) | The board is locked (`Remote.held`): an answer would run this engine ahead of the history. A rewind is the way on |
-| **Reload, crash** | The history in IndexedDB (y-indexeddb) after each entry; rejoin by replay |
+| **Reload, crash** | The records in IndexedDB (`store.ts`) after each one, a page's own on disk before it is sent; rejoin by replay |
+| **A forger** (a record not signed by its writer, or altered on the way; an answer, start or rewind not permitted; two records for one place) | Refused on arrival, or kept and not counted (section 6). Two records signed for one place are passed on as a proof: that writer's stream counts up to the place, for everyone. The page says once, quietly, who passed a forgery on (`online.forgery`). Simulated in `sim/` (`forger`) |
 | **Storage lost or refused** (a private window, eviction) | The other peers' copies; the page asks for persistent storage and says when it has none |
 | **Everyone leaves** | Any one of them reopens the room from its saved history; the link stays the same |
 | **A build that can't go on** | Entries keep the answer itself besides its index, so a history can be replayed on a fixed build, as far as each answer is still legal; what can't follow stays as a branch |
@@ -242,12 +268,15 @@ and the STUN server's operator sees theirs.
 ## 8. Where it lives
 
 - `web/src/net/`: the history's rules (pure functions from the set of entries to the current branch, and
-  `allowed`: `history.ts`), the replication (`sync.ts`), the recovery ladder (`online.svelte.ts`), and
-  the modules that reach Trystero (`room.ts`) and IndexedDB (`store.ts`). The rules and the replication
-  have no I/O and are tested in Node over simulated peers (`net/sim/`, 2026-11-30): seeded, on a virtual
-  clock, through loss, repeats, reordering, splits, reloads, lost storage, racing rewinds and reloads
-  while saving; every peer must end on the same branch with the same entries, nothing received lost, no
-  double writer but after lost storage. `npm run test:net` (in the commit gate when `web/src` changed);
+  `allowed`, `permitted`: `history.ts`), the replication (`sync.ts`), keys (`sign.ts`), the recovery
+  ladder (`online.svelte.ts`), and the modules that reach Trystero (`room.ts`) and IndexedDB
+  (`store.ts`). The rules and the replication have no I/O and are tested in Node over simulated peers
+  (`net/sim/`, 2026-11-30): seeded, on a virtual clock (WebCrypto's SHA-256 and ECDSA replaced by
+  stand-ins that resolve at once, `sim/keys.ts`, or a seed wouldn't replay), through loss, repeats,
+  reordering, splits, reloads, lost storage, racing rewinds, reloads while saving and a forger; every
+  honest peer must end on the same branch with the same entries, nothing received lost, no double
+  writer but after lost storage, nothing of the forger's counting, no honest player taken for a forger.
+  Real keys: `sim/sign.test.ts`. `npm run test:net` (in the commit gate when `web/src` changed);
   `node src/net/sim/report.ts` measures a long game (sizes, idle traffic, a rejoin);
   `node src/net/sim/report.ts SCENARIO`, and `SEED=n TRACE=1`, one seed's events.
 - `tcg-play`: the n-seat session.

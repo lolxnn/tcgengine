@@ -28,8 +28,7 @@ if (name) {
   const s = w.sizes();
   const kb = (b: number) => `${(b / 1024).toFixed(1)} KB`;
   console.log(`answers            ${o.answers}`);
-  console.log(`document           ${kb(s.doc)} (${(s.doc / o.entries).toFixed(0)} B per entry)`);
-  console.log(`state vector       ${kb(s.stateVector)}`);
+  console.log(`saved records      ${kb(s.saved)} (${s.items} records, ${(s.saved / o.entries).toFixed(0)} B per entry)`);
   console.log(`idle, per peer     ${o.idlePerPeerSecond.toFixed(1)} B/s (10 s, all peers: ${JSON.stringify(w.idleBytes)})`);
   console.log(`sent in the game   ${Object.entries(o.bytes).map(([k, b]) => `${k} ${kb(b)}`).join(', ')}`);
   const before = w.sent;

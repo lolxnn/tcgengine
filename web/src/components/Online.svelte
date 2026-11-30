@@ -112,6 +112,7 @@
       {m.online_cards({ count: deckSize(parseDeck(deck)) })}{#if unknown.length} · <span class="warn">{m.online_cant_play({ cards: unknown.join(', ') })}</span>{/if}
     </p>
     {#if online.error}<p class="warn">{online.error}</p>{/if}
+    {#if online.oldRoom}<Button size="s" onclick={() => void online.deleteOldRoom(deck)}>{m.online_old_room_delete()}</Button>{/if}
     <p class="hint">{m.online_privacy()}</p>
   {:else}
     <div class="row">

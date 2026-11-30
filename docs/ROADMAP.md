@@ -394,12 +394,12 @@ makes it done:
      B/s per peer (21 KB/s before, at 4,000 answers).
   5. Done 2026-11-30: one client id per page load; entries packed (69 B an answer, 189 before); a page that
      rejoins asks one peer first and passes no diff on: 255 KB, 2.5 s through TURN (1.6 MB, 16 s before).
-  6. Signed entries: our own Trystero identity (`createUserIdentity`, passed to `joinRoom`), its public key in the
-     member record, each entry signed; an entry passed on by a third peer is unverified today (§2). Before play
-     with people who aren't friends.
-  Items 1–5: `docs/reports/2026-11-30-netcode-review.md` (numbers, what the simulator found). Since: updates are
-  passed on only to peers their sender isn't connected to (`multiplayer.md`, "What we don't write"): 872 KB a
-  4,000-answer game instead of 3.5 MB. Next: item 6.
+  6. Done 2026-11-30: signed append-only streams instead of Yjs (any peer could delete or overwrite a Yjs
+     document): each record signed with the player's Trystero key, refused unless its writer's, a forger's
+     two records for one place frozen for everyone; starts and rewinds only by seated players (§6). Rooms saved
+     before don't open (the owner's choice). A rejoin is 594 KB, 5.9 s through TURN.
+  `docs/reports/2026-11-30-netcode-review.md` has the numbers and what the simulator found. Left before play
+  with strangers: hidden information (§9: every browser has every deck).
 
 **The simulator as a web app** (adopted 2026-11-26; design: `docs/architectures/web.md`). The page's shell is rebuilt:
 routes, saved decks and games, one setup screen, one component kit; the session, the engine bridge, `net/` and the

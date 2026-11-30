@@ -8,6 +8,13 @@
   const away = $derived(others.filter((id) => !online.connected.has(id)));
 </script>
 
+{#if online.stage === 'playing' && online.forgery}
+  <!-- Said once, quietly: a forged record was refused and nothing of it was played (multiplayer.md §2). -->
+  <div class="bar">
+    <span>{online.forgery}</span>
+    <button onclick={() => (online.forgery = '')}>OK</button>
+  </div>
+{/if}
 {#if online.stage === 'playing' && (away.length || online.trouble)}
   <div class="bar bad">
     {#if away.length}

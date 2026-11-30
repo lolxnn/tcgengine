@@ -55,7 +55,40 @@ measures a long game; `SEED=n TRACE=1 node src/net/sim/report.ts SCENARIO` print
   instead of 5. Fixed; the calm scenario now fails a quiet room that sends more than digests.
 - `online-e2e.mjs`'s engine-trap check arms the trap only once that page decides.
 
+## Item 6: signed streams (same day)
+
+Signatures over Yjs would have stopped impersonation only: any Yjs client can delete or overwrite any
+key, so a peer could still erase the history. The owner chose to take the history off Yjs. Each page
+now writes a signed append-only stream (`sync.ts`), the key being the player's Trystero identity
+(`sign.ts`; its key-to-user-id derivation is checked against Trystero's own in `sim/sign.test.ts`);
+starts and rewinds count only from seated players (`history.ts`, `permitted`). Old rooms don't open
+(the owner's choice); Yjs and y-indexeddb are out of `package.json`.
+
+What the simulator and the browsers found while building it:
+
+- **Seeds didn't replay**: WebCrypto's SHA-256 resolves on its own thread's time. The simulator now
+  uses stand-ins that resolve at once (`sim/keys.ts`); two runs of a scenario give the same output.
+- **An honest player taken for a forger** (lost storage, 4 seeds of 40): a page answered `have` from
+  its own records before they were saved, so a reload could forget a record a peer held, and the page
+  wrote that place again. Own records now enter the stream only once saved.
+- **The same, in Chrome** (`online-e2e.mjs`, a browser killed with SIGKILL): IndexedDB says a write is
+  done before it reaches the disk. A page's own records are now written with `strict` durability; the
+  e2e checks that nobody is taken for a forger after the kill.
+- **The forger** (`sim/`, scenario `forger`: answers for others' seats, rewinds and starts it may not
+  write, records under another's stream, records altered as it passes them on, two records for one
+  place): over 40 seeds nothing of it counts anywhere, and no honest player is frozen.
+
+| A four-player game, ~3,700 answers | Yjs (morning) | signed streams |
+|---|---|---|
+| saved | 255 KB | 587 KB (161 B a record: the 64-byte signature) |
+| a rejoin with nothing saved | 255 KB, 2.5 s through TURN | 594 KB, 5.9 s |
+| a quiet room, per peer | 5 B/s | 5 B/s |
+
 ## Left open
 - `y-indexeddb` is out of `web/package.json` (`net/store.ts` replaced it); the local lock file, never
   committed, still lists it until the next `npm install`.
-- Signed entries (item 6), next.
+- Play with strangers still needs hidden information (`multiplayer.md` §9): every browser has every
+  deck and the seed. A seated player can also still rewind at will (no votes yet, §6).
+- A forger's two records freeze its stream: if a seated player does it, their later answers don't
+  count and the game waits until someone rewinds. Signing twice takes a modified client, so for now it
+  ends that player's game rather than anything subtler.

@@ -1,8 +1,19 @@
 // A room: the shared document (Yjs), saved in this browser, carried between peers by Trystero. The
 // only module that knows either library.
 import type { Entry } from './history';
-import { openStore } from './store';
-import { Sync, type Kind, type Send } from './sync';
+import { trysteroSigner, verifier } from './sign';
+import { oldRoom, openStore } from './store';
+import { Sync, type Kind, type Refusal, type Send } from './sync';
+
+/** The room is saved in this browser in the format before signed streams (2026-11-30), which
+ * doesn't open any more: the page offers to delete it (store.ts, `deleteOldRoom`). */
+export class OldRoom extends Error {
+  room: string;
+  constructor(room: string) {
+    super('This room was saved by an older version of the simulator and can’t be opened any more.');
+    this.room = room;
+  }
+}
 
 export interface Member {
   name: string;
@@ -87,9 +98,14 @@ export interface Room {
   ready(): boolean;
   /** How each peer is connected, and what failed (multiplayer.md §1). */
   net(): Promise<Net>;
-  write(e: Entry): void;
+  /** Writes an entry of this player's (signed, saved, then sent); its id at once. */
+  write(e: Omit<Entry, 'id' | 'author'>): string;
+  /** Everything this page wrote is signed and saved. */
+  settled(): Promise<void>;
   setMember(m: Member): void;
   onChange(f: () => void): void;
+  /** A record refused: forged, or not its writer's (multiplayer.md section 2). */
+  onRefused(f: (r: Refusal) => void): void;
   leave(): Promise<void>;
 }
 
@@ -189,12 +205,13 @@ export async function openRoom(id: string): Promise<Room> {
     });
   });
   if (!free) throw new Error('This room is already open in another tab.');
+  if (await oldRoom(id)) throw new OldRoom(id);
 
-  const store = await openStore(`tcg-room-${id}`);
+  const store = await openStore(id);
   void navigator.storage?.persist?.();
   // Loaded before the room is joined, so no message comes in while it loads.
   let wire: Send = () => {};
-  const sync = await Sync.open(store, (kind, data, to) => wire(kind, data, to));
+  const sync = await Sync.open(store, (kind, data, to) => wire(kind, data, to), { verifier });
 
   // A relay of our own instead of the public ones: `?relay=ws://…` (tests), or the path on this
   // server that the build was made for (the Dockerfile). `?relay=public`: the public ones anyway.
@@ -216,6 +233,13 @@ export async function openRoom(id: string): Promise<Room> {
     ? (await import('@trystero-p2p/ws-relay')).joinRoom({ ...config, relayConfig: { urls: [relay] } }, id)
     : (await import('trystero')).joinRoom(config, id);
   const me = (await room.getSelf()).userId;
+  // This player's key: Trystero's identity, which joinRoom has just loaded or made (sign.ts).
+  const signer = await trysteroSigner(APP, me);
+  if (!signer) {
+    await room.leave();
+    store.close();
+    throw new Error("This browser's player key can't be read, so it can't sign what it plays. Reload the page.");
+  }
 
   const listeners: (() => void)[] = [];
   const changed = () => listeners.forEach((f) => f());
@@ -229,12 +253,13 @@ export async function openRoom(id: string): Promise<Room> {
     console.warn('room:', e.code, e.message);
     changed();
   });
-  // The document's messages, one Trystero action each (sync.ts says what they are).
+  // The room's messages, one Trystero action each (sync.ts says what they are).
   const actions = {
     update: room.makeAction<Uint8Array>('update'),
     have: room.makeAction<Uint8Array>('have'),
     diff: room.makeAction<Uint8Array>('diff'),
     sum: room.makeAction<Uint8Array>('sum'),
+    proof: room.makeAction<Uint8Array>('proof'),
   } satisfies Record<Kind, unknown>;
   // sync.ts knows peers by user id (what pages name in their links); Trystero sends to connections.
   wire = (kind, data, to) => {
@@ -243,7 +268,7 @@ export async function openRoom(id: string): Promise<Room> {
     void actions[kind].send(data, target ? { target } : undefined).catch(() => {});
   };
   for (const kind of Object.keys(actions) as Kind[]) actions[kind].onMessage((data, { userId }) => sync.receive(kind, data, userId));
-  sync.joinedAs(me);
+  await sync.joinedAs(me, signer);
   sync.onChange(changed);
   room.onPeerJoin(
     ({ peerId, userId }) => {
@@ -274,8 +299,10 @@ export async function openRoom(id: string): Promise<Room> {
     },
     ready: () => sync.ready,
     write: (e) => sync.write(e),
-    setMember: (m) => sync.setMember(me, m),
+    settled: () => sync.settled(),
+    setMember: (m) => sync.setMember(m),
     onChange: (f) => void listeners.push(f),
+    onRefused: (f) => sync.onRefused(f),
     async leave() {
       clearInterval(timer);
       await room.leave();

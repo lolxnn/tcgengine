@@ -25,6 +25,9 @@ for (const name of Object.keys(SCENARIOS)) {
       // that lost its storage can't know who holds what it wrote, so it can; then the answer it
       // forgot is all that is undone, never what was played after the second (history.ts).
       const f = faults(name);
+      // The forger's records that aren't its own are refused on arrival (the rest don't count: checked
+      // in `converged`).
+      if (o.forgeries > 5) assert.ok(o.refused > 0, `${name}, seed ${seed}: ${o.forgeries} forgeries and nothing refused`);
       // A quiet room sends digests only (netcode review 4): 8 bytes per peer per 5 s to each other.
       assert.ok(o.idlePerPeerSecond <= 2 * peers, `${name}, seed ${seed}, ${peers} peers: a quiet room sends ${o.idlePerPeerSecond.toFixed(1)} B/s per peer`);
       if (!f.wipeEvery) assert.equal(o.doubleWriters, 0, `${name}, seed ${seed}, ${peers} peers: double writers`);
