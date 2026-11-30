@@ -43,11 +43,17 @@ The numbers to read are the percentages in each heading. Grey means "not looked 
 
 ## Status and scope
 
-- **Version 0.1.0** ([release](https://github.com/lolxnn/tcgengine/releases/tag/v0.1.0)): the
-  from-scratch rewrite following the [v0.5 architecture](docs/architectures/v0.5.md). It was
-  developed on the `rewrite` branch and merged into `master` for this release; `master` is where
-  work continues. `v0.0.1` was the rewrite's first release (Magic 2012 complete); the code from
-  before the rewrite is tagged `v0.3-final`.
+- **Version 0.2.0, "The Foundations"**
+  ([release](https://github.com/lolxnn/tcgengine/releases/tag/v0.2.0)): from five sets to all of
+  Magic. Cards are converted across the whole corpus (the top 2,875 Commander cards attempted), with
+  the XMage tests, a blind second conversion and scenarios as outside checks. It adds the Commander
+  variant, online play for two to six seats, and the simulator as a web app. Its last piece is the
+  plan for the card language's own toolchain
+  ([opinion](docs/opinions/2026-11-30-card-language-toolchain.md)).
+  [0.1.0](https://github.com/lolxnn/tcgengine/releases/tag/v0.1.0) was the from-scratch rewrite
+  following the [v0.5 architecture](docs/architectures/v0.5.md), merged from the `rewrite` branch
+  into `master`, where work continues. `v0.0.1` was the rewrite's first release (Magic 2012
+  complete); the code from before the rewrite is tagged `v0.3-final`.
 - **Cards**: the Progress table above counts the playable cards of the whole corpus. Five sets
   were converted as whole sets: [Magic 2012](cards/sets/m12.md) (234 of 234),
   [Scars of Mirrodin](cards/sets/som.md) (234 of 234), [Innistrad](cards/sets/isd.md) (254 of
