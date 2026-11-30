@@ -1,4 +1,8 @@
 {
+  "extraKnownMarketplaces": {
+    "tcg-local": { "source": { "source": "directory", "path": "./.claude/tcg-plugins" } }
+  },
+  "enabledPlugins": { "tcg-lsp@tcg-local": true },
   "hooks": {
     "SessionStart": [
       {

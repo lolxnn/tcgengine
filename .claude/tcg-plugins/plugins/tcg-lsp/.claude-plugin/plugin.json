@@ -1,0 +1,5 @@
+{
+  "name": "tcg-lsp",
+  "version": "0.2.0",
+  "description": "The card language server (crates/tcg-lsp) for .card and .sx files. Build it first: cargo build --release -p tcg-lsp"
+}

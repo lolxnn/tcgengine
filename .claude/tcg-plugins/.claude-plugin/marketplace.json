@@ -1,0 +1,11 @@
+{
+  "name": "tcg-local",
+  "owner": { "name": "tcgengine" },
+  "plugins": [
+    {
+      "name": "tcg-lsp",
+      "source": "./plugins/tcg-lsp",
+      "description": "The card language server (crates/tcg-lsp) for .card and .sx files: Claude Code's LSP tool on cards"
+    }
+  ]
+}
