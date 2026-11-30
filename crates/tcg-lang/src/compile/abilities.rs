@@ -274,8 +274,8 @@ pub(super) fn ability_params(
             }
             Ability::Triggered { pattern: Box::new(pattern), opts, program }
         }
-        //: (keyword NAME ARG…)
-        //: A keyword ability (702.1): NAME is a `defkeyword` of cards/prelude.card, which gives its abilities,
+        //: (keyword KEYWORD ARG…)
+        //: A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, which gives its abilities,
         //: or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's
         //: parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`.
         "keyword" => {

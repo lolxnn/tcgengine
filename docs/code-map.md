@@ -195,7 +195,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `ability_with`, `ability_params`, `rule`, `cause_checked`
 - **`src/compile/exprs.rs`** (1076 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `zoned`, `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`, `source_pred`, `ok`
-- **`src/compile/mod.rs`** (889 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (861 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Named`
   - fns: `err`, `keyword_arg`, `counter_kind_supported`, `bind`, `lookup`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `compile_card_inner`
 - **`src/compile/mods.rs`** (695 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
@@ -206,10 +206,10 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (1156 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
-- **`src/compile/signature.rs`** (394 lines): Forms checked against their documented shape (toolchain step 1, `docs/ROADMAP.md`).
+- **`src/compile/signature.rs`** (440 lines): Forms checked against their documented shape (toolchain step 1, `docs/ROADMAP.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
-  - fns: `tokens`, `seq`, `count`, `parse`, `table`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `every_signature_parses`
-- **`src/compile/signatures.rs`** (431 lines)
+  - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
+- **`src/compile/signatures.rs`** (564 lines)
 - **`src/compile/verbs.rs`** (694 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/lib.rs`** (54 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.

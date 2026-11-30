@@ -52,34 +52,6 @@ pub struct Prelude {
 /// A `defkeyword`: name, typed parameters, ability forms.
 type KeywordForm = (String, Vec<(String, Ty)>, Vec<Sx>);
 
-/// Forms whose second element is a name they bind (object event patterns included, ir-v2 §9).
-const BINDERS: [&str; 24] = [
-    "dies",
-    "untaps",
-    "becomes-target",
-    "becomes-tapped",
-    "gains-control",
-    "attacks",
-    "blocks",
-    "blocked-by",
-    "sacrificed",
-    "unattached",
-    "loses-control",
-    "becomes-blocked",
-    "casts",
-    "as",
-    "let",
-    "choose",
-    "for-each",
-    "search",
-    "sacrifice-cost",
-    "target",
-    "moves",
-    "enters",
-    "discarded",
-    "destroyed",
-];
-
 // ---------------------------------------------------------------------------------------------
 // Types and scope
 
@@ -787,7 +759,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
             //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
             //: A static ability and the rules it makes (604.1); described under Abilities.
-            //: (keyword NAME ARG…)
+            //: (keyword KEYWORD ARG…)
             //: A keyword ability with its arguments (702.1); described under Abilities.
             //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
             //: A triggered ability, "when/whenever/at …" (603.1); described under Abilities.
@@ -838,8 +810,8 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     Ability::AdditionalCost(c)
                 });
             }
-            //: (hidden NAME ABILITY)
-            //: An ability the card doesn't have until one of its own effects gives it with `(grant-own NAME)`,
+            //: (hidden ABILITY-NAME ABILITY)
+            //: An ability the card doesn't have until one of its own effects gives it with `(grant-own ABILITY-NAME)`,
             //: such as a copy effect's exception (707.9b) or "it gains …". ABILITY is an activated, static,
             //: triggered, keyword, enchant or loyalty-ability form.
             "hidden" => {

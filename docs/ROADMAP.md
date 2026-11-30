@@ -385,13 +385,21 @@ In order, each with what makes it done:
        leads, or the list it trails. `Sx` is unchanged.
      - A gate test (`tcg-lang` `lossless`) checks every card, scenario and the prelude: every byte is in a
        form, a comment or whitespace, and every comment inside a form has an owner.
-2. **Signatures.**
-   - The `//:` shape line becomes a formal signature (positional arguments, binders, typed options, exclusive
-     groups), checked by the compiler against its own form.
-   - Prelude definitions get the same doc and signature lines.
-   - One generated table for every form, built-in or prelude, read by `lang-ref` and every tool below.
-   - `BINDERS` derived from it (complete `defverb` hygiene).
-   - Done when no form is documented or option-checked only by hand, and `lang-ref earthbend` answers.
+2. **Signatures: done 2026-11-30.**
+   - The `//:` shape line is a formal signature, checked by the compiler against every use (step 1).
+   - **Prelude definitions are in the reference and the table** (556 forms, 133 of them the prelude's):
+     - the shape comes from the definition's parameters (a keyword's typed: `(keyword afterlife INT)`);
+     - the text is its group's comment block.
+
+     `lang-ref earthbend` answers, and `lang-ref.py --check` fails on a definition without a comment.
+   - **Hygiene is complete.** The names a prelude expansion renames come from the shapes: a form whose shape
+     starts with `NAME`, a definition whose first parameter is `name`, or a target. The hand-kept list of 24
+     (`BINDERS`) missed 30, among them `choose-number`, `performs`, `counters-put`, `some-player` and
+     `sum-over`.
+     - `NAME` in a shape now means only a name the form binds; a name that is a word is written otherwise
+       (`(cast-via COST-NAME)`, `(designated DESIGNATION)`, `(keyword KEYWORD ARG…)`).
+     - Every card compiles to the same IR as before (compared over all 8,997).
+     - Prefixed names in definitions (`ebt`, `msn`) are no longer needed.
 3. **A tree-sitter grammar for `.card` and `.sx`**, registered with ast-grep.
    - A gate test checks that it agrees with `tcg-lang`'s reader on every file.
    - Done when the code-search skill and the hook treat `.card` like Rust.

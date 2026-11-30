@@ -52,6 +52,14 @@ FAMILIES = [
     ('modifications', 'Modifications: what an `affect` or an effect changes', 'mods.rs', 'modification', (8,), True),
     ('patterns', 'Event patterns: what triggers and replacements match', 'patterns.rs', 'pattern', (8,), True),
 ]
+# Prelude definitions (cards/prelude.card), documented by the comment block of their group (the
+# definitions with no blank line between them) and shaped by their parameters: (family, title, kind).
+PRELUDE = os.path.join(ROOT, 'cards/prelude.card')
+PRELUDE_FAMILIES = [
+    ('prelude-verbs', 'Prelude verbs: statements defined in cards/prelude.card', 'defverb'),
+    ('prelude-selectors', 'Prelude selectors: expressions defined in cards/prelude.card', 'defselector'),
+    ('prelude-keywords', 'Keywords defined in cards/prelude.card: `(keyword NAME ARG…)`', 'defkeyword'),
+]
 # Value lists: names an option or an argument takes, listed in the reference without doc lines.
 VALUES = [
     ('Zone names', 'programs.rs', 'zone'),
@@ -136,6 +144,62 @@ def inventory():
                 for h in heads:
                     if h not in seen and h not in missing[fam]:
                         missing[fam].append(h)
+    pf, pm = prelude_forms()
+    forms.update(pf)
+    missing.update(pm)
+    return forms, missing
+
+
+def all_families():
+    """(family, title, where) for the compiler's families, then the prelude's."""
+    return ([(f, t, f'Compiled in `crates/tcg-lang/src/compile/{fname}` (`fn {fn}`).') for f, t, fname, fn, _, _ in FAMILIES]
+            + [(f, t, 'Defined in `cards/prelude.card`: the shape is the definition\'s parameters, the text the comment '
+                      'block above its group.') for f, t, _ in PRELUDE_FAMILIES])
+
+
+def prelude_forms():
+    """family -> [(name, shape, text, 'prelude.card', line)], and family -> [undocumented names].
+
+    A definition's shape comes from its parameters (a keyword's are typed: `(keyword NAME TYPE…)`);
+    its text is the `;` block above its group: the definitions with no blank line between them share
+    one (the landwalks, the partner variants)."""
+    lines = open(PRELUDE, encoding='utf-8').read().split('\n')
+    kinds = {k: fam for fam, _, k in PRELUDE_FAMILIES}
+    forms = {fam: [] for fam, _, _ in PRELUDE_FAMILIES}
+    missing = {fam: [] for fam, _, _ in PRELUDE_FAMILIES}
+    for i, l in enumerate(lines):
+        m = re.match(r'\((defverb|defselector|defkeyword) ([^\s()]+) \(', l)
+        if not m:
+            continue
+        kind, name = m.group(1), m.group(2)
+        # The parameter list: the balanced group after the name.
+        s, depth, j = l[m.end() - 1:], 0, 0
+        for j, c in enumerate(s):
+            depth += c == '('
+            depth -= c == ')'
+            if depth == 0:
+                break
+        params = s[1:j]
+        if kind == 'defkeyword':
+            types = re.findall(r'\(\S+ ([a-z-]+)\)', params)
+            shape = '(keyword ' + ' '.join([name] + [t.upper() for t in types]) + ')'
+        else:
+            ps = [p[1:].upper() + '…' if p.startswith('&') else p.upper() for p in params.split()]
+            shape = '(' + ' '.join([name] + ps) + ')'
+        # Up past the group's other definitions to its comment block.
+        k = i - 1
+        while k >= 0 and lines[k].strip() and not lines[k].startswith(';'):
+            k -= 1
+        doc = []
+        while k >= 0 and lines[k].startswith(';'):
+            doc.append(lines[k][1:].strip())
+            k -= 1
+        doc.reverse()
+        fam = kinds[kind]
+        if not doc:
+            missing[fam].append(name)
+        text = ' '.join(doc)
+        forms[fam].append((name, shape, text, 'prelude.card', i + 1))
     return forms, missing
 
 
@@ -160,13 +224,13 @@ def render(forms, missing):
            'run `python3 -I scripts/lang-ref.py NAME`. How to choose between forms, and the',
            'workflow of converting a card, are in the card-conversion skill.', '',
            '| Family | Documented | Without a doc line |', '|---|---|---|']
-    for fam, title, _, _, _, enforced in FAMILIES:
+    for fam, title, _ in all_families():
         out.append(f'| {title} | {len(forms[fam])} | {len(missing[fam])} |')
     out.append('')
-    for fam, title, fname, fn, _, _ in FAMILIES:
+    for fam, title, where in all_families():
         if not forms[fam]:
             continue
-        out += [f'## {title}', '', f'Compiled in `crates/tcg-lang/src/compile/{fname}` (`fn {fn}`).', '']
+        out += [f'## {title}', '', where, '']
         for h, shape, text, _, _ in sorted(forms[fam]):
             out += [f'### `{h}`', '', f'`{shape}`', '', text, '']
     out += ['## Names', '']
@@ -185,7 +249,7 @@ def render_signatures(forms):
            '',
            '/// (family, head, shape)',
            'pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[']
-    for fam, *_ in FAMILIES:
+    for fam, *_ in all_families():
         for h, shape, _, _, _ in sorted(forms[fam]):
             out.append(f'    ({lit(fam)}, {lit(h)}, {lit(shape)}),')
     out.append('];')
@@ -232,7 +296,8 @@ def show(name, forms):
         print(f'Search the compiler: rg -n \'"{name}"\' crates/tcg-lang/src/compile/ cards/prelude.card')
         return 1
     for fam, (h, shape, text, fname, line) in hits:
-        print(f'{shape}\n  {fam}; crates/tcg-lang/src/compile/{fname}:{line}')
+        where = 'cards/prelude.card' if fname == 'prelude.card' else f'crates/tcg-lang/src/compile/{fname}'
+        print(f'{shape}\n  {fam}; {where}:{line}')
         print('  ' + text)
         rules = sorted(set(RULE.findall(text)))
         if rules:
@@ -256,8 +321,8 @@ def main():
     forms, missing = inventory()
     if args[:1] == ['--check']:
         bad = False
-        for fam, _, _, _, _, enforced in FAMILIES:
-            if enforced and missing[fam]:
+        for fam, _, _ in all_families():
+            if missing[fam]:
                 bad = True
                 print(f'  no doc line (`//:` above the arm) for {fam}: {", ".join(missing[fam])}')
         current = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
@@ -270,15 +335,15 @@ def main():
             print('  crates/tcg-lang/src/compile/signatures.rs is out of date: run scripts/lang-ref.py')
         sys.exit(1 if bad else 0)
     if args[:1] == ['--missing']:
-        for fam, title, fname, fn, _, _ in FAMILIES:
-            print(f'{fam} ({fname}, fn {fn}): {len(forms[fam])} documented, {len(missing[fam])} without')
+        for fam, _, _ in all_families():
+            print(f'{fam}: {len(forms[fam])} documented, {len(missing[fam])} without')
             if missing[fam]:
                 print('  ' + ' '.join(missing[fam]))
         return
     if args[:1] == ['--family']:
         fam = args[1] if len(args) > 1 else ''
         if fam not in forms:
-            sys.exit('families: ' + ', '.join(f[0] for f in FAMILIES))
+            sys.exit('families: ' + ', '.join(f[0] for f in all_families()))
         for h, shape, text, _, _ in sorted(forms[fam]):
             print(f'{shape}\n    {text}')
         return

@@ -304,6 +304,7 @@
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom)))
 
+; 702.108a Prowess: "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn."
 (defkeyword prowess ()
   (triggered (casts s (not creature) :by you)
     (effect :end-of-turn (affect this (modify-pt 1 1)))))
@@ -484,18 +485,17 @@
 ; land is that object). "Dies or is put into exile" is two delayed triggers: one event can't be both,
 ; and the land returned is a new object (400.7) neither one sees. 701.66b: "whenever you earthbend"
 ; is (acts p you :action earthbend), when the delayed triggers are created.
-(defverb earthbend (ebt n)
-  (let ebn n)
+(defverb earthbend (land n)
   (effect :forever
-    (affect ebt
+    (affect land
       (add-types creature)
       (set-base-pt 0 0)
       (add-ability (keyword haste))))
-  (put-counters ebt +1/+1 ebn)
-  (delayed (dies ebd (is ebt)) :once
-    (move (new-object ebd) :to battlefield :tapped :under you))
-  (delayed (moves ebd (is ebt) :from battlefield :to exile) :once
-    (move (new-object ebd) :to battlefield :tapped :under you))
+  (put-counters land +1/+1 n)
+  (delayed (dies gone (is land)) :once
+    (move (new-object gone) :to battlefield :tapped :under you))
+  (delayed (moves gone (is land) :from battlefield :to exile) :once
+    (move (new-object gone) :to battlefield :tapped :under you))
   (keyword-action you earthbend))
 
 ; 701.54 The Ring tempts you: you get the emblem The Ring if you have none, it gains its next ability

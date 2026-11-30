@@ -44,6 +44,9 @@ pub(super) struct Signature {
     pub max: Option<usize>,
     /// The shape says nothing checkable (`(cost …)`).
     pub unchecked: bool,
+    /// Its first argument is a name the form binds: written `NAME` in the shape, and only for that
+    /// (a name that is a word, not a binding, is written otherwise: `(cast-via COST-NAME)`).
+    pub binds: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -239,6 +242,7 @@ pub(super) fn parse(shape: &str) -> Signature {
     };
     let mut i = 0;
     let alts = seq(inner, &mut i, Some(')'));
+    let binds = matches!(alts.first().and_then(|a| a.first()), Some(Node::Word(w, false)) if w == "NAME");
     let mut options = Vec::new();
     let (mut min, mut max, mut loose) = (usize::MAX, Some(0usize), false);
     for a in &alts {
@@ -247,7 +251,24 @@ pub(super) fn parse(shape: &str) -> Signature {
         max = max.zip(amax).map(|(x, y)| x.max(y));
         loose |= aloose;
     }
-    Signature { shape: shape.into(), options, min, max, unchecked: loose }
+    Signature { shape: shape.into(), options, min, max, unchecked: loose, binds }
+}
+
+/// Whether a form's second element is a name it binds, which a prelude definition's expansion
+/// renames so it can't capture its caller's names: a documented form whose shape starts with
+/// `NAME`, a prelude definition whose first parameter is `name` (`search`), or a target slot.
+/// (A hand-kept list of 24 heads before; it missed `choose-number`, `performs`, `counters-put`,
+/// `some-player`, `sum-over`, `sacrifice` and twenty more.)
+pub(super) fn binds_name(head: &str, prelude: &super::Prelude) -> bool {
+    static HEADS: OnceLock<std::collections::HashSet<&'static str>> = OnceLock::new();
+    let heads = HEADS.get_or_init(|| table().iter().filter(|(_, s)| s.binds).map(|((_, h), _)| *h).collect());
+    head == "target"
+        || heads.contains(head)
+        || prelude
+            .verbs
+            .get(head)
+            .or_else(|| prelude.selectors.get(head))
+            .is_some_and(|m| m.params.first().is_some_and(|p| p == "name"))
 }
 
 /// Every documented form's signature, by (family, head).
@@ -379,6 +400,31 @@ mod tests {
         assert!(s.options.contains(&("count".into(), Takes::One)));
         let s = parse("(additional-phases combat|main…)");
         assert_eq!((s.min, s.max), (0, None));
+    }
+
+    /// Binding forms come from the shapes and the prelude: the old hand-kept list's, the ones it
+    /// missed, and not a form whose name argument is a word (`(cast-via evoke)` must not be renamed).
+    #[test]
+    fn binders_are_derived() {
+        let src = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../cards/prelude.card")).unwrap();
+        let prelude = crate::load_prelude(&src).unwrap();
+        for h in [
+            "dies",
+            "let",
+            "choose",
+            "for-each",
+            "target",
+            "search",
+            "choose-number",
+            "performs",
+            "sum-over",
+            "some-player",
+        ] {
+            assert!(binds_name(h, &prelude), "{h} binds");
+        }
+        for h in ["cast-via", "designated", "keyword", "hidden", "grant-own", "destroy", "earthbend"] {
+            assert!(!binds_name(h, &prelude), "{h} doesn't bind");
+        }
     }
 
     /// Every documented shape parses into something checkable or is marked loose, and the table

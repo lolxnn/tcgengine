@@ -105,8 +105,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its
         //: mana value is 0 (707.9b, 202.3a; embalm, eternalize).
         "no-mana-cost" => Mod::NoManaCost,
-        //: (grant-own NAME)
-        //: Objects: each gains the ability this card declares as `(hidden NAME …)`, in layer 6 (613.1f).
+        //: (grant-own ABILITY-NAME)
+        //: Objects: each gains the ability this card declares as `(hidden ABILITY-NAME …)`, in layer 6 (613.1f).
         "grant-own" => {
             let n =
                 atom(l.get(1).ok_or_else(|| Error { message: "(grant-own NAME)".into(), span: x.span() })?, "name")?;

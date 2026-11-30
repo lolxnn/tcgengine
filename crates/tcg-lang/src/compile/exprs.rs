@@ -693,7 +693,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
 
 pub(super) fn selector_call(m: &Macro, args_: &[Sx], at: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
     cx.enter(at)?;
-    let body = expand(m, args_, at, &mut cx.fresh)?;
+    let body = expand(m, args_, at, &mut cx.fresh, cx.prelude)?;
     let [e] = &body[..] else { return err(at, "a selector expands to one expression") };
     let r = expr(e, cx);
     cx.depth -= 1;
@@ -1013,10 +1013,10 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: (in-zone ZONE)
         //: An object that is in that zone now (400.1).
         "in-zone" => Pred::InZone(zone(arg(1)?)?),
-        //: (designated NAME)
+        //: (designated DESIGNATION)
         //: A permanent with that designation (701.37b: monstrous), given by `designate`.
         "designated" => Pred::Designated(atom(arg(1)?, "a designation")?.to_string()),
-        //: (cast-via NAME)
+        //: (cast-via COST-NAME)
         //: A spell cast by paying the alternative cost of that name (118.9) or the optional cost of that name, or
         //: the permanent it became: `(cast-via evoke)`.
         "cast-via" => Pred::CastVia(atom(arg(1)?, "a cost name")?.to_string()),

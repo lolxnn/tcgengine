@@ -487,7 +487,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     let head = x.head().ok_or_else(|| Error { message: "statement".into(), span: x.span() })?;
     if let Some(m) = cx.prelude.verbs.get(head).cloned() {
         cx.enter(x)?;
-        let expanded = expand(&m, &l[1..], x, &mut cx.fresh)?;
+        let expanded = expand(&m, &l[1..], x, &mut cx.fresh, cx.prelude)?;
         for e in &expanded {
             stmt(e, cx, out)?;
         }

@@ -144,7 +144,7 @@ impl Prelude {
     }
 }
 
-pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32) -> Result<Vec<Sx>, Error> {
+pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32, prelude: &Prelude) -> Result<Vec<Sx>, Error> {
     // A last parameter `&rest` takes the remaining arguments and is spliced where it appears.
     let variadic = m.params.last().is_some_and(|p| p.starts_with('&'));
     let fixed = m.params.len() - usize::from(variadic);
@@ -156,20 +156,20 @@ pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32) -> Result
     }
     // Rename names the template binds, so they can't capture the caller's names.
     let mut renames: HashMap<String, String> = HashMap::new();
-    fn binders(x: &Sx, params: &[String], out: &mut HashMap<String, String>, fresh: &mut u32) {
+    fn binders(x: &Sx, params: &[String], out: &mut HashMap<String, String>, fresh: &mut u32, prelude: &Prelude) {
         if let Sx::List(items, _) = x {
             if let (Some(h), Some(Sx::Atom(n, _))) = (items.first().and_then(Sx::atom), items.get(1))
-                && BINDERS.contains(&h)
+                && super::signature::binds_name(h, prelude)
                 && !params.contains(n)
                 && !out.contains_key(n)
             {
                 *fresh += 1;
                 out.insert(n.clone(), format!("{n}%{fresh}"));
             }
-            items.iter().for_each(|i| binders(i, params, out, fresh));
+            items.iter().for_each(|i| binders(i, params, out, fresh, prelude));
         }
     }
-    m.body.iter().for_each(|b| binders(b, &m.params, &mut renames, fresh));
+    m.body.iter().for_each(|b| binders(b, &m.params, &mut renames, fresh, prelude));
     fn subst(x: &Sx, m: &Macro, args: &[Sx], fixed: usize, renames: &HashMap<String, String>) -> Vec<Sx> {
         match x {
             Sx::Atom(a, s) => {
