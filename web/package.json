@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "start": "node server.mjs",
     "messages": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy localStorage preferredLanguage baseLocale --silent",
-    "check": "npm run messages && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    "check": "npm run messages && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test:net": "node --test 'src/net/sim/*.test.ts'"
   },
   "devDependencies": {
     "@inlang/paraglide-js": "3.2.2",

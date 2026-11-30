@@ -1,8 +1,8 @@
 // A room: the shared document (Yjs), saved in this browser, carried between peers by Trystero. The
 // only module that knows either library.
-import { IndexeddbPersistence } from 'y-indexeddb';
-import * as Y from 'yjs';
 import type { Entry } from './history';
+import { openStore } from './store';
+import { Sync, type Kind, type Send } from './sync';
 
 export interface Member {
   name: string;
@@ -188,12 +188,11 @@ export async function openRoom(id: string): Promise<Room> {
   });
   if (!free) throw new Error('This room is already open in another tab.');
 
-  const doc = new Y.Doc();
-  const saved = new IndexeddbPersistence(`tcg-room-${id}`, doc);
-  await saved.whenSynced;
+  const store = await openStore(`tcg-room-${id}`);
   void navigator.storage?.persist?.();
-  const entries = doc.getMap<Entry>('entries');
-  const members = doc.getMap<Member>('members');
+  // Loaded before the room is joined, so no message comes in while it loads.
+  let wire: Send = () => {};
+  const sync = await Sync.open(store, (kind, data, to) => wire(kind, data, to));
 
   // A relay of our own instead of the public ones: `?relay=ws://…` (tests), or the path on this
   // server that the build was made for (the Dockerfile). `?relay=public`: the public ones anyway.
@@ -228,39 +227,30 @@ export async function openRoom(id: string): Promise<Room> {
     console.warn('room:', e.code, e.message);
     changed();
   });
-  const update = room.makeAction<Uint8Array>('update');
-  // "I have this much": answered with what's missing.
-  const have = room.makeAction<Uint8Array>('have');
-  const quiet = (p: Promise<unknown>) => void p.catch(() => {});
-  const ask = (target?: string) => quiet(have.send(Y.encodeStateVector(doc), target ? { target } : undefined));
-
-  update.onMessage((u) => Y.applyUpdate(doc, u, 'peer'));
-  have.onMessage((v, { peerId }) => {
-    quiet(update.send(Y.encodeStateAsUpdate(doc, v), { target: peerId }));
-  });
-  doc.on('update', (u: Uint8Array, origin: unknown) => {
-    // What a peer brought is passed on too: two who can't connect directly play through a third.
-    // (Nothing new makes no update, so this ends.)
-    if (origin !== saved) quiet(update.send(u));
-    changed();
-  });
+  // The document's messages, one Trystero action each (sync.ts says what they are).
+  const actions = {
+    update: room.makeAction<Uint8Array>('update'),
+    have: room.makeAction<Uint8Array>('have'),
+  } satisfies Record<Kind, unknown>;
+  wire = (kind, data, to) => void actions[kind].send(data, to ? { target: to } : undefined).catch(() => {});
+  for (const kind of Object.keys(actions) as Kind[]) actions[kind].onMessage((data, { peerId }) => sync.receive(kind, data, peerId));
+  sync.onChange(changed);
   room.onPeerJoin(
     ({ peerId }) => {
       failures = failures.filter((f) => f.peer !== peerId);
-      ask(peerId);
+      sync.joined(peerId);
       changed();
     },
     { replay: true },
   );
   room.onPeerLeave(changed);
-  // Whatever was lost on the way is asked for again.
-  const timer = setInterval(() => ask(), 5000);
+  const timer = setInterval(() => sync.tick(), 5000);
 
   return {
     me,
     ip: served.ip,
-    entries: () => new Map(entries.entries()),
-    members: () => new Map(members.entries()),
+    entries: () => new Map(sync.entries.entries()),
+    members: () => new Map(sync.members.entries()),
     connected: () => new Set(Object.keys(room.getUsers())),
     async net() {
       const peers = await Promise.all(
@@ -268,21 +258,14 @@ export async function openRoom(id: string): Promise<Room> {
       );
       return { ice, turn: turn.length > 0, log: served.log, signalling: relay ? 'own' : 'public', ip: served.ip, peers, failures };
     },
-    write(e) {
-      // A client id of its own for each entry: Yjs applies one client's updates in order, so a lost
-      // entry would hold back the later ones (multiplayer.md, "What we don't write").
-      doc.clientID = Math.floor(Math.random() * Number.MAX_SAFE_INTEGER);
-      entries.set(e.id, e);
-    },
-    setMember(m) {
-      doc.clientID = Math.floor(Math.random() * Number.MAX_SAFE_INTEGER);
-      members.set(me, m);
-    },
+    write: (e) => sync.write(e),
+    setMember: (m) => sync.setMember(me, m),
     onChange: (f) => void listeners.push(f),
     async leave() {
       clearInterval(timer);
       await room.leave();
-      await saved.destroy();
+      sync.destroy();
+      store.close();
     },
   };
 }
