@@ -1,0 +1,19 @@
+# The card language in the Zed editor: highlighting from the tree-sitter grammar (tools/tree-sitter-card)
+# and the language server (crates/tcg-lsp). Install with "zed: install dev extension", this folder.
+id = "tcg-card"
+name = "TCG Card Language"
+version = "0.2.0"
+schema_version = 1
+authors = ["tcgengine"]
+description = "The tcgengine card language: .card cards and prelude, .sx scenarios"
+repository = "https://github.com/lolxnn/tcgengine"
+
+# The grammar, from the repository at a commit that has it (update `rev` after changing grammar.js).
+[grammars.card]
+repository = "https://github.com/lolxnn/tcgengine"
+rev = "0c9440b05b11b541f2d22190ab1ef2598f392cc4"
+path = "tools/tree-sitter-card"
+
+[language_servers.tcg-lsp]
+name = "tcg-lsp"
+languages = ["TCG Card"]

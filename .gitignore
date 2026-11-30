@@ -1,4 +1,6 @@
 /target
+# The Zed extension's own build (tools/zed-card, built by Zed or cargo check there).
+/tools/zed-card/target
 # Scryfall bulk downloads are cached in target/scryfall/ (scripts/scryfall_bulk.py).
 /data
 # macOS Finder metadata.

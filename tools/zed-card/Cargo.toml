@@ -1,0 +1,16 @@
+[package]
+name = "zed-tcg-card"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+zed_extension_api = "0.7.0"
+
+# Its own workspace: Zed builds this folder alone, and the repository's workspace doesn't list it.
+[workspace]
