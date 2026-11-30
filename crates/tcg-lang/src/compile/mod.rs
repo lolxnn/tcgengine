@@ -633,7 +633,9 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             },
             //: (cost MANA)
             //: The mana cost, written in mana symbols: `{2}{W}{W}`, `{X}{R}`, `{0}` (202.1, 107.4). A card
-            //: without this field has no mana cost, which isn't `{0}` (202.1b).
+            //: without this field has no mana cost, which isn't `{0}` (202.1b). The same symbols are
+            //: every cost's mana, `{S}` among them: one mana of any type from a snow source, which
+            //: reductions of generic mana don't touch (107.4h).
             "cost" => card.mana_cost = Some(mana(rest.first().unwrap_or(f))?),
             //: (supertypes SUPERTYPE…)
             //: Its supertypes: basic, legendary, ongoing, snow, world (205.4a).

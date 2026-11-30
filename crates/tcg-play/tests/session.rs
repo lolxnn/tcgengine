@@ -7,10 +7,24 @@ fn pool() -> Pool {
     Pool::from_bundle(&tcg_play::bundle(&tcg_harness::repo_root())).expect("pool")
 }
 
+/// The session's random deck, its JSON string read back (a card named with quotes, Henzie "Toolbox"
+/// Torre, came through escaped and wasn't found).
 fn deck(s: &mut Session, seed: u64) -> String {
     let r = s.command(&format!("random-deck {seed}"));
     let start = r.find("\"deck\":\"").unwrap() + 8;
-    r[start..r.len() - 2].replace("\\n", "\n")
+    let mut out = String::new();
+    let mut chars = r[start..r.len() - 2].chars();
+    while let Some(c) = chars.next() {
+        match (c, c == '\\') {
+            (_, true) => match chars.next() {
+                Some('n') => out.push('\n'),
+                Some(e) => out.push(e),
+                None => {}
+            },
+            (c, false) => out.push(c),
+        }
+    }
+    out
 }
 
 /// A random deck of the bench's frozen pool: adding cards doesn't change it.
@@ -574,9 +588,11 @@ fn log_and_reasons_read_well() {
     let (mut saw_why, mut saw_owed, mut saw_head, mut saw_turn, mut saw_cast) = (false, false, false, false, false);
     for seed in [11u64, 21, 31, 41, 51] {
         let (d0, d1) = (deck(&mut s, seed), deck(&mut s, seed + 1));
-        s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
+        let started = s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));
+        assert!(!started.contains("\"error\""), "seed {seed}: {started}");
         for _ in 0..300 {
             let st = s.command("agent 3");
+            assert!(st.contains("\"log\":["), "seed {seed}: not a state: {}", &st[..st.len().min(600)]);
             saw_why |= st.contains("\"why\":{\"");
             saw_owed |= !st.contains("\"owed\":\"\"");
             let log = &st[st.find("\"log\":[").unwrap()..st.find("],\"recent\"").unwrap()];

@@ -328,6 +328,21 @@
       "text_hash": "bf5d5e5d41f4767e"
     },
     {
+      "rule": "107.4h",
+      "status": "implemented",
+      "reasoning": "ManaCost.snow ({S}). Affordability: a unit of mana has bit 6 when a snow source made it (pool units by their recorded source, sources by what they are now, 106.3) and {S} demands it in Hall's condition (cast/mana.rs hall, hall_with_filters; bound_pays counts {S} as generic, an upper bound). Payment: with {S} in a cost every symbol is matched (hybrid_masks, flexible_fit over unit kinds: color x snow), never colored first, so a snow Forest's green spent first still leaves {G}{S} payable. A card with {S} has a spend rule (db spend_rules), so mana of a color from snow and other sources are separate spend choices. Generic reductions never touch {S} (a field of its own; ability_cost's min-one counts it). 'snow mana spent' is (mana-spent X :from (supertype snow)).",
+      "code": [
+        "crates/tcg-ir/src/lib.rs",
+        "crates/tcg-kernel/src/cast/mana.rs",
+        "crates/tcg-kernel/src/cast/mod.rs",
+        "crates/tcg-kernel/src/cast/pay.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "a8e5879abd1d5022"
+    },
+    {
       "rule": "107.14",
       "status": "implemented",
       "reasoning": "Cost part (pay-energy N) removes energy counters from the payer (RemovePlayerCounters), payable only with that many (118.3); getting energy is (put-counters you energy N), the amount (counters you energy). Test: k9_pieces::energy.",

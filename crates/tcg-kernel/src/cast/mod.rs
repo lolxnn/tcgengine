@@ -286,13 +286,16 @@ impl PayFrame {
         // 107.4f: each Phyrexian symbol is a part of its own (its color's mana, or 2 life).
         let phyrexian =
             (0..5u8).flat_map(|c| core::iter::repeat_n(CostPart::Phyrexian(c), m.phyrexian[c as usize] as usize));
+        // 107.4h: with {S}, the colored and {C} symbols are matched with the hybrid ones
+        // (`hybrid_masks`), not paid first.
+        let snow = m.snow > 0;
         PayFrame {
             player,
             object,
             ctx,
             generic: m.generic,
-            colored: m.colored,
-            colorless: m.colorless,
+            colored: if snow { [0; 5] } else { m.colored },
+            colorless: if snow { 0 } else { m.colorless },
             parts: cost.parts.iter().cloned().chain(phyrexian).enumerate().map(|(i, p)| (i as u32, p)).collect(),
             abilities_phase: m.mana_value() > 0,
             cancellable,
@@ -315,6 +318,10 @@ impl PayFrame {
 }
 
 /// 107.4e: a cost's hybrid symbols as masks (bit 7: a {2/c} symbol).
+/// 107.4h: with {S} symbols, every symbol is matched this way (each colored symbol a mask of its
+/// color, bit 5 a {C}, bit 6 an {S}): which unit of mana pays which symbol depends then on the units'
+/// sources too, and paying a colored symbol first can leave an {S} that no unit left can pay (a snow
+/// Forest's green on the {G} of {G}{S}, a Forest's green left).
 pub(crate) fn hybrid_masks(m: &tcg_ir::ManaCost) -> Vec<u8> {
     let mut out = Vec::new();
     for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
@@ -323,17 +330,54 @@ pub(crate) fn hybrid_masks(m: &tcg_ir::ManaCost) -> Vec<u8> {
     for c in 0..5u8 {
         out.extend(core::iter::repeat_n(0x80 | (1u8 << c), m.twobrid[c as usize] as usize));
     }
+    if m.snow > 0 {
+        out.extend(plain_masks(m.colored, m.colorless, m.snow));
+    }
     out
 }
 
-/// 107.4e: whether the mana `units` (W U B R G C = 0..5) can each pay a different symbol among
+/// Colored, {C} and {S} symbols as `hybrid_masks` masks (bits 0..4, 5, 6).
+pub(crate) fn plain_masks(colored: [u32; 5], colorless: u32, snow: u32) -> Vec<u8> {
+    let mut out = Vec::new();
+    for c in 0..5u8 {
+        out.extend(core::iter::repeat_n(1u8 << c, colored[c as usize] as usize));
+    }
+    out.extend(core::iter::repeat_n(0x20, colorless as usize));
+    out.extend(core::iter::repeat_n(0x40, snow as usize));
+    out
+}
+
+/// A unit of mana as `flexible_fit` matches it: its color (W U B R G C = 0..5; 6: spent as though
+/// of any color, 609.4b) and bit 3 if a snow source made it (107.4h).
+pub(crate) fn unit_code(color: u8, source: Option<&crate::state::ManaSource>) -> u8 {
+    let snow = source.is_some_and(|s| s.supertypes.contains(&tcg_ir::Supertype::Snow));
+    color | if snow { 8 } else { 0 }
+}
+
+/// Whether a symbol (a `hybrid_masks` mask) may be paid with a unit (`unit_code`).
+fn accepts(h: u8, u: u8) -> bool {
+    let (color, snow) = (u & 7, u & 8 != 0);
+    (snow && h & 0x40 != 0)
+        || match color {
+            // 609.4b: as though it were mana of any color (or type): any symbol but {S}, which
+            // asks where the mana came from.
+            6 => h & 0x3f != 0,
+            5 => h & 0x20 != 0,
+            c => h & (1 << c) != 0,
+        }
+}
+
+/// 107.4e: whether the mana `units` (`unit_code`s) can each pay a different symbol among
 /// `generic` generic mana and the `hybrid` symbols (each {2/c} paid either by one mana of its
 /// color or by two of any: every way is tried), and whether they pay all of them.
-/// Hall's condition: a set of units fits when, for each set S of their colors, the units of a
-/// color in S are no more than the generic mana plus the symbols some color of S pays.
+/// Hall's condition: a set of units fits when, for each set K of their kinds (color, snow), the
+/// units of a kind in K are no more than the generic mana plus the symbols some kind of K pays.
 pub(crate) fn flexible_fit(units: &[u8], generic: u32, hybrid: &[u8]) -> (bool, bool) {
     let twobrids: Vec<usize> = (0..hybrid.len()).filter(|&i| hybrid[i] & 0x80 != 0).collect();
     let ways = 1u32 << twobrids.len().min(8);
+    let mut kinds: Vec<u8> = units.to_vec();
+    kinds.sort_unstable();
+    kinds.dedup();
     let (mut fits, mut complete) = (false, false);
     for way in 0..ways {
         let mut g = generic;
@@ -341,14 +385,18 @@ pub(crate) fn flexible_fit(units: &[u8], generic: u32, hybrid: &[u8]) -> (bool, 
         for (i, &h) in hybrid.iter().enumerate() {
             match twobrids.iter().position(|&t| t == i) {
                 Some(k) if way & (1 << k) != 0 => g += 2,
-                _ => masks.push(h & 0x1f),
+                _ => masks.push(h & 0x7f),
             }
         }
-        // (Unit 6: mana spent as though it were of any color, 609.4b: it fits any symbol.)
         let ok = units.len() as u32 <= g + masks.len() as u32
-            && (1u8..64).all(|set| {
-                let n = units.iter().filter(|&&u| set & (1 << u) != 0).count() as u32;
-                n <= g + masks.iter().filter(|&&m| m & set != 0).count() as u32
+            && (1u32..1 << kinds.len().min(14)).all(|set| {
+                let has = |u: u8| kinds.iter().position(|&k| k == u).is_some_and(|i| set & (1 << i) != 0);
+                let n = units.iter().filter(|&&u| has(u)).count() as u32;
+                let payable = masks
+                    .iter()
+                    .filter(|&&m| kinds.iter().enumerate().any(|(i, &k)| set & (1 << i) != 0 && accepts(m, k)))
+                    .count() as u32;
+                n <= g + payable
             });
         if ok {
             fits = true;
@@ -452,6 +500,27 @@ mod hybrid_tests {
         // Generic takes anything, colorless included.
         assert_eq!(flexible_fit(&[5, 1], 1, &[W | U]), (true, true));
         assert!(!flexible_fit(&[5, 5], 1, &[W | U]).0);
+    }
+
+    /// 107.4h: {S} takes only mana from a snow source (bit 3), whichever its color; with colored
+    /// symbols matched too, a snow green goes to {S} when a plain green can pay the {G}.
+    #[test]
+    fn snow() {
+        use super::{hybrid_masks, unit_code};
+        let g_s = hybrid_masks(&tcg_ir::ManaCost::parse("{G}{S}").unwrap());
+        let (green, snow_green) = (4u8, 4u8 | 8);
+        assert_eq!(flexible_fit(&[snow_green, green], 0, &g_s), (true, true));
+        assert_eq!(flexible_fit(&[green, snow_green], 0, &g_s), (true, true));
+        assert!(!flexible_fit(&[green, green], 0, &g_s).0);
+        // Snow blue pays {S}, not {G}: the {G} is still owed.
+        assert_eq!(flexible_fit(&[1 | 8], 0, &g_s), (true, false));
+        assert!(!flexible_fit(&[1 | 8, 1 | 8], 0, &g_s).0);
+        // Generic takes anything; a snow source's colorless mana pays {S}.
+        assert_eq!(
+            flexible_fit(&[5 | 8, 0], 1, &hybrid_masks(&tcg_ir::ManaCost::parse("{1}{S}").unwrap())),
+            (true, true)
+        );
+        assert_eq!(unit_code(4, None), 4);
     }
 
     /// 107.4e: {2/W} is one white or two of anything.

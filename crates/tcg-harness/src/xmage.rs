@@ -251,6 +251,7 @@ fn mana_text(m: &tcg_ir::ManaCost) -> String {
         s.push_str(&format!("{{{}}}", m.generic));
     }
     s.push_str(&"{C}".repeat(m.colorless as usize));
+    s.push_str(&"{S}".repeat(m.snow as usize));
     let w = |c: usize| "WUBRG".chars().nth(c).unwrap_or('C');
     for (k, n) in m.colored.iter().enumerate() {
         s.push_str(&format!("{{{}}}", w(k)).repeat(*n as usize));

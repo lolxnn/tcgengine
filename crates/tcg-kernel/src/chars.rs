@@ -1692,8 +1692,10 @@ impl Game {
         if n != 0
             && let Some(m) = c.mana.as_mut()
         {
+            // (107.4h: a change to the generic part never touches {S}.)
             let others = m.colored.iter().sum::<u32>()
                 + m.colorless
+                + m.snow
                 + m.phyrexian.iter().sum::<u32>()
                 + m.hybrid.iter().chain(&m.twobrid).map(|&k| u32::from(k)).sum::<u32>();
             let before = m.generic + others;

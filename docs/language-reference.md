@@ -65,7 +65,7 @@ Stated colors: a card's color indicator (202.2e, 204.2) or the colors an effect 
 
 `(cost MANA)`
 
-The mana cost, written in mana symbols: `{2}{W}{W}`, `{X}{R}`, `{0}` (202.1, 107.4). A card without this field has no mana cost, which isn't `{0}` (202.1b).
+The mana cost, written in mana symbols: `{2}{W}{W}`, `{X}{R}`, `{0}` (202.1, 107.4). A card without this field has no mana cost, which isn't `{0}` (202.1b). The same symbols are every cost's mana, `{S}` among them: one mana of any type from a snow source, which reductions of generic mana don't touch (107.4h).
 
 ### `enchant`
 

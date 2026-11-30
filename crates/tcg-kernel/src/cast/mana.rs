@@ -192,7 +192,8 @@ impl Game {
     /// Whether each colored and hybrid symbol of a cost has a color among `mask` (107.4e).
     fn symbols_in(m: &tcg_ir::ManaCost, mask: u8) -> bool {
         (0..5).all(|c| m.colored[c] == 0 || mask & (1 << c) != 0)
-            && (m.generic == 0 || mask != 0)
+            // (107.4h: {S}, any type from a snow source: an upper bound, as generic.)
+            && (m.generic + m.snow == 0 || mask != 0)
             && tcg_ir::HYBRID_PAIRS
                 .iter()
                 .enumerate()
@@ -470,6 +471,35 @@ impl Game {
             }
         }
         Some(mask)
+    }
+
+    /// The units one activation makes, each its own color (W U B R G C as bits), when that is fixed:
+    /// a basic land type's, or an ability that only adds fixed mana ({U}{R}: one blue and one red,
+    /// where `produces` says two of blue-or-red, which can pay {U}{U}: Izzet Boilerworks offered a
+    /// spell no payment covered, the auto-pay audit).
+    fn exact_units(&self, a: ManaAbility) -> Option<Vec<u8>> {
+        let ManaAbility::Printed { card, ability } = a else {
+            let ManaAbility::Intrinsic(c) = a else { return None };
+            return Some(alloc::vec![1 << c]);
+        };
+        let Some(Ability::Activated { program, .. }) =
+            self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden)
+        else {
+            return None;
+        };
+        let mut out = Vec::new();
+        for s in &program.body {
+            match s {
+                Stmt::Verb(Verb::AddMana { mana: ManaSpec::Exactly(m), times: None, only: None, .. }) => {
+                    for (c, &n) in m.colored.iter().enumerate() {
+                        out.extend(core::iter::repeat_n(1u8 << c, n as usize));
+                    }
+                    out.extend(core::iter::repeat_n(1u8 << 5, (m.generic + m.colorless) as usize));
+                }
+                _ => return None,
+            }
+        }
+        Some(out)
     }
 
     /// The colors one activation of a mana ability can produce, and how many units.
@@ -789,22 +819,33 @@ impl Game {
         let pool = self.state.player(p).pool();
         // 609.4b: each unit of mana may pay more symbols than its color's.
         let wild = self.wild_mana(p, Some(ctx.this));
-        let widen = |mask: u8| match wild {
-            0 => mask,
-            1 => mask | 0x1f,
-            _ => 0x3f,
+        // 107.4h: with {S} to pay, bit 6 of a unit says a snow source made it (kept by `widen`: 609.4b
+        // is about colors, not sources).
+        let snow = m.snow > 0;
+        let widen = |mask: u8| {
+            (mask & 0x40)
+                | match wild {
+                    0 => mask & 0x3f,
+                    1 => mask & 0x3f | 0x1f,
+                    _ => 0x3f,
+                }
         };
+        let snowy = |s: Option<&crate::state::ManaSource>| {
+            snow && s.is_some_and(|s| s.supertypes.contains(&tcg_ir::Supertype::Snow))
+        };
+        let unit_mask =
+            |u: &crate::state::ManaUnit| widen(1u8 << u.color | if snowy(u.source.as_ref()) { 0x40 } else { 0 });
         let mut units: Vec<u8> = Vec::new();
         match &only_from {
-            None => {
+            None if !snow => {
                 for (c, n) in pool.iter().enumerate() {
                     units.extend(core::iter::repeat_n(widen(1u8 << c), *n as usize));
                 }
             }
-            Some(from) => {
+            from => {
                 for u in self.state.player(p).mana.iter().filter(|u| u.only.is_none()) {
-                    if unit_from(u, from) {
-                        units.push(widen(1u8 << u.color));
+                    if from.as_ref().is_none_or(|from| unit_from(u, from)) {
+                        units.push(unit_mask(u));
                     }
                 }
             }
@@ -816,7 +857,7 @@ impl Game {
                 && only_from.as_ref().is_none_or(|from| unit_from(u, from))
                 && self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], ctx.this, &r.only)
             {
-                units.push(widen(1u8 << u.color));
+                units.push(unit_mask(u));
             }
         }
         // 106.6: mana (or a source of it) that can't pay for this, but could for a filter's cost.
@@ -830,6 +871,8 @@ impl Game {
         let pool_units = units.clone();
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
+            // 107.4h: what a snow source makes may pay {S} (its mana carries what it is now, 106.3).
+            let mask = if snowy(self.mana_source(o).as_ref()) { mask | 0x40 } else { mask };
             // 903.4f: an identity mana ability without a commander makes nothing (known exactly).
             if n == 0 && self.identity_only(o, a) {
                 continue;
@@ -862,7 +905,11 @@ impl Game {
             if n == 0 && self.only_adds_mana(a) && !self.amount_reads_cost(a) {
                 continue;
             }
-            if n != 1 && mask.count_ones() != 1 {
+            // (Its colors: the snow bit is where the mana came from, not a choice.)
+            let mixed = n != 1 && (mask & 0x3f).count_ones() != 1;
+            // Fixed mixed mana ({U}{R}) is exact as its units, when it is a tap's only free use.
+            let exact = if mixed { self.exact_units(a) } else { None };
+            if mixed && exact.is_none() {
                 if n > 0 && self.fixed_mana(a) {
                     over = true;
                 } else {
@@ -870,6 +917,10 @@ impl Game {
                 }
             }
             let cost = self.mana_ability_cost(o, a);
+            // (Anywhere else, the bound as before.)
+            if exact.is_some() && (!cost.parts.contains(&CostPart::Tap) || cost.mana.is_some()) {
+                over = true;
+            }
             if !cost.parts.contains(&CostPart::Tap) {
                 // It can be activated as long as its cost can be paid (605.3a; Urza taps each
                 // artifact): how often isn't known, unless it sacrifices itself.
@@ -899,8 +950,17 @@ impl Game {
                     if t.2 != 0 && t.2 != n {
                         over = true;
                     }
+                    let fresh = t.1 == 0 && t.2 == 0 && t.4.is_none();
+                    // A second free use of the tap: the union stands for both, an upper bound when either
+                    // makes mixed mana.
+                    if !fresh && (t.4.take().is_some() || mixed) {
+                        over = true;
+                    }
                     t.1 |= widen(mask);
                     t.2 = t.2.max(n);
+                    if fresh {
+                        t.4 = exact.map(|ex| ex.iter().map(|&u| widen(u | (mask & 0x40))).collect());
+                    }
                 }
             }
         }
@@ -917,13 +977,14 @@ impl Game {
                     // It also has a mana ability: one tap, either use (the union is an upper bound
                     // when the amounts differ).
                     Some(i) => {
-                        if tapped[i].2 != 1 {
+                        // (Its exact mana no longer stands alone: the union.)
+                        if tapped[i].2 != 1 || tapped[i].4.take().is_some() {
                             over = true;
                         }
                         tapped[i].1 |= mask;
                         tapped[i].2 = tapped[i].2.max(1);
                     }
-                    None => tapped.push((o, mask, 1, Vec::new())),
+                    None => tapped.push((o, mask, 1, Vec::new(), None)),
                 }
             }
         }
@@ -933,13 +994,13 @@ impl Game {
             for o in self.untapped_artifacts(p) {
                 match tapped.iter().position(|t| t.0 == o) {
                     Some(i) => {
-                        if tapped[i].2 != 1 {
+                        if tapped[i].2 != 1 || tapped[i].4.take().is_some() {
                             over = true;
                         }
                         tapped[i].1 |= 1 << 5;
                         tapped[i].2 = tapped[i].2.max(1);
                     }
-                    None => tapped.push((o, 1 << 5, 1, Vec::new())),
+                    None => tapped.push((o, 1 << 5, 1, Vec::new(), None)),
                 }
             }
         }
@@ -1049,7 +1110,12 @@ impl Game {
         if extra != 0 {
             free.extend(core::iter::repeat_n(widen(extra), plenty as usize));
         }
-        Self::pays(&free, &only, &tapped, m)
+        // 107.4h: an {S} counted as generic mana (the bound's units don't say which sources are snow):
+        // still an upper bound, so it never says no wrongly.
+        let mut m = *m;
+        m.generic += m.snow;
+        m.snow = 0;
+        Self::pays(&free, &only, &tapped, &m)
     }
 
     /// `hall`, when some of the supply comes from filters ("{1}, {T}: Add {W}{B}"): a filter's cost is
@@ -1071,7 +1137,9 @@ impl Game {
                 s.extend(core::iter::repeat_n(1u8 << c, (m.colored[c] + m.phyrexian[c]) as usize));
             }
             s.extend(core::iter::repeat_n(1u8 << 5, m.colorless as usize));
-            s.extend(core::iter::repeat_n(0x3fu8, m.generic as usize));
+            // 107.4h: {S}, mana from a snow source (bit 6).
+            s.extend(core::iter::repeat_n(1u8 << 6, m.snow as usize));
+            s.extend(core::iter::repeat_n(0x7fu8, m.generic as usize));
             for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
                 s.extend(core::iter::repeat_n(1u8 << a | 1 << b, usize::from(m.hybrid[k])));
             }
@@ -1162,7 +1230,10 @@ impl Game {
                 rest /= ways;
                 match k.checked_sub(1).and_then(|k| t.3.get(k as usize)) {
                     Some(f) => used.push(*f),
-                    None => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
+                    None => match &t.4 {
+                        Some(exact) => units.extend(exact.iter().copied()),
+                        None => units.extend(core::iter::repeat_n(t.1, t.2 as usize)),
+                    },
                 }
             }
             let ok = if used.is_empty() {
@@ -1197,12 +1268,16 @@ impl Game {
                     total += 1;
                 }
             }
-            // 107.4c: {C} is a demand for colorless mana (bit 5), like a sixth color.
+            // 107.4c: {C} is a demand for colorless mana (bit 5), like a sixth color; 107.4h: {S} for
+            // mana from a snow source (bit 6), which a unit has besides its color.
             (units.len() as u32) >= total
-                && (1u8..64).all(|subset| {
+                && (1u8..128).all(|subset| {
                     let mut demand: u32 = (0..5).filter(|c| subset & (1 << c) != 0).map(|c| colored[c]).sum();
                     if subset & (1 << 5) != 0 {
                         demand += m.colorless;
+                    }
+                    if subset & (1 << 6) != 0 {
+                        demand += m.snow;
                     }
                     for (k, &(a, b)) in tcg_ir::HYBRID_PAIRS.iter().enumerate() {
                         if subset & (1 << a) != 0 && subset & (1 << b) != 0 {
@@ -1261,8 +1336,10 @@ impl Game {
 }
 
 /// A source tapped for mana in `afford` (its {T} abilities share one tap): the source, the colors and
-/// units of its free mana, and its filters (colors, units, the filter's own mana cost).
-type Tapped = (ObjectId, u8, u32, Vec<Filter>);
+/// units of its free mana, its filters (colors, units, the filter's own mana cost), and the exact
+/// units of its free mana when one ability alone makes it and it is fixed (`exact_units`), which then
+/// stand for the colors-and-count bound.
+type Tapped = (ObjectId, u8, u32, Vec<Filter>, Option<Vec<u8>>);
 
 /// Another use of a source's tap: a filter (colors, units, its own mana cost, paid first), or mana that
 /// may pay only a filter's cost (no cost; `false`: not for what is being paid, 106.6).
@@ -1273,7 +1350,7 @@ fn tap_slot(tapped: &mut Vec<Tapped>, o: ObjectId) -> usize {
     match tapped.iter().position(|x| x.0 == o) {
         Some(i) => i,
         None => {
-            tapped.push((o, 0, 0, Vec::new()));
+            tapped.push((o, 0, 0, Vec::new(), None));
             tapped.len() - 1
         }
     }

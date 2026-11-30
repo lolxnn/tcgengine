@@ -75,7 +75,7 @@ the engine can express far more cards than are written.
 1. Write by script the unattempted cards whose every line is an exact known template, refusing the rest. Done
    2026-11-25 for cards with no text or only keywords (`scripts/template-cards.py`, 1,052 cards,
    `cards/sets/templates-keywords.tsv`; 50 of the 197 with arguments blind-checked, all the same). Open: whole-line templates
-   beyond keywords; snow costs ({S}, Icehide Golem).
+   beyond keywords. Snow costs ({S}, 107.4h) built 2026-11-30: below.
 2. Convert the unattempted cards of the EDHREC top 5,000 (3,412), most played first; one 50-card batch first, to
    measure its token cost. Blind-check about 5% of each batch, more if the error rate is high. First batch done
    2026-11-25 (`cards/sets/edhrec-top-1.tsv`): 50 of 50 written, about 264,000 tokens (5,300 a card), 10 blind-checked
@@ -286,6 +286,13 @@ the engine can express far more cards than are written.
    now in `prevent`'s doc line). 20 cards blocked, registered (8 new rows, 5 of them narrower `activates`
    forms); four cards wait on one: a delayed trigger in the extra turn the effect creates
    (`prose/delayed-trigger-in-players-next-turn`). The other 95 cards are the next batch.
+   **Snow mana** (2026-11-30, `cost/snow`, 38 cards alone): `{S}` in every cost (107.4h): paid only with mana a snow
+   source made, of any type; generic reductions don't touch it. Affordability gives a unit a snow bit and {S} demands
+   it (Hall's condition); payment matches every symbol of such a cost, so the order mana is spent in never strands
+   an {S}; the two kinds of a color (snow or not) are separate spends. Chillerpillar and Glacial Plating written
+   (`k9_pieces_2`, `auto_audit::snow_*`); the other 40 corpus cards with {S} wait for a batch. Found on the way:
+   a land adding fixed mixed mana ({U}{R}, Izzet Boilerworks) counted as two of either, so {U}{U} was offered with
+   it alone (the auto-pay audit's Mindbreak Trap; now its exact units, `fixed_mixed_mana_is_its_units`).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

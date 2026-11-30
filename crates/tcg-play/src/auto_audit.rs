@@ -164,7 +164,10 @@ const REVIEW_CARDS: &str = r#"
 (card "Test Crafter" (types land)
   (activated (cost (tap)) (add-mana you {C} :only (not (and spell (cast-from hand) (owned-by you))))))
 (card "Test Filter" (types land) (activated (cost {1} (tap)) (add-mana you {G})))
-(card "Test One" (cost {G}) (types artifact))"#;
+(card "Test One" (cost {G}) (types artifact))
+(card "Test GS" (cost {G}{S}) (types artifact))
+(card "Test UU" (cost {U}{U}) (types artifact))
+(card "Test SS" (cost {1}{S}{S}) (types artifact))"#;
 
 fn review_scenario(mine: Vec<&'static str>, hand: Vec<&'static str>) -> tcg_harness::Driver {
     let root = tcg_harness::repo_root();
@@ -272,6 +275,95 @@ fn a_colorless_symbol_isnt_paid_by_a_color() {
     d.game.respond(id, tap.expect("the Plains at priority")).unwrap();
     assert!(castable(&d, "Test CC"));
     assert!(auto_paid(&d, "Test CC").1);
+}
+
+/// {S} is paid only with mana from a snow source: {G}{S} with a Snow-Covered Forest and a Forest is
+/// castable and auto-paid (both tapped); with two Forests it isn't offered at all; {1}{S}{S} needs
+/// two snow sources whatever the third is.
+/// CR: 107.4h, 106.3
+#[test]
+fn snow_mana_pays_snow_symbols() {
+    let d = review_scenario(vec!["Snow-Covered Forest", "Forest"], vec!["Test GS"]);
+    assert!(castable(&d, "Test GS"));
+    assert_eq!(auto_paid(&d, "Test GS"), (vec!["Forest".to_string(), "Snow-Covered Forest".to_string()], true));
+    let d = review_scenario(vec!["Forest", "Forest"], vec!["Test GS"]);
+    let o = d.find(tcg_harness::P0, "Test GS", false);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(!legal.contains(&Response::Cast(o)), "{{G}}{{S}} offered without a snow source");
+    let d = review_scenario(vec!["Snow-Covered Island", "Snow-Covered Forest", "Plains"], vec!["Test SS"]);
+    let o = d.find(tcg_harness::P0, "Test SS", false);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(legal.contains(&Response::Cast(o)), "{{1}}{{S}}{{S}} not offered with two snow sources");
+    assert!(castable(&d, "Test SS"), "auto-paid: {:?}", auto_paid(&d, "Test SS"));
+    assert!(auto_paid(&d, "Test SS").1);
+    let d = review_scenario(vec!["Snow-Covered Island", "Plains", "Plains"], vec!["Test SS"]);
+    let o = d.find(tcg_harness::P0, "Test SS", false);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(!legal.contains(&Response::Cast(o)), "{{1}}{{S}}{{S}} offered with one snow source");
+}
+
+/// A land that adds {U}{R} makes one blue and one red, not two of either: with Izzet Boilerworks alone
+/// {U}{U} isn't offered (it was: "two units of blue or red" paid it, and no payment did, the auto-pay
+/// audit's Mindbreak Trap); with an Island too, it is, and auto-pay pays it.
+/// CR: 106.1, 601.2g
+#[test]
+fn fixed_mixed_mana_is_its_units() {
+    for (lands, offered) in [(vec!["Izzet Boilerworks"], false), (vec!["Izzet Boilerworks", "Island"], true)] {
+        let d = review_scenario(lands.clone(), vec!["Test UU"]);
+        let o = d.find(tcg_harness::P0, "Test UU", false);
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        assert_eq!(legal.contains(&Response::Cast(o)), offered, "{lands:?}");
+        if offered {
+            assert!(auto_paid(&d, "Test UU").1);
+        }
+    }
+}
+
+/// Paid by hand in the worst order, {G}{S} still completes: the Snow-Covered Forest's green spent
+/// first isn't taken for the {G} (the symbols are matched, not paid colored first), so the Forest's
+/// green pays it and the snow green the {S}.
+/// CR: 107.4h, 601.2h
+#[test]
+fn snow_symbols_are_matched_whatever_the_order() {
+    let mut d = review_scenario(vec!["Snow-Covered Forest", "Forest"], vec!["Test GS"]);
+    let o = d.find(tcg_harness::P0, "Test GS", false);
+    let snowy = d.find(tcg_harness::P0, "Snow-Covered Forest", true);
+    let plain = d.find(tcg_harness::P0, "Forest", true);
+    let respond = |d: &mut tcg_harness::Driver, r: Response| {
+        let id = d.game.pending().unwrap().id;
+        d.game.respond(id, r).unwrap();
+    };
+    respond(&mut d, Response::Cast(o));
+    // 601.2g: the mana abilities first, both lands; then the mana is spent (601.2h).
+    for land in [snowy, plain] {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        let tap = legal.iter().find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == land)).cloned();
+        respond(&mut d, tap.expect("the land's mana ability while paying"));
+    }
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    if legal.contains(&Response::Done) {
+        respond(&mut d, Response::Done);
+    }
+    // The two greens are two choices (their sources differ); the snow one first.
+    let units = d.game.mana_units(tcg_harness::P0);
+    let first = units.iter().position(|u| u.2 == Some(snowy)).expect("the snow green");
+    for _ in 0..2 {
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        let pick = legal
+            .iter()
+            .find(|r| matches!(r, Response::Spend(s) if usize::from(*s) == 6 + first))
+            .or_else(|| legal.iter().find(|r| matches!(r, Response::Spend(_))))
+            .cloned();
+        respond(&mut d, pick.unwrap_or_else(|| panic!("a green to spend: {legal:?}")));
+    }
+    assert!(d.game.paying().is_none(), "the cost is paid");
 }
 
 /// What a source makes is judged where it is probed: the Crafter's {C} can't pay a spell from a hand
@@ -548,10 +640,11 @@ fn audit(seeds: u64) -> (Counts, Vec<String>) {
     let (mut cast, mut stuck, mut unpay, mut unknown, mut rolled, mut player, mut undecided) = (0, 0, 0, 0, 0, 0, 0);
     let mut examples: Vec<String> = Vec::new();
     for seed in 0..seeds {
+        // (The JSON string read back: `\"` too, for a card named with quotes.)
         let deck = |s: &mut Session, k: u64| {
             let r = s.command(&format!("random-deck {k}"));
             let start = r.find("\"deck\":\"").unwrap() + 8;
-            r[start..r.len() - 2].replace("\\n", "\n")
+            r[start..r.len() - 2].replace("\\n", "\n").replace("\\\"", "\"")
         };
         let (d0, d1) = (deck(&mut s, seed * 2 + 1), deck(&mut s, seed * 2 + 2));
         s.command(&format!("new {seed}\n{d0}\n---\n{d1}"));

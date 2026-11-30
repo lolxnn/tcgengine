@@ -1,0 +1,12 @@
+(card "Glacial Plating"
+  (oracle-id "e9ee4257-5df8-4f4e-b821-b6313ded1802")
+  (cost {2}{W}{W})
+  (supertypes snow)
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Cumulative upkeep {S} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it. {S} can be paid with one mana from a snow source.)
+  (keyword cumulative-upkeep {S})
+  ; Enchanted creature gets +3/+3 for each age counter on this Aura.
+  (static (affect (enchanted) (modify-pt (* 3 (counters this age)) (* 3 (counters this age))))))

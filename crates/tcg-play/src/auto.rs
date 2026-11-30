@@ -619,8 +619,10 @@ impl Planner {
                     let enough_colors = enough_colors
                         && (colorless <= pool[5]
                             || most(&|cs| cs.contains(&5)).is_none_or(|m| pool[5] + m >= colorless));
-                    // 107.4e: each hybrid symbol needs mana of one of its colors.
-                    let masks = g.paying_hybrid();
+                    // 107.4e: each hybrid symbol needs mana of one of its colors. (107.4h: with {S} in the
+                    // cost, every symbol is matched this way; {S} and {C} masks name no color and
+                    // count with the total only: which sources are snow, the kernel's spends judge.)
+                    let masks: Vec<u8> = g.paying_hybrid().into_iter().filter(|m| m & 0x1f != 0).collect();
                     let any_of = (0..5).filter(|&c| masks.iter().any(|m| m & (1 << c) != 0)).collect::<Vec<usize>>();
                     let have_hybrid: u32 = any_of.iter().map(|&c| pool[c]).sum();
                     let enough_hybrid = masks.is_empty()

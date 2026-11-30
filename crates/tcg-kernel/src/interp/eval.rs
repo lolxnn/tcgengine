@@ -97,6 +97,7 @@ impl Game {
                         t.generic = c.generic * k;
                         t.x = c.x * k;
                         t.colorless = c.colorless * k;
+                        t.snow = c.snow * k;
                         for i in 0..5 {
                             t.colored[i] = c.colored[i] * k;
                             t.phyrexian[i] = c.phyrexian[i] * k;

@@ -114,14 +114,14 @@ impl Game {
         self.state.player(f.player).graveyard.iter().map(|&o| Response::Delve(o)).collect()
     }
 
-    /// 107.4e: whether one more unit of `color` (5: colorless) can go to the generic and hybrid
-    /// symbols, which units already went there allowing.
-    pub(super) fn flexible_takes(&self, f: &PayFrame, color: u8) -> bool {
+    /// 107.4e: whether one more unit (`unit_code`: its color, 5 colorless, and bit 3 if a snow source
+    /// made it) can go to the generic and hybrid symbols, which units already went there allowing.
+    pub(super) fn flexible_takes(&self, f: &PayFrame, unit: u8) -> bool {
         if f.hybrid.is_empty() {
             return false;
         }
         let mut units = f.spent.clone();
-        units.push(if f.wild > 0 { 6 } else { color });
+        units.push(if f.wild > 0 { 6 | (unit & 8) } else { unit });
         flexible_fit(&units, f.generic, &f.hybrid).0
     }
 
@@ -135,20 +135,25 @@ impl Game {
     pub(super) fn spendable(&self, f: &PayFrame) -> Vec<u8> {
         let p = self.state.player(f.player);
         let phyrexian = |c: u8| f.parts.iter().any(|(_, p)| *p == CostPart::Phyrexian(c));
-        let fits = |c: u8| {
+        // Whether a unit (`unit_code`: color, and bit 3 from a snow source) pays something owed.
+        let fits_unit = |code: u8| {
+            let c = code & 7;
             (c < 5 && (f.colored[c as usize] > 0 || phyrexian(c)))
                 || (c == 5 && f.colorless > 0)
                 // 609.4b
                 || (f.wild > 0 && (f.colored != [0; 5] || (0..5).any(&phyrexian)))
                 || (f.wild > 1 && f.colorless > 0)
-                || if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, c) }
+                || if f.hybrid.is_empty() { f.generic > 0 } else { self.flexible_takes(f, code) }
         };
+        let unit_fits = |u: &crate::state::ManaUnit| fits_unit(super::unit_code(u.color, u.source.as_ref()));
+        // A color some unit of it may pay with (from a snow source or not: 107.4h).
+        let fits = |c: u8| fits_unit(c) || fits_unit(c | 8);
         let pool = p.pool();
         let only_from = f.subject.and_then(|s| self.spend_only_from(s));
         let ok = |u: &crate::state::ManaUnit| only_from.as_ref().is_none_or(|from| unit_from(u, from));
         let mut out: Vec<u8> = Vec::new();
         if !self.sources_matter() {
-            out.extend((0..6u8).filter(|&c| pool[c as usize] > 0 && fits(c)));
+            out.extend((0..6u8).filter(|&c| pool[c as usize] > 0 && fits_unit(c)));
         } else {
             // 106.3: which unit pays can matter (a card in the game looks at sources): a color
             // made by different kinds of source is one choice per kind; otherwise one per color.
@@ -158,6 +163,7 @@ impl Game {
                     if u.color == c
                         && u.only.is_none()
                         && ok(u)
+                        && unit_fits(u)
                         && !kinds.iter().any(|&k| same_kind(p.mana[k].source.as_ref(), u.source.as_ref()))
                     {
                         kinds.push(i);
@@ -174,7 +180,7 @@ impl Game {
             for (i, u) in p.mana.iter().enumerate().take(249) {
                 let Some(r) = &u.only else { continue };
                 let ctx = Ctx { this: r.this, you: r.you, it: None };
-                if fits(u.color) && ok(u) && self.matches(ctx, &[], s, &r.only) {
+                if unit_fits(u) && ok(u) && self.matches(ctx, &[], s, &r.only) {
                     out.push(6 + i as u8);
                 }
             }
@@ -341,11 +347,27 @@ impl Game {
             });
             if any {
                 f.generic += added.generic;
-                f.colorless += added.colorless;
-                for k in 0..5 {
-                    f.colored[k] += added.colored[k];
+                // 107.4h: with {S} in the cost, every symbol is matched (`hybrid_masks`): those
+                // owed already join the hybrid ones too.
+                if added.snow > 0 || f.hybrid.iter().any(|&h| h & 0xc0 == 0x40) {
+                    let mut plain = added.colored;
+                    for (k, n) in plain.iter_mut().enumerate() {
+                        *n += f.colored[k];
+                    }
+                    let (colorless, snow) = (f.colorless + added.colorless, added.snow);
+                    f.colored = [0; 5];
+                    f.colorless = 0;
+                    let mut only_hybrid = added;
+                    (only_hybrid.colored, only_hybrid.colorless, only_hybrid.snow) = ([0; 5], 0, 0);
+                    f.hybrid.extend(hybrid_masks(&only_hybrid));
+                    f.hybrid.extend(super::plain_masks(plain, colorless, snow));
+                } else {
+                    f.colorless += added.colorless;
+                    for k in 0..5 {
+                        f.colored[k] += added.colored[k];
+                    }
+                    f.hybrid.extend(hybrid_masks(&added));
                 }
-                f.hybrid.extend(hybrid_masks(&added));
                 // 107.4f: its Phyrexian symbols become parts of their own.
                 let mut next = f.parts.iter().map(|(j, _)| j + 1).max().unwrap_or(0).max(1000);
                 for c in 0..5u8 {
@@ -545,8 +567,9 @@ impl Game {
                 } else if let Some(k) = phyrexian {
                     f.parts.remove(k);
                 } else if !f.hybrid.is_empty() {
-                    // 107.4e: toward the generic and hybrid symbols.
-                    f.spent.push(if f.wild > 0 { 6 } else { c });
+                    // 107.4e: toward the generic and hybrid symbols (107.4h: and {S}, which asks
+                    // whether a snow source made it).
+                    f.spent.push(super::unit_code(if f.wild > 0 { 6 } else { c }, source.as_ref()));
                 } else {
                     f.generic -= 1;
                 }

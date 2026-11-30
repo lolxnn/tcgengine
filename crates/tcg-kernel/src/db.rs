@@ -365,6 +365,9 @@ impl CardDb {
                     }),
                     _ => false,
                 })
+                // 107.4h: an {S} anywhere in its costs: which unit of a color pays it (from a snow
+                // source or not) matters. (A `ManaCost`'s text names `snow` only when it has some.)
+                || alloc::format!("{c:?}").contains("snow: ")
             })
             .collect();
         let mana_growth = cards

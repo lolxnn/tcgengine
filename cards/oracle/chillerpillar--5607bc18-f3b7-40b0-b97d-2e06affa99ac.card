@@ -1,0 +1,11 @@
+(card "Chillerpillar"
+  (oracle-id "5607bc18-f3b7-40b0-b97d-2e06affa99ac")
+  (cost {3}{U})
+  (supertypes snow)
+  (types creature)
+  (subtypes insect)
+  (pt 3 3)
+  ; {4}{S}{S}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous. {S} can be paid with one mana from a snow source.)
+  (activated (cost {4}{S}{S}) (monstrosity 2))
+  ; As long as this creature is monstrous, it has flying.
+  (static :if (holds this (designated monstrous)) (affect this (add-ability (keyword flying)))))

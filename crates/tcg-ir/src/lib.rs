@@ -103,7 +103,7 @@ pub const HYBRID_PAIRS: [(u8, u8); 10] =
     [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)];
 
 /// A mana cost (107.4, 202.1).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub struct ManaCost {
     pub generic: u32,
     /// W U B R G
@@ -121,11 +121,33 @@ pub struct ManaCost {
     pub twobrid: [u8; 5],
     /// 107.4c: {C} symbols, each paid only with colorless mana.
     pub colorless: u32,
+    /// 107.4h: {S} symbols, each paid with one mana of any type produced by a snow source.
+    /// Effects that reduce the generic mana to pay don't affect them.
+    pub snow: u32,
+}
+
+/// The derived text, with `snow` only when there is any: programs are hashed through their `Debug`
+/// text (`CardDef::canon`), so cards without {S} hash as before it existed.
+impl core::fmt::Debug for ManaCost {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let mut d = f.debug_struct("ManaCost");
+        d.field("generic", &self.generic)
+            .field("colored", &self.colored)
+            .field("x", &self.x)
+            .field("phyrexian", &self.phyrexian)
+            .field("hybrid", &self.hybrid)
+            .field("twobrid", &self.twobrid)
+            .field("colorless", &self.colorless);
+        if self.snow > 0 {
+            d.field("snow", &self.snow);
+        }
+        d.finish()
+    }
 }
 
 impl ManaCost {
-    /// Parses `{2}{G}{G}`, `{X}`, Phyrexian `{G/P}`, hybrid `{G/W}` (either order) and `{2/W}`;
-    /// anything else ({C}, {S}, Phyrexian hybrid) is rejected.
+    /// Parses `{2}{G}{G}`, `{X}`, `{C}`, snow `{S}`, Phyrexian `{G/P}`, hybrid `{G/W}` (either order)
+    /// and `{2/W}`; anything else (Phyrexian hybrid) is rejected.
     pub fn parse(s: &str) -> Option<ManaCost> {
         let mut cost = ManaCost::default();
         let mut rest = s.trim();
@@ -141,6 +163,7 @@ impl ManaCost {
                 "G" => cost.colored[4] += 1,
                 "X" => cost.x += 1,
                 "C" => cost.colorless += 1,
+                "S" => cost.snow += 1,
                 "W/P" => cost.phyrexian[0] += 1,
                 "U/P" => cost.phyrexian[1] += 1,
                 "B/P" => cost.phyrexian[2] += 1,
@@ -170,6 +193,7 @@ impl ManaCost {
         self.generic += o.generic;
         self.x += o.x;
         self.colorless += o.colorless;
+        self.snow += o.snow;
         for k in 0..5 {
             self.colored[k] += o.colored[k];
             self.phyrexian[k] += o.phyrexian[k];
@@ -199,9 +223,10 @@ impl ManaCost {
     /// 202.3
     pub fn mana_value(&self) -> u32 {
         // 202.3: a Phyrexian symbol counts 1, like its colored symbol.
-        // 202.3f: a hybrid symbol counts 1, a {2/W} symbol 2.
+        // 202.3f: a hybrid symbol counts 1, a {2/W} symbol 2. ({S} counts 1, as each mana symbol.)
         self.generic
             + self.colorless
+            + self.snow
             + self.colored.iter().sum::<u32>()
             + self.phyrexian.iter().sum::<u32>()
             + self.hybrid.iter().map(|&n| u32::from(n)).sum::<u32>()
@@ -293,6 +318,11 @@ impl Canon for CardDef {
                         s.u8(*n);
                     }
                 }
+                // 107.4h: likewise.
+                if c.snow > 0 {
+                    s.u8(0x73);
+                    s.u32(c.snow);
+                }
             }
         }
         s.len(self.supertypes.len());
@@ -365,6 +395,12 @@ mod tests {
         // 107.4c: {C}, paid only with colorless mana.
         let c = ManaCost::parse("{5}{C}").unwrap();
         assert_eq!((c.generic, c.colorless, c.mana_value()), (5, 1, 6));
+        // 107.4h: {S}, one mana from a snow source; it counts toward mana value.
+        let s = ManaCost::parse("{2}{S}{S}").unwrap();
+        assert_eq!((s.generic, s.snow, s.mana_value()), (2, 2, 4));
+        // Without {S}, the text (which programs are hashed by) is the derived one's.
+        assert!(!alloc::format!("{c:?}").contains("snow"));
+        assert!(alloc::format!("{s:?}").contains("snow: 2"));
     }
 
     #[test]
