@@ -358,24 +358,55 @@ Phyrexian life, which permanent) are the player's. Flexible sources are kept unt
    tested colors one at a time. It tests every set of colors now (Hall's condition, each source once at its
    largest amount): 281 at most. The test writes `target/session-slow.replay` when an answer is too slow.
 
-**Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
-they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a
-conversion spends finding how to say a sentence (about 6,000 a card, mostly `rg` over Oracle comments and reading
-the cards found), then the other tools that a structural index of the cards makes cheap. In order:
-1. Unknown options are a compile error in every form (today some forms accept one silently: the card-conversion
-   skill's pitfall). It comes first because every tool below then reports it.
-2. A structural index of the pool, built from the reader's spans and the compiled forms: for each card its
-   abilities, each with the Oracle sentence above it and the tree of forms that says it. Queries by shape (a form
-   inside a form, with options; "a `dies` trigger whose body deals damage") and by sentence (the converted
-   sentences nearest to a new one, with the code that says each), answering with the sentence and its snippet,
-   not whole files. Done when a conversion agent finds its templates through it and a batch's tokens a card are
-   measured against `edhrec-2490`'s.
-3. A language server for `.card` files (`tcg-lang`, a small crate): diagnostics from the compiler with the
-   prelude, hover from the `//:` doc lines, go to a prelude definition, references from the index; then completion
-   of forms and options. With an editor mapping for `.card`, and registered so agents' LSP tool can use it.
-4. Tools on the index, when wanted: lint rules written as shape queries (`card-lint.py`), the cards a form change
-   touches, the pool's forms ranked by use (what `constructs.py` does by text), finding cards written two ways for
-   one template.
+**Tools over the cards as code: the card language's toolchain** (adopted 2026-11-29; revised 2026-11-30 from
+`docs/opinions/2026-11-30-card-language-toolchain.md`, Fable's response and the reply
+`docs/opinions/2026-11-30-card-language-toolchain-reply.md`; work on the `toolchain` branch, after release 0.2.0).
+
+The 8,997 `.card` files (about 100,000 lines) and the scenario `.sx` files are a codebase in a small Lisp. They get
+a language's tools, so that:
+- conversions cost fewer tokens (about 6,000 a card today, mostly finding how a sentence is said);
+- fewer cards compile while saying something else.
+
+In order, each with what makes it done:
+1. **Strict options and a lossless reader.**
+   - Every form that reads options rejects an unknown one, with "did you mean". Today 25 `args()` calls, 4
+     `finish` checks.
+   - Every card the strictness rejects is fixed or blocked.
+   - The reader attaches leading comments to the next form.
+   - Done when an unknown option anywhere is an error, and the card-conversion skill's pitfall is deleted.
+2. **Signatures.**
+   - The `//:` shape line becomes a formal signature (positional arguments, binders, typed options, exclusive
+     groups), checked by the compiler against its own form.
+   - Prelude definitions get the same doc and signature lines.
+   - One generated table for every form, built-in or prelude, read by `lang-ref` and every tool below.
+   - `BINDERS` derived from it (complete `defverb` hygiene).
+   - Done when no form is documented or option-checked only by hand, and `lang-ref earthbend` answers.
+3. **A tree-sitter grammar for `.card` and `.sx`**, registered with ast-grep.
+   - A gate test checks that it agrees with `tcg-lang`'s reader on every file.
+   - Done when the code-search skill and the hook treat `.card` like Rust.
+4. **A language server for `.card` and `.sx`.**
+   - Diagnostics, hover, definition, references and completion from the table.
+   - Oracle sentences as workspace symbols ("how is this said?" through the LSP tool).
+   - Done when the hook's advice for `cards/` is the LSP tool.
+5. **A formatter** with canonical option order, applied in one commit, checked by the IR hashes and by a comment
+   check (the hashes can't see comments). Then `tcg expand` (a card with its prelude definitions expanded) and
+   the prelude split into modules.
+6. **The index and pre-fill.**
+   - Per ability: its Oracle sentence, forms and IR hash. The hash groups one sentence written two ways.
+   - Pre-fill only for templates repeated with identical code, every number, mana symbol and name mapping to one
+     place.
+   - Pre-filled lines stay in the blind check.
+7. **The conversion batch as the measurement.**
+   - About 200 cards: snow, power-up and earthbend, plus the 95 left from `gaps-2`; Wonder Man, Kang and Hulk's
+     pieces with them.
+   - Tokens per Oracle line and compile cycles per card, against the `edhrec-*` rows.
+
+Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
+lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.
+
+Review rules from now on:
+- a prelude definition cites the rule it implements and says no more than it;
+- a new form takes determiners (target, each, up to N, any number of) as existing forms do.
 
 **Online play for friends** (adopted 2026-11-25; design: `docs/architectures/multiplayer.md`). Phases, each with what
 makes it done:
