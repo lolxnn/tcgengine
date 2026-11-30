@@ -1,0 +1,10 @@
+name: Cryptid Inspector
+oracle_id: c36f787e-d8d4-4bd5-9790-64766878fe46
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  Whenever a face-down permanent you control enters and whenever this creature or another permanent you control is turned face up, put a +1/+1 counter on this creature.
+keywords: Vigilance

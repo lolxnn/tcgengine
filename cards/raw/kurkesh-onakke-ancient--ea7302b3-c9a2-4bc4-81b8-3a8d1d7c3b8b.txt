@@ -1,0 +1,8 @@
+name: Kurkesh, Onakke Ancient
+oracle_id: ea7302b3-c9a2-4bc4-81b8-3a8d1d7c3b8b
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Ogre Spirit
+power/toughness: 4/3
+oracle_text:
+  Whenever you activate an ability of an artifact, if it isn't a mana ability, you may pay {R}. If you do, copy that ability. You may choose new targets for the copy.

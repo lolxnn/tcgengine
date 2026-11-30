@@ -1,0 +1,13 @@
+(card "Witherbloom Apprentice"
+  (oracle-id "696f554d-0485-48a5-9273-3f6fb7d16a5d")
+  (cost {B}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, each opponent loses 1 life and you gain 1 life.
+  (triggered (casts s (or instant sorcery) :by you)
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1))
+  (triggered (copies c (or instant sorcery) :by you)
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

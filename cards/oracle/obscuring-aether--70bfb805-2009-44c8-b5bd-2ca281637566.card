@@ -1,0 +1,8 @@
+(card "Obscuring Aether"
+  (oracle-id "70bfb805-2009-44c8-b5bd-2ca281637566")
+  (cost {G})
+  (types enchantment)
+  ; Face-down creature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell creature face-down (controlled-by you)) 1))
+  ; {1}{G}: Turn this enchantment face down.
+  (activated (cost {1}{G}) (turn-face-down this)))

@@ -1,0 +1,9 @@
+name: Strixhaven Stadium
+oracle_id: 2ed0c6fc-b8b4-47da-a04b-1d995bdeecb0
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}. Put a point counter on this artifact.
+  Whenever a creature deals combat damage to you, remove a point counter from this artifact.
+  Whenever a creature you control deals combat damage to an opponent, put a point counter on this artifact. Then if it has ten or more point counters on it, remove them all and that player loses the game.

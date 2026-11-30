@@ -1,0 +1,7 @@
+name: Spy Network
+oracle_id: 81a5893a-764c-41ea-ba81-346b3c7558a4
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Look at target player's hand, the top card of that player's library, and any face-down creatures they control. Look at the top four cards of your library, then put them back in any order.

@@ -1,0 +1,14 @@
+(card "The Twelfth Doctor"
+  (oracle-id "9ecf19ba-754e-4bb3-b526-fe9df87a0f08")
+  (cost {3}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes time-lord doctor)
+  (pt 4 4)
+  ; The first spell you cast from anywhere other than your hand each turn has demonstrate.
+  ; (As Wild-Magic Sorcerer: the ability matters only as the spell becomes cast, when it is
+  ; among this turn's such casts, and the first if it's the only one.)
+  (static :if (<= (this-turn (casts s (not (cast-from hand)) :by you)) 1)
+    (affect (spells (and (controlled-by you) (not (cast-from hand)))) (add-ability (keyword demonstrate))))
+  ; Whenever you copy a spell, put a +1/+1 counter on The Twelfth Doctor.
+  (triggered (copies c any :by you) (put-counters this +1/+1 1)))

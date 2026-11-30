@@ -1,0 +1,6 @@
+name: Phage the Untouchable
+oracle_id: 09d01406-b529-4c3b-900e-d8c889a4c400
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It is only considered "cast from your hand" if you cast it as a spell from your hand. Putting it onto the battlefield from your hand using a spell or ability will cause you to lose the game.
+- 2013-07-01 (wotc): In a Commander game where this card is your commander, casting it from the Command zone does not count as casting it from your hand.

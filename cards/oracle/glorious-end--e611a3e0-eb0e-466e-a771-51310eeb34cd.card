@@ -1,0 +1,11 @@
+(card "Glorious End"
+  (oracle-id "e611a3e0-eb0e-466e-a771-51310eeb34cd")
+  (cost {2}{R})
+  (types instant)
+  ; End the turn.
+  ; At the beginning of your next end step, you lose the game.
+  ; (The delayed ability is created first: ending the turn exiles this spell from the stack, and
+  ; the end step it skips isn't "your next end step" either way.)
+  (spell
+    (delayed (step-begins end :of you) :once (lose-game you))
+    (end-turn)))

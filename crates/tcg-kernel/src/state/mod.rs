@@ -356,6 +356,9 @@ pub(crate) struct Lki {
     pub tapped: bool,
     /// 708.2: face down as it last existed ("whenever a face-down creature you control dies").
     pub face_down: bool,
+    /// The zone it left (109.2: whether it was a permanent, "an ability of an artifact" whose source
+    /// was sacrificed to activate it).
+    pub zone: Zone,
     /// 113.7a, 707.10: a spell as it last existed on the stack (its object and the decisions made
     /// casting it), so it can still be copied after it left (storm's copies of a countered spell).
     pub spell: Option<alloc::boxed::Box<(Object, StackData)>>,

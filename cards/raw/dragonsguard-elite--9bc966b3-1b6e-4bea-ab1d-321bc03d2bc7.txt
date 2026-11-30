@@ -1,0 +1,10 @@
+name: Dragonsguard Elite
+oracle_id: 9bc966b3-1b6e-4bea-ab1d-321bc03d2bc7
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on this creature.
+  {4}{G}{G}: Double the number of +1/+1 counters on this creature.
+keywords: Magecraft, Double

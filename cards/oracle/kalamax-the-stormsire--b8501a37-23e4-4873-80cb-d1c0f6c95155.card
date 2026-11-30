@@ -1,0 +1,14 @@
+(card "Kalamax, the Stormsire"
+  (oracle-id "b8501a37-23e4-4873-80cb-d1c0f6c95155")
+  (cost {1}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental dinosaur)
+  (pt 4 4)
+  ; Whenever you cast your first instant spell each turn, if Kalamax is tapped, copy that spell. You may choose new targets for the copy.
+  ; (The whole turn counts: an instant cast before Kalamax was tapped means no trigger: ruling.)
+  (triggered (casts s instant :by you) :nth 1 :if (holds this tapped)
+    (as c (copy-spell s))
+    (choose-new-targets c))
+  ; Whenever you copy an instant spell, put a +1/+1 counter on Kalamax.
+  (triggered (copies c instant :by you) (put-counters this +1/+1 1)))

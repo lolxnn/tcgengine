@@ -1,0 +1,14 @@
+(card "Ixidor, Reality Sculptor"
+  (oracle-id "90b98aa7-c8d0-4853-887c-164f8160c3f3")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 4)
+  ; Face-down creatures get +1/+1.
+  (static (affect (permanents (and creature face-down)) (modify-pt 1 1)))
+  ; {2}{U}: Turn target face-down creature face up.
+  ; (No morph cost is paid: ruling.)
+  (activated (cost {2}{U})
+    (target t (permanents (and creature face-down)))
+    (turn-face-up t)))

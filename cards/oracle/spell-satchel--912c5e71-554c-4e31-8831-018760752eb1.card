@@ -1,0 +1,11 @@
+(card "Spell Satchel"
+  (oracle-id "912c5e71-554c-4e31-8831-018760752eb1")
+  (cost {2})
+  (types artifact)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, put a book counter on this artifact.
+  (triggered (casts s (or instant sorcery) :by you) (put-counters this book 1))
+  (triggered (copies c (or instant sorcery) :by you) (put-counters this book 1))
+  ; {T}, Remove a book counter from this artifact: Add {C}.
+  (activated (cost (tap) (remove-counters book 1)) (add-mana you {C}))
+  ; {3}, {T}, Remove three book counters from this artifact: Draw a card.
+  (activated (cost {3} (tap) (remove-counters book 3)) (draw you 1)))

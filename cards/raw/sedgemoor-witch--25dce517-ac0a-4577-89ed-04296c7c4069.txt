@@ -1,0 +1,11 @@
+name: Sedgemoor Witch
+oracle_id: 25dce517-ac0a-4577-89ed-04296c7c4069
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Warlock
+power/toughness: 3/2
+oracle_text:
+  Menace
+  Ward—Pay 3 life. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays 3 life.)
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+keywords: Magecraft, Menace, Ward

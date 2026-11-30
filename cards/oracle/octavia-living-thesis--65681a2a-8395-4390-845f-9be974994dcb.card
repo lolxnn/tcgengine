@@ -1,0 +1,19 @@
+(card "Octavia, Living Thesis"
+  (oracle-id "65681a2a-8395-4390-845f-9be974994dcb")
+  (cost {8}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental octopus)
+  (pt 8 8)
+  ; This spell costs {8} less to cast if you have eight or more instant and/or sorcery cards in your graveyard.
+  (static :zone stack :if (>= (count (cards-in you graveyard (or instant sorcery))) 8)
+    (cost-reduction (is this) 8))
+  ; Ward {8}
+  (keyword ward {8})
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, target creature has base power and toughness 8/8 until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (set-base-pt 8 8))))
+  (triggered (copies c (or instant sorcery) :by you)
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (set-base-pt 8 8)))))

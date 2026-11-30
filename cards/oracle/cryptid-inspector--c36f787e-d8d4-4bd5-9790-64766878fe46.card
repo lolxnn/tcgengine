@@ -1,0 +1,11 @@
+(card "Cryptid Inspector"
+  (oracle-id "c36f787e-d8d4-4bd5-9790-64766878fe46")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever a face-down permanent you control enters and whenever this creature or another permanent you control is turned face up, put a +1/+1 counter on this creature.
+  (triggered (enters x (and face-down (controlled-by you))) (put-counters this +1/+1 1))
+  (triggered (turned-face-up x (controlled-by you)) (put-counters this +1/+1 1)))

@@ -1,0 +1,9 @@
+name: Ixidor, Reality Sculptor
+oracle_id: 90b98aa7-c8d0-4853-887c-164f8160c3f3
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  Face-down creatures get +1/+1.
+  {2}{U}: Turn target face-down creature face up.

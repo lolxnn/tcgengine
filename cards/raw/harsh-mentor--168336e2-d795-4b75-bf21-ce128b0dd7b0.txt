@@ -1,0 +1,8 @@
+name: Harsh Mentor
+oracle_id: 168336e2-d795-4b75-bf21-ce128b0dd7b0
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Whenever an opponent activates an ability of an artifact, creature, or land on the battlefield, if it isn't a mana ability, this creature deals 2 damage to that player.

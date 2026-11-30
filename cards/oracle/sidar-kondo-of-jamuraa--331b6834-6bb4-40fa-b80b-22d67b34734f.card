@@ -1,0 +1,15 @@
+(card "Sidar Kondo of Jamuraa"
+  (oracle-id "331b6834-6bb4-40fa-b80b-22d67b34734f")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 5)
+  ; Flanking
+  (keyword flanking)
+  ; Creatures your opponents control without flying or reach can't block creatures with power 2 or less.
+  (static
+    (affect (permanents (and creature (controlled-by (opponents)) (not (has flying)) (not (has reach))))
+      (can-block-only (not (power <= 2)))))
+  ; Partner
+  (keyword partner))

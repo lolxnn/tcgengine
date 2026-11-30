@@ -1,0 +1,6 @@
+name: Vraska, Scheming Gorgon
+oracle_id: 83045a9c-57da-411f-80aa-56178d14856b
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): The triggered ability Vraska grants to creatures with her third ability triggers on any damage those creatures deal, including noncombat damage. If multiple players are dealt damage simultaneously by affected creatures, you choose the order in which those triggers resolve. If all your opponents have lost the game, you’ll win the game before any more of the triggers resolve.
+- 2018-01-19 (wotc): Vraska’s first and last abilities affect only creatures you control at the time it resolves. Creatures you begin to control later in the turn won’t get +1/+0 or gain abilities.

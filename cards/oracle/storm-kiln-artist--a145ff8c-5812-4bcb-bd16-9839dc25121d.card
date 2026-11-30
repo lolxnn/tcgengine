@@ -1,0 +1,11 @@
+(card "Storm-Kiln Artist"
+  (oracle-id "a145ff8c-5812-4bcb-bd16-9839dc25121d")
+  (cost {3}{R})
+  (types creature)
+  (subtypes dwarf shaman)
+  (pt 2 2)
+  ; This creature gets +1/+0 for each artifact you control.
+  (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you)))) 0)))
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token.
+  (triggered (casts s (or instant sorcery) :by you) (create-treasures 1))
+  (triggered (copies c (or instant sorcery) :by you) (create-treasures 1)))

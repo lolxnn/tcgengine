@@ -1,0 +1,10 @@
+(card "Shield Sphere"
+  (oracle-id "df9ec9b0-be22-4136-923b-11a71ca4b6c2")
+  (cost {0})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 6)
+  ; Defender
+  (keyword defender)
+  ; Whenever this creature blocks, put a -0/-1 counter on it.
+  (triggered (blocks x (is this)) (put-counters this -0/-1 1)))

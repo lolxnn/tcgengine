@@ -1,0 +1,6 @@
+name: Rowan's Talent
+oracle_id: 0af6f3ce-59e8-4797-aa1b-dbdb5288fe3d
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Copying a loyalty ability doesn't cause any loyalty counters to be added to or removed from the enchanted planeswalker.
+- 2023-04-14 (wotc): You can activate one loyalty ability of each planeswalker you control during each of your turns, whether that ability is one it always has or the one it gains because of Rowan's Talent.

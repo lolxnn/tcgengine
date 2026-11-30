@@ -1,0 +1,11 @@
+name: Octavia, Living Thesis
+oracle_id: 65681a2a-8395-4390-845f-9be974994dcb
+layout: normal
+mana_cost: {8}{U}{U}
+type_line: Legendary Creature — Elemental Octopus
+power/toughness: 8/8
+oracle_text:
+  This spell costs {8} less to cast if you have eight or more instant and/or sorcery cards in your graveyard.
+  Ward {8}
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, target creature has base power and toughness 8/8 until end of turn.
+keywords: Magecraft, Ward

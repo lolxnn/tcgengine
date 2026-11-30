@@ -1,0 +1,15 @@
+(card "Ixidron"
+  (oracle-id "a86587ea-14ec-45db-8bac-10b6b9eaeb25")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes illusion)
+  ; As this creature enters, turn all other nontoken creatures face down. (They're 2/2 creatures.)
+  ; (Before it enters, 614.12a: a creature entering with it isn't on the battlefield yet and stays
+  ; face up: ruling.)
+  (static
+    (replace (enters h (is this))
+      (as-enters (turn-face-down (permanents (and creature (not token) other))))))
+  ; Ixidron's power and toughness are each equal to the number of face-down creatures on the battlefield.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and creature face-down))) (count (permanents (and creature face-down)))))))

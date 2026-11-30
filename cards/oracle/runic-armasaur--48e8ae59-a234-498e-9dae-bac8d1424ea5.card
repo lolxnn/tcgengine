@@ -1,0 +1,12 @@
+(card "Runic Armasaur"
+  (oracle-id "48e8ae59-a234-498e-9dae-bac8d1424ea5")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 5)
+  ; Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.
+  ; (A mana ability never matches, 605.3a. A permanent's: not a card in a hand or graveyard (cycling,
+  ; unearth: ruling); a source sacrificed to activate it is read as it last existed and is in no zone.)
+  (triggered (activates a :by (opponents)
+               :source (s (or creature land)))
+    (may :by you (draw you 1))))

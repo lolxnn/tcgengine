@@ -1,0 +1,12 @@
+name: Lich's Mastery
+oracle_id: 785c306c-471c-4699-8ab2-43c253d569cf
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Legendary Enchantment
+oracle_text:
+  Hexproof
+  You can't lose the game.
+  Whenever you gain life, draw that many cards.
+  Whenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or graveyard.
+  When Lich's Mastery leaves the battlefield, you lose the game.
+keywords: Hexproof

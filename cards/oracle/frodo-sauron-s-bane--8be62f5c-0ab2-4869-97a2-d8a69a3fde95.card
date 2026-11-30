@@ -1,0 +1,21 @@
+(card "Frodo, Sauron's Bane"
+  (oracle-id "8be62f5c-0ab2-4869-97a2-d8a69a3fde95")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 1 2)
+  ; {W/B}{W/B}: If Frodo is a Citizen, it becomes a Halfling Scout with base power and toughness 2/3 and lifelink.
+  ; (The type is checked as the ability resolves; the effect has no duration: rulings.)
+  (activated (cost {W/B}{W/B})
+    (if (holds this (subtype citizen))
+      (effect :forever
+        (affect this (set-subtypes halfling scout) (set-base-pt 2 3) (add-ability (keyword lifelink))))))
+  ; {B}{B}{B}: If Frodo is a Scout, it becomes a Halfling Rogue with "Whenever this creature deals combat damage to a player, that player loses the game if the Ring has tempted you four or more times this game. Otherwise, the Ring tempts you."
+  (activated (cost {B}{B}{B})
+    (if (holds this (subtype scout))
+      (effect :forever
+        (affect this
+          (set-subtypes halfling rogue)
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+            (if (>= (ring-temptations) 4) (lose-game p) :else (the-ring-tempts-you)))))))))

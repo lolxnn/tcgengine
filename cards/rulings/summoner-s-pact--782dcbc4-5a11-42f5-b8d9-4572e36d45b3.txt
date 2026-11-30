@@ -1,0 +1,6 @@
+name: Summoner's Pact
+oracle_id: 782dcbc4-5a11-42f5-b8d9-4572e36d45b3
+source: Scryfall rulings API
+
+- 2013-06-07 (wotc): Although originally printed with a characteristic-defining ability that defined its color, this card now has a color indicator. This color indicator can't be affected by text-changing effects (such as the one created by Crystal Spray), although color-changing effects can still overwrite it.
+- 2021-03-19 (wotc): If Summoner's Pact is countered, the delayed triggered ability that threatens you with a game loss won't trigger at the beginning of your next upkeep.

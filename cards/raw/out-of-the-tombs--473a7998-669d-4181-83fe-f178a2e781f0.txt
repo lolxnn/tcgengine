@@ -1,0 +1,9 @@
+name: Out of the Tombs
+oracle_id: 473a7998-669d-4181-83fe-f178a2e781f0
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, put two eon counters on this enchantment, then mill cards equal to the number of eon counters on it.
+  If you would draw a card while your library has no cards in it, instead return a creature card from your graveyard to the battlefield. If you can't, you lose the game.
+keywords: Mill

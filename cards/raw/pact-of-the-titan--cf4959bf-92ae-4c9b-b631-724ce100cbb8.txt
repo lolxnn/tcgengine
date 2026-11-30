@@ -1,0 +1,9 @@
+name: Pact of the Titan
+oracle_id: cf4959bf-92ae-4c9b-b631-724ce100cbb8
+layout: normal
+mana_cost: {0}
+type_line: Instant
+color_indicator: R
+oracle_text:
+  Create a 4/4 red Giant creature token.
+  At the beginning of your next upkeep, pay {4}{R}. If you don't, you lose the game.

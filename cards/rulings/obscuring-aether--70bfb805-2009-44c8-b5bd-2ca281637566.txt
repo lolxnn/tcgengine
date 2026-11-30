@@ -1,0 +1,6 @@
+name: Obscuring Aether
+oracle_id: 70bfb805-2009-44c8-b5bd-2ca281637566
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Note that Obscuring Aether doesn't have a morph cost. Once it's turned face down, it doesn't have a way to turn itself face up.
+- 2015-02-25 (wotc): Obscuring Aether has no effect on spells that instruct you to manifest cards.

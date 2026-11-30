@@ -1,0 +1,9 @@
+name: Slaughter Pact
+oracle_id: 67c4b1d5-757c-46cf-8bb1-9889d9ed1a1f
+layout: normal
+mana_cost: {0}
+type_line: Instant
+color_indicator: B
+oracle_text:
+  Destroy target nonblack creature.
+  At the beginning of your next upkeep, pay {2}{B}. If you don't, you lose the game.

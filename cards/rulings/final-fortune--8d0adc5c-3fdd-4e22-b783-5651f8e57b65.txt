@@ -1,0 +1,6 @@
+name: Final Fortune
+oracle_id: 8d0adc5c-3fdd-4e22-b783-5651f8e57b65
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you end up skipping the extra turn that is gained, you do not lose the game.
+- 2022-12-08 (wotc): If multiple "extra turn" effects resolve in the same turn, take them in the reverse of the order that the effects resolved. In other words, the most recently created extra turn is taken first.

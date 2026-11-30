@@ -1,0 +1,11 @@
+name: Ral, Storm Conduit
+oracle_id: b7da26c9-78a6-41c5-a5ef-6555e8274d7a
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Planeswalker — Ral
+loyalty: 4
+oracle_text:
+  Whenever you cast or copy an instant or sorcery spell, Ral deals 1 damage to target opponent or planeswalker.
+  +2: Scry 1.
+  −2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+keywords: Scry

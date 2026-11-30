@@ -405,6 +405,43 @@ impl Game {
         })
     }
 
+    /// 708.2a: a face-down object's characteristics: with `two`, a 2/2 creature with no text, name,
+    /// subtypes or mana cost (702.168a, 701.58a: disguised or cloaked, with ward {2}); else none.
+    fn face_down_chars(
+        &self,
+        card: crate::db::CardId,
+        controller: PlayerId,
+        down_as: crate::state::FaceDown,
+        two: bool,
+    ) -> Chars {
+        Chars {
+            card,
+            name: String::new(),
+            mana_cost: None,
+            colors: 0,
+            supertypes: Vec::new(),
+            types: if two { alloc::vec![tcg_ir::CardType::Creature] } else { Vec::new() },
+            subtypes: Vec::new(),
+            power: two.then_some(2),
+            toughness: two.then_some(2),
+            mana_value: 0,
+            controller,
+            abilities: if two && down_as.ward() {
+                alloc::vec![AbilityInst {
+                    def: AbilityRef::Keyword("ward".into()),
+                    args: alloc::vec![crate::value::Value::Cost(alloc::sync::Arc::new(tcg_ir::Cost {
+                        mana: Some(ManaCost { generic: 2, ..Default::default() }),
+                        parts: Vec::new(),
+                    }))],
+                    provenance: Provenance::Printed,
+                }]
+            } else {
+                Vec::new()
+            },
+            lent_mana: 0,
+        }
+    }
+
     /// The copiable values of an object (613.1): its card's printed characteristics.
     pub(crate) fn base_chars(&self, id: ObjectId) -> Option<Chars> {
         let o = self.state.object(id)?;
@@ -416,33 +453,7 @@ impl Game {
             // as it is turned face down, before it is put onto the battlefield (Grafdigger's Cage's
             // ruling: a creature card in a library that can't enter).
             let two = matches!(o.zone, Zone::Stack | Zone::Battlefield) || o.down_as.by_mana_cost();
-            return Some(Chars {
-                card: o.card,
-                name: String::new(),
-                mana_cost: None,
-                colors: 0,
-                supertypes: Vec::new(),
-                types: if two { alloc::vec![tcg_ir::CardType::Creature] } else { Vec::new() },
-                subtypes: Vec::new(),
-                power: two.then_some(2),
-                toughness: two.then_some(2),
-                mana_value: 0,
-                controller: o.controller,
-                // 702.168a, 701.58a: disguised or cloaked, it has ward {2}.
-                abilities: if two && o.down_as.ward() {
-                    alloc::vec![AbilityInst {
-                        def: AbilityRef::Keyword("ward".into()),
-                        args: alloc::vec![crate::value::Value::Cost(alloc::sync::Arc::new(tcg_ir::Cost {
-                            mana: Some(ManaCost { generic: 2, ..Default::default() }),
-                            parts: Vec::new(),
-                        }))],
-                        provenance: Provenance::Printed,
-                    }]
-                } else {
-                    Vec::new()
-                },
-                lent_mana: 0,
-            });
+            return Some(self.face_down_chars(o.card, o.controller, o.down_as, two));
         }
         let card = self.face_card(id);
         // 709.5: a Room on the battlefield has the name, mana cost and rules text of its unlocked
@@ -571,10 +582,17 @@ impl Game {
             return Some(l.chars.clone());
         }
         let c = self.with_projection(|p| p.chars.get(&id).cloned()).or_else(|| self.base_chars(id));
-        if self.casting_probe.get() == Some(id)
-            && let Some((face, you)) = self.probe_face.get()
-        {
-            return self.chars_as_cast(id, c, face, you);
+        if self.casting_probe.get() == Some(id) {
+            // 708.4, 702.37c: cast face down, it is judged as the face-down spell it would be (a
+            // 2/2 creature with no name or color: "face-down creature spells cost {1} less").
+            if let Some(down) = self.probe_down.get() {
+                let o = self.state.object(id)?;
+                let you = self.probe_face.get().map_or(o.controller, |f| f.1);
+                return Some(self.face_down_chars(o.card, you, down, true));
+            }
+            if let Some((face, you)) = self.probe_face.get() {
+                return self.chars_as_cast(id, c, face, you);
+            }
         }
         c
     }

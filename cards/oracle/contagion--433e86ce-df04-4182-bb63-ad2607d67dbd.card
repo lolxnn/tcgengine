@@ -1,0 +1,14 @@
+(card "Contagion"
+  (oracle-id "433e86ce-df04-4182-bb63-ad2607d67dbd")
+  (cost {3}{B}{B})
+  (types instant)
+  ; You may pay 1 life and exile a black card from your hand rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (pay-life 1) (exile-from e (cards-in you hand (and (color black) (not (is this)))) :count 1)))))
+  ; Distribute two -2/-1 counters among one or two target creatures.
+  (spell
+    (target ts (permanents creature) :up-to 2 :min 1 :divide 2)
+    (together (for-each t ts (put-counters t -2/-1 (share ts t))))))

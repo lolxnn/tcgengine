@@ -1,0 +1,13 @@
+(card "Intervention Pact"
+  (oracle-id "9f9882f5-2338-4881-b418-b15348a462b4")
+  (cost {0})
+  (types instant)
+  (colors white)
+  ; The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.
+  ; At the beginning of your next upkeep, pay {1}{W}{W}. If you don't, you lose the game.
+  (spell
+    (choose s (union (permanents) (spells)) :by you)
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :source (d (is s)) :to-player (p you)) :then (gain-life you prevented)))
+    (delayed (step-begins upkeep :of you) :once
+      (unless-pays you (cost {1}{W}{W}) (lose-game you)))))

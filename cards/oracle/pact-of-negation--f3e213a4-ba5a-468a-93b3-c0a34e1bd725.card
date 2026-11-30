@@ -1,0 +1,12 @@
+(card "Pact of Negation"
+  (oracle-id "f3e213a4-ba5a-468a-93b3-c0a34e1bd725")
+  (cost {0})
+  (types instant)
+  (colors blue)
+  ; Counter target spell.
+  ; At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.
+  (spell
+    (target s (spells))
+    (counter s)
+    (delayed (step-begins upkeep :of you) :once
+      (unless-pays you (cost {3}{U}{U}) (lose-game you)))))

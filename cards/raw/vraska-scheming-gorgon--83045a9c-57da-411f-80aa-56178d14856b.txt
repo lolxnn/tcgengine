@@ -1,0 +1,10 @@
+name: Vraska, Scheming Gorgon
+oracle_id: 83045a9c-57da-411f-80aa-56178d14856b
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Planeswalker — Vraska
+loyalty: 5
+oracle_text:
+  +2: Creatures you control get +1/+0 until end of turn.
+  −3: Destroy target creature.
+  −10: Until end of turn, creatures you control gain deathtouch and "Whenever this creature deals damage to an opponent, that player loses the game."

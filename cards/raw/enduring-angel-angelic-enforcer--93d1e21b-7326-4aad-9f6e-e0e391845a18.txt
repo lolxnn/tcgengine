@@ -1,0 +1,23 @@
+name: Enduring Angel // Angelic Enforcer
+oracle_id: 93d1e21b-7326-4aad-9f6e-e0e391845a18
+layout: transform
+faces: 2
+face 1: Enduring Angel
+  mana_cost: {2}{W}{W}{W}
+  type_line: Creature — Angel
+  power/toughness: 3/3
+  oracle_text:
+    Flying, double strike
+    You have hexproof.
+    If your life total would be reduced to 0 or less, instead transform this creature and your life total becomes 3. Then if this creature didn't transform this way, you lose the game.
+face 2: Angelic Enforcer
+  mana_cost: 
+  type_line: Creature — Angel
+  power/toughness: */*
+  color_indicator: W
+  oracle_text:
+    Flying
+    You have hexproof.
+    Angelic Enforcer's power and toughness are each equal to your life total.
+    Whenever this creature attacks, double your life total.
+keywords: Flying, Transform, Double strike, Double

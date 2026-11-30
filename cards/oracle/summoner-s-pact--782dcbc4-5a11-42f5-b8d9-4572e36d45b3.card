@@ -1,0 +1,16 @@
+(card "Summoner's Pact"
+  (oracle-id "782dcbc4-5a11-42f5-b8d9-4572e36d45b3")
+  (cost {0})
+  (types instant)
+  (colors green)
+  ; Search your library for a green creature card, reveal it, put it into your hand, then shuffle.
+  ; At the beginning of your next upkeep, pay {2}{G}{G}. If you don't, you lose the game.
+  ; (Paying is the player's choice, 118.12; the delayed trigger is created only if the spell resolves: ruling.)
+  (spell
+    (search c you library (and creature (color green)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)
+    (delayed (step-begins upkeep :of you) :once
+      (as paid (pay (cost {2}{G}{G}) :by you :optional))
+      (if (not paid) (lose-game you)))))

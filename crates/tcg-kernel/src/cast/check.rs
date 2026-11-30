@@ -928,6 +928,8 @@ impl Game {
             .filter(|mode| {
                 // The probes below judge the card as the spell this way makes it (719.3b).
                 self.probe_face.set(Some((mode.face, p)));
+                // 601.2f: cast face down, its cost changes are judged on the face-down spell.
+                self.probe_down.set(mode.face_down.then_some(mode.down_as));
                 let mut cost = extra.cloned().unwrap_or_default();
                 for (_, oc) in optional {
                     cost.parts.extend(oc.parts.iter().cloned());
@@ -961,6 +963,7 @@ impl Game {
                 self.convoking.set(None);
                 self.improvising.set(None);
                 self.probe_face.set(None);
+                self.probe_down.set(None);
                 ok
             })
             .collect();

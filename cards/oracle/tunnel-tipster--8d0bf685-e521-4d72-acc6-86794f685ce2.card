@@ -1,0 +1,13 @@
+(card "Tunnel Tipster"
+  (oracle-id "8d0bf685-e521-4d72-acc6-86794f685ce2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes mole scout)
+  (pt 1 1)
+  ; At the beginning of your end step, if a face-down creature entered the battlefield under your control this turn, put a +1/+1 counter on this creature.
+  ; (Judged as each entered: one turned face up or gone since still counts, rulings.)
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (enters x (and creature face-down (controlled-by you)))) 0)
+    (put-counters this +1/+1 1))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

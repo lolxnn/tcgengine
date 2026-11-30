@@ -105,6 +105,9 @@ pub struct Game {
     /// The way the probed card would be cast, when it changes its characteristics (719.3b: a
     /// prototype's mana cost, color, power and toughness), and who would cast (and control) it.
     pub(crate) probe_face: core::cell::Cell<Option<(crate::cast::CastFace, PlayerId)>>,
+    /// The probed card would be cast face down, as this (708.4, 702.37c): judged as that face-down
+    /// spell. Not part of the state.
+    pub(crate) probe_down: core::cell::Cell<Option<crate::state::FaceDown>>,
     /// While deciding whether a card could be cast with its optional additional costs paid
     /// (601.2b: bargain's "costs {2} less if it's bargained"): those costs' names, read by
     /// `(cast-via NAME)` on that card. Not part of the state.
@@ -227,6 +230,7 @@ impl Game {
             casting_probe: core::cell::Cell::new(None),
             departed: core::cell::Cell::new(false),
             probe_face: core::cell::Cell::new(None),
+            probe_down: core::cell::Cell::new(None),
             optional_probe: RefCell::new(None),
             target_pricing: core::cell::Cell::new(None),
             target_probe: core::cell::Cell::new(false),

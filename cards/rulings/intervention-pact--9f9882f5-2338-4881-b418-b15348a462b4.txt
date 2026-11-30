@@ -1,0 +1,6 @@
+name: Intervention Pact
+oracle_id: 9f9882f5-2338-4881-b418-b15348a462b4
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): The delayed triggered ability will trigger regardless of whether any damage is actually prevented.
+- 2013-06-07 (wotc): Although originally printed with a characteristic-defining ability that defined its color, this card now has a color indicator. This color indicator can’t be affected by text-changing effects (such as the one created by Crystal Spray), although color-changing effects can still overwrite it.

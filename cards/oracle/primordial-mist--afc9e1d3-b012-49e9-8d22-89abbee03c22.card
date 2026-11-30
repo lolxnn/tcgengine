@@ -1,0 +1,11 @@
+(card "Primordial Mist"
+  (oracle-id "afc9e1d3-b012-49e9-8d22-89abbee03c22")
+  (cost {4}{U})
+  (types enchantment)
+  ; At the beginning of your end step, you may manifest the top card of your library.
+  (triggered (step-begins end :of you)
+    (may :by you (manifest (top-of-library you 1))))
+  ; Exile a face-down permanent you control face up: You may play that card this turn.
+  ; (Exiled cards are face up (406.3); a face-down permanent that leaves is revealed, 708.9.)
+  (activated (cost (exile-from e (permanents (and face-down (controlled-by you)))))
+    (effect :end-of-turn (affect e (may-play)))))

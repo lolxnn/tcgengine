@@ -1,0 +1,9 @@
+name: Nefarious Lich
+oracle_id: d79e8ec4-b44b-4598-991c-7781dab55868
+layout: normal
+mana_cost: {B}{B}{B}{B}
+type_line: Enchantment
+oracle_text:
+  If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.
+  If you would gain life, draw that many cards instead.
+  When this enchantment leaves the battlefield, you lose the game.

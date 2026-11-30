@@ -1,0 +1,6 @@
+name: Archfiend of the Dross
+oracle_id: 9188031e-1c24-4981-a3d2-461a2bf917b6
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If Archfiend of the Dross is no longer on the battlefield as its upkeep triggered ability resolves, use the number of oil counters it had the last time it existed on the battlefield to determine whether you lose the game. You can't remove oil counters from it if it's not on the battlefield, so you won't lose the game if it had only one oil counter on it before leaving the battlefield.
+- 2023-02-04 (wotc): If Archfiend of the Dross somehow loses all of its oil counters due to an effect other than its upkeep triggered ability, this won't cause you to lose the game until the next time that ability resolves.

@@ -1,0 +1,5 @@
+name: Ixidor, Reality Sculptor
+oracle_id: 90b98aa7-c8d0-4853-887c-164f8160c3f3
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): When you turn a card face up, its controller does not have to pay its Morph cost.

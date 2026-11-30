@@ -1,0 +1,9 @@
+name: Summoner's Pact
+oracle_id: 782dcbc4-5a11-42f5-b8d9-4572e36d45b3
+layout: normal
+mana_cost: {0}
+type_line: Instant
+color_indicator: G
+oracle_text:
+  Search your library for a green creature card, reveal it, put it into your hand, then shuffle.
+  At the beginning of your next upkeep, pay {2}{G}{G}. If you don't, you lose the game.

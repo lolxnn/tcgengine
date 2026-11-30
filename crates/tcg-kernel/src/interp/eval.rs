@@ -917,7 +917,8 @@ impl Game {
                 None => self.state.lki(id).is_some_and(|l| l.tapped),
             },
             Pred::FaceDown => match self.state.object(id) {
-                Some(o) => o.face_down,
+                // (Or about to be cast face down: the cost of the spell it would be, 601.2f.)
+                Some(o) => o.face_down || (self.casting_probe.get() == Some(id) && self.probe_down.get().is_some()),
                 None => self.state.lki(id).is_some_and(|l| l.face_down),
             },
             Pred::PhyrexianMana => cv(id).and_then(|c| c.mana_cost).is_some_and(|m| m.phyrexian != [0; 5]),

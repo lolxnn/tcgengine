@@ -348,6 +348,12 @@ fn auto_pass_stops_are_predictable() {
             st = s.command("auto 1 1 -");
             let (took, work) = (t.elapsed(), tcg_kernel::stats::RESPOND.get() - work);
             max_work = max_work.max(work);
+            if work > ANSWER_WORK {
+                // The game up to the slow answer, to reproduce it (`Session::load_replay`).
+                let path = tcg_harness::repo_root().join("target/session-slow.replay");
+                std::fs::write(&path, s.replay_text()).unwrap();
+                eprintln!("replay written to {}", path.display());
+            }
             assert!(
                 work <= ANSWER_WORK && took < std::time::Duration::from_secs(10),
                 "seed {seed} turn {turn}: answering {pick} took {work} answers of the engine ({took:?}); option: {option}; now: {}",

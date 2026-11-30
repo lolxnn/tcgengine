@@ -1,0 +1,10 @@
+name: Verrak, Warped Sengir
+oracle_id: 04853f06-3fd2-445d-9b0d-d68d0f116635
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Vampire
+power/toughness: 2/2
+oracle_text:
+  Flying, deathtouch, lifelink
+  Whenever you activate an ability that isn't a mana ability, if life was paid to activate it, you may pay that much life again. If you do, copy that ability. You may choose new targets for the copy.
+keywords: Deathtouch, Flying, Lifelink

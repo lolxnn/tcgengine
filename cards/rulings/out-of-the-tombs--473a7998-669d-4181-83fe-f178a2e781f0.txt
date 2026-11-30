@@ -1,0 +1,5 @@
+name: Out of the Tombs
+oracle_id: 473a7998-669d-4181-83fe-f178a2e781f0
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If an effect instructs a player to draw multiple cards, each of those cards are drawn independently, and Out of the Tombs's second ability will apply to each one if appropriate.

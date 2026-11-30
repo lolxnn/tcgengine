@@ -1,0 +1,11 @@
+name: Demonic Pact
+oracle_id: 19a2f0a0-9e68-4982-a5f5-b77d805befd7
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, choose one that hasn't been chosen —
+  • This enchantment deals 4 damage to any target and you gain 4 life.
+  • Target opponent discards two cards.
+  • Draw two cards.
+  • You lose the game.

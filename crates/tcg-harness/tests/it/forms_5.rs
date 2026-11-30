@@ -1024,6 +1024,8 @@ fn copies_spells() {
 #[test]
 fn activates_abilities() {
     let src = r#"(card "Test Rod" (cost {0}) (types artifact) (activated (cost {0}) (gain-life you 1)))
+(card "Test Fuse" (cost {0}) (types artifact) (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 0)))
+(card "Test Cycler" (cost {0}) (types artifact) (keyword cycling {0}))
 (card "Test Stone" (cost {0}) (types artifact) (activated (cost (tap)) (add-mana you {C})))
 (card "Test Walker" (cost {0}) (types planeswalker) (loyalty 3) (loyalty-ability +1 (gain-life you 2)))
 (card "Test Loyal" (cost {0}) (types enchantment) (triggered (activates a :by you :loyalty) (gain-life you 10)))
@@ -1033,7 +1035,8 @@ fn activates_abilities() {
     let mut d = scenario_with(
         cards(src),
         Spec {
-            battlefield: vec!["Test Rod", "Test Stone", "Test Walker", "Test Loyal", "Test Echo"],
+            battlefield: vec!["Test Rod", "Test Stone", "Test Walker", "Test Loyal", "Test Echo", "Test Fuse"],
+            hand: vec!["Test Cycler"],
             ..Spec::default()
         },
         Spec { battlefield: vec!["Test Watcher"], ..Spec::default() },
@@ -1055,6 +1058,17 @@ fn activates_abilities() {
     activate(&mut d, walker, &yes());
     run(&mut d, &yes(), settled);
     assert_eq!((d.game.life(P0), d.game.life(P1)), (me + 16, them + 100), "loyalty");
+    // 109.2: an artifact card cycled from a hand isn't a permanent: the Watcher doesn't see it.
+    let cycler = in_zone(&d, P0, "hand", "Test Cycler")[0];
+    let cycle = legal(&d).into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == cycler));
+    announce(&mut d, cycle.expect("cycling is offered"), &yes());
+    run(&mut d, &yes(), settled);
+    assert_eq!(d.game.life(P1), them + 100, "a card in hand, not an artifact permanent");
+    // A permanent sacrificed to activate its own ability is still read as the artifact it was.
+    let fuse = the(&d, "Test Fuse");
+    activate(&mut d, fuse, &yes());
+    run(&mut d, &yes(), settled);
+    assert_eq!(d.game.life(P1), them + 200, "sacrificed as its own cost: still an artifact's ability");
 }
 
 /// Counters of any +X/+Y or -X/-Y kind change power and toughness (layer 7c), each sign its own;

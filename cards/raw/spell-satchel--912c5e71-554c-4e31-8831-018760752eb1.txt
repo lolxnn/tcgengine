@@ -1,0 +1,10 @@
+name: Spell Satchel
+oracle_id: 912c5e71-554c-4e31-8831-018760752eb1
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, put a book counter on this artifact.
+  {T}, Remove a book counter from this artifact: Add {C}.
+  {3}, {T}, Remove three book counters from this artifact: Draw a card.
+keywords: Magecraft

@@ -1,0 +1,47 @@
+(card "Professor Onyx"
+  (oracle-id "9df2e909-ed13-456a-9636-7398732009a9")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes liliana)
+  (loyalty 5)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, each opponent loses 2 life and you gain 2 life.
+  (triggered (casts s (or instant sorcery) :by you)
+    (together (for-each p (opponents) (lose-life p 2)))
+    (gain-life you 2))
+  (triggered (copies c (or instant sorcery) :by you)
+    (together (for-each p (opponents) (lose-life p 2)))
+    (gain-life you 2))
+  ; +1: You lose 1 life. Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.
+  (loyalty-ability +1
+    (lose-life you 1)
+    (let cs (top-of-library you 3))
+    (look-at you cs)
+    (choose kept cs :by you :hidden)
+    (move kept :to hand)
+    (move (objects library (and (is cs) (not (is kept)))) :to graveyard))
+  ; −3: Each opponent sacrifices a creature with the greatest power among creatures that player controls.
+  (loyalty-ability -3
+    (together
+      (for-each p (opponents)
+        (choose c
+          (permanents (and creature (controlled-by p)
+            (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+          :by p)
+        (sacrifice c))))
+  ; −8: Each opponent may discard a card. If they don't, they lose 3 life. Repeat this process six more times.
+  ; (Ruling: each time, every opponent chooses in turn order, then the chosen cards are discarded at
+  ; once and each opponent who discarded none loses 3 life; seven times in all.)
+  (loyalty-ability -8
+    (for-each i 7
+      (as chosen
+        (for-each o (opponents)
+          (choose d (cards-in o hand) :by o :up-to 1 :hidden)
+          (yield d)))
+      ; (The discards, then the life losses, in the order written, 608.2c; "if they don't" read from what
+      ; was discarded. The blind check of gaps-2 had it so; the first had both in one `together`.)
+      (as gone (discard chosen))
+      (together
+        (for-each o (opponents)
+          (if (not (exists (objects any (and (is gone) (owned-by o)))))
+            (lose-life o 3)))))))

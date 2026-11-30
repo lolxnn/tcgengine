@@ -1,0 +1,9 @@
+name: Immortal Coil
+oracle_id: c85fc672-12d8-4ab0-b18d-ccd590ac063c
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Artifact
+oracle_text:
+  {T}, Exile two cards from your graveyard: Draw a card.
+  If damage would be dealt to you, prevent that damage. Exile a card from your graveyard for each 1 damage prevented this way.
+  When there are no cards in your graveyard, you lose the game.

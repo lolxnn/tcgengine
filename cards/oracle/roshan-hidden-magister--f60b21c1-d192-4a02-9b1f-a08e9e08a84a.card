@@ -1,0 +1,26 @@
+(card "Roshan, Hidden Magister"
+  (oracle-id "f60b21c1-d192-4a02-9b1f-a08e9e08a84a")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 4 4)
+  ; Other creatures you control are Assassins in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  (static
+    (affect
+      (union
+        (permanents (and creature other (controlled-by you)))
+        ; (A spell is a card too, 112.1: one you own, whoever controls it.)
+        (spells (and creature (or (controlled-by you) (owned-by you))))
+        (cards-in you hand creature)
+        (cards-in you graveyard creature)
+        (cards-in you library creature)
+        (cards-in you exile creature)
+        (cards-in you command creature))
+      (add-subtypes assassin)))
+  ; Face-down creatures you control have menace.
+  (static (affect (permanents (and creature face-down (controlled-by you))) (add-ability (keyword menace))))
+  ; Whenever a permanent you control is turned face up, you draw a card and you lose 1 life.
+  (triggered (turned-face-up x (controlled-by you))
+    (draw you 1)
+    (lose-life you 1)))

@@ -95,6 +95,7 @@ impl Game {
                     token: o.token,
                     tapped: o.tapped,
                     face_down: o.face_down,
+                    zone: o.zone,
                     memory: self.state.memory(id).cloned(),
                     copy: self
                         .copy_source(id)

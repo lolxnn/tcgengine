@@ -1,0 +1,8 @@
+name: Contagion
+oracle_id: 433e86ce-df04-4182-bb63-ad2607d67dbd
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Instant
+oracle_text:
+  You may pay 1 life and exile a black card from your hand rather than pay this spell's mana cost.
+  Distribute two -2/-1 counters among one or two target creatures.

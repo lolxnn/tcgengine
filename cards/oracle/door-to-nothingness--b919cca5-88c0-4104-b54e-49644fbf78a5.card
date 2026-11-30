@@ -1,0 +1,10 @@
+(card "Door to Nothingness"
+  (oracle-id "b919cca5-88c0-4104-b54e-49644fbf78a5")
+  (cost {5})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters h (is this)) (modify tapped)))
+  ; {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this artifact: Target player loses the game.
+  (activated (cost {W}{W}{U}{U}{B}{B}{R}{R}{G}{G} (tap) (sacrifice s (permanents (is this))))
+    (target t (players))
+    (lose-game t)))

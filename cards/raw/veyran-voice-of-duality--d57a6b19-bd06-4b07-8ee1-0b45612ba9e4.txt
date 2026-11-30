@@ -1,0 +1,10 @@
+name: Veyran, Voice of Duality
+oracle_id: d57a6b19-bd06-4b07-8ee1-0b45612ba9e4
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Efreet Wizard
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran gets +1/+1 until end of turn.
+  If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+keywords: Magecraft

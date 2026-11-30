@@ -1,0 +1,14 @@
+(card "Nine Lives"
+  (oracle-id "236e1f57-7ef5-455a-82a6-8ff6b85d8849")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; Hexproof
+  (keyword hexproof)
+  ; If a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment.
+  ; (Damage that can't be prevented still adds the counter, 615.12: ruling. "A source": one counter for
+  ; each source dealing damage at once, ruling; `:source` makes the additional effect per source.)
+  (static (prevent (dealt-damage :source (s any) :to-player (p you)) :then (put-counters this incarnation 1)))
+  ; When there are nine or more incarnation counters on this enchantment, exile it.
+  (triggered (state (>= (counters this incarnation) 9)) (exile this))
+  ; When this enchantment leaves the battlefield, you lose the game.
+  (triggered (moves x (is this) :from battlefield) (lose-game you)))

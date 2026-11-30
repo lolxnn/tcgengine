@@ -1,0 +1,10 @@
+(card "Harsh Mentor"
+  (oracle-id "168336e2-d795-4b75-bf21-ce128b0dd7b0")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Whenever an opponent activates an ability of an artifact, creature, or land on the battlefield, if it isn't a mana ability, this creature deals 2 damage to that player.
+  ; (A mana ability never matches `activates`, 605.3a; `:source` is a permanent, 109.2: not cycling or embalm, per the rulings.)
+  (triggered (activates a :by (opponents) :activator q :source (s (or artifact creature land)))
+    (damage this 2 q)))

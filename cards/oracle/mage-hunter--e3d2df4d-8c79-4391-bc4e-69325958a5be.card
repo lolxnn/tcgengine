@@ -1,0 +1,9 @@
+(card "Mage Hunter"
+  (oracle-id "e3d2df4d-8c79-4391-bc4e-69325958a5be")
+  (cost {3}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 3 4)
+  ; Whenever an opponent casts or copies an instant or sorcery spell, they lose 1 life.
+  (triggered (casts s (or instant sorcery) :by (opponents) :caster p) (lose-life p 1))
+  (triggered (copies c (or instant sorcery) :by (opponents) :copier p) (lose-life p 1)))

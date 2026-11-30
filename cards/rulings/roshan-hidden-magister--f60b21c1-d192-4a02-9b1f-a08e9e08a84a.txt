@@ -1,0 +1,5 @@
+name: Roshan, Hidden Magister
+oracle_id: f60b21c1-d192-4a02-9b1f-a08e9e08a84a
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): Once a creature you control has become blocked by a single creature, giving it menace by turning it face down somehow won’t cause it to become unblocked.

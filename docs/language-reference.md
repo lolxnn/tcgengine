@@ -283,7 +283,7 @@ A `replace` action: the event happens with these changes (614.1). `tapped`: the 
 
 `(prevent PATTERN [:amount Q] [:then STMT…])`
 
-A prevention effect (615.1): damage matching PATTERN, which must be a damage pattern, is prevented, all of it or up to Q of it with `:amount`. `:then`: an additional effect right after the prevention, with `prevented` bound to the damage prevented (615.5); damage that can't be prevented isn't, and the additional effect still happens (615.12).
+A prevention effect (615.1): damage matching PATTERN, which must be a damage pattern, is prevented, all of it or up to Q of it with `:amount`. `:then`: an additional effect right after the prevention, with `prevented` bound to the damage prevented (615.5); damage that can't be prevented isn't, and the additional effect still happens (615.12). It happens once for all the simultaneous damage the effect prevents ("if damage would be dealt to ~": one counter however many blockers, Phantom Wurm); once for each source when PATTERN binds `:source` ("if a source would deal damage": one per source, Nine Lives).
 
 ### `replace`
 
@@ -2369,7 +2369,7 @@ Compiled in `crates/tcg-lang/src/compile/patterns.rs` (`fn pattern`).
 
 `(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty])`
 
-An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source matches PRED, read as it last existed (a source sacrificed to activate it), bound as S ("an ability of an artifact"). `:loyalty`: only loyalty abilities (606.3). Triggers only.
+An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty abilities (606.3); a flag, so written last. Triggers only.
 
 ### `acts`
 

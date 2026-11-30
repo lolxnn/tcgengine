@@ -1,0 +1,14 @@
+(card "Slaughter Pact"
+  (oracle-id "67c4b1d5-757c-46cf-8bb1-9889d9ed1a1f")
+  (cost {0})
+  (types instant)
+  (colors black)
+  ; Destroy target nonblack creature.
+  ; At the beginning of your next upkeep, pay {2}{B}. If you don't, you lose the game.
+  ; (Paying is the player's choice, 118.12; the delayed trigger is created only if the spell resolves: ruling.)
+  (spell
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t)
+    (delayed (step-begins upkeep :of you) :once
+      (as paid (pay (cost {2}{B}) :by you :optional))
+      (if (not paid) (lose-game you)))))

@@ -1,0 +1,5 @@
+name: Ashnod the Uncaring
+oracle_id: dcd5ab1b-adc5-486e-a1e0-636af6ee9470
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): “Sacrificed to activate it” means that a permanent was sacrificed to pay the ability’s costs. Sacrificing an artifact, such as a Treasure token, to create mana that you used to pay an activation cost doesn’t count.

@@ -1,0 +1,17 @@
+(card "He Who Hungers"
+  (oracle-id "5449bf36-e26c-4f76-bcae-944c70d184f8")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; {1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.
+  (activated (cost {1} (sacrifice s (permanents (and (subtype spirit) (controlled-by you))))) :sorcery
+    (target p (opponents))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand) :by you)
+    (discard c))
+  ; Soulshift 4
+  (keyword soulshift 4))

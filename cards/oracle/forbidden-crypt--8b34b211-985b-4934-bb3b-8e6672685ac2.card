@@ -1,0 +1,11 @@
+(card "Forbidden Crypt"
+  (oracle-id "8b34b211-985b-4934-bb3b-8e6672685ac2")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; If you would draw a card, return a card from your graveyard to your hand instead. If you can't, you lose the game.
+  (static (replace (draws p you)
+    (instead
+      (choose c (cards-in you graveyard) :by you)
+      (if (exists c) (move c :to hand) :else (lose-game you)))))
+  ; If a card would be put into your graveyard from anywhere, exile that card instead.
+  (static (replace (moves h (and (not token) (owned-by you)) :to graveyard) (modify (to exile)))))

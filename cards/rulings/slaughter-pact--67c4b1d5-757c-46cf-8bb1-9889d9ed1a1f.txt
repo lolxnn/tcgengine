@@ -1,0 +1,7 @@
+name: Slaughter Pact
+oracle_id: 67c4b1d5-757c-46cf-8bb1-9889d9ed1a1f
+source: Scryfall rulings API
+
+- 2013-06-07 (wotc): Although originally printed with a characteristic-defining ability that defined its color, this card now has a color indicator. This color indicator can't be affected by text-changing effects (such as the one created by Crystal Spray), although color-changing effects can still overwrite it.
+- 2021-03-19 (wotc): If Slaughter Pact is countered or otherwise doesn't resolve (perhaps because its target became illegal), the delayed triggered ability that threatens you with a game loss won't trigger at the beginning of your next upkeep.
+- 2021-03-19 (wotc): If Slaughter Pact resolves with a legal target but the target is not destroyed (perhaps because it has indestructible or regenerated), the delayed triggered ability will still trigger at the beginning of your next upkeep and you will have to pay the cost or lose the game.

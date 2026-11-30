@@ -1,0 +1,5 @@
+name: He Who Hungers
+oracle_id: 5449bf36-e26c-4f76-bcae-944c70d184f8
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If you cast this as normal during your main phase, it will enter the battlefield and you’ll receive priority. If no abilities trigger because of this, you can activate its ability immediately, before any other player has a chance to remove it from the battlefield.

@@ -1,0 +1,13 @@
+(card "Pact of the Titan"
+  (oracle-id "cf4959bf-92ae-4c9b-b631-724ce100cbb8")
+  (cost {0})
+  (types instant)
+  (colors red)
+  ; Create a 4/4 red Giant creature token.
+  ; At the beginning of your next upkeep, pay {4}{R}. If you don't, you lose the game.
+  ; (Paying is the player's choice, 118.12; the delayed trigger is created only if the spell resolves: ruling.)
+  (spell
+    (create-tokens 1 (token "Giant" (types creature) (subtypes giant) (colors red) (pt 4 4)))
+    (delayed (step-begins upkeep :of you) :once
+      (as paid (pay (cost {4}{R}) :by you :optional))
+      (if (not paid) (lose-game you)))))

@@ -1,0 +1,8 @@
+name: Runic Armasaur
+oracle_id: 48e8ae59-a234-498e-9dae-bac8d1424ea5
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 2/5
+oracle_text:
+  Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.

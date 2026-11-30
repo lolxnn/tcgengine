@@ -514,9 +514,10 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only
         //: abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is
         //: said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds
-        //: that player as P. `:source`: its source matches PRED, read as it last existed (a source sacrificed to
-        //: activate it), bound as S ("an ability of an artifact"). `:loyalty`: only loyalty abilities (606.3).
-        //: Triggers only.
+        //: that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an
+        //: artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth
+        //: are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty
+        //: abilities (606.3); a flag, so written last. Triggers only.
         "activates" => {
             let name = pos.first().ok_or_else(|| Error { message: "(activates NAME …)".into(), span: x.span() })?;
             if pos.len() > 1 {

@@ -1200,9 +1200,16 @@ impl Game {
                         )
                     });
                 set(env, p.source, Value::Object(source));
+                // 109.2: "an ability of an artifact" is of a permanent: the source is on the
+                // battlefield, or left it (sacrificed to activate it); not a card in a hand or a
+                // graveyard (cycling, ninjutsu, unearth).
+                let permanent = || match self.state.object(source) {
+                    Some(o) => o.zone == Zone::Battlefield,
+                    None => self.state.lki(source).is_some_and(|l| l.zone == Zone::Battlefield),
+                };
                 loyalty_ok
                     && activator.is_some_and(|a| player_ok(env, a))
-                    && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&last, ctx, env, source, q))
+                    && p.source_pred.as_ref().is_none_or(|q| permanent() && self.matches_in(&last, ctx, env, source, q))
             }
             (EventKind::AttackerDeclared, Event::AttackerDeclared { attacker, defender, planeswalker }) => {
                 // 508.3b: the attacked player, when the pattern names one: attacking their

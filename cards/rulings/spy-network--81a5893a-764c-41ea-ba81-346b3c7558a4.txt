@@ -1,0 +1,5 @@
+name: Spy Network
+oracle_id: 81a5893a-764c-41ea-ba81-346b3c7558a4
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Only you get to look. You can't show them to others.

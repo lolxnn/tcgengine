@@ -1,0 +1,9 @@
+name: Kadena, Slinking Sorcerer
+oracle_id: 4da13eb8-ca18-43f1-b54b-d3ddceb980d2
+layout: normal
+mana_cost: {1}{B}{G}{U}
+type_line: Legendary Creature — Snake Wizard Sorcerer
+power/toughness: 3/3
+oracle_text:
+  The first face-down creature spell you cast each turn costs {3} less to cast.
+  Whenever a face-down creature you control enters, draw a card.

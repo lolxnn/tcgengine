@@ -1,0 +1,10 @@
+(card "Trail of Mystery"
+  (oracle-id "0e09aaba-5c32-4a45-8a07-b69e873510ef")
+  (cost {1}{G})
+  (types enchantment)
+  ; Whenever a face-down creature you control enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters x (and creature face-down (controlled-by you)))
+    (may :by you (search c you library (and land (supertype basic)) 1) (reveal c) (move c :to hand) (shuffle you)))
+  ; Whenever a permanent you control is turned face up, if it's a creature, it gets +2/+2 until end of turn.
+  (triggered (turned-face-up x (controlled-by you)) :if (holds x creature)
+    (effect :end-of-turn (affect x (modify-pt 2 2)))))

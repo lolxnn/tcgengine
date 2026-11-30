@@ -1,0 +1,11 @@
+name: Gideon the Oathless
+oracle_id: 7afa530f-ea51-4bee-af3b-59b83ea5cb25
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Mercenary
+power/toughness: 3/3
+oracle_text:
+  Ward—Discard a card.
+  Whenever a creature an opponent controls enters, Gideon deals 1 damage to that player.
+  Whenever an opponent activates a loyalty ability, Gideon deals 1 damage to that player.
+keywords: Ward

@@ -1,0 +1,9 @@
+name: Kalamax, the Stormsire
+oracle_id: b8501a37-23e4-4873-80cb-d1c0f6c95155
+layout: normal
+mana_cost: {1}{G}{U}{R}
+type_line: Legendary Creature — Elemental Dinosaur
+power/toughness: 4/4
+oracle_text:
+  Whenever you cast your first instant spell each turn, if Kalamax is tapped, copy that spell. You may choose new targets for the copy.
+  Whenever you copy an instant spell, put a +1/+1 counter on Kalamax.

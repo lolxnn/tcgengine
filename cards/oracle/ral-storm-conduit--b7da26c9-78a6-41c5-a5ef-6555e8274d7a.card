@@ -1,0 +1,21 @@
+(card "Ral, Storm Conduit"
+  (oracle-id "b7da26c9-78a6-41c5-a5ef-6555e8274d7a")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ral)
+  (loyalty 4)
+  ; Whenever you cast or copy an instant or sorcery spell, Ral deals 1 damage to target opponent or planeswalker.
+  (triggered (casts s (or instant sorcery) :by you)
+    (target t (players-or (permanents planeswalker) (opponents)))
+    (damage this 1 t))
+  (triggered (copies c (or instant sorcery) :by you)
+    (target t (players-or (permanents planeswalker) (opponents)))
+    (damage this 1 t))
+  ; +2: Scry 1.
+  (loyalty-ability +2 (scry you 1))
+  ; −2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  (loyalty-ability -2
+    (delayed (casts s (or instant sorcery) :by you) :once :this-turn
+      (as c (copy-spell s))
+      (choose-new-targets c))))

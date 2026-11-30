@@ -1,0 +1,10 @@
+name: Herald of Hoofbeats
+oracle_id: c9b40f24-c08e-4e05-a141-0a8a670d37c9
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  Other Knights you control have horsemanship.
+keywords: Horsemanship

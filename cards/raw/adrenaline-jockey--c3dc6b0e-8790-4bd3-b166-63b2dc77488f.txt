@@ -1,0 +1,9 @@
+name: Adrenaline Jockey
+oracle_id: c3dc6b0e-8790-4bd3-b166-63b2dc77488f
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Minotaur Pilot
+power/toughness: 3/3
+oracle_text:
+  Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.
+  Whenever you activate an exhaust ability, put a +1/+1 counter on this creature.

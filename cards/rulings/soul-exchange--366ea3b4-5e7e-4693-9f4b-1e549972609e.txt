@@ -1,0 +1,6 @@
+name: Soul Exchange
+oracle_id: 366ea3b4-5e7e-4693-9f4b-1e549972609e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Putting a counter on the creature put onto the battlefield is not a targeted effect and so Protection from Black will not prevent it.
+- 2004-10-04 (wotc): You exile exactly one creature. You can’t exile more than one in an attempt to get a larger effect.

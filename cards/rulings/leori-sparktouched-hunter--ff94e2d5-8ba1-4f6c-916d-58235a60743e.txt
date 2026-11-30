@@ -1,0 +1,8 @@
+name: Leori, Sparktouched Hunter
+oracle_id: ff94e2d5-8ba1-4f6c-916d-58235a60743e
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): Copying a loyalty ability doesn't add or remove loyalty counters from any object.
+- 2023-07-28 (wotc): If the loyalty ability has -X in its cost, the copy uses the same value of X.
+- 2023-07-28 (wotc): The delayed triggered ability created by Leori's last ability, as well as the copy it creates, resolve before the ability that caused it to trigger. They resolve even if that ability is countered.
+- 2023-07-28 (wotc): You must choose an existing planeswalker type, such as Chandra or Guff.

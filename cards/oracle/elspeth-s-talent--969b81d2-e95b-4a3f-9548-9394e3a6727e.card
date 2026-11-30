@@ -1,0 +1,20 @@
+(card "Elspeth's Talent"
+  (oracle-id "969b81d2-e95b-4a3f-9548-9394e3a6727e")
+  (cost {2}{W}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant planeswalker
+  (enchant planeswalker)
+  ; Enchanted planeswalker has "[+1]: Create three 1/1 white Soldier creature tokens."
+  (static
+    (affect (enchanted)
+      (add-ability
+        (loyalty-ability +1
+          (create-tokens 3 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))))
+  ; Whenever you activate a loyalty ability of enchanted planeswalker, creatures you control get +2/+2 and gain vigilance until end of turn.
+  ; (The creatures are fixed on resolution, 611.2c: tokens the loyalty ability makes aren't there yet: ruling.)
+  (triggered (activates a :by you :source (s (is (enchanted))) :loyalty)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 2 2)
+        (add-ability (keyword vigilance))))))

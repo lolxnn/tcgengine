@@ -1,0 +1,9 @@
+name: Witherbloom Apprentice
+oracle_id: 696f554d-0485-48a5-9273-3f6fb7d16a5d
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, each opponent loses 1 life and you gain 1 life.
+keywords: Magecraft

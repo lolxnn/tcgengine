@@ -1661,6 +1661,26 @@ fn face_down_predicate() {
     assert!(d.game.battlefield().contains(&open), "the face-up Bear was never a legal target");
 }
 
+/// Whether a card can be cast face down is judged at the cost of the face-down spell it would be:
+/// "face-down creature spells cost {1} less" makes {3} into {2}; "blue spells cost {1} less" doesn't
+/// apply to it (a face-down spell has no color).
+/// CR: 601.2f, 708.2a, 702.37c
+#[test]
+fn face_down_cast_is_judged_as_the_face_down_spell() {
+    let src = r#"(card "Test Morpher" (cost {4}{U}{U}) (types creature) (pt 4 4) (keyword morph {2}{U}))
+(card "Test Shroud" (cost {0}) (types enchantment)
+  (static (cost-reduction (and creature face-down (controlled-by you)) 1)))
+(card "Test Tide" (cost {0}) (types enchantment)
+  (static (cost-reduction (and (color blue) (controlled-by you)) 1)))"#;
+    for (helper, offered) in [("Test Shroud", true), ("Test Tide", false)] {
+        let d = game(src, vec![side(vec![helper, "Island", "Island"], vec!["Test Morpher"]), side(vec![], vec![])]);
+        let morpher = d.find(P0, "Test Morpher", false);
+        let mut l = Vec::new();
+        d.game.legal(&mut l);
+        assert_eq!(l.contains(&Response::Cast(morpher)), offered, "{helper}: face down for {{2}} with two Islands");
+    }
+}
+
 /// A double-faced permanent can't be turned face down.
 /// CR: 712.13
 #[test]

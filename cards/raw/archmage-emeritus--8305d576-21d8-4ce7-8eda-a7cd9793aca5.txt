@@ -1,0 +1,9 @@
+name: Archmage Emeritus
+oracle_id: 8305d576-21d8-4ce7-8eda-a7cd9793aca5
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.
+keywords: Magecraft

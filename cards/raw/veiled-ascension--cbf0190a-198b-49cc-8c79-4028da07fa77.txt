@@ -1,0 +1,10 @@
+name: Veiled Ascension
+oracle_id: cbf0190a-198b-49cc-8c79-4028da07fa77
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, put a flying counter on each face-down creature you control.
+  Face-down creatures you control enter with a flying counter on them.
+  At the beginning of your upkeep, you may cloak the top card of your library.
+keywords: Cloak

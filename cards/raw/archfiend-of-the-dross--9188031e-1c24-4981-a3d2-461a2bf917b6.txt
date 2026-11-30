@@ -1,0 +1,12 @@
+name: Archfiend of the Dross
+oracle_id: 9188031e-1c24-4981-a3d2-461a2bf917b6
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Phyrexian Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  This creature enters with four oil counters on it.
+  At the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, you lose the game.
+  Whenever a creature an opponent controls dies, its controller loses 2 life.
+keywords: Flying

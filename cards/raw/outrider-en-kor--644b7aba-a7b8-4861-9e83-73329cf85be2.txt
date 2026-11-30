@@ -1,0 +1,10 @@
+name: Outrider en-Kor
+oracle_id: 644b7aba-a7b8-4861-9e83-73329cf85be2
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Kor Rebel Knight
+power/toughness: 2/2
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  {0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.
+keywords: Flanking

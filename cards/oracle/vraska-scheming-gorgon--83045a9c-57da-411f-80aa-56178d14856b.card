@@ -1,0 +1,23 @@
+(card "Vraska, Scheming Gorgon"
+  (oracle-id "83045a9c-57da-411f-80aa-56178d14856b")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes vraska)
+  (loyalty 5)
+  ; +2: Creatures you control get +1/+0 until end of turn.
+  (loyalty-ability +2
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0))))
+  ; −3: Destroy target creature.
+  (loyalty-ability -3
+    (target t (permanents creature))
+    (destroy t))
+  ; −10: Until end of turn, creatures you control gain deathtouch and "Whenever this creature deals damage to an opponent, that player loses the game."
+  ; (Any damage, combat or not: ruling. The creatures are fixed on resolution, 611.2c.)
+  (loyalty-ability -10
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword deathtouch))
+        (add-ability
+          (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+            (lose-game p)))))))

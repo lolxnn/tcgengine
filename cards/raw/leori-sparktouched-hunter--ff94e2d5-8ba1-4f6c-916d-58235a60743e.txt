@@ -1,0 +1,10 @@
+name: Leori, Sparktouched Hunter
+oracle_id: ff94e2d5-8ba1-4f6c-916d-58235a60743e
+layout: normal
+mana_cost: {U}{R}{W}
+type_line: Legendary Creature — Elemental Cat
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  Whenever Leori deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability. You may choose new targets for the copies.
+keywords: Flying, Vigilance

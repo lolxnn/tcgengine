@@ -1,0 +1,25 @@
+(card "Ajani Unrelenting"
+  (oracle-id "71620e92-45a4-49cb-94d5-348013ecf886")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ajani)
+  (loyalty 5)
+  ; Whenever you activate a loyalty ability, create a 2/2 colorless Wizard Soldier creature token named Cadet.
+  (triggered (activates a :by you :loyalty)
+    (create-tokens 1 (token "Cadet" (types creature) (subtypes wizard soldier) (pt 2 2))))
+  ; +1: Creatures you control get +1/+0 and gain haste until end of turn.
+  (loyalty-ability +1
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0)
+        (add-ability (keyword haste)))))
+  ; −2: Discard your hand, then draw a card for each creature you control.
+  (loyalty-ability -2
+    (discard (cards-in you hand))
+    (draw you (count (permanents (and creature (controlled-by you))))))
+  ; −3: Ajani deals 4 damage to each creature except for tokens you control.
+  (loyalty-ability -3
+    (together
+      (for-each c (permanents (and creature (not (and token (controlled-by you)))))
+        (damage this 4 c)))))

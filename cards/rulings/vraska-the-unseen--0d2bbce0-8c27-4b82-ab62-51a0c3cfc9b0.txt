@@ -1,0 +1,6 @@
+name: Vraska the Unseen
+oracle_id: 0d2bbce0-8c27-4b82-ab62-51a0c3cfc9b0
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): Each Assassin token's triggered ability will trigger whenever it deals combat damage to any player, including you.
+- 2012-10-01 (wotc): If an effect creates a copy of one of the Assassin creature tokens, the copy will also have the triggered ability.

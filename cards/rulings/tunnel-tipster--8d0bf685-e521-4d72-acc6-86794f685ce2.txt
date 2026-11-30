@@ -1,0 +1,5 @@
+name: Tunnel Tipster
+oracle_id: 8d0bf685-e521-4d72-acc6-86794f685ce2
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Tunnel Tipster's first ability will trigger as long as a face-down creature entered the battlefield under your control this turn, even if that creature has turned face up or left the battlefield since. A creature that enters the battlefield face up and turns face down later in the turn won't cause Tunnel Tipster's first ability to trigger.

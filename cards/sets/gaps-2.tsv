@@ -1,0 +1,101 @@
+# n	oracle_id	name
+1	a145ff8c-5812-4bcb-bd16-9839dc25121d	Storm-Kiln Artist
+2	8305d576-21d8-4ce7-8eda-a7cd9793aca5	Archmage Emeritus
+3	f3e213a4-ba5a-468a-93b3-c0a34e1bd725	Pact of Negation
+4	d57a6b19-bd06-4b07-8ee1-0b45612ba9e4	Veyran, Voice of Duality
+5	8d0adc5c-3fdd-4e22-b783-5651f8e57b65	Final Fortune
+6	032f59c3-9f47-4db3-a43c-065a99ed7efe	Summon: Primal Odin
+7	25dce517-ac0a-4577-89ed-04296c7c4069	Sedgemoor Witch
+8	9df2e909-ed13-456a-9636-7398732009a9	Professor Onyx
+9	674e2683-31c0-4fee-95fb-98b1201e41e7	Mirrodin Besieged
+10	48e8ae59-a234-498e-9dae-bac8d1424ea5	Runic Armasaur
+11	168336e2-d795-4b75-bf21-ce128b0dd7b0	Harsh Mentor
+12	61bfab3f-d8f0-4ff5-9ddf-3fd605070c8f	Vorpal Sword
+13	782dcbc4-5a11-42f5-b8d9-4572e36d45b3	Summoner's Pact
+14	473a7998-669d-4181-83fe-f178a2e781f0	Out of the Tombs
+15	ed1d21ba-ddfe-4f82-9e37-93f9e2c7ba33	Satoru Umezawa
+16	b7da26c9-78a6-41c5-a5ef-6555e8274d7a	Ral, Storm Conduit
+17	df9ec9b0-be22-4136-923b-11a71ca4b6c2	Shield Sphere
+18	131096a3-2d53-4ec2-96d3-fcb58e698a13	Vraska, Golgari Queen
+19	360039a5-1cbd-4ee3-8f94-21b5348e106a	Last Chance
+20	696f554d-0485-48a5-9273-3f6fb7d16a5d	Witherbloom Apprentice
+21	2ed0c6fc-b8b4-47da-a04b-1d995bdeecb0	Strixhaven Stadium
+22	d6158860-ada8-4e39-8156-23dee2f68f79	Ugin's Mastery
+23	6b071146-2f83-4fda-a55a-46fcb74e6f28	Deekah, Fractal Theorist
+24	331b6834-6bb4-40fa-b80b-22d67b34734f	Sidar Kondo of Jamuraa
+25	c9b40f24-c08e-4e05-a141-0a8a670d37c9	Herald of Hoofbeats
+26	67c4b1d5-757c-46cf-8bb1-9889d9ed1a1f	Slaughter Pact
+27	0e09aaba-5c32-4a45-8a07-b69e873510ef	Trail of Mystery
+28	65681a2a-8395-4390-845f-9be974994dcb	Octavia, Living Thesis
+29	236e1f57-7ef5-455a-82a6-8ff6b85d8849	Nine Lives
+30	14079b33-cf68-4d16-962c-5c40518c4163	Leonin Lightscribe
+31	9188031e-1c24-4981-a3d2-461a2bf917b6	Archfiend of the Dross
+32	afc9e1d3-b012-49e9-8d22-89abbee03c22	Primordial Mist
+33	2ee87667-ec9d-4ced-b7e6-df3fd18b0ed6	Etrata, the Silencer
+34	f60b21c1-d192-4a02-9b1f-a08e9e08a84a	Roshan, Hidden Magister
+35	574044cf-2e2f-4b5c-b4d1-cf05ba814ab2	Warrior's Oath
+36	71620e92-45a4-49cb-94d5-348013ecf886	Ajani Unrelenting
+37	6eb5193b-5ef0-4261-acdc-958e161c8118	Wizened Mentor
+38	09d01406-b529-4c3b-900e-d8c889a4c400	Phage the Untouchable
+39	9ecf19ba-754e-4bb3-b526-fe9df87a0f08	The Twelfth Doctor
+40	b919cca5-88c0-4104-b54e-49644fbf78a5	Door to Nothingness
+41	0d2bbce0-8c27-4b82-ab62-51a0c3cfc9b0	Vraska the Unseen
+42	cf681c9e-a644-44c7-b744-34faafc67d50	Immolation Shaman
+43	785c306c-471c-4699-8ab2-43c253d569cf	Lich's Mastery
+44	324af60d-142b-4b6c-afe9-6aa36267d5ee	Chance for Glory
+45	8be62f5c-0ab2-4869-97a2-d8a69a3fde95	Frodo, Sauron's Bane
+46	a86587ea-14ec-45db-8bac-10b6b9eaeb25	Ixidron
+47	0a66ce8b-af99-411f-8ecb-52a5d2f6af3d	Ertha Jo, Frontier Mentor
+48	87957d09-7e22-40fe-8770-ff66d1934a38	Etrata, Deadly Fugitive
+49	f557aa26-8b79-4116-9249-a067b21b88ef	Atemsis, All-Seeing
+50	92116bbd-c7ad-4033-8d98-3ea09fea8ae7	Quandrix Apprentice
+51	3f4d6f91-95ad-4687-8899-5a21a0abb49e	Elrond, Moon-Reader
+52	19a2f0a0-9e68-4982-a5f5-b77d805befd7	Demonic Pact
+53	7d0d7480-fddf-4841-bc2a-239e03f97f60	Secret Plans
+54	1e1a787a-2294-472d-908d-d4d72821a7cc	Panoptic Projektor
+55	93d1e21b-7326-4aad-9f6e-e0e391845a18	Enduring Angel // Angelic Enforcer
+56	4eb1414c-ba12-4bae-b410-79d51925d6fa	Avalanche of Sector 7
+57	b8501a37-23e4-4873-80cb-d1c0f6c95155	Kalamax, the Stormsire
+58	0af6f3ce-59e8-4797-aa1b-dbdb5288fe3d	Rowan's Talent
+59	e611a3e0-eb0e-466e-a771-51310eeb34cd	Glorious End
+60	ca79cd3f-13ba-4d11-b885-48a504ae69aa	Jadzi, Oracle of Arcavios // Journey to the Oracle
+61	ff94e2d5-8ba1-4f6c-916d-58235a60743e	Leori, Sparktouched Hunter
+62	969b81d2-e95b-4a3f-9548-9394e3a6727e	Elspeth's Talent
+63	04853f06-3fd2-445d-9b0d-d68d0f116635	Verrak, Warped Sengir
+64	02d529df-6299-4e8f-9794-70c8061efdc4	Zaffai, Thunder Conductor
+65	70bfb805-2009-44c8-b5bd-2ca281637566	Obscuring Aether
+66	90b98aa7-c8d0-4853-887c-164f8160c3f3	Ixidor, Reality Sculptor
+67	5bbd27b1-0afd-4d98-a73c-c348c8f08625	Dwarven Armorer
+68	30fd6171-3e57-4c05-a86b-e1c0479ba236	Yarus, Roar of the Old Gods
+69	4da13eb8-ca18-43f1-b54b-d3ddceb980d2	Kadena, Slinking Sorcerer
+70	433e86ce-df04-4182-bb63-ad2607d67dbd	Contagion
+71	81a5893a-764c-41ea-ba81-346b3c7558a4	Spy Network
+72	d8c95a86-2f05-44f9-8ed7-b1798eaed42f	Chandra's Regulator
+73	dcd5ab1b-adc5-486e-a1e0-636af6ee9470	Ashnod the Uncaring
+74	7776c114-c02a-4694-9b9d-00fbfad2d2a2	Dream Chisel
+75	bccbd5ae-4e3f-43ee-a51b-d0ec2c645238	Crackdown Construct
+76	5b8be856-c08d-4356-925d-fce843565189	Hidetsugu Consumes All // Vessel of the All-Consuming
+77	912c5e71-554c-4e31-8831-018760752eb1	Spell Satchel
+78	c85fc672-12d8-4ab0-b18d-ccd590ac063c	Immortal Coil
+79	366ea3b4-5e7e-4693-9f4b-1e549972609e	Soul Exchange
+80	d79e8ec4-b44b-4598-991c-7781dab55868	Nefarious Lich
+81	c3dc6b0e-8790-4bd3-b166-63b2dc77488f	Adrenaline Jockey
+82	83045a9c-57da-411f-80aa-56178d14856b	Vraska, Scheming Gorgon
+83	9f9882f5-2338-4881-b418-b15348a462b4	Intervention Pact
+84	8d0bf685-e521-4d72-acc6-86794f685ce2	Tunnel Tipster
+85	7afa530f-ea51-4bee-af3b-59b83ea5cb25	Gideon the Oathless
+86	214cfbc8-369e-4035-9b65-80d0e0024889	Cryptic Pursuit
+87	8b34b211-985b-4934-bb3b-8e6672685ac2	Forbidden Crypt
+88	cbf0190a-198b-49cc-8c79-4028da07fa77	Veiled Ascension
+89	644b7aba-a7b8-4861-9e83-73329cf85be2	Outrider en-Kor
+90	9bc966b3-1b6e-4bea-ab1d-321bc03d2bc7	Dragonsguard Elite
+91	ea658352-abef-4201-b20c-f5c5809d1d3e	Lu Xun, Scholar General
+92	4f7e4aff-ef68-44fe-a0dc-b9ab0ecd7146	Expose the Culprit
+93	cf4959bf-92ae-4c9b-b631-724ce100cbb8	Pact of the Titan
+94	c36f787e-d8d4-4bd5-9790-64766878fe46	Cryptid Inspector
+95	e3d2df4d-8c79-4391-bc4e-69325958a5be	Mage Hunter
+96	d3fa1320-9e95-437a-aa36-102a2722fc42	Thief of Hope
+97	9602f262-62cb-4c1e-91b6-d94780e571cf	Xiahou Dun, the One-Eyed
+98	ea7302b3-c9a2-4bc4-81b8-3a8d1d7c3b8b	Kurkesh, Onakke Ancient
+99	5449bf36-e26c-4f76-bcae-944c70d184f8	He Who Hungers
+100	1658528b-df40-44fd-b3f6-eb042706c522	Elder Pine of Jukai

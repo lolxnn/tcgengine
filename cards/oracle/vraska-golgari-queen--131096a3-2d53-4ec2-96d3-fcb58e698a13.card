@@ -1,0 +1,24 @@
+(card "Vraska, Golgari Queen"
+  (oracle-id "131096a3-2d53-4ec2-96d3-fcb58e698a13")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes vraska)
+  (loyalty 4)
+  ; +2: You may sacrifice another permanent. If you do, you gain 1 life and draw a card.
+  ; (Chosen and sacrificed on resolution: ruling.)
+  (loyalty-ability +2
+    (as paid (pay (cost (sacrifice s (permanents (and other (controlled-by you))))) :by you :optional))
+    (if paid
+      (gain-life you 1)
+      (draw you 1)))
+  ; −3: Destroy target nonland permanent with mana value 3 or less.
+  (loyalty-ability -3
+    (target t (permanents (and (not land) (mana-value <= 3))))
+    (destroy t))
+  ; −9: You get an emblem with "Whenever a creature you control deals combat damage to a player, that player loses the game."
+  (loyalty-ability -9
+    (create-emblem
+      (emblem "Vraska, Golgari Queen Emblem"
+        (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players)) :combat)
+          (lose-game p))))))

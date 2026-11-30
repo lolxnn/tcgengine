@@ -1,0 +1,11 @@
+name: Ajani Unrelenting
+oracle_id: 71620e92-45a4-49cb-94d5-348013ecf886
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Legendary Planeswalker — Ajani
+loyalty: 5
+oracle_text:
+  Whenever you activate a loyalty ability, create a 2/2 colorless Wizard Soldier creature token named Cadet.
+  +1: Creatures you control get +1/+0 and gain haste until end of turn.
+  −2: Discard your hand, then draw a card for each creature you control.
+  −3: Ajani deals 4 damage to each creature except for tokens you control.

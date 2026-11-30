@@ -1,0 +1,11 @@
+name: Nine Lives
+oracle_id: 236e1f57-7ef5-455a-82a6-8ff6b85d8849
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Hexproof
+  If a source would deal damage to you, prevent that damage and put an incarnation counter on this enchantment.
+  When there are nine or more incarnation counters on this enchantment, exile it.
+  When this enchantment leaves the battlefield, you lose the game.
+keywords: Hexproof

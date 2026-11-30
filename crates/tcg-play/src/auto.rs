@@ -603,8 +603,16 @@ impl Planner {
                     let total_owed = generic + colored.iter().sum::<u32>();
                     let total_have: u32 = pool.iter().sum();
                     let enough_total = most(&|_| true).is_none_or(|m| total_have + m >= total_owed);
-                    let enough_colors = (0..5).all(|c| {
-                        colored[c] <= pool[c] || most(&|cs| cs.contains(&c)).is_none_or(|m| pool[c] + m >= colored[c])
+                    // Every set of colors (Hall's condition), not each color alone: {G}{G}{W}{W} from a
+                    // {G} source, a {W} one and one making {G} or {W} is short though each color
+                    // alone isn't (2026-11-30: a search of 3,459 positions to find it, Ghalta and
+                    // Mavren). Each source counts once toward a set, at its largest amount.
+                    let enough_colors = (1u32..32).all(|set| {
+                        let in_set = |c: usize| set & (1 << c) != 0;
+                        let owed: u32 = (0..5).filter(|&c| in_set(c)).map(|c| colored[c]).sum();
+                        let have: u32 = (0..5).filter(|&c| in_set(c)).map(|c| pool[c]).sum();
+                        owed <= have
+                            || most(&|cs| cs.iter().any(|&c| c < 5 && in_set(c))).is_none_or(|m| have + m >= owed)
                     });
                     // 107.4c: {C} symbols, only from colorless mana.
                     let colorless = g.paying_colorless();

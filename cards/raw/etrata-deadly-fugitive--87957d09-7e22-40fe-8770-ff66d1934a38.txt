@@ -1,0 +1,11 @@
+name: Etrata, Deadly Fugitive
+oracle_id: 87957d09-7e22-40fe-8770-ff66d1934a38
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Legendary Creature — Vampire Assassin
+power/toughness: 1/4
+oracle_text:
+  Deathtouch
+  Face-down creatures you control have "{2}{U}{B}: Turn this creature face up. If you can't, exile it, then you may cast the exiled card without paying its mana cost."
+  Whenever an Assassin you control deals combat damage to an opponent, cloak the top card of that player's library.
+keywords: Cloak, Deathtouch

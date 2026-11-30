@@ -1,0 +1,6 @@
+name: Nefarious Lich
+oracle_id: d79e8ec4-b44b-4598-991c-7781dab55868
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you were going to gain life and you also have a replacement that can turn card drawing into life gain on the battlefield, you can gain life by using the Lich to turn the original life gain into card drawing, and then using the other replacement to turn a card draw into life gain. Nefarious Lich will not replace the life gain with a card draw again because it has already acted on this event.
+- 2004-10-04 (wotc): This card will not prevent you from losing the game due to zero or less life.

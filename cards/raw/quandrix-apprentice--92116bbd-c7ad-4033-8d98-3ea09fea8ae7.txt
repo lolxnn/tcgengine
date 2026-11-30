@@ -1,0 +1,9 @@
+name: Quandrix Apprentice
+oracle_id: 92116bbd-c7ad-4033-8d98-3ea09fea8ae7
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, look at the top three cards of your library. You may reveal a land card from among them and put that card into your hand. Put the rest on the bottom of your library in any order.
+keywords: Magecraft

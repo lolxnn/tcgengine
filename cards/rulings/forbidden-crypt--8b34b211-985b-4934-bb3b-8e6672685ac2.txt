@@ -1,0 +1,8 @@
+name: Forbidden Crypt
+oracle_id: 8b34b211-985b-4934-bb3b-8e6672685ac2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If more than one card is being drawn due to a single effect, apply the replacement as if the cards were being drawn one at a time.
+- 2004-10-04 (wotc): It will replace itself being sent to the graveyard, and exile itself.
+- 2004-10-04 (wotc): The second ability is a replacement effect, not a triggered ability. The card never gets to the graveyard.
+- 2004-10-04 (wotc): The “if you can’t” in the first ability refers to putting the card in your hand, as well as being unable to choose a card. Thus, if you can’t choose a card during resolution, you lose the game.

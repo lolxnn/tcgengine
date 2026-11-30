@@ -1,0 +1,16 @@
+(card "Phage the Untouchable"
+  (oracle-id "09d01406-b529-4c3b-900e-d8c889a4c400")
+  (cost {3}{B}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar minion)
+  (pt 4 4)
+  ; When Phage enters, if you didn't cast it from your hand, you lose the game.
+  ; (Cast from elsewhere, or not cast at all: ruling. A fact of how it entered, so judged as it enters.)
+  (triggered (enters x (and (is this) (not (cast-from hand)))) (lose-game you))
+  ; Whenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated.
+  (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+    (destroy o :no-regenerate))
+  ; Whenever Phage deals combat damage to a player, that player loses the game.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (lose-game p)))

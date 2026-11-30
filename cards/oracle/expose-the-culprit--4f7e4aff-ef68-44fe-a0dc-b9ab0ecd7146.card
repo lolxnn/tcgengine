@@ -1,0 +1,18 @@
+(card "Expose the Culprit"
+  (oracle-id "4f7e4aff-ef68-44fe-a0dc-b9ab0ecd7146")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one or both —
+  ; • Turn target face-down creature face up.
+  ; • Exile any number of face-up creatures you control with disguise in a face-down pile, shuffle that pile, then cloak them.
+  ; (The pile hides which card is which; the cards are exiled face down, then cloaked from exile.)
+  (spell
+    (choose-one :one-or-more
+      (mode
+        (target t (permanents (and creature face-down)))
+        (turn-face-up t))
+      (mode
+        (let pool (permanents (and creature (not face-down) (has disguise) (controlled-by you))))
+        (choose cs pool :by you :up-to (count pool))
+        (as e (move cs :to exile :face-down))
+        (cloak e)))))

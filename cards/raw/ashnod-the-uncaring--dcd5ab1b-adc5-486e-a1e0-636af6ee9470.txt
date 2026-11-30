@@ -1,0 +1,10 @@
+name: Ashnod the Uncaring
+oracle_id: dcd5ab1b-adc5-486e-a1e0-636af6ee9470
+layout: normal
+mana_cost: {2}{U}{B}{R}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 1/4
+oracle_text:
+  Deathtouch
+  Whenever you activate an ability of an artifact or creature that isn't a mana ability, if one or more permanents were sacrificed to activate it, you may copy that ability. You may choose new targets for the copy. (Sacrificing an artifact for mana to activate an ability doesn't count.)
+keywords: Deathtouch

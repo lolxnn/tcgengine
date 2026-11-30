@@ -1,0 +1,10 @@
+name: Xiahou Dun, the One-Eyed
+oracle_id: 9602f262-62cb-4c1e-91b6-d94780e571cf
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  Sacrifice Xiahou Dun: Return target black card from your graveyard to your hand. Activate only during your turn, before attackers are declared.
+keywords: Horsemanship

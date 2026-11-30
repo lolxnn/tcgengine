@@ -1,0 +1,22 @@
+(card "Etrata, Deadly Fugitive"
+  (oracle-id "87957d09-7e22-40fe-8770-ff66d1934a38")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire assassin)
+  (pt 1 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Face-down creatures you control have "{2}{U}{B}: Turn this creature face up. If you can't, exile it, then you may cast the exiled card without paying its mana cost."
+  ; (An instant or sorcery card, or one an effect keeps face down, stays face down: that is "can't", rulings.)
+  (static
+    (affect (permanents (and creature face-down (controlled-by you)))
+      (add-ability
+        (activated (cost {2}{U}{B})
+          (turn-face-up this)
+          (if (holds this face-down)
+            (as e (exile this))
+            (for-each c e (may :by you (play-free c :as-spell any))))))))
+  ; Whenever an Assassin you control deals combat damage to an opponent, cloak the top card of that player's library.
+  (triggered (dealt-damage :source (s (and (subtype assassin) (controlled-by you))) :to-player (p (opponents)) :combat)
+    (cloak (top-of-library p 1))))

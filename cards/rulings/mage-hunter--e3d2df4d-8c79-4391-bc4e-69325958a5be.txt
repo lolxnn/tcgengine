@@ -1,0 +1,5 @@
+name: Mage Hunter
+oracle_id: e3d2df4d-8c79-4391-bc4e-69325958a5be
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Mage Hunter’s triggered ability will resolve before the spell that caused it to trigger.

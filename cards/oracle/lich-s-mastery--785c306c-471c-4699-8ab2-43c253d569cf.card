@@ -1,0 +1,19 @@
+(card "Lich's Mastery"
+  (oracle-id "785c306c-471c-4699-8ab2-43c253d569cf")
+  (cost {3}{B}{B}{B})
+  (supertypes legendary)
+  (types enchantment)
+  ; Hexproof
+  (keyword hexproof)
+  ; You can't lose the game.
+  (static (forbid (loses-game you)))
+  ; Whenever you gain life, draw that many cards.
+  (triggered (gains-life p you :amount n) (draw you n))
+  ; Whenever you lose life, for each 1 life you lost, exile a permanent you control or a card from your hand or graveyard.
+  ; (One exile of n chosen together: "for each 1 life" multiplies one instruction, one event, as Kwain's
+  ; life gains, 101.4; the blind check of gaps-2 found it written one at a time. Fewer: all of them.)
+  (triggered (loses-life q you :amount n)
+    (choose c (union (permanents (controlled-by you)) (cards-in you hand) (cards-in you graveyard)) :by you :count n)
+    (exile c))
+  ; When Lich's Mastery leaves the battlefield, you lose the game.
+  (triggered (moves x (is this) :from battlefield) (lose-game you)))

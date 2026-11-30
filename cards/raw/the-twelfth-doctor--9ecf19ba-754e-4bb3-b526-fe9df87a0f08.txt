@@ -1,0 +1,9 @@
+name: The Twelfth Doctor
+oracle_id: 9ecf19ba-754e-4bb3-b526-fe9df87a0f08
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Time Lord Doctor
+power/toughness: 4/4
+oracle_text:
+  The first spell you cast from anywhere other than your hand each turn has demonstrate. (When you cast that spell, you may copy it. If you do, choose an opponent to also copy it. A copy of a permanent spell becomes a token.)
+  Whenever you copy a spell, put a +1/+1 counter on The Twelfth Doctor.

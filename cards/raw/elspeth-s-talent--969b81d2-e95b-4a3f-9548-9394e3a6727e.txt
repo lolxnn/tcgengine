@@ -1,0 +1,10 @@
+name: Elspeth's Talent
+oracle_id: 969b81d2-e95b-4a3f-9548-9394e3a6727e
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant planeswalker
+  Enchanted planeswalker has "[+1]: Create three 1/1 white Soldier creature tokens."
+  Whenever you activate a loyalty ability of enchanted planeswalker, creatures you control get +2/+2 and gain vigilance until end of turn.
+keywords: Enchant

@@ -1,0 +1,9 @@
+name: Zaffai, Thunder Conductor
+oracle_id: 02d529df-6299-4e8f-9794-70c8061efdc4
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 1/4
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, scry 1. If that spell's mana value is 5 or greater, create a 4/4 blue and red Elemental creature token. If that spell's mana value is 10 or greater, Zaffai deals 10 damage to an opponent chosen at random.
+keywords: Magecraft, Scry

@@ -272,6 +272,20 @@ the engine can express far more cards than are written.
    for new rows when their cards are tried: abilities named by a keyword (exhaust, ninjutsu, boast, outlast,
    embalm), "that targets …", "if life was paid / permanents were sacrificed to activate it", and the few whose
    text includes mana abilities. With these, about 200 cards wait for a conversion batch.
+   **Their cards, first batch** (`gaps-2`, 2026-11-30: the 195 cards no gap row classifies that match one of
+   the eight rows, the first 100 by rank): 80 of 100 written; conversion about 700,000 tokens, blind check of 14
+   140,000 (7 the same IR, 5 different only in writing; Lich's Mastery exiled one card at a time, one event now;
+   Professor Onyx's −8 discarded and lost life in one `together`, now in the order written, 608.2c), 136
+   scenarios of all 80 cards 257,000. Found and fixed: `activates :source` matched a card's ability in a hand or
+   a graveyard (cycling, ninjutsu, unearth): it is a permanent's now, read as it last existed (109.2; the LKI
+   records the zone left; Harsh Mentor and Crackdown Construct written, four cards simplified); a face-down
+   creature spell was offered at its unreduced {3} (the offer judged the card in hand: now the face-down spell
+   it would be, a colorless 2/2, 601.2f, 708.2a; `face_down_cast_is_judged_as_the_face_down_spell`); Nine Lives
+   added one counter for all simultaneous damage: "if a source would deal damage" binds `:source`, which makes
+   a prevention's additional effect per source (615.5; Phantom Wurm's "if damage would be dealt" stays once;
+   now in `prevent`'s doc line). 20 cards blocked, registered (8 new rows, 5 of them narrower `activates`
+   forms); four cards wait on one: a delayed trigger in the extra turn the effect creates
+   (`prose/delayed-trigger-in-players-next-turn`). The other 95 cards are the next batch.
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 
@@ -318,6 +332,11 @@ Phyrexian life, which permanent) are the player's. Flexible sources are kept unt
    database (`trigger_grows_mana`). The page (Henzie against Inspirit, seed 9, to turn 12): engine time 707 ms in
    the morning, 1,223 ms before the fix, 284 ms now; p95 per command 10 → 33 → 4 ms; long frames 1 → 5 → 0.
    `crates/tcg-play/tests/profile_session.rs` is the profiling driver (it runs against older commits too).
+6. 2026-11-30: the larger pool (`gaps-2`) dealt `auto_pass_stops_are_predictable` a payment auto-pay can't
+   finish whose search took 3,459 positions to prove it (Ghalta and Mavren's {G}{G}{W}{W} from a {G} source, a
+   {W} one and Arctic Treeline, {G} or {W}; Brushland's colors the player's): the "enough of each color" bound
+   tested colors one at a time. It tests every set of colors now (Hall's condition, each source once at its
+   largest amount): 281 at most. The test writes `target/session-slow.replay` when an answer is too slow.
 
 **Tools over the cards as code** (adopted 2026-11-29, next after the `edhrec-2730` batch). Cards are code, so
 they can be searched and checked by their structure, not only by their text. The aim is first to cut the tokens a

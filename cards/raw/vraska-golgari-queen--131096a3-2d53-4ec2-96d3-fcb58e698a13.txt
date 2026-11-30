@@ -1,0 +1,10 @@
+name: Vraska, Golgari Queen
+oracle_id: 131096a3-2d53-4ec2-96d3-fcb58e698a13
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Planeswalker — Vraska
+loyalty: 4
+oracle_text:
+  +2: You may sacrifice another permanent. If you do, you gain 1 life and draw a card.
+  −3: Destroy target nonland permanent with mana value 3 or less.
+  −9: You get an emblem with "Whenever a creature you control deals combat damage to a player, that player loses the game."

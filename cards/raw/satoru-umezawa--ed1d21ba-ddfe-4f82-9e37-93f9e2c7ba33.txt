@@ -1,0 +1,9 @@
+name: Satoru Umezawa
+oracle_id: ed1d21ba-ddfe-4f82-9e37-93f9e2c7ba33
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Legendary Creature — Human Ninja
+power/toughness: 2/4
+oracle_text:
+  Whenever you activate a ninjutsu ability, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. This ability triggers only once each turn.
+  Each creature card in your hand has ninjutsu {2}{U}{B}.

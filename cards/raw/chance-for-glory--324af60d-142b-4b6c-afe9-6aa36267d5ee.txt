@@ -1,0 +1,7 @@
+name: Chance for Glory
+oracle_id: 324af60d-142b-4b6c-afe9-6aa36267d5ee
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Instant
+oracle_text:
+  Creatures you control gain indestructible. Take an extra turn after this one. At the beginning of that turn's end step, you lose the game.

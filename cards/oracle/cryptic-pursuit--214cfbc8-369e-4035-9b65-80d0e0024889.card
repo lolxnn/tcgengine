@@ -1,0 +1,15 @@
+(card "Cryptic Pursuit"
+  (oracle-id "214cfbc8-369e-4035-9b65-80d0e0024889")
+  (cost {2}{U}{R})
+  (types enchantment)
+  ; Whenever you cast an instant or sorcery spell from your hand, manifest the top card of your library.
+  (triggered (casts s (or instant sorcery) :by you :from hand)
+    (manifest (top-of-library you 1)))
+  ; Whenever a face-down creature you control dies, exile it if it's an instant or sorcery card. You may cast that card until the end of your next turn.
+  ; (Face down as it last existed, 708.2; the card is judged in the graveyard, face up, and only if
+  ; it's still there, 400.7.)
+  (triggered (dies x (and creature face-down (controlled-by you)))
+    (let c (new-object x))
+    (if (exists (objects graveyard (and (is c) (or instant sorcery))))
+      (as e (exile c))
+      (effect :until-end-of-your-next-turn (affect e (may-cast :from exile))))))

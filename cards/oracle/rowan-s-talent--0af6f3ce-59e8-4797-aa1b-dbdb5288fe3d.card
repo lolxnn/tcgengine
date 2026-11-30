@@ -1,0 +1,23 @@
+(card "Rowan's Talent"
+  (oracle-id "0af6f3ce-59e8-4797-aa1b-dbdb5288fe3d")
+  (cost {2}{R}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant planeswalker
+  (enchant planeswalker)
+  ; Enchanted planeswalker has "[+1]: Up to one target creature gets +2/+0 and gains first strike and trample until end of turn."
+  (static
+    (affect (enchanted)
+      (add-ability
+        (loyalty-ability +1
+          (target t creature-permanent :up-to 1)
+          (effect :end-of-turn
+            (affect t
+              (modify-pt 2 0)
+              (add-ability (keyword first-strike))
+              (add-ability (keyword trample))))))))
+  ; Whenever you activate a loyalty ability of enchanted planeswalker, copy that ability. You may choose new targets for the copy.
+  ; (The copy's cost isn't paid again: no loyalty counters, ruling; 707.10.)
+  (triggered (activates a :by you :source (s (is (enchanted))) :loyalty)
+    (as c (copy-spell a))
+    (choose-new-targets c)))

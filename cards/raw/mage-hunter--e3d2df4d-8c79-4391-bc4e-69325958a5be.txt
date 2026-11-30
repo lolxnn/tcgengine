@@ -1,0 +1,8 @@
+name: Mage Hunter
+oracle_id: e3d2df4d-8c79-4391-bc4e-69325958a5be
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Horror
+power/toughness: 3/4
+oracle_text:
+  Whenever an opponent casts or copies an instant or sorcery spell, they lose 1 life.

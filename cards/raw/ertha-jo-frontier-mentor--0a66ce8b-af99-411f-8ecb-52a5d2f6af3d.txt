@@ -1,0 +1,9 @@
+name: Ertha Jo, Frontier Mentor
+oracle_id: 0a66ce8b-af99-411f-8ecb-52a5d2f6af3d
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Kor Advisor
+power/toughness: 2/4
+oracle_text:
+  When Ertha Jo enters, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
+  Whenever you activate an ability that targets a creature or player, copy that ability. You may choose new targets for the copy.

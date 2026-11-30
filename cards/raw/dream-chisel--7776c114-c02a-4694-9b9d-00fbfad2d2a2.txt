@@ -1,0 +1,7 @@
+name: Dream Chisel
+oracle_id: 7776c114-c02a-4694-9b9d-00fbfad2d2a2
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Face-down creature spells you cast cost {1} less to cast.

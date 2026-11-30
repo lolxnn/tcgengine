@@ -1,0 +1,10 @@
+name: Yarus, Roar of the Old Gods
+oracle_id: 30fd6171-3e57-4c05-a86b-e1c0479ba236
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Centaur Druid
+power/toughness: 4/4
+oracle_text:
+  Other creatures you control have haste.
+  Whenever one or more face-down creatures you control deal combat damage to a player, draw a card.
+  Whenever a face-down creature you control dies, return it to the battlefield face down under its owner's control if it's a permanent card, then turn it face up.

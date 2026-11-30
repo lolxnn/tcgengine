@@ -1,0 +1,15 @@
+(card "Immolation Shaman"
+  (oracle-id "cf681c9e-a644-44c7-b744-34faafc67d50")
+  (cost {1}{R})
+  (types creature)
+  (subtypes lizard shaman)
+  (pt 1 3)
+  ; Whenever an opponent activates an ability of an artifact, creature, or land that isn't a mana ability, this creature deals 1 damage to that player.
+  ; (A mana ability never matches, 605.3a. A permanent's: not a card in a hand or graveyard (cycling:
+  ; ruling); a source sacrificed to activate it is read as it last existed and is in no zone.)
+  (triggered (activates a :by (opponents) :activator q
+               :source (s (or artifact creature land)))
+    (damage this 1 q))
+  ; {3}{R}{R}: This creature gets +3/+3 and gains menace until end of turn.
+  (activated (cost {3}{R}{R})
+    (effect :end-of-turn (affect this (modify-pt 3 3) (add-ability (keyword menace))))))

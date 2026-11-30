@@ -1,0 +1,23 @@
+(card "Mirrodin Besieged"
+  (oracle-id "674e2683-31c0-4fee-95fb-98b1201e41e7")
+  (cost {2}{U})
+  (types enchantment)
+  ; As this enchantment enters, choose Mirran or Phyrexian.
+  ; (The anchor word is remembered as a number: 1 Mirran, 2 Phyrexian; 614.12c.)
+  (static (replace (enters h (is this))
+    (as-enters (choose-number k :by you :options ("Mirran" "Phyrexian")) (remember (+ k 1)))))
+  ; • Mirran — Whenever you cast an artifact spell, create a 1/1 colorless Myr artifact creature token.
+  (hidden mirran
+    (triggered (casts s artifact :by you)
+      (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1)))))
+  (static :if (= (chosen) 1) (affect this (grant-own mirran)))
+  ; • Phyrexian — At the beginning of your end step, draw a card, then discard a card. Then if there are fifteen or more artifact cards in your graveyard, target opponent loses the game.
+  ; (The target is chosen as the ability triggers; the count is checked on resolution: ruling.)
+  (hidden phyrexian
+    (triggered (step-begins end :of you)
+      (target o (opponents))
+      (draw you 1)
+      (choose c (cards-in you hand) :by you)
+      (discard c)
+      (if (>= (count (cards-in you graveyard artifact)) 15) (lose-game o))))
+  (static :if (= (chosen) 2) (affect this (grant-own phyrexian))))

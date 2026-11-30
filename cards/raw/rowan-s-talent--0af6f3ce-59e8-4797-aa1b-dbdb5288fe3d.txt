@@ -1,0 +1,10 @@
+name: Rowan's Talent
+oracle_id: 0af6f3ce-59e8-4797-aa1b-dbdb5288fe3d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant planeswalker
+  Enchanted planeswalker has "[+1]: Up to one target creature gets +2/+0 and gains first strike and trample until end of turn."
+  Whenever you activate a loyalty ability of enchanted planeswalker, copy that ability. You may choose new targets for the copy.
+keywords: Enchant

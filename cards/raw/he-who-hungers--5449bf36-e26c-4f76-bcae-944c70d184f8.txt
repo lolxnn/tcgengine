@@ -1,0 +1,11 @@
+name: He Who Hungers
+oracle_id: 5449bf36-e26c-4f76-bcae-944c70d184f8
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Creature — Spirit
+power/toughness: 3/2
+oracle_text:
+  Flying
+  {1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.
+  Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+keywords: Flying, Soulshift

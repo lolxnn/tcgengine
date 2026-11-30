@@ -1,0 +1,8 @@
+name: Forbidden Crypt
+oracle_id: 8b34b211-985b-4934-bb3b-8e6672685ac2
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  If you would draw a card, return a card from your graveyard to your hand instead. If you can't, you lose the game.
+  If a card would be put into your graveyard from anywhere, exile that card instead.

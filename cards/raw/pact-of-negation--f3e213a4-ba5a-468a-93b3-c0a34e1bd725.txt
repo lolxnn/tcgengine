@@ -1,0 +1,9 @@
+name: Pact of Negation
+oracle_id: f3e213a4-ba5a-468a-93b3-c0a34e1bd725
+layout: normal
+mana_cost: {0}
+type_line: Instant
+color_indicator: U
+oracle_text:
+  Counter target spell.
+  At the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game.

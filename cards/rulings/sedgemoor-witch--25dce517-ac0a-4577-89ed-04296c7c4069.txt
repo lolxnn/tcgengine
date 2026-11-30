@@ -1,0 +1,10 @@
+name: Sedgemoor Witch
+oracle_id: 25dce517-ac0a-4577-89ed-04296c7c4069
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Each magecraft ability has a different effect, although they all have the same trigger condition, whenever you cast or copy an instant or sorcery spell.
+- 2021-04-16 (wotc): For example, if you control Archmage Emeritus and cast an instant or sorcery spell, Archmage Emeritus's magecraft ability will trigger and you will draw a card.
+- 2021-04-16 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.
+- 2021-04-16 (wotc): If an effect creates a copy of an instant or sorcery spell, this will also cause the magecraft ability to trigger.
+- 2021-04-16 (wotc): If an effect creates multiple copies of an instant or sorcery spell, magecraft abilities trigger once for each copy created by the effect.
+- 2021-04-16 (wotc): Some effects instruct you to copy an instant or sorcery card in a zone other than the stack. These copies do not cause magecraft abilities to trigger. However, most effects that do this also allow you to cast the copy, and casting the copy will cause magecraft abilities to trigger.

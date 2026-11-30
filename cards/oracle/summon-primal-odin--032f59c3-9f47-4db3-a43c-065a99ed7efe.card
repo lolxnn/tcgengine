@@ -1,0 +1,22 @@
+(card "Summon: Primal Odin"
+  (oracle-id "032f59c3-9f47-4db3-a43c-065a99ed7efe")
+  (cost {4}{B}{B})
+  (types enchantment creature)
+  (subtypes saga knight)
+  (pt 5 3)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Gungnir — Destroy target creature an opponent controls.
+  (chapter 1
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (destroy t))
+  ; II — Zantetsuken — This creature gains "Whenever this creature deals combat damage to a player, that player loses the game."
+  (chapter 2
+    (effect :forever
+      (affect this
+        (add-ability
+          (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+            (lose-game p))))))
+  ; III — Hall of Sorrow — Draw two cards. Each player loses 2 life.
+  (chapter 3
+    (draw you 2)
+    (together (for-each p (players) (lose-life p 2)))))

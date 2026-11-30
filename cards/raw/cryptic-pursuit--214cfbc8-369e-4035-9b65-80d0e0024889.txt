@@ -1,0 +1,9 @@
+name: Cryptic Pursuit
+oracle_id: 214cfbc8-369e-4035-9b65-80d0e0024889
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an instant or sorcery spell from your hand, manifest the top card of your library. (Put that card onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)
+  Whenever a face-down creature you control dies, exile it if it's an instant or sorcery card. You may cast that card until the end of your next turn.
+keywords: Manifest

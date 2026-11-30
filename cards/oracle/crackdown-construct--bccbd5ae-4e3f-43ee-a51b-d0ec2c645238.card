@@ -1,0 +1,9 @@
+(card "Crackdown Construct"
+  (oracle-id "bccbd5ae-4e3f-43ee-a51b-d0ec2c645238")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 2)
+  ; Whenever you activate an ability of an artifact or creature that isn't a mana ability, this creature gets +1/+1 until end of turn.
+  (triggered (activates a :by you :source (s (or artifact creature)))
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))

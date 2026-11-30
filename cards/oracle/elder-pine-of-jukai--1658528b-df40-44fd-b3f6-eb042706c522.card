@@ -1,0 +1,16 @@
+(card "Elder Pine of Jukai"
+  (oracle-id "1658528b-df40-44fd-b3f6-eb042706c522")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Whenever you cast a Spirit or Arcane spell, reveal the top three cards of your library. Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order.
+  (triggered (casts s (or (subtype spirit) (subtype arcane)) :by you)
+    (let cs (top-of-library you 3))
+    (reveal cs)
+    (move (objects library (and (is cs) land)) :to hand)
+    (let rest (objects library (and (is cs) (not land))))
+    (choose order rest :by you :count (count rest) :in-order)
+    (move order :to library :position bottom))
+  ; Soulshift 2
+  (keyword soulshift 2))

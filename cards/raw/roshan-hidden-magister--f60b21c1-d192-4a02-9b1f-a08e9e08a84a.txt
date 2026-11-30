@@ -1,0 +1,10 @@
+name: Roshan, Hidden Magister
+oracle_id: f60b21c1-d192-4a02-9b1f-a08e9e08a84a
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 4/4
+oracle_text:
+  Other creatures you control are Assassins in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  Face-down creatures you control have menace.
+  Whenever a permanent you control is turned face up, you draw a card and you lose 1 life.

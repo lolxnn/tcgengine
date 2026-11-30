@@ -1,0 +1,9 @@
+name: Intervention Pact
+oracle_id: 9f9882f5-2338-4881-b418-b15348a462b4
+layout: normal
+mana_cost: {0}
+type_line: Instant
+color_indicator: W
+oracle_text:
+  The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.
+  At the beginning of your next upkeep, pay {1}{W}{W}. If you don't, you lose the game.

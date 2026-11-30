@@ -1,0 +1,12 @@
+(card "Dragonsguard Elite"
+  (oracle-id "9bc966b3-1b6e-4bea-ab1d-321bc03d2bc7")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on this creature.
+  ; (Two triggers: a copy isn't cast, 707.10.)
+  (triggered (casts s (or instant sorcery) :by you) (put-counters this +1/+1 1))
+  (triggered (copies c (or instant sorcery) :by you) (put-counters this +1/+1 1))
+  ; {4}{G}{G}: Double the number of +1/+1 counters on this creature.
+  (activated (cost {4}{G}{G}) (double-counters this +1/+1)))

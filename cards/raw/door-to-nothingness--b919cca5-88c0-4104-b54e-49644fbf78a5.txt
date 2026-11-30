@@ -1,0 +1,8 @@
+name: Door to Nothingness
+oracle_id: b919cca5-88c0-4104-b54e-49644fbf78a5
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this artifact: Target player loses the game.

@@ -421,7 +421,10 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: A prevention effect (615.1): damage matching PATTERN, which must be a damage pattern, is prevented,
         //: all of it or up to Q of it with `:amount`. `:then`: an additional effect right after the prevention,
         //: with `prevented` bound to the damage prevented (615.5); damage that can't be prevented isn't, and
-        //: the additional effect still happens (615.12).
+        //: the additional effect still happens (615.12). It happens once for all the simultaneous damage the
+        //: effect prevents ("if damage would be dealt to ~": one counter however many blockers, Phantom Wurm);
+        //: once for each source when PATTERN binds `:source` ("if a source would deal damage": one per source,
+        //: Nine Lives).
         "replace" | "prevent" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(replace PATTERN …)".into(), span: x.span() })?;
             let pattern = cause_checked(pat, pattern(pat, cx)?)?;

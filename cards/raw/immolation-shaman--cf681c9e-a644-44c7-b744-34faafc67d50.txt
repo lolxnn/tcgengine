@@ -1,0 +1,9 @@
+name: Immolation Shaman
+oracle_id: cf681c9e-a644-44c7-b744-34faafc67d50
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Lizard Shaman
+power/toughness: 1/3
+oracle_text:
+  Whenever an opponent activates an ability of an artifact, creature, or land that isn't a mana ability, this creature deals 1 damage to that player.
+  {3}{R}{R}: This creature gets +3/+3 and gains menace until end of turn.

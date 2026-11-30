@@ -1,0 +1,6 @@
+(card "Dream Chisel"
+  (oracle-id "7776c114-c02a-4694-9b9d-00fbfad2d2a2")
+  (cost {2})
+  (types artifact)
+  ; Face-down creature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell creature face-down (controlled-by you)) 1)))

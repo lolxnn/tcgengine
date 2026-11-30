@@ -1,0 +1,18 @@
+(card "Out of the Tombs"
+  (oracle-id "473a7998-669d-4181-83fe-f178a2e781f0")
+  (cost {2}{B})
+  (types enchantment)
+  ; At the beginning of your upkeep, put two eon counters on this enchantment, then mill cards equal to the number of eon counters on it.
+  (triggered (step-begins upkeep :of you)
+    (put-counters this eon 2)
+    (mill you (counters this eon)))
+  ; If you would draw a card while your library has no cards in it, instead return a creature card from your graveyard to the battlefield. If you can't, you lose the game.
+  ; (Each draw on its own: ruling.)
+  (static
+    (replace (draws p you) :if (= (count (cards-in you library)) 0)
+      (instead
+        (choose c (cards-in you graveyard creature) :by you)
+        (if (exists c)
+          (move c :to battlefield)
+          :else
+          (lose-game you))))))

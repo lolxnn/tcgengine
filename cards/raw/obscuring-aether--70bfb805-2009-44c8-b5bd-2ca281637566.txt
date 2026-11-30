@@ -1,0 +1,8 @@
+name: Obscuring Aether
+oracle_id: 70bfb805-2009-44c8-b5bd-2ca281637566
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  Face-down creature spells you cast cost {1} less to cast.
+  {1}{G}: Turn this enchantment face down. (It becomes a 2/2 creature.)

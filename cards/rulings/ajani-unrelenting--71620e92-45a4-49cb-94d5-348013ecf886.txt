@@ -1,0 +1,5 @@
+name: Ajani Unrelenting
+oracle_id: 71620e92-45a4-49cb-94d5-348013ecf886
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): The creature token created by Ajani's first ability will always enter the battlefield before the loyalty ability that caused it to trigger resolves. Importantly, this means that if you activate his first loyalty ability, the token created will get +1/+0 and gain haste until end of turn.

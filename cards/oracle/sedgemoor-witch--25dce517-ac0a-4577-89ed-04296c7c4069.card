@@ -1,0 +1,19 @@
+(card "Sedgemoor Witch"
+  (oracle-id "25dce517-ac0a-4577-89ed-04296c7c4069")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human warlock)
+  (pt 3 2)
+  ; Menace
+  (keyword menace)
+  ; Ward—Pay 3 life.
+  (keyword ward (cost (pay-life 3)))
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  (triggered (casts s (or instant sorcery) :by you)
+    (create-tokens 1
+      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+        (triggered (dies x (is this)) (gain-life you 1)))))
+  (triggered (copies c (or instant sorcery) :by you)
+    (create-tokens 1
+      (token "Pest" (types creature) (subtypes pest) (colors black green) (pt 1 1)
+        (triggered (dies x (is this)) (gain-life you 1))))))

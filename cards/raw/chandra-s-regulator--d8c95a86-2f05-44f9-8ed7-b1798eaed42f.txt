@@ -1,0 +1,8 @@
+name: Chandra's Regulator
+oracle_id: d8c95a86-2f05-44f9-8ed7-b1798eaed42f
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Artifact
+oracle_text:
+  Whenever you activate a loyalty ability of a Chandra planeswalker, you may pay {1}. If you do, copy that ability. You may choose new targets for the copy.
+  {1}, {T}, Discard a Mountain card or a red card: Draw a card.
