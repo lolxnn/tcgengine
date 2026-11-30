@@ -4,7 +4,7 @@
 // rewinds and answer for their seat. Seeded and on a virtual clock, so a failing seed replays.
 // Run: `npm run test:net` (the checks), `node src/net/sim/report.ts` (the numbers).
 import * as Y from 'yjs';
-import { allowed, current, nextEpoch, type Branch, type Entry } from '../history.ts';
+import { allowed, current, entryId, nextEpoch, type Branch, type Entry } from '../history.ts';
 import { Sync, type Kind, type Store } from '../sync.ts';
 
 export interface Faults {
@@ -159,7 +159,7 @@ class Peer {
 }
 
 /** The history's rules read a Map; a Y.Map has what they use. */
-const view = (s: Sync) => s.entries as unknown as ReadonlyMap<string, Entry>;
+const view = (s: Sync) => s.entries;
 
 /** The start or rewind an entry's branch begins with. */
 function rootOf(all: ReadonlyMap<string, Entry>, id: string): string {
@@ -171,7 +171,11 @@ function rootOf(all: ReadonlyMap<string, Entry>, id: string): string {
 export class World {
   now = 0;
   readonly peers: Peer[];
-  readonly bytes: Record<Kind, number> = { update: 0, have: 0, diff: 0 };
+  readonly bytes: Record<Kind, number> = { update: 0, have: 0, diff: 0, sum: 0 };
+  /** Bytes sent so far, every kind. */
+  get sent(): number {
+    return Object.values(this.bytes).reduce((a, b) => a + b, 0);
+  }
   #q = new Queue();
   #r: () => number;
   #s: Scenario;
@@ -210,10 +214,13 @@ export class World {
   at(dt: number, run: () => void): void {
     this.#q.push(this.now + dt, run);
   }
-  #id(): string {
-    let s = '';
-    for (let i = 0; i < 4; i++) s += Math.floor(this.#r() * 2 ** 32).toString(16).padStart(8, '0');
-    return s;
+  /** A new entry's id, as the page makes them; who wrote it is remembered here (answers carry no
+   * author). */
+  #writers = new Map<string, string>();
+  #id(writer: Peer): string {
+    const id = entryId(this.random);
+    this.#writers.set(id, writer.user);
+    return id;
   }
   #peer(user: string): Peer {
     return this.peers[Number(user.slice(1))];
@@ -285,7 +292,7 @@ export class World {
     this.#trace(`${p.user} loaded ${sync.entries.size} entries`);
     sync.onChange(() => sync.ready && !p.wasReady && ((p.wasReady = true), this.#trace(`${p.user} ready with ${sync.entries.size}`)));
     for (const id of sync.entries.keys()) this.#hold(p, id);
-    sync.entries.observe((ev) => ev.keysChanged.forEach((id) => this.#hold(p, id)));
+    sync.onEntries((ids) => ids.forEach((id) => this.#hold(p, id)));
     sync.onChange(() => this.#look(p));
     const was = sync.members.get(p.user);
     sync.setMember(p.user, { name: p.user, deck: '', version: 'sim', joined: was?.joined ?? this.now });
@@ -309,7 +316,7 @@ export class World {
     if (!h) this.#holders.set(id, (h = new Set()));
     h.add(p.user);
     const e = p.sync?.entries.get(id);
-    if (e && e.author !== p.user) this.#received.add(id);
+    if (e && this.#writers.get(id) !== p.user) this.#received.add(id);
   }
 
   #look(p: Peer): void {
@@ -347,7 +354,9 @@ export class World {
     const start = b.path[0];
     const decider = (b.path.length - 1) % start.seats!.length;
     if (start.seats![decider] !== p.user) return;
-    const e: Entry = { id: this.#id(), parent: b.tip, epoch: b.epoch, author: p.user, kind: 'answer', seat: decider, option: Math.floor(this.#r() * 4), human: true };
+    const e: Entry = { id: this.#id(p), parent: b.tip, epoch: b.epoch, author: '', kind: 'answer', seat: decider, option: Math.floor(this.#r() * 4), human: true };
+    // A state hash on every answer (the page puts one on the last of a batch): sizes measured high.
+    e.hash = Math.floor(this.#r() * 2 ** 32).toString(16).padStart(8, '0') + Math.floor(this.#r() * 2 ** 32).toString(16).padStart(8, '0');
     if (!allowed(e, start, decider)) return;
     this.#trace(`${p.user} answers ${e.id.slice(0, 6)} after ${b.tip.slice(0, 6)} (#${b.path.length})`);
     s.write(e);
@@ -357,7 +366,7 @@ export class World {
   #start(s: Sync): void {
     this.#started = true;
     s.write({
-      id: this.#id(),
+      id: this.#id(this.peers[0]),
       parent: null,
       epoch: nextEpoch(view(s)),
       author: 'p0',
@@ -375,7 +384,7 @@ export class World {
     const b = p && current(view(p.sync!));
     if (!b) return;
     const to = b.path[Math.floor(this.#r() * b.path.length)];
-    p.sync!.write({ id: this.#id(), parent: to.id, epoch: nextEpoch(view(p.sync!)), author: p.user, kind: 'rewind' });
+    p.sync!.write({ id: this.#id(p), parent: to.id, epoch: nextEpoch(view(p.sync!)), author: p.user, kind: 'rewind' });
   }
 
   #split(): void {
@@ -430,9 +439,9 @@ export class World {
     await this.#runUntil(s.play + settleFor - 10_000);
     for (const p of this.peers) if (!p.sync) throw new Error(`${p.user} never came back`);
     this.#heal();
-    const before = this.bytes.update + this.bytes.have;
+    const before = this.sent;
     await this.#runUntil(s.play + settleFor);
-    const idle = (this.bytes.update + this.bytes.have - before) / this.peers.length / 10;
+    const idle = (this.sent - before) / this.peers.length / 10;
     return this.#compare(idle);
   }
 
@@ -443,7 +452,9 @@ export class World {
     const tip = (b: Branch | null) => (b ? `${b.epoch}:${b.tip}` : 'none');
     let why = '';
     const differ = keys.findIndex((k) => k !== keys[0]);
-    if (differ >= 0) why = `p${differ} holds other entries than p0 (${docs[differ].entries.size} vs ${docs[0].entries.size})`;
+    const stuck = docs.findIndex((d) => !d.ready);
+    if (stuck >= 0) why = `p${stuck} never caught up: it can't answer`;
+    else if (differ >= 0) why = `p${differ} holds other entries than p0 (${docs[differ].entries.size} vs ${docs[0].entries.size})`;
     else {
       const other = branches.findIndex((b) => tip(b) !== tip(branches[0]));
       if (other >= 0) why = `p${other} is on ${tip(branches[other])}, p0 on ${tip(branches[0])}`;
@@ -484,7 +495,7 @@ export class World {
       e.run();
       await settle();
     }
-    return { bytes: this.bytes.update + this.bytes.have };
+    return { bytes: this.sent };
   }
 
   /** For the measurements: one peer's document, as Yjs encodes it. */

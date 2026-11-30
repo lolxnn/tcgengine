@@ -6,7 +6,8 @@ export interface Entry {
   /** The entry it follows: for a rewind, the one play goes back to (that entry stays). */
   parent: string | null;
   epoch: number;
-  /** The writer's user id. */
+  /** The writer's user id; '' for an answer (its seat says who: `allowed`). Nothing verifies it
+   * yet (netcode review 6, signed entries). */
   author: string;
   kind: 'start' | 'answer' | 'rewind';
   /** start: the game, and who sits where (user ids). */
@@ -105,8 +106,17 @@ export function nextEpoch(all: ReadonlyMap<string, Entry>): number {
   return m + 1;
 }
 
-/** Section 6: for now, only an answer by someone who isn't deciding is refused. */
-export function allowed(e: Entry, start: Entry, decider: number): boolean {
+/** Section 6: for now, only an answer for a seat that isn't deciding is refused. (Who wrote it isn't
+ * known yet: until entries are signed, an author field would be the writer's word anyway.) */
+export function allowed(e: Entry, _start: Entry, decider: number): boolean {
   if (e.kind !== 'answer') return true;
-  return e.seat === decider && start.seats?.[decider] === e.author;
+  return e.seat === decider;
+}
+
+/** A new entry's id: 72 random bits, 12 characters (base64url). */
+export function entryId(random: () => number = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32): string {
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  let s = '';
+  for (let i = 0; i < 12; i++) s += abc[Math.floor(random() * 64)];
+  return s;
 }

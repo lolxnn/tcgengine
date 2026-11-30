@@ -390,11 +390,10 @@ makes it done:
   3. Done 2026-11-30: saved, then sent (`store.ts` says when a write is done; y-indexeddb didn't); a page catches up
      before it answers (§5). After lost storage a double writer can remain: the answer more follow wins (`current()`),
      so only the forgotten answer is undone, never the table's play since.
-  4. No idle traffic: every 5 s each peer sends its whole state vector to each other (35 KB at 4,000 entries);
-     a digest instead, the vector only when digests differ.
-  5. Yjs's own client id per page load, not one per entry (`room.ts`): the history is a chain, so an entry after a
-     lost one waits for it anyway; one id per entry only grows the state vector. Entries stored compactly (4,000
-     answers are 827 KB in Yjs, 14 KB as a replay; a rejoin through TURN at 100 KB/s takes 8 s).
+  4. Done 2026-11-30: a digest every 5 s, the state vector only when digests differ: a quiet room sends about 5
+     B/s per peer (21 KB/s before, at 4,000 answers).
+  5. Done 2026-11-30: one client id per page load; entries packed (69 B an answer, 189 before); a page that
+     rejoins asks one peer first and passes no diff on: 255 KB, 2.5 s through TURN (1.6 MB, 16 s before).
   6. Signed entries: our own Trystero identity (`createUserIdentity`, passed to `joinRoom`), its public key in the
      member record, each entry signed; an entry passed on by a third peer is unverified today (§2). Before play
      with people who aren't friends.

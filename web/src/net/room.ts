@@ -234,6 +234,7 @@ export async function openRoom(id: string): Promise<Room> {
     update: room.makeAction<Uint8Array>('update'),
     have: room.makeAction<Uint8Array>('have'),
     diff: room.makeAction<Uint8Array>('diff'),
+    sum: room.makeAction<Uint8Array>('sum'),
   } satisfies Record<Kind, unknown>;
   wire = (kind, data, to) => void actions[kind].send(data, to ? { target: to } : undefined).catch(() => {});
   for (const kind of Object.keys(actions) as Kind[]) actions[kind].onMessage((data, { peerId }) => sync.receive(kind, data, peerId));
@@ -255,7 +256,7 @@ export async function openRoom(id: string): Promise<Room> {
   return {
     me,
     ip: served.ip,
-    entries: () => new Map(sync.entries.entries()),
+    entries: () => sync.entries,
     members: () => new Map(sync.members.entries()),
     connected: () => new Set(Object.keys(room.getUsers())),
     async net() {

@@ -66,11 +66,22 @@ IndexedDB, so the simulator (`net/sim/`, section 8) runs the page's own code.
   admin there is one key, and the leader's role passes on.
 - **Not `y-webrtc`:** its last release is of 2023 and it stands on `simple-peer` (2022).
 - **Not Trystero's shared state for the history:** it keeps the last write of a slot, with quotas.
-- **Each entry is written to Yjs under a client id of its own**, 53 random bits. Yjs applies one
-  client's updates in order, so with one id per player a lost entry holds back every later one of that
-  player, even those received. Tested (4 simulated peers, 200 runs, 20% loss, repeats, reordering, lost
-  storage, 41,853 entries): one id per player lost 2,629 entries that a peer had received; one id per
-  entry lost none. Peers never diverged either way. This test goes in the gate with phase B.
+- **One Yjs client id per page load** (32 random bits, since 2026-11-30). Yjs applies one client's
+  updates in order, so a lost update holds back that page's later ones until the next digest round
+  (below) finds it; they wait anyway, since each entry follows the one before. Until 2026-11-30 each
+  entry had a client id of its own, after a test of 2026-11-25 (never committed) in which one id per
+  player lost entries; the convergence test (section 8) finds none lost with one per page load, through
+  every fault. One id per entry made the state vector grow with the game: 35 KB at 4,000 answers.
+- **What goes over the wire** (`sync.ts`): `update` (a Yjs update: this page's own once saved, a peer's
+  passed on), `have` (a state vector) answered by `diff` (what the asker misses; not passed on), and
+  every 5 s `sum`, 8 bytes digesting the state vector, answered with `have` by a peer whose own differs.
+  A quiet room sends about 5 bytes a second per peer.
+- **Entries are stored packed** (`sync.ts`: an array by kind, ids of 12 characters; answers carry no
+  author, their seat says who): 69 bytes an answer with its state hash, 189 as an object. Entries
+  stored as objects are still read.
+- **Measured** (`node src/net/sim/report.ts`, 2026-11-30, a four-player game of 3,800 answers): the
+  document 258 KB; a page that lost its storage gets it back from one peer, then only the rest from
+  the others: 255 KB, 2.5 s through TURN at 100 KB/s (1.6 MB, 16 s, before).
 - Exact versions are pinned in `package.json`; Trystero is young (0.x, breaking changes) and is reached
   through one small module.
 
@@ -175,8 +186,9 @@ in random games: 4,000 answers of a two-seat game are about 14 KB; replaying 3,5
 four-seat game took 0.4–1.5 s; the state hash takes 0.04 ms, so it goes with every entry.
 
 A peer answers nothing until it has synchronized. Built 2026-11-30 (`sync.ts`): a page that loads
-asks each peer that connects for what it misses (`have`, answered by `diff`); it is caught up once
-every peer connected has answered, or after 5 s with nobody there, and until then its board is
+asks the first peer that connects for what it misses (`have`, answered by `diff`), then each other
+one for what is still missing; it is caught up once every peer connected has answered (or sent a
+digest equal to its own), or after 5 s with nobody there, and until then its board is
 locked (`Remote.held`) and it writes nothing, not even a rewind. A page that lost its storage can
 still miss what only a peer not yet connected holds; section 7, double writer, settles that.
 

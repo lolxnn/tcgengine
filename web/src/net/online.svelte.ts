@@ -8,7 +8,7 @@ import { resolve } from '$app/paths';
 import { call, EnginePanic, isError, reloadEngine, engineVersion } from '../lib/engine';
 import { game } from '../lib/game.svelte';
 import type { Seat, State } from '../lib/types';
-import { allowed, current, nextEpoch, type Entry } from './history';
+import { allowed, current, entryId, nextEpoch, type Entry } from './history';
 import { clientId, newId, openRoom, type Member, type Net, type Room } from './room';
 
 interface Applied {
@@ -194,7 +194,7 @@ class Online {
     if (!r || this.blocked || this.leader !== this.me) return;
     const players = this.players;
     r.write({
-      id: newId(),
+      id: entryId(),
       parent: null,
       epoch: nextEpoch(r.entries()),
       author: this.me,
@@ -338,7 +338,7 @@ class Online {
     const wasBusy = this.#busy;
     this.#busy = true;
     list.forEach(([option, seat, human], i) => {
-      const e: Entry = { id: newId(), parent: this.#tip, epoch: this.#epoch, author: this.me, kind: 'answer', seat, option, human };
+      const e: Entry = { id: entryId(), parent: this.#tip, epoch: this.#epoch, author: '', kind: 'answer', seat, option, human };
       if (i === list.length - 1) e.hash = hash;
       this.#applied.push(e.id);
       this.#tip = e.id;
@@ -361,7 +361,7 @@ class Online {
     const r = this.#room;
     if (!r || !this.ready) return;
     this.trouble = '';
-    r.write({ id: newId(), parent: target, epoch: nextEpoch(r.entries()), author: this.me, kind: 'rewind' });
+    r.write({ id: entryId(), parent: target, epoch: nextEpoch(r.entries()), author: this.me, kind: 'rewind' });
     this.sync();
   }
 

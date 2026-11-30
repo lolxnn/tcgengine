@@ -29,9 +29,9 @@ if (name) {
   console.log(`answers            ${o.answers}`);
   console.log(`document           ${kb(s.doc)} (${(s.doc / o.entries).toFixed(0)} B per entry)`);
   console.log(`state vector       ${kb(s.stateVector)}`);
-  console.log(`idle, per peer     ${kb(o.idlePerPeerSecond)}/s`);
-  console.log(`sent in the game   update ${kb(o.bytes.update)}, have ${kb(o.bytes.have)}`);
-  const before = o.bytes.update + o.bytes.have;
+  console.log(`idle, per peer     ${o.idlePerPeerSecond.toFixed(1)} B/s`);
+  console.log(`sent in the game   ${Object.entries(o.bytes).map(([k, b]) => `${k} ${kb(b)}`).join(', ')}`);
+  const before = w.sent;
   const r = await w.rejoin(3);
   const sent = r.bytes - before;
   console.log(`rejoin, nothing saved: ${kb(sent)} sent (${(sent / 100 / 1024).toFixed(1)} s through TURN at 100 KB/s)`);
