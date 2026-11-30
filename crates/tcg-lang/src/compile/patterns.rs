@@ -12,6 +12,7 @@ pub(super) fn head_is(x: &Sx, h: &str) -> bool {
 /// `(dealt-damage [:source (NAME PRED)] [:to-player (NAME PLAYERS)] [:to-object (NAME PRED)] [:amount NAME])`.
 pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let l = list(x, "an event pattern")?;
+    super::signature::check("patterns", x)?;
     let head = x.head().unwrap_or("");
     // Flags take no value: one missing here would swallow the next item as its value.
     let (pos, named) = args(

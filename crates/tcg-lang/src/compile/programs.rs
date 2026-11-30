@@ -148,10 +148,12 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
             }
             // "Spend only [color] mana on X".
             Some("x-color") => {
+                super::signature::shape(f, "(x-color COLOR)")?;
                 let l = list(f, "(x-color COLOR)")?;
                 header.x_color = Some(colors(&l[1..2])?[0]);
             }
             Some("extra-generic") => {
+                super::signature::shape(f, "(extra-generic Q)")?;
                 let l = list(f, "(extra-generic Q)")?;
                 let q = l.get(1).ok_or_else(|| Error { message: "(extra-generic Q)".into(), span: f.span() })?;
                 let (e, t) = expr(q, cx)?;
@@ -159,6 +161,7 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
                 header.extra_generic = Some(e);
             }
             Some("additional-cost") => {
+                super::signature::shape(f, "(additional-cost (cost))")?;
                 let l = list(f, "(additional-cost (cost …))")?;
                 header.additional_cost = Some(cost(l.get(1).unwrap_or(f), cx)?);
             }
@@ -216,6 +219,7 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
             continue;
         }
         let l = list(part, "a cost component")?;
+        super::signature::check("costs", part)?;
         let (pos, named) = args(&l[1..], &[]);
         let count = |cx: &Cx| -> Result<u32, Error> {
             let _ = cx;
@@ -366,6 +370,9 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 if ty != Ty::Objects {
                     return err(set, "expected a set of objects");
                 }
+                if k == "exile-from" {
+                    super::signature::shape(part, "(exile-from NAME SET [:count N])")?;
+                }
                 // (exile-from NAME SET :count x): X announced as the spell is cast (601.2b).
                 if k == "exile-from" && named.get("count").copied().flatten().and_then(Sx::atom) == Some("x") {
                     let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
@@ -487,6 +494,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         cx.depth -= 1;
         return Ok(());
     }
+    super::signature::check("statements", x)?;
+    super::signature::check("verbs", x)?;
     let (pos, named) = args(
         &l[1..],
         &["hidden", "optional", "tapped", "attacking", "transformed", "no-regenerate", "unpreventable", "face-down"],
@@ -1036,6 +1045,17 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: 702.62a).
         "effect" => {
             let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
+            // A duration given as a list is checked against its shape (an option too many was ignored).
+            let shape = match d.head() {
+                Some(":during-next-turn-of") => Some("(:during-next-turn-of P)"),
+                Some(":through-next-untap-of") => Some("(:through-next-untap-of P)"),
+                Some(":next-time") => Some("(:next-time [:this-turn])"),
+                Some(":while") => Some("(:while COND)"),
+                _ => None,
+            };
+            if let Some(s) = shape {
+                super::signature::shape(d, s)?;
+            }
             let duration = match (d.atom(), d.head()) {
                 (Some(":end-of-turn"), _) => Duration::EndOfTurn,
                 (Some(":forever"), _) => Duration::Forever,

@@ -13,6 +13,7 @@ fn zoned(p: &Pred) -> bool {
 }
 
 pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
+    super::signature::check("expressions", x)?;
     if let Some(a) = x.atom() {
         if let Ok(n) = a.parse::<i64>() {
             return Ok((Expr::Int(n), Ty::Int));
@@ -718,6 +719,7 @@ pub(super) fn pred_opt(x: Option<&Sx>, cx: &mut Cx) -> Result<Pred, Error> {
 
 /// ir-v2 §7.4
 pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
+    super::signature::check("predicates", x)?;
     if let Some(a) = x.atom() {
         // A keyword's predicate parameter shadows a built-in predicate of the same name (a
         // parameter named `other` once silently meant "other than this").

@@ -570,6 +570,16 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
+            // The mana specs read inline, checked against their shapes (an extra argument was ignored).
+            let spec = match m.head() {
+                Some("one-of-identity") => Some("(one-of-identity P)"),
+                Some("one-of-tapped-for") => Some("(one-of-tapped-for OBJECT)"),
+                Some("one-of-produced") => Some("(one-of-produced OBJECTS [:colors])"),
+                _ => None,
+            };
+            if let Some(s) = spec {
+                super::signature::shape(m, s)?;
+            }
             let mana = match m.head() {
                 // (one-of-identity P): 903.4, a color of P's commanders' identity.
                 Some("one-of-identity") => {

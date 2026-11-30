@@ -331,8 +331,9 @@ a second ability under the same name is dropped.
 ## 7. Programs: targets, choices, control flow
 
 - **Targets:** `(target t SET [:up-to N | :count N | :any-number] [:min N] [:divide Q |
-  :divide-evenly Q] [:other-than EARLIER] [:one-each controller|owner])`. An unknown option is a
-  compile error.
+  :divide-evenly Q] [:other-than EARLIER] [:one-each controller|owner|different-controllers])`.
+  In every form, an unknown option or an argument too many is a compile error naming the form's
+  shape (with "did you mean" for a near option): the shape is the `//:` line `lang-ref` prints.
 - **`if` and "otherwise"**: `(if COND A B)` runs A *and* B when COND holds; "Otherwise, …" is
   `(if COND A :else B)` (Check for Traps had this wrong: both players lost life).
 - **Repetition:** `(for-each x SET BODY…)`; `(for-each i N BODY…)` repeats N times.
@@ -589,7 +590,4 @@ The coordinator then:
   happens, in the pattern (section 6).
 - **`holds` after the object left** reads false. Use `was` (section 8).
 - **`(if COND A B)` is not if/else.** Use `:else` (section 7).
-- **Unknown options** on a target, and unsupported exceptions of `copy-of`, are compile errors.
-  Elsewhere an unknown option may still be accepted silently: check the form in the compiler
-  when in doubt.
 - **Back-face colors** come from the raw file's color indicator, never from a guess.

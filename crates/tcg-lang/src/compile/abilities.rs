@@ -17,6 +17,7 @@ pub(super) fn ability_params(
 ) -> Result<Option<Ability>, Error> {
     let fl = list(f, "an ability")?;
     let rest = &fl[1..];
+    super::signature::check("abilities", f)?;
     let mut cx = Cx {
         prelude,
         names: Vec::new(),
@@ -135,7 +136,7 @@ pub(super) fn ability_params(
                 program,
             }
         }
-        //: (enchant PRED)
+        //: (enchant PRED | player [PLAYERS])
         //: What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects
         //: matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player,
         //: or one of PLAYERS ("enchant opponent").
@@ -302,6 +303,7 @@ pub(super) fn ability_params(
 /// A rule template (ir-v2 §8).
 pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
     let l = list(x, "a rule")?;
+    super::signature::check("rules", x)?;
     match x.head().unwrap_or("") {
         //: (affect SET MOD…)
         //: Each modification applies to every object or player in SET, `it` naming the one affected: in a
@@ -503,6 +505,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                             // 723.3a: "enters prepared".
                             (Some("prepared"), _) => Change::Prepared,
                             (_, Some("to")) => {
+                                super::signature::shape(c, "(to ZONE [:bottom])")?;
                                 let cl = list(c, "(to ZONE [:bottom])")?;
                                 let z = zone(
                                     cl.get(1).ok_or_else(|| Error { message: "(to ZONE)".into(), span: c.span() })?,
@@ -515,6 +518,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 Change::To(z, place)
                             }
                             (_, Some("amount")) => {
+                                super::signature::shape(c, "(amount Q)")?;
                                 let a = list(c, "(amount Q)")?
                                     .get(1)
                                     .ok_or_else(|| Error { message: "(amount Q)".into(), span: c.span() })?;
@@ -523,6 +527,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 Change::Amount(e)
                             }
                             (_, Some("to-player")) => {
+                                super::signature::shape(c, "(to-player P)")?;
                                 let a = list(c, "(to-player P)")?
                                     .get(1)
                                     .ok_or_else(|| Error { message: "(to-player P)".into(), span: c.span() })?;
@@ -531,6 +536,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                                 Change::DamageToPlayer(e)
                             }
                             (_, Some("with-counters")) => {
+                                super::signature::shape(c, "(with-counters KIND Q)")?;
                                 let cl = list(c, "(with-counters KIND Q)")?;
                                 let ksx = cl.get(1).ok_or_else(|| Error {
                                     message: "(with-counters KIND Q)".into(),
@@ -607,10 +613,17 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 i += 2;
             }
             let a = l.get(i).ok_or_else(|| Error { message: "(suppress) or (additional N)".into(), span: x.span() })?;
+            if l.len() > i + 1 {
+                return err(&l[i + 1], "(trigger-mod PATTERN|any [:of OBJECTS] (suppress)|(additional N)): one action");
+            }
             let action = match a.head() {
-                Some("suppress") => TriggerAction::Suppress,
+                Some("suppress") => {
+                    super::signature::shape(a, "(suppress)")?;
+                    TriggerAction::Suppress
+                }
                 Some("additional") => TriggerAction::Additional(
-                    list(a, "(additional N)")?
+                    super::signature::shape(a, "(additional N)")
+                        .and_then(|_| list(a, "(additional N)"))?
                         .get(1)
                         .and_then(Sx::atom)
                         .and_then(|n| n.parse().ok())

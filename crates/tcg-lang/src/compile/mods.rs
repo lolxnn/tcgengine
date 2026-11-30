@@ -24,6 +24,7 @@ pub(super) fn colors(items: &[Sx]) -> Result<Vec<ColorIndex>, Error> {
 /// ir-v2 §8.2, §8.4
 pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     let l = list(x, "a modification")?;
+    super::signature::check("modifications", x)?;
     let head = x.head().unwrap_or("");
     let num = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
         let a = l.get(i).ok_or_else(|| Error { message: format!("({head} P T)"), span: x.span() })?;

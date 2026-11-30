@@ -13,6 +13,9 @@ mod mods;
 mod patterns;
 mod prelude;
 mod programs;
+mod signature;
+#[rustfmt::skip]
+mod signatures;
 mod verbs;
 
 use {abilities::*, exprs::*, mods::*, patterns::*, prelude::*, programs::*, verbs::*};
@@ -623,6 +626,10 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     for f in &items[2..] {
         let fl = list(f, "a card field or ability")?;
         let rest = &fl[1..];
+        // (An ability is checked where it is compiled, by the abilities family's shape.)
+        if !f.head().is_some_and(|h| signature::has("abilities", h)) {
+            signature::check("card", f)?;
+        }
         match f.head().unwrap_or("") {
             //: (oracle-id "UUID")
             //: The card's Oracle identifier, a UUID string: it says which card this file converts and has no
@@ -751,7 +758,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     _ => return err(f, "(pt POWER TOUGHNESS)"),
                 }
             }
-            //: (spell HEADER… STMT…)
+            //: (spell [:via NAME] HEADER… STMT…)
             //: What an instant or sorcery does as it resolves: its statements, followed in order (113.3a,
             //: 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c),
             //: `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and
@@ -776,15 +783,15 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: or what revealing it does (103.6b), usually a `delayed` trigger.
             "opening-hand" => card.abilities.push(Ability::OpeningHand(program(rest, None, prelude)?)),
             //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
-            //:   HEADER… STMT…)
+            //:   [:castable] [:power-up] HEADER… STMT…)
             //: An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
             //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
             //: A static ability and the rules it makes (604.1); described under Abilities.
             //: (keyword NAME ARG…)
             //: A keyword ability with its arguments (702.1); described under Abilities.
-            //: (triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
+            //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
             //: A triggered ability, "when/whenever/at …" (603.1); described under Abilities.
-            //: (enchant PRED)
+            //: (enchant PRED | player [PLAYERS])
             //: What an Aura can enchant (702.5a), or `(enchant player [PLAYERS])` (702.5d); described under
             //: Abilities.
             //: (loyalty-ability N HEADER… STMT…)

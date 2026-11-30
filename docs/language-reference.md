@@ -27,7 +27,7 @@ Compiled in `crates/tcg-lang/src/compile/mod.rs` (`fn compile_card_inner`).
 
 ### `activated`
 
-`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] HEADER… STMT…)`
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] HEADER… STMT…)`
 
 An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
 
@@ -69,7 +69,7 @@ The mana cost, written in mana symbols: `{2}{W}{W}`, `{X}{R}`, `{0}` (202.1, 107
 
 ### `enchant`
 
-`(enchant PRED)`
+`(enchant PRED | player [PLAYERS])`
 
 What an Aura can enchant (702.5a), or `(enchant player [PLAYERS])` (702.5d); described under Abilities.
 
@@ -147,7 +147,7 @@ Printed power and toughness, two integers (208.1). A `*` (208.2) is written as a
 
 ### `spell`
 
-`(spell HEADER… STMT…)`
+`(spell [:via NAME] HEADER… STMT…)`
 
 What an instant or sorcery does as it resolves: its statements, followed in order (113.3a, 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c), `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and `(extra-generic Q)`.  `(spell :via NAME …)`, beside the card's own: its text instead when it was cast for the alternative cost named NAME (overload: "each" for "target", so no targets, 702.96a-b).
 
@@ -171,7 +171,7 @@ Its supertypes: basic, legendary, ongoing, snow, world (205.4a).
 
 ### `triggered`
 
-`(triggered PATTERN [:once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
+`(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
 
 A triggered ability, "when/whenever/at …" (603.1); described under Abilities.
 
@@ -193,7 +193,7 @@ An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the state
 
 ### `enchant`
 
-`(enchant PRED)`
+`(enchant PRED | player [PLAYERS])`
 
 What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player, or one of PLAYERS ("enchant opponent").
 

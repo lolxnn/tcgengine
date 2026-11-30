@@ -14,7 +14,7 @@ reply moves to `docs/archive/opinions/` once acted on.
 | Fable's point | In the code (2026-11-30) |
 |---|---|
 | Keyword options can appear in any order | True: `args()` (`compile/mod.rs`) keeps them in a `HashMap`. One ast-grep pattern can't find every use, so the formatter must put options in a canonical order. |
-| Strict options aren't everywhere | True, and worse than the opinion said: 25 `args()` calls, 4 `Named::finish` checks and 1 `all_read`. Most forms that take options ignore an unknown one. |
+| Strict options aren't everywhere | True. 8 `args()` call sites (first miscounted here as 25, which was lines), 4 `Named::finish` checks and 1 `all_read`; many forms read their options in loops of their own. Counting calls couldn't say which forms ignore an unknown option. A probe that put one into real uses of every form found 203 of 424 forms accepting it, mostly by ignoring arguments past the ones they read. |
 | `defverb` hygiene is done by hand | Half true. `prelude::expand` is syntactic and renames the names a template binds (`n%k`). But it knows a binder only from a hand-kept list of 24 heads (`BINDERS`); `performs`, `counters-put` and `dealt-damage` aren't on it. The prefixed `let` names in monstrosity and earthbend are a habit more than a need. |
 | Prelude definitions are invisible to tools | True: `lang-ref.py earthbend` and `lang-ref.py monstrosity` answer "no doc line". |
 | The IR's `Debug` text is deterministic | True: no `HashMap` or `HashSet` in `tcg-ir`. |
