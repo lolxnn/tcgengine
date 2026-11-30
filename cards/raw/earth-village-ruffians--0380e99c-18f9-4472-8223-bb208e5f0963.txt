@@ -1,0 +1,9 @@
+name: Earth Village Ruffians
+oracle_id: 0380e99c-18f9-4472-8223-bb208e5f0963
+layout: normal
+mana_cost: {2}{B/G}
+type_line: Creature — Human Soldier Rogue
+power/toughness: 3/1
+oracle_text:
+  When this creature dies, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

@@ -305,6 +305,25 @@ fn snow_mana_pays_snow_symbols() {
     assert!(!legal.contains(&Response::Cast(o)), "{{1}}{{S}}{{S}} offered with one snow source");
 }
 
+/// Mana added only inside an `if` is read as the branch taken now: Thriving Heath with no color chosen
+/// makes {W} alone, so with Simic Growth Chamber and Meticulous Archive {2}{G}{G} (Gaea's Embrace) has
+/// one green and isn't offered (it was: the source read as unknown, the auto-pay audit's seed 5);
+/// with a Forest for the Heath, it is.
+/// CR: 106.1, 601.2g
+#[test]
+fn mana_in_a_branch_is_the_branch_taken() {
+    for (third, offered) in [("Thriving Heath", false), ("Forest", true)] {
+        let d = review_scenario(
+            vec!["Simic Growth Chamber", "Meticulous Archive", third, "Grizzly Bears"],
+            vec!["Gaea's Embrace"],
+        );
+        let o = d.find(tcg_harness::P0, "Gaea's Embrace", false);
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        assert_eq!(legal.contains(&Response::Cast(o)), offered, "{third}");
+    }
+}
+
 /// A land that adds {U}{R} makes one blue and one red, not two of either: with Izzet Boilerworks alone
 /// {U}{U} isn't offered (it was: "two units of blue or red" paid it, and no payment did, the auto-pay
 /// audit's Mindbreak Trap); with an Island too, it is, and auto-pay pays it.

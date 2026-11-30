@@ -3719,6 +3719,30 @@
       "text_hash": "5f17935ae78152ad"
     },
     {
+      "rule": "701.66a",
+      "status": "implemented",
+      "reasoning": "Prelude verb (earthbend T N), the target the card's: a :forever effect (creature, base 0/0, haste), N +1/+1 counters, and two :once delayed triggers (dies; moves battlefield->exile) that return the new object tapped under you; the returned land is a new object (400.7) neither sees. Test k9_pieces_2::earthbend_animates_a_land_that_returns.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keyword-actions"
+      ],
+      "text_hash": "b699db2e3acef4ce"
+    },
+    {
+      "rule": "701.66b",
+      "status": "implemented",
+      "reasoning": "(keyword-action you earthbend) after the delayed triggers are created: (acts p you :action earthbend).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keyword-actions"
+      ],
+      "text_hash": "0dd3fe3cdc209b36"
+    },
+    {
       "rule": "702.2b",
       "status": "implemented",
       "reasoning": "Damage from a deathtouch source marks the creature; SBA 704.5h destroys it.",

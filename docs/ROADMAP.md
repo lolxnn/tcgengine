@@ -299,6 +299,12 @@ the engine can express far more cards than are written.
    Stature and Brave Brawler written (`k9_pieces_2::power_up_*`). Not built, for the batch: effects on power-up
    abilities — Wonder Man ("an additional time": raise the designation's limit), Kang ("can't be activated"
    during the extra turn), Hulk ("cost {3} less" for others': an ability-cost change filtered to power-up).
+   **Earthbend** (2026-11-30, `keyword/earthbend`, 37 cards): composed, no new IR: the prelude verb `(earthbend T N)`
+   after the card's `(target t (permanents (and land (controlled-by you))))` (701.66a: a lasting 0/0 haste creature,
+   N counters, two delayed returns); "whenever you earthbend" is `(acts p you :action earthbend)` (701.66b). Earth
+   Village Ruffians and Earthbending Student written (`k9_pieces_2::earthbend_*`); the rest wait for the batch.
+   Found by the audit's new decks: mana added only inside an `if` (the Thriving lands' chosen color) made the source
+   unknown, and unknown is offered (Gaea's Embrace with one green); now the branch taken (`mana_in_a_branch_*`).
 3. Headline numbers: how many of the top 1,000 (201 on 2026-11-24) and the top 5,000 (805) are playable. A missing
    piece is built when it blocks those.
 

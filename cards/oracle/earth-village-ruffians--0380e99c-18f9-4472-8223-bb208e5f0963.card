@@ -1,0 +1,10 @@
+(card "Earth Village Ruffians"
+  (oracle-id "0380e99c-18f9-4472-8223-bb208e5f0963")
+  (cost {2}{B/G})
+  (types creature)
+  (subtypes human soldier rogue)
+  (pt 3 1)
+  ; When this creature dies, earthbend 2.
+  (triggered (dies x (is this))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2)))

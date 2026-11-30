@@ -1,0 +1,12 @@
+(card "Earthbending Student"
+  (oracle-id "8f8fd2ba-df0e-49bd-a916-cc4f50b9fa24")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 1 3)
+  ; When this creature enters, earthbend 2.
+  (triggered (enters x (is this))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2))
+  ; Land creatures you control have vigilance.
+  (static (affect (permanents (and land creature (controlled-by you))) (add-ability (keyword vigilance)))))

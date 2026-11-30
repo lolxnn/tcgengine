@@ -415,6 +415,16 @@ impl Game {
         }
     }
 
+    /// Whether a mana ability's statements only add mana, in `if`, `for each`, `may` too (the free
+    /// `only_adds_mana`): `mana_bound` then reads its conditions as they are now.
+    fn adds_only_mana_nested(&self, a: ManaAbility) -> bool {
+        let ManaAbility::Printed { card, ability } = a else { return true };
+        match self.db.def(card).abilities.get(ability as usize).map(Ability::unhidden) {
+            Some(Ability::Activated { program, .. }) => only_adds_mana(&program.body),
+            _ => false,
+        }
+    }
+
     /// Whether a mana ability does nothing but add fixed amounts of mana: `produces` is then no
     /// less than what it makes.
     fn fixed_mana(&self, a: ManaAbility) -> bool {
@@ -871,6 +881,22 @@ impl Game {
         let pool_units = units.clone();
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
+            // Mana added only inside an `if` (Thriving Heath: the branch of its chosen color, "{W} or
+            // red"): `produces` reads none of it, and the source was unknown, so offered (the auto-pay
+            // audit's Gaea's Embrace). The bound reads the branch taken now: exact when it is one unit
+            // or one color.
+            let (mask, n) = match self.mana_bound(o, a) {
+                (m, Some(k))
+                    if n == 0
+                        && k > 0
+                        && !self.only_adds_mana(a)
+                        && self.adds_only_mana_nested(a)
+                        && (k == 1 || (m & 0x3f).count_ones() == 1) =>
+                {
+                    (m, k)
+                }
+                _ => (mask, n),
+            };
             // 107.4h: what a snow source makes may pay {S} (its mana carries what it is now, 106.3).
             let mask = if snowy(self.mana_source(o).as_ref()) { mask | 0x40 } else { mask };
             // 903.4f: an identity mana ability without a commander makes nothing (known exactly).

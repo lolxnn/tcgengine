@@ -32,6 +32,64 @@ fn counters(d: &Driver, o: ObjectId, kind: &str) -> u32 {
         .map_or(0, |x| x.counters.iter().filter(|(k, _)| k == kind).map(|(_, n)| *n).sum())
 }
 
+// ---- Earthbend -------------------------------------------------------------------------------
+
+/// Pass priority, choosing `target` whenever it is offered as a target, until the stack is empty.
+fn resolve_targeting(d: &mut Driver, target: ObjectId) {
+    for _ in 0..200 {
+        let l = legal(d);
+        if l.contains(&Response::Target(TargetChoice::Object(target))) {
+            d.answer(Response::Target(TargetChoice::Object(target)));
+            continue;
+        }
+        if d.game.stack_len() == 0 {
+            return;
+        }
+        d.pass_until(|g| g.stack_len() == 0 || g.pending().is_some_and(|p| !matches!(p.kind, DecisionKind::Priority)));
+    }
+}
+
+/// Earthbend 2: the land becomes a 0/0 creature with haste (still a land) with two +1/+1 counters,
+/// and "whenever you earthbend" triggers. Destroyed or exiled, it returns to the battlefield
+/// tapped, a new object: a land again, not a creature, without counters.
+/// CR: 701.66a, 701.66b, 400.7
+#[test]
+fn earthbend_animates_a_land_that_returns() {
+    let src = r#"(card "Test Kill" (cost {0}) (types instant) (spell (target t creature-permanent) (destroy t)))
+(card "Test Banish" (cost {0}) (types instant) (spell (target t creature-permanent) (exile t)))
+(card "Test Watcher" (cost {0}) (types enchantment) (triggered (acts p you :action earthbend) (gain-life you 3)))"#;
+    for removal in ["Test Kill", "Test Banish"] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec {
+                battlefield: vec!["Forest", "Forest", "Forest", "Wastes", "Test Watcher"],
+                hand: vec!["Earthbending Student", removal],
+                ..Spec::default()
+            },
+            Spec::default(),
+        );
+        let wastes = named(&d, "Wastes").unwrap();
+        let life = d.game.view(Audience::Omniscient).players[0].life;
+        d.cast(P0, "Earthbending Student", &[], vec![]);
+        resolve_targeting(&mut d, wastes);
+        let c = d.game.chars(wastes).unwrap();
+        use tcg_ir::CardType::{Creature, Land};
+        assert!(c.types.contains(&Creature) && c.types.contains(&Land), "a land creature");
+        assert!(c.has("haste"));
+        assert_eq!((c.power, c.toughness), (Some(2), Some(2)), "0/0 with two counters");
+        assert_eq!(d.game.view(Audience::Omniscient).players[0].life, life + 3, "whenever you earthbend");
+
+        d.cast(P0, removal, &[TargetChoice::Object(wastes)], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        let back = named(&d, "Wastes").expect("returned");
+        assert_ne!(back, wastes, "a new object");
+        let c = d.game.chars(back).unwrap();
+        assert!(!c.types.contains(&Creature) && c.types.contains(&Land), "{removal}: a land again");
+        assert!(d.game.view(Audience::Omniscient).battlefield.iter().any(|x| x.id == back && x.tapped), "tapped");
+        assert_eq!(counters(&d, back, "+1/+1"), 0);
+    }
+}
+
 // ---- Power-up --------------------------------------------------------------------------------
 
 fn on_battlefield_with(lands: Vec<&'static str>, permanent: &'static str) -> Driver {
