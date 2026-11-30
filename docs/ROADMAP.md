@@ -400,9 +400,14 @@ In order, each with what makes it done:
        (`(cast-via COST-NAME)`, `(designated DESIGNATION)`, `(keyword KEYWORD ARG…)`).
      - Every card compiles to the same IR as before (compared over all 8,997).
      - Prefixed names in definitions (`ebt`, `msn`) are no longer needed.
-3. **A tree-sitter grammar for `.card` and `.sx`**, registered with ast-grep.
-   - A gate test checks that it agrees with `tcg-lang`'s reader on every file.
-   - Done when the code-search skill and the hook treat `.card` like Rust.
+3. **A tree-sitter grammar for `.card` and `.sx`: done 2026-11-30.**
+   - The grammar is `tools/tree-sitter-card` (generated parser committed; `scripts/card-grammar.sh`
+     regenerates it, with the tree-sitter CLI). It is registered with ast-grep in `sgconfig.yml`.
+   - A gate test (`tcg-lang` `grammar`) checks it against the reader over every card, scenario and the prelude:
+     the same 147,463 lists, the same strings and comments, at the same byte ranges, and no syntax error. The
+     test compiles the library itself, needing ast-grep and `cc`.
+   - The code-search skill, CLAUDE.md and the hook treat cards like code: forms through ast-grep (`rg` for a
+     form over the cards is refused), the Oracle text through `rg`.
 4. **A language server for `.card` and `.sx`.**
    - Diagnostics, hover, definition, references and completion from the table.
    - Oracle sentences as workspace symbols ("how is this said?" through the LSP tool).

@@ -1,6 +1,6 @@
 ---
 name: code-search
-description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript and Python symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites, rg only as the fallback for code and the tool for text (.card files, docs, scenarios, gaps.tsv, .svelte), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
+description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript and Python symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites (also card forms in .card and .sx files, with the card grammar), rg only as the fallback for code and the tool for text (the cards' Oracle text, docs, gaps.tsv, .svelte), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
 ---
 
 # Finding and changing code
@@ -75,10 +75,31 @@ ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' crates      # the d
 ast-grep run -l rust -p 'old_fn($A, $B)' -r 'new_fn($B, $A)' -U crates   # applied
 ```
 
+## Card forms: ast-grep with the card grammar
+
+The cards (`.card`), the prelude and the scenarios (`.sx`) are code too. `sgconfig.yml` registers
+the card language's tree-sitter grammar (`tools/tree-sitter-card`; a gate test checks that it reads
+every file exactly as `tcg-lang` does), so ast-grep matches **forms**, whatever their layout. A
+native grammar must be allowed on each call (`--custom-languages allow`):
+
+```sh
+sg() { ast-grep run --custom-languages allow --lang card "$@"; }
+sg -p '(dies $X (is this))' cards/oracle                        # a form, any layout
+sg -p '(triggered (enters $X (is this)) $$$BODY)' cards/oracle  # 3,496 enters triggers on themselves
+sg -p '(keyword cumulative-upkeep $C)' cards/oracle             # a keyword with its argument
+sg -p '(earthbend $L $N)' -r '(earthbend $L $N :new)' cards     # a rewrite: the diff; -U applies it
+```
+
+- Patterns are positional. `(target $T $SET $$$ :one-each $K)` finds the uses where `:one-each`
+  comes last, so when an option may be anywhere, also ask `lang-ref`.
+- What a form means, its shape and a card that uses it: `python3 -I scripts/lang-ref.py NAME`.
+- The hook refuses an `rg` that looks for a form (an escaped `\(` in the pattern) over the cards.
+- After editing the grammar, run `scripts/card-grammar.sh` (needs `npm install -g tree-sitter-cli`).
+
 ## Text: rg
 
-`rg` is the right tool for text that isn't Rust structure: `.card` files (`rg -l "deals .* damage
-to any target" cards/oracle`), scenarios (`cards/scenarios/*.sx`), docs and rule citations, messages
+`rg` is the right tool for text that isn't structure: the Oracle text in the cards' comments
+(`rg -l "deals .* damage to any target" cards/oracle`), docs and rule citations, messages
 (`web/messages/en.json`), `cards/gaps.tsv`, a string in an error message, `.svelte` components. On
 code (Rust, TypeScript, Python), only when LSP and ast-grep can't answer it; then say so (and the
 hook wants a `# why:` comment). ast-grep takes `-l ts` and `-l python` as it takes `-l rust`.

@@ -5,6 +5,8 @@ Also the SessionStart and SubagentStart hook: it tells Claude, and each subagent
 
 Refuses, with the reason (which reaches Claude):
 - rg/grep over Rust, TypeScript or Python code: the LSP tool or ast-grep first;
+- rg/grep for a form (an escaped `\\(` in the pattern) over cards: ast-grep with the card grammar
+  (sgconfig.yml), which matches forms, not lines; rg stays the tool for the Oracle text;
 - reading a source file with cat/head/tail/sed -n, or editing one with sed -i, perl -i or a redirect:
   Read, and Edit/Write.
 
@@ -25,13 +27,25 @@ LSP_FIRST = """The LSP tool is deferred: load it before any code work with ToolS
 (once a session; again after a summary if it is gone). Then: Rust (rust-analyzer), TypeScript
 (typescript-lsp: also web/src/net and the .svelte.ts stores), Python (pyright). A dependency's types:
 `hover` on its use in our code; for its declarations, Read the .d.ts/.d.mts (goToDefinition doesn't
-reach node_modules). ast-grep for code shapes, Read and Edit/Write for files; rg for text only."""
+reach node_modules). ast-grep for code shapes, Read and Edit/Write for files; rg for text only.
+Card forms (.card, .sx): ast-grep --custom-languages allow --lang card -p '(FORM $X …)'; the
+Oracle text in their comments: rg."""
 SHELL_FILE = re.compile(
     r"(\b(cat|head|tail|sed\s+-n|less|more)\b[^|;&]*\.(rs|ts|svelte|py|md|card|mjs|css|toml)\b"
     r"|\b(sed|perl)\s+-[a-zA-Z]*i"
     r"|>>?\s*[^\s&|;]*\.(rs|ts|svelte|py|md|card|mjs|css|toml)\b)"
 )
 WHY = re.compile(r"#\s*why:")
+# A form searched for in the cards: `rg '\(dies x' cards/oracle`, `rg -n "\(earthbend" cards`.
+CARD_SHAPE = re.compile(r"(?<![\w-])(rg|grep)\b[^|;&]*\\\([^|;&]*(cards/|\.card\b|\.sx\b)")
+
+CARD_MSG = """Refused: rg for a form in the cards. The cards are code: search their forms with ast-grep and the card
+grammar (sgconfig.yml), which matches whole forms with any layout, not lines:
+  ast-grep run --custom-languages allow --lang card -p '(dies $X (is this))' cards/oracle
+  ast-grep run --custom-languages allow --lang card -p '(target $T $SET $$$ :one-each $K)' cards/oracle
+What a form means and a card that uses it: python3 -I scripts/lang-ref.py NAME.
+rg stays the tool for the Oracle text (`rg -l "deals .* damage to any target" cards/oracle`). For a
+real exception, rerun with a `# why: <reason>` comment at the end of the command."""
 
 SEARCH_MSG = """Refused: rg/grep over code. Use the better tool:
 - Rust (.rs, crates/): the LSP tool (rust-analyzer): findReferences, goToDefinition, incomingCalls,
@@ -65,7 +79,15 @@ def main() -> None:
     cmd = (data.get("tool_input") or {}).get("command") or ""
     if WHY.search(cmd):
         return
-    reason = SEARCH_MSG if SEARCH.search(cmd) else SHELL_MSG if SHELL_FILE.search(cmd) else None
+    reason = (
+        SEARCH_MSG
+        if SEARCH.search(cmd)
+        else CARD_MSG
+        if CARD_SHAPE.search(cmd)
+        else SHELL_MSG
+        if SHELL_FILE.search(cmd)
+        else None
+    )
     if reason:
         json.dump(
             {

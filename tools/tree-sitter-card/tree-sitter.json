@@ -1,0 +1,16 @@
+{
+  "grammars": [
+    {
+      "name": "card",
+      "camelcase": "Card",
+      "scope": "source.card",
+      "path": ".",
+      "file-types": ["card", "sx"]
+    }
+  ],
+  "metadata": {
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": "The tcgengine card language: S-expression cards, prelude and scenarios"
+  }
+}

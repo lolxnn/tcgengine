@@ -59,8 +59,9 @@ renumber or delete a section; add to it or mark it.
   as the default. The owner follows the work live: prefer the tool that shows it most clearly.
 - **Read with `Read`; edit with `Edit`/`Write`**, not Python, sed, `cat >>` or heredocs.
 - **Code (Rust, TypeScript, Python): the `LSP` tool for symbols, `ast-grep` for code shapes and bulk
-  rewrites, `rg` only as the fallback** (say when LSP or `ast-grep` failed). `rg` is the tool for text:
-  `.card` files, docs, scenarios, messages, `gaps.tsv`, `.svelte`. How, with patterns that work here:
+  rewrites, `rg` only as the fallback** (say when LSP or `ast-grep` failed). Card forms (`.card`, `.sx`):
+  `ast-grep --custom-languages allow --lang card` (the grammar in `sgconfig.yml`). `rg` is the tool for
+  text: the cards' Oracle text, docs, messages, `gaps.tsv`, `.svelte`. How, with patterns that work here:
   skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it refuses `rg` over
   code (and over `node_modules`) and shell reads and edits of source files, unless the command
   carries a `# why: <reason>`; at the start of a session, after a summary and for each subagent it
