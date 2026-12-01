@@ -1,0 +1,13 @@
+(card "Rograkh, Son of Rohgahh"
+  (oracle-id "584cee10-f18c-4633-95cc-f2e7a11841ac")
+  (cost {0})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kobold warrior)
+  (pt 0 1)
+  ; First strike, menace, trample
+  (keyword first-strike)
+  (keyword menace)
+  (keyword trample)
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

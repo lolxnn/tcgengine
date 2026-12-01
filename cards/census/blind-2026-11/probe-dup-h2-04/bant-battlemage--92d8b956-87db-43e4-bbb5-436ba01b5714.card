@@ -1,0 +1,14 @@
+(card "Bant Battlemage"
+  (oracle-id "92d8b956-87db-43e4-bbb5-436ba01b5714")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; {G}, {T}: Target creature gains trample until end of turn.
+  (activated (cost {G} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword trample)))))
+  ; {U}, {T}: Target creature gains flying until end of turn.
+  (activated (cost {U} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword flying))))))

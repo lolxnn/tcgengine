@@ -1,0 +1,24 @@
+(card "Quintorius, History Chaser"
+  (oracle-id "5c40a8d4-6969-4d71-aba5-5c7e4109b7d5")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes quintorius)
+  (loyalty 5)
+  ; Whenever one or more cards leave your graveyard, create a 3/2 red and white Spirit creature token.
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard))
+    (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors red white) (pt 3 2))))
+  ; +1: You may discard a card. If you do, draw two cards, then mill a card.
+  (loyalty-ability +1
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid
+      (draw you 2)
+      (mill you 1)))
+  ; −4: Spirits you control gain double strike and vigilance until end of turn.
+  (loyalty-ability -4
+    (effect :end-of-turn
+      (affect (permanents (and (subtype spirit) (controlled-by you)))
+        (add-ability (keyword double-strike))
+        (add-ability (keyword vigilance)))))
+  ; Quintorius, History Chaser can be your commander.
+  (keyword can-be-your-commander))

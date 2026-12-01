@@ -1,0 +1,12 @@
+{"written": ["geode-golem--aaed2f39-6d5d-4880-a7c4-5a045399dab3","guardian-augmenter--d925e560-faa1-40a9-b25a-47065ee891e6","commander-s-insight--54d7d7f8-22cd-4859-b203-924d248b422b","lieutenant-kirtar--ad39e859-e4a6-49cc-b738-4578a5250538","ganax-astral-hunter--a3112971-3af4-46e8-b2d6-a8759b39d0d1","tana-the-bloodsower--a7dff624-1f6b-4e00-b13b-0b0d69a48ec2","keleth-sunmane-familiar--6df7f4b4-a3a8-44d0-845f-84304bf6a3f8","sarah-jane-smith--da268892-b190-4eee-9a2b-b0b9bb763033","sophina-spearsage-deserter--095dabda-4570-4764-8d62-4a29eb19d3e6","akiri-line-slinger--3e0a0276-b640-41c7-95bd-ba3067f5c911","shabraz-the-skyshark--7599fe9a-b6a5-491b-a308-aef3bf1e9daf","passionate-archaeologist--6299d18e-a6a7-414c-85c0-d57a8e7d2627","sword-coast-sailor--71248bf6-a6a2-440e-9313-a7abce05a84b","quintorius-history-chaser--5c40a8d4-6969-4d71-aba5-5c7e4109b7d5","endless-ranks-of-hydra--2fb76cdf-438b-48f5-aceb-db637381d052"],
+"not_written": [],
+"doubts": [
+"Geode Golem: 'your commander' read as choose among (commanders-of you) in the command zone, inside a may with play-free; no-op if none is there.",
+"Commander's Insight: additional cards counted by (commander-casts p) of the target player.",
+"Sophina: for-each over nontoken attacking creatures at resolution (includes herself if nontoken).",
+"Sarah Jane Smith / historic: written as artifact or legendary supertype or saga subtype.",
+"Passionate Archaeologist: 'cast from exile' via casts :from exile; 'target opponent' as (opponents) target.",
+"Sword Coast Sailor: opponents compared against the defending player, attacker excluded (per ruling); unblockable this turn via end-of-turn effect.",
+"Quintorius: +1 draw and mill both inside the 'if paid'; -4 affects Spirits at resolution only.",
+"Endless Ranks: commander enters/attacks as two triggers, commander (owned-by you), following the Vivi's Persistence pattern.",
+"Guardian Augmenter: pt bonus restricted to creature commanders on the battlefield; hexproof to all commanders you control."]}

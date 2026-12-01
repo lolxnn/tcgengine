@@ -1,0 +1,31 @@
+{
+ "written": [
+  "bane-s-contingency--8089c3eb-99a8-40ca-882a-c1d4e30075ee",
+  "bebop-skull-crossbones--59a405d7-2f28-41b8-a5bb-011f45a5fdf2",
+  "blaring-recruiter--33e9db5a-986d-4731-88c9-87de6f967db4",
+  "bloodsworn-steward--a5ec7ccd-d1fe-4ca6-b019-d4616c233771",
+  "brinelin-the-moon-kraken--1f00edd6-4321-48a1-9053-77c77b922aeb",
+  "campfire--011ff7a5-6bce-4784-a19b-e74f7b49b8f1",
+  "commodore-guff--7e5a7a1d-dcfb-4ab8-b773-f521cb4d3fa6",
+  "jaheira-friend-of-the-forest--0aeeb0d7-15a3-4722-ad67-8fc7fe89220d",
+  "jamie-mccrimmon--c9f074cb-6dcb-4c25-8332-9b15e4881d33",
+  "miara-thorn-of-the-glade--6895d7a2-264b-4731-9294-c02e1e220384",
+  "obscuring-haze--d0a31db0-69db-405c-99a3-945617900c54",
+  "raised-by-giants--1682cf24-17a3-49ad-8b6f-9b7f13ebf53c",
+  "silas-renn-seeker-adept--0dc78b1e-581e-4f28-bf35-e2082553d6a9",
+  "timin-youthful-geist--0a836332-5905-4afa-a442-47d0bcf8acea",
+  "vexilus-praetor--e3a65df1-ba3a-4635-a321-8cab9a1f0740"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Campfire: 'commanders you own from the command zone and from your graveyard' read as (objects ...) with owned-by you in each zone; graveyard then shuffled in via cards-in you graveyard.",
+  "Bane's Contingency: condition computed before countering; targets pred is battlefield commander controlled by you (ruling); scry then draw both in the if.",
+  "Obscuring Haze: alternative cost {0} when you control any commander (static :zone any), as Deadly Rollick style; prevention source predicate is creature controlled by opponents.",
+  "Silas Renn: 'may cast this turn' modelled as (effect :end-of-turn (affect t (may-cast :from graveyard))) on the targeted card.",
+  "Bebop: X read once via (counters this any); 'if you do' with X=0 depends on how the draw 0 counts as done.",
+  "Miara: Elf you control (includes Miara itself) dies; pay {1} and 1 life as one optional cost.",
+  "Brinelin: two triggers (enters, cast mv>=6), each with a target chosen on trigger and may-move to hand.",
+  "Timin: beginning-of-combat on every player's turn; Rhoda name 'Rhoda, Geist Avenger'.",
+  "Jaheira: token mana ability granted to all tokens you control (not just creatures)."
+ ]
+}

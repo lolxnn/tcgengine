@@ -1,0 +1,12 @@
+(card "Captain Vargus Wrath"
+  (oracle-id "e73d72f6-5572-47e0-90c9-dc1c146029d7")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes orc pirate)
+  (pt 1 1)
+  ; Whenever Captain Vargus Wrath attacks, Pirates you control get +1/+1 until end of turn for each time you've cast a commander from the command zone this game.
+  (triggered (attacks _ (is this))
+    (let n (commander-casts you))
+    (effect :end-of-turn
+      (affect (permanents (and (subtype pirate) (controlled-by you))) (modify-pt n n)))))

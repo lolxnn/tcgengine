@@ -1,0 +1,11 @@
+(card "Teferi's Puzzle Box"
+  (oracle-id "37abcc92-9466-47ea-9e0b-5eda2eb62c8e")
+  (cost {4})
+  (types artifact)
+  ; At the beginning of each player's draw step, that player puts the cards in their hand on the bottom of their library in any order, then draws that many cards.
+  (triggered (step-begins draw)
+    (let p (active-player))
+    (let n (count (cards-in p hand)))
+    (choose cs (cards-in p hand) :by p :count n :hidden :in-order)
+    (move cs :to library :position bottom)
+    (draw p n)))

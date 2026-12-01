@@ -1,0 +1,36 @@
+(card "Wrenn and Seven"
+  (oracle-id "63a509ea-cedc-40e9-b4e8-0ff4fc356485")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes wrenn)
+  (loyalty 5)
+  ; +1: Reveal the top four cards of your library. Put all land cards revealed this way into your hand and the rest into your graveyard.
+  (loyalty-ability +1
+    (let cs (top-of-library you 4))
+    (reveal cs)
+    (together
+      (move (objects library (and (is cs) land)) :to hand)
+      (move (objects library (and (is cs) (not land))) :to graveyard)))
+  ; 0: Put any number of land cards from your hand onto the battlefield tapped.
+  (loyalty-ability 0
+    (choose ls (cards-in you hand land) :by you :up-to (count (cards-in you hand land)))
+    (move ls :to battlefield :tapped))
+  ; −3: Create a green Treefolk creature token with reach and "This token's power and toughness are each equal to the number of lands you control."
+  (loyalty-ability -3
+    (create-tokens 1
+      (token "Treefolk"
+        (types creature)
+        (subtypes treefolk)
+        (colors green)
+        (pt 0 0)
+        (keyword reach)
+        (static
+          (affect this
+            (cda-pt (count (permanents (and land (controlled-by you))))
+              (count (permanents (and land (controlled-by you))))))))))
+  ; −8: Return all permanent cards from your graveyard to your hand. You get an emblem with "You have no maximum hand size."
+  (loyalty-ability -8
+    (move (cards-in you graveyard (or artifact creature enchantment land planeswalker battle))
+      :to hand)
+    (create-emblem (emblem "Wrenn and Seven Emblem" (static (affect you (no-max-hand-size)))))))

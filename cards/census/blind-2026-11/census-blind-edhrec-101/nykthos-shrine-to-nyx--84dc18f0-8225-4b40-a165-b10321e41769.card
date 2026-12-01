@@ -1,0 +1,15 @@
+(card "Nykthos, Shrine to Nyx"
+  (oracle-id "84dc18f0-8225-4b40-a165-b10321e41769")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color.
+  ; (A color's number: 0 white, 1 blue, 2 black, 3 red, 4 green.)
+  (activated (cost {2} (tap))
+    (choose-color c :by you)
+    (if (= c 0) (add-mana you {W} :times (devotion you white)))
+    (if (= c 1) (add-mana you {U} :times (devotion you blue)))
+    (if (= c 2) (add-mana you {B} :times (devotion you black)))
+    (if (= c 3) (add-mana you {R} :times (devotion you red)))
+    (if (= c 4) (add-mana you {G} :times (devotion you green)))))

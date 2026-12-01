@@ -1,0 +1,10 @@
+(card "Besmirch"
+  (oracle-id "fc80380c-7d75-4556-aaf2-bf7b2c757e75")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Until end of turn, gain control of target creature and it gains haste. Untap and goad that creature.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t)
+    (goad t)))

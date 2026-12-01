@@ -1,0 +1,17 @@
+(card "Altaïr Ibn-La'Ahad"
+  (oracle-id "43dc4b0c-e437-4abc-a3fb-48bd3098de88")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever Altaïr attacks, exile up to one target Assassin creature card from your graveyard with a memory counter on it. Then for each creature card you own in exile with a memory counter on it, create a tapped and attacking token that's a copy of it. Exile those tokens at end of combat.
+  (triggered (attacks _ (is this))
+    (target t (cards-in you graveyard (and creature (subtype assassin))) :up-to 1)
+    (as e (exile t))
+    (put-counters e memory 1)
+    (for-each c (objects exile (and creature (owned-by you) (counters memory >= 1)))
+      (as a (create-token-copy c :tapped :attacking))
+      (delayed (step-begins end-of-combat) :once (exile a)))))

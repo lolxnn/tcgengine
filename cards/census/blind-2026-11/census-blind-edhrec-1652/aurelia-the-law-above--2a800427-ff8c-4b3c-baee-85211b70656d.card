@@ -1,0 +1,17 @@
+(card "Aurelia, the Law Above"
+  (oracle-id "2a800427-ff8c-4b3c-baee-85211b70656d")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying, vigilance, haste
+  (keyword flying)
+  (keyword vigilance)
+  (keyword haste)
+  ; Whenever a player attacks with three or more creatures, you draw a card.
+  (triggered (one-or-more (attacks _ creature) :count n) :if (>= n 3) (draw you 1))
+  ; Whenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life.
+  (triggered (one-or-more (attacks _ creature) :count n) :if (>= n 5)
+    (together (for-each p (opponents) (damage this 3 p)))
+    (gain-life you 3)))

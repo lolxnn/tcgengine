@@ -1,0 +1,14 @@
+(card "Cursed Mirror"
+  (oracle-id "4d67e2a7-4aa7-44cc-853b-500d7aac046d")
+  (cost {2}{R})
+  (types artifact)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; As this artifact enters, you may have it become a copy of any creature on the battlefield until end of turn, except it has haste.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (if (exists c)
+            (effect :end-of-turn (affect this (copy-of c :except (add-ability (keyword haste)))))))))))

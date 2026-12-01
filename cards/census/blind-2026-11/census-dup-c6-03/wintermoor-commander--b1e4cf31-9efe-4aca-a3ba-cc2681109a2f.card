@@ -1,0 +1,14 @@
+(card "Wintermoor Commander"
+  (oracle-id "b1e4cf31-9efe-4aca-a3ba-cc2681109a2f")
+  (cost {W}{B})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 0)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Wintermoor Commander's toughness is equal to the number of Knights you control.
+  (static (affect this (cda-pt 2 (count (permanents (and (subtype knight) (controlled-by you)))))))
+  ; Whenever this creature attacks, another target Knight you control gains indestructible until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and (subtype knight) other (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

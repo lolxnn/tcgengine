@@ -1,0 +1,31 @@
+(card "Liliana, Dreadhorde General"
+  (oracle-id "5e958212-6a5b-4288-8d31-f1572619d7dc")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes liliana)
+  (loyalty 6)
+  ; Whenever a creature you control dies, draw a card.
+  (triggered (dies _ (and creature (controlled-by you))) (draw you 1))
+  ; +1: Create a 2/2 black Zombie creature token.
+  (loyalty-ability +1
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  ; −4: Each player sacrifices two creatures of their choice.
+  (loyalty-ability -4
+    (each-player p
+      (choose c (permanents (and creature (controlled-by p))) :by p :count 2)
+      (sacrifice c)))
+  ; −9: Each opponent chooses a permanent they control of each permanent type and sacrifices the rest.
+  ; (The six permanent types, 110.4; one permanent may be chosen for several; all the rest are
+  ; sacrificed at once: rulings.)
+  (loyalty-ability -9
+    (as kept
+      (for-each q (opponents)
+        (choose a (permanents (and artifact (controlled-by q))) :by q)
+        (choose b (permanents (and battle (controlled-by q))) :by q)
+        (choose c (permanents (and creature (controlled-by q))) :by q)
+        (choose e (permanents (and enchantment (controlled-by q))) :by q)
+        (choose l (permanents (and land (controlled-by q))) :by q)
+        (choose w (permanents (and planeswalker (controlled-by q))) :by q)
+        (yield (permanents (or (is a) (is b) (is c) (is e) (is l) (is w))))))
+    (sacrifice (permanents (and (controlled-by (opponents)) (not (is kept)))))))

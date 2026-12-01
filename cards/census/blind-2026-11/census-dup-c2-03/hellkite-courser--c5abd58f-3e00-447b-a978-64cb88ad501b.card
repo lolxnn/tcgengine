@@ -1,0 +1,17 @@
+(card "Hellkite Courser"
+  (oracle-id "c5abd58f-3e00-447b-a978-64cb88ad501b")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 6 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may put a commander you own from the command zone onto the battlefield. It gains haste. Return it to the command zone at the beginning of the next end step.
+  (triggered (enters _ (is this))
+    (may :by you
+      (choose c (objects command (is (commanders-of you))) :by you)
+      (as e (move c :to battlefield))
+      (effect :forever (affect e (add-ability (keyword haste))))
+      (delayed (step-begins end)
+        :once
+        (for-each k e (if (holds k (in-zone battlefield)) (move k :to command)))))))

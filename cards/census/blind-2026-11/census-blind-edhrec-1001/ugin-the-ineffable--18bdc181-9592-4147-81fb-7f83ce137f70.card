@@ -1,0 +1,20 @@
+(card "Ugin, the Ineffable"
+  (oracle-id "18bdc181-9592-4147-81fb-7f83ce137f70")
+  (cost {6})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ugin)
+  (loyalty 4)
+  ; Colorless spells you cast cost {2} less to cast.
+  (static (cost-reduction (and spell colorless (controlled-by you)) 2))
+  ; +1: Exile the top card of your library face down and look at it. Create a 2/2 colorless Spirit creature token. When that token leaves the battlefield, put the exiled card into your hand.
+  ; (Of two tokens, the first to leave: ruling.)
+  (loyalty-ability +1
+    (as e (move (top-of-library you 1) :to exile :face-down :cause exile))
+    (look-at you e)
+    (as s (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (pt 2 2))))
+    (delayed (moves _ (is s) :from battlefield) :once (move e :to hand)))
+  ; −3: Destroy target permanent that's one or more colors.
+  (loyalty-ability -3
+    (target t (permanents (not colorless)))
+    (destroy t)))

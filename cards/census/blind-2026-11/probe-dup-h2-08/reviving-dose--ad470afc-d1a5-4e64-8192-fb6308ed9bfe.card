@@ -1,0 +1,9 @@
+(card "Reviving Dose"
+  (oracle-id "ad470afc-d1a5-4e64-8192-fb6308ed9bfe")
+  (cost {2}{W})
+  (types instant)
+  ; You gain 3 life.
+  ; Draw a card.
+  (spell
+    (gain-life you 3)
+    (draw you 1)))

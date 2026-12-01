@@ -1,0 +1,23 @@
+(card "Sarkhan the Masterless"
+  (oracle-id "67dbc5dd-6d05-43e7-83f7-70e10eb54807")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sarkhan)
+  (loyalty 5)
+  ; Whenever a creature attacks you or a planeswalker you control, each Dragon you control deals 1 damage to that creature.
+  (triggered (attacks x creature :defender (_ you) :or-planeswalkers)
+    (for-each d (permanents (and (subtype dragon) (controlled-by you))) (damage d 1 x)))
+  ; +1: Until end of turn, each planeswalker you control becomes a 4/4 red Dragon creature and gains flying.
+  (loyalty-ability +1
+    (effect :end-of-turn
+      (affect (permanents (and planeswalker (controlled-by you)))
+        (set-types creature)
+        (set-subtypes dragon)
+        (set-colors red)
+        (set-base-pt 4 4)
+        (add-ability (keyword flying)))))
+  ; −3: Create a 4/4 red Dragon creature token with flying.
+  (loyalty-ability -3
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 4 4) (keyword flying)))))

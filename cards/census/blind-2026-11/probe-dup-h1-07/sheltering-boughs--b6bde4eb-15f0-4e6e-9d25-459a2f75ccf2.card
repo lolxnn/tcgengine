@@ -1,0 +1,11 @@
+(card "Sheltering Boughs"
+  (oracle-id "b6bde4eb-15f0-4e6e-9d25-459a2f75ccf2")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters _ (is this)) (draw you 1))
+  ; Enchanted creature gets +1/+3.
+  (static (affect (enchanted) (modify-pt 1 3))))

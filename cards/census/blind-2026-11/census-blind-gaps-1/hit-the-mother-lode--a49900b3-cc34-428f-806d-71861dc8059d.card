@@ -1,0 +1,21 @@
+(card "Hit the Mother Lode"
+  (oracle-id "a49900b3-cc34-428f-806d-71861dc8059d")
+  (cost {4}{R}{R}{R})
+  (types sorcery)
+  ; Discover 10. If the discovered card's mana value is less than 10, create a number of tapped Treasure tokens equal to the difference.
+  ; (The discovered card is the last one exiled, if its mana value is 10 or less, cast or not, 701.57c;
+  ; its mana value is the card's own. No discovered card: no Treasures.)
+  (spell
+    (let top (library-until you (and (not land) (mana-value <= 10))))
+    (let diff
+      (sum-over c (objects library (and (is top) (not land) (mana-value <= 10)))
+        (- 10 (mana-value c))))
+    (discover 10)
+    (if (> diff 0)
+      (create-tokens diff
+        (token "Treasure"
+          (types artifact)
+          (subtypes treasure)
+          (activated (cost (tap) (sacrifice _ (permanents (is this))))
+            (add-mana you (one-of W U B R G))))
+        :tapped))))

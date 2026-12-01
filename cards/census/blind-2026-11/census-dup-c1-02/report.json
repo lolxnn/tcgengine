@@ -1,0 +1,24 @@
+{
+ "written": [
+  "ich-tekik-salvage-splicer--fcbada94-54fe-4330-8303-c46162420228",
+  "kydele-chosen-of-kruphix--5fca0ce6-e6ba-4319-b3c4-b4d48901e9b4",
+  "livaan-cultist-of-tiamat--ee565d5c-7a3a-481c-91aa-b982cf384220",
+  "loyal-subordinate--76f405a1-242a-47e6-9aa6-261e49a85b45",
+  "master-chef--9eab87ff-82a0-4655-b6ea-00b27e882449",
+  "nadier-agent-of-the-duskenel--42b12ba0-7d1d-48f9-9473-881f7a19514a",
+  "proud-mentor--9ad114d8-2123-4267-b30b-6f4e755bb0de",
+  "sidar-jabari-of-zhalfir--b229f314-a5e5-41a3-a8c6-217a3c5a61c3",
+  "sivitri-dragon-master--5cf86603-cc47-4644-890a-0997c694817f",
+  "vivi-s-persistence--fd4a1f4b-674d-41f3-a9a6-c2b65bf5c1ab"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Vivi's Persistence: 'enters or attacks' written as two :zone graveyard triggers (one per event); commander predicate is (and commander (owned-by you) (controlled-by you))",
+  "Sidar Jabari: eminence written as two triggers (battlefield default, and :zone command), following Arahbo's pattern; the discard is a hand choice by you",
+  "Nadier: tokens count is (power this) in the leaves trigger, relying on last-known information; the +1/+1 counter trigger fires for tokens leaving, including Nadier's own tokens",
+  "Master Chef: two granted static replacement abilities; 'other' in the second is relative to the commander holding it",
+  "Kydele: counts (this-turn (draws you)), cards drawn this turn by you",
+  "Proud Mentor: mate name 'Impetuous Protege' without accent, as in the raw file",
+  "Sivitri: attack-tax with (pay-life 2) until your next turn; can-be-your-commander keyword"
+ ]
+}

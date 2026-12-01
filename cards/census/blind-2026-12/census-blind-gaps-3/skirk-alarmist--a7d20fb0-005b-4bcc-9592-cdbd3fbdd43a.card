@@ -1,0 +1,14 @@
+(card "Skirk Alarmist"
+  (oracle-id "a7d20fb0-005b-4bcc-9592-cdbd3fbdd43a")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; Haste
+  (keyword haste)
+  ; {T}: Turn target face-down creature you control face up. At the beginning of the next end step, sacrifice it.
+  ; (Activated during the end step, it is sacrificed at the next turn's end step: ruling.)
+  (activated (cost (tap))
+    (target t (permanents (and creature face-down (controlled-by you))))
+    (turn-face-up t)
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

@@ -1,0 +1,8 @@
+(card "Towering Baloth"
+  (oracle-id "3607d700-5a05-4e68-8863-3514c68566ef")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 7 6)
+  ; Morph {6}{G}
+  (keyword morph {6}{G}))

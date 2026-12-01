@@ -1,0 +1,14 @@
+(card "Land Tax"
+  (oracle-id "d2d9ecea-7925-420e-98b9-2f87f41f387c")
+  (cost {W})
+  (types enchantment)
+  ; At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle.
+  (triggered (step-begins upkeep :of you)
+    :if (some-player q (opponents)
+      (> (count (permanents (and land (controlled-by q))))
+        (count (permanents (and land (controlled-by you))))))
+    (may :by you
+      (search c you library (and land (supertype basic)) 3)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

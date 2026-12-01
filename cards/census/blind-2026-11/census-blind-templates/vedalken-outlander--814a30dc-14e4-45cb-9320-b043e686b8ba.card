@@ -1,0 +1,8 @@
+(card "Vedalken Outlander"
+  (oracle-id "814a30dc-14e4-45cb-9320-b043e686b8ba")
+  (cost {W}{U})
+  (types artifact creature)
+  (subtypes vedalken scout)
+  (pt 2 2)
+  ; Protection from red
+  (static (affect this (protection (color red)))))

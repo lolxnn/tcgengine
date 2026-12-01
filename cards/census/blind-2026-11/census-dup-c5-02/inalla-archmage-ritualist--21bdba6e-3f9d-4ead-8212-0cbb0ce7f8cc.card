@@ -1,0 +1,26 @@
+(card "Inalla, Archmage Ritualist"
+  (oracle-id "21bdba6e-3f9d-4ead-8212-0cbb0ce7f8cc")
+  (cost {2}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 4 5)
+  ; Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.
+  (triggered (enters x (and (subtype wizard) other (not token) (controlled-by you)))
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (as t (create-token-copy x))
+      (effect :forever (affect t (add-ability (keyword haste))))
+      (delayed (step-begins end) :once (exile t))))
+  (triggered (enters x (and (subtype wizard) other (not token) (controlled-by you))) :zone command
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (as t (create-token-copy x))
+      (effect :forever (affect t (add-ability (keyword haste))))
+      (delayed (step-begins end) :once (exile t))))
+  ; Tap five untapped Wizards you control: Target player loses 7 life.
+  (activated (cost (tap-untapped _ (permanents (and (subtype wizard) (controlled-by you))) :count 5))
+    (target p (players))
+    (lose-life p 7)))

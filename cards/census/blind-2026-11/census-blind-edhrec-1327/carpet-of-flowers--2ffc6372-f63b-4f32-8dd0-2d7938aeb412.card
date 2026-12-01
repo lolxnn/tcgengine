@@ -1,0 +1,23 @@
+(card "Carpet of Flowers"
+  (oracle-id "2ffc6372-f63b-4f32-8dd0-2d7938aeb412")
+  (cost {G})
+  (types enchantment)
+  ; At the beginning of each of your main phases, if you haven't added mana with this ability this turn, you may add X mana of any one color, where X is the number of Islands target opponent controls.
+  ; (Written once for the precombat main phase and once for every postcombat one, 505.1a. The action
+  ; recorded is this object's having added mana; adding zero mana is adding none.)
+  (triggered (step-begins precombat-main :of you)
+    :if (= (this-turn (performs _ (is this) :action add-mana)) 0)
+    (target o (opponents))
+    (may :by you
+      (let n (count (permanents (and (subtype island) (controlled-by o)))))
+      (if (> n 0)
+        (add-mana you (one-of W U B R G) :times n)
+        (keyword-action you add-mana this))))
+  (triggered (step-begins postcombat-main :of you)
+    :if (= (this-turn (performs _ (is this) :action add-mana)) 0)
+    (target o (opponents))
+    (may :by you
+      (let n (count (permanents (and (subtype island) (controlled-by o)))))
+      (if (> n 0)
+        (add-mana you (one-of W U B R G) :times n)
+        (keyword-action you add-mana this)))))

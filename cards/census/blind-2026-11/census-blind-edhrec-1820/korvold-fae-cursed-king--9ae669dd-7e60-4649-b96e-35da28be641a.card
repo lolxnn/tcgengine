@@ -1,0 +1,20 @@
+(card "Korvold, Fae-Cursed King"
+  (oracle-id "9ae669dd-7e60-4649-b96e-35da28be641a")
+  (cost {2}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon noble)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever Korvold enters or attacks, sacrifice another permanent.
+  (triggered (enters _ (is this))
+    (choose s (permanents (and other (controlled-by you))) :by you)
+    (sacrifice s))
+  (triggered (attacks _ (is this))
+    (choose s (permanents (and other (controlled-by you))) :by you)
+    (sacrifice s))
+  ; Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.
+  (triggered (sacrificed _ (controlled-by you))
+    (put-counters this +1/+1 1)
+    (draw you 1)))

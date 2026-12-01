@@ -1,0 +1,17 @@
+(card "Utopia Sprawl"
+  (oracle-id "00d8efa6-a2d9-4249-8da7-b45173675329")
+  (cost {G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant Forest
+  (enchant (subtype forest))
+  ; As this Aura enters, choose a color.
+  ; (A color is a number from 0, white, to 4, green; kept plus one, so that with no color chosen, 0, no mana is added, 607.2d.)
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  ; Whenever enchanted Forest is tapped for mana, its controller adds an additional one mana of the chosen color.
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
+    (if (= (chosen) 1) (add-mana (controller-of l) {W}))
+    (if (= (chosen) 2) (add-mana (controller-of l) {U}))
+    (if (= (chosen) 3) (add-mana (controller-of l) {B}))
+    (if (= (chosen) 4) (add-mana (controller-of l) {R}))
+    (if (= (chosen) 5) (add-mana (controller-of l) {G}))))

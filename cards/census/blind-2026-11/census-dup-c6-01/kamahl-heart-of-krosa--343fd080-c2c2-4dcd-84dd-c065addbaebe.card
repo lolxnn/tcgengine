@@ -1,0 +1,25 @@
+(card "Kamahl, Heart of Krosa"
+  (oracle-id "343fd080-c2c2-4dcd-84dd-c065addbaebe")
+  (cost {6}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 5 5)
+  ; At the beginning of combat on your turn, creatures you control get +3/+3 and gain trample until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 3 3)
+        (add-ability (keyword trample)))))
+  ; {1}{G}: Until end of turn, target land you control becomes a 1/1 Elemental creature with vigilance, indestructible, and haste. It's still a land.
+  (activated (cost {1}{G})
+    (target t (permanents (and land (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-types creature)
+        (add-subtypes elemental)
+        (set-base-pt 1 1)
+        (add-ability (keyword vigilance))
+        (add-ability (keyword indestructible))
+        (add-ability (keyword haste)))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

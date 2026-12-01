@@ -1,0 +1,16 @@
+(card "T'Chaka, Venerable King"
+  (oracle-id "2a9f2d69-328c-46f4-be37-60b85b197b72")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble hero)
+  (pt 2 2)
+  ; When T'Chaka enters, mill three cards, then you may put an artifact or land card from among the milled cards into your hand.
+  (triggered (enters _ (is this))
+    (as m (mill you 3))
+    (choose c (objects graveyard (and (is m) (or artifact land))) :by you :up-to 1)
+    (move c :to hand))
+  ; {3}, Exile this card from your graveyard: You become the monarch. Activate only if you control your commander.
+  (activated (cost {3} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (become-monarch you)))

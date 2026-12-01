@@ -1,0 +1,14 @@
+(card "Etali, Primal Storm"
+  (oracle-id "078def07-ae5d-4591-8db6-d156834aab97")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dinosaur)
+  (pt 6 6)
+  ; Whenever Etali attacks, exile the top card of each player's library, then you may cast any number of spells from among those cards without paying their mana costs.
+  ; (Cast one at a time during the resolution, in any order, 608.2g: one chance per card, each among the cards still in exile.)
+  (triggered (attacks _ (is this))
+    (as ex (together (for-each p (players) (exile (top-of-library p 1)))))
+    (for-each _ (objects exile (and (is ex) (as-spell any)))
+      (choose c (objects exile (and (is ex) (as-spell any))) :by you :up-to 1)
+      (for-each o c (play-free o :as-spell any)))))

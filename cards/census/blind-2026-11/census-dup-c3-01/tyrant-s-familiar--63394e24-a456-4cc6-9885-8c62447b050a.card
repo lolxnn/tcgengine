@@ -1,0 +1,15 @@
+(card "Tyrant's Familiar"
+  (oracle-id "63394e24-a456-4cc6-9885-8c62447b050a")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature attacks, it deals 7 damage to target creature defending player controls."
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect this (modify-pt 2 2)
+      (add-ability (triggered (attacks _ (is this))
+          (target t (permanents (and creature (controlled-by (defending-player)))))
+          (damage this 7 t))))))

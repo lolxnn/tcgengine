@@ -1,0 +1,14 @@
+(card "Palantír of Orthanc"
+  (oracle-id "7798a4d9-1c1d-48e6-b9a2-ecd6aec1efa7")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; At the beginning of your end step, put an influence counter on Palantír of Orthanc and scry 2. Then target opponent may have you draw a card. If that player doesn't, you mill X cards, where X is the number of influence counters on Palantír of Orthanc, and that player loses life equal to the total mana value of those cards.
+  (triggered (step-begins end :of you)
+    (target p (opponents))
+    (put-counters this influence 1)
+    (scry you 2)
+    (as did (may :by p (draw you 1)))
+    (if (not did)
+      (as m (mill you (counters this influence)))
+      (lose-life p (sum-over c m (mana-value c))))))

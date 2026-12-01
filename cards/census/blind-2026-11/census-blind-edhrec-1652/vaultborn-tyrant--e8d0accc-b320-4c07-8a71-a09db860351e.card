@@ -1,0 +1,15 @@
+(card "Vaultborn Tyrant"
+  (oracle-id "e8d0accc-b320-4c07-8a71-a09db860351e")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.
+  (triggered (enters _ (or (is this) (and creature (controlled-by you) (power >= 4))))
+    (gain-life you 3)
+    (draw you 1))
+  ; When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.
+  (triggered (dies _ (is this)) :if (not (was this token))
+    (create-token-copy this :except ((add-types artifact)))))

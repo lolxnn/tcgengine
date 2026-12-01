@@ -1,0 +1,11 @@
+(card "Skyfire Phoenix"
+  (oracle-id "8fdb3350-a6ff-4d02-a649-10663436c40f")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 3 3)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; When you cast your commander, return this card from your graveyard to the battlefield.
+  (triggered (casts _ (is (commanders-of you)) :by you) :zone graveyard (move this :to battlefield)))

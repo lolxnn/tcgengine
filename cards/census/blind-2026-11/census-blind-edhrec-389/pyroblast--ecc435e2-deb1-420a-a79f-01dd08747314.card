@@ -1,0 +1,12 @@
+(card "Pyroblast"
+  (oracle-id "ecc435e2-deb1-420a-a79f-01dd08747314")
+  (cost {R})
+  (types instant)
+  ; Choose one —
+  ; • Counter target spell if it's blue.
+  ; • Destroy target permanent if it's blue.
+  (spell
+    (choose-one (mode (target s (spells any)) (if (holds s (color blue)) (counter s)))
+      (mode
+        (target t (permanents any))
+        (if (holds t (color blue)) (destroy t))))))

@@ -1,0 +1,15 @@
+(card "Cloud Key"
+  (oracle-id "2a838818-d590-4374-9a63-d9e6381a0f0d")
+  (cost {3})
+  (types artifact)
+  ; As this artifact enters, choose artifact, creature, enchantment, instant, or sorcery.
+  ; (0 artifact, 1 creature, 2 enchantment, 3 instant, 4 sorcery; remembered plus one, so that
+  ; without a choice nothing matches, 607.2d.)
+  (static
+    (replace (enters _ (is this)) (as-enters (choose-number n :by you :max 4) (remember (+ n 1)))))
+  ; Spells you cast of the chosen type cost {1} less to cast.
+  (static :if (= (chosen) 1) (cost-reduction (and spell artifact (controlled-by you)) 1))
+  (static :if (= (chosen) 2) (cost-reduction (and spell creature (controlled-by you)) 1))
+  (static :if (= (chosen) 3) (cost-reduction (and spell enchantment (controlled-by you)) 1))
+  (static :if (= (chosen) 4) (cost-reduction (and spell instant (controlled-by you)) 1))
+  (static :if (= (chosen) 5) (cost-reduction (and spell sorcery (controlled-by you)) 1)))

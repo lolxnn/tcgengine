@@ -1,0 +1,22 @@
+(card "Majestic Genesis"
+  (oracle-id "15039c85-31e2-4a2b-82f8-2f8270ff9a00")
+  (cost {6}{G}{G})
+  (types sorcery)
+  ; Reveal the top X cards of your library, where X is the greatest mana value of a commander you own on the battlefield or in the command zone. You may put any number of permanent cards from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+  ; (A commander on the battlefield under another player's control still counts, ruling.)
+  (spell
+    (let n
+      (max-over c
+        (union (objects battlefield (is (commanders-of you)))
+          (objects command (is (commanders-of you))))
+        (mana-value c)))
+    (let top (top-of-library you n))
+    (reveal top)
+    (choose ps
+      (objects library (and (is top) (or creature artifact enchantment land planeswalker battle)))
+      :by you
+      :up-to (count top))
+    (move ps :to battlefield)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

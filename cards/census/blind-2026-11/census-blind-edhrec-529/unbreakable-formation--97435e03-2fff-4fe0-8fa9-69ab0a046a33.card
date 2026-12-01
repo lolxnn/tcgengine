@@ -1,0 +1,21 @@
+(card "Unbreakable Formation"
+  (oracle-id "97435e03-2fff-4fe0-8fa9-69ab0a046a33")
+  (cost {2}{W})
+  (types instant)
+  ; Creatures you control gain indestructible until end of turn.
+  ; Addendum — If you cast this spell during your main phase, put a +1/+1 counter on each of those creatures and they gain vigilance until end of turn.
+  ; (A spell cast during a main phase resolves in it, 500.2; a copy wasn't cast, so it has no cast
+  ; zone: ruling.)
+  (spell
+    (let cs (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect cs (add-ability (keyword indestructible))))
+    (if (and (your-turn)
+        (or (during precombat-main) (during postcombat-main))
+        (holds this
+          (or (cast-from hand)
+            (cast-from graveyard)
+            (cast-from exile)
+            (cast-from library)
+            (cast-from command))))
+      (put-counters cs +1/+1 1)
+      (effect :end-of-turn (affect cs (add-ability (keyword vigilance)))))))

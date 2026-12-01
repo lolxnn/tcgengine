@@ -1,0 +1,13 @@
+(card "Night Market Aeronaut"
+  (oracle-id "e08157e6-a5a3-4b1e-80e0-32702288d8ed")
+  (cost {3}{B})
+  (types creature)
+  (subtypes aetherborn warrior)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Revolt — This creature enters with a +1/+1 counter on it if a permanent left the battlefield under your control this turn.
+  (static
+    (replace (enters _ (is this))
+      :if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
+      (modify (with-counters +1/+1 1)))))

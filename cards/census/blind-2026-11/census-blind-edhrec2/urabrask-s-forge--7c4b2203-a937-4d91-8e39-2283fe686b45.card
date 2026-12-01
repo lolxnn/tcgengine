@@ -1,0 +1,19 @@
+(card "Urabrask's Forge"
+  (oracle-id "7c4b2203-a937-4d91-8e39-2283fe686b45")
+  (cost {2}{R})
+  (types artifact)
+  ; At the beginning of combat on your turn, put an oil counter on this artifact, then create an X/1 red Phyrexian Horror creature token with trample and haste, where X is the number of oil counters on this artifact. Sacrifice that token at the beginning of the next end step.
+  ; (Its counters as it last existed if it has left, 608.2h.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (put-counters this oil 1)
+    (let n (counters this oil))
+    (as t
+      (create-tokens 1
+        (token "Phyrexian Horror"
+          (types creature)
+          (subtypes phyrexian horror)
+          (colors red)
+          (keyword trample)
+          (keyword haste))
+        :pt (n 1)))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

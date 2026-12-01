@@ -1,0 +1,10 @@
+(card "Battering Craghorn"
+  (oracle-id "a084bca4-fe72-443e-adf4-ab5456c7e699")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes goat beast)
+  (pt 3 1)
+  ; First strike
+  (keyword first-strike)
+  ; Morph {1}{R}{R}
+  (keyword morph {1}{R}{R}))

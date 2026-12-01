@@ -1,0 +1,6 @@
+(card "Yavimaya, Cradle of Growth"
+  (oracle-id "8dd5f5af-d2d8-4356-8617-8381081b930c")
+  (supertypes legendary)
+  (types land)
+  ; Each land is a Forest in addition to its other land types.
+  (static (affect (permanents land) (add-subtypes forest))))

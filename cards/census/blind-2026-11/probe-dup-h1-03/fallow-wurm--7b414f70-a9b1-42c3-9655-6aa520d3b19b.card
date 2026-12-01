@@ -1,0 +1,9 @@
+(card "Fallow Wurm"
+  (oracle-id "7b414f70-a9b1-42c3-9655-6aa520d3b19b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 4 4)
+  ; When this creature enters, sacrifice it unless you discard a land card.
+  (triggered (enters _ (is this))
+    (unless-pays you (cost (discard _ (cards-in you hand land))) (sacrifice this))))

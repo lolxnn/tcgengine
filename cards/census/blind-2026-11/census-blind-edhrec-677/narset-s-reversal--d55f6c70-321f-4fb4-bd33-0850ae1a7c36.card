@@ -1,0 +1,11 @@
+(card "Narset's Reversal"
+  (oracle-id "d55f6c70-321f-4fb4-bd33-0850ae1a7c36")
+  (cost {U}{U})
+  (types instant)
+  ; Copy target instant or sorcery spell, then return it to its owner's hand. You may choose new targets for the copy.
+  ; (The new targets are chosen as the copy is put onto the stack, 707.10c.)
+  (spell
+    (target t (spells (or instant sorcery)))
+    (as c (copy-spell t))
+    (choose-new-targets c)
+    (move t :to hand)))

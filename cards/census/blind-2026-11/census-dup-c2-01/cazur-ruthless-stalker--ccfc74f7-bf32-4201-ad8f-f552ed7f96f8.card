@@ -1,0 +1,13 @@
+(card "Cazur, Ruthless Stalker"
+  (oracle-id "ccfc74f7-bf32-4201-ad8f-f552ed7f96f8")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Partner with Ukkima, Stalking Shadow
+  (keyword partner-with (name "Ukkima, Stalking Shadow"))
+  ; Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature.
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (_ (players))
+      :combat)
+    (put-counters s +1/+1 1)))

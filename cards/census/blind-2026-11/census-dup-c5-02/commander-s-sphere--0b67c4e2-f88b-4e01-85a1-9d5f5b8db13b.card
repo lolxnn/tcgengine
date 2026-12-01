@@ -1,0 +1,8 @@
+(card "Commander's Sphere"
+  (oracle-id "0b67c4e2-f88b-4e01-85a1-9d5f5b8db13b")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color in your commander's color identity.
+  (activated (cost (tap)) (add-mana you (one-of-identity you)))
+  ; Sacrifice this artifact: Draw a card.
+  (activated (cost (sacrifice _ (permanents (is this)))) (draw you 1)))

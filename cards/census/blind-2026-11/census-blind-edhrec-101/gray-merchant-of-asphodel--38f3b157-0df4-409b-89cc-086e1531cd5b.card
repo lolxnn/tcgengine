@@ -1,0 +1,12 @@
+(card "Gray Merchant of Asphodel"
+  (oracle-id "38f3b157-0df4-409b-89cc-086e1531cd5b")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 4)
+  ; When this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way.
+  (triggered (enters _ (is this))
+    (let n (devotion you black))
+    (let before (sum-over p (opponents) (life p)))
+    (together (for-each p (opponents) (lose-life p n)))
+    (gain-life you (- before (sum-over p (opponents) (life p))))))

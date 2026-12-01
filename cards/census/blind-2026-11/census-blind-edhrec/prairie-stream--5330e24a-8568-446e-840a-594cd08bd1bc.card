@@ -1,0 +1,10 @@
+(card "Prairie Stream"
+  (oracle-id "5330e24a-8568-446e-840a-594cd08bd1bc")
+  (types land)
+  (subtypes plains island)
+  ; ({T}: Add {W} or {U}.)
+  ; This land enters tapped unless you control two or more basic lands.
+  (static
+    (replace (enters _ (is this))
+      :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
+      (modify tapped))))

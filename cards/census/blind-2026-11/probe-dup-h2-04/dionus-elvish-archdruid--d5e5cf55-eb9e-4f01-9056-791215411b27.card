@@ -1,0 +1,13 @@
+(card "Dionus, Elvish Archdruid"
+  (oracle-id "d5e5cf55-eb9e-4f01-9056-791215411b27")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 3)
+  ; Elves you control have "Whenever this creature becomes tapped during your turn, untap it and put a +1/+1 counter on it. This ability triggers only once each turn."
+  (static
+    (affect (permanents (and (subtype elf) (controlled-by you)))
+      (add-ability (triggered (becomes-tapped _ (is this)) :once-each-turn :if (your-turn)
+          (untap this)
+          (put-counters this +1/+1 1))))))

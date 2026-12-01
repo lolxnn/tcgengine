@@ -1,0 +1,12 @@
+(card "Scrap Trawler"
+  (oracle-id "164f3f85-21fc-40b7-9871-4f303ba98428")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 3 2)
+  ; Whenever this creature dies or another artifact you control is put into a graveyard from the battlefield, return to your hand target artifact card in your graveyard with lesser mana value.
+  ; (The mana value of the artifact that was put there, as it last existed on the battlefield: ruling 2017-02-09.)
+  (triggered (moves x (or (is this) (and artifact other (controlled-by you)))
+      :from battlefield :to graveyard)
+    (target t (cards-in you graveyard (and artifact (mana-value < (mana-value x)))))
+    (move t :to hand)))

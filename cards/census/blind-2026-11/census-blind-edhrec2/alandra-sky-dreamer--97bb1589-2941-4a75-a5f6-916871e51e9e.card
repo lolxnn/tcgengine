@@ -1,0 +1,17 @@
+(card "Alandra, Sky Dreamer"
+  (oracle-id "97bb1589-2941-4a75-a5f6-916871e51e9e")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 4)
+  ; Whenever you draw your second card each turn, create a 2/2 blue Drake creature token with flying.
+  (triggered (draws you) :nth 2
+    (create-tokens 1
+      (token "Drake" (types creature) (subtypes drake) (colors blue) (pt 2 2) (keyword flying))))
+  ; Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand.
+  ; (X is locked in on resolution: ruling.)
+  (triggered (draws you) :nth 5
+    (let n (count (cards-in you hand)))
+    (effect :end-of-turn
+      (affect (permanents (or (is this) (and (subtype drake) (controlled-by you)))) (modify-pt n n)))))

@@ -1,0 +1,19 @@
+(card "Saw in Half"
+  (oracle-id "eea18c55-8695-4ba1-9b38-3e7638692f5f")
+  (cost {2}{B})
+  (types instant)
+  ; Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time.
+  ; (Dies: it must reach the graveyard, ruling. Power and toughness are as it last existed. Integer
+  ; division truncates: (n + 1) / 2 rounds a positive number up, n / 2 a negative one, and a power
+  ; may be negative, 107.1b.)
+  (spell
+    (target t creature-permanent)
+    (as d (destroy t))
+    (if (exists (objects graveyard (is d)))
+      (let p (power t))
+      (let q (/ (+ (toughness t) 1) 2))
+      (if (>= p 0)
+        (create-token-copy t :count 2 :under (controller-of t)
+          :except ((set-base-pt (/ (+ p 1) 2) q)))
+        :else (create-token-copy t :count 2 :under (controller-of t)
+          :except ((set-base-pt (/ p 2) q)))))))

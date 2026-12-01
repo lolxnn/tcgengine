@@ -1,0 +1,28 @@
+(card "Ugin, Eye of the Storms"
+  (oracle-id "5c58353a-fd60-4528-bf0d-669626cda0b2")
+  (cost {7})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ugin)
+  (loyalty 7)
+  ; When you cast this spell, exile up to one target permanent that's one or more colors.
+  (triggered (casts _ (is this)) :zone stack
+    (target t (permanents (not colorless)) :up-to 1)
+    (exile t))
+  ; Whenever you cast a colorless spell, exile up to one target permanent that's one or more colors.
+  (triggered (casts _ colorless :by you)
+    (target t (permanents (not colorless)) :up-to 1)
+    (exile t))
+  ; +2: You gain 3 life and draw a card.
+  (loyalty-ability +2
+    (gain-life you 3)
+    (draw you 1))
+  ; 0: Add {C}{C}{C}.
+  (loyalty-ability 0 (add-mana you {C}{C}{C}))
+  ; −11: Search your library for any number of colorless nonland cards, exile them, then shuffle. Until end of turn, you may cast those cards without paying their mana costs.
+  (loyalty-ability -11
+    (search c you library (and colorless (not land))
+      (count (cards-in you library (and colorless (not land)))))
+    (as e (exile c))
+    (shuffle you)
+    (effect :end-of-turn (affect e (may-play :free)))))

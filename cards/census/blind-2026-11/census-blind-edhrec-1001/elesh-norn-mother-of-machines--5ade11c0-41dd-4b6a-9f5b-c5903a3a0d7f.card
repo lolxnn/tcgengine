@@ -1,0 +1,13 @@
+(card "Elesh Norn, Mother of Machines"
+  (oracle-id "5ade11c0-41dd-4b6a-9f5b-c5903a3a0d7f")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 4 7)
+  ; Vigilance
+  (keyword vigilance)
+  ; If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static (trigger-mod (enters _) :of (permanents (controlled-by you)) (additional 1)))
+  ; Permanents entering don't cause abilities of permanents your opponents control to trigger.
+  (static (trigger-mod (enters _) :of (permanents (controlled-by (opponents))) (suppress))))

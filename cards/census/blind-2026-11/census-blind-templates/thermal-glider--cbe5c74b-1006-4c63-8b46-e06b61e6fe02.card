@@ -1,0 +1,9 @@
+(card "Thermal Glider"
+  (oracle-id "cbe5c74b-1006-4c63-8b46-e06b61e6fe02")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human rebel)
+  (pt 2 1)
+  ; Flying, protection from red
+  (keyword flying)
+  (static (affect this (protection (color red)))))

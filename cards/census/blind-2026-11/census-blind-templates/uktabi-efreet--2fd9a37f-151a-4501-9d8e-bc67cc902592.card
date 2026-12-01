@@ -1,0 +1,8 @@
+(card "Uktabi Efreet"
+  (oracle-id "2fd9a37f-151a-4501-9d8e-bc67cc902592")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes efreet)
+  (pt 5 4)
+  ; Cumulative upkeep {G}
+  (keyword cumulative-upkeep {G}))

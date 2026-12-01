@@ -1,0 +1,11 @@
+(card "Combustion Technique"
+  (oracle-id "522a04ff-cbfe-47b0-bd29-ef6fc27a6905")
+  (cost {1}{R})
+  (types instant)
+  (subtypes lesson)
+  ; Combustion Technique deals damage equal to 2 plus the number of Lesson cards in your graveyard to target creature. If that creature would die this turn, exile it instead.
+  (spell
+    (target t creature-permanent)
+    (damage this (+ 2 (count (cards-in you graveyard (subtype lesson)))) t)
+    (effect :end-of-turn
+      (replace (moves h (and (is t) creature) :from battlefield :to graveyard) (instead (exile h))))))

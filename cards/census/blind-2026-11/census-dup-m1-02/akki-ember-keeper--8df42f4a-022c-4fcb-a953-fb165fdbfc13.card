@@ -1,0 +1,9 @@
+(card "Akki Ember-Keeper"
+  (oracle-id "8df42f4a-022c-4fcb-a953-fb165fdbfc13")
+  (cost {1}{R})
+  (types enchantment creature)
+  (subtypes goblin warrior)
+  (pt 2 1)
+  ; Whenever a nontoken modified creature you control dies, create a 1/1 colorless Spirit creature token.
+  (triggered (dies _ (and creature (not token) modified (controlled-by you)))
+    (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)))))

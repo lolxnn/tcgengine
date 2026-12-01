@@ -1,0 +1,10 @@
+(card "Kathari Screecher"
+  (oracle-id "fb51bafe-5a70-4910-a42e-ef75d9dd2f0a")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Unearth {2}{U}
+  (keyword unearth {2}{U}))

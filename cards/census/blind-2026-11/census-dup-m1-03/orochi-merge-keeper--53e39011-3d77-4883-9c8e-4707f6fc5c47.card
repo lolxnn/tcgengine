@@ -1,0 +1,11 @@
+(card "Orochi Merge-Keeper"
+  (oracle-id "53e39011-3d77-4883-9c8e-4707f6fc5c47")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake druid)
+  (pt 1 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; As long as this creature is modified, it has "{T}: Add {G}{G}."
+  (static :if (holds this modified)
+    (affect this (add-ability (activated (cost (tap)) (add-mana you {G}{G}))))))

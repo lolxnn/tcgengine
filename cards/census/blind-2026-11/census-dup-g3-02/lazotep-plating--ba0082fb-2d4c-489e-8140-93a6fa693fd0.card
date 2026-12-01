@@ -1,0 +1,10 @@
+(card "Lazotep Plating"
+  (oracle-id "ba0082fb-2d4c-489e-8140-93a6fa693fd0")
+  (cost {1}{U})
+  (types instant)
+  ; Amass Zombies 1.
+  ; You and permanents you control gain hexproof until end of turn.
+  (spell
+    (amass you zombie 1)
+    (effect :end-of-turn (affect you (hexproof))
+      (affect (permanents (controlled-by you)) (add-ability (keyword hexproof))))))

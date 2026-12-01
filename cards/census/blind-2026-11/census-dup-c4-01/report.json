@@ -1,0 +1,31 @@
+{
+ "written": [
+  "agent-of-the-iron-throne--325032d5-c452-4454-8976-82f86fee5ab8",
+  "alharu-solemn-ritualist--c8deef08-fcf2-41e1-8aeb-aa4e0af147ca",
+  "alisaie-leveilleur--4bd1d079-314e-4fb5-9b43-c9c83e5528bc",
+  "biowaste-blob--7fa8647a-7668-4db9-a77d-87e004b160e1",
+  "codsworth-handy-helper--f496ff42-3644-494a-9f21-27f781ee880b",
+  "far-traveler--b9432430-df01-497d-b025-7576dce830e4",
+  "kamber-the-plunderer--0b620775-70a5-4423-8453-e403a5b79554",
+  "majestic-genesis--15039c85-31e2-4a2b-82f8-2f8270ff9a00",
+  "nahiri-the-lithomancer--a554aa2c-d947-4fc6-929d-d5891f467615",
+  "sivriss-nightmare-speaker--ed15a3c4-110e-4f08-bf09-fabbf5b4eeb9"
+ ],
+ "not_written": [
+  {
+   "stem": "vhal-candlekeep-researcher--7253e7d1-b1df-4637-bf64-850be7fa5188",
+   "why": "Needs a spending restriction \"cannot be spent to cast spells from your hand\": no predicate for the zone a spell was cast from (only the casts event pattern has :from)."
+  }
+ ],
+ "doubts": [
+  "Biowaste Blob / Codsworth: \"a commander\" read as any player commander (matches Deadly Rollick convention), not only mine.",
+  "Alisaie: second-spell discount as (static :if (= (this-turn (casts s any :by you)) 1) (cost-reduction ... 2)); relies on a spell being cast not yet counted among casts.",
+  "Alharu: \"with a +1/+1 counter\" via (counters +1/+1 >= 1) in the dies pattern, assumes last-known information.",
+  "Sivriss: sacrifice cost (or (and creature other) artifact) so it can sacrifice itself if an artifact; mill/return via (as milled (mill you 1)) inside for-each opponent with unless-pays.",
+  "Kamber: Blood token written inline (no prelude verb).",
+  "Far Traveler: exile then (move x :to battlefield) with no :under, so owner controls; up to one target.",
+  "Nahiri: -2 chooses up to 1 from union of hand and graveyard equipment; Stoneforged Blade token carries equip {0} as a sorcery-speed attach ability; +2 attach is optional via choose :up-to 1.",
+  "Majestic Genesis: permanent card = or of the six permanent types; rest = library cards of the revealed set after the chosen are moved.",
+  "Agent of the Iron Throne: moves pattern from battlefield to graveyard for artifact or creature (tokens included)."
+ ]
+}

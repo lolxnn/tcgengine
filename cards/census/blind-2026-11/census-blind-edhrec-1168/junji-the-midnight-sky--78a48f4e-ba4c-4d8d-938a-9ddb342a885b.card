@@ -1,0 +1,24 @@
+(card "Junji, the Midnight Sky"
+  (oracle-id "78a48f4e-ba4c-4d8d-938a-9ddb342a885b")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 5 5)
+  ; Flying, menace
+  (keyword flying)
+  (keyword menace)
+  ; When Junji dies, choose one —
+  ; • Each opponent discards two cards and loses 2 life.
+  ; • Put target non-Dragon creature card from a graveyard onto the battlefield under your control. You lose 2 life.
+  (triggered (dies _ (is this))
+    (choose-one (mode
+        (together
+          (for-each p (opponents)
+            (choose cs (cards-in p hand) :by p :count 2)
+            (discard cs)))
+        (together (for-each p (opponents) (lose-life p 2))))
+      (mode
+        (target t (cards-in (players) graveyard (and creature (not (subtype dragon)))))
+        (move t :to battlefield :under you)
+        (lose-life you 2)))))

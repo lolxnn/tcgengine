@@ -1,0 +1,9 @@
+(card "Ihsan's Shade"
+  (oracle-id "5eb29367-4ec3-4bd2-887e-13eeeecae8fa")
+  (cost {3}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes shade knight)
+  (pt 5 5)
+  ; Protection from white
+  (static (affect this (protection (color white)))))

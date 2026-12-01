@@ -1,0 +1,11 @@
+(card "Raised by Giants"
+  (oracle-id "1682cf24-17a3-49ad-8b6f-9b7f13ebf53c")
+  (cost {5}{G})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have base power and toughness 10/10 and are Giants in addition to their other types.
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (set-base-pt 10 10)
+      (add-subtypes giant))))

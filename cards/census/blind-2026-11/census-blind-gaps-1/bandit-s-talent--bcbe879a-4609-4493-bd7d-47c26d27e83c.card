@@ -1,0 +1,29 @@
+(card "Bandit's Talent"
+  (oracle-id "bcbe879a-4609-4493-bd7d-47c26d27e83c")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes class)
+  ; When this Class enters, each opponent discards two cards unless they discard a nonland card.
+  ; (101.4: every opponent chooses, in turn order; then they discard at once.)
+  (triggered (enters _ (is this))
+    (as chosen
+      (for-each o (opponents)
+        (choose d (cards-in o hand (not land)) :by o :up-to 1 :hidden)
+        (if (exists d)
+          (yield d)
+          :else (choose e (cards-in o hand) :by o :count 2 :hidden)
+          (yield e))))
+    (discard (objects hand (is chosen))))
+  ; {B}: Level 2
+  ; At the beginning of each opponent's upkeep, if that player has one or fewer cards in hand, they lose 2 life.
+  (class-level 2 (cost {B})
+    (triggered (step-begins upkeep :of (opponents))
+      :if (<= (count (cards-in (active-player) hand)) 1)
+      (lose-life (active-player) 2)))
+  ; {3}{B}: Level 3
+  ; At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.
+  (class-level 3 (cost {3}{B})
+    (triggered (step-begins draw :of you)
+      (draw you
+        (sum-over p (opponents)
+          (count (when (<= (count (cards-in p hand)) 1) (except (players) (except (players) p)))))))))

@@ -1,0 +1,25 @@
+(card "Freyalise, Llanowar's Fury"
+  (oracle-id "659dfdbf-5e9d-4828-a967-348cb3bcf05a")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes freyalise)
+  (loyalty 3)
+  ; +2: Create a 1/1 green Elf Druid creature token with "{T}: Add {G}."
+  (loyalty-ability +2
+    (create-tokens 1
+      (token "Elf Druid"
+        (types creature)
+        (subtypes elf druid)
+        (colors green)
+        (pt 1 1)
+        (activated (cost (tap)) (add-mana you {G})))))
+  ; −2: Destroy target artifact or enchantment.
+  (loyalty-ability -2
+    (target t (permanents (or artifact enchantment)))
+    (destroy t))
+  ; −6: Draw a card for each green creature you control.
+  (loyalty-ability -6
+    (draw you (count (permanents (and creature (color green) (controlled-by you))))))
+  ; Freyalise, Llanowar's Fury can be your commander.
+  (keyword can-be-your-commander))

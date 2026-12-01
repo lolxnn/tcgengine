@@ -1,0 +1,15 @@
+(card "Massacre Girl"
+  (oracle-id "63e6cb7d-cc27-4200-85fc-ff6472318c1a")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 4 4)
+  ; Menace
+  (keyword menace)
+  ; When Massacre Girl enters, each other creature gets -1/-1 until end of turn. Whenever a creature dies this turn, each creature other than Massacre Girl gets -1/-1 until end of turn.
+  (triggered (enters _ (is this))
+    (effect :end-of-turn (affect (permanents (and creature other)) (modify-pt -1 -1)))
+    (delayed (dies _ creature)
+      :this-turn
+      (effect :end-of-turn (affect (permanents (and creature other)) (modify-pt -1 -1))))))

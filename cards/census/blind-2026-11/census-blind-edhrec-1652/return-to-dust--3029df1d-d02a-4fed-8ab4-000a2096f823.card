@@ -1,0 +1,21 @@
+(card "Return to Dust"
+  (oracle-id "3029df1d-d02a-4fed-8ab4-000a2096f823")
+  (cost {2}{W}{W})
+  (types instant)
+  ; Exile target artifact or enchantment. If you cast this spell during your main phase, you may exile up to one other target artifact or enchantment.
+  ; (The second target may always be chosen, ruling. A spell cast during a main phase resolves in
+  ; it, 500.2; a copy wasn't cast, so it has no cast zone and exiles only the first: ruling.)
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (target u (permanents (or artifact enchantment)) :up-to 1 :other-than t)
+    (exile t)
+    (if (and (your-turn)
+        (or (during precombat-main) (during postcombat-main))
+        (holds this
+          (or (cast-from hand)
+            (cast-from graveyard)
+            (cast-from exile)
+            (cast-from library)
+            (cast-from command)))
+        (exists u))
+      (may :by you (exile u)))))

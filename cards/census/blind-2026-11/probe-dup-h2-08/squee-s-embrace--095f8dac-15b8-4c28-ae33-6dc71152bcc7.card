@@ -1,0 +1,12 @@
+(card "Squee's Embrace"
+  (oracle-id "095f8dac-15b8-4c28-ae33-6dc71152bcc7")
+  (cost {R}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2)))
+  ; When enchanted creature dies, return that card to its owner's hand.
+  ; The card it became in the graveyard (400.7, 603.10a leaves-the-battlefield look-back).
+  (triggered (dies d (is (enchanted))) (move (new-object d) :to hand)))

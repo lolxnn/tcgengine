@@ -1,0 +1,17 @@
+(card "Keskit, the Flesh Sculptor"
+  (oracle-id "e665acb1-a839-46c6-b5ae-ad189213bee4")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian human artificer)
+  (pt 1 3)
+  ; {T}, Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard.
+  (activated (cost (tap)
+      (sacrifice _ (permanents (and (or artifact creature) other (controlled-by you))) :count 3))
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose h (objects library (is top)) :by you :count 2)
+    (move h :to hand)
+    (move (objects library (is top)) :to graveyard))
+  ; Partner
+  (keyword partner))

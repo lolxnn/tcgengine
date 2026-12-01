@@ -1,0 +1,16 @@
+(card "Bebop, Skull & Crossbones"
+  (oracle-id "59a405d7-2f28-41b8-a5bb-011f45a5fdf2")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes boar mutant)
+  (pt 2 1)
+  ; Partner with Rocksteady, Mutant Marauder (When this creature enters, target player may put Rocksteady into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Rocksteady, Mutant Marauder"))
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever Bebop deals combat damage to a player, you may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (let n (counters this any))
+    (as drew (may :by you (draw you n)))
+    (if drew (lose-life you n))))

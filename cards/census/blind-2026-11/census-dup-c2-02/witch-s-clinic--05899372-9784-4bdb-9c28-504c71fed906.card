@@ -1,0 +1,9 @@
+(card "Witch's Clinic"
+  (oracle-id "05899372-9784-4bdb-9c28-504c71fed906")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Target commander gains lifelink until end of turn.
+  (activated (cost {2} (tap))
+    (target t (permanents commander))
+    (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))

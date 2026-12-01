@@ -1,0 +1,11 @@
+{"written": ["unstable-molecule-suit--2bc0821a-5a8f-465d-8532-3fb5c5d11d8f","next-of-kin--5b079914-1302-40b5-8060-7c3e5b6e9eae","pako-arcane-retriever--680a3e17-5144-4e97-bc59-9f5fc3ad6514","gut-true-soul-zealot--60e7130a-d321-4e50-93a4-999013c76054","w-kabi-shield-of-the-nation--66950068-adf4-42d7-ad72-fdb4a0e58922","yannik-scavenging-sentinel--81ab8947-8046-4944-ae58-006a6eefa08a","cultist-of-the-absolute--bdc2a72a-f1c0-4e67-8e86-1121a4000537","cloudkill--1941239b-e131-4bde-b493-1c8c805b6a3c"],
+"not_written": [{"stem":"nyssa-of-traken--07802bd6-29ca-40c5-beba-c2baf7a92555","why":"'tap up to that many target creatures' needs a computed target count; the compiler only accepts a literal number for :up-to/:count (it rejects computed counts). Writing :any-number would be inexact."}],
+"doubts": [
+"Cloudkill: while searching for how to write a max, one rg run (checking existing '(- 0 n)' phrasing) printed one line of cards/oracle/cloudkill--*.card (the effect line). My file was already written; same shape. Commander set is union of battlefield and (objects command ...) commanders I own.",
+"Pako: for-each player exiles that player's top card, puts fetch counter, adds a +1/+1 counter on Pako if noncreature; per-player rather than one simultaneous exile, so counters on Pako accumulate as each card is exiled.",
+"Yannik: X is captured with (let n (power c)) before exile-until, guarded by Yannik being on the battlefield; if no other creature is chosen, the reflexive still may fire with n unset/0. Not sure exile-until result gating is as exact as 'when you do'.",
+"Gut: 'Whenever you attack' read as one-or-more (attacks x (controlled-by you)); sacrifice filter (or (and creature other) artifact) so Gut can sacrifice herself only if an artifact.",
+"W'Kabi: 'your commander' read as commander owned and controlled by you, trigger once per declaration via one-or-more; intervening if checks artifact with MV>=4 you control.",
+"Next of Kin: 'lesser mana value' uses (mana-value d) of the died creature as it is in the graveyard (not last-known info); aura returns via move (new-object this) then attach to chosen creature at next end step; command-zone option is (objects command creature owned-by you).",
+"Cultist: granted upkeep trigger uses :of you with the granted-to controller; ward granted as (keyword ward (cost (pay-life 3)))."
+]}

@@ -1,0 +1,20 @@
+(card "Talion, the Kindly Lord"
+  (oracle-id "a019e34d-00c4-4687-9d41-fe550bf1dbdc")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes faerie noble)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; As Talion enters, choose a number between 1 and 10.
+  (static
+    (replace (enters _ (is this)) (as-enters (choose-number k :by you :max 9) (remember (+ k 1)))))
+  ; Whenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card.
+  ; (With no number chosen, it never triggers.)
+  (triggered (casts _ (or (mana-value = (chosen)) (power = (chosen)) (toughness = (chosen)))
+      :by (opponents)
+      :caster p)
+    :if (> (chosen) 0)
+    (lose-life p 2)
+    (draw you 1)))

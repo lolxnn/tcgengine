@@ -1,0 +1,12 @@
+(card "Trygon Prime"
+  (oracle-id "6b2d1d7b-a4b4-46c3-a50b-df7e60f39ee2")
+  (cost {2}{G}{U})
+  (types creature)
+  (subtypes tyranid)
+  (pt 4 4)
+  ; Subterranean Assault — Whenever this creature attacks, put a +1/+1 counter on it and a +1/+1 counter on up to one other target attacking creature. That creature can't be blocked this turn.
+  (triggered (attacks _ (is this))
+    (target ts (permanents (and creature attacking other)) :up-to 1)
+    (put-counters this +1/+1 1)
+    (put-counters ts +1/+1 1)
+    (effect :end-of-turn (affect ts (unblockable)))))

@@ -1,0 +1,17 @@
+(card "Oloro, Ageless Ascetic"
+  (oracle-id "620ff5f2-7d3f-467f-943d-3b62c2135023")
+  (cost {3}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes giant soldier)
+  (pt 4 5)
+  ; At the beginning of your upkeep, you gain 2 life.
+  (triggered (step-begins upkeep :of you) (gain-life you 2))
+  ; Whenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.
+  (triggered (gains-life you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (draw you 1)
+      (for-each o (opponents) (lose-life o 1))))
+  ; At the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life.
+  (triggered (step-begins upkeep :of you) :zone command (gain-life you 2)))

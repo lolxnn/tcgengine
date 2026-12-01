@@ -1,0 +1,11 @@
+(card "Gods Willing"
+  (oracle-id "48e603a2-b965-4fbc-ad57-4388bce5ac8b")
+  (cost {W})
+  (types instant)
+  ; Target creature you control gains protection from the color of your choice until end of turn.
+  ; Scry 1.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (choose-color c :by you)
+    (effect :end-of-turn (affect t (protection (color-is c))))
+    (scry you 1)))

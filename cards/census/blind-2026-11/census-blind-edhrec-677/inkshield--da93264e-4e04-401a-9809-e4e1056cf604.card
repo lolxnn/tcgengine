@@ -1,0 +1,15 @@
+(card "Inkshield"
+  (oracle-id "da93264e-4e04-401a-9809-e4e1056cf604")
+  (cost {3}{W}{B})
+  (types instant)
+  ; Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a 2/1 white and black Inkling creature token with flying.
+  (spell
+    (effect :end-of-turn
+      (prevent (dealt-damage :to-player (_ you) :combat)
+        :then (create-tokens prevented
+          (token "Inkling"
+            (types creature)
+            (subtypes inkling)
+            (colors white black)
+            (pt 2 1)
+            (keyword flying)))))))

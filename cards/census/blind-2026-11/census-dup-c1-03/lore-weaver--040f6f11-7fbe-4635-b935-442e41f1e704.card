@@ -1,0 +1,12 @@
+(card "Lore Weaver"
+  (oracle-id "040f6f11-7fbe-4635-b935-442e41f1e704")
+  (cost {3}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Partner with Ley Weaver
+  (keyword partner-with (name "Ley Weaver"))
+  ; {5}{U}{U}: Target player draws two cards.
+  (activated (cost {5}{U}{U})
+    (target p (players))
+    (draw p 2)))

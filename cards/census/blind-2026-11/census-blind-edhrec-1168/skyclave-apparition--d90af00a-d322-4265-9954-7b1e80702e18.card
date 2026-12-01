@@ -1,0 +1,23 @@
+(card "Skyclave Apparition"
+  (oracle-id "d90af00a-d322-4265-9954-7b1e80702e18")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes kor spirit)
+  (pt 2 2)
+  ; When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less.
+  (triggered (enters _ (is this))
+    (target t (permanents (and (not land) (not token) (not (controlled-by you)) (mana-value <= 4)))
+      :up-to 1)
+    (exile-linked t))
+  ; When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.
+  ; (Several exiled cards: each of their owners creates a token of the total mana value, 607.3 and
+  ; ruling.)
+  (triggered (moves _ (is this) :from battlefield)
+    (let cards (objects exile (is (linked))))
+    (let n (sum-over e cards (mana-value e)))
+    (together
+      (for-each q (players)
+        (if (exists (objects exile (and (is cards) (owned-by q))))
+          (create-tokens 1 (token "Illusion" (types creature) (subtypes illusion) (colors blue))
+            :pt (n n)
+            :under q))))))

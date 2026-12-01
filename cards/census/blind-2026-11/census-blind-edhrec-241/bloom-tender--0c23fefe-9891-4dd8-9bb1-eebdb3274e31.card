@@ -1,0 +1,14 @@
+(card "Bloom Tender"
+  (oracle-id "0c23fefe-9891-4dd8-9bb1-eebdb3274e31")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Vivid — {T}: For each color among permanents you control, add one mana of that color.
+  ; (Each color once if any permanent has it, otherwise not at all: the largest of no ones is 0.)
+  (activated (cost (tap))
+    (add-mana you {W} :times (max-over _ (permanents (and (color white) (controlled-by you))) 1))
+    (add-mana you {U} :times (max-over _ (permanents (and (color blue) (controlled-by you))) 1))
+    (add-mana you {B} :times (max-over _ (permanents (and (color black) (controlled-by you))) 1))
+    (add-mana you {R} :times (max-over _ (permanents (and (color red) (controlled-by you))) 1))
+    (add-mana you {G} :times (max-over _ (permanents (and (color green) (controlled-by you))) 1))))

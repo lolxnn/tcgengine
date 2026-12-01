@@ -1,0 +1,18 @@
+(card "Nautiloid Ship"
+  (oracle-id "613a8774-165e-4cf6-ad43-124f9ffc9980")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this Vehicle enters, exile target player's graveyard.
+  (triggered (enters _ (is this))
+    (target p (players))
+    (exile-linked (cards-in p graveyard)))
+  ; Whenever this Vehicle deals combat damage to a player, you may put a creature card exiled with this Vehicle onto the battlefield under your control.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (choose c (objects exile (and (is (linked)) creature)) :by you :up-to 1)
+    (move c :to battlefield :under you))
+  ; Crew 3
+  (keyword crew 3))

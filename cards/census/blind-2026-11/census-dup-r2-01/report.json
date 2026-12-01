@@ -1,0 +1,16 @@
+{
+ "written": [
+  "beetle-legacy-criminal--87972de1-c1d7-408e-8d56-995590f639b8",
+  "coffin-puppets--e49771ab-cabb-4a5f-aef3-a0ac8147e6bf",
+  "crypt-of-the-eternals--cc78776b-822b-4f11-8982-0805a25a9d36",
+  "metamorphose--77d6c141-5670-4120-9346-dc2fdcb66e50",
+  "sarkhan-the-masterless--67dbc5dd-6d05-43e7-83f7-70e10eb54807"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Sarkhan: attacks trigger uses :defender (p you) :or-planeswalkers for 'you or a planeswalker you control'; +1 uses set-types creature + set-subtypes dragon (loses planeswalker type and Sarkhan subtype per ruling), set-colors red, base 4/4 and flying, applied to the set of planeswalkers at resolution",
+  "Metamorphose: opponent captured as controller-of target before the move; 'may' expressed as :up-to 1 choice; card enters under its owner's control (same player)",
+  "Coffin Puppets: swamp checked as an :if on activation (not a cost), sacrifice two lands cost uses :count 2 with any lands you control",
+  "Beetle: sorcery timing and exile-from-graveyard as cost; flying effect on the same target"
+ ]
+}

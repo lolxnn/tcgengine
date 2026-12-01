@@ -1,0 +1,12 @@
+(card "Excise the Imperfect"
+  (oracle-id "d3264482-2a5a-45e8-987f-593b8aceac12")
+  (cost {1}{W}{W})
+  (types instant)
+  ; Exile target nonland permanent. Its controller incubates X, where X is its mana value.
+  ; (Its controller and mana value as it last was on the battlefield.)
+  (spell
+    (target t (permanents (not land)))
+    (let o (controller-of t))
+    (let n (mana-value t))
+    (exile t)
+    (incubate o n)))

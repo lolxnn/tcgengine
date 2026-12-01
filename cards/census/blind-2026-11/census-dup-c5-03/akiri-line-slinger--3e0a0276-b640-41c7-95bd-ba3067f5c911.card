@@ -1,0 +1,14 @@
+(card "Akiri, Line-Slinger"
+  (oracle-id "3e0a0276-b640-41c7-95bd-ba3067f5c911")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kor soldier ally)
+  (pt 0 3)
+  ; First strike, vigilance
+  (keyword first-strike)
+  (keyword vigilance)
+  ; Akiri gets +1/+0 for each artifact you control.
+  (static (affect this (modify-pt (count (permanents (and artifact (controlled-by you)))) 0)))
+  ; Partner
+  (keyword partner))

@@ -1,0 +1,21 @@
+(card "Tataru Taru"
+  (oracle-id "70dd5013-f18f-4501-882f-70590c424e20")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf advisor)
+  (pt 0 3)
+  ; When Tataru Taru enters, you draw a card and target opponent may draw a card.
+  (triggered (enters _ (is this))
+    (target o (opponents))
+    (draw you 1)
+    (may :by o (draw o 1)))
+  ; Scions' Secretary — Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.
+  (triggered (draws p (opponents)) :once-each-turn :if (exists (except p (active-player)))
+    (create-tokens 1
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

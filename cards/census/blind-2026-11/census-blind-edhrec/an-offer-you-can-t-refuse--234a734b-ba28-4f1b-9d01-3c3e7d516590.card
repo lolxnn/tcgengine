@@ -1,0 +1,16 @@
+(card "An Offer You Can't Refuse"
+  (oracle-id "234a734b-ba28-4f1b-9d01-3c3e7d516590")
+  (cost {U})
+  (types instant)
+  ; Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (target t (spells (not creature)))
+    (let p (controller-of t))
+    (counter t)
+    (create-tokens 2
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :under p)))

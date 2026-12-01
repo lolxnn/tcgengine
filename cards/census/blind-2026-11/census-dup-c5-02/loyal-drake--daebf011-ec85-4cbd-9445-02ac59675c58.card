@@ -1,0 +1,12 @@
+(card "Loyal Drake"
+  (oracle-id "daebf011-ec85-4cbd-9445-02ac59675c58")
+  (cost {2}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Lieutenant — At the beginning of combat on your turn, if you control your commander, draw a card.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (draw you 1)))

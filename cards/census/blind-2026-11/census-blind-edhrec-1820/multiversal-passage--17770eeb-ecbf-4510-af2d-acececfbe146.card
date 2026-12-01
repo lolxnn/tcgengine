@@ -1,0 +1,19 @@
+(card "Multiversal Passage"
+  (oracle-id "17770eeb-ecbf-4510-af2d-acececfbe146")
+  (types land)
+  ; As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.
+  ; (The choice is a number, in the order of 305.6: 0 Plains, 1 Island, 2 Swamp, 3 Mountain,
+  ; 4 Forest. One more than it is remembered: no choice made is 0.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :max 4)
+        (remember (+ k 1))
+        (as paid (pay (cost (pay-life 2)) :by you :optional))
+        (if (not paid) (enter-tapped)))))
+  ; This land is the chosen type.
+  (static :if (= (chosen) 1) (affect this (set-subtypes plains)))
+  (static :if (= (chosen) 2) (affect this (set-subtypes island)))
+  (static :if (= (chosen) 3) (affect this (set-subtypes swamp)))
+  (static :if (= (chosen) 4) (affect this (set-subtypes mountain)))
+  (static :if (= (chosen) 5) (affect this (set-subtypes forest))))

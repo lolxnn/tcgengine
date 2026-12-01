@@ -1,0 +1,18 @@
+(card "Armix, Filigree Thrasher"
+  (oracle-id "a1464164-fbda-43b5-988e-6e1da9bd9eef")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 2)
+  ; Whenever Armix attacks, you may discard a card. When you do, target creature defending player controls gets -X/-X until end of turn, where X is the number of artifacts you control plus the number of artifact cards in your graveyard.
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (and creature (controlled-by (defending-player)))))
+        (let n
+          (+ (count (permanents (and artifact (controlled-by you))))
+            (count (cards-in you graveyard artifact))))
+        (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n)))))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

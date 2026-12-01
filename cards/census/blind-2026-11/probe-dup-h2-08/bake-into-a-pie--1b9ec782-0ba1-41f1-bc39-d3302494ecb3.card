@@ -1,0 +1,14 @@
+(card "Bake into a Pie"
+  (oracle-id "1b9ec782-0ba1-41f1-bc39-d3302494ecb3")
+  (cost {2}{B}{B})
+  (types instant)
+  ; Destroy target creature. Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (spell
+    (target t (permanents creature))
+    (destroy t)
+    ; 111.10b: a Food is a colorless Food artifact token with "{2}, {T}, Sacrifice this token: You gain 3 life."
+    (create-tokens 1
+      (token "Food"
+        (types artifact)
+        (subtypes food)
+        (activated (cost {2} (tap) (sacrifice _ (permanents (is this)))) (gain-life you 3))))))

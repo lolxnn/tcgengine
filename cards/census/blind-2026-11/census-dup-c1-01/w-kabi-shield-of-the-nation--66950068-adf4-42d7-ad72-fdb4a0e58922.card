@@ -1,0 +1,14 @@
+(card "W'Kabi, Shield of the Nation"
+  (oracle-id "66950068-adf4-42d7-ad72-fdb4a0e58922")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior hero)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.
+  (triggered (one-or-more (attacks _ (and commander (owned-by you) (controlled-by you))))
+    :if (> (count (permanents (and artifact (controlled-by you) (mana-value >= 4)))) 0)
+    (create-tokens 1
+      (token "Rhino" (types creature) (subtypes rhino) (colors green) (pt 4 4) (keyword trample)))))

@@ -1,0 +1,18 @@
+(card "Terastodon"
+  (oracle-id "17975a20-2c13-4325-be1e-0bcda5063a2d")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes elephant)
+  (pt 9 9)
+  ; When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.
+  ; (Its controller: as it last existed on the battlefield, 608.2h.)
+  (triggered (enters _ (is this))
+    (target ts (permanents (not creature)) :up-to 3)
+    (may :by you
+      (as d (destroy ts))
+      (together
+        (for-each k ts
+          (if (exists (objects graveyard (and (is d) (is (new-object k)))))
+            (create-tokens 1
+              (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3))
+              :under (controller-of k))))))))

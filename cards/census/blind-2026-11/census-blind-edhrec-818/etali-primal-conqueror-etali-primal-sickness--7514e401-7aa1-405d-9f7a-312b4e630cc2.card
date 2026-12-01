@@ -1,0 +1,31 @@
+(card "Etali, Primal Conqueror"
+  (oracle-id "7514e401-7aa1-405d-9f7a-312b4e630cc2")
+  (cost {5}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dinosaur)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; When Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.
+  ; (The spells are cast one at a time during the resolution, in any order: one chance per nonland
+  ; card, each among the cards still in exile. A card is cast, never played as a land.)
+  (triggered (enters _ (is this))
+    (as ex (together (for-each p (players) (exile (library-until p (not land))))))
+    (for-each _ (count (objects exile (and (is ex) (not land))))
+      (choose c (objects exile (and (is ex) (not land) (as-spell any))) :by you :up-to 1)
+      (for-each o c (play-free o :as-spell any))))
+  ; {9}{G/P}: Transform Etali. Activate only as a sorcery.
+  (activated (cost {9}{G/P}) :sorcery (transform this))
+  (back-face "Etali, Primal Sickness"
+    (supertypes legendary)
+    (types creature)
+    (subtypes phyrexian elder dinosaur)
+    (colors red green)
+    (pt 11 11)
+    ; Trample, indestructible
+    (keyword trample)
+    (keyword indestructible)
+    ; Whenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)
+    (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
+      (put-counters p poison n))))

@@ -1,0 +1,29 @@
+(card "Gluntch, the Bestower"
+  (oracle-id "0222dc7c-459b-4909-a037-72b2eb248599")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes jellyfish)
+  (pt 0 5)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, choose a player. They put two +1/+1 counters on a creature they control. Choose a second player to draw a card. Then choose a third player to create two Treasure tokens.
+  ; (The three players are different; with two players there is no third: ruling.)
+  (triggered (step-begins end :of you)
+    (choose-player p1 (players) :by you)
+    (choose c (permanents (and creature (controlled-by p1))) :by p1)
+    (put-counters c +1/+1 2 :by p1)
+    (let rest (except (players) p1))
+    (if (exists rest)
+      (choose-player p2 rest :by you)
+      (draw p2 1)
+      (let others (except rest p2))
+      (if (exists others)
+        (choose-player p3 others :by you)
+        (create-tokens 2
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice _ (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
+          :under p3)))))

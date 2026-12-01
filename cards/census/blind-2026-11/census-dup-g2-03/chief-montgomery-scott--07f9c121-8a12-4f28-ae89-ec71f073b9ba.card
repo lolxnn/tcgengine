@@ -1,0 +1,17 @@
+(card "Chief Montgomery Scott"
+  (oracle-id "07f9c121-8a12-4f28-ae89-ec71f073b9ba")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 3 3)
+  ; Strange new worlds — {6}, {T}: You may put a creature or Spacecraft card from your hand onto the battlefield. It enters with X additional +1/+1 counters on it if it's a creature and X additional charge counters on it if it's a Spacecraft, where X is the number of differently named lands you control.
+  (activated (cost {6} (tap))
+    (may :by you
+      (choose c (cards-in you hand (or creature (subtype spacecraft))) :by you)
+      (let n (names-among (permanents (and land (controlled-by you)))))
+      (if (holds c creature)
+        (effect (:next-time) (replace (enters _ (is c)) (modify (with-counters +1/+1 n)))))
+      (if (holds c (subtype spacecraft))
+        (effect (:next-time) (replace (enters _ (is c)) (modify (with-counters charge n)))))
+      (move c :to battlefield))))

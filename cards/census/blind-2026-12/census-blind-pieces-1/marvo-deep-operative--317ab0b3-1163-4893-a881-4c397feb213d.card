@@ -1,0 +1,14 @@
+(card "Marvo, Deep Operative"
+  (oracle-id "317ab0b3-1163-4893-a881-4c397feb213d")
+  (cost {3}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes octopus rogue)
+  (pt 1 8)
+  ; Whenever Marvo attacks, clash with defending player.
+  (triggered (attacks x (is this)) (clash-with won you (defending-player x)))
+  ; Whenever you win a clash, draw a card. Then you may cast a spell from your hand with mana value 8 or less without paying its mana cost.
+  (triggered (acts you :action won-clash)
+    (draw you 1)
+    (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= 8)))) :by you :up-to 1)
+    (for-each o c (may :by you (play-free o :as-spell (mana-value <= 8))))))

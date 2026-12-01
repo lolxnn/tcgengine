@@ -1,0 +1,20 @@
+(card "Athreos, Shroud-Veiled"
+  (oracle-id "9aacc1ce-8d0d-4a24-9a15-74635f2f127d")
+  (cost {4}{W}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 4 7)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to white and black is less than seven, Athreos isn't a creature.
+  (static :if (< (devotion you white black) 7) (affect this (set-types enchantment)))
+  ; At the beginning of your end step, put a coin counter on another target creature.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature other)))
+    (put-counters t coin 1))
+  ; Whenever a creature with a coin counter on it dies or is put into exile, return that card to the battlefield under your control.
+  ; (Two abilities, one per destination: one event never matches both.)
+  (triggered (dies x (and creature (counters coin >= 1))) (move x :to battlefield :under you))
+  (triggered (moves x (and creature (counters coin >= 1)) :from battlefield :to exile)
+    (move x :to battlefield :under you)))

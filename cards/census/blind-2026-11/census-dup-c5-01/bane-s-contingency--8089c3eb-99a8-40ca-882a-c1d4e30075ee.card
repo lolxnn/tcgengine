@@ -1,0 +1,13 @@
+(card "Bane's Contingency"
+  (oracle-id "8089c3eb-99a8-40ca-882a-c1d4e30075ee")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. If that spell targets a commander you control, instead counter that spell, scry 2, then draw a card.
+  ; (A commander you control is a permanent on the battlefield, ruling.)
+  (spell
+    (target t (spells any))
+    (let hit (holds t (targets (and (in-zone battlefield) commander (controlled-by you)))))
+    (counter t)
+    (if hit
+      (scry you 2)
+      (draw you 1))))

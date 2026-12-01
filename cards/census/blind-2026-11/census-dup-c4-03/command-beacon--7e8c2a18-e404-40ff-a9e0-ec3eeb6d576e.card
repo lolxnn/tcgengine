@@ -1,0 +1,9 @@
+(card "Command Beacon"
+  (oracle-id "7e8c2a18-e404-40ff-a9e0-ec3eeb6d576e")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Sacrifice this land: Put your commander into your hand from the command zone.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (choose c (objects command (is (commanders-of you))) :by you)
+    (move c :to hand)))

@@ -1,0 +1,19 @@
+(card "Malakir Rebirth"
+  (oracle-id "a731e87b-8d99-4b64-8ee3-8e540d652366")
+  (layout modal-dfc)
+  (cost {B})
+  (types instant)
+  ; Choose target creature. You lose 2 life. Until end of turn, that creature gains "When this creature dies, return it to the battlefield tapped under its owner's control."
+  (spell
+    (target t (permanents creature))
+    (lose-life you 2)
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dies x (is this))
+            (move (new-object x) :to battlefield :tapped :under (owner-of x)))))))
+  (back-face "Malakir Mire"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters _ (is this)) (modify tapped)))
+    ; {T}: Add {B}.
+    (activated (cost (tap)) (add-mana you {B}))))

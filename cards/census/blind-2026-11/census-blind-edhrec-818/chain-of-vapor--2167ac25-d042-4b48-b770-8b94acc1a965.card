@@ -1,0 +1,16 @@
+(card "Chain of Vapor"
+  (oracle-id "2167ac25-d042-4b48-b770-8b94acc1a965")
+  (cost {U})
+  (types instant)
+  ; Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of their choice. If the player does, they may copy this spell and may choose a new target for that copy.
+  ; (The copy is that player's, and that player chooses its target: 707.10c.)
+  (spell
+    (target t (permanents (not land)))
+    (let p (controller-of t))
+    (move t :to hand)
+    (as paid (pay (cost (sacrifice _ (permanents (and land (controlled-by p))))) :by p :optional))
+    (if paid
+      (may :by p
+        (as c (copy-spell this :by p))
+        (choose o (permanents (and (not land) (could-target c))) :by p :up-to 1)
+        (for-each n o (retarget c n))))))

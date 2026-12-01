@@ -1,0 +1,18 @@
+(card "Xenagos, God of Revels"
+  (oracle-id "cb15a8dd-57fe-466f-847e-66476b690a1f")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 6 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to red and green is less than seven, Xenagos isn't a creature.
+  (static :if (< (devotion you red green) 7) (affect this (remove-types creature)))
+  ; At the beginning of combat on your turn, another target creature you control gains haste and gets +X/+X until end of turn, where X is that creature's power.
+  ; (X is fixed as the ability resolves, ruling; a negative power is 0, 107.1b.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other (controlled-by you))))
+    (let n (power t))
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))
+    (if (> n 0) (effect :end-of-turn (affect t (modify-pt n n))))))

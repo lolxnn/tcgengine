@@ -1,0 +1,18 @@
+(card "Ulvenwald Hydra"
+  (oracle-id "40b85f70-78b6-427a-9fb9-c3a72b8528ed")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  ; Reach
+  (keyword reach)
+  ; Ulvenwald Hydra's power and toughness are each equal to the number of lands you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and land (controlled-by you))))
+        (count (permanents (and land (controlled-by you)))))))
+  ; When this creature enters, you may search your library for a land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library land 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

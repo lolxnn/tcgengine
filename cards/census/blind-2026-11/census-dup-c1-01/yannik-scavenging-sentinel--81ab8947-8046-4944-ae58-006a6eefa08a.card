@@ -1,0 +1,19 @@
+(card "Yannik, Scavenging Sentinel"
+  (oracle-id "81ab8947-8046-4944-ae58-006a6eefa08a")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes hyena beast)
+  (pt 3 3)
+  ; Partner with Nikara, Lair Scavenger
+  (keyword partner-with (name "Nikara, Lair Scavenger"))
+  ; Vigilance
+  (keyword vigilance)
+  ; When Yannik enters, exile another creature you control until Yannik leaves the battlefield. When you do, distribute X +1/+1 counters among any number of target creatures, where X is the exiled creature's power.
+  (triggered (enters _ (is this))
+    (choose c (permanents (and creature other (controlled-by you))) :by you)
+    (if (> (count (permanents (is this))) 0)
+      (let n (power c))
+      (exile-until c)
+      (reflexive (target ts (permanents creature) :any-number :divide n)
+        (together (for-each t ts (put-counters t +1/+1 (share ts t))))))))

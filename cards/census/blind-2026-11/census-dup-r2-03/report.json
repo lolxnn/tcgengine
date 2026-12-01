@@ -1,0 +1,15 @@
+{
+ "written": [
+  "baloth-pup--cb06cf58-3cc6-429a-9bb0-be4b1c53de30",
+  "harvest-gwyllion--bcdd64d7-8414-488b-9b13-d5678d06625f",
+  "markov-crusader--0a8511b9-ed7d-4e33-9c2f-96b9a4c535e2",
+  "sound-the-call--8f0ab2fb-297a-4824-8d2c-0120eec09e5e",
+  "wild-onslaught--7ca9ef3e-e5b2-4eb5-87b3-0d97637428a0"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Sound the Call: token's own static ability counts cards named Sound the Call in all graveyards via (players) graveyard",
+  "Wild Onslaught: kicked branch is an if/else rather than counters-then-more",
+  "Baloth Pup: trample conditioned via (is this)+counters predicate in affected set"
+ ]
+}

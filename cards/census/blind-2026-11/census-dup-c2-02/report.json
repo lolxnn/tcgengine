@@ -1,0 +1,33 @@
+{
+ "written": [
+  "alena-kessig-trapper--ca349ba9-b5ea-48e6-a617-c9b7f2708853",
+  "demon-of-wailing-agonies--2ee46c98-aee7-459a-80fa-4ed9d8a3acda",
+  "drillworks-mole--9fa3286b-ee10-4f68-bfc3-974cdc39d986",
+  "inspiring-leader--d46dcc75-55ff-4226-a392-a49755d269d2",
+  "joel-resolute-survivor--64611260-c9f7-4375-b67a-f88fee6d3bff",
+  "leadership-vacuum--5f9dd005-1648-451e-b888-69ef81331c95",
+  "loyal-guardian--de1cfa83-2049-48ab-b093-2f120a3ef4f2",
+  "merry-warden-of-isengard--1b600345-2b89-45bc-98c8-609fdd08a5fd",
+  "minsc-boo-timeless-heroes--3a310554-3f69-4158-bb94-9d6965c7125a",
+  "rose-noble--cf66067b-8f5e-46f6-9d61-cffb8875d858",
+  "ukkima-stalking-shadow--b8c3cb84-0a30-420d-8fc3-bb85ce69b5e8",
+  "virtus-the-veiled--6da4f16c-f187-479e-b19b-78a137b1abe5",
+  "witch-s-clinic--05899372-9784-4bdb-9c28-504c71fed906"
+ ],
+ "not_written": [
+  {
+   "stem": "ardenn-intrepid-archaeologist--7c521612-21c6-4c4b-b10e-66e70928609b",
+   "why": "target permanent or player: attach accepts only Object or Player, but a (players-or (permanents ..)) target is Target-typed (compile error: expected [Object, Player], found Target); restricting to permanents would drop the player case"
+  }
+ ],
+ "doubts": [
+  "Alena: max-over on an empty set (no creature entered this turn) and on negative power; assumed 0 mana",
+  "Ukkima: (damage x n p) and (gain-life you n) with n = (power x) negative; relies on engine clamping to 0 (ruling says no damage, no life)",
+  "Virtus: (/ (+ (life p) 1) 2) for half life rounded up; negative life values are not clamped",
+  "Demon of Wailing Agonies / Loyal Guardian / Inspiring Leader: control your commander = count of (commander, owned-by you, controlled-by you) permanents > 0; bare predicate commander used",
+  "Witch's Clinic: target commander restricted to permanents (battlefield only)",
+  "Rose Noble: spell predicate (or (subtype doctor) (and creature (has doctors-companion))) on cast spells",
+  "Minsc & Boo: -2 sacrificed creature power and Hamster read before sacrifice; draw inside the reflexive ability; two separate triggers for enters and upkeep",
+  "CONTAMINATION: an unfiltered rg run (before I made the filtered helper) printed lines from the existing Virtus, Joel, Merry and Minsc & Boo files (Virtus half-life formula, Joel trigger line, Merry comment, and the full -2 ability plus first half of Minsc), so those four are not fully blind"
+ ]
+}

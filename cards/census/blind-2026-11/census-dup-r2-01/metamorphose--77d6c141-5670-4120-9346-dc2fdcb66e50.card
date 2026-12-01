@@ -1,0 +1,11 @@
+(card "Metamorphose"
+  (oracle-id "77d6c141-5670-4120-9346-dc2fdcb66e50")
+  (cost {1}{U})
+  (types instant)
+  ; Put target permanent an opponent controls on top of its owner's library. That opponent may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.
+  (spell
+    (target t (permanents (controlled-by (opponents))))
+    (let p (controller-of t))
+    (move t :to library)
+    (choose c (cards-in p hand (or artifact creature enchantment land)) :by p :up-to 1)
+    (move c :to battlefield)))

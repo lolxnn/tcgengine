@@ -1,0 +1,8 @@
+(card "Prophet of the Peak"
+  (oracle-id "eaa1634e-6ba1-41c2-91c0-967b36d13e14")
+  (cost {6})
+  (types artifact creature)
+  (subtypes cat)
+  (pt 5 5)
+  ; When this creature enters, scry 2.
+  (triggered (enters _ (is this)) (scry you 2)))

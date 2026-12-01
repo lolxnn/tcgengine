@@ -1,0 +1,12 @@
+(card "Scheming Symmetry"
+  (oracle-id "6dfb50d7-359b-4644-90e3-7ecdacee7c12")
+  (cost {B})
+  (types sorcery)
+  ; Choose two target players. Each of them searches their library for a card, then shuffles and puts that card on top.
+  ; (The choices are made in turn order, 101.4; nobody sees the other's, so each then shuffles and
+  ; puts the card on top.)
+  (spell
+    (target ps (players) :count 2)
+    (as cs (for-each p ps (search-any c p 1) (yield c)))
+    (together (for-each p ps (shuffle p)))
+    (together (move cs :to library :position top))))

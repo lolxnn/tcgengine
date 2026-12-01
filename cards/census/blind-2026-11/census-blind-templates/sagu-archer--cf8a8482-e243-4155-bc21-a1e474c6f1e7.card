@@ -1,0 +1,10 @@
+(card "Sagu Archer"
+  (oracle-id "cf8a8482-e243-4155-bc21-a1e474c6f1e7")
+  (cost {4}{G})
+  (types creature)
+  (subtypes snake archer)
+  (pt 2 5)
+  ; Reach
+  (keyword reach)
+  ; Morph {4}{G}
+  (keyword morph {4}{G}))

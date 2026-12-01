@@ -1,0 +1,8 @@
+(card "Cenote Scout"
+  (oracle-id "ec3911c0-686f-4c78-838d-a683eed6c01c")
+  (cost {G})
+  (types creature)
+  (subtypes merfolk scout)
+  (pt 1 1)
+  ; When this creature enters, it explores.
+  (triggered (enters _ (is this)) (explore this)))

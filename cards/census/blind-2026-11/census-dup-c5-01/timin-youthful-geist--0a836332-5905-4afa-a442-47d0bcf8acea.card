@@ -1,0 +1,15 @@
+(card "Timin, Youthful Geist"
+  (oracle-id "0a836332-5905-4afa-a442-47d0bcf8acea")
+  (cost {4}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 3 4)
+  ; Partner with Rhoda, Geist Avenger (When this creature enters, target player may put Rhoda into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Rhoda, Geist Avenger"))
+  ; Flying
+  (keyword flying)
+  ; At the beginning of each combat, tap up to one target creature.
+  (triggered (step-begins beginning-of-combat)
+    (target t (permanents creature) :up-to 1)
+    (tap t)))

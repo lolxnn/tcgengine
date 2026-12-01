@@ -1,0 +1,8 @@
+(card "Nacatl Outlander"
+  (oracle-id "333555d6-3fcc-4021-ab60-afc36d723877")
+  (cost {R}{G})
+  (types creature)
+  (subtypes cat scout)
+  (pt 2 2)
+  ; Protection from blue
+  (static (affect this (protection (color blue)))))

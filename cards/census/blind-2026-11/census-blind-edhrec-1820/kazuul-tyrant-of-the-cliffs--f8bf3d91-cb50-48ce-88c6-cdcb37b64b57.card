@@ -1,0 +1,13 @@
+(card "Kazuul, Tyrant of the Cliffs"
+  (oracle-id "f8bf3d91-cb50-48ce-88c6-cdcb37b64b57")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 5 4)
+  ; Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creature token unless that creature's controller pays {3}.
+  (triggered (attacks x (and creature (controlled-by (opponents))))
+    :if (= (count (except you (defending-player x))) 0)
+    (unless-pays (controller-of x)
+      (cost {3})
+      (create-tokens 1 (token "Ogre" (types creature) (subtypes ogre) (colors red) (pt 3 3))))))

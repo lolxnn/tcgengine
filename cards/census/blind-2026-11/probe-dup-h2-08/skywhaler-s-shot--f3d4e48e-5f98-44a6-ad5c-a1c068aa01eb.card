@@ -1,0 +1,9 @@
+(card "Skywhaler's Shot"
+  (oracle-id "f3d4e48e-5f98-44a6-ad5c-a1c068aa01eb")
+  (cost {2}{W})
+  (types instant)
+  ; Destroy target creature with power 3 or greater. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (spell
+    (target t (permanents (and creature (power >= 3))))
+    (destroy t)
+    (scry you 1)))

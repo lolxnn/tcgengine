@@ -1,0 +1,15 @@
+(card "Sita Varma, Masked Racer"
+  (oracle-id "3b9bc41a-a43f-4be7-9452-f61f5ad5b482")
+  (cost {G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 3)
+  ; Exhaust — {X}{G}{G}{U}: Put X +1/+1 counters on Sita Varma. Then you may have the base power and toughness of each other creature you control become equal to Sita Varma's power until end of turn.
+  ; (Sita's power is read once, as the ability resolves, 608.2h.)
+  (activated (cost {X}{G}{G}{U}) :exhaust
+    (put-counters this +1/+1 x)
+    (may :by you
+      (let n (power this))
+      (effect :end-of-turn
+        (affect (permanents (and creature other (controlled-by you))) (set-base-pt n n))))))

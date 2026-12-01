@@ -1,0 +1,12 @@
+(card "Passionate Archaeologist"
+  (oracle-id "6299d18e-a6a7-414c-85c0-d57a8e7d2627")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever you cast a spell from exile, this creature deals damage equal to that spell's mana value to target opponent."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (casts s any :by you :from exile)
+          (target p (opponents))
+          (damage this (mana-value s) p))))))

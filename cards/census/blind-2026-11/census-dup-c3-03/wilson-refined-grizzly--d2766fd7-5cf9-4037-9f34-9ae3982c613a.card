@@ -1,0 +1,17 @@
+(card "Wilson, Refined Grizzly"
+  (oracle-id "d2766fd7-5cf9-4037-9f34-9ae3982c613a")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bear warrior)
+  (pt 2 2)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Reach, vigilance, trample
+  (keyword reach)
+  (keyword vigilance)
+  (keyword trample)
+  ; Ward {2}
+  (keyword ward {2})
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

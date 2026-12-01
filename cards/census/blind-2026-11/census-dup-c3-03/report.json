@@ -1,0 +1,12 @@
+{"written": ["blaring-captain--1675476c-25b1-46c2-81ce-fef9a2360bcc","loyal-apprentice--7f268b15-ac92-4e98-821b-78d15d9285d9","impetuous-protege--a03059dd-f499-407a-9346-6710b0468202","skyfire-phoenix--8fdb3350-a6ff-4d02-a649-10663436c40f","sanctum-of-eternity--c7d9ff27-f1fc-42e4-a47b-d2e6d68e4035","wilson-refined-grizzly--d2766fd7-5cf9-4037-9f34-9ae3982c613a","krark-the-thumbless--18e421c0-2879-4ad8-b027-397f168dfbc2","toothy-imaginary-friend--41d6cce0-b852-4d0e-aee2-081df13dd9b8","raphael-the-muscle--22008c3b-6e15-41cc-a15c-7871495191aa","clan-crafter--6ebd4b3f-246e-475f-8cec-838eaaf597e2","dihada-binder-of-wills--d326de4d-6157-4586-91b8-5668e1381ac3"],
+"not_written": [],
+"doubts": [
+"Toothy: leaves-the-battlefield draw reads (counters this +1/+1) on the departed object; unsure the kernel keeps counters on the old object id (Lki has no counters), so it might draw 0.",
+"Krark: lost flip guarded with (exists (objects stack (is s))) so nothing returns if the spell already left the stack; won flip copies regardless. Choose-new-targets is the optional 'may'.",
+"Skyfire Phoenix / Sanctum: 'your commander' read as (is (commanders-of you)) for the cast trigger, but 'commander you own' as (and commander (owned-by you)); Sanctum 'during your turn' as :your-turn.",
+"Loyal Apprentice: 'control your commander' read as commander owned and controlled by you (same as other lieutenants); token haste via (as tok (create-tokens ..)) then affect tok.",
+"Impetuous Protege: X clamped at 0 by (if (> n 0) ...) since max-over of an empty set is 0 but a lone negative power would otherwise lower power.",
+"Raphael: doubling as replace of dealt-damage with source creature you control having any counter (any kind), all recipients, combat or not. Mutagen token written inline (no prelude Mutagen).",
+"Dihada: -3 keeps chosen legendary cards via choose :up-to 4, rest moved to graveyard, Treasures = count of the moved set; -11 uses a let snapshot of all nonland permanents; Treasure written inline.",
+"Blaring Captain: 'attacking Warriors' includes all attacking Warriors (any controller), set fixed on resolution."
+]}

@@ -1,0 +1,15 @@
+(card "Nakia, Wakandan Operative"
+  (oracle-id "3f2ab9ff-10b8-494a-be7a-2fce172f62a3")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior hero)
+  (pt 3 3)
+  ; Reach
+  (keyword reach)
+  ; Whenever your commander enters, you become the monarch.
+  (triggered (enters _ (and commander (owned-by you))) (become-monarch you))
+  ; {2}, {T}: Put two +1/+1 counters on target creature or Vehicle. Activate only as a sorcery.
+  (activated (cost {2} (tap)) :sorcery
+    (target t (permanents (or creature (subtype vehicle))))
+    (put-counters t +1/+1 2)))

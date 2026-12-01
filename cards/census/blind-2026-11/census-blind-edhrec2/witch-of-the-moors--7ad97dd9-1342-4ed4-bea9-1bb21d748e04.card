@@ -1,0 +1,16 @@
+(card "Witch of the Moors"
+  (oracle-id "7ad97dd9-1342-4ed4-bea9-1bb21d748e04")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes human warlock)
+  (pt 4 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; At the beginning of your end step, if you gained life this turn, each opponent sacrifices a creature of their choice and you return up to one target creature card from your graveyard to your hand.
+  (triggered (step-begins end :of you) :if (> (life-gained-this-turn you) 0)
+    (target t (cards-in you graveyard creature) :up-to 1)
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))
+    (move t :to hand)))

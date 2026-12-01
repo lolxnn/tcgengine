@@ -1,0 +1,16 @@
+(card "Tangleweave Armor"
+  (oracle-id "b9cec31a-9891-414f-b528-954612168832")
+  (cost {2}{G}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)
+  (keyword living-weapon)
+  ; Equipped creature gets +X/+X, where X is the greatest mana value among your commanders.
+  (static
+    (affect (enchanted)
+      (modify-pt (max-over c (commanders-of you) (mana-value c))
+        (max-over c (commanders-of you) (mana-value c)))))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

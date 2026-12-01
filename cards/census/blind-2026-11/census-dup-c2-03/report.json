@@ -1,0 +1,12 @@
+{"written": ["hellkite-courser--c5abd58f-3e00-447b-a978-64cb88ad501b","crimson-honor-guard--3e638aa1-31ff-4e57-9e4e-444211031eb5","deadly-rollick--0456ec64-2c81-4763-a352-8ff64a4c3d6b","tegan-jovanka--ac46f435-5b25-4b46-b89f-175bca81b9ad","ravos-soultender--7880576b-8ad9-4382-97c5-7a631106a35e","brallin-skyshark-rider--464df46a-079b-47c1-95e7-930160abef2f","abdel-adrian-gorion-s-ward--cab092f9-b7ff-43b9-935f-310869a4daf8","rocksteady-mutant-marauder--506a972d-d226-44dc-95b7-a6e7a63d76cd","tormod-the-desecrator--6dc0150d-7145-41e2-bd3d-2564d9d32301","daretti-scrap-savant--ea9f4de3-fc35-435a-8dff-a5657d14a9bd"],
+"not_written": [],
+"doubts": [
+"Hellkite Courser: commander chosen via (objects command (is (commanders-of you))); delayed return uses holds-in-zone battlefield check on the same object binding (does the binding follow the object across the zone change?); haste is :forever.",
+"Crimson Honor Guard: (step-begins end) with (active-player) as 'that player'; commander check at resolution via count of commander permanents controlled by p.",
+"Deadly Rollick: modelled on Flawless Maneuver (static :zone any alternative-cost {0} if you control any commander).",
+"Tegan Jovanka: 'Whenever you attack' as one-or-more attacks controlled-by you; historic as artifact/legendary/saga; +1/+1 and indestructible via a single effect :end-of-turn.",
+"Brallin: discard trigger uses (discarded d (owned-by you)); damage dealt via for-each opponent even if Brallin left (ruling).",
+"Abdel Adrian: any number via :up-to 99 (no :any-number on choose); token count = count of exile-until result.",
+"Tormod: one-or-more (moves x (owned-by you) :from graveyard) matches any card leaving the graveyard, tokens not an issue.",
+"Daretti: -2 target chosen at activation, sacrifice chosen at resolution, 'if you do' = count of sacrificed > 0; emblem trigger uses (dies x (and artifact (owned-by you))) with a still-in-graveyard check at the delayed trigger; +2 'up to two' via choose :up-to 2 then discard, draw count of discarded."
+]}

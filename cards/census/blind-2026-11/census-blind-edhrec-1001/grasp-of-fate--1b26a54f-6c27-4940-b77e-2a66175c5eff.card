@@ -1,0 +1,10 @@
+(card "Grasp of Fate"
+  (oracle-id "1b26a54f-6c27-4940-b77e-2a66175c5eff")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield. (Those permanents return under their owners' control.)
+  (triggered (enters _ (is this))
+    (target ts (permanents (and (not land) (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
+    (exile-until ts)))

@@ -1,0 +1,15 @@
+(card "Tana, the Bloodsower"
+  (oracle-id "a7dff624-1f6b-4e00-b13b-0b0d69a48ec2")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 2)
+  ; Trample
+  (keyword trample)
+  ; Whenever Tana deals combat damage to a player, create that many 1/1 green Saproling creature tokens.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (create-tokens n
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
+  ; Partner
+  (keyword partner))

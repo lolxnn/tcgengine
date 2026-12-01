@@ -1,0 +1,14 @@
+(card "Virtus the Veiled"
+  (oracle-id "6da4f16c-f187-479e-b19b-78a137b1abe5")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes azra assassin)
+  (pt 1 1)
+  ; Partner with Gorm the Great (When this creature enters, target player may put Gorm into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Gorm the Great"))
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever Virtus deals combat damage to a player, that player loses half their life, rounded up.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (lose-life p (/ (+ (life p) 1) 2))))

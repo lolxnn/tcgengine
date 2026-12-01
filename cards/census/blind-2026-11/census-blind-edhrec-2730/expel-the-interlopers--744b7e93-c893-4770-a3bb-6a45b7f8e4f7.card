@@ -1,0 +1,9 @@
+(card "Expel the Interlopers"
+  (oracle-id "744b7e93-c893-4770-a3bb-6a45b7f8e4f7")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; Choose a number between 0 and 10. Destroy all creatures with power greater than or equal to the chosen number.
+  ; (0 and 10 included: ruling.)
+  (spell
+    (choose-number k :by you :max 10)
+    (destroy (permanents (and creature (power >= k))))))

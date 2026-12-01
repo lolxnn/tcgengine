@@ -1,0 +1,8 @@
+(card "Tel-Jilad Outrider"
+  (oracle-id "d83d784e-e95b-48a1-9b4a-362f4fccc529")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 1)
+  ; Protection from artifacts
+  (static (affect this (protection artifact))))

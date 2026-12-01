@@ -1,0 +1,14 @@
+(card "Imprisoned in the Moon"
+  (oracle-id "339a7418-9a29-4eae-a3c2-ea590d175936")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature, land, or planeswalker
+  (enchant (or creature land planeswalker))
+  ; Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all other card types and abilities.
+  (static
+    (affect (enchanted)
+      (set-types land)
+      (set-colors colorless)
+      (lose-all-abilities)
+      (add-ability (activated (cost (tap)) (add-mana you {C}))))))

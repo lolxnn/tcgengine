@@ -1,0 +1,25 @@
+{
+ "written": [
+  "acolyte-of-bahamut--38477748-bc57-449c-afe1-c5f34caf8eff",
+  "bruse-tarl-boorish-herder--e39a1f6b-6b13-4a8b-ac0c-63ede4636812",
+  "command-beacon--7e8c2a18-e404-40ff-a9e0-ec3eeb6d576e",
+  "commander-sofia-daguerre--a3fdb633-7fe9-4e72-a3a3-aa17b6f17864",
+  "edgar-markov--41e2790d-49f5-4e98-b8d9-04179f47f13a",
+  "jirina-kudro--b122bf99-b003-452a-a854-b25597ff7ca2",
+  "pippin-warden-of-isengard--421ec8a8-2b20-4296-b8f7-010acc3f8097",
+  "siege-gang-lieutenant--9e9d538b-a9e5-4d59-b7c1-208fe18110e3",
+  "tavern-brawler--7c5cd912-eddb-47c8-a31b-8ad2af46abd3",
+  "viconia-drow-apostate--22e36922-a81a-4a0c-b698-51b48bd91ce6",
+  "yoshimaru-ever-faithful--963834c8-42df-4ee6-9b45-b9de88ce2eac"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Edgar Markov: eminence written as two triggers (battlefield and :zone command) like Arahbo, with no explicit re-check that Edgar is still there on resolution (ruling says it must be)",
+  "Acolyte of Bahamut: first-Dragon-spell condition as (= (this-turn (casts s (subtype dragon) :by you)) 0), assuming the spell being cast is not yet counted (as in Alisaie's second-spell reading)",
+  "Command Beacon: (choose c (objects command (is (commanders-of you))) :by you), single choice of one commander; nothing happens if none in command zone",
+  "Commander Sofia Daguerre: Junk created even if the target is indestructible; for-each over the up-to-one target; Junk's 'you' is the token's controller",
+  "Tavern Brawler: exile top card via (as e (exile c)), X read before exile, may-play on the exiled object until end of turn; empty library does nothing",
+  "Siege-Gang Lieutenant: 'control your commander' as commander owned-by and controlled-by you, intervening if",
+  "Backgrounds grant to (creature commander (owned-by you)) permanents, so only on the battlefield"
+ ]
+}

@@ -1,0 +1,15 @@
+(card "Giver of Runes"
+  (oracle-id "4ec85850-f274-4c0c-9a03-0488267caa14")
+  (cost {W})
+  (types creature)
+  (subtypes kor cleric)
+  (pt 1 2)
+  ; {T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.
+  ; (The choice is made on resolution: 0 colorless, 1 a color.)
+  (activated (cost (tap))
+    (target t (permanents (and creature other (controlled-by you))))
+    (choose-number k :by you :max 1)
+    (if (= k 0)
+      (effect :end-of-turn (affect t (protection colorless)))
+      :else (choose-color c :by you)
+      (effect :end-of-turn (affect t (protection (color-is c)))))))

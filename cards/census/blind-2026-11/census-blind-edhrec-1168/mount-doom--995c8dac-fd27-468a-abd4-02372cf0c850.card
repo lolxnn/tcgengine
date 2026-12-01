@@ -1,0 +1,15 @@
+(card "Mount Doom"
+  (oracle-id "995c8dac-fd27-468a-abd4-02372cf0c850")
+  (supertypes legendary)
+  (types land)
+  ; {T}, Pay 1 life: Add {B} or {R}.
+  (activated (cost (tap) (pay-life 1)) (add-mana you (one-of B R)))
+  ; {1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent.
+  (activated (cost {1}{B}{R} (tap)) (together (for-each p (opponents) (damage this 1 p))))
+  ; {5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then destroy the rest. Activate only as a sorcery.
+  (activated (cost {5}{B}{R} (tap)
+      (sacrifice _ (permanents (is this)))
+      (sacrifice _ (permanents (and artifact (supertype legendary) other (controlled-by you)))))
+    :sorcery
+    (choose kept (permanents creature) :by you :up-to 2)
+    (destroy (permanents (and creature (not (is kept)))))))

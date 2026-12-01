@@ -1,0 +1,11 @@
+(card "Vastwood Animist"
+  (oracle-id "0b331f27-0d78-4d22-b546-36c5dec37606")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf shaman ally)
+  (pt 1 1)
+  ; {T}: Target land you control becomes an X/X Elemental creature until end of turn, where X is the number of Allies you control. It's still a land.
+  (activated (cost (tap))
+    (target t (permanents (and land (controlled-by you))))
+    (let n (count (permanents (and (subtype ally) (controlled-by you)))))
+    (effect :end-of-turn (affect t (add-types creature) (add-subtypes elemental) (set-base-pt n n)))))

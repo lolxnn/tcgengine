@@ -1,0 +1,12 @@
+(card "Shadowheart, Dark Justiciar"
+  (oracle-id "180919a5-67b2-473a-9b90-a828bdc2477c")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human elf cleric)
+  (pt 3 4)
+  ; {1}{B}, {T}, Sacrifice another creature: Draw X cards, where X is that creature's power.
+  (activated (cost {1}{B} (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (draw you (power s)))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

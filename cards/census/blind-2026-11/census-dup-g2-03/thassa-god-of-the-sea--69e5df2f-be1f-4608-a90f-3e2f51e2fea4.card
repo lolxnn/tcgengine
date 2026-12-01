@@ -1,0 +1,17 @@
+(card "Thassa, God of the Sea"
+  (oracle-id "69e5df2f-be1f-4608-a90f-3e2f51e2fea4")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 5 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to blue is less than five, Thassa isn't a creature.
+  (static :if (< (devotion you blue) 5) (affect this (set-types enchantment)))
+  ; At the beginning of your upkeep, scry 1.
+  (triggered (step-begins upkeep :of you) (scry you 1))
+  ; {1}{U}: Target creature you control can't be blocked this turn.
+  (activated (cost {1}{U})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (unblockable)))))

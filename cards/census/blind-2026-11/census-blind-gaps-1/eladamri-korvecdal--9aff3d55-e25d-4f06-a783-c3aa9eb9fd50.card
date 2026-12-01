@@ -1,0 +1,19 @@
+(card "Eladamri, Korvecdal"
+  (oracle-id "9aff3d55-e25d-4f06-a783-c3aa9eb9fd50")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 3)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may cast creature spells from the top of your library.
+  (static (affect you (cast-from-top creature)))
+  ; {G}, {T}, Tap two untapped creatures you control: Reveal a card from your hand or the top card of your library. If you reveal a creature card this way, put it onto the battlefield. Activate only during your turn.
+  ; (Eladamri is tapped by {T}, so the two creatures are two others.)
+  (activated (cost {G} (tap)
+      (tap-untapped _ (permanents (and creature (controlled-by you) other)) :count 2))
+    :your-turn
+    (choose c (union (cards-in you hand) (top-of-library you 1)) :by you :hidden)
+    (reveal c)
+    (if (holds c creature) (move c :to battlefield))))

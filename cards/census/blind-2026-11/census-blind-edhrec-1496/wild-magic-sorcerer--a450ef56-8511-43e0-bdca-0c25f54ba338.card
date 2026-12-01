@@ -1,0 +1,11 @@
+(card "Wild-Magic Sorcerer"
+  (oracle-id "a450ef56-8511-43e0-bdca-0c25f54ba338")
+  (cost {3}{R})
+  (types creature)
+  (subtypes orc shaman sorcerer)
+  (pt 4 3)
+  ; The first spell you cast from exile each turn has cascade.
+  ; (A spell counts among this turn's casts once it becomes cast, 601.2i: as its triggers are
+  ; checked, the first one is the only one. Cascade triggers only then, 702.85a.)
+  (static :if (<= (this-turn (casts _ (cast-from exile) :by you)) 1)
+    (affect (spells (and (cast-from exile) (controlled-by you))) (add-ability (keyword cascade)))))

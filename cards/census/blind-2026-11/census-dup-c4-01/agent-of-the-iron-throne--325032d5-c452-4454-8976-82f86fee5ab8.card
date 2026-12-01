@@ -1,0 +1,12 @@
+(card "Agent of the Iron Throne"
+  (oracle-id "325032d5-c452-4454-8976-82f86fee5ab8")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever an artifact or creature you control is put into a graveyard from the battlefield, each opponent loses 1 life."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (moves _ (and (or artifact creature) (controlled-by you))
+            :from battlefield :to graveyard)
+          (for-each p (opponents) (lose-life p 1)))))))

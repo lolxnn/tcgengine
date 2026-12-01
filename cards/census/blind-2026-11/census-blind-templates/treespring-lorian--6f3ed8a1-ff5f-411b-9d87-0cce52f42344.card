@@ -1,0 +1,8 @@
+(card "Treespring Lorian"
+  (oracle-id "6f3ed8a1-ff5f-411b-9d87-0cce52f42344")
+  (cost {5}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 5 4)
+  ; Morph {5}{G}
+  (keyword morph {5}{G}))

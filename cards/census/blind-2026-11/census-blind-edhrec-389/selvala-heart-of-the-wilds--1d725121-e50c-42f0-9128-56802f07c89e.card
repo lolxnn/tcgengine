@@ -1,0 +1,15 @@
+(card "Selvala, Heart of the Wilds"
+  (oracle-id "1d725121-e50c-42f0-9128-56802f07c89e")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf scout)
+  (pt 2 3)
+  ; Whenever another creature enters, its controller may draw a card if its power is greater than each other creature's power.
+  (triggered (enters c (and creature other))
+    (if (not (exists (permanents (and creature (not (is c)) (power >= (power c))))))
+      (may :by (controller-of c) (draw (controller-of c) 1))))
+  ; {G}, {T}: Add X mana in any combination of colors, where X is the greatest power among creatures you control.
+  (activated (cost {G} (tap))
+    (for-each _ (max-over c (permanents (and creature (controlled-by you))) (power c))
+      (add-mana you (one-of W U B R G)))))

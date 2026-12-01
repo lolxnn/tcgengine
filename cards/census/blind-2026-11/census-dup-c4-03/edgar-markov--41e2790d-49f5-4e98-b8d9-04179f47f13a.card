@@ -1,0 +1,18 @@
+(card "Edgar Markov"
+  (oracle-id "41e2790d-49f5-4e98-b8d9-04179f47f13a")
+  (cost {3}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 4)
+  ; Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.
+  (triggered (casts _ (and (subtype vampire) other) :by you)
+    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 1 1))))
+  (triggered (casts _ (and (subtype vampire) other) :by you) :zone command
+    (create-tokens 1 (token "Vampire" (types creature) (subtypes vampire) (colors black) (pt 1 1))))
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste)
+  ; Whenever Edgar attacks, put a +1/+1 counter on each Vampire you control.
+  (triggered (attacks _ (is this))
+    (for-each v (permanents (and (subtype vampire) (controlled-by you))) (put-counters v +1/+1 1))))

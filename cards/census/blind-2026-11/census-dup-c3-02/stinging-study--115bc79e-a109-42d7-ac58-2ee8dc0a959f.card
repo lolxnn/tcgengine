@@ -1,0 +1,13 @@
+(card "Stinging Study"
+  (oracle-id "115bc79e-a109-42d7-ac58-2ee8dc0a959f")
+  (cost {4}{B})
+  (types instant)
+  ; You draw X cards and you lose X life, where X is the mana value of a commander you own on the battlefield or in the command zone.
+  (spell
+    (choose c
+      (union (objects battlefield (is (commanders-of you)))
+        (objects command (is (commanders-of you))))
+      :by you)
+    (let n (mana-value c))
+    (draw you n)
+    (lose-life you n)))

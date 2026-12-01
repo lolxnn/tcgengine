@@ -1,0 +1,16 @@
+(card "Torment of Hailfire"
+  (oracle-id "30a0a6c2-1fbb-4784-ab96-22611d57e62c")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Repeat the following process X times. Each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.
+  ; (Each opponent in turn order picks a permanent, a card or neither; then all of it happens at
+  ; once, 101.4; then again. The discarded card isn't revealed until then: ruling.)
+  (spell
+    (for-each _ x
+      (together
+        (for-each o (opponents)
+          (choose s (permanents (and (not land) (controlled-by o))) :by o :up-to 1)
+          (if (exists s)
+            (sacrifice s)
+            :else (choose d (cards-in o hand) :by o :up-to 1 :hidden)
+            (if (exists d) (discard d) :else (lose-life o 3))))))))

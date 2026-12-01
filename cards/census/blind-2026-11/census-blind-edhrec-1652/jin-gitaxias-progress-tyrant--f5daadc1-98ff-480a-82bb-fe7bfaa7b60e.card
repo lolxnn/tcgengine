@@ -1,0 +1,13 @@
+(card "Jin-Gitaxias, Progress Tyrant"
+  (oracle-id "f5daadc1-98ff-480a-82bb-fe7bfaa7b60e")
+  (cost {5}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 5 5)
+  ; Whenever you cast an artifact, instant, or sorcery spell, copy that spell. You may choose new targets for the copy. This ability triggers only once each turn. (A copy of a permanent spell becomes a token.)
+  (triggered (casts s (or artifact instant sorcery) :by you) :once-each-turn
+    (as c (copy-spell s))
+    (choose-new-targets c))
+  ; Whenever an opponent casts an artifact, instant, or sorcery spell, counter that spell. This ability triggers only once each turn.
+  (triggered (casts s (or artifact instant sorcery) :by (opponents)) :once-each-turn (counter s)))

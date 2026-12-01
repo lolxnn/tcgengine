@@ -1,0 +1,25 @@
+(card "Wedding Ring"
+  (oracle-id "0c34e962-99d9-4163-b852-4f61886546aa")
+  (cost {2}{W}{W})
+  (types artifact)
+  ; When this artifact enters, if it was cast, target opponent creates a token that's a copy of it.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
+  ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
+  (triggered (enters _ (and (is this) (not token)) :from stack)
+    (target o (opponents))
+    (create-token-copy this :under o))
+  ; Whenever an opponent who controls an artifact named Wedding Ring draws a card during their turn, you draw a card.
+  ; (The control is part of the event, not an intervening "if", 603.4. "During their turn": the
+  ; player is the active player, so the Ring is one an opponent of yours who is active controls.)
+  (triggered (draws (when (exists (permanents (and artifact (name "Wedding Ring")
+              (controlled-by (active-player))
+              (controlled-by (opponents)))))
+        (active-player)))
+    (draw you 1))
+  ; Whenever an opponent who controls an artifact named Wedding Ring gains life during their turn, you gain that much life.
+  (triggered (gains-life (when (exists (permanents (and artifact (name "Wedding Ring")
+              (controlled-by (active-player))
+              (controlled-by (opponents)))))
+        (active-player))
+      :amount n)
+    (gain-life you n)))

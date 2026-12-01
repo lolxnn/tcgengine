@@ -1,0 +1,12 @@
+(card "Mutational Advantage"
+  (oracle-id "2daa5b89-e772-4a2b-ad52-bbbf148c7b2f")
+  (cost {1}{G}{U})
+  (types instant)
+  ; Permanents you control with counters on them gain hexproof and indestructible until end of turn. Prevent all damage that would be dealt to those permanents this turn. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  ; (The permanents are fixed as it resolves: ruling.)
+  (spell
+    (let ps (permanents (and (controlled-by you) (counters any >= 1))))
+    (effect :end-of-turn
+      (affect ps (add-ability (keyword hexproof)) (add-ability (keyword indestructible))))
+    (effect :end-of-turn (prevent (dealt-damage :to-object (_ (is ps)))))
+    (proliferate you)))

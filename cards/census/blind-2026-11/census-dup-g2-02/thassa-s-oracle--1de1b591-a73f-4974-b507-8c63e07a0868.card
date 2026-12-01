@@ -1,0 +1,17 @@
+(card "Thassa's Oracle"
+  (oracle-id "1de1b591-a73f-4974-b507-8c63e07a0868")
+  (cost {U}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 3)
+  ; When this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order. If X is greater than or equal to the number of cards in your library, you win the game.
+  (triggered (enters _ (is this))
+    (let n (devotion you blue))
+    (let cs (top-of-library you n))
+    (look-at you cs)
+    (choose c cs :by you :up-to 1)
+    (move c :to library :position top)
+    (let rest (objects library (and (is cs) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)
+    (if (>= n (count (cards-in you library))) (win-game you))))

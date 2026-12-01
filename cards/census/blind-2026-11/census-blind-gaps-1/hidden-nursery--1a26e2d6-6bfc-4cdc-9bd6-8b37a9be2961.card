@@ -1,0 +1,10 @@
+(card "Hidden Nursery"
+  (oracle-id "1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961")
+  (types land)
+  (subtypes cave)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery.
+  (activated (cost {4}{G} (tap) (sacrifice _ (permanents (is this)))) :sorcery (discover 4)))

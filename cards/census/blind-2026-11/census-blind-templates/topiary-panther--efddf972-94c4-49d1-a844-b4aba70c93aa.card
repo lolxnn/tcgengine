@@ -1,0 +1,10 @@
+(card "Topiary Panther"
+  (oracle-id "efddf972-94c4-49d1-a844-b4aba70c93aa")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes plant cat)
+  (pt 6 5)
+  ; Trample
+  (keyword trample)
+  ; Basic landcycling {1}{G}
+  (keyword typecycling (and land (supertype basic)) {1}{G}))

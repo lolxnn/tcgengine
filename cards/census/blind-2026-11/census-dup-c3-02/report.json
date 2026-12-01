@@ -1,0 +1,24 @@
+{
+ "written": [
+  "astarion-s-thirst--0236ad13-d8e4-49b4-b397-fe2f6136665d",
+  "captain-vargus-wrath--e73d72f6-5572-47e0-90c9-dc1c146029d7",
+  "commander-raffi-musiker--4f8a70cb-2487-4e6d-9a3f-c6c5313b8e82",
+  "flaming-fist--cdaefc96-4560-43bb-9514-bf87657bd481",
+  "gray-harbor-merfolk--f0f79389-95f1-4110-9d3d-91779bc71604",
+  "halana-kessig-ranger--f5aa7385-12ea-4ecb-86eb-e8622ebb6908",
+  "radiant-serra-archangel--4a8227ff-0ae4-4405-8e44-1f5187a7f9f5",
+  "stinging-study--115bc79e-a109-42d7-ac58-2ee8dc0a959f",
+  "toggo-goblin-weaponsmith--d334717a-f3a8-4ffa-bdc9-44ae7bdcc772"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Gray Harbor Merfolk, Astarion's Thirst: the (commander) predicate is written as the bare atom `commander`; the list form `(commander)` is rejected by the compiler (`unknown predicate`).",
+  "Astarion's Thirst: X is read from the target's power before the exile (equals last-known power); the commander creature is chosen on resolution, not targeted; no commander creature means no counters.",
+  "Stinging Study: the commander is chosen as the spell resolves from commanders on battlefield or in command zone (not other zones), via commanders-of; with none, X is unbound.",
+  "Gray Harbor Merfolk: 'a commander' is any commander I control, not only one I own.",
+  "Toggo: the Rock token's equip is written inline with the token; the granted ability uses `granter` as the sacrifice cost, and the creature is the damage source.",
+  "Flaming Fist: 'commander creatures you own' is permanents with commander, creature and owned-by you, regardless of controller; the attack trigger is granted as a triggered ability.",
+  "Captain Vargus Wrath: reads (commander-casts you) once at resolution, pirates determined at resolution.",
+  "Raffi: target up to one, with the lifegain in the same mode, so an illegal target fizzles the mode, per the ruling."
+ ]
+}

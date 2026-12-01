@@ -1,0 +1,10 @@
+(card "Branchsnap Lorian"
+  (oracle-id "e09b24a0-675b-4c64-ac44-74ddf109598a")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 1)
+  ; Trample
+  (keyword trample)
+  ; Morph {G}
+  (keyword morph {G}))

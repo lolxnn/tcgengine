@@ -1,0 +1,13 @@
+(card "Bitter Work"
+  (oracle-id "e9a24ed8-e844-4c50-b386-bc28da9989b1")
+  (cost {1}{R}{G})
+  (types enchantment)
+  ; Whenever you attack a player with one or more creatures with power 4 or greater, draw a card.
+  ; (Ruling: one card per player attacked so; an attack on a planeswalker doesn't count, 508.3e.)
+  (triggered (one-or-more (attacks _ (and creature (power >= 4) (controlled-by you))
+        :defender (_ (players))))
+    (draw you 1))
+  ; Exhaust — {4}: Earthbend 4. Activate only during your turn.
+  (activated (cost {4}) :your-turn :exhaust
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 4)))

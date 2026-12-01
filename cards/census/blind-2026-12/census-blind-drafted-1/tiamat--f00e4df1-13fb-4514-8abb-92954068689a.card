@@ -1,0 +1,28 @@
+(card "Tiamat"
+  (oracle-id "f00e4df1-13fb-4514-8abb-92954068689a")
+  (cost {2}{W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon god)
+  (pt 7 7)
+  ; Flying
+  (keyword flying)
+  ; When Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; from any zone:
+  ; ruling. The one search is made card by card, each with a name not found yet: 201.2a.)
+  (triggered (enters _ (and (is this) (not token)) :from stack)
+    (search c1 you library (and (subtype dragon) (not (name "Tiamat"))) 1)
+    (search c2 you library (and (subtype dragon) (not (name "Tiamat")) (not (same-name-as c1))) 1)
+    (search c3 you library
+      (and (subtype dragon) (not (name "Tiamat")) (not (same-name-as (union c1 c2))))
+      1)
+    (search c4 you library
+      (and (subtype dragon) (not (name "Tiamat")) (not (same-name-as (union c1 c2 c3))))
+      1)
+    (search c5 you library
+      (and (subtype dragon) (not (name "Tiamat")) (not (same-name-as (union c1 c2 c3 c4))))
+      1)
+    (let found (union c1 c2 c3 c4 c5))
+    (reveal found)
+    (move found :to hand)
+    (shuffle you)))

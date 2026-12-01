@@ -1,0 +1,18 @@
+(card "Priest of Forgotten Gods"
+  (oracle-id "2ad8ff62-d090-4835-9274-3b755ba0f8e6")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 2)
+  ; {T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)
+  ; (The targeted players choose in APNAP order, 101.4: the players who are among the targets, in turn order.)
+  (activated (cost (tap)
+      (sacrifice _ (permanents (and creature other (controlled-by you))) :count 2))
+    (target ps (players) :any-number)
+    (together (for-each p ps (lose-life p 2)))
+    (together
+      (for-each p (except (players) (except (players) ps))
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))
+    (add-mana you {B}{B})
+    (draw you 1)))

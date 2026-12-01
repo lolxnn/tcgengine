@@ -1,0 +1,14 @@
+(card "Agent of the Shadow Thieves"
+  (oracle-id "b2142d8b-ea53-443e-bd60-9e70d9da9bd7")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, put a +1/+1 counter on this creature. It gains deathtouch and indestructible until end of turn."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (attacks _ (is this) :defender (p (players)))
+          :if (not (some-player q (opponents) (> (life q) (life p))))
+          (put-counters this +1/+1 1)
+          (effect :end-of-turn
+            (affect this (add-ability (keyword deathtouch)) (add-ability (keyword indestructible)))))))))

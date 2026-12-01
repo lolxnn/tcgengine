@@ -1,0 +1,9 @@
+(card "Mire's Grasp"
+  (oracle-id "1009d2a2-a145-46e1-ba14-7a42735062fc")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets -3/-3.
+  (static (affect (enchanted) (modify-pt -3 -3))))

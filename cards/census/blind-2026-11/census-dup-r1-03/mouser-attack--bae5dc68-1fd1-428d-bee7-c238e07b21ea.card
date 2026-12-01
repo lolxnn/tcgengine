@@ -1,0 +1,13 @@
+(card "Mouser Attack!"
+  (oracle-id "bae5dc68-1fd1-428d-bee7-c238e07b21ea")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one —
+  ; • Create a 1/1 colorless Robot artifact creature token.
+  ; • Target creature gets +3/+0 and gains first strike until end of turn.
+  (spell
+    (choose-one (mode
+        (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 1 1))))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt 3 0) (add-ability (keyword first-strike))))))))

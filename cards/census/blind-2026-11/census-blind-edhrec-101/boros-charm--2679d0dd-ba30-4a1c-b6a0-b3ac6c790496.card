@@ -1,0 +1,16 @@
+(card "Boros Charm"
+  (oracle-id "2679d0dd-ba30-4a1c-b6a0-b3ac6c790496")
+  (cost {R}{W})
+  (types instant)
+  ; Choose one —
+  ; • Boros Charm deals 4 damage to target player or planeswalker.
+  ; • Permanents you control gain indestructible until end of turn.
+  ; • Target creature gains double strike until end of turn.
+  (spell
+    (choose-one (mode (target t (players-or (permanents planeswalker))) (damage this 4 t))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (controlled-by you)) (add-ability (keyword indestructible)))))
+      (mode
+        (target t (permanents creature))
+        (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))))

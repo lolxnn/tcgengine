@@ -1,0 +1,12 @@
+(card "Kezzerdrix"
+  (oracle-id "1523671c-0cf4-442c-a5f8-c74ae31016e6")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes rabbit beast)
+  (pt 4 4)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of your upkeep, if your opponents control no creatures, this creature deals 4 damage to you.
+  (triggered (step-begins upkeep :of you)
+    :if (not (exists (permanents (and creature (controlled-by (opponents))))))
+    (damage this 4 you)))

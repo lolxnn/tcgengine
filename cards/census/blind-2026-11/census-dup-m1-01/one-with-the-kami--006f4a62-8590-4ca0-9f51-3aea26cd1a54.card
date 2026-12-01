@@ -1,0 +1,12 @@
+(card "One with the Kami"
+  (oracle-id "006f4a62-8590-4ca0-9f51-3aea26cd1a54")
+  (cost {3}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; Whenever enchanted creature or another modified creature you control dies, create X 1/1 colorless Spirit creature tokens, where X is that creature's power.
+  (triggered (dies x (or (is (enchanted)) (and creature modified other (controlled-by you))))
+    (create-tokens (power x) (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)))))

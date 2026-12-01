@@ -1,0 +1,13 @@
+(card "Bathe in Light"
+  (oracle-id "8e862a8e-7954-43ad-9bc0-09ce7b9859f0")
+  (cost {1}{W})
+  (types instant)
+  ; Radiance — Choose a color. Target creature and each other creature that shares a color with it gain protection from the chosen color until end of turn.
+  ; The affected creatures are fixed as it resolves (611.2c); a colorless target shares a color
+  ; with nothing.
+  (spell
+    (target t creature-permanent)
+    (choose-color c :by you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (or (is t) (shares-color-with t))))
+        (protection (color-is c))))))

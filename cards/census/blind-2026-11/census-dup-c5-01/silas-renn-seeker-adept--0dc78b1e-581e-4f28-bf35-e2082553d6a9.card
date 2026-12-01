@@ -1,0 +1,15 @@
+(card "Silas Renn, Seeker Adept"
+  (oracle-id "0dc78b1e-581e-4f28-bf35-e2082553d6a9")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes human)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (target t (cards-in you graveyard artifact))
+    (effect :end-of-turn (affect t (may-cast :from graveyard))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

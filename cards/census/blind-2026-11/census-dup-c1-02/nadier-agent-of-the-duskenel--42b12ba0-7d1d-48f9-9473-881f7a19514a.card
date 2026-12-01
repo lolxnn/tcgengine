@@ -1,0 +1,16 @@
+(card "Nadier, Agent of the Duskenel"
+  (oracle-id "42b12ba0-7d1d-48f9-9473-881f7a19514a")
+  (cost {5}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 3)
+  ; Whenever a token you control leaves the battlefield, put a +1/+1 counter on Nadier.
+  (triggered (moves _ (and token (controlled-by you)) :from battlefield)
+    (put-counters this +1/+1 1))
+  ; When Nadier leaves the battlefield, create a number of 1/1 green Elf Warrior creature tokens equal to its power.
+  (triggered (moves _ (is this) :from battlefield)
+    (create-tokens (power this)
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))
+  ; Partner
+  (keyword partner))

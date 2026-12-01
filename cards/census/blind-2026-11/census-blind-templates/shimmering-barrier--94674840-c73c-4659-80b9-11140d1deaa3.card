@@ -1,0 +1,12 @@
+(card "Shimmering Barrier"
+  (oracle-id "94674840-c73c-4659-80b9-11140d1deaa3")
+  (cost {1}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 1 3)
+  ; Defender
+  (keyword defender)
+  ; First strike
+  (keyword first-strike)
+  ; Cycling {2}
+  (keyword cycling {2}))

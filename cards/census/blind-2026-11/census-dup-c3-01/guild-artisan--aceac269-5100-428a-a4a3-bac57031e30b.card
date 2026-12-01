@@ -1,0 +1,18 @@
+(card "Guild Artisan"
+  (oracle-id "aceac269-5100-428a-a4a3-bac57031e30b")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, you create two Treasure tokens."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (attacks _ (is this) :defender (p (players)))
+          :if (not (some-player q (opponents) (> (life q) (life p))))
+          ; 111.10a: a Treasure is a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one mana of any color."
+          (create-tokens 2
+            (token "Treasure"
+              (types artifact)
+              (subtypes treasure)
+              (activated (cost (tap) (sacrifice _ (permanents (is this))))
+                (add-mana you (one-of W U B R G))))))))))

@@ -1,0 +1,19 @@
+(card "Next of Kin"
+  (oracle-id "5b079914-1302-40b5-8060-7c3e5b6e9eae")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When enchanted creature dies, you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield. If you do, return this card to the battlefield attached to that creature at the beginning of the next end step.
+  (triggered (dies d (is (enchanted)))
+    (let v (mana-value d))
+    (may :by you
+      (choose c
+        (union (cards-in you hand (and creature (owned-by you) (mana-value < v)))
+          (objects command (and creature (owned-by you) (mana-value < v))))
+        :by you)
+      (move c :to battlefield)
+      (delayed (step-begins end) :once
+        (move (new-object this) :to battlefield)
+        (attach (new-object this) c)))))

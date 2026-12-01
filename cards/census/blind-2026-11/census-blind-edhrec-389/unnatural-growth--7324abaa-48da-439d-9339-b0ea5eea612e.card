@@ -1,0 +1,9 @@
+(card "Unnatural Growth"
+  (oracle-id "7324abaa-48da-439d-9339-b0ea5eea612e")
+  (cost {1}{G}{G}{G}{G})
+  (types enchantment)
+  ; At the beginning of each combat, double the power and toughness of each creature you control until end of turn.
+  (triggered (step-begins beginning-of-combat)
+    (together
+      (for-each c (permanents (and creature (controlled-by you)))
+        (effect :end-of-turn (affect c (modify-pt (power c) (toughness c))))))))

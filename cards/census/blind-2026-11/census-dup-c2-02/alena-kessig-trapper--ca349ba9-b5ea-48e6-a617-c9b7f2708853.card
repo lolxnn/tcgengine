@@ -1,0 +1,16 @@
+(card "Alena, Kessig Trapper"
+  (oracle-id "ca349ba9-b5ea-48e6-a617-c9b7f2708853")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scout)
+  (pt 4 3)
+  ; First strike
+  (keyword first-strike)
+  ; {T}: Add an amount of {R} equal to the greatest power among creatures you control that entered this turn.
+  (activated (cost (tap))
+    (add-mana you {R}
+      :times (max-over c (permanents (and creature (controlled-by you) (arrived-this-turn)))
+        (power c))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -1,0 +1,16 @@
+(card "Blood Money"
+  (oracle-id "75f5d372-4ff9-430c-8302-72472439e0d2")
+  (cost {5}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures. For each nontoken creature destroyed this way, you create a tapped Treasure token.
+  ; (A destroyed token is still in its new zone as this counts, 704.5d; a destroyed commander may
+  ; be in the command zone, so the tokens are subtracted.)
+  (spell
+    (as d (destroy (permanents creature)))
+    (create-tokens (- (count d) (count (objects any (and (is d) token))))
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

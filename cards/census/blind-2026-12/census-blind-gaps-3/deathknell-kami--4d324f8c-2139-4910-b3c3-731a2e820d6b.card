@@ -1,0 +1,14 @@
+(card "Deathknell Kami"
+  (oracle-id "4d324f8c-2139-4910-b3c3-731a2e820d6b")
+  (cost {1}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 0 1)
+  ; Flying
+  (keyword flying)
+  ; {2}: This creature gets +1/+1 until end of turn. Sacrifice it at the beginning of the next end step.
+  (activated (cost {2})
+    (effect :end-of-turn (affect this (modify-pt 1 1)))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is this) (controlled-by you))))))
+  ; Soulshift 1 (When this creature dies, you may return target Spirit card with mana value 1 or less from your graveyard to your hand.)
+  (keyword soulshift 1))

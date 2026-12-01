@@ -1,0 +1,16 @@
+(card "Sound the Call"
+  (oracle-id "8f0ab2fb-297a-4824-8d2c-0120eec09e5e")
+  (cost {2}{G})
+  (types sorcery)
+  ; Create a 1/1 green Wolf creature token. It has "This token gets +1/+1 for each card named Sound the Call in each graveyard."
+  (spell
+    (create-tokens 1
+      (token "Wolf"
+        (types creature)
+        (subtypes wolf)
+        (colors green)
+        (pt 1 1)
+        (static
+          (affect this
+            (modify-pt (count (cards-in (players) graveyard (name "Sound the Call")))
+              (count (cards-in (players) graveyard (name "Sound the Call"))))))))))

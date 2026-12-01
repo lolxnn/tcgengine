@@ -1,0 +1,14 @@
+(card "Ravenous Slime"
+  (oracle-id "4696decb-7bff-4c6b-8a7b-9ec324faefde")
+  (cost {2}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 1 1)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; If a creature an opponent controls would die, instead exile it and put a number of +1/+1 counters equal to that creature's power on this creature.
+  (static
+    (replace (moves h (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+      (instead
+        (exile h)
+        (put-counters this +1/+1 (power h))))))

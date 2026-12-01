@@ -1,0 +1,10 @@
+(card "Leadership Vacuum"
+  (oracle-id "5f9dd005-1648-451e-b888-69ef81331c95")
+  (cost {2}{U})
+  (types instant)
+  ; Target player returns each commander they control from the battlefield to the command zone.
+  ; Draw a card.
+  (spell
+    (target p (players))
+    (move (permanents (and commander (controlled-by p))) :to command)
+    (draw you 1)))

@@ -1,0 +1,18 @@
+(card "Spire Mechcycle"
+  (oracle-id "7d347d59-0cd5-4207-86cb-5d6244c7c70a")
+  (cost {4}{R})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 4)
+  ; Haste
+  (keyword haste)
+  ; Exhaust — Tap another untapped Mount or Vehicle you control: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it for each Mount and/or Vehicle you control other than this Vehicle.
+  ; (No duration: it stays a creature while it is this object, 400.7.)
+  (activated (cost (tap-untapped _
+        (permanents (and (or (subtype mount) (subtype vehicle)) other (controlled-by you)))))
+    :exhaust
+    (effect :forever (affect this (add-types artifact creature)))
+    (put-counters this +1/+1
+      (count (permanents (and (or (subtype mount) (subtype vehicle)) other (controlled-by you))))))
+  ; Crew 2
+  (keyword crew 2))

@@ -1,0 +1,14 @@
+(card "Elvish Vatkeeper"
+  (oracle-id "b881d61c-d7cf-49af-bed7-3bc657ea1208")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes phyrexian elf)
+  (pt 3 3)
+  ; When this creature enters, incubate 2.
+  (triggered (enters _ (is this)) (incubate you 2))
+  ; {5}: Transform target Incubator token you control. Double the number of +1/+1 counters on it.
+  ; (Ruling: it transforms first, then the counters are doubled.)
+  (activated (cost {5})
+    (target t (permanents (and token (subtype incubator) (controlled-by you))))
+    (transform t)
+    (double-counters t +1/+1)))

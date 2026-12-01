@@ -1,0 +1,15 @@
+(card "Scouring Swarm"
+  (oracle-id "aa64f830-b9b6-4d5e-9a5d-f9e120089335")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever you sacrifice a land, create a tapped token that's a copy of this creature if seven or more land cards are in your graveyard. Otherwise, create a tapped 1/1 black Insect creature token with flying.
+  (triggered (sacrificed _ (and land (controlled-by you)))
+    (if (>= (count (cards-in you graveyard land)) 7)
+      (create-token-copy this :tapped)
+      :else (create-tokens 1
+        (token "Insect" (types creature) (subtypes insect) (colors black) (pt 1 1) (keyword flying))
+        :tapped))))

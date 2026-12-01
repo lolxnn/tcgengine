@@ -1,0 +1,25 @@
+(card "Elemental Expressionist"
+  (oracle-id "dfc45c58-821c-42f3-ab48-05b912748bdf")
+  (cost {U/R}{U/R}{U/R}{U/R})
+  (types creature)
+  (subtypes orc wizard)
+  (pt 4 4)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, choose target creature you control. Until end of turn, it gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else" and "When this creature is put into exile, create a 4/4 blue and red Elemental creature token." (Each instance of that ability triggers separately.)
+  ; (Two triggers: a copy isn't cast, 707.10. The token trigger doesn't care who exiles it, and a
+  ; token is exiled briefly too: rulings.)
+  (triggered (casts _ (or instant sorcery) :by you)
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (static (replace (moves _ (is this) :from battlefield) (modify (to exile)))))
+        (add-ability (triggered (moves _ (is this) :from battlefield :to exile)
+            (create-tokens 1
+              (token "Elemental" (types creature) (subtypes elemental) (colors blue red) (pt 4 4))))))))
+  (triggered (copies _ (or instant sorcery) :by you)
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (static (replace (moves _ (is this) :from battlefield) (modify (to exile)))))
+        (add-ability (triggered (moves _ (is this) :from battlefield :to exile)
+            (create-tokens 1
+              (token "Elemental" (types creature) (subtypes elemental) (colors blue red) (pt 4 4)))))))))

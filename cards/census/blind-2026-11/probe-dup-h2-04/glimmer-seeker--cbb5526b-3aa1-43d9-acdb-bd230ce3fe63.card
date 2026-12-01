@@ -1,0 +1,15 @@
+(card "Glimmer Seeker"
+  (oracle-id "cbb5526b-3aa1-43d9-acdb-bd230ce3fe63")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human survivor)
+  (pt 3 3)
+  ; Survival — At the beginning of your second main phase, if this creature is tapped, draw a card if you control a Glimmer creature. If you don't control a Glimmer creature, create a 1/1 white Glimmer enchantment creature token.
+  ; 505.1a: main phases after the first are postcombat main phases; the second main phase is
+  ; the first postcombat one of the turn (ruling: not a third or later one).
+  (triggered (step-begins postcombat-main :of you)
+    :if (and (= (this-turn (step-begins postcombat-main)) 1) (holds this tapped))
+    (if (exists (permanents (and creature (subtype glimmer) (controlled-by you))))
+      (draw you 1)
+      :else (create-tokens 1
+        (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1))))))

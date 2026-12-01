@@ -1,0 +1,35 @@
+(card "Jared Carthalion"
+  (oracle-id "f9485c76-122d-4faf-9194-b84ed9c41378")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes jared)
+  (loyalty 5)
+  ; +1: Create a 3/3 Kavu creature token with trample that's all colors.
+  (loyalty-ability +1
+    (create-tokens 1
+      (token "Kavu"
+        (types creature)
+        (subtypes kavu)
+        (colors white blue black red green)
+        (pt 3 3)
+        (keyword trample))))
+  ; −3: Choose up to two target creatures. For each of them, put a number of +1/+1 counters on it equal to the number of colors it is.
+  (loyalty-ability -3
+    (target ts creature-permanent :up-to 2)
+    (for-each c ts
+      (if (holds c (color white)) (put-counters c +1/+1 1))
+      (if (holds c (color blue)) (put-counters c +1/+1 1))
+      (if (holds c (color black)) (put-counters c +1/+1 1))
+      (if (holds c (color red)) (put-counters c +1/+1 1))
+      (if (holds c (color green)) (put-counters c +1/+1 1))))
+  ; −6: Return target multicolored card from your graveyard to your hand. If that card was all colors, draw a card and create two Treasure tokens.
+  (loyalty-ability -6
+    (target t (cards-in you graveyard multicolored))
+    (let all (holds t (and (color white) (color blue) (color black) (color red) (color green))))
+    (move t :to hand)
+    (if all
+      (draw you 1)
+      (create-treasures 2)))
+  ; Jared Carthalion can be your commander.
+  (keyword can-be-your-commander))

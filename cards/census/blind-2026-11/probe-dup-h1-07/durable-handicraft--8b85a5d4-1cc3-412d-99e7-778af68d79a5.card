@@ -1,0 +1,11 @@
+(card "Durable Handicraft"
+  (oracle-id "8b85a5d4-1cc3-412d-99e7-778af68d79a5")
+  (cost {1}{G})
+  (types enchantment)
+  ; Whenever a creature you control enters, you may pay {1}. If you do, put a +1/+1 counter on that creature.
+  (triggered (enters c (and creature (controlled-by you)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (put-counters c +1/+1 1)))
+  ; {5}{G}, Sacrifice this enchantment: Put a +1/+1 counter on each creature you control.
+  (activated (cost {5}{G} (sacrifice _ (permanents (is this))))
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

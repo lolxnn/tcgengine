@@ -1,0 +1,9 @@
+(card "Voice of Duty"
+  (oracle-id "b5d5b9c9-accc-4dbe-aaf4-c806f3e1c61c")
+  (cost {3}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying, protection from green
+  (keyword flying)
+  (static (affect this (protection (color green)))))

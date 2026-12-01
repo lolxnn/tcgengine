@@ -1,0 +1,17 @@
+(card "Ukkima, Stalking Shadow"
+  (oracle-id "b8c3cb84-0a30-420d-8fc3-bb85ce69b5e8")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes whale wolf)
+  (pt 2 2)
+  ; Partner with Cazur, Ruthless Stalker (When this creature enters, target player may put Cazur into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Cazur, Ruthless Stalker"))
+  ; Ukkima can't be blocked.
+  (static (affect this (unblockable)))
+  ; When Ukkima leaves the battlefield, it deals X damage to target player and you gain X life, where X is its power.
+  (triggered (moves x (is this) :from battlefield)
+    (target p (players))
+    (let n (power x))
+    (damage x n p)
+    (gain-life you n)))

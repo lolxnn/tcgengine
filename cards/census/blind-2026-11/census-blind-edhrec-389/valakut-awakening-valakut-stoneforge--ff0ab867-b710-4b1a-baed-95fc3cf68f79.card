@@ -1,0 +1,17 @@
+(card "Valakut Awakening"
+  (oracle-id "ff0ab867-b710-4b1a-baed-95fc3cf68f79")
+  (layout modal-dfc)
+  (cost {2}{R})
+  (types instant)
+  ; Put any number of cards from your hand on the bottom of your library, then draw that many cards plus one.
+  (spell
+    (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)) :hidden :in-order)
+    (let n (count cs))
+    (move cs :to library :position bottom)
+    (draw you (+ n 1)))
+  (back-face "Valakut Stoneforge"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters _ (is this)) (modify tapped)))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

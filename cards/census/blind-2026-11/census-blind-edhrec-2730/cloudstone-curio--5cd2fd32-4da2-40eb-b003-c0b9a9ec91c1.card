@@ -1,0 +1,16 @@
+(card "Cloudstone Curio"
+  (oracle-id "5cd2fd32-4da2-40eb-b003-c0b9a9ec91c1")
+  (cost {3})
+  (types artifact)
+  ; Whenever a nonartifact permanent you control enters, you may return another permanent you control that shares a permanent type with it to its owner's hand.
+  ; (A permanent type, 110.4, not any card type: the entering permanent isn't an artifact, so the
+  ; shared type is creature, enchantment, land, planeswalker or battle, as it last existed, 608.2h.)
+  (triggered (enters x (and (not artifact) (controlled-by you)))
+    (choose r
+      (union (when (was x creature) (permanents (and creature (controlled-by you) (not (is x)))))
+        (when (was x enchantment) (permanents (and enchantment (controlled-by you) (not (is x)))))
+        (when (was x land) (permanents (and land (controlled-by you) (not (is x)))))
+        (when (was x planeswalker) (permanents (and planeswalker (controlled-by you) (not (is x)))))
+        (when (was x battle) (permanents (and battle (controlled-by you) (not (is x))))))
+      :by you :up-to 1)
+    (move r :to hand)))

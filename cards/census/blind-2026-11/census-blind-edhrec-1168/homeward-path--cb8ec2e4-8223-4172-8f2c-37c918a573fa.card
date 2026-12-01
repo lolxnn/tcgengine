@@ -1,0 +1,10 @@
+(card "Homeward Path"
+  (oracle-id "cb8ec2e4-8223-4172-8f2c-37c918a573fa")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Each player gains control of all creatures they own.
+  (activated (cost (tap))
+    (together
+      (for-each p (players)
+        (effect :forever (affect (permanents (and creature (owned-by p))) (control p)))))))

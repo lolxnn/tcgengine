@@ -1,0 +1,23 @@
+(card "Kamber, the Plunderer"
+  (oracle-id "0b620775-70a5-4423-8453-e403a5b79554")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire rogue)
+  (pt 3 4)
+  ; Partner with Laurine, the Diversion (When this creature enters, target player may put Laurine into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Laurine, the Diversion"))
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever a creature an opponent controls dies, you gain 1 life and create a Blood token.
+  ; (A Blood token (111.10 lists it): a colorless Blood artifact token with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")
+  (triggered (dies _ (and creature (controlled-by (opponents))))
+    (gain-life you 1)
+    (create-tokens 1
+      (token "Blood"
+        (types artifact)
+        (subtypes blood)
+        (activated (cost {1} (tap)
+            (discard _ (cards-in you hand))
+            (sacrifice _ (permanents (is this))))
+          (draw you 1))))))

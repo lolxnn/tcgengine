@@ -1,0 +1,8 @@
+(card "Font of Ire"
+  (oracle-id "88d4c611-3211-41b2-8453-6210f8394a0c")
+  (cost {1}{R})
+  (types enchantment)
+  ; {3}{R}, Sacrifice this enchantment: It deals 5 damage to target player or planeswalker.
+  (activated (cost {3}{R} (sacrifice _ (permanents (is this))))
+    (target t (players-or (permanents planeswalker)))
+    (damage this 5 t)))

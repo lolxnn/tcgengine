@@ -1,0 +1,17 @@
+(card "Mockingbird"
+  (oracle-id "b9df2cdf-397c-458d-89cf-911568737ffa")
+  (cost {X}{U})
+  (types creature)
+  (subtypes bird bard)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; You may have this creature enter as a copy of any creature on the battlefield with mana value less than or equal to the amount of mana spent to cast this creature, except it's a Bird in addition to its other types and it has flying.
+  ; (All mana spent to cast it counts, not only for {X}: ruling.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and creature (mana-value <= (mana-spent this)))) :by you)
+          (effect :forever
+            (affect this (copy-of c :except (add-subtypes bird) (add-ability (keyword flying))))))))))

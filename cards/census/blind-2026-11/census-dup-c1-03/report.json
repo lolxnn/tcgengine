@@ -1,0 +1,31 @@
+{
+ "written": [
+  "april-o-neil-live-on-the-scene--4900c157-8d9f-4f92-aaca-5246b6e2832e",
+  "criminal-past--54ad73d1-a17d-468c-a0ba-05c532a02cb2",
+  "flawless-maneuver--4e183439-17d2-47ff-9d99-5e22821d91e3",
+  "font-of-magic--755230c3-0b89-4123-bed4-2f7729daa859",
+  "hargilde-kindly-runechanter--747009e7-da07-48c7-b838-687f19b884ea",
+  "janice-rand-essential-aide--2130193c-3518-4a7d-9cb3-ea65aec845b4",
+  "jyoti-moag-ancient--67f0cef6-8ef4-4c39-b306-2b580036894e",
+  "lore-weaver--040f6f11-7fbe-4635-b935-442e41f1e704",
+  "ludevic-necro-alchemist--3b9d587c-39d2-44a2-9802-e4217ed389c0",
+  "nakia-wakandan-operative--3f2ab9ff-10b8-494a-be7a-2fce172f62a3",
+  "numa-joraga-chieftain--7f4aa98d-3572-4637-9b0d-3c12f63a96ec",
+  "silvar-devourer-of-the-free--09199ebd-2c09-455f-ac10-3dbff8e6d428",
+  "slash-the-ranks--ba7f1b09-5727-484d-a502-3dcf4d618c56",
+  "trynn-champion-of-freedom--76771556-3eb7-4f87-aaeb-32ea81105aa2"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Hargilde: (add-mana you {C}{C} :only artifact) for 'artifact spells or abilities of artifacts'; check the restriction matches ability sources too.",
+  "Numa: X chosen via choose-number max (mana-potential)/2, pay (mana-x (* 2 n)) optional, reflexive divide among any number of target Elves (any controller).",
+  "Flawless Maneuver: alternative-cost {0} via static :zone any with :if on controlling any commander.",
+  "Janice Rand: two triggers (enters, attacks) with same body; 'rest' computed before moving the land; commander you control.",
+  "Nakia: 'your commander' read as commander owned by you (any controller entering).",
+  "Ludevic: condition checked on resolution via (loses-life) minus (loses-life you); the active player may draw.",
+  "Criminal Past: granted static uses 'you' = controller of the commander creature (ruling), menace granted separately.",
+  "Jyoti: X computed once at resolution (let n (power this)); tokens count via (commander-casts you).",
+  "Trynn: 'attacked this turn' = (attacks a (controlled-by you)) count > 0.",
+  "Process: a few rg searches over cards/oracle showed incidental lines from Janice, April, Trynn files (filename-less output); translations were written independently but those may have influenced the April trigger form and Janice's random-order bottom move."
+ ]
+}

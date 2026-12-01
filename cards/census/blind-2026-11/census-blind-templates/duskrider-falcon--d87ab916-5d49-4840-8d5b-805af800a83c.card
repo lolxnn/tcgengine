@@ -1,0 +1,9 @@
+(card "Duskrider Falcon"
+  (oracle-id "d87ab916-5d49-4840-8d5b-805af800a83c")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying, protection from black
+  (keyword flying)
+  (static (affect this (protection (color black)))))

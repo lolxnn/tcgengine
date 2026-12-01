@@ -1,0 +1,9 @@
+(card "Well of Lost Dreams"
+  (oracle-id "b0394cf2-12a0-4d4f-87e0-fe8937e6faff")
+  (cost {4})
+  (types artifact)
+  ; Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.
+  (triggered (gains-life you :amount n)
+    (choose-number k :by you :max n)
+    (as paid (pay (cost (mana-x k)) :by you :optional))
+    (if paid (draw you k))))

@@ -1,0 +1,15 @@
+(card "Commander Raffi Musiker"
+  (oracle-id "4f8a70cb-2487-4e6d-9a3f-c6c5313b8e82")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human officer)
+  (pt 3 2)
+  ; When Commander Musiker enters, choose one —
+  ; • Exile up to one target card from a graveyard. You gain 2 life.
+  ; • Investigate. You lose 2 life.
+  (triggered (enters _ (is this))
+    (choose-one (mode (target t (objects graveyard any) :up-to 1) (exile t) (gain-life you 2))
+      (mode
+        (investigate)
+        (lose-life you 2)))))

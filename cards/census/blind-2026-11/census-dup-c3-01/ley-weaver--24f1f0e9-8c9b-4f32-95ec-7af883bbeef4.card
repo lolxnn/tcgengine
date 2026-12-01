@@ -1,0 +1,12 @@
+(card "Ley Weaver"
+  (oracle-id "24f1f0e9-8c9b-4f32-95ec-7af883bbeef4")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; Partner with Lore Weaver (When this creature enters, target player may put Lore Weaver into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Lore Weaver"))
+  ; {T}: Untap two target lands.
+  (activated (cost (tap))
+    (target ts (permanents land) :count 2)
+    (untap ts)))

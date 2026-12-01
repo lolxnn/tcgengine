@@ -1,0 +1,9 @@
+(card "Aspect of Hydra"
+  (oracle-id "d1580692-ca1c-4682-8cad-7ad380b39454")
+  (cost {G})
+  (types instant)
+  ; Target creature gets +X/+X until end of turn, where X is your devotion to green.
+  (spell
+    (target t creature-permanent)
+    (let n (devotion you green))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

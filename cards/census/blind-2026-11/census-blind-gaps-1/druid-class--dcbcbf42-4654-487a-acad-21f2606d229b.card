@@ -1,0 +1,23 @@
+(card "Druid Class"
+  (oracle-id "dcbcbf42-4654-487a-acad-21f2606d229b")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes class)
+  ; Landfall — Whenever a land you control enters, you gain 1 life.
+  (triggered (enters _ (and land (controlled-by you))) (gain-life you 1))
+  ; {2}{G}: Level 2
+  ; You may play an additional land on each of your turns.
+  (class-level 2 (cost {2}{G}) (static (affect you (extra-land-drops 1))))
+  ; {4}{G}: Level 3
+  ; When this Class becomes level 3, target land you control becomes a creature with haste and "This creature's power and toughness are each equal to the number of lands you control." It's still a land.
+  ; (The quoted ability is granted by an effect, so it isn't characteristic-defining, 604.3a: layer 7b.)
+  (class-level 3 (cost {4}{G})
+    (triggered (performs _ (is this) :action class-level-3)
+      (target t (permanents (and land (controlled-by you))))
+      (effect :forever
+        (affect t (add-types creature)
+          (add-ability (keyword haste))
+          (add-ability (static
+              (affect this
+                (set-base-pt (count (permanents (and land (controlled-by you))))
+                  (count (permanents (and land (controlled-by you)))))))))))))

@@ -1,0 +1,30 @@
+(card "Ezuri's Predation"
+  (oracle-id "d0dd425b-fdba-41b4-b9e6-f5161610bd7e")
+  (cost {5}{G}{G}{G})
+  (types sorcery)
+  ; For each creature your opponents control, create a 4/4 green Phyrexian Beast creature token. Each of those tokens fights a different one of those creatures.
+  ; (Rulings: you choose which Beast fights which creature, all the fights happen at once, extra
+  ; tokens don't fight. A creature and its Beast are marked with the same number while the pairs
+  ; are chosen; 701.14b: neither fights if one isn't a creature on the battlefield.)
+  (spell
+    (let foes (permanents (and creature (controlled-by (opponents)))))
+    (as beasts
+      (create-tokens (count foes)
+        (token "Phyrexian Beast"
+          (types creature)
+          (subtypes phyrexian beast)
+          (colors green)
+          (pt 4 4))))
+    (for-each f foes
+      (choose b (objects battlefield (and (is beasts) (not (designated fight-pair)))) :by you)
+      (if (exists b)
+        (let k (+ 1 (count (objects battlefield (and (is beasts) (designated fight-pair))))))
+        (designate b fight-pair k)
+        (designate f fight-pair k)))
+    (together
+      (for-each c (objects battlefield (and (is beasts) creature (designated fight-pair)))
+        (for-each g (objects battlefield (and (is foes) creature (designated fight-pair)))
+          (if (= (designation-value c fight-pair) (designation-value g fight-pair))
+            (damage c (power c) g)
+            (damage g (power g) c)))))
+    (undesignate (objects battlefield (designated fight-pair)) fight-pair)))

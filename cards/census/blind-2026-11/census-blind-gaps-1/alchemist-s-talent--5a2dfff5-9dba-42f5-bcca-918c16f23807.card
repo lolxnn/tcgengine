@@ -1,0 +1,27 @@
+(card "Alchemist's Talent"
+  (oracle-id "5a2dfff5-9dba-42f5-bcca-918c16f23807")
+  (cost {3}{R})
+  (types enchantment)
+  (subtypes class)
+  ; When this Class enters, create two tapped Treasure tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped))
+  ; {1}{R}: Level 2
+  ; Treasures you control have "{T}, Sacrifice this artifact: Add two mana of any one color."
+  (class-level 2 (cost {1}{R})
+    (static
+      (affect (permanents (and (subtype treasure) (controlled-by you)))
+        (add-ability (activated (cost (tap) (sacrifice _ (permanents (is this))))
+            (add-mana you (one-of W U B R G) :times 2))))))
+  ; {4}{R}: Level 3
+  ; Whenever you cast a spell, if mana from a Treasure was spent to cast it, this Class deals damage equal to that spell's mana value to each opponent.
+  (class-level 3 (cost {4}{R})
+    (triggered (casts s any :by you) :if (>= (mana-spent s :from (subtype treasure)) 1)
+      (let n (mana-value s))
+      (together (for-each o (opponents) (damage this n o))))))

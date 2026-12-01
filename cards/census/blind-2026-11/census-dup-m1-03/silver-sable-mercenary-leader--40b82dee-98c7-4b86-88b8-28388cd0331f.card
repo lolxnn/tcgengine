@@ -1,0 +1,15 @@
+(card "Silver Sable, Mercenary Leader"
+  (oracle-id "40b82dee-98c7-4b86-88b8-28388cd0331f")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human mercenary hero)
+  (pt 2 3)
+  ; When Silver Sable enters, put a +1/+1 counter on another target creature.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other)))
+    (put-counters t +1/+1 1))
+  ; Whenever Silver Sable attacks, target modified creature you control gains lifelink until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature modified (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))

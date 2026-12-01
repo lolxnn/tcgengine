@@ -1,0 +1,15 @@
+(card "Kona, Rescue Beastie"
+  (oracle-id "76372327-41ec-4516-abff-3b612e073629")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes beast survivor)
+  (pt 4 3)
+  ; Survival — At the beginning of your second main phase, if Kona is tapped, you may put a permanent card from your hand onto the battlefield.
+  ; 505.1a: the second main phase is the first postcombat main phase of the turn (ruling: not a
+  ; third or fourth). If Kona has left, its status as it last existed counts (ruling).
+  (triggered (step-begins postcombat-main :of you)
+    :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
+    (choose c (cards-in you hand (or artifact creature enchantment land planeswalker battle))
+      :by you :up-to 1)
+    (move c :to battlefield)))

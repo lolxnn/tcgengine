@@ -1,0 +1,14 @@
+(card "Demon of Wailing Agonies"
+  (oracle-id "2ee46c98-aee7-459a-80fa-4ed9d8a3acda")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice."
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect this (modify-pt 2 2)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+          (choose c (permanents (and creature (controlled-by p))) :by p)
+          (sacrifice c))))))

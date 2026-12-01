@@ -1,0 +1,13 @@
+(card "Anim Pakal, Thousandth Moon"
+  (oracle-id "05551d91-50c6-46d1-86a4-cd3d177d0923")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Whenever you attack with one or more non-Gnome creatures, put a +1/+1 counter on Anim Pakal, then create X 1/1 colorless Gnome artifact creature tokens that are tapped and attacking, where X is the number of +1/+1 counters on Anim Pakal.
+  (triggered (one-or-more (attacks _ (and creature (not (subtype gnome)) (controlled-by you))))
+    (put-counters this +1/+1 1)
+    (create-tokens (counters this +1/+1)
+      (token "Gnome" (types artifact creature) (subtypes gnome) (pt 1 1))
+      :tapped :attacking)))

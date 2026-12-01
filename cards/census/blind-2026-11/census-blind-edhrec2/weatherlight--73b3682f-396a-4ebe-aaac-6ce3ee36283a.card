@@ -1,0 +1,23 @@
+(card "Weatherlight"
+  (oracle-id "73b3682f-396a-4ebe-aaac-6ce3ee36283a")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever Weatherlight deals combat damage to a player, look at the top five cards of your library. You may reveal a historic card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  ; (700.6: historic is artifact, legendary or Saga.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose c (objects library (and (is top) (or artifact (supertype legendary) (subtype saga))))
+      :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Crew 3
+  (keyword crew 3))

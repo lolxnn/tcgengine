@@ -1,0 +1,13 @@
+(card "Wei Night Raiders"
+  (oracle-id "d24ee48a-86a9-4a72-9311-79b6ea3f41f2")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; Whenever this creature deals damage to an opponent, that player discards a card.
+  ; (Any damage, not only combat damage: ruling.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (opponents)))
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

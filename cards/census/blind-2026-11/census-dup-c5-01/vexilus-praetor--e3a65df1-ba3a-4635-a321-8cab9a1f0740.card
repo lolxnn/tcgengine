@@ -1,0 +1,12 @@
+(card "Vexilus Praetor"
+  (oracle-id "e3a65df1-ba3a-4635-a321-8cab9a1f0740")
+  (cost {3}{W})
+  (types creature)
+  (subtypes custodes warrior)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; Vigilance
+  (keyword vigilance)
+  ; Aegis of the Emperor — Commanders you control have protection from everything.
+  (static (affect (permanents (and commander (controlled-by you))) (protection-from-everything))))

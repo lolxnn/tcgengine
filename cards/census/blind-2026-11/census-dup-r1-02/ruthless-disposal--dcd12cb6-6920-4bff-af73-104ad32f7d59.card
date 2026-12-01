@@ -1,0 +1,11 @@
+(card "Ruthless Disposal"
+  (oracle-id "dcd12cb6-6920-4bff-af73-104ad32f7d59")
+  (cost {4}{B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, discard a card and sacrifice a creature.
+  ; Two target creatures each get -13/-13 until end of turn.
+  (spell
+    (additional-cost (cost (discard _ (cards-in you hand))
+        (sacrifice _ (permanents (and creature (controlled-by you))))))
+    (target ts creature-permanent :count 2)
+    (effect :end-of-turn (affect ts (modify-pt -13 -13)))))

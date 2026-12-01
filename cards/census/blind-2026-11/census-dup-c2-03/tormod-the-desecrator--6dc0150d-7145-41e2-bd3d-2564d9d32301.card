@@ -1,0 +1,13 @@
+(card "Tormod, the Desecrator"
+  (oracle-id "6dc0150d-7145-41e2-bd3d-2564d9d32301")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 4 2)
+  ; Whenever one or more cards leave your graveyard, create a tapped 2/2 black Zombie creature token.
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

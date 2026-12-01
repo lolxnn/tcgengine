@@ -1,0 +1,17 @@
+(card "Trailblazer's Boots"
+  (oracle-id "634d5009-cbf3-44cb-8c15-7057f501a210")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has nonbasic landwalk.
+  ; (702.14c. Inside the granted ability `this` is the equipped creature.)
+  (static
+    (affect (enchanted)
+      (add-ability (static
+          :if (exists (permanents (and land (not (supertype basic))
+                (controlled-by (defending-player)))))
+          (affect this (unblockable))))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

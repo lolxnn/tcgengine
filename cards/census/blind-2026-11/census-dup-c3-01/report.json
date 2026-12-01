@@ -1,0 +1,27 @@
+{
+ "written": [
+  "cloakwood-hermit--f898bf43-6a9c-46eb-b805-63cb12bab273",
+  "evie-frye--248cafe8-cc37-4cf3-8239-ac10e55ced13",
+  "freyalise-llanowar-s-fury--659dfdbf-5e9d-4828-a967-348cb3bcf05a",
+  "guild-artisan--aceac269-5100-428a-a4a3-bac57031e30b",
+  "ishai-ojutai-dragonspeaker--4aae7102-301a-429d-b169-4f462384d55d",
+  "judgment-of-alexander--eb226c0d-a71b-4f9c-9fce-47d61dcfa8f8",
+  "kratos-stoic-father--c000d5c3-5b0c-4c5c-9919-76640da0a1e4",
+  "ley-weaver--24f1f0e9-8c9b-4f32-95ec-7af883bbeef4",
+  "lulu-loyal-hollyphant--d99197b9-143a-462f-ace4-f35228ba082e",
+  "stormsurge-kraken--72bdc7ba-2906-436d-8405-6a8a3335fdae",
+  "thrasios-triton-hero--3d867016-2601-4a37-a73d-308898d3bd37",
+  "tyrant-s-familiar--63394e24-a456-4cc6-9885-8c62447b050a"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Lieutenant cards (Tyrant's Familiar, Stormsurge Kraken): 'control your commander' read as a commander permanent that is owned-by you and controlled-by you (either of two commanders satisfies it); granted trigger is inside the same static as the +2/+2.",
+  "Judgment of Alexander: 'commander creature you control' read as creature + commander + controlled-by you (not owned-by); the prevention trigger is the :then of the prevent, applying only when the damage source is a creature (checked via (objects any ...), so last-known info is assumed); one trigger per prevented damage event.",
+  "Guild Artisan: 'attacks a player' uses :defender without :or-planeswalkers; 'no opponent has more life than that player' = no opponent of the controller with life > the attacked player's life (the attacked player may itself be an opponent, so equal is fine).",
+  "Cloakwood Hermit: 'put into your graveyard from anywhere' read as a creature card moving to a graveyard owned-by you, counted by this-turn including events before the ability was granted.",
+  "Lulu: 'a permanent you controlled left the battlefield' uses (moves x (controlled-by you) :from battlefield) via this-turn, assuming controller is last-known; tapped creatures set computed once before counters, then untapped.",
+  "Evie Frye: reflexive trigger fires only if the discarded card (checked after discard) is a creature; hand-empty gives no discard so no trigger.",
+  "Thrasios: top card re-evaluated after scry; 'top-of-library' let-bound then revealed; on empty library the else draw fires.",
+  "Kratos: 'attacks with one or more Gods' is one-or-more attacks with subtype god controlled by you; 'whenever a God dies' counts any player's Gods; experience counters stored as a player counter kind 'experience'."
+ ]
+}

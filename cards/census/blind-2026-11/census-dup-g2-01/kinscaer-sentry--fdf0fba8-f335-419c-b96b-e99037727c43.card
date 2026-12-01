@@ -1,0 +1,15 @@
+(card "Kinscaer Sentry"
+  (oracle-id "fdf0fba8-f335-419c-b96b-e99037727c43")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kithkin soldier)
+  (pt 2 2)
+  ; First strike, lifelink
+  (keyword first-strike)
+  (keyword lifelink)
+  ; Whenever this creature attacks, you may put a creature card with mana value X or less from your hand onto the battlefield tapped and attacking, where X is the number of attacking creatures you control.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and creature attacking (controlled-by you)))))
+    (may :by you
+      (choose c (cards-in you hand (and creature (mana-value <= n))) :by you)
+      (move c :to battlefield :tapped :attacking))))

@@ -1,0 +1,17 @@
+(card "The Great Henge"
+  (oracle-id "78427103-9543-41fb-b6d4-72963fe87275")
+  (cost {7}{G}{G})
+  (supertypes legendary)
+  (types artifact)
+  ; This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  (static :zone stack
+    (cost-reduction (is this)
+      (max-over c (permanents (and creature (controlled-by you))) (power c))))
+  ; {T}: Add {G}{G}. You gain 2 life.
+  (activated (cost (tap))
+    (add-mana you {G}{G})
+    (gain-life you 2))
+  ; Whenever a nontoken creature you control enters, put a +1/+1 counter on it and draw a card.
+  (triggered (enters x (and creature (not token) (controlled-by you)))
+    (put-counters x +1/+1 1)
+    (draw you 1)))

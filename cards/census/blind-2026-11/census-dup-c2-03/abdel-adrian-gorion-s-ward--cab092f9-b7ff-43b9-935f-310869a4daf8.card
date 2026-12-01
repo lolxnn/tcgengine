@@ -1,0 +1,15 @@
+(card "Abdel Adrian, Gorion's Ward"
+  (oracle-id "cab092f9-b7ff-43b9-935f-310869a4daf8")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way.
+  (triggered (enters _ (is this))
+    (choose cs (permanents (and other (not land) (controlled-by you))) :by you :up-to 99)
+    (as e (exile-until cs))
+    (create-tokens (count e)
+      (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

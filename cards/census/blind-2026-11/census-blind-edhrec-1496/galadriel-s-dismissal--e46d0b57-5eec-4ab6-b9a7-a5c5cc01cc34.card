@@ -1,0 +1,14 @@
+(card "Galadriel's Dismissal"
+  (oracle-id "e46d0b57-5eec-4ab6-b9a7-a5c5cc01cc34")
+  (cost {W})
+  (types instant)
+  ; Kicker {2}{W}
+  (keyword kicker {2}{W})
+  ; Target creature phases out. If this spell was kicked, each creature target player controls phases out instead.
+  ; (The player is a target only if it was kicked, 702.33g; the creature only if it wasn't.)
+  (spell
+    (target t (permanents creature) :count (count (when (not (kicked)) (spells (is this)))))
+    (target p (players) :count (count (when (kicked) (spells (is this)))))
+    (if (kicked)
+      (for-each q p (phase-out (permanents (and creature (controlled-by q)))))
+      :else (phase-out t))))

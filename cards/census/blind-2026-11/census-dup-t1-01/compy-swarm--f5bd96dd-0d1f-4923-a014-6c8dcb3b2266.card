@@ -1,0 +1,9 @@
+(card "Compy Swarm"
+  (oracle-id "f5bd96dd-0d1f-4923-a014-6c8dcb3b2266")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 2)
+  ; At the beginning of your end step, if a creature died this turn, create a tapped token that's a copy of this creature.
+  (triggered (step-begins end :of you) :if (> (this-turn (dies _ creature)) 0)
+    (create-token-copy this :tapped)))

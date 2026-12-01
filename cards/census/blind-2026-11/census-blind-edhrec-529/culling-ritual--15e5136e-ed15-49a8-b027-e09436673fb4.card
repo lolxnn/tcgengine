@@ -1,0 +1,8 @@
+(card "Culling Ritual"
+  (oracle-id "15e5136e-ed15-49a8-b027-e09436673fb4")
+  (cost {2}{B}{G})
+  (types sorcery)
+  ; Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.
+  (spell
+    (as d (destroy (permanents (and (not land) (mana-value <= 2)))))
+    (for-each _ (count d) (add-mana you (one-of B G)))))

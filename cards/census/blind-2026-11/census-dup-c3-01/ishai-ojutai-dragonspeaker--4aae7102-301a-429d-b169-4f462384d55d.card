@@ -1,0 +1,13 @@
+(card "Ishai, Ojutai Dragonspeaker"
+  (oracle-id "4aae7102-301a-429d-b169-4f462384d55d")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird monk)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever an opponent casts a spell, put a +1/+1 counter on Ishai.
+  (triggered (casts _ any :by (opponents)) (put-counters this +1/+1 1))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

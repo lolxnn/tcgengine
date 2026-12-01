@@ -1,0 +1,10 @@
+(card "Stormcrag Elemental"
+  (oracle-id "f28c18a1-13f8-4360-adc7-9d828ab1e933")
+  (cost {5}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Megamorph {4}{R}{R}
+  (keyword megamorph {4}{R}{R}))

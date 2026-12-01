@@ -1,0 +1,12 @@
+(card "Sarah Jane Smith"
+  (oracle-id "da268892-b190-4eee-9a2b-b0b9bb763033")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human detective)
+  (pt 2 1)
+  ; Whenever you cast a historic spell, investigate. This ability triggers only once each turn.
+  (triggered (casts _ (or artifact (supertype legendary) (subtype saga)) :by you) :once-each-turn
+    (investigate))
+  ; Doctor's companion
+  (keyword doctors-companion))

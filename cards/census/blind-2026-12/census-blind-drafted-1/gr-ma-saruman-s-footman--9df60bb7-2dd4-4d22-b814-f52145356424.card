@@ -1,0 +1,17 @@
+(card "Gríma, Saruman's Footman"
+  (oracle-id "9df60bb7-2dd4-4d22-b814-f52145356424")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 4)
+  ; Gríma can't be blocked.
+  (static (affect this (unblockable)))
+  ; Whenever Gríma deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.
+  ; (The card is cast during the resolution, or not at all: ruling.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (as e (exile (library-until p (or instant sorcery))))
+    (for-each c (objects exile (and (is e) (or instant sorcery))) (may :by you (play-free c)))
+    (let rest (objects exile (is e)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

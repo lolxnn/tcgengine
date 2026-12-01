@@ -1,0 +1,16 @@
+(card "The Lord of Pain"
+  (oracle-id "b194f277-5045-4391-8b48-d555a6d657a7")
+  (cost {3}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 5 5)
+  ; Menace
+  (keyword menace)
+  ; Your opponents can't gain life.
+  (static (affect (opponents) (cant-gain-life)))
+  ; Whenever a player casts their first spell each turn, choose another target player. The Lord of Pain deals damage equal to that spell's mana value to the chosen player.
+  ; (Another: not the player who cast the spell, ruling.)
+  (triggered (casts s any :caster p) :nth 1
+    (target q (except (players) p))
+    (damage this (mana-value s) q)))

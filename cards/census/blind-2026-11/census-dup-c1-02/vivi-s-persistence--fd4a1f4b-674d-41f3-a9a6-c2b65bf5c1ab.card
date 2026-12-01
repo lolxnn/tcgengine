@@ -1,0 +1,21 @@
+(card "Vivi's Persistence"
+  (oracle-id "fd4a1f4b-674d-41f3-a9a6-c2b65bf5c1ab")
+  (cost {1}{R})
+  (types instant)
+  ; Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
+  (spell
+    (create-tokens 1
+      (token "Wizard"
+        (types creature)
+        (subtypes wizard)
+        (colors black)
+        (pt 0 1)
+        (triggered (casts _ (not creature) :by you)
+          (together (for-each p (opponents) (damage this 1 p)))))))
+  ; Whenever your commander enters or attacks, you may pay {2}. If you do, return this card from your graveyard to your hand.
+  (triggered (enters _ (and commander (owned-by you) (controlled-by you))) :zone graveyard
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (move this :to hand)))
+  (triggered (attacks _ (and commander (owned-by you) (controlled-by you))) :zone graveyard
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (move this :to hand))))

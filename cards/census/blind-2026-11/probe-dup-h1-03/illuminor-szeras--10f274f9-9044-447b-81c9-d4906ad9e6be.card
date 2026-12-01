@@ -1,0 +1,10 @@
+(card "Illuminor Szeras"
+  (oracle-id "10f274f9-9044-447b-81c9-d4906ad9e6be")
+  (cost {2}{B})
+  (types artifact creature)
+  (supertypes legendary)
+  (subtypes necron)
+  (pt 3 3)
+  ; Secrets of the Soul — {T}, Sacrifice another creature: Add an amount of {B} equal to the sacrificed creature's mana value.
+  (activated (cost (tap) (sacrifice c (permanents (and creature other (controlled-by you)))))
+    (add-mana you {B} :times (mana-value c))))

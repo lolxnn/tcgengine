@@ -1,0 +1,14 @@
+(card "Hardy Outlander"
+  (oracle-id "d0a33e9b-dc1e-4643-b179-851f3c71a99d")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, another target creature you control gets +X/+X until end of turn, where X is this creature's power."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (attacks _ (is this) :defender (p (players)))
+          :if (not (some-player q (opponents) (> (life q) (life p))))
+          (target t (permanents (and creature other (controlled-by you))))
+          (let n (power this))
+          (if (> n 0) (effect :end-of-turn (affect t (modify-pt n n)))))))))

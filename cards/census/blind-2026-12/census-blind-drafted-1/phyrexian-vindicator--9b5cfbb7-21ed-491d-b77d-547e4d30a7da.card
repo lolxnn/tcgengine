@@ -1,0 +1,16 @@
+(card "Phyrexian Vindicator"
+  (oracle-id "9b5cfbb7-21ed-491d-b77d-547e4d30a7da")
+  (cost {W}{W}{W}{W})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; If damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.
+  ; (The reflexive trigger counts the damage actually prevented, 615.12; none if it can't be.)
+  (static
+    (prevent (dealt-damage :to-object (_ (is this)))
+      :then (if (> prevented 0)
+        (let n prevented)
+        (reflexive (target t (players-or (permanents (and (or creature planeswalker battle) other))))
+          (damage this n t))))))

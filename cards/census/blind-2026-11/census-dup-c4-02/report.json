@@ -1,0 +1,28 @@
+{
+ "written": [
+  "atreus-impulsive-son--f6a4298c-3d9d-43e1-b32c-b168c02ad503",
+  "candlekeep-sage--f9516b60-36dd-4f8a-bebb-ac1bc0961f07",
+  "chakram-slinger--5a2568fd-4c22-413e-87e2-a384002ded38",
+  "hardy-outlander--d0a33e9b-dc1e-4643-b179-851f3c71a99d",
+  "ikra-shidiqi-the-usurper--a1a1761c-88e5-40b4-ba4c-60735c054b09",
+  "lord-windgrace--38a55562-1e2d-4240-9454-219a4a25d38d",
+  "lozhan-dragons-legacy--be2075af-1cd8-42fe-a29b-a0fd2b047a44",
+  "ob-nixilis-of-the-black-oath--cfc9a2f9-92fa-4608-b98d-f9763c89fc40",
+  "reyhan-last-of-the-abzan--3e7df01c-75af-440d-97fd-1b1b794281b9",
+  "ryan-sinclair--6c06e2d5-1473-4ce6-bcf6-10dfbbe5f801",
+  "splinter-the-mentor--fdcb016e-36e7-46b3-9dff-20b9b9cc421d",
+  "t-chaka-venerable-king--2a9f2d69-328c-46f4-be37-60b85b197b72"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Lozhan: 'Adventure spell' read as (subtype adventure) on the cast spell; target excludes commanders via (not commander) on creature/planeswalker/battle permanents, players always allowed.",
+  "Ryan Sinclair: nonland exiled card tested with (<= (mana-value o) (power this)); the rest (everything exiled and not cast) go to bottom in random order; relies on (is e) matching exiled objects after play-free moves one away.",
+  "T'Chaka: milled cards found via (objects graveyard (and (is m) ...)); activated ability uses :zone graveyard with a cost exiling this card; commander condition is (control a commander I own).",
+  "Reyhan: 'dies or put into command zone' written as two triggers (dies; moves battlefield->command), each with intervening if on LKI +1/+1 counters.",
+  "Hardy Outlander: X<=0 does nothing (guarded with (if (> n 0))), power read as the trigger resolves via (power this).",
+  "Candlekeep Sage: 'enters or leaves' granted as two triggered abilities (add-ability each).",
+  "Ob Nixilis: life gained computed from opponents' life before/after the loss; emblem activated ability uses :zone command and LKI power of the sacrificed creature.",
+  "Lord Windgrace: land discarded detected via (objects graveyard (and (is d) land)); empty hand discards nothing then draws one.",
+  "Ikra: partner/ keyword only; Chakram Slinger partner-with keyword only (ETB search is part of the keyword)."
+ ]
+}

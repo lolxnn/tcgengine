@@ -1,0 +1,11 @@
+(card "Air Response Unit"
+  (oracle-id "18a22d9f-81bc-4ed5-bd83-e3f8ec5e38c8")
+  (cost {2}{W})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Crew 1
+  (keyword crew 1))

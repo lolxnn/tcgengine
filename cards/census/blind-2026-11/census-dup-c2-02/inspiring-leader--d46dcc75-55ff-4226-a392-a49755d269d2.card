@@ -1,0 +1,11 @@
+(card "Inspiring Leader"
+  (oracle-id "d46dcc75-55ff-4226-a392-a49755d269d2")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Creature tokens you control get +2/+2."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (static
+          (affect (permanents (and creature token (controlled-by you))) (modify-pt 2 2)))))))

@@ -1,0 +1,14 @@
+(card "Sophina, Spearsage Deserter"
+  (oracle-id "095dabda-4570-4764-8d62-4a29eb19d3e6")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever Sophina attacks, investigate once for each nontoken attacking creature.
+  (triggered (attacks _ (is this))
+    (for-each _ (permanents (and creature attacking (not token))) (investigate)))
+  ; Partner-Friends forever
+  (keyword partner-friends-forever))

@@ -1,0 +1,16 @@
+(card "Loyal Unicorn"
+  (oracle-id "6cf8191c-acca-4145-86c2-53a138b3fe4a")
+  (cost {3}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 3 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Lieutenant — At the beginning of combat on your turn, if you control your commander, prevent all combat damage that would be dealt to creatures you control this turn. Other creatures you control gain vigilance until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (effect :end-of-turn
+      (prevent (dealt-damage :to-object (_ (and creature (controlled-by you))) :combat)))
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you)))
+        (add-ability (keyword vigilance))))))

@@ -1,0 +1,15 @@
+(card "Sunbird's Invocation"
+  (oracle-id "10d482fd-e034-4187-b148-51fe15885360")
+  (cost {5}{R})
+  (types enchantment)
+  ; Whenever you cast a spell from your hand, reveal the top X cards of your library, where X is that spell's mana value. You may cast a spell with mana value X or less from among cards revealed this way without paying its mana cost. Put the rest on the bottom of your library in a random order.
+  ; (A spell cast from a hand is cast from its owner's: "your hand" is a spell you own.)
+  (triggered (casts s (owned-by you) :by you :from hand)
+    (let n (mana-value s))
+    (let top (top-of-library you n))
+    (reveal top)
+    (choose c (objects library (and (is top) (as-spell (mana-value <= n)))) :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (mana-value <= n)))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

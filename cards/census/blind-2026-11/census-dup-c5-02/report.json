@@ -1,0 +1,27 @@
+{
+ "written": [
+  "agent-of-the-shadow-thieves--b2142d8b-ea53-443e-bd60-9e70d9da9bd7",
+  "commander-s-sphere--0b67c4e2-f88b-4e01-85a1-9d5f5b8db13b",
+  "erinis-gloom-stalker--1b76a54d-5a9f-4b1b-a075-4b4c4de8ba0a",
+  "esior-wardwing-familiar--ddf38a32-302a-4658-9eaf-b813ebe275c9",
+  "inalla-archmage-ritualist--21bdba6e-3f9d-4ead-8212-0cbb0ce7f8cc",
+  "jared-carthalion--f9485c76-122d-4faf-9194-b84ed9c41378",
+  "keskit-the-flesh-sculptor--e665acb1-a839-46c6-b5ae-ad189213bee4",
+  "loyal-drake--daebf011-ec85-4cbd-9445-02ac59675c58",
+  "prava-of-the-steel-legion--4daa7b7d-e410-4bcf-b3e2-2751774bef47",
+  "search-for-dagger--9bdd6ece-b78c-4814-ac40-b48f91b405b5",
+  "shameless-charlatan--a9b08567-398a-46ba-b0e8-ade65fec83c6",
+  "vanguard-of-the-restless--5564c782-be40-49fc-abc0-6cdcbaaa575a"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Inalla: Eminence written as two triggers (battlefield and :zone command) with the intervening-if on Inalla's zone, copying Edgar Markov's pattern; the token-copy/haste/exile-at-end-step sequence is under the pay-optional if.",
+  "Search for Dagger: 'enters or attacks' as two triggers; 'your commander' read as (and commander (owned-by you)); rest-on-bottom uses (objects library (is top)) so short libraries are handled.",
+  "Jared Carthalion: no color-count expression, so -3 is five conditional counters (one per color); -6 computes 'all colors' before the move and treats the draw and Treasures as the 'if' branch.",
+  "Agent of the Shadow Thieves: 'attacks a player' via :defender (p (players)), life comparison among (opponents) excluding the attacker; deathtouch/indestructible until end of turn via effect :end-of-turn.",
+  "Shameless Charlatan: copy effect has :forever duration (no stated duration, ruling); 'another target creature' is (and creature other).",
+  "Vanguard of the Restless: Spirit trigger is :zone graveyard and fires on itself entering? It cannot, since it is in the graveyard; optional pay then move this to battlefield.",
+  "Loyal Drake: 'if you control your commander' read as at least one commander owned and controlled by you (as converted Lieutenant cards do).",
+  "Keskit: sacrifice cost 'other artifacts and/or creatures' uses (or artifact creature) other; the unchosen card goes to graveyard by moving the remaining top cards."
+ ]
+}

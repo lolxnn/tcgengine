@@ -1,0 +1,10 @@
+(card "Crude Rampart"
+  (oracle-id "c9823e5f-d0f8-4d28-8b3b-55f94ea9d76f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 4 5)
+  ; Defender
+  (keyword defender)
+  ; Morph {4}{W}
+  (keyword morph {4}{W}))

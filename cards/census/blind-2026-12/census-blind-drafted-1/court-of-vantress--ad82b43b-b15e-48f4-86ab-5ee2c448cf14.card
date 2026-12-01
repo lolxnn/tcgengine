@@ -1,0 +1,22 @@
+(card "Court of Vantress"
+  (oracle-id "ad82b43b-b15e-48f4-86ab-5ee2c448cf14")
+  (cost {2}{U}{U})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, choose up to one other target enchantment or artifact. If you're the monarch, you may create a token that's a copy of it. If you're not the monarch, you may have this enchantment become a copy of it, except it has this ability.
+  (triggered (step-begins upkeep :of you)
+    (target ts (permanents (and (or enchantment artifact) other)) :up-to 1)
+    (for-each t ts
+      (if (is-monarch you)
+        (may :by you (create-token-copy t))
+        :else (may :by you
+          (effect :forever (affect this (copy-of t :except (grant-own court-copy))))))))
+  (hidden court-copy
+    (triggered (step-begins upkeep :of you)
+      (target ts (permanents (and (or enchantment artifact) other)) :up-to 1)
+      (for-each t ts
+        (if (is-monarch you)
+          (may :by you (create-token-copy t))
+          :else (may :by you
+            (effect :forever (affect this (copy-of t :except (grant-own court-copy))))))))))

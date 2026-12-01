@@ -1,0 +1,11 @@
+(card "Heap Gate"
+  (oracle-id "35922a30-6b84-44dd-a2f0-306554a1ae90")
+  (types land)
+  (subtypes gate)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; {1}, {T}, Tap an untapped Gate you control: Create a Treasure token.
+  (activated (cost {1} (tap) (tap-untapped _ (permanents (and (subtype gate) (controlled-by you)))))
+    (create-treasures 1)))

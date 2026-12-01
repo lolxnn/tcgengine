@@ -1,0 +1,18 @@
+(card "Bruse Tarl, Boorish Herder"
+  (oracle-id "e39a1f6b-6b13-4a8b-ac0c-63ede4636812")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ally)
+  (pt 3 3)
+  ; Whenever Bruse Tarl enters or attacks, target creature you control gains double strike and lifelink until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword double-strike)) (add-ability (keyword lifelink)))))
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword double-strike)) (add-ability (keyword lifelink)))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -1,0 +1,12 @@
+{"written": ["tome-of-legends--cada2a1c-5db2-4702-9a57-cbe7da1bf208","chakram-retriever--8ad2ecd5-2d50-4a54-a672-335d7e636a5a","loyal-unicorn--6cf8191c-acca-4145-86c2-53a138b3fe4a","derevi-empyrial-tactician--afa49a09-146f-4439-850e-dd1938c93cef","skanos-dragonheart--250052a7-1ba5-45d2-aa32-b787fd637fa5","shadowheart-dark-justiciar--180919a5-67b2-473a-9b90-a828bdc2477c","madame-vastra--4789357c-3ab7-4327-b5ee-b1110ddb876f","falthis-shadowcat-familiar--6a0b1b7e-1a93-4c00-be94-8fa56af57468","feywild-visitor--cbc93912-2c36-4554-9b42-1dcca059fbb5"],
+"not_written": [],
+"doubts": [
+"Tome of Legends: 'your commander' read as (and commander (owned-by you)), per the ruling (control of another player's commander does not count).",
+"Chakram Retriever: 'during your turn' as :if (your-turn) on a casts trigger; the trigger resolves before the cast spell (ruling) is assumed to be the engine default.",
+"Loyal Unicorn: prevention covers creatures controlled at damage time (ruling), via a predicate rather than a fixed set; vigilance grant is to the set at resolution. Condition: controlling any of my commanders.",
+"Derevi: tap-or-untap composed as in Vedalken Anatomist (may untap if tapped else may tap); the command-zone ability is an activated :zone command that moves this to battlefield.",
+"Skanos: X is the max over the union of other Dragons I control and Dragon cards in my graveyard, evaluated on resolution; empty set assumed to give 0.",
+"Shadowheart: (power s) after sacrifice assumed to use last-known information.",
+"Falthis: 'Commanders you control' read as any commander permanent I control (not restricted to owned-by you, not restricted to creatures).",
+"Feywild Visitor: granted trigger uses one-or-more over nontoken creatures I control dealing combat damage to a player (any player, including me is impossible so fine)."
+]}

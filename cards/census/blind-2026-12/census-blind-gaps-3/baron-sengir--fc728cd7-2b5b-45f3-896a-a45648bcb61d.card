@@ -1,0 +1,15 @@
+(card "Baron Sengir"
+  (oracle-id "fc728cd7-2b5b-45f3-896a-a45648bcb61d")
+  (cost {5}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire noble)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever a creature dealt damage by Baron Sengir this turn dies, put a +2/+2 counter on Baron Sengir.
+  (triggered (dies _ (and creature (dealt-damage-by this))) (put-counters this +2/+2 1))
+  ; {T}: Regenerate another target Vampire.
+  (activated (cost (tap))
+    (target t (permanents (and (subtype vampire) other)))
+    (regenerate t)))

@@ -1,0 +1,18 @@
+(card "Heir of the Ancient Fang"
+  (oracle-id "6bcdbded-46f0-44b9-86ad-edd6414e7ef6")
+  (cost {2}{G})
+  (types creature)
+  (subtypes snake samurai)
+  (pt 2 3)
+  ; This creature enters with a +1/+1 counter on it if you control a modified creature.
+  ; 700.9: a permanent is modified if it has a counter on it, is equipped, or is enchanted by an
+  ; Aura its controller controls.
+  (static
+    (replace (enters _ (is this))
+      :if (or (exists (permanents (and creature (controlled-by you) (counters any > 0))))
+        (exists (permanents (and (subtype equipment)
+              (attached-to (permanents (and creature (controlled-by you)))))))
+        (exists (permanents (and (subtype aura)
+              (controlled-by you)
+              (attached-to (permanents (and creature (controlled-by you))))))))
+      (modify (with-counters +1/+1 1)))))

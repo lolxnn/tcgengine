@@ -1,0 +1,24 @@
+(card "Teferi, Time Raveler"
+  (oracle-id "ae7604bb-4818-45a3-960c-cf3d83f15964")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes teferi)
+  (loyalty 4)
+  ; Each opponent can cast spells only any time they could cast a sorcery.
+  ; (307.5: only with priority, during a main phase of their turn, with the stack empty. A player
+  ; casts without priority only as a spell or ability resolves, which is then still on the stack,
+  ; 608.2n.)
+  (static (affect (except (opponents) (active-player)) (cant-cast any)))
+  (static
+    :if (or (not (or (during precombat-main) (during postcombat-main)))
+      (exists (spells any))
+      (exists (abilities)))
+    (affect (opponents) (cant-cast any)))
+  ; +1: Until your next turn, you may cast sorcery spells as though they had flash.
+  (loyalty-ability +1 (effect :until-your-next-turn (affect you (flash-for sorcery))))
+  ; −3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.
+  (loyalty-ability -3
+    (target t (permanents (or artifact creature enchantment)) :up-to 1)
+    (move t :to hand)
+    (draw you 1)))

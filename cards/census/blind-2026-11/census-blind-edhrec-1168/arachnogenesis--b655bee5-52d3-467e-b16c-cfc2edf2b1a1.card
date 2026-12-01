@@ -1,0 +1,14 @@
+(card "Arachnogenesis"
+  (oracle-id "b655bee5-52d3-467e-b16c-cfc2edf2b1a1")
+  (cost {2}{G})
+  (types instant)
+  ; Create X 1/2 green Spider creature tokens with reach, where X is the number of creatures attacking you. Prevent all combat damage that would be dealt this turn by non-Spider creatures.
+  ; (An attacker attacks you when its defending player is you and its attack target isn't a
+  ; permanent. The source is judged as it would deal the damage, 609.7b.)
+  (spell
+    (create-tokens (sum-over a (permanents (and creature attacking))
+        (* (- 1 (count (except you (defending-player a))))
+          (- 1 (count (permanents (is (attack-target a)))))))
+      (token "Spider" (types creature) (subtypes spider) (colors green) (pt 1 2) (keyword reach)))
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (_ (and creature (not (subtype spider)))) :combat)))))

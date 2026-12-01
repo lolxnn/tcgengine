@@ -1,0 +1,17 @@
+(card "Éowyn, Fearless Knight"
+  (oracle-id "dcc349e9-399d-4f33-8131-d1801272466a")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 3 4)
+  ; Haste
+  (keyword haste)
+  ; When Éowyn enters, exile target creature an opponent controls with greater power. Legendary creatures you control gain protection from each of that creature's colors until end of turn.
+  ; (Its colors as it last existed on the battlefield: ruling.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)) (power > (power this)))))
+    (exile t)
+    (effect :end-of-turn
+      (affect (permanents (and creature (supertype legendary) (controlled-by you)))
+        (protection (shares-color-with t))))))

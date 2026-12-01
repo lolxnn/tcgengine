@@ -1,0 +1,11 @@
+(card "Acolyte of Bahamut"
+  (oracle-id "38477748-bc57-449c-afe1-c5f34caf8eff")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "The first Dragon spell you cast each turn costs {2} less to cast."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (static :if (= (this-turn (casts _ (subtype dragon) :by you)) 0)
+          (cost-reduction (and spell (subtype dragon) (controlled-by you)) 2))))))

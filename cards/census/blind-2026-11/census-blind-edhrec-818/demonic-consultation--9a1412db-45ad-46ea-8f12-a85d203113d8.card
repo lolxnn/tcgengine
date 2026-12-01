@@ -1,0 +1,13 @@
+(card "Demonic Consultation"
+  (oracle-id "9a1412db-45ad-46ea-8f12-a85d203113d8")
+  (cost {B})
+  (types instant)
+  ; Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.
+  (spell
+    (choose-card-name n :by you)
+    (exile (top-of-library you 6))
+    (let cs (library-until you (named n)))
+    (reveal cs)
+    (together
+      (move (objects library (and (is cs) (named n))) :to hand)
+      (exile (objects library (and (is cs) (not (named n))))))))

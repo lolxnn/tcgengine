@@ -1,0 +1,15 @@
+(card "Tegan Jovanka"
+  (oracle-id "ac46f435-5b25-4b46-b89f-175bca81b9ad")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 2 2)
+  ; Brave Heart — Whenever you attack, target attacking historic creature gets +1/+1 and gains indestructible until end of turn.
+  ; (700.6: historic is artifact, legendary or Saga.)
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (target t
+      (permanents (and creature attacking (or artifact (supertype legendary) (subtype saga)))))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword indestructible)))))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

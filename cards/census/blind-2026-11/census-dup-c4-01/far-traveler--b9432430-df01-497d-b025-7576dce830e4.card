@@ -1,0 +1,13 @@
+(card "Far Traveler"
+  (oracle-id "b9432430-df01-497d-b025-7576dce830e4")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "At the beginning of your end step, exile up to one target tapped creature you control, then return it to the battlefield under its owner's control."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (step-begins end :of you)
+          (target t (permanents (and creature tapped (controlled-by you))) :up-to 1)
+          (as x (exile t))
+          (move x :to battlefield))))))

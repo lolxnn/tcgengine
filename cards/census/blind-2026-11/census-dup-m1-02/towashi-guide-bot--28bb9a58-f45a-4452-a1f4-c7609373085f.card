@@ -1,0 +1,14 @@
+(card "Towashi Guide-Bot"
+  (oracle-id "28bb9a58-f45a-4452-a1f4-c7609373085f")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 1)
+  ; When this creature enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; {4}, {T}: Draw a card. This ability costs {1} less to activate for each modified creature you control.
+  (activated (cost (mana-x (- 4 (count (permanents (and creature modified (controlled-by you))))))
+      (tap))
+    (draw you 1)))

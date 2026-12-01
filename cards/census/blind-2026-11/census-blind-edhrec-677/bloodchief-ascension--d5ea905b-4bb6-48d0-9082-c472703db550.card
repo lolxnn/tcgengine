@@ -1,0 +1,15 @@
+(card "Bloodchief Ascension"
+  (oracle-id "d5ea905b-4bb6-48d0-9082-c472703db550")
+  (cost {B})
+  (types enchantment)
+  ; At the beginning of each end step, if an opponent lost 2 or more life this turn, you may put a quest counter on this enchantment. (Damage causes loss of life.)
+  ; (A single opponent must have lost 2: ruling.)
+  (triggered (step-begins end) :if (some-player q (opponents) (>= (life-lost-this-turn q) 2))
+    (may :by you (put-counters this quest 1)))
+  ; Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or more quest counters on it, you may have that player lose 2 life. If you do, you gain 2 life.
+  ; (A token isn't a card; a card goes to its owner's graveyard, 400.3.)
+  (triggered (moves c (and (not token) (owned-by (opponents))) :to graveyard)
+    :if (>= (counters this quest) 3)
+    (may :by you
+      (as lost (lose-life (owner-of c) 2))
+      (if (> lost 0) (gain-life you 2)))))

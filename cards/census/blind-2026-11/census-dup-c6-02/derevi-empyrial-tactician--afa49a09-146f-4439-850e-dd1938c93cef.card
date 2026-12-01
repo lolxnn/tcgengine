@@ -1,0 +1,19 @@
+(card "Derevi, Empyrial Tactician"
+  (oracle-id "afa49a09-146f-4439-850e-dd1938c93cef")
+  (cost {G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird wizard)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When Derevi enters and whenever a creature you control deals combat damage to a player, you may tap or untap target permanent.
+  (triggered (enters _ (is this))
+    (target t (permanents any))
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
+      :combat)
+    (target t (permanents any))
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
+  ; {1}{G}{W}{U}: Put Derevi onto the battlefield from the command zone.
+  (activated (cost {1}{G}{W}{U}) :zone command (move this :to battlefield)))

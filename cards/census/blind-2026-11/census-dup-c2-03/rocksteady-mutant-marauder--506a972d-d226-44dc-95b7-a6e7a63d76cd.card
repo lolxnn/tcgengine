@@ -1,0 +1,15 @@
+(card "Rocksteady, Mutant Marauder"
+  (oracle-id "506a972d-d226-44dc-95b7-a6e7a63d76cd")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rhino mutant)
+  (pt 3 3)
+  ; Partner with Bebop, Skull & Crossbones
+  (keyword partner-with (name "Bebop, Skull & Crossbones"))
+  ; Trample
+  (keyword trample)
+  ; Whenever another nontoken creature you control enters, put a +1/+1 counter on target creature.
+  (triggered (enters _ (and creature other (not token) (controlled-by you)))
+    (target t (permanents creature))
+    (put-counters t +1/+1 1)))

@@ -1,0 +1,16 @@
+(card "Soul Shatter"
+  (oracle-id "615927c2-3fb0-4e64-a1a7-55fb56de1423")
+  (cost {2}{B})
+  (types instant)
+  ; Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.
+  (spell
+    (together
+      (for-each p (opponents)
+        (choose c
+          (permanents (and (or creature planeswalker)
+              (controlled-by p)
+              (mana-value >=
+                (max-over q (permanents (and (or creature planeswalker) (controlled-by p)))
+                  (mana-value q)))))
+          :by p)
+        (sacrifice c)))))

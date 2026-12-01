@@ -1,0 +1,11 @@
+(card "Candlekeep Sage"
+  (oracle-id "f9516b60-36dd-4f8a-bebb-ac1bc0961f07")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "When this creature enters or leaves the battlefield, draw a card."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (enters _ (is this)) (draw you 1)))
+      (add-ability (triggered (moves _ (is this) :from battlefield) (draw you 1))))))

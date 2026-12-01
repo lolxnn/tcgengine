@@ -1,0 +1,15 @@
+{
+ "written": [
+  "curious-obsession--22a23706-a5fe-46f3-b845-6f58d558c723",
+  "queza-augur-of-agonies--c983338d-ae6b-4a15-9931-daa20fca8269",
+  "ravenous-slime--4696decb-7bff-4c6b-8a7b-9ec324faefde",
+  "roar-of-the-wurm--b8b9e6fd-b3ed-4fbc-8753-74018fa33caa",
+  "tal-shiar-analyst--bca4d45d-cae4-46f3-b5ac-22fbac59fe56"
+ ],
+ "not_written": [],
+ "doubts": [
+  "Ravenous Slime: replacement uses (power h) of the dying creature expecting last-known information; multi-effect (instead (exile h) (put-counters ...)); commander-to-command-zone ruling not specially handled",
+  "Curious Obsession: end-step trigger counts attacks by creatures you control this turn (raid-like), intervening if",
+  "Tal Shiar Analyst: untap trigger resolves before the spell (ruling) is presumably default for cast triggers"
+ ]
+}

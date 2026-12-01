@@ -1,0 +1,15 @@
+(card "Ikra Shidiqi, the Usurper"
+  (oracle-id "a1a1761c-88e5-40b4-ba4c-60735c054b09")
+  (cost {3}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake wizard)
+  (pt 3 7)
+  ; Menace
+  (keyword menace)
+  ; Whenever a creature you control deals combat damage to a player, you gain life equal to that creature's toughness.
+  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (_ (players))
+      :combat)
+    (gain-life you (toughness s)))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

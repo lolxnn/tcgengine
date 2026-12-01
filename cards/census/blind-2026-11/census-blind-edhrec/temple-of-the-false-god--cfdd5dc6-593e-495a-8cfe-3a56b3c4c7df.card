@@ -1,0 +1,6 @@
+(card "Temple of the False God"
+  (oracle-id "cfdd5dc6-593e-495a-8cfe-3a56b3c4c7df")
+  (types land)
+  ; {T}: Add {C}{C}. Activate only if you control five or more lands.
+  (activated (cost (tap)) :if (>= (count (permanents (and land (controlled-by you)))) 5)
+    (add-mana you {C}{C})))

@@ -1,0 +1,23 @@
+(card "Rankle, Master of Pranks"
+  (oracle-id "b8619990-9dc2-4fcc-bc7e-457b77cd2a8e")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 3 3)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever Rankle deals combat damage to a player, choose any number —
+  ; • Each player discards a card.
+  ; • Each player loses 1 life and draws a card.
+  ; • Each player sacrifices a creature of their choice.
+  ; (Choices in turn order, then all at once; zero modes may be chosen: rulings.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (choose-one :up-to 3
+      (mode (each-player p (choose d (cards-in p hand) :by p :hidden) (discard d)))
+      (mode (for-each p (players) (lose-life p 1) (draw p 1)))
+      (mode
+        (each-player p
+          (choose c (permanents (and creature (controlled-by p))) :by p)
+          (sacrifice c))))))

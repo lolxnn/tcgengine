@@ -1,0 +1,14 @@
+(card "Helm of the Host"
+  (oracle-id "83b43aba-bf9c-4da2-967d-9daa632e97d2")
+  (cost {4})
+  (types artifact)
+  (supertypes legendary)
+  (subtypes equipment)
+  ; At the beginning of combat on your turn, create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as t (create-token-copy (enchanted) :except ((remove-supertypes legendary))))
+    (effect :forever (affect t (add-ability (keyword haste)))))
+  ; Equip {5}
+  (activated (cost {5}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

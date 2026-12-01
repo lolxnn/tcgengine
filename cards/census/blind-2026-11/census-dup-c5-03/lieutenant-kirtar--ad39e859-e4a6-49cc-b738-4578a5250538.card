@@ -1,0 +1,13 @@
+(card "Lieutenant Kirtar"
+  (oracle-id "ad39e859-e4a6-49cc-b738-4578a5250538")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {1}{W}, Sacrifice Lieutenant Kirtar: Exile target attacking creature.
+  (activated (cost {1}{W} (sacrifice _ (permanents (is this))))
+    (target t (permanents (and creature attacking)))
+    (exile t)))

@@ -1,0 +1,10 @@
+(card "Dirgur Nemesis"
+  (oracle-id "c08b444b-6617-4199-b9da-5d4e81cd7597")
+  (cost {5}{U})
+  (types creature)
+  (subtypes serpent)
+  (pt 6 5)
+  ; Defender
+  (keyword defender)
+  ; Megamorph {6}{U}
+  (keyword megamorph {6}{U}))

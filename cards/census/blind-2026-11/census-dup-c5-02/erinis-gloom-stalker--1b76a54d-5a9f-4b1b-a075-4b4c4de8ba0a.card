@@ -1,0 +1,15 @@
+(card "Erinis, Gloom Stalker"
+  (oracle-id "1b76a54d-5a9f-4b1b-a075-4b4c4de8ba0a")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling ranger)
+  (pt 3 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever Erinis attacks, return target land card from your graveyard to the battlefield.
+  (triggered (attacks _ (is this))
+    (target t (cards-in you graveyard land))
+    (move t :to battlefield))
+  ; Choose a Background
+  (keyword choose-a-background))

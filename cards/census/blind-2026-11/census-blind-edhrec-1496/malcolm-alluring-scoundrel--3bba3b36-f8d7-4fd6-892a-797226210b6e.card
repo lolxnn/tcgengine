@@ -1,0 +1,25 @@
+(card "Malcolm, Alluring Scoundrel"
+  (oracle-id "3bba3b36-f8d7-4fd6-892a-797226210b6e")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes siren pirate)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Whenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the discarded card without paying its mana cost.
+  ; (The counters are read as they last were if Malcolm has left, 608.2h and ruling. A card discarded
+  ; into a hidden zone can't be found, 400.7; a land card isn't cast, but its Adventure can be.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (put-counters this chorus 1)
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (as d (discard c))
+    (if (>= (counters this chorus) 4)
+      (choose f
+        (union (objects graveyard (and (is d) (as-spell (not land))))
+          (objects exile (and (is d) (as-spell (not land)))))
+        :by you :up-to 1)
+      (for-each o f (play-free o :as-spell (not land))))))

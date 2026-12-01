@@ -1,0 +1,11 @@
+(card "Keleth, Sunmane Familiar"
+  (oracle-id "6df7f4b4-a3a8-44d0-845f-84304bf6a3f8")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes horse)
+  (pt 1 1)
+  ; Whenever a commander you control attacks, put a +1/+1 counter on it.
+  (triggered (attacks x (and commander (controlled-by you))) (put-counters x +1/+1 1))
+  ; Partner
+  (keyword partner))

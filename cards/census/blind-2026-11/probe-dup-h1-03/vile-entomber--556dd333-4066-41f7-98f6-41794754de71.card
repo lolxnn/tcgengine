@@ -1,0 +1,13 @@
+(card "Vile Entomber"
+  (oracle-id "556dd333-4066-41f7-98f6-41794754de71")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes zombie warlock)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature enters, search your library for a card, put that card into your graveyard, then shuffle.
+  (triggered (enters _ (is this))
+    (search c you library any 1)
+    (move c :to graveyard)
+    (shuffle you)))

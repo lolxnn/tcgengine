@@ -1,0 +1,12 @@
+(card "Mistblade Shinobi"
+  (oracle-id "16856e22-6f9e-4f8e-b4ee-622a7c2ee453")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human ninja)
+  (pt 1 1)
+  ; Ninjutsu {U}
+  (keyword ninjutsu {U})
+  ; Whenever this creature deals combat damage to a player, you may return target creature that player controls to its owner's hand.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and creature (controlled-by p))))
+    (may :by you (move t :to hand))))

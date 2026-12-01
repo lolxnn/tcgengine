@@ -1,0 +1,16 @@
+(card "Semester's End"
+  (oracle-id "3aeba3c2-5517-4870-8802-29b0fa70ffae")
+  (cost {3}{W})
+  (types instant)
+  ; Exile any number of target creatures and/or planeswalkers you control. At the beginning of the next end step, return each of them to the battlefield under its owner's control. Each of them enters with an additional +1/+1 counter on it if it's a creature and an additional loyalty counter on it if it's a planeswalker.
+  ; (Its types are judged as it returns, ruling: the entering object, 614.12.)
+  (spell
+    (target ts (permanents (and (or creature planeswalker) (controlled-by you))) :any-number)
+    (as es (exile ts))
+    (delayed (step-begins end) :once
+      (for-each c es
+        (effect (:next-time)
+          (replace (enters _ (and (is c) creature)) (modify (with-counters +1/+1 1))))
+        (effect (:next-time)
+          (replace (enters _ (and (is c) planeswalker)) (modify (with-counters loyalty 1)))))
+      (move es :to battlefield))))

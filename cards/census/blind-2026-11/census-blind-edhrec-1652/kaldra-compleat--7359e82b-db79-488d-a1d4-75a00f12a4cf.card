@@ -1,0 +1,24 @@
+(card "Kaldra Compleat"
+  (oracle-id "7359e82b-db79-488d-a1d4-75a00f12a4cf")
+  (cost {7})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Living weapon
+  (keyword living-weapon)
+  ; Indestructible
+  (keyword indestructible)
+  ; Equipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and "Whenever this creature deals combat damage to a creature, exile that creature."
+  (static
+    (affect (enchanted)
+      (modify-pt 5 5)
+      (add-ability (keyword first-strike))
+      (add-ability (keyword trample))
+      (add-ability (keyword indestructible))
+      (add-ability (keyword haste))
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
+          (exile o)))))
+  ; Equip {7}
+  (activated (cost {7}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

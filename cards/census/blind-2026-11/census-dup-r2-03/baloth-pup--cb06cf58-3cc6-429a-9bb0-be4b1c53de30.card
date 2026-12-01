@@ -1,0 +1,9 @@
+(card "Baloth Pup"
+  (oracle-id "cb06cf58-3cc6-429a-9bb0-be4b1c53de30")
+  (cost {1}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 1)
+  ; This creature has trample as long as it has a +1/+1 counter on it.
+  (static
+    (affect (permanents (and (is this) (counters +1/+1 >= 1))) (add-ability (keyword trample)))))

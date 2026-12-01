@@ -1,0 +1,12 @@
+(card "Goblin Welder"
+  (oracle-id "9fc28e1f-f4ea-4bf8-9442-a36dba3b3b29")
+  (cost {R})
+  (types creature)
+  (subtypes goblin artificer)
+  (pt 1 1)
+  ; {T}: Choose target artifact a player controls and target artifact card in that player's graveyard. If both targets are still legal as this ability resolves, that player simultaneously sacrifices the artifact and returns the artifact card to the battlefield.
+  ; (The card is in its owner's graveyard, 400.3: it returns under that player's control.)
+  (activated (cost (tap))
+    (target a (permanents artifact))
+    (target g (cards-in (controller-of a) graveyard artifact))
+    (if (and (exists a) (exists g)) (together (sacrifice a) (move g :to battlefield)))))

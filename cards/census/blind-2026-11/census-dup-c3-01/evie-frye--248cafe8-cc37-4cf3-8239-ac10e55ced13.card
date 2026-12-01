@@ -1,0 +1,17 @@
+(card "Evie Frye"
+  (oracle-id "248cafe8-cc37-4cf3-8239-ac10e55ced13")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 2 1)
+  ; Partner with Jacob Frye (When this creature enters, target player may put Jacob into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Jacob Frye"))
+  ; {1}, {T}: Draw a card, then discard a card. When you discard a creature card this way, target creature you control can't be blocked this turn.
+  (activated (cost {1} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (as d (discard c))
+    (if (exists (objects any (and (is d) creature)))
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (effect :end-of-turn (affect t (unblockable)))))))

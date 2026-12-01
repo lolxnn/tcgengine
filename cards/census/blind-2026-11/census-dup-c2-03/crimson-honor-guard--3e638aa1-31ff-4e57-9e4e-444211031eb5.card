@@ -1,0 +1,12 @@
+(card "Crimson Honor Guard"
+  (oracle-id "3e638aa1-31ff-4e57-9e4e-444211031eb5")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 5)
+  ; Trample
+  (keyword trample)
+  ; At the beginning of each player's end step, this creature deals 4 damage to that player unless they control a commander.
+  (triggered (step-begins end)
+    (let p (active-player))
+    (if (= (count (permanents (and commander (controlled-by p)))) 0) (damage this 4 p))))

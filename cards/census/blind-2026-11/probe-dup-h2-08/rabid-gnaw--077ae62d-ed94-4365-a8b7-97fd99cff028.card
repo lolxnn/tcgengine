@@ -1,0 +1,10 @@
+(card "Rabid Gnaw"
+  (oracle-id "077ae62d-ed94-4365-a8b7-97fd99cff028")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature you control gets +1/+0 until end of turn. Then it deals damage equal to its power to target creature you don't control.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (effect :end-of-turn (affect a (modify-pt 1 0)))
+    (damage a (power a) b)))

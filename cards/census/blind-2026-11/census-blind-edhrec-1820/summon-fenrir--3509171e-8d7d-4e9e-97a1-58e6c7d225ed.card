@@ -1,0 +1,21 @@
+(card "Summon: Fenrir"
+  (oracle-id "3509171e-8d7d-4e9e-97a1-58e6c7d225ed")
+  (cost {2}{G})
+  (types enchantment creature)
+  (subtypes saga wolf)
+  (pt 3 2)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Crescent Fang — Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (chapter 1 (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; II — Heavenward Howl — When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it.
+  (chapter 2
+    (delayed (casts s creature :by you)
+      :once :this-turn
+      (effect (:next-time) (replace (enters _ (is s)) (modify (with-counters +1/+1 1))))))
+  ; III — Ecliptic Growl — Draw a card if you control the creature with the greatest power or tied for the greatest power.
+  (chapter 3
+    (if (exists (permanents (and creature (controlled-by you)
+            (power >= (max-over a (permanents creature) (power a))))))
+      (draw you 1))))

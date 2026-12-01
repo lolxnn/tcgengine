@@ -1,0 +1,11 @@
+(card "Blaring Recruiter"
+  (oracle-id "33e9db5a-986d-4731-88c9-87de6f967db4")
+  (cost {3}{W})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; Partner with Blaring Captain (When this creature enters, target player may put Blaring Captain into their hand from their library, then shuffle.)
+  (keyword partner-with (name "Blaring Captain"))
+  ; {2}{W}: Create a 1/1 white Warrior creature token.
+  (activated (cost {2}{W})
+    (create-tokens 1 (token "Warrior" (types creature) (subtypes warrior) (colors white) (pt 1 1)))))

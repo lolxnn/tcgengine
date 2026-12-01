@@ -1,0 +1,17 @@
+(card "An Unearthly Child"
+  (oracle-id "9527d2dc-d2e2-4259-aefe-2342ea07bc63")
+  (cost {1}{U}{U})
+  (types enchantment)
+  (subtypes saga)
+  ; I, II, III — Reveal cards from the top of your library until you reveal a Doctor card, a card with doctor's companion, or a Vehicle card. Put that card into your hand and the rest on the bottom of your library in a random order.
+  (chapter 1 2 3
+    (let cs (library-until you (or (subtype doctor) (has doctors-companion) (subtype vehicle))))
+    (reveal cs)
+    (move (objects library
+        (and (is cs) (or (subtype doctor) (has doctors-companion) (subtype vehicle))))
+      :to hand)
+    (let rest
+      (objects library
+        (and (is cs) (not (or (subtype doctor) (has doctors-companion) (subtype vehicle))))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

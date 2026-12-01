@@ -1,0 +1,10 @@
+(card "Lancer Sliver"
+  (oracle-id "8ca33b31-4707-40d0-b4ed-cbe625793122")
+  (cost {2}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Sliver creatures you control have first strike.
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword first-strike)))))

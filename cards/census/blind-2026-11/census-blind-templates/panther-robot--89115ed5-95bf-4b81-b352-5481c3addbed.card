@@ -1,0 +1,11 @@
+(card "Panther Robot"
+  (oracle-id "89115ed5-95bf-4b81-b352-5481c3addbed")
+  (cost {10})
+  (types artifact creature)
+  (subtypes cat robot)
+  (pt 8 8)
+  ; Affinity for artifacts
+  (keyword affinity artifact)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample))

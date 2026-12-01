@@ -1,0 +1,10 @@
+(card "Aerie Bowmasters"
+  (oracle-id "43ace4d5-9006-4bad-bd17-3d368c20564d")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes dog archer)
+  (pt 3 4)
+  ; Reach
+  (keyword reach)
+  ; Megamorph {5}{G}
+  (keyword megamorph {5}{G}))

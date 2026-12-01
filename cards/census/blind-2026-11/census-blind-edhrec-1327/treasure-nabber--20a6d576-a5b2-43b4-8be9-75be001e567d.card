@@ -1,0 +1,9 @@
+(card "Treasure Nabber"
+  (oracle-id "20a6d576-a5b2-43b4-8be9-75be001e567d")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 3 2)
+  ; Whenever an opponent taps an artifact for mana, gain control of that artifact until the end of your next turn.
+  (triggered (becomes-tapped a artifact :for-mana :by (_ (opponents)))
+    (effect :until-end-of-your-next-turn (affect a (control you)))))

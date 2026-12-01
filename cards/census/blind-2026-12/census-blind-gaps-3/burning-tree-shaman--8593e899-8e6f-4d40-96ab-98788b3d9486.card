@@ -1,0 +1,9 @@
+(card "Burning-Tree Shaman"
+  (oracle-id "8593e899-8e6f-4d40-96ab-98788b3d9486")
+  (cost {1}{R}{G})
+  (types creature)
+  (subtypes centaur shaman)
+  (pt 3 4)
+  ; Whenever a player activates an ability that isn't a mana ability, this creature deals 1 damage to that player.
+  ; (A mana ability never matches `activates`, 605.3a.)
+  (triggered (activates _ :activator p) (damage this 1 p)))

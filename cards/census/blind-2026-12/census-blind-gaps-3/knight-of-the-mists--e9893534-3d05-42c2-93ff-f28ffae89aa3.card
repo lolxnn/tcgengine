@@ -1,0 +1,13 @@
+(card "Knight of the Mists"
+  (oracle-id "e9893534-3d05-42c2-93ff-f28ffae89aa3")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; When this creature enters, you may pay {U}. If you don't, destroy target Knight and it can't be regenerated.
+  ; (Any Knight, this one included: rulings.)
+  (triggered (enters _ (is this))
+    (target t (permanents (subtype knight)))
+    (unless-pays you (cost {U}) (destroy t :no-regenerate))))

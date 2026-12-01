@@ -1,0 +1,12 @@
+(card "Champion of Lambholt"
+  (oracle-id "c549b0fd-1e08-4873-952e-a14dc45a0fd2")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; Creatures with power less than this creature's power can't block creatures you control.
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (block-restriction (not (power < (power this))))))
+  ; Whenever another creature you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters _ (and creature other (controlled-by you))) (put-counters this +1/+1 1)))

@@ -1,0 +1,18 @@
+(card "Songbirds' Blessing"
+  (oracle-id "2598294c-a9a7-4bef-a562-23f297a80536")
+  (cost {3}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature attacks, reveal cards from the top of your library until you reveal an Aura card. You may put that card onto the battlefield. If you don't, put it into your hand. Put the rest on the bottom of your library in a random order.
+  ; (An Aura that can't be attached to anything stays where it is and goes to your hand: ruling.)
+  (triggered (attacks _ (is (enchanted)))
+    (let cs (library-until you (subtype aura)))
+    (reveal cs)
+    (for-each c (objects library (and (is cs) (subtype aura)))
+      (may :by you (move c :to battlefield))
+      (if (holds c (in-zone library)) (move c :to hand)))
+    (let rest (objects library (is cs)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

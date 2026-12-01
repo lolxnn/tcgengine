@@ -1,0 +1,10 @@
+(card "Lava Serpent"
+  (oracle-id "4d94d807-97d9-4cdf-a63c-d8b82c2acc6e")
+  (cost {5}{R})
+  (types creature)
+  (subtypes elemental serpent)
+  (pt 5 5)
+  ; Haste
+  (keyword haste)
+  ; Cycling {2}
+  (keyword cycling {2}))

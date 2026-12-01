@@ -1,0 +1,9 @@
+(card "Nightsky Mimic"
+  (oracle-id "ed186aea-e0dc-4d88-a619-748b2ebf0c52")
+  (cost {1}{W/B})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 1)
+  ; Whenever you cast a spell that's both white and black, this creature has base power and toughness 4/4 until end of turn and gains flying until end of turn.
+  (triggered (casts _ (and (color white) (color black)) :by you)
+    (effect :end-of-turn (affect this (set-base-pt 4 4) (add-ability (keyword flying))))))

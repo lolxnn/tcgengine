@@ -1,0 +1,14 @@
+(card "Takenuma, Abandoned Mire"
+  (oracle-id "ac2dd694-d2f1-4025-8400-12332bdc882a")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; Channel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.
+  (activated (cost {B}
+      (mana-x (- 3 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
+      (discard _ (cards-in you hand (is this))))
+    :zone hand
+    (mill you 3)
+    (choose c (cards-in you graveyard (or creature planeswalker)) :by you)
+    (move c :to hand)))

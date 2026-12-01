@@ -1,0 +1,10 @@
+(card "Azami, Lady of Scrolls"
+  (oracle-id "0f8b97fe-3e5e-47c2-9a9d-7f77482aa159")
+  (cost {2}{U}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 0 2)
+  ; Tap an untapped Wizard you control: Draw a card.
+  (activated (cost (tap-untapped _ (permanents (and (subtype wizard) (controlled-by you)))))
+    (draw you 1)))
