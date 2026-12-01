@@ -420,7 +420,8 @@ impl Game {
                                 .legal_mods_env(crate::chars::Subject::Object(*x))
                                 .iter()
                                 .any(|(m, mctx, menv)| matches!(m, tcg_ir::Mod::Protection(p) if self.matches(*mctx, menv, object, p))),
-                            TargetChoice::Player(_) => true,
+                            // 702.16j: a player with protection from everything can't be enchanted.
+                            TargetChoice::Player(p) => !self.protected(*p),
                         });
                         if creature {
                             v.clear();

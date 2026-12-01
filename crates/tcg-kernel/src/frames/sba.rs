@@ -129,8 +129,11 @@ impl Game {
             }
             if let Some(set) = self.enchant_players(o.card) {
                 let ctx = crate::interp::Ctx { this: id, you: self.controller(id), it: None };
+                // 702.16j: nor to a player with protection from everything.
                 let ok = o.attached_player.is_some_and(|p| {
-                    self.state.player(p).lost.is_none() && self.eval(ctx, &[], &set).players().contains(&p)
+                    self.state.player(p).lost.is_none()
+                        && self.eval(ctx, &[], &set).players().contains(&p)
+                        && !self.protected(p)
                 });
                 if !ok {
                     out.push((Cause::Sba, move_to(id, Zone::Graveyard, Position::Top)));

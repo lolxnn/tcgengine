@@ -101,6 +101,27 @@ fn modified_looks_back_at_an_aura_that_left_with_it() {
     }
 }
 
+/// A player who gains protection from everything can't be enchanted: an Aura on them is put into
+/// its owner's graveyard as a state-based action (702.16j, 704.5m).
+/// CR: 702.16j, 704.5m
+#[test]
+fn protection_from_everything_sheds_an_aura_on_a_player() {
+    let src = r#"(card "Test Curse" (cost {0}) (types enchantment) (subtypes aura curse) (enchant player))
+(card "Test Veil" (cost {0}) (types instant)
+  (spell (effect :end-of-turn (affect (opponents) (protection-from-everything)))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { hand: vec!["Test Curse", "Test Veil"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Test Curse", &[TargetChoice::Player(tcg_harness::P1)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(named(&d, "Test Curse").is_some(), "the curse enchants the opponent");
+    d.cast(P0, "Test Veil", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(named(&d, "Test Curse").is_none(), "an Aura can't stay on a player with protection from everything");
+}
+
 // ---- One target for each player, rechecked (608.2b) ------------------------------------------
 
 /// "For each player, … target creature that player controls": a target whose controller changed
