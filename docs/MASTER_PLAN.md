@@ -13,7 +13,7 @@ amendments. This file merges all three; where they differ, this file wins.
 | Step | State | Notes |
 |---|---|---|
 | Phase 0, step 1: compiler refuses unguaranteed meanings | done 2026-12-01 | 1a, 1b, 1c built 2026-12-01. 1d audited 2026-12-01: `docs/reports/2026-12-01-step-1d-audit.md` (52 gaps; 2 hit cards, 1 crash). Fixed 2026-12-01: the 2 card gaps (`modified`, protection from everything vs Auras) and the crash. **Policy (the owner, 2026-12-01):** make the small clear ones work, refuse the rest at compile or load time with the rule; verify each agent claim as it is handled. 1d done 2026-12-01: O1–O4 decided by the owner and applied (`:hidden` a host hint; `delayed` states its lifetime, `:forever` added; `targets` as is; `move :cause mill` removed); the five items left are deferred in `docs/ROADMAP.md` ("Left by step 1d") |
-| Phase 0, step 2: one text said two ways | not started | |
+| Phase 0, step 2: one text said two ways | done 2026-12-01 | `docs/reports/2026-12-01-step-2-two-ways.md`. Scan: 14 texts with different IR, 25 with the same. Of the 14, none has a wrong version: 8 mean the same (scenarios `cards/scenarios/two-ways.sx` check the 2 that rest on the engine), 6 are scan false positives (code carrying the card's own overload text, blitz cost or toughness). 0 cards fixed, 0 left undecided. 12 pairs of forms behind the 33 same-meaning texts; 9 merges proposed with codemods, **waiting for the owner** |
 | Checkpoint A | — | wait for the owner's go before phase 2 |
 | Phase 1, steps 3–8 | not started | may run alongside phase 2 once Checkpoint A is approved |
 | Phase 2: the final leg | not started | no conversion batch before steps 1 and 2 are done |

@@ -1,0 +1,45 @@
+; Step 2 of the master plan (2026-12-01): Oracle texts the corpus says with code that compiles to different
+; IR, judged to mean the same. Each scenario is the case where the two writings could differ, written from
+; the Oracle text, the rulings and the rules (docs/reports/2026-12-01-step-2-two-ways.md).
+; "Instant and sorcery spells you cast cost {1} less to cast." (601.2f): one writing names `spell`, the other
+; doesn't; a card still in the hand is priced as the spell it would be.
+(test "Goblin Electromancer: an instant from the hand costs {1} less (601.2f)"
+  (player A (hand "Lightning Strike") (battlefield "Mountain" "Goblin Electromancer"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Strike" (B))
+  (assert life B 17)
+  (assert graveyard A "Lightning Strike" 1)
+  (stop 1 postcombat-main))
+(test "Wizards of Thay: an instant from the hand costs {1} less (601.2f)"
+  (player A (hand "Lightning Strike") (battlefield "Mountain" "Wizards of Thay"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Strike" (B))
+  (assert life B 17)
+  (assert graveyard A "Lightning Strike" 1)
+  (stop 1 postcombat-main))
+; "Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and
+; planeswalkers they control." (101.4, rulings): each opponent chooses in turn order, then the chosen
+; permanents are sacrificed at once. One writing chooses and then sacrifices, the other does both in one
+; event.
+(test "Soul Shatter: each opponent sacrifices its greatest mana value, the caster nothing"
+  (player A (hand "Soul Shatter") (battlefield "Swamp" "Swamp" "Swamp" "Gray Ogre"))
+  (player B (battlefield "Grizzly Bears" "Hill Giant"))
+  (player C (battlefield "Craw Wurm" "Air Elemental"))
+  (action 1 precombat-main A cast "Soul Shatter" ())
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard B "Grizzly Bears" 0)
+  (assert graveyard C "Craw Wurm" 1)
+  (assert graveyard C "Air Elemental" 0)
+  (assert permanents A "Gray Ogre" 1)
+  (stop 1 postcombat-main))
+(test "Flare of Malice: each opponent sacrifices its greatest mana value, the caster nothing"
+  (player A (hand "Flare of Malice") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Gray Ogre"))
+  (player B (battlefield "Grizzly Bears" "Hill Giant"))
+  (player C (battlefield "Craw Wurm" "Air Elemental"))
+  (action 1 precombat-main A cast "Flare of Malice" ())
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard B "Grizzly Bears" 0)
+  (assert graveyard C "Craw Wurm" 1)
+  (assert graveyard C "Air Elemental" 0)
+  (assert permanents A "Gray Ogre" 1)
+  (stop 1 postcombat-main))
