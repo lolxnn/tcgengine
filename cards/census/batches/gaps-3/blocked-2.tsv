@@ -1,0 +1,10 @@
+Clockwork Steed	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Clockwork Beast	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Clockwork Avian	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Clockwork Swarm	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Kjeldoran Home Guard	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, put a -0/-1 counter on this creature and create a 0/1 white Deserter creature token.
+Scars of the Veteran	NEW:prose/damage-prevented-this-way-later	615.5, 603.7	Prevent the next 7 damage that would be dealt to any target this turn. If it's a creature, put a +0/+1 counter on it for each 1 damage prevented this way at the beginning of the next end step.
+Sacred Boon	NEW:prose/damage-prevented-this-way-later	615.5, 603.7	Prevent the next 3 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.
+Jabari's Influence	NEW:prose/attacked-player-this-turn-predicate	508.1b	Gain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it.
+Jabari's Influence	NEW:prose/cast-only-after-combat	601.3	Cast this spell only after combat.
+Frankenstein's Monster	NEW:prose/enters-with-chosen-counter-kinds	614.1c, 614.12a, 122.6	As this creature enters, exile X creature cards from your graveyard. If you can't, put this creature into its owner's graveyard instead of onto the battlefield. For each creature card exiled this way, this creature enters with a +2/+0, +1/+1, or +0/+2 counter on it.

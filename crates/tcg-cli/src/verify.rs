@@ -249,7 +249,7 @@ pub struct Ctx {
     keywords: Vec<(String, Vec<tcg_ir::Ability>)>,
     pub lang: String,
     pub date: String,
-    /// HEAD (8 digits), `+` if `cards/` or `crates/` has uncommitted changes.
+    /// HEAD (8 digits), `+` if `cards/` (but `cards/verify/`) or `crates/` has uncommitted changes.
     pub commit: String,
     /// The last commit touching `crates/tcg-kernel`.
     pub kernel: String,
@@ -262,7 +262,8 @@ impl Ctx {
         let prelude = tcg_lang::load_prelude(&src).expect("prelude compiles");
         let keywords = prelude.keywords().expect("keywords compile");
         let lang = hex(prelude.version().expect("prelude version"));
-        let dirty = !git(&root, &["status", "--porcelain", "--", "cards", "crates"]).is_empty();
+        // The record's own new files don't make the tree dirty.
+        let dirty = !git(&root, &["status", "--porcelain", "--", "cards", "crates", ":!cards/verify"]).is_empty();
         let commit = git(&root, &["rev-parse", "--short=8", "HEAD"]) + if dirty { "+" } else { "" };
         let kernel = git(&root, &["log", "-1", "--format=%h", "--abbrev=8", "--", "crates/tcg-kernel"]);
         Ctx { root, prelude, keywords, lang, date: today(), commit, kernel }

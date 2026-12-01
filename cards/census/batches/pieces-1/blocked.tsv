@@ -1,0 +1,12 @@
+Fire Juggler	prose/blocking-or-blocked-by	509.1g	Whenever this creature becomes blocked, clash with an opponent. If you win, this creature deals 4 damage to each creature blocking it.
+Rebellion of the Flamekin	NEW:prose/clash-won-in-trigger	701.30d	Whenever you clash, you may pay {1}. If you do, create a 3/1 red Elemental Shaman creature token. If you won, that token gains haste until end of turn.
+Entangling Trap	NEW:prose/clash-won-in-trigger	701.30d	Whenever you clash, tap target creature an opponent controls. If you won, that creature doesn't untap during its controller's next untap step.
+Loot, the Pathfinder	NEW:prose/exhaust-mana-ability	702.177a, 605.3a	Exhaust — {G}, {T}: Add three mana of any one color.
+Elvish Refueler	NEW:prose/exhaust-reactivation-permission	702.177b	During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated.
+Sabotage Strategist	prose/batch-trigger-objects	603.2c	Whenever one or more creatures attack you, those creatures get -1/-0 until end of turn.
+Unwanted Remake	prose/manifest-by-player	701.40a, 701.62a	Destroy target creature. Its controller manifests dread.
+Fear of Impostors	prose/manifest-by-player	701.40a, 701.62a	When this creature enters, counter target spell. Its controller manifests dread.
+Unidentified Hovership	prose/manifest-by-player	701.40a, 701.62a	When this Vehicle leaves the battlefield, the exiled card's owner manifests dread.
+Hauntwoods Shrieker	NEW:prose/reveal-face-down-permanent	701.20a, 708.12	{1}{G}: Reveal target face-down permanent. If it's a creature card, you may turn it face up.
+Paranormal Analyst	NEW:prose/manifest-dread-graveyard-cards	701.62a, 701.62b	Whenever you manifest dread, put a card you put into your graveyard this way into your hand.
+Zimone, Mystery Unraveler	prose/times-ability-resolved-this-turn	608.2	Landfall — Whenever a land you control enters, manifest dread if this is the first time this ability has resolved this turn. Otherwise, you may turn a permanent you control face up.

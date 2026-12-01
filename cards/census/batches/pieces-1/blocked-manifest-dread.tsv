@@ -1,0 +1,6 @@
+Unwanted Remake	prose/manifest-by-player	701.40a, 701.62a	Destroy target creature. Its controller manifests dread.
+Fear of Impostors	prose/manifest-by-player	701.40a, 701.62a	When this creature enters, counter target spell. Its controller manifests dread.
+Unidentified Hovership	prose/manifest-by-player	701.40a, 701.62a	When this Vehicle leaves the battlefield, the exiled card's owner manifests dread.
+Hauntwoods Shrieker	NEW:prose/reveal-face-down-permanent	701.20a, 708.12	{1}{G}: Reveal target face-down permanent. If it's a creature card, you may turn it face up.
+Paranormal Analyst	NEW:prose/manifest-dread-graveyard-cards	701.62a, 701.62b	Whenever you manifest dread, put a card you put into your graveyard this way into your hand.
+Zimone, Mystery Unraveler	prose/times-ability-resolved-this-turn	608.2	Landfall — Whenever a land you control enters, manifest dread if this is the first time this ability has resolved this turn. Otherwise, you may turn a permanent you control face up.

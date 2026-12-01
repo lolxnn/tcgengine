@@ -1,0 +1,37 @@
+Rolling Earthquake	rolling-earthquake--46b96552-830e-4732-9560-9872aeec858b
+Sun Quan, Lord of Wu	sun-quan-lord-of-wu--70503280-6bdf-431d-8213-367a9783463a
+Sidewinder Sliver	sidewinder-sliver--de8ccd32-f537-4a11-8dc4-e48836a0b139
+Pentarch Paladin	pentarch-paladin--f27f91fb-009a-4cbd-858e-15db88b65b9f
+Knight of the Holy Nimbus	knight-of-the-holy-nimbus--4e92c705-19c2-42df-ad12-808d272c505e
+Riftmarked Knight	riftmarked-knight--a20093c6-b8b4-4051-808f-febd030f7fe4
+Riding the Dilu Horse	riding-the-dilu-horse--b7162f90-8430-4c1d-9f9a-a912bf1e9f50
+Agility	agility--0f5f8b47-d104-4e29-b052-02d730d76ec0
+Guan Yu, Sainted Warrior	guan-yu-sainted-warrior--f7ee3935-4510-485a-a863-ac38dffa1908
+Yuan Shao, the Indecisive	yuan-shao-the-indecisive--2fc5fffa-2eb1-4a3c-af47-3ff8c7df608d
+Sun Ce, Young Conquerer	sun-ce-young-conquerer--93b0185c-b86f-4137-bc6d-96212eee1708
+Broken Dam	broken-dam--75fffc1b-db65-4c6b-9503-db50fccb837c
+Wei Night Raiders	wei-night-raiders--d24ee48a-86a9-4a72-9311-79b6ea3f41f2
+Liu Bei, Lord of Shu	liu-bei-lord-of-shu--f46416cc-0c3d-4d90-bdcb-910c5d4a2014
+Zhao Zilong, Tiger General	zhao-zilong-tiger-general--22aa8e7f-b30d-49e2-b99e-9232e1a3bcf3
+Riding Red Hare	riding-red-hare--ddd45d52-20c3-4731-8860-142af1ccaaa0
+Borrowing the East Wind	borrowing-the-east-wind--79334732-8db1-4393-9fed-3cde3c572c5c
+Zhang He, Wei General	zhang-he-wei-general--fe35b809-7439-4bdc-bce2-42262095064f
+Sidar Jabari	sidar-jabari--cb637dfd-4022-43a4-8632-77e614436f38
+Cavalry Master	cavalry-master--7083dedd-b246-4fe0-b1ca-00c490ed9c6b
+Ma Chao, Western Warrior	ma-chao-western-warrior--023e26d8-b67d-43dd-89b1-8905b1183094
+Jabari's Banner	jabari-s-banner--79560d80-1745-4773-a5c4-4c8e98475135
+Zhalfirin Commander	zhalfirin-commander--1053a778-da6a-4b8e-81fb-537a355d4bfe
+Gustcloak Cavalier	gustcloak-cavalier--2e818d7e-169c-4909-969e-42e9f5d5c08a
+Knight of Valor	knight-of-valor--f2edb543-de33-4eed-892c-98038eec96e2
+Zhalfirin Knight	zhalfirin-knight--a534f06e-dae4-4d1a-96e9-7693bbb21e12
+Barbed Foliage	barbed-foliage--f9275c99-0616-44b3-a19e-98c683e87ad3
+Zhalfirin Crusader	zhalfirin-crusader--9e60c102-412e-4956-a7bb-a2cd737d6692
+Burning Shield Askari	burning-shield-askari--042fd95a-5e85-4ce5-bb68-066a295c54fb
+Telim'Tor	telim-tor--b13a723d-80a9-4116-9857-baf3b373f87a
+Searing Spear Askari	searing-spear-askari--d3c68573-95b1-4db5-bbea-363b86f713c1
+Knight of the Mists	knight-of-the-mists--e9893534-3d05-42c2-93ff-f28ffae89aa3
+Zuo Ci, the Mocking Sage	zuo-ci-the-mocking-sage--ae8773a3-05f2-4074-9a53-033b0c127235
+Blazing Blade Askari	blazing-blade-askari--a298b2aa-02e3-422a-8804-861fd6bb1068
+Teferi's Honor Guard	teferi-s-honor-guard--8a3a8a02-b7da-4648-a772-c9efb7c332da
+Taoist Mystic	taoist-mystic--e705ec38-b8f7-4f99-8cb9-8448dc3e50ec
+Trip Wire	trip-wire--5751df7a-aa9a-4a27-b7ab-445ec4bcbdee

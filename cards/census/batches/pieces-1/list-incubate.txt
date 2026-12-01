@@ -1,0 +1,22 @@
+Chrome Host Seedshark	chrome-host-seedshark--837c5d0e-0a33-4f9d-ae25-68a687bdf640
+Excise the Imperfect	excise-the-imperfect--d3264482-2a5a-45e8-987f-593b8aceac12
+Brimaz, Blight of Oreskos	brimaz-blight-of-oreskos--a6e7cbfc-6d5a-4a67-9dad-d512d3c97bda
+Phyrexian Awakening	phyrexian-awakening--0566ab5d-c804-4ac0-add2-87fc352b4c7e
+Essence of Orthodoxy	essence-of-orthodoxy--51329e73-aebe-4f42-a4db-e092b1984a4b
+Glissa, Herald of Predation	glissa-herald-of-predation--9b10e0f7-9414-4769-85d7-c1cd1c74a9a6
+Blight Titan	blight-titan--f2c75577-c9be-48f3-8398-3020c79bd34e
+Bloated Processor	bloated-processor--d1a26310-8c14-424b-8a7f-36793769c2a7
+Blighted Burgeoning	blighted-burgeoning--5e10fd35-9768-48e4-8cdb-95224ad33b9b
+Sculpted Perfection	sculpted-perfection--90fa1303-ad1c-46da-a4d6-4b29ea49b7ca
+Gift of Compleation	gift-of-compleation--c00a13cc-3c2b-473f-801c-3cfcca642ac0
+Glistening Dawn	glistening-dawn--13ee85c3-a16a-41ac-bbaa-c7549c700a03
+Tiller of Flesh	tiller-of-flesh--b6d2f392-5637-49ec-b6cb-603edd89e788
+Tangled Skyline	tangled-skyline--2965bae9-0d2b-42e1-b735-01ea57a72409
+Assimilate Essence	assimilate-essence--a24d3d60-2bd7-40cb-8002-b092943f61fe
+Elvish Vatkeeper	elvish-vatkeeper--b881d61c-d7cf-49af-bed7-3bc657ea1208
+Injector Crocodile	injector-crocodile--619c7d51-51d1-4467-a58b-4f275ff9df0f
+Infected Defector	infected-defector--cff8dd65-e531-4496-aa49-e8d4350b9620
+Converter Beast	converter-beast--7fbb9547-a805-4768-8574-e283e64600a4
+Traumatic Revelation	traumatic-revelation--e47253d1-9b12-4989-80c0-604906c88b5e
+Marauding Dreadship	marauding-dreadship--12172602-89db-4c8b-b752-4f8380896589
+Furnace Gremlin	furnace-gremlin--bcbef58b-0c16-40f2-9b5c-14dfcc00f5e5

@@ -14,7 +14,7 @@ Nothing about verification lives only in an uncommitted folder or in prose.
 |---|---|
 | `card` | the card file's stem, `name--oracle-id` |
 | `date` | YYYY-MM-DD |
-| `commit` | HEAD when written (`+`: `cards/` or `crates/` had uncommitted changes) |
+| `commit` | HEAD when written (`+`: `cards/`, `cards/verify/` aside, or `crates/` had uncommitted changes) |
 | `kernel` | the last commit touching `crates/tcg-kernel` then |
 | `lang` | the corpus version (`tcg_lang::Prelude::version`: the prelude's definitions as parsed trees, the keywords' compiled abilities, the form signatures as parsed shapes) |
 | `hash` | the card hash (`tcg_ir::stable::card_hash`: the normal form of the whole card and of the prelude keyword definitions it names), 16 hex digits; `?` not recoverable |

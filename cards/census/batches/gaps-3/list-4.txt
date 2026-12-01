@@ -1,0 +1,21 @@
+Clever Lumimancer	clever-lumimancer--901eb916-f318-4a30-a43e-8e7f9eef358b
+Keral Keep Disciples	keral-keep-disciples--0a865453-ddc8-4403-8f1e-5752e3582458
+Lorehold Apprentice	lorehold-apprentice--3858a2ff-cdc9-4e40-bc2c-42ed691aae08
+Karok Wrangler	karok-wrangler--031f629f-7a9a-4143-9f5d-434ed1c23b7f
+Witherbloom Pledgemage	witherbloom-pledgemage--f10039ae-2695-4b0a-82b2-82ee79a992c7
+Quandrix Pledgemage	quandrix-pledgemage--8a39809e-219e-4f59-a233-ea28d05c30ef
+Rangers' Aetherhive	rangers-aetherhive--49d149d6-de94-48cf-974b-6bb4a37ce77c
+Prismari Apprentice	prismari-apprentice--0d60ffba-9904-442e-8d4a-a6b1b50a38eb
+Burning-Tree Shaman	burning-tree-shaman--8593e899-8e6f-4d40-96ab-98788b3d9486
+Elemental Expressionist	elemental-expressionist--dfc45c58-821c-42f3-ab48-05b912748bdf
+Kobayashi Maru Scenario	kobayashi-maru-scenario--2b7ac3e8-0a7d-4b8a-a6a6-4cacc9b4f9de
+Sarkhan's Whelp	sarkhan-s-whelp--482f5fc8-ca3b-4280-8cf7-a1c55f8b9f12
+Marvel Boy, Noh-Varr	marvel-boy-noh-varr--7a315db3-e66c-4648-b7a0-5aef2ce9b580
+Silverquill Pledgemage	silverquill-pledgemage--ff72b900-ce3c-4cc4-a50e-e501e17631ca
+Silverquill Apprentice	silverquill-apprentice--5ab91144-5eb3-491b-a8be-7e1139d0d6c8
+Prismari Pledgemage	prismari-pledgemage--47ecedec-7bf7-4a3b-ac33-2bf203fa50d9
+Vizier of the Anointed	vizier-of-the-anointed--cb5aa38e-6a76-4c0c-be14-3c546acd353d
+Frenzied Raider	frenzied-raider--1207881c-4c03-48e1-9ca7-a2330e8053d1
+Lorehold Pledgemage	lorehold-pledgemage--2c18d692-612c-4d43-b5dd-bd2bff37bbcb
+Eager First-Year	eager-first-year--74788d52-dad7-4c10-8567-a2c86ed90a67
+Ceaseless Searblades	ceaseless-searblades--bbed284c-987a-4765-b3a8-4f18a228ad0e

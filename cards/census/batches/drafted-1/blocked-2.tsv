@@ -1,0 +1,6 @@
+Pippin, Guard of the Citadel	prose/choose-card-type	205.2a, 702.16a	{T}: Another target creature you control gains protection from the card type of your choice until end of turn.
+Pariah	prose/redirect-damage-any-target	614.9	All damage that would be dealt to you is dealt to enchanted creature instead.
+Alpha Authority	prose/max-blockers	509.1b	Enchanted creature has hexproof and can't be blocked by more than one creature.
+Infantry Shield	keyword/mobilize	702.181a	Equipped creature has menace and mobilize X, where X is its power.
+Leyline of Hope	prose/starting-life-total	103.4	As long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.
+Lathiel, the Bounteous Dawn	NEW:prose/divide-up-to	601.2d	At the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters among any number of other target creatures.

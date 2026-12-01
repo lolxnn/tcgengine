@@ -1,0 +1,25 @@
+Axebane Guardian	axebane-guardian--060e0378-e335-4b3d-82aa-ae36639339f6
+Stonybrook Banneret	stonybrook-banneret--0d6202c7-b19c-429a-85c4-332024381dd7
+Hammer of Purphoros	hammer-of-purphoros--212d058b-69c6-4dc2-8c93-bdfe26dc2ffe
+Sunscorched Desert	sunscorched-desert--256b8c23-589e-429d-9e6e-433d55079eb4
+Empyrean Eagle	empyrean-eagle--270d14b2-07bc-46bc-918f-658102265ccf
+Squirrel Nest	squirrel-nest--2d584333-b25e-4291-a2c9-80c6d9f8732a
+Heap Gate	heap-gate--35922a30-6b84-44dd-a2f0-306554a1ae90
+Robe of Stars	robe-of-stars--416f49e2-feb1-43e7-befc-b0e02181b202
+Avacyn, Angel of Horror	avacyn-angel-of-horror--4af61d45-7114-4eb4-a905-9e03caf87454
+Sigil of Sleep	sigil-of-sleep--51b47053-d169-4627-982f-f29b8630d75f
+Stromkirk Captain	stromkirk-captain--599c3fd6-3309-4b5d-adec-9c4062848ad5
+Machine God's Effigy	machine-god-s-effigy--64ebdd6f-acde-4aab-a86b-2798bad5f70c
+Nirkana Revenant	nirkana-revenant--6dff1def-5b94-40c8-a942-dea8743ab47c
+Blitzball	blitzball--75719f87-ce1a-40d6-ac5a-5ebf0c936c84
+Titanoth Rex	titanoth-rex--8656a32b-eb95-402b-9daf-0b6d876b4b13
+Skarrg, the Rage Pits	skarrg-the-rage-pits--92bac34e-2045-4331-842f-185711c1ac56
+Stonespeaker Crystal	stonespeaker-crystal--a494fcee-6885-434c-aad5-6f83640c4472
+Lifeblood Hydra	lifeblood-hydra--b14d05c0-fe10-4079-a90e-0aea1a8fd375
+Heaped Harvest	heaped-harvest--bbfc5011-a9b7-442d-a443-974a5a64de46
+Eye of Nidhogg	eye-of-nidhogg--c288f184-0beb-4cc9-9b0a-5f3c4b9e70d7
+Alseid of Life's Bounty	alseid-of-life-s-bounty--d371031e-78be-4964-b521-b1eaa22a5480
+Éowyn, Fearless Knight	owyn-fearless-knight--dcc349e9-399d-4f33-8131-d1801272466a
+Speaker of the Heavens	speaker-of-the-heavens--e4bacf1b-0a45-4c73-857d-dffadb7e6fa5
+Canopy Gargantuan	canopy-gargantuan--ec1e69b1-f664-494b-8da2-c7199872b08b
+Decorum Dissertation	decorum-dissertation--f4c57454-d36f-4f38-b7ac-76477a516c3e

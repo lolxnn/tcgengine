@@ -56,7 +56,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 - **`src/main.rs`** (647 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `flag`, `main`
-- **`src/verify.rs`** (762 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
+- **`src/verify.rs`** (813 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
   - types: `Row`, `Ctx`
   - fns: `col`, `invalid`, `read_record`, `latest`, `field`, `write_run`, `today`, `git`, `new`, `compile`, `hash`, `row`, `card_files`, `corpus`, `about`, `stem`, `names`, `add`, `opt`, `positional`, `main`, `record`, `gate_now`, `gate`, `subject`, `changed_rows`, `scenarios`, `strings`, `xmage`, `variants`, `stale`
 
@@ -218,7 +218,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (600 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
-- **`src/compile/prelude.rs`** (285 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
+- **`src/compile/prelude.rs`** (282 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (1224 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`

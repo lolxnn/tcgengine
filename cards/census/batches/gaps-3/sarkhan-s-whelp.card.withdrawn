@@ -1,0 +1,12 @@
+(card "Sarkhan's Whelp"
+  (oracle-id "482f5fc8-ca3b-4280-8cf7-a1c55f8b9f12")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 2 2)
+  ; Flying (This creature can't be blocked except by creatures with flying or reach.)
+  (keyword flying)
+  ; Whenever you activate an ability of a Sarkhan planeswalker, this creature deals 1 damage to any target.
+  (triggered (activates a :by you :source (s (and planeswalker (subtype sarkhan))))
+    (target t any-target)
+    (damage this 1 t)))

@@ -1,0 +1,26 @@
+Knight of the Holy Nimbus	prose/activation-by-non-controller	602.2	{2}: This creature can't be regenerated this turn. Only your opponents may activate this ability.
+Yuan Shao, the Indecisive	prose/max-blockers	509.1b	Each creature you control can't be blocked by more than one creature.
+Knight of Valor	prose/blocking-or-blocked-by	509.1g, 509.1h	{1}{W}: Each creature without flanking blocking this creature gets -1/-1 until end of turn. Activate only once each turn.
+Zhalfirin Crusader	prose/redirect-damage-any-target	614.9	{1}{W}: The next 1 damage that would be dealt to this creature this turn is dealt to any target instead.
+Clockwork Steed	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Clockwork Beast	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Clockwork Avian	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Clockwork Swarm	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+Kjeldoran Home Guard	prose/attacked-or-blocked-this-combat	506.4, 508.1, 509.1	At end of combat, if this creature attacked or blocked this combat, put a -0/-1 counter on this creature and create a 0/1 white Deserter creature token.
+Scars of the Veteran	NEW:prose/damage-prevented-this-way-later	615.5, 603.7	Prevent the next 7 damage that would be dealt to any target this turn. If it's a creature, put a +0/+1 counter on it for each 1 damage prevented this way at the beginning of the next end step.
+Sacred Boon	NEW:prose/damage-prevented-this-way-later	615.5, 603.7	Prevent the next 3 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.
+Jabari's Influence	NEW:prose/attacked-player-this-turn-predicate	508.1b	Gain control of target nonartifact, nonblack creature that attacked you this turn and put a -1/-0 counter on it.
+Jabari's Influence	NEW:prose/cast-only-after-combat	601.3	Cast this spell only after combat.
+Frankenstein's Monster	NEW:prose/enters-with-chosen-counter-kinds	614.1c, 614.12a, 122.6	As this creature enters, exile X creature cards from your graveyard. If you can't, put this creature into its owner's graveyard instead of onto the battlefield. For each creature card exiled this way, this creature enters with a +2/+0, +1/+1, or +0/+2 counter on it.
+Found Footage	NEW:prose/look-at-face-down-any-time	708.5	You may look at face-down creatures your opponents control any time.
+Lens of Clarity	NEW:prose/look-at-face-down-any-time	708.5	You may look at the top card of your library and at face-down creatures you don't control any time.
+Keeper of the Lens	NEW:prose/look-at-face-down-any-time	708.5	You may look at face-down creatures you don't control any time.
+Lumbering Laundry	NEW:prose/look-at-face-down-any-time	708.5	{2}: Until end of turn, you may look at face-down creatures you don't control any time.
+Kodama of the Center Tree	NEW:keyword/soulshift-computed	702.46a, 603.10a	Kodama of the Center Tree has soulshift X, where X is the number of Spirits you control.
+Qarsi Deceiver	NEW:prose/spend-only-on-turn-face-up-costs	106.6, 702.37e, 701.40b	{T}: Add {C}. Spend this mana only to cast a face-down creature spell, pay a mana cost to turn a manifested creature face up, or pay a morph cost.
+Ceaseless Searblades	prose/activates-including-mana-abilities	602.2b, 605.1a, 605.3a	Whenever you activate an ability of an Elemental, this creature gets +1/+0 until end of turn.
+Rangers' Aetherhive	prose/activates-keyword-ability	702.177, 602.2b	Whenever you activate an exhaust ability, create a 1/1 colorless Thopter artifact creature token with flying.
+Vizier of the Anointed	prose/activates-keyword-ability	702.128, 702.129, 602.2b	Whenever you activate an eternalize or embalm ability, draw a card.
+Frenzied Raider	prose/activates-keyword-ability	702.142, 602.2b	Whenever you activate a boast ability, put a +1/+1 counter on this creature.
+Marvel Boy, Noh-Varr	prose/activates-keyword-ability	702.193, 602.2b	Whenever another creature you control enters and whenever you activate a power-up ability, put a +1/+1 counter on Marvel Boy.
+Kobayashi Maru Scenario	prose/mode-not-previously-chosen	700.2b	At the beginning of your upkeep, choose one that hasn't been chosen —

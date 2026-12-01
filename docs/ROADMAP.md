@@ -240,7 +240,10 @@ of a bare atom (`creature`, `tapped`) reports 0 cards.
 - **A finish line**: what counts as done (coverage plus a published quarantine list), and whether new
   cards printed each year (about 2,000) are outrun.
 - **State encoding derived, not hand-written.** Recording a new fact touches many files.
-- Provenance in card files and verification tiers per card are master plan step 4; a double conversion of
-  the whole pool is replaced by step 5's random baseline audit.
+- Provenance and verification per card: done by master plan step 4 (2026-12-02, `cards/verify/`, `tcg
+  verify`); a double conversion of the whole pool is replaced by step 5's random baseline audit.
+- **State hash through `Debug` text.** The rules state's encoding (`state/encode.rs`, `value.rs`) still
+  writes a few IR values (predicates, costs) as their `Debug` text; `derive(Canon)` (step 4) could replace
+  it, which re-pins the golden hash.
 - Deferred from the toolchain: inferring when each value is fixed, a semantic diff, a lint for "moved,
   then used without `new-object`" (400.7).

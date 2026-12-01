@@ -1,0 +1,3 @@
+Fire Juggler	prose/blocking-or-blocked-by	509.1g	Whenever this creature becomes blocked, clash with an opponent. If you win, this creature deals 4 damage to each creature blocking it.
+Rebellion of the Flamekin	NEW:prose/clash-won-in-trigger	701.30d	Whenever you clash, you may pay {1}. If you do, create a 3/1 red Elemental Shaman creature token. If you won, that token gains haste until end of turn.
+Entangling Trap	NEW:prose/clash-won-in-trigger	701.30d	Whenever you clash, tap target creature an opponent controls. If you won, that creature doesn't untap during its controller's next untap step.

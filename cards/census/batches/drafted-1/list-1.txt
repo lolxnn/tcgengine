@@ -1,0 +1,26 @@
+Coalition Relic	coalition-relic--008cb342-79f5-4df6-a6b7-0e9e22ed693f
+Sovereign Okinec Ahau	sovereign-okinec-ahau--087b2490-e415-44e2-a674-3b5619a0fad5
+Herald of War	herald-of-war--1228bd6f-565d-4ad5-bd24-e5aa1ead5dee
+Fertilid	fertilid--21f1c6d7-8289-44b2-b88f-c09e202be200
+Songbirds' Blessing	songbirds-blessing--2598294c-a9a7-4bef-a562-23f297a80536
+Elvish Harbinger	elvish-harbinger--28ddc23c-5b0b-4747-9a33-6845acf27bec
+Mutable Explorer	mutable-explorer--34b93a66-de1e-4133-a479-e0d90ba94a3a
+Geode Rager	geode-rager--3969d1d6-0aed-4fa8-aa09-d9be50576fb4
+Lyse Hext	lyse-hext--47bce63e-8edb-43c1-b273-4b86da5c616b
+Siege Smash	siege-smash--4e07d30a-d29a-49bc-ab49-41ea4116a18c
+Necroskitter	necroskitter--536f7c92-2f1e-49e7-98de-47382a9488f1
+Ink-Eyes, Servant of Oni	ink-eyes-servant-of-oni--5d520476-740a-4005-801e-472b24fa6497
+Celestine, the Living Saint	celestine-the-living-saint--6503ed78-6499-47f6-856b-ee1003ce4a4f
+Daze	daze--70486bee-6ee7-41ea-b834-8caf4699302b
+Renegade Tactics	renegade-tactics--7fbcd256-c132-406f-a490-df9709835504
+Basilisk Gate	basilisk-gate--8733a4fc-4068-4af4-9598-dc3d895e8556
+Karametra, God of Harvests	karametra-god-of-harvests--984e763c-5a83-4231-8ec4-1be76846479a
+Increasing Vengeance	increasing-vengeance--a5ca7bd9-0964-405f-adb9-7c27153595e6
+Rankle, Master of Pranks	rankle-master-of-pranks--b8619990-9dc2-4fcc-bc7e-457b77cd2a8e
+Flumph	flumph--bc328acc-8521-4581-88c3-99a7cb2c1cdb
+Galvanic Iteration	galvanic-iteration--c51ed6e3-813b-49c4-b1de-7f92a77f8f6e
+Rampaging Yao Guai	rampaging-yao-guai--d37e8f75-c7cb-4270-bb2f-0125e972ed15
+The Goose Mother	the-goose-mother--de595f1b-3f7d-45e0-a31b-ed23e5d1ee48
+Consult the Star Charts	consult-the-star-charts--e921839f-9d91-41a9-bc89-016af3c757aa
+Tiamat	tiamat--f00e4df1-13fb-4514-8abb-92954068689a
+Flagstones of Trokair	flagstones-of-trokair--f73979bb-91a5-4388-b70b-0cd7a4e14291

@@ -1,0 +1,31 @@
+Riverchurn Monument	riverchurn-monument--71c714a2-baa9-4082-bc8e-ceadbea231e0
+Bitter Work	bitter-work--e9a24ed8-e844-4c50-b386-bc28da9989b1
+Skyserpent Seeker	skyserpent-seeker--5da8b86a-a7be-4fb5-9a45-a47d5cb4b372
+Liliana the Repentant	liliana-the-repentant--5eb4403f-f199-4f75-a7c6-e76783f9b07d
+Redshift, Rocketeer Chief	redshift-rocketeer-chief--582c7e54-d64c-4ffb-ae5f-d2752b3ed10b
+Peema Trailblazer	peema-trailblazer--88600bd4-4dcc-4788-bba4-78b6cf5ad8f8
+Loot, the Pathfinder	loot-the-pathfinder--68c7e459-0932-4644-a3c0-9a1eae1db7a3
+Mindspring Merfolk	mindspring-merfolk--35142b01-4b8d-4335-a943-a3172fa04573
+Mai, Jaded Edge	mai-jaded-edge--b5029f21-e0d6-4f22-9afd-79452de26490
+Rocketeer Boostbuggy	rocketeer-boostbuggy--2219e636-74d0-4f82-8704-e6d66c5f7f09
+Draconautics Engineer	draconautics-engineer--380d8d64-9aec-4656-b5b8-d336ebf803c8
+Boommobile	boommobile--cb3edb86-ddd5-461c-98b5-ffb4df437a39
+Rebellious Captives	rebellious-captives--70401db7-edbc-402f-98ef-be74bd316273
+Spire Mechcycle	spire-mechcycle--7d347d59-0cd5-4207-86cb-5d6244c7c70a
+Winter, Cursed Rider	winter-cursed-rider--343833c1-19fd-4e8f-b82e-0f20903caaff
+Greenbelt Guardian	greenbelt-guardian--2d8aa053-289d-40d9-baa7-9bd1c5b8e957
+Elvish Refueler	elvish-refueler--4b62f9fe-e3f4-4a21-aa6b-4dbd411d0c44
+Sita Varma, Masked Racer	sita-varma-masked-racer--3b9bc41a-a43f-4be7-9452-f61f5ad5b482
+Greasewrench Goblin	greasewrench-goblin--952300de-766e-4ceb-bd36-e0b721bebc17
+Hazard of the Dunes	hazard-of-the-dunes--799664fc-279c-40c1-8e40-44a68c38801b
+Rangers' Refueler	rangers-refueler--8e7ac64d-42c3-4e3b-9a20-9f09ee9d8a7a
+Camera Launcher	camera-launcher--b46bac37-5b45-4be5-93d0-76e48dbd9f74
+Keen Buccaneer	keen-buccaneer--8cadf9c0-9a63-4cde-a6be-0ae86890c831
+Prowcatcher Specialist	prowcatcher-specialist--594132ac-32a7-41d5-b7f0-3692bbed7f6f
+Hog-Monkey	hog-monkey--e11591ee-7074-488e-8d2f-f8c89e385a55
+Afterburner Expert	afterburner-expert--b4d19e3a-c2f8-4503-bcfa-1b46bde972e5
+Stampeding Scurryfoot	stampeding-scurryfoot--7b860806-0118-40f8-861b-225a7c1cf151
+Sabotage Strategist	sabotage-strategist--1b788680-28e3-4378-9607-bd42acb4fbad
+Skystreak Engineer	skystreak-engineer--2f920bf2-6a49-47c2-be3c-9787c377673b
+Marshals' Pathcruiser	marshals-pathcruiser--60f20f32-b6db-4ee7-a0aa-535647e6fcd5
+Pacesetter Paragon	pacesetter-paragon--1acb289f-fb7f-4d83-aaef-4e7b9462c593

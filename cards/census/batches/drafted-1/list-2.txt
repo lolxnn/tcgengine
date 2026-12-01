@@ -1,0 +1,25 @@
+Starnheim Courser	starnheim-courser--01317d6c-8c11-40e1-8f7b-d36050973ada
+Rapacious Dragon	rapacious-dragon--0944ec2e-1dd9-459f-8f1d-667242cf52fe
+Court of Ire	court-of-ire--13f58292-9b78-4cd1-a16e-b1779a170d33
+Parhelion II	parhelion-ii--24d22bcb-8a77-4c47-a508-6f4bc093c1d0
+Pippin, Guard of the Citadel	pippin-guard-of-the-citadel--25afddd2-6e48-4742-b34e-e3b5def7c0fd
+Pariah	pariah--2c5c8250-1860-42a1-a335-071f54830d37
+Starstorm	starstorm--34d112c3-cc2d-4428-bd7f-568bda61bd30
+Ulvenwald Hydra	ulvenwald-hydra--40b85f70-78b6-427a-9fb9-c3a72b8528ed
+Daily Bugle Building	daily-bugle-building--483e0c6c-8131-486c-b482-cc3396c9786b
+Celestial Armor	celestial-armor--4f1b68d7-7d16-4bb1-af5f-f1708b23ca73
+Alpha Authority	alpha-authority--538fa2e0-d225-4232-b243-38868b695e26
+Nautiloid Ship	nautiloid-ship--613a8774-165e-4cf6-ad43-124f9ffc9980
+Shadow Rift	shadow-rift--66810ef7-ea3a-4afa-92f0-b21ec52cc8d0
+Infantry Shield	infantry-shield--71c68002-1489-4858-a8fb-1f575641983e
+Blanchwood Armor	blanchwood-armor--80ea56ad-e741-4a85-b4e8-ce62e7d593d5
+Eiganjo Castle	eiganjo-castle--895a0e00-20a9-44f8-9215-66edcdf016b7
+Phyrexian Vindicator	phyrexian-vindicator--9b5cfbb7-21ed-491d-b77d-547e4d30a7da
+Fraying Sanity	fraying-sanity--ab4e9284-7904-413e-97b0-69793be79cc5
+Skirge Familiar	skirge-familiar--ba95f24d-42da-48ce-bcf1-1b7c4b3c45b5
+Canoptek Spyder	canoptek-spyder--bcad5b83-5513-4455-a9c9-716281505eaa
+Leyline of Hope	leyline-of-hope--c7ee79c3-a273-45b4-b3a4-548d9b2b883c
+Lathiel, the Bounteous Dawn	lathiel-the-bounteous-dawn--d3c56fc4-3611-41b1-952e-4c5311b1510b
+Killian, Ink Duelist	killian-ink-duelist--e233cb5b-7237-4271-8157-9179cc897b6c
+Dragon Mage	dragon-mage--eab71e4e-27c3-4c41-b95f-259c1d14b97a
+Transcendent Envoy	transcendent-envoy--f08f7814-4585-41dd-b82e-ed2ef5e24242

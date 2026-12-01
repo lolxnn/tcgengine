@@ -1,0 +1,14 @@
+Sovereign Okinec Ahau	prose/base-power-query	208.4, 208.4b	Whenever Sovereign Okinec Ahau attacks, for each creature you control with power greater than that creature's base power, put a number of +1/+1 counters on that creature equal to the difference.
+Pippin, Guard of the Citadel	prose/choose-card-type	205.2a, 702.16a	{T}: Another target creature you control gains protection from the card type of your choice until end of turn.
+Pariah	prose/redirect-damage-any-target	614.9	All damage that would be dealt to you is dealt to enchanted creature instead.
+Alpha Authority	prose/max-blockers	509.1b	Enchanted creature has hexproof and can't be blocked by more than one creature.
+Infantry Shield	keyword/mobilize	702.181a	Equipped creature has menace and mobilize X, where X is its power.
+Leyline of Hope	prose/starting-life-total	103.4	As long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.
+Lathiel, the Bounteous Dawn	NEW:prose/divide-up-to	601.2d	At the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters among any number of other target creatures.
+Archetype of Aggression	prose/cant-have-ability	113.11, 613.1f, 611.2c	Creatures your opponents control lose trample and can't have or gain trample.
+Ms. Bumbleflower	prose/times-ability-resolved-this-turn	608.2	Whenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of turn. If this is the second time this ability has resolved this turn, you draw two cards.
+Breeches, Eager Pillager	prose/mode-not-chosen-this-turn	700.2b	Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn —
+Parapet Thrasher	prose/mode-not-chosen-this-turn	700.2b	Whenever one or more Dragons you control deal combat damage to an opponent, choose one that hasn't been chosen this turn —
+Misleading Signpost	prose/reselect-attacked-player	508.7	When this artifact enters during the declare attackers step, you may reselect which player or permanent target attacking creature is attacking.
+Machine God's Effigy	prose/copy-exception-set-types-and-ability	707.9b	You may have this artifact enter as a copy of any creature on the battlefield, except it's an artifact and it has "{T}: Add {U}." (It's not a creature.)
+Speaker of the Heavens	prose/starting-life-total	103.4	{T}: Create a 4/4 white Angel creature token with flying. Activate only if you have at least 7 life more than your starting life total and only as a sorcery.

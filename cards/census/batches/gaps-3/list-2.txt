@@ -1,0 +1,28 @@
+Lightning Serpent	lightning-serpent--d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631
+Wall of Resistance	wall-of-resistance--e6f5f80c-2620-4558-8a5f-8fc36cea4793
+Clockwork Steed	clockwork-steed--1d6a1dab-8724-4b07-b109-c6ba2a7ea1ad
+Necropolis	necropolis--c84adca4-19dd-432d-a363-e98d3b699af8
+Baron Sengir	baron-sengir--fc728cd7-2b5b-45f3-896a-a45648bcb61d
+Scars of the Veteran	scars-of-the-veteran--5f0ad09f-a9ee-42df-b32d-9d842ce5dd00
+Jabari's Influence	jabari-s-influence--8930b1ce-80ac-48b6-a368-ccff9fd01d38
+Armor Thrull	armor-thrull--35453c9e-e1ae-4fe9-926d-75724deb0555
+Dwarven Armory	dwarven-armory--aba53a54-8666-430d-899e-45ad9f783a4a
+Coral Reef	coral-reef--37a40a53-2668-4521-a786-c5747eedeeb2
+Clockwork Beast	clockwork-beast--eb97c8db-ac6c-476c-b14d-87785e9c82f0
+Living Armor	living-armor--7a32b0d1-d9dc-4d24-ae60-3f3a0e18ec03
+Clockwork Avian	clockwork-avian--3d5b71d4-ed5e-4c6d-be70-bebbb1475257
+Ebon Praetor	ebon-praetor--0501af1f-c67c-4cb1-aced-4be426c83316
+Frankenstein's Monster	frankenstein-s-monster--100218ce-1572-4bce-bb00-d2df5f68705c
+Consuming Ferocity	consuming-ferocity--8efbe68c-622c-4986-a375-7e0bf780eb2e
+Balduvian Hydra	balduvian-hydra--29a12f75-d66d-457f-85c4-6b9450adc0d8
+Clockwork Swarm	clockwork-swarm--a6091c3e-b227-4e84-b75d-69512a0bddfb
+Essence Flare	essence-flare--9bdc79c9-c8b0-4db1-89d9-0ca7920b6576
+Spirit Shackle	spirit-shackle--ddb770c1-a783-49c9-a36d-2434b8580743
+Kjeldoran Home Guard	kjeldoran-home-guard--5f7ae611-a78d-4535-9d76-755001bda34c
+Iron-Heart Chimera	iron-heart-chimera--fe7c70dd-76ff-4958-9973-6452c7f071ed
+Lead-Belly Chimera	lead-belly-chimera--e8fb2323-3eed-45a6-bfc4-44292c8b3697
+Brass-Talon Chimera	brass-talon-chimera--2e114d15-4356-4cef-8f89-260ab4c8d4b9
+Tin-Wing Chimera	tin-wing-chimera--0d5fe27f-db51-4323-aa74-b6fdb4309425
+Sacred Boon	sacred-boon--32a8d49b-cdfb-4944-bfb5-afd704cc3658
+Fungus Elemental	fungus-elemental--3d3c5dd5-ad4e-48ca-92b1-91e1f4ad5c3b
+Krovikan Plague	krovikan-plague--609c3b1c-d9ad-4616-b685-52b85528fde8

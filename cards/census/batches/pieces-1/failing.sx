@@ -1,0 +1,43 @@
+; Batch pieces-1: scenarios that fail, judged against the Comprehensive Rules. Written without
+; reading the cards' code. Default library: 40 Mountains.
+
+; Winter, Cursed Rider: Exhaust — {2}{U}{B}, {T}, Exile X artifact cards from your graveyard: Each
+; other nonartifact creature gets -X/-X until end of turn.
+; FAILS: no X is asked for; the cost exiles one Ornithopter (a ChooseObject with remaining 0) and
+; the effect created is ModifyPt(Int(0), Int(0)): -0/-0. X is the number of cards exiled to pay the
+; cost: chosen and announced as the ability is activated (107.3a, 601.2b), paid (601.2h), and the
+; same value is used by the effect while the ability is on the stack (107.3a).
+(test "Winter, Cursed Rider: X=2: the Bears die, the Giant 1/1, Winter and the Memnite untouched"
+  (player A (battlefield "Winter, Cursed Rider" "Memnite" "Island" "Island" "Swamp" "Swamp")
+    (graveyard "Ornithopter" "Ornithopter" "Grizzly Bears"))
+  (player B (battlefield "Grizzly Bears" "Hill Giant"))
+  (choice A "X=2")
+  (choice A "Ornithopter^Ornithopter")
+  (action 1 precombat-main A activate "{2}{U}{B}" ())
+  (action 1 precombat-main A wait)
+  (assert permanents B "Grizzly Bears" 0)
+  (assert pt B "Hill Giant" 1 1)
+  (assert pt A "Winter, Cursed Rider" 3 2)
+  (assert pt A "Memnite" 1 1)
+  (assert exile A "Ornithopter" 2)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 beginning-of-combat))
+
+; Experimental Lab // Staff Room: Staff Room: Whenever a creature you control deals combat damage
+; to a player, turn that creature face up or put a +1/+1 counter on it.
+; FAILS: the choice is offered as a mode when the trigger is put on the stack (ChooseNumber Mode
+; 1..2), and "turn face up" may be chosen for a face-up creature: the Bears get nothing. The text
+; isn't modal ("choose one —", 700.2); the choice is made on resolution (608.2d), where turning a
+; face-up creature face up is impossible and can't be chosen: the counter is the only option.
+(test
+  "Experimental Lab // Staff Room: Staff Room: a face-up creature can only get the counter (608.2d)"
+  (player A (hand "Experimental Lab // Staff Room")
+    (battlefield "Grizzly Bears" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Staff Room" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (choice A "mode=1")
+  (assert life B 18)
+  (assert pt A "Grizzly Bears" 3 3)
+  (stop 1 postcombat-main))
