@@ -1,0 +1,5 @@
+name: Rimefeather Owl
+oracle_id: 3c0f7c4d-ac93-4a58-a87f-bf694c709624
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): Rimefeather Owl’s last ability affects all permanents with ice counters on them, whether or not it put the ice counters on them.

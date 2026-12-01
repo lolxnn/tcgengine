@@ -94,10 +94,17 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
 
 ## 3. Finding how to say it
 
-- **Converted cards are the reference.** Every `.card` file carries its Oracle text as comments,
-  so search by phrasing (ripgrep, `rg`, is installed and faster than grep):
-  `rg -l "deals .* damage to any target" cards/oracle/`,
-  `rg -B1 -A3 "When this creature dies" cards/oracle/`.
+- **Converted cards are the reference, searched through the language server.** Every `.card` file
+  carries its Oracle text as comments, and the LSP tool (`tcg-lsp`) indexes it.
+  - On any `.card` file, `workspaceSymbol` with a sentence's words (`query: "when this creature dies
+    deals 1 damage"`) returns the converted cards that say it and where their code is. Exact matches
+    come first, then the nearest ones marked `(near)`.
+  - `hover` on a form's name gives its shape and rule; `findReferences` every card using it;
+    `goToDefinition` its compiler arm or prelude definition.
+  - A shape with parts:
+    `ast-grep run --custom-languages allow --lang card -p '(dies $X (is this))' cards/oracle`.
+  - **Never `rg` or `grep` over the card files, Oracle text included** (the owner's rule; the hook
+    refuses it). `cards/raw`, `cards/rulings` and `cards/gaps.tsv` are text: `rg` is fine there.
 - **The language reference**: `python3 -I scripts/lang-ref.py NAME` prints a form's shape with
   its options, what it means, its rules, how many cards use it and a real card that does;
   `--family verbs` lists a family. It is generated from doc lines in the compiler, so it can't
@@ -509,7 +516,8 @@ the exiled card.
 | soulbond, rebound | `(keyword soulbond)`, `(keyword rebound)` |
 | unearth | `(keyword unearth {B})` |
 
-For every other keyword, look in the prelude: `rg -n '^\(defkeyword' cards/prelude.card`.
+For every other keyword: `python3 -I scripts/lang-ref.py --family prelude-keywords` (each keyword the
+prelude defines, with its shape and rule), or `hover` on its name in a card.
 
 ## 12. Granting abilities
 

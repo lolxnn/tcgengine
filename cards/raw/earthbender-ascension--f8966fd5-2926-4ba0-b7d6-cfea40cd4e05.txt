@@ -1,0 +1,9 @@
+name: Earthbender Ascension
+oracle_id: f8966fd5-2926-4ba0-b7d6-cfea40cd4e05
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, earthbend 2. Then search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Landfall — Whenever a land you control enters, put a quest counter on this enchantment. When you do, if it has four or more quest counters on it, put a +1/+1 counter on target creature you control. It gains trample until end of turn.
+keywords: Earthbend, Landfall

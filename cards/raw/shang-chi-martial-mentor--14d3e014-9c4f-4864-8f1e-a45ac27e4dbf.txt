@@ -1,0 +1,10 @@
+name: Shang-Chi, Martial Mentor
+oracle_id: 14d3e014-9c4f-4864-8f1e-a45ac27e4dbf
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Human Warrior Hero
+power/toughness: 4/4
+oracle_text:
+  If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.
+  Power-up — {5}{G}{G}: Put three +1/+1 counters on Shang-Chi. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up

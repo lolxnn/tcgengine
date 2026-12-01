@@ -1,0 +1,8 @@
+name: Frostpeak Yeti
+oracle_id: 0363363b-a538-4cf6-ae6b-6b45cdabd99a
+layout: normal
+mana_cost: {3}{U}
+type_line: Snow Creature — Yeti
+power/toughness: 3/3
+oracle_text:
+  {1}{S}: This creature can't be blocked this turn. ({S} can be paid with one mana from a snow source.)

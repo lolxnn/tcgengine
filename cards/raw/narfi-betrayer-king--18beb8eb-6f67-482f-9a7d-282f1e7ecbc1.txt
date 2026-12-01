@@ -1,0 +1,9 @@
+name: Narfi, Betrayer King
+oracle_id: 18beb8eb-6f67-482f-9a7d-282f1e7ecbc1
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Snow Creature — Zombie Wizard
+power/toughness: 4/3
+oracle_text:
+  Other snow and Zombie creatures you control get +1/+1.
+  {S}{S}{S}: Return this card from your graveyard to the battlefield tapped. ({S} can be paid with one mana from a snow source.)

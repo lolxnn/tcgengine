@@ -1,0 +1,11 @@
+(card "Phyrexian Snowcrusher"
+  (oracle-id "f20aa69a-e2eb-4103-9684-12390ef07c6c")
+  (cost {6})
+  (supertypes snow)
+  (types artifact creature)
+  (subtypes phyrexian juggernaut)
+  (pt 6 5)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; {1}{S}: This creature gets +1/+0 until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

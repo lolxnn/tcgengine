@@ -1,0 +1,12 @@
+(card "Ninja of the Hand"
+  (oracle-id "c38f7447-e646-438d-81bd-fe2a71c8a79c")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human ninja villain)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Power-up — {4}{B}: Each opponent discards a card. Put a +1/+1 counter on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {4}{B}) :power-up
+    (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d)))
+    (put-counters this +1/+1 1)))

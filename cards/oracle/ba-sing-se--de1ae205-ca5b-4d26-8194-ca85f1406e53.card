@@ -1,0 +1,14 @@
+(card "Ba Sing Se"
+  (oracle-id "de1ae205-ca5b-4d26-8194-ca85f1406e53")
+  (types land)
+  ; This land enters tapped unless you control a basic land.
+  (static
+    (replace (enters x (is this))
+      :if (not (exists (permanents (and land (supertype basic) (controlled-by you)))))
+      (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {2}{G}, {T}: Earthbend 2. Activate only as a sorcery. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (activated (cost {2}{G} (tap)) :sorcery
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2)))

@@ -1,0 +1,10 @@
+name: Aerial Doombot
+oracle_id: f24efc60-fdac-4a5d-bcbc-784ec5ae6d96
+layout: normal
+mana_cost: {U}
+type_line: Artifact Creature — Robot Villain
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Power-up — {5}{U}: Put three +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Flying, Power-up

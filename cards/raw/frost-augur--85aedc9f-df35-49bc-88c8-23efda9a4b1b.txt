@@ -1,0 +1,8 @@
+name: Frost Augur
+oracle_id: 85aedc9f-df35-49bc-88c8-23efda9a4b1b
+layout: normal
+mana_cost: {U}
+type_line: Snow Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  {S}, {T}: Look at the top card of your library. If it's a snow card, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)

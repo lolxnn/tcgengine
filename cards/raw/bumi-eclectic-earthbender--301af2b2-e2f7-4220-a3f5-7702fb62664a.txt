@@ -1,0 +1,10 @@
+name: Bumi, Eclectic Earthbender
+oracle_id: 301af2b2-e2f7-4220-a3f5-7702fb62664a
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 4/4
+oracle_text:
+  When Bumi enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
+  Whenever Bumi attacks, put two +1/+1 counters on each land creature you control.
+keywords: Earthbend

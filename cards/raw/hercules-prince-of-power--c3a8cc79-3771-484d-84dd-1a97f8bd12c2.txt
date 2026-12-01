@@ -1,0 +1,9 @@
+name: Hercules, Prince of Power
+oracle_id: c3a8cc79-3771-484d-84dd-1a97f8bd12c2
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Demigod Warrior Hero
+power/toughness: 3/3
+oracle_text:
+  Power-up — {4}{G}: Put a +1/+1 counter on Hercules. He gains vigilance, indestructible, and haste until end of turn. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up

@@ -1,0 +1,11 @@
+name: Viv Vision, Teen Synthezoid
+oracle_id: f67a599c-200a-4831-9e73-126c7435a396
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — Robot Hero
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Cybernetic Senses — Whenever Viv Vision attacks, draw a card if her power is 4 or greater.
+  Power-up — {7}: Put two +1/+1 counters on Viv Vision. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Flying, Power-up, Cybernetic Senses

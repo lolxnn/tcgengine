@@ -1,0 +1,11 @@
+(card "Rockalanche"
+  (oracle-id "d1ecfad3-e79a-447b-a932-68ef728eaf1f")
+  (cost {2}{G})
+  (types sorcery)
+  (subtypes lesson)
+  ; Earthbend X, where X is the number of Forests you control. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (spell
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t (count (permanents (and (subtype forest) (controlled-by you))))))
+  ; Flashback {5}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {5}{G}))

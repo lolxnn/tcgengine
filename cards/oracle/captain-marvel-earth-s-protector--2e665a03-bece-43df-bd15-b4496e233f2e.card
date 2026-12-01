@@ -1,0 +1,16 @@
+(card "Captain Marvel, Earth's Protector"
+  (oracle-id "2e665a03-bece-43df-bd15-b4496e233f2e")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human kree hero)
+  (pt 5 4)
+  ; Flash
+  (keyword flash)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Power-up — {5}{W}{W}: Put a +1/+1 counter and an indestructible counter on Captain Marvel. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+  (activated (cost {5}{W}{W}) :power-up
+    (put-counters this +1/+1 1)
+    (put-counters this indestructible 1)))

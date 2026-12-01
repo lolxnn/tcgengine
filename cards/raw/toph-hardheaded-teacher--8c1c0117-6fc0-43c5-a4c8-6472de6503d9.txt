@@ -1,0 +1,10 @@
+name: Toph, Hardheaded Teacher
+oracle_id: 8c1c0117-6fc0-43c5-a4c8-6472de6503d9
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/4
+oracle_text:
+  When Toph enters, you may discard a card. If you do, return target instant or sorcery card from your graveyard to your hand.
+  Whenever you cast a spell, earthbend 1. If that spell is a Lesson, put an additional +1/+1 counter on that land. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

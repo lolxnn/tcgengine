@@ -1,0 +1,11 @@
+name: Rimescale Dragon
+oracle_id: 3f8182e5-4df5-4beb-a3b7-387ed1e86c99
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Snow Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  {2}{S}: Tap target creature and put an ice counter on it. ({S} can be paid with one mana from a snow source.)
+  Creatures with ice counters on them don't untap during their controllers' untap steps.
+keywords: Flying

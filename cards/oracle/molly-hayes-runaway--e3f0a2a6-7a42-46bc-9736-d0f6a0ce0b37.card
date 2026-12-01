@@ -1,0 +1,12 @@
+(card "Molly Hayes, Runaway"
+  (oracle-id "e3f0a2a6-7a42-46bc-9736-d0f6a0ce0b37")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant hero)
+  (pt 3 3)
+  ; Power-up — {5}{R}: Put two +1/+1 counters on Molly Hayes. Exile the top card of your library. Until the end of your next turn, you may play that card. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+  (activated (cost {5}{R}) :power-up
+    (put-counters this +1/+1 2)
+    (as e (exile (top-of-library you 1)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

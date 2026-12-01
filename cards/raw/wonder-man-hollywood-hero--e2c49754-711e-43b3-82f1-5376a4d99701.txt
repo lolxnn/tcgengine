@@ -1,0 +1,11 @@
+name: Wonder Man, Hollywood Hero
+oracle_id: e2c49754-711e-43b3-82f1-5376a4d99701
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Human Performer Hero
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Each power-up ability of permanents you control can be activated an additional time.
+  Power-up — {5}{R}{R}: Put two +1/+1 counters on Wonder Man. (Activate each power-up ability only . . . once? Reduce the cost by his mana cost if he entered this turn.)
+keywords: Flying, Power-up

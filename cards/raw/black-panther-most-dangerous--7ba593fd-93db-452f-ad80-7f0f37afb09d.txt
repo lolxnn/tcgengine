@@ -1,0 +1,10 @@
+name: Black Panther, Most Dangerous
+oracle_id: 7ba593fd-93db-452f-ad80-7f0f37afb09d
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Warrior Hero
+power/toughness: 3/3
+oracle_text:
+  Whenever Black Panther is dealt damage, he deals that much damage to any other target.
+  Power-up — {5}{W}{W}: Put two +1/+1 counters on Black Panther. Other creatures you control get +2/+2 until end of turn. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up

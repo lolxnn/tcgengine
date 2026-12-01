@@ -1,0 +1,9 @@
+(card "Frostpeak Yeti"
+  (oracle-id "0363363b-a538-4cf6-ae6b-6b45cdabd99a")
+  (cost {3}{U})
+  (supertypes snow)
+  (types creature)
+  (subtypes yeti)
+  (pt 3 3)
+  ; {1}{S}: This creature can't be blocked this turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S}) (effect :end-of-turn (affect this (unblockable)))))

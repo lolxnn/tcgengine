@@ -1,0 +1,6 @@
+name: Gelid Shackles
+oracle_id: 45ca8431-befd-4542-9dd7-503bf1afaac5
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): Gelid Shackles doesn’t stop static abilities or triggered abilities from working. It also won’t prevent the creature from attacking unless the enchanted creature is given defender before attackers are declared.
+- 2016-06-08 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.

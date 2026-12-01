@@ -1,0 +1,13 @@
+(card "Namora, the Sea Queen"
+  (oracle-id "d0cd3edd-d908-47c5-bff1-2089c22ab41c")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant merfolk hero)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Power-up — {5}{U}: Put a +1/+1 counter on Namora. Create two 1/1 blue Merfolk creature tokens. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+  (activated (cost {5}{U}) :power-up
+    (put-counters this +1/+1 1)
+    (create-tokens 2 (token "Merfolk" (types creature) (subtypes merfolk) (colors blue) (pt 1 1)))))

@@ -1,0 +1,12 @@
+(card "Sandbenders' Storm"
+  (oracle-id "dfc8b8de-be1d-4f7f-bb21-4761a0e7db4e")
+  (cost {3}{W})
+  (types instant)
+  ; Choose one —
+  ; • Destroy target creature with power 4 or greater.
+  ; • Earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (spell
+    (choose-one (mode (target t (permanents (and creature (power >= 4)))) (destroy t))
+      (mode
+        (target t (permanents (and land (controlled-by you))))
+        (earthbend t 3)))))

@@ -1,0 +1,15 @@
+(card "Quicksilver, Brash Blur"
+  (oracle-id "b76ce131-e51a-445e-8216-00df5904ab93")
+  (cost {R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant hero)
+  (pt 1 1)
+  ; If Quicksilver, Brash Blur is in your opening hand, you may begin the game with him on the battlefield.
+  (opening-hand (move this :to battlefield))
+  ; Haste
+  (keyword haste)
+  ; Power-up — {4}{R}: Put a +1/+1 counter and a double strike counter on Quicksilver. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {4}{R}) :power-up
+    (put-counters this +1/+1 1)
+    (put-counters this double-strike 1)))

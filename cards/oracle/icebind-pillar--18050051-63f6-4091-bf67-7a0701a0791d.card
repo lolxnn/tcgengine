@@ -1,0 +1,9 @@
+(card "Icebind Pillar"
+  (oracle-id "18050051-63f6-4091-bf67-7a0701a0791d")
+  (cost {2}{U})
+  (supertypes snow)
+  (types artifact)
+  ; {S}, {T}: Tap target artifact or creature. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S} (tap))
+    (target t (permanents (or artifact creature)))
+    (tap t)))

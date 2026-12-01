@@ -1,0 +1,12 @@
+(card "Hailstorm Valkyrie"
+  (oracle-id "d42ecab7-f6ce-4e50-97de-7aa1ced64ebe")
+  (cost {3}{B})
+  (supertypes snow)
+  (types creature)
+  (subtypes angel wizard)
+  (pt 2 2)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; {S}{S}: This creature gets +2/+2 until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}{S}) (effect :end-of-turn (affect this (modify-pt 2 2)))))

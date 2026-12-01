@@ -1,0 +1,6 @@
+name: Frostwalk Bastion
+oracle_id: ae4a18ec-70a3-4d21-b9e5-b13ab4901600
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): A creature dealt combat damage by Frostwalk Bastion won't untap during its controller's next untap step, even if it was already tapped and even if Frostwalk Bastion leaves the battlefield before then.
+- 2019-06-14 (wotc): If you turn Frostwalk Bastion into a creature but haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it.

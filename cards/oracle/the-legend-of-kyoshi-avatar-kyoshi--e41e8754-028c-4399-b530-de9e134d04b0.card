@@ -1,0 +1,28 @@
+(card "The Legend of Kyoshi"
+  (oracle-id "e41e8754-028c-4399-b530-de9e134d04b0")
+  (cost {4}{G}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter.)
+  ; I — Draw cards equal to the greatest power among creatures you control.
+  (chapter 1 (draw you (max-over c (permanents (and creature (controlled-by you))) (power c))))
+  ; II — Earthbend X, where X is the number of cards in your hand. That land becomes an Island in addition to its other types.
+  (chapter 2 (target t (permanents (and land (controlled-by you))))
+    (earthbend t (count (cards-in you hand)))
+    (effect :forever (affect t (add-subtypes island))))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Avatar Kyoshi"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar)
+    (pt 5 4)
+    ; Lands you control have trample and hexproof.
+    (static
+      (affect (permanents (and land (controlled-by you)))
+        (add-ability (keyword trample))
+        (add-ability (keyword hexproof))))
+    ; {T}: Add X mana of any one color, where X is the greatest power among creatures you control.
+    (activated (cost (tap))
+      (add-mana you (one-of W U B R G)
+        :times (max-over c (permanents (and creature (controlled-by you))) (power c))))))

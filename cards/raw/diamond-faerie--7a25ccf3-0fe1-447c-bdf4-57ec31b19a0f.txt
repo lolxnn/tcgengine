@@ -1,0 +1,10 @@
+name: Diamond Faerie
+oracle_id: 7a25ccf3-0fe1-447c-bdf4-57ec31b19a0f
+layout: normal
+mana_cost: {2}{G}{W}{U}
+type_line: Snow Creature — Faerie
+power/toughness: 3/3
+oracle_text:
+  Flying
+  {1}{S}: Snow creatures you control get +1/+1 until end of turn. ({S} can be paid with one mana from a snow source.)
+keywords: Flying

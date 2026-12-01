@@ -1,0 +1,16 @@
+(card "Search for Glory"
+  (oracle-id "fab29bc7-1f0a-4df4-b8f1-c008ce5583d2")
+  (cost {2}{W})
+  (supertypes snow)
+  (types sorcery)
+  ; Search your library for a snow permanent card, a legendary card, or a Saga card, reveal it, put it into your hand, then shuffle. You gain 1 life for each {S} spent to cast this spell. ({S} is mana from a snow source.)
+  (spell
+    (search c you library
+      (or (and (supertype snow) (or creature artifact enchantment land planeswalker battle))
+        (supertype legendary)
+        (subtype saga))
+      1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)
+    (gain-life you (mana-spent this :from (supertype snow)))))

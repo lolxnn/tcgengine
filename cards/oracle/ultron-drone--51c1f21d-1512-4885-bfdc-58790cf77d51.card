@@ -1,0 +1,11 @@
+(card "Ultron Drone"
+  (oracle-id "51c1f21d-1512-4885-bfdc-58790cf77d51")
+  (cost {3})
+  (types artifact creature)
+  (subtypes robot villain)
+  (pt 2 3)
+  ; Power-up — {6}: Put two +1/+1 counters on this creature and create a 2/2 colorless Robot Villain artifact creature token. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {6}) :power-up
+    (put-counters this +1/+1 2)
+    (create-tokens 1
+      (token "Robot Villain" (types artifact creature) (subtypes robot villain) (pt 2 2)))))

@@ -1,0 +1,10 @@
+name: Chilling Shade
+oracle_id: 1bbcfbad-c4c5-4818-b73c-26d83f7fa22c
+layout: normal
+mana_cost: {2}{B}
+type_line: Snow Creature — Shade
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {S}: This creature gets +1/+1 until end of turn. ({S} can be paid with one mana from a snow source.)
+keywords: Flying

@@ -1,0 +1,11 @@
+name: The Cave of Two Lovers
+oracle_id: c2df54f1-a2db-4de3-bc96-5c07f4594752
+layout: saga
+mana_cost: {3}{R}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Create two 1/1 white Ally creature tokens.
+  II — Search your library for a Mountain or Cave card, reveal it, put it into your hand, then shuffle.
+  III — Earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

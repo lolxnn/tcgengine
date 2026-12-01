@@ -1,0 +1,10 @@
+name: Kang the Conqueror
+oracle_id: da6e24a4-8adc-41a1-b5eb-3e31dc1250c9
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Human Villain
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Power-up — {5}{U}{U}{U}: Put a +1/+1 counter on Kang. Take an extra turn after this one. During that turn, power-up abilities can't be activated. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Flying, Power-up

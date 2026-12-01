@@ -1,0 +1,9 @@
+name: Bitter Work
+oracle_id: e9a24ed8-e844-4c50-b386-bc28da9989b1
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you attack a player with one or more creatures with power 4 or greater, draw a card.
+  Exhaust — {4}: Earthbend 4. Activate only during your turn. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped. Activate each exhaust ability only once.)
+keywords: Exhaust, Earthbend

@@ -1,0 +1,9 @@
+name: Ultron Drone
+oracle_id: 51c1f21d-1512-4885-bfdc-58790cf77d51
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Robot Villain
+power/toughness: 2/3
+oracle_text:
+  Power-up — {6}: Put two +1/+1 counters on this creature and create a 2/2 colorless Robot Villain artifact creature token. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Power-up

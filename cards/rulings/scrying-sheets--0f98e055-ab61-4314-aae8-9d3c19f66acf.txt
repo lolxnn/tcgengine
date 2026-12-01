@@ -1,0 +1,5 @@
+name: Scrying Sheets
+oracle_id: 0f98e055-ab61-4314-aae8-9d3c19f66acf
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): If the card isn’t snow, you can’t reveal it. If the card is snow, you don’t have to reveal it. An unrevealed card stays on top of your library.

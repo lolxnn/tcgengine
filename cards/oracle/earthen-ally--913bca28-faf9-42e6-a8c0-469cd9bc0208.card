@@ -1,0 +1,13 @@
+(card "Earthen Ally"
+  (oracle-id "913bca28-faf9-42e6-a8c0-469cd9bc0208")
+  (cost {G})
+  (types creature)
+  (subtypes human soldier ally)
+  (pt 0 2)
+  ; This creature gets +1/+0 for each color among Allies you control.
+  (static
+    (affect this (modify-pt (colors-among (permanents (and (subtype ally) (controlled-by you)))) 0)))
+  ; {2}{W}{U}{B}{R}{G}: Earthbend 5. (Target land you control becomes a 0/0 creature with haste that's still a land. Put five +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (activated (cost {2}{W}{U}{B}{R}{G})
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 5)))

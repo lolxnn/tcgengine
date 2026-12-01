@@ -1,0 +1,10 @@
+name: Gelid Shackles
+oracle_id: 45ca8431-befd-4542-9dd7-503bf1afaac5
+layout: normal
+mana_cost: {W}
+type_line: Snow Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can't block, and its activated abilities can't be activated.
+  {S}: Enchanted creature gains defender until end of turn. ({S} can be paid with one mana from a snow source.)
+keywords: Enchant

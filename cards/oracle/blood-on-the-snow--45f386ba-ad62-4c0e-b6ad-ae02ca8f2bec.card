@@ -1,0 +1,15 @@
+(card "Blood on the Snow"
+  (oracle-id "45f386ba-ad62-4c0e-b6ad-ae02ca8f2bec")
+  (cost {4}{B}{B})
+  (supertypes snow)
+  (types sorcery)
+  ; Choose one —
+  ; • Destroy all creatures.
+  ; • Destroy all planeswalkers.
+  ; Then return a creature or planeswalker card with mana value X or less from your graveyard to the battlefield, where X is the amount of {S} spent to cast this spell. ({S} is mana from a snow source.)
+  ; (Not targeted; it may be one just destroyed: rulings.)
+  (spell
+    (choose-one (mode (destroy (permanents creature))) (mode (destroy (permanents planeswalker))))
+    (let x (mana-spent this :from (supertype snow)))
+    (choose c (cards-in you graveyard (and (or creature planeswalker) (mana-value <= x))) :by you)
+    (move c :to battlefield)))

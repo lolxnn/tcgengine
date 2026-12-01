@@ -1,0 +1,16 @@
+(card "Iron Fist, Hero for Hire"
+  (oracle-id "58c8bf6a-1b13-4c90-9e0b-24fb687f1e13")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human mercenary hero)
+  (pt 2 2)
+  ; Trample
+  (keyword trample)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Power-up — {7}{R}: Iron Fist deals 5 damage divided as you choose among up to five targets. Put five +1/+1 counters on Iron Fist. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {7}{R}) :power-up
+    (target ts any-target :up-to 5 :divide 5)
+    (together (for-each t ts (damage this (share ts t) t)))
+    (put-counters this +1/+1 5)))

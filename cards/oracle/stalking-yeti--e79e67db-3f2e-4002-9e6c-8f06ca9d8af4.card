@@ -1,0 +1,15 @@
+(card "Stalking Yeti"
+  (oracle-id "e79e67db-3f2e-4002-9e6c-8f06ca9d8af4")
+  (cost {2}{R}{R})
+  (supertypes snow)
+  (types creature)
+  (subtypes yeti)
+  (pt 3 3)
+  ; When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to this creature.
+  (triggered (enters x (is this)) :if (holds this (in-zone battlefield))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (together
+      (damage this (power this) t)
+      (damage t (power t) this)))
+  ; {2}{S}: Return this creature to its owner's hand. Activate only as a sorcery. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {2}{S}) :sorcery (move this :to hand)))

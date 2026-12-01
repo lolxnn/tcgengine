@@ -1,0 +1,10 @@
+name: Immortus, Master of Eternity
+oracle_id: 8952a7e6-4ede-42bb-b90c-00ea4f24f8f8
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Creature — Human Hero Villain
+power/toughness: 2/2
+oracle_text:
+  {T}: Add {U} for each card you've drawn this turn. Spend this mana only to cast noncreature spells.
+  Power-up — {5}{U}{U}: Each player shuffles their hand and graveyard into their library, then draws seven cards. Put a +1/+1 counter on Immortus. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up

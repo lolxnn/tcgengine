@@ -1,0 +1,14 @@
+(card "Earthshape"
+  (oracle-id "300f17a2-1594-40cb-9187-952898a83622")
+  (cost {2}{W})
+  (types instant)
+  ; Earthbend 3. Then each creature you control with power less than or equal to that land's power gains hexproof and indestructible until end of turn. You gain hexproof until end of turn.
+  (spell
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 3)
+    (let p (power t))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (power <= p)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible)))
+      (affect you (hexproof)))))

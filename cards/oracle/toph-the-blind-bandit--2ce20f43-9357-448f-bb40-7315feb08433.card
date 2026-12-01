@@ -1,0 +1,15 @@
+(card "Toph, the Blind Bandit"
+  (oracle-id "2ce20f43-9357-448f-bb40-7315feb08433")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 0 3)
+  ; When Toph enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (enters x (is this))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2))
+  ; Toph's power is equal to the number of +1/+1 counters on lands you control.
+  (static
+    (affect this
+      (cda-pt (sum-over l (permanents (and land (controlled-by you))) (counters l +1/+1)) 3))))

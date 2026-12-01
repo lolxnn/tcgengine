@@ -1,0 +1,13 @@
+(card "Adarkar Windform"
+  (oracle-id "dd66b8ab-14a9-455b-98f6-5356df72a522")
+  (cost {4}{U})
+  (supertypes snow)
+  (types creature)
+  (subtypes illusion)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; {1}{S}: Target creature loses flying until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (lose-ability flying)))))

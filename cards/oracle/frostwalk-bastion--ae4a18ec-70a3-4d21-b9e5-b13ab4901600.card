@@ -1,0 +1,14 @@
+(card "Frostwalk Bastion"
+  (oracle-id "ae4a18ec-70a3-4d21-b9e5-b13ab4901600")
+  (supertypes snow)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}{S}: Until end of turn, this land becomes a 2/3 Construct artifact creature. It's still a land. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S})
+    (effect :end-of-turn
+      (affect this (add-types artifact creature) (add-subtypes construct) (set-base-pt 2 3))))
+  ; Whenever this land deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.
+  (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+    (tap o)
+    (effect (:through-next-untap-of (controller-of o)) (forbid (untaps u (is o) :untap-step)))))

@@ -1,0 +1,9 @@
+name: Stalking Yeti
+oracle_id: e79e67db-3f2e-4002-9e6c-8f06ca9d8af4
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Snow Creature — Yeti
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to this creature.
+  {2}{S}: Return this creature to its owner's hand. Activate only as a sorcery. ({S} can be paid with one mana from a snow source.)

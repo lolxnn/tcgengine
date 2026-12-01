@@ -1,0 +1,10 @@
+name: Ninja of the Hand
+oracle_id: c38f7447-e646-438d-81bd-fe2a71c8a79c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Ninja Villain
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Power-up — {4}{B}: Each opponent discards a card. Put a +1/+1 counter on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+keywords: Power-up, Deathtouch

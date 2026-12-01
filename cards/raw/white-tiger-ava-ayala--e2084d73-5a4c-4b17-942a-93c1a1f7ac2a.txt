@@ -1,0 +1,9 @@
+name: White Tiger, Ava Ayala
+oracle_id: e2084d73-5a4c-4b17-942a-93c1a1f7ac2a
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Hero
+power/toughness: 2/2
+oracle_text:
+  Power-up — {5}{G}: Put a +1/+1 counter on White Tiger and create The Tiger God, a legendary 4/4 green Cat God creature token with "The Tiger God can't be blocked by more than one creature." (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Power-up

@@ -1,6 +1,6 @@
 ---
 name: code-search
-description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript and Python symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites (also card forms in .card and .sx files, with the card grammar), rg only as the fallback for code and the tool for text (the cards' Oracle text, docs, gaps.tsv, .svelte), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
+description: CORE development skill. How to find and change code in tcgengine: the LSP tool for Rust, TypeScript and Python symbols (definitions, references, callers, types), ast-grep for code shapes and bulk rewrites (also card forms in .card and .sx files, with the card grammar), rg only as the fallback for code and the tool for text (raw Oracle text, rulings, docs, gaps.tsv, .svelte; never the card files, whose sentences the LSP tool finds), and Edit/Write for every change. Use before searching any code, before changing a signature, and before any rewrite of more than one place.
 ---
 
 # Finding and changing code
@@ -115,9 +115,11 @@ sg -p '(earthbend $L $N)' -r '(earthbend $L $N :new)' cards     # a rewrite: the
 
 ## Text: rg
 
-`rg` is the right tool for text that isn't structure: the Oracle text in the cards' comments
-(`rg -l "deals .* damage to any target" cards/oracle`), docs and rule citations, messages
-(`web/messages/en.json`), `cards/gaps.tsv`, a string in an error message, `.svelte` components. On
+`rg` is the right tool for text that isn't structure: the raw Oracle text to convert (`cards/raw`),
+rulings, docs and rule citations, messages (`web/messages/en.json`), `cards/gaps.tsv`, a string in
+an error message, `.svelte` components. **Never on the card files** (`cards/oracle`, `cards/scenarios`,
+the prelude), their Oracle comments included: there the LSP tool's `workspaceSymbol` finds a sentence
+(exact, then near), and the hook refuses `rg`. On
 code (Rust, TypeScript, Python), only when LSP and ast-grep can't answer it; then say so (and the
 hook wants a `# why:` comment). ast-grep takes `-l ts` and `-l python` as it takes `-l rust`.
 

@@ -1,0 +1,8 @@
+name: Ohran Yeti
+oracle_id: e606cba7-7e3c-4834-b2cd-56e51cedccb7
+layout: normal
+mana_cost: {3}{R}
+type_line: Snow Creature — Yeti
+power/toughness: 3/3
+oracle_text:
+  {2}{S}: Target snow creature gains first strike until end of turn. ({S} can be paid with one mana from a snow source.)

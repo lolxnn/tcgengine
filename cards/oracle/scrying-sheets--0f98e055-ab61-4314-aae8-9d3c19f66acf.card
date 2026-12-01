@@ -1,0 +1,13 @@
+(card "Scrying Sheets"
+  (oracle-id "0f98e055-ab61-4314-aae8-9d3c19f66acf")
+  (supertypes snow)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}{S}, {T}: Look at the top card of your library. If that card is snow, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S} (tap))
+    (let top (top-of-library you 1))
+    (look-at you top)
+    (choose c (objects library (and (is top) (supertype snow))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)))

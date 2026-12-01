@@ -1,0 +1,24 @@
+(card "Ascendant Spirit"
+  (oracle-id "784c039d-a9b2-4b22-a937-c8f7b475e96a")
+  (cost {U})
+  (supertypes snow)
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; {S}{S}: This creature becomes a Spirit Warrior with base power and toughness 2/3.
+  (activated (cost {S}{S})
+    (effect :forever (affect this (set-subtypes spirit warrior) (set-base-pt 2 3))))
+  ; {S}{S}{S}: If this creature is a Warrior, put a flying counter on it and it becomes a Spirit Warrior Angel with base power and toughness 4/4.
+  (activated (cost {S}{S}{S})
+    (if (holds this (subtype warrior))
+      (put-counters this flying 1)
+      (effect :forever (affect this (set-subtypes spirit warrior angel) (set-base-pt 4 4)))))
+  ; {S}{S}{S}{S}: If this creature is an Angel, put two +1/+1 counters on it and it gains "Whenever this creature deals combat damage to a player, draw a card."
+  (activated (cost {S}{S}{S}{S})
+    (if (holds this (subtype angel))
+      (put-counters this +1/+1 2)
+      (effect :forever
+        (affect this
+          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+                :combat)
+              (draw you 1))))))))

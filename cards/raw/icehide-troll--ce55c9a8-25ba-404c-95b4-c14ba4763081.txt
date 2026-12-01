@@ -1,0 +1,8 @@
+name: Icehide Troll
+oracle_id: ce55c9a8-25ba-404c-95b4-c14ba4763081
+layout: normal
+mana_cost: {2}{G}
+type_line: Snow Creature — Troll Warrior
+power/toughness: 2/3
+oracle_text:
+  {S}{S}: This creature gets +2/+0 and gains indestructible until end of turn. Tap it. (Damage and effects that say "destroy" don't destroy it. {S} can be paid with one mana from a snow source.)

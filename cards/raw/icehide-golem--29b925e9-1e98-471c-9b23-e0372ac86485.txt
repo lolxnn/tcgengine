@@ -1,0 +1,8 @@
+name: Icehide Golem
+oracle_id: 29b925e9-1e98-471c-9b23-e0372ac86485
+layout: normal
+mana_cost: {S}
+type_line: Snow Artifact Creature — Golem
+power/toughness: 2/2
+oracle_text:
+  ({S} can be paid with one mana from a snow source.)

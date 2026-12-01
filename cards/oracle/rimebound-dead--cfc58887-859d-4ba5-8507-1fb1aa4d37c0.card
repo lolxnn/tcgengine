@@ -1,0 +1,9 @@
+(card "Rimebound Dead"
+  (oracle-id "cfc58887-859d-4ba5-8507-1fb1aa4d37c0")
+  (cost {B})
+  (supertypes snow)
+  (types creature)
+  (subtypes skeleton)
+  (pt 1 1)
+  ; {S}: Regenerate this creature. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) (regenerate this)))

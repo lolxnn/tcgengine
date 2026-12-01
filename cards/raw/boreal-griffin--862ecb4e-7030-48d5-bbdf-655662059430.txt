@@ -1,0 +1,10 @@
+name: Boreal Griffin
+oracle_id: 862ecb4e-7030-48d5-bbdf-655662059430
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Snow Creature — Griffin
+power/toughness: 3/2
+oracle_text:
+  Flying
+  {S}: This creature gains first strike until end of turn. ({S} can be paid with one mana from a snow source.)
+keywords: Flying

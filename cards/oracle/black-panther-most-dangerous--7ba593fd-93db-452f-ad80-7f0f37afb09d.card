@@ -1,0 +1,16 @@
+(card "Black Panther, Most Dangerous"
+  (oracle-id "7ba593fd-93db-452f-ad80-7f0f37afb09d")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior hero)
+  (pt 3 3)
+  ; Whenever Black Panther is dealt damage, he deals that much damage to any other target.
+  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+    (target t (players-or (permanents (and (or creature planeswalker battle) other))))
+    (damage this n t))
+  ; Power-up — {5}{W}{W}: Put two +1/+1 counters on Black Panther. Other creatures you control get +2/+2 until end of turn. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {5}{W}{W}) :power-up
+    (put-counters this +1/+1 2)
+    (let them (permanents (and creature other (controlled-by you))))
+    (effect :end-of-turn (affect them (modify-pt 2 2)))))

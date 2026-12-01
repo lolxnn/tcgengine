@@ -1,0 +1,10 @@
+name: Ba Sing Se
+oracle_id: de1ae205-ca5b-4d26-8194-ca85f1406e53
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a basic land.
+  {T}: Add {G}.
+  {2}{G}, {T}: Earthbend 2. Activate only as a sorcery. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

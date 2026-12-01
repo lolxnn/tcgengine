@@ -1,0 +1,12 @@
+(card "Thermopod"
+  (oracle-id "c886fa01-bcee-4c73-9c46-2328711fc4f0")
+  (cost {4}{R})
+  (supertypes snow)
+  (types creature)
+  (subtypes slug)
+  (pt 4 3)
+  ; {S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) (effect :end-of-turn (affect this (add-ability (keyword haste)))))
+  ; Sacrifice a creature: Add {R}.
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+    (add-mana you {R})))

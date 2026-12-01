@@ -1,0 +1,37 @@
+(card "Aang, at the Crossroads"
+  (oracle-id "96e5d4a1-e59f-4140-823f-a17e15ee5d8d")
+  (cost {2}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human avatar ally)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; When Aang enters, look at the top five cards of your library. You may put a creature card with mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+  (triggered (enters x (is this))
+    (let top (top-of-library you 5))
+    (look-at you top)
+    (choose c (objects library (and (is top) creature (mana-value <= 4))) :by you :up-to 1)
+    (move c :to battlefield)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; When another creature you control leaves the battlefield, transform Aang at the beginning of the next upkeep.
+  ; (Not if it has transformed since the delayed trigger was created, 701.27g: rulings.)
+  (triggered (moves x (and creature other (controlled-by you)) :from battlefield)
+    (delayed (step-begins upkeep) :once (transform this)))
+  (back-face "Aang, Destined Savior"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar ally)
+    (pt 4 4)
+    ; Flying
+    (keyword flying)
+    ; Land creatures you control have vigilance.
+    (static
+      (affect (permanents (and land creature (controlled-by you)))
+        (add-ability (keyword vigilance))))
+    ; At the beginning of combat on your turn, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+    (triggered (step-begins beginning-of-combat :of you)
+      (target t (permanents (and land (controlled-by you))))
+      (earthbend t 2))))

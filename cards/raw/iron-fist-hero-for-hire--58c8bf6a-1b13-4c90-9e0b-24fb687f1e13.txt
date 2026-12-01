@@ -1,0 +1,11 @@
+name: Iron Fist, Hero for Hire
+oracle_id: 58c8bf6a-1b13-4c90-9e0b-24fb687f1e13
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — Human Mercenary Hero
+power/toughness: 2/2
+oracle_text:
+  Trample
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Power-up — {7}{R}: Iron Fist deals 5 damage divided as you choose among up to five targets. Put five +1/+1 counters on Iron Fist. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up, Prowess, Trample

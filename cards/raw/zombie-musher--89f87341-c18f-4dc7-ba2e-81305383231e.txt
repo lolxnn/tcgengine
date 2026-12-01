@@ -1,0 +1,10 @@
+name: Zombie Musher
+oracle_id: 89f87341-c18f-4dc7-ba2e-81305383231e
+layout: normal
+mana_cost: {3}{B}
+type_line: Snow Creature — Zombie
+power/toughness: 2/3
+oracle_text:
+  Snow landwalk (This creature can't be blocked as long as defending player controls a snow land.)
+  {S}: Regenerate this creature. ({S} can be paid with one mana from a snow source.)
+keywords: Landwalk, Regenerate

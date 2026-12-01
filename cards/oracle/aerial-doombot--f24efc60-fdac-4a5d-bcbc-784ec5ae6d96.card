@@ -1,0 +1,10 @@
+(card "Aerial Doombot"
+  (oracle-id "f24efc60-fdac-4a5d-bcbc-784ec5ae6d96")
+  (cost {U})
+  (types artifact creature)
+  (subtypes robot villain)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Power-up — {5}{U}: Put three +1/+1 counters on this creature. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {5}{U}) :power-up (put-counters this +1/+1 3)))

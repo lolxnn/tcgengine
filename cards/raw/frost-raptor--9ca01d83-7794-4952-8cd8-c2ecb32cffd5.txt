@@ -1,0 +1,10 @@
+name: Frost Raptor
+oracle_id: 9ca01d83-7794-4952-8cd8-c2ecb32cffd5
+layout: normal
+mana_cost: {2}{U}
+type_line: Snow Creature — Bird
+power/toughness: 2/2
+oracle_text:
+  Flying
+  {S}{S}: This creature gains shroud until end of turn. ({S} can be paid with one mana from a snow source. A creature with shroud can't be the target of spells or abilities.)
+keywords: Flying

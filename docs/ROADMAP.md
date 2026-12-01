@@ -477,6 +477,21 @@ In order, each with what makes it done:
        (Sungrass Prairie's `{1}, {T}: Add {G}{W}`) counted as two of either. Skyward Spider's `{W/U}{W/U}` was
        offered with only that white. Filters now use their exact units, as free mana abilities do since
        snow (`a_filters_fixed_mixed_mana_is_its_units`).
+   - **Batch `snow-powerup-earthbend` (2026-12-01): 101 cards, four agents with the tools.**
+     - 87 written, 1 raw only (Icehide Golem), 13 blocked on `cards/gaps.tsv`. 4 new rows: power-up
+       prohibition, an additional power-up activation, a prevention spread across one source's recipients, a
+       computed mode count.
+     - Blind check of 14, from scratch, with no LSP and no drafts (both see the batch): all 14 mean the same
+       (four in other IR: a `let` against an effect's fixed set, `:optional` pay against `may`, `or` order).
+     - Tokens: conversion 633,277 (about 6,270 a card), blind check 127,891, total 761,168. `edhrec-2490`:
+       585,000 + 222,000 before its scenarios. No saving in conversion yet, with three handicaps:
+       - the LSP server Claude Code ran was the build from before near matches (a rebuilt server needs
+         `/reload-plugins`);
+       - the brief allowed `rg` on Oracle text, corrected mid-run (now refused by the hook);
+       - drafts fill little on mechanics this new (20–30%).
+     - Found in review: a delayed trigger that transforms its permanent skips 701.27g (the kernel exempts
+       delayed triggers, where the rule says "since that delayed triggered ability was created"). Aang, at the
+       Crossroads would transform back when two creatures leave in one turn. **Open, next.**
 7. **The conversion batch as the measurement.**
    - About 200 cards: snow, power-up and earthbend, plus the 95 left from `gaps-2`; Wonder Man, Kang and Hulk's
      pieces with them.

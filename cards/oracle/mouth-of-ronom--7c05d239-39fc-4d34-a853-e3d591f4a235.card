@@ -1,0 +1,10 @@
+(card "Mouth of Ronom"
+  (oracle-id "7c05d239-39fc-4d34-a853-e3d591f4a235")
+  (supertypes snow)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}{S}, {T}, Sacrifice this land: It deals 4 damage to target creature. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {4}{S} (tap) (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (damage this 4 t)))

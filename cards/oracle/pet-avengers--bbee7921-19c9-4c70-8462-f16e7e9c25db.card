@@ -1,0 +1,13 @@
+(card "Pet Avengers"
+  (oracle-id "bbee7921-19c9-4c70-8462-f16e7e9c25db")
+  (cost {3}{G})
+  (types creature)
+  (subtypes dragon cat dog bird frog hero)
+  (pt 4 4)
+  ; Reach
+  (keyword reach)
+  ; Power-up — {6}{G}: Put a +1/+1 counter on this creature and create a 3/2 white Hero creature token with vigilance. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {6}{G}) :power-up
+    (put-counters this +1/+1 1)
+    (create-tokens 1
+      (token "Hero" (types creature) (subtypes hero) (colors white) (pt 3 2) (keyword vigilance)))))

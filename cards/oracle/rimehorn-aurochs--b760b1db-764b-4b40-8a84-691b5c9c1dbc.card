@@ -1,0 +1,18 @@
+(card "Rimehorn Aurochs"
+  (oracle-id "b760b1db-764b-4b40-8a84-691b5c9c1dbc")
+  (cost {4}{G})
+  (supertypes snow)
+  (types creature)
+  (subtypes aurochs)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.
+  (triggered (attacks x (is this))
+    (let n (count (permanents (and creature attacking other (subtype aurochs)))))
+    (effect :end-of-turn (affect this (modify-pt n 0))))
+  ; {2}{S}: Target creature blocks target creature this turn if able. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {2}{S})
+    (target a creature-permanent)
+    (target b creature-permanent)
+    (effect :end-of-turn (affect a (must-block b)))))

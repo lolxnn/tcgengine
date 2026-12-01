@@ -1,0 +1,18 @@
+(card "Rimefeather Owl"
+  (oracle-id "3c0f7c4d-ac93-4a58-a87f-bf694c709624")
+  (cost {5}{U}{U})
+  (supertypes snow)
+  (types creature)
+  (subtypes bird)
+  ; Flying
+  (keyword flying)
+  ; Rimefeather Owl's power and toughness are each equal to the number of snow permanents on the battlefield.
+  (static
+    (affect this
+      (cda-pt (count (permanents (supertype snow))) (count (permanents (supertype snow))))))
+  ; {1}{S}: Put an ice counter on target permanent.
+  (activated (cost {1}{S})
+    (target t (permanents any))
+    (put-counters t ice 1))
+  ; Permanents with ice counters on them are snow.
+  (static (affect (permanents (counters ice >= 1)) (add-supertypes snow))))

@@ -1,0 +1,9 @@
+name: Nick Fury, Agent of S.H.I.E.L.D.
+oracle_id: 62916107-14c0-4516-9fed-a032b1a80e5d
+layout: normal
+mana_cost: {W}
+type_line: Legendary Creature — Human Spy Hero
+power/toughness: 2/1
+oracle_text:
+  Power-up — {W}{U}{B}{R}{G}: Put two +1/+1 counters on Nick Fury, then look at the top seven cards of your library. You may put a Hero, Equipment, or Vehicle card from among them onto the battlefield. If it's a double-faced card, you may transform it. Put the rest on the bottom of your library in a random order. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up, Transform

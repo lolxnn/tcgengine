@@ -1,0 +1,15 @@
+(card "Bumi, Eclectic Earthbender"
+  (oracle-id "301af2b2-e2f7-4220-a3f5-7702fb62664a")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 4 4)
+  ; When Bumi enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (enters x (is this))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 1))
+  ; Whenever Bumi attacks, put two +1/+1 counters on each land creature you control.
+  (triggered (attacks x (is this))
+    (together
+      (for-each c (permanents (and land creature (controlled-by you))) (put-counters c +1/+1 2)))))

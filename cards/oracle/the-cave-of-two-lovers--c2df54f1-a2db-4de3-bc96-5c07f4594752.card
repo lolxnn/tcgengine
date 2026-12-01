@@ -1,0 +1,16 @@
+(card "The Cave of Two Lovers"
+  (oracle-id "c2df54f1-a2db-4de3-bc96-5c07f4594752")
+  (cost {3}{R})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Create two 1/1 white Ally creature tokens.
+  (chapter 1
+    (create-tokens 2 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1))))
+  ; II — Search your library for a Mountain or Cave card, reveal it, put it into your hand, then shuffle.
+  (chapter 2 (search c you library (or (subtype mountain) (subtype cave)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; III — Earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (chapter 3 (target t (permanents (and land (controlled-by you)))) (earthbend t 3)))

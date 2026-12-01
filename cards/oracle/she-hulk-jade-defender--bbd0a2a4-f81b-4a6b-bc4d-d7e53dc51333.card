@@ -1,0 +1,15 @@
+(card "She-Hulk, Jade Defender"
+  (oracle-id "bbd0a2a4-f81b-4a6b-bc4d-d7e53dc51333")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gamma hero)
+  (pt 4 4)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; Power-up — {4}{G}{G}: Destroy up to one target artifact or enchantment. Put a +1/+1 counter on She-Hulk. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+  (activated (cost {4}{G}{G}) :power-up
+    (target t (permanents (or artifact enchantment)) :up-to 1)
+    (destroy t)
+    (put-counters this +1/+1 1)))

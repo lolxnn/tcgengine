@@ -1,0 +1,11 @@
+(card "Chilling Shade"
+  (oracle-id "1bbcfbad-c4c5-4818-b73c-26d83f7fa22c")
+  (cost {2}{B})
+  (supertypes snow)
+  (types creature)
+  (subtypes shade)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {S}: This creature gets +1/+1 until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

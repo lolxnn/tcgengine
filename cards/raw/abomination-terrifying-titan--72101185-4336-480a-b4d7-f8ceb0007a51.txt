@@ -1,0 +1,10 @@
+name: Abomination, Terrifying Titan
+oracle_id: 72101185-4336-480a-b4d7-f8ceb0007a51
+layout: normal
+mana_cost: {3}{R/G}
+type_line: Legendary Creature — Gamma Villain
+power/toughness: 4/4
+oracle_text:
+  Trample
+  Power-up — {5}{R/G}{R/G}: Put a +1/+1 counter on Abomination. He fights up to one target creature an opponent controls. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up, Trample, Fight

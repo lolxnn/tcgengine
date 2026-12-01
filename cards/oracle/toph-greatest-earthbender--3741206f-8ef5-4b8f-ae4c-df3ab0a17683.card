@@ -1,0 +1,15 @@
+(card "Toph, Greatest Earthbender"
+  (oracle-id "3741206f-8ef5-4b8f-ae4c-df3ab0a17683")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 3)
+  ; When Toph enters, earthbend X, where X is the amount of mana spent to cast her.
+  (triggered (enters x (is this))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t (mana-spent this)))
+  ; Land creatures you control have double strike.
+  (static
+    (affect (permanents (and land creature (controlled-by you)))
+      (add-ability (keyword double-strike)))))

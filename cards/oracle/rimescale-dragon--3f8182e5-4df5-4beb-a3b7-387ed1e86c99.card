@@ -1,0 +1,16 @@
+(card "Rimescale Dragon"
+  (oracle-id "3f8182e5-4df5-4beb-a3b7-387ed1e86c99")
+  (cost {5}{R}{R})
+  (supertypes snow)
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; {2}{S}: Tap target creature and put an ice counter on it. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {2}{S})
+    (target t (permanents creature))
+    (tap t)
+    (put-counters t ice 1))
+  ; Creatures with ice counters on them don't untap during their controllers' untap steps.
+  (static (forbid (untaps u (and creature (counters ice >= 1)) :untap-step))))

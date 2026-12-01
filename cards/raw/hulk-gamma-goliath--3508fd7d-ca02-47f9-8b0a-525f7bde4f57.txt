@@ -1,0 +1,11 @@
+name: Hulk, Gamma Goliath
+oracle_id: 3508fd7d-ca02-47f9-8b0a-525f7bde4f57
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Gamma Berserker Hero
+power/toughness: 6/5
+oracle_text:
+  Reach, trample
+  Power-up abilities of other creatures you control cost {3} less to activate.
+  Power-up — {6}{R}{G}: Put five +1/+1 counters on Hulk. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up, Reach, Trample

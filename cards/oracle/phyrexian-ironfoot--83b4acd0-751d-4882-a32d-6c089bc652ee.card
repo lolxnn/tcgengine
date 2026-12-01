@@ -1,0 +1,11 @@
+(card "Phyrexian Ironfoot"
+  (oracle-id "83b4acd0-751d-4882-a32d-6c089bc652ee")
+  (cost {3})
+  (supertypes snow)
+  (types artifact creature)
+  (subtypes phyrexian construct)
+  (pt 3 4)
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps u (is this) :untap-step)))
+  ; {1}{S}: Untap this creature. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S}) (untap this)))

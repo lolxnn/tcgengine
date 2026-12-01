@@ -1,0 +1,9 @@
+name: The Boulder, Ready to Rumble
+oracle_id: d33ee141-a880-4368-a274-a6ae2f2c624b
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Warrior Performer
+power/toughness: 4/4
+oracle_text:
+  Whenever The Boulder attacks, earthbend X, where X is the number of creatures you control with power 4 or greater. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

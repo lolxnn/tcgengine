@@ -1,0 +1,12 @@
+(card "Gamma Grotesque"
+  (oracle-id "b92b4894-0786-49a7-8003-d99393f080d4")
+  (cost {2}{G})
+  (types creature)
+  (subtypes gamma horror villain)
+  (pt 3 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Power-up — {4}{G}{G}: Put three +1/+1 counters on this creature. Then draw a card for each creature you control with a counter on it. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {4}{G}{G}) :power-up
+    (put-counters this +1/+1 3)
+    (draw you (count (permanents (and creature (controlled-by you) (counters any >= 1)))))))

@@ -1,0 +1,9 @@
+name: Haru, Hidden Talent
+oracle_id: 7488ce54-37c6-475c-b327-59f52f2b1424
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Peasant Ally
+power/toughness: 1/1
+oracle_text:
+  Whenever another Ally you control enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

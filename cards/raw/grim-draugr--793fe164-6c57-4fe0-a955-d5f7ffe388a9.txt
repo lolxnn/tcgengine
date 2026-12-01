@@ -1,0 +1,8 @@
+name: Grim Draugr
+oracle_id: 793fe164-6c57-4fe0-a955-d5f7ffe388a9
+layout: normal
+mana_cost: {2}{B}
+type_line: Snow Creature — Zombie Berserker
+power/toughness: 3/2
+oracle_text:
+  {1}{S}: This creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {S} can be paid with one mana from a snow source.)

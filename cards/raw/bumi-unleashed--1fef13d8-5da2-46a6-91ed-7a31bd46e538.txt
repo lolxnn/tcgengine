@@ -1,0 +1,11 @@
+name: Bumi, Unleashed
+oracle_id: 1fef13d8-5da2-46a6-91ed-7a31bd46e538
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 5/4
+oracle_text:
+  Trample
+  When Bumi enters, earthbend 4.
+  Whenever Bumi deals combat damage to a player, untap all lands you control. After this phase, there is an additional combat phase. Only land creatures can attack during that combat phase.
+keywords: Trample, Earthbend

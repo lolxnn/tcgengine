@@ -1,0 +1,20 @@
+name: The Legend of Kyoshi // Avatar Kyoshi
+oracle_id: e41e8754-028c-4399-b530-de9e134d04b0
+layout: transform
+faces: 2
+face 1: The Legend of Kyoshi
+  mana_cost: {4}{G}{G}
+  type_line: Enchantment — Saga
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Draw cards equal to the greatest power among creatures you control.
+    II — Earthbend X, where X is the number of cards in your hand. That land becomes an Island in addition to its other types.
+    III — Exile this Saga, then return it to the battlefield transformed under your control.
+face 2: Avatar Kyoshi
+  mana_cost: 
+  type_line: Legendary Creature — Avatar
+  power/toughness: 5/4
+  oracle_text:
+    Lands you control have trample and hexproof.
+    {T}: Add X mana of any one color, where X is the greatest power among creatures you control.
+keywords: Transform, Earthbend

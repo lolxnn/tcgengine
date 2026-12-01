@@ -1,0 +1,5 @@
+name: Zombie Musher
+oracle_id: 89f87341-c18f-4dc7-ba2e-81305383231e
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): Zombie Musher can’t be blocked as long as defending player controls a snow land.

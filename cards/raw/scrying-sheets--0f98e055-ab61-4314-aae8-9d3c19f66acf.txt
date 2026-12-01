@@ -1,0 +1,8 @@
+name: Scrying Sheets
+oracle_id: 0f98e055-ab61-4314-aae8-9d3c19f66acf
+layout: normal
+mana_cost: 
+type_line: Snow Land
+oracle_text:
+  {T}: Add {C}.
+  {1}{S}, {T}: Look at the top card of your library. If that card is snow, you may reveal it and put it into your hand. ({S} can be paid with one mana from a snow source.)

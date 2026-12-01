@@ -1,0 +1,17 @@
+(card "Toph, Hardheaded Teacher"
+  (oracle-id "8c1c0117-6fc0-43c5-a4c8-6472de6503d9")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 4)
+  ; When Toph enters, you may discard a card. If you do, return target instant or sorcery card from your graveyard to your hand.
+  (triggered (enters x (is this))
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+    (if paid (move t :to hand)))
+  ; Whenever you cast a spell, earthbend 1. If that spell is a Lesson, put an additional +1/+1 counter on that land. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (casts s any :by you)
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 1)
+    (if (was s (subtype lesson)) (put-counters t +1/+1 1))))

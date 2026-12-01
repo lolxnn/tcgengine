@@ -1,0 +1,17 @@
+(card "Immortus, Master of Eternity"
+  (oracle-id "8952a7e6-4ede-42bb-b90c-00ea4f24f8f8")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human hero villain)
+  (pt 2 2)
+  ; {T}: Add {U} for each card you've drawn this turn. Spend this mana only to cast noncreature spells.
+  (activated (cost (tap))
+    (add-mana you {U} :times (this-turn (draws you)) :only (and spell (not creature))))
+  ; Power-up — {5}{U}{U}: Each player shuffles their hand and graveyard into their library, then draws seven cards. Put a +1/+1 counter on Immortus. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {5}{U}{U}) :power-up
+    (for-each p (players)
+      (move (union (cards-in p hand) (cards-in p graveyard)) :to library)
+      (shuffle p))
+    (for-each p (players) (draw p 7))
+    (put-counters this +1/+1 1)))

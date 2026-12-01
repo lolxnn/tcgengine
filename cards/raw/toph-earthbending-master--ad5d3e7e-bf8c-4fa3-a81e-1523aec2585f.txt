@@ -1,0 +1,10 @@
+name: Toph, Earthbending Master
+oracle_id: ad5d3e7e-bf8c-4fa3-a81e-1523aec2585f
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 2/4
+oracle_text:
+  Landfall — Whenever a land you control enters, you get an experience counter.
+  Whenever you attack, earthbend X, where X is the number of experience counters you have. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend, Landfall

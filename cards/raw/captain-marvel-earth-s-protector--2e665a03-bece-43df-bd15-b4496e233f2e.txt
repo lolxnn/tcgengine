@@ -1,0 +1,11 @@
+name: Captain Marvel, Earth's Protector
+oracle_id: 2e665a03-bece-43df-bd15-b4496e233f2e
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Human Kree Hero
+power/toughness: 5/4
+oracle_text:
+  Flash
+  Flying, lifelink
+  Power-up — {5}{W}{W}: Put a +1/+1 counter and an indestructible counter on Captain Marvel. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Flying, Power-up, Lifelink, Flash

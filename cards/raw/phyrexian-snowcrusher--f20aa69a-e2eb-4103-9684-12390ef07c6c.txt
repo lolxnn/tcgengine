@@ -1,0 +1,9 @@
+name: Phyrexian Snowcrusher
+oracle_id: f20aa69a-e2eb-4103-9684-12390ef07c6c
+layout: normal
+mana_cost: {6}
+type_line: Snow Artifact Creature — Phyrexian Juggernaut
+power/toughness: 6/5
+oracle_text:
+  This creature attacks each combat if able.
+  {1}{S}: This creature gets +1/+0 until end of turn. ({S} can be paid with one mana from a snow source.)

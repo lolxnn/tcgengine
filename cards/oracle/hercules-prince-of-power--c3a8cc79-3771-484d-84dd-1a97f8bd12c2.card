@@ -1,0 +1,14 @@
+(card "Hercules, Prince of Power"
+  (oracle-id "c3a8cc79-3771-484d-84dd-1a97f8bd12c2")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demigod warrior hero)
+  (pt 3 3)
+  ; Power-up — {4}{G}: Put a +1/+1 counter on Hercules. He gains vigilance, indestructible, and haste until end of turn. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {4}{G}) :power-up
+    (put-counters this +1/+1 1)
+    (effect :end-of-turn
+      (affect this (add-ability (keyword vigilance))
+        (add-ability (keyword indestructible))
+        (add-ability (keyword haste))))))

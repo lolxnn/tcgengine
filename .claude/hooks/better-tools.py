@@ -38,18 +38,23 @@ SHELL_FILE = re.compile(
     r"|>>?\s*[^\s&|;]*\.(rs|ts|svelte|py|md|card|mjs|css|toml)\b)"
 )
 WHY = re.compile(r"#\s*why:")
-# A form searched for in the cards: `rg '\(dies x' cards/oracle`, `rg -n "\(earthbend" cards`.
-CARD_SHAPE = re.compile(r"(?<![\w-])(rg|grep)\b[^|;&]*\\\([^|;&]*(cards/|\.card\b|\.sx\b)")
+# Any search of the card files, their Oracle text included (the owner's rule, 2026-12-01): the cards are
+# code, and the language server's sentence search finds a sentence, exact or near. cards/raw, rulings and
+# gaps.tsv are text and stay rg's.
+CARD_SHAPE = re.compile(
+    r"(?<![\w-])(rg|grep)\b[^|;&]*(cards/oracle|cards/scenarios|cards/prelude\.card|(?<!target/)(?<![\w/-])[\w./-]*\.card\b|"
+    r"(?<![\w/-])(?!target/)[\w./-]*\.sx\b|\scards/?(\s|$))"
+)
 
-CARD_MSG = """Refused: rg for a form in the cards. The cards are code. Every use of a form, or how a sentence is said:
-the LSP tool (tcg-lsp) on any .card file: findReferences on the form's name, workspaceSymbol with the
-Oracle sentence, hover for its shape and rule. A shape with parts: ast-grep and the card grammar
-(sgconfig.yml), which matches whole forms with any layout, not lines:
+CARD_MSG = """Refused: rg/grep over the card files (Oracle text included: the owner's rule). The cards are code:
+- How an Oracle sentence is said: the LSP tool (tcg-lsp) on any .card file, workspaceSymbol with the
+  sentence's words: exact matches first, then the nearest ones marked "(near)".
+- Every use of a form: findReferences on its name; its shape and rule: hover; its definition: goToDefinition.
+- A shape with parts: ast-grep and the card grammar (sgconfig.yml), whole forms with any layout:
   ast-grep run --custom-languages allow --lang card -p '(dies $X (is this))' cards/oracle
-  ast-grep run --custom-languages allow --lang card -p '(target $T $SET $$$ :one-each $K)' cards/oracle
-What a form means and a card that uses it: python3 -I scripts/lang-ref.py NAME.
-rg stays the tool for the Oracle text (`rg -l "deals .* damage to any target" cards/oracle`). For a
-real exception, rerun with a `# why: <reason>` comment at the end of the command."""
+- What a form means and a card that uses it: python3 -I scripts/lang-ref.py NAME.
+cards/raw (the Oracle text to convert), cards/rulings and cards/gaps.tsv are text: rg is fine there.
+For a real exception, rerun with a `# why: <reason>` comment at the end of the command."""
 
 SEARCH_MSG = """Refused: rg/grep over code. Use the better tool:
 - Rust (.rs, crates/): the LSP tool (rust-analyzer): findReferences, goToDefinition, incomingCalls,

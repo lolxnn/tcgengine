@@ -1,0 +1,9 @@
+(card "Boreal Centaur"
+  (oracle-id "2b548f9a-c160-427d-9bb4-1fe940f8ab28")
+  (cost {1}{G})
+  (supertypes snow)
+  (types creature)
+  (subtypes centaur warrior)
+  (pt 2 2)
+  ; {S}: This creature gets +1/+1 until end of turn. Activate only once each turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) :once-each-turn (effect :end-of-turn (affect this (modify-pt 1 1)))))

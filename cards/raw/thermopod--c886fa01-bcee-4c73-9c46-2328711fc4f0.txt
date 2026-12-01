@@ -1,0 +1,9 @@
+name: Thermopod
+oracle_id: c886fa01-bcee-4c73-9c46-2328711fc4f0
+layout: normal
+mana_cost: {4}{R}
+type_line: Snow Creature — Slug
+power/toughness: 4/3
+oracle_text:
+  {S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)
+  Sacrifice a creature: Add {R}.

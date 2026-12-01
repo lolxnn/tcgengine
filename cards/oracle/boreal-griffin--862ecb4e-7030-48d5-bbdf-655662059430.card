@@ -1,0 +1,11 @@
+(card "Boreal Griffin"
+  (oracle-id "862ecb4e-7030-48d5-bbdf-655662059430")
+  (cost {3}{W}{W})
+  (supertypes snow)
+  (types creature)
+  (subtypes griffin)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; {S}: This creature gains first strike until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

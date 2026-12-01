@@ -1,0 +1,8 @@
+name: Bumi's Feast Lecture
+oracle_id: 41f53bb5-8a62-4e6b-b9c3-5aa530a036bc
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery — Lesson
+oracle_text:
+  Create a Food token. Then earthbend X, where X is twice the number of Foods you control. (A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life." To earthbend X, target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Food, Earthbend

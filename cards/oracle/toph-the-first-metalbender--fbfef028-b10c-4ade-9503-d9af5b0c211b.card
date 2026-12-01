@@ -1,0 +1,13 @@
+(card "Toph, the First Metalbender"
+  (oracle-id "fbfef028-b10c-4ade-9503-d9af5b0c211b")
+  (cost {1}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 3)
+  ; Nontoken artifacts you control are lands in addition to their other types. (They don't gain the ability to {T} for mana.)
+  (static (affect (permanents (and artifact (not token) (controlled-by you))) (add-types land)))
+  ; At the beginning of your end step, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (step-begins end :of you)
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2)))

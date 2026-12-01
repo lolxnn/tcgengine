@@ -1,0 +1,14 @@
+(card "Narfi, Betrayer King"
+  (oracle-id "18beb8eb-6f67-482f-9a7d-282f1e7ecbc1")
+  (cost {3}{U}{B})
+  (supertypes legendary snow)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 4 3)
+  ; Other snow and Zombie creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature other (controlled-by you)
+          (or (supertype snow) (subtype zombie))))
+      (modify-pt 1 1)))
+  ; {S}{S}{S}: Return this card from your graveyard to the battlefield tapped. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}{S}{S}) :zone graveyard (move this :to battlefield :tapped)))

@@ -1,0 +1,21 @@
+(card "Nick Fury, Agent of S.H.I.E.L.D."
+  (oracle-id "62916107-14c0-4516-9fed-a032b1a80e5d")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human spy hero)
+  (pt 2 1)
+  ; Power-up — {W}{U}{B}{R}{G}: Put two +1/+1 counters on Nick Fury, then look at the top seven cards of your library. You may put a Hero, Equipment, or Vehicle card from among them onto the battlefield. If it's a double-faced card, you may transform it. Put the rest on the bottom of your library in a random order. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  ; (Transforming a permanent that isn't a transforming double-faced card does nothing: 701.27c.)
+  (activated (cost {W}{U}{B}{R}{G}) :power-up
+    (put-counters this +1/+1 2)
+    (let top (top-of-library you 7))
+    (look-at you top)
+    (choose c
+      (objects library (and (is top) (or (subtype hero) (subtype equipment) (subtype vehicle))))
+      :by you :up-to 1)
+    (as m (move c :to battlefield))
+    (if (exists (permanents (is m))) (may :by you (transform m)))
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

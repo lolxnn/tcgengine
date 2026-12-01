@@ -1,0 +1,11 @@
+(card "Earth Rumble"
+  (oracle-id "f04a7763-5fba-42e5-a45a-b3dc2daba902")
+  (cost {3}{G})
+  (types sorcery)
+  ; Earthbend 2. When you do, up to one target creature you control fights target creature an opponent controls. (To earthbend 2, target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped. Creatures that fight each deal damage equal to their power to the other.)
+  (spell
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 2)
+    (reflexive (target a (permanents (and creature (controlled-by you))) :up-to 1)
+      (target b (permanents (and creature (controlled-by (opponents)))))
+      (for-each c a (fight c b)))))

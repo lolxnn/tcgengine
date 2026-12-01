@@ -1,0 +1,13 @@
+(card "Toph, Earthbending Master"
+  (oracle-id "ad5d3e7e-bf8c-4fa3-a81e-1523aec2585f")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 2 4)
+  ; Landfall — Whenever a land you control enters, you get an experience counter.
+  (triggered (enters x (and land (controlled-by you))) (put-counters you experience 1))
+  ; Whenever you attack, earthbend X, where X is the number of experience counters you have. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (one-or-more (attacks x (controlled-by you)))
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t (counters you experience))))

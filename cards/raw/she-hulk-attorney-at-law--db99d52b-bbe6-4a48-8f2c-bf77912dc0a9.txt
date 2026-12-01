@@ -1,0 +1,10 @@
+name: She-Hulk, Attorney-at-Law
+oracle_id: db99d52b-bbe6-4a48-8f2c-bf77912dc0a9
+layout: normal
+mana_cost: {2}{G/W}
+type_line: Legendary Creature — Gamma Advisor Hero
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  Power-up — {6}{G/W}: Put a +1/+1 counter on She-Hulk. Then double the number of +1/+1 counters on each creature you control. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Power-up, Vigilance, Double

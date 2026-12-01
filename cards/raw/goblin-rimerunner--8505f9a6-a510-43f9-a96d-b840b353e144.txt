@@ -1,0 +1,9 @@
+name: Goblin Rimerunner
+oracle_id: 8505f9a6-a510-43f9-a96d-b840b353e144
+layout: normal
+mana_cost: {2}{R}
+type_line: Snow Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  {T}: Target creature can't block this turn.
+  {S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)

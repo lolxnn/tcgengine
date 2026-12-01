@@ -1,0 +1,8 @@
+name: Earth Rumble
+oracle_id: f04a7763-5fba-42e5-a45a-b3dc2daba902
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Earthbend 2. When you do, up to one target creature you control fights target creature an opponent controls. (To earthbend 2, target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped. Creatures that fight each deal damage equal to their power to the other.)
+keywords: Fight, Earthbend

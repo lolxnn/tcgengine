@@ -1,0 +1,5 @@
+name: Rimescale Dragon
+oracle_id: 3f8182e5-4df5-4beb-a3b7-387ed1e86c99
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): Rimescale Dragon’s last ability affects all permanents with ice counters on them, whether or not it put the ice counters on them.

@@ -1,0 +1,9 @@
+(card "Frostwalla"
+  (oracle-id "90772e8f-9b39-4cdd-864f-5e2c917f645e")
+  (cost {2}{G})
+  (supertypes snow)
+  (types creature)
+  (subtypes lizard)
+  (pt 2 2)
+  ; {S}: This creature gets +2/+2 until end of turn. Activate only once each turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) :once-each-turn (effect :end-of-turn (affect this (modify-pt 2 2)))))

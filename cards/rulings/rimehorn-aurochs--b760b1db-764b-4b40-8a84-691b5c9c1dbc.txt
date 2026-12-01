@@ -1,0 +1,6 @@
+name: Rimehorn Aurochs
+oracle_id: b760b1db-764b-4b40-8a84-691b5c9c1dbc
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): Abilities of Aurochs care about other creatures that have creature type Aurochs, which includes (but is not limited to) the Ice Age card namedAurochs.
+- 2006-07-15 (wotc): If the first creature targeted by Rimehorn Aurochs can’t block the second targeted creature (for example, because the second creature has flying and the first doesn’t, or because both creatures are controlled by the same player), the ability does nothing and the first creature is free to block whichever creature its controller chooses, or block no creatures at all.

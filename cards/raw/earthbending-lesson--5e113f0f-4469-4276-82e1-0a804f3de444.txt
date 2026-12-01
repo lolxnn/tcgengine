@@ -1,0 +1,8 @@
+name: Earthbending Lesson
+oracle_id: 5e113f0f-4469-4276-82e1-0a804f3de444
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery — Lesson
+oracle_text:
+  Earthbend 4. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

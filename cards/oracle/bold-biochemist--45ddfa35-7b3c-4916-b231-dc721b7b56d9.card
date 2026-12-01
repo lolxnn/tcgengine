@@ -1,0 +1,10 @@
+(card "Bold Biochemist"
+  (oracle-id "45ddfa35-7b3c-4916-b231-dc721b7b56d9")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human scientist)
+  (pt 1 3)
+  ; Power-up — {5}{U}: Put a +1/+1 counter on this creature and draw two cards. (Activate each power-up ability only once. Reduce the cost by its mana cost if it entered this turn.)
+  (activated (cost {5}{U}) :power-up
+    (put-counters this +1/+1 1)
+    (draw you 2)))

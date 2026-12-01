@@ -1,0 +1,10 @@
+(card "Grim Draugr"
+  (oracle-id "793fe164-6c57-4fe0-a955-d5f7ffe388a9")
+  (cost {2}{B})
+  (supertypes snow)
+  (types creature)
+  (subtypes zombie berserker)
+  (pt 3 2)
+  ; {1}{S}: This creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures. {S} can be paid with one mana from a snow source.)
+  (activated (cost {1}{S})
+    (effect :end-of-turn (affect this (modify-pt 1 0) (add-ability (keyword menace))))))

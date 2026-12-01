@@ -1,0 +1,10 @@
+name: Namora, the Sea Queen
+oracle_id: d0cd3edd-d908-47c5-bff1-2089c22ab41c
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Mutant Merfolk Hero
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Power-up — {5}{U}: Put a +1/+1 counter on Namora. Create two 1/1 blue Merfolk creature tokens. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Flying, Power-up

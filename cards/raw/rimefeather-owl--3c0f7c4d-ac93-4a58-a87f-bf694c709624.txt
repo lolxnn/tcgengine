@@ -1,0 +1,12 @@
+name: Rimefeather Owl
+oracle_id: 3c0f7c4d-ac93-4a58-a87f-bf694c709624
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Snow Creature — Bird
+power/toughness: */*
+oracle_text:
+  Flying
+  Rimefeather Owl's power and toughness are each equal to the number of snow permanents on the battlefield.
+  {1}{S}: Put an ice counter on target permanent.
+  Permanents with ice counters on them are snow.
+keywords: Flying

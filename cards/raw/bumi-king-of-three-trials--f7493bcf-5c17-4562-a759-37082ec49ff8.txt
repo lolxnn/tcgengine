@@ -1,0 +1,12 @@
+name: Bumi, King of Three Trials
+oracle_id: f7493bcf-5c17-4562-a759-37082ec49ff8
+layout: normal
+mana_cost: {5}{G}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 4/4
+oracle_text:
+  When Bumi enters, choose up to X, where X is the number of Lesson cards in your graveyard —
+  • Put three +1/+1 counters on Bumi.
+  • Target player scries 3.
+  • Earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend, Scry

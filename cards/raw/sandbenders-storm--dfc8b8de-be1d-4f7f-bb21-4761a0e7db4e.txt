@@ -1,0 +1,10 @@
+name: Sandbenders' Storm
+oracle_id: dfc8b8de-be1d-4f7f-bb21-4761a0e7db4e
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Destroy target creature with power 4 or greater.
+  • Earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

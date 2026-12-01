@@ -1,0 +1,8 @@
+name: Fatal Fissure
+oracle_id: 202e45d6-8c7a-46db-85fb-634aa77b4097
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Choose target creature. When that creature dies this turn, you earthbend 4. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+keywords: Earthbend

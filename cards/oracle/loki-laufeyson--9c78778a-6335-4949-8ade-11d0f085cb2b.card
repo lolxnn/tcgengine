@@ -1,0 +1,15 @@
+(card "Loki Laufeyson"
+  (oracle-id "9c78778a-6335-4949-8ade-11d0f085cb2b")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god sorcerer villain)
+  (pt 2 1)
+  ; {1}, {T}: When you next cast an instant or sorcery spell with mana value less than or equal to Loki's power this turn, copy that spell. You may choose new targets for the copy.
+  (activated (cost {1} (tap))
+    (delayed (casts s (and (or instant sorcery) (mana-value <= (power this))) :by you) :once
+      :this-turn
+      (as c (copy-spell s))
+      (choose-new-targets c)))
+  ; Power-up — {4}{R}: Put two +1/+1 counters on Loki. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {4}{R}) :power-up (put-counters this +1/+1 2)))

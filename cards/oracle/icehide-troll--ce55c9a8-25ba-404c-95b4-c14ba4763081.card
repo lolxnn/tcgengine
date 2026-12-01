@@ -1,0 +1,11 @@
+(card "Icehide Troll"
+  (oracle-id "ce55c9a8-25ba-404c-95b4-c14ba4763081")
+  (cost {2}{G})
+  (supertypes snow)
+  (types creature)
+  (subtypes troll warrior)
+  (pt 2 3)
+  ; {S}{S}: This creature gets +2/+0 and gains indestructible until end of turn. Tap it. (Damage and effects that say "destroy" don't destroy it. {S} can be paid with one mana from a snow source.)
+  (activated (cost {S}{S})
+    (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword indestructible))))
+    (tap this)))

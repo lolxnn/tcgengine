@@ -1,0 +1,13 @@
+(card "Goblin Rimerunner"
+  (oracle-id "8505f9a6-a510-43f9-a96d-b840b353e144")
+  (cost {2}{R})
+  (supertypes snow)
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; {T}: Target creature can't block this turn.
+  (activated (cost (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (cant-block))))
+  ; {S}: This creature gains haste until end of turn. ({S} can be paid with one mana from a snow source.)
+  (activated (cost {S}) (effect :end-of-turn (affect this (add-ability (keyword haste))))))

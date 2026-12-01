@@ -1,0 +1,8 @@
+name: Boreal Centaur
+oracle_id: 2b548f9a-c160-427d-9bb4-1fe940f8ab28
+layout: normal
+mana_cost: {1}{G}
+type_line: Snow Creature — Centaur Warrior
+power/toughness: 2/2
+oracle_text:
+  {S}: This creature gets +1/+1 until end of turn. Activate only once each turn. ({S} can be paid with one mana from a snow source.)

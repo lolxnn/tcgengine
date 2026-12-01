@@ -1,0 +1,10 @@
+name: She-Hulk, Jade Defender
+oracle_id: bbd0a2a4-f81b-4a6b-bc4d-d7e53dc51333
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Gamma Hero
+power/toughness: 4/4
+oracle_text:
+  Reach, trample
+  Power-up — {4}{G}{G}: Destroy up to one target artifact or enchantment. Put a +1/+1 counter on She-Hulk. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Power-up, Reach, Trample

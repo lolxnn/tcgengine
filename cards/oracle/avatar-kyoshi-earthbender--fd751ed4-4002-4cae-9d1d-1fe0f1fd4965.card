@@ -1,0 +1,14 @@
+(card "Avatar Kyoshi, Earthbender"
+  (oracle-id "fd751ed4-4002-4cae-9d1d-1fe0f1fd4965")
+  (cost {5}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human avatar)
+  (pt 6 6)
+  ; During your turn, Avatar Kyoshi has hexproof.
+  (static :if (your-turn) (affect this (add-ability (keyword hexproof))))
+  ; At the beginning of combat on your turn, earthbend 8, then untap that land. (Target land you control becomes a 0/0 creature with haste that's still a land. Put eight +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 8)
+    (untap t)))

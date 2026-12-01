@@ -1,0 +1,13 @@
+(card "Goliath, Mass Manipulator"
+  (oracle-id "d06d7065-27e5-4119-a226-6f6d990d72c7")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scientist hero)
+  (pt 2 2)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Power-up — {4}{G}: Put two +1/+1 counters on Goliath. Then draw a card for each creature you control with power 4 or greater. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+  (activated (cost {4}{G}) :power-up
+    (put-counters this +1/+1 2)
+    (draw you (count (permanents (and creature (controlled-by you) (power >= 4)))))))

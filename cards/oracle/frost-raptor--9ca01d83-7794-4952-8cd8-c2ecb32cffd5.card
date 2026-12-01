@@ -1,0 +1,11 @@
+(card "Frost Raptor"
+  (oracle-id "9ca01d83-7794-4952-8cd8-c2ecb32cffd5")
+  (cost {2}{U})
+  (supertypes snow)
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; {S}{S}: This creature gains shroud until end of turn. ({S} can be paid with one mana from a snow source. A creature with shroud can't be the target of spells or abilities.)
+  (activated (cost {S}{S}) (effect :end-of-turn (affect this (add-ability (keyword shroud))))))

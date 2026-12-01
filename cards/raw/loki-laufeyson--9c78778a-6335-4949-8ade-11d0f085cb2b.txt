@@ -1,0 +1,10 @@
+name: Loki Laufeyson
+oracle_id: 9c78778a-6335-4949-8ade-11d0f085cb2b
+layout: normal
+mana_cost: {1}{R}
+type_line: Legendary Creature — God Sorcerer Villain
+power/toughness: 2/1
+oracle_text:
+  {1}, {T}: When you next cast an instant or sorcery spell with mana value less than or equal to Loki's power this turn, copy that spell. You may choose new targets for the copy.
+  Power-up — {4}{R}: Put two +1/+1 counters on Loki. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
+keywords: Power-up

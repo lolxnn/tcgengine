@@ -1,0 +1,10 @@
+name: Toph, Greatest Earthbender
+oracle_id: 3741206f-8ef5-4b8f-ae4c-df3ab0a17683
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/3
+oracle_text:
+  When Toph enters, earthbend X, where X is the amount of mana spent to cast her.
+  Land creatures you control have double strike.
+keywords: Earthbend

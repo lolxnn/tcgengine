@@ -1,0 +1,10 @@
+name: Hailstorm Valkyrie
+oracle_id: d42ecab7-f6ce-4e50-97de-7aa1ced64ebe
+layout: normal
+mana_cost: {3}{B}
+type_line: Snow Creature — Angel Wizard
+power/toughness: 2/2
+oracle_text:
+  Flying, trample
+  {S}{S}: This creature gets +2/+2 until end of turn. ({S} can be paid with one mana from a snow source.)
+keywords: Flying, Trample

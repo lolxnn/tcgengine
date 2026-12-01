@@ -1,0 +1,9 @@
+name: Molly Hayes, Runaway
+oracle_id: e3f0a2a6-7a42-46bc-9736-d0f6a0ce0b37
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Mutant Hero
+power/toughness: 3/3
+oracle_text:
+  Power-up — {5}{R}: Put two +1/+1 counters on Molly Hayes. Exile the top card of your library. Until the end of your next turn, you may play that card. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
+keywords: Power-up
