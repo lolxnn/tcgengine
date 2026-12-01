@@ -739,8 +739,84 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             gate(&checked, keywords).map_err(|e| alloc::format!("token {}: {e}", t.name))?;
         }
     }
+    // 702.96a, 118.9: a spell's text for a named alternative cost needs the card to have that cost.
+    let labels: Vec<&str> = c
+        .abilities
+        .iter()
+        .chain(
+            c.abilities
+                .iter()
+                .filter_map(|a| match a {
+                    Ability::Keyword(k, _) => keywords.iter().find(|(n, _)| n == k).map(|(_, v)| v.as_slice()),
+                    _ => None,
+                })
+                .flatten(),
+        )
+        .filter_map(|a| match a.unhidden() {
+            Ability::Static { rules, .. } => Some(rules),
+            _ => None,
+        })
+        .flatten()
+        .filter_map(|r| match r {
+            Rule::Affect { mods, .. } => Some(mods),
+            _ => None,
+        })
+        .flatten()
+        .filter_map(|m| match m {
+            Mod::AltCostNamed { label, .. } => Some(label.as_str()),
+            _ => None,
+        })
+        .collect();
     for a in &c.abilities {
-        match a {
+        if let Ability::Spell(p) = a
+            && let Some(via) = &p.header.via
+            && !labels.contains(&via.as_str())
+        {
+            return Err(alloc::format!(
+                "a spell text for the alternative cost {via}, which the card doesn't have (118.9)"
+            ));
+        }
+    }
+    // 601.2f, 113.6g: a permanent card's own cost change, or "can't be countered", functions on the
+    // stack only when it says so (`:zone stack`); on the battlefield it never applies to the spell.
+    let permanent = !c.has_type(CardType::Instant) && !c.has_type(CardType::Sorcery);
+    let this = |e: &tcg_ir::Expr| matches!(e, tcg_ir::Expr::This);
+    for a in &c.abilities {
+        if let Ability::Static { opts, rules } = a.unhidden()
+            && permanent
+            && opts.zone.is_none()
+            && !opts.anywhere
+            && rules.iter().any(|r| match r {
+                Rule::CostChange { spells: tcg_ir::Pred::Is(e), .. }
+                | Rule::CostAdd { spells: tcg_ir::Pred::Is(e), .. } => this(e),
+                Rule::Affect { set, mods } => this(set) && mods.iter().any(|m| matches!(m, Mod::CantBeCountered)),
+                _ => false,
+            })
+        {
+            return Err(
+                "a permanent card's own cost change or \"can't be countered\" without `:zone stack` (601.2f, 113.6g)"
+                    .into(),
+            );
+        }
+    }
+    for a in &c.abilities {
+        match a.unhidden() {
+            // 602.5d, 605.1b: an activation restriction a mana ability's activation doesn't check.
+            Ability::Activated { program, opts, .. }
+                if (opts.sorcery || opts.castable) && !opts.loyalty && crate::cast::is_mana_ability(program) =>
+            {
+                return Err("`:sorcery` or `:castable` on a mana ability, which isn't checked (602.5d, 605.1b)".into());
+            }
+            // 603.2h, 605.1b: a triggered mana ability resolves at once, without the trigger limits.
+            Ability::Triggered { pattern, opts, program }
+                if (opts.once_each_turn || opts.do_once)
+                    && matches!(pattern.kind, tcg_ir::EventKind::Tap | tcg_ir::EventKind::AddMana)
+                    && crate::cast::is_mana_ability(program) =>
+            {
+                return Err(
+                    "\"only once each turn\" on a triggered mana ability, which isn't checked (603.2h, 605.1b)".into(),
+                );
+            }
             // `mana_abilities` reads the battlefield only: such an ability could never be activated.
             Ability::Activated { program, opts, .. }
                 if opts.zone.is_some_and(|z| z != tcg_ir::ZoneName::Battlefield)

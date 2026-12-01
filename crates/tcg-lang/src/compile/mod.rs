@@ -188,6 +188,12 @@ struct Cx<'p> {
     it: Option<Ty>,
     /// What the last `affect` compiled affects (`Ty::Object` or `Ty::Player`).
     affected: Option<Ty>,
+    /// Inside the body of a `for-each` bound by `as` (or nested in one): `yield` has a set to add to.
+    yields: bool,
+    /// The statement `as` is compiling is a `for-each`: its body may yield.
+    yield_into: bool,
+    /// Inside a `together`: its verbs make one event, and nothing binds their results one by one.
+    together: bool,
     /// The card's hidden abilities by name, for `grant-own`.
     hidden: HashMap<String, u16>,
     /// Multi-target slots with a division: (targets binding, shares binding).
@@ -317,6 +323,9 @@ impl<'p> Cx<'p> {
             entwine: false,
             it: None,
             affected: None,
+            yields: false,
+            yield_into: false,
+            together: false,
             hidden,
             shares: Vec::new(),
             modes: None,
@@ -871,6 +880,12 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             _ => {}
         }
     }
+    // A field the card has once: a second one would be read in its place or not at all.
+    for (field, rule) in [("additional-cost", "601.2f"), ("opening-hand", "103.6"), ("enchant", "702.5a")] {
+        if let Some(f) = items[2..].iter().filter(|f| f.head() == Some(field)).nth(1) {
+            return err(f, format!("a second `{field}` field: write it as one ({rule})"));
+        }
+    }
     for f in &items[2..] {
         let fl = list(f, "a card field or ability")?;
         let rest = &fl[1..];
@@ -1013,7 +1028,8 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: `(extra-generic Q)`.
             //:
             //: `(spell :via NAME …)`, beside the card's own: its text instead when it was cast for the alternative
-            //: cost named NAME (overload: "each" for "target", so no targets, 702.96a-b).
+            //: cost named NAME (overload: "each" for "target", so no targets, 702.96a-b); the card must have that
+            //: cost (an `alternative-cost … :as NAME`, its own or its keyword's: refused at load otherwise).
             "spell" => {
                 let (via, rest) = match rest {
                     [k, n, rest @ ..] if k.atom() == Some(":via") => {
@@ -1028,7 +1044,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: (opening-hand STMT…)
             //: An action the card allows from the opening hand (103.6): once the mulligans are done its owner
             //: is asked, and on yes the statements run: beginning the game with it on the battlefield (103.6a),
-            //: or what revealing it does (103.6b), usually a `delayed` trigger.
+            //: or what revealing it does (103.6b), usually a `delayed` trigger. One per card.
             "opening-hand" => card.abilities.push(Ability::OpeningHand(program(rest, None, prelude)?)),
             //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
             //:   [:castable] [:power-up] [:exhaust] HEADER… STMT…)
@@ -1052,7 +1068,8 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: cost with parts other than mana isn't supported yet.
             //: (additional-cost (cost …))
             //: "As an additional cost to cast this spell, …" on a permanent card (118.8), paid with its other
-            //: costs (601.2f). An instant or sorcery writes it in the header of its `spell`.
+            //: costs (601.2f). An instant or sorcery writes it in the header of its `spell`. One per card; it can't
+            //: tap, exert or remove counters from this permanent, which is a spell then (107.5).
             "flashback" | "additional-cost" => {
                 let mut cx = Cx::new(prelude, HashMap::new());
                 let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
@@ -1065,17 +1082,25 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
                     }
                     Ability::Keyword("flashback".into(), vec![Expr::Mana(c.mana.unwrap_or_default())])
                 } else {
+                    // 107.5: paid while casting, when this is a spell: not a permanent's tap or counters.
+                    if c.parts.iter().any(|p| matches!(p, CostPart::Tap | CostPart::Exert | CostPart::RemoveCounters { .. })) {
+                        return err(f, "a spell's cost can't tap, exert or remove counters from this permanent: it is a spell (107.5, 601.2f)");
+                    }
                     Ability::AdditionalCost(c)
                 });
             }
             //: (hidden ABILITY-NAME ABILITY)
             //: An ability the card doesn't have until one of its own effects gives it with `(grant-own ABILITY-NAME)`,
             //: such as a copy effect's exception (707.9b) or "it gains …". ABILITY is an activated, static,
-            //: triggered, keyword, enchant or loyalty-ability form.
+            //: triggered, keyword or loyalty-ability form (an `enchant` is the card's own, never granted: 702.5a).
             "hidden" => {
                 let a = rest.get(1).ok_or_else(|| Error { message: "(hidden NAME ABILITY)".into(), span: f.span() })?;
                 let ab = ability_with(a, prelude, &hidden)?
                     .ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?;
+                // 702.5a, 303.4a: what an Aura can enchant is read from the card's own `enchant`.
+                if matches!(ab, Ability::Enchant(_) | Ability::EnchantPlayer(_)) {
+                    return err(a, "a hidden `enchant` is never read: an Aura's enchant ability is its own (702.5a)");
+                }
                 card.abilities.push(Ability::Hidden(Box::new(ab)));
             }
             other => {

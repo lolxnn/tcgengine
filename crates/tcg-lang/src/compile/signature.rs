@@ -329,30 +329,37 @@ fn check_against(sig: &Signature, form: &Sx) -> Result<(), Error> {
     }
     let mut args = 0usize;
     let mut i = 1;
+    let mut seen: Vec<&str> = Vec::new();
     while i < items.len() {
         match items[i].atom() {
-            Some(k) if k.starts_with(':') && k.len() > 1 => match sig.options.iter().find(|(n, _)| n == &k[1..]) {
-                Some((_, Takes::Nothing)) => i += 1,
-                Some((_, Takes::One)) => i += 2,
-                Some((_, Takes::N(n))) => i += 1 + n,
-                Some((_, Takes::Many)) => {
-                    i += 1;
-                    while items.get(i).is_some_and(|x| !x.atom().is_some_and(|a| a.starts_with(':'))) {
+            // An option given twice: the last one would silently win.
+            Some(k) if k.starts_with(':') && k.len() > 1 && seen.contains(&k) => {
+                return err(&items[i], format!("option {k} of {head} given twice: {}", sig.shape));
+            }
+            Some(k) if k.starts_with(':') && k.len() > 1 => {
+                match sig.options.iter().find(|(n, _)| n == &k[1..]).inspect(|_| seen.push(k)) {
+                    Some((_, Takes::Nothing)) => i += 1,
+                    Some((_, Takes::One)) => i += 2,
+                    Some((_, Takes::N(n))) => i += 1 + n,
+                    Some((_, Takes::Many)) => {
                         i += 1;
+                        while items.get(i).is_some_and(|x| !x.atom().is_some_and(|a| a.starts_with(':'))) {
+                            i += 1;
+                        }
+                    }
+                    None => {
+                        let hint = match nearest(&k[1..], sig.options.iter().map(|(n, _)| n.as_str())) {
+                            Some(n) => format!(" (did you mean :{n}?)"),
+                            None if sig.options.is_empty() => " (it takes no options)".to_string(),
+                            None => format!(
+                                " (it takes {})",
+                                sig.options.iter().map(|(n, _)| format!(":{n}")).collect::<Vec<_>>().join(" ")
+                            ),
+                        };
+                        return err(&items[i], format!("unknown option {k} of {head}{hint}: {}", sig.shape));
                     }
                 }
-                None => {
-                    let hint = match nearest(&k[1..], sig.options.iter().map(|(n, _)| n.as_str())) {
-                        Some(n) => format!(" (did you mean :{n}?)"),
-                        None if sig.options.is_empty() => " (it takes no options)".to_string(),
-                        None => format!(
-                            " (it takes {})",
-                            sig.options.iter().map(|(n, _)| format!(":{n}")).collect::<Vec<_>>().join(" ")
-                        ),
-                    };
-                    return err(&items[i], format!("unknown option {k} of {head}{hint}: {}", sig.shape));
-                }
-            },
+            }
             _ => {
                 args += 1;
                 i += 1;

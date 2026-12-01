@@ -20,6 +20,16 @@ fn as_spell_opt(named: &Named, cx: &mut Cx) -> Result<Option<Pred>, Error> {
 }
 
 pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) -> Result<Verb, Error> {
+    // 614.12a, 400.7: as it enters, `this` is still the card moving: a verb on it acts on that card,
+    // and the permanent it becomes is a new object. Only `enter-tapped` and effects carry over.
+    if cx.as_enters && head != "enter-tapped" && pos.iter().any(|a| a.atom() == Some("this")) {
+        return err(
+            x,
+            format!(
+                "`({head} this …)` in `as-enters` acts on the card before it enters, and is lost (614.12a, 400.7): use `replace … (modify …)` or an `effect`"
+            ),
+        );
+    }
     let objs = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
         let a = pos.get(i).ok_or_else(|| Error { message: format!("({head} OBJECTS)"), span: x.span() })?;
         let (e, t) = expr(a, cx)?;

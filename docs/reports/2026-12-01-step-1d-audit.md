@@ -65,24 +65,38 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
   615.8. **R**: **refused 2026-12-01** (test `step1d::patterns_their_hosts_dont_read_are_refused`)
 - 12. `(effect :until-control-lost …)` affecting no object ends at once. 611.2a. **R**: **refused
   2026-12-01** (no rule that is an `affect` on objects; same test)
-- 13. `yield` outside a `for-each` bound by `as` does nothing. **R**
-- 14. `(as NAME VERB)` inside `together` is never bound (`interp/verbs.rs:1278`). 101.4. **R**
+- 13. `yield` outside a `for-each` bound by `as` does nothing. **R**: **refused 2026-12-01**, except in a
+  `for-each` a prelude definition writes (proliferate's is bound where it is used) (test
+  `step1d::statements_and_abilities_that_do_nothing_are_refused`, which also covers 14-17, 19, 21, 22, 24)
+- 14. `(as NAME VERB)` inside `together` is never bound (`interp/verbs.rs:1278`). 101.4. **R**: checked,
+  partly right: a cast verb (`play-free`, `cast-paying`) returns before the buffer and is bound, as is a
+  `for-each` (2 corpus cards rely on these). **Refused 2026-12-01** for the other verbs
 - 15. Object verbs on `this` inside `as-enters` act on the card before it moves and are lost (only
-  `enter-tapped` and effects carry over). 614.1c, 614.12a, 400.7. **R**
-- 16. A repeated option (`:if A :if B`, two `:zone`): the last wins. **R** (the signature check)
-- 17. A second `additional-cost`, `opening-hand` or `enchant` field; `(enchant PRED EXTRA)`'s EXTRA. **R**
+  `enter-tapped` and effects carry over). 614.1c, 614.12a, 400.7. **R**: **refused 2026-12-01** (a verb
+  whose argument is `this`; a `delayed` body inside, which runs later on what the card became, is not)
+- 16. A repeated option (`:if A :if B`, two `:zone`): the last wins. **R** (the signature check):
+  **refused 2026-12-01** (the signature check, and `one-or-more`'s `:count`/`:total`)
+- 17. A second `additional-cost`, `opening-hand` or `enchant` field; `(enchant PRED EXTRA)`'s EXTRA. **R**:
+  **refused 2026-12-01** (also a second `additional-cost` in a `spell` header)
 - 18. `hidden` after `opening-hand`: `grant-own` grants the wrong ability (numbering, compiler
   `mod.rs:858-862` vs 1029). 613.1f. **W**: **fixed 2026-12-01** (test
   `step1d::grant_own_counts_an_opening_hand_action`)
-- 19. A hidden `enchant` is never read; a hidden mana ability with a `:zone` passes the gate. **R**
-- 20. `spell :via NAME` with no alternative cost of that name. 702.96a. **R**
-- 21. `static :ignore` on a rule other than an `affect` on players is never offered. 116.2d. **R**
-- 22. `{T}` and `remove-counters` in a spell's cost act on the spell object. 107.5. **R**
+- 19. A hidden `enchant` is never read; a hidden mana ability with a `:zone` passes the gate. **R**:
+  **refused 2026-12-01** (compiler; the gate's last checks now read hidden abilities too: test
+  `step1d::abilities_the_gate_refuses`, which also covers 20, 23, 25)
+- 20. `spell :via NAME` with no alternative cost of that name. 702.96a. **R**: **refused 2026-12-01** (gate:
+  no `alternative-cost … :as NAME` among the card's or its keywords' statics)
+- 21. `static :ignore` on a rule other than an `affect` on players is never offered. 116.2d. **R**:
+  **refused 2026-12-01**
+- 22. `{T}` and `remove-counters` in a spell's cost act on the spell object. 107.5. **R**: **refused
+  2026-12-01** (`tap`, `exert`, `remove-counters` in an `additional-cost`, card field or `spell` header)
 - 23. `:sorcery`/`:castable` on a mana ability; `:once-each-turn`/`:do-once-each-turn` on a triggered mana
-  ability. 602.5d, 605.1b, 603.2h. **R**
-- 24. `activated :zone library|stack`, `static :zone library` never function. 113.6b. **R**
+  ability. 602.5d, 605.1b, 603.2h. **R**: **refused 2026-12-01** (gate)
+- 24. `activated :zone library|stack`, `static :zone library` never function. 113.6b. **R**: **refused
+  2026-12-01**
 - 25. A self cost increase or reduction, or `cant-be-countered` on `this`, on a permanent card without
-  `:zone stack` never applies (all corpus uses are written right). 601.2f, 113.6g. **R**
+  `:zone stack` never applies (all corpus uses are written right). 601.2f, 113.6g. **R**: **refused
+  2026-12-01** (gate)
 
 **Verbs**
 - 26. A set given to a verb that reads one object: `create-token-copy` (104 uses, all single), `copy-card`,

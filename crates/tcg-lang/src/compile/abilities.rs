@@ -43,7 +43,9 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack;
         //: HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d);
         //: `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND
-        //: holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes
+        //: holds (a mana ability takes neither `:sorcery` nor `:castable`: its activation doesn't check them,
+        //: refused at load). `:zone` is the zone it functions from, the battlefield unless given (113.6), not a
+        //: library or the stack. `:special` makes
         //: it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b).
         //: `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids
         //: casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up
@@ -69,9 +71,17 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                     ":power-up" => opts.power_up = true,
                     ":exhaust" => opts.exhaust = true,
                     ":zone" => {
-                        opts.zone = Some(zone(
-                            rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,
-                        )?);
+                        let z =
+                            rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?;
+                        // 113.6b: nothing is activated from a library or the stack (no card there
+                        // is offered).
+                        if matches!(zone(z)?, ZoneName::Library | ZoneName::Stack) {
+                            return err(
+                                z,
+                                "an activated ability in a library or on the stack is never offered (113.6b)",
+                            );
+                        }
+                        opts.zone = Some(zone(z)?);
                         i += 1;
                     }
                     // 602.5b: "Activate only if COND".
@@ -92,8 +102,9 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
         //: A static ability (604.1): its rules hold while the object is in the zone the ability functions in,
         //: the battlefield, or the stack for an instant or sorcery (604.2, 113.6). `:zone` names another zone,
-        //: `any` every zone (113.6b). `:if`: only while COND holds, "as long as …" (611.3a). `:ignore`: a
-        //: player may pay that cost, a special action, to ignore the effect until end of turn (116.2d).
+        //: `any` every zone (113.6b), not a library. `:if`: only while COND holds, "as long as …" (611.3a).
+        //: `:ignore`: a player may pay that cost, a special action, to ignore the effect until end of turn
+        //: (116.2d); its rules are `affect`s on players.
         "static" => {
             let mut opts = StaticOpts::default();
             let mut i = 0;
@@ -102,6 +113,11 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                 match k {
                     // 113.6b: `:zone any`: it functions wherever the object is.
                     ":zone" if v.atom() == Some("any") => opts.anywhere = true,
+                    // 113.6b: a static ability that functions from a library would apply to every card
+                    // there; none is listened for.
+                    ":zone" if zone(v)? == ZoneName::Library => {
+                        return err(v, "a static ability in a library isn't applied (113.6b)");
+                    }
                     ":zone" => opts.zone = Some(zone(v)?),
                     // 611.3: (static :if COND RULE…)
                     ":if" => {
@@ -115,7 +131,24 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                 }
                 i += 2;
             }
-            let rules = rest[i..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
+            let mut on_players = true;
+            let rules = rest[i..]
+                .iter()
+                .map(|r| {
+                    cx.affected = None;
+                    let rule = rule(r, cx);
+                    on_players &= matches!(rule, Ok(Rule::Affect { .. })) && cx.affected == Some(Ty::Player);
+                    rule
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            // 116.2d: a player pays to ignore the effect on them: only rules that affect players are
+            // offered.
+            if opts.ignore.is_some() && !on_players {
+                return err(
+                    f,
+                    "`:ignore` is offered only for rules that affect players: each is an `affect` on players (116.2d)",
+                );
+            }
             Ability::Static { opts, rules }
         }
         //: (loyalty-ability N HEADER… STMT…)
@@ -138,7 +171,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: (enchant PRED | player [PLAYERS])
         //: What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects
         //: matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player,
-        //: or one of PLAYERS ("enchant opponent").
+        //: or one of PLAYERS ("enchant opponent"). One per card, not hidden.
         "enchant" if rest.first().and_then(Sx::atom) == Some("player") => Ability::EnchantPlayer(match rest.get(1) {
             Some(ps) => {
                 let (e, t) = expr(ps, cx)?;
@@ -147,6 +180,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
             }
             None => Expr::Players,
         }),
+        "enchant" if rest.len() > 1 => return err(f, "(enchant PRED): one predicate (702.5a); `player` takes PLAYERS"),
         "enchant" => Ability::Enchant(pred(
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
             cx,
@@ -181,6 +215,9 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                         Some(":each-object") => opts.each_object = true,
                         Some(o @ (":count" | ":total")) => {
                             let to = if o == ":count" { &mut count_name } else { &mut total_name };
+                            if to.is_some() {
+                                return err(a, format!("{o} given twice"));
+                            }
                             *to = Some(l.get(j + 1).ok_or_else(|| Error { message: USAGE.into(), span: pat.span() })?);
                             j += 1;
                         }
@@ -433,7 +470,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: cost and paid with it by the spell's caster ("cost an additional 3 life to cast", 601.2f, 119.4).
         //: (cost-reduction PRED N)
         //: Spells matching PRED cost {N} less to cast (601.2f): only the generic part is reduced, and not below
-        //: {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`.
+        //: {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`: a
+        //: permanent card's own cost change without `:zone stack` is refused at load (601.2f).
         "cost-increase" | "cost-reduction" => {
             let head = x.head().unwrap_or("");
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED N)"), span: x.span() })?, cx)?;
@@ -649,7 +687,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 //: (as-enters STMT…)
                 //: A `replace` action on an `enters` pattern, "as this enters, …" (614.1c): the statements run,
                 //: and their choices are made, before the permanent enters (614.12a); it then enters, and what
-                //: `this` remembers or is affected by carries to the permanent.
+                //: `this` remembers or is affected by carries to the permanent. A verb on `this` (other than
+                //: `enter-tapped`) would act on the card before it moves, and is refused (400.7).
                 "as-enters" => {
                     let outer = core::mem::replace(&mut cx.as_enters, true);
                     let body = nested(&al[1..], cx);

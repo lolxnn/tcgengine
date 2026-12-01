@@ -36,6 +36,14 @@ fn probes(refuse: &[(&str, &str)], kept: &[&str]) {
     }
 }
 
+/// The capability gate's verdict on each card of `src` (`Err` names the rule).
+fn gated(src: &str) -> Vec<Result<(), String>> {
+    let defs = cards(src);
+    let n = defs.len();
+    let db = tcg_kernel::CardDb::with_keywords(defs, prelude().keywords().unwrap()).unwrap();
+    (0..n).map(|i| db.support(tcg_kernel::CardId(i as u32)).cloned().expect("a card")).collect()
+}
+
 fn named(d: &tcg_harness::Driver, name: &str) -> Option<ObjectId> {
     d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == name))
 }
@@ -309,4 +317,87 @@ fn trigger_suppression_stops_a_state_trigger() {
         d.pass_until(|g| g.stack_len() == 0);
         assert_eq!(d.game.life(P0) > 20, !hush, "suppressed: {hush}");
     }
+}
+
+// ---- Items 13-17, 19-25: statements and abilities ------------------------------------------------
+
+/// Statements and abilities the kernel would silently not do are refused by the compiler: `yield`
+/// with nothing to add to (13), `as` on a verb inside `together` (14), a verb on `this` in
+/// `as-enters` (15), an option given twice (16), a second card field or `enchant`'s extra argument
+/// (17), a hidden `enchant` (19), `:ignore` on a rule that doesn't affect players (21), a spell's cost
+/// that taps or removes counters (22), an activated or static ability in a zone it never functions
+/// in (24).
+/// CR: 101.4, 614.12a, 400.7, 601.2f, 103.6, 702.5a, 116.2d, 107.5, 113.6b
+#[test]
+fn statements_and_abilities_that_do_nothing_are_refused() {
+    probes(
+        &[
+            (
+                "(triggered (enters _ (is this)) (for-each p (players) (yield (permanents (controlled-by p)))))",
+                "adds to nothing",
+            ),
+            ("(triggered (enters _ (is this)) (together (as t (tap (permanents creature))) (untap t)))", "101.4"),
+            ("(static (replace (enters _ (is this)) (as-enters (tap this))))", "614.12a"),
+            (
+                "(triggered (enters _ (is this)) :if (> (life you) 1) :if (> (life you) 2) (gain-life you 1))",
+                "given twice",
+            ),
+            ("(opening-hand (gain-life you 1)) (opening-hand (gain-life you 2))", "103.6"),
+            ("(enchant creature) (enchant land)", "702.5a"),
+            ("(enchant creature land)", "702.5a"),
+            ("(additional-cost (cost (tap)))", "107.5"),
+            ("(additional-cost (cost (pay-life 1))) (additional-cost (cost (pay-life 2)))", "601.2f"),
+            (
+                "(hidden e (enchant land)) (activated (cost {1}) (effect :end-of-turn (affect this (grant-own e))))",
+                "702.5a",
+            ),
+            ("(static :ignore (cost {1}) (affect (permanents creature) (modify-pt 1 1)))", "116.2d"),
+            ("(activated (cost {1}) :zone library (gain-life you 1))", "113.6b"),
+            ("(static :zone library (affect (players) (cant-gain-life)))", "113.6b"),
+        ],
+        &[
+            "(triggered (enters _ (is this)) (as got (for-each p (players) (yield (permanents (controlled-by p))))) (destroy got))",
+            "(triggered (enters _ (is this)) (as t (together (tap (permanents creature)))) (untap t))",
+            "(static (replace (enters _ (is this)) (as-enters (enter-tapped))))",
+            "(enchant creature)",
+            "(additional-cost (cost (pay-life 1)))",
+            "(static :ignore (cost {2}) (affect (players) (cant-gain-life)))",
+            "(activated (cost {1}) :zone graveyard (gain-life you 1))",
+        ],
+    );
+    let e = refused(
+        r#"(card "Probe" (cost {0}) (types sorcery) (spell (additional-cost (cost (remove-counters +1/+1 1))) (gain-life you 1)))"#,
+    );
+    assert!(e.contains("107.5"), "{e}");
+}
+
+/// Abilities the capability gate refuses as the card database loads: a spell text for an alternative
+/// cost the card doesn't have (20), a timing option on a mana ability or a turn limit on a triggered
+/// mana ability (23), a permanent card's own cost change or "can't be countered" off the stack (25),
+/// and a hidden mana ability outside the battlefield (19).
+/// CR: 118.9, 702.96a, 602.5d, 605.1b, 603.2h, 601.2f, 113.6g, 605.1a
+#[test]
+fn abilities_the_gate_refuses() {
+    let src = r#"(card "Test Via" (cost {1}) (types sorcery)
+  (spell (gain-life you 1))
+  (spell :via overload (gain-life you 2)))
+(card "Test Overload" (cost {1}) (types sorcery) (keyword overload {3})
+  (spell (gain-life you 1))
+  (spell :via overload (gain-life you 2)))
+(card "Test Sorcery Mana" (cost {1}) (types artifact)
+  (activated (cost (tap)) :sorcery (add-mana you {G})))
+(card "Test Once Mana" (cost {1}) (types artifact)
+  (triggered (becomes-tapped _ (and land (controlled-by you)) :for-mana) :once-each-turn (add-mana you {G})))
+(card "Test Cheap" (cost {3}) (types creature) (pt 1 1) (static (cost-reduction (is this) 1)))
+(card "Test Cheap Stack" (cost {3}) (types creature) (pt 1 1) (static :zone stack (cost-reduction (is this) 1)))
+(card "Test Sure" (cost {3}) (types creature) (pt 1 1) (static (affect this (cant-be-countered))))
+(card "Test Hidden Mana" (cost {1}) (types artifact)
+  (hidden m (activated (cost (tap)) :zone graveyard (add-mana you {G})))
+  (activated (cost {1}) (effect :end-of-turn (affect this (grant-own m)))))"#;
+    let g = gated(src);
+    for (i, rule) in [(0, "118.9"), (2, "602.5d"), (3, "603.2h"), (4, "113.6g"), (6, "113.6g"), (7, "605.1a")] {
+        assert!(g[i].as_ref().is_err_and(|e| e.contains(rule)), "card {i}: {:?}", g[i]);
+    }
+    assert_eq!(g[1], Ok(()), "overload's spell text with the keyword");
+    assert_eq!(g[5], Ok(()), "a cost reduction on the stack");
 }

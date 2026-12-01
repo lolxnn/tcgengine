@@ -38,7 +38,7 @@ An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
 
 `(additional-cost (cost …))`
 
-"As an additional cost to cast this spell, …" on a permanent card (118.8), paid with its other costs (601.2f). An instant or sorcery writes it in the header of its `spell`.
+"As an additional cost to cast this spell, …" on a permanent card (118.8), paid with its other costs (601.2f). An instant or sorcery writes it in the header of its `spell`. One per card; it can't tap, exert or remove counters from this permanent, which is a spell then (107.5).
 
 ### `adventure`
 
@@ -92,7 +92,7 @@ One half of a split card, written like a card (709.1); a split card has exactly 
 
 `(hidden ABILITY-NAME ABILITY)`
 
-An ability the card doesn't have until one of its own effects gives it with `(grant-own ABILITY-NAME)`, such as a copy effect's exception (707.9b) or "it gains …". ABILITY is an activated, static, triggered, keyword, enchant or loyalty-ability form.
+An ability the card doesn't have until one of its own effects gives it with `(grant-own ABILITY-NAME)`, such as a copy effect's exception (707.9b) or "it gains …". ABILITY is an activated, static, triggered, keyword or loyalty-ability form (an `enchant` is the card's own, never granted: 702.5a).
 
 ### `keyword`
 
@@ -122,7 +122,7 @@ A planeswalker's loyalty ability (606.2); described under Abilities.
 
 `(opening-hand STMT…)`
 
-An action the card allows from the opening hand (103.6): once the mulligans are done its owner is asked, and on yes the statements run: beginning the game with it on the battlefield (103.6a), or what revealing it does (103.6b), usually a `delayed` trigger.
+An action the card allows from the opening hand (103.6): once the mulligans are done its owner is asked, and on yes the statements run: beginning the game with it on the battlefield (103.6a), or what revealing it does (103.6b), usually a `delayed` trigger. One per card.
 
 ### `oracle-id`
 
@@ -152,7 +152,7 @@ Printed power and toughness, two integers (208.1). A `*` (208.2) is written as a
 
 `(spell [:via NAME] HEADER… STMT…)`
 
-What an instant or sorcery does as it resolves: its statements, followed in order (113.3a, 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c), `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and `(extra-generic Q)`.  `(spell :via NAME …)`, beside the card's own: its text instead when it was cast for the alternative cost named NAME (overload: "each" for "target", so no targets, 702.96a-b).
+What an instant or sorcery does as it resolves: its statements, followed in order (113.3a, 608.2c). HEADER is what is settled while casting: `(target NAME SET …)` slots (601.2c), `(additional-cost (cost …))` (118.8), `(x-color COLOR)` ("spend only COLOR mana on X") and `(extra-generic Q)`.  `(spell :via NAME …)`, beside the card's own: its text instead when it was cast for the alternative cost named NAME (overload: "each" for "target", so no targets, 702.96a-b); the card must have that cost (an `alternative-cost … :as NAME`, its own or its keyword's: refused at load otherwise).
 
 ### `static`
 
@@ -192,13 +192,13 @@ Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_body`).
 
 `(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] [:exhaust] HEADER… STMT…)`
 
-An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up — [Cost]: [Effect]": activated only once by this object, and while it entered this turn its cost is reduced by its mana cost (702.193a, colored by colored, the rest generic: 702.193b, 118.7). `:exhaust`, "Exhaust — [Cost]: [Effect]": activated only once by this object (702.177a; the restriction stays with it if its controller changes, 602.5b; a new object may again, 400.7).
+An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds (a mana ability takes neither `:sorcery` nor `:castable`: its activation doesn't check them, refused at load). `:zone` is the zone it functions from, the battlefield unless given (113.6), not a library or the stack. `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up — [Cost]: [Effect]": activated only once by this object, and while it entered this turn its cost is reduced by its mana cost (702.193a, colored by colored, the rest generic: 702.193b, 118.7). `:exhaust`, "Exhaust — [Cost]: [Effect]": activated only once by this object (702.177a; the restriction stays with it if its controller changes, 602.5b; a new object may again, 400.7).
 
 ### `enchant`
 
 `(enchant PRED | player [PLAYERS])`
 
-What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player, or one of PLAYERS ("enchant opponent").
+What an Aura spell can target and what the Aura can be attached to (702.5a, 303.4a): objects matching PRED. `(enchant player [PLAYERS])` is an Aura that enchants a player (702.5d): any player, or one of PLAYERS ("enchant opponent"). One per card, not hidden.
 
 ### `keyword`
 
@@ -216,7 +216,7 @@ A planeswalker's loyalty ability (606.2); N is written +1, 0, -3 or −3. Its co
 
 `(static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)`
 
-A static ability (604.1): its rules hold while the object is in the zone the ability functions in, the battlefield, or the stack for an instant or sorcery (604.2, 113.6). `:zone` names another zone, `any` every zone (113.6b). `:if`: only while COND holds, "as long as …" (611.3a). `:ignore`: a player may pay that cost, a special action, to ignore the effect until end of turn (116.2d).
+A static ability (604.1): its rules hold while the object is in the zone the ability functions in, the battlefield, or the stack for an instant or sorcery (604.2, 113.6). `:zone` names another zone, `any` every zone (113.6b), not a library. `:if`: only while COND holds, "as long as …" (611.3a). `:ignore`: a player may pay that cost, a special action, to ignore the effect until end of turn (116.2d); its rules are `affect`s on players.
 
 ### `triggered`
 
@@ -244,7 +244,7 @@ Each modification applies to every object or player in SET, `it` naming the one 
 
 `(as-enters STMT…)`
 
-A `replace` action on an `enters` pattern, "as this enters, …" (614.1c): the statements run, and their choices are made, before the permanent enters (614.12a); it then enters, and what `this` remembers or is affected by carries to the permanent.
+A `replace` action on an `enters` pattern, "as this enters, …" (614.1c): the statements run, and their choices are made, before the permanent enters (614.12a); it then enters, and what `this` remembers or is affected by carries to the permanent. A verb on `this` (other than `enter-tapped`) would act on the card before it moves, and is refused (400.7).
 
 ### `as-you-cascade`
 
@@ -262,7 +262,7 @@ Spells matching PRED cost {N} more to cast: generic mana added to the total cost
 
 `(cost-reduction PRED N)`
 
-Spells matching PRED cost {N} less to cast (601.2f): only the generic part is reduced, and not below {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`.
+Spells matching PRED cost {N} less to cast (601.2f): only the generic part is reduced, and not below {0} (118.7a). A spell's own reduction is `(static :zone stack (cost-reduction (is this) N))`: a permanent card's own cost change without `:zone stack` is refused at load (601.2f).
 
 ### `forbid`
 
@@ -308,7 +308,7 @@ Compiled in `crates/tcg-lang/src/compile/programs.rs` (`fn stmt`).
 
 `(as NAME STATEMENT)`
 
-Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
+Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made, as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded. Inside `together`, `as` on a verb other than a cast is refused: its events join the one event (101.4).
 
 ### `cascade-actions`
 
@@ -446,7 +446,7 @@ The body's choices are made in order, then what it does happens at the same time
 
 `(yield OBJECTS)`
 
-In a `for-each` bound by `as`: add these objects to the set that `as` binds.
+In a `for-each` bound by `as`: add these objects to the set that `as` binds. Anywhere else it is refused (a `for-each` a prelude definition writes counts as bound: it may be where the definition is used).
 
 ## Verbs: statements that change the game
 

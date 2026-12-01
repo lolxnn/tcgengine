@@ -146,7 +146,22 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
             Some("additional-cost") => {
                 super::signature::shape(f, "(additional-cost (cost))")?;
                 let l = list(f, "(additional-cost (cost …))")?;
-                header.additional_cost = Some(cost(l.get(1).unwrap_or(f), cx)?);
+                if header.additional_cost.is_some() {
+                    return err(f, "a second `additional-cost`: write the costs as one (601.2f)");
+                }
+                let c = cost(l.get(1).unwrap_or(f), cx)?;
+                // 107.5, 118.3: a spell's cost can't tap or remove counters from "this permanent": it is
+                // a spell, and the part would act on the spell.
+                if c.parts
+                    .iter()
+                    .any(|p| matches!(p, CostPart::Tap | CostPart::Exert | CostPart::RemoveCounters { .. }))
+                {
+                    return err(
+                        f,
+                        "a spell's cost can't tap, exert or remove counters from this permanent: it is a spell (107.5, 601.2f)",
+                    );
+                }
+                header.additional_cost = Some(c);
             }
             _ => break,
         }
@@ -530,12 +545,21 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: Run the statement and bind its result to NAME. A verb or a `together`: the objects it moved or made,
         //: as they became (400.7), drew, tapped, untapped or put counters on (not what moved because of that, 610.3); damage, life gained or lost: the amount; a coin flip: whether it was won; a
         //: die: the number rolled; `may`, `pay`: whether it was done; `for-each`: the objects its body yielded.
+        //: Inside `together`, `as` on a verb other than a cast is refused: its events join the one event (101.4).
         "as" => {
             let [name, inner] = pos[..] else { return err(x, "(as NAME STATEMENT)") };
             let mut inner_out = Vec::new();
-            stmt(inner, cx, &mut inner_out)?;
+            cx.yield_into = inner.head() == Some("for-each");
+            let compiled = stmt(inner, cx, &mut inner_out);
+            cx.yield_into = false;
+            compiled?;
             let [s] = <[Stmt; 1]>::try_from(inner_out)
                 .map_err(|_| Error { message: "`as` binds one statement".into(), span: inner.span() })?;
+            // 101.4: inside a `together`, a verb's events join the one event: nothing binds them alone
+            // (a cast isn't one of them).
+            if cx.together && matches!(&s, Stmt::Verb(v) if !matches!(v, Verb::PlayFree(..) | Verb::CastPaying(..))) {
+                return err(x, "`as` on a verb inside `together` is never bound: bind the `together` itself (101.4)");
+            }
             let (ty, kind) = match &s {
                 Stmt::Verb(Verb::Damage { .. } | Verb::GainLife { .. } | Verb::LoseLife { .. }) => {
                     (Ty::Int, BindKind::Result)
@@ -639,16 +663,26 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 _ => return err(set, "for-each ranges over players, objects or a number"),
             };
             let body_items: Vec<Sx> = l[3..].to_vec();
-            cx.scoped(|cx| {
+            // Bound by `as`: its body (and a `for-each` inside it) may yield. One a prelude definition
+            // writes may be bound where the definition is used.
+            let outer = cx.yields;
+            cx.yields |= std::mem::take(&mut cx.yield_into) || cx.depth > 0;
+            let s = cx.scoped(|cx| {
                 let kind = if elem == Ty::Object { BindKind::Live } else { BindKind::Result };
                 let bind = cx.bind_name(name, elem, kind, Blank::Allowed)?;
                 Ok(Stmt::ForEach { bind, over, body: block(&body_items, cx)? })
-            })?
+            });
+            cx.yields = outer;
+            s?
         }
         //: (yield OBJECTS)
-        //: In a `for-each` bound by `as`: add these objects to the set that `as` binds.
+        //: In a `for-each` bound by `as`: add these objects to the set that `as` binds. Anywhere else it is refused
+        //: (a `for-each` a prelude definition writes counts as bound: it may be where the definition is used).
         "yield" => {
             let [e] = pos[..] else { return err(x, "(yield EXPR)") };
+            if !cx.yields {
+                return err(x, "`yield` outside a `for-each` bound by `as` adds to nothing");
+            }
             let (v, t) = expr(e, cx)?;
             expect(e, t, &[Ty::Object, Ty::Objects], "objects")?;
             Stmt::Yield(v)
@@ -660,7 +694,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: paid before the others choose: make the choices first (`choose … :up-to 1`), then act together. Cards
         //: are drawn after the rest, one at a time (121.2). One inside another is part of its event.
         "together" => {
-            let body = nested(&l[1..], cx)?;
+            let outer = std::mem::replace(&mut cx.together, true);
+            let body = nested(&l[1..], cx);
+            cx.together = outer;
+            let body = body?;
             let text = format!("{body:?}");
             if text.contains("ExileLinked {") || text.contains("ExileUntil(") {
                 return err(x, "exile-linked and exile-until inside together would lose their links");
@@ -866,7 +903,11 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                     header.targets.push(target_form(f, cx, &earlier)?);
                     i += 1;
                 }
-                let body = block(&l[i..], cx)?;
+                // (Its body runs later, when `this` is what the object became: not `as-enters`'.)
+                let outer = std::mem::replace(&mut cx.as_enters, false);
+                let body = block(&l[i..], cx);
+                cx.as_enters = outer;
+                let body = body?;
                 let program = std::sync::Arc::new(Program { header, body, binds: cx.kinds.clone() });
                 Ok(Stmt::Delayed { pattern, once, this_turn, next_turn, program })
             })?
@@ -1067,7 +1108,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 .map(|r| {
                     cx.affected = None;
                     let rule = rule(r, cx);
-                    on_objects |= cx.affected == Some(Ty::Object);
+                    on_objects |= matches!(rule, Ok(Rule::Affect { .. })) && cx.affected == Some(Ty::Object);
                     rule
                 })
                 .collect::<Result<Vec<_>, _>>()?;
