@@ -1,0 +1,126 @@
+# Step 1d audit: forms that silently do nothing in some contexts (2026-12-01)
+
+Master plan, phase 0, step 1d: "a form that has an effect in some contexts and silently none in others",
+where the Comprehensive Rules say there should be one. Six agents audited the 423 compiled forms of
+`docs/language-reference.md` by family, read-only, each with probe cards; their per-family reports are in
+the session scratchpad (`1d/{A..F}/summary.md`, with the probes). This record merges them. Rule numbers
+come from `cargo cr`. Claims marked ✔ were checked against the code by the session; the rest are the
+agents' readings, to be checked when each is handled.
+
+**Totals.** About 61 GAPs reported, 52 after merging overlaps. **Two affect converted cards today**; one
+more crashes the engine; all the others are contexts the compiler accepts that no converted card uses
+yet. Rules-defined no-ops found and kept: about 50, each with its rule (in the family reports).
+
+Proposed action per item: **W** make it work (cards need it, or the fix is small and clear); **R** refuse
+at compile or load time, with a message naming the rule; **O** the owner's decision.
+
+## Affecting cards now
+
+| # | gap | cards | rules | action |
+|---|---|---|---|---|
+| 1 ✔ | `modified` on a creature that left misses the Aura or Equipment that left with it: the check walks today's battlefield (kernel `interp/eval.rs:1059-1073`), not the recorded attachments `enchanted` reads (1051) | 5 (Lethal Throwdown's `(was c modified)`, Guardian of the Forgotten and 3 `dies … modified` triggers) | 700.9, 608.2h, 603.10a | W |
+| 2 ✔ | A player with protection from everything can still be enchanted: an Aura entering attached keeps every player candidate (`replace.rs:418-424`), and no state-based action removes it | 3 (protection-from-everything cards) | 702.16j, 303.4i, 704.5m | W |
+
+## Crash
+
+| 3 ✔ | `mana-x`, `exile-from :count x` and `one-of` in a mana ability's cost (the first two also in a `static :ignore` cost) compile and pass the gate; paying them reaches `unreachable!` (`cast/pay.rs:454`): those paths never fold the part | 0 | 605.3a | R (gate) |
+
+## Latent: no converted card uses the context (0 cards each)
+
+**Patterns and their hosts**
+- 4. 22 trigger-only pattern kinds compile under `replace`, `forbid` and `instead` and never match
+  (`replace.rs:1380`): activates, acts, attacks, becomes-blocked/-plotted/-tapped/-target, blocked-by,
+  blocks, casts, copies, counters-removed, door-unlocked, gains/loses-control, not-blocked, performs,
+  state, step-begins, turned-face-up, unattached; wins-game under `replace`. 101.2, 614.1. **R**
+- 5. A `modify` change that doesn't fit the event (`(amount 2)` on a draw; `tapped` on damage):
+  `replace.rs:866-883`. 614.1. **R**
+- 6. In `delayed`, `trigger-mod` and turn counts, options checked only by `match_triggers` are dropped:
+  `attacks :alone`, `untaps :untap-step(-of)`; `state` never matches there; `step-begins :in` never
+  matches in a count; `activates` in a count or with `:nth` loses resolved abilities. 506.5, 502.3, 603.8,
+  500.8, 602.2b. **R** for each context (or W where small).
+- 7. State triggers ignore trigger options and `(trigger-mod any (suppress))`; one outside the
+  battlefield is checked only after event batches (`triggers.rs:425-494`). 603.8, 603.2d. **R**
+- 8. `(one-or-more … :each-object)` on a pattern that binds no object (`triggers.rs:621`; 1b did
+  `:each-player`). 603.2c. **R**
+- 9. `:total` over `tokens-created` and `adds-mana` counts events, not amounts (`event_amount`). 603.2c. **W**
+- 10. `(forbid (destroyed …))` misses "can't be regenerated" destructions (`replace.rs:1300-1304`).
+  101.2, 701.19c. **W**
+
+**Statements and abilities**
+- 11. `(effect (:next-time) RULE)` with a rule other than a replacement or prevention is never used up.
+  615.8. **R**
+- 12. `(effect :until-control-lost …)` affecting no object ends at once. 611.2a. **R**
+- 13. `yield` outside a `for-each` bound by `as` does nothing. **R**
+- 14. `(as NAME VERB)` inside `together` is never bound (`interp/verbs.rs:1278`). 101.4. **R**
+- 15. Object verbs on `this` inside `as-enters` act on the card before it moves and are lost (only
+  `enter-tapped` and effects carry over). 614.1c, 614.12a, 400.7. **R**
+- 16. A repeated option (`:if A :if B`, two `:zone`): the last wins. **R** (the signature check)
+- 17. A second `additional-cost`, `opening-hand` or `enchant` field; `(enchant PRED EXTRA)`'s EXTRA. **R**
+- 18. `hidden` after `opening-hand`: `grant-own` grants the wrong ability (numbering, compiler
+  `mod.rs:858-862` vs 1029). 613.1f. **W**
+- 19. A hidden `enchant` is never read; a hidden mana ability with a `:zone` passes the gate. **R**
+- 20. `spell :via NAME` with no alternative cost of that name. 702.96a. **R**
+- 21. `static :ignore` on a rule other than an `affect` on players is never offered. 116.2d. **R**
+- 22. `{T}` and `remove-counters` in a spell's cost act on the spell object. 107.5. **R**
+- 23. `:sorcery`/`:castable` on a mana ability; `:once-each-turn`/`:do-once-each-turn` on a triggered mana
+  ability. 602.5d, 605.1b, 603.2h. **R**
+- 24. `activated :zone library|stack`, `static :zone library` never function. 113.6b. **R**
+- 25. A self cost increase or reduction, or `cant-be-countered` on `this`, on a permanent card without
+  `:zone stack` never applies (all corpus uses are written right). 601.2f, 113.6g. **R**
+
+**Verbs**
+- 26. A set given to a verb that reads one object: `create-token-copy` (104 uses, all single), `copy-card`,
+  `pair`'s second argument; `move :attached-to` (UNSURE: no 303.4f choice). 707.2, 707.12, 702.95a. **R**
+  (type the argument as one object)
+- 27. `exile-until` where `this` is never on the battlefield (a spell). 610.3. **R**
+- 28. `move` options that don't apply to the destination (`:tapped`, `:under`, `:transformed` off the
+  battlefield; `:position` off a library). 110.5, 400.3. **R**
+
+**Expressions**
+- 29. `defending-player` with no attacker, when `this` isn't attacking (18 uses, all from an attacking
+  `this`). 802.2a. **R**
+- 30. `counters-of-kind` reads no last known information (`counter-kinds` does). 608.2h. **W**
+- 31. `it` in an `affect` over players is always none (the kernel's `it` is an object). 611.3a. **R** (or W)
+- 32. `it` in legality modifications (must-attack, attack tax, can-block-only, must-block, toxic …) is
+  none: only `block-restriction` sets it. **W** (set it where they're read) or **R**
+- 33. `players-or` used as a value drops the players. **R**
+- 34. `excess-damage` returns an earlier excess when this one is 0. 120.10. **W**
+
+**Predicates** (look-back contexts: `was`, leaves-the-battlefield patterns, turn history)
+- 35. `transformed` (no last known information, no zone check: 701.27h); `paired`; `attached-to`;
+  `targets`/`targets-only`/`spell` read after the spell left the stack. 608.2h, 603.10a, 702.95b,
+  115.9b. **W** where the information is recorded (`attached-to`, targets), **R** otherwise
+- 36. `dealt-damage-by` and `subtype-value` take any argument type; `subtype`, `designated`, `cast-via`
+  and `landwalk` take any word. 205.3. **R** (needs the subtype lists at compile time)
+
+**Modifications**
+- 37. `may-cast`/`may-play` from another player's graveyard or hand, a library below the top, a
+  non-commander in the command zone; lands from a hand or library. 601.3, 305.1. **R**
+- 38. `optional-cost` from another object or a non-stack static; buyback, entwine, bargain, offspring,
+  gift and foretell granted by `add-ability` (the casting code reads the printed card). 118.8, 702.143a. **R**
+  (extend the existing casting-keyword refusal)
+- 39. `control` of a spell (resolution reads the base controller). 112.2, 608.2c. **R**
+- 40. `(protection any)` and `cant-be-targeted-by` on a player. 702.16b, 702.18a. **R** (or W)
+- 41. `create-token-copy :except` with modifications the copy code doesn't apply; `copy-enters-with` in
+  a static; `spend-only-from` in an effect or granted static; `no-mana-cost` in an `affect`. 707.9b,
+  707.9e, 106.3. **R**
+- 42. Subject misfits: a layer modification on players, a player rule on objects, an object rule on
+  players (`damage-cant-be-prevented` on objects). **R**
+
+## For the owner
+
+- O1. `choose :hidden` is recorded and never read (about 178 uses, most through `search`): hidden
+  information is the page's job (`multiplayer.md`). Keep it as a note for hosts, or drop it?
+- O2. `delayed` with no lifetime flag lasts the rest of the game; 603.7b's default is "once". Its one use
+  (paradigm) means "rest of the game". Make the lifetime a required flag?
+- O3. `targets` never matches a player target; "a spell that targets a player" has no form (a card needing
+  it would be blocked). Refuse `(targets any)`/negations, or leave as is?
+- O4. `move :cause mill` is never read (5 cards; same as a plain move). Remove the option, or keep it for
+  the event's cause?
+
+## Refuted items of the roadmap's latent-defect list
+
+Dropped trailing arguments and pattern options (now refused by strict options, except item 17);
+`destroyed` as a trigger missing can't-be-regenerated destructions (it matches both; its doc line is
+wrong and needs fixing); `loses-control` not looking back (it does); `damage-cant-be-prevented` being
+global (615.12; `:source` narrows it); `play-from-top` being cast-only (305.9; `lands-from-top` exists).
