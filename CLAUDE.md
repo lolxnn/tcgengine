@@ -64,9 +64,10 @@ renumber or delete a section; add to it or mark it.
   `ast-grep --custom-languages allow --lang card` for shapes. **Never `rg`/`grep` on card files, Oracle
   text included**: `workspaceSymbol` finds a sentence. `rg` is the tool for text: `cards/raw`, rulings,
   docs, messages, `gaps.tsv`, `.svelte`. How, with patterns that work here:
-  skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it refuses `rg` over
-  code (and over `node_modules`) and shell reads and edits of source files, unless the command
-  carries a `# why: <reason>`; at the start of a session, after a summary and for each subagent it
+  skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it parses each Bash
+  command and refuses programs not on its list, `rg` over code or cards, shell reads and edits of
+  source files, heredocs into files and inline programs (`python3 -c`, `python3 - <<EOF`: Write a
+  script to the scratchpad and run it), unless the command carries a `# why: <reason>`; at the start of a session, after a summary and for each subagent it
   says to load the LSP tool, which is deferred (ToolSearch `select:LSP`).
 
 ## Writing documents

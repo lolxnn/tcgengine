@@ -87,6 +87,7 @@ abilities/keywords/DashTest.java::testWarbringerCostReduction
 abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
+abilities/keywords/EarthbendTest.java::testMultipleEarthbend
 abilities/keywords/EntwineTest.java::test_CastEntwine_FreeFromHand
 abilities/keywords/EntwineTest.java::test_CastEntwine_Normal
 abilities/keywords/EntwineTest.java::test_CastWithoutEntwine
@@ -293,6 +294,7 @@ conditional/ManaWasSpentToCastTest.java::testArtifactWillBeDestroyed
 conditional/ManaWasSpentToCastTest.java::testArtifactWillBeDestroyedAfterDeath
 conditional/ManaWasSpentToCastTest.java::testArtifactWontBeDestroyed
 conditional/ManaWasSpentToCastTest.java::testRitualManaNormal
+conditional/ManaWasSpentToCastTest.java::testSnowMana
 conditional/ManaWasSpentToCastTest.java::testSnowMana3
 conditional/ManaWasSpentToCastTest.java::testTreasureMana
 conditional/ManaWasSpentToCastTest.java::testTreasureMana2
