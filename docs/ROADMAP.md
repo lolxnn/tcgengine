@@ -489,6 +489,12 @@ In order, each with what makes it done:
          `/reload-plugins`);
        - the brief allowed `rg` on Oracle text, corrected mid-run (now refused by the hook);
        - drafts fill little on mechanics this new (20–30%).
+     - Addressed 2026-12-01:
+       - a rebuilt `tcg-lsp` replaces the running server by itself (`exec`, before its next answer);
+       - the sentence search takes a whole Oracle line (reminder text, punctuation, filler words and plurals
+         left aside, the last word a prefix), near is half the words, and no match says `(none)`;
+       - a draft's TODO names the cards that say the line, or the nearest (`tcg-lsp --nearest`), never
+         filling it from them.
      - Found in review: a delayed trigger that transforms its permanent skips 701.27g (the kernel exempts
        delayed triggers, where the rule says "since that delayed triggered ability was created"). Aang, at the
        Crossroads would transform back when two creatures leave in one turn. **Fixed 2026-12-01:** a delayed

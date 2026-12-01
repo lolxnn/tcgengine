@@ -92,6 +92,34 @@ fn range_json(r: [u32; 4]) -> Value {
     json!({"start": {"line": r[0], "character": r[1]}, "end": {"line": r[2], "character": r[3]}})
 }
 
+// ---- Words of a sentence -------------------------------------------------------------------------
+
+/// Words that say little about which sentence it is.
+const FILLER: &[&str] = &[
+    "a", "an", "the", "of", "to", "and", "or", "on", "in", "at", "for", "with", "as", "is", "be", "by", "from", "then",
+    "that", "this", "it", "its", "you", "your",
+];
+
+/// A sentence's words for searching: lowercase; letters, digits and the marks of mana, counters and
+/// card names (`{2}{W}`, `+1/+1`, `~`) kept, other punctuation dropped; a plural or possessive folded
+/// (`creatures`, `creature's` → `creature`); filler words left out.
+pub fn words(text: &str) -> Vec<String> {
+    text.to_lowercase()
+        .split(|c: char| c.is_whitespace() || ",.;:!?()\"—–".contains(c))
+        .map(|w| w.trim_matches('\''))
+        .map(|w| w.strip_suffix("'s").unwrap_or(w))
+        .map(|w| {
+            if w.len() > 3 && w.ends_with('s') && !w.ends_with("ss") && w.chars().all(|c| c.is_alphabetic()) {
+                &w[..w.len() - 1]
+            } else {
+                w
+            }
+        })
+        .filter(|w| !w.is_empty() && !FILLER.contains(w))
+        .map(str::to_string)
+        .collect()
+}
+
 // ---- URIs --------------------------------------------------------------------------------------
 
 pub fn path_of(uri: &str) -> PathBuf {
@@ -190,6 +218,11 @@ impl Server {
         let mut s = Server { root: PathBuf::new(), prelude: None, docs: HashMap::new(), index: None };
         s.set_root(root);
         s
+    }
+
+    /// The project's root: where `cards/prelude.card` is.
+    pub fn root(&self) -> &Path {
+        &self.root
     }
 
     fn set_root(&mut self, root: PathBuf) {
@@ -480,43 +513,62 @@ impl Server {
         out
     }
 
-    /// Oracle sentences containing every word of the query; when fewer than five do, also the nearest
-    /// ones, marked `(near)`: those sharing the most of its words (at least 60% of its words longer than
-    /// two letters), most shared first. Then form names containing the query. Deterministic: the same
-    /// query over the same corpus gives the same list.
+    /// Oracle sentences, by their words (`words`: lowercase, punctuation aside, plurals folded,
+    /// filler words left out; the query's last word may be the start of one, for typing):
+    /// - those with every word of the query;
+    /// - when fewer than five, also the nearest ones, marked `(near)`: those with at least half of its
+    ///   words, the most shared first, then the fewest words beside them;
+    /// - when none at all, one line saying so (an empty list reads like a broken index);
+    /// - then form names containing the query.
+    ///
+    /// Deterministic: the same query over the same corpus gives the same list.
     pub fn workspace_symbols(&mut self, query: &str) -> Vec<Value> {
-        let words: Vec<String> = query.to_lowercase().split_whitespace().map(str::to_string).collect();
-        if words.is_empty() {
+        // Reminder text, in parentheses, isn't in the index: a pasted Oracle line drops it too.
+        let mut bare = String::new();
+        let mut depth = 0usize;
+        for c in query.chars() {
+            match c {
+                '(' => depth += 1,
+                ')' => depth = depth.saturating_sub(1),
+                _ if depth == 0 => bare.push(c),
+                _ => {}
+            }
+        }
+        let mut q = words(&bare);
+        // Each word once (the last kept last: it may be a prefix).
+        let mut seen = std::collections::HashSet::new();
+        q.reverse();
+        q.retain(|w| seen.insert(w.clone()));
+        q.reverse();
+        let raw = query.trim().to_lowercase();
+        if raw.is_empty() {
             return Vec::new();
         }
+        // A query word against a sentence's words: the same word; the query's last one, also the
+        // start of one.
+        let has = |s: &[String], w: &str, last: bool| s.iter().any(|x| x == w || (last && x.starts_with(w)));
+        let matched = |s: &[String]| q.iter().enumerate().filter(|(i, w)| has(s, w, *i + 1 == q.len())).count();
         let mut out = Vec::new();
-        let mut exact = std::collections::HashSet::new();
-        for (i, s) in self.index().sentences.iter().enumerate() {
-            let t = s.text.to_lowercase();
-            if words.iter().all(|w| t.contains(w.as_str())) {
-                exact.insert(i);
-                out.push(json!({"name": s.text, "kind": 15, "containerName": s.card, "location": loc_json(&s.loc)}));
-                if out.len() >= 200 {
-                    break;
+        let mut near: Vec<(usize, usize, &Sentence)> = Vec::new();
+        let need = q.len().div_ceil(2).max(2);
+        for s in &self.index().sentences {
+            if q.is_empty() {
+                break;
+            }
+            let sw = words(&s.text);
+            let n = matched(&sw);
+            if n == q.len() {
+                if out.len() < 200 {
+                    out.push(
+                        json!({"name": s.text, "kind": 15, "containerName": s.card, "location": loc_json(&s.loc)}),
+                    );
                 }
+            } else if n >= need {
+                near.push((n, sw.len() - n, s));
             }
         }
         // A sentence said with other words ("… draw that many cards" for "… gain that much life").
-        let significant: Vec<&String> = words.iter().filter(|w| w.chars().count() > 2).collect();
-        if out.len() < 5 && significant.len() >= 2 {
-            let need = (significant.len() * 6).div_ceil(10).max(2);
-            let mut near: Vec<(usize, usize, &Sentence)> = self
-                .index()
-                .sentences
-                .iter()
-                .enumerate()
-                .filter(|(i, _)| !exact.contains(i))
-                .filter_map(|(_, s)| {
-                    let t = s.text.to_lowercase();
-                    let n = significant.iter().filter(|w| t.contains(w.as_str())).count();
-                    (n >= need).then_some((n, s.text.len(), s))
-                })
-                .collect();
+        if out.len() < 5 {
             near.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)).then(a.2.text.cmp(&b.2.text)));
             for (_, _, s) in near.into_iter().take(20) {
                 out.push(json!({
@@ -528,11 +580,27 @@ impl Server {
             }
         }
         let root = self.root.clone();
+        let sentences = out.len();
         for f in forms::FORMS {
-            if words.iter().all(|w| f.1.contains(w.as_str())) {
+            if f.1.contains(raw.as_str()) {
                 let l = Loc { path: root.join(f.4), range: [f.5.saturating_sub(1), 0, f.5.saturating_sub(1), 0] };
                 out.push(json!({"name": f.2, "kind": 12, "containerName": f.0, "location": loc_json(&l)}));
             }
+        }
+        if sentences == 0 && !q.is_empty() {
+            let l = Loc { path: root.join("cards/prelude.card"), range: [0, 0, 0, 0] };
+            out.insert(
+                0,
+                json!({
+                    "name": format!(
+                        "(none) no converted card says this, nor shares half its words ({})",
+                        q.join(" ")
+                    ),
+                    "kind": 15,
+                    "containerName": "tcg-lsp",
+                    "location": loc_json(&l),
+                }),
+            );
         }
         out
     }

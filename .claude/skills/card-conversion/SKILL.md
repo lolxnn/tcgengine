@@ -64,7 +64,9 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
    `python3 -I scripts/template-cards.py --draft "Card Name" …` (or `--draft --file NAMES`) writes
    `target/drafts/<stem>.card`: the fields, each ability's Oracle text, and under it the code when two
    converted cards or more say that text the same way (or its shape's template does, from three), else
-   `; TODO: write this ability`. Copy it to `cards/oracle/`, write every TODO, and read the filled-in
+   `; TODO: write this ability (said so by: CARDS)`: the converted cards that say it, or `(nearest:
+   CARDS)`, or that none does (the language server's search, done for you: start from those cards,
+   but nothing is filled in from a single example). Copy it to `cards/oracle/`, write every TODO, and read the filled-in
    lines against the card's own text and rulings like any other: a draft is right about 99.8% of the
    time (`--line-selftest`), not always. Never leave a TODO in a card: it would compile as a smaller
    card.
@@ -96,9 +98,11 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
 
 - **Converted cards are the reference, searched through the language server.** Every `.card` file
   carries its Oracle text as comments, and the LSP tool (`tcg-lsp`) indexes it.
-  - On any `.card` file, `workspaceSymbol` with a sentence's words (`query: "when this creature dies
-    deals 1 damage"`) returns the converted cards that say it and where their code is. Exact matches
-    come first, then the nearest ones marked `(near)`.
+  - On any `.card` file, `workspaceSymbol` with a sentence returns the converted cards that say it and
+    where their code is. Paste the whole Oracle line: reminder text, punctuation, filler words ("the",
+    "you") and plurals don't count, and the last word may be cut short. Exact matches come first, then
+    the nearest ones marked `(near)` (half the words or more); `(none)` means no converted card says
+    anything like it, not a broken index.
   - `hover` on a form's name gives its shape and rule; `findReferences` every card using it;
     `goToDefinition` its compiler arm or prelude definition.
   - A shape with parts:

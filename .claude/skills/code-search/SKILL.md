@@ -90,7 +90,10 @@ tool works on `.card` and `.sx` files as on Rust:
 
 If it isn't loaded: `cargo build --release -p tcg-lsp`, then (once per clone)
 `claude plugin marketplace add ./.claude/tcg-plugins --scope project` and
-`claude plugin install tcg-lsp@tcg-local --scope project`, then `/reload-plugins`.
+`claude plugin install tcg-lsp@tcg-local --scope project`, then `/reload-plugins`. A rebuilt
+`tcg-lsp` needs nothing: the running server replaces itself with the new build before its next answer.
+Without the protocol, `tcg-lsp --nearest` reads Oracle sentences on stdin and prints, for each,
+`exact|near|none` and up to three cards that say it.
 
 ## Card forms: ast-grep with the card grammar
 

@@ -93,6 +93,23 @@ fn symbols_name_cards_abilities_and_sentences() {
     let w = s.workspace_symbols("whenever you put one or more +1/+1 counters on a creature create that many tokens");
     assert!(!w.is_empty() && w.iter().all(|x| x["name"].as_str().unwrap().starts_with("(near) ")), "{w:?}");
     assert!(w.iter().any(|x| x["containerName"] == "Terrasymbiosis"), "{w:?}");
+    // A whole Oracle sentence, punctuation and all, finds the cards that say it (the batch agents of
+    // 2026-12-01 had to cut such queries down to a few words).
+    let w = s
+        .workspace_symbols("When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature.)");
+    assert!(w.iter().any(|x| x["containerName"] == "Earthbending Student"), "{w:?}");
+    // Plurals fold: "creatures" finds "creature"; a word matches a whole word, the last one its start.
+    let w = s.workspace_symbols("other creatures you control get +1/+1");
+    assert!(w.len() > 20 && !w[0]["name"].as_str().unwrap().starts_with("(near)"), "{} results", w.len());
+    let w = s.workspace_symbols("whenever you scr");
+    assert!(w.iter().any(|x| x["name"].as_str().unwrap().to_lowercase().contains("scry")), "prefix");
+    // Nothing near: one line that says so, not an empty list.
+    let w = s.workspace_symbols("zyxxy quuxwhorl blorft");
+    assert!(w[0]["name"].as_str().unwrap().starts_with("(none)"), "{w:?}");
+    assert_eq!(
+        tcg_lsp::words("Creatures' abilities, the creature's {2}{W}"),
+        ["creature", "abilitie", "creature", "{2}{w}"]
+    );
 }
 
 #[test]

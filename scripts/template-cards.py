@@ -263,12 +263,28 @@ def pick_strict(learned, key, but=None, shapes=None):
     return pick(None, key, None, shapes)
 
 
+def nearest(texts):
+    """For each Oracle text, the converted cards that say it (`tcg-lsp --nearest`, the language server's
+    sentence search): ('exact' | 'near' | 'none', [up to three card names]). Nothing when the server
+    isn't built."""
+    exe = os.path.join(ROOT, 'target/release/tcg-lsp')
+    if not texts or not os.path.exists(exe):
+        return [('none', [])] * len(texts)
+    r = subprocess.run([exe, '--nearest', '--root', ROOT], input='\n'.join(t.replace('\n', ' ') for t in texts) + '\n',
+                       capture_output=True, text=True, timeout=120)
+    out = [(f[0], f[1:]) for f in (l.split('\t') for l in r.stdout.splitlines())]
+    return out if len(out) == len(texts) else [('none', [])] * len(texts)
+
+
 def draft(c, learned, shapes):
     """A draft of a card for an agent to complete: the fields, then each ability's Oracle text, with its
-    code under it when a keyword or `pick_strict` knows it, else a TODO line. (lines, known, total)."""
+    code under it when a keyword or `pick_strict` knows it, else a TODO line naming the converted cards
+    that say it, or the nearest ones (never filled in from them: one example could be the wrong one).
+    (lines, known, total)."""
     # (A power or toughness that isn't a number, `*`: left to the agent.)
     out = fields(c) or (fields({**c, 'power': '0', 'toughness': '0'}) or []) + ['  ; TODO: the power and toughness']
     known = total = 0
+    todo = []  # (line of out, the ability's Oracle text)
     for g in groups(c.get('oracle_text') or ''):
         bare = re.sub(r'\s*\([^()]*\)', '', g[0]).strip()
         if not bare:
@@ -285,7 +301,13 @@ def draft(c, learned, shapes):
             known += 1
             out += body
         else:
+            todo.append((len(out), ' '.join(g)))
             out.append('  ; TODO: write this ability')
+    # One search for all the TODO lines; the card itself doesn't count (a redraft of a converted one).
+    said = {'exact': 'said so by', 'near': 'nearest'}
+    for (i, _), (kind, cards) in zip(todo, nearest([t for _, t in todo])):
+        cards = [x for x in cards if x != c['name']]
+        out[i] += f' ({said[kind]}: {", ".join(cards)})' if cards and kind in said else ' (no converted card says it)'
     return out, known, total
 
 

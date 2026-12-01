@@ -224,11 +224,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-lsp
 
 - **`src/forms.rs`** (563 lines)
-- **`src/lib.rs`** (659 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
+- **`src/lib.rs`** (727 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
   - types: `Loc`, `Sentence`, `Index`, `Server`, `Form`, `Named`
-  - fns: `position`, `offset`, `range`, `range_json`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `set_root`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
-- **`src/main.rs`** (52 lines): `tcg-lsp`: the card language server over stdio (JSON-RPC with `Content-Length` framing).
-  - fns: `main`
+  - fns: `position`, `offset`, `range`, `range_json`, `words`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `root`, `set_root`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
+- **`src/main.rs`** (123 lines): `tcg-lsp`: the card language server over stdio (JSON-RPC with `Content-Length` framing).
+  - fns: `modified`, `main`, `reexec`
 
 ### tcg-play
 
