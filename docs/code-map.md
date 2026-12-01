@@ -206,13 +206,13 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (1156 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
-- **`src/compile/signature.rs`** (440 lines): Forms checked against their documented shape (toolchain step 1, `docs/ROADMAP.md`).
+- **`src/compile/signature.rs`** (440 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (568 lines)
 - **`src/compile/verbs.rs`** (715 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
-- **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/ROADMAP.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes of meaning only and a …
+- **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`
   - fns: `key`, `is_option`, `has_value`, `text`, `blank`, `led`, `start`, `flat`, `comments`, `lead`, `form`, `format`
 - **`src/lib.rs`** (57 lines): The card language (`docs/architectures/ir-v2.md`): S-expression surface → IR v2.
@@ -224,7 +224,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-lsp
 
 - **`src/forms.rs`** (567 lines)
-- **`src/lib.rs`** (749 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
+- **`src/lib.rs`** (749 lines): A language server for the card language (toolchain step 4, `docs/archive/ROADMAP-to-2026-12-01.md`): `.card` cards and the prelude, `.sx` scenarios.
   - types: `Loc`, `Sentence`, `Index`, `Server`, `Form`, `Named`
   - fns: `position`, `offset`, `range`, `range_json`, `words`, `without_reminder`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `root`, `set_root`, `fresh_prelude`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
 - **`src/main.rs`** (123 lines): `tcg-lsp`: the card language server over stdio (JSON-RPC with `Content-Length` framing).

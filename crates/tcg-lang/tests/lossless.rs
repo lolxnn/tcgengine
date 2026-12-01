@@ -1,4 +1,4 @@
-//! The reader loses nothing (toolchain step 1, `docs/ROADMAP.md`): over every card file, the prelude
+//! The reader loses nothing (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`): over every card file, the prelude
 //! and every scenario file, the forms' spans and the comments' spans cover every byte that isn't
 //! whitespace, and every comment inside a form belongs to a form (the Oracle sentence leads the code
 //! that says it), so tools that print, index or serve the files can keep the comments where they are.

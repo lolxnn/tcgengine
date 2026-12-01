@@ -1,0 +1,219 @@
+# Master plan: the final leg
+
+Adopted 2026-12-01 by the owner (Davide). This is the plan of record for converting the rest of the card
+corpus. `docs/ROADMAP.md` holds the project's state and the open items outside this plan; it points here
+for what is being worked on. Update the **Status** table below whenever a step starts, stops or ends.
+
+Origin: Fable's plan (written from `docs/reports/2026-12-01-implementation-facts.md`), the working session's
+reply (`docs/archive/opinions/2026-12-01-final-leg-plan-reply.md`) and Fable's approval with two
+amendments. This file merges all three; where they differ, this file wins.
+
+## Status
+
+| Step | State | Notes |
+|---|---|---|
+| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | first stop: the `_` proposal with real counts (step 1b) |
+| Phase 0, step 2: one text said two ways | not started | |
+| Checkpoint A | — | wait for the owner's go before phase 2 |
+| Phase 1, steps 3–8 | not started | may run alongside phase 2 once Checkpoint A is approved |
+| Phase 2: the final leg | not started | no conversion batch before steps 1 and 2 are done |
+
+## Starting a session on this plan
+
+- Read this file, then `docs/reports/2026-12-01-implementation-facts.md` (what is implemented, with
+  evidence) and the paper "What formalizing Magic's card text taught us" (claude.ai artifact
+  `Wx8vS9yt71PiSukfPFoPB5`; its per-family form counts are wrong, see step 8b).
+- `CLAUDE.md` and the skills (`card-conversion`, `code-search`, `cr-lookup`, `test-loop`) still hold for
+  how to work.
+- Inputs already collected for this plan:
+  - forms that compile and do less than their rule says: `docs/ROADMAP.md`, "Latent defects" (input to
+    step 1d);
+  - the last two-ways run: 14 texts with code of different meaning, 28 written differently
+    (`python3 -I scripts/template-cards.py --two-ways`; input to step 2);
+  - corpus accounting (2026-12-01): 9,689 playable, 3,460 blocked by a known gap (1 gap: 3,163; 2: 268;
+    3+: 29), 19,262 with no known gap, 84 quarantined; method in the facts report, §7.
+
+## How to read this plan
+
+- Every task is stated as a rule or a class. Where a named card, gap or form appears, it is labelled
+  "past instance" and is there only to explain the class. Never treat it as a target. A change that fixes
+  a named case without fixing its class is rejected.
+- Fixes live in the compiler, kernel or prelude, never keyed to card names or gap ids. Check before each
+  commit: `rg -i` for any card name or gap id you touched must find nothing new under `crates/`.
+- Before implementing any check, write at least 5 probe cards of your own in its class, including some
+  that must still compile. None of them may be a named past instance. Commit them as tests and list them
+  in your report.
+- Acceptance is always measured over the whole corpus. Report every card a change affects, never only an
+  example.
+- Where this plan gives no syntax, file format or name, propose one; don't pick it silently. The owner
+  owns the design decisions: where the plan says "propose", stop and ask.
+
+## General rules
+
+- One step per commit (or a small series). `scripts/check.sh commit` must pass on every commit.
+- Don't run anything expected to take more than about a minute in the foreground. Run it in the
+  background or split it. If a command suddenly takes much longer than usual, assume something is wrong
+  and stop to investigate.
+- Don't change the meaning of existing forms beyond what this plan says. If a step seems to need that,
+  propose it.
+- Every number you report comes with the query or command that produced it.
+
+## Phase 0: gate (no new conversion batch until steps 1 and 2 are done)
+
+### Step 1. The compiler refuses meanings it can't guarantee
+
+Rule: a card must not compile if any part of it can silently mean something other than its text says.
+Four classes:
+
+- **1a.** A numeric variable used with nothing in scope that sets its value.
+- **1b.** A binding that is never read.
+- **1c.** A definition parameter that the definition's body never reads.
+- **1d.** A form that has an effect in some contexts and silently none in others.
+
+For each class:
+
+1. write the probe cards first, then the check;
+2. recompile all playable cards and report every card refused, grouped by cause;
+3. fix each refused card, or move it to blocked with a gap row that states the rule it needs.
+
+Decisions for 1b (amendment 1):
+
+- `_` marks a binding as unused on purpose, and is allowed **only where the grammar requires a name**:
+  binders whose position is mandatory, such as the object named by a trigger pattern
+  (`(dies _x (is this))`). The owner has the final word on the `_` syntax.
+- An unused `let`, `choose` or `as` binding stays a hard error with no marker: remove the binding.
+- Before proposing the syntax, report real counts, separately: unused bindings in positions where a name
+  is mandatory, and unused optional bindings. **Stop for the owner's decision there.**
+
+Decisions for 1d:
+
+- Separate what the rules define from what is a gap. Some no-ops are exactly what the Comprehensive Rules
+  say (transforming a permanent that isn't double-faced, 701.27d; a spell whose only target is now
+  illegal, 608.2b). The class to refuse is "no effect where the Comprehensive Rules say there should be
+  one".
+- Audit every compiled form and every option that can be a no-op, and tag each: a rules-defined no-op
+  (kept, rule cited), or a gap (made to work everywhere, or refused at load time with a reason).
+
+Past instances, for understanding only: an X that compiled to 0; a definition that took a player and
+ignored it; an option that worked on stack abilities but not on mana abilities.
+
+### Step 2. Resolve every way the corpus says one text two ways
+
+Rerun the two-ways scan in the background. Its list is a lower bound: it finds identical Oracle texts
+only; texts worded differently that should share code need step 3 first.
+
+- **Different meaning:** for every Oracle text converted with code of different meaning, decide which is
+  right from the Comprehensive Rules and the rulings, fix every card using the wrong version, and add a
+  scenario that tells the two apart.
+- **Same meaning, different form:** for every such pair, say whether one form makes another redundant.
+  Propose the merges with their codemods; don't apply them.
+
+Report the full lists, not a sample.
+
+### Checkpoint A (after steps 1 and 2)
+
+Report briefly:
+
+- cards refused by each new check, and why;
+- the list of context-dependent forms and what was done with each;
+- how each conflict was resolved;
+- proposals waiting for the owner.
+
+Then wait for the owner's go before phase 2.
+
+## Phase 1 (alongside phase 2, once Checkpoint A is approved)
+
+### Step 3. Mechanical equivalence
+
+Make IR comparison ignore argument order wherever order doesn't change meaning. Never reorder
+instructions where order matters (608.2c). First propose the list of forms treated as order-free, and
+wait for approval. The proposal also lists, separately, binding a value with `let` against reading it
+inline (seen in the blind checks: 20 of 61 pairs differed in IR, all meaning the same). Then recompare
+every blind pair on record and report how many differences remain and why.
+
+### Step 4. Per-card verification record
+
+- A committed record with one row per card per check run: card, date, commit, kernel commit, language
+  version, the card's normal-form hash, check (gate / blind / scenario / xmage / audit), result, error
+  class, tokens, batch. Propose the file format and the error-class list before writing it.
+- **The language version is derived, not numbered** (amendment 2): a hash of the normal form from step 3
+  in a stable serialization (not the IR's derived `Debug` text, so a change in how the IR is represented
+  doesn't look like a change in meaning). A card's own hash says whether its meaning changed; the corpus
+  version is a hash of the prelude's compiled definitions and the form signature table. Formatting-only
+  rewrites change neither.
+- **Every row records the kernel commit.** A kernel change can change a card's meaning without changing
+  its IR. Rows older than a kernel change to code that a card's forms depend on are stale for the audit.
+  If forms can't be mapped to kernel code precisely, propose the approximation to use.
+- Backfill everything already known. From then on every batch and every check writes its rows. Nothing
+  about verification may live only in uncommitted folders or in prose.
+
+### Step 5. Baseline audit
+
+Choose 100 cards at random from playable cards with no blind check and no scenario on record; record the
+seed. Run the full process on each (blind translation, plus scenarios written from the Oracle text,
+rulings and rules only). Report the cards found wrong, each with its error class and rule, and the error
+rate with a rough interval. Fix the wrong cards; for each error class found, say whether a compile-time
+or load-time check could refuse it. That rate is the baseline for phase 2's stop rule. Expected cost:
+about 1.3–1.5M tokens (12–15k per card written, checks included).
+
+### Step 6. Runtime invariants
+
+In a checked build used by the random games in `check.sh`, assert after every action:
+
+- cards are conserved across zones;
+- state-based actions reach a fixed point;
+- every player reference resolves to a player still in the game;
+- a reference whose object changed zones is either read through the last-known-information or
+  new-object forms (`was`, `new-object`; 608.2h, 400.7) or found illegal through the target-legality path
+  (608.2b), and is never read as if it were the new object.
+
+Propose any further invariants the Comprehensive Rules justify. Report the time added to `check.sh`, and
+every violation found with a seed that reproduces it.
+
+### Step 7. Classify the gaps
+
+Fill the cost class of every open gap row (prelude / ir-form / kernel / card-model). Report counts per
+class and the cards each class blocks.
+
+### Step 8. Smaller fixes
+
+- **8a.** Scenarios can state which player makes each choice, for any number of players.
+- **8b.** Write down in `docs/` that the paper's per-family form counts were IR enum variant counts, and
+  give the real breakdown (from `docs/language-reference.md`: 423 compiled forms + 137 prelude
+  definitions = 560).
+
+## Phase 2: the final leg
+
+**Order:**
+
+1. cards in decklists the owner provides, if any;
+2. then by Commander play (Scryfall `edhrec_rank`, ascending; cards with no rank last).
+
+Build gap pieces in order of the cards they unlock, weighted by play rank. Propose the weighting before
+using it.
+
+**Batch protocol (about 100 cards a batch):**
+
+- conversion, a blind check on about 15% of the batch, scenarios;
+- every result goes into the verification record;
+- every new gap gets a row with its cost class.
+
+**Stop rule:** if the blind check or scenarios in one batch find more than
+max(2 × baseline rate × batch size, 3) wrong cards, stop converting. Classify the errors and propose a
+compile-time or load-time check that would refuse the class (not the cards). While waiting for the owner,
+phase 1 steps may continue, but no new conversion. A new class of error gets a check, not more review.
+
+**Checkpoint B** (after the first 5 batches, then every ~1,000 cards), five to ten lines plus tables, no
+narrative:
+
+- cards written / blocked / refused;
+- tokens per card written, including checks;
+- error rate against the baseline, by error class;
+- new gaps by cost class;
+- top 10 open gaps weighted by play rank;
+- proposals waiting.
+
+## Not in this plan
+
+An explicit binding-time field in the IR, and a second model family. Bring them up only if phase 2's
+error data shows timing errors that the phase 0 checks can't catch.

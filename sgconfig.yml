@@ -1,4 +1,4 @@
-# ast-grep's project config: the card language as a custom language (toolchain step 3, docs/ROADMAP.md).
+# ast-grep's project config: the card language as a custom language (toolchain step 3, docs/archive/ROADMAP-to-2026-12-01.md).
 # The grammar is tools/tree-sitter-card; scripts/card-grammar.sh compiles it into the library below.
 # ast-grep run --lang card -p '(dies $X (is this))' cards/oracle
 customLanguages:

@@ -8,7 +8,9 @@ the rules but no card.
 
 | Question | Read |
 |---|---|
-| What is being worked on, what is open, how work is ordered | `docs/ROADMAP.md` |
+| What is being worked on now: the plan of record and its status | `docs/MASTER_PLAN.md` (the final leg; read it first) |
+| Where the project is, open items outside the plan, how work is ordered | `docs/ROADMAP.md` |
+| What is implemented, with evidence (2026-12-01) | `docs/reports/2026-12-01-implementation-facts.md` |
 | How the engine is designed (cited from code by section: "v0.5 §5.3.2") | `docs/architectures/v0.5.md` |
 | How the card language is designed (cited as "ir-v2 §6") | `docs/architectures/ir-v2.md` |
 | Where a piece of code lives | `docs/code-map.md` (generated: `python3 -I scripts/code-map.py`) |
@@ -51,7 +53,14 @@ renumber or delete a section; add to it or mark it.
   `docs/corpus/problematic-cards.md`. Don't build or convert them.
 - **Don't put the owner's name, email or project details into requests to outside services.**
 - After a batch of cards or a new construct, regenerate the coverage numbers
-  (`python3 -I scripts/coverage-map.py`) and update `docs/ROADMAP.md` if an item there closed.
+  (`python3 -I scripts/coverage-map.py`), update the Status table of `docs/MASTER_PLAN.md`, and update
+  `docs/ROADMAP.md` if an item there closed.
+- **Fix classes, not cards.** A fix lives in the compiler, kernel or prelude, never keyed to a card name or
+  a gap id: `rg -i` for any card name or gap id you touched must find nothing new under `crates/`.
+- **A number comes with the query or command that produced it.** Anything expected to take more than
+  about a minute runs in the background; a command suddenly much slower than usual means stop and look.
+- **Design decisions are the owner's.** Where a plan says "propose" (a syntax, a file format, a name),
+  stop and ask; don't pick silently.
 
 ## Searching and editing
 
@@ -67,14 +76,18 @@ renumber or delete a section; add to it or mark it.
   skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it parses each Bash
   command and refuses programs not on its list, `rg` over code or cards, shell reads and edits of
   source files, heredocs into files and inline programs (`python3 -c`, `python3 - <<EOF`: Write a
-  script to the scratchpad and run it), unless the command carries a `# why: <reason>`; at the start of a session, after a summary and for each subagent it
+  script to the scratchpad and run it). A `# why: <reason>` comment excuses only a search (LSP can
+  fail) or a program not on its list, never a read, an edit or an inline program (Read, Edit, Write and
+  a scratchpad script always can). At the start of a session, after a summary and for each subagent it
   says to load the LSP tool, which is deferred (ToolSearch `select:LSP`).
 
 ## Writing documents
 
 - A plan, an opinion or a report is dated and becomes a record once acted on: move it to
-  `docs/archive/` then, and carry what still holds into `docs/ROADMAP.md` or the design docs.
-- Don't add a second place that says what the plan is. `docs/ROADMAP.md` is the only one.
+  `docs/archive/` then, and carry what still holds into `docs/MASTER_PLAN.md`, `docs/ROADMAP.md` or the
+  design docs. Session reports stay in `docs/reports/` as dated records.
+- The plan is in one place: `docs/MASTER_PLAN.md` says what is being worked on; `docs/ROADMAP.md` says
+  where the project is and what is open outside it, and points to the plan. Don't add a third place.
 - A form of the card language is documented where it is compiled: `//:` lines above its arm in
   `crates/tcg-lang/src/compile/` (shape, then meaning with its rules; `scripts/lang-ref.py`
   explains the convention). The gate requires it for the families already complete, and

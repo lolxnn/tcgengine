@@ -1,4 +1,4 @@
-//! Strict options (toolchain step 1, `docs/ROADMAP.md`): a form given an option it doesn't know must
+//! Strict options (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`): a form given an option it doesn't know must
 //! not compile. A card whose misspelled option was silently ignored compiles and says something
 //! else than its Oracle text (P1).
 //!

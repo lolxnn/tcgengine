@@ -1,5 +1,5 @@
 //! The tree-sitter grammar (`tools/tree-sitter-card`) reads every file as `tcg-lang`'s reader does
-//! (toolchain step 3, `docs/ROADMAP.md`): the same lists, strings and comments at the same byte
+//! (toolchain step 3, `docs/archive/ROADMAP-to-2026-12-01.md`): the same lists, strings and comments at the same byte
 //! ranges, and no syntax error, over every card, scenario and the prelude. The grammar is what ast-grep
 //! (`sgconfig.yml`) and editors parse `.card` and `.sx` files with, so a difference would make a
 //! structural search miss or invent a form.

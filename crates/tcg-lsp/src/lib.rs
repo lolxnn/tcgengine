@@ -1,4 +1,4 @@
-//! A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the
+//! A language server for the card language (toolchain step 4, `docs/archive/ROADMAP-to-2026-12-01.md`): `.card` cards and the
 //! prelude, `.sx` scenarios. It answers from the compiler's own data, so what it says is what the
 //! compiler does:
 //! - diagnostics: the compiler's errors (shape errors with "did you mean" included);

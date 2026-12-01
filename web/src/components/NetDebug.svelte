@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The lobby's connection panel, a development aid to be removed (docs/ROADMAP.md, online play E): how this
+  // The lobby's connection panel, a development aid to be removed (docs/ROADMAP.md, "Online play for friends"): how this
   // page reaches each player (direct or TURN, both chosen candidates, round trip), everyone's public address
   // as the server saw it, and what failed. Shown by components/Online.svelte; nothing else depends on it.
   import { m } from '#lib/paraglide/messages.js';

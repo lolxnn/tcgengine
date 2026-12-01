@@ -1,6 +1,6 @@
 /**
  * The card language's surface syntax (`.card` cards and the prelude, `.sx` scenarios), for editors and
- * ast-grep (toolchain step 3, docs/ROADMAP.md). It reads exactly what `crates/tcg-lang/src/reader.rs`
+ * ast-grep (toolchain step 3, docs/archive/ROADMAP-to-2026-12-01.md). It reads exactly what `crates/tcg-lang/src/reader.rs`
  * reads: lists, strings with `\` escapes, `;` comments to the end of the line, and atoms (any run of
  * characters up to whitespace, a parenthesis, `"` or `;`). A gate test checks that the two agree on
  * every file. Atoms are told apart for highlighting and patterns: keywords (`:up-to`), mana

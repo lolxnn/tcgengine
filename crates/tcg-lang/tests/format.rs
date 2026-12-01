@@ -1,4 +1,4 @@
-//! The formatter keeps every file's meaning (toolchain step 5, `docs/ROADMAP.md`): over every card,
+//! The formatter keeps every file's meaning (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): over every card,
 //! scenario and the prelude, the formatted text reads back to the same forms (so the same compiled
 //! IR), with the same comments in the same order owned by the same forms, and formatting it again
 //! changes nothing. The IR hashes can't see comments, so the comments are checked here.

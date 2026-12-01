@@ -84,7 +84,7 @@ pub struct Comment {
 }
 
 /// The forms and every comment. With the source, the forms' spans and the comments' spans cover every
-/// byte that isn't whitespace: nothing of the file is lost (toolchain step 1, `docs/ROADMAP.md`).
+/// byte that isn't whitespace: nothing of the file is lost (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
 pub fn read_with_comments(src: &str) -> Result<(Vec<Sx>, Vec<Comment>), ReadError> {
     let mut comments = Vec::new();
     let forms = read_inner(src, Some(&mut comments))?;

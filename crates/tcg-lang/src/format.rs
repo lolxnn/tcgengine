@@ -1,4 +1,4 @@
-//! The card language's formatter (toolchain step 5, `docs/ROADMAP.md`): one canonical layout for
+//! The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for
 //! `.card`, `.sx` and the prelude, so that diffs show changes of meaning only and a rewrite can be printed
 //! instead of patched.
 //!
