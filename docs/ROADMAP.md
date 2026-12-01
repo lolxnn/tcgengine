@@ -148,6 +148,9 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs
   `(was X PRED)`. Death's Caress is the likely case.
 - `hidden` keeps only one ability per name; a second with the same name is dropped.
+- The kernel's `enters_trigger` (107.3m) takes any trigger on a move to the battlefield as the
+  permanent's own enters trigger, so another creature entering would read the spell's X; the compiler
+  refuses such a card since step 1a (2026-12-01), so no card reaches it. Make the kernel match.
 - Prelude hygiene renames a name a definition binds only right after a form's head (`(choose c …)`):
   the name in a pair option (`:source (s …)`, `:to-player (p …)`) isn't renamed, so it could capture a
   caller's name of the same spelling (found 2026-12-01 in step 1b, the Ring's emblem; no card hit).

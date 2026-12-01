@@ -721,7 +721,103 @@ pub fn compile_card(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
     if card.colors.is_empty() && card.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "devoid")) {
         card.colors = vec![mods::COLORLESS];
     }
+    x_is_set(&card, form)?;
     Ok(card)
+}
+
+/// Whether compiled IR mentions X: the expression `Expr::X`, or an {X} in a mana cost. Read from the
+/// derived `Debug` text, as the card hash is: `X` as a word outside a string is only `Expr::X` (a string
+/// may say "+X/+X"), and a mana cost prints its field `, x: N` (other fields end in x, as `max`).
+fn mentions_x<T: core::fmt::Debug>(t: &T) -> bool {
+    let debug = format!("{t:?}");
+    // The text outside strings.
+    let (mut s, mut in_str, mut escaped) = (String::with_capacity(debug.len()), false, false);
+    for c in debug.chars() {
+        match (in_str, escaped, c) {
+            (true, false, '\\') => escaped = true,
+            (true, false, '"') | (false, _, '"') => in_str = !in_str,
+            (true, ..) => escaped = false,
+            (false, ..) => s.push(c),
+        }
+    }
+    // `ExileX`: "exile X cards" as a cost, whose number announces X (601.2b).
+    s.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| w == "X" || w == "ExileX")
+        || s.match_indices(", x: ").any(|(i, _)| s[i + 5..].starts_with(|c: char| c.is_ascii_digit() && c != '0'))
+}
+
+/// 107.3 (MASTER_PLAN step 1a): an X with nothing that sets it. The kernel reads such an X as 0, so the
+/// card would compile and do nothing where its text says "X". X is set, for:
+/// - a spell, by an {X} or X in its mana cost or its other costs (107.3a), the header's included;
+/// - an activated ability, by its own cost only (107.3k: a permanent's X is 0, 107.3m);
+/// - a trigger on entering the battlefield, an enters replacement, and a trigger on being cast, by the
+///   spell's X (107.3m; the kernel's `enters_trigger`), when the card has an X in a cost;
+/// - a delayed trigger or an effect, by the spell or ability that created it (107.3n, 611.2d): they're
+///   inside its program, so it is that program that must have X;
+/// - a gained ability (hidden or granted), by itself only (107.3j).
+///
+/// Anything else that reads X is refused. A keyword's arguments are left to the keyword (its X, as
+/// suspend's or kicker's, is a cost the kernel announces).
+fn x_is_set(card: &CardDef, form: &Sx) -> Result<(), Error> {
+    let card_x = card.mana_cost.as_ref().is_some_and(|m| m.x > 0)
+        || card.abilities.iter().any(|a| match a {
+            Ability::AdditionalCost(c) => mentions_x(c),
+            Ability::Keyword(_, args) => mentions_x(args),
+            _ => false,
+        });
+    // Its own entering (107.3m: "its" enters trigger), or its own casting, triggering from the stack
+    // (the ability's source is then the spell, whose X it reads).
+    let enters_or_cast = |p: &EventPattern, o: &TriggerOpts| {
+        let itself = matches!(&p.object_pred, Some(Pred::Is(e)) if **e == Expr::This);
+        itself
+            && ((p.kind == EventKind::Move && p.to == Some(ZoneName::Battlefield))
+                || (p.kind == EventKind::Cast && o.zone == Some(ZoneName::Stack)))
+    };
+    // An enters replacement (107.3m), or the card's own costs to cast it (an alternative or optional
+    // cost: 107.3a, it is paid as the spell is cast).
+    let enters_replacement = |r: &Rule| match r {
+        Rule::Replace { pattern, .. } => pattern.kind == EventKind::Move && pattern.to == Some(ZoneName::Battlefield),
+        Rule::Affect { mods, .. } => mods
+            .iter()
+            .filter(mentions_x)
+            .all(|m| matches!(m, Mod::AltCost { .. } | Mod::AltCostNamed { .. } | Mod::OptionalCost { .. })),
+        _ => false,
+    };
+    fn unset(
+        a: &Ability,
+        card_x: bool,
+        enters_or_cast: &dyn Fn(&EventPattern, &TriggerOpts) -> bool,
+        enters_replacement: &dyn Fn(&Rule) -> bool,
+    ) -> Option<&'static str> {
+        match a {
+            Ability::Spell(p) => (mentions_x(p) && !card_x && !mentions_x(&p.header.additional_cost))
+                .then_some("a spell with no X in its costs"),
+            Ability::Activated { cost, program, .. } => (mentions_x(program) && !mentions_x(cost))
+                .then_some("an activated ability with no X in its cost (107.3k)"),
+            Ability::Triggered { pattern, program, opts } => (mentions_x(program) || mentions_x(pattern))
+                .then_some(())
+                .filter(|()| !(card_x && enters_or_cast(pattern, opts)))
+                .map(|()| "a triggered ability other than the enters or cast trigger of a card with X (107.3m)"),
+            Ability::Static { rules, .. } => rules
+                .iter()
+                .any(|r| mentions_x(r) && !(card_x && enters_replacement(r)))
+                .then_some("a static ability: a permanent's X is 0 (107.3m)"),
+            Ability::OpeningHand(p) => mentions_x(p).then_some("an opening-hand action"),
+            Ability::Enchant(p) => mentions_x(p).then_some("what an Aura can enchant"),
+            Ability::EnchantPlayer(e) => mentions_x(e).then_some("which players an Aura can enchant"),
+            // 107.3j: a gained ability's X is its own.
+            Ability::Hidden(a) => unset(a, false, enters_or_cast, enters_replacement),
+            Ability::AdditionalCost(_) | Ability::Keyword(..) => None,
+        }
+    }
+    match card.abilities.iter().find_map(|a| unset(a, card_x, &enters_or_cast, &enters_replacement)) {
+        None => Ok(()),
+        Some(why) => err(
+            form,
+            format!(
+                "X is set by nothing in {why}: it would read 0. Bind the value the text defines (`let`), or put the X in a cost (107.3)"
+            ),
+        ),
+    }
 }
 
 fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {

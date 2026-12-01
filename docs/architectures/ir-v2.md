@@ -566,6 +566,14 @@ other keywords no catalog card needs are gated.
    dropped without a word. The exceptions are the keywords whose arguments a kernel procedure reads from
    the keyword itself (`KERNEL_READS_ARGS`: kicker and morph costs, the deck limit), each listed with
    where it is read (`prelude::unmentioned`).
+10. **X is set by something** (2026-12-01, `docs/MASTER_PLAN.md` step 1a): the kernel reads an X no cost
+    announced as 0, so a card reading X refers to one of these, or is refused: for a spell, an X in its
+    mana cost or other costs (107.3a; an additional cost "exile X cards", an alternative cost); for an
+    activated ability, its own cost (107.3k); for the card's own enters trigger, an enters replacement
+    or a "when you cast this spell" trigger, the spell's X (107.3m); a delayed trigger or an effect
+    inherits the X of the program that created it (107.3n, 611.2d); a gained ability has only its own
+    (107.3j). A value the text defines ("where X is …") is a `let` (`compile::x_is_set`; tests
+    `crates/tcg-lang/tests/x_defined.rs`).
 
 ---
 

@@ -12,7 +12,7 @@ amendments. This file merges all three; where they differ, this file wins.
 
 | Step | State | Notes |
 |---|---|---|
-| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1b and 1c built 2026-12-01 (every name read, `_`; every parameter used); next 1a, then 1d |
+| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1a, 1b, 1c built 2026-12-01 (X set by something: 0 corpus cards refused; every name read, `_`; every parameter used); next 1d |
 | Phase 0, step 2: one text said two ways | not started | |
 | Checkpoint A | — | wait for the owner's go before phase 2 |
 | Phase 1, steps 3–8 | not started | may run alongside phase 2 once Checkpoint A is approved |
