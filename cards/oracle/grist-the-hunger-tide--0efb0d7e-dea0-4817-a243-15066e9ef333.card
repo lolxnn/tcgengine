@@ -14,9 +14,9 @@
   ; milled an Insect card: the Insect cards of yours that left your library during it. A milled
   ; card is found where it went, 701.17c; Grist is an Insect card off the battlefield.)
   (loyalty-ability +1
-    (let before (this-turn (moves c (and (subtype insect) (owned-by you)) :from library)))
+    (let before (this-turn (moves _ (and (subtype insect) (owned-by you)) :from library)))
     (for-each i (+ 1 (count (cards-in you library)))
-      (if (= (this-turn (moves c (and (subtype insect) (owned-by you)) :from library))
+      (if (= (this-turn (moves _ (and (subtype insect) (owned-by you)) :from library))
           (+ before (- i 1)))
         (create-tokens 1
           (token "Insect" (types creature) (subtypes insect) (colors black green) (pt 1 1)))

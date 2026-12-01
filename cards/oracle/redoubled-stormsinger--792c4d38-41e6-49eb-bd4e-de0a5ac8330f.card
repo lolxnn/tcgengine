@@ -7,7 +7,7 @@
   ; First strike
   (keyword first-strike)
   ; Whenever this creature attacks, for each creature token you control that entered this turn, create a tapped and attacking token that's a copy of that token. At the beginning of the next end step, sacrifice those tokens.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as a
       (together
         (for-each k (permanents (and creature token (controlled-by you) (arrived-this-turn)))

@@ -9,27 +9,10 @@ pub(super) fn mana(x: &Sx) -> Result<ManaCost, Error> {
 }
 
 pub(super) fn program(items: &[Sx], _extra: Option<()>, prelude: &Prelude) -> Result<Program, Error> {
-    let mut cx = Cx {
-        prelude,
-        names: Vec::new(),
-        kinds: Vec::new(),
-        fresh: 0,
-        depth: 0,
-        nest: 0,
-        one_of: false,
-        modes_any: false,
-        as_enters: false,
-        modes_any_if: None,
-        modes_count: None,
-        modes_up_to: None,
-        entwine: false,
-        it: None,
-        hidden: HashMap::new(),
-        shares: Vec::new(),
-        modes: None,
-        mode_targets: Vec::new(),
-    };
-    program_in(items, &mut cx)
+    let mut cx = Cx::new(prelude, HashMap::new());
+    let p = program_in(items, &mut cx)?;
+    cx.unread()?;
+    Ok(p)
 }
 
 /// (target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q | :divide-evenly Q]
@@ -106,7 +89,7 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         }
         None => Vec::new(),
     };
-    let bind = cx.bind(name, if max == 1 && min == 1 { one } else { many }, BindKind::Live);
+    let bind = cx.bind_name(&l[1], if max == 1 && min == 1 { one } else { many }, BindKind::Live, Blank::Refused)?;
     let shares = divide.as_ref().map(|_| {
         let s = cx.bind(&format!("{name}%shares"), Ty::Int, BindKind::Result);
         cx.shares.push((bind, s));
@@ -185,27 +168,10 @@ pub(super) fn program_in(items: &[Sx], cx: &mut Cx) -> Result<Program, Error> {
 
 /// A cost outside any ability, with no name in scope (a bestow cost, 702.103a).
 pub(super) fn constant_cost(x: &Sx, prelude: &Prelude) -> Result<Cost, Error> {
-    let mut cx = Cx {
-        prelude,
-        names: Vec::new(),
-        kinds: Vec::new(),
-        fresh: 0,
-        depth: 0,
-        nest: 0,
-        one_of: false,
-        modes_any: false,
-        as_enters: false,
-        modes_any_if: None,
-        modes_count: None,
-        modes_up_to: None,
-        entwine: false,
-        it: None,
-        hidden: HashMap::new(),
-        shares: Vec::new(),
-        modes: None,
-        mode_targets: Vec::new(),
-    };
-    cost(x, &mut cx)
+    let mut cx = Cx::new(prelude, HashMap::new());
+    let c = cost(x, &mut cx)?;
+    cx.unread()?;
+    Ok(c)
 }
 
 pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
@@ -252,7 +218,7 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 }
                 let (power, t) = expr(n, cx)?;
                 expect(n, t, &[Ty::Int], "a number")?;
-                let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
+                let bind = cx.bind_name(name, Ty::Objects, BindKind::Live, Blank::Allowed)?;
                 c.parts.push(CostPart::TapPower { bind, from, power });
             }
             //: (given COST)
@@ -375,13 +341,14 @@ pub(super) fn cost(x: &Sx, cx: &mut Cx) -> Result<Cost, Error> {
                 }
                 // (exile-from NAME SET :count x): X announced as the spell is cast (601.2b).
                 if k == "exile-from" && named.get("count").copied().flatten().and_then(Sx::atom) == Some("x") {
-                    let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Live);
+                    let bind = cx.bind_name(name, Ty::Objects, BindKind::Live, Blank::Allowed)?;
                     c.parts.push(CostPart::ExileX { bind, from });
                     continue;
                 }
                 let n = count(cx)?;
                 // 608.2h: what was paid is read through last known information (Fling).
-                let bind = cx.bind(atom(name, "name")?, if n == 1 { Ty::Object } else { Ty::Objects }, BindKind::Live);
+                let bind =
+                    cx.bind_name(name, if n == 1 { Ty::Object } else { Ty::Objects }, BindKind::Live, Blank::Allowed)?;
                 c.parts.push(match k {
                     //: (sacrifice NAME SET [:count N])
                     //: Sacrifice N permanents (default 1, a literal number) the payer chooses from SET (701.21a).
@@ -581,7 +548,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Stmt::May { .. } | Stmt::Pay { .. } => (Ty::Bool, BindKind::Result),
                 _ => return err(inner, "`as` binds a verb, may, pay, together or for-each"),
             };
-            let bind = cx.bind(atom(name, "name")?, ty, kind);
+            let bind = cx.bind_name(name, ty, kind, Blank::Refused)?;
             Stmt::As { bind, stmt: Box::new(s) }
         }
         //: (let NAME EXPR)
@@ -590,7 +557,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let [name, e] = pos[..] else { return err(x, "(let NAME EXPR)") };
             let (expr, ty) = expr(e, cx)?;
             let kind = if matches!(ty, Ty::Object | Ty::Objects) { BindKind::Live } else { BindKind::Result };
-            let bind = cx.bind(atom(name, "name")?, ty, kind);
+            let bind = cx.bind_name(name, ty, kind, Blank::Refused)?;
             Stmt::Let { bind, expr }
         }
         //: (choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])
@@ -621,7 +588,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 _ => return err(x, ":count and :up-to are exclusive"),
             };
             let total = total_option(&named, x, cx)?;
-            let bind = cx.bind(atom(name, "name")?, if one { Ty::Object } else { Ty::Objects }, BindKind::Live);
+            let bind =
+                cx.bind_name(name, if one { Ty::Object } else { Ty::Objects }, BindKind::Live, Blank::Refused)?;
             Stmt::Choose {
                 bind,
                 from,
@@ -658,7 +626,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: be a number N: N times, NAME counting from 1. `as` binds the objects the body yields.
         "for-each" => {
             let (name, set) = match l {
-                [_, n, s, ..] => (atom(n, "name")?, s),
+                [_, n, s, ..] => (n, s),
                 _ => return err(x, "(for-each NAME SET BODY…)"),
             };
             let (over, ty) = expr(set, cx)?;
@@ -672,7 +640,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             };
             let body_items: Vec<Sx> = l[3..].to_vec();
             cx.scoped(|cx| {
-                let bind = cx.bind(name, elem, if elem == Ty::Object { BindKind::Live } else { BindKind::Result });
+                let kind = if elem == Ty::Object { BindKind::Live } else { BindKind::Result };
+                let bind = cx.bind_name(name, elem, kind, Blank::Allowed)?;
                 Ok(Stmt::ForEach { bind, over, body: block(&body_items, cx)? })
             })?
         }
@@ -731,7 +700,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 Some(p) => return err(p, ":of is for choose-card-name"),
                 None => None,
             };
-            let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
+            let bind = cx.bind_name(name, Ty::Int, BindKind::Result, Blank::Refused)?;
             Stmt::ChooseValue { bind, domain, by, of }
         }
         //: (choose-one [:one-or-more | :one-or-more-if COND | :up-to N | [:count N] [:entwine]] (mode (target …)… BODY…) …)
@@ -945,7 +914,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             } else {
                 Expr::Int(options.len() as i64 - 1)
             };
-            let bind = cx.bind(atom(name, "name")?, Ty::Int, BindKind::Result);
+            let bind = cx.bind_name(name, Ty::Int, BindKind::Result, Blank::Refused)?;
             // `:counters-of OBJ I`: the number is of the object's kind of counters number I (shown with the choice).
             let counters = match (named.get("counters-of").copied().flatten(), pos.get(1)) {
                 (Some(o), Some(i)) => {
@@ -977,7 +946,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 }
                 None => Expr::Int(1),
             };
-            let bind = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Moved);
+            let bind = cx.bind_name(name, Ty::Objects, BindKind::Moved, Blank::Refused)?;
             Stmt::ChooseRandom { bind, from, count }
         }
         //: (cascade-actions PLAYER EXILED)
@@ -998,7 +967,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let [name, set] = pos[..] else { return err(x, "(choose-random-player NAME PLAYERS)") };
             let (from, t) = expr(set, cx)?;
             expect(set, t, &[Ty::Players], "players")?;
-            let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
+            let bind = cx.bind_name(name, Ty::Player, BindKind::Result, Blank::Refused)?;
             Stmt::ChooseRandomPlayer { bind, from }
         }
         //: (choose-player NAME PLAYERS :by P)
@@ -1008,7 +977,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let (from, t) = expr(set, cx)?;
             expect(set, t, &[Ty::Players], "players")?;
             let by = named_expr(&named, "by", x, cx, &[Ty::Player])?;
-            let bind = cx.bind(atom(name, "name")?, Ty::Player, BindKind::Result);
+            let bind = cx.bind_name(name, Ty::Player, BindKind::Result, Blank::Refused)?;
             Stmt::ChoosePlayer { bind, from, by }
         }
         //: (choose-new-targets SPELL [:by P])

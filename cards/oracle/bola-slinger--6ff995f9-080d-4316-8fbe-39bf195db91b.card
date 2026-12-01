@@ -7,6 +7,6 @@
   ; Backup 1
   ; Whenever this creature attacks, tap target artifact or creature an opponent controls.
   (backup 1
-    (triggered (attacks x (is this))
+    (triggered (attacks _ (is this))
       (target t (permanents (and (or artifact creature) (controlled-by (opponents)))))
       (tap t))))

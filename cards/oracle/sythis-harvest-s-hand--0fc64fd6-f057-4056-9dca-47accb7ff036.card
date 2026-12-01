@@ -6,6 +6,6 @@
   (subtypes nymph)
   (pt 1 2)
   ; Whenever you cast an enchantment spell, you gain 1 life and draw a card.
-  (triggered (casts s enchantment :by you)
+  (triggered (casts _ enchantment :by you)
     (gain-life you 1)
     (draw you 1)))

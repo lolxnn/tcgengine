@@ -8,4 +8,4 @@
   ; You may play an additional land on each of your turns.
   (static (affect you (extra-land-drops 1)))
   ; Landfall — Whenever a land you control enters, you may draw a card.
-  (triggered (enters x (and land (controlled-by you))) (may :by you (draw you 1))))
+  (triggered (enters _ (and land (controlled-by you))) (may :by you (draw you 1))))

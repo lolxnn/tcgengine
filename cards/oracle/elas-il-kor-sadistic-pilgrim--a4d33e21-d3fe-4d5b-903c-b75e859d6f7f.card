@@ -8,7 +8,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever another creature you control enters, you gain 1 life.
-  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1))
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1))
   ; Whenever another creature you control dies, each opponent loses 1 life.
-  (triggered (dies x (and creature other (controlled-by you)))
+  (triggered (dies _ (and creature other (controlled-by you)))
     (together (for-each p (opponents) (lose-life p 1)))))

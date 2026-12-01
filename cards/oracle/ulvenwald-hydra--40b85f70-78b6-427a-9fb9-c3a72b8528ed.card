@@ -11,7 +11,7 @@
       (cda-pt (count (permanents (and land (controlled-by you))))
         (count (permanents (and land (controlled-by you)))))))
   ; When this creature enters, you may search your library for a land card, put it onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library land 1)
       (move c :to battlefield :tapped)

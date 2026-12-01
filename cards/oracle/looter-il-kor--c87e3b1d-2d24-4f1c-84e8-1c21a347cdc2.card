@@ -7,7 +7,7 @@
   ; Shadow (This creature can block or be blocked by only creatures with shadow.)
   (keyword shadow)
   ; Whenever this creature deals damage to an opponent, draw a card, then discard a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (opponents)))
     (draw you 1)
     (choose c (cards-in you hand) :by you)
     (discard c)))

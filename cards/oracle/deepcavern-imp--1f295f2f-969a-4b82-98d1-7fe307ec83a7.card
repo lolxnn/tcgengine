@@ -8,4 +8,4 @@
   (keyword flying)
   (keyword haste)
   ; Echo—Discard a card.
-  (keyword echo (cost (discard d (cards-in you hand)))))
+  (keyword echo (cost (discard _ (cards-in you hand)))))

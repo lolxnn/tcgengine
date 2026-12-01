@@ -5,6 +5,6 @@
   (subtypes crab)
   (pt 0 2)
   ; Landfall — Whenever a land you control enters, target player mills three cards. (They put the top three cards of their library into their graveyard.)
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (target p (players))
     (mill p 3)))

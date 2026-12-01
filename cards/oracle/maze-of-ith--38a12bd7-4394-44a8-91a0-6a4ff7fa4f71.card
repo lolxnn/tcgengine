@@ -5,5 +5,5 @@
   (activated (cost (tap))
     (target t (permanents (and creature attacking)))
     (untap t)
-    (effect :end-of-turn (prevent (dealt-damage :source (s (is t)) :combat))
-      (prevent (dealt-damage :to-object (o (is t)) :combat)))))
+    (effect :end-of-turn (prevent (dealt-damage :source (_ (is t)) :combat))
+      (prevent (dealt-damage :to-object (_ (is t)) :combat)))))

@@ -7,7 +7,7 @@
   ; Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)
   (keyword toxic 2)
   ; Whenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter.
-  (triggered (dealt-damage :source (s (and creature (has toxic) (controlled-by you)))
+  (triggered (dealt-damage :source (_ (and creature (has toxic) (controlled-by you)))
       :to-player (p (players))
       :combat)
     (put-counters p poison 1))

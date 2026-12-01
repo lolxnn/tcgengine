@@ -6,7 +6,7 @@
   (subtypes jace)
   (loyalty 4)
   ; If you would draw a card while your library has no cards in it, you win the game instead.
-  (static (replace (draws p you) :if (= (count (cards-in you library)) 0) (instead (win-game you))))
+  (static (replace (draws you) :if (= (count (cards-in you library)) 0) (instead (win-game you))))
   ; +1: Target player mills two cards. Draw a card.
   (loyalty-ability +1
     (target p (players))

@@ -9,7 +9,7 @@
   ; Damage can't be prevented.
   (static (affect (players) (damage-cant-be-prevented)))
   ; When this creature enters, it deals damage to each player equal to the number of nonbasic lands that player controls.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (together
       (for-each p (players)
         (damage this (count (permanents (and land (not (supertype basic)) (controlled-by p)))) p)))))

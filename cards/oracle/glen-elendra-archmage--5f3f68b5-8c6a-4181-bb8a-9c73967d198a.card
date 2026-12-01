@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; {U}, Sacrifice this creature: Counter target noncreature spell.
-  (activated (cost {U} (sacrifice s (permanents (is this))))
+  (activated (cost {U} (sacrifice _ (permanents (is this))))
     (target t (spells (not creature)))
     (counter t))
   ; Persist

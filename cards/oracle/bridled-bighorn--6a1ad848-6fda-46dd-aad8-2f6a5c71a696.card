@@ -7,7 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever this creature attacks while saddled, create a 1/1 white Sheep creature token.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (create-tokens 1 (token "Sheep" (types creature) (subtypes sheep) (colors white) (pt 1 1))))
   ; Saddle 2
   (keyword saddle 2))

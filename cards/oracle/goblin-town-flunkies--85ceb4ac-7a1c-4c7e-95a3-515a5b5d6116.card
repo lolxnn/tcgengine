@@ -7,4 +7,4 @@
   ; Haste
   (keyword haste)
   ; When this creature enters, amass Goblins 1.
-  (triggered (enters x (is this)) (amass you goblin 1)))
+  (triggered (enters _ (is this)) (amass you goblin 1)))

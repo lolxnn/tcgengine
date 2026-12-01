@@ -5,6 +5,6 @@
   (subtypes phyrexian horror)
   (pt 1 1)
   ; Sacrifice this creature: Put a -1/-1 counter on target creature.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t creature-permanent)
     (put-counters t -1/-1 1)))

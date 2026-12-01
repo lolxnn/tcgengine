@@ -8,5 +8,5 @@
   ; Enchant creature
   (enchant creature)
   ; Whenever enchanted creature deals damage to an opponent, you may draw a card.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (opponents)))
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (opponents)))
     (may :by you (draw you 1))))

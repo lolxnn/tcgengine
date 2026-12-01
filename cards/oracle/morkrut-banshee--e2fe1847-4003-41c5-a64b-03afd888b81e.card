@@ -6,6 +6,6 @@
   (pt 4 4)
   ; Morbid — When this creature enters, if a creature died this turn, target creature gets -4/-4
   ; until end of turn.
-  (triggered (enters x (is this)) :if (> (this-turn (dies d creature)) 0)
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0)
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt -4 -4)))))

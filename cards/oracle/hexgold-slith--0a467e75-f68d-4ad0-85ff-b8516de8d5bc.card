@@ -5,11 +5,11 @@
   (subtypes slith)
   (pt 2 1)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; Whenever this creature attacks, you may pay {E}{E}. If you do, it gains first strike until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as paid (pay (cost (pay-energy 2)) :by you :optional))
     (if paid (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))
   ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters this +1/+1 1)))

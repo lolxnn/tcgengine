@@ -9,6 +9,6 @@
   ; {3}{G}{G}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {3}{G}{G}{G}) (monstrosity 3))
   ; When this creature becomes monstrous, destroy target creature with flying an opponent controls.
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (target t (permanents (and creature (has flying) (controlled-by (opponents)))))
     (destroy t)))

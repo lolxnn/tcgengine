@@ -7,4 +7,4 @@
   ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
   (keyword trample)
   ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
-  (triggered (enters x (and land (controlled-by you))) (put-counters this +1/+1 1)))
+  (triggered (enters _ (and land (controlled-by you))) (put-counters this +1/+1 1)))

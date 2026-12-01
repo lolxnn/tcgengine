@@ -7,4 +7,4 @@
   ; Flying (This creature can't be blocked except by creatures with flying or reach.)
   (keyword flying)
   ; When this creature enters, you gain 3 life.
-  (triggered (enters x (is this)) (gain-life you 3)))
+  (triggered (enters _ (is this)) (gain-life you 3)))

@@ -5,6 +5,6 @@
   (subtypes human cleric)
   (pt 1 1)
   ; Whenever an artifact is put into a graveyard from the battlefield, you may have target opponent lose 1 life.
-  (triggered (moves x artifact :from battlefield :to graveyard)
+  (triggered (moves _ artifact :from battlefield :to graveyard)
     (target p (opponents))
     (may :by you (lose-life p 1))))

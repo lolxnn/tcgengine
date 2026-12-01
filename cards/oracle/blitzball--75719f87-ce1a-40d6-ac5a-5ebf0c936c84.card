@@ -6,9 +6,9 @@
   (activated (cost (tap)) (add-mana you (one-of W U B R G)))
   ; GOOOOAAAALLL! — {T}, Sacrifice this artifact: Draw two cards. Activate only if an opponent was dealt combat damage by a legendary creature this turn.
   ; (Whoever controls the legendary creature: ruling.)
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
-    :if (> (this-turn (dealt-damage :source (c (and creature (supertype legendary)))
-          :to-player (q (opponents))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    :if (> (this-turn (dealt-damage :source (_ (and creature (supertype legendary)))
+          :to-player (_ (opponents))
           :combat))
       0)
     (draw you 2)))

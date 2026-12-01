@@ -5,4 +5,4 @@
   (subtypes orc berserker)
   (pt 3 2)
   ; When this creature enters, the Ring tempts you.
-  (triggered (enters x (is this)) (the-ring-tempts-you)))
+  (triggered (enters _ (is this)) (the-ring-tempts-you)))

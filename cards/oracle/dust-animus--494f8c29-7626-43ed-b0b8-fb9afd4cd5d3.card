@@ -8,7 +8,7 @@
   (keyword flying)
   ; If you control five or more untapped lands, this creature enters with two +1/+1 counters and a lifelink counter on it.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (>= (count (permanents (and land untapped (controlled-by you)))) 5)
       (modify (with-counters +1/+1 2) (with-counters lifelink 1))))
   ; Plot {1}{W}

@@ -10,7 +10,7 @@
   (keyword first-strike)
   (keyword vigilance)
   ; Whenever Parhelion II attacks, create two 4/4 white Angel creature tokens with flying and vigilance that are attacking.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (create-tokens 2
       (token "Angel"
         (types creature)

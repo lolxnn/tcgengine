@@ -10,7 +10,7 @@
   ; You may cast Merfolk spells from the top of your library.
   (static (affect you (cast-from-top (subtype merfolk))))
   ; Whenever you cast a Merfolk spell, you may pay {1}. If you do, create a 1/1 blue Merfolk creature token.
-  (triggered (casts s (subtype merfolk) :by you)
+  (triggered (casts _ (subtype merfolk) :by you)
     (as paid (pay (cost {1}) :by you :optional))
     (if paid
       (create-tokens 1 (token "Merfolk" (types creature) (subtypes merfolk) (colors blue) (pt 1 1))))))

@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; This artifact enters with three charge counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 3))))
   ; {T}, Remove a charge counter from this artifact: Tap target artifact or creature.
   (activated (cost (tap) (remove-counters charge 1))
     (target t (permanents (or artifact creature)))

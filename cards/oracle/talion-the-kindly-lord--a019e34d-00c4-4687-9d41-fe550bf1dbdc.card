@@ -9,10 +9,10 @@
   (keyword flying)
   ; As Talion enters, choose a number between 1 and 10.
   (static
-    (replace (enters h (is this)) (as-enters (choose-number k :by you :max 9) (remember (+ k 1)))))
+    (replace (enters _ (is this)) (as-enters (choose-number k :by you :max 9) (remember (+ k 1)))))
   ; Whenever an opponent casts a spell with mana value, power, or toughness equal to the chosen number, that player loses 2 life and you draw a card.
   ; (The chosen number is at least 1: with none chosen, nothing equals it.)
-  (triggered (casts s
+  (triggered (casts _
       (or (and (mana-value >= 1) (mana-value = (chosen)))
         (and (power >= 1) (power = (chosen)))
         (and (toughness >= 1) (toughness = (chosen))))

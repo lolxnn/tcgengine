@@ -7,7 +7,7 @@
   (enchant (and creature (controlled-by you)))
   ; When this Aura enters, enchanted creature deals damage equal to its power to any other target.
   ; ("Other": other than the enchanted creature.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t
       (players-or (permanents (and (or creature planeswalker battle) (not (is (enchanted)))))))
     (let c (enchanted))

@@ -6,4 +6,4 @@
   (pt 1 1)
   ; Gathered Swarm — Whenever one or more tokens you control enter, put a +1/+1 counter on this
   ; creature.
-  (triggered (one-or-more (enters x (and token (controlled-by you)))) (put-counters this +1/+1 1)))
+  (triggered (one-or-more (enters _ (and token (controlled-by you)))) (put-counters this +1/+1 1)))

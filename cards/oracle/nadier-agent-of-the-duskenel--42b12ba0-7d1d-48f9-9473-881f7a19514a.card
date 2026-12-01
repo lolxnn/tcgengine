@@ -6,7 +6,7 @@
   (subtypes elf warrior)
   (pt 3 3)
   ; Whenever a token you control leaves the battlefield, put a +1/+1 counter on Nadier.
-  (triggered (moves x (and token (controlled-by you)) :from battlefield)
+  (triggered (moves _ (and token (controlled-by you)) :from battlefield)
     (put-counters this +1/+1 1))
   ; When Nadier leaves the battlefield, create a number of 1/1 green Elf Warrior creature tokens equal to its power.
   (triggered (moves x (is this) :from battlefield)

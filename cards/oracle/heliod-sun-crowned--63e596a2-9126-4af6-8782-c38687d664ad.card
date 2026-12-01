@@ -10,7 +10,7 @@
   ; As long as your devotion to white is less than five, Heliod isn't a creature.
   (static :if (< (devotion you white) 5) (affect this (remove-types creature)))
   ; Whenever you gain life, put a +1/+1 counter on target creature or enchantment you control.
-  (triggered (gains-life p you)
+  (triggered (gains-life you)
     (target t (permanents (and (or creature enchantment) (controlled-by you))))
     (put-counters t +1/+1 1))
   ; {1}{W}: Another target creature gains lifelink until end of turn.

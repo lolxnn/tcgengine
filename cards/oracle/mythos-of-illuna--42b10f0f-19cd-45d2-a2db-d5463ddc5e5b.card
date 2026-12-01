@@ -7,5 +7,5 @@
     (target t (permanents))
     (if (and (>= (mana-spent this red) 1) (>= (mana-spent this green) 1))
       (create-token-copy t
-        :except ((add-ability (triggered (enters x (is this)) :if (holds this creature) (target u (permanents (and creature (not (controlled-by you)))) :up-to 1) (for-each v u (fight this v))))))
+        :except ((add-ability (triggered (enters _ (is this)) :if (holds this creature) (target u (permanents (and creature (not (controlled-by you)))) :up-to 1) (for-each v u (fight this v))))))
       :else (create-token-copy t))))

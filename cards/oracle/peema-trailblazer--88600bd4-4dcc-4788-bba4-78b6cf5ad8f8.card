@@ -7,7 +7,7 @@
   ; Trample
   (keyword trample)
   ; Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (put-counters you energy n))
   ; Exhaust — Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control. (Activate each exhaust ability only once.)
   (activated (cost (pay-energy 6)) :exhaust

@@ -6,6 +6,6 @@
   ; Enchant permanent
   (enchant any)
   ; When this Aura enters, if enchanted permanent is tapped, untap it.
-  (triggered (enters e (is this)) :if (holds (enchanted) tapped) (untap (enchanted)))
+  (triggered (enters _ (is this)) :if (holds (enchanted) tapped) (untap (enchanted)))
   ; You control enchanted permanent.
   (static (affect (enchanted) (control you))))

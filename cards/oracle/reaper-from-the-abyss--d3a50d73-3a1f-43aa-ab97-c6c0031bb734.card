@@ -8,6 +8,6 @@
   (keyword flying)
   ; Morbid — At the beginning of each end step, if a creature died this turn, destroy target
   ; non-Demon creature.
-  (triggered (step-begins end) :if (> (this-turn (dies x creature)) 0)
+  (triggered (step-begins end) :if (> (this-turn (dies _ creature)) 0)
     (target t (permanents (and creature (not (subtype demon)))))
     (destroy t)))

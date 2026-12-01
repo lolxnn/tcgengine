@@ -6,9 +6,9 @@
   (subtypes human cleric)
   (pt 3 2)
   ; Woman Who Walked the Earth — When Martha Jones enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
-  (triggered (enters x (is this)) (investigate))
+  (triggered (enters _ (is this)) (investigate))
   ; Whenever you sacrifice a Clue, Martha Jones and up to one other target creature can't be blocked this turn.
-  (triggered (sacrificed s (and (subtype clue) (controlled-by you)))
+  (triggered (sacrificed _ (and (subtype clue) (controlled-by you)))
     (target t (permanents (and creature other)) :up-to 1)
     (effect :end-of-turn (affect this (unblockable)))
     (effect :end-of-turn (affect t (unblockable))))

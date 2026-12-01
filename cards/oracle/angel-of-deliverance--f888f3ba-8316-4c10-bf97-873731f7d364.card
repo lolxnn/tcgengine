@@ -8,7 +8,7 @@
   (keyword flying)
   ; Delirium — Whenever this creature deals damage, if there are four or more card types among cards in your graveyard, exile target creature an opponent controls.
   ; (Rulings: it triggers once however many things it damages at once.)
-  (triggered (one-or-more (dealt-damage :source (s (is this))))
+  (triggered (one-or-more (dealt-damage :source (_ (is this))))
     :if (>= (card-types-among (cards-in you graveyard)) 4)
     (target t (permanents (and creature (controlled-by (opponents)))))
     (exile t)))

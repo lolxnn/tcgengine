@@ -6,6 +6,6 @@
   (pt 2 2)
   ; When this creature dies, put a +1/+1 counter on target creature you control. If that creature
   ; is a Human, put two +1/+1 counters on it instead.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (if (holds t (subtype human)) (put-counters t +1/+1 2) :else (put-counters t +1/+1 1))))

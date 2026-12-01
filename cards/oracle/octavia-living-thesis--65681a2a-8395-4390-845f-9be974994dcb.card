@@ -11,9 +11,9 @@
   ; Ward {8}
   (keyword ward {8})
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, target creature has base power and toughness 8/8 until end of turn.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (target t creature-permanent)
     (effect :end-of-turn (affect t (set-base-pt 8 8))))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (target t creature-permanent)
     (effect :end-of-turn (affect t (set-base-pt 8 8)))))

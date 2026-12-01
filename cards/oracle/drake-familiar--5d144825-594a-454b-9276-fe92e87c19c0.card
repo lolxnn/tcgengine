@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, sacrifice it unless you return an enchantment to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose a (permanents enchantment) :by you :up-to 1)
     (if (exists a) (move a :to hand) :else (sacrifice this))))

@@ -8,7 +8,7 @@
   ; Ward {2}
   (keyword ward {2})
   ; Whenever you cast a Doctor spell or creature spell with doctor's companion, draw a card.
-  (triggered (casts s (or (subtype doctor) (and creature (has doctors-companion))) :by you)
+  (triggered (casts _ (or (subtype doctor) (and creature (has doctors-companion))) :by you)
     (draw you 1))
   ; Doctor's companion (You can have two commanders if the other is the Doctor.)
   (keyword doctors-companion))

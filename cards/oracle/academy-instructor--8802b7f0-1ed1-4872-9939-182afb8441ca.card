@@ -9,5 +9,5 @@
     (affect this
       (modify-pt (count (permanents (and token (subtype officer) (controlled-by you)))) 0)))
   ; Whenever you cast a noncreature spell, create a 1/1 red Officer creature token.
-  (triggered (casts s (not creature) :by you)
+  (triggered (casts _ (not creature) :by you)
     (create-tokens 1 (token "Officer" (types creature) (subtypes officer) (colors red) (pt 1 1)))))

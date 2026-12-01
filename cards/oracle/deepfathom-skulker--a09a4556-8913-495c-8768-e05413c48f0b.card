@@ -7,7 +7,7 @@
   ; Devoid (This card has no color.)
   (keyword devoid)
   ; Whenever a creature you control deals combat damage to a player, you may draw a card.
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
       :combat)
     (may :by you (draw you 1)))
   ; {3}{C}: Target creature can't be blocked this turn. ({C} represents colorless mana.)

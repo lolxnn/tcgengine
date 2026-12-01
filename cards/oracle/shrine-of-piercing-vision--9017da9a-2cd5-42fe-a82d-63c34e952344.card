@@ -5,7 +5,7 @@
   ; At the beginning of your upkeep and whenever you cast a blue spell, put a charge counter on this artifact.
   ; {T}, Sacrifice this artifact: Look at the top X cards of your library, where X is the number of charge counters on this artifact. Put one of those cards into your hand and the rest on the bottom of your library in any order.
   (triggered (step-begins upkeep :of you) (put-counters this charge 1))
-  (triggered (casts s (color blue) :by you) (put-counters this charge 1))
+  (triggered (casts _ (color blue) :by you) (put-counters this charge 1))
   (activated (cost (tap) (sacrifice s (permanents (is this))))
     (let n (counters s charge))
     (let top (top-of-library you n))

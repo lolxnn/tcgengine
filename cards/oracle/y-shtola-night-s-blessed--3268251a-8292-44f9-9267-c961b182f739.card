@@ -11,6 +11,6 @@
   (triggered (step-begins end) :if (some-player q (players) (>= (life-lost-this-turn q) 4))
     (draw you 1))
   ; Whenever you cast a noncreature spell with mana value 3 or greater, Y'shtola deals 2 damage to each opponent and you gain 2 life.
-  (triggered (casts s (and (not creature) (mana-value >= 3)) :by you)
+  (triggered (casts _ (and (not creature) (mana-value >= 3)) :by you)
     (together (for-each p (opponents) (damage this 2 p)))
     (gain-life you 2)))

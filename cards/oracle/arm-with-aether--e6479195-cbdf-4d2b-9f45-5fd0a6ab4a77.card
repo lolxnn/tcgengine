@@ -6,6 +6,6 @@
   (spell
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
-        (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (opponents)))
             (target t (permanents (and creature (controlled-by p))))
             (may :by you (move t :to hand))))))))

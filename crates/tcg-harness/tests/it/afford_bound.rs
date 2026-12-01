@@ -75,7 +75,7 @@ fn a_color_no_source_makes_isnt_offered() {
 fn mana_for_what_the_cost_sacrifices_counts() {
     let src = r#"
 (card "Test Shrine" (cost {0}) (types artifact)
-  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 3))))
   (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you {C} :times (counters s charge))))
 (card "Test Three" (cost {3}) (types artifact))"#;
     let mut d =

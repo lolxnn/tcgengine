@@ -11,7 +11,7 @@
     (prevent (dealt-damage :to-object (o (and creature other (controlled-by you))))
       :then (put-counters o +1/+1 prevented)))
   ; When Vigor is put into a graveyard from anywhere, shuffle it into its owner's library.
-  (triggered (moves x (is this) :to graveyard) :zone graveyard
+  (triggered (moves _ (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))
     (move this :to library)
     (shuffle o)))

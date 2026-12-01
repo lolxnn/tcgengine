@@ -5,4 +5,4 @@
   (subtypes pangolin)
   (pt 2 2)
   ; Whenever this creature attacks, it gets +1/+1 until end of turn.
-  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))
+  (triggered (attacks _ (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

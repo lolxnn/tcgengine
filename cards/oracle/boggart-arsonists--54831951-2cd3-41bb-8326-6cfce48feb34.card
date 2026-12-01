@@ -7,6 +7,6 @@
   ; Plainswalk
   (keyword plainswalk)
   ; {2}{R}, Sacrifice this creature: Destroy target Scarecrow or Plains.
-  (activated (cost {2}{R} (sacrifice s (permanents (is this))))
+  (activated (cost {2}{R} (sacrifice _ (permanents (is this))))
     (target t (permanents (or (subtype scarecrow) (subtype plains))))
     (destroy t)))

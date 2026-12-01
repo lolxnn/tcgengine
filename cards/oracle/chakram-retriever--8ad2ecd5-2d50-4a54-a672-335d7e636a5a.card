@@ -7,6 +7,6 @@
   ; Partner with Chakram Slinger (When this creature enters, target player may put Chakram Slinger into their hand from their library, then shuffle.)
   (keyword partner-with (name "Chakram Slinger"))
   ; Whenever you cast a spell during your turn, untap target creature.
-  (triggered (casts s any :by you) :if (your-turn)
+  (triggered (casts _ any :by you) :if (your-turn)
     (target t creature-permanent)
     (untap t)))

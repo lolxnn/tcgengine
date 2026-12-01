@@ -7,6 +7,6 @@
   ; (You attacked: you declared an attacking creature this turn.)
   (spell
     (target t any-target)
-    (if (> (this-turn (attacks a (controlled-by you))) 0)
+    (if (> (this-turn (attacks _ (controlled-by you))) 0)
       (damage this 5 t :unpreventable)
       :else (damage this 4 t))))

@@ -7,5 +7,5 @@
   ; Defender
   (keyword defender)
   ; Whenever a creature you control with defender blocks, you may gain 2 life.
-  (triggered (blocks x (and creature (has defender) (controlled-by you)))
+  (triggered (blocks _ (and creature (has defender) (controlled-by you)))
     (may :by you (gain-life you 2))))

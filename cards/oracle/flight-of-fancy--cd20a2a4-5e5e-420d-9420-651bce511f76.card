@@ -6,6 +6,6 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, draw two cards.
-  (triggered (enters x (is this)) (draw you 2))
+  (triggered (enters _ (is this)) (draw you 2))
   ; Enchanted creature has flying.
   (static (affect (enchanted) (add-ability (keyword flying)))))

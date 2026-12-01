@@ -7,7 +7,7 @@
   ; Vigilance (Attacking doesn't cause this creature to tap.)
   (keyword vigilance)
   ; When this creature enters, create a 2/2 white Knight creature token with vigilance.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Knight"
         (types creature)

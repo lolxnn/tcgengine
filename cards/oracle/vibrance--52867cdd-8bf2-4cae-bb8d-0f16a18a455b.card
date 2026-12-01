@@ -5,11 +5,11 @@
   (subtypes elemental incarnation)
   (pt 4 4)
   ; When this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.
-  (triggered (enters x (is this)) :if (>= (mana-spent this red) 2)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this red) 2)
     (target t any-target)
     (damage this 3 t))
   ; When this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.
-  (triggered (enters x (is this)) :if (>= (mana-spent this green) 2)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this green) 2)
     (search c you library land 1)
     (reveal c)
     (move c :to hand)

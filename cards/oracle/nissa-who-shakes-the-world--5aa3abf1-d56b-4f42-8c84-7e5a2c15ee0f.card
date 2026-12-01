@@ -6,7 +6,7 @@
   (subtypes nissa)
   (loyalty 5)
   ; Whenever you tap a Forest for mana, add an additional {G}.
-  (triggered (becomes-tapped l (subtype forest) :for-mana :by (p you)) (add-mana you {G}))
+  (triggered (becomes-tapped _ (subtype forest) :for-mana :by (_ you)) (add-mana you {G}))
   ; +1: Put three +1/+1 counters on up to one target noncreature land you control. Untap it. It becomes a 0/0 Elemental creature with vigilance and haste that's still a land.
   ; (It lasts indefinitely: ruling.)
   (loyalty-ability +1

@@ -7,4 +7,4 @@
   ; Menace
   (keyword menace)
   ; When this creature enters, it connives.
-  (triggered (enters x (is this)) (connive this 1)))
+  (triggered (enters _ (is this)) (connive this 1)))

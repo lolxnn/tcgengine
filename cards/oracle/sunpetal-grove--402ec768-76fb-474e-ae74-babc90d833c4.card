@@ -4,7 +4,7 @@
   ; This land enters tapped unless you control a Forest or a Plains.
   ; {T}: Add {G} or {W}.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and (controlled-by you) (or (subtype forest) (subtype plains))))))
       (modify tapped)))
   (activated (cost (tap)) (add-mana you (one-of G W))))

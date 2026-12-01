@@ -9,7 +9,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you may exile any number of non-Angel creatures you control until this creature leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let cands (permanents (and creature (not (subtype angel)) (controlled-by you))))
     (choose c cands :by you :up-to (count cands))
     (exile-until c))

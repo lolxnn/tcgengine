@@ -8,6 +8,6 @@
   ; Enchanted land has "{T}, Discard a card: Gain control of target creature until end of turn."
   (static
     (affect (enchanted)
-      (add-ability (activated (cost (tap) (discard d (cards-in you hand)))
+      (add-ability (activated (cost (tap) (discard _ (cards-in you hand)))
           (target t creature-permanent)
           (effect :end-of-turn (affect t (control you))))))))

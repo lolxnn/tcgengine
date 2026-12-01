@@ -5,5 +5,5 @@
   ; Zombies you control get +1/+1.
   (static (affect (permanents (and creature (subtype zombie) (controlled-by you))) (modify-pt 1 1)))
   ; When this enchantment enters, create two 2/2 black Zombie creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

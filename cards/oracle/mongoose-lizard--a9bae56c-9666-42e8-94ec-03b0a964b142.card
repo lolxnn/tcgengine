@@ -7,7 +7,7 @@
   ; Menace (This creature can't be blocked except by two or more creatures.)
   (keyword menace)
   ; When this creature enters, it deals 1 damage to any target.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t any-target)
     (damage this 1 t))
   ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)

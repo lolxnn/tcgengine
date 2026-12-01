@@ -7,4 +7,4 @@
   ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
   (keyword flanking)
   ; When this creature becomes the target of a spell or ability, sacrifice it.
-  (triggered (becomes-target t (is this)) (sacrifice this)))
+  (triggered (becomes-target _ (is this)) (sacrifice this)))

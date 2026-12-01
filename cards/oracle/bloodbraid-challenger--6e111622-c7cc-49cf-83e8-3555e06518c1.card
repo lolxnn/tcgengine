@@ -9,4 +9,4 @@
   ; Haste
   (keyword haste)
   ; Escape—{3}{R}{G}, Exile three other cards from your graveyard.
-  (keyword escape (cost {3}{R}{G} (exile-from e (cards-in you graveyard (not (is this))) :count 3))))
+  (keyword escape (cost {3}{R}{G} (exile-from _ (cards-in you graveyard (not (is this))) :count 3))))

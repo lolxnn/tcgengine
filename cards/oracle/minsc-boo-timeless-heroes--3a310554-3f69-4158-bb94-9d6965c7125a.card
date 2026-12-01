@@ -6,7 +6,7 @@
   (subtypes minsc)
   (loyalty 3)
   ; When Minsc & Boo enters and at the beginning of your upkeep, you may create Boo, a legendary 1/1 red Hamster creature token with trample and haste.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (create-tokens 1
         (token "Boo"

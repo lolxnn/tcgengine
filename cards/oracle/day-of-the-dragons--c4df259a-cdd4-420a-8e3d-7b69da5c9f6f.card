@@ -4,11 +4,11 @@
   (types enchantment)
   ; When this enchantment enters, exile all creatures you control. Then create that many 5/5 red Dragon creature tokens with flying.
   ; (Exiled tokens count, but cease to exist and don't return, rulings 2017-11-17.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as e (exile-linked (permanents (and creature (controlled-by you)))))
     (create-tokens (count e)
       (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 5 5) (keyword flying))))
   ; When this enchantment leaves the battlefield, sacrifice all Dragons you control. Then return the exiled cards to the battlefield under your control.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (sacrifice (permanents (and (subtype dragon) (controlled-by you))))
     (move (linked) :to battlefield :under you)))

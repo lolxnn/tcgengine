@@ -7,4 +7,4 @@
   ; Infect
   (keyword infect)
   ; When this creature enters, each player gets a poison counter.
-  (triggered (enters x (is this)) (put-counters (players) poison 1)))
+  (triggered (enters _ (is this)) (put-counters (players) poison 1)))

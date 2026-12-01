@@ -3,12 +3,12 @@
   (types land)
   (subtypes gate)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; As this land enters, choose a color other than blue.
   ; (Remembered as one more than its place: 1 white, 2 black, 3 red, 4 green; 0
   ; means no color was chosen.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose-number k :by you :options ("white" "black" "red" "green"))
         (remember (+ k 1)))))

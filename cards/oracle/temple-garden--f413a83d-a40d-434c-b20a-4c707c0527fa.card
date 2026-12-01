@@ -5,7 +5,7 @@
   ; ({T}: Add {G} or {W}.)
   ; As this land enters, you may pay 2 life. If you don't, it enters tapped.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (as paid (pay (cost (pay-life 2)) :by you :optional))
         (if (not paid) (enter-tapped))))))

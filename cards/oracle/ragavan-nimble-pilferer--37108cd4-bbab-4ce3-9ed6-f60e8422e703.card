@@ -6,7 +6,7 @@
   (subtypes monkey pirate)
   (pt 2 1)
   ; Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (create-treasures 1)
     (as e (exile (top-of-library p 1)))
     (effect :end-of-turn (affect e (may-cast :from exile))))

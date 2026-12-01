@@ -10,6 +10,6 @@
   ; Flying
   (keyword flying)
   ; {X}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.
-  (activated (cost {X} (tap) (exile-from g (cards-in you graveyard) :count x))
+  (activated (cost {X} (tap) (exile-from _ (cards-in you graveyard) :count x))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt (- 0 x) (- 0 x))))))

@@ -7,7 +7,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever this creature deals combat damage to a player, they lose half their life, rounded up.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (lose-life p (/ (+ (life p) 1) 2)))
   ; When this creature dies, if it had no counters on it, return it to the battlefield tapped under its owner's control with two stun counters on it.
   (triggered (dies x (is this)) :if (= (counters x any) 0)

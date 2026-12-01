@@ -6,10 +6,10 @@
   (subtypes elf noble)
   (pt 2 3)
   ; Whenever Ayara or another black creature you control enters, each opponent loses 1 life and you gain 1 life.
-  (triggered (enters x (or (is this) (and creature (color black) (controlled-by you))))
+  (triggered (enters _ (or (is this) (and creature (color black) (controlled-by you))))
     (together (for-each o (opponents) (lose-life o 1)))
     (gain-life you 1))
   ; {T}, Sacrifice another black creature: Draw a card.
   (activated (cost (tap)
-      (sacrifice s (permanents (and other creature (color black) (controlled-by you)))))
+      (sacrifice _ (permanents (and other creature (color black) (controlled-by you)))))
     (draw you 1)))

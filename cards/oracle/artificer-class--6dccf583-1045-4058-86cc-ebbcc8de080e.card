@@ -5,12 +5,12 @@
   (subtypes class)
   ; The first artifact spell you cast each turn costs {1} less to cast.
   ; (While a spell is being cast it isn't yet among this turn's casts, 601.2i.)
-  (static :if (= (this-turn (casts s artifact :by you)) 0)
+  (static :if (= (this-turn (casts _ artifact :by you)) 0)
     (cost-reduction (and artifact (controlled-by you)) 1))
   ; {1}{U}: Level 2
   ; When this Class becomes level 2, reveal cards from the top of your library until you reveal an artifact card. Put that card into your hand and the rest on the bottom of your library in a random order.
   (class-level 2 (cost {1}{U})
-    (triggered (performs c (is this) :action class-level-2)
+    (triggered (performs _ (is this) :action class-level-2)
       (let cs (library-until you artifact))
       (reveal cs)
       (move (objects library (and (is cs) artifact)) :to hand)

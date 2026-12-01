@@ -4,5 +4,5 @@
   (types artifact)
   ; {T}, Sacrifice this artifact: Add three mana of any one color. Spend this mana only to cast your commander.
   ; (Your commander: one you own, 903.3; the restriction is on the spell being paid for, 106.6.)
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (add-mana you (one-of W U B R G) :times 3 :only (and spell commander (owned-by you)))))

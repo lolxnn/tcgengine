@@ -3,6 +3,6 @@
   (cost {3})
   (types artifact)
   ; When this artifact enters, scry 1.
-  (triggered (enters x (is this)) (scry you 1))
+  (triggered (enters _ (is this)) (scry you 1))
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G))))

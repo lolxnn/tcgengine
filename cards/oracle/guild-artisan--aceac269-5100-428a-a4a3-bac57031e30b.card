@@ -8,6 +8,6 @@
   ; (The attacking player's opponents, ruling: their own life isn't compared.)
   (static
     (affect (permanents (and creature commander (owned-by you)))
-      (add-ability (triggered (attacks x (is this) :defender (p (players)))
+      (add-ability (triggered (attacks _ (is this) :defender (p (players)))
           :if (not (some-player q (opponents) (> (life q) (life p))))
           (create-treasures 2))))))

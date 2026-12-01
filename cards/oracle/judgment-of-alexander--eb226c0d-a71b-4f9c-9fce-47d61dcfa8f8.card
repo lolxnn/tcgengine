@@ -6,7 +6,7 @@
   ; (The trigger is reflexive on each prevention, 603.12; powers are read as it resolves.)
   (spell
     (effect :end-of-turn
-      (prevent (dealt-damage :source (s (controlled-by (opponents))) :to-player (p you))
+      (prevent (dealt-damage :source (s (controlled-by (opponents))) :to-player (_ you))
         :then (if (holds s creature)
           (reflexive (together
               (for-each c (permanents (and creature commander (controlled-by you)))

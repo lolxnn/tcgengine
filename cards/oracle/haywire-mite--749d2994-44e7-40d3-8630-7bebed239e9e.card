@@ -5,8 +5,8 @@
   (subtypes insect)
   (pt 1 1)
   ; When this creature dies, you gain 2 life.
-  (triggered (dies x (is this)) (gain-life you 2))
+  (triggered (dies _ (is this)) (gain-life you 2))
   ; {G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.
-  (activated (cost {G} (sacrifice s (permanents (is this))))
+  (activated (cost {G} (sacrifice _ (permanents (is this))))
     (target t (permanents (and (not creature) (or artifact enchantment))))
     (exile t)))

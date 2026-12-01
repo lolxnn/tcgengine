@@ -7,4 +7,4 @@
   ; Instant and sorcery spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
   ; Whenever you cast an instant or sorcery spell, draw a card.
-  (triggered (casts s (or instant sorcery) :by you) (draw you 1)))
+  (triggered (casts _ (or instant sorcery) :by you) (draw you 1)))

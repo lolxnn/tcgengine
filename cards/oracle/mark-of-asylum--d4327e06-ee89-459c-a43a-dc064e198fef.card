@@ -3,4 +3,4 @@
   (cost {1}{W})
   (types enchantment)
   ; Prevent all noncombat damage that would be dealt to creatures you control.
-  (static (prevent (dealt-damage :to-object (o (and creature (controlled-by you))) :noncombat))))
+  (static (prevent (dealt-damage :to-object (_ (and creature (controlled-by you))) :noncombat))))

@@ -3,6 +3,6 @@
   (cost {3}{G}{G})
   (types enchantment)
   ; Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (create-tokens 1
       (token "Elemental" (types creature) (subtypes elemental) (colors green) (pt 2 2)))))

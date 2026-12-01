@@ -15,32 +15,28 @@ pub(super) fn ability_params(
     hidden: &HashMap<String, u16>,
     params: &[(String, Ty)],
 ) -> Result<Option<Ability>, Error> {
+    ability_captures(f, prelude, hidden, params).map(|(a, _)| a)
+}
+
+/// `ability_params`, and whether its code read each parameter: a captured binding read only inside
+/// a granted ability is read (`unread` in the scope that captured it).
+pub(super) fn ability_captures(
+    f: &Sx,
+    prelude: &Prelude,
+    hidden: &HashMap<String, u16>,
+    params: &[(String, Ty)],
+) -> Result<(Option<Ability>, Vec<bool>), Error> {
+    super::signature::check("abilities", f)?;
+    let mut cx = Cx::new(prelude, hidden.clone());
+    let binds: Vec<Bind> = params.iter().map(|(n, t)| cx.bind(n, *t, BindKind::Result)).collect();
+    let a = ability_body(f, prelude, &mut cx)?;
+    cx.unread()?;
+    Ok((a, binds.into_iter().map(|b| cx.was_read(b)).collect()))
+}
+
+fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability>, Error> {
     let fl = list(f, "an ability")?;
     let rest = &fl[1..];
-    super::signature::check("abilities", f)?;
-    let mut cx = Cx {
-        prelude,
-        names: Vec::new(),
-        kinds: Vec::new(),
-        fresh: 0,
-        depth: 0,
-        nest: 0,
-        one_of: false,
-        modes_any: false,
-        as_enters: false,
-        modes_any_if: None,
-        modes_count: None,
-        modes_up_to: None,
-        entwine: false,
-        it: None,
-        hidden: hidden.clone(),
-        shares: Vec::new(),
-        modes: None,
-        mode_targets: Vec::new(),
-    };
-    for (n, t) in params {
-        cx.bind(n, *t, BindKind::Result);
-    }
     Ok(Some(match f.head().unwrap_or("") {
         //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
         //:   [:castable] [:power-up] [:exhaust] HEADER… STMT…)
@@ -59,7 +55,7 @@ pub(super) fn ability_params(
             let cost_form =
                 rest.first().ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
             cx.one_of = true;
-            let cost = cost(cost_form, &mut cx)?;
+            let cost = cost(cost_form, cx)?;
             cx.one_of = false;
             let mut opts = ActivationOpts::default();
             let mut i = 1;
@@ -81,7 +77,7 @@ pub(super) fn ability_params(
                     // 602.5b: "Activate only if COND".
                     ":if" => {
                         let v = rest.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: f.span() })?;
-                        let (e, t) = expr(v, &mut cx)?;
+                        let (e, t) = expr(v, cx)?;
                         expect(v, t, &[Ty::Bool], "a condition")?;
                         opts.cond = Some(e);
                         i += 1;
@@ -90,7 +86,7 @@ pub(super) fn ability_params(
                 }
                 i += 1;
             }
-            let program = program_in(&rest[i..], &mut cx)?;
+            let program = program_in(&rest[i..], cx)?;
             Ability::Activated { cost, opts, program }
         }
         //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
@@ -109,17 +105,17 @@ pub(super) fn ability_params(
                     ":zone" => opts.zone = Some(zone(v)?),
                     // 611.3: (static :if COND RULE…)
                     ":if" => {
-                        let (e, t) = expr(v, &mut cx)?;
+                        let (e, t) = expr(v, cx)?;
                         expect(v, t, &[Ty::Bool], "a condition")?;
                         opts.cond = Some(e);
                     }
                     // 116.2d: (static :ignore (cost …) RULE…)
-                    ":ignore" => opts.ignore = Some(cost(v, &mut cx)?),
+                    ":ignore" => opts.ignore = Some(cost(v, cx)?),
                     _ => return err(&rest[i], "expected :zone, :if or :ignore"),
                 }
                 i += 2;
             }
-            let rules = rest[i..].iter().map(|r| rule(r, &mut cx)).collect::<Result<Vec<_>, _>>()?;
+            let rules = rest[i..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
             Ability::Static { opts, rules }
         }
         //: (loyalty-ability N HEADER… STMT…)
@@ -132,7 +128,7 @@ pub(super) fn ability_params(
                 .and_then(Sx::atom)
                 .and_then(|a| a.trim_start_matches('+').replace('\u{2212}', "-").parse().ok())
                 .ok_or_else(|| Error { message: "(loyalty-ability ±N …)".into(), span: f.span() })?;
-            let program = program_in(&rest[1..], &mut cx)?;
+            let program = program_in(&rest[1..], cx)?;
             Ability::Activated {
                 cost: Cost { mana: None, parts: vec![CostPart::Loyalty(n)] },
                 opts: ActivationOpts { sorcery: true, loyalty: true, ..ActivationOpts::default() },
@@ -145,7 +141,7 @@ pub(super) fn ability_params(
         //: or one of PLAYERS ("enchant opponent").
         "enchant" if rest.first().and_then(Sx::atom) == Some("player") => Ability::EnchantPlayer(match rest.get(1) {
             Some(ps) => {
-                let (e, t) = expr(ps, &mut cx)?;
+                let (e, t) = expr(ps, cx)?;
                 expect(ps, t, &[Ty::Players], "players")?;
                 e
             }
@@ -153,7 +149,7 @@ pub(super) fn ability_params(
         }),
         "enchant" => Ability::Enchant(pred(
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
-            &mut cx,
+            cx,
         )?),
         //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
         //: A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go
@@ -184,10 +180,7 @@ pub(super) fn ability_params(
                         Some(":each-object") => opts.each_object = true,
                         Some(o @ (":count" | ":total")) => {
                             let to = if o == ":count" { &mut count_name } else { &mut total_name };
-                            *to = Some(atom(
-                                l.get(j + 1).ok_or_else(|| Error { message: USAGE.into(), span: pat.span() })?,
-                                "name",
-                            )?);
+                            *to = Some(l.get(j + 1).ok_or_else(|| Error { message: USAGE.into(), span: pat.span() })?);
                             j += 1;
                         }
                         _ => return err(pat, USAGE),
@@ -198,12 +191,35 @@ pub(super) fn ability_params(
             } else {
                 pat
             };
-            let pattern = pattern(inner, &mut cx)?;
+            let mut pattern = pattern(inner, cx)?;
+            // 603.2c with `:each-player`: once for each player the batch's events are about. The
+            // kernel keys the batch on the pattern's player, so a player event whose name was left out
+            // (nobody reads it) gets one of the compiler's; a pattern with no player to key on is refused
+            // (the option would silently do nothing).
+            if opts.each_player && pattern.player.is_none() {
+                use tcg_ir::EventKind as K;
+                let player_event = matches!(
+                    pattern.kind,
+                    K::Draw
+                        | K::KeywordAction
+                        | K::LifeGain
+                        | K::LifeLoss
+                        | K::LoseGame
+                        | K::WinGame
+                        | K::PutPlayerCounters
+                        | K::CreateTokens
+                        | K::AddMana
+                );
+                if !player_event || pattern.object.is_some() {
+                    return err(pat, ":each-player needs a pattern about a player (one that binds a player)");
+                }
+                pattern.player = Some(cx.bind("%each-player", Ty::Player, BindKind::Result));
+            }
             if let Some(n) = count_name {
-                opts.count = Some(cx.bind(n, Ty::Int, BindKind::Result));
+                opts.count = Some(cx.bind_name(n, Ty::Int, BindKind::Result, Blank::Refused)?);
             }
             if let Some(n) = total_name {
-                opts.total = Some(cx.bind(n, Ty::Int, BindKind::Result));
+                opts.total = Some(cx.bind_name(n, Ty::Int, BindKind::Result, Blank::Refused)?);
             }
             let mut i = 1;
             while let Some(a) = rest.get(i).and_then(Sx::atom) {
@@ -235,7 +251,7 @@ pub(super) fn ability_params(
                     // 603.4: an intervening "if".
                     ":if" => {
                         let c = rest.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: f.span() })?;
-                        let (e, t) = expr(c, &mut cx)?;
+                        let (e, t) = expr(c, cx)?;
                         expect(c, t, &[Ty::Bool], "a condition")?;
                         opts.cond = Some(e);
                         i += 1;
@@ -265,7 +281,7 @@ pub(super) fn ability_params(
                 }
                 i += 1;
             }
-            let mut program = program_in(&rest[i..], &mut cx)?;
+            let mut program = program_in(&rest[i..], cx)?;
             // 603.2h: "you may …. Do this only once each turn": accepting the `may` is doing it.
             if opts.do_once {
                 let Some(tcg_ir::Stmt::May { body, .. }) =
@@ -295,7 +311,7 @@ pub(super) fn ability_params(
             }
             let mut args = Vec::new();
             for (a, t) in rest[1..].iter().zip(want) {
-                args.push(keyword_arg(a, t, &mut cx)?);
+                args.push(keyword_arg(a, t, cx)?);
             }
             Ability::Keyword(k.to_string(), args)
         }
@@ -373,7 +389,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         "as-you-cascade" => cx.scoped(|cx| {
             let name =
                 l.get(1).ok_or_else(|| Error { message: "(as-you-cascade NAME STMT…)".into(), span: x.span() })?;
-            let exiled = cx.bind(atom(name, "name")?, Ty::Objects, BindKind::Result);
+            let exiled = cx.bind_name(name, Ty::Objects, BindKind::Result, Blank::Allowed)?;
             let program = program_in(&l[2..], cx)?;
             Ok(Rule::AsYouCascade { exiled, program: std::sync::Arc::new(program) })
         }),

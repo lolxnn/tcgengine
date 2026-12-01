@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; When this creature becomes the target of a spell or ability, sacrifice it.
-  (triggered (becomes-target t (is this)) (sacrifice this)))
+  (triggered (becomes-target _ (is this)) (sacrifice this)))

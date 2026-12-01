@@ -6,6 +6,6 @@
   (pt 2 3)
   ; Morbid — When this creature enters, if a creature died this turn, return a creature card at
   ; random from your graveyard to your hand.
-  (triggered (enters x (is this)) :if (> (this-turn (dies d creature)) 0)
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0)
     (choose-random c (cards-in you graveyard creature))
     (move c :to hand)))

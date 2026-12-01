@@ -3,8 +3,8 @@
   (cost {2})
   (types artifact)
   ; {T}, Sacrifice an artifact: Target player mills three cards.
-  (activated (cost (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (target p (players))
     (mill p 3))
   ; Whenever an artifact enters, you may untap this artifact.
-  (triggered (enters x artifact) (may :by you (untap this))))
+  (triggered (enters _ artifact) (may :by you (untap this))))

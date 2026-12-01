@@ -8,4 +8,4 @@
   ; Enchanted creature doesn't untap during its controller's untap step.
   (keyword flash)
   (enchant creature)
-  (static (forbid (untaps u (is (enchanted)) :untap-step))))
+  (static (forbid (untaps _ (is (enchanted)) :untap-step))))

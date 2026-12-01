@@ -3,7 +3,7 @@
   (types land)
   ; As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose c (cards-in you hand (subtype dragon)) :by you :up-to 1)
         (reveal c)
@@ -13,7 +13,7 @@
   ; As this land enters, choose a color.
   ; (Remembered as the color's number plus one, so that 0 means no color was chosen: white 1,
   ; blue 2, black 3, red 4, green 5.)
-  (static (replace (enters h (is this)) (as-enters (choose-color k :by you) (remember (+ k 1)))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color k :by you) (remember (+ k 1)))))
   ; {T}: Add one mana of the chosen color.
   ; (With no color chosen, no mana.)
   (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1)))))

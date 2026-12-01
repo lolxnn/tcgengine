@@ -10,8 +10,8 @@
   (keyword trample)
   (keyword lifelink)
   ; Stagger — Whenever Lightning deals combat damage to a player, until your next turn, if a source would deal damage to that player or a permanent that player controls, it deals double that damage instead.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (effect :until-your-next-turn
-      (replace (dealt-damage :to-player (q p) :amount n) (modify (amount (* 2 n)))))
+      (replace (dealt-damage :to-player (_ p) :amount n) (modify (amount (* 2 n)))))
     (effect :until-your-next-turn
-      (replace (dealt-damage :to-object (o (controlled-by p)) :amount n) (modify (amount (* 2 n)))))))
+      (replace (dealt-damage :to-object (_ (controlled-by p)) :amount n) (modify (amount (* 2 n)))))))

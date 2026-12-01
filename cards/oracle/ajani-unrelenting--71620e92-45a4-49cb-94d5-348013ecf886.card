@@ -6,7 +6,7 @@
   (subtypes ajani)
   (loyalty 5)
   ; Whenever you activate a loyalty ability, create a 2/2 colorless Wizard Soldier creature token named Cadet.
-  (triggered (activates a :by you :loyalty)
+  (triggered (activates _ :by you :loyalty)
     (create-tokens 1 (token "Cadet" (types creature) (subtypes wizard soldier) (pt 2 2))))
   ; +1: Creatures you control get +1/+0 and gain haste until end of turn.
   (loyalty-ability +1

@@ -8,7 +8,7 @@
   ; • Remove two time counters from target permanent or suspended card.
   ; • Put two time counters on target permanent with a time counter on it or suspended card.
   ; (Suspended, 702.62b: in exile, with suspend and a time counter on it.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode
         (target t (union (permanents) (objects exile (and (has suspend) (counters time >= 1)))))
         (remove-counters t time 2))

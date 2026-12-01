@@ -6,7 +6,7 @@
   (subtypes tiefling barbarian)
   (pt 5 4)
   ; Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike until end of turn. After this phase, there is an additional combat phase.
-  (triggered (one-or-more (attacks x (controlled-by you)))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
     :if (= (this-turn (step-begins beginning-of-combat)) 1)
     (let ats (permanents (and creature attacking)))
     (untap ats)

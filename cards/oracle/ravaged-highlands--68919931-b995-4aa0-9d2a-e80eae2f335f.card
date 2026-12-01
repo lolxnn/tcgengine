@@ -2,8 +2,8 @@
   (oracle-id "68919931-b995-4aa0-9d2a-e80eae2f335f")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {R}.
   (activated (cost (tap)) (add-mana you {R}))
   ; {T}, Sacrifice this land: Add one mana of any color.
-  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G))))

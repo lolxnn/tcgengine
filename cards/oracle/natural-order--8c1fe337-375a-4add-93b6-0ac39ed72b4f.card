@@ -5,7 +5,7 @@
   ; As an additional cost to cast this spell, sacrifice a green creature.
   ; Search your library for a green creature card, put it onto the battlefield, then shuffle.
   (spell
-    (additional-cost (cost (sacrifice s
+    (additional-cost (cost (sacrifice _
           (permanents (and creature (color green) (controlled-by you))))))
     (search c you library (and creature (color green)) 1)
     (move c :to battlefield)

@@ -2,7 +2,7 @@
   (oracle-id "fc0707c7-d504-4ccf-a0d2-3eb6e26e7a57")
   (types land)
   ; {T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.
-  (activated (cost (tap) (pay-life 1) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (pay-life 1) (sacrifice _ (permanents (is this))))
     (search c you library (or (subtype swamp) (subtype mountain)) 1)
     (move c :to battlefield)
     (shuffle you)))

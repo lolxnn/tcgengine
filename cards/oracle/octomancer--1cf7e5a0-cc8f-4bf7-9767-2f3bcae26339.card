@@ -6,7 +6,7 @@
   (pt 3 3)
   ; Gift an Octopus (You may promise an opponent a gift as you cast this spell. If you do, when it enters, they create an 8/8 blue Octopus creature token.)
   (keyword gift)
-  (triggered (enters x (is this)) :if (was this (cast-via gift))
+  (triggered (enters _ (is this)) :if (was this (cast-via gift))
     (create-tokens 1 (token "Octopus" (types creature) (subtypes octopus) (colors blue) (pt 8 8))
       :under (cost-opponent this gift)))
   ; At the beginning of each end step, create a token that's a copy of target creature token that entered the battlefield this turn.

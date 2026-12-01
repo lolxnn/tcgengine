@@ -49,6 +49,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                     Ok((Expr::Var(b), t))
                 } else if let Some(m) = cx.prelude.selectors.get(a).cloned() {
                     selector_call(&m, &[], x, cx)
+                } else if a == "_" {
+                    err(x, "`_` binds nothing and can't be read: name the binding to read it")
                 } else {
                     err(x, format!("`{a}` is not bound"))
                 }
@@ -284,7 +286,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             };
             let kind = if elem == Ty::Object { BindKind::Live } else { BindKind::Result };
             cx.scoped(|cx| {
-                let bind = cx.bind(atom(n, "name")?, elem, kind);
+                let bind = cx.bind_name(n, elem, kind, Blank::Allowed)?;
                 let (e, t) = expr(body, cx)?;
                 match head {
                     "some-player" => {

@@ -6,7 +6,7 @@
   (subtypes human advisor)
   (pt 2 4)
   ; If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  (static (trigger-mod (dies x creature) :of (permanents (controlled-by you)) (additional 1)))
+  (static (trigger-mod (dies _ creature) :of (permanents (controlled-by you)) (additional 1)))
   ; Creature tokens you control have vigilance and lifelink.
   (static
     (affect (permanents (and creature token (controlled-by you)))

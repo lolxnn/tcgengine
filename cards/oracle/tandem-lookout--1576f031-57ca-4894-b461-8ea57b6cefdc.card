@@ -9,5 +9,5 @@
   ; As long as Tandem Lookout is paired with another creature, each of those creatures has "Whenever this creature deals damage to an opponent, draw a card."
   (static
     (affect (union (permanents (and (is this) paired)) (paired-with this))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (opponents)))
           (draw you 1))))))

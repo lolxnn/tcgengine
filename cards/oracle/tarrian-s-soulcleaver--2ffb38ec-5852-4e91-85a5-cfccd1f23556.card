@@ -7,7 +7,7 @@
   ; Equipped creature has vigilance.
   (static (affect (enchanted) (add-ability (keyword vigilance))))
   ; Whenever another artifact or creature is put into a graveyard from the battlefield, put a +1/+1 counter on equipped creature.
-  (triggered (moves x (and (or artifact creature) other) :from battlefield :to graveyard)
+  (triggered (moves _ (and (or artifact creature) other) :from battlefield :to graveyard)
     (put-counters (enchanted) +1/+1 1))
   ; Equip {2}
   (activated (cost {2}) :sorcery

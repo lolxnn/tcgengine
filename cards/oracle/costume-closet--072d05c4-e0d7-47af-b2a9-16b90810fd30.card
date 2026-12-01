@@ -3,7 +3,7 @@
   (cost {1}{W})
   (types artifact)
   ; This artifact enters with two +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 2))))
   ; {T}: Move a +1/+1 counter from this artifact onto target creature you control. Activate only as a sorcery.
   (activated (cost (tap)) :sorcery
     (target t (permanents (and creature (controlled-by you))))
@@ -11,5 +11,5 @@
       (remove-counters this +1/+1 1)
       (put-counters t +1/+1 1)))
   ; Whenever a modified creature you control leaves the battlefield, put a +1/+1 counter on this artifact.
-  (triggered (moves x (and creature modified (controlled-by you)) :from battlefield)
+  (triggered (moves _ (and creature modified (controlled-by you)) :from battlefield)
     (put-counters this +1/+1 1)))

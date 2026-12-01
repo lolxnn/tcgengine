@@ -3,6 +3,6 @@
   (cost {W})
   (types artifact)
   ; When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (not land) (controlled-by (opponents)) (mana-value <= 2))))
     (exile-until t)))

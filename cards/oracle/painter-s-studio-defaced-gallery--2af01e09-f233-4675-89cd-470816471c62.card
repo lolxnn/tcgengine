@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, exile the top two cards of your library. You may play them until the end of your next turn.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (as e (exile (top-of-library you 2)))
       (effect :until-end-of-your-next-turn (affect e (may-play)))))
   (half "Defaced Gallery"
@@ -13,6 +13,6 @@
     (types enchantment)
     (subtypes room)
     ; Whenever you attack, attacking creatures you control get +1/+0 until end of turn.
-    (triggered (one-or-more (attacks x (controlled-by you)))
+    (triggered (one-or-more (attacks _ (controlled-by you)))
       (effect :end-of-turn
         (affect (permanents (and creature attacking (controlled-by you))) (modify-pt 1 0))))))

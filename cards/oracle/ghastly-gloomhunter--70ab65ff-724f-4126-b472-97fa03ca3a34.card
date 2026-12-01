@@ -10,4 +10,4 @@
   (keyword flying)
   (keyword lifelink)
   ; If this creature was kicked, it enters with two +1/+1 counters on it.
-  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2)))))
+  (static (replace (enters _ (is this)) :if (kicked) (modify (with-counters +1/+1 2)))))

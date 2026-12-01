@@ -6,9 +6,9 @@
   (subtypes demigod warrior hero)
   (pt 3 3)
   ; Whenever Hercules attacks, put a +1/+1 counter on him. He gains indestructible until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (put-counters this +1/+1 1)
     (effect :end-of-turn (affect this (add-ability (keyword indestructible)))))
   ; Whenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him.
-  (triggered (dealt-damage :source (s any) :to-object (o (is this)) :amount n) :nth 1
+  (triggered (dealt-damage :source (_ any) :to-object (_ (is this)) :amount n) :nth 1
     (put-counters this +1/+1 n)))

@@ -11,4 +11,4 @@
     (as c (copy-spell s))
     (choose-new-targets c))
   ; Whenever you copy an instant spell, put a +1/+1 counter on Kalamax.
-  (triggered (copies c instant :by you) (put-counters this +1/+1 1)))
+  (triggered (copies _ instant :by you) (put-counters this +1/+1 1)))

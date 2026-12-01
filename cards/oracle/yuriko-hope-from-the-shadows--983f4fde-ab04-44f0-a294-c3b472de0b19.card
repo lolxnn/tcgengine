@@ -10,7 +10,7 @@
   ; When Yuriko enters, choose one —
   ; • Target creature gets -X/-0 until end of turn, where X is the number of cards in your graveyard.
   ; • Surveil 2.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode
         (target t creature-permanent)
         (let n (count (cards-in you graveyard any)))

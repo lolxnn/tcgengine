@@ -4,11 +4,11 @@
   (types artifact)
   (subtypes spacecraft)
   ; Whenever this Spacecraft enters or attacks, one or two target Klingons and/or Warriors you control gain flying until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you)))
       :up-to 2 :min 1)
     (effect :end-of-turn (affect ts (add-ability (keyword flying)))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target ts (permanents (and (or (subtype klingon) (subtype warrior)) (controlled-by you)))
       :up-to 2 :min 1)
     (effect :end-of-turn (affect ts (add-ability (keyword flying)))))

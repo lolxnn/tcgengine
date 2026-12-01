@@ -12,7 +12,7 @@
   ; Whenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the discarded card without paying its mana cost.
   ; (Rulings: its chorus counters as it last existed if it has left; a land card can't be played.
   ; 400.7: the discarded card is found only in a public zone.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters this chorus 1)
     (draw you 1)
     (choose c (cards-in you hand) :by you)

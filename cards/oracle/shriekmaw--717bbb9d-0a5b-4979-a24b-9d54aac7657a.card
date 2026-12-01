@@ -7,7 +7,7 @@
   ; Fear
   (keyword fear)
   ; When this creature enters, destroy target nonartifact, nonblack creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (not artifact) (not (color black)))))
     (destroy t))
   ; Evoke {1}{B}

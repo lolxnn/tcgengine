@@ -7,5 +7,5 @@
   ; You may exert this creature as it attacks. When you do, it gets +1/+1 until end of turn and can't be blocked by creatures with power 2 or less this turn.
   ; (A blocker whose power changes after it blocked stays blocking: ruling 2017-07-14, 509.1h.)
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert)
+  (triggered (performs _ (is this) :action exert)
     (effect :end-of-turn (affect this (modify-pt 1 1) (block-restriction (not (power <= 2)))))))

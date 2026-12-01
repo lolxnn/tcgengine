@@ -8,5 +8,5 @@
   ; Enchanted creature has "Whenever this creature deals combat damage to a player, you may draw a card."
   (static
     (affect (enchanted)
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
           (may :by you (draw you 1)))))))

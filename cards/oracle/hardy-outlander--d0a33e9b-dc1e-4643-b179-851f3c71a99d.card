@@ -9,7 +9,7 @@
   ; ability resolves, its power as it last existed if it left; a negative power gives 0, ruling and 107.1b.)
   (static
     (affect (permanents (and creature commander (owned-by you)))
-      (add-ability (triggered (attacks x (is this) :defender (p (players)))
+      (add-ability (triggered (attacks _ (is this) :defender (p (players)))
           :if (not (some-player q (opponents) (> (life q) (life p))))
           (target t (permanents (and creature other (controlled-by you))))
           (let n (power this))

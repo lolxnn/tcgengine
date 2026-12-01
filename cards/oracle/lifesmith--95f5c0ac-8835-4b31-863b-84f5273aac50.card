@@ -5,6 +5,6 @@
   (subtypes human artificer)
   (pt 2 1)
   ; Whenever you cast an artifact spell, you may pay {1}. If you do, you gain 3 life.
-  (triggered (casts s artifact :by you)
+  (triggered (casts _ artifact :by you)
     (as paid (pay (cost {1}) :by you :optional))
     (if paid (gain-life you 3))))

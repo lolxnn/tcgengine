@@ -5,7 +5,7 @@
   (subtypes hydra)
   (pt 4 3)
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 3))
+  (triggered (enters _ (is this)) (put-counters you energy 3))
   ; Pay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof until end of turn.
   (activated (cost (pay-energy 3))
     (put-counters this +1/+1 1)

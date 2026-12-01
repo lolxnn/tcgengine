@@ -5,4 +5,4 @@
   (subtypes beast)
   (pt 5 4)
   ; When this creature dies, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
-  (triggered (dies x (is this)) (manifest-dread m)))
+  (triggered (dies _ (is this)) (manifest-dread)))

@@ -4,4 +4,4 @@
   (types artifact)
   ; Prevent all combat damage that would be dealt to attacking creatures you control.
   (static
-    (prevent (dealt-damage :to-object (o (and creature attacking (controlled-by you))) :combat))))
+    (prevent (dealt-damage :to-object (_ (and creature attacking (controlled-by you))) :combat))))

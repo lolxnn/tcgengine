@@ -1064,7 +1064,7 @@ fn a_question_names_each_card_once() {
     let extra = r#"
 %%CARD
 (card "Test Omen" (cost {0}) (types instant)
-  (spell (delayed (loses-life q (players)) :once (gain-life you 1))))
+  (spell (delayed (loses-life q (players)) :once (gain-life q 1))))
 %%CARD
 (card "Test Drain" (cost {0}) (types instant)
   (spell (together (for-each p (players) (lose-life p 1)))))

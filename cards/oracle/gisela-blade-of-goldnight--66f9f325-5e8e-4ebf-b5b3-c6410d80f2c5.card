@@ -10,11 +10,11 @@
   (keyword first-strike)
   ; If a source would deal damage to an opponent or a permanent an opponent controls, that source deals double that damage to that player or permanent instead.
   (static
-    (replace (dealt-damage :to-player (p (opponents)) :to-object (o (controlled-by (opponents)))
+    (replace (dealt-damage :to-player (_ (opponents)) :to-object (_ (controlled-by (opponents)))
         :amount n)
       (modify (amount (* 2 n)))))
   ; If a source would deal damage to you or a permanent you control, prevent half that damage, rounded up.
   ; (Integer division truncates: (n + 1) / 2 is half of n rounded up.)
   (static
-    (prevent (dealt-damage :to-player (p you) :to-object (o (controlled-by you)) :amount n)
+    (prevent (dealt-damage :to-player (_ you) :to-object (_ (controlled-by you)) :amount n)
       :amount (/ (+ n 1) 2))))

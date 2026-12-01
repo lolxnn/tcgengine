@@ -6,7 +6,7 @@
   (pt 4 4)
   ; Landfall — Whenever a land you control enters, double the power of target creature you control until end of turn.
   ; (701.10b: +X/+0, X its power as the ability resolves; a negative X takes it away, 701.10c.)
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (target t (permanents (and creature (controlled-by you))))
     (let n (power t))
     (effect :end-of-turn (affect t (modify-pt n 0))))

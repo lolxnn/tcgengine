@@ -5,6 +5,6 @@
   (subtypes elemental)
   (pt 3 3)
   ; Whenever this creature is dealt damage, it deals that much damage to any target.
-  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n)
     (target t any-target)
     (damage this n t)))

@@ -2,7 +2,7 @@
   (oracle-id "5ff1d6d8-8cea-4a25-90d9-b575f4c99bc8")
   (types land)
   ; When this land enters, if you control two or more Gates, you gain 3 life.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     :if (>= (count (permanents (and (subtype gate) (controlled-by you)))) 2)
     (gain-life you 3))
   ; {T}: Add {C}.

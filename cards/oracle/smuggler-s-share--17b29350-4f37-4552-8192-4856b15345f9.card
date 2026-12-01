@@ -8,5 +8,5 @@
       (sum-over p (opponents)
         (count (when (>= (this-turn (draws p)) 2) (except (players) (except (players) p))))))
     (create-treasures (sum-over p (opponents)
-        (count (when (>= (this-turn (enters l land :under (q p))) 2)
+        (count (when (>= (this-turn (enters _ land :under (_ p))) 2)
             (except (players) (except (players) p))))))))

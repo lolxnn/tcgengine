@@ -7,6 +7,6 @@
   (spell
     (target t creature-permanent)
     (effect (:next-time :this-turn)
-      (prevent (dealt-damage :to-object (o (is t)))
+      (prevent (dealt-damage :to-object (_ (is t)))
         :amount 3
         :then (put-counters t +1/+1 prevented)))))

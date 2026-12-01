@@ -16,6 +16,6 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, create a 6/6 black Demon creature token with flying.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (create-tokens 1
         (token "Demon" (types creature) (subtypes demon) (colors black) (pt 6 6) (keyword flying))))))

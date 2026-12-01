@@ -6,14 +6,14 @@
   (subtypes robot)
   (pt 5 5)
   ; When The Motherlode enters, choose target opponent. You get an amount of {E} (energy counters) equal to the number of nonbasic lands that player controls.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (put-counters you energy
       (count (permanents (and land (not (supertype basic)) (controlled-by p))))))
   ; Whenever The Motherlode attacks, you may pay {E}{E}{E}{E}. When you do, destroy target nonbasic land defending player controls, and creatures that player controls without flying can't block this turn.
   ; (611.2c: "can't block" changes the rules, so it also applies to creatures that lose flying or
   ; arrive later this turn, as the ruling says.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as paid (pay (cost (pay-energy 4)) :by you :optional))
     (if paid
       (reflexive (target t

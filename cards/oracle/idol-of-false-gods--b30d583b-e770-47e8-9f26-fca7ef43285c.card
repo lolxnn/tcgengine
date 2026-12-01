@@ -10,10 +10,10 @@
         (types creature)
         (subtypes eldrazi spawn)
         (pt 0 1)
-        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))
   ; Whenever another Eldrazi you control dies, put a +1/+1 counter on this artifact.
   ; (Ruling: also a noncreature Eldrazi put into a graveyard from the battlefield.)
-  (triggered (moves x (and (subtype eldrazi) other (controlled-by you))
+  (triggered (moves _ (and (subtype eldrazi) other (controlled-by you))
       :from battlefield :to graveyard)
     (put-counters this +1/+1 1))
   ; As long as this artifact has eight or more +1/+1 counters on it, it's a 0/0 creature in addition to its other types and it has annihilator 2.

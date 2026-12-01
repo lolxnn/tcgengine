@@ -5,7 +5,7 @@
   ; Return target creature card with mana value 3 or less from your graveyard to the battlefield with an additional +1/+1 counter on it.
   (spell
     (target c (cards-in you graveyard (and creature (mana-value <= 3))))
-    (effect (:next-time) (replace (enters h (is c)) (modify (with-counters +1/+1 1))))
+    (effect (:next-time) (replace (enters _ (is c)) (modify (with-counters +1/+1 1))))
     (move c :to battlefield))
   ; Flashback {4}{W}
   (flashback (cost {4}{W})))

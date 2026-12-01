@@ -5,5 +5,5 @@
   (subtypes human artificer)
   (pt 1 2)
   ; {T}, Sacrifice an artifact: Draw a card.
-  (activated (cost (tap) (sacrifice s (permanents (and artifact (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (draw you 1)))

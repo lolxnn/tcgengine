@@ -5,7 +5,7 @@
   ; As this artifact enters, choose a color.
   ; (Remembered as the color's number plus one, so that 0 means no color was chosen: white 1,
   ; blue 2, black 3, red 4, green 5.)
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
   ; Creatures you control of the chosen color get +1/+0.
   (static
     (affect (permanents (and creature (controlled-by you) (color-is (- (chosen) 1))))

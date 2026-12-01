@@ -4,7 +4,7 @@
   (supertypes legendary)
   (types enchantment)
   ; When Oath of Nissa enters, look at the top three cards of your library. You may reveal a creature, land, or planeswalker card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let top (top-of-library you 3))
     (look-at you top)
     (choose cs (objects library (and (is top) (or creature land planeswalker))) :by you :up-to 1)

@@ -9,7 +9,7 @@
   (keyword flying)
   (keyword trample)
   ; Pay 2 life, Sacrifice another creature: Search your library for a card, put that card into your hand, then shuffle.
-  (activated (cost (pay-life 2) (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost (pay-life 2) (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (search-any c you 1)
     (move c :to hand)
     (shuffle you)))

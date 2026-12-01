@@ -2,9 +2,9 @@
   (oracle-id "aa00ae0b-7c0f-427e-8102-ce0e2a6af5df")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, return a land you control to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (permanents (and land (controlled-by you))) :by you)
     (move c :to hand))
   ; {T}: Add {W}{B}.

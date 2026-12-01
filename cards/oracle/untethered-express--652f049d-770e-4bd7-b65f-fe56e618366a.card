@@ -7,6 +7,6 @@
   ; Trample
   (keyword trample)
   ; Whenever this Vehicle attacks, put a +1/+1 counter on it.
-  (triggered (attacks x (is this)) (put-counters this +1/+1 1))
+  (triggered (attacks _ (is this)) (put-counters this +1/+1 1))
   ; Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
   (keyword crew 1))

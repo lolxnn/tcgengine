@@ -7,7 +7,7 @@
   ; Defender
   (keyword defender)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can attack this turn as though it didn't have defender.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect this (attacks-despite-defender))))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect this (attacks-despite-defender)))))

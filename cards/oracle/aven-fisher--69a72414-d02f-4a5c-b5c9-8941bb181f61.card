@@ -7,4 +7,4 @@
   ; Flying (This creature can't be blocked except by creatures with flying or reach.)
   (keyword flying)
   ; When this creature dies, you may draw a card.
-  (triggered (dies x (is this)) (may :by you (draw you 1))))
+  (triggered (dies _ (is this)) (may :by you (draw you 1))))

@@ -7,7 +7,7 @@
   (pt 4 4)
   ; When The Spot enters, exile up to one target nonland permanent and up to one target nonland
   ; permanent card from a graveyard.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (not land)) :up-to 1)
     (target u
       (cards-in (players)

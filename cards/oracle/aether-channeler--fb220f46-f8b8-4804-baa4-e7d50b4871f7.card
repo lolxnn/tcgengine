@@ -8,7 +8,7 @@
   ; • Create a 1/1 white Bird creature token with flying.
   ; • Return another target nonland permanent to its owner's hand.
   ; • Draw a card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode
         (create-tokens 1
           (token "Bird" (types creature) (subtypes bird) (colors white) (pt 1 1) (keyword flying))))

@@ -7,7 +7,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (sacrifice s (permanents (and creature (color red) (not token) (controlled-by you))))))))
+        (cost (sacrifice _ (permanents (and creature (color red) (not token) (controlled-by you))))))))
   ; Copy target instant or sorcery spell. You may choose new targets for the copy.
   (spell
     (target t (spells (or instant sorcery)))

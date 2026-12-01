@@ -9,6 +9,6 @@
   (static
     (affect (permanents (and (subtype thopter) (controlled-by you))) (add-ability (keyword haste))))
   ; Whenever you cast a noncreature spell, create a 1/1 colorless Thopter artifact creature token with flying.
-  (triggered (casts s (not creature) :by you)
+  (triggered (casts _ (not creature) :by you)
     (create-tokens 1
       (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))

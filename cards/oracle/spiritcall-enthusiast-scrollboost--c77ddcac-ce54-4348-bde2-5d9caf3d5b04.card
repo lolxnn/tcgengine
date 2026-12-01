@@ -5,7 +5,7 @@
   (subtypes cat cleric)
   (pt 3 3)
   ; Whenever one or more tokens you control enter, this creature becomes prepared.
-  (triggered (one-or-more (enters x (and token (controlled-by you)))) (prepare this))
+  (triggered (one-or-more (enters _ (and token (controlled-by you)))) (prepare this))
   (prepare-spell "Scrollboost"
     (cost {1}{W})
     (types sorcery)

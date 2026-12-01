@@ -4,10 +4,10 @@
   (types artifact)
   (subtypes equipment)
   ; When this Equipment enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; Equipped creature gets +3/+3 and doesn't untap during its controller's untap step.
   (static (affect (enchanted) (modify-pt 3 3)))
-  (static (forbid (untaps u (is (enchanted)) :untap-step)))
+  (static (forbid (untaps _ (is (enchanted)) :untap-step)))
   ; At the beginning of your upkeep, you may pay {E}. If you do, untap equipped creature, then put your choice of a menace, trample, or lifelink counter on it.
   ; The choice is made on resolution.
   (triggered (step-begins upkeep :of you)

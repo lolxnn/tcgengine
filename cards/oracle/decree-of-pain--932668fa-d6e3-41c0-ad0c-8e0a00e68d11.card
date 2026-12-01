@@ -9,8 +9,8 @@
   ; Cycling {3}{B}{B}
   (keyword cycling {3}{B}{B})
   ; When you cycle this card, all creatures get -2/-2 until end of turn.
-  (triggered (cycles x (is this)) :zone graveyard
+  (triggered (cycles _ (is this)) :zone graveyard
     (effect :end-of-turn (affect (permanents creature) (modify-pt -2 -2))))
   ; (Also if a replacement exiled the cycled card, 702.29c.)
-  (triggered (cycles x (is this)) :zone exile
+  (triggered (cycles _ (is this)) :zone exile
     (effect :end-of-turn (affect (permanents creature) (modify-pt -2 -2)))))

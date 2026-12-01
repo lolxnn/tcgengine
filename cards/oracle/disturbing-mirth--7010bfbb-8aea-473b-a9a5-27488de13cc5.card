@@ -3,10 +3,10 @@
   (cost {B}{R})
   (types enchantment)
   ; When this enchantment enters, you may sacrifice another enchantment or creature. If you do, draw two cards.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as paid
-      (pay (cost (sacrifice s (permanents (and (or enchantment creature) other (controlled-by you)))))
+      (pay (cost (sacrifice _ (permanents (and (or enchantment creature) other (controlled-by you)))))
         :by you :optional))
     (if paid (draw you 2)))
   ; When you sacrifice this enchantment, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
-  (triggered (sacrificed s (and (is this) (controlled-by you))) (manifest-dread m)))
+  (triggered (sacrificed _ (and (is this) (controlled-by you))) (manifest-dread)))

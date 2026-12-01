@@ -5,14 +5,14 @@
   ; As this enchantment enters, choose Mardu or Jeskai.
   ; (The anchor word is remembered as a number: 1 Mardu, 2 Jeskai; 614.12c.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose-number k :by you :options ("Mardu" "Jeskai"))
         (remember (+ k 1)))))
   ; • Mardu — If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   ; (614.12c: as long as Mardu was chosen, this permanent has the ability.)
   (hidden mardu
-    (static (trigger-mod (attacks x creature) :of (permanents (controlled-by you)) (additional 1))))
+    (static (trigger-mod (attacks _ creature) :of (permanents (controlled-by you)) (additional 1))))
   (static :if (= (chosen) 1) (affect this (grant-own mardu)))
   ; • Jeskai — At the beginning of your upkeep, create a 1/1 red Goblin creature token. It gains lifelink and haste until end of turn.
   (static :if (= (chosen) 2)

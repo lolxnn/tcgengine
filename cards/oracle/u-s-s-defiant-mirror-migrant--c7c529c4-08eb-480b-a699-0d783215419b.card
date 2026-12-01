@@ -7,7 +7,7 @@
   ; Flash
   (keyword flash)
   ; When U.S.S. Defiant enters, it and up to one target creature you control phase out.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))) :up-to 1)
     (phase-out (union (permanents (is this)) t)))
   ; Station

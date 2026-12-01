@@ -7,10 +7,10 @@
   ; Echo {5}{R}
   (keyword echo (cost {5}{R}))
   ; When this creature enters, it deals 2 damage to target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (damage this 2 t))
   ; When this creature leaves the battlefield, it deals 4 damage to target creature.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (target t creature-permanent)
     (damage this 4 t)))

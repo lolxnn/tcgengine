@@ -139,7 +139,7 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
   (subtypes goblin shaman)
   (pt 1 1)
   ; When this creature dies, you may have it deal 1 damage to any target.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (target t any-target)
     (may :by you (damage this 1 t))))
 
@@ -149,8 +149,8 @@ other quarantined cards are in `docs/corpus/problematic-cards.md`.
   (types enchantment)
   ; When this enchantment enters, exile another target nonland permanent.
   ; When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.
-  (triggered (enters x (is this)) (target t (permanents (and (not land) other))) (exile-linked t))
-  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (enters _ (is this)) (target t (permanents (and (not land) other))) (exile-linked t))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))
 ```
 
 Fields, in this order, then the abilities:
@@ -185,7 +185,7 @@ fields and abilities. The back face has no mana cost, so give it its color indic
   (subtypes human werewolf)
   (pt 2 2)
   ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
-  (triggered (step-begins upkeep) :if (= (last-turn (casts s any)) 0) (transform this))
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
   (back-face "Gatstaf Howler"
     (types creature)
     (subtypes werewolf)
@@ -196,7 +196,7 @@ fields and abilities. The back face has no mana cost, so give it its color indic
     ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
     ; this creature.
     (triggered (step-begins upkeep)
-      :if (some-player q (players) (>= (last-turn (casts s any :by q)) 2))
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
       (transform this))))
 ```
 
@@ -208,7 +208,7 @@ own. See Assault // Battery.
 
 **Rooms** (709.5): a split card with two
 `(half "Name" (cost …) (types enchantment) (subtypes room) …)`; "When you unlock this door" is
-`(triggered (door-unlocked x (is this)) …)` inside that half; "the number of unlocked doors among
+`(triggered (door-unlocked _ (is this)) …)` inside that half; "the number of unlocked doors among
 Rooms you control" is `(unlocked-doors (permanents (and (subtype room) (controlled-by you))))`.
 See Bottomless Pool // Locker Room.
 
@@ -221,7 +221,7 @@ toughness; everything else is the card's (see Blitz Automaton).
 
 **Preparation cards** (723): `(prepare-spell "Name" (cost …) (types sorcery) (spell …))` is the
 prepare spell. "This creature enters prepared" is
-`(static (replace (enters h (is this)) (modify prepared)))`; "it becomes prepared" is
+`(static (replace (enters _ (is this)) (modify prepared)))`; "it becomes prepared" is
 `(prepare X)`, "becomes unprepared" `(unprepare X)`; "if it's prepared" is the predicate
 `prepared`. See Goblin Glasswright.
 
@@ -237,7 +237,7 @@ creature gets …" is a static on `(enchanted)`, "if this is an Aura" `(subtype 
 
 **Classes** (717): `(class-level N (cost …) ABILITY…)` for each level bar, the first section's abilities
 as usual; "When this Class becomes level N" is
-`(triggered (performs c (is this) :action class-level-N) …)` inside that bar. See Wizard Class.
+`(triggered (performs _ (is this) :action class-level-N) …)` inside that bar. See Wizard Class.
 
 **Gift** (702.174): `(keyword gift)`; "that player" is `(cost-opponent this gift)`, "if the gift was
 promised" `(holds this (cast-via gift))` on a spell and `(was this (cast-via gift))` on a permanent. The
@@ -267,24 +267,32 @@ cost: `(remove-counters-from SET N [:one])`; "pay A or B" in an activation cost:
 
 ## 6. Abilities
 
+**Every name you bind must be read** (ir-v2 §13, check 8; the compiler refuses the card otherwise).
+Where a form can't be written without a name and nothing reads it, write `_`: a pattern's object
+(`(dies _ (is this))`), a cost's (`(sacrifice _ …)`), `for-each _ 3`, a pair option
+(`:source (_ creature)`). Where the name is optional, leave it out: `(gains-life you)`, not
+`(gains-life p you)`; no `:amount n` that nothing reads. A `let`, `as`, `target` or `choose` that
+nothing reads is a mistake in the conversion: the text it stood for is missing, so find it.
+"Manifest dread" is `(manifest-dread)`; `(manifest-dread-as m)` when the card reads the creature.
+
 **Spell** (an instant or sorcery): `(spell BODY…)`.
 
 **Triggered**: `(triggered PATTERN [:zone Z] [:if COND] BODY…)`. `:if` is an intervening "if"
 (603.4): checked when the event happens and again on resolution. A condition that is judged only
 when the event happens goes **in the pattern**:
-- "attacks while saddled" is `(attacks x (and (is this) saddled))`: judged as the attacker is
+- "attacks while saddled" is `(attacks _ (and (is this) saddled))`: judged as the attacker is
   declared, not again on resolution (Sunspine Lynx ruling);
-- "when it enters this way" is `(enters x (and (is this) (cast-via escape)))`.
+- "when it enters this way" is `(enters _ (and (is this) (cast-via escape)))`.
 
 Patterns and their options:
-- **Zone changes:** `(enters x PRED)`, `(dies x PRED)`, `(moves x PRED :from Z :to Z)`. "As it
+- **Zone changes:** `(enters _ PRED)`, `(dies _ PRED)`, `(moves _ PRED :from Z :to Z)`. "As it
   resolves" on a move pattern is `:resolves`.
-- **Combat:** `(attacks x PRED)`; "Whenever this creature attacks and isn't blocked" is
-  `(triggered (not-blocked x (is this)) …)`.
+- **Combat:** `(attacks _ PRED)`; "Whenever this creature attacks and isn't blocked" is
+  `(triggered (not-blocked _ (is this)) …)`.
 - **Damage:** `(dealt-damage :source (s PRED) :to-player (p PLAYERS) :combat :amount n)`;
   noncombat damage is `(dealt-damage … :noncombat)`.
-- **Casting:** `(casts s PRED :by P)`. "When you cast this spell":
-  `(triggered (casts s (is this)) :zone stack …)`. "Whenever you cast your second spell each
+- **Casting:** `(casts _ PRED :by P)`. "When you cast this spell":
+  `(triggered (casts _ (is this)) :zone stack …)`. "Whenever you cast your second spell each
   turn" is a trigger option, `:nth 2`; `:nth` counts each player's own casts or draws ("their
   second spell").
 - **Steps:** `(step-begins upkeep)`, `(step-begins end :of you)`.
@@ -292,12 +300,12 @@ Patterns and their options:
   bind the batch's count: `(triggered (one-or-more PATTERN :count n) :if (>= n 3) …)`, with
   `:each-player` counting the bound player's events.
 - **Other events:**
-  - "When this is turned face up": `(turned-face-up x (is this))`.
-  - "Whenever you cycle a card" is `(cycles x PRED)`; "cycle or discard" is
-    `(discarded x PRED)` (a cycle is a discard).
+  - "When this is turned face up": `(turned-face-up _ (is this))`.
+  - "Whenever you cycle a card" is `(cycles _ PRED)`; "cycle or discard" is
+    `(discarded _ PRED)` (a cycle is a discard).
   - "Whenever you scry/surveil" is `(triggered (acts p you :action scry) …)`.
   - "When this card becomes plotted" is
-    `(triggered (becomes-plotted x (is this)) :zone exile …)`.
+    `(triggered (becomes-plotted _ (is this)) :zone exile …)`.
   - "When you unlock this door": section 5.
 - **Zones:** triggered abilities may say `:zone exile`, `:zone stack`, `:zone graveyard`,
   `:zone command`.
@@ -328,7 +336,7 @@ A special action (116), resolved without the stack, is an `(activated … :speci
 
 **Replacement and prevention**:
 - "This creature enters with …" / "enters tapped":
-  `(static (replace (enters h (is this)) (modify tapped)))`,
+  `(static (replace (enters _ (is this)) (modify tapped)))`,
   `(modify (with-counters +1/+1 3))`. "Escapes with a +1/+1 counter" is an enters replacement
   `:if (holds this (cast-via escape))`.
 - `(prevent PATTERN :amount N)` inside a `:next-time` effect is a shield (615.7).
@@ -455,10 +463,10 @@ paying: `(play-free X)`.
 
 **Exert** (701.43): "{T}, Exert this creature: …" is the cost part `(exert)`. "You may exert this
 creature as it attacks. When you do, …" is `(static (affect this (may-exert-as-attacks)))` and
-`(triggered (performs x (is this) :action exert) …)` (the linked "when you do", 607.2h); "If this
+`(triggered (performs _ (is this) :action exert) …)` (the linked "when you do", 607.2h); "If this
 creature hasn't been exerted this turn, you may exert it as it attacks" puts
-`:if (= (this-turn (performs x (is this) :action exert)) 0)` on that static. "Whenever you exert a
-creature" is `(triggered (performs x (and creature (controlled-by you)) :action exert) …)`, the
+`:if (= (this-turn (performs _ (is this) :action exert)) 0)` on that static. "Whenever you exert a
+creature" is `(triggered (performs _ (and creature (controlled-by you)) :action exert) …)`, the
 exerted creature bound to `x`.
 
 **Turn structure**: `(extra-turn you)`.

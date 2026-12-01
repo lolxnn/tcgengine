@@ -7,6 +7,6 @@
   ; Trample
   (keyword trample)
   ; This creature enters with a +1/+1 counter on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 1))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 1))))
   ; Landfall — Whenever a land you control enters, double the number of +1/+1 counters on this creature.
-  (triggered (enters x (and land (controlled-by you))) (double-counters this +1/+1)))
+  (triggered (enters _ (and land (controlled-by you))) (double-counters this +1/+1)))

@@ -3,6 +3,6 @@
   (cost {3}{W}{W})
   (types enchantment)
   ; Whenever you cast an enchantment spell, create a 4/4 white Angel creature token with flying.
-  (triggered (casts s enchantment :by you)
+  (triggered (casts _ enchantment :by you)
     (create-tokens 1
       (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying)))))

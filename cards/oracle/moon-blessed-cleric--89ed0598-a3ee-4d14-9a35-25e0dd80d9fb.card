@@ -5,7 +5,7 @@
   (subtypes human elf cleric)
   (pt 3 2)
   ; Divine Intervention — When this creature enters, you may search your library for an enchantment card, reveal it, then shuffle and put that card on top.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library enchantment 1)
       (reveal c)

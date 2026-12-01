@@ -9,5 +9,5 @@
   ; {1}{B}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
   (activated (cost {1}{B}) (adapt 1))
   ; Whenever one or more +1/+1 counters are put on this creature, it gains menace until end of turn.
-  (triggered (one-or-more (counters-put x (is this) :kind +1/+1))
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1))
     (effect :end-of-turn (affect this (add-ability (keyword menace))))))

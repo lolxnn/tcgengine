@@ -13,7 +13,7 @@
         (subtypes wizard)
         (colors black)
         (pt 0 1)
-        (triggered (casts s (not creature) :by you)
+        (triggered (casts _ (not creature) :by you)
           (together (for-each p (opponents) (damage this 1 p))))))
     (effect :end-of-turn
       (affect (permanents (and creature (subtype wizard) (controlled-by you)))

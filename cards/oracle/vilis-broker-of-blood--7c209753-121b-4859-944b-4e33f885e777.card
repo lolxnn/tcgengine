@@ -12,4 +12,4 @@
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt -1 -1))))
   ; Whenever you lose life, draw that many cards. (Damage causes loss of life.)
-  (triggered (loses-life q you :amount n) (draw you n)))
+  (triggered (loses-life you :amount n) (draw you n)))

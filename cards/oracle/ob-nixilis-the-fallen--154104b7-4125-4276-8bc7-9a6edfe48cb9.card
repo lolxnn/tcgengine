@@ -6,7 +6,7 @@
   (subtypes demon)
   (pt 3 3)
   ; Landfall — Whenever a land you control enters, you may have target player lose 3 life. If you do, put three +1/+1 counters on Ob Nixilis.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (target p (players))
     (may :by you
       (lose-life p 3)

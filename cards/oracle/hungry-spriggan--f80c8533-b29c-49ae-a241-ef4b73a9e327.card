@@ -7,4 +7,4 @@
   ; Trample
   (keyword trample)
   ; Whenever this creature attacks, it gets +3/+3 until end of turn.
-  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 3 3)))))
+  (triggered (attacks _ (is this)) (effect :end-of-turn (affect this (modify-pt 3 3)))))

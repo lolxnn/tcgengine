@@ -7,7 +7,7 @@
   (static
     (affect (enchanted)
       (add-ability (keyword trample))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat
             :amount n)
           (put-counters this +1/+1 n)))))
   ; Equip {2}

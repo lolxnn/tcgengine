@@ -5,5 +5,5 @@
   (subtypes phyrexian construct)
   (pt 3 1)
   ; Whenever a player casts their first multicolored spell each turn, each other player draws a card.
-  (triggered (casts s multicolored :by (players) :caster q) :nth 1
+  (triggered (casts _ multicolored :by (players) :caster q) :nth 1
     (for-each p (except (players) q) (draw p 1))))

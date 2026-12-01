@@ -5,7 +5,7 @@
   ; Landfall — Whenever a land you control enters, choose one —
   ; • Target creature gets +1/+0 and gains deathtouch until end of turn.
   ; • Each opponent loses 1 life and you gain 1 life.
-  (triggered (enters l (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (choose-one (mode
         (target t creature-permanent)
         (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword deathtouch)))))

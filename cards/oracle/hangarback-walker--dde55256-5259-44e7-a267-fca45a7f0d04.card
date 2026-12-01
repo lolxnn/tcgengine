@@ -5,7 +5,7 @@
   (subtypes construct)
   (pt 0 0)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; When this creature dies, create a 1/1 colorless Thopter artifact creature token with flying
   ; for each +1/+1 counter on this creature.
   (triggered (dies x (is this))

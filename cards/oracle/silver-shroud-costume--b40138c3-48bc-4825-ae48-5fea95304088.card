@@ -6,7 +6,7 @@
   ; Flash
   (keyword flash)
   ; When this Equipment enters, attach it to target creature you control. That creature gains shroud until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (attach this t)
     (effect :end-of-turn (affect t (add-ability (keyword shroud)))))

@@ -13,4 +13,4 @@
       (scry you 1)
       :else (damage this 2 t))
     (effect :end-of-turn
-      (replace (moves h (dealt-damage-by this) :from battlefield :to graveyard) (modify (to exile))))))
+      (replace (moves _ (dealt-damage-by this) :from battlefield :to graveyard) (modify (to exile))))))

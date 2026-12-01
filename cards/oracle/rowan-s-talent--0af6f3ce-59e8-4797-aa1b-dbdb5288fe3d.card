@@ -16,6 +16,6 @@
               (add-ability (keyword trample))))))))
   ; Whenever you activate a loyalty ability of enchanted planeswalker, copy that ability. You may choose new targets for the copy.
   ; (The copy's cost isn't paid again: no loyalty counters, ruling; 707.10.)
-  (triggered (activates a :by you :source (s (is (enchanted))) :loyalty)
+  (triggered (activates a :by you :source (_ (is (enchanted))) :loyalty)
     (as c (copy-spell a))
     (choose-new-targets c)))

@@ -8,8 +8,8 @@
   ; Whenever a creature you control becomes blocked, you may return it to its owner's hand.
   (triggered (becomes-blocked a (and creature (controlled-by you))) (may :by you (move a :to hand)))
   ; Whenever one or more creatures you control deal combat damage to a player, draw a card.
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
-        :to-player (p (players))
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (_ (players))
         :combat)
       :each-player)
     (draw you 1)))

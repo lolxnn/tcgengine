@@ -8,6 +8,6 @@
   (keyword trample)
   (keyword haste)
   ; This creature enters with X +1/+0 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+0 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+0 x))))
   ; At the beginning of the end step, sacrifice this creature.
   (triggered (step-begins end) (sacrifice this)))

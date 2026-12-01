@@ -7,7 +7,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (sacrifice s (permanents (and creature (not token) (color green) (controlled-by you))))))))
+        (cost (sacrifice _ (permanents (and creature (not token) (color green) (controlled-by you))))))))
   ; Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.
   (spell
     (search cs you library (and land (supertype basic)) 2)

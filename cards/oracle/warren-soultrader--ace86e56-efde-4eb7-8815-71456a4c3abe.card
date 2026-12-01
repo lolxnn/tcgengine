@@ -5,5 +5,5 @@
   (subtypes zombie goblin wizard)
   (pt 3 3)
   ; Pay 1 life, Sacrifice another creature: Create a Treasure token.
-  (activated (cost (pay-life 1) (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost (pay-life 1) (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (create-treasures 1)))

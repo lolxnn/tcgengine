@@ -2,7 +2,7 @@
   (oracle-id "2896f01d-003b-4d68-9d0a-64990ba59cbe")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}: Add {R} or {W}. This land deals 1 damage to you.

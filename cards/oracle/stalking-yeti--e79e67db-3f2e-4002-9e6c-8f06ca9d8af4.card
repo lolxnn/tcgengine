@@ -6,7 +6,7 @@
   (subtypes yeti)
   (pt 3 3)
   ; When this creature enters, if it's on the battlefield, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to this creature.
-  (triggered (enters x (is this)) :if (holds this (in-zone battlefield))
+  (triggered (enters _ (is this)) :if (holds this (in-zone battlefield))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (together
       (damage this (power this) t)

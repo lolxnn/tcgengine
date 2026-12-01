@@ -5,4 +5,4 @@
   (subtypes plant elemental)
   (pt 2 3)
   ; Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
-  (triggered (sacrificed s (and other (controlled-by you))) (put-counters this +1/+1 1)))
+  (triggered (sacrificed _ (and other (controlled-by you))) (put-counters this +1/+1 1)))

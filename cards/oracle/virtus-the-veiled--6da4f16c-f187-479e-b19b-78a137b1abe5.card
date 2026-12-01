@@ -12,5 +12,5 @@
   ; Whenever Virtus deals combat damage to a player, that player loses half their life, rounded up.
   ; Integer division truncates: (life + 1) / 2 rounds a positive total up; a negative result
   ; loses no life (107.1b).
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (lose-life p (/ (+ (life p) 1) 2))))

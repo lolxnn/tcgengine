@@ -3,9 +3,9 @@
   (cost {2}{U})
   (types artifact)
   ; When this artifact enters, scry 2.
-  (triggered (enters x (is this)) (scry you 2))
+  (triggered (enters _ (is this)) (scry you 2))
   ; Whenever another artifact you control with mana value 3 or greater enters, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
-  (triggered (enters x (and artifact other (controlled-by you) (mana-value >= 3)))
+  (triggered (enters _ (and artifact other (controlled-by you) (mana-value >= 3)))
     (create-tokens 1
       (token "Construct"
         (types artifact creature)

@@ -5,7 +5,7 @@
   (subtypes spirit)
   (pt 2 2)
   ; Whenever you cast a Spirit or Arcane spell, target opponent loses 1 life and you gain 1 life.
-  (triggered (casts s (or (subtype spirit) (subtype arcane)) :by you)
+  (triggered (casts _ (or (subtype spirit) (subtype arcane)) :by you)
     (target t (opponents))
     (lose-life t 1)
     (gain-life you 1))

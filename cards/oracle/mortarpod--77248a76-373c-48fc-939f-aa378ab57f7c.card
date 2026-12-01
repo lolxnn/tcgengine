@@ -10,7 +10,7 @@
   (static
     (affect (enchanted)
       (modify-pt 0 1)
-      (add-ability (activated (cost (sacrifice s (permanents (is this))))
+      (add-ability (activated (cost (sacrifice _ (permanents (is this))))
           (target t any-target)
           (damage this 1 t)))))
   (activated (cost {2}) :sorcery

@@ -7,6 +7,6 @@
     (target ts creature-permanent :up-to 2)
     (tap ts)
     (for-each t ts
-      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))
+      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))))
   ; Cycling {1} ({1}, Discard this card: Draw a card.)
   (keyword cycling {1}))

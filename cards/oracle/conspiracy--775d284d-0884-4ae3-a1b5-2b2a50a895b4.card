@@ -3,7 +3,7 @@
   (cost {3}{B}{B})
   (types enchantment)
   ; As this enchantment enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Creatures you control are the chosen type. The same is true for creature spells you control
   ; and creature cards you own that aren't on the battlefield.
   ; (They lose their other creature types, ruling 2013-09-20; other subtypes stay, 205.1b.)

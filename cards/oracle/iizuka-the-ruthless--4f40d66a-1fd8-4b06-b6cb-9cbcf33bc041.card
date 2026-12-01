@@ -8,7 +8,7 @@
   ; Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
   (keyword bushido 2)
   ; {2}{R}, Sacrifice a Samurai: Samurai creatures you control gain double strike until end of turn.
-  (activated (cost {2}{R} (sacrifice g (permanents (and (subtype samurai) (controlled-by you)))))
+  (activated (cost {2}{R} (sacrifice _ (permanents (and (subtype samurai) (controlled-by you)))))
     (effect :end-of-turn
       (affect (permanents (and creature (subtype samurai) (controlled-by you)))
         (add-ability (keyword double-strike))))))

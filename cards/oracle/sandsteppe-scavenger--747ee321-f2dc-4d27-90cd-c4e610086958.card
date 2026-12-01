@@ -5,4 +5,4 @@
   (subtypes dog scout)
   (pt 2 2)
   ; When this creature enters, bolster 2.
-  (triggered (enters x (is this)) (bolster 2)))
+  (triggered (enters _ (is this)) (bolster 2)))

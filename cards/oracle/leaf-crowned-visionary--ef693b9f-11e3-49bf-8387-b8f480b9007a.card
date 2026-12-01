@@ -7,6 +7,6 @@
   ; Other Elves you control get +1/+1.
   (static (affect (permanents (and (subtype elf) other (controlled-by you))) (modify-pt 1 1)))
   ; Whenever you cast an Elf spell, you may pay {G}. If you do, draw a card.
-  (triggered (casts s (subtype elf) :by you)
+  (triggered (casts _ (subtype elf) :by you)
     (as paid (pay (cost {G}) :by you :optional))
     (if paid (draw you 1))))

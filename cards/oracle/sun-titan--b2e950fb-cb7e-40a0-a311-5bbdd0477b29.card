@@ -7,12 +7,12 @@
   ; Vigilance
   ; Whenever this creature enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield.
   (keyword vigilance)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t
       (cards-in you graveyard
         (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3))))
     (may :by you (move t :to battlefield)))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t
       (cards-in you graveyard
         (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3))))

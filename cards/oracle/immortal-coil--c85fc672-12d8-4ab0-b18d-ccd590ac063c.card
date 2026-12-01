@@ -3,11 +3,11 @@
   (cost {2}{B}{B})
   (types artifact)
   ; {T}, Exile two cards from your graveyard: Draw a card.
-  (activated (cost (tap) (exile-from e (cards-in you graveyard) :count 2)) (draw you 1))
+  (activated (cost (tap) (exile-from _ (cards-in you graveyard) :count 2)) (draw you 1))
   ; If damage would be dealt to you, prevent that damage. Exile a card from your graveyard for each 1 damage prevented this way.
   ; (All the damage is prevented, however few cards there are: ruling. With fewer, all are exiled, 609.3.)
   (static
-    (prevent (dealt-damage :to-player (p you))
+    (prevent (dealt-damage :to-player (_ you))
       :then (choose cs (cards-in you graveyard) :by you :count prevented)
       (exile cs)))
   ; When there are no cards in your graveyard, you lose the game.

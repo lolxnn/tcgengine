@@ -2,7 +2,7 @@
   (oracle-id "4fe8af73-c84a-44bd-9739-ee5c8b027874")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {B}.
   (activated (cost (tap)) (add-mana you {B}))
   ; {2}, {T}: Add {B} for each black creature card in your graveyard.

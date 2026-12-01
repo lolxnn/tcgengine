@@ -3,6 +3,6 @@
   (cost {1}{R})
   (types enchantment)
   ; Sacrifice a creature: This enchantment deals 1 damage to any target.
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you)))))
     (target t any-target)
     (damage this 1 t)))

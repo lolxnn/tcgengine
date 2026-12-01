@@ -5,9 +5,9 @@
   (subtypes wraith knight)
   (pt 5 5)
   ; When this creature enters, target creature an opponent controls gets -3/-3 until end of turn. If that creature is legendary, its controller loses 3 life.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (effect :end-of-turn (affect t (modify-pt -3 -3)))
     (if (holds t (supertype legendary)) (lose-life (controller-of t) 3)))
   ; When the Ring tempts you, return this card from your graveyard to your hand.
-  (triggered (acts p you :action the-ring-tempts) :zone graveyard (move this :to hand)))
+  (triggered (acts you :action the-ring-tempts) :zone graveyard (move this :to hand)))

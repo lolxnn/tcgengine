@@ -5,6 +5,6 @@
   (subtypes zombie)
   (pt 3 3)
   ; Whenever this creature or another Zombie enters, all non-Zombie creatures get -1/-1 until end of turn.
-  (triggered (enters x (or (is this) (and (subtype zombie) other)))
+  (triggered (enters _ (or (is this) (and (subtype zombie) other)))
     (effect :end-of-turn
       (affect (permanents (and creature (not (subtype zombie)))) (modify-pt -1 -1)))))

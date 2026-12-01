@@ -3,4 +3,4 @@
   (cost {2})
   (types artifact)
   ; Whenever a player casts a white spell, you may gain 1 life.
-  (triggered (casts s (color white) :by (players)) (may :by you (gain-life you 1))))
+  (triggered (casts _ (color white) :by (players)) (may :by you (gain-life you 1))))

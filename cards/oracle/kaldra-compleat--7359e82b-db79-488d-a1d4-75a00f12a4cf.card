@@ -16,7 +16,7 @@
       (add-ability (keyword trample))
       (add-ability (keyword indestructible))
       (add-ability (keyword haste))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
           (exile o)))))
   ; Equip {7}
   (activated (cost {7}) :sorcery

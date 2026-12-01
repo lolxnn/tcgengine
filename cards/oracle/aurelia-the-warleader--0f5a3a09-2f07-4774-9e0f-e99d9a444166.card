@@ -10,6 +10,6 @@
   (keyword vigilance)
   (keyword haste)
   ; Whenever Aurelia attacks for the first time each turn, untap all creatures you control. After this phase, there is an additional combat phase.
-  (triggered (attacks x (is this)) :nth 1
+  (triggered (attacks _ (is this)) :nth 1
     (untap (permanents (and creature (controlled-by you))))
     (additional-phases combat)))

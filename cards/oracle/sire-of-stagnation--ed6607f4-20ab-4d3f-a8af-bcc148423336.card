@@ -7,6 +7,6 @@
   ; Devoid (This card has no color.)
   (keyword devoid)
   ; Whenever a land an opponent controls enters, that player exiles the top two cards of their library and you draw two cards.
-  (triggered (enters x land :under (p (opponents)))
+  (triggered (enters _ land :under (p (opponents)))
     (exile (top-of-library p 2))
     (draw you 2)))

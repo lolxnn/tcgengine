@@ -12,12 +12,12 @@
   ; those kinds of counters on that permanent or player instead.
   ; (Each event puts counters of one kind, so "of each of those kinds" doubles each event.)
   (static
-    (replace (counters-put x (in-zone battlefield) :by you :amount n) (modify (amount (* 2 n)))))
-  (static (replace (player-counters-put p (players) :by you :amount n) (modify (amount (* 2 n)))))
+    (replace (counters-put _ (in-zone battlefield) :by you :amount n) (modify (amount (* 2 n)))))
+  (static (replace (player-counters-put (players) :by you :amount n) (modify (amount (* 2 n)))))
   ; If an opponent would put one or more counters on a permanent or player, they put half that many
   ; of each of those kinds of counters on that permanent or player instead, rounded down.
   (static
-    (replace (counters-put x (in-zone battlefield) :by (opponents) :amount n)
+    (replace (counters-put _ (in-zone battlefield) :by (opponents) :amount n)
       (modify (amount (/ n 2)))))
   (static
-    (replace (player-counters-put p (players) :by (opponents) :amount n) (modify (amount (/ n 2))))))
+    (replace (player-counters-put (players) :by (opponents) :amount n) (modify (amount (/ n 2))))))

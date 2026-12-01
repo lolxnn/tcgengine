@@ -8,7 +8,7 @@
   (keyword vigilance)
   (static (affect this (protection multicolored)))
   ; When this creature enters, put a +1/+1 counter on target creature you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 1))
   ; Whenever this creature or another creature you control dies, if it had a +1/+1 counter on it, create a 2/2 white Knight creature token with vigilance.

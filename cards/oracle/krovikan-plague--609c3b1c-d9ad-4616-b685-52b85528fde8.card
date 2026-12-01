@@ -6,9 +6,9 @@
   ; Enchant non-Wall creature you control
   (enchant (and creature (not (subtype wall)) (controlled-by you)))
   ; When this Aura enters, draw a card at the beginning of the next turn's upkeep.
-  (triggered (enters x (is this)) (delayed (step-begins upkeep) :next-turn (draw you 1)))
+  (triggered (enters _ (is this)) (delayed (step-begins upkeep) :next-turn (draw you 1)))
   ; Tap enchanted creature: This Aura deals 1 damage to any target. Put a -0/-1 counter on enchanted creature. Activate only if enchanted creature is untapped.
-  (activated (cost (tap-untapped c (permanents (is (enchanted)))))
+  (activated (cost (tap-untapped _ (permanents (is (enchanted)))))
     (target t any-target)
     (damage this 1 t)
     (put-counters (enchanted) -0/-1 1)))

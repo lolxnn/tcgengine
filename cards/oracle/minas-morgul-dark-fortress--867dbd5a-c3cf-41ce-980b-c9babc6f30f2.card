@@ -3,7 +3,7 @@
   (supertypes legendary)
   (types land)
   ; Minas Morgul enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {B}.
   (activated (cost (tap)) (add-mana you {B}))
   ; {3}{B}, {T}: Put a shadow counter on target creature. For as long as that creature has a shadow counter on it, it's a Wraith in addition to its other types.

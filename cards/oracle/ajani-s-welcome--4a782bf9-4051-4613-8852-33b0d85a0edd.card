@@ -3,4 +3,4 @@
   (cost {W})
   (types enchantment)
   ; Whenever a creature you control enters, you gain 1 life.
-  (triggered (enters x (and creature (controlled-by you))) (gain-life you 1)))
+  (triggered (enters _ (and creature (controlled-by you))) (gain-life you 1)))

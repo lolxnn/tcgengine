@@ -7,7 +7,7 @@
   ; Haste
   (keyword haste)
   ; Whenever this creature attacks, exile the top card of your library. You may get {E}{E} (two energy counters). If you don't, you may play that card this turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as e (exile (top-of-library you 1)))
     (as got (may :by you (put-counters you energy 2)))
     (if (not got) (effect :end-of-turn (affect e (may-play)))))

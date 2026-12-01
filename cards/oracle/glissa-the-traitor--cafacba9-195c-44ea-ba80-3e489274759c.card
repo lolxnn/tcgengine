@@ -9,6 +9,6 @@
   ; Whenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand.
   (keyword first-strike)
   (keyword deathtouch)
-  (triggered (dies x (and creature (controlled-by (opponents))))
+  (triggered (dies _ (and creature (controlled-by (opponents))))
     (target a (cards-in you graveyard artifact))
     (may :by you (move a :to hand))))

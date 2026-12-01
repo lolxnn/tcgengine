@@ -5,7 +5,7 @@
   (subtypes phyrexian zombie warrior)
   (pt 4 2)
   ; Whenever a source deals damage to this creature, create a 2/2 black Phyrexian Zombie creature token.
-  (triggered (dealt-damage :source (s any) :to-object (o (is this)))
+  (triggered (dealt-damage :source (_ any) :to-object (_ (is this)))
     (create-tokens 1
       (token "Phyrexian Zombie"
         (types creature)

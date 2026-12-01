@@ -3,7 +3,7 @@
   (cost {X}{W}{W})
   (types enchantment)
   ; When this enchantment enters, create X 1/1 white Vampire creature tokens with lifelink.
-  (triggered (enters e (is this))
+  (triggered (enters _ (is this))
     (create-tokens x
       (token "Vampire"
         (types creature)

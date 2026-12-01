@@ -10,7 +10,7 @@
   ; attacked stays its defending player even after it leaves combat, 508.5, so the condition can't
   ; stop being true before the ability resolves.)
   (triggered (attacks x (and creature (controlled-by (opponents)))
-      :defender (p you)
+      :defender (_ you)
       :or-planeswalkers)
     (unless-pays (controller-of x)
       (cost {3})

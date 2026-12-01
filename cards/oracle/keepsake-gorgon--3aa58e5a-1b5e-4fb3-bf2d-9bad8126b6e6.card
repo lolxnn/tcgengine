@@ -9,6 +9,6 @@
   ; {5}{B}{B}: Monstrosity 1. (If this creature isn't monstrous, put a +1/+1 counter on it and it becomes monstrous.)
   (activated (cost {5}{B}{B}) (monstrosity 1))
   ; When this creature becomes monstrous, destroy target non-Gorgon creature an opponent controls.
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (target t (permanents (and creature (not (subtype gorgon)) (controlled-by (opponents)))))
     (destroy t)))

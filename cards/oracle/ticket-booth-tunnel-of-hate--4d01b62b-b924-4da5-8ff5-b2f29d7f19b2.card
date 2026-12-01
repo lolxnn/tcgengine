@@ -7,7 +7,7 @@
     ; When you unlock this door, manifest dread.
     ; (701.62a: look at the top two cards of your library, manifest one of them, then put the
     ; cards you looked at that weren't manifested into your graveyard.)
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (let cs (top-of-library you 2))
       (look-at you cs)
       (choose m cs :by you :count 1 :hidden)
@@ -18,6 +18,6 @@
     (types enchantment)
     (subtypes room)
     ; Whenever you attack, target attacking creature gains double strike until end of turn.
-    (triggered (one-or-more (attacks x (controlled-by you)))
+    (triggered (one-or-more (attacks _ (controlled-by you)))
       (target t (permanents (and creature attacking)))
       (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))))

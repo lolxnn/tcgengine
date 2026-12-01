@@ -7,4 +7,4 @@
   ; Flying
   ; Whenever a land an opponent controls enters, you may gain 3 life.
   (keyword flying)
-  (triggered (enters x (and land (controlled-by (opponents)))) (may :by you (gain-life you 3))))
+  (triggered (enters _ (and land (controlled-by (opponents)))) (may :by you (gain-life you 3))))

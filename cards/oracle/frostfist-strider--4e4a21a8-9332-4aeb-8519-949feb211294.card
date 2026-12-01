@@ -7,7 +7,7 @@
   ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
   (keyword ward {2})
   ; When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (tap t)
     (put-counters t stun 1)))

@@ -9,6 +9,6 @@
     (add-mana you (one-of W U B R G))
     (put-counters this nest 1))
   ; {T}, Sacrifice this creature: Create a 2/2 green Spider creature token with reach for each counter on this creature. Activate only as a sorcery.
-  (activated (cost (tap) (sacrifice s (permanents (is this)))) :sorcery
+  (activated (cost (tap) (sacrifice _ (permanents (is this)))) :sorcery
     (create-tokens (counters this any)
       (token "Spider" (types creature) (subtypes spider) (colors green) (pt 2 2) (keyword reach)))))

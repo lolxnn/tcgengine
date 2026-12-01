@@ -5,7 +5,7 @@
   (subtypes vedalken soldier)
   (pt 2 3)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; {T}, Pay {E}{E}: You may tap or untap target artifact or creature.
   ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
   ; whether to change it.)

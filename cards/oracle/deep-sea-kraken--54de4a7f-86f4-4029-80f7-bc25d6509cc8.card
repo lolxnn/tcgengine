@@ -10,5 +10,5 @@
   (keyword suspend 9 (cost {2}{U}))
   ; Whenever an opponent casts a spell, if this card is suspended, remove a time counter from it.
   ; (Suspended: a card with suspend in exile with a time counter on it, 702.62b.)
-  (triggered (casts s any :by (opponents)) :zone exile :if (> (counters this time) 0)
+  (triggered (casts _ any :by (opponents)) :zone exile :if (> (counters this time) 0)
     (remove-counters this time 1)))

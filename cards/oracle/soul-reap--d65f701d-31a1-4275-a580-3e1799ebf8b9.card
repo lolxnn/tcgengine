@@ -8,4 +8,4 @@
     (target t (permanents (and creature (not (color green)))))
     (let p (controller-of t))
     (destroy t)
-    (if (>= (this-turn (casts s (and (color black) (not (is this))) :by you)) 1) (lose-life p 3))))
+    (if (>= (this-turn (casts _ (and (color black) (not (is this))) :by you)) 1) (lose-life p 3))))

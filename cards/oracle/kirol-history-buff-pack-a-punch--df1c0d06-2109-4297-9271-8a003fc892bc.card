@@ -7,7 +7,7 @@
   (pt 2 3)
   ; Whenever one or more cards leave your graveyard, Kirol becomes prepared.
   ; (Any zone change from your graveyard, casting included: 601.2a moves the card to the stack.)
-  (triggered (one-or-more (moves x (owned-by you) :from graveyard)) (prepare this))
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard)) (prepare this))
   (prepare-spell "Pack a Punch"
     (cost {1}{R}{W})
     (types sorcery)

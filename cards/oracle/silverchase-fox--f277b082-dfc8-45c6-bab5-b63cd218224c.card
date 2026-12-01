@@ -5,6 +5,6 @@
   (subtypes fox)
   (pt 2 2)
   ; {1}{W}, Sacrifice this creature: Exile target enchantment.
-  (activated (cost {1}{W} (sacrifice s (permanents (is this))))
+  (activated (cost {1}{W} (sacrifice _ (permanents (is this))))
     (target t (permanents enchantment))
     (exile t)))

@@ -6,7 +6,7 @@
   ; Equipped creature gets +2/+0.
   (static (affect (enchanted) (modify-pt 2 0)))
   ; Whenever equipped creature deals combat damage to a player, create a token that's a copy of this Equipment.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (create-token-copy this))
   ; Equip {2}
   (activated (cost {2}) :sorcery

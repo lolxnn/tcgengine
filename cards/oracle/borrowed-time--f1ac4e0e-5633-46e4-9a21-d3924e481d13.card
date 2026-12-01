@@ -3,6 +3,6 @@
   (cost {2}{W})
   (types enchantment)
   ; When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (not land) (controlled-by (opponents)))))
     (exile-until t)))

@@ -5,9 +5,9 @@
   (subtypes zombie)
   (pt 3 2)
   ; This creature enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this creature enters, target opponent loses 2 life.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (lose-life p 2))
   ; Undying

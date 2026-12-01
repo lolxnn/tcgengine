@@ -6,6 +6,6 @@
   ; (The discard is looked back on: the card may have left the graveyard since, 608.2h.)
   (activated (cost {1}{B} (discard c (cards-in you hand creature)))
     (draw you 1)
-    (if (> (this-turn (discarded x (and (subtype zombie) (is c)))) 0)
+    (if (> (this-turn (discarded _ (and (subtype zombie) (is c)))) 0)
       (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
         :tapped))))

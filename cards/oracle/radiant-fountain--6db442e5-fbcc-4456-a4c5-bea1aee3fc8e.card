@@ -2,6 +2,6 @@
   (oracle-id "6db442e5-fbcc-4456-a4c5-bea1aee3fc8e")
   (types land)
   ; When this land enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C})))

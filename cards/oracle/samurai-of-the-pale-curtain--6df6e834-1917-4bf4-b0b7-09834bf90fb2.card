@@ -7,4 +7,4 @@
   ; Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
   (keyword bushido 1)
   ; If a permanent would be put into a graveyard, exile it instead.
-  (static (replace (moves x :from battlefield :to graveyard) (modify (to exile)))))
+  (static (replace (moves _ :from battlefield :to graveyard) (modify (to exile)))))

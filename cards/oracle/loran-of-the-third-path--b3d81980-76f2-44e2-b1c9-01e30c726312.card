@@ -8,7 +8,7 @@
   ; Vigilance
   (keyword vigilance)
   ; When Loran enters, destroy up to one target artifact or enchantment.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (or artifact enchantment)) :up-to 1)
     (destroy t))
   ; {T}: You and target opponent each draw a card.

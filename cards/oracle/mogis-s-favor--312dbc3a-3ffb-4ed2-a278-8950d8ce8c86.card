@@ -8,4 +8,4 @@
   ; Enchanted creature gets +2/-1.
   (static (affect (enchanted) (modify-pt 2 -1)))
   ; Escape—{2}{B}, Exile two other cards from your graveyard.
-  (keyword escape (cost {2}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 2))))
+  (keyword escape (cost {2}{B} (exile-from _ (cards-in you graveyard (not (is this))) :count 2))))

@@ -6,7 +6,7 @@
   (subtypes tezzeret)
   (loyalty 4)
   ; Whenever an artifact you control enters, put a loyalty counter on Tezzeret.
-  (triggered (enters x (and artifact (controlled-by you))) (put-counters this loyalty 1))
+  (triggered (enters _ (and artifact (controlled-by you))) (put-counters this loyalty 1))
   ; 0: Untap target artifact or creature. If it's an artifact creature, put a +1/+1 counter on it.
   (loyalty-ability 0
     (target t (permanents (or artifact creature)))

@@ -5,5 +5,5 @@
   (subtypes lizard)
   (pt 3 4)
   ; Landfall — Whenever a land you control enters, this creature deals 1 damage to each opponent.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (together (for-each p (opponents) (damage this 1 p)))))

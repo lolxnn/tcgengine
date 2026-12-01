@@ -8,7 +8,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; When Gonti enters, look at the top four cards of target opponent's library, exile one of them face down, then put the rest on the bottom of that library in a random order. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target o (opponents))
     (let cs (top-of-library o 4))
     (look-at you cs)

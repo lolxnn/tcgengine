@@ -6,14 +6,14 @@
   (subtypes elf scout)
   (pt 2 2)
   ; When Nissa enters, you may search your library for a basic Forest card, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (and (supertype basic) (subtype forest)) 1)
       (reveal c)
       (move c :to hand)
       (shuffle you)))
   ; Whenever a land you control enters, if you control seven or more lands, exile Nissa, then return her to the battlefield transformed under her owner's control.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     :if (>= (count (permanents (and land (controlled-by you)))) 7)
     (as e (exile this))
     (move e :to battlefield :transformed :under (owner-of this)))

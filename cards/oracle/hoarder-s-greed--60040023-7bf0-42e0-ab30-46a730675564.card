@@ -8,9 +8,9 @@
   ; than the library has cards. It goes on while every repetition so far won its clash: the clashes
   ; you won during it.)
   (spell
-    (let before (this-turn (acts p you :action won-clash)))
+    (let before (this-turn (acts you :action won-clash)))
     (for-each i (+ 1 (count (cards-in you library)))
-      (if (= (this-turn (acts p you :action won-clash)) (+ before (- i 1)))
+      (if (= (this-turn (acts you :action won-clash)) (+ before (- i 1)))
         (lose-life you 2)
         (draw you 2)
         (clash w you)))))

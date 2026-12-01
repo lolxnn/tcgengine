@@ -5,5 +5,5 @@
   (subtypes goblin rogue)
   (pt 3 2)
   ; Whenever an opponent taps an artifact for mana, gain control of that artifact until the end of your next turn.
-  (triggered (becomes-tapped a artifact :for-mana :by (p (opponents)))
+  (triggered (becomes-tapped a artifact :for-mana :by (_ (opponents)))
     (effect :until-end-of-your-next-turn (affect a (control you)))))

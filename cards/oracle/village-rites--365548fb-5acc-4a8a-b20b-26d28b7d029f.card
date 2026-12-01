@@ -5,5 +5,5 @@
   ; As an additional cost to cast this spell, sacrifice a creature.
   ; Draw two cards.
   (spell
-    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you))))))
     (draw you 2)))

@@ -7,9 +7,9 @@
   ; Prowess
   (keyword prowess)
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 3))
+  (triggered (enters _ (is this)) (put-counters you energy 3))
   ; When this creature dies, you may pay {E}{E}{E}. When you do, this creature deals damage equal to its power to any target.
   ; (Its power as it last existed on the battlefield, 608.2h.)
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (as paid (pay (cost (pay-energy 3)) :by you :optional))
     (if paid (reflexive (target t any-target) (damage this (power this) t)))))

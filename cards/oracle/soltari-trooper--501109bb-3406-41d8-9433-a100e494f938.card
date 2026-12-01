@@ -7,4 +7,4 @@
   ; Shadow (This creature can block or be blocked by only creatures with shadow.)
   (keyword shadow)
   ; Whenever this creature attacks, it gets +1/+1 until end of turn.
-  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))
+  (triggered (attacks _ (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

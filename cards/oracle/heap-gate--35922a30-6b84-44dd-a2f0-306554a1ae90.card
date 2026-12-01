@@ -7,5 +7,5 @@
   ; {1}, {T}: Add one mana of any color.
   (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
   ; {1}, {T}, Tap an untapped Gate you control: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (activated (cost {1} (tap) (tap-untapped g (permanents (and (subtype gate) (controlled-by you)))))
+  (activated (cost {1} (tap) (tap-untapped _ (permanents (and (subtype gate) (controlled-by you)))))
     (create-treasures 1)))

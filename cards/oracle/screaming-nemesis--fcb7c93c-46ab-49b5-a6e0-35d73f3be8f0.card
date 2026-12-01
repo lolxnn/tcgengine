@@ -10,7 +10,7 @@
   ; (One trigger per simultaneous damage event, ruling 2024-09-20. A target that isn't a
   ; permanent is a player; the player is their own controller. The effect lasts whether or not
   ; this creature stays on the battlefield.)
-  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n)
     (target t (players-or (permanents (and (or creature planeswalker battle) other))))
     (as d (damage this n t))
     (if (and (> d 0) (not (exists (permanents (is t)))))

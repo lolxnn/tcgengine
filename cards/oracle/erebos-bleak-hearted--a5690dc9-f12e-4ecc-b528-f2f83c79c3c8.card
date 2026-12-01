@@ -10,10 +10,10 @@
   ; As long as your devotion to black is less than five, Erebos isn't a creature.
   (static :if (< (devotion you black) 5) (affect this (remove-types creature)))
   ; Whenever another creature you control dies, you may pay 2 life. If you do, draw a card.
-  (triggered (dies x (and creature other (controlled-by you)))
+  (triggered (dies _ (and creature other (controlled-by you)))
     (as paid (pay (cost (pay-life 2)) :by you :optional))
     (if paid (draw you 1)))
   ; {1}{B}, Sacrifice another creature: Target creature gets -2/-1 until end of turn.
-  (activated (cost {1}{B} (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost {1}{B} (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (target t (permanents creature))
     (effect :end-of-turn (affect t (modify-pt -2 -1)))))

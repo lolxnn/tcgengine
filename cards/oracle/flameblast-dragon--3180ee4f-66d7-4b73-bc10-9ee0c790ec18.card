@@ -7,7 +7,7 @@
   ; Flying
   ; Whenever this creature attacks, you may pay {X}{R}. If you do, it deals X damage to any target.
   (keyword flying)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t any-target)
     (choose-number n :by you :max (mana-potential you))
     (as paid (pay (cost {R} (mana-x n)) :by you :optional))

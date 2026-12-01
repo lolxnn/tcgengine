@@ -5,7 +5,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When U.S.S. Enterprise-E enters, destroy all tapped creatures.
-  (triggered (enters x (is this)) (destroy (permanents (and creature tapped))))
+  (triggered (enters _ (is this)) (destroy (permanents (and creature tapped))))
   ; Station
   (keyword station)
   ; 8+ | Flying, vigilance [7/7]

@@ -3,6 +3,6 @@
   (cost {W})
   (types instant)
   ; Buyback—Sacrifice a land. (You may sacrifice a land in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
-  (keyword buyback (cost (sacrifice s (permanents (and land (controlled-by you))))))
+  (keyword buyback (cost (sacrifice _ (permanents (and land (controlled-by you))))))
   ; You gain 2 life.
   (spell (gain-life you 2)))

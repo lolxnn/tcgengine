@@ -33,7 +33,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
         let mut p = EventPattern::new(k);
         let (name, set) = match pos[..] {
-            [n, s] => (Some(atom(n, "name")?), Some(s)),
+            [n, s] => (Some(n), Some(s)),
             [s] => (None, Some(s)),
             [] => (None, None),
             _ => return err(x, format!("({head} [NAME] PLAYERS)")),
@@ -44,10 +44,10 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.players = Some(e);
         }
         if let Some(n) = name {
-            p.player = Some(cx.bind(n, Ty::Player, BindKind::Result));
+            p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Refused)?);
         }
         if amount && let Some(a) = named.get("amount").copied().flatten() {
-            p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+            p.amount = Some(cx.bind_name(a, Ty::Int, BindKind::Result, Blank::Refused)?);
         }
         Ok(p)
     };
@@ -57,7 +57,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             Some(q) => Some(pred(q, cx)?),
             None => None,
         };
-        p.object = Some(cx.bind(atom(name, "name")?, Ty::Object, BindKind::Live));
+        p.object = Some(cx.bind_name(name, Ty::Object, BindKind::Live, Blank::Allowed)?);
         // Zones are read for zone changes, and :from for a cast (the zone it was cast from);
         // anywhere else they'd be silently ignored, so they're rejected.
         if let Some(z) = named.get("from").copied().flatten() {
@@ -74,13 +74,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
         Ok(p)
     };
-    let named_pair = |key: &str, cx: &mut Cx| -> Result<Option<(String, &Sx)>, Error> {
+    // `(NAME FILTER)`: NAME is `_` when nothing reads it (the filter alone matters).
+    let named_pair = |key: &str, cx: &mut Cx| -> Result<Option<(&Sx, &Sx)>, Error> {
         match named.get(key).copied().flatten() {
             None => Ok(None),
             Some(v) => {
                 let vl = list(v, "(NAME FILTER)")?;
                 match vl {
-                    [n, f] => Ok(Some((atom(n, "name")?.to_string(), f))),
+                    [n, f] => {
+                        atom(n, "name")?;
+                        Ok(Some((n, f)))
+                    }
                     _ => {
                         let _ = cx;
                         err(v, "(NAME FILTER)")
@@ -170,7 +174,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 let (e, t) = expr(f, cx)?;
                 expect(f, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
-                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?);
             }
             p
         }
@@ -265,7 +269,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 let (e, t) = expr(f, cx)?;
                 expect(f, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
-                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?);
                 if named.contains_key("or-planeswalkers") {
                     p.cause = Some(PatCause::OrPlaneswalkers);
                 }
@@ -310,7 +314,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             if let Some(a) = named.get("amount").copied().flatten() {
-                p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+                p.amount = Some(cx.bind_name(a, Ty::Int, BindKind::Result, Blank::Refused)?);
             }
             p
         }
@@ -322,7 +326,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let mut p = object_kind(EventPattern::new(EventKind::RemoveCounters), cx)?;
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             if let Some(a) = named.get("amount").copied().flatten() {
-                p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+                p.amount = Some(cx.bind_name(a, Ty::Int, BindKind::Result, Blank::Refused)?);
             }
             if named.contains_key("last") {
                 if p.counter.is_none() {
@@ -367,7 +371,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 let (e, t) = expr(f, cx)?;
                 expect(f, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
-                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?);
             }
             p
         }
@@ -422,7 +426,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let mut p = object_kind(EventPattern::new(EventKind::BecomesTarget), cx)?;
             if let Some((n, f)) = named_pair("by", cx)? {
                 p.source_pred = Some(pred(f, cx)?);
-                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+                p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
             }
             p
         }
@@ -454,7 +458,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let other = if head == "blocks" { "attacker" } else { "blocker" };
             if let Some((n, f)) = named_pair(other, cx)? {
                 p.source_pred = Some(pred(f, cx)?);
-                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+                p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
             }
             p
         }
@@ -466,7 +470,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let mut p = object_kind(EventPattern::new(EventKind::Unattached), cx)?;
             if let Some((n, f)) = named_pair("host", cx)? {
                 p.source_pred = Some(pred(f, cx)?);
-                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+                p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
             }
             p
         }
@@ -490,7 +494,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 p.players = Some(e);
             }
             if let Some(n) = named.get("caster").copied().flatten() {
-                p.player = Some(cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Refused)?);
             }
             p
         }
@@ -507,7 +511,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 p.players = Some(e);
             }
             if let Some(n) = named.get("copier").copied().flatten() {
-                p.player = Some(cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Refused)?);
             }
             p
         }
@@ -527,18 +531,18 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 return err(x, "(activates NAME …): filter the source with :source (S PRED)");
             }
             let mut p = EventPattern::new(EventKind::Activated);
-            p.object = Some(cx.bind(atom(name, "name")?, Ty::Object, BindKind::Live));
+            p.object = Some(cx.bind_name(name, Ty::Object, BindKind::Live, Blank::Allowed)?);
             if let Some(by) = named.get("by").copied().flatten() {
                 let (e, t) = expr(by, cx)?;
                 expect(by, t, &[Ty::Player, Ty::Players], "players")?;
                 p.players = Some(e);
             }
             if let Some(n) = named.get("activator").copied().flatten() {
-                p.player = Some(cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Refused)?);
             }
             if let Some((n, f)) = named_pair("source", cx)? {
                 p.source_pred = Some(pred(f, cx)?);
-                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+                p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
             }
             let kinds: Vec<&str> =
                 ["loyalty", "exhaust", "power-up"].into_iter().filter(|k| named.contains_key(k)).collect();
@@ -559,18 +563,18 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             let mut p = EventPattern::new(EventKind::Damage);
             if let Some((n, f)) = named_pair("source", cx)? {
                 p.source_pred = Some(pred(f, cx)?);
-                p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+                p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
             }
             if let Some((n, f)) = named_pair("to-player", cx)? {
                 let (e, t) = expr(f, cx)?;
                 // A target ("any target") matches when it's a player.
                 expect(f, t, &[Ty::Player, Ty::Players, Ty::Target], "players")?;
                 p.players = Some(e);
-                p.player = Some(cx.bind(&n, Ty::Player, BindKind::Result));
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?);
             }
             if let Some((n, f)) = named_pair("to-object", cx)? {
                 p.object_pred = Some(pred(f, cx)?);
-                p.object = Some(cx.bind(&n, Ty::Object, BindKind::Live));
+                p.object = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
             }
 
             p.combat = named.contains_key("combat");
@@ -580,7 +584,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 return err(x, ":combat and :noncombat together match nothing");
             }
             if let Some(a) = named.get("amount").copied().flatten() {
-                p.amount = Some(cx.bind(atom(a, "name")?, Ty::Int, BindKind::Result));
+                p.amount = Some(cx.bind_name(a, Ty::Int, BindKind::Result, Blank::Refused)?);
             }
             p
         }

@@ -5,6 +5,6 @@
   (subtypes human wizard)
   (pt 3 3)
   ; {1}{R}, {T}, Sacrifice this creature: Each player discards their hand, then draws seven cards.
-  (activated (cost {1}{R} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {1}{R} (tap) (sacrifice _ (permanents (is this))))
     (each-player p (discard (cards-in p hand)))
     (for-each p (players) (draw p 7))))

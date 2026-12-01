@@ -7,4 +7,4 @@
   ; Enchantment spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell enchantment (controlled-by you)) 1))
   ; Whenever you cast an enchantment spell, you gain 1 life.
-  (triggered (casts s enchantment :by you) (gain-life you 1)))
+  (triggered (casts _ enchantment :by you) (gain-life you 1)))

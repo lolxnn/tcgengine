@@ -5,6 +5,6 @@
   (subtypes cleric)
   (pt 2 2)
   ; {W}, Sacrifice this creature: Prevent all damage a source of your choice would deal to you this turn.
-  (activated (cost {W} (sacrifice s (permanents (is this))))
+  (activated (cost {W} (sacrifice _ (permanents (is this))))
     (choose src (union (permanents) (spells)) :by you)
-    (effect :end-of-turn (prevent (dealt-damage :source (d (is src)) :to-player (p you))))))
+    (effect :end-of-turn (prevent (dealt-damage :source (_ (is src)) :to-player (_ you))))))

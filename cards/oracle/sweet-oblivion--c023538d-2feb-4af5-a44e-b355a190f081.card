@@ -7,4 +7,4 @@
     (target p (players))
     (mill p 4))
   ; Escape—{3}{U}, Exile four other cards from your graveyard.
-  (keyword escape (cost {3}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 4))))
+  (keyword escape (cost {3}{U} (exile-from _ (cards-in you graveyard (not (is this))) :count 4))))

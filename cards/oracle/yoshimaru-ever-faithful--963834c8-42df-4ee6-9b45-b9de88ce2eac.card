@@ -6,7 +6,7 @@
   (subtypes dog)
   (pt 1 1)
   ; Whenever another legendary permanent you control enters, put a +1/+1 counter on Yoshimaru.
-  (triggered (enters x (and (supertype legendary) other (controlled-by you)))
+  (triggered (enters _ (and (supertype legendary) other (controlled-by you)))
     (put-counters this +1/+1 1))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

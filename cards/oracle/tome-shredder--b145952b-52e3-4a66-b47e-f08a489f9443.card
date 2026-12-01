@@ -7,5 +7,5 @@
   ; Haste
   (keyword haste)
   ; {T}, Exile an instant or sorcery card from your graveyard: Put a +1/+1 counter on this creature.
-  (activated (cost (tap) (exile-from c (cards-in you graveyard (or instant sorcery))))
+  (activated (cost (tap) (exile-from _ (cards-in you graveyard (or instant sorcery))))
     (put-counters this +1/+1 1)))

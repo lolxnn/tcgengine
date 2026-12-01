@@ -3,7 +3,7 @@
   (types land)
   ; This land enters tapped unless you control two or fewer other lands.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (> (count (permanents (and land (controlled-by you) other))) 2)
       (modify tapped)))
   ; {T}: Add {B} or {G}.

@@ -9,7 +9,7 @@
   (activated (cost {5}{B}{B}{B})
     (effect :end-of-turn
       (affect this
-        (add-ability (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players))
+        (add-ability (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (p (players))
               :combat)
             (lose-game p))))))
   ; Equip {B}{B}

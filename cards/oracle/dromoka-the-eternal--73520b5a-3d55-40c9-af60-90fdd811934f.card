@@ -8,4 +8,4 @@
   ; Flying
   (keyword flying)
   ; Whenever a Dragon you control attacks, bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)
-  (triggered (attacks x (and (subtype dragon) (controlled-by you))) (bolster 2)))
+  (triggered (attacks _ (and (subtype dragon) (controlled-by you))) (bolster 2)))

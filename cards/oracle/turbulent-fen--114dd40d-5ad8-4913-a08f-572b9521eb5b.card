@@ -6,6 +6,6 @@
   ; This land enters tapped unless your opponents control eight or more lands.
   ; (The lands of all opponents together.)
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (< (count (permanents (and land (controlled-by (opponents))))) 8)
       (modify tapped))))

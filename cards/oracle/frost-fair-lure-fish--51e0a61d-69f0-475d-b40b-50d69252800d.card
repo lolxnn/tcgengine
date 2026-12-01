@@ -5,13 +5,13 @@
   (subtypes fish)
   (pt 7 7)
   ; When this creature enters, create two 1/1 blue Fish creature tokens and create two tapped Treasure tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2 (token "Fish" (types creature) (subtypes fish) (colors blue) (pt 1 1)))
     (create-tokens 2
       (token "Treasure"
         (types artifact)
         (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this))))
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
           (add-mana you (one-of W U B R G))))
       :tapped))
   ; Fish you control have haste and can't be blocked by Humans.

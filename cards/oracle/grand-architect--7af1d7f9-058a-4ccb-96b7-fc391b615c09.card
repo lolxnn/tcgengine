@@ -14,5 +14,5 @@
     (effect :end-of-turn (affect t (set-colors blue))))
   ; Tap an untapped blue creature you control: Add {C}{C}. Spend this mana only to cast
   ; artifact spells or activate abilities of artifacts.
-  (activated (cost (tap-untapped s (permanents (and creature (color blue) (controlled-by you)))))
+  (activated (cost (tap-untapped _ (permanents (and creature (color blue) (controlled-by you)))))
     (add-mana you {C}{C} :only artifact)))

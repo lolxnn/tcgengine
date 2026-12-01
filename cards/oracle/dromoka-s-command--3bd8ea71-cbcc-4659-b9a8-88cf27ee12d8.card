@@ -11,7 +11,7 @@
     (choose-one :count 2
       (mode
         (target s (spells (or instant sorcery)))
-        (effect :end-of-turn (prevent (dealt-damage :source (d (is s))))))
+        (effect :end-of-turn (prevent (dealt-damage :source (_ (is s))))))
       (mode
         (target p (players))
         (choose e (permanents (and enchantment (controlled-by p))) :by p)

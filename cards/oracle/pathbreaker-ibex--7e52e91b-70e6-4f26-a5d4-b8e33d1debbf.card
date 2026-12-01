@@ -6,7 +6,7 @@
   (pt 3 3)
   ; Whenever this creature attacks, creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among creatures you control.
   ; (Rulings: X is fixed as the ability resolves, and a negative greatest power is 0.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n (max-over c (permanents (and creature (controlled-by you))) (power c)))
     (if (> n 0)
       (effect :end-of-turn

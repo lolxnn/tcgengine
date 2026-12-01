@@ -2,7 +2,7 @@
   (oracle-id "29737a60-3ebd-40d9-b935-c4f54b90d45d")
   (types land)
   ; {T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.
-  (activated (cost (tap) (pay-life 1) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (pay-life 1) (sacrifice _ (permanents (is this))))
     (search c you library (or (subtype forest) (subtype plains)) 1)
     (move c :to battlefield)
     (shuffle you)))

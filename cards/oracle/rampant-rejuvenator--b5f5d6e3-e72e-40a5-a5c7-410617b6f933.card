@@ -5,7 +5,7 @@
   (subtypes plant hydra)
   (pt 0 0)
   ; This creature enters with two +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 2))))
   ; When this creature dies, search your library for up to X basic land cards, where X is this creature's power, put them onto the battlefield, then shuffle.
   ; (Its power as it last existed on the battlefield: ruling, 608.2h.)
   (triggered (dies x (is this))

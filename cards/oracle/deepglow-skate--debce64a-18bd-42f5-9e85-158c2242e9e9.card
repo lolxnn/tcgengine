@@ -5,6 +5,6 @@
   (subtypes fish)
   (pt 3 3)
   ; When this creature enters, double the number of each kind of counter on any number of target permanents.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts (permanents) :any-number)
     (double-counters ts any)))

@@ -7,7 +7,7 @@
   ; When this creature enters, choose one —
   ; • Search your library for a creature card, reveal it, then shuffle and put that card on top.
   ; • Put target noncreature permanent on the bottom of its owner's library.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode
         (search c you library creature 1)
         (reveal c)

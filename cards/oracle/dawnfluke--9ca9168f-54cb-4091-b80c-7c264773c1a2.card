@@ -7,10 +7,10 @@
   ; Flash
   (keyword flash)
   ; When this creature enters, prevent the next 3 damage that would be dealt to any target this turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t any-target)
     (effect (:next-time :this-turn)
-      (prevent (dealt-damage :to-object (o (is t))) :amount 3)
-      (prevent (dealt-damage :to-player (p t)) :amount 3)))
+      (prevent (dealt-damage :to-object (_ (is t))) :amount 3)
+      (prevent (dealt-damage :to-player (_ t)) :amount 3)))
   ; Evoke {W}
   (keyword evoke {W}))

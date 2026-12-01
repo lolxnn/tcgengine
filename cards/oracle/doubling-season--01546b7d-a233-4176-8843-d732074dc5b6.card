@@ -7,4 +7,4 @@
   (static (replace (tokens-created you :amount n) (modify (amount (* 2 n)))))
   ; If an effect would put one or more counters on a permanent you control, it puts twice that
   ; many of those counters on that permanent instead.
-  (static (replace (counters-put x (controlled-by you) :amount n) (modify (amount (* 2 n))))))
+  (static (replace (counters-put _ (controlled-by you) :amount n) (modify (amount (* 2 n))))))

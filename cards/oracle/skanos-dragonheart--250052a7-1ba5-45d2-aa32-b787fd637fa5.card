@@ -7,7 +7,7 @@
   (pt 4 4)
   ; Whenever Skanos Dragonheart attacks, it gets +X/+X until end of turn, where X is the greatest power among other Dragons you control and Dragon cards in your graveyard.
   ; (X is fixed on resolution; with no such Dragon or a negative greatest power, X is 0: 107.1b.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n
       (max-over c
         (union (permanents (and (subtype dragon) other (controlled-by you)))

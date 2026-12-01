@@ -8,11 +8,11 @@
   (keyword trample)
   ; Domain — Whenever this creature deals combat damage to a player, put X +1/+1 counters on target creature you control, where X is the number of basic land types among lands you control.
   ; (Each basic land type counts 1 if a land you control has it: max-over is 0 for none.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1
-      (+ (+ (max-over l (permanents (and land (subtype plains) (controlled-by you))) 1)
-          (max-over l (permanents (and land (subtype island) (controlled-by you))) 1))
-        (+ (+ (max-over l (permanents (and land (subtype swamp) (controlled-by you))) 1)
-            (max-over l (permanents (and land (subtype mountain) (controlled-by you))) 1))
-          (max-over l (permanents (and land (subtype forest) (controlled-by you))) 1))))))
+      (+ (+ (max-over _ (permanents (and land (subtype plains) (controlled-by you))) 1)
+          (max-over _ (permanents (and land (subtype island) (controlled-by you))) 1))
+        (+ (+ (max-over _ (permanents (and land (subtype swamp) (controlled-by you))) 1)
+            (max-over _ (permanents (and land (subtype mountain) (controlled-by you))) 1))
+          (max-over _ (permanents (and land (subtype forest) (controlled-by you))) 1))))))

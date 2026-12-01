@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 2 5)
   ; {1}{R}, Discard a land card: This creature deals 2 damage to any target.
-  (activated (cost {1}{R} (discard d (cards-in you hand land)))
+  (activated (cost {1}{R} (discard _ (cards-in you hand land)))
     (target t any-target)
     (damage this 2 t))
   ; {G}: Return a tapped land you control to its owner's hand.

@@ -7,8 +7,8 @@
   (pt 4 4)
   ; Whenever Karn blocks or becomes blocked, it gets -4/+4 until end of turn.
   ; (A creature can't both block and become blocked in one combat: two patterns, one event each.)
-  (triggered (blocks b (is this)) (effect :end-of-turn (affect this (modify-pt -4 4))))
-  (triggered (becomes-blocked a (is this)) (effect :end-of-turn (affect this (modify-pt -4 4))))
+  (triggered (blocks _ (is this)) (effect :end-of-turn (affect this (modify-pt -4 4))))
+  (triggered (becomes-blocked _ (is this)) (effect :end-of-turn (affect this (modify-pt -4 4))))
   ; {1}: Target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value until end of turn.
   ; (205.1b: "becomes an artifact creature" keeps its other types.)
   (activated (cost {1})

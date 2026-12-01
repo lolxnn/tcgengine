@@ -14,4 +14,4 @@
           (types creature)
           (subtypes eldrazi spawn)
           (pt 0 1)
-          (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))))
+          (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))))

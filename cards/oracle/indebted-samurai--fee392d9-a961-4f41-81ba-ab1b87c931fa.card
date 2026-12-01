@@ -7,5 +7,5 @@
   ; Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
   (keyword bushido 1)
   ; Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature.
-  (triggered (dies x (and (subtype samurai) (controlled-by you)))
+  (triggered (dies _ (and (subtype samurai) (controlled-by you)))
     (may :by you (put-counters this +1/+1 1))))

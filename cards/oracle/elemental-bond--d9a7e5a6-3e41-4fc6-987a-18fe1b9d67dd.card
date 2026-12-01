@@ -3,4 +3,4 @@
   (cost {2}{G})
   (types enchantment)
   ; Whenever a creature you control with power 3 or greater enters, draw a card.
-  (triggered (enters x (and creature (controlled-by you) (power >= 3))) (draw you 1)))
+  (triggered (enters _ (and creature (controlled-by you) (power >= 3))) (draw you 1)))

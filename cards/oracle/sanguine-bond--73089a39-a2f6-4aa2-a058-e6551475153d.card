@@ -3,6 +3,6 @@
   (cost {3}{B}{B})
   (types enchantment)
   ; Whenever you gain life, target opponent loses that much life.
-  (triggered (gains-life p you :amount n)
+  (triggered (gains-life you :amount n)
     (target o (opponents))
     (lose-life o n)))

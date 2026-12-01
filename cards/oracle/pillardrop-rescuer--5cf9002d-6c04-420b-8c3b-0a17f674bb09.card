@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, return target creature card with mana value 3 or less from your graveyard to your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard (and creature (mana-value <= 3))))
     (move t :to hand)))

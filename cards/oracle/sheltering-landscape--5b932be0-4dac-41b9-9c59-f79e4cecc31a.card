@@ -4,7 +4,7 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}, Sacrifice this land: Search your library for a basic Mountain, Forest, or Plains card, put it onto the battlefield tapped, then shuffle.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (search c you library
       (and (supertype basic) (or (subtype mountain) (subtype forest) (subtype plains)))
       1)

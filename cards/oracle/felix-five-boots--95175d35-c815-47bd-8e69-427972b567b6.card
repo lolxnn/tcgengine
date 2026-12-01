@@ -11,8 +11,8 @@
   ; If a creature you control dealing combat damage to a player causes a triggered ability of a
   ; permanent you control to trigger, that ability triggers an additional time.
   (static
-    (trigger-mod (dealt-damage :source (s (and creature (controlled-by you)))
-        :to-player (p (players))
+    (trigger-mod (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (_ (players))
         :combat)
       :of (permanents (controlled-by you))
       (additional 1))))

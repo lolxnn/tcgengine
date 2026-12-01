@@ -5,7 +5,7 @@
   ; As this enchantment enters, choose Khans or Dragons.
   ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose-number k :by you :options ("Khans" "Dragons"))
         (remember (+ k 1)))))
@@ -18,7 +18,7 @@
   (static :if (= (chosen) 1) (affect this (grant-own khans)))
   ; • Dragons — Whenever a creature you control leaves the battlefield, this enchantment deals 1 damage to any target.
   (hidden dragons
-    (triggered (moves x (and creature (controlled-by you)) :from battlefield)
+    (triggered (moves _ (and creature (controlled-by you)) :from battlefield)
       (target t any-target)
       (damage this 1 t)))
   (static :if (= (chosen) 2) (affect this (grant-own dragons))))

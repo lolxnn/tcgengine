@@ -6,7 +6,7 @@
   (subtypes human scout)
   (pt 3 3)
   ; When this creature enters, you may search your library for a Mountain card, put that card onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (subtype mountain) 1)
       (move c :to battlefield :tapped)
@@ -14,6 +14,6 @@
   ; This creature attacks each combat if able.
   (static (affect this (must-attack)))
   ; When this creature leaves the battlefield, sacrifice a Mountain.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (choose m (permanents (and (subtype mountain) (controlled-by you))) :by you)
     (sacrifice m)))

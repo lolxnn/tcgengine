@@ -9,6 +9,6 @@
     (effect :end-of-turn
       (affect this (add-types artifact creature) (add-subtypes construct) (set-base-pt 2 3))))
   ; Whenever this land deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.
-  (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
     (tap o)
-    (effect (:through-next-untap-of (controller-of o)) (forbid (untaps u (is o) :untap-step)))))
+    (effect (:through-next-untap-of (controller-of o)) (forbid (untaps _ (is o) :untap-step)))))

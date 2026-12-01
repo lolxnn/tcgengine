@@ -5,7 +5,7 @@
   ; {T}: Add {B}.
   (activated (cost (tap)) (add-mana you {B}))
   ; Whenever a creature you control dies, put a corpse counter on this artifact.
-  (triggered (dies x (and creature (controlled-by you))) (put-counters this corpse 1))
+  (triggered (dies _ (and creature (controlled-by you))) (put-counters this corpse 1))
   ; {4}{B}{B}, {T}, Sacrifice this artifact: Create a 2/2 black Zombie creature token with decayed for each corpse counter on this artifact. (A creature with decayed can't block. When it attacks, sacrifice it at end of combat.)
   (activated (cost {4}{B}{B} (tap) (sacrifice s (permanents (is this))))
     (create-tokens (counters s corpse)

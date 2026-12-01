@@ -8,7 +8,7 @@
   (keyword trample)
   ; Whenever this creature deals combat damage to a player, you may cast your commander from the command zone without paying its mana cost. (You still pay any additional costs.)
   ; (The commander tax is still paid, 118.9d, 903.8.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (may :by you
       (choose c (objects command (and commander (owned-by you))) :by you)
       (play-free c))))

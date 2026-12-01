@@ -11,7 +11,7 @@
   ; When Junji dies, choose one —
   ; • Each opponent discards two cards and loses 2 life.
   ; • Put target non-Dragon creature card from a graveyard onto the battlefield under your control. You lose 2 life.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (choose-one (mode
         (together
           (for-each p (opponents)

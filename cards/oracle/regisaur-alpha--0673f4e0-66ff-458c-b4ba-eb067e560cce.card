@@ -9,7 +9,7 @@
     (affect (permanents (and (subtype dinosaur) (controlled-by you) other))
       (add-ability (keyword haste))))
   ; When this creature enters, create a 3/3 green Dinosaur creature token with trample.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Dinosaur"
         (types creature)

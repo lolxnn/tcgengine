@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; Whenever you gain life, each opponent loses 1 life.
-  (triggered (gains-life p you) (together (for-each o (opponents) (lose-life o 1)))))
+  (triggered (gains-life you) (together (for-each o (opponents) (lose-life o 1)))))

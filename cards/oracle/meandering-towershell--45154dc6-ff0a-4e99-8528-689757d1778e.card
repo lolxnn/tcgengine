@@ -9,7 +9,7 @@
   ; Whenever this creature attacks, exile it. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn.
   ; ("On your next turn": the delayed trigger is set up during that turn, so an additional
   ; combat later this turn doesn't return it. It isn't declared as an attacker then, ruling.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as e (exile this))
     (delayed (step-begins upkeep :of you)
       :once

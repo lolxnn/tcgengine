@@ -12,7 +12,7 @@
       (modify-pt (count (cards-in you graveyard creature))
         (count (cards-in you graveyard creature)))))
   ; {T}, Sacrifice another creature: Search your library for a land card, put it onto the battlefield tapped, then shuffle.
-  (activated (cost (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (search c you library land 1)
     (move c :to battlefield :tapped)
     (shuffle you)))

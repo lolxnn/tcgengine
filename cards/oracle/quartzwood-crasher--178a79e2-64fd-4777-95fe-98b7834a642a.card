@@ -7,9 +7,9 @@
   ; Trample
   (keyword trample)
   ; Whenever one or more creatures you control with trample deal combat damage to a player, create an X/X green Dinosaur Beast creature token with trample, where X is the amount of damage those creatures dealt to that player.
-  (triggered (one-or-more (dealt-damage :source (s (and creature (has trample) (controlled-by you)))
-        :to-player (p (players))
-        :combat :amount a)
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (has trample) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
       :each-player :total n)
     (create-tokens 1
       (token "Dinosaur Beast"

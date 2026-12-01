@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; Whenever Niv-Mizzet deals damage to a player, you may draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)))
     (may :by you (draw you 1)))
   ; {U}{R}: Niv-Mizzet deals 1 damage to any target.
   (activated (cost {U}{R})

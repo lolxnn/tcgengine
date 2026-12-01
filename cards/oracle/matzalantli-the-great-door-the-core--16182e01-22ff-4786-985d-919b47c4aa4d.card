@@ -12,12 +12,12 @@
   ; (Each permanent type counts 1 if a card there has it: max-over is 0 for none. Kindred, instant and
   ; sorcery aren't permanent types, 110.4.)
   (activated (cost {4} (tap))
-    :if (>= (+ (+ (+ (max-over c (cards-in you graveyard artifact) 1)
-            (max-over c (cards-in you graveyard battle) 1))
-          (+ (max-over c (cards-in you graveyard creature) 1)
-            (max-over c (cards-in you graveyard enchantment) 1)))
-        (+ (max-over c (cards-in you graveyard land) 1)
-          (max-over c (cards-in you graveyard planeswalker) 1)))
+    :if (>= (+ (+ (+ (max-over _ (cards-in you graveyard artifact) 1)
+            (max-over _ (cards-in you graveyard battle) 1))
+          (+ (max-over _ (cards-in you graveyard creature) 1)
+            (max-over _ (cards-in you graveyard enchantment) 1)))
+        (+ (max-over _ (cards-in you graveyard land) 1)
+          (max-over _ (cards-in you graveyard planeswalker) 1)))
       4)
     (transform this))
   (back-face "The Core"

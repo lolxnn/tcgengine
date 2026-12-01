@@ -7,5 +7,5 @@
   ; Flying
   (keyword flying)
   ; Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect this (modify-pt 2 0)))))

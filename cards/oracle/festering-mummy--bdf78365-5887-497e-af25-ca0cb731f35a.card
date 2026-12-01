@@ -5,6 +5,6 @@
   (subtypes zombie)
   (pt 1 1)
   ; When this creature dies, you may put a -1/-1 counter on target creature.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (target t creature-permanent)
     (may :by you (put-counters t -1/-1 1))))

@@ -7,4 +7,4 @@
   ; Affinity for creatures (This spell costs {1} less to cast for each creature you control.)
   (keyword affinity creature)
   ; When this creature enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1)))
+  (triggered (enters _ (is this)) (draw you 1)))

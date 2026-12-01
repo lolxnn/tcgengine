@@ -6,9 +6,9 @@
   (pt 0 0)
   ; You may have this creature enter as a copy of any creature on the battlefield, except it has "Whenever this creature attacks, it connives."
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
           (effect :forever (affect this (copy-of c :except (grant-own crook-connive))))))))
-  (hidden crook-connive (triggered (attacks x (is this)) (connive this 1))))
+  (hidden crook-connive (triggered (attacks _ (is this)) (connive this 1))))

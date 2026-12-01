@@ -7,6 +7,6 @@
   ; Flash
   (keyword flash)
   ; When this creature enters, target creature gains first strike until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (add-ability (keyword first-strike))))))

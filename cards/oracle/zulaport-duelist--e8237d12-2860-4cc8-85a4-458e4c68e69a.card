@@ -7,7 +7,7 @@
   ; Flash
   (keyword flash)
   ; When this creature enters, up to one target creature gets -2/-0 until end of turn. Its controller mills two cards.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent :up-to 1)
     (for-each u t
       (effect :end-of-turn (affect u (modify-pt -2 0)))

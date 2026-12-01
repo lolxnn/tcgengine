@@ -12,6 +12,6 @@
     (affect this (add-types creature)
       (set-base-pt 4 5)
       (add-ability (keyword flying))
-      (add-ability (triggered (attacks x (is this))
+      (add-ability (triggered (attacks _ (is this))
           (choose c (cards-in you hand creature) :by you :up-to 1)
           (move c :to battlefield))))))

@@ -20,6 +20,6 @@
     (pt 5 1)
     ; At the beginning of your end step, if this creature didn't attack this turn, tap this
     ; creature, then transform it.
-    (triggered (step-begins end :of you) :if (= (this-turn (attacks a (is this))) 0)
+    (triggered (step-begins end :of you) :if (= (this-turn (attacks _ (is this))) 0)
       (tap this)
       (transform this))))

@@ -8,7 +8,7 @@
   (subtypes orc cleric rogue warrior wizard)
   (pt 2 4)
   ; Whenever Burakos attacks, defending player loses X life and you create X Treasure tokens, where X is the number of creatures in your party.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n (party-size you))
     (lose-life (defending-player) n)
     (create-treasures n))

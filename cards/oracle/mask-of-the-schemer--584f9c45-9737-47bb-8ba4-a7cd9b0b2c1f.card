@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; Whenever equipped creature deals combat damage to a player, it connives X, where X is the amount of damage it dealt to that player.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (_ (players)) :combat :amount n)
     (connive s n))
   ; Equip {2}
   (activated (cost {2}) :sorcery

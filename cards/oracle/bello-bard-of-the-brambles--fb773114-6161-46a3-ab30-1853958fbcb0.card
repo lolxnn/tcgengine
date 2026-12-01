@@ -15,5 +15,5 @@
       (set-base-pt 4 4)
       (add-ability (keyword indestructible))
       (add-ability (keyword haste))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
           (draw you 1))))))

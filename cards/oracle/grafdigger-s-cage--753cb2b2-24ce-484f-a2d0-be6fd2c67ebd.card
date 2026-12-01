@@ -6,7 +6,7 @@
   ; (The card is judged as it is in the graveyard or library, ruling: a Clone there can't enter
   ; even as a copy of a noncreature.)
   (static
-    (forbid (enters x creature :from graveyard))
-    (forbid (enters x creature :from library)))
+    (forbid (enters _ creature :from graveyard))
+    (forbid (enters _ creature :from library)))
   ; Players can't cast spells from graveyards or libraries.
   (static (affect (players) (cant-cast (or (in-zone graveyard) (in-zone library))))))

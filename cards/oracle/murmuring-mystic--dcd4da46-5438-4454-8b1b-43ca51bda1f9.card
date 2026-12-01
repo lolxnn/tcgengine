@@ -5,7 +5,7 @@
   (subtypes human wizard)
   (pt 1 5)
   ; Whenever you cast an instant or sorcery spell, create a 1/1 blue Bird Illusion creature token with flying.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (create-tokens 1
       (token "Bird Illusion"
         (types creature)

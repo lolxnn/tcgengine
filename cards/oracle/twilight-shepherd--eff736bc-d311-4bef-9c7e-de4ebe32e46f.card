@@ -8,7 +8,7 @@
   (keyword flying)
   (keyword vigilance)
   ; When this creature enters, return to your hand all cards in your graveyard that were put there from the battlefield this turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (move (cards-in you graveyard (arrived-this-turn :from battlefield)) :to hand))
   ; Persist
   (keyword persist))

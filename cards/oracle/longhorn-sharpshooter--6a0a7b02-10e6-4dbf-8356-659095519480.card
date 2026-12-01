@@ -7,7 +7,7 @@
   ; Reach
   (keyword reach)
   ; When this card becomes plotted, it deals 2 damage to any target.
-  (triggered (becomes-plotted x (is this)) :zone exile
+  (triggered (becomes-plotted _ (is this)) :zone exile
     (target t any-target)
     (damage this 2 t))
   ; Plot {3}{R}

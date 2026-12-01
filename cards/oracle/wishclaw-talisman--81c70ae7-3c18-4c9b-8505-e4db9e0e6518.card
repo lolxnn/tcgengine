@@ -3,7 +3,7 @@
   (cost {1}{B})
   (types artifact)
   ; This artifact enters with three wish counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters wish 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters wish 3))))
   ; {1}, {T}, Remove a wish counter from this artifact: Search your library for a card, put it into your hand, then shuffle. An opponent gains control of this artifact. Activate only during your turn.
   (activated (cost {1} (tap) (remove-counters wish 1)) :your-turn
     (search-any c you 1)

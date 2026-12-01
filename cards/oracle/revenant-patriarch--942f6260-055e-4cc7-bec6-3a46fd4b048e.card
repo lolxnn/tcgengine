@@ -5,7 +5,7 @@
   (subtypes spirit)
   (pt 4 3)
   ; When this creature enters, if {W} was spent to cast it, target player skips their next combat phase.
-  (triggered (enters x (is this)) :if (>= (mana-spent this white) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this white) 1)
     (target p (players))
     (skip-next-combat p))
   ; This creature can't block.

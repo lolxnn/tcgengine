@@ -7,9 +7,9 @@
   ; This creature can't block.
   (static (affect this (cant-block)))
   ; Escape—{4}{B}, Exile three other cards from your graveyard.
-  (keyword escape (cost {4}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 3)))
+  (keyword escape (cost {4}{B} (exile-from _ (cards-in you graveyard (not (is this))) :count 3)))
   ; This creature escapes with two +1/+1 counters on it.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via escape))
       (modify (with-counters +1/+1 2)))))

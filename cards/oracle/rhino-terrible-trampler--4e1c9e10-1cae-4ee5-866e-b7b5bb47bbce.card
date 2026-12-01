@@ -8,7 +8,7 @@
   ; Trample
   (keyword trample)
   ; When Rhino enters, destroy target artifact or land. Distribute three +1/+1 counters among up to three other target creatures. They gain trample until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target a (permanents (or artifact land)))
     (target ts (permanents (and creature other)) :up-to 3 :divide 3)
     (destroy a)

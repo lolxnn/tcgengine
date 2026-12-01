@@ -5,7 +5,7 @@
   (subtypes snake shaman)
   (pt 1 1)
   ; Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (search c you library (and land (supertype basic)) 1)
     (move c :to battlefield :tapped)
     (shuffle you)))

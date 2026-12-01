@@ -11,7 +11,7 @@
   (keyword deathtouch)
   ; Whenever Bebop deals combat damage to a player, you may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life.
   ; (X counts counters of every kind, read once as the ability resolves; ruling.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (let n (counters this any))
     (may :by you
       (draw you n)

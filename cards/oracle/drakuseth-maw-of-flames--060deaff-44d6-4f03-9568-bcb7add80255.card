@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; Whenever Drakuseth attacks, Drakuseth deals 4 damage to any target and 3 damage to each of up to two other targets.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target a any-target)
     (target bs any-target :up-to 2 :other-than a)
     (together

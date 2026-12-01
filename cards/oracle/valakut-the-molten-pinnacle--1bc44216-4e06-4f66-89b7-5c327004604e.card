@@ -2,7 +2,7 @@
   (oracle-id "1bc44216-4e06-4f66-89b7-5c327004604e")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Whenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.
   ; (Intervening if, 603.4: the Mountain that triggered it isn't counted, on resolution too.)
   (triggered (enters x (and (subtype mountain) (controlled-by you)))

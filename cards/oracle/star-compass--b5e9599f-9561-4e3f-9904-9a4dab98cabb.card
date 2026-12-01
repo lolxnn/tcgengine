@@ -3,7 +3,7 @@
   (cost {2})
   (types artifact)
   ; This artifact enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add one mana of any color that a basic land you control could produce.
   (activated (cost (tap))
     (add-mana you

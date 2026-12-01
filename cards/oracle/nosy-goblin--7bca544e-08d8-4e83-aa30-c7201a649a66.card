@@ -5,6 +5,6 @@
   (subtypes goblin)
   (pt 2 1)
   ; {T}, Sacrifice this creature: Destroy target face-down creature.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents (and creature face-down)))
     (destroy t)))

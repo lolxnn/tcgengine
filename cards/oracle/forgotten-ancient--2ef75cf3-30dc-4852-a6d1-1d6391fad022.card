@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 0 3)
   ; Whenever a player casts a spell, you may put a +1/+1 counter on this creature.
-  (triggered (casts s any) (may :by you (put-counters this +1/+1 1)))
+  (triggered (casts _ any) (may :by you (put-counters this +1/+1 1)))
   ; At the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.
   ; 122.5: moving is removing from this and putting on the other; when the counters can't be put
   ; on that creature or this creature has left the battlefield, no counter moves.

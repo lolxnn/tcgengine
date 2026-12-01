@@ -3,7 +3,7 @@
   (types land)
   ; This land enters tapped unless you control a Swamp.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and (subtype swamp) (controlled-by you)))))
       (modify tapped)))
   ; {T}: Add {B}.
@@ -11,4 +11,4 @@
   ; {B}, {T}: Target creature you control connives X, where X is the number of creatures that died this turn.
   (activated (cost {B} (tap))
     (target t (permanents (and creature (controlled-by you))))
-    (connive t (this-turn (dies d creature)))))
+    (connive t (this-turn (dies _ creature)))))

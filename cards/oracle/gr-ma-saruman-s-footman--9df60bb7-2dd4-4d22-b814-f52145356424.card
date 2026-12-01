@@ -8,7 +8,7 @@
   ; Gríma can't be blocked.
   (static (affect this (unblockable)))
   ; Whenever Gríma deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (as ex (exile (library-until p (or instant sorcery))))
     (for-each c (objects exile (and (is ex) (or instant sorcery)))
       (may :by you (play-free c :as-spell (or instant sorcery))))

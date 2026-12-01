@@ -6,7 +6,7 @@
   (pt 6 5)
   ; When this creature enters, creatures your opponents control get -2/-2 until end of turn.
   ; Whenever a creature an opponent controls dies, that player loses 2 life.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -2 -2))))
   (triggered (dies x (and creature (controlled-by (opponents)))) (lose-life (controller-of x) 2)))

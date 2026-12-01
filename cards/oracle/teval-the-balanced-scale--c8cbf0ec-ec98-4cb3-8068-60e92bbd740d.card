@@ -8,12 +8,12 @@
   ; Flying
   (keyword flying)
   ; Whenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (mill you 3)
     (choose c (cards-in you graveyard land) :by you :up-to 1)
     (move c :to battlefield :tapped))
   ; Whenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.
   ; (Any zone change from your graveyard, casting included: 601.2a moves the card to the stack.)
-  (triggered (one-or-more (moves x (owned-by you) :from graveyard))
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard))
     (create-tokens 1
       (token "Zombie Druid" (types creature) (subtypes zombie druid) (colors black) (pt 2 2)))))

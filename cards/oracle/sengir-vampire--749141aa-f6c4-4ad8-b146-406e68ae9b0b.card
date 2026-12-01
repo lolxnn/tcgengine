@@ -7,4 +7,4 @@
   ; Flying (This creature can't be blocked except by creatures with flying or reach.)
   ; Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
   (keyword flying)
-  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))
+  (triggered (dies _ (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))

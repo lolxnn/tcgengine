@@ -7,5 +7,5 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals combat damage to a player, it deals that much damage to each creature that player controls.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
     (together (for-each c (permanents (and creature (controlled-by p))) (damage this n c)))))

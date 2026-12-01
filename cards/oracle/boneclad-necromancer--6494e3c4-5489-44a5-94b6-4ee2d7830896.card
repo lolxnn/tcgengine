@@ -5,7 +5,7 @@
   (subtypes human wizard)
   (pt 3 3)
   ; When this creature enters, you may exile target creature card from a graveyard. If you do, create a 2/2 black Zombie creature token.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target c (cards-in (players) graveyard creature))
     (may :by you
       (as e (exile c))

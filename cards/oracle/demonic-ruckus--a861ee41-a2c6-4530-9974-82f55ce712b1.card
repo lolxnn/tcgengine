@@ -12,6 +12,6 @@
       (add-ability (keyword menace))
       (add-ability (keyword trample))))
   ; When this Aura is put into a graveyard from the battlefield, draw a card.
-  (triggered (moves x (is this) :from battlefield :to graveyard) (draw you 1))
+  (triggered (moves _ (is this) :from battlefield :to graveyard) (draw you 1))
   ; Plot {R}
   (keyword plot (cost {R})))

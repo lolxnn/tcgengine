@@ -7,4 +7,4 @@
   ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
   (keyword exalted)
   ; When this creature enters, you gain 3 life.
-  (triggered (enters x (is this)) (gain-life you 3)))
+  (triggered (enters _ (is this)) (gain-life you 3)))

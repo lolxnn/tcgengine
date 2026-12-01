@@ -3,7 +3,7 @@
   (cost {1}{W})
   (types enchantment)
   ; When this enchantment enters, create a 2/2 white Knight creature token with vigilance.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Knight"
         (types creature)
@@ -12,6 +12,6 @@
         (pt 2 2)
         (keyword vigilance))))
   ; When this enchantment is put into a graveyard from the battlefield, scry 2.
-  (triggered (moves x (is this) :from battlefield :to graveyard) (scry you 2))
+  (triggered (moves _ (is this) :from battlefield :to graveyard) (scry you 2))
   ; {2}{W}: Sacrifice this enchantment.
   (activated (cost {2}{W}) (sacrifice this)))

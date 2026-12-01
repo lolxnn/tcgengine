@@ -6,9 +6,9 @@
   (subtypes trill warrior)
   (pt 4 3)
   ; Whenever another Klingon or Warrior you control dies, Curzon Dax deals 1 damage to each opponent.
-  (triggered (dies x (and (or (subtype klingon) (subtype warrior)) other (controlled-by you)))
+  (triggered (dies _ (and (or (subtype klingon) (subtype warrior)) other (controlled-by you)))
     (together (for-each p (opponents) (damage this 1 p))))
   ; When Curzon Dax dies, you may put a creature card with mana value 3 or less from your hand onto the battlefield.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (choose c (cards-in you hand (and creature (mana-value <= 3))) :by you :up-to 1)
     (move c :to battlefield)))

@@ -5,7 +5,7 @@
   (subtypes human soldier)
   (pt 2 2)
   ; When this creature enters, you may search your library for any number of cards named Battalion Foot Soldier, reveal them, put them into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (name "Battalion Foot Soldier")
         (count (cards-in you library (name "Battalion Foot Soldier"))))

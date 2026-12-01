@@ -11,10 +11,10 @@
   ; Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)
   (keyword cycling {1}{U})
   ; When you cycle this card, untap target permanent.
-  (triggered (cycles x (is this)) :zone graveyard
+  (triggered (cycles _ (is this)) :zone graveyard
     (target t (permanents any))
     (untap t))
   ; (Also if a replacement exiled the cycled card, 702.29c.)
-  (triggered (cycles x (is this)) :zone exile
+  (triggered (cycles _ (is this)) :zone exile
     (target t (permanents any))
     (untap t)))

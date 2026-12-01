@@ -5,4 +5,4 @@
   (subtypes eldrazi)
   (pt 0 0)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x)))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x)))))

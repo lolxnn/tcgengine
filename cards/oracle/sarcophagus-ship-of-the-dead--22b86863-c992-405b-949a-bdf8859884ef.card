@@ -7,7 +7,7 @@
   ; Other creatures you control get +1/+0.
   (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 0)))
   ; Whenever a creature dies, if Sarcophagus isn't a creature, put a charge counter on it.
-  (triggered (dies x creature) :if (not (holds this creature)) (put-counters this charge 1))
+  (triggered (dies _ creature) :if (not (holds this creature)) (put-counters this charge 1))
   ; Station
   (keyword station)
   ; 10+ | Flying [4/4]

@@ -7,7 +7,7 @@
   ; Echo {3}{R}
   (keyword echo (cost {3}{R}))
   ; When this creature enters or leaves the battlefield, it deals 1 damage to each creature without flying.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (together (for-each c (permanents (and creature (not (has flying)))) (damage this 1 c))))
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (together (for-each c (permanents (and creature (not (has flying)))) (damage this 1 c)))))

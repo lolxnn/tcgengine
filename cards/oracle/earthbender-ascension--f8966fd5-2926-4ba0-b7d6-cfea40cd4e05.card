@@ -3,7 +3,7 @@
   (cost {2}{G})
   (types enchantment)
   ; When this enchantment enters, earthbend 2. Then search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and land (controlled-by you))))
     (earthbend t 2)
     (search c you library (and land (supertype basic)) 1)
@@ -11,7 +11,7 @@
     (shuffle you))
   ; Landfall — Whenever a land you control enters, put a quest counter on this enchantment. When you do, if it has four or more quest counters on it, put a +1/+1 counter on target creature you control. It gains trample until end of turn.
   ; (The reflexive trigger's "if" is 603.4's: checked as it triggers, and again on resolution.)
-  (triggered (enters l (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (put-counters this quest 1)
     (if (>= (counters this quest) 4)
       (reflexive (target t (permanents (and creature (controlled-by you))))

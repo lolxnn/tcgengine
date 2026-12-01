@@ -6,15 +6,15 @@
   (subtypes eldrazi)
   (pt 7 7)
   ; When you cast this spell, target opponent exiles the top half of their library, rounded up.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target p (opponents))
     (exile (top-of-library p (/ (+ (count (cards-in p library)) 1) 2))))
   ; Ward—Sacrifice two permanents.
-  (keyword ward (cost (sacrifice c (permanents (controlled-by you)) :count 2)))
+  (keyword ward (cost (sacrifice _ (permanents (controlled-by you)) :count 2)))
   ; Ulamog enters with a number of +1/+1 counters on it equal to the greatest mana value among
   ; cards in exile.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (modify (with-counters +1/+1 (max-over c (objects exile any) (mana-value c))))))
   ; Ulamog has annihilator X, where X is the number of +1/+1 counters on it.
   (static (affect this (add-ability (keyword annihilator (counters this +1/+1))))))

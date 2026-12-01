@@ -5,4 +5,4 @@
   (subtypes robot)
   (pt 3 2)
   ; Whenever another nontoken artifact you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (triggered (enters x (and artifact other (not token) (controlled-by you))) (proliferate you)))
+  (triggered (enters _ (and artifact other (not token) (controlled-by you))) (proliferate you)))

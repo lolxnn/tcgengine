@@ -5,4 +5,4 @@
   (subtypes snake warrior)
   (pt 3 3)
   ; When this creature enters, you lose 3 life.
-  (triggered (enters e (is this)) (lose-life you 3)))
+  (triggered (enters _ (is this)) (lose-life you 3)))

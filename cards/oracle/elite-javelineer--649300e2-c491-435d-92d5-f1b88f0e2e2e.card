@@ -5,6 +5,6 @@
   (subtypes human soldier)
   (pt 2 2)
   ; Whenever this creature blocks, it deals 1 damage to target attacking creature.
-  (triggered (blocks x (is this))
+  (triggered (blocks _ (is this))
     (target t (permanents (and creature attacking)))
     (damage this 1 t)))

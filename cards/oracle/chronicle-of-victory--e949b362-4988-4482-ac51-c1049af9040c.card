@@ -4,7 +4,7 @@
   (supertypes legendary)
   (types artifact)
   ; As Chronicle of Victory enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Creatures you control of the chosen type get +2/+2 and have first strike and trample.
   (static
     (affect (permanents (and creature (controlled-by you) (subtype-value (chosen))))
@@ -12,4 +12,4 @@
       (add-ability (keyword first-strike))
       (add-ability (keyword trample))))
   ; Whenever you cast a spell of the chosen type, draw a card.
-  (triggered (casts s (subtype-value (chosen)) :by you) (draw you 1)))
+  (triggered (casts _ (subtype-value (chosen)) :by you) (draw you 1)))

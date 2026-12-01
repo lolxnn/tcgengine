@@ -6,7 +6,7 @@
   (static :zone any :if (not (your-turn))
     (affect you
       (alternative-cost (is this)
-        (cost (exile-from c (cards-in you hand (and (color white) (not (is this)))))))))
+        (cost (exile-from _ (cards-in you hand (and (color white) (not (is this)))))))))
   ; Flash
   (keyword flash)
   ; Creatures you control get +1/+1.

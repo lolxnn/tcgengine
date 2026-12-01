@@ -7,6 +7,6 @@
   ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
   (keyword battle-cry)
   ; Whenever this creature attacks, tap target creature an opponent controls.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (tap t)))

@@ -3,6 +3,6 @@
   (cost {3})
   (types artifact)
   ; This artifact enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {C}{C}.
   (activated (cost (tap)) (add-mana you {C}{C})))

@@ -215,8 +215,13 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                     params.push((n.clone(), *t));
                     args.push(Expr::Var(*bnd));
                 }
-                let def = ability_params(a, cx.prelude, &cx.hidden, &params)?
-                    .ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?;
+                let (def, read) = ability_captures(a, cx.prelude, &cx.hidden, &params)?;
+                let def = def.ok_or_else(|| Error { message: "an ability".into(), span: a.span() })?;
+                for (arg, read) in args.iter().zip(read) {
+                    if let (Expr::Var(b), true) = (arg, read) {
+                        cx.mark_read(*b);
+                    }
+                }
                 let index = HOIST.with(|h| {
                     let mut h = h.borrow_mut();
                     let top = h.last_mut()?;
@@ -265,7 +270,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             Some(":unless") => {
                 let [_, _, n, c] = l else { return err(x, "(cant-attack :unless NAME CONDITION)") };
                 cx.scoped(|cx| {
-                    let bind = cx.bind(atom(n, "name")?, Ty::Player, BindKind::Result);
+                    let bind = cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?;
                     let (cond, t) = expr(c, cx)?;
                     expect(c, t, &[Ty::Bool], "a condition")?;
                     Ok(Mod::CantAttackUnless { bind, cond })

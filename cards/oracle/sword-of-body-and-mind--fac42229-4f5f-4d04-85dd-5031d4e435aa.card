@@ -6,7 +6,7 @@
   ; Equipped creature gets +2/+2 and has protection from green and from blue.
   (static (affect (enchanted) (modify-pt 2 2) (protection (color green)) (protection (color blue))))
   ; Whenever equipped creature deals combat damage to a player, you create a 2/2 green Wolf creature token and that player mills ten cards.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (p (players)) :combat)
     (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))
     (move (top-of-library p 10) :to graveyard :cause mill))
   ; Equip {2}

@@ -3,7 +3,7 @@
   (cost {3}{U}{U})
   (types enchantment)
   ; As this enchantment enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Whenever a creature you control of the chosen type enters or attacks, draw a card.
-  (triggered (enters x (and creature (controlled-by you) (subtype-value (chosen)))) (draw you 1))
-  (triggered (attacks x (and creature (controlled-by you) (subtype-value (chosen)))) (draw you 1)))
+  (triggered (enters _ (and creature (controlled-by you) (subtype-value (chosen)))) (draw you 1))
+  (triggered (attacks _ (and creature (controlled-by you) (subtype-value (chosen)))) (draw you 1)))

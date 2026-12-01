@@ -5,5 +5,5 @@
   (subtypes devil citizen)
   (pt 3 2)
   ; Alliance — Whenever another creature you control enters, this creature deals 1 damage to each opponent.
-  (triggered (enters x (and creature other (controlled-by you)))
+  (triggered (enters _ (and creature other (controlled-by you)))
     (together (for-each p (opponents) (damage this 1 p)))))

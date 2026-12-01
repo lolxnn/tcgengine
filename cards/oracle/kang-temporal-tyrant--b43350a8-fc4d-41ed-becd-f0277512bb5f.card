@@ -6,7 +6,7 @@
   (subtypes human villain)
   (pt 3 4)
   ; Whenever Kang attacks, he connives.
-  (triggered (attacks x (is this)) (connive this 1))
+  (triggered (attacks _ (is this)) (connive this 1))
   ; Whenever you draw your second card each turn, each opponent loses 1 life and you gain 1 life.
   (triggered (draws you) :nth 2
     (together (for-each o (opponents) (lose-life o 1)))

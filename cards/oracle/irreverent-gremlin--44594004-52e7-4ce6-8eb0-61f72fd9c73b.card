@@ -8,7 +8,7 @@
   (keyword menace)
   ; Whenever another creature you control with power 2 or less enters, you may discard a card. If you do, draw a card. Do this only once each turn.
   ; (Power is checked only as the creature enters: ruling.)
-  (triggered (enters x (and creature other (controlled-by you) (power <= 2))) :do-once-each-turn
+  (triggered (enters _ (and creature other (controlled-by you) (power <= 2))) :do-once-each-turn
     (may :by you
-      (as paid (pay (cost (discard d (cards-in you hand))) :by you))
+      (as paid (pay (cost (discard _ (cards-in you hand))) :by you))
       (if paid (draw you 1)))))

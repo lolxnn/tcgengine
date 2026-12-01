@@ -9,7 +9,7 @@
   (keyword partner-with (name "Shabraz, the Skyshark"))
   ; Whenever you discard a card, put a +1/+1 counter on Brallin and it deals 1 damage to each opponent.
   ; (The damage is dealt even if Brallin has left the battlefield: last known information.)
-  (triggered (discarded d (owned-by you))
+  (triggered (discarded _ (owned-by you))
     (put-counters this +1/+1 1)
     (together (for-each p (opponents) (damage this 1 p))))
   ; {R}: Target Shark gains trample until end of turn.

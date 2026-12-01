@@ -18,7 +18,7 @@
       (set-base-pt 3 10)
       (add-ability (keyword flying))
       (add-ability (keyword deathtouch))
-      (add-ability (triggered (attacks x (is this))
+      (add-ability (triggered (attacks _ (is this))
           (as ds
             (together
               (for-each p (opponents)

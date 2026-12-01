@@ -8,6 +8,6 @@
   ; Delve
   (keyword delve)
   ; When this creature enters, return target creature card from your graveyard to your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard creature))
     (move t :to hand)))

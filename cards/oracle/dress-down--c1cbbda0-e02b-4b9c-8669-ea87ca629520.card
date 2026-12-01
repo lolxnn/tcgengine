@@ -5,7 +5,7 @@
   ; Flash
   (keyword flash)
   ; When this enchantment enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Creatures lose all abilities.
   (static (affect (permanents creature) (lose-all-abilities)))
   ; At the beginning of the end step, sacrifice this enchantment.

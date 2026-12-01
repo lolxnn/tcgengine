@@ -10,4 +10,4 @@
       (modify-pt (* 2 (count (permanents (and (subtype aura) (attached-to this)))))
         (* 2 (count (permanents (and (subtype aura) (attached-to this))))))))
   ; Whenever you cast an Aura spell, you may draw a card.
-  (triggered (casts s (subtype aura) :by you) (may :by you (draw you 1))))
+  (triggered (casts _ (subtype aura) :by you) (may :by you (draw you 1))))

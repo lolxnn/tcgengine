@@ -3,11 +3,11 @@
   (cost {2}{W})
   (types enchantment)
   ; When this enchantment enters, exile up to one target artifact or creature until this enchantment leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (or artifact creature)) :up-to 1)
     (exile-until t))
   ; Channel — {1}{W}, Discard this card: Exile target artifact or creature. Return it to the battlefield under its owner's control at the beginning of the next end step.
-  (activated (cost {1}{W} (discard d (cards-in you hand (is this)))) :zone hand
+  (activated (cost {1}{W} (discard _ (cards-in you hand (is this)))) :zone hand
     (target t (permanents (or artifact creature)))
     (as e (exile t))
     (delayed (step-begins end) :once (move e :to battlefield))))

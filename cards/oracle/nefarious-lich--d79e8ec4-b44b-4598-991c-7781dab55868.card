@@ -5,13 +5,13 @@
   ; If damage would be dealt to you, exile that many cards from your graveyard instead. If you can't, you lose the game.
   ; (With fewer cards, as many as there are are exiled, 609.3, and you lose the game.)
   (static
-    (replace (dealt-damage :to-player (p you) :amount n)
+    (replace (dealt-damage :to-player (_ you) :amount n)
       (instead
         (let k (count (cards-in you graveyard)))
         (choose cs (cards-in you graveyard) :by you :count n)
         (exile cs)
         (if (< k n) (lose-game you)))))
   ; If you would gain life, draw that many cards instead.
-  (static (replace (gains-life p you :amount n) (instead (draw you n))))
+  (static (replace (gains-life you :amount n) (instead (draw you n))))
   ; When this enchantment leaves the battlefield, you lose the game.
-  (triggered (moves x (is this) :from battlefield) (lose-game you)))
+  (triggered (moves _ (is this) :from battlefield) (lose-game you)))

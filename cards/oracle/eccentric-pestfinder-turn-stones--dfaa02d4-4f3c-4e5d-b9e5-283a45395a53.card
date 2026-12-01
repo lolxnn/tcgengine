@@ -19,4 +19,4 @@
           (subtypes pest)
           (colors black green)
           (pt 1 1)
-          (triggered (dies x (is this)) (gain-life you 1)))))))
+          (triggered (dies _ (is this)) (gain-life you 1)))))))

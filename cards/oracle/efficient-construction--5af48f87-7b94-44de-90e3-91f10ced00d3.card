@@ -3,6 +3,6 @@
   (cost {3}{U})
   (types enchantment)
   ; Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.
-  (triggered (casts s artifact :by you)
+  (triggered (casts _ artifact :by you)
     (create-tokens 1
       (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))

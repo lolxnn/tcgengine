@@ -6,7 +6,7 @@
   (pt 4 4)
   ; As this creature enters, choose a color.
   ; (Remembered as the color's number plus one, so that 0 means no color was chosen.)
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
   ; When you control no permanents of the chosen color, sacrifice this creature.
   ; (With no color chosen, as for a permanent that became a copy of it, the condition is
   ; undefined and it never triggers, ruling.)

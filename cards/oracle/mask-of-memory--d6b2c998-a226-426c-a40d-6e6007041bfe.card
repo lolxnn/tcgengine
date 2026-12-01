@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a card.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (as drew (may :by you (draw you 2)))
     (if drew
       (choose c (cards-in you hand) :by you :hidden)

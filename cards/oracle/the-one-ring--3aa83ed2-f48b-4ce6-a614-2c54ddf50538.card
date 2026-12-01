@@ -8,7 +8,7 @@
   ; When The One Ring enters, if you cast it, you gain protection from everything until your next turn.
   ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
   ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
-  (triggered (enters x (and (is this) (not token)) :from stack)
+  (triggered (enters _ (and (is this) (not token)) :from stack)
     (effect :until-your-next-turn (affect you (protection-from-everything))))
   ; At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring.
   (triggered (step-begins upkeep :of you) (lose-life you (counters this burden)))

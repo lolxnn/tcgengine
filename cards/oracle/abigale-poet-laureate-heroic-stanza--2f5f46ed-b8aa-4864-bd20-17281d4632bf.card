@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; Whenever you cast a creature spell, Abigale becomes prepared.
-  (triggered (casts s creature :by you) (prepare this))
+  (triggered (casts _ creature :by you) (prepare this))
   (prepare-spell "Heroic Stanza"
     (cost {1}{W/B})
     (types sorcery)

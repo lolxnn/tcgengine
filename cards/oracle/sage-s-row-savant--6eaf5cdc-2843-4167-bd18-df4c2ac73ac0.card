@@ -5,4 +5,4 @@
   (subtypes vedalken wizard)
   (pt 2 1)
   ; When this creature enters, scry 2.
-  (triggered (enters x (is this)) (scry you 2)))
+  (triggered (enters _ (is this)) (scry you 2)))

@@ -5,4 +5,4 @@
   (subtypes spirit)
   (pt 2 2)
   ; Constellation — Whenever this creature or another enchantment you control enters, draw a card.
-  (triggered (enters x (or (is this) (and enchantment (controlled-by you)))) (draw you 1)))
+  (triggered (enters _ (or (is this) (and enchantment (controlled-by you)))) (draw you 1)))

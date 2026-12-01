@@ -19,7 +19,7 @@
         (subtypes devil)
         (colors red)
         (pt 1 1)
-        (triggered (dies x (is this))
+        (triggered (dies _ (is this))
           (target t any-target)
           (damage this 1 t)))))
   ; −6: You get an emblem with "At the end of the first combat phase on your turn, untap target creature you control. After this phase, there is an additional combat phase."

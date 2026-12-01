@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, untap up to two lands.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose ls (permanents land) :by you :up-to 2)
     (untap ls))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)

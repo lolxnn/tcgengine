@@ -13,6 +13,6 @@
       (cda-pt (count (permanents (and land (controlled-by you))))
         (count (permanents (and land (controlled-by you)))))))
   ; When Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (mill you 4)
     (move (cards-in you graveyard land) :to battlefield :tapped)))

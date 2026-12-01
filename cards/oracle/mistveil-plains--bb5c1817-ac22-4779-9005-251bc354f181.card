@@ -4,7 +4,7 @@
   (subtypes plains)
   ; ({T}: Add {W}.)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {W}, {T}: Put target card from your graveyard on the bottom of your library. Activate only if you control two or more white permanents.
   (activated (cost {W} (tap))
     :if (>= (count (permanents (and (color white) (controlled-by you)))) 2)

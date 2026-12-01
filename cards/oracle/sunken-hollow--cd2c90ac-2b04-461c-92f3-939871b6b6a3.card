@@ -5,6 +5,6 @@
   ; ({T}: Add {U} or {B}.)
   ; This land enters tapped unless you control two or more basic lands.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (< (count (permanents (and land (supertype basic) (controlled-by you)))) 2)
       (modify tapped))))

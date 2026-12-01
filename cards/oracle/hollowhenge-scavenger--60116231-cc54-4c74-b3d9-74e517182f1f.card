@@ -5,4 +5,4 @@
   (subtypes elemental)
   (pt 4 5)
   ; Morbid — When this creature enters, if a creature died this turn, you gain 5 life.
-  (triggered (enters x (is this)) :if (> (this-turn (dies x creature)) 0) (gain-life you 5)))
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0) (gain-life you 5)))

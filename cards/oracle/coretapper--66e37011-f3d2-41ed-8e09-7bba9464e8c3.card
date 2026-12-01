@@ -9,6 +9,6 @@
     (target t (permanents artifact))
     (put-counters t charge 1))
   ; Sacrifice this creature: Put two charge counters on target artifact.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t (permanents artifact))
     (put-counters t charge 2)))

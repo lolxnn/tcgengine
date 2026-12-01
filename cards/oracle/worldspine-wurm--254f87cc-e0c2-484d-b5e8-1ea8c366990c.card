@@ -7,11 +7,11 @@
   ; Trample
   (keyword trample)
   ; When this creature dies, create three 5/5 green Wurm creature tokens with trample.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 3
       (token "Wurm" (types creature) (subtypes wurm) (colors green) (pt 5 5) (keyword trample))))
   ; When Worldspine Wurm is put into a graveyard from anywhere, shuffle it into its owner's library.
-  (triggered (moves x (is this) :to graveyard) :zone graveyard
+  (triggered (moves _ (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))
     (move this :to library)
     (shuffle o)))

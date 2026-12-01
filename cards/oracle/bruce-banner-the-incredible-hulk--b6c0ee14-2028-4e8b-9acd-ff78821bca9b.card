@@ -21,7 +21,7 @@
     (keyword trample)
     ; Enrage — Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking, untap him and there is an additional combat phase after this phase.
     ; (608.2h: if he has left the battlefield, as he last existed there.)
-    (triggered (one-or-more (dealt-damage :to-object (o (is this))))
+    (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
       (put-counters this +1/+1 1)
       (if (was this attacking)
         (untap this)

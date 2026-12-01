@@ -5,7 +5,7 @@
   (subtypes human artificer)
   (pt 2 1)
   ; Whenever you cast an artifact spell, you may draw a card. If you do, discard a card.
-  (triggered (casts s artifact :by you)
+  (triggered (casts _ artifact :by you)
     (as drew (may :by you (draw you 1)))
     (if drew
       (choose c (cards-in you hand) :by you)

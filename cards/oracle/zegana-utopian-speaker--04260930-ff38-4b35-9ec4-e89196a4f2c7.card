@@ -6,7 +6,7 @@
   (subtypes merfolk wizard)
   (pt 4 4)
   ; When Zegana enters, if you control another creature with a +1/+1 counter on it, draw a card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     :if (exists (permanents (and creature other (controlled-by you) (counters +1/+1 >= 1))))
     (draw you 1))
   ; {4}{G}{U}: Adapt 4. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)

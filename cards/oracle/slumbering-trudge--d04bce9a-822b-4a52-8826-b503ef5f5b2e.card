@@ -5,6 +5,6 @@
   (subtypes plant beast)
   (pt 6 6)
   ; This creature enters with a number of stun counters on it equal to three minus X.
-  (static (replace (enters h (is this)) (modify (with-counters stun (- 3 x)))))
+  (static (replace (enters _ (is this)) (modify (with-counters stun (- 3 x)))))
   ; If X is 2 or less, it enters tapped.
-  (static (replace (enters h (is this)) :if (<= x 2) (modify tapped))))
+  (static (replace (enters _ (is this)) :if (<= x 2) (modify tapped))))

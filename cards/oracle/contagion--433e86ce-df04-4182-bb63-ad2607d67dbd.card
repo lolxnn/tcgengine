@@ -8,7 +8,7 @@
     (affect you
       (alternative-cost (is this)
         (cost (pay-life 1)
-          (exile-from e (cards-in you hand (and (color black) (not (is this)))) :count 1)))))
+          (exile-from _ (cards-in you hand (and (color black) (not (is this)))) :count 1)))))
   ; Distribute two -2/-1 counters among one or two target creatures.
   (spell
     (target ts (permanents creature) :up-to 2 :min 1 :divide 2)

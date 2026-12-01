@@ -5,5 +5,5 @@
   (subtypes goblin)
   (pt 1 1)
   ; Sacrifice a Goblin: Add {R}.
-  (activated (cost (sacrifice s (permanents (and (subtype goblin) (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (subtype goblin) (controlled-by you)))))
     (add-mana you {R})))

@@ -7,7 +7,7 @@
   ; Ward {2}
   (keyword ward {2})
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Aqueous Aria"
     (cost {4}{U})
     (types sorcery)

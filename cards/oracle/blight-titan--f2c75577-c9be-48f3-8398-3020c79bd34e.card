@@ -7,9 +7,9 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever this creature enters or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (mill you 2)
     (incubate you (count (cards-in you graveyard creature))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (mill you 2)
     (incubate you (count (cards-in you graveyard creature)))))

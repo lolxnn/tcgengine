@@ -4,12 +4,12 @@
   (types artifact)
   (subtypes clue)
   ; When this artifact enters, surveil 1.
-  (triggered (enters x (is this)) (surveil you 1))
+  (triggered (enters _ (is this)) (surveil you 1))
   ; {2}, Sacrifice this artifact: Choose one —
   ; • Cloak the top card of your library.
   ; • Goad target creature.
   ; • Draw a card.
-  (activated (cost {2} (sacrifice s (permanents (is this))))
+  (activated (cost {2} (sacrifice _ (permanents (is this))))
     (choose-one (mode (cloak (top-of-library you 1)))
       (mode
         (target t (permanents creature))

@@ -9,7 +9,7 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.
-  (activated (cost {4} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this))))
     :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (search c you library artifact 1)
     (reveal c)

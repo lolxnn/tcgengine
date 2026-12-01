@@ -6,8 +6,8 @@
   (subtypes human warrior)
   (pt 2 1)
   ; Whenever an artifact you control enters, put a +1/+1 counter on Tidus.
-  (triggered (enters x (and artifact (controlled-by you))) (put-counters this +1/+1 1))
+  (triggered (enters _ (and artifact (controlled-by you))) (put-counters this +1/+1 1))
   ; Whenever Tidus attacks, tap target creature an opponent controls.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (tap t)))

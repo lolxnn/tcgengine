@@ -17,7 +17,7 @@
     (types land)
     ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
     (static
-      (replace (enters h (is this))
+      (replace (enters _ (is this))
         (as-enters
           (as paid (pay (cost (pay-life 3)) :by you :optional))
           (if (not paid) (enter-tapped)))))

@@ -9,8 +9,8 @@
   ; Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, that player discards a card for each poison counter they have.
   (keyword flying)
   (keyword infect)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
     (if paid
       (choose ds (cards-in p hand) :by p :count (counters p poison) :hidden)
       (discard ds))))

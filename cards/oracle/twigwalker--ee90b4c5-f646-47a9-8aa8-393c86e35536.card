@@ -5,7 +5,7 @@
   (subtypes insect)
   (pt 2 2)
   ; {1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn.
-  (activated (cost {1}{G} (sacrifice s (permanents (is this))))
+  (activated (cost {1}{G} (sacrifice _ (permanents (is this))))
     (target a creature-permanent)
     (target b creature-permanent :other-than a)
     (effect :end-of-turn (affect a (modify-pt 2 2)) (affect b (modify-pt 2 2)))))

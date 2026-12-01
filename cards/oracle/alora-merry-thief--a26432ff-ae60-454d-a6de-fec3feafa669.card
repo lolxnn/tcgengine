@@ -6,7 +6,7 @@
   (subtypes halfling rogue)
   (pt 3 2)
   ; Whenever you attack, up to one target attacking creature can't be blocked this turn. Return that creature to its owner's hand at the beginning of the next end step.
-  (triggered (one-or-more (attacks x (controlled-by you)))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
     (target t (permanents (and creature attacking)) :up-to 1)
     (effect :end-of-turn (affect t (unblockable)))
     (delayed (step-begins end) :once (move t :to hand)))

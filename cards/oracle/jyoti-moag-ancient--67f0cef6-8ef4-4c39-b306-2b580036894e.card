@@ -6,7 +6,7 @@
   (subtypes elemental)
   (pt 2 4)
   ; When Jyoti enters, create a 1/1 green Forest Dryad land creature token for each time you've cast your commander from the command zone this game. (They're affected by summoning sickness.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens (commander-casts you)
       (token "Forest Dryad" (types land creature) (subtypes forest dryad) (colors green) (pt 1 1))))
   ; At the beginning of each combat, land creatures you control get +X/+X until end of turn, where X is Jyoti's power.

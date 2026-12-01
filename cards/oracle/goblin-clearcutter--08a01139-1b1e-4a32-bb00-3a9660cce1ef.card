@@ -5,5 +5,5 @@
   (subtypes goblin)
   (pt 3 3)
   ; {T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.
-  (activated (cost (tap) (sacrifice s (permanents (and (subtype forest) (controlled-by you)))))
-    (for-each i 3 (add-mana you (one-of R G)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and (subtype forest) (controlled-by you)))))
+    (for-each _ 3 (add-mana you (one-of R G)))))

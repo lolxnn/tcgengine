@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; When this Equipment enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; Equipped creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1)))
   ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

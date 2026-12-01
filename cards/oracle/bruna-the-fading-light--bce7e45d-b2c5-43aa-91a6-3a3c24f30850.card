@@ -6,7 +6,7 @@
   (subtypes angel horror)
   (pt 5 7)
   ; When you cast this spell, you may return target Angel or Human creature card from your graveyard to the battlefield.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target t (cards-in you graveyard (and creature (or (subtype angel) (subtype human)))))
     (may :by you (move t :to battlefield)))
   ; Flying, vigilance

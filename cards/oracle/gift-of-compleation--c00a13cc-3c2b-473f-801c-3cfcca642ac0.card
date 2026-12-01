@@ -3,6 +3,6 @@
   (cost {1}{B})
   (types enchantment)
   ; When this enchantment enters, incubate 3. (Create an Incubator token with three +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
-  (triggered (enters x (is this)) (incubate you 3))
+  (triggered (enters _ (is this)) (incubate you 3))
   ; Whenever a Phyrexian you control dies, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)
-  (triggered (dies x (and (subtype phyrexian) (controlled-by you))) (surveil you 1)))
+  (triggered (dies _ (and (subtype phyrexian) (controlled-by you))) (surveil you 1)))

@@ -12,7 +12,7 @@
   ; When Danitha enters, you may put an Aura or Equipment card from your hand or graveyard onto the battlefield attached to Danitha.
   ; (An Aura that can't be attached stays where it is (303.4g); an Equipment that can't enters
   ; unattached: rulings.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c
       (union (cards-in you hand (or (subtype aura) (subtype equipment)))
         (cards-in you graveyard (or (subtype aura) (subtype equipment))))

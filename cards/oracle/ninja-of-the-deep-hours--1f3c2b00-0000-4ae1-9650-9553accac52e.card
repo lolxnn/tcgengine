@@ -7,5 +7,5 @@
   ; Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
   (keyword ninjutsu {1}{U})
   ; Whenever this creature deals combat damage to a player, you may draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (may :by you (draw you 1))))

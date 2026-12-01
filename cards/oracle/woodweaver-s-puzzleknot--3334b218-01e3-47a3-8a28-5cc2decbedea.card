@@ -3,10 +3,10 @@
   (cost {2})
   (types artifact)
   ; When this artifact enters, you gain 3 life and get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (gain-life you 3)
     (put-counters you energy 3))
   ; {2}{G}, Sacrifice this artifact: You gain 3 life and get {E}{E}{E}.
-  (activated (cost {2}{G} (sacrifice s (permanents (is this))))
+  (activated (cost {2}{G} (sacrifice _ (permanents (is this))))
     (gain-life you 3)
     (put-counters you energy 3)))

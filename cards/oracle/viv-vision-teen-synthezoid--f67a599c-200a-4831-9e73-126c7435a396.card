@@ -8,6 +8,6 @@
   ; Flying
   (keyword flying)
   ; Cybernetic Senses — Whenever Viv Vision attacks, draw a card if her power is 4 or greater.
-  (triggered (attacks x (is this)) (if (>= (power this) 4) (draw you 1)))
+  (triggered (attacks _ (is this)) (if (>= (power this) 4) (draw you 1)))
   ; Power-up — {7}: Put two +1/+1 counters on Viv Vision. (Activate each power-up ability only once. Reduce the cost by her mana cost if she entered this turn.)
   (activated (cost {7}) :power-up (put-counters this +1/+1 2)))

@@ -8,7 +8,7 @@
   ; Menace
   (keyword menace)
   ; Whenever Sophina, Spearsage Deserter attacks, investigate once for each nontoken attacking creature. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this artifact: Draw a card.")
-  (triggered (attacks x (is this))
-    (for-each c (permanents (and creature attacking (not token))) (investigate)))
+  (triggered (attacks _ (is this))
+    (for-each _ (permanents (and creature attacking (not token))) (investigate)))
   ; Partner—Friends forever (You can have two commanders if both have this ability.)
   (keyword partner-friends-forever))

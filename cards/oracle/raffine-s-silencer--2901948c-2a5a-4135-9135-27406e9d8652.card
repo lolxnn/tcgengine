@@ -5,7 +5,7 @@
   (subtypes human assassin)
   (pt 1 1)
   ; When this creature enters, it connives.
-  (triggered (enters x (is this)) (connive this 1))
+  (triggered (enters _ (is this)) (connive this 1))
   ; When this creature dies, target creature an opponent controls gets -X/-X until end of turn, where X is this creature's power.
   ; (Its power as it last existed, ruling; fixed as the ability resolves, 608.2h.)
   (triggered (dies x (is this))

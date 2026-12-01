@@ -9,9 +9,9 @@
   ; When this creature enters, you may cast target instant card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
   ; (Cast during the resolution, ruling 2016-09-20; cast, never played as a land face. The card is
   ; judged, not the spell: either half of a split instant card, 709.3, ruling on aftermath.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard instant))
     (may :by you
       (together
         (as s (play-free t :as-spell any))
-        (effect :forever (replace (moves h (is s) :to graveyard) (modify (to exile))))))))
+        (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile))))))))

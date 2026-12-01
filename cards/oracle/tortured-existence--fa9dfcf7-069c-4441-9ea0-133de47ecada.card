@@ -3,6 +3,6 @@
   (cost {B})
   (types enchantment)
   ; {B}, Discard a creature card: Return target creature card from your graveyard to your hand.
-  (activated (cost {B} (discard d (cards-in you hand creature)))
+  (activated (cost {B} (discard _ (cards-in you hand creature)))
     (target t (cards-in you graveyard creature))
     (move t :to hand)))

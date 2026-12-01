@@ -5,8 +5,8 @@
   (subtypes human cleric)
   (pt 1 3)
   ; When this creature enters, you may exile another target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature other)))
     (may :by you (exile-linked t)))
   ; When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.
-  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))

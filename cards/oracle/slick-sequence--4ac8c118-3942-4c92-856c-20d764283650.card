@@ -6,4 +6,4 @@
   (spell
     (target t any-target)
     (damage this 2 t)
-    (if (>= (this-turn (casts s (not (is this)) :by you)) 1) (draw you 1))))
+    (if (>= (this-turn (casts _ (not (is this)) :by you)) 1) (draw you 1))))

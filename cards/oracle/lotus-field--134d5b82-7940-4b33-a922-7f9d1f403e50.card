@@ -4,9 +4,9 @@
   ; Hexproof
   (keyword hexproof)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, sacrifice two lands.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose ls (permanents (and land (controlled-by you))) :by you :count 2)
     (sacrifice ls))
   ; {T}: Add three mana of any one color.

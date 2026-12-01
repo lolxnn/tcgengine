@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; Whenever a creature dealt damage by Baron Sengir this turn dies, put a +2/+2 counter on Baron Sengir.
-  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +2/+2 1))
+  (triggered (dies _ (and creature (dealt-damage-by this))) (put-counters this +2/+2 1))
   ; {T}: Regenerate another target Vampire.
   (activated (cost (tap))
     (target t (permanents (and (subtype vampire) other)))

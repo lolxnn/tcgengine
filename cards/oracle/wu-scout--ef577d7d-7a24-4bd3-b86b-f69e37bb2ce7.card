@@ -7,6 +7,6 @@
   ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
   (keyword horsemanship)
   ; When this creature enters, look at target opponent's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (look-at you (cards-in p hand))))

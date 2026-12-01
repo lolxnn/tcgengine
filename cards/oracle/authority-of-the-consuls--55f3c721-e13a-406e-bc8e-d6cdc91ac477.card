@@ -3,6 +3,6 @@
   (cost {W})
   (types enchantment)
   ; Creatures your opponents control enter tapped.
-  (static (replace (enters h (and creature (controlled-by (opponents)))) (modify tapped)))
+  (static (replace (enters _ (and creature (controlled-by (opponents)))) (modify tapped)))
   ; Whenever a creature an opponent controls enters, you gain 1 life.
-  (triggered (enters x (and creature (controlled-by (opponents)))) (gain-life you 1)))
+  (triggered (enters _ (and creature (controlled-by (opponents)))) (gain-life you 1)))

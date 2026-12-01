@@ -6,7 +6,7 @@
   (subtypes elf scout)
   (pt 1 2)
   ; Whenever Miara or another Elf you control dies, you may pay {1} and 1 life. If you do, draw a card.
-  (triggered (dies x (or (is this) (and (subtype elf) (controlled-by you))))
+  (triggered (dies _ (or (is this) (and (subtype elf) (controlled-by you))))
     (as paid (pay (cost {1} (pay-life 1)) :by you :optional))
     (if paid (draw you 1)))
   ; Partner

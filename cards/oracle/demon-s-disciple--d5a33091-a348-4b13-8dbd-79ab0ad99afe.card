@@ -6,7 +6,7 @@
   (pt 3 1)
   ; When this creature enters, each player sacrifices a creature or planeswalker of their choice.
   ; (Ruling: each player chooses in turn order, then all are sacrificed at once.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (together
       (for-each p (players)
         (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)

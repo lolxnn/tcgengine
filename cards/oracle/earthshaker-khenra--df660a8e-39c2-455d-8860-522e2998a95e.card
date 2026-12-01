@@ -8,7 +8,7 @@
   (keyword haste)
   ; When this creature enters, target creature with power less than or equal to this creature's power can't block this turn.
   ; (The power comparison is checked as it's targeted and on resolution: ruling, 608.2b.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (power <= (power this)))))
     (effect :end-of-turn (affect t (cant-block))))
   ; Eternalize {4}{R}{R}

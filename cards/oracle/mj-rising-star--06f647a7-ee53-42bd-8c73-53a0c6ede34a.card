@@ -8,4 +8,4 @@
   ; Vigilance (Attacking doesn't cause this creature to tap.)
   (keyword vigilance)
   ; Whenever you gain life, put a +1/+1 counter on MJ.
-  (triggered (gains-life p you) (put-counters this +1/+1 1)))
+  (triggered (gains-life you) (put-counters this +1/+1 1)))

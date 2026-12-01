@@ -10,7 +10,7 @@
   (activated (cost (tap)) (add-mana you {B}))
   ; {6}{B}, {T}, Exile a creature you control: Harness The Soul Stone. (Once harnessed, its ∞ ability is active.)
   ; (701.64a: it becomes harnessed if it isn't; 701.64b: harnessed is a designation, not copied.)
-  (activated (cost {6}{B} (tap) (exile-from c (permanents (and creature (controlled-by you)))))
+  (activated (cost {6}{B} (tap) (exile-from _ (permanents (and creature (controlled-by you)))))
     (designate this harnessed))
   ; ∞ — At the beginning of your upkeep, return target creature card from your graveyard to the battlefield.
   ; (702.186b: as long as this permanent is harnessed, it has the ability.)

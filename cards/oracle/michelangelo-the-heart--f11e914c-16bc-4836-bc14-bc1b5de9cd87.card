@@ -12,7 +12,7 @@
   ; is the first of them this turn. (You attacked: you declared an attacking creature this turn.)
   (triggered (step-begins postcombat-main :of you)
     :if (and (= (this-turn (step-begins postcombat-main)) 1)
-      (> (this-turn (attacks a (controlled-by you))) 0))
+      (> (this-turn (attacks _ (controlled-by you))) 0))
     (target t (permanents creature))
     (put-counters t +1/+1 1)
     (create-food 1))

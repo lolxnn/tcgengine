@@ -6,7 +6,7 @@
   (subtypes rat noble)
   (pt 3 3)
   ; Whenever another Rat you control enters, exile up to one target card from an opponent's graveyard.
-  (triggered (enters x (and (subtype rat) (controlled-by you) other))
+  (triggered (enters _ (and (subtype rat) (controlled-by you) other))
     (target t (cards-in (opponents) graveyard any) :up-to 1)
     (exile t))
   ; At the beginning of combat on your turn, create a 1/1 black Rat creature token with "This token can't block."

@@ -5,7 +5,7 @@
   (subtypes vampire)
   (pt 0 1)
   ; Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.
-  (triggered (dies x creature)
+  (triggered (dies _ creature)
     (target p (players))
     (lose-life p 1)
     (gain-life you 1)))

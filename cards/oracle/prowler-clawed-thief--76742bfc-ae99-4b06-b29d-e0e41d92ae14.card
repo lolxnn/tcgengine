@@ -8,4 +8,4 @@
   ; Menace
   (keyword menace)
   ; Whenever another Villain you control enters, Prowler connives.
-  (triggered (enters x (and (subtype villain) other (controlled-by you))) (connive this 1)))
+  (triggered (enters _ (and (subtype villain) other (controlled-by you))) (connive this 1)))

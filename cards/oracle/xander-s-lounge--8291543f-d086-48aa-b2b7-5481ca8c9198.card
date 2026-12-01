@@ -4,6 +4,6 @@
   (subtypes island swamp mountain)
   ; ({T}: Add {U}, {B}, or {R}.) (The basic land types give the mana abilities: 305.6.)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Cycling {3}
   (keyword cycling {3}))

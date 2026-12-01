@@ -18,5 +18,5 @@
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
         (add-ability (keyword deathtouch))
-        (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (opponents)))
             (lose-game p)))))))

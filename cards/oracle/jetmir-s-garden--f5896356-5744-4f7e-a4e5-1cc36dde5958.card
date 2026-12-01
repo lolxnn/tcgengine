@@ -4,6 +4,6 @@
   (subtypes mountain forest plains)
   ; ({T}: Add {R}, {G}, or {W}.)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Cycling {3}
   (keyword cycling {3}))

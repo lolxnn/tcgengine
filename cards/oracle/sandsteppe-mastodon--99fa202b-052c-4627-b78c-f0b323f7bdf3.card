@@ -7,4 +7,4 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, bolster 5.
-  (triggered (enters x (is this)) (bolster 5)))
+  (triggered (enters _ (is this)) (bolster 5)))

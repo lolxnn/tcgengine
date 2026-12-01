@@ -9,7 +9,7 @@
   ; (Chosen and sacrificed on resolution: ruling.)
   (loyalty-ability +2
     (as paid
-      (pay (cost (sacrifice s (permanents (and other (controlled-by you))))) :by you :optional))
+      (pay (cost (sacrifice _ (permanents (and other (controlled-by you))))) :by you :optional))
     (if paid
       (gain-life you 1)
       (draw you 1)))
@@ -20,7 +20,7 @@
   ; −9: You get an emblem with "Whenever a creature you control deals combat damage to a player, that player loses the game."
   (loyalty-ability -9
     (create-emblem (emblem "Vraska, Golgari Queen Emblem"
-        (triggered (dealt-damage :source (s (and creature (controlled-by you)))
+        (triggered (dealt-damage :source (_ (and creature (controlled-by you)))
             :to-player (p (players))
             :combat)
           (lose-game p))))))

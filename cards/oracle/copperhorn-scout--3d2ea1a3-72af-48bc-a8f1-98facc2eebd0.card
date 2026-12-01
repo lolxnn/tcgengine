@@ -5,4 +5,4 @@
   (subtypes elf scout)
   (pt 1 1)
   ; Whenever this creature attacks, untap each other creature you control.
-  (triggered (attacks x (is this)) (untap (permanents (and other creature (controlled-by you))))))
+  (triggered (attacks _ (is this)) (untap (permanents (and other creature (controlled-by you))))))

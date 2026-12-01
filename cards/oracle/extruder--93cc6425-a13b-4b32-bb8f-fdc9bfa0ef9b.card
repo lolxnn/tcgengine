@@ -7,6 +7,6 @@
   ; Echo {4}
   (keyword echo (cost {4}))
   ; Sacrifice an artifact: Put a +1/+1 counter on target creature.
-  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (target t creature-permanent)
     (put-counters t +1/+1 1)))

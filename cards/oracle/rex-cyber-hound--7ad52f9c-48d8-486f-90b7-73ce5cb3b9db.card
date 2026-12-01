@@ -6,7 +6,7 @@
   (subtypes robot dog)
   (pt 2 2)
   ; Whenever Rex deals combat damage to a player, they mill two cards and you get {E}{E} (two energy counters).
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (mill p 2)
     (put-counters you energy 2))
   ; Pay {E}{E}: Choose target creature card in a graveyard. Exile it with a brain counter on it. Activate only as a sorcery.

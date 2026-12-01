@@ -5,7 +5,7 @@
   (subtypes equipment)
   ; You may have this Equipment enter as a copy of any Equipment on the battlefield.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents (subtype equipment)) :by you)

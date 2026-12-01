@@ -7,14 +7,14 @@
   (pt 5 4)
   ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals double that damage to that player or permanent instead.
   (static
-    (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+    (replace (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat
         :amount n)
       (modify (amount (* 2 n)))))
   (static
-    (replace (dealt-damage :source (s (controlled-by you))
-        :to-object (o (controlled-by (opponents)))
+    (replace (dealt-damage :source (_ (controlled-by you))
+        :to-object (_ (controlled-by (opponents)))
         :noncombat :amount n)
       (modify (amount (* 2 n)))))
   ; {1}{R/P}{R/P}, Discard two cards: Put an indestructible counter on Solphim.
-  (activated (cost {1}{R/P}{R/P} (discard c (cards-in you hand) :count 2))
+  (activated (cost {1}{R/P}{R/P} (discard _ (cards-in you hand) :count 2))
     (put-counters this indestructible 1)))

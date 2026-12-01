@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; Whenever equipped creature becomes blocked by a creature, you may draw two cards.
-  (triggered (blocked-by a (is (enchanted)) :blocker (b creature)) (may :by you (draw you 2)))
+  (triggered (blocked-by _ (is (enchanted)) :blocker (_ creature)) (may :by you (draw you 2)))
   ; Equip {1}
   (activated (cost {1}) :sorcery
     (target t (permanents (and creature (controlled-by you))))

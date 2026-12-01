@@ -8,7 +8,7 @@
     (effect :end-of-turn (affect e (may-play))))
   ; Whenever a source you control deals noncombat damage to an opponent, you may pay {2}. If you do,
   ; return this card from your graveyard to your hand.
-  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat)
+  (triggered (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat)
     :zone graveyard
     (as paid (pay (cost {2}) :by you :optional))
     (if paid (move this :to hand))))

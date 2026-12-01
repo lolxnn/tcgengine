@@ -12,4 +12,4 @@
   ; Creatures you control have menace.
   (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword menace))))
   ; Prevent all damage that would be dealt to attacking creatures you control.
-  (static (prevent (dealt-damage :to-object (o (and creature attacking (controlled-by you)))))))
+  (static (prevent (dealt-damage :to-object (_ (and creature attacking (controlled-by you)))))))

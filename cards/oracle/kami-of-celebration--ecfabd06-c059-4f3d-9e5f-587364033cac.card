@@ -5,10 +5,10 @@
   (subtypes spirit)
   (pt 3 3)
   ; Whenever a modified creature you control attacks, exile the top card of your library. You may play that card this turn.
-  (triggered (attacks x (and creature modified (controlled-by you)))
+  (triggered (attacks _ (and creature modified (controlled-by you)))
     (as e (exile (top-of-library you 1)))
     (effect :end-of-turn (affect e (may-play))))
   ; Whenever you cast a spell from exile, put a +1/+1 counter on target creature you control.
-  (triggered (casts s any :by you :from exile)
+  (triggered (casts _ any :by you :from exile)
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 1)))

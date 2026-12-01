@@ -3,7 +3,7 @@
   (types land)
   (subtypes gate)
   ; When this land enters, up to one target creature phases out.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents creature) :up-to 1)
     (phase-out t))
   ; {T}: Add {C}.

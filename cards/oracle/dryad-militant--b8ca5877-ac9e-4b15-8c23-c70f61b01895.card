@@ -5,4 +5,4 @@
   (subtypes dryad soldier)
   (pt 2 1)
   ; If an instant or sorcery card would be put into a graveyard from anywhere, exile it instead.
-  (static (replace (moves x (or instant sorcery) :to graveyard) (modify (to exile)))))
+  (static (replace (moves _ (or instant sorcery) :to graveyard) (modify (to exile)))))

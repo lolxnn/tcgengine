@@ -5,8 +5,8 @@
   ; Convoke
   (keyword convoke)
   ; As this enchantment enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Double all damage that sources you control of the chosen type would deal.
   (static
-    (replace (dealt-damage :source (s (and (controlled-by you) (subtype-value (chosen)))) :amount n)
+    (replace (dealt-damage :source (_ (and (controlled-by you) (subtype-value (chosen)))) :amount n)
       (modify (amount (* 2 n))))))

@@ -10,6 +10,6 @@
   (static
     (affect (permanents (and creature (subtype zombie) (controlled-by you) other)) (modify-pt 1 1)))
   ; Whenever another Zombie you control dies, target opponent loses 1 life.
-  (triggered (dies x (and (subtype zombie) other (controlled-by you)))
+  (triggered (dies _ (and (subtype zombie) other (controlled-by you)))
     (target p (opponents))
     (lose-life p 1)))

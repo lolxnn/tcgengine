@@ -6,5 +6,5 @@
   (pt 2 2)
   ; Whenever an opponent activates an ability of a permanent that isn't a mana ability, you create a 1/1 white Zombie creature token. This ability triggers only once each turn.
   ; (A mana ability never matches `activates`, 605.3a.)
-  (triggered (activates a :by (opponents) :source (s any)) :once-each-turn
+  (triggered (activates _ :by (opponents) :source (_ any)) :once-each-turn
     (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors white) (pt 1 1)))))

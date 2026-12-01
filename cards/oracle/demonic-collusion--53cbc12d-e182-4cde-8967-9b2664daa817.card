@@ -3,7 +3,7 @@
   (cost {3}{B}{B})
   (types sorcery)
   ; Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
-  (keyword buyback (cost (discard d (cards-in you hand) :count 2)))
+  (keyword buyback (cost (discard _ (cards-in you hand) :count 2)))
   ; Search your library for a card, put that card into your hand, then shuffle.
   (spell
     (search-any c you 1)

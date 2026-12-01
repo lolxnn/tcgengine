@@ -10,5 +10,5 @@
   ; Whenever Ma Chao attacks alone, it can't be blocked this combat.
   ; (This combat: while it is attacking. It leaves combat at the latest as combat ends, 506.4, 511.3,
   ; and the effect doesn't resume, 611.2b.)
-  (triggered (attacks x (is this) :alone)
+  (triggered (attacks _ (is this) :alone)
     (effect (:while (holds this attacking)) (affect this (unblockable)))))

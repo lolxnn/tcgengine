@@ -2,15 +2,15 @@
   (oracle-id "57b86d5c-3269-44bc-a838-3c5439d820d9")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}{C}, {T}, Sacrifice this land: Copy target instant or sorcery spell you control. You may choose new targets for the copy.
-  (activated (cost {2}{C} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {2}{C} (tap) (sacrifice _ (permanents (is this))))
     (target t (spells (and (or instant sorcery) (controlled-by you))))
     (as c (copy-spell t))
     (choose-new-targets c))
   ; {4}{C}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control.
-  (activated (cost {4}{C} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {4}{C} (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents (and creature (controlled-by you))))
     (create-token-copy t)))

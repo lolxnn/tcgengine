@@ -6,7 +6,7 @@
   (subtypes dwarf advisor)
   (pt 0 3)
   ; When Tataru Taru enters, you draw a card and target opponent may draw a card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target q (opponents))
     (draw you 1)
     (may :by q (draw q 1)))
@@ -16,6 +16,6 @@
       (token "Treasure"
         (types artifact)
         (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this))))
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
           (add-mana you (one-of W U B R G))))
       :tapped)))

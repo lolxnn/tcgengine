@@ -45,7 +45,7 @@
 ; 701.23: player P searches OWNER's zone ("search target opponent's library"): P chooses, and a
 ; P who can't search finds nothing (701.23a). `search` is the case P = OWNER.
 (defverb search-of (name p owner z pred n)
-  (choose name (cards-in (when (some-player sq (can-search p) true) owner) z pred)
+  (choose name (cards-in (when (some-player _ (can-search p) true) owner) z pred)
     :by p :up-to n :hidden))
 
 ; ---------------------------------------------------------------------------------------------
@@ -110,7 +110,7 @@
 ; 702.91a Battle cry: "Whenever this creature attacks, each other attacking creature gets +1/+0
 ; until end of turn." The creatures affected are fixed as it resolves (611.2c).
 (defkeyword battle-cry ()
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt 1 0)))))
 
 ; 702.51a Convoke: for each mana of a spell's total cost, its controller may tap an untapped creature
@@ -131,24 +131,24 @@
 ; Each instance works separately (702.44d). On the stack: only a resolving spell.
 (defkeyword sunburst ()
   (static :zone stack
-    (replace (enters h (and (is this) creature)) (modify (with-counters +1/+1 (colors-spent this)))))
+    (replace (enters _ (and (is this) creature)) (modify (with-counters +1/+1 (colors-spent this)))))
   (static :zone stack
-    (replace (enters h (and (is this) (not creature)))
+    (replace (enters _ (and (is this) (not creature)))
       (modify (with-counters charge (colors-spent this))))))
 
 ; 702.121a Melee: "Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked with a
 ; creature this combat."
 (defkeyword melee ()
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n (count (attacked-this-combat you)))
     (effect :end-of-turn (affect this (modify-pt n n)))))
 
 ; 702.63a Vanishing N.
 (defkeyword vanishing ((n int))
-  (static (replace (enters h (is this)) (modify (with-counters time n))))
+  (static (replace (enters _ (is this)) (modify (with-counters time n))))
   (triggered (step-begins upkeep :of you) :if (> (counters this time) 0)
     (remove-counters this time 1))
-  (triggered (counters-removed x (is this) :kind time :last) (sacrifice this)))
+  (triggered (counters-removed _ (is this) :kind time :last) (sacrifice this)))
 
 ; 702.66a Delve: "For each generic mana in this spell's total cost, you may exile a card from your
 ; graveyard rather than pay that mana." The kernel's payment offers it (Response::Delve); 702.66b:
@@ -160,7 +160,7 @@
 ; written as its payer pays it: (keyword ward {2}), (keyword ward (cost (pay-life 3))),
 ; (keyword ward (cost (discard d (cards-in you hand)))): `you` is the player paying.
 (defkeyword ward ((c cost))
-  (triggered (becomes-target t (is this) :by (s (controlled-by (opponents))))
+  (triggered (becomes-target _ (is this) :by (s (controlled-by (opponents))))
     (unless-pays (controller-of s) (cost (given c)) (counter s))))
 
 ; 702.41a Affinity for [text]: "this spell costs {1} less to cast for each [text] you control",
@@ -186,14 +186,14 @@
 (defkeyword buyback ((c cost))
   (static :zone stack (affect this (optional-cost (cost (given c)) :as buyback)))
   (static :zone stack
-    (replace (moves h (is this) :from stack :to graveyard :resolves)
+    (replace (moves _ (is this) :from stack :to graveyard :resolves)
       :if (holds this (cast-via buyback))
       (modify (to hand)))))
 
 ; 702.29a Cycling: "[Cost], Discard this card: Draw a card", an activated ability that functions
 ; only while the card is in a player's hand (602.1: the hand of whoever may activate it, its owner).
 (defkeyword cycling ((c mana))
-  (activated (cost (mana c) (discard d (cards-in you hand (is this)))) :zone hand (draw you 1)))
+  (activated (cost (mana c) (discard _ (cards-in you hand (is this)))) :zone hand (draw you 1)))
 
 ; 702.29e Typecycling: "[Cost], Discard this card: Search your library for a [type] card, reveal
 ; it, and put it into your hand. Then shuffle." The type is any card type, subtype or supertype
@@ -201,7 +201,7 @@
 ; Recorded bound (702.29f): it is its own keyword, so an effect looking for "cycling" would have
 ; to name both; none does yet.
 (defkeyword typecycling ((kind pred) (c mana))
-  (activated (cost (mana c) (discard d (cards-in you hand (is this)))) :zone hand
+  (activated (cost (mana c) (discard _ (cards-in you hand (is this)))) :zone hand
     (search f you library kind 1)
     (reveal f)
     (move f :to hand)
@@ -212,7 +212,7 @@
 ; its printed power and toughness. Recorded bound: "becomes crewed" triggers and "crews a
 ; Vehicle" (702.122b-e) are a gap.
 (defkeyword crew ((n int))
-  (activated (cost (tap-power c (permanents (and creature other (controlled-by you))) n))
+  (activated (cost (tap-power _ (permanents (and creature other (controlled-by you))) n))
     (effect :end-of-turn (affect this (add-types artifact creature)))))
 
 ; 702.37a Morph [cost]: "You may cast this card as a 2/2 face-down creature with no text, no
@@ -247,7 +247,7 @@
 ; (each names the other), and "When this permanent enters, target player may search their library
 ; for a card named [name], reveal it, put it into their hand, then shuffle."
 (defkeyword partner-with ((mate pred))
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players))
     (may :by p
       (search c p library mate 1)
@@ -284,7 +284,7 @@
 ; in a random order." Each instance triggers separately (702.85c). 702.85b: what a player may do
 ; "as you cascade" happens once the cards are exiled, before the cast is chosen.
 (defkeyword cascade ()
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (let mv (mana-value this))
     (as ex (exile (library-until you (and (not land) (mana-value < mv)))))
     (cascade-actions you ex)
@@ -298,12 +298,12 @@
 
 ; 702.108a Prowess: "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn."
 (defkeyword prowess ()
-  (triggered (casts s (not creature) :by you) (effect :end-of-turn (affect this (modify-pt 1 1)))))
+  (triggered (casts _ (not creature) :by you) (effect :end-of-turn (affect this (modify-pt 1 1)))))
 
 ; 702.92a Living weapon: "When this Equipment enters, create a 0/0 black Phyrexian Germ creature
 ; token, then attach this Equipment to it."
 (defkeyword living-weapon ()
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as g
       (create-tokens 1
         (token "Phyrexian Germ" (types creature) (subtypes phyrexian germ) (colors black) (pt 0 0))))
@@ -318,7 +318,7 @@
 ; give each one additional counter of each kind already there. The choices come first; the
 ; counters are put on all at once (one batch).
 (defverb proliferate (p)
-  (for-each i (action-times p proliferate)
+  (for-each _ (action-times p proliferate)
     (as given
       (together
         (choose os (permanents (counters any > 0))
@@ -417,13 +417,22 @@
     n))
 
 ; 701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a),
-; then put the cards you looked at that weren't manifested into your graveyard. NAME is the manifested
-; creature ("…, then attach this Equipment to that creature"); nothing when the library was empty.
+; then put the cards you looked at that weren't manifested into your graveyard.
 ; 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it
 ; was impossible.
-(defverb manifest-dread (name)
+(defverb manifest-dread ()
   ; You manifest dread: `manifest` puts the creature under the effect's controller, so "its controller
   ; manifests dread" isn't this (prose/manifest-by-player).
+  (let cs (top-of-library you 2))
+  (look-at you cs)
+  (choose pick cs :by you :hidden)
+  (manifest pick)
+  (move (objects library (and (is cs) (not (is pick)))) :to graveyard)
+  (keyword-action you manifest-dread))
+
+; 701.62a, as `manifest-dread`, with NAME the manifested creature ("…, then attach this Equipment to
+; that creature"); nothing when the library was empty.
+(defverb manifest-dread-as (name)
   (let cs (top-of-library you 2))
   (look-at you cs)
   (choose pick cs :by you :hidden)
@@ -448,7 +457,7 @@
     (token "Treasure"
       (types artifact)
       (subtypes treasure)
-      (activated (cost (tap) (sacrifice s (permanents (is this))))
+      (activated (cost (tap) (sacrifice _ (permanents (is this))))
         (add-mana you (one-of W U B R G))))))
 
 ; 111.10b Food: a colorless Food artifact token with "{2}, {T}, Sacrifice this token: You gain 3
@@ -458,7 +467,7 @@
     (token "Food"
       (types artifact)
       (subtypes food)
-      (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3)))))
+      (activated (cost {2} (tap) (sacrifice _ (permanents (is this)))) (gain-life you 3)))))
 
 ; 111.10v Mutagen: a colorless Mutagen artifact token with "{1}, {T}, Sacrifice this token: Put a
 ; +1/+1 counter on target creature. Activate only as a sorcery."
@@ -467,7 +476,7 @@
     (token "Mutagen"
       (types artifact)
       (subtypes mutagen)
-      (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+      (activated (cost {1} (tap) (sacrifice _ (permanents (is this)))) :sorcery
         (target t (permanents creature))
         (put-counters t +1/+1 1)))))
 
@@ -479,8 +488,8 @@
       (types artifact)
       (subtypes blood)
       (activated (cost {1} (tap)
-          (discard d (cards-in you hand))
-          (sacrifice s (permanents (is this))))
+          (discard _ (cards-in you hand))
+          (sacrifice _ (permanents (is this))))
         (draw you 1)))))
 
 ; 111.10t Junk: a colorless Junk artifact token with "{T}, Sacrifice this token: Exile the top
@@ -490,7 +499,7 @@
     (token "Junk"
       (types artifact)
       (subtypes junk)
-      (activated (cost (tap) (sacrifice s (permanents (is this)))) :sorcery
+      (activated (cost (tap) (sacrifice _ (permanents (is this)))) :sorcery
         (as e (exile (top-of-library you 1)))
         (effect :end-of-turn (affect e (may-play)))))))
 
@@ -522,7 +531,7 @@
     (token "Clue"
       (types artifact)
       (subtypes clue)
-      (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))))
+      (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))))
 
 ; 701.16a Investigate: create a Clue token.
 (defverb investigate () (create-clues 1))
@@ -585,17 +594,17 @@
           (affect (permanents (and (designated ring-bearer) (controlled-by you)))
             (add-supertypes legendary)
             (block-restriction (not (power > (power it))))))
-        (triggered (attacks x (and (designated ring-bearer) (controlled-by you)))
+        (triggered (attacks _ (and (designated ring-bearer) (controlled-by you)))
           :if (>= (designation-value this tempted) 2)
           (draw you 1)
           (choose c (cards-in you hand) :by you)
           (discard c))
-        (triggered (blocked-by x (and (designated ring-bearer) (controlled-by you))
+        (triggered (blocked-by _ (and (designated ring-bearer) (controlled-by you))
             :blocker (b creature))
           :if (>= (designation-value this tempted) 3)
           (delayed (step-begins end-of-combat) :once (sacrifice b)))
-        (triggered (dealt-damage :source (s (and (designated ring-bearer) (controlled-by you)))
-            :to-player (p (players))
+        (triggered (dealt-damage :source (_ (and (designated ring-bearer) (controlled-by you)))
+            :to-player (_ (players))
             :combat)
           :if (>= (designation-value this tempted) 4)
           (together (for-each o (opponents) (lose-life o 3)))))))
@@ -652,7 +661,7 @@
 (defkeyword impending ((n int) (c mana))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as impending)))
   (static :zone stack
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via impending))
       (modify (with-counters time n))))
   (static :if (and (holds this (cast-via impending)) (> (counters this time) 0))
@@ -678,7 +687,7 @@
 ; types. Activate only as a sorcery." (The card is copied as it last existed in the graveyard,
 ; 707.2.)
 (defkeyword embalm ((c mana))
-  (activated (cost (mana c) (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+  (activated (cost (mana c) (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
     :sorcery
     (create-token-copy this :except ((set-colors white) (no-mana-cost) (add-subtypes zombie)))))
 
@@ -686,7 +695,7 @@
 ; copy of this card, except it's black, it's 4/4, it has no mana cost, and it's a Zombie in addition
 ; to its other types. Activate only as a sorcery."
 (defkeyword eternalize ((c mana))
-  (activated (cost (mana c) (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+  (activated (cost (mana c) (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
     :sorcery
     (create-token-copy this
       :except ((set-colors black) (set-base-pt 4 4) (no-mana-cost) (add-subtypes zombie)))))
@@ -755,7 +764,7 @@
 ; and both are unpaired, you may pair that creature with this creature …". The pairing re-checks
 ; 702.95c as it resolves (the verb).
 (defkeyword soulbond ()
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     :if (and (holds this (and (not paired) (controlled-by you)))
       (> (count (permanents (and creature other (controlled-by you) (not paired)))) 0))
     (may :by you
@@ -770,29 +779,29 @@
 ; this turn. If the spell has any targets, you may choose new targets for any of the copies."
 ; The number is fixed by when it was cast (cast-before), not by spells cast in response.
 (defkeyword storm ()
-  (triggered (casts s (is this)) :zone stack
-    (for-each i (cast-before this)
+  (triggered (casts _ (is this)) :zone stack
+    (for-each _ (cast-before this)
       (as k (copy-spell this))
       (choose-new-targets k))))
 
 ; 702.45a Bushido N: "Whenever this creature blocks or becomes blocked, it gets +N/+N until end of
 ; turn."
 (defkeyword bushido ((n int))
-  (triggered (blocks x (is this)) (effect :end-of-turn (affect this (modify-pt n n))))
-  (triggered (becomes-blocked x (is this)) (effect :end-of-turn (affect this (modify-pt n n)))))
+  (triggered (blocks _ (is this)) (effect :end-of-turn (affect this (modify-pt n n))))
+  (triggered (becomes-blocked _ (is this)) (effect :end-of-turn (affect this (modify-pt n n)))))
 
 ; 702.25a Flanking: "Whenever this creature becomes blocked by a creature without flanking, the
 ; blocking creature gets -1/-1 until end of turn." Once per such blocker (509.3d), judged as it
 ; blocks (rulings: flanking gained or lost later changes nothing); 702.25b each instance triggers.
 (defkeyword flanking ()
-  (triggered (blocked-by a (is this) :blocker (b (and creature (not (has flanking)))))
+  (triggered (blocked-by _ (is this) :blocker (b (and creature (not (has flanking)))))
     (effect :end-of-turn (affect b (modify-pt -1 -1)))))
 
 ; 702.46a Soulshift N: "When this permanent is put into a graveyard from the battlefield, you may
 ; return target Spirit card with mana value N or less from your graveyard to your hand." The card
 ; itself may be the target (rulings: Kodama of the Center Tree); 702.46b each instance triggers.
 (defkeyword soulshift ((n int))
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (target t (cards-in you graveyard (and (subtype spirit) (mana-value <= n))))
     (may :by you (move t :to hand))))
 
@@ -803,7 +812,7 @@
 ; 702.86a Annihilator N: "Whenever this creature attacks, defending player sacrifices N
 ; permanents."
 (defkeyword annihilator ((n int))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let p (defending-player this))
     (choose c (permanents (controlled-by p)) :by p :count n)
     (sacrifice c)))
@@ -825,7 +834,7 @@
 ; it." (The alternative cost is named, so the permanent knows it was evoked.)
 (defkeyword evoke ((c mana))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as evoke)))
-  (triggered (enters x (is this)) :if (holds this (cast-via evoke))
+  (triggered (enters _ (is this)) :if (holds this (cast-via evoke))
     (sacrifice (permanents (is this)))))
 
 ; 702.109a Dash [cost]: "You may cast this card by paying [cost] rather than its mana cost," "If
@@ -836,7 +845,7 @@
 (defkeyword dash ((c mana))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (mana c)) :as dash)))
   (static :zone stack
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via dash))
       (as-enters (delayed (step-begins end) :once (move this :to hand)))))
   (static :if (holds this (cast-via dash)) (affect this (add-ability (keyword haste)))))
@@ -850,14 +859,14 @@
 (defkeyword blitz ((c cost))
   (static :zone any (affect (players) (alternative-cost (is this) (cost (given c)) :as blitz)))
   (static :zone stack
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via blitz))
       (as-enters
         (delayed (step-begins end)
           :once
           (sacrifice (permanents (and (is this) (controlled-by you))))))))
   (static :if (holds this (cast-via blitz)) (affect this (add-ability (keyword haste))))
-  (triggered (moves x (and (is this) (cast-via blitz)) :from battlefield :to graveyard)
+  (triggered (moves _ (and (is this) (cast-via blitz)) :from battlefield :to graveyard)
     (draw you 1)))
 
 ; 702.166a Bargain: "As an additional cost to cast this spell, you may sacrifice an artifact,
@@ -865,7 +874,7 @@
 (defkeyword bargain ()
   (static :zone stack
     (affect this
-      (optional-cost (cost (sacrifice b
+      (optional-cost (cost (sacrifice _
             (permanents (and (or artifact enchantment token) (controlled-by you)))))
         :as bargain))))
 
@@ -874,7 +883,7 @@
 ; except it's 1/1." (702.175b, several instances paid separately, isn't modeled: one is asked.)
 (defkeyword offspring ((c mana))
   (static :zone stack (affect this (optional-cost (cost (mana c)) :as offspring)))
-  (triggered (enters x (is this)) :if (was this (cast-via offspring))
+  (triggered (enters _ (is this)) :if (was this (cast-via offspring))
     (create-token-copy this :except ((set-base-pt 1 1)))))
 
 ; 702.36b Fear: "This creature can't be blocked except by artifact creatures and/or black
@@ -919,7 +928,7 @@
     (move this :to exile :with-counters time n))
   (triggered (step-begins upkeep :of you) :zone exile :if (> (counters this time) 0)
     (remove-counters this time 1))
-  (triggered (counters-removed x (is this) :kind time :last) :zone exile
+  (triggered (counters-removed _ (is this) :kind time :last) :zone exile
     :if (holds this (in-zone exile))
     (may :by you
       (as sus (play-free this))
@@ -965,7 +974,7 @@
 ; 702.134a Mentor: "Whenever this creature attacks, put a +1/+1 counter on target attacking creature
 ; with power less than this creature's power." Each instance triggers separately (702.134b).
 (defkeyword mentor ()
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature attacking (power < (power this)))))
     (put-counters t +1/+1 1)))
 
@@ -973,7 +982,7 @@
 ; 1/1 white and black Spirit creature tokens with flying." Each instance triggers separately
 ; (702.135b).
 (defkeyword afterlife ((n int))
-  (triggered (moves x (is this) :from battlefield :to graveyard)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
     (create-tokens n
       (token "Spirit"
         (types creature)
@@ -995,7 +1004,7 @@
 ; resolution (608.2): one resolution so far. The copy is made even once the card has left exile (rulings).
 (defkeyword paradigm ())
 (defverb paradigm ()
-  (if (= (this-game (performs r (and (same-name-as this) (controlled-by you)) :action resolve)) 1)
+  (if (= (this-game (performs _ (and (same-name-as this) (controlled-by you)) :action resolve)) 1)
     (delayed (step-begins precombat-main :of you)
       (as c (copy-card this))
       (may :by you (play-free c))))
@@ -1031,7 +1040,7 @@
 ; they control. If one or more tokens are created this way, exile the tokens at end of combat." Each
 ; instance triggers separately (702.116b).
 (defkeyword myriad ()
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as made
       (together
         (for-each o (except (opponents) (defending-player this))
@@ -1049,7 +1058,7 @@
 (defkeyword warp ((c cost))
   (static :zone hand (affect (players) (alternative-cost (is this) (cost (given c)) :as warp)))
   (static :zone stack
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via warp))
       (as-enters (delayed (step-begins end) :once (as e (exile (permanents (is this)))) (warp e))))))
 
@@ -1066,7 +1075,7 @@
 ; 701.21a.)
 (defkeyword decayed ()
   (static (affect this (cant-block)))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (delayed (step-begins end-of-combat)
       :once
       (sacrifice (permanents (and (is this) (controlled-by you)))))))

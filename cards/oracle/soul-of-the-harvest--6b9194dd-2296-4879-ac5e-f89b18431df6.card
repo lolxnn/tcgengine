@@ -7,5 +7,5 @@
   ; Trample
   (keyword trample)
   ; Whenever another nontoken creature you control enters, you may draw a card.
-  (triggered (enters x (and creature other (not token) (controlled-by you)))
+  (triggered (enters _ (and creature other (not token) (controlled-by you)))
     (may :by you (draw you 1))))

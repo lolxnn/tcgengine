@@ -21,6 +21,6 @@
     (affect (permanents (and creature face-down (controlled-by you)))
       (add-ability (keyword menace))))
   ; Whenever a permanent you control is turned face up, you draw a card and you lose 1 life.
-  (triggered (turned-face-up x (controlled-by you))
+  (triggered (turned-face-up _ (controlled-by you))
     (draw you 1)
     (lose-life you 1)))

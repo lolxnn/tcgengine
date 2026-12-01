@@ -7,7 +7,7 @@
   ; Trample
   ; Whenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.
   (keyword trample)
-  (triggered (dealt-damage :source (s any) :to-object (o (is this)) :amount n)
+  (triggered (dealt-damage :source (s any) :to-object (_ (is this)) :amount n)
     (let p (controller-of s))
     (choose cs (permanents (controlled-by p)) :by p :count n)
     (sacrifice cs)))

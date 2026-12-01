@@ -3,7 +3,7 @@
   (cost {2})
   (types artifact)
   ; This artifact enters with three charge counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 3))))
   ; {R}{R}, {T}: Put a charge counter on this artifact.
   (activated (cost {R}{R} (tap)) (put-counters this charge 1))
   ; {2}, {T}, Remove a charge counter from this artifact: Target creature gets +3/+0 until end of turn.

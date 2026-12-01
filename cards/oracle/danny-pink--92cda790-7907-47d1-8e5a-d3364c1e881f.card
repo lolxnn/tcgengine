@@ -11,4 +11,4 @@
   ; first time each turn, draw a card."
   (static
     (affect (permanents (and creature (controlled-by you)))
-      (add-ability (triggered (one-or-more (counters-put x (is this))) :nth 1 (draw you 1))))))
+      (add-ability (triggered (one-or-more (counters-put _ (is this))) :nth 1 (draw you 1))))))

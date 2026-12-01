@@ -4,7 +4,7 @@
   (types enchantment)
   ; Whenever one or more artifact and/or creature cards leave your graveyard during your turn, put
   ; a +1/+1 counter on target creature you control.
-  (triggered (one-or-more (moves x (and (owned-by you) (or artifact creature)) :from graveyard))
+  (triggered (one-or-more (moves _ (and (owned-by you) (or artifact creature)) :from graveyard))
     :if (your-turn)
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 1)))

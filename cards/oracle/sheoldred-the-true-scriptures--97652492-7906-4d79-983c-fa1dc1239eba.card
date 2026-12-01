@@ -8,7 +8,7 @@
   ; Menace
   (keyword menace)
   ; When Sheoldred enters, each opponent sacrifices a nontoken creature or planeswalker of their choice.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (together
       (for-each p (opponents)
         (choose c (permanents (and (or creature planeswalker) (not token) (controlled-by p))) :by p)

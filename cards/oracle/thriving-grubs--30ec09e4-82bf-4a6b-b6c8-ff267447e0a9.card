@@ -5,8 +5,8 @@
   (subtypes gremlin)
   (pt 2 1)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; Whenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as paid (pay (cost (pay-energy 2)) :by you :optional))
     (if paid (put-counters this +1/+1 1))))

@@ -3,6 +3,6 @@
   (cost {1}{W})
   (types enchantment)
   ; When this enchantment enters, exile all graveyards.
-  (triggered (enters x (is this)) (exile (objects graveyard)))
+  (triggered (enters _ (is this)) (exile (objects graveyard)))
   ; If a card or token would be put into a graveyard from anywhere, exile it instead.
-  (static (replace (moves x :to graveyard) (modify (to exile)))))
+  (static (replace (moves _ :to graveyard) (modify (to exile)))))

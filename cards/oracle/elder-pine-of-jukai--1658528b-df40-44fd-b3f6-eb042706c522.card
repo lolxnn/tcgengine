@@ -5,7 +5,7 @@
   (subtypes spirit)
   (pt 2 1)
   ; Whenever you cast a Spirit or Arcane spell, reveal the top three cards of your library. Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order.
-  (triggered (casts s (or (subtype spirit) (subtype arcane)) :by you)
+  (triggered (casts _ (or (subtype spirit) (subtype arcane)) :by you)
     (let cs (top-of-library you 3))
     (reveal cs)
     (move (objects library (and (is cs) land)) :to hand)

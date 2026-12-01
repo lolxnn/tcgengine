@@ -7,6 +7,6 @@
   ; You may exert this creature as it attacks.
   (static (affect this (may-exert-as-attacks)))
   ; Whenever you exert a creature, this creature deals 1 damage to each opponent and you gain 1 life.
-  (triggered (performs x (and creature (controlled-by you)) :action exert)
+  (triggered (performs _ (and creature (controlled-by you)) :action exert)
     (together (for-each p (opponents) (damage this 1 p)))
     (gain-life you 1)))

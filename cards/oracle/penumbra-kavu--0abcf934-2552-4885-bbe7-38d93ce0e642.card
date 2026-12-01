@@ -5,5 +5,5 @@
   (subtypes kavu)
   (pt 3 3)
   ; When this creature dies, create a 3/3 black Kavu creature token.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 1 (token "Kavu" (types creature) (subtypes kavu) (colors black) (pt 3 3)))))

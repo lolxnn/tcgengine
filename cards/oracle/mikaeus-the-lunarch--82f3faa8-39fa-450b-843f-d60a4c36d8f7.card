@@ -6,7 +6,7 @@
   (subtypes human cleric)
   (pt 0 0)
   ; Mikaeus enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; {T}: Put a +1/+1 counter on Mikaeus.
   (activated (cost (tap)) (put-counters this +1/+1 1))
   ; {T}, Remove a +1/+1 counter from Mikaeus: Put a +1/+1 counter on each other creature you control.

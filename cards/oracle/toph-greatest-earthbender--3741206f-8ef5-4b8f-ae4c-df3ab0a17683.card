@@ -6,7 +6,7 @@
   (subtypes human warrior ally)
   (pt 3 3)
   ; When Toph enters, earthbend X, where X is the amount of mana spent to cast her.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and land (controlled-by you))))
     (earthbend t (mana-spent this)))
   ; Land creatures you control have double strike.

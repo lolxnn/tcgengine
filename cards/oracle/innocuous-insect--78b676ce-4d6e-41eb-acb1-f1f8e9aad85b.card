@@ -9,7 +9,7 @@
   ; resolves; it moves from the stack to its owner's hand.)
   (keyword buyback (cost {1}{U}))
   (static :zone stack
-    (replace (moves h (is this) :from stack :to battlefield :resolves)
+    (replace (moves _ (is this) :from stack :to battlefield :resolves)
       :if (holds this (cast-via buyback))
       (modify (to hand))))
   ; Flash
@@ -17,4 +17,4 @@
   ; Flying
   (keyword flying)
   ; When you cast this spell, draw a card.
-  (triggered (casts s (is this)) :zone stack (draw you 1)))
+  (triggered (casts _ (is this)) :zone stack (draw you 1)))

@@ -7,7 +7,7 @@
   ; Trample
   (keyword trample)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; When this creature dies, you gain life and draw cards equal to its power.
   ; (Its power as it last existed on the battlefield: ruling.)
   (triggered (dies d (is this))

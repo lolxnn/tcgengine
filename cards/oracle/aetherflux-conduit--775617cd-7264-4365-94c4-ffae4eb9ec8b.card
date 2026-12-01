@@ -8,6 +8,6 @@
   ; (The spells are cast one at a time during the resolution; one chance per card in hand.)
   (activated (cost (tap) (pay-energy 50))
     (draw you 7)
-    (for-each i (cards-in you hand (as-spell any))
+    (for-each _ (cards-in you hand (as-spell any))
       (choose c (cards-in you hand (as-spell any)) :by you :up-to 1)
       (for-each k c (play-free k :as-spell any)))))

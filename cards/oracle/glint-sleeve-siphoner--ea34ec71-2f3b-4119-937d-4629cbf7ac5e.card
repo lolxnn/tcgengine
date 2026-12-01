@@ -7,8 +7,8 @@
   ; Menace
   (keyword menace)
   ; Whenever this creature enters or attacks, you get {E} (an energy counter).
-  (triggered (enters x (is this)) (put-counters you energy 1))
-  (triggered (attacks x (is this)) (put-counters you energy 1))
+  (triggered (enters _ (is this)) (put-counters you energy 1))
+  (triggered (attacks _ (is this)) (put-counters you energy 1))
   ; At the beginning of your upkeep, you may pay {E}{E}. If you do, you draw a card and you lose 1 life.
   (triggered (step-begins upkeep :of you)
     (as paid (pay (cost (pay-energy 2)) :by you :optional))

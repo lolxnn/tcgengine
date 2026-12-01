@@ -7,7 +7,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (pay-life 1) (exile-from c (cards-in you hand (and (color blue) (not (is this)))))))))
+        (cost (pay-life 1) (exile-from _ (cards-in you hand (and (color blue) (not (is this)))))))))
   ; Counter target spell.
   (spell
     (target t (spells any))

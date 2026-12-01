@@ -7,4 +7,4 @@
   ; Prototype {3}{G} — 3/3
   (prototype {3}{G} 3 3)
   ; When this creature enters, you gain life equal to its power.
-  (triggered (enters x (is this)) (gain-life you (power this))))
+  (triggered (enters _ (is this)) (gain-life you (power this))))

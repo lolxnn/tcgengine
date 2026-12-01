@@ -8,8 +8,8 @@
   ; Haste
   (keyword haste)
   ; Whenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this turn and create a tapped and attacking token that's a copy of it. Sacrifice that token at the beginning of the next end step. Repeat this process once.
-  (triggered (attacks x (and (is this) saddled))
-    (for-each i 2
+  (triggered (attacks _ (and (is this) saddled))
+    (for-each _ 2
       (choose c (permanents (and creature (not (supertype legendary)) (is (saddlers this))))
         :by you)
       (as a (create-token-copy c :tapped :attacking))

@@ -7,5 +7,5 @@
   ; Islandwalk
   (keyword islandwalk)
   ; Whenever this creature deals combat damage to a player, you may draw that many cards.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (may :by you (draw you n))))

@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; This artifact enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; This artifact has all activated abilities of all lands on the battlefield.
   (static (affect this (activated-abilities-of (permanents land))))
   ; You may spend mana as though it were mana of any color to pay the activation costs of this artifact's abilities.

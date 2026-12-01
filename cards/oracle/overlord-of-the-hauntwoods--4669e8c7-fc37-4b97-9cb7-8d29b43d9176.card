@@ -8,11 +8,11 @@
   (keyword impending 4 {1}{G}{G})
   ; Whenever this permanent enters or attacks, create a tapped colorless land token named Everywhere that is every basic land type.
   ; (Its basic land types give it their mana abilities, 305.6.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Everywhere" (types land) (subtypes plains island swamp mountain forest))
       :tapped))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (create-tokens 1
       (token "Everywhere" (types land) (subtypes plains island swamp mountain forest))
       :tapped)))

@@ -5,4 +5,4 @@
   (subtypes human wizard)
   (pt 2 4)
   ; When this creature enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
-  (triggered (enters x (is this)) (investigate)))
+  (triggered (enters _ (is this)) (investigate)))

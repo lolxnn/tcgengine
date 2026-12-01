@@ -5,5 +5,5 @@
   (subtypes frog)
   (pt 1 1)
   ; Sacrifice this creature: Prevent all combat damage that would be dealt this turn.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (effect :end-of-turn (prevent (dealt-damage :combat)))))

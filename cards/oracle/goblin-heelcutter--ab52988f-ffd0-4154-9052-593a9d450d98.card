@@ -5,7 +5,7 @@
   (subtypes goblin berserker)
   (pt 3 2)
   ; Whenever this creature attacks, target creature can't block this turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (cant-block))))
   ; Dash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)

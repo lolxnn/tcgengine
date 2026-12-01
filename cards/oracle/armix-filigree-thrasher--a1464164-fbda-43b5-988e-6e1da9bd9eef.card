@@ -6,8 +6,8 @@
   (subtypes golem)
   (pt 3 2)
   ; Whenever Armix attacks, you may discard a card. When you do, target creature defending player controls gets -X/-X until end of turn, where X is the number of artifacts you control plus the number of artifact cards in your graveyard.
-  (triggered (attacks x (is this))
-    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
     (if paid
       (reflexive (target t (permanents (and creature (controlled-by (defending-player)))))
         (let n

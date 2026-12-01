@@ -8,6 +8,6 @@
   (keyword flying)
   (keyword lifelink)
   ; Whenever you gain life, you get that many {E} (energy counters).
-  (triggered (gains-life p you :amount n) (put-counters you energy n))
+  (triggered (gains-life you :amount n) (put-counters you energy n))
   ; {W}{U}{U}, {T}, Pay X {E}: Draw X cards.
   (activated (cost {W}{U}{U} (tap) (pay-energy x)) (draw you x)))

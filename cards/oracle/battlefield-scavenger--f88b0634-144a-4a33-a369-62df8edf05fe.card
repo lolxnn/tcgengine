@@ -7,6 +7,6 @@
   ; You may exert this creature as it attacks.
   (static (affect this (may-exert-as-attacks)))
   ; Whenever you exert a creature, you may discard a card. If you do, draw a card.
-  (triggered (performs x (and creature (controlled-by you)) :action exert)
-    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+  (triggered (performs _ (and creature (controlled-by you)) :action exert)
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
     (if paid (draw you 1))))

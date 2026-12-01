@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; Whenever another creature you control dies, put a +1/+1 counter on this creature.
-  (triggered (dies x (and creature (controlled-by you) other)) (put-counters this +1/+1 1)))
+  (triggered (dies _ (and creature (controlled-by you) other)) (put-counters this +1/+1 1)))

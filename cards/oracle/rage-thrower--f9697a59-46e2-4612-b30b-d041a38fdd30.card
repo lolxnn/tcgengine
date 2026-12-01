@@ -5,6 +5,6 @@
   (subtypes human shaman)
   (pt 4 2)
   ; Whenever another creature dies, this creature deals 2 damage to target player or planeswalker.
-  (triggered (dies x (and creature other))
+  (triggered (dies _ (and creature other))
     (target t (players-or (permanents planeswalker)))
     (damage this 2 t)))

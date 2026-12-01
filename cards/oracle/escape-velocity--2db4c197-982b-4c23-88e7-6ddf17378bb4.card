@@ -8,4 +8,4 @@
   ; Enchanted creature gets +1/+0 and has haste.
   (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword haste))))
   ; Escape—{1}{R}, Exile two other cards from your graveyard.
-  (keyword escape (cost {1}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 2))))
+  (keyword escape (cost {1}{R} (exile-from _ (cards-in you graveyard (not (is this))) :count 2))))

@@ -5,7 +5,7 @@
   (subtypes human warrior)
   (pt 3 3)
   ; Whenever this creature attacks, create a token that's a copy of another target attacking creature and that's tapped and attacking. Exile the token at end of combat.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature attacking other)))
     (as a (create-token-copy t :tapped :attacking))
     (delayed (step-begins end-of-combat) :once (exile a)))

@@ -6,7 +6,7 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, draw a card for each Aura you control that's attached to a creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (draw you
       (count (permanents (and (subtype aura)
             (controlled-by you)

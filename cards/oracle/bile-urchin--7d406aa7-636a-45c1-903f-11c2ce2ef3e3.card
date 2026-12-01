@@ -5,6 +5,6 @@
   (subtypes spirit)
   (pt 1 1)
   ; Sacrifice this creature: Target player loses 1 life.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target p (players))
     (lose-life p 1)))

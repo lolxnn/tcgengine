@@ -5,7 +5,7 @@
   ; {T}: Add {W}.
   (activated (cost (tap)) (add-mana you {W}))
   ; When Flagstones of Trokair is put into a graveyard from the battlefield, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.
-  (triggered (moves x (is this) :from battlefield :to graveyard)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
     (may :by you
       (search c you library (subtype plains) 1)
       (move c :to battlefield :tapped)

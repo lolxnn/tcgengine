@@ -9,7 +9,7 @@
   (keyword trample)
   ; Whenever Thrakkus attacks, double the power of each Dragon you control until end of turn.
   ; (701.10b: +X/+0, X its power as the ability resolves, each read before any changes.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (together
       (for-each c (permanents (and creature (subtype dragon) (controlled-by you)))
         (let p (power c))

@@ -14,5 +14,5 @@
   ; (Suspended: a card with suspend in exile with a time counter on it, 702.62b.)
   (triggered (step-begins upkeep) :zone exile :if (> (counters this time) 0)
     (let p (active-player))
-    (as paid (pay (cost (sacrifice s (permanents (controlled-by p)))) :by p :optional))
+    (as paid (pay (cost (sacrifice _ (permanents (controlled-by p)))) :by p :optional))
     (if paid (put-counters this time 2))))

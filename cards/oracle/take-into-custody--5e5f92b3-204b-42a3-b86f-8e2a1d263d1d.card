@@ -6,4 +6,4 @@
   (spell
     (target t (permanents creature))
     (tap t)
-    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))))

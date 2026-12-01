@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, it deals 4 damage to any target.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t any-target)
     (damage this 4 t))
   ; {R}: This creature gets +1/+0 until end of turn.

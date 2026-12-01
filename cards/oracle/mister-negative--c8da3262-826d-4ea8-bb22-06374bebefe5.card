@@ -9,7 +9,7 @@
   (keyword vigilance)
   (keyword lifelink)
   ; Darkforce Inversion — When Mister Negative enters, you may exchange life totals with target opponent. If you lost life this way, draw that many cards.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (let before (life you))
     (may :by you (exchange-life you p))

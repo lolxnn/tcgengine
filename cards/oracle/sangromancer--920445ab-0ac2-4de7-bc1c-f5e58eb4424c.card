@@ -8,5 +8,5 @@
   ; Whenever a creature an opponent controls dies, you may gain 3 life.
   ; Whenever an opponent discards a card, you may gain 3 life.
   (keyword flying)
-  (triggered (dies x (and creature (controlled-by (opponents)))) (may :by you (gain-life you 3)))
-  (triggered (discarded d (owned-by (opponents))) (may :by you (gain-life you 3))))
+  (triggered (dies _ (and creature (controlled-by (opponents)))) (may :by you (gain-life you 3)))
+  (triggered (discarded _ (owned-by (opponents))) (may :by you (gain-life you 3))))

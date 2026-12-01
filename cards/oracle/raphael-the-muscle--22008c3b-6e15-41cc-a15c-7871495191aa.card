@@ -7,12 +7,12 @@
   (pt 4 4)
   ; Double all damage that creatures you control with counters on them would deal.
   (static
-    (replace (dealt-damage :source (s (and creature (controlled-by you) (counters any >= 1)))
+    (replace (dealt-damage :source (_ (and creature (controlled-by you) (counters any >= 1)))
         :amount n)
       (modify (amount (* 2 n)))))
   ; When Raphael enters, create a Mutagen token.
   ; 111.10v: a colorless Mutagen artifact token with "{1}, {T}, Sacrifice this token: Put a +1/+1
   ; counter on target creature. Activate only as a sorcery."
-  (triggered (enters x (is this)) (create-mutagens 1))
+  (triggered (enters _ (is this)) (create-mutagens 1))
   ; Partner—Character select (You can have two commanders if both have this ability.)
   (keyword partner-character-select))

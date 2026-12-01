@@ -12,7 +12,7 @@
   ; Whenever this creature deals combat damage to a player, if this creature is monstrous, destroy target enchantment that player controls.
   ; (Monstrous is judged in the pattern: it can only be lost by leaving the battlefield, and the ability
   ; resolves even then, as the ruling says.)
-  (triggered (dealt-damage :source (s (and (is this) (designated monstrous)))
+  (triggered (dealt-damage :source (_ (and (is this) (designated monstrous)))
       :to-player (p (players))
       :combat)
     (target t (permanents (and enchantment (controlled-by p))))

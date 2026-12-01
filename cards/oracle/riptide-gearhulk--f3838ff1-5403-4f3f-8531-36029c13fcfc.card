@@ -9,7 +9,7 @@
   ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
   (keyword prowess)
   ; When this creature enters, for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts (permanents (and (not land) (controlled-by (opponents))))
       :up-to (count (opponents))
       :one-each controller)

@@ -3,10 +3,10 @@
   (types land)
   (subtypes desert)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, return a land you control to its owner's hand. If another Desert was returned this way, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
   ; (Whether it was a Desert is read as it last existed on the battlefield.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (permanents (and land (controlled-by you))) :by you)
     (as m (move c :to hand))
     (if (and (exists (objects hand (is m))) (was c (and (subtype desert) other))) (surveil you 1)))

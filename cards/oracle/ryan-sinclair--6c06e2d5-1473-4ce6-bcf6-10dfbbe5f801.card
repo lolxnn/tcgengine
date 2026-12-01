@@ -8,7 +8,7 @@
   ; Whenever Ryan attacks, exile cards from the top of your library until you exile a nonland card. You may cast the exiled card without paying its mana cost if it's a spell with mana value less than or equal to Ryan's power. Put the exiled cards not cast this way on the bottom of your library in a random order.
   ; (Ryan's power as the ability resolves, as it last existed if it left. The spell is cast during
   ; the resolution, rulings.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as ex (exile (library-until you (not land))))
     (let n (power this))
     (choose c (objects exile (and (is ex) (as-spell (mana-value <= n)))) :by you :up-to 1)

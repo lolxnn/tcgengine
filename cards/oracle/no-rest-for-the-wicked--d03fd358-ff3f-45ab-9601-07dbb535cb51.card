@@ -4,5 +4,5 @@
   (types enchantment)
   ; Sacrifice this enchantment: Return to your hand all creature cards in your graveyard that were
   ; put there from the battlefield this turn.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (move (cards-in you graveyard (and creature (arrived-this-turn :from battlefield))) :to hand)))

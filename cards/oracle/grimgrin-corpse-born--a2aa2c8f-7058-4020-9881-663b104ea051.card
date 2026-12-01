@@ -6,14 +6,14 @@
   (subtypes zombie warrior)
   (pt 5 5)
   ; Grimgrin enters tapped and doesn't untap during your untap step.
-  (static (replace (enters h (is this)) (modify tapped)))
-  (static (forbid (untaps u (is this) :untap-step)))
+  (static (replace (enters _ (is this)) (modify tapped)))
+  (static (forbid (untaps _ (is this) :untap-step)))
   ; Sacrifice another creature: Untap Grimgrin and put a +1/+1 counter on it.
-  (activated (cost (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (untap this)
     (put-counters this +1/+1 1))
   ; Whenever Grimgrin attacks, destroy target creature defending player controls, then put a +1/+1 counter on Grimgrin.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by (defending-player)))))
     (destroy t)
     (put-counters this +1/+1 1)))

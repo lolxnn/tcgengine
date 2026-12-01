@@ -6,9 +6,9 @@
   (subtypes human mercenary)
   (pt 3 3)
   ; Ward—Discard a card.
-  (keyword ward (cost (discard d (cards-in you hand))))
+  (keyword ward (cost (discard _ (cards-in you hand))))
   ; Whenever a creature an opponent controls enters, Gideon deals 1 damage to that player.
   (triggered (enters x (and creature (controlled-by (opponents))))
     (damage this 1 (controller-of x)))
   ; Whenever an opponent activates a loyalty ability, Gideon deals 1 damage to that player.
-  (triggered (activates a :by (opponents) :activator q :loyalty) (damage this 1 q)))
+  (triggered (activates _ :by (opponents) :activator q :loyalty) (damage this 1 q)))

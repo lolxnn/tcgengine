@@ -7,7 +7,7 @@
     (target t any-target)
     (damage this x t)
     (effect :end-of-turn
-      (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (replace (moves _ (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
         (modify (to exile))))
     (move this :to library)
     (shuffle (owner-of this))))

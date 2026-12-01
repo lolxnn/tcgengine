@@ -6,4 +6,4 @@
   (subtypes human soldier hero)
   (pt 2 2)
   ; Winter Soldier enters tapped.
-  (static (replace (enters x (is this)) (modify tapped))))
+  (static (replace (enters _ (is this)) (modify tapped))))

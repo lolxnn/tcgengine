@@ -9,6 +9,6 @@
   (keyword myriad)
   (keyword myriad)
   ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on target creature you control.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 1)))

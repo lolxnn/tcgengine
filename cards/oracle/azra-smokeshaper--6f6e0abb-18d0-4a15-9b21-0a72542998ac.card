@@ -7,6 +7,6 @@
   ; Ninjutsu {1}{B}
   (keyword ninjutsu {1}{B})
   ; When this creature enters, target creature you control gains indestructible until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

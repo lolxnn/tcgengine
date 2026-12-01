@@ -6,6 +6,6 @@
   ; Green creature spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell creature (color green) (controlled-by you)) 1))
   ; Whenever you cast a creature spell, target creature you control gets +2/+2 and gains trample until end of turn.
-  (triggered (casts s creature :by you)
+  (triggered (casts _ creature :by you)
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword trample))))))

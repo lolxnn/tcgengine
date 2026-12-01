@@ -7,7 +7,7 @@
   ; Intimidate
   (keyword intimidate)
   ; Sacrifice this creature: Target player discards two cards. Activate only as a sorcery.
-  (activated (cost (sacrifice s (permanents (is this)))) :sorcery
+  (activated (cost (sacrifice _ (permanents (is this)))) :sorcery
     (target p (players))
     (choose c (cards-in p hand) :by p :count 2)
     (discard c)))

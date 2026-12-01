@@ -11,6 +11,6 @@
       (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
     (effect :end-of-turn (affect toks (add-ability (keyword haste)))))
   ; {2}, Sacrifice a Goblin: This creature deals 1 damage to any target.
-  (activated (cost {2} (sacrifice g (permanents (and (subtype goblin) (controlled-by you)))))
+  (activated (cost {2} (sacrifice _ (permanents (and (subtype goblin) (controlled-by you)))))
     (target t any-target)
     (damage this 1 t)))

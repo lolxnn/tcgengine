@@ -3,7 +3,7 @@
   (cost {X}{X})
   (types artifact)
   ; This artifact enters with X charge counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters charge x))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge x))))
   ; Whenever a player casts a spell with mana value equal to the number of charge counters on
   ; this artifact, counter that spell.
   ; (Ruling: the number of counters matters only as the spell is cast.)

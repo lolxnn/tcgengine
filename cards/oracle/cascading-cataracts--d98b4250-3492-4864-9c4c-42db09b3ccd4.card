@@ -6,4 +6,4 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {5}, {T}: Add five mana in any combination of colors.
-  (activated (cost {5} (tap)) (for-each i 5 (add-mana you (one-of W U B R G)))))
+  (activated (cost {5} (tap)) (for-each _ 5 (add-mana you (one-of W U B R G)))))

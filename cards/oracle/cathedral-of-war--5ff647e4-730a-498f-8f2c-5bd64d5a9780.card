@@ -2,7 +2,7 @@
   (oracle-id "5ff647e4-730a-498f-8f2c-5bd64d5a9780")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)
   (keyword exalted)
   ; {T}: Add {C}.

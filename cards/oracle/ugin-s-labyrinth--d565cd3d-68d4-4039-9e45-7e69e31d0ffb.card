@@ -2,7 +2,7 @@
   (oracle-id "d565cd3d-68d4-4039-9e45-7e69e31d0ffb")
   (types land)
   ; Imprint — When this land enters, you may exile a colorless card with mana value 7 or greater from your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (cards-in you hand (and colorless (mana-value >= 7))) :by you :up-to 1)
     (exile-linked c))
   ; {T}: Add {C}. If a card is exiled with this land, add {C}{C} instead.

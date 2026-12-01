@@ -11,6 +11,6 @@
   ; {5}{U}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {5}{U}{U}) (monstrosity 3))
   ; When this creature becomes monstrous, target land becomes an Island in addition to its other types.
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (target t (permanents land))
     (effect :forever (affect t (add-subtypes island)))))

@@ -3,4 +3,4 @@
   (cost {0})
   (types artifact)
   ; {T}, Sacrifice this artifact: Add one mana of any color.
-  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G))))

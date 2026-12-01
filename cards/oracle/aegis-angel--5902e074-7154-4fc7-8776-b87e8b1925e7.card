@@ -7,7 +7,7 @@
   ; Flying (This creature can't be blocked except by creatures with flying or reach.)
   ; When this creature enters, another target permanent gains indestructible for as long as you control this creature. (Effects that say "destroy" don't destroy it. A creature with indestructible can't be destroyed by damage.)
   (keyword flying)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents other))
     (effect (:while (holds this (controlled-by you)))
       (affect t (add-ability (keyword indestructible))))))

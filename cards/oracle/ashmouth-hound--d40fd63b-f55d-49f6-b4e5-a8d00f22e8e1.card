@@ -5,5 +5,5 @@
   (subtypes elemental dog)
   (pt 2 1)
   ; Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature.
-  (triggered (blocks b (is this) :attacker (a creature)) (damage this 1 a))
-  (triggered (blocked-by a (is this) :blocker (b creature)) (damage this 1 b)))
+  (triggered (blocks _ (is this) :attacker (a creature)) (damage this 1 a))
+  (triggered (blocked-by _ (is this) :blocker (b creature)) (damage this 1 b)))

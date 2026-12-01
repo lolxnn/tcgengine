@@ -8,9 +8,9 @@
   ; Flying
   (keyword flying)
   ; When Justice enters, return up to one target nonland, nontoken permanent to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (not land) (not token))) :up-to 1)
     (move t :to hand))
   ; Whenever another nonland permanent you control is returned to its owner's hand, put a +1/+1 counter on Justice.
-  (triggered (moves x (and other (not land) (controlled-by you)) :from battlefield :to hand)
+  (triggered (moves _ (and other (not land) (controlled-by you)) :from battlefield :to hand)
     (put-counters this +1/+1 1)))

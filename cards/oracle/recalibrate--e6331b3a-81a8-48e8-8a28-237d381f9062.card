@@ -6,4 +6,4 @@
   (spell
     (target t creature-permanent)
     (move t :to hand)
-    (if (> (this-turn (discarded d (owned-by you))) 0) (draw you 1))))
+    (if (> (this-turn (discarded _ (owned-by you))) 0) (draw you 1))))

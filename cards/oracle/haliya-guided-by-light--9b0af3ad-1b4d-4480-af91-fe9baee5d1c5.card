@@ -6,7 +6,7 @@
   (subtypes human soldier)
   (pt 3 3)
   ; Whenever Haliya or another creature or artifact you control enters, you gain 1 life.
-  (triggered (enters x (or (is this) (and (or creature artifact) other (controlled-by you))))
+  (triggered (enters _ (or (is this) (and (or creature artifact) other (controlled-by you))))
     (gain-life you 1))
   ; At the beginning of your end step, draw a card if you've gained 3 or more life this turn.
   ; (Not an intervening if, 603.4: checked only on resolution, ruling.)

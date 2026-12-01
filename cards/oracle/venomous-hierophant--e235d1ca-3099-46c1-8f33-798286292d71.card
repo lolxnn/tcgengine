@@ -7,4 +7,4 @@
   ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
   (keyword deathtouch)
   ; When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.)
-  (triggered (enters x (is this)) (mill you 3)))
+  (triggered (enters _ (is this)) (mill you 3)))

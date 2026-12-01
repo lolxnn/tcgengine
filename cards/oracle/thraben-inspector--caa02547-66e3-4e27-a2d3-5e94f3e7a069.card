@@ -5,4 +5,4 @@
   (subtypes human soldier)
   (pt 1 2)
   ; When this creature enters, investigate.
-  (triggered (enters x (is this)) (investigate)))
+  (triggered (enters _ (is this)) (investigate)))

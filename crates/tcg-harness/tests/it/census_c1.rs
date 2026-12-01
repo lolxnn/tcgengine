@@ -450,9 +450,9 @@ fn casting_keywords_granted_to_spells_are_refused() {
 #[test]
 fn player_attacked_triggers() {
     let src = r#"(card "Per Player Watcher" (cost {W}) (types enchantment)
-  (triggered (one-or-more (attacks x creature :defender (p (players)))) (gain-life you 1)))
+  (triggered (one-or-more (attacks _ creature :defender (_ (players)))) (gain-life you 1)))
 (card "Attacked Watcher" (cost {W}) (types enchantment)
-  (triggered (one-or-more (attacks x creature :defender (p you))) (gain-life you 5)))"#;
+  (triggered (one-or-more (attacks _ creature :defender (_ you))) (gain-life you 5)))"#;
     let sides = vec![
         Spec {
             battlefield: vec!["Runeclaw Bear", "Runeclaw Bear", "Runeclaw Bear", "Per Player Watcher"],
@@ -770,7 +770,7 @@ fn color_count_predicates() {
 #[test]
 fn shares_a_creature_type() {
     let src = r#"(card "Elf Lord" (cost {0}) (types creature) (subtypes elf warrior) (pt 1 1)
-  (triggered (casts s (shares-creature-type-with this) :by you) (gain-life you 1)))
+  (triggered (casts _ (shares-creature-type-with this) :by you) (gain-life you 1)))
 (card "Elf Scout" (cost {0}) (types creature) (subtypes elf scout) (pt 1 1))
 (card "Bear Scout" (cost {0}) (types creature) (subtypes bear) (pt 1 1))"#;
     let mut d = tcg_harness::scenario_with(
@@ -883,7 +883,7 @@ fn emblem_activated_ability() {
 fn attacks_alone_and_exalted() {
     let src = r#"(card "Exalter" (cost {0}) (types enchantment) (keyword exalted))
 (card "Lone Watcher" (cost {0}) (types enchantment)
-  (triggered (attacks x (controlled-by you) :alone) (gain-life you 3)))"#;
+  (triggered (attacks _ (controlled-by you) :alone) (gain-life you 3)))"#;
     let run = |two: bool| {
         let mut d = tcg_harness::scenario_with(
             cards(src),
@@ -983,10 +983,10 @@ fn exchange_control() {
 #[test]
 fn one_or_more_damage_per_player() {
     let src = r#"(card "Raid Watcher" (cost {0}) (types enchantment)
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (opponents)) :combat) :each-player)
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (opponents)) :combat) :each-player)
     (gain-life you 10)))
 (card "Once Watcher" (cost {0}) (types enchantment)
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (opponents)) :combat))
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (opponents)) :combat))
     (gain-life you 1)))"#;
     let sides = vec![
         Spec {
@@ -1255,9 +1255,9 @@ fn mana_of_any_one_color() {
 fn cycling_triggers() {
     let src = r#"(card "Cycler" (cost {5}) (types creature) (pt 5 5) (keyword cycling {0}))
 (card "Cycle Watcher" (cost {0}) (types enchantment)
-  (triggered (cycles x (owned-by you)) (gain-life you 2)))
+  (triggered (cycles _ (owned-by you)) (gain-life you 2)))
 (card "Discard Watcher" (cost {0}) (types enchantment)
-  (triggered (discarded x (owned-by you)) (gain-life you 10)))"#;
+  (triggered (discarded _ (owned-by you)) (gain-life you 10)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Cycle Watcher", "Discard Watcher"], hand: vec!["Cycler"], ..Spec::default() },
@@ -1305,7 +1305,7 @@ fn jo_grant_grants_cycling() {
 #[test]
 fn nth_event_each_turn() {
     let src = r#"(card "Second Spell Watcher" (cost {0}) (types enchantment)
-  (triggered (casts s any :by you) :nth 2 (gain-life you 5)))
+  (triggered (casts _ any :by you) :nth 2 (gain-life you 5)))
 (card "Second Card Watcher" (cost {0}) (types enchantment)
   (triggered (draws you) :nth 2 (gain-life you 100)))
 (card "Free Spell" (cost {0}) (types sorcery) (spell (gain-life you 0)))
@@ -1468,7 +1468,7 @@ fn colors_among() {
 #[test]
 fn cast_trigger_of_the_spell_itself() {
     let src = r#"(card "Echo Spell" (cost {0}) (types sorcery)
-  (triggered (casts s (is this)) :zone stack (gain-life you 3))
+  (triggered (casts _ (is this)) :zone stack (gain-life you 3))
   (spell (gain-life you 10)))"#;
     let mut d =
         tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Echo Spell"], ..Spec::default() }, Spec::default());
@@ -1714,8 +1714,8 @@ fn paradigm() {
 fn turned_face_up_trigger() {
     let src = r#"(card "Hidden Healer" (cost {1}{W}) (types creature) (subtypes human) (pt 1 1)
   (keyword morph {W})
-  (triggered (turned-face-up x (is this)) (gain-life you 5))
-  (triggered (enters x (is this)) (gain-life you 100)))"#;
+  (triggered (turned-face-up _ (is this)) (gain-life you 5))
+  (triggered (enters _ (is this)) (gain-life you 100)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Plains"; 4], hand: vec!["Hidden Healer"], ..Spec::default() },
@@ -1746,7 +1746,7 @@ fn token_copy_with_exceptions() {
   (spell (target t (cards-in you graveyard creature))
     (create-token-copy t :except ((set-base-pt 4 4) (set-colors black) (add-subtypes zombie)))))
 (card "Zombie Watcher" (cost {0}) (types enchantment)
-  (triggered (enters x (and creature (subtype zombie))) (gain-life you 5)))"#;
+  (triggered (enters _ (and creature (subtype zombie))) (gain-life you 5)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec {
@@ -1782,9 +1782,9 @@ fn tokens_trigger_enters_abilities() {
   (spell (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))
 (card "Make Herald" (cost {0}) (types sorcery)
   (spell (create-tokens 1 (token "Herald" (types creature) (subtypes spirit) (pt 1 1)
-    (triggered (enters x (is this)) (gain-life you 100))))))
+    (triggered (enters _ (is this)) (gain-life you 100))))))
 (card "Zombie Watcher" (cost {0}) (types enchantment)
-  (triggered (enters x (and creature (subtype zombie))) (gain-life you 5)))"#;
+  (triggered (enters _ (and creature (subtype zombie))) (gain-life you 5)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Zombie Watcher"], hand: vec!["Make Two Zombies", "Make Herald"], ..Spec::default() },
@@ -1840,7 +1840,7 @@ fn discard_to_exile_is_a_discard() {
     let src = r#"(card "Exile Discards" (cost {0}) (types enchantment)
   (static (replace (moves x (owned-by you) :from hand :to graveyard) (instead (move x :to exile)))))
 (card "Discard Watcher" (cost {0}) (types enchantment)
-  (triggered (discarded x (owned-by you)) (gain-life you 10)))
+  (triggered (discarded _ (owned-by you)) (gain-life you 10)))
 (card "Toss One" (cost {0}) (types sorcery)
   (spell (choose c (cards-in you hand) :by you) (discard c)))"#;
     let mut d = tcg_harness::scenario_with(
@@ -1931,11 +1931,11 @@ fn modified_permanents() {
 #[test]
 fn batch_trigger_count() {
     let src = r#"(card "Two Or More" (cost {W}) (types enchantment)
-  (triggered (one-or-more (attacks x (and creature (controlled-by you))) :count n) :if (>= n 2) (gain-life you n)))
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (>= n 2) (gain-life you n)))
 (card "Four Or More" (cost {W}) (types enchantment)
-  (triggered (one-or-more (attacks x (and creature (controlled-by you))) :count n) :if (>= n 4) (gain-life you 100)))
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (>= n 4) (gain-life you 100)))
 (card "Per Defender" (cost {W}) (types enchantment)
-  (triggered (one-or-more (attacks x creature :defender (p (opponents))) :each-player :count n) (lose-life p n)))"#;
+  (triggered (one-or-more (attacks _ creature :defender (p (opponents))) :each-player :count n) (lose-life p n)))"#;
     let sides = vec![
         Spec {
             battlefield: vec![
@@ -1983,7 +1983,7 @@ fn batch_trigger_count() {
 #[test]
 fn modified_creature_dies() {
     let src = r#"(card "Modified Mourner" (cost {0}) (types enchantment)
-  (triggered (dies x (and creature modified (controlled-by you))) (gain-life you 5)))
+  (triggered (dies _ (and creature modified (controlled-by you))) (gain-life you 5)))
 (card "Bear A" (cost {0}) (types creature) (subtypes bear) (pt 2 2))
 (card "Elf B" (cost {0}) (types creature) (subtypes elf) (pt 2 2))
 (card "Goblin C" (cost {0}) (types creature) (subtypes goblin) (pt 2 2))
@@ -2030,7 +2030,7 @@ fn modified_creature_dies() {
 #[test]
 fn token_copy_tapped_and_attacking() {
     let src = r#"(card "Mirror Raider" (cost {0}) (types creature) (pt 2 2)
-  (triggered (attacks x (is this)) (create-token-copy this :tapped :attacking)))"#;
+  (triggered (attacks _ (is this)) (create-token-copy this :tapped :attacking)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Mirror Raider"], ..Spec::default() },
@@ -2098,11 +2098,11 @@ fn copy_except_not_legendary() {
 #[test]
 fn put_onto_battlefield_attacking() {
     let src = r#"(card "Ambusher" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (choose c (cards-in you hand creature) :by you :up-to 1)
     (move c :to battlefield :tapped :attacking)))
 (card "Sneaky Bear" (cost {5}) (types creature) (pt 3 3)
-  (triggered (attacks x (is this)) (gain-life you 100)))"#;
+  (triggered (attacks _ (is this)) (gain-life you 100)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Ambusher"], hand: vec!["Sneaky Bear"], ..Spec::default() },
@@ -2294,7 +2294,7 @@ fn settle_all(d: &mut tcg_harness::Driver) {
 #[test]
 fn explore() {
     let src =
-        r#"(card "Explorer" (cost {0}) (types creature) (pt 1 1) (triggered (enters x (is this)) (explore this)))"#;
+        r#"(card "Explorer" (cost {0}) (types creature) (pt 1 1) (triggered (enters _ (is this)) (explore this)))"#;
     // The hand: the other Explorer and the 7-card opening hand, and the land.
     for (top, counters, hand) in [("Forest", 0, 9), ("Runeclaw Bear", 1, 8)] {
         let mut d = tcg_harness::scenario_with(
@@ -2422,7 +2422,7 @@ fn ninjutsu() {
 #[test]
 fn token_attacks_given_player() {
     let src = r#"(card "Herald" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks x (is this) :defender (p (players)))
+  (triggered (attacks _ (is this) :defender (p (players)))
     (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (pt 2 2)) :attacks p)))"#;
     let sides = vec![Spec { battlefield: vec!["Herald"], ..Spec::default() }, Spec::default(), Spec::default()];
     let mut d = tcg_harness::scenario_with_n(cards(src), sides, Options::default());
@@ -2671,7 +2671,7 @@ fn madness() {
 fn enters_transformed() {
     let src = r#"(card "Two Faced" (cost {5}) (types creature) (pt 1 1)
   (back-face "Back Side" (types creature) (colors black) (pt 4 4)
-    (triggered (enters x (is this)) (gain-life you 7))))
+    (triggered (enters _ (is this)) (gain-life you 7))))
 (card "One Faced" (cost {5}) (types creature) (pt 2 2))
 (card "Raise Turned" (cost {0}) (types sorcery)
   (spell (for-each c (cards-in you graveyard creature) (move c :to battlefield :transformed))))"#;

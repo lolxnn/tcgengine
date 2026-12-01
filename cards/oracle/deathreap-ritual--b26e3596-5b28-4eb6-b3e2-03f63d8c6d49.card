@@ -3,4 +3,4 @@
   (cost {2}{B}{G})
   (types enchantment)
   ; Morbid — At the beginning of each end step, if a creature died this turn, you may draw a card.
-  (triggered (step-begins end) :if (> (this-turn (dies x creature)) 0) (may :by you (draw you 1))))
+  (triggered (step-begins end) :if (> (this-turn (dies _ creature)) 0) (may :by you (draw you 1))))

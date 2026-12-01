@@ -7,6 +7,6 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
-  (triggered (enters x (is this)) (create-food 1))
+  (triggered (enters _ (is this)) (create-food 1))
   ; Forestcycling {1} ({1}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)
   (keyword typecycling (subtype forest) {1}))

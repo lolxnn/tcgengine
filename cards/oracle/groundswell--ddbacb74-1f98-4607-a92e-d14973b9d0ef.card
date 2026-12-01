@@ -6,6 +6,6 @@
   ; Landfall — If you had a land enter the battlefield under your control this turn, that creature gets +4/+4 until end of turn instead.
   (spell
     (target t creature-permanent)
-    (if (>= (this-turn (enters e (and land (controlled-by you)))) 1)
+    (if (>= (this-turn (enters _ (and land (controlled-by you)))) 1)
       (effect :end-of-turn (affect t (modify-pt 4 4)))
       :else (effect :end-of-turn (affect t (modify-pt 2 2))))))

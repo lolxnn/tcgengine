@@ -5,7 +5,7 @@
   (subtypes human shaman)
   (pt 1 1)
   ; Whenever you cast a noncreature spell, surveil 1.
-  (triggered (casts s (not creature) :by you) (surveil you 1))
+  (triggered (casts _ (not creature) :by you) (surveil you 1))
   ; Delirium — As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.
   (static :if (>= (card-types-among (cards-in you graveyard)) 4)
     (affect this (modify-pt 2 2) (add-ability (keyword flying)) (must-attack))))

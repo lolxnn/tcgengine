@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you may exile target nonland permanent an opponent controls until this creature leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (not land) (controlled-by (opponents)))))
     (may :by you (exile-until t)))
   ; Embalm {5}{W}

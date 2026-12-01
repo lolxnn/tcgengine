@@ -7,5 +7,5 @@
   (enchant player)
   ; Enchanted player can't cast more than one spell each turn.
   ; (Spells cast this turn count even if cast before this Aura was on the battlefield: ruling.)
-  (static :if (>= (this-turn (casts s any :by (enchanted-player))) 1)
+  (static :if (>= (this-turn (casts _ any :by (enchanted-player))) 1)
     (affect (enchanted-player) (cant-cast))))

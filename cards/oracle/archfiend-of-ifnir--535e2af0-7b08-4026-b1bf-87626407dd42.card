@@ -8,7 +8,7 @@
   (keyword flying)
   ; Whenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.
   ; (A cycled card is discarded: it triggers once, ruling.)
-  (triggered (discarded d (and other (owned-by you)))
+  (triggered (discarded _ (and other (owned-by you)))
     (put-counters (permanents (and creature (controlled-by (opponents)))) -1/-1 1))
   ; Cycling {2} ({2}, Discard this card: Draw a card.)
   (keyword cycling {2}))

@@ -7,10 +7,10 @@
   ; Fear
   (keyword fear)
   ; When this creature enters, you may pay {X}. If you do, target creature gets +X/+0 until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents creature))
     (choose-number n :by you :max (mana-potential you))
     (as paid (pay (cost (mana-x n)) :by you :optional))
     (if paid (effect :end-of-turn (affect t (modify-pt n 0)))))
   ; When this creature enters, sacrifice it unless {B} was spent to cast it.
-  (triggered (enters x (is this)) (if (< (mana-spent this black) 1) (sacrifice this))))
+  (triggered (enters _ (is this)) (if (< (mana-spent this black) 1) (sacrifice this))))

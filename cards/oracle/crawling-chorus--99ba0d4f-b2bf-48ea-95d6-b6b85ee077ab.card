@@ -7,7 +7,7 @@
   ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
   (keyword toxic 1)
   ; When this creature dies, create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 1
       (token "Phyrexian Mite"
         (types artifact creature)

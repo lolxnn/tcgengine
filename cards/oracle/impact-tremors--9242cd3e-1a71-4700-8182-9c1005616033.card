@@ -3,5 +3,5 @@
   (cost {1}{R})
   (types enchantment)
   ; Whenever a creature you control enters, this enchantment deals 1 damage to each opponent.
-  (triggered (enters x (and creature (controlled-by you)))
+  (triggered (enters _ (and creature (controlled-by you)))
     (together (for-each p (opponents) (damage this 1 p)))))

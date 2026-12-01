@@ -12,7 +12,7 @@
   ; Cycling {2}{W}
   (keyword cycling {2}{W})
   ; When you cycle this card, Cats you control gain hexproof and indestructible until end of turn.
-  (triggered (cycles x (is this)) :zone graveyard
+  (triggered (cycles _ (is this)) :zone graveyard
     (effect :end-of-turn
       (affect (permanents (and (subtype cat) (controlled-by you)))
         (add-ability (keyword hexproof))

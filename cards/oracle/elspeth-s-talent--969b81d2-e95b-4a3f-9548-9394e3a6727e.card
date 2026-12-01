@@ -13,7 +13,7 @@
             (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))))
   ; Whenever you activate a loyalty ability of enchanted planeswalker, creatures you control get +2/+2 and gain vigilance until end of turn.
   ; (The creatures are fixed on resolution, 611.2c: tokens the loyalty ability makes aren't there yet: ruling.)
-  (triggered (activates a :by you :source (s (is (enchanted))) :loyalty)
+  (triggered (activates _ :by you :source (_ (is (enchanted))) :loyalty)
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
         (modify-pt 2 2)

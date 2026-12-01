@@ -8,6 +8,6 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, scry 2.
-  (triggered (enters x (is this)) (scry you 2))
+  (triggered (enters _ (is this)) (scry you 2))
   ; Enchanted creature gets +3/+3.
   (static (affect (enchanted) (modify-pt 3 3))))

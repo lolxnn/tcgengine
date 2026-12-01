@@ -5,6 +5,6 @@
   (subtypes wizard)
   (pt 1 4)
   ; {1}{U}, Sacrifice this creature: Return target creature to its owner's hand.
-  (activated (cost {1}{U} (sacrifice s (permanents (is this))))
+  (activated (cost {1}{U} (sacrifice _ (permanents (is this))))
     (target t creature-permanent)
     (move t :to hand)))

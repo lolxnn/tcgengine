@@ -12,5 +12,5 @@
   ; Dualcast — The second spell you cast each turn costs {2} less to cast.
   ; (Its total cost is determined before it becomes cast, 601.2f-i: while it's being cast, you
   ; have cast exactly one other spell this turn.)
-  (static :if (= (this-turn (casts s any :by you)) 1)
+  (static :if (= (this-turn (casts _ any :by you)) 1)
     (cost-reduction (and spell (controlled-by you)) 2)))

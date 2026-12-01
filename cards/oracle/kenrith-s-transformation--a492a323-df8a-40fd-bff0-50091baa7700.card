@@ -6,7 +6,7 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Enchanted creature loses all abilities and is a green Elk creature with base power and toughness 3/3. (It loses all other card types and creature types.)
   (static
     (affect (enchanted)

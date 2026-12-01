@@ -7,6 +7,6 @@
   ; Changeling
   (keyword changeling)
   ; {2}{G}, {T}, Exile a creature card from your graveyard: Put two +1/+1 counters on target creature. Activate only as a sorcery.
-  (activated (cost {2}{G} (tap) (exile-from c (cards-in you graveyard creature))) :sorcery
+  (activated (cost {2}{G} (tap) (exile-from _ (cards-in you graveyard creature))) :sorcery
     (target t (permanents creature))
     (put-counters t +1/+1 2)))

@@ -5,6 +5,6 @@
   (subtypes thrull)
   (pt 1 3)
   ; {T}, Sacrifice this creature: Put a +1/+2 counter on target creature.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (target t creature-permanent)
     (put-counters t +1/+2 1)))

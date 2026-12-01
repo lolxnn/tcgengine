@@ -19,5 +19,5 @@
     (affect this (add-types creature)
       (set-base-pt 3 5)
       (add-ability (keyword flying))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (q (players)) :combat)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
           (move (objects exile (and (is (linked)) creature (owned-by you))) :to battlefield))))))

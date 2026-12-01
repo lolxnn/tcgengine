@@ -5,6 +5,6 @@
   (subtypes human wizard)
   (pt 1 1)
   ; Sacrifice a land: Target creature you control gains shroud until end of turn.
-  (activated (cost (sacrifice s (permanents (and land (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and land (controlled-by you)))))
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (add-ability (keyword shroud))))))

@@ -5,4 +5,4 @@
   ; Draw a card.
   (spell (draw you 1))
   ; Escape—{2}{U}, Exile five other cards from your graveyard.
-  (keyword escape (cost {2}{U} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))
+  (keyword escape (cost {2}{U} (exile-from _ (cards-in you graveyard (not (is this))) :count 5))))

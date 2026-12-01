@@ -5,7 +5,7 @@
   (subtypes vampire berserker)
   (pt 4 1)
   ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters this +1/+1 1))
   ; Madness {1}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
   (keyword madness {1}{R}))

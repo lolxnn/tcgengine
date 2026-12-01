@@ -10,6 +10,6 @@
   ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
   ; entering from the stack is a copy of a spell, which wasn't cast, 707.10. Ruling: cast from
   ; any zone.)
-  (triggered (enters x (and (is this) (not token)) :from stack)
+  (triggered (enters _ (and (is this) (not token)) :from stack)
     (as d (sacrifice (permanents (and creature other))))
     (move (cards-in (players) graveyard (and creature (not (is d)))) :to battlefield)))

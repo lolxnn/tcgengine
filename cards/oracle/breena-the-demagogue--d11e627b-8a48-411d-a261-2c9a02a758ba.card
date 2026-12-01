@@ -9,7 +9,7 @@
   (keyword flying)
   ; Whenever a player attacks one of your opponents, if that opponent has more life than another of your opponents, that attacking player draws a card and you put two +1/+1 counters on a creature you control.
   ; (The attacking player is the active player, 506.2; nobody has more life than themselves, so "another" needs no test.)
-  (triggered (one-or-more (attacks x creature :defender (p (opponents))))
+  (triggered (one-or-more (attacks _ creature :defender (p (opponents))))
     :if (some-player q (opponents) (> (life p) (life q)))
     (draw (active-player) 1)
     (choose c (permanents (and creature (controlled-by you))) :by you)

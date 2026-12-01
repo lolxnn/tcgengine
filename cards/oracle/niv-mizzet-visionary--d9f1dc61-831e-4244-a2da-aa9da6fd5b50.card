@@ -10,6 +10,6 @@
   ; You have no maximum hand size.
   (static (affect you (no-max-hand-size)))
   ; Whenever a source you control deals noncombat damage to an opponent, you draw that many cards.
-  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+  (triggered (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat
       :amount n)
     (draw you n)))

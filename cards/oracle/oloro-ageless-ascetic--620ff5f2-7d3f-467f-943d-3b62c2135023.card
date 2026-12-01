@@ -8,7 +8,7 @@
   ; At the beginning of your upkeep, you gain 2 life.
   (triggered (step-begins upkeep :of you) (gain-life you 2))
   ; Whenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.
-  (triggered (gains-life p you)
+  (triggered (gains-life you)
     (as paid (pay (cost {1}) :by you :optional))
     (if paid
       (draw you 1)

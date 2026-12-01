@@ -160,6 +160,7 @@ pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32, prelude: 
         if let Sx::List(items, _) = x {
             if let (Some(h), Some(Sx::Atom(n, _))) = (items.first().and_then(Sx::atom), items.get(1))
                 && super::signature::binds_name(h, prelude)
+                && n != "_"
                 && !params.contains(n)
                 && !out.contains_key(n)
             {

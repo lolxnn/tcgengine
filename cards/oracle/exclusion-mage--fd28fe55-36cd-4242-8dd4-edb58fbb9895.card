@@ -5,6 +5,6 @@
   (subtypes human wizard)
   (pt 2 2)
   ; When this creature enters, return target creature an opponent controls to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (move t :to hand)))

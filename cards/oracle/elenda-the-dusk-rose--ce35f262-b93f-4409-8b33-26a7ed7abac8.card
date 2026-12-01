@@ -8,7 +8,7 @@
   ; Lifelink
   (keyword lifelink)
   ; Whenever another creature dies, put a +1/+1 counter on Elenda.
-  (triggered (dies x (and creature other)) (put-counters this +1/+1 1))
+  (triggered (dies _ (and creature other)) (put-counters this +1/+1 1))
   ; When Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is
   ; Elenda's power.
   (triggered (dies x (is this))

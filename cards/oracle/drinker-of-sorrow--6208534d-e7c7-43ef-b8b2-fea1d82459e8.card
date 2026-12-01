@@ -8,6 +8,6 @@
   (static (affect this (cant-block)))
   ; Whenever this creature deals combat damage, sacrifice a permanent.
   ; (Ruling: you sacrifice only one permanent, however many things it deals damage to.)
-  (triggered (one-or-more (dealt-damage :source (s (is this)) :combat))
+  (triggered (one-or-more (dealt-damage :source (_ (is this)) :combat))
     (choose c (permanents (controlled-by you)) :by you)
     (sacrifice c)))

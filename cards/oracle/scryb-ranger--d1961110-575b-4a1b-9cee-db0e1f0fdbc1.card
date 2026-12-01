@@ -10,7 +10,7 @@
   (keyword flying)
   (static (affect this (protection (color blue))))
   ; Return a Forest you control to its owner's hand: Untap target creature. Activate only once each turn.
-  (activated (cost (return-to-hand r (permanents (and (subtype forest) (controlled-by you)))))
+  (activated (cost (return-to-hand _ (permanents (and (subtype forest) (controlled-by you)))))
     :once-each-turn
     (target t creature-permanent)
     (untap t)))

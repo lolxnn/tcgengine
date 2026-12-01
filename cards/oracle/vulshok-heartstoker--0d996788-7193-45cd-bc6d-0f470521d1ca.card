@@ -5,6 +5,6 @@
   (subtypes human shaman)
   (pt 2 2)
   ; When this creature enters, target creature gets +2/+0 until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt 2 0)))))

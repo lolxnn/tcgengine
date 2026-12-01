@@ -5,8 +5,8 @@
   (types planeswalker)
   (loyalty 5)
   ; Prevent all noncombat damage that would be dealt to you and other permanents you control.
-  (static (prevent (dealt-damage :to-player (p you) :noncombat)))
-  (static (prevent (dealt-damage :to-object (o (and other (controlled-by you))) :noncombat)))
+  (static (prevent (dealt-damage :to-player (_ you) :noncombat)))
+  (static (prevent (dealt-damage :to-object (_ (and other (controlled-by you))) :noncombat)))
   ; −2: Exile target creature with power 4 or greater.
   (loyalty-ability -2
     (target t (permanents (and creature (power >= 4))))

@@ -17,6 +17,6 @@
   (back-face "Orderly Plaza"
     (types land)
     ; This land enters tapped.
-    (static (replace (enters x (is this)) (modify tapped)))
+    (static (replace (enters _ (is this)) (modify tapped)))
     ; {T}: Add {W} or {U}.
     (activated (cost (tap)) (add-mana you (one-of W U)))))

@@ -9,7 +9,7 @@
   (keyword flash)
   ; Crash Landing — When Commander Sofia Daguerre enters, destroy up to one target legendary permanent. That permanent's controller creates a Junk token. (It's an artifact with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")
   ; (111.10t Junk.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (supertype legendary)) :up-to 1)
     (for-each u t
       (let q (controller-of u))
@@ -18,7 +18,7 @@
         (token "Junk"
           (types artifact)
           (subtypes junk)
-          (activated (cost (tap) (sacrifice s (permanents (is this)))) :sorcery
+          (activated (cost (tap) (sacrifice _ (permanents (is this)))) :sorcery
             (as e (exile (top-of-library you 1)))
             (effect :end-of-turn (affect e (may-play)))))
         :under q))))

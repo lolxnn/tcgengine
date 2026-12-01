@@ -6,7 +6,7 @@
   ; (If no card of that kind is there, the whole library is revealed and put
   ; back in any order: ruling.)
   (static
-    (replace (draws p you)
+    (replace (draws you)
       :may you
       (instead
         (choose-number k :by you :options ("land" "nonland"))

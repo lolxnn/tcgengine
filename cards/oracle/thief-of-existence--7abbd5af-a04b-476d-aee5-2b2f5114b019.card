@@ -8,13 +8,13 @@
   (keyword devoid)
   ; When you cast this spell, exile up to one target noncreature, nonland permanent an opponent controls with mana value 4 or less. If you do, Thief of Existence gains "When this creature leaves the battlefield, target opponent draws a card."
   ; (The ability is gained by the spell and follows it onto the battlefield, 400.7a.)
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target t
       (permanents (and (not creature) (not land) (controlled-by (opponents)) (mana-value <= 4)))
       :up-to 1)
     (as e (exile t))
     (if (> (count e) 0) (effect :forever (affect this (grant-own leaves-draw)))))
   (hidden leaves-draw
-    (triggered (moves x (is this) :from battlefield)
+    (triggered (moves _ (is this) :from battlefield)
       (target p (opponents))
       (draw p 1))))

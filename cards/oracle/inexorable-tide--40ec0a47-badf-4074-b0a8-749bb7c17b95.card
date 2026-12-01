@@ -3,4 +3,4 @@
   (cost {3}{U}{U})
   (types enchantment)
   ; Whenever you cast a spell, proliferate.
-  (triggered (casts s any :by you) (proliferate you)))
+  (triggered (casts _ any :by you) (proliferate you)))

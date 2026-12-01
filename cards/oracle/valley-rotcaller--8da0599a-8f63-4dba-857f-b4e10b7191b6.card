@@ -7,7 +7,7 @@
   ; Menace
   (keyword menace)
   ; Whenever this creature attacks, each opponent loses X life and you gain X life, where X is the number of other Squirrels, Bats, Lizards, and Rats you control.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n
       (count (permanents (and other
             (or (subtype squirrel) (subtype bat) (subtype lizard) (subtype rat))

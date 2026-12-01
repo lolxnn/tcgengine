@@ -11,6 +11,6 @@
     (affect (permanents (and (subtype spirit) (controlled-by you)))
       (modify-pt (commander-casts you) (commander-casts you))))
   ; Whenever a Spirit you control enters, you may pay {2}{W}. If you do, return this card from your graveyard to the battlefield.
-  (triggered (enters x (and (subtype spirit) (controlled-by you))) :zone graveyard
+  (triggered (enters _ (and (subtype spirit) (controlled-by you))) :zone graveyard
     (as paid (pay (cost {2}{W}) :by you :optional))
     (if paid (move this :to battlefield))))

@@ -4,7 +4,7 @@
   (subtypes swamp)
   ; ({T}: Add {B}.)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {B}, {T}: Each opponent loses 1 life. Activate only if you control two or more black permanents.
   (activated (cost {B} (tap))
     :if (>= (count (permanents (and (color black) (controlled-by you)))) 2)

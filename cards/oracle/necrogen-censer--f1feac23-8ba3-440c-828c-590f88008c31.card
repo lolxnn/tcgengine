@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; This artifact enters with two charge counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters charge 2))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 2))))
   ; {T}, Remove a charge counter from this artifact: Target player loses 2 life.
   (activated (cost (tap) (remove-counters charge 1))
     (target p (players))

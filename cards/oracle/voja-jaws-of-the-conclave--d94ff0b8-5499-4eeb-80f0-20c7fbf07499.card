@@ -10,7 +10,7 @@
   (keyword trample)
   (keyword ward {3})
   ; Whenever Voja attacks, put X +1/+1 counters on each creature you control, where X is the number of Elves you control. Draw a card for each Wolf you control.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n (count (permanents (and (subtype elf) (controlled-by you)))))
     (put-counters (permanents (and creature (controlled-by you))) +1/+1 n)
     (draw you (count (permanents (and (subtype wolf) (controlled-by you)))))))

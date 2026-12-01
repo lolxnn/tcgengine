@@ -3,9 +3,9 @@
   (cost {1}{B})
   (types enchantment)
   ; As this enchantment enters, choose a color.
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember c))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember c))))
   ; Whenever a source of the chosen color deals damage to you, you may pay {1}. If you do, target player loses 1 life and you gain 1 life.
-  (triggered (dealt-damage :source (s (color-is (chosen))) :to-player (p you))
+  (triggered (dealt-damage :source (_ (color-is (chosen))) :to-player (_ you))
     (target t (players))
     (as paid (pay (cost {1}) :by you :optional))
     (if paid

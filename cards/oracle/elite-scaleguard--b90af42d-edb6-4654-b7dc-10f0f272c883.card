@@ -5,7 +5,7 @@
   (subtypes human soldier)
   (pt 2 3)
   ; When this creature enters, bolster 2.
-  (triggered (enters x (is this)) (bolster 2))
+  (triggered (enters _ (is this)) (bolster 2))
   ; Whenever a creature you control with a +1/+1 counter on it attacks, tap target creature
   ; defending player controls.
   (triggered (attacks a (and creature (controlled-by you) (counters +1/+1 >= 1)))

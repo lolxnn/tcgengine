@@ -7,7 +7,7 @@
   ; Bestow {5}{B}
   (bestow (cost {5}{B}))
   ; Discard a creature card: This creature gets +2/+2 until end of turn. If this permanent is an Aura, enchanted creature gets +2/+2 until end of turn instead.
-  (activated (cost (discard c (cards-in you hand creature)))
+  (activated (cost (discard _ (cards-in you hand creature)))
     (if (was this (subtype aura))
       (effect :end-of-turn (affect (enchanted) (modify-pt 2 2)))
       :else (effect :end-of-turn (affect this (modify-pt 2 2)))))

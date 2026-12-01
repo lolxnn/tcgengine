@@ -7,6 +7,6 @@
   ; Indestructible
   (keyword indestructible)
   ; When this artifact enters, if it was kicked, create two tapped tokens that are copies of this artifact.
-  (triggered (enters x (is this)) :if (kicked) (create-token-copy this :count 2 :tapped))
+  (triggered (enters _ (is this)) :if (kicked) (create-token-copy this :count 2 :tapped))
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G))))

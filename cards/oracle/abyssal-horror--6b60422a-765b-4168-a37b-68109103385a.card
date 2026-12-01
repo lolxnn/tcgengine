@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, target player discards two cards.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players))
     (choose ds (cards-in p hand) :by p :count 2 :hidden)
     (discard ds)))

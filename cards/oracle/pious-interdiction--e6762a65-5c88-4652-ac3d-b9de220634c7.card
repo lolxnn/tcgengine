@@ -6,6 +6,6 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; Enchanted creature can't attack or block.
   (static (affect (enchanted) (cant-attack) (cant-block))))

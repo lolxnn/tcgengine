@@ -2,7 +2,7 @@
   (oracle-id "393a254f-be31-431a-9341-a51286f8cbce")
   (types land)
   ; This land enters with a charge counter on it.
-  (static (replace (enters h (is this)) (modify (with-counters charge 1))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 1))))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {X}{X}, {T}: Put X charge counters on this land.

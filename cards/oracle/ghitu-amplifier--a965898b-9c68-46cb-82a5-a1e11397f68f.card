@@ -7,9 +7,9 @@
   ; Kicker {2}{U} (You may pay an additional {2}{U} as you cast this spell.)
   (keyword kicker {2}{U})
   ; When this creature enters, if it was kicked, return target creature an opponent controls to its owner's hand.
-  (triggered (enters x (is this)) :if (kicked)
+  (triggered (enters _ (is this)) :if (kicked)
     (target t (permanents (and creature (controlled-by (opponents)))))
     (move t :to hand))
   ; Whenever you cast an instant or sorcery spell, this creature gets +2/+0 until end of turn.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect this (modify-pt 2 0)))))

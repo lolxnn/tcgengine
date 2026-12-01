@@ -7,5 +7,5 @@
   ; Trample
   (keyword trample)
   ; Whenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of turn.
-  (triggered (moves x artifact :from battlefield :to graveyard)
+  (triggered (moves _ artifact :from battlefield :to graveyard)
     (effect :end-of-turn (affect this (modify-pt 2 0)))))

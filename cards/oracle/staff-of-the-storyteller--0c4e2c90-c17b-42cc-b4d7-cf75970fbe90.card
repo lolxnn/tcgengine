@@ -3,12 +3,12 @@
   (cost {1}{W})
   (types artifact)
   ; When this artifact enters, create a 1/1 white Spirit creature token with flying.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
   ; Whenever you create one or more creature tokens, put a story counter on this artifact.
   ; (A token enters under the control of the player who created it, 111.2.)
-  (triggered (one-or-more (enters x (and token creature (controlled-by you))))
+  (triggered (one-or-more (enters _ (and token creature (controlled-by you))))
     (put-counters this story 1))
   ; {W}, {T}, Remove a story counter from this artifact: Draw a card.
   (activated (cost {W} (tap) (remove-counters story 1)) (draw you 1)))

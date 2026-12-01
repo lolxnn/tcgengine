@@ -9,10 +9,10 @@
   (keyword first-strike)
   (keyword haste)
   ; Whenever Kellogg attacks, create a Treasure token.
-  (triggered (attacks x (is this)) (create-treasures 1))
+  (triggered (attacks _ (is this)) (create-treasures 1))
   ; Sacrifice five Treasures: Gain control of target creature for as long as you control Kellogg. Activate only as a sorcery.
   ; (Not at all if you no longer control Kellogg as it resolves: ruling.)
-  (activated (cost (sacrifice s (permanents (and (subtype treasure) (controlled-by you))) :count 5))
+  (activated (cost (sacrifice _ (permanents (and (subtype treasure) (controlled-by you))) :count 5))
     :sorcery
     (target t creature-permanent)
     (effect (:while (holds this (controlled-by you))) (affect t (control you)))))

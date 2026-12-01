@@ -2,8 +2,8 @@
   (oracle-id "7c439c18-31dc-41fe-b03d-3fca06e6fc0b")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, scry 1.
-  (triggered (enters x (is this)) (scry you 1))
+  (triggered (enters _ (is this)) (scry you 1))
   ; {T}: Add {B} or {R}.
   (activated (cost (tap)) (add-mana you (one-of B R))))

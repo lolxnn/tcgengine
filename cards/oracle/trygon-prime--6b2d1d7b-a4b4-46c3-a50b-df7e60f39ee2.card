@@ -5,7 +5,7 @@
   (subtypes tyranid)
   (pt 4 4)
   ; Subterranean Assault — Whenever this creature attacks, put a +1/+1 counter on it and a +1/+1 counter on up to one other target attacking creature. That creature can't be blocked this turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature attacking other)) :up-to 1)
     (put-counters this +1/+1 1)
     (put-counters t +1/+1 1)

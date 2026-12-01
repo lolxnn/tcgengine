@@ -3,12 +3,12 @@
   (cost {U}{R}{W})
   (types enchantment)
   ; Whenever you cast a noncreature spell, creatures you control get +1/+1 until end of turn. Untap those creatures.
-  (triggered (casts s (not creature) :by you)
+  (triggered (casts _ (not creature) :by you)
     (let cs (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect cs (modify-pt 1 1)))
     (untap cs))
   ; Whenever you cast a noncreature spell, you may draw a card. If you do, discard a card.
-  (triggered (casts s (not creature) :by you)
+  (triggered (casts _ (not creature) :by you)
     (as drew (may :by you (draw you 1)))
     (if drew
       (choose c (cards-in you hand) :by you)

@@ -5,10 +5,10 @@
   (subtypes zombie)
   (pt 2 2)
   ; When this creature enters, target opponent reveals their hand and you choose a nonland card from it. Exile that card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (reveal (cards-in p hand))
     (choose c (cards-in p hand (not land)) :by you)
     (exile-linked c))
   ; When this creature leaves the battlefield, return the exiled card to its owner's hand.
-  (triggered (moves x (is this) :from battlefield) (move (linked) :to hand)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to hand)))

@@ -7,6 +7,6 @@
   ; Reach
   ; When this creature enters, you may destroy target creature with flying.
   (keyword reach)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (has flying))))
     (may :by you (destroy t))))

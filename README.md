@@ -21,7 +21,7 @@ which makes games replayable, rewindable and testable bit for bit.
 | Comprehensive Rules implemented | 752 of 3,182 numbered rules (709 of them with a test); 49 partial |
 | Keywords supported | 121 of 235, 91% of keyword uses on cards |
 | Missing pieces | 589 open, 218 built |
-| Tests | 1,101, plus 150 random games on every commit |
+| Tests | 1,105, plus 150 random games on every commit |
 
 <!-- coverage:end -->
 

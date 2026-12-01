@@ -4,8 +4,8 @@
   (types enchantment)
   (subtypes class)
   ; Whenever you cast a noncreature spell, you may discard a card. If you do, draw a card.
-  (triggered (casts s (not creature) :by you)
-    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+  (triggered (casts _ (not creature) :by you)
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
     (if paid (draw you 1)))
   ; {2}{R}: Level 2
   ; Noncreature spells you cast cost {1} less to cast.
@@ -15,11 +15,11 @@
   ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.
   (class-level 3 (cost {2}{R})
     (static
-      (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+      (replace (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat
           :amount n)
         (modify (amount (+ n 2)))))
     (static
-      (replace (dealt-damage :source (s (controlled-by you))
-          :to-object (o (controlled-by (opponents)))
+      (replace (dealt-damage :source (_ (controlled-by you))
+          :to-object (_ (controlled-by (opponents)))
           :noncombat :amount n)
         (modify (amount (+ n 2)))))))

@@ -5,7 +5,7 @@
   (subtypes giant)
   (pt 6 6)
   ; When you're dealt combat damage, sacrifice this creature.
-  (triggered (one-or-more (dealt-damage :to-player (p you) :combat)) (sacrifice this))
+  (triggered (one-or-more (dealt-damage :to-player (_ you) :combat)) (sacrifice this))
   ; {4}{G}{G}: Monstrosity 2. (If this creature isn't monstrous, put two +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {4}{G}{G}) (monstrosity 2))
   ; As long as this creature is monstrous, it has reach.

@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, creatures you control gain flying and get +X/+X until end of turn, where X is the number of creatures you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let n (count (permanents (and creature (controlled-by you)))))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))

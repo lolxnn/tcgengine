@@ -7,8 +7,8 @@
   ; Trample
   (keyword trample)
   ; Whenever a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.
-  (triggered (becomes-target t (and (in-zone battlefield) (controlled-by you))
-      :by (s (controlled-by (opponents))))
+  (triggered (becomes-target _ (and (in-zone battlefield) (controlled-by you))
+      :by (_ (controlled-by (opponents))))
     (may :by you (draw you 1)))
   ; Foretell {2}{G}{G}
   (keyword foretell (cost {2}{G}{G})))

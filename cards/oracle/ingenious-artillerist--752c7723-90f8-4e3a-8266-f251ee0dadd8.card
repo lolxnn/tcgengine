@@ -5,5 +5,5 @@
   (subtypes human artificer)
   (pt 3 1)
   ; Whenever one or more artifacts you control enter, this creature deals that much damage to each opponent.
-  (triggered (one-or-more (enters x (and artifact (controlled-by you))) :count n)
+  (triggered (one-or-more (enters _ (and artifact (controlled-by you))) :count n)
     (together (for-each p (opponents) (damage this n p)))))

@@ -5,7 +5,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When U.S.S. Excelsior enters, destroy target tapped creature an opponent controls.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature tapped (controlled-by (opponents)))))
     (destroy t))
   ; Station

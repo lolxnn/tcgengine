@@ -132,7 +132,7 @@ fn turn(d: &mut Driver, n: u32) {
 // ---------------------------------------------------------------------------------------------
 // this-turn, last-turn
 
-const ATTACKED: &str = "(this-turn (attacks a (and creature (controlled-by you))))";
+const ATTACKED: &str = "(this-turn (attacks _ (and creature (controlled-by you))))";
 
 /// Creatures you attacked with this turn: one that has died since still counts.
 /// CR: 608.2i
@@ -177,7 +177,7 @@ const PINGER: &str = r#"(card "Test Pinger" (cost {0}) (types artifact creature)
 fn damage_source_after(how: Option<&str>) -> (i64, i64) {
     let src = format!(
         "{PINGER}\n{}",
-        probe("(this-turn (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))))")
+        probe("(this-turn (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))))")
     );
     let mut d = start(
         &src,
@@ -219,7 +219,7 @@ fn this_turn_damage_source_that_changed_type() {
 
 /// "A creature an opponent controls was dealt damage this turn": as it was then.
 fn damaged_object_after(how: Option<&str>) -> i64 {
-    let src = probe("(this-turn (dealt-damage :to-object (o (and creature (controlled-by (opponents))))))");
+    let src = probe("(this-turn (dealt-damage :to-object (_ (and creature (controlled-by (opponents))))))");
     let mut d = start(
         &src,
         vec![hand(&["Test Bolt", "Test Probe", "Test Kill", "Test Steal", "Test Stone"]), side(&["Test Ox"], &[])],
@@ -256,7 +256,7 @@ fn this_turn_discarded_after_the_card_left_the_graveyard() {
         "{}\n{}",
         r#"(card "Test Dump" (cost {0}) (types instant)
   (spell (discard (cards-in you hand (name "Test Bear")))))"#,
-        probe("(this-turn (discarded c (owned-by you)))")
+        probe("(this-turn (discarded _ (owned-by you)))")
     );
     let mut d = start(&src, vec![hand(&["Test Dump", "Test Bear", "Test Probe", "Test Exile"]), Spec::default()]);
     run(&mut d, P0, "Test Dump", &[]);
@@ -274,7 +274,7 @@ fn this_turn_moves_after_the_card_left_the_graveyard() {
     let src = format!(
         "{}\n{}",
         r#"(card "Test Mill" (cost {0}) (types instant) (spell (mill you 1)))"#,
-        probe("(this-turn (moves c (and creature (owned-by you)) :to graveyard))")
+        probe("(this-turn (moves _ (and creature (owned-by you)) :to graveyard))")
     );
     let spec = Spec {
         hand: vec!["Test Mill", "Test Probe", "Test Exile"],
@@ -293,7 +293,7 @@ fn this_turn_moves_after_the_card_left_the_graveyard() {
 /// CR: 608.2i, 603.10a
 #[test]
 fn this_turn_dies_reads_the_controller_then() {
-    let src = probe("(this-turn (dies d (and creature (controlled-by you))))");
+    let src = probe("(this-turn (dies _ (and creature (controlled-by you))))");
     let mut d =
         start(&src, vec![side(&["Test Bear"], &["Test Probe"]), hand(&["Test Steal", "Test Kill", "Test Probe"])]);
     let bear = named(&d, "Test Bear");
@@ -308,7 +308,7 @@ fn this_turn_dies_reads_the_controller_then() {
 /// CR: 608.2i, 601.2i
 #[test]
 fn this_turn_casts_after_the_spell_is_gone() {
-    let src = probe("(this-turn (casts s creature :by you))");
+    let src = probe("(this-turn (casts _ creature :by you))");
     for how in [None, Some("Test Kill"), Some("Test Steal"), Some("Test Stone"), Some("Test Counter")] {
         let mut d = start(
             &src,
@@ -337,7 +337,7 @@ fn this_turn_casts_after_the_spell_is_gone() {
 fn casts_of_anothers_card(form: &str, next_turn: bool, dies: bool) -> (i64, i64) {
     let src = format!(
         "{}\n{}",
-        probe(&format!("({form} (casts s creature :by you))")),
+        probe(&format!("({form} (casts _ creature :by you))")),
         r#"(card "Test Heist" (cost {0}) (types instant)
   (spell (for-each c (objects hand creature) (play-free c))))"#
     );
@@ -392,7 +392,7 @@ fn last_turn_casts_of_anothers_card_that_died() {
 /// CR: 608.2i, 601.2i
 #[test]
 fn last_turn_casts_after_the_permanent_was_stolen() {
-    let src = probe("(last-turn (casts s creature :by you))");
+    let src = probe("(last-turn (casts _ creature :by you))");
     let mut d = start(&src, vec![hand(&["Test Bear", "Test Probe"]), hand(&["Test Steal", "Test Probe"])]);
     run(&mut d, P0, "Test Bear", &[]);
     let bear = named(&d, "Test Bear");
@@ -406,7 +406,7 @@ fn last_turn_casts_after_the_permanent_was_stolen() {
 /// CR: 608.2i
 #[test]
 fn last_turn_dies_token() {
-    let src = probe("(last-turn (dies d creature))");
+    let src = probe("(last-turn (dies _ creature))");
     let mut d = start(&src, vec![hand(&["Test Token", "Test Kill", "Test Probe"]), Spec::default()]);
     run(&mut d, P0, "Test Token", &[]);
     let t = named(&d, "Test Goblin");
@@ -419,7 +419,7 @@ fn last_turn_dies_token() {
 /// CR: 608.2i
 #[test]
 fn last_turn_dies_reads_the_controller_then() {
-    let src = probe("(last-turn (dies d (and creature (controlled-by you))))");
+    let src = probe("(last-turn (dies _ (and creature (controlled-by you))))");
     let mut d =
         start(&src, vec![side(&["Test Bear"], &["Test Probe"]), hand(&["Test Steal", "Test Kill", "Test Probe"])]);
     let bear = named(&d, "Test Bear");
@@ -432,7 +432,7 @@ fn last_turn_dies_reads_the_controller_then() {
 
 /// "If a creature entered under your control last turn" (Ephara), what happened to it since.
 fn entered_last_turn(card: &str, name: &str, how: Option<&str>) -> (i64, i64) {
-    let src = probe("(last-turn (enters x (and creature (controlled-by you))))");
+    let src = probe("(last-turn (enters _ (and creature (controlled-by you))))");
     let mut d =
         start(&src, vec![hand(&[card, "Test Probe"]), hand(&["Test Kill", "Test Steal", "Test Stone", "Test Probe"])]);
     run(&mut d, P0, card, &[]);
@@ -479,7 +479,7 @@ fn last_turn_enters_and_changed_type() {
 /// CR: 500.1, 608.2i
 #[test]
 fn last_turn_is_the_previous_turn_only() {
-    let src = probe("(last-turn (casts s (name \"Test Bear\")))");
+    let src = probe("(last-turn (casts _ (name \"Test Bear\")))");
     let mut d = start(&src, vec![hand(&["Test Bear", "Test Probe", "Test Probe"]), Spec::default()]);
     run(&mut d, P0, "Test Bear", &[]);
     turn(&mut d, 2);
@@ -498,7 +498,7 @@ const TOUCH: &str = r#"(card "Test Touch" (cost {0}) (types instant)
 fn this_turn_tap_and_counters_after_it_died() {
     let src = format!(
         "{TOUCH}\n{}",
-        probe("(+ (* 10 (this-turn (becomes-tapped x creature))) (this-turn (counters-put y creature)))")
+        probe("(+ (* 10 (this-turn (becomes-tapped _ creature))) (this-turn (counters-put _ creature)))")
     );
     let mut d = start(&src, vec![side(&["Test Bear"], &["Test Touch", "Test Probe", "Test Kill"]), Spec::default()]);
     let bear = named(&d, "Test Bear");
@@ -526,9 +526,9 @@ fn this_turn_ignores_undone_actions() {
     let src = format!(
         "{}\n{}",
         r#"(card "Test Altar" (cost {0}) (types artifact)
-  (activated (cost (sacrifice s (permanents creature)) (pay-life 2)) (add-mana you {B})))
+  (activated (cost (sacrifice _ (permanents creature)) (pay-life 2)) (add-mana you {B})))
 (card "Test Costly" (cost {2}{B}) (types sorcery) (spell (draw you 1)))"#,
-        probe("(+ (* 10 (this-turn (dies d creature))) (life-lost-this-turn you))")
+        probe("(+ (* 10 (this-turn (dies _ creature))) (life-lost-this-turn you))")
     );
     let mut d = start(
         &src,
@@ -570,7 +570,7 @@ fn this_turn_ignores_undone_actions() {
 /// CR: 608.2i, 603.10a
 #[test]
 fn last_turn_dies_borrowed_creature() {
-    let src = probe("(last-turn (dies d (and creature (controlled-by you))))");
+    let src = probe("(last-turn (dies _ (and creature (controlled-by you))))");
     let mut d =
         start(&src, vec![side(&["Test Bear"], &["Test Probe"]), hand(&["Test Borrow", "Test Kill", "Test Probe"])]);
     let bear = named(&d, "Test Bear");
@@ -760,7 +760,7 @@ fn dies_attacking_blocking_enchanted() {
     ] {
         let src = format!(
             r#"(card "Test Witness" (cost {{0}}) (types enchantment)
-  (triggered (dies d (and creature {pred})) (gain-life you 1)))
+  (triggered (dies _ (and creature {pred})) (gain-life you 1)))
 (card "Test Charm" (cost {{0}}) (types enchantment) (subtypes aura) (enchant creature))"#
         );
         let mut d = start(
@@ -784,7 +784,7 @@ fn dies_attacking_blocking_enchanted() {
 #[test]
 fn enchanted_player_of_a_sacrificed_curse() {
     let src = r#"(card "Test Curse" (cost {0}) (types enchantment) (subtypes aura curse) (enchant player)
-  (activated (cost (sacrifice s (permanents (is this)))) (lose-life (enchanted-player) 3)))"#;
+  (activated (cost (sacrifice _ (permanents (is this)))) (lose-life (enchanted-player) 3)))"#;
     let mut d = start(src, vec![hand(&["Test Curse"]), Spec::default(), Spec::default()]);
     run(&mut d, P0, "Test Curse", &[TargetChoice::Player(P2)]);
     let c = named(&d, "Test Curse");
@@ -1035,8 +1035,8 @@ fn life_can_change_and_become() {
 fn max_over_and_sum_over() {
     for (expr, expect) in [
         ("(+ 10 (max-over c (permanents creature) (- 0 (toughness c))))", 8),
-        ("(+ 10 (max-over c (permanents planeswalker) 5))", 10),
-        ("(sum-over c (permanents planeswalker) 5)", 0),
+        ("(+ 10 (max-over _ (permanents planeswalker) 5))", 10),
+        ("(sum-over _ (permanents planeswalker) 5)", 0),
         // P0: 4, P1: 2, P2: none.
         ("(sum-over p (players) (max-over c (permanents (and creature (controlled-by p))) (toughness c)))", 6),
         ("(max-over p (opponents) (count (permanents (and creature (controlled-by p)))))", 1),
@@ -1246,12 +1246,12 @@ fn chosen_value_of_a_permanent_that_left() {
         r#"(card "Test Recruit" (cost {G}) (types creature) (subtypes advisor) (pt 1 1))
 (card "Test Cub" (cost {G}) (types creature) (subtypes bear) (pt 1 1))
 (card "Test Herald" (cost {0}) (types enchantment)
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
-  (activated (cost {0} (sacrifice s (permanents (is this))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (activated (cost {0} (sacrifice _ (permanents (is this))))
     (gain-life you (count (permanents (and creature (subtype-value (chosen))))))))
 (card "Test Court" (cost {0}) (types enchantment)
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
-  (activated (cost (sacrifice s (permanents (is this))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (add-mana you {G} :only (and creature (subtype-value (chosen))))))"#
     );
     let enter = |name: &'static str| {
@@ -1302,7 +1302,7 @@ fn targets_only() {
     let src = format!(
         "{}\n{}",
         r#"(card "Test Pair" (cost {0}) (types instant)
-  (spell (target a (permanents creature)) (target b (any-target)) (gain-life you 0)))"#,
+  (spell (target a (permanents creature)) (target b (any-target)) (tap a) (damage this 0 b)))"#,
         probe(
             "(+ (* 10 (count (spells (targets-only (name \"Test Bear\"))))) (count (spells (targets (name \"Test Bear\")))))"
         )
@@ -1501,7 +1501,7 @@ fn drawn_this_turn() {
         r#"(card "Test Draw" (cost {0}) (types instant) (spell (draw you 1)))
 (card "Test Take" (cost {0}) (types instant) (spell (move (top-of-library you 1) :to hand)))
 (card "Test Cycle" (cost {0}) (types instant)
-  (spell (as m (move (cards-in you hand creature) :to library)) (move (cards-in you library creature) :to hand)))"#,
+  (spell (move (cards-in you hand creature) :to library) (move (cards-in you library creature) :to hand)))"#,
         probe("(count (cards-in you hand drawn-this-turn))")
     );
     let p0 = Spec {
@@ -1552,7 +1552,7 @@ fn dealt_damage_by_when_both_die() {
     for (pt, expect) in [("2 2", 1), ("0 2", 0)] {
         let src = format!(
             r#"(card "Test Vamp" (cost {{0}}) (types creature) (pt {pt})
-  (triggered (dies d (and creature other (dealt-damage-by this))) (gain-life you 1)))
+  (triggered (dies _ (and creature other (dealt-damage-by this))) (gain-life you 1)))
 (card "Test Fight" (cost {{0}}) (types instant)
   (spell (target a (permanents (name "Test Vamp"))) (target b (permanents (name "Test Bear"))) (fight a b)))
 (card "Test Wrath" (cost {{0}}) (types instant) (spell (destroy (permanents creature))))"#
@@ -1576,7 +1576,7 @@ fn damaged_this_turn() {
 (card "Test Flicker" (cost {0}) (types instant)
   (spell (target t (permanents creature)) (as e (move t :to exile)) (move e :to battlefield)))
 (card "Test Shield" (cost {0}) (types enchantment)
-  (static (prevent (dealt-damage :to-object (o (name "Test Bear"))))))"#,
+  (static (prevent (dealt-damage :to-object (_ (name "Test Bear"))))))"#,
         count("(and creature damaged-this-turn)")
     );
     let h = ["Test Nothing", "Test Flicker", "Test Bolt", "Test Bolt", "Test Probe", "Test Probe", "Test Probe"];

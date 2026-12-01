@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, return target permanent card with mana value 2 or less from your graveyard to the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t
       (cards-in you graveyard
         (and (or artifact creature enchantment land planeswalker battle) (mana-value <= 2))))

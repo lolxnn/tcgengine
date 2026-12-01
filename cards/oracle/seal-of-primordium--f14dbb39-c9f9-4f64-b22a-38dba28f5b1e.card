@@ -3,6 +3,6 @@
   (cost {1}{G})
   (types enchantment)
   ; Sacrifice this enchantment: Destroy target artifact or enchantment.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t (permanents (or artifact enchantment)))
     (destroy t)))

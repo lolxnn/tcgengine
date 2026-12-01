@@ -24,7 +24,7 @@
     ; (They may choose to lose the life even with something to sacrifice or discard: rulings.)
     (activated (cost (tap))
       (target p (players))
-      (unless-pays p (cost (sacrifice s (permanents (and (not land) (controlled-by p)))))
-        (unless-pays p (cost (discard d (cards-in p hand))) (lose-life p 3))))
+      (unless-pays p (cost (sacrifice _ (permanents (and (not land) (controlled-by p)))))
+        (unless-pays p (cost (discard _ (cards-in p hand))) (lose-life p 3))))
     ; {3}{B}: Untap Tergrid's Lantern.
     (activated (cost {3}{B}) (untap this))))

@@ -9,7 +9,7 @@
   (keyword flying)
   ; At the beginning of combat on your turn, if you've cast a noncreature spell this turn, surveil 1.
   (triggered (step-begins beginning-of-combat :of you)
-    :if (>= (this-turn (casts s (not creature) :by you)) 1)
+    :if (>= (this-turn (casts _ (not creature) :by you)) 1)
     (surveil you 1))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))

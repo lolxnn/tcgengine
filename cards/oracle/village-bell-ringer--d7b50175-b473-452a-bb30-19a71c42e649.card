@@ -7,4 +7,4 @@
   ; Flash
   (keyword flash)
   ; When this creature enters, untap all creatures you control.
-  (triggered (enters x (is this)) (untap (permanents (and creature (controlled-by you))))))
+  (triggered (enters _ (is this)) (untap (permanents (and creature (controlled-by you))))))

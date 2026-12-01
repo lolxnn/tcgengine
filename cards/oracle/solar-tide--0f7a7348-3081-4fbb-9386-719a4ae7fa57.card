@@ -6,7 +6,7 @@
   ; • Destroy all creatures with power 2 or less.
   ; • Destroy all creatures with power 3 or greater.
   ; Entwine—Sacrifice two lands.
-  (keyword entwine (cost (sacrifice s (permanents (and land (controlled-by you))) :count 2)))
+  (keyword entwine (cost (sacrifice _ (permanents (and land (controlled-by you))) :count 2)))
   (spell
     (choose-one :entwine (mode (destroy (permanents (and creature (power <= 2)))))
       (mode (destroy (permanents (and creature (power >= 3))))))))

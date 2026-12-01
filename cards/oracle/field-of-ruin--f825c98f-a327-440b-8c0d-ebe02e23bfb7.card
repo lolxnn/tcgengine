@@ -6,7 +6,7 @@
   ; {2}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles.
   ; (Each player searches and shuffles even if the land wasn't destroyed, ruling. The choices are
   ; made in turn order, then the lands enter at the same time, 101.4.)
-  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents (and land (not (supertype basic)) (controlled-by (opponents)))))
     (destroy t)
     (together

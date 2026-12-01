@@ -5,4 +5,4 @@
   (subtypes elf scout ally)
   (pt 0 1)
   ; Converge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 (colors-spent this))))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 (colors-spent this))))))

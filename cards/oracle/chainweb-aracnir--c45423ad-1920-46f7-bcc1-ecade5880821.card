@@ -7,13 +7,13 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, it deals damage equal to its power to target creature with flying an opponent controls.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (has flying) (controlled-by (opponents)))))
     (damage this (power this) t))
   ; Escape—{3}{G}{G}, Exile four other cards from your graveyard.
-  (keyword escape (cost {3}{G}{G} (exile-from e (cards-in you graveyard (not (is this))) :count 4)))
+  (keyword escape (cost {3}{G}{G} (exile-from _ (cards-in you graveyard (not (is this))) :count 4)))
   ; This creature escapes with three +1/+1 counters on it.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via escape))
       (modify (with-counters +1/+1 3)))))

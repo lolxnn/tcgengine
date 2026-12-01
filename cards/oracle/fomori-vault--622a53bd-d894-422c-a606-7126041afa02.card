@@ -4,7 +4,7 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {3}, {T}, Discard a card: Look at the top X cards of your library, where X is the number of artifacts you control. Put one of those cards into your hand and the rest on the bottom of your library in a random order.
-  (activated (cost {3} (tap) (discard d (cards-in you hand)))
+  (activated (cost {3} (tap) (discard _ (cards-in you hand)))
     (let n (count (permanents (and artifact (controlled-by you)))))
     (let top (top-of-library you n))
     (look-at you top)

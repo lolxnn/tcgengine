@@ -12,12 +12,12 @@
   ; • Create a 3/3 green Beast creature token.
   ; • You gain 3 life.
   ; • Draw a card.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (choose-one (mode
         (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
       (mode (gain-life you 3))
       (mode (draw you 1))))
-  (triggered (blocks x (is this))
+  (triggered (blocks _ (is this))
     (choose-one (mode
         (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
       (mode (gain-life you 3))

@@ -3,5 +3,5 @@
   (cost {4})
   (types artifact)
   ; Sacrifice an artifact: Add {C}{C}.
-  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (add-mana you {C}{C})))

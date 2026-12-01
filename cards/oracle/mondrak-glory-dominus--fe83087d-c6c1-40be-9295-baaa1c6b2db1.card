@@ -9,5 +9,5 @@
   (static (replace (tokens-created you :amount n) (modify (amount (* 2 n)))))
   ; {1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on Mondrak.
   (activated (cost {1}{W/P}{W/P}
-      (sacrifice s (permanents (and (or artifact creature) other (controlled-by you))) :count 2))
+      (sacrifice _ (permanents (and (or artifact creature) other (controlled-by you))) :count 2))
     (put-counters this indestructible 1)))

@@ -5,7 +5,7 @@
   (subtypes human warrior)
   (pt 2 2)
   ; When this creature enters, you may search your library for a card named Alpine Watchdog and/or a card named Igneous Cur, reveal them, put them into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search a you library (name "Alpine Watchdog") 1)
       (search b you library (name "Igneous Cur") 1)
@@ -15,6 +15,6 @@
       (move b :to hand)
       (shuffle you)))
   ; Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of other attacking creatures.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n (count (permanents (and creature attacking other))))
     (effect :end-of-turn (affect this (modify-pt n 0)))))

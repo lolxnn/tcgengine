@@ -5,6 +5,6 @@
   (subtypes plant wurm)
   (pt 5 5)
   ; When this creature enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
   (keyword warp (cost {1}{G})))

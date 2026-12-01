@@ -8,11 +8,11 @@
   ; Illusion in addition to its other types and it has "When this creature becomes the target of a
   ; spell or ability, sacrifice it."
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)
           (effect :forever
             (affect this
               (copy-of c :except (add-subtypes illusion) (grant-own sacrifice-when-targeted))))))))
-  (hidden sacrifice-when-targeted (triggered (becomes-target t (is this)) (sacrifice this))))
+  (hidden sacrifice-when-targeted (triggered (becomes-target _ (is this)) (sacrifice this))))

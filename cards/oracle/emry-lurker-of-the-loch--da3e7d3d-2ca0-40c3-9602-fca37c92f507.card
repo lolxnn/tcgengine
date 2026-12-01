@@ -8,7 +8,7 @@
   ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
   (keyword affinity artifact)
   ; When Emry enters, mill four cards.
-  (triggered (enters x (is this)) (mill you 4))
+  (triggered (enters _ (is this)) (mill you 4))
   ; {T}: Choose target artifact card in your graveyard. You may cast that card this turn.
   (activated (cost (tap))
     (target c (cards-in you graveyard artifact))

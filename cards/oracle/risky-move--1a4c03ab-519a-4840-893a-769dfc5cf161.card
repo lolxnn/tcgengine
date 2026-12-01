@@ -7,7 +7,7 @@
   ; When you gain control of this enchantment from another player, choose a creature you control
   ; and an opponent. Flip a coin. If you lose the flip, that opponent gains control of that
   ; creature.
-  (triggered (gains-control x (is this))
+  (triggered (gains-control _ (is this))
     (choose c (permanents (and creature (controlled-by you))) :by you)
     (choose-player o (opponents) :by you)
     (as won (flip-coin you))

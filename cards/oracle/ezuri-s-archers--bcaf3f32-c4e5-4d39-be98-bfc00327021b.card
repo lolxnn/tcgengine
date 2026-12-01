@@ -7,5 +7,5 @@
   ; Reach
   (keyword reach)
   ; Whenever this creature blocks a creature with flying, this creature gets +3/+0 until end of turn.
-  (triggered (blocks b (is this) :attacker (a (has flying)))
+  (triggered (blocks _ (is this) :attacker (_ (has flying)))
     (effect :end-of-turn (affect this (modify-pt 3 0)))))

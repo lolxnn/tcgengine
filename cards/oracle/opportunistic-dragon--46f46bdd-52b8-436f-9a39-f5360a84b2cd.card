@@ -10,7 +10,7 @@
   ; as this creature remains on the battlefield, gain control of that permanent, it loses all
   ; abilities, and it can't attack or block.
   ; (Ruling: if this creature has left the battlefield by then, nothing happens.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (or (subtype human) artifact) (controlled-by (opponents)))))
     (if (holds this (in-zone battlefield))
       (effect (:while (holds this (in-zone battlefield)))

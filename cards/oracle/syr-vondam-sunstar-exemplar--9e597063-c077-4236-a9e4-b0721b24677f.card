@@ -10,17 +10,17 @@
   (keyword menace)
   ; Whenever another creature you control dies or is put into exile, put a +1/+1 counter on Syr
   ; Vondam and you gain 1 life.
-  (triggered (moves x (and creature other (controlled-by you)) :from battlefield :to graveyard)
+  (triggered (moves _ (and creature other (controlled-by you)) :from battlefield :to graveyard)
     (put-counters this +1/+1 1)
     (gain-life you 1))
-  (triggered (moves x (and creature other (controlled-by you)) :from battlefield :to exile)
+  (triggered (moves _ (and creature other (controlled-by you)) :from battlefield :to exile)
     (put-counters this +1/+1 1)
     (gain-life you 1))
   ; When Syr Vondam dies or is put into exile while its power is 4 or greater, destroy up to one
   ; target nonland permanent.
-  (triggered (moves x (and (is this) (power >= 4)) :from battlefield :to graveyard)
+  (triggered (moves _ (and (is this) (power >= 4)) :from battlefield :to graveyard)
     (target t (permanents (not land)) :up-to 1)
     (destroy t))
-  (triggered (moves x (and (is this) (power >= 4)) :from battlefield :to exile)
+  (triggered (moves _ (and (is this) (power >= 4)) :from battlefield :to exile)
     (target t (permanents (not land)) :up-to 1)
     (destroy t)))

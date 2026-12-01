@@ -7,6 +7,6 @@
   ; Defender (This creature can't attack.)
   ; When this creature dies, create a 3/3 white Bird creature token with flying.
   (keyword defender)
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 1
       (token "Bird" (types creature) (subtypes bird) (colors white) (pt 3 3) (keyword flying)))))

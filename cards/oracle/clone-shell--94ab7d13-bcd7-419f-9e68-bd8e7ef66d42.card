@@ -5,7 +5,7 @@
   (subtypes shapeshifter)
   (pt 2 2)
   ; Imprint — When this creature enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom of your library in any order.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let cs (top-of-library you 4))
     (look-at you cs)
     (choose c cs :by you :hidden)
@@ -14,6 +14,6 @@
     (choose order rest :by you :count (count rest) :hidden :in-order)
     (move order :to library :position bottom))
   ; When this creature dies, turn the exiled card face up. If it's a creature card, put it onto the battlefield under your control.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (turn-face-up (linked))
     (move (objects exile (and (is (linked)) creature)) :to battlefield :under you)))

@@ -3,7 +3,7 @@
   (cost {X}{2}{W})
   (types enchantment)
   ; When this enchantment enters, create X 2/2 white Astartes Warrior creature tokens with vigilance.
-  (triggered (enters e (is this))
+  (triggered (enters _ (is this))
     (create-tokens x
       (token "Astartes Warrior"
         (types creature)
@@ -12,7 +12,7 @@
         (pt 2 2)
         (keyword vigilance))))
   ; {X}{2}{W}, Exile this enchantment: Create X 2/2 white Astartes Warrior creature tokens with vigilance. Activate only if you control no creatures and only during your turn.
-  (activated (cost {X}{2}{W} (exile-from e (permanents (is this)))) :your-turn
+  (activated (cost {X}{2}{W} (exile-from _ (permanents (is this)))) :your-turn
     :if (= (count (permanents (and creature (controlled-by you)))) 0)
     (create-tokens x
       (token "Astartes Warrior"

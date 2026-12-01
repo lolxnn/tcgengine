@@ -6,7 +6,7 @@
   (subtypes human soldier)
   (pt 4 4)
   ; Whenever Anafenza attacks, put a +1/+1 counter on another target tapped creature you control.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature tapped other (controlled-by you))))
     (put-counters t +1/+1 1))
   ; If a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead.
@@ -14,5 +14,5 @@
   ; battlefield it is a nontoken creature permanent and elsewhere a creature card; a card goes to
   ; its owner's graveyard (404.2).
   (static
-    (replace (moves x (and creature (not token) (owned-by (opponents))) :to graveyard)
+    (replace (moves _ (and creature (not token) (owned-by (opponents))) :to graveyard)
       (modify (to exile)))))

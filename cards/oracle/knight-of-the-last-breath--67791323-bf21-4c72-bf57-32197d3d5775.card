@@ -7,7 +7,7 @@
   ; {3}, Sacrifice another nontoken creature: Create a 1/1 white and black Spirit creature token
   ; with flying.
   (activated (cost {3}
-      (sacrifice s (permanents (and creature other (not token) (controlled-by you)))))
+      (sacrifice _ (permanents (and creature other (not token) (controlled-by you)))))
     (create-tokens 1
       (token "Spirit"
         (types creature)

@@ -5,4 +5,4 @@
   (subtypes elf druid)
   (pt 2 1)
   ; When this creature enters, add one mana of any color.
-  (triggered (enters x (is this)) (add-mana you (one-of W U B R G))))
+  (triggered (enters _ (is this)) (add-mana you (one-of W U B R G))))

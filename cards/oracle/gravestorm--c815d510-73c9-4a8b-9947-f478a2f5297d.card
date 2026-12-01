@@ -5,5 +5,5 @@
   ; At the beginning of your upkeep, target opponent may exile a card from their graveyard. If that player doesn't, you may draw a card.
   (triggered (step-begins upkeep :of you)
     (target p (opponents))
-    (as exiled (pay (cost (exile-from c (cards-in p graveyard))) :by p :optional))
+    (as exiled (pay (cost (exile-from _ (cards-in p graveyard))) :by p :optional))
     (if (not exiled) (may :by you (draw you 1)))))

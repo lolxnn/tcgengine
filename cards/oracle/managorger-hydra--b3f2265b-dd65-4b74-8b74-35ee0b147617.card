@@ -7,4 +7,4 @@
   ; Trample
   (keyword trample)
   ; Whenever a player casts a spell, put a +1/+1 counter on this creature.
-  (triggered (casts s any) (put-counters this +1/+1 1)))
+  (triggered (casts _ any) (put-counters this +1/+1 1)))

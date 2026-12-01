@@ -8,6 +8,6 @@
   (keyword trample)
   ; Morbid — This creature enters with two +1/+1 counters on it if a creature died this turn.
   (static
-    (replace (enters h (is this))
-      :if (> (this-turn (dies d creature)) 0)
+    (replace (enters _ (is this))
+      :if (> (this-turn (dies _ creature)) 0)
       (modify (with-counters +1/+1 2)))))

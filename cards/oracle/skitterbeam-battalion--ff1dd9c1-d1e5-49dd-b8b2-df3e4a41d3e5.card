@@ -12,6 +12,6 @@
   ; When this creature enters, if you cast it, create two tokens that are copies of it.
   ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
   ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
-  (triggered (enters x (and (is this) (not token)) :from stack)
+  (triggered (enters _ (and (is this) (not token)) :from stack)
     (create-token-copy this)
     (create-token-copy this)))

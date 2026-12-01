@@ -5,7 +5,7 @@
   (subtypes elk)
   (pt 2 2)
   ; {3}, Sacrifice this creature: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
-  (activated (cost {3} (sacrifice s (permanents (is this))))
+  (activated (cost {3} (sacrifice _ (permanents (is this))))
     (search c you library (and land (supertype basic)) 2)
     (move c :to battlefield :tapped)
     (shuffle you)))

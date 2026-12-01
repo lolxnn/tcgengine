@@ -7,9 +7,9 @@
   ; {R}: This creature gets +1/+0 until end of turn.
   ; Whenever this creature enters or attacks, it deals 3 damage divided as you choose among one, two, or three targets.
   (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts any-target :up-to 3 :min 1 :divide 3)
     (together (for-each t ts (damage this (share ts t) t))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target ts any-target :up-to 3 :min 1 :divide 3)
     (together (for-each t ts (damage this (share ts t) t)))))

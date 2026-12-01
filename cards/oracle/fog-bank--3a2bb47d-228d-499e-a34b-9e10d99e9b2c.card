@@ -9,5 +9,5 @@
   ; Flying
   (keyword flying)
   ; Prevent all combat damage that would be dealt to and dealt by this creature.
-  (static (prevent (dealt-damage :source (s (is this)) :combat)))
-  (static (prevent (dealt-damage :to-object (o (is this)) :combat))))
+  (static (prevent (dealt-damage :source (_ (is this)) :combat)))
+  (static (prevent (dealt-damage :to-object (_ (is this)) :combat))))

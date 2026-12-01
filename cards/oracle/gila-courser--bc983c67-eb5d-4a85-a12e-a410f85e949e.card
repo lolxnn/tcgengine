@@ -5,7 +5,7 @@
   (subtypes lizard mount)
   (pt 4 2)
   ; Whenever this creature attacks while saddled, exile the top card of your library. Until the end of your next turn, you may play that card.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (as e (exile (top-of-library you 1)))
     (effect :until-end-of-your-next-turn (affect e (may-play))))
   ; Saddle 1

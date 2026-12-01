@@ -8,10 +8,10 @@
   (keyword flying)
   ; Whenever this creature deals combat damage to a player, that player exiles a card from their hand. You may play that card for as long as it remains exiled.
   ; (The permission is the effect's: it lasts even if this creature leaves, rulings 2011-01-22.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (choose c (cards-in p hand) :by p)
     (as e (exile c))
     (effect :forever (affect e (may-play))))
   ; Sacrifice a Human: Regenerate this creature.
-  (activated (cost (sacrifice h (permanents (and (subtype human) (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (subtype human) (controlled-by you)))))
     (regenerate this)))

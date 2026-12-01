@@ -5,7 +5,7 @@
   (subtypes human druid)
   (pt 3 3)
   ; When this creature enters, if you control a creature with power 4 or greater, draw a card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     :if (exists (permanents (and creature (controlled-by you) (power >= 4))))
     (draw you 1))
   ; Plot {1}{G}

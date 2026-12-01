@@ -4,5 +4,5 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {1}, {T}, Sacrifice this land: You may cast spells this turn as though they had flash.
-  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
     (effect :end-of-turn (affect you (flash-for any)))))

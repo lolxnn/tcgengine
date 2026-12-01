@@ -8,4 +8,4 @@
   ; Enchanted creature can't be blocked.
   (static (affect (enchanted) (unblockable)))
   ; Whenever enchanted creature attacks, scry 1.
-  (triggered (attacks x (is (enchanted))) (scry you 1)))
+  (triggered (attacks _ (is (enchanted))) (scry you 1)))

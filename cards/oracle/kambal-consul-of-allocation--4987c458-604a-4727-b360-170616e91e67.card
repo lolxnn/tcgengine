@@ -6,6 +6,6 @@
   (subtypes human advisor)
   (pt 2 3)
   ; Whenever an opponent casts a noncreature spell, that player loses 2 life and you gain 2 life.
-  (triggered (casts s (not creature) :by (opponents) :caster p)
+  (triggered (casts _ (not creature) :by (opponents) :caster p)
     (lose-life p 2)
     (gain-life you 2)))

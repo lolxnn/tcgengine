@@ -8,7 +8,7 @@
   (keyword haste)
   (keyword fear)
   ; Whenever this creature deals combat damage to a player, put a charge counter on it.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters this charge 1))
   ; At the beginning of your end step, this creature deals damage equal to the number of charge
   ; counters on it to each opponent.

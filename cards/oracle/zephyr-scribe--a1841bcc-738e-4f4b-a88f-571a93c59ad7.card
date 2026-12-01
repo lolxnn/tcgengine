@@ -10,4 +10,4 @@
     (choose c (cards-in you hand) :by you)
     (discard c))
   ; Whenever you cast a noncreature spell, untap this creature.
-  (triggered (casts s (not creature) :by you) (untap this)))
+  (triggered (casts _ (not creature) :by you) (untap this)))

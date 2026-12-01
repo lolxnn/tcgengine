@@ -5,6 +5,6 @@
   (subtypes elf warrior)
   (pt 1 3)
   ; Whenever a token you control leaves the battlefield, each opponent loses 1 life and you gain 1 life.
-  (triggered (moves x (and token (controlled-by you)) :from battlefield)
+  (triggered (moves _ (and token (controlled-by you)) :from battlefield)
     (together (for-each o (opponents) (lose-life o 1)))
     (gain-life you 1)))

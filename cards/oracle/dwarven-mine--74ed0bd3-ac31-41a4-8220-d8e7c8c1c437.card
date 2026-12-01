@@ -5,9 +5,9 @@
   ; ({T}: Add {R}.)
   ; This land enters tapped unless you control three or more other Mountains.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (< (count (permanents (and (subtype mountain) (controlled-by you) other))) 3)
       (modify tapped)))
   ; When this land enters untapped, create a 1/1 red Dwarf creature token.
-  (triggered (enters x (and (is this) (not tapped)))
+  (triggered (enters _ (and (is this) (not tapped)))
     (create-tokens 1 (token "Dwarf" (types creature) (subtypes dwarf) (colors red) (pt 1 1)))))

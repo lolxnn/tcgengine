@@ -5,7 +5,7 @@
   (subtypes human rogue)
   (pt 2 3)
   ; When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard (or instant sorcery)))
     (effect :end-of-turn (affect t (add-ability (keyword flashback (mana-cost-of it))))))
   ; Plot {2}{U}

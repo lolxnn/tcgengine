@@ -7,7 +7,7 @@
   (activated (cost (tap))
     (add-mana you (one-of W U B R G) :only (and spell (or (subtype dragon) (subtype omen)))))
   ; {4}, {T}, Sacrifice this land: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.
-  (activated (cost {4} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this))))
     (search c you library (subtype dragon) 1)
     (reveal c)
     (move c :to hand)

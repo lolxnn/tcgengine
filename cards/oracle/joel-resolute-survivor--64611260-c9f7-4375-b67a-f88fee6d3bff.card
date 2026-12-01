@@ -8,7 +8,7 @@
   ; Menace
   (keyword menace)
   ; Whenever a creature token dies, put a +1/+1 counter on Joel and draw a card. This ability triggers only once each turn.
-  (triggered (dies x (and creature token)) :once-each-turn
+  (triggered (dies _ (and creature token)) :once-each-turn
     (put-counters this +1/+1 1)
     (draw you 1))
   ; Partner—Survivors (You can have two commanders if both have this ability.)

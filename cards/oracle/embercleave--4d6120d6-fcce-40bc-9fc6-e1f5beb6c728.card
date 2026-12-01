@@ -10,7 +10,7 @@
   (static :zone stack
     (cost-reduction (is this) (count (permanents (and creature attacking (controlled-by you))))))
   ; When Embercleave enters, attach it to target creature you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (attach this t))
   ; Equipped creature gets +1/+1 and has double strike and trample.

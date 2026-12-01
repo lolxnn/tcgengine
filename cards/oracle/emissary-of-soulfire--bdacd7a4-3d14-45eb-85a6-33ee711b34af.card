@@ -5,7 +5,7 @@
   (subtypes djinn monk)
   (pt 1 4)
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 3))
+  (triggered (enters _ (is this)) (put-counters you energy 3))
   ; Pay {E}{E}: Put an exalted counter on target creature you control. Activate only as a sorcery.
   (activated (cost (pay-energy 2)) :sorcery
     (target t (permanents (and creature (controlled-by you))))

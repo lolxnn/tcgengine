@@ -19,9 +19,9 @@
     (keyword trample)
     ; Whenever this creature deals damage, put a +1/+1 counter on it.
     ; (Once for damage dealt at the same time to several players or permanents, rulings.)
-    (triggered (one-or-more (dealt-damage :source (s (is this)))) (put-counters this +1/+1 1))
+    (triggered (one-or-more (dealt-damage :source (_ (is this)))) (put-counters this +1/+1 1))
     ; Whenever this creature deals damage to a player, if it has dealt 10 or more damage to that player this turn, they lose the game.
-    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
-      :if (>= (this-turn (dealt-damage :source (z (is this)) :to-player (q p) :amount a) :total a)
+    (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)))
+      :if (>= (this-turn (dealt-damage :source (_ (is this)) :to-player (_ p) :amount a) :total a)
         10)
       (lose-game p))))

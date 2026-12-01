@@ -5,9 +5,9 @@
   (subtypes hydra)
   (pt 0 1)
   ; This creature enters with X +1/+0 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+0 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+0 x))))
   ; Remove a +1/+0 counter from this creature: Prevent the next 1 damage that would be dealt to it this turn.
   (activated (cost (remove-counters +1/+0 1))
-    (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (o (is this))) :amount 1)))
+    (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (_ (is this))) :amount 1)))
   ; {R}{R}{R}: Put a +1/+0 counter on this creature. Activate only during your upkeep.
   (activated (cost {R}{R}{R}) :if (and (your-turn) (during upkeep)) (put-counters this +1/+0 1)))

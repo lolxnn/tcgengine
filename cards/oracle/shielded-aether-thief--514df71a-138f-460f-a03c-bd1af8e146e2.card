@@ -7,6 +7,6 @@
   ; Flash (You may cast this spell any time you could cast an instant.)
   (keyword flash)
   ; Whenever this creature blocks, you get {E} (an energy counter).
-  (triggered (blocks x (is this)) (put-counters you energy 1))
+  (triggered (blocks _ (is this)) (put-counters you energy 1))
   ; {T}, Pay {E}{E}{E}: Draw a card.
   (activated (cost (tap) (pay-energy 3)) (draw you 1)))

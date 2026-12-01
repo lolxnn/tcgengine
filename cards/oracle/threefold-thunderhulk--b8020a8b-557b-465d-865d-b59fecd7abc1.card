@@ -5,12 +5,12 @@
   (subtypes gnome)
   (pt 0 0)
   ; This creature enters with three +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 3))))
   ; Whenever this creature enters or attacks, create a number of 1/1 colorless Gnome artifact creature tokens equal to its power.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens (power this) (token "Gnome" (types artifact creature) (subtypes gnome) (pt 1 1))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (create-tokens (power this) (token "Gnome" (types artifact creature) (subtypes gnome) (pt 1 1))))
   ; {2}, Sacrifice another artifact: Put a +1/+1 counter on this creature.
-  (activated (cost {2} (sacrifice s (permanents (and artifact other (controlled-by you)))))
+  (activated (cost {2} (sacrifice _ (permanents (and artifact other (controlled-by you)))))
     (put-counters this +1/+1 1)))

@@ -196,7 +196,7 @@ fn connive() {
 #[test]
 fn energy() {
     let src = r#"(card "Charger" (cost {0}) (types creature) (pt 1 1)
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   (activated (cost (pay-energy 1)) (effect :end-of-turn (affect this (modify-pt 1 1)))))
 (card "Spender" (cost {0}) (types sorcery)
   (spell (as paid (pay (cost (pay-energy 2)) :by you :optional)) (if paid (gain-life you 5))))"#;
@@ -248,8 +248,8 @@ fn energy() {
 #[test]
 fn dealt_damage_by_several_sources_at_once() {
     let src = r#"(card "Sponge" (cost {0}) (types creature) (pt 1 9)
-  (triggered (dealt-damage :to-object (o (is this)) :amount n) (gain-life you n))
-  (triggered (dealt-damage :source (s any) :to-object (o (is this))) (draw you 1)))"#;
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n) (gain-life you n))
+  (triggered (dealt-damage :source (_ any) :to-object (_ (is this))) (draw you 1)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Sponge"], ..Spec::default() },
@@ -292,7 +292,7 @@ fn each_creature_deals_damage_at_once() {
     let src = r#"(card "Backlash" (cost {0}) (types sorcery)
   (spell (together (for-each c (permanents creature) (damage c 1 (controller-of c))))))
 (card "Witness" (cost {0}) (types enchantment)
-  (triggered (dealt-damage :to-player (p you) :amount n) (draw you n) (gain-life you 10)))"#;
+  (triggered (dealt-damage :to-player (_ you) :amount n) (draw you n) (gain-life you 10)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec {
@@ -315,7 +315,7 @@ fn each_creature_deals_damage_at_once() {
 #[test]
 fn pay_x_energy_announces_x() {
     let src = r#"(card "Battery" (cost {0}) (types artifact)
-  (triggered (enters x (is this)) (put-counters you energy 5))
+  (triggered (enters _ (is this)) (put-counters you energy 5))
   (activated (cost (pay-energy x)) (gain-life you x)))"#;
     let mut d =
         tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Battery"], ..Spec::default() }, Spec::default());
@@ -635,7 +635,7 @@ fn targeted_twice_by_one_spell_triggers_once() {
   (spell (target a (permanents creature)) (target b (permanents creature))
     (put-counters a +1/+1 1) (put-counters b +1/+1 1)))
 (card "Watcher" (cost {0}) (types enchantment)
-  (triggered (becomes-target t (controlled-by you)) (gain-life you 1)))"#;
+  (triggered (becomes-target _ (controlled-by you)) (gain-life you 1)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Watcher", "Runeclaw Bear"], hand: vec!["Twin Boost"], ..Spec::default() },
@@ -773,8 +773,8 @@ fn station() {
 #[test]
 fn simultaneous_damage_prevented_once() {
     let src = r#"(card "Phantom" (cost {0}) (types creature) (subtypes spirit) (pt 2 0)
-        (static (replace (enters h (is this)) (modify (with-counters +1/+1 4))))
-        (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))
+        (static (replace (enters _ (is this)) (modify (with-counters +1/+1 4))))
+        (static (prevent (dealt-damage :to-object (_ (is this))) :then (remove-counters this +1/+1 1))))
       (card "Crossfire" (cost {0}) (types instant)
         (spell (target t (permanents (subtype spirit))) (together (for-each c (permanents (subtype bear)) (damage c 2 t)))))"#;
     let mut d = tcg_harness::scenario_with(
@@ -803,7 +803,7 @@ fn simultaneous_damage_prevented_once() {
 fn monstrosity() {
     let src = r#"(card "Hydra" (cost {0}) (types creature) (pt 1 1)
         (activated (cost {X}{G}) (monstrosity x))
-        (triggered (performs m (is this) :action monstrosity) (gain-life you (designation-value this monstrous)))
+        (triggered (performs _ (is this) :action monstrosity) (gain-life you (designation-value this monstrous)))
         (static :if (holds this (designated monstrous)) (affect this (add-ability (keyword trample)))))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -905,8 +905,8 @@ fn settled(g: &Game) -> bool {
 fn the_ring_tempts_you() {
     let src = r#"(card "Temptation" (cost {0}) (types instant) (spell (the-ring-tempts-you)))
       (card "Counter" (cost {0}) (types enchantment)
-        (triggered (acts p you :action the-ring-tempts) (gain-life you 1))
-        (triggered (performs x (controlled-by you) :action the-ring-tempts) (gain-life you 10)))
+        (triggered (acts you :action the-ring-tempts) (gain-life you 1))
+        (triggered (performs _ (controlled-by you) :action the-ring-tempts) (gain-life you 10)))
       (card "Hobbit" (cost {0}) (types creature) (pt 2 2))
       (card "Wall" (cost {0}) (types creature) (pt 2 9))
       (card "Ogre" (cost {0}) (types creature) (pt 3 3))"#;
@@ -948,8 +948,8 @@ fn the_ring_tempts_you() {
 fn the_ring_fourth_ability_and_no_creature() {
     let src = r#"(card "Temptation" (cost {0}) (types instant) (spell (the-ring-tempts-you)))
       (card "Counter" (cost {0}) (types enchantment)
-        (triggered (acts p you :action the-ring-tempts) (gain-life you 1))
-        (triggered (performs x (controlled-by you) :action the-ring-tempts) (gain-life you 10)))
+        (triggered (acts you :action the-ring-tempts) (gain-life you 1))
+        (triggered (performs _ (controlled-by you) :action the-ring-tempts) (gain-life you 10)))
       (card "Hobbit" (cost {0}) (types creature) (pt 2 2) (keyword haste))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -1012,8 +1012,8 @@ fn a_ring_bearer_under_another_players_control() {
 fn monstrosity_x_after_it_left() {
     let src = r#"(card "Brood" (cost {0}) (types creature) (pt 1 1)
         (activated (cost {0}) (monstrosity 3))
-        (triggered (performs m (is this) :action monstrosity) (gain-life you (designation-value this monstrous)))
-        (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 1)))"#;
+        (triggered (performs _ (is this) :action monstrosity) (gain-life you (designation-value this monstrous)))
+        (activated (cost (sacrifice _ (permanents (is this)))) (gain-life you 1)))"#;
     let mut d =
         tcg_harness::scenario_with(cards(src), Spec { battlefield: vec!["Brood"], ..Spec::default() }, Spec::default());
     let acts = |d: &Driver| legal(d).into_iter().filter(|r| matches!(r, Response::Activate { .. })).collect::<Vec<_>>();
@@ -1229,7 +1229,7 @@ const AURAS: &str = r#"(card "Bear" (cost {0}) (types creature) (subtypes bear) 
         (spell (target t (permanents enchantment)) (effect :forever (affect t (control you)))))
       (card "Fade" (cost {0}) (types instant) (spell (target t (permanents creature)) (phase-out t)))
       (card "Witness" (cost {0}) (types creature) (pt 5 5)
-        (triggered (enters x (and enchantment (attached-to (permanents (subtype bear))))) (gain-life you 1)))"#;
+        (triggered (enters _ (and enchantment (attached-to (permanents (subtype bear))))) (gain-life you 1)))"#;
 
 /// A copy of an Aura spell has the original's target: the token enchants it.
 /// CR: 707.10, 707.10f, 608.3c
@@ -1395,7 +1395,7 @@ fn afterlife() {
 fn mentor_after_it_left_and_first_counters_each_turn() {
     let src = r#"(card "Coach" (cost {0}) (types creature) (subtypes coach) (pt 3 3) (keyword mentor))
       (card "Cub" (cost {0}) (types creature) (pt 2 2)
-        (triggered (one-or-more (counters-put x (is this))) :nth 1 (gain-life you 1)))
+        (triggered (one-or-more (counters-put _ (is this))) :nth 1 (gain-life you 1)))
       (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
       (card "Both" (cost {0}) (types instant)
         (spell (target t (permanents creature))
@@ -2063,9 +2063,9 @@ fn blitz() {
 fn blitz_with_other_enters_replacements() {
     let src = r#"(card "Test Thug" (cost {9}) (types creature) (pt 3 3) (keyword blitz (cost {R})))
       (card "Test Camp" (cost {0}) (types enchantment)
-        (static (replace (enters h (and creature (controlled-by you))) (modify (with-counters +1/+1 1)))))
+        (static (replace (enters _ (and creature (controlled-by you))) (modify (with-counters +1/+1 1)))))
       (card "Test Mud" (cost {0}) (types enchantment)
-        (static (replace (enters h creature) (modify tapped))))
+        (static (replace (enters _ creature) (modify tapped))))
       (card "Test Zap" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))"#;
     for other in ["Test Camp", "Test Mud"] {
         let mut d = tcg_harness::scenario_with(
@@ -2282,9 +2282,9 @@ fn batch_trigger_doubled_by_any_event() {
     {
         let src = format!(
             r#"(card "Doubler" (cost {{0}}) (types enchantment)
-                (static (trigger-mod (dies x creature) :of (permanents (controlled-by you)) (additional 1))))
+                (static (trigger-mod (dies _ creature) :of (permanents (controlled-by you)) (additional 1))))
               (card "Mourner" (cost {{0}}) (types enchantment)
-                (triggered (one-or-more (moves x (controlled-by you) :from battlefield :to graveyard)) (gain-life you 1)))
+                (triggered (one-or-more (moves _ (controlled-by you) :from battlefield :to graveyard)) (gain-life you 1)))
               (card "Rock" (cost {{0}}) (types artifact))
               (card "Beast" (cost {{0}}) (types creature) (pt 2 2))
               (card "Test Zap" (cost {{0}}) (types instant) (spell (destroy {order})))"#
@@ -2313,7 +2313,7 @@ fn nested_together_is_one_event() {
         (activated (cost {0}) :once-each-turn
           (together (for-each p (opponents) (together (damage this 1 p)))
                     (for-each c (permanents (and creature (controlled-by (opponents)))) (together (damage this 1 c)))))
-        (triggered (gains-life p you) (for-each q (opponents) (lose-life q 10))))
+        (triggered (gains-life you) (for-each q (opponents) (lose-life q 10))))
       (card "Wall" (cost {0}) (types creature) (pt 0 5))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),

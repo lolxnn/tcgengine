@@ -6,7 +6,7 @@
   (pt 2 2)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, creatures you control get +1/+1 until end of turn.
   ; (Two triggers: a copy isn't cast, 707.10.)
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1))))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

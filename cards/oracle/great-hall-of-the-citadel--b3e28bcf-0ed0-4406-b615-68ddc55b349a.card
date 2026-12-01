@@ -5,4 +5,4 @@
   (activated (cost (tap)) (add-mana you {C}))
   ; {1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast legendary spells.
   (activated (cost {1} (tap))
-    (for-each i 2 (add-mana you (one-of W U B R G) :only (and spell (supertype legendary))))))
+    (for-each _ 2 (add-mana you (one-of W U B R G) :only (and spell (supertype legendary))))))

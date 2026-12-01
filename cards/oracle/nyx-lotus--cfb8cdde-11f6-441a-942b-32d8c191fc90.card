@@ -4,7 +4,7 @@
   (supertypes legendary)
   (types artifact)
   ; Nyx Lotus enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)
   ; (A chosen color is a number: white 0, blue 1, black 2, red 3, green 4.)
   (activated (cost (tap))

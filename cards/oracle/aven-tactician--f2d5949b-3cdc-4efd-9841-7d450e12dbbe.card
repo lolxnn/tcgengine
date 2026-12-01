@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, bolster 1.
-  (triggered (enters x (is this)) (bolster 1)))
+  (triggered (enters _ (is this)) (bolster 1)))

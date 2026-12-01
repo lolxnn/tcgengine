@@ -8,6 +8,6 @@
   ; Deathtouch
   (keyword deathtouch)
   ; At the beginning of your end step, if a creature died this turn, target creature you control connives.
-  (triggered (step-begins end :of you) :if (> (this-turn (dies d creature)) 0)
+  (triggered (step-begins end :of you) :if (> (this-turn (dies _ creature)) 0)
     (target t (permanents (and creature (controlled-by you))))
     (connive t 1)))

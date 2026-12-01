@@ -9,7 +9,7 @@
   ; When you cast this spell, for each opponent, gain control of up to one target creature that
   ; player controls until end of turn. Untap those creatures. They gain trample, haste, and
   ; annihilator 1 until end of turn.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target ts (permanents (and creature (controlled-by (opponents))))
       :up-to (count (opponents))
       :one-each controller)

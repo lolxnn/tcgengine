@@ -3,7 +3,7 @@
   (supertypes legendary snow)
   (types land)
   ; Dark Depths enters with ten ice counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters ice 10))))
+  (static (replace (enters _ (is this)) (modify (with-counters ice 10))))
   ; {3}: Remove an ice counter from Dark Depths.
   (activated (cost {3}) (remove-counters this ice 1))
   ; When Dark Depths has no ice counters on it, sacrifice it. If you do, create Marit Lage, a legendary 20/20 black Avatar creature token with flying and indestructible.

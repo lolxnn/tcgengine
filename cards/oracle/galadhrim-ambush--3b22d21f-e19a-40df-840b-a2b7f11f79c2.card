@@ -8,4 +8,4 @@
     (create-tokens (count (permanents (and creature attacking)))
       (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))
     (effect :end-of-turn
-      (prevent (dealt-damage :source (s (and creature (not (subtype elf)))) :combat)))))
+      (prevent (dealt-damage :source (_ (and creature (not (subtype elf)))) :combat)))))

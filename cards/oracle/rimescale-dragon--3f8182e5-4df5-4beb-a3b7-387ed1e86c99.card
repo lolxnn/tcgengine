@@ -13,4 +13,4 @@
     (tap t)
     (put-counters t ice 1))
   ; Creatures with ice counters on them don't untap during their controllers' untap steps.
-  (static (forbid (untaps u (and creature (counters ice >= 1)) :untap-step))))
+  (static (forbid (untaps _ (and creature (counters ice >= 1)) :untap-step))))

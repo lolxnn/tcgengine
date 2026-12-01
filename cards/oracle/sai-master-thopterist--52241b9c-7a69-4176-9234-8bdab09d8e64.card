@@ -6,9 +6,9 @@
   (subtypes human artificer)
   (pt 1 4)
   ; Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.
-  (triggered (casts s artifact :by you)
+  (triggered (casts _ artifact :by you)
     (create-tokens 1
       (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
   ; {1}{U}, Sacrifice two artifacts: Draw a card.
-  (activated (cost {1}{U} (sacrifice a (permanents (and artifact (controlled-by you))) :count 2))
+  (activated (cost {1}{U} (sacrifice _ (permanents (and artifact (controlled-by you))) :count 2))
     (draw you 1)))

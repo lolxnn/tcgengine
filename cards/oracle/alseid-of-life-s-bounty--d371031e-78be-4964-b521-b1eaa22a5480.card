@@ -7,7 +7,7 @@
   ; Lifelink
   (keyword lifelink)
   ; {1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.
-  (activated (cost {1} (sacrifice s (permanents (is this))))
+  (activated (cost {1} (sacrifice _ (permanents (is this))))
     (target t (permanents (and (or creature enchantment) (controlled-by you))))
     (choose-color c :by you)
     (effect :end-of-turn (affect t (protection (color-is c))))))

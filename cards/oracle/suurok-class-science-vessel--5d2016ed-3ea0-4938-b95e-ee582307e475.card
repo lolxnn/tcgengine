@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Station
   (keyword station)
   ; 5+ | Flying [3/2]

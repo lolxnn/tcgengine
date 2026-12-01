@@ -6,7 +6,7 @@
   (subtypes equipment)
   ; Whenever equipped creature deals combat damage to a player, look at that many cards from the top of your library. You may exile a nonland card from among them. Put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.
   ; (The card is cast, if at all, as the ability resolves; ruling 2024-04-12.)
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
     (let top (top-of-library you n))
     (look-at you top)
     (choose c (objects library (and (is top) (not land))) :by you :up-to 1)

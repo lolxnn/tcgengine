@@ -6,4 +6,4 @@
   (pt 2 2)
   ; You may exert this creature as it attacks. When you do, draw a card.
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert) (draw you 1)))
+  (triggered (performs _ (is this) :action exert) (draw you 1)))

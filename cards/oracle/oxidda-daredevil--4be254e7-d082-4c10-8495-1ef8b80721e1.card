@@ -5,5 +5,5 @@
   (subtypes goblin artificer)
   (pt 2 1)
   ; Sacrifice an artifact: This creature gains haste until end of turn.
-  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (effect :end-of-turn (affect this (add-ability (keyword haste))))))

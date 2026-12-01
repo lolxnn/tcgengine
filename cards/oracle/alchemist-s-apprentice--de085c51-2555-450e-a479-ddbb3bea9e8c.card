@@ -5,4 +5,4 @@
   (subtypes human wizard)
   (pt 1 1)
   ; Sacrifice this creature: Draw a card.
-  (activated (cost (sacrifice s (permanents (is this)))) (draw you 1)))
+  (activated (cost (sacrifice _ (permanents (is this)))) (draw you 1)))

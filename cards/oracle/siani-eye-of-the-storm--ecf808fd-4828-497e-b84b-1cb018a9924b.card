@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; Whenever Siani attacks, scry X, where X is the number of attacking creatures with flying.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (scry you (count (permanents (and creature attacking (has flying))))))
   ; Partner (You can have two commanders if both have partner.)
   (keyword partner))

@@ -5,11 +5,11 @@
   (types artifact)
   (subtypes spacecraft)
   ; When U.S.S. Enterprise-C enters or dies, you may discard your hand. If you do, draw a card for each card discarded this way.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (as d (discard (cards-in you hand)))
       (draw you (count d))))
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (may :by you
       (as d (discard (cards-in you hand)))
       (draw you (count d))))

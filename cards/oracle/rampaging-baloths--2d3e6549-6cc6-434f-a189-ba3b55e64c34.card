@@ -7,5 +7,5 @@
   ; Trample
   (keyword trample)
   ; Landfall — Whenever a land you control enters, create a 4/4 green Beast creature token.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4)))))

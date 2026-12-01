@@ -7,7 +7,7 @@
   ; Echo {3}{G}{G}
   (keyword echo (cost {3}{G}{G}))
   ; When this creature enters, create four 1/1 green Squirrel creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 4 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
   ; Squirrel creatures get +1/+1.
   (static (affect (permanents (and creature (subtype squirrel))) (modify-pt 1 1))))

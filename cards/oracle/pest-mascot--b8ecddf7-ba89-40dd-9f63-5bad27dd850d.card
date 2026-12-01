@@ -7,4 +7,4 @@
   ; Trample
   (keyword trample)
   ; Whenever you gain life, put a +1/+1 counter on this creature.
-  (triggered (gains-life p you) (put-counters this +1/+1 1)))
+  (triggered (gains-life you) (put-counters this +1/+1 1)))

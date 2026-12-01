@@ -5,7 +5,7 @@
   (subtypes vampire knight)
   (pt 3 2)
   ; When this creature enters, create a 1/1 white Vampire creature token with lifelink.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Vampire"
         (types creature)

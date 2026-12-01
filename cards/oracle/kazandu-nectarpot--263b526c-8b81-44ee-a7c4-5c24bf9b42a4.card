@@ -5,4 +5,4 @@
   (subtypes insect)
   (pt 1 3)
   ; Landfall — Whenever a land you control enters, you gain 1 life.
-  (triggered (enters x (and land (controlled-by you))) (gain-life you 1)))
+  (triggered (enters _ (and land (controlled-by you))) (gain-life you 1)))

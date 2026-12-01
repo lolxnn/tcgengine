@@ -10,7 +10,7 @@
   (keyword trample)
   (keyword haste)
   ; Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (let top (top-of-library you n))
     (reveal top)
     (choose ds (objects library (and (is top) creature (subtype dinosaur)))

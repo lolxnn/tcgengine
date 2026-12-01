@@ -7,7 +7,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (return-to-hand r (permanents (and (subtype island) (controlled-by you))))))))
+        (cost (return-to-hand _ (permanents (and (subtype island) (controlled-by you))))))))
   ; Counter target spell unless its controller pays {1}.
   (spell
     (target s (spells))

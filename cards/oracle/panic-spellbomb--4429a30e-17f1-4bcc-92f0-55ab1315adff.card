@@ -3,10 +3,10 @@
   (cost {1})
   (types artifact)
   ; {T}, Sacrifice this artifact: Target creature can't block this turn.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (cant-block))))
   ; When this artifact is put into a graveyard from the battlefield, you may pay {R}. If you do, draw a card.
-  (triggered (moves x (is this) :from battlefield :to graveyard)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
     (as paid (pay (cost {R}) :by you :optional))
     (if paid (draw you 1))))

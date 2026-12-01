@@ -5,5 +5,5 @@
   (subtypes wurm)
   (pt 4 4)
   ; When this creature enters, sacrifice it unless you discard a land card.
-  (triggered (enters x (is this))
-    (unless-pays you (cost (discard d (cards-in you hand land))) (sacrifice this))))
+  (triggered (enters _ (is this))
+    (unless-pays you (cost (discard _ (cards-in you hand land))) (sacrifice this))))

@@ -5,5 +5,5 @@
   (subtypes crab)
   (pt 0 3)
   ; Landfall — Whenever a land you control enters, each opponent mills three cards.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (together (for-each p (opponents) (mill p 3)))))

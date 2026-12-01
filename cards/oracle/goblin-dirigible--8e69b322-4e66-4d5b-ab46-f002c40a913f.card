@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; This creature doesn't untap during your untap step.
-  (static (forbid (untaps u (is this) :untap-step)))
+  (static (forbid (untaps _ (is this) :untap-step)))
   ; At the beginning of your upkeep, you may pay {4}. If you do, untap this creature.
   (triggered (step-begins upkeep :of you)
     (as paid (pay (cost {4}) :by you :optional))

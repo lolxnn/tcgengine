@@ -5,4 +5,4 @@
   (subtypes gnome)
   (pt 1 3)
   ; Sacrifice this creature: You gain 3 life.
-  (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 3)))
+  (activated (cost (sacrifice _ (permanents (is this)))) (gain-life you 3)))

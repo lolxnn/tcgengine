@@ -5,6 +5,6 @@
   ; Draw three cards. Then discard two cards unless you discard an artifact card.
   (spell
     (draw you 3)
-    (unless-pays you (cost (discard d (cards-in you hand artifact)))
+    (unless-pays you (cost (discard _ (cards-in you hand artifact)))
       (choose c (cards-in you hand) :by you :count 2)
       (discard c))))

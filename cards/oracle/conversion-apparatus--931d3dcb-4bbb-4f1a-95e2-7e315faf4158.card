@@ -7,4 +7,4 @@
   ; {3}, {T}: You get {E}{E}{E} (three energy counters).
   (activated (cost {3} (tap)) (put-counters you energy 3))
   ; {T}, Pay {E}{E}{E}: Add three mana in any combination of colors.
-  (activated (cost (tap) (pay-energy 3)) (for-each i 3 (add-mana you (one-of W U B R G)))))
+  (activated (cost (tap) (pay-energy 3)) (for-each _ 3 (add-mana you (one-of W U B R G)))))

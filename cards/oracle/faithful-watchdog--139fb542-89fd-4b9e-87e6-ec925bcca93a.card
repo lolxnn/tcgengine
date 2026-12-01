@@ -7,4 +7,4 @@
   ; Vigilance
   (keyword vigilance)
   ; This creature enters with three +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 3)))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 3)))))

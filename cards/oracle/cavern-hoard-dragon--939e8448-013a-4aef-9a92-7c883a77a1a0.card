@@ -13,5 +13,5 @@
   (keyword trample)
   (keyword haste)
   ; Whenever this creature deals combat damage to a player, you create a Treasure token for each artifact that player controls.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (create-treasures (count (permanents (and artifact (controlled-by p)))))))

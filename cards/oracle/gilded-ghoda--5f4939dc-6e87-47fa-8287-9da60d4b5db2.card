@@ -5,6 +5,6 @@
   (subtypes horse mount)
   (pt 2 2)
   ; Whenever this creature attacks while saddled, create a Treasure token.
-  (triggered (attacks x (and (is this) saddled)) (create-treasures 1))
+  (triggered (attacks _ (and (is this) saddled)) (create-treasures 1))
   ; Saddle 1
   (keyword saddle 1))

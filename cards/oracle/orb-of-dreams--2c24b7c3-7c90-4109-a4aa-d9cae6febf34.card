@@ -3,4 +3,4 @@
   (cost {3})
   (types artifact)
   ; Permanents enter tapped.
-  (static (replace (enters h any) (modify tapped))))
+  (static (replace (enters _ any) (modify tapped))))

@@ -3,10 +3,10 @@
   (cost {2})
   (types artifact)
   ; {T}, Discard a card: Up to one target creature can't be blocked this turn.
-  (activated (cost (tap) (discard d (cards-in you hand)))
+  (activated (cost (tap) (discard _ (cards-in you hand)))
     (target t creature-permanent :up-to 1)
     (effect :end-of-turn (affect t (unblockable))))
   ; Whenever this artifact becomes untapped, you may pay {2}. If you do, draw a card.
-  (triggered (untaps u (is this))
+  (triggered (untaps _ (is this))
     (as paid (pay (cost {2}) :by you :optional))
     (if paid (draw you 1))))

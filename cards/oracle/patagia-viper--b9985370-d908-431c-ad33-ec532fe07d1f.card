@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, create two 1/1 green and blue Snake creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2 (token "Snake" (types creature) (subtypes snake) (colors green blue) (pt 1 1))))
   ; When this creature enters, sacrifice it unless {U} was spent to cast it.
-  (triggered (enters x (is this)) (if (= (mana-spent this blue) 0) (sacrifice this))))
+  (triggered (enters _ (is this)) (if (= (mana-spent this blue) 0) (sacrifice this))))

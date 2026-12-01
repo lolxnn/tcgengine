@@ -3,7 +3,7 @@
   (types land)
   ; This land enters tapped unless you control a Mountain.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and (subtype mountain) (controlled-by you)))))
       (modify tapped)))
   ; {T}: Add {R}.

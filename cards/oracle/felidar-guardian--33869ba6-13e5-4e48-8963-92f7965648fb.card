@@ -5,7 +5,7 @@
   (subtypes cat beast)
   (pt 1 4)
   ; When this creature enters, you may exile another target permanent you control, then return that card to the battlefield under its owner's control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and other (controlled-by you))))
     (may :by you
       (as e (exile t))

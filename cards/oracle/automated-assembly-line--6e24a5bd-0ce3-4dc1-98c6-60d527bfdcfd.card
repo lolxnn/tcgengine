@@ -3,8 +3,8 @@
   (cost {1}{W})
   (types artifact)
   ; Whenever one or more artifact creatures you control deal combat damage to a player, you get {E} (an energy counter).
-  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you)))
-        :to-player (p (players))
+  (triggered (one-or-more (dealt-damage :source (_ (and artifact creature (controlled-by you)))
+        :to-player (_ (players))
         :combat)
       :each-player)
     (put-counters you energy 1))

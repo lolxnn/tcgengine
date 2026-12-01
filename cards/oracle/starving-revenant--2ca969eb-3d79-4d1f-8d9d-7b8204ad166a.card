@@ -6,7 +6,7 @@
   (pt 4 4)
   ; When this creature enters, surveil 2. Then for each card you put on top of your library, you draw a card and you lose 3 life.
   ; (Surveil 2 written out as the prelude's surveil (701.25a) to count the cards put on top.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let cs (top-of-library you 2))
     (look-at you cs)
     (choose gone cs :by you :up-to 2 :hidden)
@@ -16,7 +16,7 @@
     (let n (count top))
     (move top :to library)
     (keyword-action you surveil)
-    (for-each i n
+    (for-each _ n
       (draw you 1)
       (lose-life you 3)))
   ; Descend 8 — Whenever you draw a card, if there are eight or more permanent cards in your graveyard, target opponent loses 1 life and you gain 1 life.

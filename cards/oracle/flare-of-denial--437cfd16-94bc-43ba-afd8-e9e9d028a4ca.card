@@ -7,7 +7,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (sacrifice s (permanents (and creature (not token) (color blue) (controlled-by you))))))))
+        (cost (sacrifice _ (permanents (and creature (not token) (color blue) (controlled-by you))))))))
   ; Counter target spell.
   (spell
     (target s (spells))

@@ -9,6 +9,6 @@
   (keyword trample)
   ; Landfall — Whenever a land you control enters, double Tifa Lockhart's power until end of turn.
   ; (701.10b: +X/+0, X its power as the ability resolves.)
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (let n (power this))
     (effect :end-of-turn (affect this (modify-pt n 0)))))

@@ -7,7 +7,7 @@
   ; Vigilance (Attacking doesn't cause this creature to tap.)
   (keyword vigilance)
   ; When this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (search c you library (and land (supertype basic)) 1)
     (move c :to battlefield :tapped)
     (shuffle you))

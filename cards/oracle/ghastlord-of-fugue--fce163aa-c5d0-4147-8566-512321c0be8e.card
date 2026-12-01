@@ -7,7 +7,7 @@
   ; This creature can't be blocked.
   (static (affect this (unblockable)))
   ; Whenever this creature deals combat damage to a player, that player reveals their hand. You choose a card from it. That player exiles that card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (reveal (cards-in p hand))
     (choose c (cards-in p hand) :by you)
     (exile c)))

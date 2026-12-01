@@ -6,7 +6,7 @@
   (pt 4 4)
   ; Whenever this creature blocks or becomes blocked by a creature with power 1 or less, destroy this creature at end of combat.
   ; The other creature's power is checked only as it blocks or becomes blocked (ruling): in the pattern.
-  (triggered (blocks b (is this) :attacker (a (and creature (power <= 1))))
+  (triggered (blocks _ (is this) :attacker (_ (and creature (power <= 1))))
     (delayed (step-begins end-of-combat) :once (destroy this)))
-  (triggered (blocked-by a (is this) :blocker (b (and creature (power <= 1))))
+  (triggered (blocked-by _ (is this) :blocker (_ (and creature (power <= 1))))
     (delayed (step-begins end-of-combat) :once (destroy this))))

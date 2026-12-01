@@ -4,7 +4,7 @@
   (supertypes legendary)
   (types enchantment)
   ; When Growing Rites of Itlimoc enters, look at the top four cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let top (top-of-library you 4))
     (look-at you top)
     (choose c (objects library (and (is top) creature)) :by you :up-to 1)

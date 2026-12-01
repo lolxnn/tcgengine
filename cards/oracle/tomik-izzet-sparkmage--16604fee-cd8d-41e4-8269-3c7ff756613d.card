@@ -9,11 +9,11 @@
   (keyword prowess)
   ; If a source you control would deal noncombat damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
   (static
-    (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+    (replace (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat
         :amount n)
       (modify (amount (+ n 1)))))
   (static
-    (replace (dealt-damage :source (s (controlled-by you))
-        :to-object (o (controlled-by (opponents)))
+    (replace (dealt-damage :source (_ (controlled-by you))
+        :to-object (_ (controlled-by (opponents)))
         :noncombat :amount n)
       (modify (amount (+ n 1))))))

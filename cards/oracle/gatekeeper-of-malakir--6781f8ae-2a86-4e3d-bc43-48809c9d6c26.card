@@ -7,7 +7,7 @@
   ; Kicker {B}
   (keyword kicker {B})
   ; When this creature enters, if it was kicked, target player sacrifices a creature of their choice.
-  (triggered (enters x (is this)) :if (kicked)
+  (triggered (enters _ (is this)) :if (kicked)
     (target p (players))
     (choose c (permanents (and creature (controlled-by p))) :by p)
     (sacrifice c)))

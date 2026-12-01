@@ -4,4 +4,4 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {X}{X}, {T}, Sacrifice this land: Create X Treasure tokens.
-  (activated (cost {X}{X} (tap) (sacrifice s (permanents (is this)))) (create-treasures x)))
+  (activated (cost {X}{X} (tap) (sacrifice _ (permanents (is this)))) (create-treasures x)))

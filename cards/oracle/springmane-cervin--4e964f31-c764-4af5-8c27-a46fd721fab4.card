@@ -5,4 +5,4 @@
   (subtypes elk)
   (pt 3 2)
   ; When this creature enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2)))
+  (triggered (enters _ (is this)) (gain-life you 2)))

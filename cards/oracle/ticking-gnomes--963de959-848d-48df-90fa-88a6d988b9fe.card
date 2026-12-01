@@ -7,6 +7,6 @@
   ; Echo {3}
   (keyword echo (cost {3}))
   ; Sacrifice this creature: It deals 1 damage to any target.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t any-target)
     (damage this 1 t)))

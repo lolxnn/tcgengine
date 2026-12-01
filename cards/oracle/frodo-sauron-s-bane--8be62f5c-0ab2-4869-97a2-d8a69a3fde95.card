@@ -18,6 +18,6 @@
     (if (holds this (subtype scout))
       (effect :forever
         (affect this (set-subtypes halfling rogue)
-          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+          (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (players))
                 :combat)
               (if (>= (ring-temptations) 4) (lose-game p) :else (the-ring-tempts-you)))))))))

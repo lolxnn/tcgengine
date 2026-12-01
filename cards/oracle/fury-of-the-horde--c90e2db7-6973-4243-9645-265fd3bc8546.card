@@ -7,10 +7,10 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (exile-from e (cards-in you hand (and (color red) (not (is this)))) :count 2)))))
+        (cost (exile-from _ (cards-in you hand (and (color red) (not (is this)))) :count 2)))))
   ; Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.
   ; (The phases are added only if it resolves during a main phase: ruling.)
   (spell
     (together
-      (for-each c (permanents creature) (if (> (this-turn (attacks a (is c))) 0) (untap c))))
+      (for-each c (permanents creature) (if (> (this-turn (attacks _ (is c))) 0) (untap c))))
     (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main))))

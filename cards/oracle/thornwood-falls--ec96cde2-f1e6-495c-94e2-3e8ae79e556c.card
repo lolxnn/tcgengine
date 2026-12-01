@@ -2,8 +2,8 @@
   (oracle-id "ec96cde2-f1e6-495c-94e2-3e8ae79e556c")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, you gain 1 life.
-  (triggered (enters x (is this)) (gain-life you 1))
+  (triggered (enters _ (is this)) (gain-life you 1))
   ; {T}: Add {G} or {U}.
   (activated (cost (tap)) (add-mana you (one-of G U))))

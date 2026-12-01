@@ -7,5 +7,5 @@
   ; This creature can't block.
   (static (affect this (cant-block)))
   ; Sacrifice a creature: Put a +1/+1 counter on this creature.
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you)))))
     (put-counters this +1/+1 1)))

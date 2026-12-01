@@ -7,6 +7,6 @@
   ; Flying
   ; Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, draw three cards.
   (keyword flying)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
     (if paid (draw you 3))))

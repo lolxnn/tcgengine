@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. At the beginning of your next end step, exile it.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target c (cards-in (opponents) graveyard creature))
     (as e (move c :to battlefield :under you))
     (effect :forever (affect e (add-ability (keyword haste))))

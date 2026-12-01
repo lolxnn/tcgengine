@@ -8,4 +8,4 @@
     (exile t)
     (if (was t creature) (gain-life you 3) :else (draw you 1)))
   ; Escape—{3}{B}, Exile five other cards from your graveyard.
-  (keyword escape (cost {3}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))
+  (keyword escape (cost {3}{B} (exile-from _ (cards-in you graveyard (not (is this))) :count 5))))

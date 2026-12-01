@@ -7,7 +7,7 @@
   ; Ward—Pay 2 life.
   (keyword ward (cost (pay-life 2)))
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Awaken the Ages"
     (cost {5}{R})
     (types sorcery)

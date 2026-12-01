@@ -3,11 +3,11 @@
   (cost {2}{W}{W})
   (types enchantment)
   ; As this enchantment enters, note your life total.
-  (static (replace (enters h (is this)) (as-enters (remember (life you)))))
+  (static (replace (enters _ (is this)) (as-enters (remember (life you)))))
   ; At the beginning of your upkeep, draw a card if your life total is greater than or equal to the last noted life total for this enchantment. Then note your life total.
   ; (Noted as the ability resolves even if no card is drawn, ruling 2021-09-24.)
   (triggered (step-begins upkeep :of you)
     (if (>= (life you) (chosen)) (draw you 1))
     (remember (life you)))
   ; Whenever you cast a white spell, you gain 1 life.
-  (triggered (casts s (color white) :by you) (gain-life you 1)))
+  (triggered (casts _ (color white) :by you) (gain-life you 1)))

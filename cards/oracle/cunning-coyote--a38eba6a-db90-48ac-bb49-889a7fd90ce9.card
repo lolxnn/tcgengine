@@ -7,7 +7,7 @@
   ; Haste
   (keyword haste)
   ; When this creature enters, another target creature you control gets +1/+1 and gains haste until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature other (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword haste)))))
   ; Plot {1}{R}

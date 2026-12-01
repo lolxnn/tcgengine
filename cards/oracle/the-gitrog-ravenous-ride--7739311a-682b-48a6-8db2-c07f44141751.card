@@ -9,7 +9,7 @@
   (keyword trample)
   (keyword haste)
   ; Whenever The Gitrog deals combat damage to a player, you may sacrifice a creature that saddled it this turn. If you do, draw X cards, then put up to X land cards from your hand onto the battlefield tapped, where X is the sacrificed creature's power.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (choose cs (permanents (and creature (controlled-by you) (is (saddlers this))))
       :by you :up-to 1)
     (for-each c cs

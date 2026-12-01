@@ -7,6 +7,6 @@
   (keyword flying)
   ; Landfall — Whenever a land you control enters, you may gain control of target creature for as
   ; long as you control this creature.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (target t creature-permanent)
     (may :by you (effect (:while (holds this (controlled-by you))) (affect t (control you))))))

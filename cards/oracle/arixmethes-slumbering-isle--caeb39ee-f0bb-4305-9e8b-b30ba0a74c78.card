@@ -6,10 +6,10 @@
   (subtypes kraken)
   (pt 12 12)
   ; Arixmethes enters tapped with five slumber counters on it.
-  (static (replace (enters h (is this)) (modify tapped (with-counters slumber 5))))
+  (static (replace (enters _ (is this)) (modify tapped (with-counters slumber 5))))
   ; As long as Arixmethes has a slumber counter on it, it's a land. (It's not a creature.)
   (static :if (>= (counters this slumber) 1) (affect this (set-types land)))
   ; Whenever you cast a spell, you may remove a slumber counter from Arixmethes.
-  (triggered (casts s any :by you) (may :by you (remove-counters this slumber 1)))
+  (triggered (casts _ any :by you) (may :by you (remove-counters this slumber 1)))
   ; {T}: Add {G}{U}.
   (activated (cost (tap)) (add-mana you {G}{U})))

@@ -8,13 +8,13 @@
   ; Flying
   (keyword flying)
   ; Whenever Korvold enters or attacks, sacrifice another permanent.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (permanents (and other (controlled-by you))) :by you)
     (sacrifice c))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (choose c (permanents (and other (controlled-by you))) :by you)
     (sacrifice c))
   ; Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card.
-  (triggered (sacrificed s (controlled-by you))
+  (triggered (sacrificed _ (controlled-by you))
     (put-counters this +1/+1 1)
     (draw you 1)))

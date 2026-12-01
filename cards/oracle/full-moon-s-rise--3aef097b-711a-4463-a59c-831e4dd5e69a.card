@@ -8,5 +8,5 @@
       (modify-pt 1 0)
       (add-ability (keyword trample))))
   ; Sacrifice this enchantment: Regenerate all Werewolf creatures you control.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (for-each w (permanents (and creature (subtype werewolf) (controlled-by you))) (regenerate w))))

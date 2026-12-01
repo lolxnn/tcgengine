@@ -5,6 +5,6 @@
   (subtypes wolf)
   (pt 3 3)
   ; When this creature enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Foretell {1}{G}
   (keyword foretell (cost {1}{G})))

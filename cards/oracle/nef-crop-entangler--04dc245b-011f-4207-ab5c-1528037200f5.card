@@ -8,5 +8,5 @@
   (keyword trample)
   ; You may exert this creature as it attacks. When you do, it gets +1/+2 until end of turn.
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert)
+  (triggered (performs _ (is this) :action exert)
     (effect :end-of-turn (affect this (modify-pt 1 2)))))

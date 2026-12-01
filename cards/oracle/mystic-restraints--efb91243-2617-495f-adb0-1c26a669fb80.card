@@ -8,6 +8,6 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, tap enchanted creature.
-  (triggered (enters x (is this)) (tap (enchanted)))
+  (triggered (enters _ (is this)) (tap (enchanted)))
   ; Enchanted creature doesn't untap during its controller's untap step.
-  (static (forbid (untaps u (is (enchanted)) :untap-step))))
+  (static (forbid (untaps _ (is (enchanted)) :untap-step))))

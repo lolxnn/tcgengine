@@ -2,8 +2,8 @@
   (oracle-id "0b504dc6-61cc-4a72-907c-145fa4c72466")
   (types land)
   ; When this land enters, you gain 1 life.
-  (triggered (enters x (is this)) (gain-life you 1))
+  (triggered (enters _ (is this)) (gain-life you 1))
   ; Whenever an Angel you control enters, you gain 1 life.
-  (triggered (enters x (and (subtype angel) (controlled-by you))) (gain-life you 1))
+  (triggered (enters _ (and (subtype angel) (controlled-by you))) (gain-life you 1))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C})))

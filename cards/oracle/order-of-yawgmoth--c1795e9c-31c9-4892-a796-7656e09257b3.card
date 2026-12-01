@@ -7,6 +7,6 @@
   ; Fear
   (keyword fear)
   ; Whenever this creature deals damage to a player, that player discards a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)))
     (choose d (cards-in p hand) :by p :hidden)
     (discard d)))

@@ -5,7 +5,7 @@
   (subtypes cat beast mount)
   (pt 3 1)
   ; Whenever this creature attacks while saddled, it gains first strike until end of turn. Scry 1.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (effect :end-of-turn (affect this (add-ability (keyword first-strike))))
     (scry you 1))
   ; Saddle 2

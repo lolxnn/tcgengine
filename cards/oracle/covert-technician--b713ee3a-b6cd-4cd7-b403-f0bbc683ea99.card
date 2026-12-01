@@ -7,6 +7,6 @@
   ; Ninjutsu {1}{U}
   (keyword ninjutsu {1}{U})
   ; Whenever this creature deals combat damage to a player, you may put an artifact card with mana value less than or equal to that damage from your hand onto the battlefield.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (choose c (cards-in you hand (and artifact (mana-value <= n))) :by you :up-to 1)
     (move c :to battlefield)))

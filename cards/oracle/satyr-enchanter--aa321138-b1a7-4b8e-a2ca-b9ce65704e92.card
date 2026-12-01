@@ -5,4 +5,4 @@
   (subtypes satyr druid)
   (pt 2 2)
   ; Whenever you cast an enchantment spell, draw a card.
-  (triggered (casts s enchantment :by you) (draw you 1)))
+  (triggered (casts _ enchantment :by you) (draw you 1)))

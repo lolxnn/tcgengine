@@ -6,7 +6,7 @@
   (subtypes avatar horror)
   (pt 9 9)
   ; When you cast this spell, amass Orcs 5, mill five cards, then return a creature card from your graveyard to the battlefield.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (amass you orc 5)
     (mill you 5)
     (choose c (cards-in you graveyard creature) :by you)
@@ -14,4 +14,4 @@
   ; Trample
   (keyword trample)
   ; Whenever a commander an opponent controls dies, the Ring tempts you.
-  (triggered (dies x (and commander (controlled-by (opponents)))) (the-ring-tempts-you)))
+  (triggered (dies _ (and commander (controlled-by (opponents)))) (the-ring-tempts-you)))

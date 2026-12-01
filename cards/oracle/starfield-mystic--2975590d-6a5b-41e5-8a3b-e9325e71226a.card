@@ -7,5 +7,5 @@
   ; Enchantment spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell enchantment (controlled-by you)) 1))
   ; Whenever an enchantment you control is put into a graveyard from the battlefield, put a +1/+1 counter on this creature.
-  (triggered (moves x (and enchantment (controlled-by you)) :from battlefield :to graveyard)
+  (triggered (moves _ (and enchantment (controlled-by you)) :from battlefield :to graveyard)
     (put-counters this +1/+1 1)))

@@ -5,7 +5,7 @@
   (subtypes ogre rogue)
   (pt 3 3)
   ; Whenever another nontoken creature dies, you may create a 1/1 black Rat creature token.
-  (triggered (dies d (and creature other (not token)))
+  (triggered (dies _ (and creature other (not token)))
     (may :by you
       (create-tokens 1 (token "Rat" (types creature) (subtypes rat) (colors black) (pt 1 1)))))
   ; Rats you control have deathtouch.

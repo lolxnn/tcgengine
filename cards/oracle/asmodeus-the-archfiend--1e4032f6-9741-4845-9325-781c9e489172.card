@@ -6,7 +6,7 @@
   (subtypes devil god)
   (pt 6 6)
   ; Binding Contract — If you would draw a card, exile the top card of your library face down instead.
-  (static (replace (draws p you) (instead (exile-linked (top-of-library you 1) :face-down))))
+  (static (replace (draws you) (instead (exile-linked (top-of-library you 1) :face-down))))
   ; {B}{B}{B}: Draw seven cards.
   (activated (cost {B}{B}{B}) (draw you 7))
   ; {B}: Return all cards exiled with Asmodeus to their owner's hand and you lose that much life.

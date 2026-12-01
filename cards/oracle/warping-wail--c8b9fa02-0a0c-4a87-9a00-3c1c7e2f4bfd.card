@@ -19,4 +19,4 @@
             (types creature)
             (subtypes eldrazi scion)
             (pt 1 1)
-            (activated (cost (sacrifice c (permanents (is this)))) (add-mana you {C}))))))))
+            (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C}))))))))

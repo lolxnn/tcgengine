@@ -6,9 +6,9 @@
   ; Flash
   (keyword flash)
   ; When this Equipment enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; When this Equipment enters, attach it to target creature you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (attach this t))
   ; Equipped creature gets +2/+0.

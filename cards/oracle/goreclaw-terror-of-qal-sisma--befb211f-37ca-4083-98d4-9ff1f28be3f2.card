@@ -8,7 +8,7 @@
   ; Creature spells you cast with power 4 or greater cost {2} less to cast.
   (static (cost-reduction (and spell creature (controlled-by you) (power >= 4)) 2))
   ; Whenever Goreclaw attacks, each creature you control with power 4 or greater gets +1/+1 and gains trample until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you) (power >= 4)))
         (modify-pt 1 1)

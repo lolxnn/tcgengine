@@ -7,12 +7,12 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you may cast target instant, sorcery, or artifact card from your graveyard without paying its mana cost. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard (or instant sorcery artifact)))
     (may :by you
       ; (The card's types are read before it's cast: the card leaves the graveyard as it's cast.)
       (if (holds t (or instant sorcery))
         (together
           (as s (play-free t))
-          (effect :forever (replace (moves h (is s) :to graveyard) (modify (to exile)))))
+          (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile)))))
         :else (play-free t)))))

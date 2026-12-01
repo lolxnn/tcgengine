@@ -5,4 +5,4 @@
   (subtypes merfolk shaman)
   (pt 1 1)
   ; Whenever you cast a noncreature spell, put a +1/+1 counter on this creature.
-  (triggered (casts s (not creature) :by you) (put-counters this +1/+1 1)))
+  (triggered (casts _ (not creature) :by you) (put-counters this +1/+1 1)))

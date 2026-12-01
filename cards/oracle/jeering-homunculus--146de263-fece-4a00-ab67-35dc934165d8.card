@@ -5,6 +5,6 @@
   (subtypes homunculus)
   (pt 0 4)
   ; When this creature enters, you may goad target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents creature))
     (may :by you (goad t))))

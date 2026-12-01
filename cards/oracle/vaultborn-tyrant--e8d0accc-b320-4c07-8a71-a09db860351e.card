@@ -7,9 +7,9 @@
   ; Trample
   (keyword trample)
   ; Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.
-  (triggered (enters x (or (is this) (and creature (controlled-by you) (power >= 4))))
+  (triggered (enters _ (or (is this) (and creature (controlled-by you) (power >= 4))))
     (gain-life you 3)
     (draw you 1))
   ; When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.
-  (triggered (dies x (is this)) :if (not (was this token))
+  (triggered (dies _ (is this)) :if (not (was this token))
     (create-token-copy this :except ((add-types artifact)))))

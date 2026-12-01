@@ -13,6 +13,6 @@
   (back-face "Sanguine Morass"
     (types land)
     ; This land enters tapped.
-    (static (replace (enters x (is this)) (modify tapped)))
+    (static (replace (enters _ (is this)) (modify tapped)))
     ; {T}: Add {B} or {R}.
     (activated (cost (tap)) (add-mana you (one-of B R)))))

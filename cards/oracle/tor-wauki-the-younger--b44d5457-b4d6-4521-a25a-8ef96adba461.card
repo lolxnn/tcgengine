@@ -11,9 +11,9 @@
   ; If another source you control would deal noncombat damage to a permanent or player, it deals that
   ; much damage plus 1 to that permanent or player instead.
   (static
-    (replace (dealt-damage :source (s (and other (controlled-by you))) :noncombat :amount n)
+    (replace (dealt-damage :source (_ (and other (controlled-by you))) :noncombat :amount n)
       (modify (amount (+ n 1)))))
   ; Whenever you cast an instant or sorcery spell, Tor Wauki deals 2 damage to any target.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (target t any-target)
     (damage this 2 t)))

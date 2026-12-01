@@ -6,4 +6,4 @@
   (subtypes human rebel)
   (pt 2 2)
   ; Prevent all damage that would be dealt to Cho-Manno.
-  (static (prevent (dealt-damage :to-object (o (is this))))))
+  (static (prevent (dealt-damage :to-object (_ (is this))))))

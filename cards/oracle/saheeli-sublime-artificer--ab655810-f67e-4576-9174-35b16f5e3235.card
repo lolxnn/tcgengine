@@ -6,7 +6,7 @@
   (subtypes saheeli)
   (loyalty 5)
   ; Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.
-  (triggered (casts s (not creature) :by you)
+  (triggered (casts _ (not creature) :by you)
     (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))
   ; −2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.
   (loyalty-ability -2

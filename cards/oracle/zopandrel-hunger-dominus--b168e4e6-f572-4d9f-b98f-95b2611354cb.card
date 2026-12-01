@@ -17,5 +17,5 @@
         (effect :end-of-turn (affect c (modify-pt p q))))))
   ; {G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel.
   (activated (cost {G/P}{G/P}
-      (sacrifice s (permanents (and creature other (controlled-by you))) :count 2))
+      (sacrifice _ (permanents (and creature other (controlled-by you))) :count 2))
     (put-counters this indestructible 1)))

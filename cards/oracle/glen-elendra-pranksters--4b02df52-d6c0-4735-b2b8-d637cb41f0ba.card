@@ -9,6 +9,6 @@
   ; Whenever you cast a spell during an opponent's turn, you may return target creature you control to its owner's hand.
   ; (Every other player is an opponent: an opponent's turn is a turn that isn't yours. The turn
   ; can't change while the trigger waits on the stack, so the 603.4 recheck changes nothing.)
-  (triggered (casts s any :by you) :if (not (your-turn))
+  (triggered (casts _ any :by you) :if (not (your-turn))
     (target t (permanents (and creature (controlled-by you))))
     (may :by you (move t :to hand))))

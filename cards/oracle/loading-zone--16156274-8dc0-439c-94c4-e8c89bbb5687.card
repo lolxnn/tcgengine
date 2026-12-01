@@ -4,7 +4,7 @@
   (types enchantment)
   ; If one or more counters would be put on a creature, Spacecraft, or Planet you control, twice that many of each of those kinds of counters are put on it instead.
   (static
-    (replace (counters-put x
+    (replace (counters-put _
         (and (or creature (subtype spacecraft) (subtype planet)) (controlled-by you))
         :amount n)
       (modify (amount (* 2 n)))))

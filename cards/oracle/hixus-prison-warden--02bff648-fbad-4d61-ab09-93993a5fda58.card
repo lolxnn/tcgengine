@@ -9,6 +9,6 @@
   (keyword flash)
   ; Whenever a creature deals combat damage to you, if Hixus entered this turn, exile that creature until Hixus leaves the battlefield.
   ; (If Hixus has left when it resolves, the intervening "if" fails and nothing is exiled, ruling.)
-  (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
+  (triggered (dealt-damage :source (s creature) :to-player (_ you) :combat)
     :if (holds this (arrived-this-turn))
     (exile-until s)))

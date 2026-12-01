@@ -6,7 +6,7 @@
   (subtypes human warrior hero)
   (pt 3 3)
   ; Whenever Black Panther is dealt damage, he deals that much damage to any other target.
-  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n)
     (target t (players-or (permanents (and (or creature planeswalker battle) other))))
     (damage this n t))
   ; Power-up — {5}{W}{W}: Put two +1/+1 counters on Black Panther. Other creatures you control get +2/+2 until end of turn. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)

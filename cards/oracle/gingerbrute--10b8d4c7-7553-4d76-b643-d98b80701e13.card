@@ -9,4 +9,4 @@
   ; {1}: This creature can't be blocked this turn except by creatures with haste.
   (activated (cost {1}) (effect :end-of-turn (affect this (block-restriction (has haste)))))
   ; {2}, {T}, Sacrifice this creature: You gain 3 life.
-  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3)))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this)))) (gain-life you 3)))

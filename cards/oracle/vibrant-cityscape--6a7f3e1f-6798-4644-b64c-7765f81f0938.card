@@ -2,7 +2,7 @@
   (oracle-id "6a7f3e1f-6798-4644-b64c-7765f81f0938")
   (types land)
   ; {T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (search c you library (and land (supertype basic)) 1)
     (move c :to battlefield :tapped)
     (shuffle you)))

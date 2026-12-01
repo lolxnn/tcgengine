@@ -3,7 +3,7 @@
   (cost {4})
   (types artifact)
   ; Imprint — When this artifact enters, you may exile an artifact card from your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (cards-in you hand artifact) :by you :up-to 1)
     (exile-linked c))
   ; {X}, {T}: Create a token that's a copy of the exiled card. X is the mana value of that card.

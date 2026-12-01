@@ -6,10 +6,10 @@
   ; When this Equipment enters, attach it to target creature you control.
   ; Equipped creature gets +3/+1.
   ; Equip—Sacrifice an artifact.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (attach this t))
   (static (affect (enchanted) (modify-pt 3 1)))
-  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you))))) :sorcery
+  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you))))) :sorcery
     (target t (permanents (and creature (controlled-by you))))
     (attach this t)))

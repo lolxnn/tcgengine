@@ -7,4 +7,4 @@
   ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
   ; When this creature attacks, sacrifice it at end of combat.
   (keyword trample)
-  (triggered (attacks x (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this))))
+  (triggered (attacks _ (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this))))

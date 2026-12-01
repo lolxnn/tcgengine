@@ -9,7 +9,7 @@
   ; If damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.
   ; (Damage that can't be prevented isn't prevented (615.12): no damage was prevented this way, so the reflexive ability doesn't trigger.)
   (static
-    (prevent (dealt-damage :to-object (o (is this)) :amount n)
+    (prevent (dealt-damage :to-object (_ (is this)))
       :then (if (> prevented 0)
         (reflexive (target t (players-or (permanents (and (or creature planeswalker battle) other))))
           (damage this prevented t))))))

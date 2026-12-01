@@ -7,12 +7,12 @@
   (pt 3 3)
   ; Whenever a source you control deals damage to you, Daredevil deals that much damage to target
   ; opponent.
-  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p you) :amount n)
+  (triggered (dealt-damage :source (_ (controlled-by you)) :to-player (_ you) :amount n)
     (target o (opponents))
     (damage this n o))
   ; Whenever Daredevil attacks, exile the top card of your library. Daredevil deals damage to you
   ; equal to that card's mana value. You may play it this turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as e (exile (top-of-library you 1)))
     (damage this (sum-over c e (mana-value c)) you)
     (effect :end-of-turn (affect e (may-play)))))

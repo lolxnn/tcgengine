@@ -9,7 +9,7 @@
   (keyword menace)
   (keyword toxic 1)
   ; When Vishgraz enters, create three 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and "This token can't block."
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 3
       (token "Phyrexian Mite"
         (types artifact creature)

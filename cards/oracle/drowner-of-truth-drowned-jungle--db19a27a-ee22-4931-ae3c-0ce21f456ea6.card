@@ -15,10 +15,10 @@
         (types creature)
         (subtypes eldrazi spawn)
         (pt 0 1)
-        (activated (cost (sacrifice t (permanents (is this)))) (add-mana you {C})))))
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))
   (back-face "Drowned Jungle"
     (types land)
     ; This land enters tapped.
-    (static (replace (enters x (is this)) (modify tapped)))
+    (static (replace (enters _ (is this)) (modify tapped)))
     ; {T}: Add {G} or {U}.
     (activated (cost (tap)) (add-mana you (one-of G U)))))

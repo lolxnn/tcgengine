@@ -7,9 +7,9 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 3))
+  (triggered (enters _ (is this)) (put-counters you energy 3))
   ; Whenever you attack, you may pay {E}{E}. When you do, target creature you control gains lifelink until end of turn.
-  (triggered (one-or-more (attacks x (controlled-by you)))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
     (as paid (pay (cost (pay-energy 2)) :by you :optional))
     (if paid
       (reflexive (target t (permanents (and creature (controlled-by you))))

@@ -4,6 +4,6 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}, Sacrifice this land: Destroy target land.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents land))
     (destroy t)))

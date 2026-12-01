@@ -3,9 +3,9 @@
   (cost {3})
   (types artifact)
   ; This artifact enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this artifact enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; {T}, Pay {E}: Tap target creature or planeswalker. Its activated abilities can't be activated this turn.
   (activated (cost (tap) (pay-energy 1))
     (target t (permanents (or creature planeswalker)))

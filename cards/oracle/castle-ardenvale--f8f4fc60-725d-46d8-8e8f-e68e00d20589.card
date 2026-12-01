@@ -3,7 +3,7 @@
   (types land)
   ; This land enters tapped unless you control a Plains.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and (controlled-by you) (subtype plains)))))
       (modify tapped)))
   ; {T}: Add {W}.

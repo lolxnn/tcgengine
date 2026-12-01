@@ -5,7 +5,7 @@
   (subtypes zombie)
   (pt 3 3)
   ; Sacrifice two lands: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control a Swamp.
-  (activated (cost (sacrifice s (permanents (and land (controlled-by you))) :count 2))
+  (activated (cost (sacrifice _ (permanents (and land (controlled-by you))) :count 2))
     :zone graveyard
     :if (and (your-turn)
       (during upkeep)

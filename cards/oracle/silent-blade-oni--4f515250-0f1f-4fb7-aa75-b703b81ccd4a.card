@@ -7,7 +7,7 @@
   ; Ninjutsu {4}{U}{B} ({4}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
   (keyword ninjutsu {4}{U}{B})
   ; Whenever this creature deals combat damage to a player, look at that player's hand. You may cast a spell from among those cards without paying its mana cost.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (look-at you (cards-in p hand))
     (choose c (cards-in p hand (as-spell any)) :by you :up-to 1)
     (for-each o c (play-free o :as-spell any))))

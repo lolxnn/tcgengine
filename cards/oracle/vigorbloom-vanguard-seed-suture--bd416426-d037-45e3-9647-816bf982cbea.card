@@ -5,7 +5,7 @@
   (subtypes troll druid)
   (pt 2 2)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   ; Each creature you control with a +1/+1 counter on it has vigilance.
   (static
     (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))

@@ -5,10 +5,10 @@
   (subtypes zombie wizard)
   (pt 4 4)
   ; Whenever you discard a creature card, create a 2/2 black Zombie creature token.
-  (triggered (discarded d (and creature (owned-by you)))
+  (triggered (discarded _ (and creature (owned-by you)))
     (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
   ; Whenever you discard a land card, add {B}{B}.
   ; (A triggered ability, not a mana ability: it uses the stack, ruling.)
-  (triggered (discarded d (and land (owned-by you))) (add-mana you {B}{B}))
+  (triggered (discarded _ (and land (owned-by you))) (add-mana you {B}{B}))
   ; Whenever you discard a noncreature, nonland card, draw a card.
-  (triggered (discarded d (and (not creature) (not land) (owned-by you))) (draw you 1)))
+  (triggered (discarded _ (and (not creature) (not land) (owned-by you))) (draw you 1)))

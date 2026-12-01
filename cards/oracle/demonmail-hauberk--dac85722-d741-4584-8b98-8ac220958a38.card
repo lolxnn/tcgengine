@@ -6,6 +6,6 @@
   ; Equipped creature gets +4/+2.
   (static (affect (enchanted) (modify-pt 4 2)))
   ; Equip—Sacrifice a creature.
-  (activated (cost (sacrifice c (permanents (and creature (controlled-by you))))) :sorcery
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) :sorcery
     (target t (permanents (and creature (controlled-by you))))
     (attach this t)))

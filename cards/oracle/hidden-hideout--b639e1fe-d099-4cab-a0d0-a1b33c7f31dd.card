@@ -2,7 +2,7 @@
   (oracle-id "b639e1fe-d099-4cab-a0d0-a1b33c7f31dd")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add one mana of any color in your commander's color identity.
   (activated (cost (tap)) (add-mana you (one-of-identity you)))
   ; {2}, {T}: Target creature you control with a counter on it gains lifelink until end of turn.

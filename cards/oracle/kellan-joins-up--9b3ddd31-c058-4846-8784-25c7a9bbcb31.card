@@ -4,10 +4,10 @@
   (supertypes legendary)
   (types enchantment)
   ; When Kellan Joins Up enters, you may exile a nonland card with mana value 3 or less from your hand. If you do, it becomes plotted. (You may cast it as a sorcery on a later turn without paying its mana cost.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (cards-in you hand (and (not land) (mana-value <= 3))) :by you :up-to 1)
     (as e (move c :to exile))
     (plot e))
   ; Whenever a legendary creature you control enters, put a +1/+1 counter on each creature you control.
-  (triggered (enters x (and creature (supertype legendary) (controlled-by you)))
+  (triggered (enters _ (and creature (supertype legendary) (controlled-by you)))
     (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

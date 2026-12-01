@@ -5,7 +5,7 @@
   (subtypes human wizard)
   (pt 1 2)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Rejoinder"
     (cost {1}{W})
     (types sorcery)

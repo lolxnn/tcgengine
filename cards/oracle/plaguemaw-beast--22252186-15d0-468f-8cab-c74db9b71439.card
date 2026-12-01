@@ -5,5 +5,5 @@
   (subtypes phyrexian beast)
   (pt 4 3)
   ; {T}, Sacrifice a creature: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (activated (cost (tap) (sacrifice c (permanents (and creature (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and creature (controlled-by you)))))
     (proliferate you)))

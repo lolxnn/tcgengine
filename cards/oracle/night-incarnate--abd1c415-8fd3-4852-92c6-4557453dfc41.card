@@ -7,7 +7,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; When this creature leaves the battlefield, all creatures get -3/-3 until end of turn.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (effect :end-of-turn (affect (permanents creature) (modify-pt -3 -3))))
   ; Evoke {3}{B}
   (keyword evoke {3}{B}))

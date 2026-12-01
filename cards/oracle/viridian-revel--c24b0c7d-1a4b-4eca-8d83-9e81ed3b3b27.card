@@ -3,5 +3,5 @@
   (cost {1}{G}{G})
   (types enchantment)
   ; Whenever an artifact is put into an opponent's graveyard from the battlefield, you may draw a card.
-  (triggered (moves x (and artifact (owned-by (opponents))) :from battlefield :to graveyard)
+  (triggered (moves _ (and artifact (owned-by (opponents))) :from battlefield :to graveyard)
     (may :by you (draw you 1))))

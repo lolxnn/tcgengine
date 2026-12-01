@@ -4,5 +4,5 @@
   (types artifact)
   ; {T}, Sacrifice five artifacts: Take an extra turn after this one.
   ; (Time Sieve itself may be one of the five.)
-  (activated (cost (tap) (sacrifice s (permanents (and artifact (controlled-by you))) :count 5))
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you))) :count 5))
     (extra-turn you)))

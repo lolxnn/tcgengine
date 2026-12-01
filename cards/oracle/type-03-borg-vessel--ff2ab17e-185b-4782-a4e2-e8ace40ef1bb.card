@@ -14,5 +14,5 @@
     (affect this (add-types creature)
       (set-base-pt 5 5)
       (add-ability (keyword flying))
-      (add-ability (triggered (casts s any :by you)
+      (add-ability (triggered (casts _ any :by you)
           (create-tokens 1 (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1))))))))

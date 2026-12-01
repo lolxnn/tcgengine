@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 1 1)
   ; When this creature enters, sacrifice it unless an opponent was dealt damage this turn.
-  (triggered (enters x (is this))
-    (if (= (this-turn (dealt-damage :to-player (p (opponents)))) 0) (sacrifice this)))
+  (triggered (enters _ (is this))
+    (if (= (this-turn (dealt-damage :to-player (_ (opponents)))) 0) (sacrifice this)))
   ; Whenever an opponent is dealt damage, put that many +1/+1 counters on this creature.
-  (triggered (dealt-damage :to-player (p (opponents)) :amount n) (put-counters this +1/+1 n)))
+  (triggered (dealt-damage :to-player (_ (opponents)) :amount n) (put-counters this +1/+1 n)))

@@ -8,7 +8,7 @@
   ; Whenever enchanted creature attacks, reveal cards from the top of your library until you reveal an Aura card. You may put that card onto the battlefield. If you don't, put it into your hand. Put the rest on the bottom of your library in a random order.
   ; (303.4g, ruling: an Aura that can't be attached to anything stays in the library, and is
   ; then put into your hand.)
-  (triggered (attacks x (is (enchanted)))
+  (triggered (attacks _ (is (enchanted)))
     (let cs (library-until you (subtype aura)))
     (reveal cs)
     (let a (objects library (and (is cs) (subtype aura))))

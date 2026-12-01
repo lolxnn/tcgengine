@@ -4,9 +4,9 @@
   (types artifact)
   ; If a source an opponent controls would deal damage to you, prevent 1 of that damage.
   (static
-    (prevent (dealt-damage :source (d (controlled-by (opponents))) :to-player (p you)) :amount 1))
+    (prevent (dealt-damage :source (_ (controlled-by (opponents))) :to-player (_ you)) :amount 1))
   ; {2}, {T}, Sacrifice this artifact: You may sacrifice a creature. If you do, return that card to the battlefield under its owner's control with three +1/+1 counters on it and you become the monarch.
-  (activated (cost {2} (tap) (sacrifice h (permanents (is this))))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
     (as paid
       (pay (cost (sacrifice c (permanents (and creature (controlled-by you))))) :by you :optional))
     (if paid

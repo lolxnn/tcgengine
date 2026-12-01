@@ -7,7 +7,7 @@
   ; Flash
   (keyword flash)
   ; When this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (spells (or instant sorcery)))
     (as c (copy-spell t))
     (choose-new-targets c)))

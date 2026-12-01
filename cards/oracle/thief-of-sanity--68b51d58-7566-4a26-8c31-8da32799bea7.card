@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals combat damage to a player, look at the top three cards of that player's library, exile one of them face down, then put the rest into their graveyard. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (let cs (top-of-library p 3))
     (look-at you cs)
     (choose c cs :by you :hidden)

@@ -5,5 +5,5 @@
   (subtypes human cleric)
   (pt 1 1)
   ; {1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn.
-  (activated (cost {1}{W} (sacrifice s (permanents (is this))))
+  (activated (cost {1}{W} (sacrifice _ (permanents (is this))))
     (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

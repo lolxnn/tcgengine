@@ -8,6 +8,6 @@
   ; Trample
   (keyword trample)
   ; When Ghalta enters, put any number of creature cards from your hand onto the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose cs (cards-in you hand creature) :by you :up-to (count (cards-in you hand creature)))
     (move cs :to battlefield)))

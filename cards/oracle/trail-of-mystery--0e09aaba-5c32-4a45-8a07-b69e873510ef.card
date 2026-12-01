@@ -3,7 +3,7 @@
   (cost {1}{G})
   (types enchantment)
   ; Whenever a face-down creature you control enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (and creature face-down (controlled-by you)))
+  (triggered (enters _ (and creature face-down (controlled-by you)))
     (may :by you
       (search c you library (and land (supertype basic)) 1)
       (reveal c)

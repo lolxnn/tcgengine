@@ -7,6 +7,6 @@
   ; Infect
   (keyword infect)
   ; When this creature enters, you may return target creature card with infect from your graveyard to your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard (and creature (has infect))))
     (may :by you (move t :to hand))))

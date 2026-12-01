@@ -5,6 +5,6 @@
   (subtypes phyrexian beast)
   (pt 1 1)
   ; Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, this creature deals 3 damage to that player.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
-    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
     (if paid (damage this 3 p))))

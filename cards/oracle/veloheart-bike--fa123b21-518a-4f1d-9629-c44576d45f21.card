@@ -5,7 +5,7 @@
   (subtypes vehicle)
   (pt 4 2)
   ; When this Vehicle enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G)))
   ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)

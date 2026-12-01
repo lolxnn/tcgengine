@@ -9,7 +9,7 @@
   ; Echo {2}{U}
   (keyword echo (cost {2}{U}))
   ; When this creature enters, look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let top (top-of-library you 3))
     (look-at you top)
     (choose c top :by you :hidden)

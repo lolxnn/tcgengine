@@ -5,6 +5,6 @@
   (subtypes halfling citizen)
   (pt 1 1)
   ; When this creature enters, create a Treasure token.
-  (triggered (enters x (is this)) (create-treasures 1))
+  (triggered (enters _ (is this)) (create-treasures 1))
   ; Whenever another creature you control enters, you gain 1 life.
-  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1)))

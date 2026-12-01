@@ -5,7 +5,7 @@
   (subtypes insect shaman)
   (pt 3 2)
   ; When this creature enters, if you control no tapped lands, draw a card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     :if (= (count (permanents (and land tapped (controlled-by you)))) 0)
     (draw you 1))
   ; Suspend 1—{2}{G}{G}

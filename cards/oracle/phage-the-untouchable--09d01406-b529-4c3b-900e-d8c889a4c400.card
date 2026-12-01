@@ -7,9 +7,9 @@
   (pt 4 4)
   ; When Phage enters, if you didn't cast it from your hand, you lose the game.
   ; (Cast from elsewhere, or not cast at all: ruling. A fact of how it entered, so judged as it enters.)
-  (triggered (enters x (and (is this) (not (cast-from hand)))) (lose-game you))
+  (triggered (enters _ (and (is this) (not (cast-from hand)))) (lose-game you))
   ; Whenever Phage deals combat damage to a creature, destroy that creature. It can't be regenerated.
-  (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
     (destroy o :no-regenerate))
   ; Whenever Phage deals combat damage to a player, that player loses the game.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) (lose-game p)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat) (lose-game p)))

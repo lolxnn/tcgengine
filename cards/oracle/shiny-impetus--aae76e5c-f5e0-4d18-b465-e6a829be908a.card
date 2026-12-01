@@ -8,4 +8,4 @@
   ; Enchanted creature gets +2/+2 and is goaded.
   (static (affect (enchanted) (modify-pt 2 2) (goaded you)))
   ; Whenever enchanted creature attacks, you create a Treasure token.
-  (triggered (attacks x (is (enchanted))) (create-treasures 1)))
+  (triggered (attacks _ (is (enchanted))) (create-treasures 1)))

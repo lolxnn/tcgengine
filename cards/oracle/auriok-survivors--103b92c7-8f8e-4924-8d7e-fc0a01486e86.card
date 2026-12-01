@@ -5,7 +5,7 @@
   (subtypes human soldier)
   (pt 4 6)
   ; When this creature enters, you may return target Equipment card from your graveyard to the battlefield. If you do, you may attach it to this creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target e (cards-in you graveyard (subtype equipment)))
     (may :by you
       (as m (move e :to battlefield))

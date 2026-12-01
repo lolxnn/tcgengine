@@ -7,4 +7,4 @@
   ; Haste
   (keyword haste)
   ; Echo—Sacrifice two lands.
-  (keyword echo (cost (sacrifice s (permanents (and land (controlled-by you))) :count 2))))
+  (keyword echo (cost (sacrifice _ (permanents (and land (controlled-by you))) :count 2))))

@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; Whenever a Dragon you control enters, put a gold counter on this artifact.
-  (triggered (enters x (and (subtype dragon) (controlled-by you))) (put-counters this gold 1))
+  (triggered (enters _ (and (subtype dragon) (controlled-by you))) (put-counters this gold 1))
   ; {T}, Remove a gold counter from this artifact: Draw a card.
   (activated (cost (tap) (remove-counters gold 1)) (draw you 1))
   ; {T}: Add one mana of any color.

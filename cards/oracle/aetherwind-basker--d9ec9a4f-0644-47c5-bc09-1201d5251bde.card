@@ -7,9 +7,9 @@
   ; Trample
   (keyword trample)
   ; Whenever this creature enters or attacks, you get {E} (an energy counter) for each creature you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (put-counters you energy (count (permanents (and creature (controlled-by you))))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (put-counters you energy (count (permanents (and creature (controlled-by you))))))
   ; Pay {E}: This creature gets +1/+1 until end of turn.
   (activated (cost (pay-energy 1)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

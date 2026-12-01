@@ -3,7 +3,7 @@
   (cost {4})
   (types artifact)
   ; Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.
-  (triggered (gains-life p you :amount g)
+  (triggered (gains-life you :amount g)
     (choose-number n :by you :max g)
     (as paid (pay (cost (mana-x n)) :by you :optional))
     (if paid (draw you n))))

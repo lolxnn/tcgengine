@@ -7,4 +7,4 @@
   ; Double strike
   (keyword double-strike)
   ; Whenever this creature becomes the target of a spell you control, it connives.
-  (triggered (becomes-target x (is this) :by (s (and spell (controlled-by you)))) (connive this 1)))
+  (triggered (becomes-target _ (is this) :by (_ (and spell (controlled-by you)))) (connive this 1)))

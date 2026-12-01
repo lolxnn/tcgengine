@@ -5,7 +5,7 @@
   (subtypes porcupine mount)
   (pt 4 3)
   ; Whenever this creature attacks while saddled, it gets +1/+2 and gains menace until end of turn.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (effect :end-of-turn (affect this (modify-pt 1 2) (add-ability (keyword menace)))))
   ; Saddle 2
   (keyword saddle 2))

@@ -5,6 +5,6 @@
   (subtypes human shaman)
   (pt 2 2)
   ; {R}, {T}, Sacrifice a creature: This creature deals 2 damage to any target.
-  (activated (cost {R} (tap) (sacrifice c (permanents (and creature (controlled-by you)))))
+  (activated (cost {R} (tap) (sacrifice _ (permanents (and creature (controlled-by you)))))
     (target t any-target)
     (damage this 2 t)))

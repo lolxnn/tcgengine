@@ -3,7 +3,7 @@
   (cost {3}{R}{R})
   (types enchantment)
   ; {1}{R}, Sacrifice this enchantment: It deals 3 damage to each tapped creature and each player.
-  (activated (cost {1}{R} (sacrifice s (permanents (is this))))
+  (activated (cost {1}{R} (sacrifice _ (permanents (is this))))
     (together
       (for-each c (permanents (and creature tapped)) (damage this 3 c))
       (for-each p (players) (damage this 3 p)))))

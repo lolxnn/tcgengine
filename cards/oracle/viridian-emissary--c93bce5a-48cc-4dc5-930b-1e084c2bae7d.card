@@ -5,7 +5,7 @@
   (subtypes phyrexian elf scout)
   (pt 2 1)
   ; When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (may :by you
       (search c you library (and land (supertype basic)) 1)
       (move c :to battlefield :tapped)

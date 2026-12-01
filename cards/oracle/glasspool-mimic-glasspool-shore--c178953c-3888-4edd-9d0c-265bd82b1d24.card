@@ -7,7 +7,7 @@
   (pt 0 0)
   ; You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents (and creature (controlled-by you))) :by you)
@@ -15,6 +15,6 @@
   (back-face "Glasspool Shore"
     (types land)
     ; This land enters tapped.
-    (static (replace (enters h (is this)) (modify tapped)))
+    (static (replace (enters _ (is this)) (modify tapped)))
     ; {T}: Add {U}.
     (activated (cost (tap)) (add-mana you {U}))))

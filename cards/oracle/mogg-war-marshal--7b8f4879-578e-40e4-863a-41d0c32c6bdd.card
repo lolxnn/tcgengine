@@ -7,7 +7,7 @@
   ; Echo {1}{R}
   (keyword echo (cost {1}{R}))
   ; When this creature enters or dies, create a 1/1 red Goblin creature token.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))))
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

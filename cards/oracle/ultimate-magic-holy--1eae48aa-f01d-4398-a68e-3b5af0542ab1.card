@@ -7,6 +7,6 @@
     (effect :end-of-turn
       (affect (permanents (controlled-by you)) (add-ability (keyword indestructible))))
     (if (holds this (cast-from exile))
-      (effect :end-of-turn (prevent (dealt-damage :to-player (p you))))))
+      (effect :end-of-turn (prevent (dealt-damage :to-player (_ you))))))
   ; Foretell {2}{W}
   (keyword foretell (cost {2}{W})))

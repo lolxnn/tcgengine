@@ -5,4 +5,4 @@
   (subtypes rabbit cleric)
   (pt 1 2)
   ; Whenever another creature you control enters, you gain 1 life.
-  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1)))

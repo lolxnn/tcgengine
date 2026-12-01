@@ -6,7 +6,7 @@
   (pt 2 2)
   ; Whenever an Equipment you control enters, you may draw a card.
   ; Metalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.
-  (triggered (enters x (and (subtype equipment) (controlled-by you))) (may :by you (draw you 1)))
+  (triggered (enters _ (and (subtype equipment) (controlled-by you))) (may :by you (draw you 1)))
   (static :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (affect (permanents (and (subtype equipment) (controlled-by you)))
       (add-ability (activated (cost {0}) :sorcery

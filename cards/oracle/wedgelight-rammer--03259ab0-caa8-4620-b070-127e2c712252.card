@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, create a 2/2 colorless Robot artifact creature token.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2))))
   ; Station
   (keyword station)

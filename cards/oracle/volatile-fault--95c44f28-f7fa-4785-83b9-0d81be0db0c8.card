@@ -5,7 +5,7 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {1}, {T}, Sacrifice this land: Destroy target nonbasic land an opponent controls. That player may search their library for a basic land card, put it onto the battlefield, then shuffle. You create a Treasure token.
-  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents (and land (not (supertype basic)) (controlled-by (opponents)))))
     (let q (controller-of t))
     (destroy t)

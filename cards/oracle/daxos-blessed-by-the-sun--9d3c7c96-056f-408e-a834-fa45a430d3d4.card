@@ -8,5 +8,5 @@
   ; Daxos's toughness is equal to your devotion to white.
   (static (affect this (cda-pt 2 (devotion you white))))
   ; Whenever another creature you control enters or dies, you gain 1 life.
-  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1))
-  (triggered (dies x (and creature other (controlled-by you))) (gain-life you 1)))
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1))
+  (triggered (dies _ (and creature other (controlled-by you))) (gain-life you 1)))

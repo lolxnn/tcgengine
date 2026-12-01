@@ -7,7 +7,7 @@
   ; First strike
   (keyword first-strike)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Forum's Favor"
     (cost {W})
     (types sorcery)

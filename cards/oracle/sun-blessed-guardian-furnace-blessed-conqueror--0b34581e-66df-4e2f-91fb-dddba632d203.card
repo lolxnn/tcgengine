@@ -12,7 +12,7 @@
     (colors red white)
     (pt 3 3)
     ; Whenever this creature attacks, create a tapped and attacking token that's a copy of it. Put a +1/+1 counter on that token for each +1/+1 counter on this creature. Sacrifice that token at the beginning of the next end step.
-    (triggered (attacks x (is this))
+    (triggered (attacks _ (is this))
       (as a (create-token-copy this :tapped :attacking))
       (put-counters a +1/+1 (counters this +1/+1))
       (delayed (step-begins end) :once (sacrifice (permanents (and (is a) (controlled-by you))))))))

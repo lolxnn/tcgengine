@@ -6,10 +6,10 @@
   (subtypes ral)
   (loyalty 4)
   ; Whenever you cast or copy an instant or sorcery spell, Ral deals 1 damage to target opponent or planeswalker.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (target t (players-or (permanents planeswalker) (opponents)))
     (damage this 1 t))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (target t (players-or (permanents planeswalker) (opponents)))
     (damage this 1 t))
   ; +2: Scry 1.

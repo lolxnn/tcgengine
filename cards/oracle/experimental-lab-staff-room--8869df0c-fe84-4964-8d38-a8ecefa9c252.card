@@ -5,8 +5,8 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, manifest dread, then put two +1/+1 counters and a trample counter on that creature.
-    (triggered (door-unlocked x (is this))
-      (manifest-dread m)
+    (triggered (door-unlocked _ (is this))
+      (manifest-dread-as m)
       (put-counters m +1/+1 2)
       (put-counters m trample 1)))
   (half "Staff Room"
@@ -14,7 +14,7 @@
     (types enchantment)
     (subtypes room)
     ; Whenever a creature you control deals combat damage to a player, turn that creature face up or put a +1/+1 counter on it.
-    (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+    (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (_ (players))
         :combat)
       ; (Not modal, 700.2: chosen on resolution, 608.2d; a face-up creature can't be turned face up.)
       (if (holds s face-down)

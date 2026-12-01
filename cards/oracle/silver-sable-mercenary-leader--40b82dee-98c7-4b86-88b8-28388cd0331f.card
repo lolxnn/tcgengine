@@ -6,10 +6,10 @@
   (subtypes human mercenary hero)
   (pt 2 3)
   ; When Silver Sable enters, put a +1/+1 counter on another target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature other)))
     (put-counters t +1/+1 1))
   ; Whenever Silver Sable attacks, target modified creature you control gains lifelink until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature modified (controlled-by you))))
     (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))

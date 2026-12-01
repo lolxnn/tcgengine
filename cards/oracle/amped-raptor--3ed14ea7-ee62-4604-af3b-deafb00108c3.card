@@ -8,7 +8,7 @@
   (keyword first-strike)
   ; When this creature enters, you get {E}{E} (two energy counters). Then if you cast it from your hand, exile cards from the top of your library until you exile a nonland card. You may cast that card by paying an amount of {E} equal to its mana value rather than paying its mana cost.
   ; (The card is cast during the resolution; exiled cards not cast stay in exile, rulings.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (put-counters you energy 2)
     (if (was this (cast-from hand))
       (as ex (exile (library-until you (not land))))

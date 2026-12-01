@@ -2,8 +2,8 @@
   (oracle-id "69c63055-ed44-4b32-b591-f3c6c2f3e7d1")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, sacrifice it unless you pay {1}.
-  (triggered (enters x (is this)) (unless-pays you (cost {1}) (sacrifice this)))
+  (triggered (enters _ (is this)) (unless-pays you (cost {1}) (sacrifice this)))
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G))))

@@ -7,9 +7,9 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, create two 1/1 black Goblin Rogue creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2
       (token "Goblin Rogue" (types creature) (subtypes goblin rogue) (colors black) (pt 1 1))))
   ; Sacrifice a Goblin: This creature has base power and toughness 3/3 until end of turn.
-  (activated (cost (sacrifice g (permanents (and (subtype goblin) (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (subtype goblin) (controlled-by you)))))
     (effect :end-of-turn (affect this (set-base-pt 3 3)))))

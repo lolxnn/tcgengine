@@ -9,7 +9,7 @@
     (target t creature-permanent)
     (put-counters t +1/+1 1))
   ; Whenever this creature attacks while saddled, double the number of +1/+1 counters on target creature.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (target t creature-permanent)
     (double-counters t +1/+1))
   ; Saddle 2

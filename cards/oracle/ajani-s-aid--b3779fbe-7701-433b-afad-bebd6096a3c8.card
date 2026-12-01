@@ -3,7 +3,7 @@
   (cost {2}{G}{W})
   (types enchantment)
   ; When this enchantment enters, you may search your library and/or graveyard for a card named Ajani, Valiant Protector, reveal it, and put it into your hand. If you search your library this way, shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search-library-graveyard a searched you (name "Ajani, Valiant Protector"))
       (reveal a)
@@ -11,6 +11,6 @@
       (if searched (shuffle you))))
   ; Sacrifice this enchantment: Prevent all combat damage a creature of your choice would deal this turn.
   ; The creature is chosen on resolution; it isn't targeted.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (choose c creature-permanent :by you)
-    (effect :end-of-turn (prevent (dealt-damage :source (src (is c)) :combat)))))
+    (effect :end-of-turn (prevent (dealt-damage :source (_ (is c)) :combat)))))

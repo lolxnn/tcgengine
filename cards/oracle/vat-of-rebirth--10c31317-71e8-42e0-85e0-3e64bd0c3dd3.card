@@ -3,7 +3,7 @@
   (cost {B})
   (types artifact)
   ; Whenever another artifact or creature you control is put into a graveyard from the battlefield, put an oil counter on this artifact.
-  (triggered (moves x (and (or artifact creature) other (controlled-by you))
+  (triggered (moves _ (and (or artifact creature) other (controlled-by you))
       :from battlefield :to graveyard)
     (put-counters this oil 1))
   ; {2}{B}, {T}, Remove four oil counters from this artifact: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.

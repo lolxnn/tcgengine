@@ -7,6 +7,6 @@
   ; {B}{G}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
   (activated (cost {B}{G}) (adapt 1))
   ; Whenever this creature attacks, put a +1/+1 counter on target modified creature you control. (Equipment, Auras you control, and counters are modifications.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature modified (controlled-by you))))
     (put-counters t +1/+1 1)))

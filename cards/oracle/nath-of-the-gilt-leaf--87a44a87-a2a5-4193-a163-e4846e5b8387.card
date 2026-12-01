@@ -12,7 +12,7 @@
       (choose-random c (cards-in o hand))
       (discard c)))
   ; Whenever an opponent discards a card, you may create a 1/1 green Elf Warrior creature token.
-  (triggered (discarded d (owned-by (opponents)))
+  (triggered (discarded _ (owned-by (opponents)))
     (may :by you
       (create-tokens 1
         (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))

@@ -6,13 +6,13 @@
   (pt 6 6)
   ; Whenever this creature becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.
   ; Whenever this creature enters or attacks, tap target permanent. It doesn't untap during its controller's next untap step.
-  (triggered (becomes-target t (is this) :by (s (controlled-by (opponents))))
+  (triggered (becomes-target _ (is this) :by (s (controlled-by (opponents))))
     (unless-pays (controller-of s) (cost {2}) (counter s)))
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents))
     (tap t)
-    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))
-  (triggered (attacks x (is this))
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step))))
+  (triggered (attacks _ (is this))
     (target t (permanents))
     (tap t)
-    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))))

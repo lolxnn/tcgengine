@@ -11,6 +11,6 @@
     (affect (permanents (and (controlled-by (opponents)) (or artifact creature enchantment)))
       (cant-activate)))
   ; Whenever Myrel attacks, create X 1/1 colorless Soldier artifact creature tokens, where X is the number of Soldiers you control.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (create-tokens (count (permanents (and (subtype soldier) (controlled-by you))))
       (token "Soldier" (types artifact creature) (subtypes soldier) (pt 1 1)))))

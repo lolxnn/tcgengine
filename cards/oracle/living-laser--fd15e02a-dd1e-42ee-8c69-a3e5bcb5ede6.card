@@ -8,8 +8,8 @@
   ; Haste
   (keyword haste)
   ; Whenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.
-  (triggered (attacks x (is this))
-    (let n (this-turn (discarded d (owned-by you))))
+  (triggered (attacks _ (is this))
+    (let n (this-turn (discarded _ (owned-by you))))
     (as t
       (create-token-copy this :count n :except ((remove-supertypes legendary)) :tapped :attacking))
     (delayed (step-begins end) :once (exile t))))

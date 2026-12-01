@@ -5,7 +5,7 @@
   (subtypes rhino cleric)
   (pt 2 3)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; {T}, Pay {E}: Tap target creature.
   (activated (cost (tap) (pay-energy 1))
     (target t creature-permanent)

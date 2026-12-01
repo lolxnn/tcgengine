@@ -7,5 +7,5 @@
   ; Lifelink
   (keyword lifelink)
   ; {2}, Sacrifice a creature: Put a +1/+1 counter on each Vampire you control.
-  (activated (cost {2} (sacrifice s (permanents (and creature (controlled-by you)))))
+  (activated (cost {2} (sacrifice _ (permanents (and creature (controlled-by you)))))
     (put-counters (permanents (and (subtype vampire) (controlled-by you))) +1/+1 1)))

@@ -8,6 +8,6 @@
   ; Trample
   (keyword trample)
   ; {2}{R}, Sacrifice a land: Draw a card and put a +1/+1 counter on She-Hulk.
-  (activated (cost {2}{R} (sacrifice l (permanents (and land (controlled-by you)))))
+  (activated (cost {2}{R} (sacrifice _ (permanents (and land (controlled-by you)))))
     (draw you 1)
     (put-counters this +1/+1 1)))

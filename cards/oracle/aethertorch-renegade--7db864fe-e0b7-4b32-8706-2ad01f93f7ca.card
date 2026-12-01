@@ -5,7 +5,7 @@
   (subtypes human rogue)
   (pt 1 2)
   ; When this creature enters, you get {E}{E}{E}{E} (four energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 4))
+  (triggered (enters _ (is this)) (put-counters you energy 4))
   ; {T}, Pay {E}{E}: This creature deals 1 damage to target creature.
   (activated (cost (tap) (pay-energy 2))
     (target t creature-permanent)

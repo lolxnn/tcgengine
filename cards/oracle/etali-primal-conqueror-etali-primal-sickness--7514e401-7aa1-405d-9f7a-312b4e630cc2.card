@@ -11,9 +11,9 @@
   ; (The spells are cast one at a time during the resolution, in any order (rulings 2023-04-14): one
   ; chance per nonland card exiled, each among the cards still in exile. A card is cast, never
   ; played as a land.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as ex (together (for-each p (players) (exile (library-until p (not land))))))
-    (for-each i (objects exile (and (is ex) (not land)))
+    (for-each _ (objects exile (and (is ex) (not land)))
       (choose c (objects exile (and (is ex) (not land) (as-spell any))) :by you :up-to 1)
       (for-each o c (play-free o :as-spell any))))
   ; {9}{G/P}: Transform Etali. Activate only as a sorcery.
@@ -28,5 +28,5 @@
     (keyword trample)
     (keyword indestructible)
     ; Whenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)
-    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
       (put-counters p poison n))))

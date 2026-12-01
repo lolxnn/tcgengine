@@ -8,7 +8,7 @@
   ; Trample
   (keyword trample)
   ; Whenever Ojer Kaslem deals combat damage to a player, reveal that many cards from the top of your library. You may put a creature card and/or a land card from among them onto the battlefield. Put the rest on the bottom in a random order.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (let top (top-of-library you n))
     (reveal top)
     (choose cr (objects library (and (is top) creature)) :by you :up-to 1)

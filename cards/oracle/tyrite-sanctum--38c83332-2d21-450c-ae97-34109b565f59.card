@@ -9,6 +9,6 @@
     (effect :forever (affect t (add-subtypes god)))
     (put-counters t +1/+1 1))
   ; {4}, {T}, Sacrifice this land: Put an indestructible counter on target God.
-  (activated (cost {4} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents (subtype god)))
     (put-counters t indestructible 1)))

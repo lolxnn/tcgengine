@@ -5,7 +5,7 @@
   (subtypes nightstalker)
   (pt 3 2)
   ; When this creature enters, you may have target opponent sacrifice a creature of their choice.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target o (opponents))
     (may :by you
       (choose c (permanents (and creature (controlled-by o))) :by o)

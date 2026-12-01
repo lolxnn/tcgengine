@@ -6,9 +6,9 @@
   (pt 3 3)
   ; Whenever one or more land cards are put into your graveyard from anywhere, create a 0/1 green Plant creature token.
   ; (Ruling: several land cards put there at once trigger it once.)
-  (triggered (one-or-more (moves x (and land (not token) (owned-by you)) :to graveyard))
+  (triggered (one-or-more (moves _ (and land (not token) (owned-by you)) :to graveyard))
     (create-tokens 1 (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 1))))
   ; {G}, Sacrifice three creatures: Return target land card from your graveyard to your hand.
-  (activated (cost {G} (sacrifice s (permanents (and creature (controlled-by you))) :count 3))
+  (activated (cost {G} (sacrifice _ (permanents (and creature (controlled-by you))) :count 3))
     (target t (cards-in you graveyard land))
     (move t :to hand)))

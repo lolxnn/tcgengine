@@ -8,7 +8,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever Erinis attacks, return target land card from your graveyard to the battlefield.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (cards-in you graveyard land))
     (move t :to battlefield))
   ; Choose a Background

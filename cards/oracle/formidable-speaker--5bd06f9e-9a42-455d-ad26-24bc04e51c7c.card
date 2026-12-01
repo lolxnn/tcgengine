@@ -5,8 +5,8 @@
   (subtypes elf druid)
   (pt 2 4)
   ; When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
-    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
     (if paid
       (search c you library creature 1)
       (reveal c)

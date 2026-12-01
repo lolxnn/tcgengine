@@ -7,9 +7,9 @@
   ; Flying
   (keyword flying)
   ; When this creature enters and whenever one or more creature tokens you control deal combat damage to a player, this creature becomes prepared.
-  (triggered (enters x (is this)) (prepare this))
-  (triggered (one-or-more (dealt-damage :source (s (and creature token (controlled-by you)))
-        :to-player (p (players))
+  (triggered (enters _ (is this)) (prepare this))
+  (triggered (one-or-more (dealt-damage :source (_ (and creature token (controlled-by you)))
+        :to-player (_ (players))
         :combat)
       :each-player)
     (prepare this))

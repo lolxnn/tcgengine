@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, return up to one target creature to its owner's hand.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (target t (permanents creature) :up-to 1)
       (move t :to hand)))
   (half "Locker Room"
@@ -13,8 +13,8 @@
     (types enchantment)
     (subtypes room)
     ; Whenever one or more creatures you control deal combat damage to a player, draw a card.
-    (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
-          :to-player (p (players))
+    (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+          :to-player (_ (players))
           :combat)
         :each-player)
       (draw you 1))))

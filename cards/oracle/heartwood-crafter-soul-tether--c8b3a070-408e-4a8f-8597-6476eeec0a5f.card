@@ -5,7 +5,7 @@
   (subtypes elf artificer)
   (pt 1 1)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   ; {T}: Add {C}. This mana can't be spent to cast spells from your hand.
   ; (106.6: as Vhal, Candlekeep Researcher: a spell cast from your hand was put onto the stack
   ; from your hand this turn, 601.2a; a card still in your hand is one you'd cast from there.)

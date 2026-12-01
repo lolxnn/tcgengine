@@ -6,7 +6,7 @@
   ; Equipped creature gets +2/+2 and has protection from red and from blue.
   (static (affect (enchanted) (modify-pt 2 2) (protection (color red)) (protection (color blue))))
   ; Whenever equipped creature deals combat damage to a player, this Equipment deals 2 damage to any target and you draw a card.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (target t any-target)
     (damage this 2 t)
     (draw you 1))

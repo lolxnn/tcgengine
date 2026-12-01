@@ -9,6 +9,6 @@
   (keyword flying)
   (keyword ward {1})
   ; Whenever you attack, target attacking creature connives X, where X is the number of attacking creatures.
-  (triggered (one-or-more (attacks x (controlled-by you)))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
     (target t (permanents (and creature attacking)))
     (connive t (count (permanents (and creature attacking))))))

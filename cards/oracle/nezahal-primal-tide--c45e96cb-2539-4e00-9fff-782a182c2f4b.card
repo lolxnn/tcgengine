@@ -10,9 +10,9 @@
   ; You have no maximum hand size.
   (static (affect you (no-max-hand-size)))
   ; Whenever an opponent casts a noncreature spell, draw a card.
-  (triggered (casts s (not creature) :by (opponents)) (draw you 1))
+  (triggered (casts _ (not creature) :by (opponents)) (draw you 1))
   ; Discard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step.
-  (activated (cost (discard c (cards-in you hand) :count 3))
+  (activated (cost (discard _ (cards-in you hand) :count 3))
     (as e (exile this))
     (delayed (step-begins end)
       :once

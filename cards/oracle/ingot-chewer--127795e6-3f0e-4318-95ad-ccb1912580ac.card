@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 3 3)
   ; When this creature enters, destroy target artifact.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents artifact))
     (destroy t))
   ; Evoke {R}

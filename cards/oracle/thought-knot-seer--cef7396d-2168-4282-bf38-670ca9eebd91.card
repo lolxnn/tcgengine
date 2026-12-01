@@ -5,12 +5,12 @@
   (subtypes eldrazi)
   (pt 4 4)
   ; When this creature enters, target opponent reveals their hand. You choose a nonland card from it and exile that card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (reveal (cards-in p hand))
     (choose c (cards-in p hand (not land)) :by you)
     (exile c))
   ; When this creature leaves the battlefield, target opponent draws a card.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (target p (opponents))
     (draw p 1)))

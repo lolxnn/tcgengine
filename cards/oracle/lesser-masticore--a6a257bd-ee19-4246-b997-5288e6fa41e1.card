@@ -5,7 +5,7 @@
   (subtypes masticore)
   (pt 2 2)
   ; As an additional cost to cast this spell, discard a card.
-  (additional-cost (cost (discard d (cards-in you hand))))
+  (additional-cost (cost (discard _ (cards-in you hand))))
   ; {4}: This creature deals 1 damage to target creature.
   (activated (cost {4})
     (target t creature-permanent)

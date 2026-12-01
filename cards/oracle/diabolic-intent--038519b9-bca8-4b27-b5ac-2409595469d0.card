@@ -6,7 +6,7 @@
   ; Search your library for a card, put that card into your hand, then shuffle.
   ; (A search simply for "a card" must find one, 701.23d.)
   (spell
-    (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+    (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you))))))
     (search-any c you 1)
     (move c :to hand)
     (shuffle you)))

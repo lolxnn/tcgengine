@@ -5,5 +5,5 @@
   (subtypes human cleric)
   (pt 0 2)
   ; {1}{B}, {T}, Sacrifice another creature: Manifest the top card of your library.
-  (activated (cost {1}{B} (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost {1}{B} (tap) (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (manifest (top-of-library you 1))))

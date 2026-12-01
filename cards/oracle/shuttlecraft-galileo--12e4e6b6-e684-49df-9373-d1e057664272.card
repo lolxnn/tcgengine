@@ -5,7 +5,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; Landfall — Whenever a land you control enters, create a 1/1 red Officer creature token.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (create-tokens 1 (token "Officer" (types creature) (subtypes officer) (colors red) (pt 1 1))))
   ; Station
   (keyword station)
@@ -16,6 +16,6 @@
     (affect this (add-types creature)
       (set-base-pt 3 3)
       (add-ability (keyword flying))
-      (add-ability (triggered (attacks x (is this))
+      (add-ability (triggered (attacks _ (is this))
           (target t (permanents (and creature attacking)) :up-to 7)
           (effect :end-of-turn (affect t (add-ability (keyword flying)))))))))

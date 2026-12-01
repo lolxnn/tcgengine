@@ -6,7 +6,7 @@
   (pt 3 4)
   ; When this creature enters, pay {E}{E} (two energy counters). If you can't, return this creature to its owner's hand and you get {E}.
   ; (With two or more you must pay; with fewer you can't, rulings.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (if (>= (counters you energy) 2)
       (pay (cost (pay-energy 2)) :by you)
       :else (move this :to hand)

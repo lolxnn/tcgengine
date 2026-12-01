@@ -7,14 +7,14 @@
   (pt 2 2)
   ; Landfall — Whenever a land you control enters, create a colorless Equipment artifact token named Rock with "Equipped creature has '{1}, {T}, Sacrifice Rock: This creature deals 2 damage to any target'" and equip {1}.
   ; (In the granted ability `granter` is the Rock, `this` the equipped creature that deals the damage.)
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (create-tokens 1
       (token "Rock"
         (types artifact)
         (subtypes equipment)
         (static
           (affect (enchanted)
-            (add-ability (activated (cost {1} (tap) (sacrifice r (permanents (is granter))))
+            (add-ability (activated (cost {1} (tap) (sacrifice _ (permanents (is granter))))
                 (target t any-target)
                 (damage this 2 t)))))
         (activated (cost {1}) :sorcery

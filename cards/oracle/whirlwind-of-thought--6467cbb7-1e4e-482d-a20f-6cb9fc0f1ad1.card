@@ -3,4 +3,4 @@
   (cost {1}{U}{R}{W})
   (types enchantment)
   ; Whenever you cast a noncreature spell, draw a card.
-  (triggered (casts s (not creature) :by you) (draw you 1)))
+  (triggered (casts _ (not creature) :by you) (draw you 1)))

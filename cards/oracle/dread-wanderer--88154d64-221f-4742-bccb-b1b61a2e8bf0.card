@@ -5,7 +5,7 @@
   (subtypes zombie jackal)
   (pt 2 1)
   ; This creature enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {2}{B}: Return this card from your graveyard to the battlefield. Activate only as a sorcery
   ; and only if you have one or fewer cards in hand.
   (activated (cost {2}{B}) :sorcery :zone graveyard :if (<= (count (cards-in you hand)) 1)

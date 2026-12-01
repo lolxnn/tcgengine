@@ -3,10 +3,10 @@
   (cost {2}{W}{W})
   (types enchantment)
   ; As this enchantment enters, choose a color.
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember c))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember c))))
   ; If an instant or sorcery spell of the chosen color would deal damage to you, it deals that
   ; damage to its controller instead.
   (static
     (replace (dealt-damage :source (s (and spell (or instant sorcery) (color-is (chosen))))
-        :to-player (p you))
+        :to-player (_ you))
       (modify (to-player (controller-of s))))))

@@ -7,7 +7,7 @@
   ; Menace
   (keyword menace)
   ; Whenever this creature deals combat damage to a player, that player discards that many cards.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
     (choose d (cards-in p hand) :by p :count n :hidden)
     (discard d))
   ; Eternalize {4}{B}{B}

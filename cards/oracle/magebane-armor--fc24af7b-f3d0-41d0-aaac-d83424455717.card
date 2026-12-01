@@ -6,7 +6,7 @@
   ; Equipped creature gets +2/+4 and loses flying.
   (static (affect (enchanted) (modify-pt 2 4) (lose-ability flying)))
   ; Prevent all noncombat damage that would be dealt to equipped creature.
-  (static (prevent (dealt-damage :to-object (o (is (enchanted))) :noncombat)))
+  (static (prevent (dealt-damage :to-object (_ (is (enchanted))) :noncombat)))
   ; Equip {2}
   (activated (cost {2}) :sorcery
     (target t (permanents (and creature (controlled-by you))))

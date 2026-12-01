@@ -5,4 +5,4 @@
   (subtypes human rebel warrior)
   (pt 2 3)
   ; Whenever this creature is dealt combat damage, you gain that much life.
-  (triggered (dealt-damage :to-object (o (is this)) :combat :amount n) (gain-life you n)))
+  (triggered (dealt-damage :to-object (_ (is this)) :combat :amount n) (gain-life you n)))

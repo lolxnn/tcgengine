@@ -3,7 +3,7 @@
   (cost {2}{U}{U})
   (types enchantment)
   ; When this enchantment enters, you become the monarch.
-  (triggered (enters x (is this)) (become-monarch you))
+  (triggered (enters _ (is this)) (become-monarch you))
   ; At the beginning of your upkeep, choose up to one other target enchantment or artifact. If you're the monarch, you may create a token that's a copy of it. If you're not the monarch, you may have this enchantment become a copy of it, except it has this ability.
   (triggered (step-begins upkeep :of you)
     (target c (permanents (and (or enchantment artifact) other)) :up-to 1)

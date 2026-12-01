@@ -7,7 +7,7 @@
   ; Flash
   (keyword flash)
   ; When this creature leaves the battlefield, exile target card from a graveyard.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (target t (objects graveyard any))
     (exile t))
   ; Evoke {B}

@@ -12,6 +12,6 @@
     (affect (permanents (and creature (or (subtype saproling) (and (subtype treefolk) other))))
       (modify-pt 1 1)))
   ; When Verdeloth enters, if it was kicked, create X 1/1 green Saproling creature tokens.
-  (triggered (enters e (is this)) :if (kicked)
+  (triggered (enters _ (is this)) :if (kicked)
     (create-tokens x
       (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

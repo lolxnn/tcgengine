@@ -7,9 +7,9 @@
   ; Deathtouch
   (keyword deathtouch)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   ; Whenever this creature deals combat damage to a player, return target land card from your graveyard to your hand.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (target t (cards-in you graveyard land))
     (move t :to hand))
   (prepare-spell "Enroot"

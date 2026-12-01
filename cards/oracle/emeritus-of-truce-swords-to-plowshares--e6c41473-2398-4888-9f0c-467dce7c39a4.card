@@ -5,7 +5,7 @@
   (subtypes cat cleric)
   (pt 3 3)
   ; When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players))
     (create-tokens 1
       (token "Inkling"

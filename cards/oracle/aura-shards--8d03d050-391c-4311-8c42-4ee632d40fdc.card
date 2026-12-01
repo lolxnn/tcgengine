@@ -3,6 +3,6 @@
   (cost {1}{G}{W})
   (types enchantment)
   ; Whenever a creature you control enters, you may destroy target artifact or enchantment.
-  (triggered (enters x (and creature (controlled-by you)))
+  (triggered (enters _ (and creature (controlled-by you)))
     (target t (permanents (or artifact enchantment)))
     (may :by you (destroy t))))

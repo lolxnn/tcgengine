@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; When Stockman enters, draw a card, then discard a card.
-  (triggered (enters e (is this))
+  (triggered (enters _ (is this))
     (draw you 1)
     (choose c (cards-in you hand) :by you)
     (discard c))

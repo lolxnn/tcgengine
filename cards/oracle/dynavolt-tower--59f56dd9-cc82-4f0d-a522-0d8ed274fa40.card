@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; Whenever you cast an instant or sorcery spell, you get {E}{E} (two energy counters).
-  (triggered (casts s (or instant sorcery) :by you) (put-counters you energy 2))
+  (triggered (casts _ (or instant sorcery) :by you) (put-counters you energy 2))
   ; {T}, Pay {E}{E}{E}{E}{E}: This artifact deals 3 damage to any target.
   (activated (cost (tap) (pay-energy 5))
     (target t any-target)

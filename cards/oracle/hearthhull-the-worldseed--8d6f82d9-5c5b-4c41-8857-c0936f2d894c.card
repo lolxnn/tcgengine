@@ -10,7 +10,7 @@
   (static :if (>= (counters this charge) 2)
     (affect this
       (add-ability (activated (cost {1} (tap)
-            (sacrifice s (permanents (and land (controlled-by you)))))
+            (sacrifice _ (permanents (and land (controlled-by you)))))
           (draw you 2)
           (effect :end-of-turn (affect you (extra-land-drops 1)))))))
   ; 8+ | Flying, vigilance, haste
@@ -21,5 +21,5 @@
       (add-ability (keyword flying))
       (add-ability (keyword vigilance))
       (add-ability (keyword haste))
-      (add-ability (triggered (sacrificed s (and land (controlled-by you)))
+      (add-ability (triggered (sacrificed _ (and land (controlled-by you)))
           (together (for-each p (opponents) (lose-life p 2))))))))

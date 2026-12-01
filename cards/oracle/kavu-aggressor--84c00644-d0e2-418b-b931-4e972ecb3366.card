@@ -9,4 +9,4 @@
   ; This creature can't block.
   (static (affect this (cant-block)))
   ; If this creature was kicked, it enters with a +1/+1 counter on it.
-  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 1)))))
+  (static (replace (enters _ (is this)) :if (kicked) (modify (with-counters +1/+1 1)))))

@@ -8,7 +8,7 @@
   (spell
     (search c you library (and land (supertype basic)) 1)
     (reveal c)
-    (if (> (this-turn (dies d creature)) 0)
+    (if (> (this-turn (dies _ creature)) 0)
       (as onto (may :by you (move c :to battlefield)))
       (if (not onto) (move c :to hand))
       :else (move c :to hand))

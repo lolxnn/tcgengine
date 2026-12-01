@@ -6,6 +6,6 @@
   ; Landfall — If you had a land enter the battlefield under your control this turn, that player gains 8 life instead.
   (spell
     (target p (players))
-    (if (>= (this-turn (enters e (and land (controlled-by you)))) 1)
+    (if (>= (this-turn (enters _ (and land (controlled-by you)))) 1)
       (gain-life p 8)
       :else (gain-life p 4))))

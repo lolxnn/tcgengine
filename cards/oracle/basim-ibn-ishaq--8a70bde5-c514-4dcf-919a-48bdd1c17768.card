@@ -6,9 +6,9 @@
   (subtypes human assassin)
   (pt 2 2)
   ; Whenever you cast a historic spell, draw a card. Basim Ibn Ishaq can't be blocked this turn. This ability triggers only once each turn. (Artifacts, legendaries, and Sagas are historic.)
-  (triggered (casts s (or artifact (supertype legendary) (subtype saga)) :by you) :once-each-turn
+  (triggered (casts _ (or artifact (supertype legendary) (subtype saga)) :by you) :once-each-turn
     (draw you 1)
     (effect :end-of-turn (affect this (unblockable))))
   ; Whenever Basim Ibn Ishaq deals combat damage to a player, put a +1/+1 counter on it.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters this +1/+1 1)))

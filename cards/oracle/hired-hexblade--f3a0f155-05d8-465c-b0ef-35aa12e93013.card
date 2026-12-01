@@ -5,6 +5,6 @@
   (subtypes elf warlock)
   (pt 2 2)
   ; When this creature enters, if mana from a Treasure was spent to cast it, you draw a card and you lose 1 life.
-  (triggered (enters x (is this)) :if (>= (mana-spent this :from (subtype treasure)) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this :from (subtype treasure)) 1)
     (draw you 1)
     (lose-life you 1)))

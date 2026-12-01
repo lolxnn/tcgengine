@@ -4,8 +4,8 @@
   (types artifact)
   (subtypes equipment)
   ; When this Equipment enters, manifest dread, then attach this Equipment to that creature.
-  (triggered (enters x (is this))
-    (manifest-dread m)
+  (triggered (enters _ (is this))
+    (manifest-dread-as m)
     (for-each t m (attach this t)))
   ; Equipped creature gets +2/+2 and has deathtouch and lifelink.
   (static
@@ -14,6 +14,6 @@
       (add-ability (keyword deathtouch))
       (add-ability (keyword lifelink))))
   ; Equip—Sacrifice a creature.
-  (activated (cost (sacrifice c (permanents (and creature (controlled-by you))))) :sorcery
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) :sorcery
     (target t (permanents (and creature (controlled-by you))))
     (attach this t)))

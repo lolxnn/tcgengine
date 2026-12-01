@@ -5,10 +5,10 @@
   (subtypes myr construct)
   (pt 4 7)
   ; When this creature enters, create four 1/1 colorless Myr artifact creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 4 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))))
   ; Whenever this creature attacks, you may tap X untapped Myr you control. If you do, this creature gets +X/+0 until end of turn and deals X damage to the player or planeswalker it's attacking.
-  (triggered (attacks a (is this))
+  (triggered (attacks _ (is this))
     (choose ms (permanents (and (subtype myr) untapped (controlled-by you)))
       :by you
       :up-to (count (permanents (and (subtype myr) untapped (controlled-by you)))))

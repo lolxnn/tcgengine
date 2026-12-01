@@ -6,6 +6,6 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, draw a card at the beginning of the next turn's upkeep.
-  (triggered (enters x (is this)) (delayed (step-begins upkeep) :next-turn (draw you 1)))
+  (triggered (enters _ (is this)) (delayed (step-begins upkeep) :next-turn (draw you 1)))
   ; Enchanted creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1))))

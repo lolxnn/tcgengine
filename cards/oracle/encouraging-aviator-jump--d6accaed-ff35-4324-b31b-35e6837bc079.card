@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature attacks, it becomes prepared.
-  (triggered (attacks x (is this)) (prepare this))
+  (triggered (attacks _ (is this)) (prepare this))
   (prepare-spell "Jump"
     (cost {U})
     (types instant)

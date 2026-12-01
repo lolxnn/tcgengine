@@ -6,7 +6,7 @@
   (subtypes human soldier)
   (pt 3 3)
   ; When Jirina Kudro enters, create a 1/1 white Human Soldier creature token for each time you've cast a commander from the command zone this game.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens (commander-casts you)
       (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
   ; Other Humans you control get +2/+0.

@@ -4,6 +4,6 @@
   (subtypes swamp forest island)
   ; ({T}: Add {B}, {G}, or {U}.)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Cycling {3}
   (keyword cycling {3}))

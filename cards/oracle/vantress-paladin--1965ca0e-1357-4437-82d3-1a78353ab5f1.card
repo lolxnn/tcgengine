@@ -8,6 +8,6 @@
   (keyword flying)
   ; Adamant — If at least three blue mana was spent to cast this spell, this creature enters with a +1/+1 counter on it.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (>= (mana-spent this blue) 3)
       (modify (with-counters +1/+1 1)))))

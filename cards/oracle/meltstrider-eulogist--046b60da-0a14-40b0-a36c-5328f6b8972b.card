@@ -5,4 +5,4 @@
   (subtypes insect soldier)
   (pt 3 3)
   ; Whenever a creature you control with a +1/+1 counter on it dies, draw a card.
-  (triggered (dies x (and creature (controlled-by you) (counters +1/+1 >= 1))) (draw you 1)))
+  (triggered (dies _ (and creature (controlled-by you) (counters +1/+1 >= 1))) (draw you 1)))

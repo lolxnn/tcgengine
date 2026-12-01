@@ -5,4 +5,4 @@
   (subtypes merfolk scout)
   (pt 1 1)
   ; When this creature enters, it explores.
-  (triggered (enters x (is this)) (explore this)))
+  (triggered (enters _ (is this)) (explore this)))

@@ -5,6 +5,6 @@
   (subtypes warrior)
   (pt 2 2)
   ; {1}{B}, Sacrifice this creature: You draw two cards and you lose 2 life.
-  (activated (cost {1}{B} (sacrifice s (permanents (is this))))
+  (activated (cost {1}{B} (sacrifice _ (permanents (is this))))
     (draw you 2)
     (lose-life you 2)))

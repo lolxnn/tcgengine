@@ -7,7 +7,7 @@
   ; This creature gets +2/+2 as long as there are three or more land cards in your graveyard.
   (static :if (>= (count (cards-in you graveyard land)) 3) (affect this (modify-pt 2 2)))
   ; {2}, {T}, Sacrifice a land: Search your library for a land card, put it onto the battlefield tapped, then shuffle.
-  (activated (cost {2} (tap) (sacrifice s (permanents (and land (controlled-by you)))))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (and land (controlled-by you)))))
     (search c you library land 1)
     (move c :to battlefield :tapped)
     (shuffle you)))

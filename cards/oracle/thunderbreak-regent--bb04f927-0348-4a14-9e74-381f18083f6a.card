@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player.
-  (triggered (becomes-target t (and (in-zone battlefield) (subtype dragon) (controlled-by you))
+  (triggered (becomes-target _ (and (in-zone battlefield) (subtype dragon) (controlled-by you))
       :by (s (controlled-by (opponents))))
     (damage this 3 (controller-of s))))

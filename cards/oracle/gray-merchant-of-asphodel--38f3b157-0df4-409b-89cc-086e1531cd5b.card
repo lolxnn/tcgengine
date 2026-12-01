@@ -5,7 +5,7 @@
   (subtypes zombie)
   (pt 2 4)
   ; When this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)
-  (triggered (enters e (is this))
+  (triggered (enters _ (is this))
     (let n (devotion you black))
     (let before (sum-over p (opponents) (life p)))
     (together (for-each p (opponents) (lose-life p n)))

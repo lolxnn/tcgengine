@@ -7,7 +7,7 @@
   ; • Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
   ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
   ; whether to change it.)
-  (triggered (enters l (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (choose-one (mode
         (target t creature-permanent)
         (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))

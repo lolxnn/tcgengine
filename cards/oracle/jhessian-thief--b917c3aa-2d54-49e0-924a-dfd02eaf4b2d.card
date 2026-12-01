@@ -7,4 +7,4 @@
   ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
   (keyword prowess)
   ; Whenever this creature deals combat damage to a player, draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) (draw you 1)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (draw you 1)))

@@ -10,4 +10,4 @@
     (delayed (step-begins beginning-of-combat)
       :this-turn
       (together
-        (for-each c (permanents creature) (if (> (this-turn (attacks a (is c))) 0) (untap c)))))))
+        (for-each c (permanents creature) (if (> (this-turn (attacks _ (is c))) 0) (untap c)))))))

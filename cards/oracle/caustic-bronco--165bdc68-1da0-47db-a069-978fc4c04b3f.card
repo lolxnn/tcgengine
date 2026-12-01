@@ -6,7 +6,7 @@
   (pt 2 2)
   ; Whenever this creature attacks, reveal the top card of your library and put it into your hand. You lose life equal to that card's mana value if this creature isn't saddled. Otherwise, each opponent loses that much life.
   ; (Rulings: if it left the battlefield, whether it was saddled as it last existed.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let c (top-of-library you 1))
     (reveal c)
     (let n (sum-over o c (mana-value o)))

@@ -14,4 +14,4 @@
       (and (holds s (color green)) (>= (mana-spent s green :from (supertype snow)) 1)))
     (effect :forever (affect s (grant-own enters-with-counter))))
   (hidden enters-with-counter
-    (static (replace (enters h (is this)) (modify (with-counters +1/+1 1))))))
+    (static (replace (enters _ (is this)) (modify (with-counters +1/+1 1))))))

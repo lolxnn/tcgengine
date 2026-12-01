@@ -4,6 +4,6 @@
   ; {T}: Add one mana of any color.
   (activated (cost (tap)) (add-mana you (one-of W U B R G)))
   ; Whenever you tap this land for mana, target opponent creates a 1/1 colorless Spirit creature token.
-  (triggered (becomes-tapped l (is this) :for-mana :by (p you))
+  (triggered (becomes-tapped _ (is this) :for-mana :by (_ you))
     (target o (opponents))
     (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)) :under o)))

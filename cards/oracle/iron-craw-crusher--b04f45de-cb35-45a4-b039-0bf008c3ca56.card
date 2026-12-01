@@ -8,7 +8,7 @@
   (prototype {2}{G}{G} 2 5)
   ; Whenever this creature attacks, target attacking creature gets +X/+0 until end of turn, where X is this creature's power.
   ; (X is fixed as the ability resolves, 608.2h; a negative power is 0, 107.1b.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature attacking)))
     (let n (power this))
     (if (> n 0) (effect :end-of-turn (affect t (modify-pt n 0))))))

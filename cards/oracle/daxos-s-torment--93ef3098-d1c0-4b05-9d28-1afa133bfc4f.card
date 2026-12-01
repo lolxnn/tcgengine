@@ -5,7 +5,7 @@
   ; Constellation — Whenever this enchantment or another enchantment you control enters, this
   ; enchantment becomes a 5/5 Demon creature with flying and haste in addition to its other types
   ; until end of turn.
-  (triggered (enters x (or (is this) (and enchantment (controlled-by you))))
+  (triggered (enters _ (or (is this) (and enchantment (controlled-by you))))
     (effect :end-of-turn
       (affect this (add-types creature)
         (add-subtypes demon)

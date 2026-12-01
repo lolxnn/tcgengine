@@ -11,7 +11,7 @@
     (affect (enchanted)
       (modify-pt 5 5)
       (add-ability (keyword indestructible))
-      (add-ability (static (prevent (dealt-damage :to-object (o (is this))))))))
+      (add-ability (static (prevent (dealt-damage :to-object (_ (is this))))))))
   ; Equip {W}{W}
   (activated (cost {W}{W}) :sorcery
     (target t (permanents (and creature (controlled-by you))))

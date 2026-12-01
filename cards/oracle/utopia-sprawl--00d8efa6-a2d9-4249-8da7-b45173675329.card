@@ -8,7 +8,7 @@
   ; As this Aura enters, choose a color.
   ; (Remembered as the color's number plus one, so that 0 means no color was chosen: white 1,
   ; blue 2, black 3, red 4, green 5.)
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
   ; Whenever enchanted Forest is tapped for mana, its controller adds an additional one mana of the chosen color.
   (triggered (becomes-tapped l (is (enchanted)) :for-mana)
     (add-mana (controller-of l) (color-mana (- (chosen) 1)))))

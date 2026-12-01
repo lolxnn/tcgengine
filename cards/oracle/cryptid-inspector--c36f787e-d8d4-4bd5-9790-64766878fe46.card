@@ -7,5 +7,5 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever a face-down permanent you control enters and whenever this creature or another permanent you control is turned face up, put a +1/+1 counter on this creature.
-  (triggered (enters x (and face-down (controlled-by you))) (put-counters this +1/+1 1))
-  (triggered (turned-face-up x (controlled-by you)) (put-counters this +1/+1 1)))
+  (triggered (enters _ (and face-down (controlled-by you))) (put-counters this +1/+1 1))
+  (triggered (turned-face-up _ (controlled-by you)) (put-counters this +1/+1 1)))

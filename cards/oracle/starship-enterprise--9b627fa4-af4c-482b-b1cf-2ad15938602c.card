@@ -5,7 +5,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; Landfall — Whenever a land you control enters, put four charge counters on Starship Enterprise.
-  (triggered (enters x (and land (controlled-by you))) (put-counters this charge 4))
+  (triggered (enters _ (and land (controlled-by you))) (put-counters this charge 4))
   ; Station
   (keyword station)
   ; 16+ | Flying
@@ -15,6 +15,6 @@
     (affect this (add-types creature)
       (set-base-pt 4 6)
       (add-ability (keyword flying))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat
             :amount n)
           (draw you n))))))

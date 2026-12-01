@@ -8,7 +8,7 @@
   ; Whenever this creature attacks, for each attacking modified creature you control, create a tapped and attacking token that's a copy of that creature. Exile those tokens at end of combat.
   ; (The tokens enter at the same time: ruling.)
   (backup 1
-    (triggered (attacks x (is this))
+    (triggered (attacks _ (is this))
       (as a
         (together
           (for-each k (permanents (and creature attacking modified (controlled-by you)))

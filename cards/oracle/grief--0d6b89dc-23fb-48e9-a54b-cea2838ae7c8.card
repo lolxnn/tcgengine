@@ -7,7 +7,7 @@
   ; Menace
   (keyword menace)
   ; When this creature enters, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (opponents))
     (reveal (cards-in p hand))
     (choose d (cards-in p hand (not land)) :by you)
@@ -17,6 +17,6 @@
   (static :zone hand
     (affect you
       (alternative-cost (is this)
-        (cost (exile-from e (cards-in you hand (and (color black) (not (is this))))))
+        (cost (exile-from _ (cards-in you hand (and (color black) (not (is this))))))
         :as evoke)))
-  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))
+  (triggered (enters _ (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

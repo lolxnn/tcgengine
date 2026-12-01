@@ -7,5 +7,5 @@
   ; Shroud (This creature can't be the target of spells or abilities.)
   ; Whenever this creature deals combat damage to a player, you may draw a card.
   (keyword shroud)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (may :by you (draw you 1))))

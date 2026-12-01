@@ -8,7 +8,7 @@
   (keyword lifelink)
   ; Whenever this creature attacks while saddled, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
   ; (Ruling: it triggers only if it was saddled when declared as an attacker; not rechecked.)
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (search c you library (and land (supertype basic) (subtype plains)) 1)
     (reveal c)
     (move c :to hand)

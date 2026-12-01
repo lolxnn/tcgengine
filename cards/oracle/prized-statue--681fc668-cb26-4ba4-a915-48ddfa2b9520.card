@@ -3,5 +3,5 @@
   (cost {2})
   (types artifact)
   ; When this artifact enters or is put into a graveyard from the battlefield, create a Treasure token.
-  (triggered (enters x (is this)) (create-treasures 1))
-  (triggered (moves x (is this) :from battlefield :to graveyard) (create-treasures 1)))
+  (triggered (enters _ (is this)) (create-treasures 1))
+  (triggered (moves _ (is this) :from battlefield :to graveyard) (create-treasures 1)))

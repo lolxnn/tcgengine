@@ -8,7 +8,7 @@
   ; Lifelink
   (keyword lifelink)
   ; Whenever you gain life, put a +1/+1 counter on Aerith Gainsborough.
-  (triggered (gains-life p you) (put-counters this +1/+1 1))
+  (triggered (gains-life you) (put-counters this +1/+1 1))
   ; When Aerith Gainsborough dies, put X +1/+1 counters on each legendary creature you control, where X is the number of +1/+1 counters on Aerith Gainsborough.
   ; (The counters it had when it was last on the battlefield: ruling.)
   (triggered (dies x (is this))

@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; Fabricator Claw Array — Whenever another nontoken artifact creature or Vehicle you control enters, draw a card.
-  (triggered (enters x
+  (triggered (enters _
       (and other (not token) (controlled-by you) (or (and artifact creature) (subtype vehicle))))
     (draw you 1)))

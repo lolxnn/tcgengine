@@ -8,7 +8,7 @@
   ; Flying
   ; Whenever this creature attacks, return target nonland permanent card with mana value X or less from your graveyard to the battlefield, where X is this creature's power.
   (backup 1 (keyword flying)
-    (triggered (attacks x (is this))
+    (triggered (attacks _ (is this))
       (target t
         (cards-in you graveyard
           (and (or artifact creature enchantment planeswalker battle)

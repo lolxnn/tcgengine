@@ -5,5 +5,5 @@
   (subtypes zombie)
   (pt 1 1)
   ; When this creature enters or dies, mill three cards. (Put the top three cards of your library into your graveyard.)
-  (triggered (enters x (is this)) (mill you 3))
-  (triggered (dies x (is this)) (mill you 3)))
+  (triggered (enters _ (is this)) (mill you 3))
+  (triggered (dies _ (is this)) (mill you 3)))

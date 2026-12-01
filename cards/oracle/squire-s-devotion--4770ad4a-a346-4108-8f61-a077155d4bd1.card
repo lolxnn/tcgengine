@@ -8,7 +8,7 @@
   ; Enchanted creature gets +1/+1 and has lifelink.
   (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword lifelink))))
   ; When this Aura enters, create a 1/1 white Vampire creature token with lifelink.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Vampire"
         (types creature)

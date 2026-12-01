@@ -6,14 +6,14 @@
     (subtypes room)
     ; When you unlock this door, create three 1/1 red Devil creature tokens with "When this token
     ; dies, it deals 1 damage to any target."
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (create-tokens 3
         (token "Devil"
           (types creature)
           (subtypes devil)
           (colors red)
           (pt 1 1)
-          (triggered (dies d (is this))
+          (triggered (dies _ (is this))
             (target t any-target)
             (damage this 1 t))))))
   (half "Torture Pit"
@@ -23,6 +23,6 @@
     ; If a source you control would deal noncombat damage to an opponent, it deals that much damage
     ; plus 2 instead.
     (static
-      (replace (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat
+      (replace (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat
           :amount n)
         (modify (amount (+ n 2)))))))

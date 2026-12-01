@@ -5,5 +5,5 @@
   (subtypes dwarf artificer)
   (pt 2 1)
   ; Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (together (for-each o (opponents) (damage this 1 o)))))

@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, draw two cards.
-  (triggered (enters x (is this)) (draw you 2))
+  (triggered (enters _ (is this)) (draw you 2))
   ; Evoke {2}{U}
   (keyword evoke {2}{U}))

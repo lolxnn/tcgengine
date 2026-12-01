@@ -8,6 +8,6 @@
   (keyword shroud)
   ; Fading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
   ; (702.32a, the keyword's two abilities written out: the prelude has no fading keyword yet.)
-  (static (replace (enters h (is this)) (modify (with-counters fade 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters fade 3))))
   (triggered (step-begins upkeep :of you)
     (if (>= (counters this fade) 1) (remove-counters this fade 1) :else (sacrifice this))))

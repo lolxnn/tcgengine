@@ -5,7 +5,7 @@
   (subtypes human artificer)
   (pt 2 1)
   ; Whenever you cast an artifact spell, you may have target creature get +2/+0 and gain deathtouch until end of turn.
-  (triggered (casts s artifact :by you)
+  (triggered (casts _ artifact :by you)
     (target t creature-permanent)
     (may :by you
       (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword deathtouch)))))))

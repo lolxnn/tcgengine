@@ -8,5 +8,5 @@
   (keyword flying)
   (keyword first-strike)
   ; Whenever a commander you control enters or attacks, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (triggered (enters x (and commander (controlled-by you))) (proliferate you))
-  (triggered (attacks x (and commander (controlled-by you))) (proliferate you)))
+  (triggered (enters _ (and commander (controlled-by you))) (proliferate you))
+  (triggered (attacks _ (and commander (controlled-by you))) (proliferate you)))

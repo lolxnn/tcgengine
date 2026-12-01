@@ -6,7 +6,7 @@
   (pt 2 2)
   ; If a creature an opponent controls would die, exile it instead.
   (static
-    (replace (moves h (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+    (replace (moves _ (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
       (modify (to exile))))
   ; {1}: This creature gets +1/+1 until end of turn.
   (activated (cost {1}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

@@ -7,6 +7,6 @@
   ; Enchanted creature gets +1/+1 and is goaded.
   (static (affect (enchanted) (modify-pt 1 1) (goaded you)))
   ; Whenever enchanted creature attacks, you draw a card and lose 1 life.
-  (triggered (attacks x (is (enchanted)))
+  (triggered (attacks _ (is (enchanted)))
     (draw you 1)
     (lose-life you 1)))

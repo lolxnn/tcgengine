@@ -5,6 +5,6 @@
   (subtypes beast)
   (pt 0 0)
   ; This creature enters with five +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 5))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 5))))
   ; Whenever an artifact enters, remove a +1/+1 counter from this creature.
-  (triggered (enters x artifact) (remove-counters this +1/+1 1)))
+  (triggered (enters _ artifact) (remove-counters this +1/+1 1)))

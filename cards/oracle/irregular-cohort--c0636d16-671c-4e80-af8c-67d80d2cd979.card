@@ -7,6 +7,6 @@
   ; Changeling
   (keyword changeling)
   ; When this creature enters, create a 2/2 colorless Shapeshifter creature token with changeling.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 2 2) (keyword changeling)))))

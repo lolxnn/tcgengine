@@ -7,7 +7,7 @@
   ; Changeling (This card is every creature type.)
   (keyword changeling)
   ; As this creature enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; You may look at the top card of your library any time.
   (static (affect you (look-at-top)))
   ; You may cast creature spells of the chosen type from the top of your library.

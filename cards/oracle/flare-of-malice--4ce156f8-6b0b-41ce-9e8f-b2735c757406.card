@@ -7,7 +7,7 @@
   (static :zone any
     (affect you
       (alternative-cost (is this)
-        (cost (sacrifice s (permanents (and creature (not token) (color black) (controlled-by you))))))))
+        (cost (sacrifice _ (permanents (and creature (not token) (color black) (controlled-by you))))))))
   ; Each opponent sacrifices a creature or planeswalker with the greatest mana value among creatures and planeswalkers they control.
   ; (Chosen in turn order, then sacrificed at the same time: ruling.)
   (spell

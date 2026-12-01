@@ -7,9 +7,9 @@
   ; This creature can't be blocked.
   (static (affect this (unblockable)))
   ; When this creature enters, an opponent chooses a permanent you control other than this creature and exiles it.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-player o (opponents) :by you)
     (choose c (permanents (and (controlled-by you) other)) :by o)
     (exile-linked c))
   ; When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.
-  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))

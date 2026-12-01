@@ -5,5 +5,5 @@
   (subtypes thrull)
   (pt 3 3)
   ; Sacrifice a creature: Creatures you control get +1/+1 until end of turn.
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you)))))
     (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

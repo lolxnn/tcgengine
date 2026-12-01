@@ -8,7 +8,7 @@
   (keyword flying)
   (keyword haste)
   ; Whenever this creature attacks while saddled, it deals 2 damage to any target.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (target t any-target)
     (damage this 2 t))
   ; Saddle 3

@@ -5,7 +5,7 @@
   (subtypes bear wizard)
   (pt 1 1)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Rampant Growth"
     (cost {1}{G})
     (types sorcery)

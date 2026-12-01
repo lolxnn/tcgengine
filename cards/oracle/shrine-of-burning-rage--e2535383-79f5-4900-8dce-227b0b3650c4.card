@@ -5,7 +5,7 @@
   ; At the beginning of your upkeep and whenever you cast a red spell, put a charge counter on this artifact.
   ; {3}, {T}, Sacrifice this artifact: It deals damage equal to the number of charge counters on it to any target.
   (triggered (step-begins upkeep :of you) (put-counters this charge 1))
-  (triggered (casts s (color red) :by you) (put-counters this charge 1))
+  (triggered (casts _ (color red) :by you) (put-counters this charge 1))
   (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
     (target t any-target)
     (damage s (counters s charge) t)))

@@ -5,7 +5,7 @@
   ; Choose target creature you control. Whenever that creature deals combat damage to a player or planeswalker this turn, draw that many cards.
   (spell
     (target t (permanents (and creature (controlled-by you))))
-    (delayed (dealt-damage :source (s (is t)) :to-player (p (players)) :to-object (o planeswalker)
+    (delayed (dealt-damage :source (_ (is t)) :to-player (_ (players)) :to-object (_ planeswalker)
         :combat :amount n)
       :this-turn
       (draw you n))))

@@ -7,8 +7,8 @@
   ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
   (keyword flanking)
   ; Whenever this creature attacks, you may tap target creature.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t creature-permanent)
     (may :by you (tap t)))
   ; Whenever this creature becomes blocked, you may untap this creature and remove it from combat.
-  (triggered (becomes-blocked x (is this)) (may :by you (untap this) (remove-from-combat this))))
+  (triggered (becomes-blocked _ (is this)) (may :by you (untap this) (remove-from-combat this))))

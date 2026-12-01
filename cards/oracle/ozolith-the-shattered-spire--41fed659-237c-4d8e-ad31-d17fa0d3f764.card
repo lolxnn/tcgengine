@@ -5,7 +5,7 @@
   (types artifact)
   ; If one or more +1/+1 counters would be put on an artifact or creature you control, that many plus one +1/+1 counters are put on it instead.
   (static
-    (replace (counters-put x (and (or artifact creature) (controlled-by you)) :kind +1/+1 :amount n)
+    (replace (counters-put _ (and (or artifact creature) (controlled-by you)) :kind +1/+1 :amount n)
       (modify (amount (+ n 1)))))
   ; {1}{G}, {T}: Put a +1/+1 counter on target artifact or creature you control. Activate only as a sorcery.
   (activated (cost {1}{G} (tap)) :sorcery

@@ -5,4 +5,4 @@
   ; {T}: Add {B}.
   (activated (cost (tap)) (add-mana you {B}))
   ; Sacrifice this artifact: Add {B}.
-  (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {B})))
+  (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {B})))

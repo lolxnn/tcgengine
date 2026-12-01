@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 7 7)
   ; When this creature leaves the battlefield, create a 4/4 green Elemental creature token.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (create-tokens 1
       (token "Elemental" (types creature) (subtypes elemental) (colors green) (pt 4 4))))
   ; Evoke {4}{G}

@@ -3,7 +3,7 @@
   (types land)
   (subtypes desert)
   ; When this land enters, it deals 1 damage to target player or planeswalker.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players-or (permanents planeswalker)))
     (damage this 1 p))
   ; {T}: Add {C}.

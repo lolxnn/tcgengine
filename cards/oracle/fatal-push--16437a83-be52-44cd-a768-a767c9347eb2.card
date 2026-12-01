@@ -6,6 +6,6 @@
   ; Revolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.
   (spell
     (target t creature-permanent)
-    (if (> (this-turn (moves x (controlled-by you) :from battlefield)) 0)
+    (if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
       (if (<= (mana-value t) 4) (destroy t))
       :else (if (<= (mana-value t) 2) (destroy t)))))

@@ -5,4 +5,4 @@
   (subtypes elf druid)
   (pt 2 1)
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 3)))
+  (triggered (enters _ (is this)) (put-counters you energy 3)))

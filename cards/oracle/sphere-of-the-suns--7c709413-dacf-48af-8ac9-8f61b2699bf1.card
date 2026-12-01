@@ -4,5 +4,5 @@
   (types artifact)
   ; This artifact enters tapped and with three charge counters on it.
   ; {T}, Remove a charge counter from this artifact: Add one mana of any color.
-  (static (replace (enters h (is this)) (modify tapped (with-counters charge 3))))
+  (static (replace (enters _ (is this)) (modify tapped (with-counters charge 3))))
   (activated (cost (tap) (remove-counters charge 1)) (add-mana you (one-of W U B R G))))

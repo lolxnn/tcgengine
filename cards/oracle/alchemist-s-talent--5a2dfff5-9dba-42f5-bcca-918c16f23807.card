@@ -4,12 +4,12 @@
   (types enchantment)
   (subtypes class)
   ; When this Class enters, create two tapped Treasure tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2
       (token "Treasure"
         (types artifact)
         (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this))))
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
           (add-mana you (one-of W U B R G))))
       :tapped))
   ; {1}{R}: Level 2
@@ -17,7 +17,7 @@
   (class-level 2 (cost {1}{R})
     (static
       (affect (permanents (and (subtype treasure) (controlled-by you)))
-        (add-ability (activated (cost (tap) (sacrifice s (permanents (is this))))
+        (add-ability (activated (cost (tap) (sacrifice _ (permanents (is this))))
             (add-mana you (one-of W U B R G) :times 2))))))
   ; {4}{R}: Level 3
   ; Whenever you cast a spell, if mana from a Treasure was spent to cast it, this Class deals damage equal to that spell's mana value to each opponent.

@@ -9,4 +9,4 @@
   ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
   (keyword ward {2})
   ; When this creature enters, scry 2.
-  (triggered (enters x (is this)) (scry you 2)))
+  (triggered (enters _ (is this)) (scry you 2)))

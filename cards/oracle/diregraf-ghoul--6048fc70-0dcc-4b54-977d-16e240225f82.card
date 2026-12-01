@@ -5,4 +5,4 @@
   (subtypes zombie)
   (pt 2 2)
   ; This creature enters tapped.
-  (static (replace (enters h (is this)) (modify tapped))))
+  (static (replace (enters _ (is this)) (modify tapped))))

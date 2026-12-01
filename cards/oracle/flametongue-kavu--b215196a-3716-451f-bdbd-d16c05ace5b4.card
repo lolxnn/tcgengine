@@ -5,6 +5,6 @@
   (subtypes kavu)
   (pt 4 2)
   ; When this creature enters, it deals 4 damage to target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (damage this 4 t)))

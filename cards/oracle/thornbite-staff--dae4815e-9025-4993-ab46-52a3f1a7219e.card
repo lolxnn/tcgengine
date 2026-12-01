@@ -7,7 +7,7 @@
   (static
     (affect (enchanted)
       (add-ability (activated (cost {2} (tap)) (target t any-target) (damage this 1 t)))
-      (add-ability (triggered (dies x creature) (untap this)))))
+      (add-ability (triggered (dies _ creature) (untap this)))))
   ; Whenever a Shaman creature enters, you may attach this Equipment to it.
   (triggered (enters x (and creature (subtype shaman))) (may :by you (attach this x)))
   ; Equip {4}

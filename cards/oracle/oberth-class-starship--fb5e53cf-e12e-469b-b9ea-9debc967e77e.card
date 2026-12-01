@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (search c you library (and (supertype basic) (subtype plains)) 1)
     (reveal c)
     (move c :to hand)

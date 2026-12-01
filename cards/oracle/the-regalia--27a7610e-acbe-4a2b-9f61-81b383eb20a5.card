@@ -8,7 +8,7 @@
   ; Haste
   (keyword haste)
   ; Whenever The Regalia attacks, reveal cards from the top of your library until you reveal a land card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a random order.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let cs (library-until you land))
     (reveal cs)
     (move (objects library (and (is cs) land)) :to battlefield :tapped)

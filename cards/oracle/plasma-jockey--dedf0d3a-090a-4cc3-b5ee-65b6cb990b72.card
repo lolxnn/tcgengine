@@ -5,7 +5,7 @@
   (subtypes lizard warrior)
   (pt 3 1)
   ; Whenever this creature attacks, target creature an opponent controls can't block this turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (effect :end-of-turn (affect t (cant-block))))
   ; Blitz {2}{R}

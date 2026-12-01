@@ -11,4 +11,4 @@
         (target c (cards-in you graveyard creature))
         (move c :to battlefield))))
   ; Entwine—Sacrifice three lands.
-  (keyword entwine (cost (sacrifice s (permanents (and land (controlled-by you))) :count 3))))
+  (keyword entwine (cost (sacrifice _ (permanents (and land (controlled-by you))) :count 3))))

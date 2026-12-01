@@ -7,5 +7,5 @@
   ; When this Aura enters, you lose 1 life.
   ; Enchanted creature gets +3/+1.
   (enchant creature)
-  (triggered (enters x (is this)) (lose-life you 1))
+  (triggered (enters _ (is this)) (lose-life you 1))
   (static (affect (enchanted) (modify-pt 3 1))))

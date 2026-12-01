@@ -9,7 +9,7 @@
   (keyword deathtouch)
   (keyword lifelink)
   ; Renew — {2}{B}, Exile this card from your graveyard: Put a flying counter, a deathtouch counter, and a lifelink counter on target creature. Activate only as a sorcery.
-  (activated (cost {2}{B} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+  (activated (cost {2}{B} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
     :sorcery
     (target t (permanents creature))
     (put-counters t flying 1)

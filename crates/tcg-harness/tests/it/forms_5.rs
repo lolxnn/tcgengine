@@ -879,7 +879,7 @@ fn madness_in_the_cleanup_step() {
 #[test]
 fn escape_cost_and_blink() {
     let src = r#"(card "Test Runner" (cost {9}) (types creature) (pt 3 3)
-  (keyword escape (cost (exile-from e (cards-in you graveyard))))
+  (keyword escape (cost (exile-from _ (cards-in you graveyard))))
   (static :if (holds this (cast-via escape)) (affect this (modify-pt 2 2))))"#;
     let mut d = scenario_with(cards(src), Spec { graveyard: vec!["Test Runner"], ..Spec::default() }, Spec::default());
     let c = in_zone(&d, P0, "graveyard", "Test Runner")[0];
@@ -998,9 +998,9 @@ fn bushido_blocked_by_two() {
 fn copies_spells() {
     let src = r#"(card "Test Spark" (cost {0}) (types instant) (spell (gain-life you 0)))
 (card "Test Mage" (cost {0}) (types enchantment)
-  (triggered (casts s (or instant sorcery) :by you) (gain-life you 1))
-  (triggered (copies c (or instant sorcery) :by you) (gain-life you 3)))
-(card "Test Spy" (cost {0}) (types enchantment) (triggered (copies c any :by (opponents)) (gain-life you 100)))"#;
+  (triggered (casts _ (or instant sorcery) :by you) (gain-life you 1))
+  (triggered (copies _ (or instant sorcery) :by you) (gain-life you 3)))
+(card "Test Spy" (cost {0}) (types enchantment) (triggered (copies _ any :by (opponents)) (gain-life you 100)))"#;
     let mut d = scenario_with(
         cards(src),
         Spec { battlefield: vec!["Test Mage"], hand: vec!["Test Spark", "Test Twin"], ..Spec::default() },
@@ -1024,14 +1024,14 @@ fn copies_spells() {
 #[test]
 fn activates_abilities() {
     let src = r#"(card "Test Rod" (cost {0}) (types artifact) (activated (cost {0}) (gain-life you 1)))
-(card "Test Fuse" (cost {0}) (types artifact) (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 0)))
+(card "Test Fuse" (cost {0}) (types artifact) (activated (cost (sacrifice _ (permanents (is this)))) (gain-life you 0)))
 (card "Test Cycler" (cost {0}) (types artifact) (keyword cycling {0}))
 (card "Test Stone" (cost {0}) (types artifact) (activated (cost (tap)) (add-mana you {C})))
 (card "Test Walker" (cost {0}) (types planeswalker) (loyalty 3) (loyalty-ability +1 (gain-life you 2)))
-(card "Test Loyal" (cost {0}) (types enchantment) (triggered (activates a :by you :loyalty) (gain-life you 10)))
+(card "Test Loyal" (cost {0}) (types enchantment) (triggered (activates _ :by you :loyalty) (gain-life you 10)))
 (card "Test Echo" (cost {0}) (types enchantment) (triggered (activates a :by you) (copy-spell a)))
 (card "Test Watcher" (cost {0}) (types enchantment)
-  (triggered (activates a :by (opponents) :source (s artifact)) (gain-life you 100)))"#;
+  (triggered (activates _ :by (opponents) :source (_ artifact)) (gain-life you 100)))"#;
     let mut d = scenario_with(
         cards(src),
         Spec {
@@ -1441,7 +1441,7 @@ fn choose_numbers_at_the_edges() {
     (choose n0 (permanents (subtype nothing)) :by you :count 2) (destroy n0)
     (choose-number k :by you :max (- 1 3)) (gain-life you (+ k 1))
     (choose b (permanents creature) :by you :up-to 9) (tap b)
-    (for-each i (- 1 3) (gain-life you 100))
+    (for-each _ (- 1 3) (gain-life you 100))
     (choose c (permanents creature) :by you :count 9) (put-counters c +1/+1 1)))"#;
     let mut d = scenario_with(
         cards(src),
@@ -1467,11 +1467,11 @@ fn choose_numbers_at_the_edges() {
 fn delayed_options() {
     let src = r#"(card "Test Plan" (cost {0}) (types sorcery)
   (spell
-    (delayed (casts s creature) :this-turn (gain-life you 1))
-    (delayed (casts s creature) :once (gain-life you 10))
-    (delayed (casts s creature) :next-turn (gain-life you 100))
-    (delayed (casts s creature) :this-turn :once (gain-life you 1000))
-    (delayed (casts s creature) (gain-life you 10000))))
+    (delayed (casts _ creature) :this-turn (gain-life you 1))
+    (delayed (casts _ creature) :once (gain-life you 10))
+    (delayed (casts _ creature) :next-turn (gain-life you 100))
+    (delayed (casts _ creature) :this-turn :once (gain-life you 1000))
+    (delayed (casts _ creature) (gain-life you 10000))))
 (card "Test Flash" (cost {0}) (types creature) (pt 1 1) (keyword flash))"#;
     let mut d = scenario_with(
         cards(src),
@@ -1619,7 +1619,7 @@ fn together_is_one_event_with_three_players() {
   (spell (together (for-each p (players)
     (choose c (permanents (and creature (controlled-by p))) :by p) (sacrifice c)))))
 (card "Test Mourner" (cost {0}) (types creature) (pt 1 1)
-  (triggered (dies x creature) (gain-life you 1)))"#;
+  (triggered (dies _ creature) (gain-life you 1)))"#;
     let side = || Spec { battlefield: vec!["Test Mourner", "Test Mourner"], ..Spec::default() };
     let mut d = scenario_with_n(
         cards(src),
@@ -1653,7 +1653,7 @@ fn as_binds_the_amount_that_happened() {
     (as a (damage this 5 t)) (put-counters you energy a)
     (as b (gain-life you 2)) (put-counters you poison b)))
 (card "Test Shield" (cost {0}) (types enchantment)
-  (static (prevent (dealt-damage :to-object (o creature)) :amount 3))
+  (static (prevent (dealt-damage :to-object (_ creature)) :amount 3))
   (static (replace (gains-life you :amount n) (modify (amount (* n 2))))))"#;
     let mut d = scenario_with(
         cards(src),
@@ -1674,7 +1674,7 @@ fn optional_payments_at_the_edges() {
   (spell (as a (pay (cost (mana-x 1)) :by you :optional)) (if a (gain-life you 100))
     (as b (pay (cost (mana-x 0)) :by you :optional)) (if b (gain-life you 10))
     (as c (pay (cost (pay-life 35)) :by you :optional)) (if c (gain-life you 1000))
-    (as e (pay (cost (discard x (cards-in you hand creature) :count 2)) :by you :optional)) (if e (gain-life you 1))))"#;
+    (as e (pay (cost (discard _ (cards-in you hand creature) :count 2)) :by you :optional)) (if e (gain-life you 1))))"#;
     let mut d = scenario_with(
         cards(src),
         Spec { hand: vec!["Test Toll", "Test Bear"], library: Some(vec!["Forest"; 30]), ..Spec::default() },
@@ -1913,7 +1913,7 @@ fn discard_costs_at_the_edges() {
     let src = r#"(card "Test Scorch" (cost {0}) (types instant)
   (spell (additional-cost (cost (discard c (cards-in you hand creature) :count 2))) (gain-life you (count c))))
 (card "Test Self" (cost {0}) (types creature) (pt 1 1)
-  (additional-cost (cost (discard c (cards-in you hand creature)))))"#;
+  (additional-cost (cost (discard _ (cards-in you hand creature)))))"#;
     for bears in [0, 1, 3] {
         let mut d = scenario_with(
             cards(src),
@@ -1954,7 +1954,7 @@ fn exact_resources() {
     let src = r#"(card "Test Wheel" (cost {0}) (types artifact)
   (activated (cost (mill 3)) (gain-life you 1)))
 (card "Test Clip" (cost {0}) (types artifact)
-  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 3))))
   (activated (cost (remove-counters charge 2)) (gain-life you 1)))
 (card "Test Fiend" (cost {0}) (types artifact)
   (activated (cost (pay-life 20)) (gain-life you 1)))"#;
@@ -1995,7 +1995,7 @@ fn sacrifice_two_and_tap_two() {
   (activated (cost (tap) (sacrifice s (permanents (and artifact (controlled-by you))) :count 2)) (gain-life you (count s))))
 (card "Test Rock" (cost {0}) (types artifact))
 (card "Test Horn" (cost {0}) (types enchantment)
-  (activated (cost (tap-untapped t (permanents (and creature (controlled-by you))) :count 2)) (gain-life you 10)))"#;
+  (activated (cost (tap-untapped _ (permanents (and creature (controlled-by you))) :count 2)) (gain-life you 10)))"#;
     let mut d = scenario_with(
         cards(src),
         Spec {
@@ -2029,7 +2029,7 @@ fn sacrifice_two_and_tap_two() {
 #[test]
 fn additional_cost_of_a_free_permanent() {
     let src = r#"(card "Test Greed" (cost {7}) (types creature) (pt 5 5)
-  (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you)))))))
+  (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you)))))))
 (card "Test Gift" (cost {0}) (types sorcery)
   (spell (choose c (cards-in you hand (name "Test Greed")) :by you) (play-free c)))"#;
     for bears in [0, 1] {
@@ -2274,15 +2274,15 @@ fn a_cost_paid_during_resolution_binds_its_objects() {
   (spell (as paid (pay (cost (exile-from c (cards-in you graveyard creature))) :by you :optional))
     (if paid (create-token-copy c))))
 (card "Test Dump" (cost {0}) (types sorcery)
-  (spell (as paid (pay (cost (discard c (cards-in you hand creature) :count 2)) :by you :optional))
+  (spell (pay (cost (discard c (cards-in you hand creature) :count 2)) :by you :optional)
     (move c :to battlefield)
     (gain-life you (count c))))
 (card "Test Round" (cost {0}) (types sorcery)
   (spell (for-each p (players)
-    (as paid (pay (cost (sacrifice s (permanents (and creature (controlled-by p))))) :by p :optional))
+    (pay (cost (sacrifice s (permanents (and creature (controlled-by p))))) :by p :optional)
     (gain-life p (+ 1 (power s))))))
 (card "Test Ward" (cost {0}) (types creature) (pt 1 1)
-  (keyword ward (cost (sacrifice w (permanents (and creature (controlled-by you)))))))"#;
+  (keyword ward (cost (sacrifice _ (permanents (and creature (controlled-by you)))))))"#;
     let bf = || Spec { battlefield: vec!["Test Bear"], ..Spec::default() };
     let mut d = scenario_with(cards(src), Spec { hand: vec!["Test Herb"], ..bf() }, Spec::default());
     let old = the(&d, "Test Bear");
@@ -2819,7 +2819,7 @@ fn turn_history_of_a_player_who_left() {
   (spell
     (gain-life you (life-lost-this-turn (opponents)))
     (if (dealt-damage-this-turn (opponents)) (gain-life you 100))
-    (gain-life you (* 1000 (this-turn (casts s any :by (opponents)))))
+    (gain-life you (* 1000 (this-turn (casts _ any :by (opponents)))))
     (gain-life you (* 10000 (count (opponents))))))"#;
     let mut d = scenario_with_n(
         cards(src),

@@ -11,5 +11,5 @@
   (static :if (< (devotion you white blue) 7) (affect this (remove-types creature)))
   ; At the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.
   (triggered (step-begins upkeep)
-    :if (> (last-turn (enters x (and creature other (controlled-by you)))) 0)
+    :if (> (last-turn (enters _ (and creature other (controlled-by you)))) 0)
     (draw you 1)))

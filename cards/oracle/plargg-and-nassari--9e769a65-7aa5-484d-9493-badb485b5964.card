@@ -13,6 +13,6 @@
     (as ex (together (for-each p (players) (exile (library-until p (not land))))))
     (choose-player o (opponents) :by you)
     (choose ch (objects exile (and (is ex) (not land))) :by o :count 1)
-    (for-each i 2
+    (for-each _ 2
       (choose c (objects exile (and (is ex) (not (is ch)) (as-spell any))) :by you :up-to 1)
       (for-each s c (play-free s :as-spell any)))))

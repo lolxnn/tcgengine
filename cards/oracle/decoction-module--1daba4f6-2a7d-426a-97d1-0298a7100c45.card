@@ -3,7 +3,7 @@
   (cost {2})
   (types artifact)
   ; Whenever a creature you control enters, you get {E} (an energy counter).
-  (triggered (enters x (and creature (controlled-by you))) (put-counters you energy 1))
+  (triggered (enters _ (and creature (controlled-by you))) (put-counters you energy 1))
   ; {4}, {T}: Return target creature you control to its owner's hand.
   (activated (cost {4} (tap))
     (target t (permanents (and creature (controlled-by you))))

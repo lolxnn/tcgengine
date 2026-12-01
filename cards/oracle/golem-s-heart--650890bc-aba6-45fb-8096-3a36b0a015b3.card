@@ -3,4 +3,4 @@
   (cost {2})
   (types artifact)
   ; Whenever a player casts an artifact spell, you may gain 1 life.
-  (triggered (casts s artifact :by (players)) (may :by you (gain-life you 1))))
+  (triggered (casts _ artifact :by (players)) (may :by you (gain-life you 1))))

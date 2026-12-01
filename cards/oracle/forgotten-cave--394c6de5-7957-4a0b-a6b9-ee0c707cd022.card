@@ -2,7 +2,7 @@
   (oracle-id "394c6de5-7957-4a0b-a6b9-ee0c707cd022")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {R}.
   (activated (cost (tap)) (add-mana you {R}))
   ; Cycling {R} ({R}, Discard this card: Draw a card.)

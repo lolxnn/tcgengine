@@ -7,7 +7,7 @@
   ; Flying
   ; {4}{B}, Sacrifice this creature: Target player discards two cards.
   (keyword flying)
-  (activated (cost {4}{B} (sacrifice s (permanents (is this))))
+  (activated (cost {4}{B} (sacrifice _ (permanents (is this))))
     (target p (players))
     (choose ds (cards-in p hand) :by p :count 2 :hidden)
     (discard ds)))

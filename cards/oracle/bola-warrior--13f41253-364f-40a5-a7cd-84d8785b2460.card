@@ -5,6 +5,6 @@
   (subtypes human spellshaper warrior)
   (pt 1 1)
   ; {R}, {T}, Discard a card: Target creature can't block this turn.
-  (activated (cost {R} (tap) (discard d (cards-in you hand)))
+  (activated (cost {R} (tap) (discard _ (cards-in you hand)))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (cant-block)))))

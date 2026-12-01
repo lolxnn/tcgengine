@@ -6,12 +6,12 @@
   (pt 3 1)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gains your choice of flying or lifelink until end of turn.
   ; The choice is made on resolution.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (choose-number k :by you :options ("flying" "lifelink"))
     (if (= k 0)
       (effect :end-of-turn (affect this (add-ability (keyword flying))))
       :else (effect :end-of-turn (affect this (add-ability (keyword lifelink))))))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (choose-number k :by you :options ("flying" "lifelink"))
     (if (= k 0)
       (effect :end-of-turn (affect this (add-ability (keyword flying))))

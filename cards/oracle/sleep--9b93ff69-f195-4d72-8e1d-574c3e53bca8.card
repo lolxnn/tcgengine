@@ -8,4 +8,4 @@
     (target p (players))
     (for-each c (permanents (and creature (controlled-by p)))
       (tap c)
-      (effect (:through-next-untap-of p) (forbid (untaps u (is c) :untap-step))))))
+      (effect (:through-next-untap-of p) (forbid (untaps _ (is c) :untap-step))))))

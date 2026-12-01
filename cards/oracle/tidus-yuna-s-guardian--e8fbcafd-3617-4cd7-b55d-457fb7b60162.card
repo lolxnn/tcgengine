@@ -13,8 +13,8 @@
     (may :by you (move-counters a b 1)))
   ; Cheer — Whenever one or more creatures you control with counters on them deal combat damage to a player, you may draw a card and proliferate. Do this only once each turn.
   (triggered (one-or-more (dealt-damage
-        :source (s (and creature (controlled-by you) (counters any >= 1)))
-        :to-player (p (players))
+        :source (_ (and creature (controlled-by you) (counters any >= 1)))
+        :to-player (_ (players))
         :combat)
       :each-player)
     :do-once-each-turn

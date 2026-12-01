@@ -9,6 +9,6 @@
   ; Ward {4}
   (keyword ward {4})
   ; Whenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.
-  (triggered (enters x (or (is this) (and artifact other (controlled-by you))))
+  (triggered (enters _ (or (is this) (and artifact other (controlled-by you))))
     (put-counters this +1/+1 1)
     (effect :end-of-turn (affect this (unblockable)))))

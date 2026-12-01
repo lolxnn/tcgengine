@@ -9,11 +9,11 @@
   ; Kicker {1}{C}
   (keyword kicker {1}{C})
   ; When you cast this spell, search your library for a land card, put it onto the battlefield, then shuffle.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (search c you library land 1)
     (move c :to battlefield)
     (shuffle you))
   ; When you cast this spell, if it was kicked, exile target land.
-  (triggered (casts s (is this)) :zone stack :if (kicked)
+  (triggered (casts _ (is this)) :zone stack :if (kicked)
     (target t (permanents land))
     (exile t)))

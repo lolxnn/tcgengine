@@ -10,7 +10,7 @@
   ; target artifact or enchantment an opponent controls.
   ; (The target is chosen as the ability is put on the stack, the card to exile on resolution,
   ; ruling.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (or artifact enchantment) (controlled-by (opponents)))))
-    (as paid (pay (cost (exile-from c (cards-in you graveyard creature))) :by you :optional))
+    (as paid (pay (cost (exile-from _ (cards-in you graveyard creature))) :by you :optional))
     (if paid (exile t))))

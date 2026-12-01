@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 3 3)
   ; When this creature leaves the battlefield, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (choose-player o (opponents) :by you)
     (let n (- (count (cards-in o hand)) (count (cards-in you hand))))
     (if (> n 0) (draw you n)))

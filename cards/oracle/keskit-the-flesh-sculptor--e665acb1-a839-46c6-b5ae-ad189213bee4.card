@@ -7,7 +7,7 @@
   (pt 1 3)
   ; {T}, Sacrifice three other artifacts and/or creatures: Look at the top three cards of your library. Put two of them into your hand and the other into your graveyard.
   (activated (cost (tap)
-      (sacrifice s (permanents (and (or artifact creature) other (controlled-by you))) :count 3))
+      (sacrifice _ (permanents (and (or artifact creature) other (controlled-by you))) :count 3))
     (let cs (top-of-library you 3))
     (look-at you cs)
     (choose kept cs :by you :count 2 :hidden)

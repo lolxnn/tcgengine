@@ -7,4 +7,4 @@
   ; {W}, {T}: Prevent the next 2 damage that would be dealt to target legendary creature this turn.
   (activated (cost {W} (tap))
     (target t (permanents (and creature (supertype legendary))))
-    (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (o (is t))) :amount 2))))
+    (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (_ (is t))) :amount 2))))

@@ -8,4 +8,4 @@
   ; Enchanted creature gets +1/+1 and has vigilance.
   (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword vigilance))))
   ; Escape—{W}, Exile two other cards from your graveyard.
-  (keyword escape (cost {W} (exile-from e (cards-in you graveyard (not (is this))) :count 2))))
+  (keyword escape (cost {W} (exile-from _ (cards-in you graveyard (not (is this))) :count 2))))

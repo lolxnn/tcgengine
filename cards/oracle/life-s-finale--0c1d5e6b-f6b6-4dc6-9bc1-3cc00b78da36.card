@@ -6,7 +6,7 @@
   (spell
     (target p (opponents))
     (destroy (permanents creature))
-    (if (some-player q (can-search you) true)
+    (if (some-player _ (can-search you) true)
       (choose cs (cards-in p library creature) :by you :up-to 3 :hidden)
       (move cs :to graveyard))
     (shuffle p)))

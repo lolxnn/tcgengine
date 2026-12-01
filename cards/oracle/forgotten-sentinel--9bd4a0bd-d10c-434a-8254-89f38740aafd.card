@@ -5,4 +5,4 @@
   (subtypes golem)
   (pt 4 3)
   ; This creature enters tapped.
-  (static (replace (enters x (is this)) (modify tapped))))
+  (static (replace (enters _ (is this)) (modify tapped))))

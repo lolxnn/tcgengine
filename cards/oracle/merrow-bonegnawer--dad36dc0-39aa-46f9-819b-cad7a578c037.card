@@ -10,4 +10,4 @@
     (choose c (cards-in p graveyard) :by p)
     (exile c))
   ; Whenever you cast a black spell, you may untap this creature.
-  (triggered (casts s (color black) :by you) (may :by you (untap this))))
+  (triggered (casts _ (color black) :by you) (may :by you (untap this))))

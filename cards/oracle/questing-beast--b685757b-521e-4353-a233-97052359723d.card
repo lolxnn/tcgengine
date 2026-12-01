@@ -16,6 +16,6 @@
     (affect (players) (damage-cant-be-prevented :combat :source (and creature (controlled-by you)))))
   ; Whenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.
   ; (Not combat damage, ruling; with no planeswalker it does nothing.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (opponents)) :combat :amount n)
     (target t (permanents (and planeswalker (controlled-by p))))
     (damage this n t)))

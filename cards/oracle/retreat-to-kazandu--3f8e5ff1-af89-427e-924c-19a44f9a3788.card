@@ -5,6 +5,6 @@
   ; Landfall — Whenever a land you control enters, choose one —
   ; • Put a +1/+1 counter on target creature.
   ; • You gain 2 life.
-  (triggered (enters l (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (choose-one (mode (target t creature-permanent) (put-counters t +1/+1 1))
       (mode (gain-life you 2)))))

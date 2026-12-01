@@ -14,6 +14,6 @@
       (add-ability (keyword vigilance))
       (add-ability (keyword trample))))
   ; Cosmo Memory — When Red XIII enters, return target Aura or Equipment card from your graveyard to your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard (or (subtype aura) (subtype equipment))))
     (move t :to hand)))

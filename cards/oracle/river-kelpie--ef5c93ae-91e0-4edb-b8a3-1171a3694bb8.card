@@ -5,8 +5,8 @@
   (subtypes beast)
   (pt 3 3)
   ; Whenever this creature or another permanent enters from a graveyard, draw a card.
-  (triggered (enters x any :from graveyard) (draw you 1))
+  (triggered (enters _ any :from graveyard) (draw you 1))
   ; Whenever a player casts a spell from a graveyard, draw a card.
-  (triggered (casts s (cast-from graveyard)) (draw you 1))
+  (triggered (casts _ (cast-from graveyard)) (draw you 1))
   ; Persist
   (keyword persist))

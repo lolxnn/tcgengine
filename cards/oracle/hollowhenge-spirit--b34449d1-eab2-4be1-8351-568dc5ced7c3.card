@@ -9,6 +9,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, remove target attacking or blocking creature from combat.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (or attacking blocking))))
     (remove-from-combat t)))

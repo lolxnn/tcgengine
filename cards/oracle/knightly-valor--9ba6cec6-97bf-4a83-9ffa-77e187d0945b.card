@@ -6,7 +6,7 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, create a 2/2 white Knight creature token with vigilance. (Attacking doesn't cause it to tap.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Knight"
         (types creature)

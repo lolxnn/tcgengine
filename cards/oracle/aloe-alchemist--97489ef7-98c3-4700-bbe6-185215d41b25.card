@@ -7,7 +7,7 @@
   ; Trample
   (keyword trample)
   ; When this card becomes plotted, target creature gets +3/+2 and gains trample until end of turn.
-  (triggered (becomes-plotted x (is this)) :zone exile
+  (triggered (becomes-plotted _ (is this)) :zone exile
     (target t (permanents creature))
     (effect :end-of-turn (affect t (modify-pt 3 2) (add-ability (keyword trample)))))
   ; Plot {1}{G}

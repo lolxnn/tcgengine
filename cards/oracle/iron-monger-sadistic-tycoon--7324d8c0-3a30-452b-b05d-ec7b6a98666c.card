@@ -8,5 +8,5 @@
   ; Flying
   (keyword flying)
   ; Whenever a creature you control connives, put a +1/+1 counter on each Villain you control.
-  (triggered (performs x (and creature (controlled-by you)) :action connive)
+  (triggered (performs _ (and creature (controlled-by you)) :action connive)
     (put-counters (permanents (and (subtype villain) (controlled-by you))) +1/+1 1)))

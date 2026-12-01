@@ -10,7 +10,7 @@
   (keyword haste)
   ; Whenever Rankle deals combat damage to a player, choose any number —
   ; (Zero modes may be chosen; the chosen ones are performed in the printed order: rulings.)
-  (triggered (dealt-damage :source (s (is this)) :to-player (q (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (choose-one :up-to 3
       ; • Each player discards a card.
       (mode (each-player p (choose d (cards-in p hand) :by p :hidden) (discard d)))

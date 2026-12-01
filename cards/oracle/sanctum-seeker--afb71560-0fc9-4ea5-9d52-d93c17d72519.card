@@ -5,6 +5,6 @@
   (subtypes vampire knight)
   (pt 3 4)
   ; Whenever a Vampire you control attacks, each opponent loses 1 life and you gain 1 life.
-  (triggered (attacks x (and (subtype vampire) (controlled-by you)))
+  (triggered (attacks _ (and (subtype vampire) (controlled-by you)))
     (together (for-each p (opponents) (lose-life p 1)))
     (gain-life you 1)))

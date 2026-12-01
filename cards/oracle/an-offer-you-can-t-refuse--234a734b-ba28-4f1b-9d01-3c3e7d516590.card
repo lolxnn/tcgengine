@@ -12,6 +12,6 @@
       (token "Treasure"
         (types artifact)
         (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this))))
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
           (add-mana you (one-of W U B R G))))
       :under p)))

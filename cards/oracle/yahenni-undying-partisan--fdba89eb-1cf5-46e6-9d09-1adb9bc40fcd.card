@@ -8,7 +8,7 @@
   ; Haste
   (keyword haste)
   ; Whenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.
-  (triggered (dies x (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1))
+  (triggered (dies _ (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1))
   ; Sacrifice another creature: Yahenni gains indestructible until end of turn.
-  (activated (cost (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

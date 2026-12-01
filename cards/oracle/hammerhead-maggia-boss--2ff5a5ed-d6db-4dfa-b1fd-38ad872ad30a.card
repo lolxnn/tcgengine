@@ -6,5 +6,5 @@
   (subtypes human rogue villain)
   (pt 2 1)
   ; Sacrifice another creature or artifact: Put a +1/+1 counter on Hammerhead.
-  (activated (cost (sacrifice s (permanents (and (or creature artifact) other (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (or creature artifact) other (controlled-by you)))))
     (put-counters this +1/+1 1)))

@@ -5,7 +5,7 @@
   ; Landfall — Whenever a land you control enters, choose one —
   ; • Create a 2/2 white Cat Beast creature token.
   ; • Put a +1/+1 counter on each creature you control. Those creatures gain vigilance until end of turn.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (choose-one (mode
         (create-tokens 1
           (token "Cat Beast" (types creature) (subtypes cat beast) (colors white) (pt 2 2))))

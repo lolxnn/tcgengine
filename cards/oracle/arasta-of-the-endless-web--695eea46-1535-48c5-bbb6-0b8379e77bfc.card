@@ -8,6 +8,6 @@
   ; Reach
   (keyword reach)
   ; Whenever an opponent casts an instant or sorcery spell, create a 1/2 green Spider creature token with reach.
-  (triggered (casts s (or instant sorcery) :by (opponents))
+  (triggered (casts _ (or instant sorcery) :by (opponents))
     (create-tokens 1
       (token "Spider" (types creature) (subtypes spider) (colors green) (pt 1 2) (keyword reach)))))

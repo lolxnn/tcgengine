@@ -5,7 +5,7 @@
   ; As an additional cost to cast this spell, sacrifice an artifact or creature.
   ; Artillerize deals 5 damage to any target.
   (spell
-    (additional-cost (cost (sacrifice c
+    (additional-cost (cost (sacrifice _
           (permanents (and (or artifact creature) (controlled-by you))))))
     (target t any-target)
     (damage this 5 t)))

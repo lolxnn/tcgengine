@@ -3,7 +3,7 @@
   (cost {2}{R})
   (types artifact)
   ; Whenever you attack, you get {E} (an energy counter).
-  (triggered (one-or-more (attacks x (controlled-by you))) (put-counters you energy 1))
+  (triggered (one-or-more (attacks _ (controlled-by you))) (put-counters you energy 1))
   ; {T}, Pay {E}{E}{E}: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery.
   (activated (cost (tap) (pay-energy 3)) :sorcery
     (create-tokens 1

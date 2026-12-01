@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; This artifact doesn't untap during your untap step.
-  (static (forbid (untaps u (is this) :untap-step)))
+  (static (forbid (untaps _ (is this) :untap-step)))
   ; {T}: Add {C}{C}{C}.
   (activated (cost (tap)) (add-mana you {C}{C}{C}))
   ; {3}: Untap this artifact.

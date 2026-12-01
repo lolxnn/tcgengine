@@ -5,7 +5,7 @@
   ; As an additional cost to cast this spell, sacrifice a creature.
   ; Creatures you control gain indestructible until end of turn. Put a +1/+1 counter on each creature you control.
   (spell
-    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you))))))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
         (add-ability (keyword indestructible))))

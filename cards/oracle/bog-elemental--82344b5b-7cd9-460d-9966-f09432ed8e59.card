@@ -8,5 +8,5 @@
   (static (affect this (protection (color white))))
   ; At the beginning of your upkeep, sacrifice this creature unless you sacrifice a land.
   (triggered (step-begins upkeep :of you)
-    (unless-pays you (cost (sacrifice s (permanents (and land (controlled-by you)))))
+    (unless-pays you (cost (sacrifice _ (permanents (and land (controlled-by you)))))
       (sacrifice this))))

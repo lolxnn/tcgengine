@@ -7,7 +7,7 @@
   ; Echo {2}{G}
   (keyword echo (cost {2}{G}))
   ; When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (and land (supertype basic)) 1)
       (move c :to battlefield :tapped)

@@ -10,4 +10,4 @@
   ; Enchanted creature gets +4/+4.
   (static (affect (enchanted) (modify-pt 4 4)))
   ; Whenever an enchanted creature or enchantment creature you control attacks, draw a card.
-  (triggered (attacks x (and creature (or enchanted enchantment) (controlled-by you))) (draw you 1)))
+  (triggered (attacks _ (and creature (or enchanted enchantment) (controlled-by you))) (draw you 1)))

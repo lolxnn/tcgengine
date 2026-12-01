@@ -5,7 +5,7 @@
   (subtypes beast)
   (pt 2 3)
   ; {G/U}, Sacrifice this creature: Put target card from a graveyard on the bottom of its owner's library.
-  (activated (cost {G/U} (sacrifice s (permanents (is this))))
+  (activated (cost {G/U} (sacrifice _ (permanents (is this))))
     (target c (cards-in (players) graveyard any))
     (move c :to library :position bottom))
   ; Persist

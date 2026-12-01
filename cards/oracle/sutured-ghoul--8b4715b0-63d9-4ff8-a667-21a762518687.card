@@ -8,7 +8,7 @@
   ; Sutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.
   (keyword trample)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose cs (cards-in you graveyard (and creature other))
           :by you

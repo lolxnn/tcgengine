@@ -7,6 +7,6 @@
   ; {1}{G}: You may return another creature you control to its owner's hand. If you do, this creature gains indestructible until end of turn.
   (activated (cost {1}{G})
     (as paid
-      (pay (cost (return-to-hand r (permanents (and creature other (controlled-by you)))))
+      (pay (cost (return-to-hand _ (permanents (and creature other (controlled-by you)))))
         :by you :optional))
     (if paid (effect :end-of-turn (affect this (add-ability (keyword indestructible)))))))

@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, draw two cards, then discard a card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (draw you 2)
     (choose c (cards-in you hand) :by you)
     (discard c))

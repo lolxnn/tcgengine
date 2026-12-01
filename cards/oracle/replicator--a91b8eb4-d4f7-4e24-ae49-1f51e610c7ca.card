@@ -3,7 +3,7 @@
   (cost {2})
   (types artifact)
   ; When this artifact enters, create a Food token.
-  (triggered (enters x (is this)) (create-food 1))
+  (triggered (enters _ (is this)) (create-food 1))
   ; {2}, {T}: Create a tapped token that's a copy of target token you control.
   (activated (cost {2} (tap))
     (target t (permanents (and token (controlled-by you))))

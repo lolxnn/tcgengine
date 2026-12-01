@@ -7,6 +7,6 @@
   ; Flying
   ; Whenever this creature attacks, target creature you control gains flying until end of turn.
   (keyword flying)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (add-ability (keyword flying))))))

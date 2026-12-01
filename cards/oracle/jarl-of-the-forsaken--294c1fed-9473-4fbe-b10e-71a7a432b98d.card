@@ -7,7 +7,7 @@
   ; Flash
   (keyword flash)
   ; When this creature enters, destroy target creature or planeswalker an opponent controls that was dealt damage this turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t
       (permanents (and (or creature planeswalker) (controlled-by (opponents)) damaged-this-turn)))
     (destroy t))

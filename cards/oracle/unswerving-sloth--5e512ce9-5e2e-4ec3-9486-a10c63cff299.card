@@ -5,7 +5,7 @@
   (subtypes sloth mount)
   (pt 5 5)
   ; Whenever this creature attacks while saddled, it gains indestructible until end of turn. Untap all creatures you control.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (effect :end-of-turn (affect this (add-ability (keyword indestructible))))
     (untap (permanents (and creature (controlled-by you)))))
   ; Saddle 4

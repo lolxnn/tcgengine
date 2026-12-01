@@ -5,4 +5,4 @@
   (subtypes kavu)
   (pt 3 3)
   ; When this creature enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1)))
+  (triggered (enters _ (is this)) (draw you 1)))

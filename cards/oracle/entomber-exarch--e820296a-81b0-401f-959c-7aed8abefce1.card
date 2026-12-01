@@ -7,7 +7,7 @@
   ; When this creature enters, choose one —
   ; • Return target creature card from your graveyard to your hand.
   ; • Target opponent reveals their hand. You choose a noncreature card from it. That player discards that card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode (target c (cards-in you graveyard creature)) (move c :to hand))
       (mode
         (target p (opponents))

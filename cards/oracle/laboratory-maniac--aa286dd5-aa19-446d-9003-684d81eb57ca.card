@@ -5,4 +5,4 @@
   (subtypes human wizard)
   (pt 2 2)
   ; If you would draw a card while your library has no cards in it, you win the game instead.
-  (static (replace (draws p you) :if (= (count (cards-in you library)) 0) (instead (win-game you)))))
+  (static (replace (draws you) :if (= (count (cards-in you library)) 0) (instead (win-game you)))))

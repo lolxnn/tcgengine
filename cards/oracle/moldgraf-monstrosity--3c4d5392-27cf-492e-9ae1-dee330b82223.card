@@ -8,7 +8,7 @@
   (keyword trample)
   ; When this creature dies, exile it, then return two creature cards at random from your
   ; graveyard to the battlefield.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (exile (new-object this))
     (choose-random cs (cards-in you graveyard creature) :count 2)
     (move cs :to battlefield)))

@@ -4,6 +4,6 @@
   (subtypes island swamp)
   ; ({T}: Add {U} or {B}.)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, surveil 1.
-  (triggered (enters x (is this)) (surveil you 1)))
+  (triggered (enters _ (is this)) (surveil you 1)))

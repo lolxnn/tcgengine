@@ -10,6 +10,6 @@
   ; You may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon
   ; creature an opponent controls.
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert)
+  (triggered (performs _ (is this) :action exert)
     (target t (permanents (and creature (not (subtype dragon)) (controlled-by (opponents)))))
     (damage this 4 t)))

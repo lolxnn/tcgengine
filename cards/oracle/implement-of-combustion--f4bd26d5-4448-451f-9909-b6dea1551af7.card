@@ -3,8 +3,8 @@
   (cost {1})
   (types artifact)
   ; {R}, Sacrifice this artifact: It deals 1 damage to target player or planeswalker.
-  (activated (cost {R} (sacrifice s (permanents (is this))))
+  (activated (cost {R} (sacrifice _ (permanents (is this))))
     (target t (players-or (permanents planeswalker)))
     (damage this 1 t))
   ; When this artifact is put into a graveyard from the battlefield, draw a card.
-  (triggered (moves x (is this) :from battlefield :to graveyard) (draw you 1)))
+  (triggered (moves _ (is this) :from battlefield :to graveyard) (draw you 1)))

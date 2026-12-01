@@ -5,7 +5,7 @@
   (subtypes demon)
   (pt 4 3)
   ; When this creature enters from a graveyard, target opponent gains control of it.
-  (triggered (enters x (is this) :from graveyard)
+  (triggered (enters _ (is this) :from graveyard)
     (target o (opponents))
     (effect :forever (affect this (control o))))
   ; Undying

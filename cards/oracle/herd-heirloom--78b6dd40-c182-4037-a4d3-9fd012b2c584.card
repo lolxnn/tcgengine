@@ -9,5 +9,5 @@
     (target t (permanents (and creature (controlled-by you) (power >= 4))))
     (effect :end-of-turn
       (affect t (add-ability (keyword trample))
-        (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
             (draw you 1)))))))

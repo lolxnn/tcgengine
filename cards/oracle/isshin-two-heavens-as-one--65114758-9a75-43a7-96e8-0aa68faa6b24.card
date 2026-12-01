@@ -6,4 +6,4 @@
   (subtypes human samurai)
   (pt 3 4)
   ; If a creature attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  (static (trigger-mod (attacks x creature) :of (permanents (controlled-by you)) (additional 1))))
+  (static (trigger-mod (attacks _ creature) :of (permanents (controlled-by you)) (additional 1))))

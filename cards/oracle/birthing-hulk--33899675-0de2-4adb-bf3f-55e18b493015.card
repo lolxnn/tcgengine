@@ -7,12 +7,12 @@
   ; Devoid (This card has no color.)
   (keyword devoid)
   ; When this creature enters, create two 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2
       (token "Eldrazi Scion"
         (types creature)
         (subtypes eldrazi scion)
         (pt 1 1)
-        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))
   ; {1}{C}: Regenerate this creature.
   (activated (cost {1}{C}) (regenerate this)))

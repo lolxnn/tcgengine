@@ -5,5 +5,5 @@
   (subtypes demon)
   (pt 4 4)
   ; Whenever one or more cards are put into exile from your graveyard, put that many +1/+1 counters on this creature.
-  (triggered (one-or-more (moves x (owned-by you) :from graveyard :to exile) :count n)
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard :to exile) :count n)
     (put-counters this +1/+1 n)))

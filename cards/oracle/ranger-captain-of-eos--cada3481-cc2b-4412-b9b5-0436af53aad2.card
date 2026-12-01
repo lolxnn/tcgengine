@@ -5,12 +5,12 @@
   (subtypes human soldier ranger)
   (pt 3 3)
   ; When this creature enters, you may search your library for a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.
-  (triggered (enters e (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (and creature (mana-value <= 1)) 1)
       (reveal c)
       (move c :to hand)
       (shuffle you)))
   ; Sacrifice this creature: Your opponents can't cast noncreature spells this turn.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (effect :end-of-turn (affect (opponents) (cant-cast (not creature))))))

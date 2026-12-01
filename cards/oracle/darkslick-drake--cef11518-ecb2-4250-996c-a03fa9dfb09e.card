@@ -7,4 +7,4 @@
   ; Flying
   ; When this creature dies, draw a card.
   (keyword flying)
-  (triggered (dies x (is this)) (draw you 1)))
+  (triggered (dies _ (is this)) (draw you 1)))

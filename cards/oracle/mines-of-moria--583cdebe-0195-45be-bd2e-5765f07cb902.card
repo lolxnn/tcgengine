@@ -4,11 +4,11 @@
   (types land)
   ; Mines of Moria enters tapped unless you control a legendary creature.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and creature (supertype legendary) (controlled-by you)))))
       (modify tapped)))
   ; {T}: Add {R}.
   (activated (cost (tap)) (add-mana you {R}))
   ; {3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens.
-  (activated (cost {3}{R} (tap) (exile-from c (cards-in you graveyard) :count 3))
+  (activated (cost {3}{R} (tap) (exile-from _ (cards-in you graveyard) :count 3))
     (create-treasures 2)))

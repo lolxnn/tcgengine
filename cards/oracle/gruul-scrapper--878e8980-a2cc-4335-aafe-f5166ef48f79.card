@@ -5,5 +5,5 @@
   (subtypes human berserker)
   (pt 3 2)
   ; When this creature enters, if {R} was spent to cast it, it gains haste until end of turn.
-  (triggered (enters x (is this)) :if (>= (mana-spent this red) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this red) 1)
     (effect :end-of-turn (affect this (add-ability (keyword haste))))))

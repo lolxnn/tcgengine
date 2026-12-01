@@ -14,6 +14,6 @@
   (back-face "Haven of the Harvest"
     (types land)
     ; This land enters tapped.
-    (static (replace (enters x (is this)) (modify tapped)))
+    (static (replace (enters _ (is this)) (modify tapped)))
     ; {T}: Add {G} or {W}.
     (activated (cost (tap)) (add-mana you (one-of G W)))))

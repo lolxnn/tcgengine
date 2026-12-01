@@ -9,7 +9,7 @@
   (keyword menace)
   ; ChoH'a' — You may have Voq enter as a copy of a creature card in a graveyard, except he's a Klingon Spy in addition to his other types and has menace.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (cards-in (players) graveyard creature) :by you)

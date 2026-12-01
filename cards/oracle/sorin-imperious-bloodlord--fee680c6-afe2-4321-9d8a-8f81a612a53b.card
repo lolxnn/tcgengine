@@ -14,7 +14,7 @@
   ; +1: You may sacrifice a Vampire. When you do, Sorin deals 3 damage to any target and you gain 3 life.
   (loyalty-ability +1
     (as paid
-      (pay (cost (sacrifice v (permanents (and (subtype vampire) (controlled-by you)))))
+      (pay (cost (sacrifice _ (permanents (and (subtype vampire) (controlled-by you)))))
         :by you :optional))
     (if paid (reflexive (target t any-target) (damage this 3 t) (gain-life you 3))))
   ; −3: You may put a Vampire creature card from your hand onto the battlefield.

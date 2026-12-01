@@ -7,7 +7,7 @@
   (pt 3 3)
   ; The first face-down creature spell you cast each turn costs {3} less to cast.
   ; (While a spell is being cast it isn't yet among this turn's casts, 601.2i.)
-  (static :if (= (this-turn (casts s (and creature face-down) :by you)) 0)
+  (static :if (= (this-turn (casts _ (and creature face-down) :by you)) 0)
     (cost-reduction (and spell creature face-down (controlled-by you)) 3))
   ; Whenever a face-down creature you control enters, draw a card.
-  (triggered (enters x (and creature face-down (controlled-by you))) (draw you 1)))
+  (triggered (enters _ (and creature face-down (controlled-by you))) (draw you 1)))

@@ -6,7 +6,7 @@
   ; Enchant artifact you control
   (enchant (and artifact (controlled-by you)))
   ; When this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (exile-until t))
   ; Enchanted permanent has ward {1}.

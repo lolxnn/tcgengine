@@ -8,7 +8,7 @@
   (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
   ; {3}, {T}, Exile Abstergo Entertainment: Return up to one target historic card from your graveyard to your hand, then exile all graveyards.
   ; (700.6: historic is artifact, legendary or Saga.)
-  (activated (cost {3} (tap) (exile-from e (permanents (is this))))
+  (activated (cost {3} (tap) (exile-from _ (permanents (is this))))
     (target t (cards-in you graveyard (or artifact (supertype legendary) (subtype saga))) :up-to 1)
     (move t :to hand)
     (exile (objects graveyard any))))

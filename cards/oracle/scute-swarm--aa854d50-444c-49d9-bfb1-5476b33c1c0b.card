@@ -5,7 +5,7 @@
   (subtypes insect)
   (pt 1 1)
   ; Landfall — Whenever a land you control enters, create a 1/1 green Insect creature token. If you control six or more lands, create a token that's a copy of this creature instead.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (if (>= (count (permanents (and land (controlled-by you)))) 6)
       (create-token-copy this)
       :else (create-tokens 1

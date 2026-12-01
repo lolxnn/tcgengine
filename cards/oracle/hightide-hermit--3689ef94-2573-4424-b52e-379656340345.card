@@ -7,6 +7,6 @@
   ; Defender
   (keyword defender)
   ; When this creature enters, you get {E}{E}{E}{E} (four energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 4))
+  (triggered (enters _ (is this)) (put-counters you energy 4))
   ; Pay {E}{E}: This creature can attack this turn as though it didn't have defender.
   (activated (cost (pay-energy 2)) (effect :end-of-turn (affect this (attacks-despite-defender)))))

@@ -8,6 +8,6 @@
   (keyword intimidate)
   ; When this creature enters, for each opponent, you may put up to one target creature card from that player's graveyard onto the battlefield under your control.
   ; (The cards enter simultaneously: rulings.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts (cards-in (opponents) graveyard creature) :up-to (count (opponents)) :one-each owner)
     (may :by you (move ts :to battlefield :under you))))

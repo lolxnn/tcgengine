@@ -6,10 +6,10 @@
   (subtypes liliana)
   (loyalty 5)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, each opponent loses 2 life and you gain 2 life.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (together (for-each p (opponents) (lose-life p 2)))
     (gain-life you 2))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (together (for-each p (opponents) (lose-life p 2)))
     (gain-life you 2))
   ; +1: You lose 1 life. Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.
@@ -33,7 +33,7 @@
   ; (Ruling: each time, every opponent chooses in turn order, then the chosen cards are discarded at
   ; once and each opponent who discarded none loses 3 life; seven times in all.)
   (loyalty-ability -8
-    (for-each i 7
+    (for-each _ 7
       (as chosen
         (for-each o (opponents)
           (choose d (cards-in o hand) :by o :up-to 1 :hidden)

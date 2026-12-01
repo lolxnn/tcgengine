@@ -6,6 +6,6 @@
   (spell
     (target t creature-permanent)
     (tap t)
-    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step))))
   ; Rebound
   (keyword rebound))

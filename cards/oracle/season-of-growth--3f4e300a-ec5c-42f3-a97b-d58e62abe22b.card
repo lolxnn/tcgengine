@@ -3,7 +3,7 @@
   (cost {1}{G})
   (types enchantment)
   ; Whenever a creature you control enters, scry 1.
-  (triggered (enters x (and creature (controlled-by you))) (scry you 1))
+  (triggered (enters _ (and creature (controlled-by you))) (scry you 1))
   ; Whenever you cast a spell that targets a creature you control, draw a card.
-  (triggered (casts s (targets (and creature (in-zone battlefield) (controlled-by you))) :by you)
+  (triggered (casts _ (targets (and creature (in-zone battlefield) (controlled-by you))) :by you)
     (draw you 1)))

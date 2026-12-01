@@ -7,9 +7,9 @@
   ; This creature attacks each combat if able.
   (static (affect this (must-attack)))
   ; Escape—{3}{R}, Exile three other cards from your graveyard.
-  (keyword escape (cost {3}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 3)))
+  (keyword escape (cost {3}{R} (exile-from _ (cards-in you graveyard (not (is this))) :count 3)))
   ; This creature escapes with a +1/+1 counter on it.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via escape))
       (modify (with-counters +1/+1 1)))))

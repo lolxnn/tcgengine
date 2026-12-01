@@ -3,9 +3,9 @@
   (cost {4})
   (types artifact)
   ; As this artifact enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Whenever you cast a spell of the chosen type, put a charge counter on this artifact.
-  (triggered (casts s (subtype-value (chosen)) :by you) (put-counters this charge 1))
+  (triggered (casts _ (subtype-value (chosen)) :by you) (put-counters this charge 1))
   ; Creatures you control of the chosen type get +1/+1 for each charge counter on this artifact.
   (static
     (affect (permanents (and creature (controlled-by you) (subtype-value (chosen))))

@@ -5,6 +5,6 @@
   (subtypes elemental)
   (pt 2 2)
   ; When this creature enters, destroy all artifacts and enchantments. Put a +1/+1 counter on this creature for each permanent destroyed this way.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as d (destroy (permanents (or artifact enchantment))))
     (put-counters this +1/+1 (count d))))

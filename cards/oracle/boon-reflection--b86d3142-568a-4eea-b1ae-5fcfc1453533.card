@@ -3,4 +3,4 @@
   (cost {4}{W})
   (types enchantment)
   ; If you would gain life, you gain twice that much life instead.
-  (static (replace (gains-life p you :amount n) (modify (amount (* 2 n))))))
+  (static (replace (gains-life you :amount n) (modify (amount (* 2 n))))))

@@ -7,6 +7,6 @@
   ; Flash
   (keyword flash)
   ; {1}, Sacrifice this creature: Destroy target artifact or enchantment.
-  (activated (cost {1} (sacrifice s (permanents (is this))))
+  (activated (cost {1} (sacrifice _ (permanents (is this))))
     (target t (permanents (or artifact enchantment)))
     (destroy t)))

@@ -9,7 +9,7 @@
   (keyword flying)
   ; At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on each tapped creature you control, then untap them.
   (triggered (step-begins end :of you)
-    :if (> (this-turn (moves x (controlled-by you) :from battlefield)) 0)
+    :if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
     (let them (permanents (and creature tapped (controlled-by you))))
     (put-counters them +1/+1 1)
     (untap them))

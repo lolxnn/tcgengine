@@ -3,6 +3,6 @@
   (cost {4})
   (types artifact)
   ; Tap two untapped artifacts you control: Untap target artifact.
-  (activated (cost (tap-untapped a (permanents (and artifact (controlled-by you))) :count 2))
+  (activated (cost (tap-untapped _ (permanents (and artifact (controlled-by you))) :count 2))
     (target t (permanents artifact))
     (untap t)))

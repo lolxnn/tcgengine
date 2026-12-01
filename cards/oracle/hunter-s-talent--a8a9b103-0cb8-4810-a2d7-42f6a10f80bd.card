@@ -4,14 +4,14 @@
   (types enchantment)
   (subtypes class)
   ; When this Class enters, target creature you control deals damage equal to its power to target creature you don't control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target a (permanents (and creature (controlled-by you))))
     (target b (permanents (and creature (not (controlled-by you)))))
     (damage a (power a) b))
   ; {1}{G}: Level 2
   (class-level 2 (cost {1}{G})
     ; Whenever you attack, target attacking creature gets +1/+0 and gains trample until end of turn.
-    (triggered (one-or-more (attacks x (controlled-by you)))
+    (triggered (one-or-more (attacks _ (controlled-by you)))
       (target t (permanents (and creature attacking)))
       (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword trample))))))
   ; {3}{G}: Level 3

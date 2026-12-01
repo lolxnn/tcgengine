@@ -7,7 +7,7 @@
   ; Ninjutsu {3}{B}
   (keyword ninjutsu {3}{B})
   ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token and manifest the top card of that player's library.
-  (triggered (one-or-more (dealt-damage :source (s (and creature (controlled-by you)))
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
         :to-player (p (players))
         :combat)
       :each-player)

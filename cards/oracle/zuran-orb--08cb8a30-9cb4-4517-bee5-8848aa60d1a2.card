@@ -3,4 +3,4 @@
   (cost {0})
   (types artifact)
   ; Sacrifice a land: You gain 2 life.
-  (activated (cost (sacrifice l (permanents (and land (controlled-by you))))) (gain-life you 2)))
+  (activated (cost (sacrifice _ (permanents (and land (controlled-by you))))) (gain-life you 2)))

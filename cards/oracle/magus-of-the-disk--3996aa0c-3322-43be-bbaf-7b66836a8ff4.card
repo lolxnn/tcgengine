@@ -5,6 +5,6 @@
   (subtypes human wizard)
   (pt 2 4)
   ; This creature enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {1}, {T}: Destroy all artifacts, creatures, and enchantments.
   (activated (cost {1} (tap)) (destroy (permanents (or artifact creature enchantment)))))

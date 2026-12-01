@@ -4,17 +4,17 @@
   (types enchantment)
   (subtypes class)
   ; Whenever you attack, you may discard a card. If you do, draw a card.
-  (triggered (one-or-more (attacks x (controlled-by you)))
-    (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
     (if paid (draw you 1)))
   ; {1}{R}: Level 2
   (class-level 2 (cost {1}{R})
     ; Whenever you discard a card, this Class deals 2 damage to each opponent.
-    (triggered (discarded d (owned-by you)) (together (for-each p (opponents) (damage this 2 p)))))
+    (triggered (discarded _ (owned-by you)) (together (for-each p (opponents) (damage this 2 p)))))
   ; {1}{R}: Level 3
   (class-level 3 (cost {1}{R})
     ; When this Class becomes level 3, search your library for a card, put it into your hand, shuffle, then discard a card at random.
-    (triggered (performs c (is this) :action class-level-3)
+    (triggered (performs _ (is this) :action class-level-3)
       (search-any f you 1)
       (move f :to hand)
       (shuffle you)

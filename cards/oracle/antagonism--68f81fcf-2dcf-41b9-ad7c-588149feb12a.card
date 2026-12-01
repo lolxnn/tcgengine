@@ -4,5 +4,5 @@
   (types enchantment)
   ; At the beginning of each player's end step, this enchantment deals 2 damage to that player unless one of their opponents was dealt damage this turn.
   (triggered (step-begins end)
-    (if (= (this-turn (dealt-damage :to-player (q (opponents (active-player))))) 0)
+    (if (= (this-turn (dealt-damage :to-player (_ (opponents (active-player))))) 0)
       (damage this 2 (active-player)))))

@@ -5,7 +5,7 @@
   (subtypes goblin sorcerer)
   (pt 2 2)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Craft with Pride"
     (cost {R})
     (types sorcery)

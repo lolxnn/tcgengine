@@ -5,4 +5,4 @@
   (subtypes thrull)
   (pt 1 1)
   ; Sacrifice this creature: Add {B}.
-  (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {B})))
+  (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {B})))

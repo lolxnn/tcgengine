@@ -7,5 +7,5 @@
     (target c (cards-in (opponents) graveyard creature))
     (as e (move c :to battlefield :under you))
     (effect :forever (affect e (add-ability (keyword haste))))
-    (effect :forever (replace (moves h (is e) :from battlefield) (modify (to exile))))
+    (effect :forever (replace (moves _ (is e) :from battlefield) (modify (to exile))))
     (delayed (step-begins end) :once (exile e))))

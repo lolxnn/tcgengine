@@ -10,5 +10,5 @@
     (incubate you (mana-value s)))
   ; At the beginning of each end step, if a Phyrexian died under your control this turn, proliferate.
   (triggered (step-begins end)
-    :if (> (this-turn (dies x (and (subtype phyrexian) (controlled-by you)))) 0)
+    :if (> (this-turn (dies _ (and (subtype phyrexian) (controlled-by you)))) 0)
     (proliferate you)))

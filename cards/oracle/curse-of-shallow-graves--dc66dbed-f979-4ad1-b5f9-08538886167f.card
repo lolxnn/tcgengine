@@ -7,7 +7,7 @@
   (enchant player)
   ; Whenever a player attacks enchanted player with one or more creatures, that attacking player may create a tapped 2/2 black Zombie creature token.
   ; (The attacking player is the active player (506.2); not an attack on a planeswalker: rulings.)
-  (triggered (one-or-more (attacks x creature :defender (p (enchanted-player))))
+  (triggered (one-or-more (attacks _ creature :defender (_ (enchanted-player))))
     (let a (active-player))
     (may :by a
       (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))

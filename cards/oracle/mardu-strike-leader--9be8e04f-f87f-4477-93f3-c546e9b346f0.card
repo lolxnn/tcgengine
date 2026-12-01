@@ -5,7 +5,7 @@
   (subtypes human warrior)
   (pt 3 2)
   ; Whenever this creature attacks, create a 2/1 black Warrior creature token.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (create-tokens 1 (token "Warrior" (types creature) (subtypes warrior) (colors black) (pt 2 1))))
   ; Dash {3}{B}
   (keyword dash {3}{B}))

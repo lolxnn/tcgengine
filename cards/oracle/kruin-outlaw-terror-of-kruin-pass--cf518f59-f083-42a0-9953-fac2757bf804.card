@@ -7,7 +7,7 @@
   ; First strike
   (keyword first-strike)
   ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
-  (triggered (step-begins upkeep) :if (= (last-turn (casts s any)) 0) (transform this))
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
   (back-face "Terror of Kruin Pass"
     (types creature)
     (subtypes werewolf)
@@ -22,5 +22,5 @@
     ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
     ; this creature.
     (triggered (step-begins upkeep)
-      :if (some-player q (players) (>= (last-turn (casts s any :by q)) 2))
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
       (transform this))))

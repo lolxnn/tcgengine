@@ -7,4 +7,4 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, mill three cards.
-  (triggered (enters x (is this)) (mill you 3)))
+  (triggered (enters _ (is this)) (mill you 3)))

@@ -8,5 +8,5 @@
   (keyword defender)
   ; Whenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.
   (triggered (discarded d (owned-by you))
-    (as paid (pay (cost (sacrifice c (permanents (is this)))) :by you :optional))
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
     (if (and paid (holds d (in-zone graveyard))) (move d :to hand))))

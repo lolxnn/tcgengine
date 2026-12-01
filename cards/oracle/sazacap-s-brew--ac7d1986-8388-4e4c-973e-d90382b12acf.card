@@ -8,7 +8,7 @@
   ; Target player draws two cards. If the gift was promised, target creature you control gets +2/+0 until end of turn.
   ; (Promised or not is announced before the targets are chosen, 601.2b-c.)
   (spell
-    (additional-cost (cost (discard d (cards-in you hand))))
+    (additional-cost (cost (discard _ (cards-in you hand))))
     (target p (players))
     (target t (permanents (and creature (controlled-by you)))
       :count (count (when (holds this (cast-via gift)) (except (players) (except (players) you)))))

@@ -9,4 +9,4 @@
   ; Prevent all damage that would be dealt this turn by creatures your opponents control.
   (spell
     (effect :end-of-turn
-      (prevent (dealt-damage :source (s (and creature (controlled-by (opponents)))))))))
+      (prevent (dealt-damage :source (_ (and creature (controlled-by (opponents)))))))))

@@ -5,6 +5,6 @@
   (subtypes cat druid)
   (pt 2 3)
   ; Whenever another creature you control enters, you gain 1 life.
-  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1))
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1))
   ; {T}: Add {G}.
   (activated (cost (tap)) (add-mana you {G})))

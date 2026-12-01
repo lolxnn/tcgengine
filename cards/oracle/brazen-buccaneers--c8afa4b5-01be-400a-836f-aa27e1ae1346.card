@@ -7,4 +7,4 @@
   ; Haste
   (keyword haste)
   ; When this creature enters, it explores.
-  (triggered (enters x (is this)) (explore this)))
+  (triggered (enters _ (is this)) (explore this)))

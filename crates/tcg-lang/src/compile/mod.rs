@@ -203,6 +203,19 @@ struct Cx<'p> {
     entwine: bool,
     /// 700.2, 601.2c: target slots of particular modes, added to the header.
     mode_targets: Vec<Target>,
+    /// Whether each binding (by `Bind`) has been read by name.
+    reads: Vec<std::cell::Cell<bool>>,
+    /// The names the source wrote where a form binds one, for `unread`.
+    written: Vec<(Bind, Span, String)>,
+}
+
+/// Where a form binds a name: whether `_` may stand for it. `Allowed` where the form can't be written
+/// without a name (a pattern's object, a cost's, `for-each`'s); `Refused` where the name is optional
+/// (leave it out) or where a name nobody reads makes the form do nothing (`let`, `choose`, `target`).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Blank {
+    Allowed,
+    Refused,
 }
 
 /// 122.1: a counter kind with rules of its own that the kernel doesn't implement is rejected:
@@ -276,15 +289,91 @@ const INTRINSIC: [&str; 10] = [
     "flash",
 ];
 
-impl Cx<'_> {
+impl<'p> Cx<'p> {
+    fn new(prelude: &'p Prelude, hidden: HashMap<String, u16>) -> Self {
+        Cx {
+            prelude,
+            names: Vec::new(),
+            kinds: Vec::new(),
+            fresh: 0,
+            depth: 0,
+            nest: 0,
+            one_of: false,
+            modes_any: false,
+            as_enters: false,
+            modes_any_if: None,
+            modes_count: None,
+            modes_up_to: None,
+            entwine: false,
+            it: None,
+            hidden,
+            shares: Vec::new(),
+            modes: None,
+            mode_targets: Vec::new(),
+            reads: Vec::new(),
+            written: Vec::new(),
+        }
+    }
+    /// A binding the compiler makes (a parameter, a mode, a share): not checked by `unread`.
     fn bind(&mut self, name: &str, ty: Ty, kind: BindKind) -> Bind {
         let b = Bind(self.kinds.len() as u16);
         self.kinds.push(kind);
+        self.reads.push(std::cell::Cell::new(false));
         self.names.push((name.to_string(), b, ty));
         b
     }
+    /// A name the source wrote where a form binds one. `_` binds nothing anyone can read, where `blank`
+    /// allows it; any other name must be read before the end of its ability (`unread`).
+    fn bind_name(&mut self, at: &Sx, ty: Ty, kind: BindKind, blank: Blank) -> Result<Bind, Error> {
+        let n = atom(at, "name")?;
+        if n == "_" {
+            if blank == Blank::Refused {
+                return err(
+                    at,
+                    "`_` can't stand for this name: leave an optional name out, and a form whose result nobody reads does nothing",
+                );
+            }
+            let b = Bind(self.kinds.len() as u16);
+            self.kinds.push(kind);
+            self.reads.push(std::cell::Cell::new(true));
+            return Ok(b);
+        }
+        let b = self.bind(n, ty, kind);
+        self.written.push((b, at.span(), n.to_string()));
+        Ok(b)
+    }
     fn lookup(&self, name: &str) -> Option<(Bind, Ty)> {
-        self.names.iter().rev().find(|(n, ..)| n == name).map(|(_, b, t)| (*b, *t))
+        let found = self.names.iter().rev().find(|(n, ..)| n == name).map(|(_, b, t)| (*b, *t));
+        if let Some((b, _)) = found {
+            self.mark_read(b);
+        }
+        found
+    }
+    fn mark_read(&self, b: Bind) {
+        if let Some(r) = self.reads.get(b.0 as usize) {
+            r.set(true);
+        }
+    }
+    fn was_read(&self, b: Bind) -> bool {
+        self.reads.get(b.0 as usize).is_some_and(std::cell::Cell::get)
+    }
+    /// A name written and never read: the text it stands for does nothing, or the code reads something
+    /// else in its place (MASTER_PLAN step 1b). Where a form needs a name nobody reads, it is `_`.
+    fn unread(&self) -> Result<(), Error> {
+        match self.written.iter().find(|(b, ..)| !self.was_read(*b)) {
+            None => Ok(()),
+            Some((_, span, n)) => {
+                let message = match n.split_once('%') {
+                    Some((n, _)) => format!(
+                        "`{n}`, bound in a prelude definition, is never read: write `_` where its form needs a name, or leave it out"
+                    ),
+                    None => format!(
+                        "`{n}` is bound and never read: write `_` where the form needs a name, or leave the name out"
+                    ),
+                };
+                Err(Error { message, span: *span })
+            }
+        }
     }
     /// Run `f` in a nested scope: names bound inside aren't visible after it.
     fn scoped<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T, Error>) -> Result<T, Error> {
@@ -413,7 +502,7 @@ fn desugar_chapters(form: &Sx) -> Result<Option<Sx>, Error> {
                         Sx::List(
                             vec![
                                 at("counters-put", sp),
-                                at("chapter-saga", sp),
+                                at("_", sp),
                                 Sx::List(vec![at("is", sp), at("this", sp)], sp),
                                 at(":kind", sp),
                                 at("lore", sp),
@@ -435,7 +524,7 @@ fn desugar_chapters(form: &Sx) -> Result<Option<Sx>, Error> {
     });
     if !read_ahead {
         let sp = form.span();
-        let src = "(static (replace (enters chapter-saga (is this)) (modify (with-counters lore 1))))";
+        let src = "(static (replace (enters _ (is this)) (modify (with-counters lore 1))))";
         let mut x = crate::reader::read(src).map_err(|e| Error { message: e.message, span: sp })?;
         out.push(x.remove(0));
     }
@@ -524,7 +613,7 @@ fn desugar_backup(form: &Sx) -> Result<Option<Sx>, Error> {
         let names: Vec<String> = (0..fl.len() - 2).map(|i| format!("backup-{i}")).collect();
         let grants: String = names.iter().map(|m| format!(" (grant-own {m})")).collect();
         out.extend(read(format!(
-            "(triggered (enters x (is this)) (target t (permanents creature)) (put-counters t +1/+1 {n}) \
+            "(triggered (enters _ (is this)) (target t (permanents creature)) (put-counters t +1/+1 {n}) \
              (if (holds t (not (is this))) (effect :end-of-turn (affect t{grants}))))"
         ))?);
         for (i, ability) in fl[2..].iter().enumerate() {
@@ -858,28 +947,10 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: "As an additional cost to cast this spell, …" on a permanent card (118.8), paid with its other
             //: costs (601.2f). An instant or sorcery writes it in the header of its `spell`.
             "flashback" | "additional-cost" => {
-                let mut cx = Cx {
-                    prelude,
-                    names: Vec::new(),
-                    kinds: Vec::new(),
-                    fresh: 0,
-                    depth: 0,
-                    nest: 0,
-                    one_of: false,
-                    modes_any: false,
-                    as_enters: false,
-                    modes_any_if: None,
-                    modes_count: None,
-                    modes_up_to: None,
-                    entwine: false,
-                    it: None,
-                    hidden: HashMap::new(),
-                    shares: Vec::new(),
-                    modes: None,
-                    mode_targets: Vec::new(),
-                };
+                let mut cx = Cx::new(prelude, HashMap::new());
                 let c = rest.first().ok_or_else(|| Error { message: "(… (cost …))".into(), span: f.span() })?;
                 let c = cost(c, &mut cx)?;
+                cx.unread()?;
                 card.abilities.push(if f.head() == Some("flashback") {
                     // (flashback (cost M)) is the prelude keyword with its mana cost (702.34a).
                     if !c.parts.is_empty() {

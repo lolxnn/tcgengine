@@ -9,7 +9,7 @@
   ; additional loyalty counter on it if it's a planeswalker, and it isn't legendary.
   ; (Rulings: only "isn't legendary" is copiable; creature and planeswalker are judged as the copy.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents (and (or creature planeswalker) (controlled-by you))) :by you)

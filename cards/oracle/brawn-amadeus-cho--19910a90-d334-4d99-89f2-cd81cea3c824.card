@@ -6,6 +6,6 @@
   (subtypes gamma scientist hero)
   (pt 1 1)
   ; When Brawn enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Power-up — {4}{G/U}: Put a +1/+1 counter on Brawn for each card in your hand.
   (activated (cost {4}{G/U}) :power-up (put-counters this +1/+1 (count (cards-in you hand)))))

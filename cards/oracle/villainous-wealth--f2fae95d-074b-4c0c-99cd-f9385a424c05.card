@@ -8,6 +8,6 @@
   (spell
     (target o (opponents))
     (as e (exile (top-of-library o x)))
-    (for-each i (objects exile (and (is e) (as-spell (mana-value <= x))))
+    (for-each _ (objects exile (and (is e) (as-spell (mana-value <= x))))
       (choose c (objects exile (and (is e) (as-spell (mana-value <= x)))) :by you :up-to 1)
       (for-each k c (play-free k :as-spell (mana-value <= x))))))

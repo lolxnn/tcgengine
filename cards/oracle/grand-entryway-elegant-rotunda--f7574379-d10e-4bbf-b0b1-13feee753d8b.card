@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, create a 1/1 white Glimmer enchantment creature token.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (create-tokens 1
         (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1)))))
   (half "Elegant Rotunda"
@@ -13,6 +13,6 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, put a +1/+1 counter on each of up to two target creatures.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (target ts creature-permanent :up-to 2)
       (put-counters ts +1/+1 1))))

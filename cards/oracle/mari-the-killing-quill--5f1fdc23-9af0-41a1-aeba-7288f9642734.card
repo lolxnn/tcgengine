@@ -14,7 +14,7 @@
     (affect (permanents (and (or (subtype assassin) (subtype mercenary) (subtype rogue))
           (controlled-by you)))
       (add-ability (keyword deathtouch))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
           (if (exists (objects exile (and (owned-by p) (counters hit >= 1))))
             (may :by you
               (choose c (objects exile (and (owned-by p) (counters hit >= 1))) :by you)

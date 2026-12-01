@@ -5,5 +5,5 @@
   (subtypes human berserker)
   (pt 3 3)
   ; Metalcraft — When this creature enters, if you control three or more artifacts, this creature gets +3/+3 and gains haste until end of turn.
-  (triggered (enters x (is this)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+  (triggered (enters _ (is this)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (effect :end-of-turn (affect this (modify-pt 3 3) (add-ability (keyword haste))))))

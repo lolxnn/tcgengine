@@ -10,6 +10,6 @@
   ; Menace
   (keyword menace)
   ; Sacrifice a Human: Put a +1/+1 counter on Silvar. It gains indestructible until end of turn.
-  (activated (cost (sacrifice h (permanents (and (subtype human) (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (subtype human) (controlled-by you)))))
     (put-counters this +1/+1 1)
     (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

@@ -7,6 +7,6 @@
   ; Flash
   (keyword flash)
   ; This spell costs {2} less to cast for each creature that died this turn.
-  (static :zone stack (cost-reduction (is this) (* 2 (this-turn (dies d creature)))))
+  (static :zone stack (cost-reduction (is this) (* 2 (this-turn (dies _ creature)))))
   ; When this creature enters, destroy all other creatures that were dealt damage this turn.
-  (triggered (enters x (is this)) (destroy (permanents (and creature other damaged-this-turn)))))
+  (triggered (enters _ (is this)) (destroy (permanents (and creature other damaged-this-turn)))))

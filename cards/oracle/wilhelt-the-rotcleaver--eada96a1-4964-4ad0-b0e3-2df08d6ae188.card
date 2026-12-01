@@ -13,6 +13,6 @@
   ; At the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.
   (triggered (step-begins end :of you)
     (as paid
-      (pay (cost (sacrifice s (permanents (and (subtype zombie) (controlled-by you)))))
+      (pay (cost (sacrifice _ (permanents (and (subtype zombie) (controlled-by you)))))
         :by you :optional))
     (if paid (draw you 1))))

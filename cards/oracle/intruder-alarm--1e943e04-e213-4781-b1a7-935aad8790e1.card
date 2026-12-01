@@ -3,6 +3,6 @@
   (cost {2}{U})
   (types enchantment)
   ; Creatures don't untap during their controllers' untap steps.
-  (static (forbid (untaps u creature :untap-step)))
+  (static (forbid (untaps _ creature :untap-step)))
   ; Whenever a creature enters, untap all creatures.
-  (triggered (enters x creature) (untap (permanents creature))))
+  (triggered (enters _ creature) (untap (permanents creature))))

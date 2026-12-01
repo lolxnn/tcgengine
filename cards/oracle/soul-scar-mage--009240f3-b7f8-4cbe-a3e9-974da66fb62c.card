@@ -9,7 +9,7 @@
   ; If a source you control would deal noncombat damage to a creature an opponent controls, put that
   ; many -1/-1 counters on that creature instead.
   (static
-    (replace (dealt-damage :source (s (controlled-by you))
+    (replace (dealt-damage :source (_ (controlled-by you))
         :to-object (o (and creature (controlled-by (opponents))))
         :noncombat :amount n)
       (instead (put-counters o -1/-1 n)))))

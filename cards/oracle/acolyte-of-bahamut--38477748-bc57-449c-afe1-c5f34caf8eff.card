@@ -9,5 +9,5 @@
   ; applies while no Dragon spell has been cast this turn.)
   (static
     (affect (permanents (and creature commander (owned-by you)))
-      (add-ability (static :if (= (this-turn (casts s (subtype dragon) :by you)) 0)
+      (add-ability (static :if (= (this-turn (casts _ (subtype dragon) :by you)) 0)
           (cost-reduction (and spell (subtype dragon) (controlled-by you)) 2))))))

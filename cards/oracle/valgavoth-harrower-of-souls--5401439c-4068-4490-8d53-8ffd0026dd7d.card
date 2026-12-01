@@ -12,6 +12,6 @@
   ; Whenever an opponent loses life for the first time during each of their turns, put a +1/+1 counter on Valgavoth and draw a card.
   ; (The opponents of you who are the active player: the active player, if an opponent. `:nth`
   ; counts each player's own losses of the turn, also those before Valgavoth was there: ruling.)
-  (triggered (loses-life q (except (opponents) (opponents (active-player)))) :nth 1
+  (triggered (loses-life (except (opponents) (opponents (active-player)))) :nth 1
     (put-counters this +1/+1 1)
     (draw you 1)))

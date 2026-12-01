@@ -7,6 +7,6 @@
   ; Commander creatures you own have "Whenever this creature attacks a player, if no opponent has more life than that player, this creature can't be blocked this turn."
   (static
     (affect (permanents (and creature commander (owned-by you)))
-      (add-ability (triggered (attacks x (is this) :defender (p (players)))
+      (add-ability (triggered (attacks _ (is this) :defender (p (players)))
           :if (not (some-player q (opponents) (> (life q) (life p))))
           (effect :end-of-turn (affect this (unblockable))))))))

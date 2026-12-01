@@ -5,8 +5,8 @@
   (subtypes badger mole)
   (pt 2 2)
   ; When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and land (controlled-by you))))
     (earthbend t 1))
   ; Whenever you tap a creature for mana, add an additional {G}.
-  (triggered (becomes-tapped c creature :for-mana :by (p you)) (add-mana you {G})))
+  (triggered (becomes-tapped _ creature :for-mana :by (_ you)) (add-mana you {G})))

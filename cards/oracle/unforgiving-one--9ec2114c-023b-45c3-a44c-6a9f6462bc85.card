@@ -7,7 +7,7 @@
   ; Menace
   (keyword menace)
   ; Whenever this creature attacks, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the number of modified creatures you control.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t
       (cards-in you graveyard
         (and creature

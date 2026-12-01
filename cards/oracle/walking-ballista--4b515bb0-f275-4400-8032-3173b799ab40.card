@@ -5,7 +5,7 @@
   (subtypes construct)
   (pt 0 0)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; {4}: Put a +1/+1 counter on this creature.
   (activated (cost {4}) (put-counters this +1/+1 1))
   ; Remove a +1/+1 counter from this creature: It deals 1 damage to any target.

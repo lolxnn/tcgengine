@@ -6,7 +6,7 @@
   (subtypes human noble)
   (pt 0 8)
   ; Whenever a player draws their second card during their turn, you draw a card.
-  (triggered (draws p (active-player)) :nth 2 (draw you 1))
+  (triggered (draws (active-player)) :nth 2 (draw you 1))
   ; Whenever a player casts their second spell during their turn, you create a 2/2 white Knight creature token.
-  (triggered (casts s any :by (active-player)) :nth 2
+  (triggered (casts _ any :by (active-player)) :nth 2
     (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2)))))

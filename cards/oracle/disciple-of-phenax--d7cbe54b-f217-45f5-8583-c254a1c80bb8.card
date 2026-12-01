@@ -5,7 +5,7 @@
   (subtypes human cleric)
   (pt 1 3)
   ; When this creature enters, target player reveals a number of cards from their hand equal to your devotion to black. You choose one of them. That player discards that card.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players))
     (choose rv (cards-in p hand) :by p :count (devotion you black))
     (reveal rv)

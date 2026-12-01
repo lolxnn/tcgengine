@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; If an opponent would lose life during your turn, they lose twice that much life instead. (Damage causes loss of life.)
-  (static (replace (loses-life p (opponents) :amount n) :if (your-turn) (modify (amount (* 2 n))))))
+  (static (replace (loses-life (opponents) :amount n) :if (your-turn) (modify (amount (* 2 n))))))

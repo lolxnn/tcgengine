@@ -9,7 +9,7 @@
   (keyword hexproof)
   ; Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying
   ; that's tapped and attacking. Exile that token at end of combat.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as a
       (create-tokens 1
         (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying))

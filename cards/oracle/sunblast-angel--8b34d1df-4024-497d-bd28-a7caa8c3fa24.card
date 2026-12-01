@@ -7,4 +7,4 @@
   ; Flying
   ; When this creature enters, destroy all tapped creatures.
   (keyword flying)
-  (triggered (enters x (is this)) (destroy (permanents (and creature tapped)))))
+  (triggered (enters _ (is this)) (destroy (permanents (and creature tapped)))))

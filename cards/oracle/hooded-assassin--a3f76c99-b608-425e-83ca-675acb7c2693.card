@@ -7,7 +7,7 @@
   ; When this creature enters, choose one —
   ; • Put a +1/+1 counter on this creature.
   ; • Destroy target creature that was dealt damage this turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode (put-counters this +1/+1 1))
       (mode
         (target t (permanents (and creature damaged-this-turn)))

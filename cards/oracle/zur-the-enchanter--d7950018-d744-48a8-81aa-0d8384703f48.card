@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (may :by you
       (search c you library (and enchantment (mana-value <= 3)) 1)
       (move c :to battlefield)

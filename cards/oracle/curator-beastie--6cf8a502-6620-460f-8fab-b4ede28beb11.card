@@ -8,8 +8,8 @@
   (keyword reach)
   ; Colorless creatures you control enter with two additional +1/+1 counters on them.
   (static
-    (replace (enters h (and creature colorless (controlled-by you)))
+    (replace (enters _ (and creature colorless (controlled-by you)))
       (modify (with-counters +1/+1 2))))
   ; Whenever this creature enters or attacks, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
-  (triggered (enters x (is this)) (manifest-dread m))
-  (triggered (attacks x (is this)) (manifest-dread m)))
+  (triggered (enters _ (is this)) (manifest-dread))
+  (triggered (attacks _ (is this)) (manifest-dread)))

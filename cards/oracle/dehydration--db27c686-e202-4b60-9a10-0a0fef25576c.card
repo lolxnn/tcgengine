@@ -6,4 +6,4 @@
   ; Enchant creature (Target a creature as you cast this. This card enters attached to that creature.)
   (enchant creature)
   ; Enchanted creature doesn't untap during its controller's untap step.
-  (static (forbid (untaps u (is (enchanted)) :untap-step))))
+  (static (forbid (untaps _ (is (enchanted)) :untap-step))))

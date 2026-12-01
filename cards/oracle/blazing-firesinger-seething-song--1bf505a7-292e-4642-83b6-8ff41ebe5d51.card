@@ -5,7 +5,7 @@
   (subtypes dwarf bard)
   (pt 2 3)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Seething Song"
     (cost {2}{R})
     (types instant)

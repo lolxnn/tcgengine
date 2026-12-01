@@ -5,6 +5,6 @@
   (subtypes goblin rogue)
   (pt 4 2)
   ; Whenever this creature attacks, you may goad target creature defending player controls.
-  (triggered (attacks x (is this) :defender (p (players)))
+  (triggered (attacks _ (is this) :defender (p (players)))
     (target t (permanents (and creature (controlled-by p))))
     (may :by you (goad t))))

@@ -6,7 +6,7 @@
   (subtypes gorgon wizard)
   (pt 4 3)
   ; Landfall — Whenever a land you control enters, Tam becomes prepared.
-  (triggered (enters x (and land (controlled-by you))) (prepare this))
+  (triggered (enters _ (and land (controlled-by you))) (prepare this))
   (prepare-spell "Deep Sight"
     (cost {G}{U})
     (types sorcery)

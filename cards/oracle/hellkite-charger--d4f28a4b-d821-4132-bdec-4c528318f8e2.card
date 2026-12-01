@@ -8,7 +8,7 @@
   (keyword flying)
   (keyword haste)
   ; Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all attacking creatures and after this phase, there is an additional combat phase.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as paid (pay (cost {5}{R}{R}) :by you :optional))
     (if paid
       (untap (permanents (and creature attacking)))

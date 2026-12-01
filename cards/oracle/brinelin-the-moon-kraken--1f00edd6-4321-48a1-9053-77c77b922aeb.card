@@ -6,10 +6,10 @@
   (subtypes kraken)
   (pt 6 8)
   ; When Brinelin enters and whenever you cast a spell with mana value 6 or greater, you may return target nonland permanent to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (not land)))
     (may :by you (move t :to hand)))
-  (triggered (casts s (mana-value >= 6) :by you)
+  (triggered (casts _ (mana-value >= 6) :by you)
     (target t (permanents (not land)))
     (may :by you (move t :to hand)))
   ; Partner

@@ -9,6 +9,6 @@
     (choose c (cards-in p graveyard) :by p)
     (exile c))
   ; {1}, Exile this artifact: Exile all graveyards. Draw a card.
-  (activated (cost {1} (exile-from e (permanents (is this))))
+  (activated (cost {1} (exile-from _ (permanents (is this))))
     (exile (objects graveyard any))
     (draw you 1)))

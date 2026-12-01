@@ -5,4 +5,4 @@
   (subtypes elf druid)
   (pt 3 2)
   ; Landfall — Whenever a land you control enters, proliferate.
-  (triggered (enters x (and land (controlled-by you))) (proliferate you)))
+  (triggered (enters _ (and land (controlled-by you))) (proliferate you)))

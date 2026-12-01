@@ -7,6 +7,6 @@
     (target t (permanents creature))
     (effect :end-of-turn (affect t (modify-pt -2 -2))))
   ; {3}{B}, Exile this card from your graveyard: The Ring tempts you. Activate only as a sorcery.
-  (activated (cost {3}{B} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+  (activated (cost {3}{B} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
     :sorcery
     (the-ring-tempts-you)))

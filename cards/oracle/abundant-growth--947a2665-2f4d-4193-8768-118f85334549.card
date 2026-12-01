@@ -6,7 +6,7 @@
   ; Enchant land
   (enchant land)
   ; When this Aura enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Enchanted land has "{T}: Add one mana of any color."
   (static
     (affect (enchanted) (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

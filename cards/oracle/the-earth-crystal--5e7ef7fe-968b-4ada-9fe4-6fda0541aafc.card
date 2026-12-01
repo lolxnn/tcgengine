@@ -7,7 +7,7 @@
   (static (cost-reduction (and spell (color green) (controlled-by you)) 1))
   ; If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead.
   (static
-    (replace (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
+    (replace (counters-put _ (and creature (controlled-by you)) :kind +1/+1 :amount n)
       (modify (amount (* 2 n)))))
   ; {4}{G}{G}, {T}: Distribute two +1/+1 counters among one or two target creatures you control.
   (activated (cost {4}{G}{G} (tap))

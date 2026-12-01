@@ -6,7 +6,7 @@
   ; When this Class enters, each opponent discards two cards unless they discard a nonland card.
   ; (101.4: every opponent chooses, in turn order, without revealing: one nonland card, or else two
   ; cards; then they discard at once. Ruling: the two may be nonland cards.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as chosen
       (for-each o (opponents)
         (choose one (cards-in o hand (not land)) :by o :up-to 1 :hidden)

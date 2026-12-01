@@ -9,5 +9,5 @@
   (keyword flying)
   (keyword first-strike)
   ; Whenever Drana deals combat damage to a player, put a +1/+1 counter on each attacking creature you control.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters (permanents (and creature attacking (controlled-by you))) +1/+1 1)))

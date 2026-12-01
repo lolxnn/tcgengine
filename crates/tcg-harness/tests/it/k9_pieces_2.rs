@@ -127,7 +127,7 @@ fn resolve_targeting(d: &mut Driver, target: ObjectId) {
 fn earthbend_animates_a_land_that_returns() {
     let src = r#"(card "Test Kill" (cost {0}) (types instant) (spell (target t creature-permanent) (destroy t)))
 (card "Test Banish" (cost {0}) (types instant) (spell (target t creature-permanent) (exile t)))
-(card "Test Watcher" (cost {0}) (types enchantment) (triggered (acts p you :action earthbend) (gain-life you 3)))"#;
+(card "Test Watcher" (cost {0}) (types enchantment) (triggered (acts you :action earthbend) (gain-life you 3)))"#;
     for removal in ["Test Kill", "Test Banish"] {
         let mut d = tcg_harness::scenario_with(
             cards(src),
@@ -178,7 +178,7 @@ fn exhaust_activated_only_once_by_that_object() {
   (activated (cost {0}) :exhaust (gain-life you 1))
   (activated (cost {0}) (lose-life you 1)))
 (card "Test Watcher" (cost {0}) (types enchantment)
-  (triggered (activates a :by you :exhaust) (gain-life you 10)))
+  (triggered (activates _ :by you :exhaust) (gain-life you 10)))
 (card "Test Bounce" (cost {0}) (types instant)
   (spell (target t (permanents artifact)) (move t :to hand)))"#;
     let mut d = tcg_harness::scenario_with(
@@ -233,9 +233,9 @@ fn exhaust_activated_only_once_by_that_object() {
 #[test]
 fn manifest_dread_manifests_one_of_two() {
     let src = r#"(card "Test Dread" (cost {0}) (types sorcery)
-  (spell (manifest-dread m) (put-counters m +1/+1 1)))
+  (spell (manifest-dread-as m) (put-counters m +1/+1 1)))
 (card "Test Dread Watcher" (cost {0}) (types enchantment)
-  (triggered (acts p you :action manifest-dread) (gain-life you 3)))"#;
+  (triggered (acts you :action manifest-dread) (gain-life you 3)))"#;
     for (library, graveyard) in [(vec!["Lightning Bolt", "Grizzly Bears"], 1usize), (vec!["Lightning Bolt"], 0)] {
         let mut d = tcg_harness::scenario_with_n(
             cards(src),
@@ -311,8 +311,8 @@ fn incubate_creates_a_double_faced_token_with_counters() {
 fn clash_with_an_opponent() {
     let src = r#"(card "Test Clash" (cost {0}) (types sorcery) (spell (clash w you) (if w (draw you 1))))
 (card "Test Clash Watcher" (cost {0}) (types enchantment)
-  (triggered (acts p you :action clash) (gain-life you 1))
-  (triggered (acts p you :action won-clash) (gain-life you 10)))"#;
+  (triggered (acts you :action clash) (gain-life you 1))
+  (triggered (acts you :action won-clash) (gain-life you 10)))"#;
     for (mine, won) in [("Craw Wurm", true), ("Memnite", false)] {
         let mut d = tcg_harness::scenario_with_n(
             cards(src),

@@ -5,7 +5,7 @@
   (subtypes vedalken advisor)
   (pt 1 2)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; {T}, Pay {E}: Target player mills three cards.
   (activated (cost (tap) (pay-energy 1))
     (target p (players))

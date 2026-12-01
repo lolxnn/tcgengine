@@ -7,6 +7,6 @@
   ; Flying
   ; Whenever you cast an artifact spell, you may untap target creature.
   (keyword flying)
-  (triggered (casts s artifact :by you)
+  (triggered (casts _ artifact :by you)
     (target t creature-permanent)
     (may :by you (untap t))))

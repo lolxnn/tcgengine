@@ -9,8 +9,8 @@
   (static
     (affect (permanents (and creature commander (owned-by you)))
       (add-ability (triggered (one-or-more (dealt-damage
-              :source (s (and creature (not token) (controlled-by you)))
-              :to-player (p (players))
+              :source (_ (and creature (not token) (controlled-by you)))
+              :to-player (_ (players))
               :combat)
             :each-player)
           (create-tokens 1

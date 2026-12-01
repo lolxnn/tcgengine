@@ -9,11 +9,11 @@
   (keyword flying)
   (keyword vigilance)
   ; {T}, Exile Senu: You gain 2 life and scry 2.
-  (activated (cost (tap) (exile-from e (permanents (is this))))
+  (activated (cost (tap) (exile-from _ (permanents (is this))))
     (gain-life you 2)
     (scry you 2))
   ; When a legendary creature you control attacks and isn't blocked, if this card is exiled, put
   ; it onto the battlefield attacking.
   ; (The ability functions only in exile, 113.6; leaving exile in response, it stays where it is.)
-  (triggered (not-blocked x (and creature (supertype legendary) (controlled-by you))) :zone exile
+  (triggered (not-blocked _ (and creature (supertype legendary) (controlled-by you))) :zone exile
     (move this :to battlefield :attacking)))

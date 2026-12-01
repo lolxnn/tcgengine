@@ -7,9 +7,9 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, create a Food token.
-  (triggered (enters x (is this)) (create-food 1))
+  (triggered (enters _ (is this)) (create-food 1))
   ; {1}{G}, {T}: Create a Food token.
   (activated (cost {1}{G} (tap)) (create-food 1))
   ; {T}, Sacrifice a Food: Add one mana of any color.
-  (activated (cost (tap) (sacrifice f (permanents (and (subtype food) (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
     (add-mana you (one-of W U B R G))))

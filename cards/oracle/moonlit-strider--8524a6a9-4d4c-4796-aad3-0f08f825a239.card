@@ -5,7 +5,7 @@
   (subtypes spirit)
   (pt 1 4)
   ; Sacrifice this creature: Target creature you control gains protection from the color of your choice until end of turn.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t (permanents (and creature (controlled-by you))))
     (choose-color c :by you)
     (effect :end-of-turn (affect t (protection (color-is c)))))

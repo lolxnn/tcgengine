@@ -2,9 +2,9 @@
   (oracle-id "04b7362d-0490-4cb0-b5d7-2a7732f659ce")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, exile target player's graveyard.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players))
     (exile (cards-in p graveyard)))
   ; {T}: Add {B}.

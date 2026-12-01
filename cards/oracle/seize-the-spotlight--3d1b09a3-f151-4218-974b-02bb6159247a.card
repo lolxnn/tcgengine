@@ -19,6 +19,6 @@
     (effect :end-of-turn (affect taken (control you)))
     (untap taken)
     (effect :end-of-turn (affect taken (add-ability (keyword haste))))
-    (for-each i fortunes
+    (for-each _ fortunes
       (draw you 1)
       (create-treasures 1))))

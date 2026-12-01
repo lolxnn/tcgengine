@@ -3,7 +3,7 @@
   (cost {4})
   (types artifact)
   ; Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.
-  (triggered (casts s any :by you) (gain-life you (this-turn (casts c any :by you))))
+  (triggered (casts _ any :by you) (gain-life you (this-turn (casts _ any :by you))))
   ; Pay 50 life: This artifact deals 50 damage to any target.
   (activated (cost (pay-life 50))
     (target t any-target)

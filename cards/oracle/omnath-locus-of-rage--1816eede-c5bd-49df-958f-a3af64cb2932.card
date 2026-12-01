@@ -6,10 +6,10 @@
   (subtypes elemental)
   (pt 5 5)
   ; Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (create-tokens 1
       (token "Elemental" (types creature) (subtypes elemental) (colors red green) (pt 5 5))))
   ; Whenever Omnath or another Elemental you control dies, Omnath deals 3 damage to any target.
-  (triggered (dies x (or (is this) (and (subtype elemental) (controlled-by you))))
+  (triggered (dies _ (or (is this) (and (subtype elemental) (controlled-by you))))
     (target t any-target)
     (damage this 3 t)))

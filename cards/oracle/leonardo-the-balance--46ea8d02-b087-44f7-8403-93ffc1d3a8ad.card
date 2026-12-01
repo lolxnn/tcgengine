@@ -6,7 +6,7 @@
   (subtypes mutant ninja turtle)
   (pt 3 3)
   ; Whenever a token you control enters, you may put a +1/+1 counter on each creature you control. Do this only once each turn.
-  (triggered (enters x (and token (controlled-by you))) :do-once-each-turn
+  (triggered (enters _ (and token (controlled-by you))) :do-once-each-turn
     (may :by you (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))
   ; {W}{U}{B}{R}{G}: Creatures you control gain menace, trample, and lifelink until end of turn.
   (activated (cost {W}{U}{B}{R}{G})

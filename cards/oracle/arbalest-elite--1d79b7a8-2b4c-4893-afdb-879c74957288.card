@@ -8,4 +8,4 @@
   (activated (cost {2}{W} (tap))
     (target t (permanents (and creature (or attacking blocking))))
     (damage this 3 t)
-    (effect (:through-next-untap-of you) (forbid (untaps x (is this) :untap-step)))))
+    (effect (:through-next-untap-of you) (forbid (untaps _ (is this) :untap-step)))))

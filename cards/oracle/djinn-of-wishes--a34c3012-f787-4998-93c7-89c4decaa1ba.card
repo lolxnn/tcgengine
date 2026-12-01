@@ -8,7 +8,7 @@
   ; This creature enters with three wish counters on it.
   ; {2}{U}{U}, Remove a wish counter from this creature: Reveal the top card of your library. You may play that card without paying its mana cost. If you don't, exile it.
   (keyword flying)
-  (static (replace (enters h (is this)) (modify (with-counters wish 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters wish 3))))
   (activated (cost {2}{U}{U} (remove-counters wish 1))
     (choose c (top-of-library you 1) :by you)
     (reveal c)

@@ -4,9 +4,9 @@
   (types enchantment)
   ; If you would draw a card, return a card from your graveyard to your hand instead. If you can't, you lose the game.
   (static
-    (replace (draws p you)
+    (replace (draws you)
       (instead
         (choose c (cards-in you graveyard) :by you)
         (if (exists c) (move c :to hand) :else (lose-game you)))))
   ; If a card would be put into your graveyard from anywhere, exile that card instead.
-  (static (replace (moves h (and (not token) (owned-by you)) :to graveyard) (modify (to exile)))))
+  (static (replace (moves _ (and (not token) (owned-by you)) :to graveyard) (modify (to exile)))))

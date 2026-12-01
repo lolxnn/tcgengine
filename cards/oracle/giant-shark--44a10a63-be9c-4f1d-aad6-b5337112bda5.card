@@ -9,9 +9,9 @@
     (affect this
       (cant-attack :unless d (exists (permanents (and land (subtype island) (controlled-by d)))))))
   ; Whenever this creature blocks or becomes blocked by a creature that has been dealt damage this turn, this creature gets +2/+0 and gains trample until end of turn.
-  (triggered (blocks b (is this) :attacker (a (and creature damaged-this-turn)))
+  (triggered (blocks _ (is this) :attacker (_ (and creature damaged-this-turn)))
     (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword trample)))))
-  (triggered (blocked-by a (is this) :blocker (b (and creature damaged-this-turn)))
+  (triggered (blocked-by _ (is this) :blocker (_ (and creature damaged-this-turn)))
     (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword trample)))))
   ; When you control no Islands, sacrifice this creature.
   (triggered (state (not (exists (permanents (and land (subtype island) (controlled-by you))))))

@@ -5,6 +5,6 @@
   ; Artifact and enchantment spells your opponents cast cost {2} more to cast.
   (static (cost-increase (and spell (or artifact enchantment) (controlled-by (opponents))) 2))
   ; Sacrifice this enchantment: Destroy target artifact or enchantment.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t (permanents (or artifact enchantment)))
     (destroy t)))

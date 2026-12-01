@@ -7,7 +7,7 @@
   ; When this creature enters, choose one —
   ; • Target creature gets +2/+0 until end of turn.
   ; • Target creature gets -0/-2 until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode
         (target t creature-permanent)
         (effect :end-of-turn (affect t (modify-pt 2 0))))

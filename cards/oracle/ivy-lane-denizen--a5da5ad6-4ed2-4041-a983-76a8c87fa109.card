@@ -5,6 +5,6 @@
   (subtypes elf warrior)
   (pt 2 3)
   ; Whenever another green creature you control enters, put a +1/+1 counter on target creature.
-  (triggered (enters x (and creature (color green) other (controlled-by you)))
+  (triggered (enters _ (and creature (color green) other (controlled-by you)))
     (target t creature-permanent)
     (put-counters t +1/+1 1)))

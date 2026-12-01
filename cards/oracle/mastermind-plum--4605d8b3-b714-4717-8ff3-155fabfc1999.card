@@ -6,7 +6,7 @@
   (subtypes human wizard)
   (pt 2 2)
   ; Whenever Mastermind Plum attacks, exile up to one target card from a graveyard. If an artifact card was exiled this way, create a Treasure token.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (objects graveyard any) :up-to 1)
     (as e (exile t))
     (if (exists (objects exile (and (is e) artifact))) (create-treasures 1)))

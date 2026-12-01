@@ -5,7 +5,7 @@
   (subtypes cat cleric)
   (pt 2 3)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Stream of Life"
     (cost {X}{G})
     (types sorcery)

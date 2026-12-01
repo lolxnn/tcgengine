@@ -3,7 +3,7 @@
   (cost {2}{B}{B})
   (types enchantment)
   ; When this enchantment enters, you become the monarch.
-  (triggered (enters x (is this)) (become-monarch you))
+  (triggered (enters _ (is this)) (become-monarch you))
   ; At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.
   (triggered (step-begins upkeep :of you)
     ; (101.4: every opponent chooses, in turn order; then they discard or lose life at once.)

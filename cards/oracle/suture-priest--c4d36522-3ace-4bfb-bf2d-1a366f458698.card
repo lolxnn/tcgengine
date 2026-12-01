@@ -6,5 +6,5 @@
   (pt 1 1)
   ; Whenever another creature you control enters, you may gain 1 life.
   ; Whenever a creature an opponent controls enters, you may have that player lose 1 life.
-  (triggered (enters x (and creature other (controlled-by you))) (may :by you (gain-life you 1)))
-  (triggered (enters x creature :under (p (opponents))) (may :by you (lose-life p 1))))
+  (triggered (enters _ (and creature other (controlled-by you))) (may :by you (gain-life you 1)))
+  (triggered (enters _ creature :under (p (opponents))) (may :by you (lose-life p 1))))

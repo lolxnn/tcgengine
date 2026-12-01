@@ -9,7 +9,7 @@
   ; Whenever a source you control deals noncombat damage to one or more of your opponents during
   ; your turn, you create a 1/1 red Elemental creature token. This ability triggers only once
   ; each turn. (Once each turn, so a per-source batch and a per-event trigger fire alike.)
-  (triggered (dealt-damage :source (s (controlled-by you)) :to-player (p (opponents)) :noncombat)
+  (triggered (dealt-damage :source (_ (controlled-by you)) :to-player (_ (opponents)) :noncombat)
     :once-each-turn
     :if (your-turn)
     (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors red) (pt 1 1)))))

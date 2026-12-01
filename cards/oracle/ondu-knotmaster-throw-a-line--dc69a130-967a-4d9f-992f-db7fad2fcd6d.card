@@ -7,7 +7,7 @@
   ; Lifelink
   (keyword lifelink)
   ; Whenever another modified creature you control dies, put two +1/+1 counters on this creature.
-  (triggered (dies x (and creature modified other (controlled-by you))) (put-counters this +1/+1 2))
+  (triggered (dies _ (and creature modified other (controlled-by you))) (put-counters this +1/+1 2))
   ; Throw a Line {W}{B} — Sorcery — Adventure
   (adventure "Throw a Line"
     (cost {W}{B})

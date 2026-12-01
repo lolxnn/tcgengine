@@ -4,7 +4,7 @@
   (types sorcery)
   ; Buyback—Sacrifice three Islands. (You may sacrifice three Islands in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
   (keyword buyback
-    (cost (sacrifice s (permanents (and (subtype island) (controlled-by you))) :count 3)))
+    (cost (sacrifice _ (permanents (and (subtype island) (controlled-by you))) :count 3)))
   ; Target player takes an extra turn after this one.
   (spell
     (target p (players))

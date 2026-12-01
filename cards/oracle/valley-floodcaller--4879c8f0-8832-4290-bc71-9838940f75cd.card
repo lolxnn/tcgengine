@@ -9,7 +9,7 @@
   ; You may cast noncreature spells as though they had flash.
   (static (affect you (flash-for (not creature))))
   ; Whenever you cast a noncreature spell, Birds, Frogs, Otters, and Rats you control get +1/+1 until end of turn. Untap them.
-  (triggered (casts s (not creature) :by you)
+  (triggered (casts _ (not creature) :by you)
     (let them
       (permanents (and (or (subtype bird) (subtype frog) (subtype otter) (subtype rat))
           (controlled-by you))))

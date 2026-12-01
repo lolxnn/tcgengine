@@ -10,6 +10,6 @@
   ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
   (keyword prowess)
   ; When this creature enters, discard your hand, then draw three cards.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (discard (cards-in you hand))
     (draw you 3)))

@@ -6,5 +6,5 @@
   ; Creatures you control have haste.
   (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
   ; {2}{R}, {T}, Sacrifice a land: Create a 3/3 colorless Golem enchantment artifact creature token.
-  (activated (cost {2}{R} (tap) (sacrifice s (permanents (and land (controlled-by you)))))
+  (activated (cost {2}{R} (tap) (sacrifice _ (permanents (and land (controlled-by you)))))
     (create-tokens 1 (token "Golem" (types enchantment artifact creature) (subtypes golem) (pt 3 3)))))

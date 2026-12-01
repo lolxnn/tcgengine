@@ -2,9 +2,9 @@
   (oracle-id "4a9437a6-4e61-48b6-8194-1c6ba6432250")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, target creature gets +2/+0 until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt 2 0))))
   ; {T}: Add {R}.

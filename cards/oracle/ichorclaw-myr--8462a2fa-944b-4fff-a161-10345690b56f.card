@@ -7,4 +7,4 @@
   ; Infect
   (keyword infect)
   ; Whenever this creature becomes blocked, it gets +2/+2 until end of turn.
-  (triggered (becomes-blocked a (is this)) (effect :end-of-turn (affect this (modify-pt 2 2)))))
+  (triggered (becomes-blocked _ (is this)) (effect :end-of-turn (affect this (modify-pt 2 2)))))

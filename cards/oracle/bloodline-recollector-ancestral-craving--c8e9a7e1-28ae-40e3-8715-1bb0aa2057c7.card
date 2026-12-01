@@ -5,7 +5,7 @@
   (subtypes vampire warlock)
   (pt 2 2)
   ; At the beginning of each end step, if three or more creatures died this turn, this creature becomes prepared.
-  (triggered (step-begins end) :if (>= (this-turn (dies d creature)) 3) (prepare this))
+  (triggered (step-begins end) :if (>= (this-turn (dies _ creature)) 3) (prepare this))
   (prepare-spell "Ancestral Craving"
     (cost {B})
     (types instant)

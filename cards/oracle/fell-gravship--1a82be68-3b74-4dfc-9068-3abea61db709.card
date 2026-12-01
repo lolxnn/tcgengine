@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, mill three cards, then return a creature or Spacecraft card from your graveyard to your hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (mill you 3)
     (choose c (cards-in you graveyard (or creature (subtype spacecraft))) :by you)
     (move c :to hand))

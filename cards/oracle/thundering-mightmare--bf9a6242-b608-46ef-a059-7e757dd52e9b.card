@@ -9,4 +9,4 @@
   ; As long as Thundering Mightmare is paired with another creature, each of those creatures has "Whenever an opponent casts a spell, put a +1/+1 counter on this creature."
   (static
     (affect (union (permanents (and (is this) paired)) (paired-with this))
-      (add-ability (triggered (casts s any :by (opponents)) (put-counters this +1/+1 1))))))
+      (add-ability (triggered (casts _ any :by (opponents)) (put-counters this +1/+1 1))))))

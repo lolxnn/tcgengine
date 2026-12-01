@@ -8,12 +8,12 @@
   ; Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.
   ; (111.10c Gold. A player attacks that player when they control a creature attacking it: its
   ; defending player is that player and its attack target isn't a permanent; rulings.)
-  (triggered (one-or-more (attacks x creature :defender (p (enchanted-player))))
+  (triggered (one-or-more (attacks _ creature :defender (p (enchanted-player))))
     (create-tokens 1
       (token "Gold"
         (types artifact)
         (subtypes gold)
-        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G)))))
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G)))))
     (for-each q (opponents)
       (if (> (sum-over a (permanents (and creature attacking (controlled-by q)))
             (* (- 1 (count (except p (defending-player a))))
@@ -23,6 +23,6 @@
           (token "Gold"
             (types artifact)
             (subtypes gold)
-            (activated (cost (sacrifice s (permanents (is this))))
+            (activated (cost (sacrifice _ (permanents (is this))))
               (add-mana you (one-of W U B R G))))
           :under q)))))

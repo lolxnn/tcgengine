@@ -15,4 +15,4 @@
         (add-subtypes fractal)
         (set-colors green blue)
         (set-base-pt 0 0)))
-    (put-counters l +1/+1 (this-turn (enters e (and land (controlled-by you)))))))
+    (put-counters l +1/+1 (this-turn (enters _ (and land (controlled-by you)))))))

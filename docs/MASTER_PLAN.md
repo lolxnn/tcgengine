@@ -12,7 +12,7 @@ amendments. This file merges all three; where they differ, this file wins.
 
 | Step | State | Notes |
 |---|---|---|
-| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | first stop: the `_` proposal with real counts (step 1b) |
+| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1b built 2026-12-01 (every name read; `_`); 1c measured 0, its check next; then 1a, 1d |
 | Phase 0, step 2: one text said two ways | not started | |
 | Checkpoint A | — | wait for the owner's go before phase 2 |
 | Phase 1, steps 3–8 | not started | may run alongside phase 2 once Checkpoint A is approved |
@@ -84,6 +84,14 @@ Decisions for 1b (amendment 1):
 - An unused `let`, `choose` or `as` binding stays a hard error with no marker: remove the binding.
 - Before proposing the syntax, report real counts, separately: unused bindings in positions where a name
   is mandatory, and unused optional bindings. **Stop for the owner's decision there.**
+- **Decided 2026-12-01 (the owner):** a bare `_`, never bound, any number of times in one scope; reading
+  it is an error. A pair option whose name isn't read is written `(_ PRED)` (`:source (_ PRED)`), so no
+  form changes shape. Counts it was decided on (`TCG_UNUSED` instrument over 9,341 card files, removed
+  after): unread names in mandatory positions 4,826 (pattern objects 4,034, cost parts 720, `for-each`
+  32, `some-player`/`max-over` 28, `activates` 12); in pair options 896; optional (removed, no marker) 101
+  (player-pattern names 80, `as` 15, `:amount` 6); in the prelude's own bodies 321 per expansion. No unread
+  `let` or `choose`. Step 1c measured at the same time: 0 of 137 prelude definitions have a parameter
+  their body never mentions.
 
 Decisions for 1d:
 

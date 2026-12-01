@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, untap up to five lands.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose ls (permanents land) :by you :up-to 5)
     (untap ls)))

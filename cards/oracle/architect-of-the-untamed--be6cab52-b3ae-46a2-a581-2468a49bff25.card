@@ -5,7 +5,7 @@
   (subtypes elf artificer druid)
   (pt 2 3)
   ; Landfall — Whenever a land you control enters, you get {E} (an energy counter).
-  (triggered (enters x (and land (controlled-by you))) (put-counters you energy 1))
+  (triggered (enters _ (and land (controlled-by you))) (put-counters you energy 1))
   ; Pay eight {E}: Create a 6/6 colorless Beast artifact creature token.
   (activated (cost (pay-energy 8))
     (create-tokens 1 (token "Beast" (types artifact creature) (subtypes beast) (pt 6 6)))))

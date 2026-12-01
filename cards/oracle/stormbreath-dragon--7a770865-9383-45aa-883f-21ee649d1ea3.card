@@ -11,5 +11,5 @@
   ; {5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {5}{R}{R}) (monstrosity 3))
   ; When this creature becomes monstrous, it deals damage to each opponent equal to the number of cards in that player's hand.
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (together (for-each p (opponents) (damage this (count (cards-in p hand)) p)))))

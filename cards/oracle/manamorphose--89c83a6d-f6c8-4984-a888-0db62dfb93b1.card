@@ -5,5 +5,5 @@
   ; Add two mana in any combination of colors.
   ; Draw a card.
   (spell
-    (for-each i 2 (add-mana you (one-of W U B R G)))
+    (for-each _ 2 (add-mana you (one-of W U B R G)))
     (draw you 1)))

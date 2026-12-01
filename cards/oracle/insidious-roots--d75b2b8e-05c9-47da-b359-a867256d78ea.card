@@ -8,6 +8,6 @@
       (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
   ; Whenever one or more creature cards leave your graveyard, create a 0/1 green Plant creature token, then put a +1/+1 counter on each Plant you control.
   ; (Any zone change from your graveyard, casting included: 601.2a moves the card to the stack.)
-  (triggered (one-or-more (moves x (and creature (not token) (owned-by you)) :from graveyard))
+  (triggered (one-or-more (moves _ (and creature (not token) (owned-by you)) :from graveyard))
     (create-tokens 1 (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 1)))
     (put-counters (permanents (and (subtype plant) (controlled-by you))) +1/+1 1)))

@@ -3,6 +3,6 @@
   (cost {2}{W})
   (types enchantment)
   ; Whenever one or more creatures attack, you may have target attacking creature gain double strike until end of turn.
-  (triggered (one-or-more (attacks x creature))
+  (triggered (one-or-more (attacks _ creature))
     (target t (permanents (and creature attacking)))
     (may :by you (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))))

@@ -10,5 +10,5 @@
   ; Flying
   (keyword flying)
   ; Whenever another Faerie you control enters, each opponent loses 1 life.
-  (triggered (enters x (and (subtype faerie) other (controlled-by you)))
+  (triggered (enters _ (and (subtype faerie) other (controlled-by you)))
     (together (for-each p (opponents) (lose-life p 1)))))

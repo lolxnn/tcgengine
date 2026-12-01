@@ -14,7 +14,7 @@
         (token "Lander"
           (types artifact)
           (subtypes lander)
-          (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+          (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
             (search c you library (and land (supertype basic)) 1)
             (move c :to battlefield :tapped)
             (shuffle you)))))))

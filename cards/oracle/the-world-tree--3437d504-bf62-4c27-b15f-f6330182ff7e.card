@@ -2,7 +2,7 @@
   (oracle-id "3437d504-bf62-4c27-b15f-f6330182ff7e")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {G}.
   (activated (cost (tap)) (add-mana you {G}))
   ; As long as you control six or more lands, lands you control have "{T}: Add one mana of any color."
@@ -10,7 +10,7 @@
     (affect (permanents (and land (controlled-by you)))
       (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
   ; {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God cards, put them onto the battlefield, then shuffle.
-  (activated (cost {W}{W}{U}{U}{B}{B}{R}{R}{G}{G} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {W}{W}{U}{U}{B}{B}{R}{R}{G}{G} (tap) (sacrifice _ (permanents (is this))))
     (search c you library (subtype god) (count (cards-in you library (subtype god))))
     (move c :to battlefield)
     (shuffle you)))

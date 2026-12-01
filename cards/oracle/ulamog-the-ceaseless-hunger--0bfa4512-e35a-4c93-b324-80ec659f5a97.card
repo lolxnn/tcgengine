@@ -6,7 +6,7 @@
   (subtypes eldrazi)
   (pt 10 10)
   ; When you cast this spell, exile two target permanents.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target t (permanents) :count 2)
     (exile t))
   ; Indestructible

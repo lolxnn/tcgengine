@@ -5,5 +5,5 @@
   (subtypes beast)
   (pt 2 2)
   ; {R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn.
-  (activated (cost {R} (sacrifice a (permanents (and artifact (controlled-by you)))))
+  (activated (cost {R} (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (effect :end-of-turn (affect this (modify-pt 3 0)))))

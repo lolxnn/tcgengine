@@ -6,7 +6,7 @@
   (pt 0 0)
   ; You may have this creature enter as a copy of any nonland permanent on the battlefield.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents (not land)) :by you)

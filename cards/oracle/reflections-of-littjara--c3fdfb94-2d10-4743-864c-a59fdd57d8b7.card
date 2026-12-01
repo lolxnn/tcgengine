@@ -3,6 +3,6 @@
   (cost {4}{U})
   (types enchantment)
   ; As this enchantment enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; Whenever you cast a spell of the chosen type, copy that spell. (A copy of a permanent spell becomes a token.)
   (triggered (casts s (subtype-value (chosen)) :by you) (copy-spell s)))

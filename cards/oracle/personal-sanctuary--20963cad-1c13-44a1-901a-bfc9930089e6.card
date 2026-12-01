@@ -3,4 +3,4 @@
   (cost {2}{W})
   (types enchantment)
   ; During your turn, prevent all damage that would be dealt to you.
-  (static :if (your-turn) (prevent (dealt-damage :to-player (p you)))))
+  (static :if (your-turn) (prevent (dealt-damage :to-player (_ you)))))

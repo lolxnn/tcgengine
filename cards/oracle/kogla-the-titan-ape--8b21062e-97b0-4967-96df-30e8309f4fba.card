@@ -6,11 +6,11 @@
   (subtypes ape)
   (pt 7 6)
   ; When Kogla enters, it fights up to one target creature you don't control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
     (for-each u t (fight this u)))
   ; Whenever Kogla attacks, destroy target artifact or enchantment defending player controls.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and (or artifact enchantment) (controlled-by (defending-player)))))
     (destroy t))
   ; {1}{G}: Return target Human you control to its owner's hand. Kogla gains indestructible until end of turn.

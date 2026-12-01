@@ -5,4 +5,4 @@
   (subtypes phyrexian horror)
   (pt 4 1)
   ; Sacrifice an artifact: Regenerate this creature.
-  (activated (cost (sacrifice a (permanents (and artifact (controlled-by you))))) (regenerate this)))
+  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you))))) (regenerate this)))

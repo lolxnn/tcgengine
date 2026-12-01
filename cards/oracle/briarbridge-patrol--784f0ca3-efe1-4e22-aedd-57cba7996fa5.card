@@ -5,10 +5,10 @@
   (subtypes human warrior)
   (pt 3 3)
   ; Whenever this creature deals damage to one or more creatures, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
-  (triggered (one-or-more (dealt-damage :source (s (is this)) :to-object (o creature)))
+  (triggered (one-or-more (dealt-damage :source (_ (is this)) :to-object (_ creature)))
     (investigate))
   ; At the beginning of each end step, if you sacrificed three or more Clues this turn, you may put a creature card from your hand onto the battlefield.
   (triggered (step-begins end)
-    :if (>= (this-turn (sacrificed x (and (subtype clue) (controlled-by you)))) 3)
+    :if (>= (this-turn (sacrificed _ (and (subtype clue) (controlled-by you)))) 3)
     (choose c (cards-in you hand creature) :by you :up-to 1)
     (move c :to battlefield)))

@@ -3,6 +3,6 @@
   (types land)
   ; This land enters tapped unless you have two or more opponents.
   ; (The opponents you have now, not at the start of the game, ruling.)
-  (static (replace (enters x (is this)) :if (< (count (opponents)) 2) (modify tapped)))
+  (static (replace (enters _ (is this)) :if (< (count (opponents)) 2) (modify tapped)))
   ; {T}: Add {R} or {W}.
   (activated (cost (tap)) (add-mana you (one-of R W))))

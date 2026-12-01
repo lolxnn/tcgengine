@@ -6,7 +6,7 @@
   ; Enchant creature you control
   (enchant (and creature (controlled-by you)))
   ; When this Aura enters, exile target nonland permanent an opponent controls until this Aura leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (not land) (controlled-by (opponents)))))
     (exile-until t))
   ; Enchanted creature gets +1/+0 and has lifelink and ward {2}.

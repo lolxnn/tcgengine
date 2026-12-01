@@ -7,6 +7,6 @@
   ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
   (keyword improvise)
   ; When this creature enters, create two 1/1 colorless Thopter artifact creature tokens with flying.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2
       (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying)))))

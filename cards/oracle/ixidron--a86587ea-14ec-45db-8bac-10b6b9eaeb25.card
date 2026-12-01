@@ -7,7 +7,7 @@
   ; (Before it enters, 614.12a: a creature entering with it isn't on the battlefield yet and stays
   ; face up: ruling.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters (turn-face-down (permanents (and creature (not token) other))))))
   ; Ixidron's power and toughness are each equal to the number of face-down creatures on the battlefield.
   (static

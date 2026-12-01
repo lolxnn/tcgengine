@@ -11,6 +11,6 @@
   (back-face "Burnwillow Clearing"
     (types land)
     ; This land enters tapped.
-    (static (replace (enters x (is this)) (modify tapped)))
+    (static (replace (enters _ (is this)) (modify tapped)))
     ; {T}: Add {R} or {G}.
     (activated (cost (tap)) (add-mana you (one-of R G)))))

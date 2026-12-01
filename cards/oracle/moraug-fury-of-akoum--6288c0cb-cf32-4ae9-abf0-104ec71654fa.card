@@ -8,9 +8,9 @@
   ; Each creature you control gets +1/+0 for each time it has attacked this turn.
   (static
     (affect (permanents (and creature (controlled-by you)))
-      (modify-pt (this-turn (attacks a (is it))) 0)))
+      (modify-pt (this-turn (attacks _ (is it))) 0)))
   ; Landfall — Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At the beginning of that combat, untap all creatures you control.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     :if (and (your-turn) (or (during precombat-main) (during postcombat-main)))
     (as c (additional-phases combat))
     (delayed (step-begins beginning-of-combat :in c)

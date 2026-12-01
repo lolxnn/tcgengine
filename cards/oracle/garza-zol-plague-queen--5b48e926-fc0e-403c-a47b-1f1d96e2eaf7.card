@@ -9,7 +9,7 @@
   (keyword flying)
   (keyword haste)
   ; Whenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.
-  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1))
+  (triggered (dies _ (and creature (dealt-damage-by this))) (put-counters this +1/+1 1))
   ; Whenever Garza Zol deals combat damage to a player, you may draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (may :by you (draw you 1))))

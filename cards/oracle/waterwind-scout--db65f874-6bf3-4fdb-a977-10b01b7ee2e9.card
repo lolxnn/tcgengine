@@ -7,11 +7,11 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, create a Map token.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 1
       (token "Map"
         (types artifact)
         (subtypes map)
-        (activated (cost {1} (tap) (sacrifice s (permanents (is this)))) :sorcery
+        (activated (cost {1} (tap) (sacrifice _ (permanents (is this)))) :sorcery
           (target t (permanents (and creature (controlled-by you))))
           (explore t))))))

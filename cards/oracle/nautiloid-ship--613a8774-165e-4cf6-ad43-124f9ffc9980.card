@@ -7,11 +7,11 @@
   ; Flying
   (keyword flying)
   ; When this Vehicle enters, exile target player's graveyard.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players))
     (exile-linked (cards-in p graveyard)))
   ; Whenever this Vehicle deals combat damage to a player, you may put a creature card exiled with this Vehicle onto the battlefield under your control.
-  (triggered (dealt-damage :source (s (is this)) :to-player (q (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (choose c (objects exile (and (is (linked)) creature)) :by you :up-to 1)
     (move c :to battlefield :under you))
   ; Crew 3

@@ -9,7 +9,7 @@
   (keyword deathtouch)
   (keyword haste)
   ; When Queen Marchesa enters, you become the monarch.
-  (triggered (enters x (is this)) (become-monarch you))
+  (triggered (enters _ (is this)) (become-monarch you))
   ; At the beginning of your upkeep, if an opponent is the monarch, create a 1/1 black Assassin creature token with deathtouch and haste.
   (triggered (step-begins upkeep :of you) :if (some-player q (opponents) (is-monarch q))
     (create-tokens 1

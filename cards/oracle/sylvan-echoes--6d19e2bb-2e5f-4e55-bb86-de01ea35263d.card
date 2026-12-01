@@ -3,4 +3,4 @@
   (cost {G})
   (types enchantment)
   ; Whenever you clash and win, you may draw a card. (This ability triggers after the clash ends.)
-  (triggered (acts p you :action won-clash) (may :by you (draw you 1))))
+  (triggered (acts you :action won-clash) (may :by you (draw you 1))))

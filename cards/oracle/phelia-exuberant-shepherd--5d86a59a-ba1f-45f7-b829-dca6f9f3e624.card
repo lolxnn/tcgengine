@@ -8,7 +8,7 @@
   ; Flash
   (keyword flash)
   ; Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and (not land) other)) :up-to 1)
     (as e (exile t))
     (delayed (step-begins end) :once

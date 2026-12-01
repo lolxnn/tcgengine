@@ -3,5 +3,5 @@
   (cost {4})
   (types artifact)
   ; Whenever an opponent casts a creature spell, that player loses 2 life unless they pay {2}.
-  (triggered (casts s creature :by (opponents) :caster p)
+  (triggered (casts _ creature :by (opponents) :caster p)
     (unless-pays p (cost {2}) (lose-life p 2))))

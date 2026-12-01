@@ -7,6 +7,6 @@
   (static :zone any :if (not (your-turn))
     (affect you
       (alternative-cost (is this)
-        (cost (exile-from c (cards-in you hand (and (color black) (not (is this)))))))))
+        (cost (exile-from _ (cards-in you hand (and (color black) (not (is this)))))))))
   ; Destroy all creatures that entered this turn.
   (spell (destroy (permanents (and creature (arrived-this-turn))))))

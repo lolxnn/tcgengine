@@ -12,7 +12,7 @@
   ; When Zacama enters, if you cast it, untap all lands you control.
   ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
   ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
-  (triggered (enters x (and (is this) (not token)) :from stack)
+  (triggered (enters _ (and (is this) (not token)) :from stack)
     (untap (permanents (and land (controlled-by you)))))
   ; {2}{R}: Zacama deals 3 damage to target creature.
   (activated (cost {2}{R})

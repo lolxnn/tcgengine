@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; Imprint — When this Equipment enters, search your library for a land card, exile it, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (search c you library land 1)
     (exile-linked c)
     (shuffle you))

@@ -7,7 +7,7 @@
   ; Indestructible
   (keyword indestructible)
   ; Whenever this creature is dealt damage, it deals that much damage to target opponent.
-  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n)
     (target t (opponents))
     (damage this n t))
   ; {2}{R}, {T}: This creature fights another target creature.

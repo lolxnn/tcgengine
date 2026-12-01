@@ -20,7 +20,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 39 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 40 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
 | Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 94 | 0 |
 
@@ -186,7 +186,7 @@ Its card types: artifact, battle, creature, enchantment, instant, kindred, land,
 
 ## Abilities
 
-Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_params`).
+Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_body`).
 
 ### `activated`
 
@@ -2752,9 +2752,15 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 ### `manifest-dread`
 
-`(manifest-dread NAME)`
+`(manifest-dread)`
 
-701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a), then put the cards you looked at that weren't manifested into your graveyard. NAME is the manifested creature ("…, then attach this Equipment to that creature"); nothing when the library was empty. 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it was impossible.
+701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a), then put the cards you looked at that weren't manifested into your graveyard. 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it was impossible.
+
+### `manifest-dread-as`
+
+`(manifest-dread-as NAME)`
+
+701.62a, as `manifest-dread`, with NAME the manifested creature ("…, then attach this Equipment to that creature"); nothing when the library was empty.
 
 ### `mill`
 

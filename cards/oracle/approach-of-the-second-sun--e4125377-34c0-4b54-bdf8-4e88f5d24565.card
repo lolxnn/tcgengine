@@ -6,7 +6,7 @@
   ; (The same card cast on an earlier turn was another spell, 400.7, ruling; a copy isn't cast.)
   (spell
     (if (and (holds this (cast-from hand))
-        (>= (this-game (casts s (and (same-name-as this) (not (is this))) :by you)) 1))
+        (>= (this-game (casts _ (and (same-name-as this) (not (is this))) :by you)) 1))
       (win-game you)
       :else (move this :to library :position 7)
       (gain-life you 7))))

@@ -8,7 +8,7 @@
   ; Menace
   (keyword menace)
   ; Whenever Splinter or another nontoken creature you control leaves the battlefield, create a Mutagen token.
-  (triggered (moves x (or (is this) (and creature (not token) other (controlled-by you)))
+  (triggered (moves _ (or (is this) (and creature (not token) other (controlled-by you)))
       :from battlefield)
     (create-mutagens 1))
   ; Partner—Character select (You can have two commanders if both have this ability.)

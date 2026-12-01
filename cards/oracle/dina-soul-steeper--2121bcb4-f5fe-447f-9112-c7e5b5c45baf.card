@@ -6,7 +6,7 @@
   (subtypes dryad druid)
   (pt 1 3)
   ; Whenever you gain life, each opponent loses 1 life.
-  (triggered (gains-life p you) (together (for-each o (opponents) (lose-life o 1))))
+  (triggered (gains-life you) (together (for-each o (opponents) (lose-life o 1))))
   ; {1}, Sacrifice another creature: Dina gets +X/+0 until end of turn, where X is the sacrificed creature's power.
   (activated (cost {1} (sacrifice c (permanents (and creature other (controlled-by you)))))
     (let n (power c))

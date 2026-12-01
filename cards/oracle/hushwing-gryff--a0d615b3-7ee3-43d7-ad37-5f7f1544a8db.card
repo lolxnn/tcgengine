@@ -9,4 +9,4 @@
   ; Flying
   (keyword flying)
   ; Creatures entering don't cause abilities to trigger.
-  (static (trigger-mod (enters x creature) (suppress))))
+  (static (trigger-mod (enters _ creature) (suppress))))

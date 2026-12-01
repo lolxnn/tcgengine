@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals combat damage to a player, each player discards their hand, then draws seven cards.
-  (triggered (dealt-damage :source (s (is this)) :to-player (q (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (each-player p (discard (cards-in p hand)))
     (for-each p (players) (draw p 7))))

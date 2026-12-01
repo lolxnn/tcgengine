@@ -12,4 +12,4 @@
     (choose-one :entwine (mode (target t (permanents creature) :count 2) (tap t))
       (mode
         (target p (players))
-        (effect (:through-next-untap-of p) (forbid (untaps x creature :untap-step-of p)))))))
+        (effect (:through-next-untap-of p) (forbid (untaps _ creature :untap-step-of p)))))))

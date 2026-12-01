@@ -9,7 +9,7 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target p (players) :up-to 1)
     (let gy (cards-in p graveyard))
     (choose-random order gy :count (count gy))
@@ -20,6 +20,6 @@
   (static :zone hand
     (affect you
       (alternative-cost (is this)
-        (cost (exile-from g (cards-in you hand (and (color green) (not (is this))))))
+        (cost (exile-from _ (cards-in you hand (and (color green) (not (is this))))))
         :as evoke)))
-  (triggered (enters x (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))
+  (triggered (enters _ (is this)) :if (holds this (cast-via evoke)) (sacrifice this)))

@@ -5,5 +5,5 @@
   (subtypes human shaman)
   (pt 2 1)
   ; Whenever you cast an instant or sorcery spell, create a 1/1 red Elemental creature token.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (create-tokens 1 (token "Elemental" (types creature) (subtypes elemental) (colors red) (pt 1 1)))))

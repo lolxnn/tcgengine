@@ -10,5 +10,5 @@
   (static :if (>= (count (permanents (and artifact (controlled-by you)))) 4)
     (affect this (add-ability (keyword hexproof))))
   ; Tap two untapped artifacts you control: Draw a card.
-  (activated (cost (tap-untapped a (permanents (and artifact (controlled-by you))) :count 2))
+  (activated (cost (tap-untapped _ (permanents (and artifact (controlled-by you))) :count 2))
     (draw you 1)))

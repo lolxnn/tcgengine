@@ -17,7 +17,7 @@
             (as e (exile this))
             (for-each c e (may :by you (play-free c :as-spell any))))))))
   ; Whenever an Assassin you control deals combat damage to an opponent, cloak the top card of that player's library.
-  (triggered (dealt-damage :source (s (and (subtype assassin) (controlled-by you)))
+  (triggered (dealt-damage :source (_ (and (subtype assassin) (controlled-by you)))
       :to-player (p (opponents))
       :combat)
     (cloak (top-of-library p 1))))

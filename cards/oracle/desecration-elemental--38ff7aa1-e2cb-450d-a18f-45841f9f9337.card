@@ -7,6 +7,6 @@
   ; Fear
   (keyword fear)
   ; Whenever a player casts a spell, sacrifice a creature.
-  (triggered (casts s any)
+  (triggered (casts _ any)
     (choose c (permanents (and creature (controlled-by you))) :by you)
     (sacrifice c)))

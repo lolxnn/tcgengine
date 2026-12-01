@@ -10,6 +10,6 @@
   (static
     (affect (permanents (subtype sliver))
       (add-ability (static
-          (replace (moves h (is this) :from battlefield :to graveyard)
+          (replace (moves _ (is this) :from battlefield :to graveyard)
             :may you
             (modify (to library))))))))

@@ -5,4 +5,4 @@
   (subtypes merfolk rogue)
   (pt 1 2)
   ; Whenever this creature attacks, it connives.
-  (triggered (attacks x (is this)) (connive this 1)))
+  (triggered (attacks _ (is this)) (connive this 1)))

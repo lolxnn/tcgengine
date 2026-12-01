@@ -7,6 +7,6 @@
   ; Ninjutsu {U}
   (keyword ninjutsu {U})
   ; Whenever this creature deals combat damage to a player, you may return target creature that player controls to its owner's hand.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (target t (permanents (and creature (controlled-by p))))
     (may :by you (move t :to hand))))

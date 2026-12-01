@@ -3,9 +3,9 @@
   (cost {1})
   (types artifact)
   ; {1}, {T}, Sacrifice this artifact: Create a 1/1 colorless Myr artifact creature token.
-  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
     (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))))
   ; When this artifact is put into a graveyard from the battlefield, you may pay {W}. If you do, draw a card.
-  (triggered (moves x (is this) :from battlefield :to graveyard)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
     (as paid (pay (cost {W}) :by you :optional))
     (if paid (draw you 1))))

@@ -3,9 +3,9 @@
   (cost {1}{G})
   (types enchantment)
   ; When this enchantment enters, the Ring tempts you.
-  (triggered (enters x (is this)) (the-ring-tempts-you))
+  (triggered (enters _ (is this)) (the-ring-tempts-you))
   ; At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on target creature you control.
   (triggered (step-begins end :of you)
-    :if (> (this-turn (moves x (controlled-by you) :from battlefield)) 0)
+    :if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 1)))

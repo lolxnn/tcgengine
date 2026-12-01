@@ -7,4 +7,4 @@
     (target t (players-or (permanents planeswalker)))
     (damage this 4 t :unpreventable)
     (let p (controller-of t))
-    (effect :end-of-turn (replace (gains-life g p) (instead)))))
+    (effect :end-of-turn (replace (gains-life p) (instead)))))

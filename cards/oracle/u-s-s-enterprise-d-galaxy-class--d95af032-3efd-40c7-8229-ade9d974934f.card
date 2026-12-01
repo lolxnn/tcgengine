@@ -5,7 +5,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; Whenever one or more charge counters are put on U.S.S. Enterprise-D for the first time each turn, exile the top card of your library. You may play that card this turn.
-  (triggered (counters-put x (is this) :kind charge) :nth 1
+  (triggered (counters-put _ (is this) :kind charge) :nth 1
     (as e (exile (top-of-library you 1)))
     (effect :end-of-turn (affect e (may-play))))
   ; Station

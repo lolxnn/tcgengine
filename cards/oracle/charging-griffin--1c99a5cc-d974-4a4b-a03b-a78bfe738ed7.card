@@ -7,4 +7,4 @@
   ; Flying (This creature can't be blocked except by creatures with flying or reach.)
   (keyword flying)
   ; Whenever this creature attacks, it gets +1/+1 until end of turn.
-  (triggered (attacks x (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))
+  (triggered (attacks _ (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

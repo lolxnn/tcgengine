@@ -5,4 +5,4 @@
   (subtypes human wizard)
   (pt 2 2)
   ; Whenever you cast a noncreature spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (triggered (casts s (not creature) :by you) (proliferate you)))
+  (triggered (casts _ (not creature) :by you) (proliferate you)))

@@ -12,6 +12,6 @@
   (triggered (step-begins end :of you)
     (target t (opponents))
     (as paid
-      (pay (cost (sacrifice s (permanents (and (not land) (not token) (controlled-by t))) :count 2))
+      (pay (cost (sacrifice _ (permanents (and (not land) (not token) (controlled-by t))) :count 2))
         :by t :optional))
     (if (not paid) (draw you 2))))

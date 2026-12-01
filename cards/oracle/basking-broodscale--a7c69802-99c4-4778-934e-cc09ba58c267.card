@@ -9,11 +9,11 @@
   ; {1}{G}: Adapt 1. (If this creature has no +1/+1 counters on it, put a +1/+1 counter on it.)
   (activated (cost {1}{G}) (adapt 1))
   ; Whenever one or more +1/+1 counters are put on this creature, you may create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
-  (triggered (one-or-more (counters-put x (is this) :kind +1/+1))
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1))
     (may :by you
       (create-tokens 1
         (token "Eldrazi Spawn"
           (types creature)
           (subtypes eldrazi spawn)
           (pt 0 1)
-          (activated (cost (sacrifice t (permanents (is this)))) (add-mana you {C})))))))
+          (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))))

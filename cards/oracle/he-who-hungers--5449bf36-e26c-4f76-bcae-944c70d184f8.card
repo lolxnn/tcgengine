@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; {1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.
-  (activated (cost {1} (sacrifice s (permanents (and (subtype spirit) (controlled-by you)))))
+  (activated (cost {1} (sacrifice _ (permanents (and (subtype spirit) (controlled-by you)))))
     :sorcery
     (target p (opponents))
     (reveal (cards-in p hand))

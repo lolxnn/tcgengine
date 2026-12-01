@@ -10,7 +10,7 @@
   ; This creature can't be blocked by creatures with power 2 or less.
   (static (affect this (block-restriction (not (power <= 2)))))
   ; Corrupted — When this creature dies, exile it. When you do, return up to X target cards from your graveyard to your hand, where X is the number of opponents who have three or more poison counters.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (as m (exile (new-object this)))
     (if (exists m)
       (reflexive (target ts (cards-in you graveyard)

@@ -6,7 +6,7 @@
   (pt 1 1)
   ; {T}, Tap two untapped creatures you control: This creature becomes prepared.
   (activated (cost (tap)
-      (tap-untapped s (permanents (and creature (controlled-by you) other)) :count 2))
+      (tap-untapped _ (permanents (and creature (controlled-by you) other)) :count 2))
     (prepare this))
   (prepare-spell "Brainstorm"
     (cost {U})

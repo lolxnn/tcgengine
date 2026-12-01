@@ -6,5 +6,5 @@
   ; Enchant creature
   (enchant creature)
   ; Prevent all combat damage that would be dealt to and dealt by enchanted creature.
-  (static (prevent (dealt-damage :source (s (is (enchanted))) :combat)))
-  (static (prevent (dealt-damage :to-object (o (is (enchanted))) :combat))))
+  (static (prevent (dealt-damage :source (_ (is (enchanted))) :combat)))
+  (static (prevent (dealt-damage :to-object (_ (is (enchanted))) :combat))))

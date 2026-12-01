@@ -4,11 +4,11 @@
   (types enchantment)
   (subtypes aura)
   ; Morbid — This spell costs {3} less to cast if a creature died this turn.
-  (static :zone stack :if (> (this-turn (dies x creature)) 0) (cost-reduction (is this) 3))
+  (static :zone stack :if (> (this-turn (dies _ creature)) 0) (cost-reduction (is this) 3))
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, untap each creature you control. If it's your main phase, there is an additional combat phase after this phase.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (untap (permanents (and creature (controlled-by you))))
     (if (and (your-turn) (or (during precombat-main) (during postcombat-main)))
       (additional-phases combat)))

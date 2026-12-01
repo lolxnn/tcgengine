@@ -5,7 +5,7 @@
   ; As an additional cost to cast this spell, sacrifice an artifact or creature.
   ; Draw two cards and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
   (spell
-    (additional-cost (cost (sacrifice s
+    (additional-cost (cost (sacrifice _
           (permanents (and (or artifact creature) (controlled-by you))))))
     (draw you 2)
     (create-treasures 1)))

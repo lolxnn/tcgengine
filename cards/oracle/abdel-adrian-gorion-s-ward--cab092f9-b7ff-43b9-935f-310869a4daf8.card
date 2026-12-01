@@ -7,7 +7,7 @@
   (pt 4 4)
   ; When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way.
   ; (610.3c: if Abdel Adrian has already left the battlefield, nothing is exiled, so no tokens.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let pool (permanents (and (not land) other (controlled-by you))))
     (choose cs pool :by you :up-to (count pool))
     (as e (exile-until cs))

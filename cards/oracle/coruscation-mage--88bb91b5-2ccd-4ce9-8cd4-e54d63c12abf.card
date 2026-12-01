@@ -7,4 +7,4 @@
   ; Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
   (keyword offspring {2})
   ; Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.
-  (triggered (casts s (not creature) :by you) (together (for-each p (opponents) (damage this 1 p)))))
+  (triggered (casts _ (not creature) :by you) (together (for-each p (opponents) (damage this 1 p)))))

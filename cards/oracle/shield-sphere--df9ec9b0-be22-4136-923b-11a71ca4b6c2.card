@@ -7,4 +7,4 @@
   ; Defender
   (keyword defender)
   ; Whenever this creature blocks, put a -0/-1 counter on it.
-  (triggered (blocks x (is this)) (put-counters this -0/-1 1)))
+  (triggered (blocks _ (is this)) (put-counters this -0/-1 1)))

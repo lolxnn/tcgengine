@@ -4,6 +4,6 @@
   (supertypes legendary)
   (types artifact)
   ; {4}, {T}, Sacrifice Mindslaver: You control target player during that player's next turn.
-  (activated (cost {4} (tap) (sacrifice m (permanents (is this))))
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this))))
     (target p (players))
     (control-next-turn p)))

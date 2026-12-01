@@ -7,6 +7,6 @@
   ; Prototype {4}{U}{U} — 6/6
   (prototype {4}{U}{U} 6 6)
   ; This creature doesn't untap during your untap step.
-  (static (forbid (untaps u (is this) :untap-step)))
+  (static (forbid (untaps _ (is this) :untap-step)))
   ; {3}: Untap this creature.
   (activated (cost {3}) (untap this)))

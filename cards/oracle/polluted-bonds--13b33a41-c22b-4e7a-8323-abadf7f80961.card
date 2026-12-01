@@ -3,6 +3,6 @@
   (cost {3}{B}{B})
   (types enchantment)
   ; Whenever a land an opponent controls enters, that player loses 2 life and you gain 2 life.
-  (triggered (enters x land :under (p (opponents)))
+  (triggered (enters _ land :under (p (opponents)))
     (lose-life p 2)
     (gain-life you 2)))

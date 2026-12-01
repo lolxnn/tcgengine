@@ -8,7 +8,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever you cast a creature spell, draw a card, then you may put a land card from your hand onto the battlefield.
-  (triggered (casts s creature :by you)
+  (triggered (casts _ creature :by you)
     (draw you 1)
     (choose c (cards-in you hand land) :by you :up-to 1)
     (move c :to battlefield))

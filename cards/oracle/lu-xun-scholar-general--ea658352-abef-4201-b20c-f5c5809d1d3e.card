@@ -8,5 +8,5 @@
   ; Horsemanship
   (keyword horsemanship)
   ; Whenever Lu Xun deals damage to an opponent, you may draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (opponents)))
     (may :by you (draw you 1))))

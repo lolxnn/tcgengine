@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature leaves the battlefield, return target creature card with power 1 or less from your graveyard to the battlefield.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (target c (cards-in you graveyard (and creature (power <= 1))))
     (move c :to battlefield))
   ; Evoke {1}{W}

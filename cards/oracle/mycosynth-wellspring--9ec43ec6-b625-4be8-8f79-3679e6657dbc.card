@@ -3,13 +3,13 @@
   (cost {2})
   (types artifact)
   ; When this artifact enters or is put into a graveyard from the battlefield, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (and land (supertype basic)) 1)
       (reveal c)
       (move c :to hand)
       (shuffle you)))
-  (triggered (moves x (is this) :from battlefield :to graveyard)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
     (may :by you
       (search c you library (and land (supertype basic)) 1)
       (reveal c)

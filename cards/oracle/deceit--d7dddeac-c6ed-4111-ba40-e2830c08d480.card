@@ -5,11 +5,11 @@
   (subtypes elemental incarnation)
   (pt 5 5)
   ; When this creature enters, if {U}{U} was spent to cast it, return up to one other target nonland permanent to its owner's hand.
-  (triggered (enters x (is this)) :if (>= (mana-spent this blue) 2)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this blue) 2)
     (target t (permanents (and (not land) other)) :up-to 1)
     (move t :to hand))
   ; When this creature enters, if {B}{B} was spent to cast it, target opponent reveals their hand. You choose a nonland card from it. That player discards that card.
-  (triggered (enters x (is this)) :if (>= (mana-spent this black) 2)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this black) 2)
     (target p (opponents))
     (reveal (cards-in p hand))
     (choose c (cards-in p hand (not land)) :by you)

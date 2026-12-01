@@ -3,5 +3,5 @@
   (cost {2}{U})
   (types enchantment)
   ; Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.
-  (triggered (casts s any :by (opponents) :caster p)
+  (triggered (casts _ any :by (opponents) :caster p)
     (unless-pays p (cost {1}) (may :by you (draw you 1)))))

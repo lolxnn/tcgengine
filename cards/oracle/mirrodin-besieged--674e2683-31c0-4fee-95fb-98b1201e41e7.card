@@ -5,13 +5,13 @@
   ; As this enchantment enters, choose Mirran or Phyrexian.
   ; (The anchor word is remembered as a number: 1 Mirran, 2 Phyrexian; 614.12c.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose-number k :by you :options ("Mirran" "Phyrexian"))
         (remember (+ k 1)))))
   ; • Mirran — Whenever you cast an artifact spell, create a 1/1 colorless Myr artifact creature token.
   (hidden mirran
-    (triggered (casts s artifact :by you)
+    (triggered (casts _ artifact :by you)
       (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1)))))
   (static :if (= (chosen) 1) (affect this (grant-own mirran)))
   ; • Phyrexian — At the beginning of your end step, draw a card, then discard a card. Then if there are fifteen or more artifact cards in your graveyard, target opponent loses the game.

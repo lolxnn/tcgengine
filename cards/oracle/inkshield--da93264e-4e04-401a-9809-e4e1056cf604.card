@@ -6,7 +6,7 @@
   ; this way, create a 2/1 white and black Inkling creature token with flying.
   (spell
     (effect :end-of-turn
-      (prevent (dealt-damage :to-player (p you) :combat)
+      (prevent (dealt-damage :to-player (_ you) :combat)
         :then (create-tokens prevented
           (token "Inkling"
             (types creature)

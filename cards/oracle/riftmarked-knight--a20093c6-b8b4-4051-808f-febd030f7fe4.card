@@ -10,7 +10,7 @@
   ; Suspend 3—{1}{W}{W}
   (keyword suspend 3 (cost {1}{W}{W}))
   ; When the last time counter is removed from this card while it's exiled, create a 2/2 black Knight creature token with flanking, protection from white, and haste.
-  (triggered (counters-removed x (is this) :kind time :last) :zone exile
+  (triggered (counters-removed _ (is this) :kind time :last) :zone exile
     (create-tokens 1
       (token "Knight"
         (types creature)

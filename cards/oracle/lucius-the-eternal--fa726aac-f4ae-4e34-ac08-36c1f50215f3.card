@@ -13,4 +13,4 @@
   (triggered (dies x (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
     (as e (exile (new-object x)))
-    (delayed (moves y (is t) :from battlefield) :once (move e :to battlefield))))
+    (delayed (moves _ (is t) :from battlefield) :once (move e :to battlefield))))

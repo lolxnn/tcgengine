@@ -16,4 +16,4 @@
   ; −3: You gain 5 life.
   (loyalty-ability -3 (gain-life you 5))
   ; Escape—{4}{W}{W}, Exile four other cards from your graveyard.
-  (keyword escape (cost {4}{W}{W} (exile-from e (cards-in you graveyard (not (is this))) :count 4))))
+  (keyword escape (cost {4}{W}{W} (exile-from _ (cards-in you graveyard (not (is this))) :count 4))))

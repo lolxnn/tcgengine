@@ -8,13 +8,13 @@
   ; Flying
   (keyword flying)
   ; The Goose Mother enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; When The Goose Mother enters, create half X Food tokens, rounded up.
   ; (Integer division truncates: (X + 1) / 2 rounds up.)
-  (triggered (enters e (is this)) (create-food (/ (+ x 1) 2)))
+  (triggered (enters _ (is this)) (create-food (/ (+ x 1) 2)))
   ; Whenever The Goose Mother attacks, you may sacrifice a Food. If you do, draw a card.
-  (triggered (attacks a (is this))
+  (triggered (attacks _ (is this))
     (as paid
-      (pay (cost (sacrifice f (permanents (and (subtype food) (controlled-by you)))))
+      (pay (cost (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
         :by you :optional))
     (if paid (draw you 1))))

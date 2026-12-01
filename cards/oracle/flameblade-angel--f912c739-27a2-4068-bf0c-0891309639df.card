@@ -8,8 +8,8 @@
   (keyword flying)
   ; Whenever a source an opponent controls deals damage to you or a permanent you control, you may
   ; have this creature deal 1 damage to that source's controller.
-  (triggered (dealt-damage :source (s (controlled-by (opponents))) :to-player (p you))
+  (triggered (dealt-damage :source (s (controlled-by (opponents))) :to-player (_ you))
     (may :by you (damage this 1 (controller-of s))))
   (triggered (dealt-damage :source (s (controlled-by (opponents)))
-      :to-object (o (controlled-by you)))
+      :to-object (_ (controlled-by you)))
     (may :by you (damage this 1 (controller-of s)))))

@@ -7,7 +7,7 @@
   ; Affinity for tokens
   (keyword affinity token)
   ; Whenever a token you control enters, tap target nonland permanent an opponent controls. It doesn't untap during its controller's next untap step.
-  (triggered (enters x (and token (controlled-by you)))
+  (triggered (enters _ (and token (controlled-by you)))
     (target t (permanents (and (not land) (controlled-by (opponents)))))
     (tap t)
-    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))))

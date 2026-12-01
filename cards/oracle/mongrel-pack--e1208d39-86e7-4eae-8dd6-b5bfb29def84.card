@@ -7,7 +7,7 @@
   ; When this creature dies during combat, create four 1/1 green Dog creature tokens.
   ; (During combat: in any step of the combat phase, 506.1. The trigger resolves in the step it
   ; triggered in, so checking it again on resolution changes nothing.)
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     :if (or (during beginning-of-combat)
       (during declare-attackers)
       (during declare-blockers)

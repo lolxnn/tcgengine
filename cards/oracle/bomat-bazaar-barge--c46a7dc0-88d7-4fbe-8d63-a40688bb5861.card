@@ -5,6 +5,6 @@
   (subtypes vehicle)
   (pt 5 5)
   ; When this Vehicle enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
   (keyword crew 3))

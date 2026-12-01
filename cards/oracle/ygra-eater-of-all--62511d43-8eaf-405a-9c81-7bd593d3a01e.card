@@ -6,16 +6,16 @@
   (subtypes elemental cat)
   (pt 6 6)
   ; Ward—Sacrifice a Food.
-  (triggered (becomes-target t (is this) :by (s (controlled-by (opponents))))
+  (triggered (becomes-target _ (is this) :by (s (controlled-by (opponents))))
     (unless-pays (controller-of s)
-      (cost (sacrifice f (permanents (and (subtype food) (controlled-by (controller-of s))))))
+      (cost (sacrifice _ (permanents (and (subtype food) (controlled-by (controller-of s))))))
       (counter s)))
   ; Other creatures are Food artifacts in addition to their other types and have "{2}, {T}, Sacrifice this permanent: You gain 3 life."
   (static
     (affect (permanents (and creature other))
       (add-types artifact)
       (add-subtypes food)
-      (add-ability (activated (cost {2} (tap) (sacrifice p (permanents (is this))))
+      (add-ability (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
           (gain-life you 3)))))
   ; Whenever a Food is put into a graveyard from the battlefield, put two +1/+1 counters on Ygra.
-  (triggered (moves x (subtype food) :from battlefield :to graveyard) (put-counters this +1/+1 2)))
+  (triggered (moves _ (subtype food) :from battlefield :to graveyard) (put-counters this +1/+1 2)))

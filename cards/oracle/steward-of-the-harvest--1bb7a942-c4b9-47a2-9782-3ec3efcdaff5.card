@@ -5,7 +5,7 @@
   (subtypes human druid)
   (pt 3 3)
   ; When this creature enters, exile up to three target land cards from your graveyard.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in you graveyard land) :up-to 3)
     (exile-linked t))
   ; Creatures you control have all activated abilities of all land cards exiled with this creature.

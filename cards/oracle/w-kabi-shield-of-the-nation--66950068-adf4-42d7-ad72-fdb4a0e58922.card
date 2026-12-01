@@ -8,7 +8,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever you attack with your commander, if you control an artifact with mana value 4 or greater, create a 4/4 green Rhino creature token with trample.
-  (triggered (one-or-more (attacks x (and commander (owned-by you) (controlled-by you))))
+  (triggered (one-or-more (attacks _ (and commander (owned-by you) (controlled-by you))))
     :if (exists (permanents (and artifact (controlled-by you) (mana-value >= 4))))
     (create-tokens 1
       (token "Rhino" (types creature) (subtypes rhino) (colors green) (pt 4 4) (keyword trample)))))

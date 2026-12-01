@@ -5,6 +5,6 @@
   (subtypes sliver)
   (pt 2 2)
   ; As this creature enters, choose a color.
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember c))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember c))))
   ; All Slivers have protection from the chosen color.
   (static (affect (permanents (subtype sliver)) (protection (color-is (chosen))))))

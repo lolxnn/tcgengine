@@ -9,6 +9,6 @@
   ; This creature enters with two -1/-1 counters on it unless you've cast another red spell this turn.
   ; (Checked as it enters, cast or not: rulings 2008-08-01.)
   (static
-    (replace (enters h (is this))
-      :if (= (this-turn (casts s (and (color red) (not (is this))) :by you)) 0)
+    (replace (enters _ (is this))
+      :if (= (this-turn (casts _ (and (color red) (not (is this))) :by you)) 0)
       (modify (with-counters -1/-1 2)))))

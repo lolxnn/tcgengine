@@ -7,5 +7,5 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, if mana from a Treasure was spent to cast it, create a Treasure token for each mana from a Treasure spent to cast it.
-  (triggered (enters x (is this)) :if (>= (mana-spent this :from (subtype treasure)) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this :from (subtype treasure)) 1)
     (create-treasures (mana-spent this :from (subtype treasure)))))

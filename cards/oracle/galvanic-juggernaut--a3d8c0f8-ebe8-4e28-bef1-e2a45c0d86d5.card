@@ -7,6 +7,6 @@
   ; This creature attacks each combat if able.
   (static (affect this (must-attack)))
   ; This creature doesn't untap during your untap step.
-  (static (forbid (untaps u (is this) :untap-step)))
+  (static (forbid (untaps _ (is this) :untap-step)))
   ; Whenever another creature dies, untap this creature.
-  (triggered (dies x (and creature other)) (untap this)))
+  (triggered (dies _ (and creature other)) (untap this)))

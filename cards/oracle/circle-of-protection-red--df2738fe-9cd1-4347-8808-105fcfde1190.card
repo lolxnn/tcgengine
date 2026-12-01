@@ -6,4 +6,4 @@
   ; that damage.
   (activated (cost {1})
     (choose s (union (permanents (color red)) (spells (color red))) :by you)
-    (effect (:next-time :this-turn) (prevent (dealt-damage :source (d (is s)) :to-player (p you))))))
+    (effect (:next-time :this-turn) (prevent (dealt-damage :source (_ (is s)) :to-player (_ you))))))

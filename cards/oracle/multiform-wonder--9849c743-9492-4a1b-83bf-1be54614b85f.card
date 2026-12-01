@@ -5,7 +5,7 @@
   (subtypes construct)
   (pt 3 3)
   ; When this creature enters, you get {E}{E}{E} (three energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 3))
+  (triggered (enters _ (is this)) (put-counters you energy 3))
   ; Pay {E}: This creature gains your choice of flying, vigilance, or lifelink until end of turn.
   ; The choice is made on resolution.
   (activated (cost (pay-energy 1))

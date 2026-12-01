@@ -5,6 +5,6 @@
   (subtypes human warrior)
   (pt 1 3)
   ; Constellation — Whenever an enchantment you control enters, put a +1/+1 counter on this creature and draw a card.
-  (triggered (enters x (and enchantment (controlled-by you)))
+  (triggered (enters _ (and enchantment (controlled-by you)))
     (put-counters this +1/+1 1)
     (draw you 1)))

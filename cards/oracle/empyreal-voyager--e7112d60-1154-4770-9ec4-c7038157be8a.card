@@ -8,5 +8,5 @@
   (keyword flying)
   (keyword trample)
   ; Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (put-counters you energy n)))

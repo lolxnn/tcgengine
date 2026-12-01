@@ -25,7 +25,7 @@ fn cards(src: &str) -> Vec<tcg_ir::CardDef> {
 fn command_zone_abilities() {
     let src = r#"(card "Test Lord" (cost {G}) (types creature) (pt 2 2)
   (static (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 1)))
-  (triggered (enters x (and creature other (controlled-by you))) (gain-life you 1)))
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1)))
 (card "Test Eminence" (cost {G}) (types creature) (pt 2 2)
   (static :zone command (affect (permanents (and creature (controlled-by you))) (modify-pt 0 2))))
 (card "To Command" (cost {G}) (types sorcery)
@@ -670,7 +670,7 @@ fn commander_dies_trigger() {
     let src = r#"(card "Sac Outlet" (cost {0}) (types sorcery)
   (spell (choose c (permanents (and creature (controlled-by you))) :by you) (sacrifice c)))
 (card "Grief Watcher" (cost {0}) (types enchantment)
-  (triggered (dies x commander) (gain-life you 5)))"#;
+  (triggered (dies _ commander) (gain-life you 5)))"#;
     let mut d = tcg_harness::scenario_with_n(
         cards(src),
         vec![

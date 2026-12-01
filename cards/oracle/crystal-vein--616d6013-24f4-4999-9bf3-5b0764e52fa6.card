@@ -4,4 +4,4 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}, Sacrifice this land: Add {C}{C}.
-  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you {C}{C})))
+  (activated (cost (tap) (sacrifice _ (permanents (is this)))) (add-mana you {C}{C})))

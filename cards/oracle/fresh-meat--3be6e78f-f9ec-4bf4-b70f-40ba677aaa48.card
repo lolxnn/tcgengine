@@ -4,5 +4,5 @@
   (types instant)
   ; Create a 3/3 green Beast creature token for each creature put into your graveyard from the battlefield this turn.
   (spell
-    (create-tokens (this-turn (dies d (and creature (owned-by you))))
+    (create-tokens (this-turn (dies _ (and creature (owned-by you))))
       (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3)))))

@@ -7,7 +7,7 @@
   ; Channel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.
   (activated (cost {B}
       (mana-x (- 3 (count (permanents (and creature (supertype legendary) (controlled-by you))))))
-      (discard d (cards-in you hand (is this))))
+      (discard _ (cards-in you hand (is this))))
     :zone hand
     (mill you 3)
     (choose c (cards-in you graveyard (or creature planeswalker)) :by you)

@@ -8,7 +8,7 @@
   ; Whenever Hans Eriksson attacks, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand. When you put a creature card onto the battlefield this way, it fights Hans Eriksson.
   ; (You choose a planeswalker that player controls, or none for the player. The fight is a
   ; reflexive ability, 603.12, rulings 2020-11-10.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let dp (defending-player this))
     (for-each c (top-of-library you 1)
       (reveal c)

@@ -5,9 +5,9 @@
   (subtypes elf druid)
   (pt 1 1)
   ; When this creature enters, you may sacrifice a land. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as paid
-      (pay (cost (sacrifice s (permanents (and land (controlled-by you))))) :by you :optional))
+      (pay (cost (sacrifice _ (permanents (and land (controlled-by you))))) :by you :optional))
     (if paid
       (search c you library (and land (supertype basic)) 2)
       (move c :to battlefield :tapped)

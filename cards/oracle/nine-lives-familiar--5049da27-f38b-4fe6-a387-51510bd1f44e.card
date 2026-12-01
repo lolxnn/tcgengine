@@ -8,7 +8,7 @@
   ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
   ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
   (static
-    (replace (enters h (and (is this) (not token)) :from stack) (modify (with-counters revival 8))))
+    (replace (enters _ (and (is this) (not token)) :from stack) (modify (with-counters revival 8))))
   ; When this creature dies, if it had a revival counter on it, return it to the battlefield with one fewer revival counter on it at the beginning of the next end step.
   ; (The counters it had as it last existed, 608.2h. It returns only if it's still in the
   ; graveyard then: a card that left and came back is a new object, 400.7.)

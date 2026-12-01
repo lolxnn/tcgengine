@@ -4,7 +4,7 @@
   (types enchantment)
   (subtypes class)
   ; Landfall — Whenever a land you control enters, you gain 1 life.
-  (triggered (enters x (and land (controlled-by you))) (gain-life you 1))
+  (triggered (enters _ (and land (controlled-by you))) (gain-life you 1))
   ; {2}{G}: Level 2
   ; You may play an additional land on each of your turns.
   (class-level 2 (cost {2}{G}) (static (affect you (extra-land-drops 1))))
@@ -13,7 +13,7 @@
   ; (The granted ability isn't a characteristic-defining ability, 604.3a: it sets power and toughness in
   ; layer 7b.)
   (class-level 3 (cost {4}{G})
-    (triggered (performs c (is this) :action class-level-3)
+    (triggered (performs _ (is this) :action class-level-3)
       (target t (permanents (and land (controlled-by you))))
       (effect :forever
         (affect t (add-types creature)

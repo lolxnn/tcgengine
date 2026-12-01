@@ -8,7 +8,7 @@
   (keyword flying)
   ; When this creature enters, you may put a commander you own from the command zone onto the battlefield. It gains haste. Return it to the command zone at the beginning of the next end step.
   ; (Not a cast: no commander tax. It returns only if it's still on the battlefield then.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (choose c (cards-in you command commander) :by you)
       (as m (move c :to battlefield))

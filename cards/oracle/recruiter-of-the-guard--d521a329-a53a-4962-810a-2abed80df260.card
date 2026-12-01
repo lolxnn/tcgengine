@@ -5,7 +5,7 @@
   (subtypes human soldier)
   (pt 1 1)
   ; When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (and creature (toughness <= 2)) 1)
       (reveal c)

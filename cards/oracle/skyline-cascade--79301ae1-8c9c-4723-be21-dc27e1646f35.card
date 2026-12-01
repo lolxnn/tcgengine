@@ -2,11 +2,11 @@
   (oracle-id "79301ae1-8c9c-4723-be21-dc27e1646f35")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; When this land enters, target creature an opponent controls doesn't untap during its
   ; controller's next untap step.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by (opponents)))))
-    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))
+    (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step))))
   ; {T}: Add {U}.
   (activated (cost (tap)) (add-mana you {U})))

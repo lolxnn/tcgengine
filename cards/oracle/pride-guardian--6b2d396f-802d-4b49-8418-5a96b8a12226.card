@@ -7,4 +7,4 @@
   ; Defender
   ; Whenever this creature blocks, you gain 3 life.
   (keyword defender)
-  (triggered (blocks x (is this)) (gain-life you 3)))
+  (triggered (blocks _ (is this)) (gain-life you 3)))

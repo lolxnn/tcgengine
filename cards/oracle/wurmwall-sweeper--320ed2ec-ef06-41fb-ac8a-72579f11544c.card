@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, surveil 2.
-  (triggered (enters x (is this)) (surveil you 2))
+  (triggered (enters _ (is this)) (surveil you 2))
   ; Station
   (keyword station)
   ; 4+ | Flying [2/2]

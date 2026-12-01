@@ -6,11 +6,11 @@
   (subtypes human wizard)
   (pt 2 2)
   ; When Barrin enters, return up to one other target creature or planeswalker to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (or creature planeswalker) other)) :up-to 1)
     (move t :to hand))
   ; At the beginning of your end step, if a permanent was put into your hand from the battlefield
   ; this turn, draw a card.
   (triggered (step-begins end :of you)
-    :if (> (this-turn (moves x (owned-by you) :from battlefield :to hand)) 0)
+    :if (> (this-turn (moves _ (owned-by you) :from battlefield :to hand)) 0)
     (draw you 1)))

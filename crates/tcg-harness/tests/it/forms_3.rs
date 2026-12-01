@@ -229,7 +229,7 @@ fn loses_life_of_each_opponent() {
 #[test]
 fn nth_loss_of_life_counts_each_opponent() {
     let src = r#"(card "Test Leech" (cost {0}) (types enchantment)
-  (triggered (loses-life q (opponents)) :nth 1 (gain-life you 1)))"#
+  (triggered (loses-life (opponents)) :nth 1 (gain-life you 1)))"#
         .to_string()
         + &instant("Jab", "(target q (players)) (lose-life q 1)");
     let mut d = many(
@@ -270,7 +270,7 @@ fn nth_counts_the_turn_not_the_source() {
 #[test]
 fn nth_under_one_or_more_counts_batches() {
     let src = r#"(card "Test Diary" (cost {0}) (types artifact)
-  (triggered (one-or-more (dies x any)) :nth 2 (gain-life you 1)))"#
+  (triggered (one-or-more (dies _ any)) :nth 2 (gain-life you 1)))"#
         .to_string()
         + &wrath();
     let mut d =
@@ -289,9 +289,9 @@ fn nth_under_one_or_more_counts_batches() {
 fn counters_removed_amount_kind_and_last() {
     let src = r#"(card "Test Vessel" (cost {0}) (types artifact))
 (card "Test Ledger" (cost {0}) (types enchantment)
-  (triggered (counters-removed x artifact :kind charge :amount n) (gain-life you n))
-  (triggered (counters-removed x artifact :kind charge :last) (draw you 1))
-  (triggered (counters-removed x (is this)) (gain-life you 100)))"#
+  (triggered (counters-removed _ artifact :kind charge :amount n) (gain-life you n))
+  (triggered (counters-removed _ artifact :kind charge :last) (draw you 1))
+  (triggered (counters-removed _ (is this)) (gain-life you 100)))"#
         .to_string()
         + &instant("Fill", "(for-each x (permanents artifact) (put-counters x charge 5) (put-counters x time 1))")
         + &instant("Sap", "(remove-counters (permanents artifact) charge 2)")
@@ -322,9 +322,9 @@ fn counters_removed_amount_kind_and_last() {
 fn counters_removed_in_pairs() {
     let src = r#"(card "Test Bearer" (cost {0}) (types creature) (pt 9 9))
 (card "Test Ledger" (cost {0}) (types enchantment)
-  (triggered (counters-removed x any :kind +1/+1 :amount n) (gain-life you n))
-  (triggered (counters-removed x any :kind +1/+1 :last) (gain-life you 100))
-  (triggered (counters-removed x any :kind -1/-1 :last) (gain-life you 10)))"#
+  (triggered (counters-removed _ any :kind +1/+1 :amount n) (gain-life you n))
+  (triggered (counters-removed _ any :kind +1/+1 :last) (gain-life you 100))
+  (triggered (counters-removed _ any :kind -1/-1 :last) (gain-life you 10)))"#
         .to_string()
         + &instant("Grow", "(put-counters (permanents creature) +1/+1 3)")
         + &instant("Shrink", "(put-counters (permanents creature) -1/-1 2)");
@@ -342,7 +342,7 @@ fn counters_removed_from_a_planeswalker_by_damage() {
     let src = r#"(card "Test Walker" (cost {0}) (types planeswalker) (loyalty 3)
   (loyalty-ability +1 (draw you 1)))
 (card "Test Ledger" (cost {0}) (types enchantment)
-  (triggered (counters-removed x planeswalker :kind loyalty :amount n) (gain-life you n)))"#
+  (triggered (counters-removed _ planeswalker :kind loyalty :amount n) (gain-life you n)))"#
         .to_string()
         + &instant("Sting", "(target t any-target) (damage this 2 t)")
         + &instant("Bolt", "(target t any-target) (damage this 5 t)");
@@ -367,11 +367,11 @@ fn counters_removed_from_a_planeswalker_by_damage() {
 fn not_blocked_in_a_three_player_combat() {
     let src = r#"(card "Test Scout" (cost {0}) (types creature) (pt 1 1))
 (card "Test Rider" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks a (is this))
+  (triggered (attacks _ (is this))
     (create-tokens 1 (token "Test Squire" (types creature) (subtypes soldier) (pt 1 1)) :attacking)))
 (card "Test Herald" (cost {0}) (types enchantment)
-  (triggered (not-blocked x (controlled-by you)) (put-counters this charge 1))
-  (triggered (attacks x (controlled-by you)) (put-counters this time 1)))
+  (triggered (not-blocked _ (controlled-by you)) (put-counters this charge 1))
+  (triggered (attacks _ (controlled-by you)) (put-counters this time 1)))
 (card "Test Wall" (cost {0}) (types creature) (pt 0 5))"#
         .to_string()
         + &instant("Doom", "(target t (permanents creature)) (destroy t)");
@@ -431,9 +431,9 @@ fn not_blocked_of_another_players_creature() {
 #[test]
 fn one_or_more_attack_each_player_counted() {
     let src = r#"(card "Test Horn" (cost {0}) (types enchantment)
-  (triggered (one-or-more (attacks x (controlled-by you) :defender (p (opponents))) :count n)
+  (triggered (one-or-more (attacks _ (controlled-by you) :defender (p (opponents))) :count n)
     (lose-life p n) (put-counters this charge 1))
-  (triggered (attacks x any :alone) (put-counters this time 1)))"#;
+  (triggered (attacks _ any :alone) (put-counters this time 1)))"#;
     let mut d = many(
         src,
         vec![
@@ -456,10 +456,10 @@ fn one_or_more_attack_each_player_counted() {
 fn block_patterns_with_a_double_blocker() {
     let src = r#"(card "Test Giant" (cost {0}) (types creature) (pt 0 9) (static (affect this (block-additional 1))))
 (card "Test Scribe" (cost {0}) (types enchantment)
-  (triggered (blocks b any) (put-counters this charge 1))
-  (triggered (blocks b any :attacker (a (power >= 2))) (put-counters this time 1))
-  (triggered (blocked-by a any :blocker (b any)) (put-counters this age 1))
-  (triggered (becomes-blocked a any) (put-counters this lore 1)))
+  (triggered (blocks _ any) (put-counters this charge 1))
+  (triggered (blocks _ any :attacker (_ (power >= 2))) (put-counters this time 1))
+  (triggered (blocked-by _ any :blocker (_ any)) (put-counters this age 1))
+  (triggered (becomes-blocked _ any) (put-counters this lore 1)))
 (card "Test Imp" (cost {0}) (types creature) (pt 1 1))"#;
     let mut d = two(
         src,
@@ -488,7 +488,7 @@ fn block_patterns_with_a_double_blocker() {
 #[test]
 fn losing_control_of_the_source_itself() {
     let src = r#"(card "Test Heirloom" (cost {0}) (types artifact)
-  (triggered (loses-control x (is this) :by you) (gain-life you 5)))"#
+  (triggered (loses-control _ (is this) :by you) (gain-life you 5)))"#
         .to_string()
         + &steal();
     let mut d = two(&src, side(vec!["Test Heirloom"], vec![]), side(vec![], vec!["Test Steal"]));
@@ -505,8 +505,8 @@ fn losing_control_of_the_source_itself() {
 #[test]
 fn gaining_and_losing_control() {
     let src = r#"(card "Test Notary" (cost {0}) (types enchantment)
-  (triggered (loses-control x creature :by you) (gain-life you 1))
-  (triggered (gains-control x (and creature (controlled-by you))) (gain-life you 10)))"#
+  (triggered (loses-control _ creature :by you) (gain-life you 1))
+  (triggered (gains-control _ (and creature (controlled-by you))) (gain-life you 10)))"#
         .to_string()
         + &instant("Borrow", "(target t (permanents any)) (effect :end-of-turn (affect t (control you)))");
     let n = || side(vec!["Test Notary"], vec!["Test Borrow"]);
@@ -553,7 +553,7 @@ fn source_stolen_in_response_keeps_the_controller() {
 #[test]
 fn leaving_a_graveyard_looks_back_for_the_source() {
     let src = r#"(card "Test Crypt" (cost {0}) (types artifact)
-  (triggered (moves x (owned-by you) :from graveyard) (gain-life you 1)))"#
+  (triggered (moves _ (owned-by you) :from graveyard) (gain-life you 1)))"#
         .to_string()
         + &instant("Cleanse", "(exile (union (permanents artifact) (objects graveyard creature)))");
     let mut d = two(
@@ -577,7 +577,7 @@ fn leaving_a_graveyard_looks_back_for_the_source() {
 #[test]
 fn leaving_a_graveyard_ignores_a_source_arriving_with_it() {
     let src = r#"(card "Test Crypt" (cost {0}) (types artifact)
-  (triggered (moves x (owned-by you) :from graveyard) (gain-life you 1)))"#
+  (triggered (moves _ (owned-by you) :from graveyard) (gain-life you 1)))"#
         .to_string()
         + &instant("Return", "(move (objects graveyard (or artifact creature)) :to battlefield)");
     let mut d = two(
@@ -598,7 +598,7 @@ fn a_card_leaving_a_graveyard_is_read_as_it_was_there() {
     let src = r#"(card "Test God" (cost {0}) (types enchantment creature) (pt 5 5)
   (static (affect this (remove-types creature))))
 (card "Test Crypt" (cost {0}) (types artifact)
-  (triggered (moves x (and creature (owned-by you)) :from graveyard) (gain-life you 1)))"#
+  (triggered (moves _ (and creature (owned-by you)) :from graveyard) (gain-life you 1)))"#
         .to_string()
         + &instant("Return", "(move (objects graveyard enchantment) :to battlefield)");
     let mut d = two(
@@ -625,12 +625,12 @@ fn a_card_leaving_a_graveyard_is_read_as_it_was_there() {
 fn dies_uses_the_abilities_and_controllers_before() {
     let src = r#"(card "Test Anthem" (cost {0}) (types creature) (pt 1 1)
   (static (affect (permanents (and creature other (controlled-by you)))
-    (add-ability (triggered (dies x (is this)) (gain-life you 10))))))
+    (add-ability (triggered (dies _ (is this)) (gain-life you 10))))))
 (card "Test Mute" (cost {0}) (types creature) (pt 1 1)
   (static (affect (permanents (name "Test Loud")) (lose-all-abilities))))
-(card "Test Loud" (cost {0}) (types creature) (pt 1 1) (triggered (dies x (is this)) (gain-life you 100)))
+(card "Test Loud" (cost {0}) (types creature) (pt 1 1) (triggered (dies _ (is this)) (gain-life you 100)))
 (card "Test Mourner" (cost {0}) (types enchantment)
-  (triggered (dies x (controlled-by you)) (gain-life you 1)))"#
+  (triggered (dies _ (controlled-by you)) (gain-life you 1)))"#
         .to_string()
         + &wrath()
         + &steal();
@@ -658,7 +658,7 @@ fn dies_uses_the_abilities_and_controllers_before() {
 #[test]
 fn graveyard_trigger_of_a_card_dying_in_the_same_event() {
     let src = r#"(card "Test Ghost" (cost {0}) (types creature) (pt 1 1)
-  (triggered (dies x any) :zone graveyard (gain-life you 1)))"#
+  (triggered (dies _ any) :zone graveyard (gain-life you 1)))"#
         .to_string()
         + &steal()
         + &instant("Token", "(create-tokens 1 (token \"Test Goblin\" (types creature) (pt 1 1)))")
@@ -683,7 +683,7 @@ fn graveyard_trigger_of_a_card_dying_in_the_same_event() {
 #[test]
 fn unattached_from_a_creature_that_died() {
     let src = r#"(card "Test Blade" (cost {0}) (types artifact) (subtypes equipment)
-  (triggered (unattached x (is this) :host (h creature)) (gain-life you 1)))"#
+  (triggered (unattached _ (is this) :host (_ creature)) (gain-life you 1)))"#
         .to_string()
         + &instant("Equip", "(target e (permanents artifact)) (target t (permanents creature)) (attach e t)")
         + &wrath();
@@ -702,7 +702,7 @@ fn unattached_from_a_creature_that_died() {
 fn unattached_reads_the_host_before() {
     let src = r#"(card "Test Mask" (cost {0}) (types artifact) (subtypes equipment)
   (static (affect (enchanted) (add-subtypes goblin)))
-  (triggered (unattached x (is this) :host (h (subtype goblin))) (gain-life you 1)))"#
+  (triggered (unattached _ (is this) :host (_ (subtype goblin))) (gain-life you 1)))"#
         .to_string()
         + &instant("Equip", "(target e (permanents artifact)) (target t (permanents creature)) (attach e t)")
         + &instant("Drop", "(unattach (permanents artifact))");
@@ -726,7 +726,7 @@ fn unattached_reads_the_host_before() {
 #[test]
 fn unattached_as_both_leave() {
     let src = r#"(card "Test Blade" (cost {0}) (types artifact) (subtypes equipment)
-  (triggered (unattached x (is this) :host (h creature)) (gain-life you 1)))"#
+  (triggered (unattached _ (is this) :host (_ creature)) (gain-life you 1)))"#
         .to_string()
         + &instant("Equip", "(target e (permanents artifact)) (target t (permanents creature)) (attach e t)")
         + &instant("Flood", "(move (permanents (or artifact creature)) :to hand)");
@@ -765,7 +765,7 @@ fn loses_game_triggers_without_players() {
 #[test]
 fn loses_game_triggers_for_each_player() {
     let src = r#"(card "Test Throne" (cost {0}) (types enchantment)
-  (triggered (loses-game q (opponents)) (gain-life you 5)))"#
+  (triggered (loses-game (opponents)) (gain-life you 5)))"#
         .to_string()
         + &instant(
             "Doom",
@@ -818,7 +818,7 @@ fn loses_game_trigger_of_a_borrowed_permanent() {
 // Sources that left
 
 const BOMB: &str = r#"(card "Test Bomb" (cost {0}) (types creature) (colors red) (pt 1 1)
-  (activated (cost (sacrifice s (permanents (is this)))) (target t any-target) (damage this 2 t)))
+  (activated (cost (sacrifice _ (permanents (is this)))) (target t any-target) (damage this 2 t)))
 "#;
 
 /// "Whenever a creature you control deals damage": a creature sacrificed for its own ability's
@@ -828,7 +828,7 @@ const BOMB: &str = r#"(card "Test Bomb" (cost {0}) (types creature) (colors red)
 fn damage_source_that_left_matches_a_trigger() {
     let src = BOMB.to_string()
         + r#"(card "Test Watcher" (cost {0}) (types enchantment)
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (opponents))) (gain-life you 1)))"#;
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (opponents))) (gain-life you 1)))"#;
     let mut d = two(&src, side(vec!["Test Bomb", "Test Watcher"], vec![]), Spec::default());
     let b = perm(&d, "Test Bomb");
     activate(&mut d, P0, b, &[TargetChoice::Player(P1)]);
@@ -841,7 +841,7 @@ fn damage_source_that_left_matches_a_trigger() {
 fn damage_source_that_left_matches_a_replacement() {
     let src = BOMB.to_string()
         + r#"(card "Test Furnace" (cost {0}) (types enchantment)
-  (static (replace (dealt-damage :source (s (color red)) :amount n) (modify (amount (* 2 n))))))"#;
+  (static (replace (dealt-damage :source (_ (color red)) :amount n) (modify (amount (* 2 n))))))"#;
     let mut d = two(&src, side(vec!["Test Bomb", "Test Furnace"], vec![]), Spec::default());
     let b = perm(&d, "Test Bomb");
     activate(&mut d, P0, b, &[TargetChoice::Player(P1)]);
@@ -854,7 +854,7 @@ fn damage_source_that_left_matches_a_replacement() {
 fn damage_source_that_left_matches_a_prevention() {
     let src = BOMB.to_string()
         + r#"(card "Test Ward" (cost {0}) (types enchantment)
-  (static (prevent (dealt-damage :source (s (color red)) :to-player (p you)))))"#;
+  (static (prevent (dealt-damage :source (_ (color red)) :to-player (_ you)))))"#;
     let mut d = two(&src, side(vec!["Test Bomb"], vec![]), side(vec!["Test Ward"], vec![]));
     let b = perm(&d, "Test Bomb");
     activate(&mut d, P0, b, &[TargetChoice::Player(P1)]);
@@ -868,7 +868,7 @@ fn damage_source_that_left_matches_a_prevention() {
 fn becomes_target_of_an_ability_whose_source_left() {
     let src = BOMB.to_string()
         + r#"(card "Test Shy" (cost {0}) (types creature) (pt 2 9)
-  (triggered (becomes-target x (is this) :by (s (controlled-by (opponents)))) (gain-life you 1)))"#;
+  (triggered (becomes-target _ (is this) :by (_ (controlled-by (opponents)))) (gain-life you 1)))"#;
     let mut d =
         many(&src, vec![side(vec!["Test Shy", "Test Bomb"], vec![]), side(vec!["Test Bomb"], vec![]), Spec::default()]);
     let shy = perm(&d, "Test Shy");
@@ -894,7 +894,7 @@ fn becomes_target_of_an_ability_whose_source_left() {
 #[test]
 fn destroyed_without_regeneration_triggers() {
     let src = r#"(card "Test Witness" (cost {0}) (types enchantment)
-  (triggered (destroyed x creature) (gain-life you 1)))"#
+  (triggered (destroyed _ creature) (gain-life you 1)))"#
         .to_string()
         + &instant("Terror", "(target t (permanents creature)) (destroy t :no-regenerate)");
     let mut d = two(&src, side(vec!["Test Witness", "Runeclaw Bear"], vec!["Test Terror"]), Spec::default());
@@ -910,7 +910,7 @@ fn destroyed_without_regeneration_triggers() {
 #[test]
 fn destroyed_by_what() {
     let src = r#"(card "Test Witness" (cost {0}) (types enchantment)
-  (triggered (destroyed x any) (gain-life you 1)))
+  (triggered (destroyed _ any) (gain-life you 1)))
 (card "Test Viper" (cost {0}) (types creature) (pt 0 3) (keyword deathtouch)
   (activated (cost) (target t (permanents creature)) (damage this 1 t)))
 (card "Test Giant" (cost {0}) (types creature) (pt 5 5))
@@ -956,11 +956,11 @@ fn destroyed_by_what() {
 #[test]
 fn exiled_instead_is_sacrificed_and_discarded_but_not_dead() {
     let src = r#"(card "Test Peace" (cost {0}) (types enchantment)
-  (static (replace (moves x any :to graveyard) (modify (to exile)))))
+  (static (replace (moves _ any :to graveyard) (modify (to exile)))))
 (card "Test Ledger" (cost {0}) (types artifact)
-  (triggered (dies x any) (put-counters this time 1))
-  (triggered (sacrificed x (controlled-by you)) (put-counters this charge 1))
-  (triggered (discarded x (owned-by you)) (put-counters this age 1)))"#
+  (triggered (dies _ any) (put-counters this time 1))
+  (triggered (sacrificed _ (controlled-by you)) (put-counters this charge 1))
+  (triggered (discarded _ (owned-by you)) (put-counters this age 1)))"#
         .to_string()
         + &instant("Tokens", "(create-tokens 2 (token \"Test Goblin\" (types creature) (pt 1 1)))")
         + &instant("Edict", "(sacrifice (permanents (and creature (controlled-by you))))")
@@ -990,9 +990,9 @@ fn exiled_instead_is_sacrificed_and_discarded_but_not_dead() {
 #[test]
 fn suppression_applies_to_delayed_triggers() {
     let src = r#"(card "Test Orb" (cost {0}) (types artifact)
-  (static (trigger-mod (enters x creature) (suppress))))"#
+  (static (trigger-mod (enters _ creature) (suppress))))"#
         .to_string()
-        + &instant("Omen", "(delayed (enters x creature) :this-turn (gain-life you 1))")
+        + &instant("Omen", "(delayed (enters _ creature) :this-turn (gain-life you 1))")
         + &instant("Drop", "(move (cards-in you hand creature) :to battlefield)");
     let mut d = two(&src, side(vec!["Test Orb"], vec!["Test Omen", "Test Drop", "Runeclaw Bear"]), Spec::default());
     cast(&mut d, P0, "Test Omen", &[]);
@@ -1008,13 +1008,13 @@ fn suppression_applies_to_delayed_triggers() {
 #[test]
 fn additional_triggers() {
     let src = r#"(card "Test Twin" (cost {0}) (types artifact)
-  (static (trigger-mod (enters x creature) :of (permanents (controlled-by you)) (additional 1))))
-(card "Test Mute" (cost {0}) (types artifact) (static (trigger-mod (enters x creature) (suppress))))
-(card "Test Bell" (cost {0}) (types enchantment) (triggered (enters x creature) (gain-life you 1)))
+  (static (trigger-mod (enters _ creature) :of (permanents (controlled-by you)) (additional 1))))
+(card "Test Mute" (cost {0}) (types artifact) (static (trigger-mod (enters _ creature) (suppress))))
+(card "Test Bell" (cost {0}) (types enchantment) (triggered (enters _ creature) (gain-life you 1)))
 (card "Test Shy Bell" (cost {0}) (types enchantment)
-  (triggered (enters x creature) :once-each-turn (gain-life you 100)))
+  (triggered (enters _ creature) :once-each-turn (gain-life you 100)))
 (card "Test Seer" (cost {0}) (types artifact)
-  (activated (cost) (delayed (enters x creature) :this-turn (draw you 1))))"#
+  (activated (cost) (delayed (enters _ creature) :this-turn (draw you 1))))"#
         .to_string()
         + &instant("Token", "(create-tokens 1 (token \"Test Goblin\" (types creature) (pt 1 1)))");
     let mut d = two(
@@ -1042,9 +1042,9 @@ fn additional_triggers() {
 #[test]
 fn a_trigger_modifier_dying_too_looks_back() {
     let src = r#"(card "Test Teysa" (cost {0}) (types creature) (pt 2 4)
-  (static (trigger-mod (dies x creature) :of (permanents (controlled-by you)) (additional 1))))
+  (static (trigger-mod (dies _ creature) :of (permanents (controlled-by you)) (additional 1))))
 (card "Test Mourner" (cost {0}) (types enchantment)
-  (triggered (dies x any) (gain-life you 1)))"#
+  (triggered (dies _ any) (gain-life you 1)))"#
         .to_string()
         + &wrath();
     let mut d =
@@ -1060,7 +1060,7 @@ fn a_trigger_modifier_dying_too_looks_back() {
 #[test]
 fn once_each_turn() {
     let src = r#"(card "Test Bell" (cost {0}) (types artifact)
-  (triggered (gains-life p (players)) :once-each-turn (put-counters you energy 1)))"#
+  (triggered (gains-life (players)) :once-each-turn (put-counters you energy 1)))"#
         .to_string()
         + &instant("Sip", "(gain-life you 1)")
         + &instant("Both", "(together (for-each p (players) (gain-life p 1)))")
@@ -1096,11 +1096,11 @@ fn once_each_turn() {
 #[test]
 fn one_or_more_damage_counted_for_each_player() {
     let src = r#"(card "Test Scribe" (cost {0}) (types enchantment)
-  (triggered (one-or-more (dealt-damage :source (s creature) :to-player (p (players))) :each-player :count n)
+  (triggered (one-or-more (dealt-damage :source (_ creature) :to-player (p (players))) :each-player :count n)
     (put-counters p energy n) (put-counters this charge 1))
-  (triggered (one-or-more (dealt-damage :source (s creature) :to-player (p (opponents))) :count n)
+  (triggered (one-or-more (dealt-damage :source (_ creature) :to-player (_ (opponents))) :count n)
     (put-counters this time n) (put-counters this age 1))
-  (triggered (one-or-more (enters x creature) :count n) (gain-life you n)))
+  (triggered (one-or-more (enters _ creature) :count n) (gain-life you n)))
 (card "Test Goblins" (cost {0}) (types artifact)
   (activated (cost) (together
     (for-each p (players) (create-tokens 1 (token "Test Goblin" (types creature) (pt 1 1)) :under p))
@@ -1131,9 +1131,9 @@ fn one_or_more_damage_counted_for_each_player() {
 /// CR: 603.7, 603.7a, 603.7b, 603.7d
 #[test]
 fn delayed_lifetimes() {
-    let src = instant("Once", "(delayed (gains-life p (opponents)) :once (put-counters you energy 1))")
-        + &instant("Turn", "(delayed (gains-life p (opponents)) :this-turn (put-counters you poison 1))")
-        + &instant("Ever", "(delayed (gains-life p (opponents)) (put-counters you experience 1))")
+    let src = instant("Once", "(delayed (gains-life (opponents)) :once (put-counters you energy 1))")
+        + &instant("Turn", "(delayed (gains-life (opponents)) :this-turn (put-counters you poison 1))")
+        + &instant("Ever", "(delayed (gains-life (opponents)) (put-counters you experience 1))")
         + &instant("Sip", "(gain-life you 1)")
         + "(card \"Test Flask\" (cost {0}) (types artifact) (activated (cost) (gain-life you 1)))";
     let mut d = two(
@@ -1169,9 +1169,9 @@ fn delayed_lifetimes() {
 
 const EXERT: &str = r#"(card "Test Runner" (cost {0}) (types creature) (pt 2 2)
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert) (gain-life you 1)))
+  (triggered (performs _ (is this) :action exert) (gain-life you 1)))
 (card "Test Watcher" (cost {0}) (types creature) (pt 0 1)
-  (triggered (performs x (and creature (controlled-by you)) :action exert) (put-counters you energy 1)))
+  (triggered (performs _ (and creature (controlled-by you)) :action exert) (put-counters you energy 1)))
 (card "Test Pump" (cost {0}) (types creature) (pt 1 1)
   (activated (cost (tap) (exert)) (gain-life you 2)))"#;
 
@@ -1234,7 +1234,7 @@ fn untap_step_of_a_player() {
     let src = instant("Sleep", "(tap (permanents creature))")
         + &instant(
             "Beam",
-            "(target p (players)) (effect (:through-next-untap-of p) (forbid (untaps x creature :untap-step-of p)))",
+            "(target p (players)) (effect (:through-next-untap-of p) (forbid (untaps _ creature :untap-step-of p)))",
         );
     let mut d =
         two(&src, side(vec!["Runeclaw Bear"], vec!["Test Sleep", "Test Beam"]), side(vec!["Runeclaw Bear"], vec![]));
@@ -1257,11 +1257,10 @@ fn untap_step_of_a_player() {
 /// CR: 603.4, 603.7, 603.7b
 #[test]
 fn delayed_intervening_if() {
-    let src = instant(
-        "Omen",
-        "(delayed (gains-life p (opponents)) :once :if (>= (life you) 21) (put-counters you energy 1))",
-    ) + &instant("Sip", "(gain-life you 1)")
-        + "(card \"Test Flask\" (cost {0}) (types artifact) (activated (cost) (gain-life you 1)))";
+    let src =
+        instant("Omen", "(delayed (gains-life (opponents)) :once :if (>= (life you) 21) (put-counters you energy 1))")
+            + &instant("Sip", "(gain-life you 1)")
+            + "(card \"Test Flask\" (cost {0}) (types artifact) (activated (cost) (gain-life you 1)))";
     let mut d = two(&src, side(vec!["Test Flask"], vec![]), side(vec![], vec!["Test Omen", "Test Sip"]));
     let flask = perm(&d, "Test Flask");
     cast(&mut d, P1, "Test Omen", &[]);
@@ -1310,7 +1309,7 @@ fn delayed_once_chooses_among_simultaneous_events() {
 fn delayed_about_an_object_that_came_back() {
     let src = r#"(card "Test Bell" (cost {0}) (types artifact)
   (activated (cost) (target t (permanents creature))
-    (delayed (moves x (is t) :from battlefield) (gain-life you 1))))"#
+    (delayed (moves _ (is t) :from battlefield) (gain-life you 1))))"#
         .to_string()
         + &instant("Blink", "(as e (exile (permanents creature))) (move e :to battlefield)");
     let mut d = two(&src, side(vec!["Test Bell", "Runeclaw Bear"], vec!["Test Blink", "Test Blink"]), Spec::default());
@@ -1412,8 +1411,8 @@ fn intervening_if_both_times() {
 #[test]
 fn a_general_enters_replacement_doesnt_affect_its_source() {
     let src = r#"(card "Test Warden" (cost {0}) (types creature) (pt 1 1)
-  (static (replace (enters x creature) (modify tapped)))
-  (static (replace (enters x (is this)) (modify (with-counters charge 2)))))"#
+  (static (replace (enters _ creature) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 2)))))"#
         .to_string()
         + &instant("Drop", "(move (cards-in you hand creature) :to battlefield)")
         + &instant("Token", "(create-tokens 1 (token \"Test Goblin\" (types creature) (pt 1 1)))");
@@ -1434,7 +1433,7 @@ fn a_general_enters_replacement_doesnt_affect_its_source() {
 #[test]
 fn unpreventable_damage_leaves_the_shield() {
     let src =
-        instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (p you)) :amount 3))")
+        instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (_ you)) :amount 3))")
             + &instant("Combust", "(damage this 2 you :unpreventable)")
             + &instant("Burn", "(damage this 4 you)");
     let mut d = two(&src, side(vec![], vec!["Test Shield", "Test Combust", "Test Burn"]), Spec::default());
@@ -1452,7 +1451,7 @@ fn unpreventable_damage_leaves_the_shield() {
 fn a_shield_with_an_additional_effect_keeps_its_remainder() {
     let src = instant(
         "Shield",
-        "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (p you)) :amount 3 :then (draw you prevented)))",
+        "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (_ you)) :amount 3 :then (draw you prevented)))",
     ) + &instant("Sting", "(damage this 1 you)")
         + &instant("Burn", "(damage this 4 you)");
     let mut d = two(&src, side(vec![], vec!["Test Shield", "Test Sting", "Test Burn"]), Spec::default());
@@ -1472,7 +1471,7 @@ fn a_shield_against_two_sources_asks_which_damage() {
     let src = r#"(card "Test Vampire" (cost {0}) (types creature) (pt 2 2) (keyword lifelink))
 (card "Test Brute" (cost {0}) (types creature) (pt 2 2))"#
         .to_string()
-        + &instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (p you)) :amount 2))")
+        + &instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (_ you)) :amount 2))")
         + &instant("Sting", "(together (for-each q (opponents) (for-each c (permanents creature) (damage c 2 q))))");
     let mut d =
         two(&src, side(vec!["Test Vampire", "Test Brute"], vec!["Test Sting"]), side(vec![], vec!["Test Shield"]));
@@ -1533,9 +1532,9 @@ fn the_damaged_player_orders_the_replacements() {
 #[test]
 fn the_dying_creatures_controller_chooses() {
     let src = r#"(card "Test Peace" (cost {0}) (types enchantment)
-  (static (replace (moves x any :to graveyard) (modify (to exile)))))
+  (static (replace (moves _ any :to graveyard) (modify (to exile)))))
 (card "Test Root" (cost {0}) (types creature) (pt 1 1)
-  (static (replace (moves x (is this) :from battlefield :to graveyard) (modify (to library :bottom)))))"#
+  (static (replace (moves _ (is this) :from battlefield :to graveyard) (modify (to library :bottom)))))"#
         .to_string()
         + &wrath()
         + &steal();
@@ -1570,7 +1569,7 @@ fn entering_as_a_copy_comes_first() {
   (static (replace (enters h (and creature (controlled-by you)))
     (as-enters (effect :forever (affect h (copy-of this)))))))
 (card "Test Sentinel" (cost {0}) (types artifact creature) (pt 3 3)
-  (static (replace (enters x (is this)) (modify tapped))))"#;
+  (static (replace (enters _ (is this)) (modify tapped))))"#;
     let mut d = two(src, side(vec!["Test Essence"], vec!["Test Sentinel"]), Spec::default());
     cast_and_pass(&mut d, P0, "Test Sentinel", &[]);
     if let DecisionKind::ChooseNumber { reason: Reason::Replacement { sources }, .. } = d.pending() {
@@ -1590,7 +1589,7 @@ fn entering_as_a_copy_comes_first() {
 #[test]
 fn optional_and_conditional_replacements() {
     let src = r#"(card "Test Choice" (cost {0}) (types enchantment)
-  (static (replace (gains-life p (opponents) :amount n) :may you (modify (amount 0)))))
+  (static (replace (gains-life (opponents)) :may you (modify (amount 0)))))
 (card "Test Drought" (cost {0}) (types enchantment)
   (static (replace (draws you) :if (< (life you) 20) (instead (gain-life you 1)))))"#
         .to_string()
@@ -1632,10 +1631,10 @@ fn optional_and_conditional_replacements() {
 #[test]
 fn replacing_a_loss_of_life() {
     let src = r#"(card "Test Wound" (cost {0}) (types enchantment)
-  (static (replace (loses-life p (opponents) :amount n) (modify (amount (+ 1 n))))))
+  (static (replace (loses-life (opponents) :amount n) (modify (amount (+ 1 n))))))
 (card "Test Balm" (cost {0}) (types enchantment)
-  (static (replace (loses-life p you) (modify (amount 0))))
-  (triggered (loses-life p you) (draw you 1)))"#
+  (static (replace (loses-life you) (modify (amount 0))))
+  (triggered (loses-life you) (draw you 1)))"#
         .to_string()
         + &instant("Burn", "(together (for-each p (players) (damage this 2 p)))");
     let mut d = many(
@@ -1667,10 +1666,10 @@ fn replacing_a_loss_of_life() {
 #[test]
 fn redirected_damage_meets_the_new_recipients_effects() {
     let src = r#"(card "Test Scapegoat" (cost {0}) (types enchantment)
-  (static (replace (dealt-damage :source (s any) :to-player (p you)) (modify (to-player (controller-of s))))))
+  (static (replace (dealt-damage :source (s any) :to-player (_ you)) (modify (to-player (controller-of s))))))
 (card "Test Plate" (cost {0}) (types enchantment)
-  (static (prevent (dealt-damage :to-player (p you)) :amount 1))
-  (triggered (dealt-damage :source (s any) :to-player (p you) :amount n) (put-counters this charge n)))"#
+  (static (prevent (dealt-damage :to-player (_ you)) :amount 1))
+  (triggered (dealt-damage :source (_ any) :to-player (_ you) :amount n) (put-counters this charge n)))"#
         .to_string()
         + &instant("Burn", "(target q (players)) (damage this 3 q)");
     let mut d = two(&src, side(vec!["Test Plate"], vec!["Test Burn"]), side(vec!["Test Scapegoat"], vec![]));
@@ -1690,9 +1689,9 @@ fn forbidding_events_of_opponents() {
     let src = r#"(card "Test Ban" (cost {0}) (types enchantment)
   (static (forbid (gains-life (opponents))) (forbid (draws (opponents)))))
 (card "Test Double" (cost {0}) (types enchantment)
-  (static (replace (gains-life p (players) :amount n) (modify (amount (* 2 n)))))
-  (triggered (gains-life p (players)) (put-counters this charge 1))
-  (triggered (draws p (players)) (put-counters this time 1)))"#
+  (static (replace (gains-life (players) :amount n) (modify (amount (* 2 n)))))
+  (triggered (gains-life (players)) (put-counters this charge 1))
+  (triggered (draws (players)) (put-counters this time 1)))"#
         .to_string()
         + &instant("Gift", "(for-each p (players) (gain-life p 3) (draw p 1) (lose-life p 1))");
     let mut d =
@@ -1712,9 +1711,9 @@ fn forbidding_events_of_opponents() {
 #[test]
 fn forbidding_entering_from_graveyards() {
     let src = r#"(card "Test Cage" (cost {0}) (types artifact)
-  (static (forbid (enters x creature :from graveyard)))
-  (triggered (enters x any :from graveyard) (gain-life you 1))
-  (triggered (enters x any) (gain-life you 10)))
+  (static (forbid (enters _ creature :from graveyard)))
+  (triggered (enters _ any :from graveyard) (gain-life you 1))
+  (triggered (enters _ any) (gain-life you 10)))
 (card "Test Trinket" (cost {0}) (types artifact))"#
         .to_string()
         + &instant(
@@ -1743,9 +1742,9 @@ fn forbidding_entering_from_graveyards() {
 #[test]
 fn untap_step_prohibition_follows_control() {
     let src = r#"(card "Test Chain" (cost {0}) (types enchantment)
-  (static (forbid (untaps x creature :untap-step)))
-  (triggered (untaps x creature) (gain-life you 1))
-  (triggered (becomes-tapped x creature) (gain-life you 10)))"#
+  (static (forbid (untaps _ creature :untap-step)))
+  (triggered (untaps _ creature) (gain-life you 1))
+  (triggered (becomes-tapped _ creature) (gain-life you 10)))"#
         .to_string()
         + &instant("Tap", "(tap (permanents creature))")
         + &instant("Untap", "(untap (permanents creature))")
@@ -1886,8 +1885,8 @@ fn ability_cost_reduction_min_one() {
 #[test]
 fn casts_by_and_from() {
     let src = r#"(card "Test Scribe" (cost {0}) (types enchantment)
-  (triggered (casts s any :by (opponents)) (put-counters this charge 1))
-  (triggered (casts s any :from graveyard) (put-counters this time 1)))
+  (triggered (casts _ any :by (opponents)) (put-counters this charge 1))
+  (triggered (casts _ any :from graveyard) (put-counters this time 1)))
 (card "Test Echo" (cost {0}) (types instant) (spell (gain-life you 1)) (keyword flashback {0}))"#
         .to_string()
         + &instant("Fork", "(target t (spells any)) (copy-spell t)")
@@ -1932,12 +1931,12 @@ fn casts_by_and_from() {
 fn amounts_of_tokens_and_counters() {
     let src = r#"(card "Test Season" (cost {0}) (types enchantment)
   (static (replace (tokens-created you :amount n) (modify (amount (* 2 n)))))
-  (static (replace (counters-put x (controlled-by you) :amount n) (modify (amount (* 2 n))))))
+  (static (replace (counters-put _ (controlled-by you) :amount n) (modify (amount (* 2 n))))))
 (card "Test Scribe" (cost {0}) (types enchantment)
   (triggered (tokens-created p (players) :amount n) (put-counters p energy n))
-  (triggered (counters-put x creature :kind +1/+1 :amount n) (gain-life you n)))
+  (triggered (counters-put _ creature :kind +1/+1 :amount n) (gain-life you n)))
 (card "Test Hydra" (cost {0}) (types creature) (pt 0 1)
-  (static (replace (enters x (is this)) (modify (with-counters +1/+1 3)))))"#
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 3)))))"#
         .to_string()
         + &instant(
             "Zero",
@@ -1995,8 +1994,8 @@ fn phased_out_permanents_dont_trigger() {
     let src = r#"(card "Test Bell" (cost {0}) (types artifact)
   (triggered (gains-life you) (put-counters this charge 1)))
 (card "Test Ward" (cost {0}) (types enchantment)
-  (triggered (enters x any) (put-counters this time 1))
-  (triggered (moves x any :from battlefield) (put-counters this age 1)))"#
+  (triggered (enters _ any) (put-counters this time 1))
+  (triggered (moves _ any :from battlefield) (put-counters this age 1)))"#
         .to_string()
         + &instant("Fade", "(phase-out (permanents artifact))")
         + &instant("Sip", "(gain-life you 1)");
@@ -2041,7 +2040,7 @@ fn an_instead_move_happens_with_the_rest() {
     let src = r#"(card "Test Ghost" (cost {0}) (types creature) (pt 1 1)
   (static (replace (dies h (is this)) (instead (as e (move h :to exile)) (put-counters e time (count e))))))
 (card "Test Watcher" (cost {0}) (types enchantment)
-  (triggered (one-or-more (moves x creature :from battlefield) :count n) :once-each-turn (gain-life you n)))"#
+  (triggered (one-or-more (moves _ creature :from battlefield) :count n) :once-each-turn (gain-life you n)))"#
         .to_string()
         + &wrath();
     let mut d = many(
@@ -2067,7 +2066,7 @@ fn an_instead_move_onto_the_battlefield_keeps_how_it_enters() {
     let src = r#"(card "Test Mire" (cost {0}) (types enchantment)
   (static (replace (enters h (and creature (controlled-by you))) (instead (move h :to battlefield :tapped)))))
 (card "Test Watcher" (cost {0}) (types enchantment)
-  (triggered (one-or-more (enters x (controlled-by you)) :count n) :once-each-turn (gain-life you n)))"#
+  (triggered (one-or-more (enters _ (controlled-by you)) :count n) :once-each-turn (gain-life you n)))"#
         .to_string()
         + &instant("Raise", "(move (objects graveyard creature) :to battlefield :under you :with-counters charge 2)");
     let mut d = two(
@@ -2095,10 +2094,10 @@ fn an_instead_move_onto_the_battlefield_keeps_how_it_enters() {
 /// CR: 614.6, 122.6
 #[test]
 fn a_move_redirected_from_the_battlefield_gets_no_counters() {
-    for action in ["(modify (to exile))", "(instead (exile h))"] {
+    for (h, action) in [("_", "(modify (to exile))"), ("h", "(instead (exile h))")] {
         let src = format!(
             "(card \"Test Priest\" (cost {{0}}) (types enchantment)
-  (static (replace (enters h (and creature (owned-by you))) {action})))"
+  (static (replace (enters {h} (and creature (owned-by you))) {action})))"
         ) + &instant("Raise", "(move (objects graveyard creature) :to battlefield :with-counters charge 2)");
         let mut d = two(
             &src,
@@ -2126,7 +2125,7 @@ fn an_instead_move_keeps_the_resolution() {
         + r#"(card "Test Vault" (cost {0}) (types enchantment)
   (static (replace (moves h any :to graveyard :resolves) (instead (move h :to exile)))))"#
         + r#"(card "Test Echo" (cost {0}) (types enchantment)
-  (triggered (moves x any :to exile :resolves) (gain-life you 10)))"#;
+  (triggered (moves _ any :to exile :resolves) (gain-life you 10)))"#;
     let mut d = two(&src, side(vec!["Test Vault", "Test Echo"], vec!["Test Sip"]), Spec::default());
     cast(&mut d, P0, "Test Sip", &[]);
     assert_eq!(d.game.view(Audience::Omniscient).exile.len(), 1);
@@ -2134,9 +2133,9 @@ fn an_instead_move_keeps_the_resolution() {
 }
 
 const RAIDER: &str = r#"(card "Test Horn" (cost {0}) (types artifact)
-  (static (replace (enters x (and creature (controlled-by you))) (modify attacking))))
+  (static (replace (enters _ (and creature (controlled-by you))) (modify attacking))))
 (card "Test Raider" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks a (is this)) (move (cards-in you hand creature) :to battlefield)))
+  (triggered (attacks _ (is this)) (move (cards-in you hand creature) :to battlefield)))
 (card "Test Giant" (cost {0}) (types creature) (pt 5 5))
 (card "Test Idol" (cost {0}) (types creature) (pt 1 1)
   (static (affect this (remove-types creature))))
@@ -2229,11 +2228,11 @@ fn enters_attacking_already_or_under_another_player() {
 #[test]
 fn discarded_by_an_effect_only() {
     let src = r#"(card "Test Leng" (cost {0}) (types artifact)
-  (static (replace (discarded x (owned-by you) :effect) (modify (to library))))
-  (triggered (discarded x (owned-by you)) (gain-life you 1))
-  (triggered (discarded x (owned-by you) :effect) (gain-life you 10)))
+  (static (replace (discarded _ (owned-by you) :effect) (modify (to library))))
+  (triggered (discarded _ (owned-by you)) (gain-life you 1))
+  (triggered (discarded _ (owned-by you) :effect) (gain-life you 10)))
 (card "Test Altar" (cost {0}) (types artifact)
-  (activated (cost (discard c (cards-in you hand creature))) (gain-life you 100)))"#
+  (activated (cost (discard _ (cards-in you hand creature))) (gain-life you 100)))"#
         .to_string()
         + &instant("Mind", "(discard (cards-in you hand creature))");
     let mut d = two(
@@ -2259,10 +2258,10 @@ fn discarded_by_an_effect_only() {
 /// CR: 700.4
 #[test]
 fn dies_of_a_noncreature() {
-    let src = r#"(card "Test Relic" (cost {0}) (types artifact) (triggered (dies x (is this)) (gain-life you 1)))
+    let src = r#"(card "Test Relic" (cost {0}) (types artifact) (triggered (dies _ (is this)) (gain-life you 1)))
 (card "Test Watcher" (cost {0}) (types enchantment)
-  (triggered (dies x creature) (gain-life you 100))
-  (triggered (dies x any) (gain-life you 10)))"#
+  (triggered (dies _ creature) (gain-life you 100))
+  (triggered (dies _ any) (gain-life you 10)))"#
         .to_string()
         + &instant("Shatter", "(destroy (permanents artifact))");
     let mut d = two(&src, side(vec!["Test Relic", "Test Watcher"], vec!["Test Shatter"]), Spec::default());
@@ -2275,7 +2274,7 @@ fn dies_of_a_noncreature() {
 #[test]
 fn protection_from_a_source_that_left() {
     let src = r#"(card "Test Bomb" (cost {0}) (types creature) (colors red) (pt 1 1)
-  (activated (cost (sacrifice s (permanents (is this)))) (for-each c (permanents creature) (damage this 2 c))))
+  (activated (cost (sacrifice _ (permanents (is this)))) (for-each c (permanents creature) (damage this 2 c))))
 (card "Test Knight" (cost {0}) (types creature) (pt 1 9) (static (affect this (protection (color red)))))
 (card "Test Grey" (cost {0}) (types creature) (pt 1 9))"#;
     let mut d = two(src, side(vec!["Test Bomb", "Test Grey", "Test Knight"], vec![]), Spec::default());
@@ -2295,7 +2294,7 @@ fn a_shield_divided_among_two_sources() {
     let src = r#"(card "Test Vampire" (cost {0}) (types creature) (pt 2 2) (keyword lifelink))
 (card "Test Brute" (cost {0}) (types creature) (pt 2 2))"#
         .to_string()
-        + &instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (p you)) :amount 3))")
+        + &instant("Shield", "(effect (:next-time :this-turn) (prevent (dealt-damage :to-player (_ you)) :amount 3))")
         + &instant("Sting", "(together (for-each q (opponents) (for-each c (permanents creature) (damage c 2 q))))");
     for (n, gained) in [(1, 1), (2, 0)] {
         let mut d =
@@ -2342,7 +2341,7 @@ fn delayed_once_for_the_chosen_event() {
 /// CR: 608.2c
 #[test]
 fn this_game_counts_earlier_turns() {
-    let src = instant("Sun", "(if (>= (this-game (casts s (and instant (not (is this))) :by you)) 1) (win-game you))");
+    let src = instant("Sun", "(if (>= (this-game (casts _ (and instant (not (is this))) :by you)) 1) (win-game you))");
     // (A library of Suns: one is in hand on turn 3 whatever the cleanup discarded.)
     let suns = Spec { library: Some(vec!["Test Sun"; 20]), ..Spec::default() };
     let mut d = two(&src, suns, side(vec![], vec![]));

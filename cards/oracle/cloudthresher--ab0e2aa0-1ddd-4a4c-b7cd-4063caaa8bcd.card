@@ -9,7 +9,7 @@
   ; Reach
   (keyword reach)
   ; When this creature enters, it deals 2 damage to each creature with flying and each player.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (together
       (for-each c (permanents (and creature (has flying))) (damage this 2 c))
       (for-each p (players) (damage this 2 p))))

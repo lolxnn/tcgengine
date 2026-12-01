@@ -2,7 +2,7 @@
   (oracle-id "081bfd50-a436-463b-9d2c-5bc8a32b387c")
   (types artifact land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Indestructible
   (keyword indestructible)
   ; {T}: Add {U} or {R}.

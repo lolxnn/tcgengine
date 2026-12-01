@@ -3,7 +3,7 @@
   (supertypes legendary)
   (types land)
   ; As Three Tree City enters, choose a creature type.
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}, {T}: Choose a color. Add an amount of mana of that color equal to the number of creatures you control of the chosen type.

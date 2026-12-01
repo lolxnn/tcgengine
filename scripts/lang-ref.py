@@ -44,7 +44,7 @@ CARDS = os.path.join(ROOT, 'cards/oracle')
 # a new form without a doc line fails the gate. A new family starts unenforced until complete.
 FAMILIES = [
     ('card', 'Card fields', 'mod.rs', 'compile_card_inner', (12,), True),
-    ('abilities', 'Abilities', 'abilities.rs', 'ability_params', (8,), True),
+    ('abilities', 'Abilities', 'abilities.rs', 'ability_body', (8,), True),
     ('rules', 'Rules of a static ability or an effect', 'abilities.rs', 'rule', (8, 16), True),
     ('statements', 'Statements: targets, choices, control flow', 'programs.rs', 'stmt', (8, 16), True),
     ('verbs', 'Verbs: statements that change the game', 'verbs.rs', 'verb', (8,), True),

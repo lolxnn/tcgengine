@@ -5,7 +5,7 @@
   (subtypes nightmare)
   (pt 2 1)
   ; Whenever one or more cards are put into your graveyard from your library, this creature gets +1/+1 until end of turn and can't be blocked this turn.
-  (triggered (one-or-more (moves x (and (not token) (owned-by you)) :from library :to graveyard))
+  (triggered (one-or-more (moves _ (and (not token) (owned-by you)) :from library :to graveyard))
     (effect :end-of-turn (affect this (modify-pt 1 1) (unblockable))))
   ; {1}{U}{B}: Mill a card.
   (activated (cost {1}{U}{B}) (mill you 1)))

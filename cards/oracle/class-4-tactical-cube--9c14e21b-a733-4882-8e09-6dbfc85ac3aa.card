@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, create two 1/1 colorless Borg artifact creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2 (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1))))
   ; Station
   (keyword station)

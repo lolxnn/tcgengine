@@ -9,6 +9,6 @@
   (keyword flying)
   (keyword haste)
   ; Whenever an opponent casts their second spell each turn, draw a card.
-  (triggered (casts s any :by (opponents)) :nth 2 (draw you 1))
+  (triggered (casts _ any :by (opponents)) :nth 2 (draw you 1))
   ; Partner
   (keyword partner))

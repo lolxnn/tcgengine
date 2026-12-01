@@ -8,10 +8,10 @@
   ; Flying
   (keyword flying)
   ; Whenever you draw a card, put a +1/+1 counter on target creature.
-  (triggered (draws p you)
+  (triggered (draws you)
     (target t (permanents creature))
     (put-counters t +1/+1 1))
   ; Whenever Iron Man attacks, other attacking modified creatures gain flying until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (effect :end-of-turn
       (affect (permanents (and creature attacking modified other)) (add-ability (keyword flying))))))

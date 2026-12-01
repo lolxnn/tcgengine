@@ -6,7 +6,7 @@
   ; Cloaking Device — As long as this Spacecraft isn't a creature, it has hexproof.
   (static :if (not (holds this creature)) (affect this (add-ability (keyword hexproof))))
   ; Whenever you cast a noncreature spell, if this Spacecraft isn't a creature, put two charge counters on it.
-  (triggered (casts s (not creature) :by you) :if (not (holds this creature))
+  (triggered (casts _ (not creature) :by you) :if (not (holds this creature))
     (put-counters this charge 2))
   ; Station
   (keyword station)

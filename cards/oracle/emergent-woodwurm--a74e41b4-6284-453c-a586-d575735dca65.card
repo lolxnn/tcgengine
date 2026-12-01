@@ -8,7 +8,7 @@
   ; Whenever this creature attacks, look at the top X cards of your library, where X is its power. You may put a permanent card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
   ; (X is its power as the ability resolves, or as it last existed on the battlefield: ruling.)
   (backup 3
-    (triggered (attacks x (is this))
+    (triggered (attacks _ (is this))
       (let n (power this))
       (let top (top-of-library you n))
       (look-at you top)

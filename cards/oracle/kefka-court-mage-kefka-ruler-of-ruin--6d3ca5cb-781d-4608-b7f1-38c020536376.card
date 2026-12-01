@@ -6,10 +6,10 @@
   (subtypes human wizard)
   (pt 4 5)
   ; Whenever Kefka enters or attacks, each player discards a card. Then you draw a card for each card type among cards discarded this way.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as ds (together (for-each p (players) (choose d (cards-in p hand) :by p :hidden) (discard d))))
     (draw you (card-types-among ds)))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as ds (together (for-each p (players) (choose d (cards-in p hand) :by p :hidden) (discard d))))
     (draw you (card-types-among ds)))
   ; {8}: Each opponent sacrifices a permanent of their choice. Transform Kefka. Activate only as a sorcery.
@@ -29,4 +29,4 @@
     ; Flying
     (keyword flying)
     ; Whenever an opponent loses life during your turn, you draw that many cards.
-    (triggered (loses-life q (opponents) :amount n) :if (your-turn) (draw you n))))
+    (triggered (loses-life (opponents) :amount n) :if (your-turn) (draw you n))))

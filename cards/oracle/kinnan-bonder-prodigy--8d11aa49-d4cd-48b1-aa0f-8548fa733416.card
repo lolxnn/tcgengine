@@ -7,7 +7,7 @@
   (pt 2 2)
   ; Whenever you tap a nonland permanent for mana, add one mana of any type that permanent produced.
   ; (Produced by Kinnan, without the permanent's restrictions or riders, rulings.)
-  (triggered (becomes-tapped x (not land) :for-mana :by (p you))
+  (triggered (becomes-tapped x (not land) :for-mana :by (_ you))
     (add-mana you (one-of-tapped-for x)))
   ; {5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
   (activated (cost {5}{G}{U})

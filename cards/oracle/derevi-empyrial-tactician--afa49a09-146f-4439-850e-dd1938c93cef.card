@@ -10,10 +10,10 @@
   ; When Derevi enters and whenever a creature you control deals combat damage to a player, you may tap or untap target permanent.
   ; (Tapping a tapped permanent, or untapping an untapped one, does nothing, so the choice is
   ; whether to change it.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents any))
     (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
       :combat)
     (target t (permanents any))
     (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))

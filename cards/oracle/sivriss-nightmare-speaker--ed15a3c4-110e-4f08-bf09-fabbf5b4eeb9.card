@@ -8,7 +8,7 @@
   ; {T}, Sacrifice another creature or an artifact: For each opponent, you mill a card, then return that card from your graveyard to your hand unless that player pays 3 life. (To mill a card, put the top card of your library into your graveyard.)
   ; (Ruling: one opponent at a time in turn order, each choosing whether to pay.)
   (activated (cost (tap)
-      (sacrifice s (permanents (and (or (and creature other) artifact) (controlled-by you)))))
+      (sacrifice _ (permanents (and (or (and creature other) artifact) (controlled-by you)))))
     (for-each p (opponents)
       (as m (move (top-of-library you 1) :to graveyard :cause mill))
       (unless-pays p (cost (pay-life 3)) (move (objects graveyard (is m)) :to hand))))

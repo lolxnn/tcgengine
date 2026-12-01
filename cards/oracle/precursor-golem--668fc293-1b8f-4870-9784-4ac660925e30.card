@@ -5,7 +5,7 @@
   (subtypes golem)
   (pt 3 3)
   ; When this creature enters, create two 3/3 colorless Golem artifact creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2 (token "Golem" (types artifact creature) (subtypes golem) (pt 3 3))))
   ; Whenever a player casts an instant or sorcery spell that targets only a single Golem, that
   ; player copies that spell for each other Golem that spell could target. Each copy targets a

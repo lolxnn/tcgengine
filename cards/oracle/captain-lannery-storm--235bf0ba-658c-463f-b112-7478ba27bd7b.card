@@ -8,7 +8,7 @@
   ; Haste
   (keyword haste)
   ; Whenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (triggered (attacks x (is this)) (create-treasures 1))
+  (triggered (attacks _ (is this)) (create-treasures 1))
   ; Whenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.
-  (triggered (sacrificed s (and (subtype treasure) (controlled-by you)))
+  (triggered (sacrificed _ (and (subtype treasure) (controlled-by you)))
     (effect :end-of-turn (affect this (modify-pt 1 0)))))

@@ -10,5 +10,5 @@
   (keyword deathtouch)
   ; Whenever a creature with a +1/+1 counter on it attacks one of your opponents, that creature gains deathtouch until end of turn.
   ; (Rulings: any creature, attacking any opponent; not when it attacks a planeswalker.)
-  (triggered (attacks x (and creature (counters +1/+1 >= 1)) :defender (p (opponents)))
+  (triggered (attacks x (and creature (counters +1/+1 >= 1)) :defender (_ (opponents)))
     (effect :end-of-turn (affect x (add-ability (keyword deathtouch))))))

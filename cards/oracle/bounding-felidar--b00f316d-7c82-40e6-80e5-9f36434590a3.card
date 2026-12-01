@@ -7,7 +7,7 @@
   ; Whenever this creature attacks while saddled, put a +1/+1 counter on each other creature you control. You gain 1 life for each of those creatures.
   ; (Rulings: the life is gained for each of those creatures even if counters can't be put on
   ; some of them.)
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (let cs (permanents (and creature other (controlled-by you))))
     (put-counters cs +1/+1 1)
     (gain-life you (count cs)))

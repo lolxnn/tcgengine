@@ -5,7 +5,7 @@
   (subtypes goblin)
   (pt 1 1)
   ; When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (subtype goblin) 1)
       (reveal c)

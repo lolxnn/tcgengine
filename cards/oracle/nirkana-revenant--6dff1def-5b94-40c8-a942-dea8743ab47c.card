@@ -5,6 +5,6 @@
   (subtypes vampire shade)
   (pt 4 4)
   ; Whenever you tap a Swamp for mana, add an additional {B}.
-  (triggered (becomes-tapped l (subtype swamp) :for-mana :by (p you)) (add-mana you {B}))
+  (triggered (becomes-tapped _ (subtype swamp) :for-mana :by (_ you)) (add-mana you {B}))
   ; {B}: This creature gets +1/+1 until end of turn.
   (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

@@ -9,4 +9,4 @@
   ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
   (keyword deathtouch)
   ; Whenever another creature dies, each opponent loses 1 life.
-  (triggered (dies x (and creature other)) (together (for-each p (opponents) (lose-life p 1)))))
+  (triggered (dies _ (and creature other)) (together (for-each p (opponents) (lose-life p 1)))))

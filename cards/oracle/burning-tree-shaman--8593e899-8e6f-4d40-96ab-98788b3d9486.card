@@ -6,4 +6,4 @@
   (pt 3 4)
   ; Whenever a player activates an ability that isn't a mana ability, this creature deals 1 damage to that player.
   ; (A mana ability never matches, 605.3a; without :source, an ability of any source in any zone.)
-  (triggered (activates a :activator q) (damage this 1 q)))
+  (triggered (activates _ :activator q) (damage this 1 q)))

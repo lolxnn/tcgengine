@@ -4,11 +4,11 @@
   (supertypes legendary)
   (types artifact)
   ; Whenever you activate a loyalty ability of a Chandra planeswalker, you may pay {1}. If you do, copy that ability. You may choose new targets for the copy.
-  (triggered (activates a :by you :source (s (and planeswalker (subtype chandra))) :loyalty)
+  (triggered (activates a :by you :source (_ (and planeswalker (subtype chandra))) :loyalty)
     (as paid (pay (cost {1}) :by you :optional))
     (if paid
       (as c (copy-spell a))
       (choose-new-targets c)))
   ; {1}, {T}, Discard a Mountain card or a red card: Draw a card.
-  (activated (cost {1} (tap) (discard d (cards-in you hand (or (subtype mountain) (color red)))))
+  (activated (cost {1} (tap) (discard _ (cards-in you hand (or (subtype mountain) (color red)))))
     (draw you 1)))

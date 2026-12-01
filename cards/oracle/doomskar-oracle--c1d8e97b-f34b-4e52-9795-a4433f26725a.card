@@ -5,6 +5,6 @@
   (subtypes human cleric)
   (pt 3 2)
   ; Whenever you cast your second spell each turn, you gain 2 life.
-  (triggered (casts s any :by you) :nth 2 (gain-life you 2))
+  (triggered (casts _ any :by you) :nth 2 (gain-life you 2))
   ; Foretell {W}
   (keyword foretell (cost {W})))

@@ -5,9 +5,9 @@
   (subtypes human warrior)
   (pt 2 1)
   ; This creature enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; Raid — When this creature enters, if you attacked this turn, target opponent discards a card.
-  (triggered (enters x (is this)) :if (> (this-turn (attacks a (controlled-by you))) 0)
+  (triggered (enters _ (is this)) :if (> (this-turn (attacks _ (controlled-by you))) 0)
     (target p (opponents))
     (choose d (cards-in p hand) :by p)
     (discard d)))

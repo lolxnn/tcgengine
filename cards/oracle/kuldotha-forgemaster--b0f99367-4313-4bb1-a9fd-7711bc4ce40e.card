@@ -5,7 +5,7 @@
   (subtypes construct)
   (pt 3 5)
   ; {T}, Sacrifice three artifacts: Search your library for an artifact card, put it onto the battlefield, then shuffle.
-  (activated (cost (tap) (sacrifice s (permanents (and artifact (controlled-by you))) :count 3))
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you))) :count 3))
     (search c you library artifact 1)
     (move c :to battlefield)
     (shuffle you)))

@@ -9,8 +9,8 @@
   (keyword flying)
   (keyword haste)
   ; Whenever Bladewing deals combat damage to a player or planeswalker, for each creature card in your graveyard, create a 2/2 black Zombie Knight creature token with menace.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
-      :to-object (o planeswalker)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
+      :to-object (_ planeswalker)
       :combat)
     (create-tokens (count (cards-in you graveyard creature))
       (token "Zombie Knight"

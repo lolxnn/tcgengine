@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; When this Equipment enters, create a 2/2 colorless Robot artifact creature token and attach this Equipment to it.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as r (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2))))
     (for-each t r (attach this t)))
   ; Equipped creature gets +1/+2 and has flying.

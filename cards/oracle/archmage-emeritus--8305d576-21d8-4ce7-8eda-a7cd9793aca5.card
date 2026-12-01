@@ -6,5 +6,5 @@
   (pt 2 2)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.
   ; (Two triggers: a copy isn't cast, 707.10.)
-  (triggered (casts s (or instant sorcery) :by you) (draw you 1))
-  (triggered (copies c (or instant sorcery) :by you) (draw you 1)))
+  (triggered (casts _ (or instant sorcery) :by you) (draw you 1))
+  (triggered (copies _ (or instant sorcery) :by you) (draw you 1)))

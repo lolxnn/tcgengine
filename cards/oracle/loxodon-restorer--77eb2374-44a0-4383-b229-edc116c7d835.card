@@ -7,4 +7,4 @@
   ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
   (keyword convoke)
   ; When this creature enters, you gain 4 life.
-  (triggered (enters x (is this)) (gain-life you 4)))
+  (triggered (enters _ (is this)) (gain-life you 4)))

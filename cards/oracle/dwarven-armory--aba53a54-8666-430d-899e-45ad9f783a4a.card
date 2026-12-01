@@ -3,7 +3,7 @@
   (cost {2}{R}{R})
   (types enchantment)
   ; {2}, Sacrifice a land: Put a +2/+2 counter on target creature. Activate only during any upkeep step.
-  (activated (cost {2} (sacrifice s (permanents (and land (controlled-by you)))))
+  (activated (cost {2} (sacrifice _ (permanents (and land (controlled-by you)))))
     :if (during upkeep)
     (target t creature-permanent)
     (put-counters t +2/+2 1)))

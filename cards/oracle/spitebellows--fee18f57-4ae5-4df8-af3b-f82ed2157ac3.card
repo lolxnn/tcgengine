@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 6 1)
   ; When this creature leaves the battlefield, it deals 6 damage to target creature.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (target t creature-permanent)
     (damage this 6 t))
   ; Evoke {1}{R}{R}

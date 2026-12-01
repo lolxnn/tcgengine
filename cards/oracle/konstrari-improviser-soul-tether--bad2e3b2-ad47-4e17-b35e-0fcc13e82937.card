@@ -5,7 +5,7 @@
   (subtypes human artificer)
   (pt 2 2)
   ; This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Soul Tether"
     (cost {2}{R/G})
     (types sorcery)

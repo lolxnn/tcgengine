@@ -10,7 +10,7 @@
   ; The counters come only with the copy (ruling: entering as itself, it gets none); X is the
   ; value chosen as it was cast (ruling). With no creature to copy, nothing is chosen: no counters.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)

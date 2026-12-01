@@ -8,6 +8,6 @@
   ; Vigilance
   (keyword vigilance)
   ; If a permanent entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  (static (trigger-mod (enters x any) :of (permanents (controlled-by you)) (additional 1)))
+  (static (trigger-mod (enters _ any) :of (permanents (controlled-by you)) (additional 1)))
   ; Permanents entering don't cause abilities of permanents your opponents control to trigger.
-  (static (trigger-mod (enters x any) :of (permanents (controlled-by (opponents))) (suppress))))
+  (static (trigger-mod (enters _ any) :of (permanents (controlled-by (opponents))) (suppress))))

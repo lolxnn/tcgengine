@@ -5,14 +5,14 @@
   (subtypes elf scout)
   (pt 1 4)
   ; Whenever a player attacks you, target attacking creature gets -2/-0 until end of turn.
-  (triggered (one-or-more (attacks x creature :defender (q you)))
+  (triggered (one-or-more (attacks _ creature :defender (_ you)))
     (target t (permanents (and creature attacking)))
     (effect :end-of-turn (affect t (modify-pt -2 0))))
   ; Whenever a player attacks, if they aren't attacking you, that player chooses an attacking creature. It gets +2/+0 until end of turn.
   ; (Attacking a planeswalker you control or a battle you protect isn't attacking you; ruling.
   ; An attacker attacks you when its defending player is you and its attack target isn't a
   ; permanent: the sum counts those.)
-  (triggered (one-or-more (attacks x creature))
+  (triggered (one-or-more (attacks _ creature))
     :if (= (sum-over a (permanents (and creature attacking))
         (* (- 1 (count (except you (defending-player a))))
           (- 1 (count (permanents (is (attack-target a)))))))

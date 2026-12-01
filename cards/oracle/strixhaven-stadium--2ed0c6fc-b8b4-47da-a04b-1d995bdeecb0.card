@@ -7,11 +7,11 @@
     (add-mana you {C})
     (put-counters this point 1))
   ; Whenever a creature deals combat damage to you, remove a point counter from this artifact.
-  (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
+  (triggered (dealt-damage :source (_ creature) :to-player (_ you) :combat)
     (remove-counters this point 1))
   ; Whenever a creature you control deals combat damage to an opponent, put a point counter on this artifact. Then if it has ten or more point counters on it, remove them all and that player loses the game.
   ; (The count is checked only as the ability resolves: ruling.)
-  (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (opponents))
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (p (opponents))
       :combat)
     (put-counters this point 1)
     (if (>= (counters this point) 10)

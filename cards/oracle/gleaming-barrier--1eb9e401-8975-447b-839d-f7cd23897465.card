@@ -7,4 +7,4 @@
   ; Defender
   (keyword defender)
   ; When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (triggered (dies x (is this)) (create-treasures 1)))
+  (triggered (dies _ (is this)) (create-treasures 1)))

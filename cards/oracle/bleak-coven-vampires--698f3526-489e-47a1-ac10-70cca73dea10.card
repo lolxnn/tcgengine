@@ -5,7 +5,7 @@
   (subtypes vampire warrior)
   (pt 4 3)
   ; Metalcraft — When this creature enters, if you control three or more artifacts, target player loses 4 life and you gain 4 life.
-  (triggered (enters e (is this)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
+  (triggered (enters _ (is this)) :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (target p (players))
     (lose-life p 4)
     (gain-life you 4)))

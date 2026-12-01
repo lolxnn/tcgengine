@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, destroy all creatures with power 3 or greater.
-    (triggered (door-unlocked x (is this)) (destroy (permanents (and creature (power >= 3))))))
+    (triggered (door-unlocked _ (is this)) (destroy (permanents (and creature (power >= 3))))))
   (half "Lecture Hall"
     (cost {5}{U}{U})
     (types enchantment)

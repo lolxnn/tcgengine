@@ -6,11 +6,11 @@
   (subtypes human ally)
   (pt 3 3)
   ; Whenever Bruse Tarl enters or attacks, target creature you control gains double strike and lifelink until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn
       (affect t (add-ability (keyword double-strike)) (add-ability (keyword lifelink)))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn
       (affect t (add-ability (keyword double-strike)) (add-ability (keyword lifelink)))))

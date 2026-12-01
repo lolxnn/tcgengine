@@ -5,4 +5,4 @@
   ; Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.
   (spell
     (as d (destroy (permanents (and (not land) (mana-value <= 2)))))
-    (for-each i (count d) (add-mana you (one-of B G)))))
+    (for-each _ (count d) (add-mana you (one-of B G)))))

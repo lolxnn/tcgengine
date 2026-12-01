@@ -47,7 +47,7 @@ fn definition_goes_to_the_prelude_the_compiler_or_the_binding() {
         .unwrap()
         .to_string();
     assert!(line.starts_with("(defverb earthbend"), "{line}");
-    let d = s.definition(&t, &p, at(&t, "(enters x", 3));
+    let d = s.definition(&t, &p, at(&t, "(enters _", 3));
     assert!(d.iter().any(|l| l.path.ends_with("compile/patterns.rs")), "{d:?}");
     // `t` in `(earthbend t 2)`: the target slot that binds it.
     let d = s.definition(&t, &p, at(&t, "(earthbend t", 11));
@@ -61,7 +61,7 @@ fn references_are_every_use_in_the_corpus() {
     let (_, t) = student();
     let r = s.references(&t, at(&t, "(earthbend t", 3));
     assert!(r.len() >= 2 && r.iter().any(|l| l.path.to_string_lossy().contains("earthbending-student")), "{r:?}");
-    let r = s.references(&t, at(&t, "(enters x", 3));
+    let r = s.references(&t, at(&t, "(enters _", 3));
     assert!(r.len() > 1000, "{} uses of enters", r.len());
 }
 

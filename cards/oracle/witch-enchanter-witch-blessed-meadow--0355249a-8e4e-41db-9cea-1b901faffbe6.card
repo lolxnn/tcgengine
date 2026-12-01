@@ -6,14 +6,14 @@
   (subtypes human warlock)
   (pt 2 2)
   ; When this creature enters, destroy target artifact or enchantment an opponent controls.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (or artifact enchantment) (controlled-by (opponents)))))
     (destroy t))
   (back-face "Witch-Blessed Meadow"
     (types land)
     ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
     (static
-      (replace (enters h (is this))
+      (replace (enters _ (is this))
         (as-enters
           (as paid (pay (cost (pay-life 3)) :by you :optional))
           (if (not paid) (enter-tapped)))))

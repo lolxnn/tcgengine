@@ -7,9 +7,9 @@
   ; Deathtouch
   (keyword deathtouch)
   ; When this creature enters, the Ring tempts you.
-  (triggered (enters x (is this)) (the-ring-tempts-you))
+  (triggered (enters _ (is this)) (the-ring-tempts-you))
   ; Whenever the Ring tempts you, put a +1/+1 counter on each Wraith you control.
-  (triggered (acts p you :action the-ring-tempts)
+  (triggered (acts you :action the-ring-tempts)
     (put-counters (permanents (and (subtype wraith) (controlled-by you))) +1/+1 1))
   ; A deck can have up to nine cards named Nazgûl.
   (keyword deck-up-to 9))

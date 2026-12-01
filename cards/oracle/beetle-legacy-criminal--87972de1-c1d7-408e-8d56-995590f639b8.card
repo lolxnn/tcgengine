@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; {1}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target creature. It gains flying until end of turn. Activate only as a sorcery.
-  (activated (cost {1}{U} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+  (activated (cost {1}{U} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
     :sorcery
     (target t (permanents creature))
     (put-counters t +1/+1 1)

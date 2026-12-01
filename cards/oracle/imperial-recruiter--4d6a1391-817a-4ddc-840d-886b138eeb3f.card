@@ -5,7 +5,7 @@
   (subtypes human advisor)
   (pt 1 1)
   ; When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (search c you library (and creature (power <= 2)) 1)
     (reveal c)
     (move c :to hand)

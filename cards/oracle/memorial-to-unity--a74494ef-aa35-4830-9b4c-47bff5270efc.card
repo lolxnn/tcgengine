@@ -2,13 +2,13 @@
   (oracle-id "a74494ef-aa35-4830-9b4c-47bff5270efc")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {G}.
   (activated (cost (tap)) (add-mana you {G}))
   ; {2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a
   ; creature card from among them and put it into your hand. Then put the rest on the bottom of
   ; your library in a random order.
-  (activated (cost {2}{G} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {2}{G} (tap) (sacrifice _ (permanents (is this))))
     (let top (top-of-library you 5))
     (look-at you top)
     (choose cs (objects library (and (is top) creature)) :by you :up-to 1)

@@ -15,5 +15,5 @@
     (delayed (step-begins end) :once (move card :to hand)))
   ; If a creature an opponent controls would die, exile it instead.
   (static
-    (replace (moves h (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+    (replace (moves _ (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
       (modify (to exile)))))

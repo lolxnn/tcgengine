@@ -19,6 +19,6 @@
       (put-counters this +1/+1 2)
       (effect :forever
         (affect this
-          (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
+          (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
                 :combat)
               (draw you 1))))))))

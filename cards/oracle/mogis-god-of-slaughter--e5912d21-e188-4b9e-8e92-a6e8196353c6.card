@@ -12,5 +12,5 @@
   ; At the beginning of each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature of their choice.
   (triggered (step-begins upkeep :of (opponents))
     (let p (active-player))
-    (unless-pays p (cost (sacrifice s (permanents (and creature (controlled-by p)))))
+    (unless-pays p (cost (sacrifice _ (permanents (and creature (controlled-by p)))))
       (damage this 2 p))))

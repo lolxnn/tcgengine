@@ -11,6 +11,6 @@
   (static (affect this (must-be-blocked)))
   ; Whenever a creature dealt damage by Madame Vastra this turn dies, create a Clue token and a Food token.
   ; (Creating a Clue token isn't investigating, 701.16a: create-clues, not investigate.)
-  (triggered (dies x (and creature (dealt-damage-by this)))
+  (triggered (dies _ (and creature (dealt-damage-by this)))
     (create-clues 1)
     (create-food 1)))

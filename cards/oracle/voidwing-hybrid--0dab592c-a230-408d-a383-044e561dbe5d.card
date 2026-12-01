@@ -9,4 +9,4 @@
   ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
   (keyword toxic 1)
   ; When you proliferate, return this card from your graveyard to your hand.
-  (triggered (acts p you :action proliferate) :zone graveyard (move this :to hand)))
+  (triggered (acts you :action proliferate) :zone graveyard (move this :to hand)))

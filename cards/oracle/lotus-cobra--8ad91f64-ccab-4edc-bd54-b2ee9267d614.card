@@ -5,4 +5,4 @@
   (subtypes snake)
   (pt 2 1)
   ; Landfall — Whenever a land you control enters, add one mana of any color.
-  (triggered (enters x (and land (controlled-by you))) (add-mana you (one-of W U B R G))))
+  (triggered (enters _ (and land (controlled-by you))) (add-mana you (one-of W U B R G))))

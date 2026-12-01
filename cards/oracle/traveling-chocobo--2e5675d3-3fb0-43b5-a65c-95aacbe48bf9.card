@@ -10,6 +10,6 @@
   (static (affect you (lands-from-top) (cast-from-top (subtype bird))))
   ; If a land or Bird you control entering the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   (static
-    (trigger-mod (enters x (and (or land (subtype bird)) (controlled-by you)))
+    (trigger-mod (enters _ (and (or land (subtype bird)) (controlled-by you)))
       :of (permanents (controlled-by you))
       (additional 1))))

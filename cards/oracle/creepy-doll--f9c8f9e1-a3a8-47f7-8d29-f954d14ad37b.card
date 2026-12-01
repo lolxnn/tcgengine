@@ -7,6 +7,6 @@
   ; Indestructible
   (keyword indestructible)
   ; Whenever this creature deals combat damage to a creature, flip a coin. If you win the flip, destroy that creature.
-  (triggered (dealt-damage :source (s (is this)) :to-object (o creature) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
     (as won (flip-coin you))
     (if won (destroy o))))

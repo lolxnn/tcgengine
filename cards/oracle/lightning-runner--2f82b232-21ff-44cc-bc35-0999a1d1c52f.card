@@ -8,7 +8,7 @@
   (keyword double-strike)
   (keyword haste)
   ; Whenever this creature attacks, you get {E}{E} (two energy counters), then you may pay eight {E}. If you pay, untap all creatures you control, and after this phase, there is an additional combat phase.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (put-counters you energy 2)
     (as paid (pay (cost (pay-energy 8)) :by you :optional))
     (if paid

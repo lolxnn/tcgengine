@@ -7,6 +7,6 @@
   ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
   (keyword lifelink)
   ; When this creature enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Whenever this creature attacks, put a +1/+1 counter on it.
-  (triggered (attacks x (is this)) (put-counters this +1/+1 1)))
+  (triggered (attacks _ (is this)) (put-counters this +1/+1 1)))

@@ -7,7 +7,7 @@
   ; You may exert this creature as it attacks. When you do, target creature gets +X/+X until end of turn, where X is the number of counters on permanents you control.
   ; (Ruling: X counts counters of every kind, read once as the reflexive ability resolves.)
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert)
+  (triggered (performs _ (is this) :action exert)
     (target t creature-permanent)
     (let n (sum-over p (permanents (controlled-by you)) (counters p any)))
     (effect :end-of-turn (affect t (modify-pt n n))))

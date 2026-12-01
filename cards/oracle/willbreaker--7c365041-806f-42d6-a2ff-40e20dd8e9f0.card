@@ -7,5 +7,5 @@
   ; Whenever a creature an opponent controls becomes the target of a spell or ability you
   ; control, gain control of that creature for as long as you control this creature.
   (triggered (becomes-target t (and creature (controlled-by (opponents)))
-      :by (s (controlled-by you)))
+      :by (_ (controlled-by you)))
     (effect (:while (holds this (controlled-by you))) (affect t (control you)))))

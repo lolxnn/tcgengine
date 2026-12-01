@@ -5,6 +5,6 @@
   (subtypes noggle rogue)
   (pt 4 3)
   ; When this creature enters, return a land you control to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (permanents (and land (controlled-by you))) :by you)
     (move c :to hand)))

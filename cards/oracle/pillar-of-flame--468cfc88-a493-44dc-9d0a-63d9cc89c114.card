@@ -8,5 +8,5 @@
     (target t any-target)
     (damage this 2 t)
     (effect :end-of-turn
-      (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (replace (moves _ (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
         (modify (to exile))))))

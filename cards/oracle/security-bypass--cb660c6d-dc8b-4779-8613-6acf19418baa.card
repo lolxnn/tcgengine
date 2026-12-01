@@ -13,5 +13,5 @@
   ; Enchanted creature has "Whenever this creature deals combat damage to a player, it connives."
   (static (affect (enchanted) (grant-own bypass-connive)))
   (hidden bypass-connive
-    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
       (connive this 1))))

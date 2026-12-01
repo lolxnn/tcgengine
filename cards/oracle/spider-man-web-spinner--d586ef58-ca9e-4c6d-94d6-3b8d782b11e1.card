@@ -10,6 +10,6 @@
   ; Haste (This creature can attack and {T} as soon as he comes under your control.)
   (keyword haste)
   ; Whenever Spider-Man attacks, target creature can't block this turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (cant-block)))))

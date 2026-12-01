@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; Metalcraft — Whenever this creature deals combat damage to a player, if you control three or more artifacts, that player mills four cards.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     :if (>= (count (permanents (and artifact (controlled-by you)))) 3)
     (move (top-of-library p 4) :to graveyard :cause mill)))

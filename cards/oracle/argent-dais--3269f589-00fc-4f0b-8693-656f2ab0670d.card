@@ -3,10 +3,10 @@
   (cost {1}{W})
   (types artifact)
   ; This artifact enters with two oil counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters oil 2))))
+  (static (replace (enters _ (is this)) (modify (with-counters oil 2))))
   ; Whenever two or more creatures attack, put an oil counter on this artifact.
   ; (Ruling: any player's creatures, not only yours.)
-  (triggered (one-or-more (attacks x creature) :count n) :if (>= n 2) (put-counters this oil 1))
+  (triggered (one-or-more (attacks _ creature) :count n) :if (>= n 2) (put-counters this oil 1))
   ; {2}, {T}, Remove two oil counters from this artifact: Exile another target nonland permanent. Its controller draws two cards.
   (activated (cost {2} (tap) (remove-counters oil 2))
     (target t (permanents (and (not land) other)))

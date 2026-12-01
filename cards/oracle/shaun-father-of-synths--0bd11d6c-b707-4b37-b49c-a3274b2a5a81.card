@@ -6,11 +6,11 @@
   (subtypes human scientist)
   (pt 3 4)
   ; Whenever you attack, you may create a tapped and attacking token that's a copy of target attacking legendary creature you control other than Shaun, except it's not legendary and it's a Synth artifact creature in addition to its other types.
-  (triggered (one-or-more (attacks x (controlled-by you)))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
     (target t (permanents (and creature attacking (supertype legendary) other (controlled-by you))))
     (may :by you
       (create-token-copy t :tapped :attacking
         :except ((remove-supertypes legendary) (add-types artifact creature) (add-subtypes synth)))))
   ; When Shaun leaves the battlefield, exile all Synth tokens you control.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (exile (permanents (and token (subtype synth) (controlled-by you))))))

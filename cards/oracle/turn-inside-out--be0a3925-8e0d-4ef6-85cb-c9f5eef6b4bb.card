@@ -6,4 +6,4 @@
   (spell
     (target c creature-permanent)
     (effect :end-of-turn (affect c (modify-pt 3 0)))
-    (delayed (dies d (is c)) :once :this-turn (manifest-dread m))))
+    (delayed (dies _ (is c)) :once :this-turn (manifest-dread))))

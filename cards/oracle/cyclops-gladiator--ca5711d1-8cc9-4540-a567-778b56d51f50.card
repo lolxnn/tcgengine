@@ -7,7 +7,7 @@
   ; Whenever this creature attacks, you may have it deal damage equal to its power to target
   ; creature defending player controls. If you do, that creature deals damage equal to its power
   ; to this creature.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by (defending-player)))))
     (may :by you
       (damage this (power this) t)

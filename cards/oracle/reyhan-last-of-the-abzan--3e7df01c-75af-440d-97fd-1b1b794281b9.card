@@ -6,7 +6,7 @@
   (subtypes human warrior)
   (pt 0 0)
   ; Reyhan enters with three +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 3))))
   ; Whenever a creature you control dies or is put into the command zone, if it had one or more +1/+1 counters on it, you may put that many +1/+1 counters on target creature.
   ; (Two abilities, one per destination: one event never matches both. The counters are the ones
   ; it had as it last existed, 608.2h.)

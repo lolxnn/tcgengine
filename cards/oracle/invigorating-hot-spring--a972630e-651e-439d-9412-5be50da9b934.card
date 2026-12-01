@@ -3,7 +3,7 @@
   (cost {1}{R}{G})
   (types enchantment)
   ; This enchantment enters with four +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 4))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 4))))
   ; Modified creatures you control have haste.
   (static
     (affect (permanents (and creature modified (controlled-by you))) (add-ability (keyword haste))))

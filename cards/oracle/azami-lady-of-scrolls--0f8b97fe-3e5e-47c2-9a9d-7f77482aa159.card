@@ -6,5 +6,5 @@
   (subtypes human wizard)
   (pt 0 2)
   ; Tap an untapped Wizard you control: Draw a card.
-  (activated (cost (tap-untapped s (permanents (and (subtype wizard) (controlled-by you)))))
+  (activated (cost (tap-untapped _ (permanents (and (subtype wizard) (controlled-by you)))))
     (draw you 1)))

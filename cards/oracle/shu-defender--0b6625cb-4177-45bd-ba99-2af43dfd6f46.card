@@ -5,4 +5,4 @@
   (subtypes human soldier)
   (pt 2 2)
   ; Whenever this creature blocks, it gets +0/+2 until end of turn.
-  (triggered (blocks b (is this)) (effect :end-of-turn (affect this (modify-pt 0 2)))))
+  (triggered (blocks _ (is this)) (effect :end-of-turn (affect this (modify-pt 0 2)))))

@@ -10,4 +10,4 @@
     (affect this
       (modify-pt (max-over c (cards-in you graveyard (and creature (power >= 0))) (power c)) 0)))
   ; When this creature enters, mill four cards. (Put the top four cards of your library into your graveyard.)
-  (triggered (enters x (is this)) (mill you 4)))
+  (triggered (enters _ (is this)) (mill you 4)))

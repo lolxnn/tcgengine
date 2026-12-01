@@ -8,4 +8,4 @@
   ; When enchanted creature becomes the target of a spell or ability, destroy this Aura.
   (enchant creature)
   (static (affect (enchanted) (cant-attack) (cant-block) (cant-activate)))
-  (triggered (becomes-target x (is (enchanted))) (destroy this)))
+  (triggered (becomes-target _ (is (enchanted))) (destroy this)))

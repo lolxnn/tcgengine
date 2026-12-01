@@ -9,4 +9,4 @@
   ; is the first of them this turn (as Cautious Survivor).
   (triggered (step-begins postcombat-main :of you)
     :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
-    (manifest-dread m)))
+    (manifest-dread)))

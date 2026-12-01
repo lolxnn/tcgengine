@@ -7,6 +7,6 @@
   ; Haste (This creature can attack and {T} as soon as it comes under your control.)
   (keyword haste)
   ; When this creature enters, up to two target creatures can't block this turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts creature-permanent :up-to 2)
     (effect :end-of-turn (affect ts (cant-block)))))

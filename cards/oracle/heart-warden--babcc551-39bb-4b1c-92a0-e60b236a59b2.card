@@ -7,4 +7,4 @@
   ; {T}: Add {G}.
   (activated (cost (tap)) (add-mana you {G}))
   ; {2}, Sacrifice this creature: Draw a card.
-  (activated (cost {2} (sacrifice s (permanents (is this)))) (draw you 1)))
+  (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))

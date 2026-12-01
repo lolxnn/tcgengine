@@ -5,7 +5,7 @@
   (subtypes cat)
   (pt 2 2)
   ; Whenever this creature deals combat damage to a player, you get {E}{E} (two energy counters).
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters you energy 2))
   ; Pay {E}{E}: Put a +1/+1 counter on this creature.
   (activated (cost (pay-energy 2)) (put-counters this +1/+1 1)))

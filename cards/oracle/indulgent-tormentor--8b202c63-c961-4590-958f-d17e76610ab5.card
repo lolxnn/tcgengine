@@ -11,5 +11,5 @@
   ; after the other gives the same three choices, and an impossible one can't be made (118.12).
   (triggered (step-begins upkeep :of you)
     (target o (opponents))
-    (unless-pays o (cost (sacrifice c (permanents (and creature (controlled-by o)))))
+    (unless-pays o (cost (sacrifice _ (permanents (and creature (controlled-by o)))))
       (unless-pays o (cost (pay-life 3)) (draw you 1)))))

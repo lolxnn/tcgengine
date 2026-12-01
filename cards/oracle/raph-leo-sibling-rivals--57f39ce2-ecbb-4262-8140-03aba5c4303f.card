@@ -6,7 +6,7 @@
   (subtypes mutant ninja turtle)
   (pt 2 4)
   ; Whenever Raph & Leo attack, if it's the first combat phase of the turn, untap one or two target attacking creatures. After this phase, there is an additional combat phase.
-  (triggered (attacks x (is this)) :if (= (this-turn (step-begins beginning-of-combat)) 1)
+  (triggered (attacks _ (is this)) :if (= (this-turn (step-begins beginning-of-combat)) 1)
     (target ts (permanents (and creature attacking)) :up-to 2 :min 1)
     (untap ts)
     (additional-phases combat)))

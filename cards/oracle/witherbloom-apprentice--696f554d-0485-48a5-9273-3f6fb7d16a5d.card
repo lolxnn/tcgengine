@@ -5,9 +5,9 @@
   (subtypes human druid)
   (pt 2 2)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, each opponent loses 1 life and you gain 1 life.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (together (for-each p (opponents) (lose-life p 1)))
     (gain-life you 1))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (together (for-each p (opponents) (lose-life p 1)))
     (gain-life you 1)))

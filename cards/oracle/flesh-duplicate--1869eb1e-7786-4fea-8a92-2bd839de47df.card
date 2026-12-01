@@ -7,7 +7,7 @@
   ; You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing.
   ; (The copy's vanishing gives it its time counters as it enters, 614.12.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c creature-permanent :by you)

@@ -11,4 +11,4 @@
   ; for the first time each turn, counter that spell or ability."
   (static
     (affect (permanents (and creature (controlled-by you)))
-      (add-ability (triggered (becomes-target t (is this) :by (s any)) :nth 1 (counter s))))))
+      (add-ability (triggered (becomes-target _ (is this) :by (s any)) :nth 1 (counter s))))))

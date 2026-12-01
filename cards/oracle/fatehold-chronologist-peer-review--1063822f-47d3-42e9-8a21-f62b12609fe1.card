@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Peer Review"
     (cost {2}{W/U})
     (types sorcery)

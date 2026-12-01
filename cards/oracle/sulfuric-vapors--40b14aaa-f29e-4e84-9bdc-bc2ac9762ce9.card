@@ -4,4 +4,4 @@
   (types enchantment)
   ; If a red spell would deal damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.
   (static
-    (replace (dealt-damage :source (s (and spell (color red))) :amount n) (modify (amount (+ n 1))))))
+    (replace (dealt-damage :source (_ (and spell (color red))) :amount n) (modify (amount (+ n 1))))))

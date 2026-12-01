@@ -8,4 +8,4 @@
   ; Lifelink
   (keyword lifelink)
   ; Whenever another creature dies, put a +1/+1 counter on Thanos.
-  (triggered (dies x (and creature other)) (put-counters this +1/+1 1)))
+  (triggered (dies _ (and creature other)) (put-counters this +1/+1 1)))

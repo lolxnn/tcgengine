@@ -3,9 +3,9 @@
   (cost {3}{G})
   (types enchantment)
   ; When this enchantment enters, earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and land (controlled-by you))))
     (earthbend t 3))
   ; If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on it instead.
   (static
-    (replace (counters-put x (controlled-by you) :kind +1/+1 :amount n) (modify (amount (+ n 1))))))
+    (replace (counters-put _ (controlled-by you) :kind +1/+1 :amount n) (modify (amount (+ n 1))))))

@@ -2,7 +2,7 @@
   (oracle-id "a32e08fa-bea4-4ba9-a126-9bf0a91f67e2")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {R} or {W}.
   (activated (cost (tap)) (add-mana you (one-of R W)))
   ; {2}{R}{W}, {T}: Surveil 1.

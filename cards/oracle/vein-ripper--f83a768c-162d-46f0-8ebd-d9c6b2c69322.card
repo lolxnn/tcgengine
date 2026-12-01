@@ -7,9 +7,9 @@
   ; Flying
   (keyword flying)
   ; Ward—Sacrifice a creature.
-  (keyword ward (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+  (keyword ward (cost (sacrifice _ (permanents (and creature (controlled-by you))))))
   ; Whenever a creature dies, target opponent loses 2 life and you gain 2 life.
-  (triggered (dies x creature)
+  (triggered (dies _ creature)
     (target p (opponents))
     (lose-life p 2)
     (gain-life you 2)))

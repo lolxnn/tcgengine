@@ -3,7 +3,7 @@
   (types land)
   ; As this land enters, you may reveal a Giant card from your hand. If you don't, this land enters tapped.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose c (cards-in you hand (subtype giant)) :by you :up-to 1)
         (reveal c)

@@ -6,7 +6,7 @@
   (pt 3 3)
   ; When this creature enters, other creatures you control gain "{T}: This creature deals 2 damage
   ; to any target" until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (effect :end-of-turn
       (affect (permanents (and creature other (controlled-by you)))
         (add-ability (activated (cost (tap)) (target t any-target) (damage this 2 t))))))

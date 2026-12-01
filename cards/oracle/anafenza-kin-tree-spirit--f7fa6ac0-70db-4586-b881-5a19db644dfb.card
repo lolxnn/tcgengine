@@ -6,4 +6,4 @@
   (subtypes spirit soldier)
   (pt 2 2)
   ; Whenever another nontoken creature you control enters, bolster 1.
-  (triggered (enters x (and creature other (not token) (controlled-by you))) (bolster 1)))
+  (triggered (enters _ (and creature other (not token) (controlled-by you))) (bolster 1)))

@@ -4,7 +4,7 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
-  (activated (cost {3}{G} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {3}{G} (tap) (sacrifice _ (permanents (is this))))
     (search cs you library (and land (supertype basic)) 2)
     (move cs :to battlefield :tapped)
     (shuffle you)))

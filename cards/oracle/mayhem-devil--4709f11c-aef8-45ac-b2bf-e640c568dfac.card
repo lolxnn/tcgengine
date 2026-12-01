@@ -5,6 +5,6 @@
   (subtypes devil)
   (pt 3 3)
   ; Whenever a player sacrifices a permanent, this creature deals 1 damage to any target.
-  (triggered (sacrificed s any)
+  (triggered (sacrificed _ any)
     (target t any-target)
     (damage this 1 t)))

@@ -10,8 +10,8 @@
   (keyword vigilance)
   (keyword haste)
   ; Whenever a player attacks with three or more creatures, you draw a card.
-  (triggered (one-or-more (attacks x creature) :count n) :if (>= n 3) (draw you 1))
+  (triggered (one-or-more (attacks _ creature) :count n) :if (>= n 3) (draw you 1))
   ; Whenever a player attacks with five or more creatures, Aurelia deals 3 damage to each of your opponents and you gain 3 life.
-  (triggered (one-or-more (attacks x creature) :count n) :if (>= n 5)
+  (triggered (one-or-more (attacks _ creature) :count n) :if (>= n 5)
     (together (for-each p (opponents) (damage this 3 p)))
     (gain-life you 3)))

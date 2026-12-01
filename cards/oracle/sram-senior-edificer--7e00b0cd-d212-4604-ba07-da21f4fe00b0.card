@@ -6,5 +6,5 @@
   (subtypes dwarf advisor)
   (pt 2 2)
   ; Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card.
-  (triggered (casts s (or (subtype aura) (subtype equipment) (subtype vehicle)) :by you)
+  (triggered (casts _ (or (subtype aura) (subtype equipment) (subtype vehicle)) :by you)
     (draw you 1)))

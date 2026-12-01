@@ -6,7 +6,7 @@
   ; Equipped creature gets +2/+2 and has protection from white and from blue.
   (static (affect (enchanted) (modify-pt 2 2) (protection (color white)) (protection (color blue))))
   ; Whenever equipped creature deals combat damage to a player, put a +1/+1 counter on a creature you control, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (choose c (permanents (and creature (controlled-by you))) :by you)
     (put-counters c +1/+1 1)
     (proliferate you))

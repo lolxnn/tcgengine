@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; Prevent all damage that would be dealt to this creature.
-  (static (prevent (dealt-damage :to-object (o (is this))))))
+  (static (prevent (dealt-damage :to-object (_ (is this))))))

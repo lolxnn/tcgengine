@@ -5,4 +5,4 @@
   (subtypes vampire soldier)
   (pt 1 2)
   ; Whenever this creature attacks, each opponent loses 1 life.
-  (triggered (attacks x (is this)) (together (for-each p (opponents) (lose-life p 1)))))
+  (triggered (attacks _ (is this)) (together (for-each p (opponents) (lose-life p 1)))))

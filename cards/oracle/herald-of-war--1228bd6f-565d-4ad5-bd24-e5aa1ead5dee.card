@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature attacks, put a +1/+1 counter on it.
-  (triggered (attacks x (is this)) (put-counters this +1/+1 1))
+  (triggered (attacks _ (is this)) (put-counters this +1/+1 1))
   ; Angel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature.
   (static
     (cost-reduction (and spell (or (subtype angel) (subtype human)) (controlled-by you))

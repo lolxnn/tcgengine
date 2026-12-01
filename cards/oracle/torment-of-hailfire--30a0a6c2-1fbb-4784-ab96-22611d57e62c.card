@@ -6,7 +6,7 @@
   ; (Ruling: each time, every opponent chooses in turn order, 101.4; then they all sacrifice, discard
   ; or lose life at once. A player may choose neither.)
   (spell
-    (for-each i x
+    (for-each _ x
       (as chosen
         (for-each o (opponents)
           (choose s (permanents (and (not land) (controlled-by o))) :by o :up-to 1)

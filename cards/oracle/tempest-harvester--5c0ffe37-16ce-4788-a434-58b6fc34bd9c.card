@@ -5,7 +5,7 @@
   (subtypes merfolk wizard)
   (pt 2 1)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; {T}, Pay {E}: Draw a card, then discard a card.
   (activated (cost (tap) (pay-energy 1))
     (draw you 1)

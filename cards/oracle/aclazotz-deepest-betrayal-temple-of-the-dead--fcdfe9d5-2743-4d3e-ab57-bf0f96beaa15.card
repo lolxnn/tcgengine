@@ -11,13 +11,13 @@
   ; Whenever Aclazotz attacks, each opponent discards a card. For each opponent who can't, you draw a card.
   ; (Each opponent chooses a card without revealing it, the cards are discarded at once; an
   ; opponent with no card in hand can't.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as ds
       (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
     (for-each p (opponents)
       (if (not (exists (objects any (and (is ds) (owned-by p))))) (draw you 1))))
   ; Whenever an opponent discards a land card, create a 1/1 black Bat creature token with flying.
-  (triggered (discarded d (and land (owned-by (opponents))))
+  (triggered (discarded _ (and land (owned-by (opponents))))
     (create-tokens 1
       (token "Bat" (types creature) (subtypes bat) (colors black) (pt 1 1) (keyword flying))))
   ; When Aclazotz dies, return it to the battlefield tapped and transformed under its owner's control.

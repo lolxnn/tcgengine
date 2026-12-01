@@ -9,6 +9,6 @@
   (static
     (affect (permanents (and (subtype horse) (controlled-by you))) (add-ability (keyword haste))))
   ; Whenever Shadowfax attacks, you may put a creature card with lesser power from your hand onto the battlefield tapped and attacking.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (choose c (cards-in you hand (and creature (power < (power this)))) :by you :up-to 1)
     (move c :to battlefield :tapped :attacking)))

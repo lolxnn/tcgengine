@@ -9,7 +9,7 @@
   ; Whenever this creature deals combat damage to a player or battle, look at that many cards from the top of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
   ; (One trigger per player or battle dealt damage, each with its own amount: ruling.)
   (backup 1 (keyword trample)
-    (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :to-object (o battle)
+    (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :to-object (_ battle)
         :combat :amount n)
       (let top (top-of-library you n))
       (look-at you top)

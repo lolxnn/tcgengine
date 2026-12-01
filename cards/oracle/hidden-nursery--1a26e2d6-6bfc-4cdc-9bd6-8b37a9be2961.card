@@ -3,8 +3,8 @@
   (types land)
   (subtypes cave)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {G}.
   (activated (cost (tap)) (add-mana you {G}))
   ; {4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
-  (activated (cost {4}{G} (tap) (sacrifice s (permanents (is this)))) :sorcery (discover 4)))
+  (activated (cost {4}{G} (tap) (sacrifice _ (permanents (is this)))) :sorcery (discover 4)))

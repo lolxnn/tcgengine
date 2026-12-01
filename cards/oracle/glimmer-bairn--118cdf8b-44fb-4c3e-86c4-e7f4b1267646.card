@@ -5,5 +5,5 @@
   (subtypes ouphe)
   (pt 1 2)
   ; Sacrifice a token: This creature gets +2/+2 until end of turn.
-  (activated (cost (sacrifice s (permanents (and token (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and token (controlled-by you)))))
     (effect :end-of-turn (affect this (modify-pt 2 2)))))

@@ -7,7 +7,7 @@
     (let cs (permanents creature))
     (together (for-each c cs (damage this 2 c)))
     (effect :end-of-turn
-      (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+      (replace (moves _ (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
         (modify (to exile)))))
   ; Foretell {R}
   (keyword foretell (cost {R})))

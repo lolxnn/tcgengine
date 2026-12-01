@@ -6,6 +6,6 @@
   (subtypes merfolk wizard)
   (pt 2 2)
   ; Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (create-tokens 1
       (token "Drake" (types creature) (subtypes drake) (colors blue) (pt 2 2) (keyword flying)))))

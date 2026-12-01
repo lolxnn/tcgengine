@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 0 0)
   ; This creature enters with two +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 2))))
   ; {1}{G}, Remove a +1/+1 counter from this creature: Target player searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.
   (activated (cost {1}{G} (remove-counters +1/+1 1))
     (target p (players))

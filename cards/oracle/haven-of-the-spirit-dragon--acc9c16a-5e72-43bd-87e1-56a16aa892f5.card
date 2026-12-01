@@ -7,7 +7,7 @@
   (activated (cost (tap))
     (add-mana you (one-of W U B R G) :only (and spell creature (subtype dragon))))
   ; {2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand.
-  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
     (target t
       (cards-in you graveyard (or (and creature (subtype dragon)) (and planeswalker (subtype ugin)))))
     (move t :to hand)))

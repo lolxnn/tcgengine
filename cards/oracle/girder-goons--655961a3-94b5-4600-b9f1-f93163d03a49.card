@@ -5,7 +5,7 @@
   (subtypes ogre warrior)
   (pt 4 4)
   ; When this creature dies, create a tapped 2/2 black Rogue creature token.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 1 (token "Rogue" (types creature) (subtypes rogue) (colors black) (pt 2 2))
       :tapped))
   ; Blitz {3}{B}

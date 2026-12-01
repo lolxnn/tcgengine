@@ -5,4 +5,4 @@
   (subtypes giant soldier)
   (pt 3 6)
   ; When this creature enters, you gain 5 life.
-  (triggered (enters x (is this)) (gain-life you 5)))
+  (triggered (enters _ (is this)) (gain-life you 5)))

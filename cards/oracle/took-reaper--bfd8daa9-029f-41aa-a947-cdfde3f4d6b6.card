@@ -5,4 +5,4 @@
   (subtypes halfling peasant)
   (pt 2 1)
   ; When this creature dies, the Ring tempts you.
-  (triggered (dies x (is this)) (the-ring-tempts-you)))
+  (triggered (dies _ (is this)) (the-ring-tempts-you)))

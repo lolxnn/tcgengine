@@ -7,6 +7,6 @@
   ; Haste
   (keyword haste)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; At the beginning of your end step, sacrifice this creature unless you pay {E}{E}.
   (triggered (step-begins end :of you) (unless-pays you (cost (pay-energy 2)) (sacrifice this))))

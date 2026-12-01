@@ -12,7 +12,7 @@
   ; {G}, {T}, Tap two untapped creatures you control: Reveal a card from your hand or the top card of your library. If you reveal a creature card this way, put it onto the battlefield. Activate only during your turn.
   ; (No card chosen from the hand: the top card is revealed; with an empty library, a card in hand must be.)
   (activated (cost {G} (tap)
-      (tap-untapped s (permanents (and creature (controlled-by you) other)) :count 2))
+      (tap-untapped _ (permanents (and creature (controlled-by you) other)) :count 2))
     :your-turn
     (let top (top-of-library you 1))
     (choose c (cards-in you hand) :by you :up-to 1)

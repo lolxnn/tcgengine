@@ -8,7 +8,7 @@
   (keyword trample)
   ; You may exert this creature as it attacks. When you do, create a tapped and attacking token that's a copy of target creature you control. Sacrifice the token at the beginning of the next end step.
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert)
+  (triggered (performs _ (is this) :action exert)
     (target t (permanents (and creature (controlled-by you))))
     (as c (create-token-copy t :tapped :attacking))
     (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you)))))))

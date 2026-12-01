@@ -11,7 +11,7 @@
       (modify-pt 1 1)
       (add-ability (keyword lifelink))))
   ; Whenever an opponent attacks you with two or more creatures, draw a card.
-  (triggered (one-or-more (attacks x (and creature (controlled-by (opponents))) :defender (p you))
+  (triggered (one-or-more (attacks _ (and creature (controlled-by (opponents))) :defender (_ you))
       :count n)
     :if (>= n 2)
     (draw you 1)))

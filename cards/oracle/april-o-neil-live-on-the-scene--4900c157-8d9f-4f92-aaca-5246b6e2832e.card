@@ -6,7 +6,7 @@
   (subtypes human detective)
   (pt 2 1)
   ; Whenever a Mutant, Ninja, or Turtle you control enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
-  (triggered (enters x
+  (triggered (enters _
       (and (or (subtype mutant) (subtype ninja) (subtype turtle)) (controlled-by you)))
     (investigate))
   ; Partner—Character select

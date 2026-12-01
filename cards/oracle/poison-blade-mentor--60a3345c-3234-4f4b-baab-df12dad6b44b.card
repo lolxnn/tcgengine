@@ -7,6 +7,6 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever this creature attacks, another target Assassin you control gains deathtouch until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and (subtype assassin) other (controlled-by you))))
     (effect :end-of-turn (affect t (add-ability (keyword deathtouch))))))

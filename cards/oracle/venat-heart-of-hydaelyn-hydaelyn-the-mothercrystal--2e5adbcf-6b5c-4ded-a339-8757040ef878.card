@@ -6,7 +6,7 @@
   (subtypes elder wizard)
   (pt 3 3)
   ; Whenever you cast a legendary spell, draw a card. This ability triggers only once each turn.
-  (triggered (casts s (supertype legendary) :by you) :once-each-turn (draw you 1))
+  (triggered (casts _ (supertype legendary) :by you) :once-each-turn (draw you 1))
   ; Hero's Sundering — {7}, {T}: Exile target nonland permanent. Transform Venat. Activate only as a sorcery.
   (activated (cost {7} (tap)) :sorcery
     (target t (permanents (not land)))

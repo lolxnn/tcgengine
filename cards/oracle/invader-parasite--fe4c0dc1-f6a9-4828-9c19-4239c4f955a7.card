@@ -6,7 +6,7 @@
   (pt 3 2)
   ; Imprint — When this creature enters, exile target land.
   ; Whenever a land an opponent controls with the same name as the exiled card enters, this creature deals 2 damage to that player.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents land))
     (exile-linked t))
-  (triggered (enters x (and land (same-name-as (linked))) :under (p (opponents))) (damage this 2 p)))
+  (triggered (enters _ (and land (same-name-as (linked))) :under (p (opponents))) (damage this 2 p)))

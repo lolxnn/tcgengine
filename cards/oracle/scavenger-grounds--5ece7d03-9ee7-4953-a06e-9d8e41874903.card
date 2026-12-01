@@ -5,5 +5,5 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {2}, {T}, Sacrifice a Desert: Exile all graveyards.
-  (activated (cost {2} (tap) (sacrifice s (permanents (and (subtype desert) (controlled-by you)))))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (and (subtype desert) (controlled-by you)))))
     (exile (objects graveyard))))

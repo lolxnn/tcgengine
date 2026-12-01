@@ -7,7 +7,7 @@
   ; Lifelink
   (keyword lifelink)
   ; When this creature dies, put it on the bottom of its owner's library.
-  (triggered (dies x (is this)) (move (new-object this) :to library :position bottom))
+  (triggered (dies _ (is this)) (move (new-object this) :to library :position bottom))
   (adventure "Swift End"
     (cost {1}{B}{B})
     (types instant)

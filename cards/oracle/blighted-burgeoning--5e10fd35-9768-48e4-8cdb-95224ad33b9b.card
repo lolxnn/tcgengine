@@ -6,7 +6,7 @@
   ; Enchant land
   (enchant land)
   ; When this Aura enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
-  (triggered (enters x (is this)) (incubate you 2))
+  (triggered (enters _ (is this)) (incubate you 2))
   ; Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
   (triggered (becomes-tapped l (is (enchanted)) :for-mana)
     (add-mana (controller-of l) (one-of W U B R G))))

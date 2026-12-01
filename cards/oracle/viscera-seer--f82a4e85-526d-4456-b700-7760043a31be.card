@@ -5,4 +5,4 @@
   (subtypes vampire wizard)
   (pt 1 1)
   ; Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) (scry you 1)))
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) (scry you 1)))

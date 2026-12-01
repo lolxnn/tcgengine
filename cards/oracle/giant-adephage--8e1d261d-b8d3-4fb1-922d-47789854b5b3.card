@@ -7,5 +7,5 @@
   ; Trample
   (keyword trample)
   ; Whenever this creature deals combat damage to a player, create a token that's a copy of this creature.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (create-token-copy this)))

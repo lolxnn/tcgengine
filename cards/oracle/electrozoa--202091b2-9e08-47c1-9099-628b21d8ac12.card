@@ -9,7 +9,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; At the beginning of your first main phase, tap this creature unless you pay {E}.
   (triggered (step-begins precombat-main :of you)
     (unless-pays you (cost (pay-energy 1)) (tap this))))

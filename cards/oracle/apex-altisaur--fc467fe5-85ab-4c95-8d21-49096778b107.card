@@ -5,10 +5,10 @@
   (subtypes dinosaur)
   (pt 10 10)
   ; When this creature enters, it fights up to one target creature you don't control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
     (for-each u t (fight this u)))
   ; Enrage — Whenever this creature is dealt damage, it fights up to one target creature you don't control.
-  (triggered (one-or-more (dealt-damage :to-object (x (is this))))
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
     (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
     (for-each u t (fight this u))))

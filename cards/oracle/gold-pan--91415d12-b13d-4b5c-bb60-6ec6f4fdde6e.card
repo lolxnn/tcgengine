@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes equipment)
   ; When this Equipment enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (triggered (enters x (is this)) (create-treasures 1))
+  (triggered (enters _ (is this)) (create-treasures 1))
   ; Equipped creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1)))
   ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)

@@ -5,7 +5,7 @@
   (subtypes eldrazi)
   (pt 5 5)
   ; When you cast this spell, you may search your library for a colorless creature card with mana value 7 or greater, reveal it, then shuffle and put that card on top.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (may :by you
       (search c you library (and colorless creature (mana-value >= 7)) 1)
       (reveal c)
@@ -13,5 +13,5 @@
       (move c :to library :position top)))
   ; The first creature spell you cast each turn costs {2} less to cast.
   ; (While a spell is being cast it isn't yet among this turn's casts, 601.2i.)
-  (static :if (= (this-turn (casts s creature :by you)) 0)
+  (static :if (= (this-turn (casts _ creature :by you)) 0)
     (cost-reduction (and creature (controlled-by you)) 2)))

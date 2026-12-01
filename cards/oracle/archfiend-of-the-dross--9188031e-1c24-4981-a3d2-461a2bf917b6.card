@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; This creature enters with four oil counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters oil 4))))
+  (static (replace (enters _ (is this)) (modify (with-counters oil 4))))
   ; At the beginning of your upkeep, remove an oil counter from this creature. Then if it has no oil counters on it, you lose the game.
   ; (Gone from the battlefield, it keeps the counters it last had: ruling.)
   (triggered (step-begins upkeep :of you)

@@ -5,7 +5,7 @@
   (subtypes eldrazi)
   (pt 7 5)
   ; When this creature leaves the battlefield, draw a card, then you may put a permanent card with mana value less than or equal to the number of lands you control from your hand onto the battlefield tapped.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (draw you 1)
     (let n (count (permanents (and land (controlled-by you)))))
     (choose c

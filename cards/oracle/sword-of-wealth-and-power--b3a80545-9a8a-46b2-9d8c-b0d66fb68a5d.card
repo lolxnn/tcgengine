@@ -6,7 +6,7 @@
   ; Equipped creature gets +2/+2 and has protection from instants and from sorceries.
   (static (affect (enchanted) (modify-pt 2 2) (protection instant) (protection sorcery)))
   ; Whenever equipped creature deals combat damage to a player, create a Treasure token. When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (create-treasures 1)
     (delayed (casts c (or instant sorcery) :by you) :once :this-turn
       (as cp (copy-spell c))

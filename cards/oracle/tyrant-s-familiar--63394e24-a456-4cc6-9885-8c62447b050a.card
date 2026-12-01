@@ -10,6 +10,6 @@
   ; Lieutenant — As long as you control your commander, this creature gets +2/+2 and has "Whenever this creature attacks, it deals 7 damage to target creature defending player controls."
   (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
     (affect this (modify-pt 2 2)
-      (add-ability (triggered (attacks x (is this))
+      (add-ability (triggered (attacks _ (is this))
           (target t (permanents (and creature (controlled-by (defending-player)))))
           (damage this 7 t))))))

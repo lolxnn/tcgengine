@@ -5,6 +5,6 @@
   (subtypes human advisor)
   (pt 2 2)
   ; When this creature enters, it deals 2 damage to target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (damage this 2 t)))

@@ -7,7 +7,7 @@
   ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
   (keyword flanking)
   ; As this creature enters, choose a color.
-  (static (replace (enters h (is this)) (as-enters (choose-color c :by you) (remember c))))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember c))))
   ; {W}{W}, {T}: Destroy target permanent of the chosen color.
   (activated (cost {W}{W} (tap))
     (target t (permanents (color-is (chosen))))

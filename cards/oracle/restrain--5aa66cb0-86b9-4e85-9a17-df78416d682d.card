@@ -6,5 +6,5 @@
   ; Draw a card.
   (spell
     (target t (permanents (and creature attacking)))
-    (effect :end-of-turn (prevent (dealt-damage :source (s (is t)) :combat)))
+    (effect :end-of-turn (prevent (dealt-damage :source (_ (is t)) :combat)))
     (draw you 1)))

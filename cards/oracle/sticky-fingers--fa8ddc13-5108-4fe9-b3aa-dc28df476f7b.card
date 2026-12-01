@@ -9,7 +9,7 @@
   (static
     (affect (enchanted)
       (add-ability (keyword menace))
-      (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
           (create-treasures 1)))))
   ; When enchanted creature dies, draw a card.
-  (triggered (dies d (and creature (is (enchanted)))) (draw you 1)))
+  (triggered (dies _ (and creature (is (enchanted)))) (draw you 1)))

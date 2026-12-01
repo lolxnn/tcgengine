@@ -11,5 +11,5 @@
     (damage this 1 t))
   ; If a creature dealt damage by Kumano this turn would die, exile it instead.
   (static
-    (replace (moves h (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
+    (replace (moves _ (and creature (dealt-damage-by this)) :from battlefield :to graveyard)
       (modify (to exile)))))

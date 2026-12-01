@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals combat damage to a player, roll a d20. When you do, put any number of target creature cards with total mana value X or less from graveyards onto the battlefield under your control, where X is the result.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (as r (roll-die you 20))
     (reflexive (target t (cards-in (players) graveyard creature)
         :any-number :total-mana-value-at-most r)

@@ -7,7 +7,7 @@
   ; First strike
   (keyword first-strike)
   ; Whenever you cast your third spell each turn, this creature becomes prepared.
-  (triggered (casts s any :by you) :nth 3 (prepare this))
+  (triggered (casts _ any :by you) :nth 3 (prepare this))
   (prepare-spell "Lightning Bolt"
     (cost {R})
     (types instant)

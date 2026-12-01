@@ -8,6 +8,6 @@
   ; Flash
   (keyword flash)
   ; When Venser enters, return target spell or permanent to its owner's hand.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (union (spells) (permanents any)))
     (move t :to hand)))

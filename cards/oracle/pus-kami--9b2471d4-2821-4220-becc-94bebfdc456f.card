@@ -5,7 +5,7 @@
   (subtypes spirit)
   (pt 3 3)
   ; {B}, Sacrifice this creature: Destroy target nonblack creature.
-  (activated (cost {B} (sacrifice s (permanents (is this))))
+  (activated (cost {B} (sacrifice _ (permanents (is this))))
     (target t (permanents (and creature (not (color black)))))
     (destroy t))
   ; Soulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)

@@ -5,7 +5,7 @@
   (subtypes devil)
   (pt 1 2)
   ; When this creature dies, it deals 1 damage to any target.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (target t any-target)
     (damage this 1 t))
   ; {1}{R}: This creature gets +2/+0 until end of turn.

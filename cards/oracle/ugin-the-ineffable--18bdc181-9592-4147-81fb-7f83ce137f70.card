@@ -14,7 +14,7 @@
     (look-at you top)
     (as e (move top :to exile :face-down :cause exile))
     (as s (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (pt 2 2))))
-    (delayed (moves y (is s) :from battlefield) :once (move e :to hand)))
+    (delayed (moves _ (is s) :from battlefield) :once (move e :to hand)))
   ; −3: Destroy target permanent that's one or more colors.
   (loyalty-ability -3
     (target t (permanents (not colorless)))

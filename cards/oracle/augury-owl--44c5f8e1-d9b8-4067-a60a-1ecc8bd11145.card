@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, scry 3.
-  (triggered (enters x (is this)) (scry you 3)))
+  (triggered (enters _ (is this)) (scry you 3)))

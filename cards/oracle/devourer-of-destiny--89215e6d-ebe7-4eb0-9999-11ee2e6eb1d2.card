@@ -13,6 +13,6 @@
       (choose kept cs :by you :up-to 1 :hidden)
       (move (objects library (and (is cs) (not (is kept)))) :to exile)))
   ; When you cast this spell, exile target permanent that's one or more colors.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target t (permanents (not colorless)))
     (exile t)))

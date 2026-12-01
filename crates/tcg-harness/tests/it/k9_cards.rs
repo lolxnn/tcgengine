@@ -117,7 +117,7 @@ fn pillar_of_flame() {
     let src = format!(
         "{ZAP} {}",
         r#"(card "Test Ward" (cost {0}) (types instant)
-             (spell (target t (permanents creature)) (effect :end-of-turn (prevent (dealt-damage :to-object (o (is t)))))))"#
+             (spell (target t (permanents creature)) (effect :end-of-turn (prevent (dealt-damage :to-object (_ (is t)))))))"#
     );
     for ward in [false, true] {
         let mut d = tcg_harness::scenario_with(
@@ -183,7 +183,7 @@ fn library_of_leng() {
     let src = r#"(card "Test Pitch" (cost {0}) (types instant)
           (spell (choose c (cards-in you hand creature) :by you) (discard c)))
         (card "Test Toll" (cost {0}) (types instant)
-          (spell (additional-cost (cost (discard x (cards-in you hand creature)))) (gain-life you 1)))"#;
+          (spell (additional-cost (cost (discard _ (cards-in you hand creature)))) (gain-life you 1)))"#;
     for (name, graveyard) in [("Test Pitch", 1), ("Test Toll", 2)] {
         let mut d = tcg_harness::scenario_with(
             cards(src),
@@ -227,7 +227,7 @@ fn from_anywhere_doesnt_look_back() {
 #[test]
 fn permanent_cast_from_hand() {
     let src = r#"(card "Test Guest" (cost {0}) (types creature) (pt 1 1)
-        (triggered (enters x (and (is this) (cast-from hand))) (gain-life you 2)))"#;
+        (triggered (enters _ (and (is this) (cast-from hand))) (gain-life you 2)))"#;
     let mut d =
         tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Test Guest"], ..Spec::default() }, Spec::default());
     d.cast(P0, "Test Guest", &[], vec![]);
@@ -241,7 +241,7 @@ fn permanent_cast_from_hand() {
 #[test]
 fn caster_is_fixed_as_the_spell_is_cast() {
     let src = r#"(card "Test Study" (cost {0}) (types enchantment)
-          (triggered (casts s any :by (opponents) :caster p) (lose-life p 3)))
+          (triggered (casts _ any :by (opponents) :caster p) (lose-life p 3)))
         (card "Test Seize" (cost {0}) (types instant) (spell (target s (spells any)) (counter s)))
         (card "Test Rest" (cost {0}) (types instant) (spell (gain-life you 1)))"#;
     let mut d = tcg_harness::scenario_with(
@@ -263,7 +263,7 @@ fn caster_is_fixed_as_the_spell_is_cast() {
 #[test]
 fn a_creature_aura_token_isnt_created() {
     let src = r#"(card "Test Aura" (cost {0}) (types enchantment) (subtypes aura) (enchant creature)
-          (triggered (enters x (is this)) (gain-life you 5)))
+          (triggered (enters _ (is this)) (gain-life you 5)))
         (card "Test Image" (cost {0}) (types sorcery)
           (spell (target t (permanents (not creature)))
             (create-token-copy t :count 2 :except ((set-base-pt 3 3) (add-types creature)))))
@@ -404,7 +404,7 @@ fn syr_konrad_reads_cards() {
 #[test]
 fn mana_potential_counts_a_loop() {
     let src = r#"(card "Test Font" (cost {0}) (types artifact)
-          (activated (cost (tap)) (for-each i 3 (add-mana you (one-of W U B R G)))))
+          (activated (cost (tap)) (for-each _ 3 (add-mana you (one-of W U B R G)))))
         (card "Test Exact" (cost {X}) (types sorcery)
           (spell (target t (permanents (and creature (mana-value = x)))) (destroy t)))"#;
     let d = tcg_harness::scenario_with(
@@ -483,10 +483,10 @@ fn search_for_a_card_must_find_one() {
 #[test]
 fn copy_of_an_uncopied_clone() {
     let src = r#"(card "Test Clone" (cost {0}) (types creature) (pt 0 1)
-          (static (replace (enters h (is this)) (as-enters (may :by you
+          (static (replace (enters _ (is this)) (as-enters (may :by you
             (choose c (permanents (and creature other)) :by you) (effect :forever (affect this (copy-of c))))))))
         (card "Test Twin" (cost {0}) (types creature) (pt 0 2)
-          (static (replace (enters h (is this)) (as-enters (may :by you
+          (static (replace (enters _ (is this)) (as-enters (may :by you
             (choose c (permanents (and creature other)) :by you) (effect :forever (affect this (copy-of c))))))))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -515,13 +515,13 @@ fn copy_of_an_uncopied_clone() {
 /// battlefield, choosing in order; the entered permanent's name and counters.
 fn ego(battlefield: Vec<&'static str>, picks: &[&str]) -> (String, u32, u32) {
     let src = r#"(card "Test Clone" (cost {0}) (types creature) (pt 0 1)
-          (static (replace (enters h (is this)) (as-enters (may :by you
+          (static (replace (enters _ (is this)) (as-enters (may :by you
             (choose c (permanents (and (or creature planeswalker) other)) :by you)
             (effect :forever (affect this (copy-of c))))))))
         (card "Test Walker" (cost {0}) (types planeswalker) (subtypes jace) (loyalty 3)
           (loyalty-ability +1 (gain-life you 1)))
         (card "Test Ego" (cost {0}) (types creature) (pt 0 0)
-          (static (replace (enters h (is this)) (as-enters (may :by you
+          (static (replace (enters _ (is this)) (as-enters (may :by you
             (choose c (permanents (and (or creature planeswalker) other)) :by you)
             (effect :forever (affect this (copy-of c)
               (copy-enters-with +1/+1 2 :if creature) (copy-enters-with loyalty 2 :if planeswalker))))))))"#;

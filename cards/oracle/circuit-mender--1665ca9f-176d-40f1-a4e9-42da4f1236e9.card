@@ -5,6 +5,6 @@
   (subtypes insect)
   (pt 2 3)
   ; When this creature enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; When this creature leaves the battlefield, draw a card.
-  (triggered (moves x (is this) :from battlefield) (draw you 1)))
+  (triggered (moves _ (is this) :from battlefield) (draw you 1)))

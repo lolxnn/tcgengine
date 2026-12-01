@@ -5,5 +5,5 @@
   (subtypes zombie)
   (pt 1 1)
   ; Whenever another Zombie you control enters, put a +1/+1 counter on this creature.
-  (triggered (enters x (and (subtype zombie) other (controlled-by you)))
+  (triggered (enters _ (and (subtype zombie) other (controlled-by you)))
     (put-counters this +1/+1 1)))

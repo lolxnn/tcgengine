@@ -4,7 +4,7 @@
   (types sorcery)
   ; This spell costs {2} less to cast if you've cast another instant or sorcery spell this turn.
   (static :zone stack
-    :if (>= (this-turn (casts s (and (or instant sorcery) (not (is this))) :by you)) 1)
+    :if (>= (this-turn (casts _ (and (or instant sorcery) (not (is this))) :by you)) 1)
     (cost-reduction (is this) 2))
   ; Target creature you control gets +1/+2 until end of turn. Then it fights target creature you
   ; don't control. (Each deals damage equal to its power to the other.)

@@ -3,9 +3,9 @@
   (cost {3}{G})
   (types enchantment)
   ; When this enchantment enters, manifest dread.
-  (triggered (enters x (is this)) (manifest-dread m))
+  (triggered (enters _ (is this)) (manifest-dread))
   ; Whenever a face-down permanent you control enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
-  (triggered (enters x (and face-down (controlled-by you)))
+  (triggered (enters _ (and face-down (controlled-by you)))
     (search c you library (and land (supertype basic)) 1)
     (move c :to battlefield :tapped)
     (shuffle you)))

@@ -6,6 +6,6 @@
   ; Enchant creature
   (enchant creature)
   ; Whenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)))
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (p (players)))
     (target t (permanents (and creature (controlled-by p))))
     (move t :to hand)))

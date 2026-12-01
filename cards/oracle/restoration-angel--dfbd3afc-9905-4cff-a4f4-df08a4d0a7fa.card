@@ -9,7 +9,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you may exile target non-Angel creature you control, then return that card to the battlefield under your control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (not (subtype angel)) (controlled-by you))))
     (may :by you
       (as e (exile t))

@@ -11,4 +11,4 @@
       (let atk (permanents (and creature attacking)))
       (tap atk)
       (for-each t atk
-        (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step)))))))
+        (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step)))))))

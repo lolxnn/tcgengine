@@ -11,7 +11,7 @@
   ; Flying
   (keyword flying)
   ; Whenever one or more Sphinxes you control attack, each player mills that many cards. For each player, you may cast a card that player milled this way without paying its mana cost.
-  (triggered (one-or-more (attacks x (and (subtype sphinx) (controlled-by you))) :count n)
+  (triggered (one-or-more (attacks _ (and (subtype sphinx) (controlled-by you))) :count n)
     ; (Everyone mills first; a card that a replacement put elsewhere was still milled, 701.17.)
     (as milled (together (for-each p (players) (mill p n))))
     (for-each p (players)

@@ -4,7 +4,7 @@
   (types sorcery)
   ; Paradox — Impending Flux deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.
   (spell
-    (let n (+ 1 (this-turn (casts s (not (cast-from hand)) :by you))))
+    (let n (+ 1 (this-turn (casts _ (not (cast-from hand)) :by you))))
     (together
       (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this n c))
       (for-each p (opponents) (damage this n p))))

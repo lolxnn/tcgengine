@@ -5,5 +5,5 @@
   (subtypes construct)
   (pt 2 2)
   ; Whenever you activate an ability of an artifact or creature that isn't a mana ability, this creature gets +1/+1 until end of turn.
-  (triggered (activates a :by you :source (s (or artifact creature)))
+  (triggered (activates _ :by you :source (_ (or artifact creature)))
     (effect :end-of-turn (affect this (modify-pt 1 1)))))

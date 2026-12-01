@@ -3,7 +3,7 @@
   (cost {5})
   (types artifact)
   ; This artifact enters with three charge counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters charge 3))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge 3))))
   ; {U}{U}, {T}: Put a charge counter on this artifact.
   (activated (cost {U}{U} (tap)) (put-counters this charge 1))
   ; {2}, {T}, Remove a charge counter from this artifact: Draw a card.

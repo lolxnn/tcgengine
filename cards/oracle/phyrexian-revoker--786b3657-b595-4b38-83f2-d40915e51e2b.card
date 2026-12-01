@@ -7,7 +7,7 @@
   ; As this creature enters, choose a nonland card name.
   ; Activated abilities of sources with the chosen name can't be activated.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose-card-name n :by you :of (not land))
         (remember n))))

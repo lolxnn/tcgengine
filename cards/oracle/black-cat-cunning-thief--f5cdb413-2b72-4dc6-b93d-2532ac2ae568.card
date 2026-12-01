@@ -6,7 +6,7 @@
   (subtypes human rogue villain)
   (pt 2 3)
   ; When Black Cat enters, look at the top nine cards of target opponent's library, exile two of them face down, then put the rest on the bottom of their library in a random order. You may play the exiled cards for as long as they remain exiled. Mana of any type can be spent to cast spells this way.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target o (opponents))
     (let cs (top-of-library o 9))
     (look-at you cs)

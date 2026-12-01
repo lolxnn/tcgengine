@@ -5,7 +5,7 @@
   (subtypes giant)
   (pt 4 3)
   ; Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller.
-  (triggered (becomes-target x (is this) :by (s spell)) (damage this 2 (controller-of s)))
+  (triggered (becomes-target _ (is this) :by (s spell)) (damage this 2 (controller-of s)))
   ; Stomp {1}{R} — Instant — Adventure
   (adventure "Stomp"
     (cost {1}{R})

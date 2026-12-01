@@ -2,7 +2,7 @@
   (oracle-id "5548ff43-e5f6-4a63-8562-a2b1de06d6f5")
   (types land)
   ; When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as s (sacrifice this))
     (if (exists s)
       (reflexive (search c you library

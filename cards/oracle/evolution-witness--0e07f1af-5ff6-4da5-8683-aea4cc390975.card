@@ -7,6 +7,6 @@
   ; {1}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)
   (activated (cost {1}{G}) (adapt 2))
   ; Whenever one or more +1/+1 counters are put on this creature, return target permanent card from your graveyard to your hand.
-  (triggered (one-or-more (counters-put x (is this) :kind +1/+1))
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1))
     (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
     (move t :to hand)))

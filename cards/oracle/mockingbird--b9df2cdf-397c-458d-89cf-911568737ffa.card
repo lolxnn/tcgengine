@@ -10,7 +10,7 @@
   ; less than or equal to the amount of mana spent to cast this creature, except it's a Bird in
   ; addition to its other types and it has flying.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents (and creature (mana-value <= (mana-spent this)))) :by you)

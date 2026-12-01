@@ -5,5 +5,5 @@
   (subtypes human citizen)
   (pt 3 3)
   ; Whenever one or more other creatures you control die, put a +1/+1 counter on this creature.
-  (triggered (one-or-more (dies x (and creature other (controlled-by you))))
+  (triggered (one-or-more (dies _ (and creature other (controlled-by you))))
     (put-counters this +1/+1 1)))

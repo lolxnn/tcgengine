@@ -6,6 +6,6 @@
   (subtypes human pilot doctor)
   (pt 3 3)
   ; Whenever you put one or more +1/+1 counters on Chekov and McCoy, you may draw that many cards. Do this only once each turn.
-  (triggered (one-or-more (counters-put x (is this) :by you :kind +1/+1) :each-object :total n)
+  (triggered (one-or-more (counters-put _ (is this) :by you :kind +1/+1) :each-object :total n)
     :do-once-each-turn
     (may :by you (draw you n))))

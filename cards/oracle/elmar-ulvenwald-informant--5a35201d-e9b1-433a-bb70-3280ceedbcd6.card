@@ -8,7 +8,7 @@
   ; Haste
   (keyword haste)
   ; Whenever you cast your second spell each turn, untap target creature, then investigate.
-  (triggered (casts s any :by you) :nth 2
+  (triggered (casts _ any :by you) :nth 2
     (target t creature-permanent)
     (untap t)
     (investigate))

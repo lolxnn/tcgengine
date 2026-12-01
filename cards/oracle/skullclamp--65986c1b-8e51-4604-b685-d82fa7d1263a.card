@@ -6,7 +6,7 @@
   ; Equipped creature gets +1/-1.
   (static (affect (enchanted) (modify-pt 1 -1)))
   ; Whenever equipped creature dies, draw two cards.
-  (triggered (dies d (and creature (is (enchanted)))) (draw you 2))
+  (triggered (dies _ (and creature (is (enchanted)))) (draw you 2))
   ; Equip {1}
   (activated (cost {1}) :sorcery
     (target t (permanents (and creature (controlled-by you))))

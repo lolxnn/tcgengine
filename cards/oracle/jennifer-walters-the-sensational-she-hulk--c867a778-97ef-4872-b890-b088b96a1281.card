@@ -23,7 +23,7 @@
     (static :if (your-turn) (affect (opponents) (cant-cast any)))
     ; Whenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn.
     ; (Once for each creature dealt damage at the same time, with the damage from all its sources.)
-    (triggered (one-or-more (dealt-damage :to-object (o (and creature (controlled-by you))))
+    (triggered (one-or-more (dealt-damage :to-object (_ (and creature (controlled-by you))))
         :each-object :total n)
       :do-once-each-turn
       (target t any-target)

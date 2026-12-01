@@ -5,6 +5,6 @@
   (subtypes human ranger)
   (pt 4 4)
   ; Landfall — Whenever a land you control enters, if you don't control a Ring-bearer, the Ring tempts you.
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     :if (= (count (permanents (and (designated ring-bearer) (controlled-by you)))) 0)
     (the-ring-tempts-you)))

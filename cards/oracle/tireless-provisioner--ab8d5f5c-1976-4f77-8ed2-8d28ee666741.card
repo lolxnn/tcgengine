@@ -6,6 +6,6 @@
   (pt 3 2)
   ; Landfall — Whenever a land you control enters, create a Food token or a Treasure token.
   ; (Which one is chosen as the ability resolves, 608.2d: it isn't modal.)
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (as food (may :by you))
     (if food (create-food 1) :else (create-treasures 1))))

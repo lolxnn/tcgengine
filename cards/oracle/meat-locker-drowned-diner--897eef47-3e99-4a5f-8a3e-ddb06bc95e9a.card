@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, tap up to one target creature and put two stun counters on it.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (target t creature-permanent :up-to 1)
       (tap t)
       (put-counters t stun 2)))
@@ -14,7 +14,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, draw three cards, then discard a card.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (draw you 3)
       (choose c (cards-in you hand) :by you)
       (discard c))))

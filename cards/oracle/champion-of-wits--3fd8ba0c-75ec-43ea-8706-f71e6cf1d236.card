@@ -7,7 +7,7 @@
   ; When this creature enters, you may draw cards equal to its power. If you do, discard two cards.
   ; (Its power as the ability resolves, last known if it left; if you use the ability you discard
   ; two cards however many you drew: rulings.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (let n (power this))
       (if (> n 0) (draw you n))

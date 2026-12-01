@@ -13,5 +13,5 @@
       (add-ability (keyword first-strike))
       (add-subtypes angel)))
   ; When enchanted creature dies, return this card to its owner's hand (400.7f).
-  (triggered (dies d (and creature (is (enchanted))))
+  (triggered (dies _ (and creature (is (enchanted))))
     (move (objects graveyard (is (new-object this))) :to hand)))

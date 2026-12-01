@@ -6,7 +6,7 @@
   (subtypes human survivor)
   (pt 3 1)
   ; Pay 2 life, Sacrifice another creature: Ellie deals 2 damage to target player and gains indestructible until end of turn.
-  (activated (cost (pay-life 2) (sacrifice s (permanents (and creature other (controlled-by you)))))
+  (activated (cost (pay-life 2) (sacrifice _ (permanents (and creature other (controlled-by you)))))
     (target t (players))
     (damage this 2 t)
     (effect :end-of-turn (affect this (add-ability (keyword indestructible)))))

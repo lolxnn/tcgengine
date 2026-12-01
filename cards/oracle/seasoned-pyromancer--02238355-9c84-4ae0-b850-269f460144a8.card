@@ -5,12 +5,12 @@
   (subtypes human shaman)
   (pt 2 2)
   ; When this creature enters, discard two cards, then draw two cards. For each nonland card discarded this way, create a 1/1 red Elemental creature token.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (cards-in you hand) :by you :count 2)
     (as d (discard c))
     (draw you 2)
     (create-tokens (count (objects any (and (is d) (not land))))
       (token "Elemental" (types creature) (subtypes elemental) (colors red) (pt 1 1))))
   ; {3}{R}{R}, Exile this card from your graveyard: Create two 1/1 red Elemental creature tokens.
-  (activated (cost {3}{R}{R} (exile-from e (cards-in you graveyard (is this)))) :zone graveyard
+  (activated (cost {3}{R}{R} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
     (create-tokens 2 (token "Elemental" (types creature) (subtypes elemental) (colors red) (pt 1 1)))))

@@ -8,6 +8,6 @@
   (keyword first-strike)
   ; Landfall — Whenever a land you control enters, goad each creature target player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
   ; (Only the creatures it controls as the ability resolves: ruling.)
-  (triggered (enters x (and land (controlled-by you)))
+  (triggered (enters _ (and land (controlled-by you)))
     (target p (players))
     (for-each c (permanents (and creature (controlled-by p))) (goad c))))

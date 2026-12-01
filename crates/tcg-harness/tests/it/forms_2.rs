@@ -204,7 +204,7 @@ fn as_binds_only_what_the_verb_moved() {
     let src = format!(
         r#"{BLINK}
 (card "Test Watch" (cost {{0}}) (types enchantment)
-  (triggered (enters x (subtype bear)) (gain-life you 1)))"#
+  (triggered (enters _ (subtype bear)) (gain-life you 1)))"#
     );
     let mut d =
         game(&src, vec![side(vec!["Test Jailer", "Test Watch"], vec!["Test Blink"]), side(vec!["Test Bear"], vec![])]);
@@ -336,7 +336,7 @@ fn move_transformed_mixed() {
 #[test]
 fn move_with_counters() {
     let src = r#"(card "Test Scales" (cost {0}) (types enchantment)
-  (static (replace (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
+  (static (replace (counters-put _ (and creature (controlled-by you)) :kind +1/+1 :amount n)
     (modify (amount (+ n 1))))))
 (card "Test Raise" (cost {0}) (types sorcery)
   (spell (move (cards-in you graveyard creature) :to battlefield :with-counters +1/+1 1)))
@@ -368,7 +368,7 @@ fn move_with_counters() {
 fn move_attacking_chosen_for_each() {
     let mut d = game(
         r#"(card "Test Horn" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks x (is this)) (move (cards-in you graveyard creature) :to battlefield :attacking)))
+  (triggered (attacks _ (is this)) (move (cards-in you graveyard creature) :to battlefield :attacking)))
 (card "Test Ox" (cost {0}) (types creature) (pt 5 5))"#,
         vec![
             Spec { battlefield: vec!["Test Horn"], graveyard: vec!["Test Bear", "Test Ox"], ..Spec::default() },
@@ -405,7 +405,7 @@ fn move_attacking_chosen_for_each() {
 fn move_attacking_several_owners() {
     let mut d = game(
         r#"(card "Test Horn" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks x (is this)) (move (objects graveyard creature) :to battlefield :attacking)))
+  (triggered (attacks _ (is this)) (move (objects graveyard creature) :to battlefield :attacking)))
 (card "Test Ox" (cost {0}) (types creature) (pt 5 5))
 (card "Test Elk" (cost {0}) (types creature) (pt 4 4))"#,
         vec![
@@ -444,10 +444,10 @@ fn move_attacking_several_owners() {
 #[test]
 fn verbs_act_on_each_object_once() {
     for (body, left) in [
-        ("(as s (for-each p (players) (yield (permanents creature)))) (as e (destroy s)) (gain-life you (count e))", 0),
-        ("(as s (for-each p (players) (yield (permanents creature)))) (put-counters s +1/+1 1)", 1),
+        ("(as s (for-each _ (players) (yield (permanents creature)))) (as e (destroy s)) (gain-life you (count e))", 0),
+        ("(as s (for-each _ (players) (yield (permanents creature)))) (put-counters s +1/+1 1)", 1),
         (
-            "(as e (together (for-each p (players) (destroy (permanents creature))) (exile (permanents creature))))
+            "(as e (together (for-each _ (players) (destroy (permanents creature))) (exile (permanents creature))))
              (gain-life you (count e))",
             0,
         ),
@@ -892,7 +892,7 @@ fn token_copy_copies_only_copiable_values() {
 
 const SCALES: &str = r#"
 (card "Test Scales" (cost {0}) (types enchantment)
-  (static (replace (counters-put x creature :kind +1/+1 :amount n) (modify (amount (+ n 1))))))"#;
+  (static (replace (counters-put _ creature :kind +1/+1 :amount n) (modify (amount (+ n 1))))))"#;
 
 /// One more of each kind on each permanent and player given; what wasn't given gets none, nor does
 /// what has none.
@@ -1032,7 +1032,7 @@ fn remove_more_counters_than_there_are() {
         r#"(card "Test Rem" (cost {0}) (types sorcery)
   (spell (put-counters (permanents (subtype bear)) charge 2) (remove-counters (permanents creature) charge 5)))
 (card "Test Watch" (cost {0}) (types enchantment)
-  (triggered (counters-removed x any :kind charge :amount n) (gain-life you n)))"#,
+  (triggered (counters-removed _ any :kind charge :amount n) (gain-life you n)))"#,
         vec![side(vec!["Test Bear", "Test Wall", "Test Watch"], vec!["Test Rem"]), Spec::default()],
     );
     go(&mut d, P0, "Test Rem", &[]);
@@ -1050,7 +1050,7 @@ const SWORDS: &str = r#"
 (card "Test Large" (cost {0}) (types artifact) (subtypes equipment)
   (static (affect (enchanted) (set-base-pt 5 5)))
   (activated (cost) (target t (permanents creature)) (attach this t)))
-(card "Test Watch" (cost {0}) (types enchantment) (triggered (unattached x any) (gain-life you 1)))"#;
+(card "Test Watch" (cost {0}) (types enchantment) (triggered (unattached _ any) (gain-life you 1)))"#;
 
 /// Attaching an Equipment gives it a new timestamp: of two that set the creature's power and
 /// toughness, the one attached last wins.
@@ -1136,7 +1136,7 @@ fn damage_to_a_noncreature() {
         r#"(card "Test Zap" (cost {0}) (types sorcery)
   (spell (target t (permanents)) (as n (damage this 2 t)) (gain-life you n)))
 (card "Test Watch" (cost {0}) (types enchantment)
-  (triggered (dealt-damage :to-object (o artifact) :amount n) (gain-life you (* 10 n))))"#,
+  (triggered (dealt-damage :to-object (_ artifact) :amount n) (gain-life you (* 10 n))))"#,
         vec![side(vec!["Test Relic", "Test Watch"], vec!["Test Zap"]), Spec::default()],
     );
     let r = named(&d, "Test Relic");
@@ -1600,7 +1600,7 @@ const HIDE: &str = r#"
   (spell (as m (manifest (top-of-library you 1))) (gain-life you (count m))))
 (card "Test Cloak" (cost {0}) (types sorcery) (spell (cloak (top-of-library you 1))))
 (card "Test Spell" (cost {0}) (types instant) (spell (gain-life you 1)))
-(card "Test Peek" (cost {0}) (types enchantment) (triggered (turned-face-up x any) (gain-life you 100)))"#;
+(card "Test Peek" (cost {0}) (types enchantment) (triggered (turned-face-up _ any) (gain-life you 100)))"#;
 
 /// Turned face down: a 2/2 creature with no name, color, subtypes or abilities; counters, damage
 /// and its controller stay; turned face up it is itself again.
@@ -1641,7 +1641,7 @@ fn face_down_predicate() {
 (card "Test Bear" (cost {{0}}) (types creature) (pt 2 2))
 (card "Test Veil" (cost {{0}}) (types enchantment)
   (static (affect (permanents (and creature face-down (controlled-by you))) (modify-pt 0 1)))
-  (triggered (dies x (and creature face-down (controlled-by you))) (gain-life you 5)))
+  (triggered (dies _ (and creature face-down (controlled-by you))) (gain-life you 5)))
 (card "Test Unmask" (cost {{0}}) (types sorcery)
   (spell (target t (permanents (and creature face-down))) (destroy t)))"#
     );
@@ -1851,8 +1851,8 @@ fn keyword_action_by_whom() {
         r#"(card "Test Scry" (cost {0}) (types sorcery) (spell (for-each p (opponents) (scry p 1)) (scry you 0)))
 (card "Test Watch" (cost {0}) (types enchantment)
   (triggered (acts p (opponents) :action scry) (gain-life you 1) (lose-life p 2))
-  (triggered (acts p you :action scry) (gain-life you 100))
-  (triggered (performs c (and creature (controlled-by you)) :action juggle) (gain-life you 10)))
+  (triggered (acts you :action scry) (gain-life you 100))
+  (triggered (performs _ (and creature (controlled-by you)) :action juggle) (gain-life you 10)))
 (card "Test Juggle" (cost {0}) (types sorcery)
   (spell (target t (permanents creature)) (let p (controller-of t)) (destroy t) (keyword-action p juggle t)))"#,
         vec![
@@ -2154,7 +2154,7 @@ fn milled_cards_are_found_where_they_went() {
     let src = r#"(card "Test Dredge" (cost {0}) (types sorcery)
   (spell (as m (mill you 3)) (move (milled-cards m creature) :to hand)))
 (card "Test Rest" (cost {0}) (types enchantment)
-  (static (replace (moves x :to graveyard) (modify (to exile)))))"#;
+  (static (replace (moves _ :to graveyard) (modify (to exile)))))"#;
     for rest in [false, true] {
         let mut battlefield = vec![];
         if rest {
@@ -2277,7 +2277,7 @@ fn sacrifice_several() {
     let mut d = game(
         r#"(card "Test Edict" (cost {0}) (types sorcery) (spell (sacrifice (permanents creature))))
 (card "Test Watch" (cost {0}) (types creature) (pt 1 1)
-  (triggered (dies x (and creature (controlled-by you))) (gain-life you 1)))"#,
+  (triggered (dies _ (and creature (controlled-by you))) (gain-life you 1)))"#,
         vec![side(vec!["Test Watch"], vec!["Test Steal", "Test Edict"]), side(vec!["Test Bear", "Test Wall"], vec![])],
     );
     let b = named(&d, "Test Bear");
@@ -2293,7 +2293,7 @@ fn sacrifice_several() {
 fn tap_several() {
     let mut d = game(
         r#"(card "Test Tap" (cost {0}) (types sorcery) (spell (tap (permanents creature))))
-(card "Test Watch" (cost {0}) (types enchantment) (triggered (becomes-tapped x creature) (gain-life you 1)))"#,
+(card "Test Watch" (cost {0}) (types enchantment) (triggered (becomes-tapped _ creature) (gain-life you 1)))"#,
         vec![
             side(vec!["Test Watch", "Test Bear", "Test Wall"], vec!["Test Tap", "Test Tap"]),
             side(vec!["Test Bear"], vec![]),
@@ -2326,7 +2326,7 @@ fn monarch_leaves() {
 fn scry_a_short_library() {
     let mut d = game(
         r#"(card "Test Scry" (cost {0}) (types sorcery) (spell (scry you 3)))
-(card "Test Watch" (cost {0}) (types enchantment) (triggered (acts p you :action scry) (gain-life you 1)))"#,
+(card "Test Watch" (cost {0}) (types enchantment) (triggered (acts you :action scry) (gain-life you 1)))"#,
         vec![
             Spec {
                 battlefield: vec!["Test Watch"],

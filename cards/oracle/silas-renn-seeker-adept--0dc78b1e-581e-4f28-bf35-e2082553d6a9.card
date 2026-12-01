@@ -8,7 +8,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever Silas Renn deals combat damage to a player, choose target artifact card in your graveyard. You may cast that card this turn.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (target c (cards-in you graveyard artifact))
     (effect :end-of-turn (affect c (may-cast :from graveyard))))
   ; Partner

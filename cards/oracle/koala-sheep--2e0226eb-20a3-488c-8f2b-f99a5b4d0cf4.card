@@ -5,4 +5,4 @@
   (subtypes bear sheep)
   (pt 3 2)
   ; When this creature enters, you gain 3 life.
-  (triggered (enters x (is this)) (gain-life you 3)))
+  (triggered (enters _ (is this)) (gain-life you 3)))

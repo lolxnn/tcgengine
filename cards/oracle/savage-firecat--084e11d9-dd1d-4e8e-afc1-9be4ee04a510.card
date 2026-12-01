@@ -7,7 +7,7 @@
   ; Trample
   (keyword trample)
   ; This creature enters with seven +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 7))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 7))))
   ; Whenever you tap a land for mana, remove a +1/+1 counter from this creature.
-  (triggered (becomes-tapped l (and land (controlled-by you)) :for-mana)
+  (triggered (becomes-tapped _ (and land (controlled-by you)) :for-mana)
     (remove-counters this +1/+1 1)))

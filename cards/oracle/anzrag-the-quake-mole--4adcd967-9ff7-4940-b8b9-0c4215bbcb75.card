@@ -6,7 +6,7 @@
   (subtypes mole god)
   (pt 8 4)
   ; Whenever Anzrag becomes blocked, untap each creature you control. After this phase, there is an additional combat phase.
-  (triggered (becomes-blocked x (is this))
+  (triggered (becomes-blocked _ (is this))
     (untap (permanents (and creature (controlled-by you))))
     (additional-phases combat))
   ; {3}{R}{R}{G}{G}: Anzrag must be blocked each combat this turn if able.

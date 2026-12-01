@@ -5,4 +5,4 @@
   (subtypes construct)
   (pt 4 4)
   ; When this creature dies, add {C}{C}{C}{C}.
-  (triggered (dies x (is this)) (add-mana you {C}{C}{C}{C})))
+  (triggered (dies _ (is this)) (add-mana you {C}{C}{C}{C})))

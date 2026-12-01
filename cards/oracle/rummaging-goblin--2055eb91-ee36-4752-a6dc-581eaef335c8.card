@@ -5,4 +5,4 @@
   (subtypes goblin rogue)
   (pt 1 1)
   ; {T}, Discard a card: Draw a card.
-  (activated (cost (tap) (discard d (cards-in you hand))) (draw you 1)))
+  (activated (cost (tap) (discard _ (cards-in you hand))) (draw you 1)))

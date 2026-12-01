@@ -10,7 +10,7 @@
   ; When enchanted creature dies, return this card to the battlefield at the beginning of the next end step.
   ; (Only if it's still in the graveyard then; it enchants what its controller chooses as it
   ; enters, else it stays there, 303.4f, 303.4g.)
-  (triggered (dies d (and creature (is (enchanted))))
+  (triggered (dies _ (and creature (is (enchanted))))
     (let aura (new-object this))
     (delayed (step-begins end)
       :once

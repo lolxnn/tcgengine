@@ -10,5 +10,5 @@
   ; Noncreature spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell (not creature) (controlled-by you)) 1))
   ; As long as you've cast two or more noncreature spells this turn, Lyse Hext has double strike.
-  (static :if (>= (this-turn (casts s (not creature) :by you)) 2)
+  (static :if (>= (this-turn (casts _ (not creature) :by you)) 2)
     (affect this (add-ability (keyword double-strike)))))

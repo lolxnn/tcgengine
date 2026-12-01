@@ -7,6 +7,6 @@
   ; {X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {X}{X}{G}) (monstrosity x))
   ; When this creature becomes monstrous, create X X/X green Hydra creature tokens.
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (let n (designation-value this monstrous))
     (create-tokens n (token "Hydra" (types creature) (subtypes hydra) (colors green)) :pt (n n))))

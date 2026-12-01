@@ -5,6 +5,6 @@
   (subtypes weird)
   (pt 1 3)
   ; When this creature enters, if {R} was spent to cast it, it deals 2 damage to any target.
-  (triggered (enters x (is this)) :if (>= (mana-spent this red) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this red) 1)
     (target t any-target)
     (damage this 2 t)))

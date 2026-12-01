@@ -7,6 +7,6 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, you gain 3 life.
-  (triggered (enters x (is this)) (gain-life you 3))
+  (triggered (enters _ (is this)) (gain-life you 3))
   ; Plot {3}{G}
   (keyword plot (cost {3}{G})))

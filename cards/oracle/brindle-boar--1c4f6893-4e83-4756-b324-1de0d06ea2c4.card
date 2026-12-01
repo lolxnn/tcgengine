@@ -5,4 +5,4 @@
   (subtypes boar)
   (pt 2 2)
   ; Sacrifice this creature: You gain 4 life.
-  (activated (cost (sacrifice s (permanents (is this)))) (gain-life you 4)))
+  (activated (cost (sacrifice _ (permanents (is this)))) (gain-life you 4)))

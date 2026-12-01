@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, each opponent sacrifices a nontoken creature of their choice.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (together
       (for-each p (opponents)
         (choose c (permanents (and creature (not token) (controlled-by p))) :by p)

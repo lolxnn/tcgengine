@@ -8,8 +8,8 @@
   ; First strike
   (keyword first-strike)
   ; Whenever Alesha attacks, put a +1/+1 counter on it.
-  (triggered (attacks x (is this)) (put-counters this +1/+1 1))
+  (triggered (attacks _ (is this)) (put-counters this +1/+1 1))
   ; Raid — At the beginning of your end step, if you attacked this turn, return target creature card with mana value less than or equal to Alesha's power from your graveyard to the battlefield.
-  (triggered (step-begins end :of you) :if (> (this-turn (attacks a (controlled-by you))) 0)
+  (triggered (step-begins end :of you) :if (> (this-turn (attacks _ (controlled-by you))) 0)
     (target t (cards-in you graveyard (and creature (mana-value <= (power this)))))
     (move t :to battlefield)))

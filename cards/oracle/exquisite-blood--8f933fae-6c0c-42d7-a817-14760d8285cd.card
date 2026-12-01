@@ -3,4 +3,4 @@
   (cost {4}{B})
   (types enchantment)
   ; Whenever an opponent loses life, you gain that much life.
-  (triggered (loses-life q (opponents) :amount n) (gain-life you n)))
+  (triggered (loses-life (opponents) :amount n) (gain-life you n)))

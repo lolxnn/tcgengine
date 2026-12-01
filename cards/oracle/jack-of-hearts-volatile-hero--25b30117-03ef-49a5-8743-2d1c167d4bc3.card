@@ -9,7 +9,7 @@
   (keyword flying)
   (keyword haste)
   ; When Jack of Hearts dies, he deals damage equal to his power to each creature.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (let n (power this))
     (together (for-each c (permanents creature) (damage this n c))))
   ; Power-up — {4}{R}{R}: Discard your hand, then draw three cards. Put two +1/+1 counters on Jack of Hearts. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)

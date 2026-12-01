@@ -5,5 +5,5 @@
   ; Permanents enter tapped this turn.
   ; Draw a card.
   (spell
-    (effect :end-of-turn (replace (enters h any) (modify tapped)))
+    (effect :end-of-turn (replace (enters _ any) (modify tapped)))
     (draw you 1)))

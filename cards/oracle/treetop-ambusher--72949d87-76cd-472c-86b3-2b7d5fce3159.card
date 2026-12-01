@@ -7,6 +7,6 @@
   ; Dash {1}{G}
   (keyword dash {1}{G})
   ; Whenever this creature attacks, target creature you control gets +1/+1 until end of turn.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 1 1)))))

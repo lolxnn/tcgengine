@@ -8,7 +8,7 @@
     (create-tokens 2
       (token "Merfolk Wizard" (types creature) (subtypes merfolk wizard) (colors blue) (pt 1 1))))
   ; Tap four untapped Merfolk you control: Return this card from your graveyard to your hand.
-  (activated (cost (tap-untapped s (permanents (and (subtype merfolk) (controlled-by you)))
+  (activated (cost (tap-untapped _ (permanents (and (subtype merfolk) (controlled-by you)))
         :count 4))
     :zone graveyard
     (move this :to hand)))

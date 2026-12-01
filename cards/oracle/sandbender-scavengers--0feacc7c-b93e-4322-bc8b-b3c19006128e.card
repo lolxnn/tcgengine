@@ -5,9 +5,9 @@
   (subtypes human rogue)
   (pt 1 1)
   ; Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
-  (triggered (sacrificed s (and other (controlled-by you))) (put-counters this +1/+1 1))
+  (triggered (sacrificed _ (and other (controlled-by you))) (put-counters this +1/+1 1))
   ; When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (may :by you
       (as m (exile (new-object this)))
       (if (exists m)

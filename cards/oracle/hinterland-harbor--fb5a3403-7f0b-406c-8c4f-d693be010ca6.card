@@ -3,7 +3,7 @@
   (types land)
   ; This land enters tapped unless you control a Forest or an Island.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and (or (subtype forest) (subtype island)) (controlled-by you)))))
       (modify tapped)))
   ; {T}: Add {G} or {U}.

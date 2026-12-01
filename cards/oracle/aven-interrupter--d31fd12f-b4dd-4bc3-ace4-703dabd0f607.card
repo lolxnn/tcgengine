@@ -9,7 +9,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, exile target spell. It becomes plotted. (Its owner may cast it as a sorcery on a later turn without paying its mana cost.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (spells))
     (as e (move t :to exile))
     (plot e))

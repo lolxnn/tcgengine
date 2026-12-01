@@ -5,7 +5,7 @@
   (subtypes wurm spirit)
   (pt 2 0)
   ; This creature enters with four +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 4))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 4))))
   ; If damage would be dealt to this creature, prevent that damage. Remove a +1/+1 counter from
   ; this creature.
-  (static (prevent (dealt-damage :to-object (o (is this))) :then (remove-counters this +1/+1 1))))
+  (static (prevent (dealt-damage :to-object (_ (is this))) :then (remove-counters this +1/+1 1))))

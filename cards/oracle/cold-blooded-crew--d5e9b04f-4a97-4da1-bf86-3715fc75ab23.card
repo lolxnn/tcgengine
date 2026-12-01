@@ -5,7 +5,7 @@
   (subtypes gorn warrior)
   (pt 4 4)
   ; When this creature enters, put two +1/+1 counters on target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents creature))
     (put-counters t +1/+1 2))
   ; This creature can't be blocked by creatures with power 2 or less.

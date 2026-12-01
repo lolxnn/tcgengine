@@ -3,5 +3,5 @@
   (cost {1}{B})
   (types enchantment)
   ; Discard two cards: Create a 2/2 black Zombie creature token.
-  (activated (cost (discard c (cards-in you hand) :count 2))
+  (activated (cost (discard _ (cards-in you hand) :count 2))
     (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

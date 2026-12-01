@@ -21,4 +21,4 @@
         (pt 6 6)
         (keyword flying)
         (keyword haste)
-        (triggered (dies x (is this)) (create-treasures 14))))))
+        (triggered (dies _ (is this)) (create-treasures 14))))))

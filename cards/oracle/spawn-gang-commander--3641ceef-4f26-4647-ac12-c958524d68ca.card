@@ -7,14 +7,14 @@
   ; Devoid (This card has no color.)
   (keyword devoid)
   ; When you cast this spell, create three 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (create-tokens 3
       (token "Eldrazi Spawn"
         (types creature)
         (subtypes eldrazi spawn)
         (pt 0 1)
-        (activated (cost (sacrifice s (permanents (is this)))) (add-mana you {C})))))
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))
   ; {1}{C}, Sacrifice an Eldrazi: This creature deals 2 damage to any target.
-  (activated (cost {1}{C} (sacrifice e (permanents (and (subtype eldrazi) (controlled-by you)))))
+  (activated (cost {1}{C} (sacrifice _ (permanents (and (subtype eldrazi) (controlled-by you)))))
     (target t any-target)
     (damage this 2 t)))

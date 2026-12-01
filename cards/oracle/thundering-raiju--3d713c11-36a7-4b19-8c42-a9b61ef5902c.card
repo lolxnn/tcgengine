@@ -7,7 +7,7 @@
   ; Haste
   (keyword haste)
   ; Whenever this creature attacks, put a +1/+1 counter on target creature you control. Then this creature deals X damage to each opponent, where X is the number of modified creatures you control other than this creature.
-  (triggered (attacks a (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t +1/+1 1)
     (let n (count (permanents (and creature modified other (controlled-by you)))))

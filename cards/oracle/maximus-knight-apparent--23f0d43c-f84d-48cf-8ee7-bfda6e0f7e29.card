@@ -8,12 +8,12 @@
   ; Trample
   (keyword trample)
   ; When Maximus enters, you may search your library for an Equipment card with mana value 2, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library (and (subtype equipment) (mana-value = 2)) 1)
       (reveal c)
       (move c :to hand)
       (shuffle you)))
   ; {1}, Sacrifice an artifact: You get {E}{E} (two energy counters).
-  (activated (cost {1} (sacrifice s (permanents (and artifact (controlled-by you)))))
+  (activated (cost {1} (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (put-counters you energy 2)))

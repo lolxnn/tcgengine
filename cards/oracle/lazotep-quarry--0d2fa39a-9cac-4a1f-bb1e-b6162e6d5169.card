@@ -5,11 +5,11 @@
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {T}, Sacrifice a creature: Add one mana of any color.
-  (activated (cost (tap) (sacrifice s (permanents (and creature (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and creature (controlled-by you)))))
     (add-mana you (one-of W U B R G)))
   ; {X}{2}, {T}, Sacrifice a Desert: Exile target creature card with mana value X from your graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie. Activate only as a sorcery.
   (activated (cost {X}{2} (tap)
-      (sacrifice s (permanents (and (subtype desert) (controlled-by you)))))
+      (sacrifice _ (permanents (and (subtype desert) (controlled-by you)))))
     :sorcery
     (target t (cards-in you graveyard (and creature (mana-value = x))))
     (as e (exile t))

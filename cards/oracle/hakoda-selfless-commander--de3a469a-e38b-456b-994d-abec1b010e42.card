@@ -12,7 +12,7 @@
   ; You may cast Ally spells from the top of your library.
   (static (affect you (cast-from-top (subtype ally))))
   ; Sacrifice Hakoda: Creatures you control get +0/+5 and gain indestructible until end of turn.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (effect :end-of-turn
       (affect (permanents (and creature (controlled-by you)))
         (modify-pt 0 5)

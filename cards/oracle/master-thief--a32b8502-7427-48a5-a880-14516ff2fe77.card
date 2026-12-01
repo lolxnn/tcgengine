@@ -5,6 +5,6 @@
   (subtypes human rogue)
   (pt 2 2)
   ; When this creature enters, gain control of target artifact for as long as you control this creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents artifact))
     (effect (:while (holds this (controlled-by you))) (affect t (control you)))))

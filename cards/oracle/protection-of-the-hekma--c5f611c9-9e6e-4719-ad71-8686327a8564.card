@@ -4,4 +4,4 @@
   (types enchantment)
   ; If a source an opponent controls would deal damage to you, prevent 1 of that damage.
   (static
-    (prevent (dealt-damage :source (d (controlled-by (opponents))) :to-player (p you)) :amount 1)))
+    (prevent (dealt-damage :source (_ (controlled-by (opponents))) :to-player (_ you)) :amount 1)))

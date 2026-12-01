@@ -10,10 +10,10 @@
   ; Whenever this creature attacks, if defending player has more cards in hand than you, exile the top card of their library. During any turn you attacked with a Rogue, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.
   ; (The permission is a rule, judged as the game goes on, 611.2c. An attack counts whatever
   ; became of the Rogue since, ruling.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     :if (> (count (cards-in (defending-player) hand)) (count (cards-in you hand)))
     (as e (exile (top-of-library (defending-player) 1)))
     (effect :forever
-      (affect (when (>= (this-turn (attacks a (and (subtype rogue) (controlled-by you)))) 1) e)
+      (affect (when (>= (this-turn (attacks _ (and (subtype rogue) (controlled-by you)))) 1) e)
         (may-cast :from exile)
         (spend-mana-as any-color)))))

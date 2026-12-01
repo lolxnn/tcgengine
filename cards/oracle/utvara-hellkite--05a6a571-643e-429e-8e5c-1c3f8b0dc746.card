@@ -7,6 +7,6 @@
   ; Flying
   (keyword flying)
   ; Whenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.
-  (triggered (attacks x (and (subtype dragon) (controlled-by you)))
+  (triggered (attacks _ (and (subtype dragon) (controlled-by you)))
     (create-tokens 1
       (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 6 6) (keyword flying)))))

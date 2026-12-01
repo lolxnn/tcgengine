@@ -10,7 +10,7 @@
   (keyword paradigm)
   (spell
     (as ex (exile (library-until you :total-mana-value 4)))
-    (for-each i (objects exile (and (is ex) (not land)))
+    (for-each _ (objects exile (and (is ex) (not land)))
       (choose c (objects exile (and (is ex) (not land) (as-spell any))) :by you :up-to 1)
       (for-each o c (play-free o :as-spell any)))
     (paradigm)))

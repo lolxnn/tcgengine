@@ -8,7 +8,7 @@
   (keyword vigilance)
   ; When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.
   ; (One shuffle, after both searches, if there was at least one.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     :if (some-player q (opponents)
       (> (count (permanents (and land (controlled-by q))))
         (count (permanents (and land (controlled-by you))))))

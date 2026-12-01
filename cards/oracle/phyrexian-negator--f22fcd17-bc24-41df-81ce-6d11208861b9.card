@@ -7,6 +7,6 @@
   ; Trample
   (keyword trample)
   ; Whenever this creature is dealt damage, sacrifice that many permanents.
-  (triggered (dealt-damage :to-object (o (is this)) :amount n)
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n)
     (choose c (permanents (controlled-by you)) :by you :count n)
     (sacrifice c)))

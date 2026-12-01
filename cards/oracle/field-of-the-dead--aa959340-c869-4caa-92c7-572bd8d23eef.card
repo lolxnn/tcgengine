@@ -2,10 +2,10 @@
   (oracle-id "aa959340-c869-4caa-92c7-572bd8d23eef")
   (types land)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; Whenever this land or another land you control enters, if you control seven or more lands with different names, create a 2/2 black Zombie creature token.
-  (triggered (enters x (or (is this) (and land (controlled-by you))))
+  (triggered (enters _ (or (is this) (and land (controlled-by you))))
     :if (>= (names-among (permanents (and land (controlled-by you)))) 7)
     (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

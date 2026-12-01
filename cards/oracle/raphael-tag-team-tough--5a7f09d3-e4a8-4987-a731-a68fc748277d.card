@@ -8,6 +8,6 @@
   ; Menace (This creature can't be blocked except by two or more creatures.)
   (keyword menace)
   ; Whenever Raphael deals combat damage to a player for the first time each turn, untap all attacking creatures. After this combat phase, there is an additional combat phase.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat) :nth 1
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) :nth 1
     (untap (permanents (and creature attacking)))
     (additional-phases combat)))

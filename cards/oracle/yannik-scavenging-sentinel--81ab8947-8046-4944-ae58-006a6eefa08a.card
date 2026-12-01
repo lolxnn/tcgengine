@@ -10,7 +10,7 @@
   ; Vigilance
   (keyword vigilance)
   ; When Yannik enters, exile another creature you control until Yannik leaves the battlefield. When you do, distribute X +1/+1 counters among any number of target creatures, where X is the exiled creature's power.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (permanents (and creature other (controlled-by you))) :by you)
     (let n (power c))
     (as e (exile-until c))

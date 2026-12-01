@@ -7,6 +7,6 @@
   ; Indestructible (Damage and effects that say "destroy" don't destroy this creature.)
   (keyword indestructible)
   ; Whenever this creature attacks, put a +1/+1 counter on it.
-  (triggered (attacks x (is this)) (put-counters this +1/+1 1))
+  (triggered (attacks _ (is this)) (put-counters this +1/+1 1))
   ; Whenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.
-  (triggered (dies x (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))
+  (triggered (dies _ (and creature (dealt-damage-by this))) (put-counters this +1/+1 1)))

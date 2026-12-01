@@ -5,6 +5,6 @@
   ; Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)
   (keyword multikicker {2})
   ; This artifact enters with a charge counter on it for each time it was kicked.
-  (static (replace (enters h (is this)) (modify (with-counters charge (times-kicked)))))
+  (static (replace (enters _ (is this)) (modify (with-counters charge (times-kicked)))))
   ; {T}: Add {C} for each charge counter on this artifact.
   (activated (cost (tap)) (add-mana you {C} :times (counters this charge))))

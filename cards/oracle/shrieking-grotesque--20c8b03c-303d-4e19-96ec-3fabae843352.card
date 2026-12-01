@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, if {B} was spent to cast it, target player discards a card.
-  (triggered (enters x (is this)) :if (>= (mana-spent this black) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this black) 1)
     (target p (players))
     (choose d (cards-in p hand) :by p)
     (discard d)))

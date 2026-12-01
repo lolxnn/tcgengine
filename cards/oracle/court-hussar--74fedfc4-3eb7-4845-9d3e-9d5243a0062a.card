@@ -7,7 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; When this creature enters, look at the top three cards of your library, then put one of them into your hand and the rest on the bottom of your library in any order.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (let top (top-of-library you 3))
     (look-at you top)
     (choose c top :by you :hidden)
@@ -17,4 +17,4 @@
     (move order :to library :position bottom))
   ; When this creature enters, sacrifice it unless {W} was spent to cast it.
   ; (Ruling: if it entered without being cast, no mana was spent: it is sacrificed.)
-  (triggered (enters x (is this)) (if (= (mana-spent this white) 0) (sacrifice this))))
+  (triggered (enters _ (is this)) (if (= (mana-spent this white) 0) (sacrifice this))))

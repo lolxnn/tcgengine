@@ -5,6 +5,6 @@
   (subtypes human artificer)
   (pt 1 2)
   ; {U}, {T}, Return an artifact you control to its owner's hand: You may put an artifact card from your hand onto the battlefield.
-  (activated (cost {U} (tap) (return-to-hand r (permanents (and artifact (controlled-by you)))))
+  (activated (cost {U} (tap) (return-to-hand _ (permanents (and artifact (controlled-by you)))))
     (choose c (cards-in you hand artifact) :by you :up-to 1)
     (move c :to battlefield)))

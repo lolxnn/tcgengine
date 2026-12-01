@@ -7,5 +7,5 @@
   ; Flying (This creature can't be blocked except by creatures with flying or reach.)
   (keyword flying)
   ; When this creature attacks or blocks, sacrifice it at end of combat.
-  (triggered (attacks x (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this)))
-  (triggered (blocks x (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this))))
+  (triggered (attacks _ (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this)))
+  (triggered (blocks _ (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this))))

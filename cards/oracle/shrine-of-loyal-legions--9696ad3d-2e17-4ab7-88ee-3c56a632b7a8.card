@@ -5,7 +5,7 @@
   ; At the beginning of your upkeep and whenever you cast a white spell, put a charge counter on this artifact.
   ; {3}, {T}, Sacrifice this artifact: Create a 1/1 colorless Phyrexian Myr artifact creature token for each charge counter on this artifact.
   (triggered (step-begins upkeep :of you) (put-counters this charge 1))
-  (triggered (casts s (color white) :by you) (put-counters this charge 1))
+  (triggered (casts _ (color white) :by you) (put-counters this charge 1))
   (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
     (create-tokens (counters s charge)
       (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))

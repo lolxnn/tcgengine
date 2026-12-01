@@ -4,7 +4,7 @@
   (types land)
   ; Rivendell enters tapped unless you control a legendary creature.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (not (exists (permanents (and creature (supertype legendary) (controlled-by you)))))
       (modify tapped)))
   ; {T}: Add {U}.

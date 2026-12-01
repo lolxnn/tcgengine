@@ -7,7 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever this creature attacks while saddled, it gets +1/+2 and gains flying until end of turn.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (effect :end-of-turn (affect this (modify-pt 1 2) (add-ability (keyword flying)))))
   ; Saddle 3
   (keyword saddle 3))

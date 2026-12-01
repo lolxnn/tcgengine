@@ -13,8 +13,8 @@
     (affect (permanents (and creature (not (controlled-by you))))
       (modify-pt (- 0 (counters it slime)) (- 0 (counters it slime)))))
   ; Whenever a creature you don't control with a slime counter on it dies, create a 1/1 black Slug creature token.
-  (triggered (dies x (and creature (not (controlled-by you)) (counters slime >= 1)))
+  (triggered (dies _ (and creature (not (controlled-by you)) (counters slime >= 1)))
     (create-tokens 1 (token "Slug" (types creature) (subtypes slug) (colors black) (pt 1 1))))
   ; {U}{B}, Sacrifice a Slug: Draw a card.
-  (activated (cost {U}{B} (sacrifice s (permanents (and (subtype slug) (controlled-by you)))))
+  (activated (cost {U}{B} (sacrifice _ (permanents (and (subtype slug) (controlled-by you)))))
     (draw you 1)))

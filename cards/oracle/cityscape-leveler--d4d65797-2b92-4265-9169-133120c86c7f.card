@@ -9,7 +9,7 @@
   ; When you cast this spell and whenever this creature attacks, destroy up to one target nonland permanent. Its controller creates a tapped Powerstone token.
   ; (111.10h Powerstone: a colorless Powerstone artifact token with "{T}: Add {C}. This mana can't
   ; be spent to cast a nonartifact spell." Tapped is this effect's, not the token's.)
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target ts (permanents (not land)) :up-to 1)
     (for-each t ts
       (let p (controller-of t))
@@ -20,7 +20,7 @@
           (subtypes powerstone)
           (activated (cost (tap)) (add-mana you {C} :only (not (and spell (not artifact))))))
         :tapped :under p)))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target ts (permanents (not land)) :up-to 1)
     (for-each t ts
       (let p (controller-of t))

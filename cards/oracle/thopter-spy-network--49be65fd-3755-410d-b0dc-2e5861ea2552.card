@@ -8,8 +8,8 @@
     (create-tokens 1
       (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
   ; Whenever one or more artifact creatures you control deal combat damage to a player, draw a card.
-  (triggered (one-or-more (dealt-damage :source (s (and artifact creature (controlled-by you)))
-        :to-player (p (players))
+  (triggered (one-or-more (dealt-damage :source (_ (and artifact creature (controlled-by you)))
+        :to-player (_ (players))
         :combat)
       :each-player)
     (draw you 1)))

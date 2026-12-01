@@ -7,6 +7,6 @@
   ; Bushido 1
   (keyword bushido 1)
   ; When this creature enters, you may tap target creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent)
     (may :by you (tap t))))

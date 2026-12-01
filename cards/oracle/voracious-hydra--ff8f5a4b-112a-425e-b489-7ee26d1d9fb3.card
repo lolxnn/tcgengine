@@ -7,11 +7,11 @@
   ; Trample
   (keyword trample)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; When this creature enters, choose one —
   ; • Double the number of +1/+1 counters on this creature.
   ; • This creature fights target creature you don't control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose-one (mode (double-counters this +1/+1))
       (mode
         (target t (permanents (and creature (not (controlled-by you)))))

@@ -8,5 +8,5 @@
   (keyword flying)
   ; If a source would deal damage to this creature, prevent that damage. The source's controller draws cards equal to the damage prevented this way.
   (static
-    (prevent (dealt-damage :source (s any) :to-object (o (is this)))
+    (prevent (dealt-damage :source (s any) :to-object (_ (is this)))
       :then (draw (controller-of s) prevented))))

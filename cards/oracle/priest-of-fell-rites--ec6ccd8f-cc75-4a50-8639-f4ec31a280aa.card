@@ -5,7 +5,7 @@
   (subtypes human warlock)
   (pt 2 2)
   ; {T}, Pay 3 life, Sacrifice this creature: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.
-  (activated (cost (tap) (pay-life 3) (sacrifice s (permanents (is this)))) :sorcery
+  (activated (cost (tap) (pay-life 3) (sacrifice _ (permanents (is this)))) :sorcery
     (target t (cards-in you graveyard creature))
     (move t :to battlefield))
   ; Unearth {3}{W}{B} ({3}{W}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)

@@ -8,7 +8,7 @@
   ; Ghost of Ramirez DePietro can't be blocked by creatures with toughness 3 or greater.
   (static (affect this (block-restriction (not (toughness >= 3)))))
   ; Whenever Ghost of Ramirez DePietro deals combat damage to a player, choose up to one target card in a graveyard that was discarded or put there from a library this turn. Put that card into its owner's hand.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (target c
       (cards-in (players)
         graveyard

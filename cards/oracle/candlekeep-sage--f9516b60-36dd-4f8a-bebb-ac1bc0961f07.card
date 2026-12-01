@@ -8,5 +8,5 @@
   ; (Granted as two abilities, one per event: one event never matches both.)
   (static
     (affect (permanents (and creature commander (owned-by you)))
-      (add-ability (triggered (enters x (is this)) (draw you 1)))
-      (add-ability (triggered (moves x (is this) :from battlefield) (draw you 1))))))
+      (add-ability (triggered (enters _ (is this)) (draw you 1)))
+      (add-ability (triggered (moves _ (is this) :from battlefield) (draw you 1))))))

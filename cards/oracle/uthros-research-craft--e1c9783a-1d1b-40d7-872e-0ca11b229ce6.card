@@ -8,7 +8,7 @@
   ; 3+ | Whenever you cast an artifact spell, draw a card. Put a charge counter on this Spacecraft.
   (static :if (>= (counters this charge) 3)
     (affect this
-      (add-ability (triggered (casts s artifact :by you) (draw you 1) (put-counters this charge 1)))))
+      (add-ability (triggered (casts _ artifact :by you) (draw you 1) (put-counters this charge 1)))))
   ; 12+ | Flying
   ; This Spacecraft gets +1/+0 for each artifact you control.
   ; [0/8]

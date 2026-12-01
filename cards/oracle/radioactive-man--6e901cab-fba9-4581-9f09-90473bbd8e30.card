@@ -8,5 +8,5 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever Radioactive Man deals combat damage to a player, that player loses half their life, rounded up.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
     (lose-life p (/ (+ (life p) 1) 2))))

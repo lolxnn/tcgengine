@@ -5,7 +5,7 @@
   (subtypes horse mount)
   (pt 3 3)
   ; Whenever this creature attacks while saddled, untap it and put a +1/+1 counter on it.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (untap this)
     (put-counters this +1/+1 1))
   ; Saddle 1

@@ -10,4 +10,4 @@
   ; Vigilance
   (keyword vigilance)
   ; Eukrasia — Whenever you cast your second spell each turn, draw a card.
-  (triggered (casts s (controlled-by you)) :nth 2 (draw you 1)))
+  (triggered (casts _ (controlled-by you)) :nth 2 (draw you 1)))

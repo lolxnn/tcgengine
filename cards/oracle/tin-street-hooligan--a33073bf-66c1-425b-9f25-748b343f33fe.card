@@ -5,6 +5,6 @@
   (subtypes goblin rogue)
   (pt 2 1)
   ; When this creature enters, if {G} was spent to cast it, destroy target artifact.
-  (triggered (enters x (is this)) :if (>= (mana-spent this green) 1)
+  (triggered (enters _ (is this)) :if (>= (mana-spent this green) 1)
     (target t (permanents artifact))
     (destroy t)))

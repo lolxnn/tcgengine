@@ -8,4 +8,4 @@
   ; Creatures you control have haste.
   ; Creatures your opponents control enter tapped.
   (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
-  (static (replace (enters h (and creature (controlled-by (opponents)))) (modify tapped))))
+  (static (replace (enters _ (and creature (controlled-by (opponents)))) (modify tapped))))

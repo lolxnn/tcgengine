@@ -6,4 +6,4 @@
   ; Morbid — Brimstone Volley deals 5 damage instead if a creature died this turn.
   (spell
     (target t any-target)
-    (if (> (this-turn (dies x creature)) 0) (damage this 5 t) :else (damage this 3 t))))
+    (if (> (this-turn (dies _ creature)) 0) (damage this 5 t) :else (damage this 3 t))))

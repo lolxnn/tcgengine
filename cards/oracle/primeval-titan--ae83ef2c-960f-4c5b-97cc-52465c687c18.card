@@ -7,12 +7,12 @@
   ; Trample
   ; Whenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.
   (keyword trample)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (may :by you
       (search c you library land 2)
       (move c :to battlefield :tapped)
       (shuffle you)))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (may :by you
       (search c you library land 2)
       (move c :to battlefield :tapped)

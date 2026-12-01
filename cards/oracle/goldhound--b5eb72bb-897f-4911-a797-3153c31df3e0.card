@@ -9,4 +9,4 @@
   ; Menace (This creature can't be blocked except by two or more creatures.)
   (keyword menace)
   ; {T}, Sacrifice this creature: Add one mana of any color.
-  (activated (cost (tap) (sacrifice s (permanents (is this)))) (add-mana you (one-of W U B R G))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G))))

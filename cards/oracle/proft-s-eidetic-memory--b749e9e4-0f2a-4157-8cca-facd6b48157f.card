@@ -4,7 +4,7 @@
   (supertypes legendary)
   (types enchantment)
   ; When Proft's Eidetic Memory enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; You have no maximum hand size.
   (static (affect you (no-max-hand-size)))
   ; At the beginning of combat on your turn, if you've drawn more than one card this turn, put X +1/+1 counters on target creature you control, where X is the number of cards you've drawn this turn minus one.

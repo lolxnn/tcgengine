@@ -9,6 +9,6 @@
   (triggered (attacks x (and creature (controlled-by you) (power <= 2)))
     (effect :end-of-turn (affect x (add-ability (keyword skulk)))))
   ; Whenever a creature with power 4 or greater attacks you, its controller loses 2 life and you gain 2 life.
-  (triggered (attacks x (and creature (power >= 4)) :defender (p you))
+  (triggered (attacks x (and creature (power >= 4)) :defender (_ you))
     (lose-life (controller-of x) 2)
     (gain-life you 2)))

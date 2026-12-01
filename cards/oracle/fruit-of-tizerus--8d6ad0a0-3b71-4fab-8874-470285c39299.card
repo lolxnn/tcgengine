@@ -7,4 +7,4 @@
     (target p (players))
     (lose-life p 2))
   ; Escape—{3}{B}, Exile three other cards from your graveyard.
-  (keyword escape (cost {3}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 3))))
+  (keyword escape (cost {3}{B} (exile-from _ (cards-in you graveyard (not (is this))) :count 3))))

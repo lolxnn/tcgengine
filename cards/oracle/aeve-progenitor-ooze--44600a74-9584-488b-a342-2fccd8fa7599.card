@@ -12,6 +12,6 @@
   (static :if (holds this token) (affect this (remove-supertypes legendary)))
   ; Aeve enters with a +1/+1 counter on it for each other Ooze you control.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (modify (with-counters +1/+1
           (count (permanents (and (subtype ooze) (controlled-by you) other))))))))

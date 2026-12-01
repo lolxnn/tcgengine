@@ -3,9 +3,9 @@
   (cost {3}{G})
   (types enchantment)
   ; When this enchantment enters, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (search c you library (and land (supertype basic)) 2)
     (move c :to battlefield :tapped)
     (shuffle you))
   ; When a Dragon you control enters, return this enchantment to its owner's hand.
-  (triggered (enters x (and (subtype dragon) (controlled-by you))) (move this :to hand)))
+  (triggered (enters _ (and (subtype dragon) (controlled-by you))) (move this :to hand)))

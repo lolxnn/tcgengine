@@ -5,4 +5,4 @@
   (subtypes zombie warrior)
   (pt 1 4)
   ; When this creature enters, mill four cards.
-  (triggered (enters x (is this)) (mill you 4)))
+  (triggered (enters _ (is this)) (mill you 4)))

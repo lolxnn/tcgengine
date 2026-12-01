@@ -8,7 +8,7 @@
   ; (701.23: a search of a hidden zone may find nothing; you are the one searching.)
   (spell
     (target p (opponents))
-    (if (some-player q (can-search you) true)
+    (if (some-player _ (can-search you) true)
       (choose c (cards-in p library creature) :by you :up-to 1 :hidden)
       (move c :to battlefield :under you))
     (shuffle p)))

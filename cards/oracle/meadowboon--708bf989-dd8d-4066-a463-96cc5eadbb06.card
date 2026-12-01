@@ -5,7 +5,7 @@
   (subtypes elemental)
   (pt 3 3)
   ; When this creature leaves the battlefield, put a +1/+1 counter on each creature target player controls.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (target p (players))
     (put-counters (permanents (and creature (controlled-by p))) +1/+1 1))
   ; Evoke {3}{W}

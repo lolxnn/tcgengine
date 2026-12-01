@@ -5,7 +5,7 @@
   ; {2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and exile it. Then that player shuffles. Until the beginning of your next upkeep, you may play that card. At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.
   ; (Until your next turn is the same span: no player can play a card during the untap step,
   ; 502.4. A played card has left exile and is a new object, 400.7.)
-  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
     (target o (opponents))
     (search-of c you o library any 1)
     (as e (exile c))

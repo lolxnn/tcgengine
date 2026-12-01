@@ -9,7 +9,7 @@
   ; When this creature becomes monstrous, creatures without flying your opponents control can't block this turn.
   ; (611.2c: "can't block" changes the rules, so it also applies to creatures that lose flying or
   ; arrive later this turn, as the ruling says.)
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (effect :end-of-turn
       (affect (permanents (and creature (not (has flying)) (controlled-by (opponents))))
         (cant-block)))))

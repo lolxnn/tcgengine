@@ -8,7 +8,7 @@
   ; Flying
   (keyword flying)
   ; When Kokusho dies, each opponent loses 5 life. You gain life equal to the life lost this way.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (let before (sum-over p (opponents) (life p)))
     (together (for-each p (opponents) (lose-life p 5)))
     (gain-life you (- before (sum-over p (opponents) (life p))))))

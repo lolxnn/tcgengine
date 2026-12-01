@@ -5,7 +5,7 @@
   (subtypes spirit)
   (pt 1 1)
   ; Whenever a creature is exiled from the battlefield, put a +1/+1 counter on this creature.
-  (triggered (moves x creature :from battlefield :to exile) (put-counters this +1/+1 1))
+  (triggered (moves _ creature :from battlefield :to exile) (put-counters this +1/+1 1))
   ; At the beginning of your end step, you may exile another target creature you control, then return that card to the battlefield under its owner's control.
   ; (A token exiled this way ceases to exist and doesn't return.)
   (triggered (step-begins end :of you)

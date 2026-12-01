@@ -8,7 +8,7 @@
   (keyword deathtouch)
   ; When this creature dies, you may search your library for a Curse card, put it onto the
   ; battlefield attached to target player, then shuffle.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (target t (players))
     (may :by you
       (search c you library (subtype curse) 1)

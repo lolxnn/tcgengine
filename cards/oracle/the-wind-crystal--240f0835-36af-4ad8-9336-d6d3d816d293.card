@@ -6,7 +6,7 @@
   ; White spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell (color white) (controlled-by you)) 1))
   ; If you would gain life, you gain twice that much life instead.
-  (static (replace (gains-life p you :amount n) (modify (amount (* 2 n)))))
+  (static (replace (gains-life you :amount n) (modify (amount (* 2 n)))))
   ; {4}{W}{W}, {T}: Creatures you control gain flying and lifelink until end of turn.
   (activated (cost {4}{W}{W} (tap))
     (effect :end-of-turn

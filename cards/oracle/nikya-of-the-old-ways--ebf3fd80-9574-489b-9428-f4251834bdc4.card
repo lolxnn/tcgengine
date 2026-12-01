@@ -8,4 +8,4 @@
   ; You can't cast noncreature spells.
   (static (affect you (cant-cast (not creature))))
   ; Whenever you tap a land for mana, add one mana of any type that land produced.
-  (triggered (becomes-tapped x land :for-mana :by (p you)) (add-mana you (one-of-tapped-for x))))
+  (triggered (becomes-tapped x land :for-mana :by (_ you)) (add-mana you (one-of-tapped-for x))))

@@ -7,7 +7,7 @@
   (activated (cost (tap))
     (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))))
   (activated (cost (tap)
-      (tap-untapped c (permanents (and (subtype myr) (controlled-by you))) :count 5))
+      (tap-untapped _ (permanents (and (subtype myr) (controlled-by you))) :count 5))
     (search m you library (and creature (subtype myr)) 1)
     (move m :to battlefield)
     (shuffle you)))

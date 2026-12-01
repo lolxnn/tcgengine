@@ -12,5 +12,5 @@
   (activated (cost {X}) :once-each-turn
     (together
       (for-each p (players)
-        (if (> (this-turn (dealt-damage :source (s (is this)) :to-player (q p) :combat)) 0)
+        (if (> (this-turn (dealt-damage :source (_ (is this)) :to-player (_ p) :combat)) 0)
           (destroy (permanents (and (not land) (mana-value = x) (controlled-by p)))))))))

@@ -5,4 +5,4 @@
   (subtypes beast)
   (pt 5 5)
   ; Whenever an artifact is put into a graveyard from the battlefield, you may gain 5 life.
-  (triggered (moves x artifact :from battlefield :to graveyard) (may :by you (gain-life you 5))))
+  (triggered (moves _ artifact :from battlefield :to graveyard) (may :by you (gain-life you 5))))

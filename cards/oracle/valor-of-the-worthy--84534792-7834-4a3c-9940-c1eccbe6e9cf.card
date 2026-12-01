@@ -8,6 +8,6 @@
   ; Enchanted creature gets +1/+1.
   (static (affect (enchanted) (modify-pt 1 1)))
   ; When enchanted creature leaves the battlefield, create a 1/1 white Spirit creature token with flying.
-  (triggered (moves x (is (enchanted)) :from battlefield)
+  (triggered (moves _ (is (enchanted)) :from battlefield)
     (create-tokens 1
       (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

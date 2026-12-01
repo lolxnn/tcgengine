@@ -7,5 +7,5 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, draw a card for each other Dinosaur you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (draw you (count (permanents (and (subtype dinosaur) other (controlled-by you)))))))

@@ -6,7 +6,7 @@
   (subtypes human scientist)
   (pt 2 3)
   ; Whenever you cast an artifact spell, you get {E} (an energy counter).
-  (triggered (casts s artifact :by you) (put-counters you energy 1))
+  (triggered (casts _ artifact :by you) (put-counters you energy 1))
   ; {T}, Pay {E}: Target creature gets +1/+0 and gains trample and haste until end of turn.
   (activated (cost (tap) (pay-energy 1))
     (target t creature-permanent)

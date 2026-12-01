@@ -3,7 +3,7 @@
   (cost {1}{U}{U})
   (types enchantment)
   ; When this enchantment enters, you become the monarch.
-  (triggered (enters x (is this)) (become-monarch you))
+  (triggered (enters _ (is this)) (become-monarch you))
   ; At the beginning of your upkeep, any number of target players each mill two cards. If you're the monarch, each of those players mills ten cards instead.
   (triggered (step-begins upkeep :of you)
     (target ps (players) :any-number)

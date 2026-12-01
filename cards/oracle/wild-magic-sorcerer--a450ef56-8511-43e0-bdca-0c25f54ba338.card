@@ -7,5 +7,5 @@
   ; The first spell you cast from exile each turn has cascade. (When you cast your first spell from exile, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
   ; (The ability matters only as the spell becomes cast: it's then among this turn's casts from
   ; exile, and the first if it's the only one.)
-  (static :if (<= (this-turn (casts s any :by you :from exile)) 1)
+  (static :if (<= (this-turn (casts _ any :by you :from exile)) 1)
     (affect (spells (and (controlled-by you) (cast-from exile))) (add-ability (keyword cascade)))))

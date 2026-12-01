@@ -7,7 +7,7 @@
   ; This creature can't be blocked.
   (static (affect this (unblockable)))
   ; Threshold — Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (draw you 1)
     (if (< (count (cards-in you graveyard any)) 7)
       (choose d (cards-in you hand) :by you :hidden)

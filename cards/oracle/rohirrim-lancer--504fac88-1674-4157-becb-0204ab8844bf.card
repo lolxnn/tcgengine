@@ -7,4 +7,4 @@
   ; Menace (This creature can't be blocked except by two or more creatures.)
   (keyword menace)
   ; When this creature dies, the Ring tempts you.
-  (triggered (dies x (is this)) (the-ring-tempts-you)))
+  (triggered (dies _ (is this)) (the-ring-tempts-you)))

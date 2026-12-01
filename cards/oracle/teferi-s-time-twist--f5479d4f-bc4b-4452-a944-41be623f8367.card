@@ -10,5 +10,5 @@
     (as e (exile t))
     (delayed (step-begins end) :once
       (effect (:next-time)
-        (replace (enters h (and (is e) creature)) (modify (with-counters +1/+1 1))))
+        (replace (enters _ (and (is e) creature)) (modify (with-counters +1/+1 1))))
       (move e :to battlefield))))

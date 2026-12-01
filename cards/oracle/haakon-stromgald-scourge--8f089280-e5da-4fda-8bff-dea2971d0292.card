@@ -13,4 +13,4 @@
   ; As long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.
   (static (affect (cards-in you graveyard (subtype knight)) (may-cast :from graveyard)))
   ; When Haakon dies, you lose 2 life.
-  (triggered (dies x (is this)) (lose-life you 2)))
+  (triggered (dies _ (is this)) (lose-life you 2)))

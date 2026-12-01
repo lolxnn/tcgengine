@@ -5,7 +5,7 @@
   (subtypes avatar)
   ; As this creature enters, exile an instant or sorcery card from your graveyard.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose c (cards-in you graveyard (or instant sorcery)) :by you)
         (exile-linked c))))
@@ -14,6 +14,6 @@
     (affect this (cda-pt (sum-over c (linked) (mana-value c)) (sum-over c (linked) (mana-value c)))))
   ; Whenever this creature deals combat damage, you may sacrifice it. If you do, you may cast the exiled card without paying its mana cost.
   ; (Once however many things it damages, ruling 2018-12-07.)
-  (triggered (one-or-more (dealt-damage :source (s (is this)) :combat))
-    (as paid (pay (cost (sacrifice s (permanents (is this)))) :by you :optional))
+  (triggered (one-or-more (dealt-damage :source (_ (is this)) :combat))
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
     (if paid (for-each c (linked) (may :by you (play-free c))))))

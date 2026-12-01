@@ -7,7 +7,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever this creature attacks while saddled, put a +1/+1 counter on target creature that saddled it this turn.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (target t (permanents (and creature (is (saddlers this)))))
     (put-counters t +1/+1 1))
   ; Saddle 3

@@ -8,7 +8,7 @@
   ; Backup 1
   ; Whenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn.
   (backup 1
-    (triggered (attacks x (is this))
+    (triggered (attacks _ (is this))
       (target t creature-permanent)
       (double-counters t +1/+1)
       (effect :end-of-turn (affect t (block-restriction (not (power <= 2))))))))

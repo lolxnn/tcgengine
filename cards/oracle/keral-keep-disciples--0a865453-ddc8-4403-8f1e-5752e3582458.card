@@ -5,5 +5,5 @@
   (subtypes human monk)
   (pt 4 3)
   ; Whenever you activate a loyalty ability of a Chandra planeswalker, this creature deals 1 damage to each opponent.
-  (triggered (activates a :by you :source (s (and planeswalker (subtype chandra))) :loyalty)
+  (triggered (activates _ :by you :source (_ (and planeswalker (subtype chandra))) :loyalty)
     (together (for-each p (opponents) (damage this 1 p)))))

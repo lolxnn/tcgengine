@@ -11,13 +11,13 @@
   ; Search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
   ; Your next turn is found as its untap step begins; if that turn ends without an end step,
   ; the token stays, 725.1.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as tok
       (create-tokens 1
         (token "Lander"
           (types artifact)
           (subtypes lander)
-          (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+          (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
             (search c you library (and land (supertype basic)) 1)
             (move c :to battlefield :tapped)
             (shuffle you)))))

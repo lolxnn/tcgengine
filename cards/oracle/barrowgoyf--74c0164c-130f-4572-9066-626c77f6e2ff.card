@@ -12,7 +12,7 @@
       (cda-pt (card-types-among (cards-in (players) graveyard))
         (+ (card-types-among (cards-in (players) graveyard)) 1))))
   ; Whenever this creature deals combat damage to a player, you may mill that many cards. If you do, you may put a creature card from among them into your hand.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
     (may :by you
       (as m (mill you n))
       (choose c (milled-cards m creature) :by you :up-to 1)

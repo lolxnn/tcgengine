@@ -15,7 +15,7 @@
     :if (or (> (life-gained-this-turn you) 0) (> (life-lost-this-turn you) 0))
     (target p (opponents))
     (as sacrificed
-      (pay (cost (sacrifice s (permanents (and (not land) (controlled-by p))))) :by p :optional))
+      (pay (cost (sacrifice _ (permanents (and (not land) (controlled-by p))))) :by p :optional))
     (if (not sacrificed)
-      (as discarded (pay (cost (discard d (cards-in p hand))) :by p :optional))
+      (as discarded (pay (cost (discard _ (cards-in p hand))) :by p :optional))
       (if (not discarded) (lose-life p 3)))))

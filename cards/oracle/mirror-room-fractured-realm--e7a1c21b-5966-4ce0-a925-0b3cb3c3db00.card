@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, create a token that's a copy of target creature you control, except it's a Reflection in addition to its other creature types.
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (target t (permanents (and creature (controlled-by you))))
       (create-token-copy t :except ((add-subtypes reflection)))))
   (half "Fractured Realm"

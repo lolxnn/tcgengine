@@ -8,8 +8,8 @@
   (keyword flying)
   ; When this creature enters, you may exile up to three other target creatures from the battlefield and/or creature cards from graveyards.
   ; (Targets are chosen as it triggers; "you may" is decided on resolution: ruling.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (union (permanents (and creature other)) (objects graveyard creature)) :up-to 3)
     (may :by you (exile-linked t)))
   ; When this creature leaves the battlefield, return the exiled cards to their owners' hands.
-  (triggered (moves x (is this) :from battlefield) (move (linked) :to hand)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to hand)))

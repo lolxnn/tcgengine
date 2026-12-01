@@ -5,7 +5,7 @@
   ; Whenever you lose life for the first time each turn, you get {E}. (You get an energy counter. Damage causes loss of life.)
   (triggered (loses-life you) :nth 1 (put-counters you energy 1))
   ; Pay {E}{E}, Sacrifice this enchantment: Each opponent loses 3 life. You gain life equal to the life lost this way.
-  (activated (cost (pay-energy 2) (sacrifice s (permanents (is this))))
+  (activated (cost (pay-energy 2) (sacrifice _ (permanents (is this))))
     (let before (sum-over p (opponents) (life p)))
     (together (for-each p (opponents) (lose-life p 3)))
     (gain-life you (- before (sum-over p (opponents) (life p))))))

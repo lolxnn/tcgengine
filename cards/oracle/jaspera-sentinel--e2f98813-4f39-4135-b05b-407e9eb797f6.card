@@ -7,5 +7,5 @@
   ; Reach
   (keyword reach)
   ; {T}, Tap an untapped creature you control: Add one mana of any color.
-  (activated (cost (tap) (tap-untapped c (permanents (and creature (controlled-by you)))))
+  (activated (cost (tap) (tap-untapped _ (permanents (and creature (controlled-by you)))))
     (add-mana you (one-of W U B R G))))

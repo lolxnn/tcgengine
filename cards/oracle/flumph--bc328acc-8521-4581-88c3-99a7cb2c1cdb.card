@@ -9,6 +9,6 @@
   (keyword flying)
   ; Whenever this creature is dealt damage, you and target opponent each draw a card.
   ; (Once for damage from several sources at once: ruling, 603.2c. In turn order, 121.2c.)
-  (triggered (one-or-more (dealt-damage :to-object (o (is this))))
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
     (target p (opponents))
     (together (for-each q (except (players) (except (opponents) p)) (draw q 1)))))

@@ -5,13 +5,13 @@
   (subtypes equipment)
   ; If equipped creature would deal combat damage, it deals double that damage instead.
   (static
-    (replace (dealt-damage :source (s (is (enchanted))) :combat :amount n)
+    (replace (dealt-damage :source (_ (is (enchanted))) :combat :amount n)
       (modify (amount (* 2 n)))))
   ; If another creature would deal combat damage to equipped creature, it deals double that
   ; damage to equipped creature instead.
   (static
-    (replace (dealt-damage :source (s (and creature (not (is (enchanted)))))
-        :to-object (o (is (enchanted)))
+    (replace (dealt-damage :source (_ (and creature (not (is (enchanted)))))
+        :to-object (_ (is (enchanted)))
         :combat :amount n)
       (modify (amount (* 2 n)))))
   ; Equip {2}

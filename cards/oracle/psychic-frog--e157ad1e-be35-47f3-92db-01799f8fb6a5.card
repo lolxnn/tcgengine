@@ -5,12 +5,12 @@
   (subtypes frog)
   (pt 1 2)
   ; Whenever this creature deals combat damage to a player or planeswalker, draw a card.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players))
-      :to-object (o planeswalker)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
+      :to-object (_ planeswalker)
       :combat)
     (draw you 1))
   ; Discard a card: Put a +1/+1 counter on this creature.
-  (activated (cost (discard d (cards-in you hand))) (put-counters this +1/+1 1))
+  (activated (cost (discard _ (cards-in you hand))) (put-counters this +1/+1 1))
   ; Exile three cards from your graveyard: This creature gains flying until end of turn.
-  (activated (cost (exile-from e (cards-in you graveyard) :count 3))
+  (activated (cost (exile-from _ (cards-in you graveyard) :count 3))
     (effect :end-of-turn (affect this (add-ability (keyword flying))))))

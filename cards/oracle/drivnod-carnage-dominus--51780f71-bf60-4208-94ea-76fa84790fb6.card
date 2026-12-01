@@ -6,7 +6,7 @@
   (subtypes phyrexian horror)
   (pt 8 3)
   ; If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
-  (static (trigger-mod (dies x creature) :of (permanents (controlled-by you)) (additional 1)))
+  (static (trigger-mod (dies _ creature) :of (permanents (controlled-by you)) (additional 1)))
   ; {B/P}{B/P}, Exile three creature cards from your graveyard: Put an indestructible counter on Drivnod. ({B/P} can be paid with either {B} or 2 life.)
-  (activated (cost {B/P}{B/P} (exile-from c (cards-in you graveyard creature) :count 3))
+  (activated (cost {B/P}{B/P} (exile-from _ (cards-in you graveyard creature) :count 3))
     (put-counters this indestructible 1)))

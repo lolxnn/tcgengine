@@ -7,8 +7,8 @@
   ; Flying
   (keyword flying)
   ; Whenever you gain life, put a +1/+1 counter on this creature.
-  (triggered (gains-life p you) (put-counters this +1/+1 1))
+  (triggered (gains-life you) (put-counters this +1/+1 1))
   ; Whenever you put one or more +1/+1 counters on this creature, draw a card. This ability triggers
   ; only once each turn.
-  (triggered (one-or-more (counters-put x (is this) :by you :kind +1/+1)) :once-each-turn
+  (triggered (one-or-more (counters-put _ (is this) :by you :kind +1/+1)) :once-each-turn
     (draw you 1)))

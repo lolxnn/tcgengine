@@ -5,7 +5,7 @@
   (subtypes scorpion demon)
   (pt 4 5)
   ; When this creature enters, put two -1/-1 counters on target creature you control.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature (controlled-by you))))
     (put-counters t -1/-1 2))
   ; When this creature dies, you may put a -1/-1 counter on target creature for each -1/-1 counter

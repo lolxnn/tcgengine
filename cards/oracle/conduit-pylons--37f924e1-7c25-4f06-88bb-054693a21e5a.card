@@ -3,7 +3,7 @@
   (types land)
   (subtypes desert)
   ; When this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
-  (triggered (enters x (is this)) (surveil you 1))
+  (triggered (enters _ (is this)) (surveil you 1))
   ; {T}: Add {C}.
   (activated (cost (tap)) (add-mana you {C}))
   ; {1}, {T}: Add one mana of any color.

@@ -6,6 +6,6 @@
   (subtypes halfling rogue)
   (pt 2 1)
   ; Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token.
-  (triggered (casts s any :by (players)) :nth 2
+  (triggered (casts _ any :by (players)) :nth 2
     (lose-life you 1)
     (create-treasures 1)))

@@ -5,4 +5,4 @@
   (subtypes human knight)
   (pt 4 3)
   ; When this creature enters, the Ring tempts you.
-  (triggered (enters x (is this)) (the-ring-tempts-you)))
+  (triggered (enters _ (is this)) (the-ring-tempts-you)))

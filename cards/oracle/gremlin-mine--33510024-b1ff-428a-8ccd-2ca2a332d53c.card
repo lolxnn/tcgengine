@@ -7,7 +7,7 @@
   (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
     (target t (permanents (and artifact creature)))
     (damage s 4 t))
-  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
     (target t (permanents (and artifact (not creature))))
     (choose-number n :by you :max 4)
     (remove-counters t charge n)))

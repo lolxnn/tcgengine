@@ -5,6 +5,6 @@
   (subtypes human scout)
   (pt 3 2)
   ; Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
-  (triggered (enters x (and land (controlled-by you))) (investigate))
+  (triggered (enters _ (and land (controlled-by you))) (investigate))
   ; Whenever you sacrifice a Clue, put a +1/+1 counter on this creature.
-  (triggered (sacrificed s (and (subtype clue) (controlled-by you))) (put-counters this +1/+1 1)))
+  (triggered (sacrificed _ (and (subtype clue) (controlled-by you))) (put-counters this +1/+1 1)))

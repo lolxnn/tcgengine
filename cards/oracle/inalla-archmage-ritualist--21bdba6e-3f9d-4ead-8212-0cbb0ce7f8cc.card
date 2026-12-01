@@ -22,6 +22,6 @@
       (effect :forever (affect t (add-ability (keyword haste))))
       (delayed (step-begins end) :once (exile t))))
   ; Tap five untapped Wizards you control: Target player loses 7 life.
-  (activated (cost (tap-untapped w (permanents (and (subtype wizard) (controlled-by you))) :count 5))
+  (activated (cost (tap-untapped _ (permanents (and (subtype wizard) (controlled-by you))) :count 5))
     (target p (players))
     (lose-life p 7)))

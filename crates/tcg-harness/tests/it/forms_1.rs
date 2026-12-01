@@ -241,7 +241,7 @@ fn add_supertypes_legendary() {
 }
 
 const CHOOSER: &str = r#"(card "Test Chooser" (cost {0}) (types enchantment)
-  (static (replace (enters h (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
   (static (affect (permanents (and creature (controlled-by you))) (add-subtype-value (chosen)))))"#;
 
 /// `add-subtype-value (chosen)` adds the chosen type to your creatures only, keeping their types,
@@ -625,7 +625,7 @@ fn activated_abilities_of_includes_keywords() {
 #[test]
 fn abilities_of_kind() {
     let src = r#"(card "Test Model" (cost {1}) (types creature) (pt 1 1) (keyword flying)
-  (triggered (attacks x (is this)) (gain-life you 3)) (activated (cost (tap)) (gain-life you 1)))
+  (triggered (attacks _ (is this)) (gain-life you 3)) (activated (cost (tap)) (gain-life you 1)))
 (card "Test Mimic" (cost {1}) (types creature) (pt 1 1)
   (static (affect this (abilities-of (permanents (name "Test Model")) :kind triggered))))"#;
     let mut d = game(src, vec![side(&["Test Model", "Test Mimic"], &[]), Spec::default()]);
@@ -1203,7 +1203,7 @@ fn toxic_value_cases() {
 (card "Test Pinger" (cost {{1}}) (types creature) (pt 1 1) (keyword toxic 2)
   (activated (cost (tap)) (target p (players)) (damage this 1 p)))
 (card "Test Fog" (cost {{0}}) (types enchantment)
-  (static (prevent (dealt-damage :to-player (p you)))))"#
+  (static (prevent (dealt-damage :to-player (_ you)))))"#
     );
     let bf = ["Test Viper", "Test Viper", "Test Plague", "Test Twice", "Test Pinger"];
     let mut d = game(&src, vec![side(&bf, &[]), side(&["Test Jace"], &[]), Spec::default()]);
@@ -1255,7 +1255,7 @@ const SHROUD: &str = r#"(card "Test Bear" (cost {1}{G}) (types creature) (pt 2 2
 (card "Test Veil" (cost {1}) (types creature) (pt 2 2) (keyword shroud))
 (card "Test Holy" (cost {1}) (types creature) (pt 2 2) (static (affect this (protection (color red)))))
 (card "Test Bomb" (cost {R}) (types creature) (pt 1 1)
-  (triggered (moves x (is this) :from battlefield :to graveyard)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
     (target t (permanents creature)) (damage this 1 t)))
 (card "Test Kill" (cost {0}) (types sorcery)
   (spell (target t (permanents (name "Test Bomb"))) (destroy t)))
@@ -1357,7 +1357,7 @@ fn optional_cost_paid_and_copied() {
     let src = r#"(card "Test Rock" (cost {0}) (types artifact))
 (card "Test Boost" (cost {0}) (types sorcery)
   (static :zone stack (affect this
-    (optional-cost (cost (sacrifice s (permanents (and artifact (controlled-by you))))) :as boost)))
+    (optional-cost (cost (sacrifice _ (permanents (and artifact (controlled-by you))))) :as boost)))
   (spell (if (holds this (cast-via boost)) (gain-life you 5) :else (gain-life you 1))))
 (card "Test Twin" (cost {0}) (types instant) (spell (target s (spells sorcery)) (copy-spell s)))"#;
     for (rock, pay, life) in [(true, true, 30), (true, false, 22), (false, false, 22)] {
@@ -1399,7 +1399,7 @@ fn optional_cost_paid_and_copied() {
 fn optional_cost_unpayable_is_rewound() {
     let src = r#"(card "Test Boost" (cost {0}) (types sorcery)
   (static :zone stack (affect this
-    (optional-cost (cost (sacrifice s (permanents (and artifact (controlled-by you))))) :as boost)))
+    (optional-cost (cost (sacrifice _ (permanents (and artifact (controlled-by you))))) :as boost)))
   (spell (if (holds this (cast-via boost)) (gain-life you 5) :else (gain-life you 1))))"#;
     let mut d = game(src, vec![side(&[], &["Test Boost"]), Spec::default()]);
     let before = hand(&d, 0);
@@ -1457,7 +1457,7 @@ fn cant_sacrifice_for_costs() {
     let src = r#"(card "Test Bear" (cost {1}{G}) (types creature) (pt 2 2))
 (card "Test Angel" (cost {0}) (types enchantment) (static (affect (players) (cant-sacrifice-for-costs creature))))
 (card "Test Altar" (cost {0}) (types artifact)
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) (gain-life you 1)))
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) (gain-life you 1)))
 (card "Test Edict" (cost {0}) (types sorcery)
   (spell (choose c (permanents (and creature (controlled-by you))) :by you) (sacrifice c)))"#;
     for angel in [false, true] {
@@ -1549,7 +1549,7 @@ const SHIELD: &str = r#"(card "Test Holy" (cost {W}) (types creature) (pt 2 9) (
 (card "Test Truth" (cost {0}) (types sorcery)
   (spell (effect :end-of-turn (affect (players) (damage-cant-be-prevented)))))
 (card "Test Shield" (cost {0}) (types sorcery)
-  (spell (effect (:next-time) (prevent (dealt-damage :to-object (o (name "Test Holy"))) :amount 3))))
+  (spell (effect (:next-time) (prevent (dealt-damage :to-object (_ (name "Test Holy"))) :amount 3))))
 (card "Test Sweep" (cost {0}) (types sorcery) (colors red) (spell (for-each c (permanents creature) (damage this 1 c))))
 (card "Test Grey" (cost {0}) (types sorcery) (spell (for-each c (permanents creature) (damage this 2 c))))"#;
 

@@ -6,7 +6,7 @@
   (subtypes equipment)
   ; Whenever equipped creature deals combat damage, put two charge counters on Umezawa's Jitte.
   ; (One trigger per combat damage step, however many things it damages.)
-  (triggered (one-or-more (dealt-damage :source (s (is (enchanted))) :combat))
+  (triggered (one-or-more (dealt-damage :source (_ (is (enchanted))) :combat))
     (put-counters this charge 2))
   ; Remove a charge counter from Umezawa's Jitte: Choose one —
   ; • Equipped creature gets +2/+2 until end of turn.

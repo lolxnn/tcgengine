@@ -6,7 +6,7 @@
   (pt 5 8)
   ; When you cast this spell, target opponent exiles the top four cards of their library, then you may put any number of land cards that player owns from exile onto the battlefield under your control.
   ; (Ruling: any land cards that player owns in exile, however they were exiled; face-down cards have no characteristics, 406.3a.)
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target o (opponents))
     (exile (top-of-library o 4))
     (let lands (objects exile (and land (owned-by o))))

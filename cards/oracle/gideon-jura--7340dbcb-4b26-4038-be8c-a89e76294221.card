@@ -18,4 +18,4 @@
   (loyalty-ability 0
     (effect :end-of-turn
       (affect this (add-types creature) (add-subtypes human soldier) (set-base-pt 6 6)))
-    (effect :end-of-turn (prevent (dealt-damage :to-object (o (is this)))))))
+    (effect :end-of-turn (prevent (dealt-damage :to-object (_ (is this)))))))

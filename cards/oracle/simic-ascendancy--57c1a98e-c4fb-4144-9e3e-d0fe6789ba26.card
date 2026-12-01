@@ -8,7 +8,7 @@
     (put-counters t +1/+1 1))
   ; Whenever one or more +1/+1 counters are put on a creature you control, put that many growth counters on this enchantment.
   ; (One event for each creature, with the number put on it.)
-  (triggered (counters-put x (and creature (controlled-by you)) :kind +1/+1 :amount n)
+  (triggered (counters-put _ (and creature (controlled-by you)) :kind +1/+1 :amount n)
     (put-counters this growth n))
   ; At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the game.
   (triggered (step-begins upkeep :of you) :if (>= (counters this growth) 20) (win-game you)))

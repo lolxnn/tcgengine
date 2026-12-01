@@ -4,7 +4,7 @@
   (types artifact)
   (subtypes spacecraft)
   ; When this Spacecraft enters, destroy target noncreature permanent. Then this Spacecraft deals 4 damage to each creature.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (not creature)))
     (destroy t)
     (together (for-each c (permanents creature) (damage this 4 c))))

@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (as r (roll-die you 20))
     (draw you r)
     (effect :forever (affect you (no-max-hand-size)))))

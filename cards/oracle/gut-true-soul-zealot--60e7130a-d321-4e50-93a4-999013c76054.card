@@ -6,9 +6,9 @@
   (subtypes goblin shaman)
   (pt 2 2)
   ; Whenever you attack, you may sacrifice another creature or an artifact. If you do, create a 4/1 black Skeleton creature token with menace that's tapped and attacking.
-  (triggered (one-or-more (attacks x (controlled-by you)))
+  (triggered (one-or-more (attacks _ (controlled-by you)))
     (as paid
-      (pay (cost (sacrifice s
+      (pay (cost (sacrifice _
             (permanents (and (or (and creature other) artifact) (controlled-by you)))))
         :by you :optional))
     (if paid

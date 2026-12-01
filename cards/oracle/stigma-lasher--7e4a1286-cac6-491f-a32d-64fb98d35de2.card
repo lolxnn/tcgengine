@@ -7,5 +7,5 @@
   ; Wither
   (keyword wither)
   ; Whenever this creature deals damage to a player, that player can't gain life for the rest of the game.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)))
     (effect :forever (affect p (cant-gain-life)))))

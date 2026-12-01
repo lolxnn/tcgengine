@@ -14,7 +14,7 @@
   ; Sacrifice another Serpent: Choose one —
   ; • Tap target permanent. Its activated abilities can't be activated this turn.
   ; • Koma gains indestructible until end of turn.
-  (activated (cost (sacrifice s (permanents (and (subtype serpent) other (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (subtype serpent) other (controlled-by you)))))
     (choose-one (mode
         (target t (permanents))
         (tap t)

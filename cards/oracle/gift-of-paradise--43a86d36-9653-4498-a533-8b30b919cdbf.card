@@ -6,7 +6,7 @@
   ; Enchant land
   (enchant land)
   ; When this Aura enters, you gain 3 life.
-  (triggered (enters x (is this)) (gain-life you 3))
+  (triggered (enters _ (is this)) (gain-life you 3))
   ; Enchanted land has "{T}: Add two mana of any one color."
   (static
     (affect (enchanted)

@@ -7,7 +7,7 @@
   ; Skulk (This creature can't be blocked by creatures with greater power.)
   (keyword skulk)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; At the beginning of your upkeep, if this creature has one or more +1/+1 counters on it, you may remove a +1/+1 counter from it. If you do, draw a card.
   (triggered (step-begins upkeep :of you) :if (>= (counters this +1/+1) 1)
     (as paid (pay (cost (remove-counters +1/+1 1)) :by you :optional))

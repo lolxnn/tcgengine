@@ -17,8 +17,8 @@
   ; Sacrifice a Swamp and a Forest: Return this card from your graveyard to your hand.
   ; (Two permanents, even if one is both: ruling. The cost can't be paid with fewer, 118.3: the
   ; condition only keeps it from being offered then.)
-  (activated (cost (sacrifice a (permanents (and (subtype swamp) (controlled-by you))))
-      (sacrifice b (permanents (and (subtype forest) (controlled-by you)))))
+  (activated (cost (sacrifice _ (permanents (and (subtype swamp) (controlled-by you))))
+      (sacrifice _ (permanents (and (subtype forest) (controlled-by you)))))
     :zone graveyard
     :if (>= (count (permanents (and (or (subtype swamp) (subtype forest)) (controlled-by you)))) 2)
     (move this :to hand)))

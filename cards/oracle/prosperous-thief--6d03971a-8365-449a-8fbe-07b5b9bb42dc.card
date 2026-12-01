@@ -8,8 +8,8 @@
   (keyword ninjutsu {1}{U})
   ; Whenever one or more Ninja or Rogue creatures you control deal combat damage to a player, create a Treasure token.
   (triggered (one-or-more (dealt-damage
-        :source (s (and creature (or (subtype ninja) (subtype rogue)) (controlled-by you)))
-        :to-player (p (players))
+        :source (_ (and creature (or (subtype ninja) (subtype rogue)) (controlled-by you)))
+        :to-player (_ (players))
         :combat)
       :each-player)
     (create-treasures 1)))

@@ -5,6 +5,6 @@
   (subtypes giant)
   (pt 3 4)
   ; When this creature enters, tap all nonwhite creatures.
-  (triggered (enters x (is this)) (tap (permanents (and creature (not (color white))))))
+  (triggered (enters _ (is this)) (tap (permanents (and creature (not (color white))))))
   ; Suspend 5—{W}
   (keyword suspend 5 (cost {W})))

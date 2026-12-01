@@ -7,4 +7,4 @@
   ; Shadow (This creature can block or be blocked by only creatures with shadow.)
   (keyword shadow)
   ; When this creature leaves the battlefield, draw a card.
-  (triggered (moves x (is this) :from battlefield) (draw you 1)))
+  (triggered (moves _ (is this) :from battlefield) (draw you 1)))

@@ -13,5 +13,5 @@
       (may :by (controller-of x) (draw (controller-of x) 1))))
   ; {G}, {T}: Add X mana in any combination of colors, where X is the greatest power among creatures you control.
   (activated (cost {G} (tap))
-    (for-each i (max-over c (permanents (and creature (controlled-by you))) (power c))
+    (for-each _ (max-over c (permanents (and creature (controlled-by you))) (power c))
       (add-mana you (one-of W U B R G)))))

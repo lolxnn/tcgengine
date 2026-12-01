@@ -6,6 +6,6 @@
   ; Black creature spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell creature (color black) (controlled-by you)) 1))
   ; Whenever you cast a creature spell, each opponent loses 1 life and you gain 1 life.
-  (triggered (casts s creature :by you)
+  (triggered (casts _ creature :by you)
     (together (for-each p (opponents) (lose-life p 1)))
     (gain-life you 1)))

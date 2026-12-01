@@ -8,11 +8,11 @@
   (keyword deathtouch)
   (keyword haste)
   ; When this creature enters, exile up to one other target creature you control until this creature leaves the battlefield.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature other (controlled-by you))) :up-to 1)
     (exile-until t))
   ; Whenever this creature attacks, for each opponent, create a tapped token that's a copy of the exiled card attacking that opponent. At the beginning of your next end step, sacrifice those tokens.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as ts
       (together
         (for-each o (opponents) (for-each e (linked) (create-token-copy e :tapped :attacks o)))))

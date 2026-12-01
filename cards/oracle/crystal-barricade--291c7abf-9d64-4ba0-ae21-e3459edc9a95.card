@@ -10,4 +10,4 @@
   (static (affect you (hexproof)))
   ; Prevent all noncombat damage that would be dealt to other creatures you control.
   (static
-    (prevent (dealt-damage :to-object (o (and creature other (controlled-by you))) :noncombat))))
+    (prevent (dealt-damage :to-object (_ (and creature other (controlled-by you))) :noncombat))))

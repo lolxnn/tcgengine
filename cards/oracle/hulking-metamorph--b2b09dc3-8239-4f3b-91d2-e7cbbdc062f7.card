@@ -10,7 +10,7 @@
   ; (Its printed 7/7, or 3/3 if it was cast prototyped, rulings 2022-10-14: only a prototyped
   ; Hulking Metamorph has mana value 4 as it enters, 719.3b.)
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents (and (or artifact creature) (controlled-by you))) :by you)

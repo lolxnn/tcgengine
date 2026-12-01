@@ -5,13 +5,13 @@
   (subtypes ox)
   (pt 4 2)
   ; When this creature enters, discard your hand, then draw three cards.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (discard (cards-in you hand))
     (draw you 3))
   ; Escape—{R}{R}, Exile eight other cards from your graveyard.
-  (keyword escape (cost {R}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 8)))
+  (keyword escape (cost {R}{R} (exile-from _ (cards-in you graveyard (not (is this))) :count 8)))
   ; This creature escapes with a +1/+1 counter on it.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via escape))
       (modify (with-counters +1/+1 1)))))

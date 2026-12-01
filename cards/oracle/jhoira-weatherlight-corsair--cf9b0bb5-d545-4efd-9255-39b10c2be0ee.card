@@ -8,7 +8,7 @@
   ; Whenever Jhoira enters or attacks, target opponent reveals cards from the top of their library until they reveal a historic permanent card. You put that card onto the battlefield under your control and lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on the bottom of their library in a random order.
   ; (700.6: historic is artifact, legendary or Saga; a permanent card is an artifact, creature,
   ; enchantment, land, planeswalker or battle card, 110.4b.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target o (opponents))
     (let cs
       (library-until o
@@ -25,7 +25,7 @@
     (let rest (objects library (is cs)))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target o (opponents))
     (let cs
       (library-until o

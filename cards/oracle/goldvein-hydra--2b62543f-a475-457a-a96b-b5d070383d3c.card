@@ -9,13 +9,13 @@
   (keyword trample)
   (keyword haste)
   ; This creature enters with X +1/+1 counters on it.
-  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
   ; When this creature dies, create a number of tapped Treasure tokens equal to its power.
   (triggered (dies d (is this))
     (create-tokens (power d)
       (token "Treasure"
         (types artifact)
         (subtypes treasure)
-        (activated (cost (tap) (sacrifice s (permanents (is this))))
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
           (add-mana you (one-of W U B R G))))
       :tapped)))

@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, you may put a creature card with mana value 3 or less from your hand or graveyard onto the battlefield. That creature gains haste. Return it to your hand at the beginning of the next end step.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c
       (union (cards-in you hand (and creature (mana-value <= 3)))
         (cards-in you graveyard (and creature (mana-value <= 3))))

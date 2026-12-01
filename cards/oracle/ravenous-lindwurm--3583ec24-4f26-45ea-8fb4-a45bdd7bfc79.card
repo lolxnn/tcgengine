@@ -5,4 +5,4 @@
   (subtypes wurm)
   (pt 6 6)
   ; When this creature enters, you gain 4 life.
-  (triggered (enters x (is this)) (gain-life you 4)))
+  (triggered (enters _ (is this)) (gain-life you 4)))

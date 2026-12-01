@@ -7,6 +7,6 @@
   ; You may exert this creature as it attacks.
   (static (affect this (may-exert-as-attacks)))
   ; Whenever you exert a creature, tap target creature an opponent controls.
-  (triggered (performs x (and creature (controlled-by you)) :action exert)
+  (triggered (performs _ (and creature (controlled-by you)) :action exert)
     (target t (permanents (and creature (controlled-by (opponents)))))
     (tap t)))

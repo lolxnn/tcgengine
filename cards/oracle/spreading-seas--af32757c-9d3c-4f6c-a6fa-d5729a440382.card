@@ -6,6 +6,6 @@
   ; Enchant land
   (enchant land)
   ; When this Aura enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1))
+  (triggered (enters _ (is this)) (draw you 1))
   ; Enchanted land is an Island.
   (static (affect (enchanted) (set-subtypes island))))

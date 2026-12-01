@@ -9,7 +9,7 @@
   (keyword soulbond)
   ; Whenever Donna Noble or a creature it's paired with is dealt damage, Donna Noble deals that
   ; much damage to target opponent.
-  (triggered (dealt-damage :to-object (o (or (is this) (is (paired-with this)))) :amount n)
+  (triggered (dealt-damage :to-object (_ (or (is this) (is (paired-with this)))) :amount n)
     (target t (opponents))
     (damage this n t))
   ; Doctor's companion

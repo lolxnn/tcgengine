@@ -9,6 +9,6 @@
     (choose-one :entwine (mode (gain-life you 5))
       (mode
         (target t creature-permanent)
-        (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (o (is t))) :amount 5)))))
+        (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (_ (is t))) :amount 5)))))
   ; Entwine {2}
   (keyword entwine (cost {2})))

@@ -8,8 +8,8 @@
   ; The first spell you cast from anywhere other than your hand each turn has demonstrate.
   ; (As Wild-Magic Sorcerer: the ability matters only as the spell becomes cast, when it is
   ; among this turn's such casts, and the first if it's the only one.)
-  (static :if (<= (this-turn (casts s (not (cast-from hand)) :by you)) 1)
+  (static :if (<= (this-turn (casts _ (not (cast-from hand)) :by you)) 1)
     (affect (spells (and (controlled-by you) (not (cast-from hand))))
       (add-ability (keyword demonstrate))))
   ; Whenever you copy a spell, put a +1/+1 counter on The Twelfth Doctor.
-  (triggered (copies c any :by you) (put-counters this +1/+1 1)))
+  (triggered (copies _ any :by you) (put-counters this +1/+1 1)))

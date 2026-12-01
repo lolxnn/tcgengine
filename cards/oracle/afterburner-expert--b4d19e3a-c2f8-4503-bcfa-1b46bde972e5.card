@@ -7,4 +7,4 @@
   ; Exhaust — {2}{G}{G}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
   (activated (cost {2}{G}{G}) :exhaust (put-counters this +1/+1 2))
   ; Whenever you activate an exhaust ability, return this card from your graveyard to the battlefield.
-  (triggered (activates a :by you :exhaust) :zone graveyard (move this :to battlefield)))
+  (triggered (activates _ :by you :exhaust) :zone graveyard (move this :to battlefield)))

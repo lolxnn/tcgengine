@@ -13,7 +13,7 @@
   ; Whenever you attack, until end of turn, target attacking creature gets +1/+1 for each other attacking creature and gains double strike.
   ; (The bonus is fixed as the ability resolves, 608.2h.)
   (class-level 3 (cost {4}{W})
-    (triggered (one-or-more (attacks x (controlled-by you)))
+    (triggered (one-or-more (attacks _ (controlled-by you)))
       (target t (permanents (and creature attacking)))
       (let n (count (permanents (and creature attacking (not (is t))))))
       (effect :end-of-turn (affect t (modify-pt n n) (add-ability (keyword double-strike)))))))

@@ -8,6 +8,6 @@
   ; Enchant creature or Vehicle
   (enchant (or creature (subtype vehicle)))
   ; When this Aura enters, you get {E}{E} (two energy counters).
-  (triggered (enters x (is this)) (put-counters you energy 2))
+  (triggered (enters _ (is this)) (put-counters you energy 2))
   ; Enchanted creature gets -4/-0.
   (static (affect (enchanted) (modify-pt -4 0))))

@@ -4,7 +4,7 @@
   (types enchantment)
   ; Fading 5 (This enchantment enters with five fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)
   ; (702.32a, the keyword's two abilities written out: the prelude has no fading keyword yet.)
-  (static (replace (enters h (is this)) (modify (with-counters fade 5))))
+  (static (replace (enters _ (is this)) (modify (with-counters fade 5))))
   (triggered (step-begins upkeep :of you)
     (if (>= (counters this fade) 1) (remove-counters this fade 1) :else (sacrifice this)))
   ; Remove a fade counter from this enchantment: Exile target creature.
@@ -12,4 +12,4 @@
     (target t creature-permanent)
     (exile-linked t))
   ; When this enchantment leaves the battlefield, each player returns to the battlefield all cards they own exiled with it.
-  (triggered (moves x (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))

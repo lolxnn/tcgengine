@@ -11,6 +11,6 @@
   ; Trample
   (keyword trample)
   ; When this creature dies, create a 6/12 colorless Construct artifact creature token with trample.
-  (triggered (dies x (is this))
+  (triggered (dies _ (is this))
     (create-tokens 1
       (token "Construct" (types artifact creature) (subtypes construct) (pt 6 12) (keyword trample)))))

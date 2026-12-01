@@ -5,4 +5,4 @@
   (subtypes human monk cleric)
   (pt 1 1)
   ; When this creature enters, you gain 1 life.
-  (triggered (enters x (is this)) (gain-life you 1)))
+  (triggered (enters _ (is this)) (gain-life you 1)))

@@ -5,7 +5,7 @@
   (subtypes phyrexian horror)
   (pt 2 2)
   ; When this creature enters, you draw a card and you lose 1 life.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (draw you 1)
     (lose-life you 1))
   ; Unearth {3}{B} ({3}{B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)

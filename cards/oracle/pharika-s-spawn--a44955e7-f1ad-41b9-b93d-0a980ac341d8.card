@@ -5,13 +5,13 @@
   (subtypes gorgon)
   (pt 3 4)
   ; Escape—{5}{B}, Exile three other cards from your graveyard.
-  (keyword escape (cost {5}{B} (exile-from e (cards-in you graveyard (not (is this))) :count 3)))
+  (keyword escape (cost {5}{B} (exile-from _ (cards-in you graveyard (not (is this))) :count 3)))
   ; This creature escapes with two +1/+1 counters on it. When it enters this way, each opponent sacrifices a non-Gorgon creature of their choice.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       :if (holds this (cast-via escape))
       (modify (with-counters +1/+1 2))))
-  (triggered (enters x (and (is this) (cast-via escape)))
+  (triggered (enters _ (and (is this) (cast-via escape)))
     (together
       (for-each p (opponents)
         (choose c (permanents (and creature (not (subtype gorgon)) (controlled-by p))) :by p)

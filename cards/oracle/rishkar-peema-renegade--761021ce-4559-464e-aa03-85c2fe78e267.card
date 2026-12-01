@@ -6,7 +6,7 @@
   (subtypes elf druid)
   (pt 2 2)
   ; When Rishkar enters, put a +1/+1 counter on each of up to two target creatures.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t creature-permanent :up-to 2)
     (put-counters t +1/+1 1))
   ; Each creature you control with a counter on it has "{T}: Add {G}."

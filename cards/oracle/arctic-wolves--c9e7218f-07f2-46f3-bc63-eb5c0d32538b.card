@@ -7,4 +7,4 @@
   ; Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
   (keyword cumulative-upkeep {2})
   ; When this creature enters, draw a card.
-  (triggered (enters x (is this)) (draw you 1)))
+  (triggered (enters _ (is this)) (draw you 1)))

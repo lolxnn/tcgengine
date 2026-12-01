@@ -5,4 +5,4 @@
   (subtypes xindi scientist)
   (pt 3 2)
   ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature.
-  (triggered (enters x (and land (controlled-by you))) (put-counters this +1/+1 1)))
+  (triggered (enters _ (and land (controlled-by you))) (put-counters this +1/+1 1)))

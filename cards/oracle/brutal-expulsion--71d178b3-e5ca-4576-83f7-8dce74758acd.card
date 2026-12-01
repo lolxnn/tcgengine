@@ -16,4 +16,4 @@
         (target u (permanents (or creature planeswalker)))
         (damage this 2 u)
         (effect :end-of-turn
-          (replace (moves h (is u) :from battlefield :to graveyard) (modify (to exile))))))))
+          (replace (moves _ (is u) :from battlefield :to graveyard) (modify (to exile))))))))

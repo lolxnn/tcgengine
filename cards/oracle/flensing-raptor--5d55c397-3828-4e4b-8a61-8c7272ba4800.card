@@ -9,6 +9,6 @@
   ; Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)
   (keyword toxic 1)
   ; When this creature enters, another target creature you control with toxic gets +1/+1 and gains flying until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and creature other (has toxic) (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword flying))))))

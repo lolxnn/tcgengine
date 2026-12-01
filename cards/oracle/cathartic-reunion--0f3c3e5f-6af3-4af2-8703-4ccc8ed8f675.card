@@ -5,5 +5,5 @@
   ; As an additional cost to cast this spell, discard two cards.
   ; Draw three cards.
   (spell
-    (additional-cost (cost (discard d (cards-in you hand) :count 2)))
+    (additional-cost (cost (discard _ (cards-in you hand) :count 2)))
     (draw you 3)))

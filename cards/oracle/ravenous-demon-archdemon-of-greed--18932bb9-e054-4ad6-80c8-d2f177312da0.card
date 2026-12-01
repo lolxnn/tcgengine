@@ -5,7 +5,7 @@
   (subtypes demon)
   (pt 4 4)
   ; Sacrifice a Human: Transform this creature. Activate only as a sorcery.
-  (activated (cost (sacrifice h (permanents (and (subtype human) (controlled-by you))))) :sorcery
+  (activated (cost (sacrifice _ (permanents (and (subtype human) (controlled-by you))))) :sorcery
     (transform this))
   (back-face "Archdemon of Greed"
     (types creature)

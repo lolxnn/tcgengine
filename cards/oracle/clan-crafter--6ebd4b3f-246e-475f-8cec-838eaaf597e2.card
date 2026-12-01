@@ -8,6 +8,6 @@
   (static
     (affect (permanents (and creature commander (owned-by you)))
       (add-ability (activated (cost {2}
-            (sacrifice a (permanents (and artifact (controlled-by you)))))
+            (sacrifice _ (permanents (and artifact (controlled-by you)))))
           (put-counters this +1/+1 1)
           (draw you 1))))))

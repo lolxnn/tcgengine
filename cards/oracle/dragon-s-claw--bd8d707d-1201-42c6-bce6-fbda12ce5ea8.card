@@ -3,4 +3,4 @@
   (cost {2})
   (types artifact)
   ; Whenever a player casts a red spell, you may gain 1 life.
-  (triggered (casts s (color red) :by (players)) (may :by you (gain-life you 1))))
+  (triggered (casts _ (color red) :by (players)) (may :by you (gain-life you 1))))

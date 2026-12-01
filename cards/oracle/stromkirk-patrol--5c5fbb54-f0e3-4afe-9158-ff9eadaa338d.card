@@ -5,5 +5,5 @@
   (subtypes vampire soldier)
   (pt 4 3)
   ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
-  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (put-counters this +1/+1 1)))

@@ -4,17 +4,17 @@
   (types enchantment)
   (subtypes class)
   ; Whenever a creature you control enters, surveil 1.
-  (triggered (enters x (and creature (controlled-by you))) (surveil you 1))
+  (triggered (enters _ (and creature (controlled-by you))) (surveil you 1))
   ; {1}{U}: Level 2
   ; Whenever you attack, target attacking creature with power 3 or less can't be blocked this turn.
   (class-level 2 (cost {1}{U})
-    (triggered (one-or-more (attacks x (controlled-by you)))
+    (triggered (one-or-more (attacks _ (controlled-by you)))
       (target t (permanents (and creature attacking (power <= 3))))
       (effect :end-of-turn (affect t (unblockable)))))
   ; {3}{U}: Level 3
   ; Whenever a creature you control deals combat damage to a player, you may exile it, then return it to the battlefield under its owner's control.
   (class-level 3 (cost {3}{U})
-    (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (p (players))
+    (triggered (dealt-damage :source (s (and creature (controlled-by you))) :to-player (_ (players))
         :combat)
       (may :by you
         (as e (exile (permanents (is s))))

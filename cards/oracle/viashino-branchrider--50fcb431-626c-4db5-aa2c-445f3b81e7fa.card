@@ -9,6 +9,6 @@
   ; Haste
   (keyword haste)
   ; If this creature was kicked, it enters with two +1/+1 counters on it.
-  (static (replace (enters h (is this)) :if (kicked) (modify (with-counters +1/+1 2))))
+  (static (replace (enters _ (is this)) :if (kicked) (modify (with-counters +1/+1 2))))
   ; {2}{R}: This creature gets +2/+0 until end of turn.
   (activated (cost {2}{R}) (effect :end-of-turn (affect this (modify-pt 2 0)))))

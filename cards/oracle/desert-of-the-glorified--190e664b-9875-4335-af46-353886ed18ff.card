@@ -3,7 +3,7 @@
   (types land)
   (subtypes desert)
   ; This land enters tapped.
-  (static (replace (enters x (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {B}.
   (activated (cost (tap)) (add-mana you {B}))
   ; Cycling {1}{B} ({1}{B}, Discard this card: Draw a card.)

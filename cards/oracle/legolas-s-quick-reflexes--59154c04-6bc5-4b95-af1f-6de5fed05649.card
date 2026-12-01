@@ -11,6 +11,6 @@
     (effect :end-of-turn
       (affect t (add-ability (keyword reach))
         (add-ability (keyword hexproof))
-        (add-ability (triggered (becomes-tapped x (is this))
+        (add-ability (triggered (becomes-tapped _ (is this))
             (target c creature-permanent :up-to 1)
             (for-each u c (damage this (power this) u))))))))

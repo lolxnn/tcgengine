@@ -204,6 +204,7 @@ Conditions and quantities are expressions (§7).
   damage equal to its power" reads the power after the pump.
 - Scope is lexical: a binding is visible to the statements after it in the same body, and inside
   nested bodies. Header bindings (targets, additional costs, X) are visible to the whole body.
+- Every name bound must be read; where a form requires a name nobody reads, it is `_` (§13, check 8).
 - **Notes** (`record`) outlive the program: they live on the object until it changes zones
   (400.7) and are part of its last known information. That is what links Oblivion Ring's two
   abilities (607.2a) and stores "the chosen creature type".
@@ -550,6 +551,16 @@ other keywords no catalog card needs are gated.
 6. **Capability gate**: every form and prelude definition has a capability flag and CR anchor.
 7. **Derivations** (R3): mana-ability status, layers, look-back, self-replacement are computed and
    stored in the compiled form, never read from the source.
+8. **Every name is read** (2026-12-01, `docs/MASTER_PLAN.md` step 1b): a name a card or a prelude
+   definition binds and never reads is an error, since the text it stands for then does nothing or the
+   code reads something else in its place. Where a form can't be written without a name (a pattern's
+   object, a cost's, `for-each`, `some-player`, the name in a pair option such as `:source (_ PRED)`),
+   an unread one is `_`: it binds nothing anyone can read, may appear any number of times, and is never
+   renamed by prelude hygiene. Where the name is optional (a player pattern's NAME, `:amount N`,
+   `:caster P` …) it is left out, and `_` is refused; so is `_` for `let`, `as`, `target` and the
+   `choose` forms, which do nothing when their result isn't read. A name never changes what a form
+   matches: `:each-player` gets a player of the compiler's when none is written (`Cx::unread`,
+   `Blank`; tests `crates/tcg-lang/tests/unread_names.rs`).
 
 ---
 

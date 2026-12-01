@@ -7,7 +7,7 @@
   (pt 12 12)
   ; When you cast this spell, gain control of all creatures target player controls.
   ; (Indefinitely, also after Emrakul leaves the battlefield: ruling.)
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target p (players))
     (effect :forever (affect (permanents (and creature (controlled-by p))) (control you))))
   ; Flying, protection from spells and from permanents that were cast this turn
@@ -23,7 +23,7 @@
               (cast-from library)
               (cast-from command)))))))
   ; When Emrakul leaves the battlefield, sacrifice all creatures you control.
-  (triggered (moves x (is this) :from battlefield)
+  (triggered (moves _ (is this) :from battlefield)
     (sacrifice (permanents (and creature (controlled-by you)))))
   ; Madness—Pay six {C}.
   (keyword madness {C}{C}{C}{C}{C}{C}))

@@ -5,6 +5,6 @@
   (subtypes human scout)
   (pt 1 1)
   ; {W}, Sacrifice this creature: Return target artifact card from your graveyard to your hand.
-  (activated (cost {W} (sacrifice s (permanents (is this))))
+  (activated (cost {W} (sacrifice _ (permanents (is this))))
     (target t (cards-in you graveyard artifact))
     (move t :to hand)))

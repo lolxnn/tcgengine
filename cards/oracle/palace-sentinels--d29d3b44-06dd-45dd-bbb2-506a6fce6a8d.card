@@ -5,4 +5,4 @@
   (subtypes human soldier)
   (pt 2 4)
   ; When this creature enters, you become the monarch.
-  (triggered (enters x (is this)) (become-monarch you)))
+  (triggered (enters _ (is this)) (become-monarch you)))

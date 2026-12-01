@@ -122,7 +122,7 @@ fn silent_forms_are_rejected() {
         );
     }
     // A spell's own cast trigger is listened for on the stack (113.6k).
-    let stack = "(card \"T\" (cost {1}) (types instant) (triggered (casts x (is this)) :zone stack (draw you 1)) (spell (draw you 1)))";
+    let stack = "(card \"T\" (cost {1}) (types instant) (triggered (casts _ (is this)) :zone stack (draw you 1)) (spell (draw you 1)))";
     assert!(one(stack).is_ok(), "stack triggers are listened for");
     let library =
         "(card \"T\" (cost {1}) (types creature) (pt 1 1) (triggered (step-begins upkeep) :zone library (draw you 1)))";
@@ -136,7 +136,7 @@ fn silent_forms_are_rejected() {
 #[test]
 fn attacking_is_a_flag() {
     let c = one("(card \"T\" (cost {1}) (types creature) (pt 1 1)
-           (triggered (attacks x (is this)) (create-token-copy this :tapped :attacking :except ((set-base-pt 4 4)))))")
+           (triggered (attacks _ (is this)) (create-token-copy this :tapped :attacking :except ((set-base-pt 4 4)))))")
     .unwrap();
     let Ability::Triggered { program, .. } = &c.abilities[0] else { panic!() };
     let Stmt::Verb(Verb::CreateTokenCopy { except, tapped, attacking, .. }) = &program.body[0] else { panic!() };

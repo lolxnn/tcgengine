@@ -14,7 +14,7 @@
   (chapter 2
     (delayed (casts s creature :by you)
       :once :this-turn
-      (effect :forever (replace (enters h (is s)) (modify (with-counters +1/+1 1))))))
+      (effect :forever (replace (enters _ (is s)) (modify (with-counters +1/+1 1))))))
   ; III — Ecliptic Growl — Draw a card if you control the creature with the greatest power or tied for the greatest power.
   (chapter 3
     (if (exists (permanents (and creature (controlled-by you)

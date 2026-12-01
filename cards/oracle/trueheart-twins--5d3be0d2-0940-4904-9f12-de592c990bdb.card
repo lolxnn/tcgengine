@@ -7,5 +7,5 @@
   ; You may exert this creature as it attacks.
   (static (affect this (may-exert-as-attacks)))
   ; Whenever you exert a creature, creatures you control get +1/+0 until end of turn.
-  (triggered (performs x (and creature (controlled-by you)) :action exert)
+  (triggered (performs _ (and creature (controlled-by you)) :action exert)
     (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 0)))))

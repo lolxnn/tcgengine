@@ -7,5 +7,5 @@
   (enchant player)
   ; Whenever a creature deals combat damage to enchanted player, put a +1/+1 counter on that
   ; creature.
-  (triggered (dealt-damage :source (c creature) :to-player (p (enchanted-player)) :combat)
+  (triggered (dealt-damage :source (c creature) :to-player (_ (enchanted-player)) :combat)
     (put-counters c +1/+1 1)))

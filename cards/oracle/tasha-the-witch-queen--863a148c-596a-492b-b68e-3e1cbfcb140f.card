@@ -6,7 +6,7 @@
   (subtypes tasha)
   (loyalty 4)
   ; Whenever you cast a spell you don't own, create a 3/3 black Demon creature token.
-  (triggered (casts s (not (owned-by you)) :by you)
+  (triggered (casts _ (not (owned-by you)) :by you)
     (create-tokens 1 (token "Demon" (types creature) (subtypes demon) (colors black) (pt 3 3))))
   ; +1: Draw a card. For each opponent, exile up to one target instant or sorcery card from that player's graveyard and put a page counter on it.
   (loyalty-ability +1

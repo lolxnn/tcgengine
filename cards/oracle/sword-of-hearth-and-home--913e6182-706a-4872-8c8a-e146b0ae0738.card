@@ -7,7 +7,7 @@
   (static
     (affect (enchanted) (modify-pt 2 2) (protection (color green)) (protection (color white))))
   ; Whenever equipped creature deals combat damage to a player, exile up to one target creature you own, then search your library for a basic land card. Put both cards onto the battlefield under your control, then shuffle.
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
     (target t (permanents (and creature (owned-by you))) :up-to 1)
     (as e (exile t))
     (search c you library (and land (supertype basic)) 1)

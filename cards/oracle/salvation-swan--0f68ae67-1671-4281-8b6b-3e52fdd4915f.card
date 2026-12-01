@@ -9,7 +9,7 @@
   ; Flying
   (keyword flying)
   ; Whenever this creature or another Bird you control enters, exile up to one target creature you control without flying. Return it to the battlefield under its owner's control with a flying counter on it at the beginning of the next end step.
-  (triggered (enters x (or (is this) (and (subtype bird) (controlled-by you))))
+  (triggered (enters _ (or (is this) (and (subtype bird) (controlled-by you))))
     (target t (permanents (and creature (controlled-by you) (not (has flying)))) :up-to 1)
     (as e (exile t))
     (delayed (step-begins end)

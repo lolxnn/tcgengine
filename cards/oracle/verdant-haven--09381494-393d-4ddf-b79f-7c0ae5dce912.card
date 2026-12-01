@@ -6,7 +6,7 @@
   ; Enchant land
   (enchant land)
   ; When this Aura enters, you gain 2 life.
-  (triggered (enters x (is this)) (gain-life you 2))
+  (triggered (enters _ (is this)) (gain-life you 2))
   ; Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
   (triggered (becomes-tapped l (is (enchanted)) :for-mana)
     (add-mana (controller-of l) (one-of W U B R G))))

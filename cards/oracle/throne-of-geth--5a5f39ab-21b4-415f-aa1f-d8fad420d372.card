@@ -3,5 +3,5 @@
   (cost {2})
   (types artifact)
   ; {T}, Sacrifice an artifact: Proliferate.
-  (activated (cost (tap) (sacrifice a (permanents (and artifact (controlled-by you)))))
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you)))))
     (proliferate you)))

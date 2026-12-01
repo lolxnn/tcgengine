@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; Whenever a player casts their second spell each turn, this creature connives.
-  (triggered (casts s any :by (players)) :nth 2 (connive this 1)))
+  (triggered (casts _ any :by (players)) :nth 2 (connive this 1)))

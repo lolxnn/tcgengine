@@ -6,8 +6,8 @@
   (subtypes giant wizard)
   (pt 4 4)
   ; When this creature enters, tap target artifact or creature an opponent controls. If {S} was spent to cast this spell, that permanent doesn't untap during its controller's next untap step.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (or artifact creature) (controlled-by (opponents)))))
     (tap t)
     (if (>= (mana-spent this :from (supertype snow)) 1)
-      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps u (is t) :untap-step))))))
+      (effect (:through-next-untap-of (controller-of t)) (forbid (untaps _ (is t) :untap-step))))))

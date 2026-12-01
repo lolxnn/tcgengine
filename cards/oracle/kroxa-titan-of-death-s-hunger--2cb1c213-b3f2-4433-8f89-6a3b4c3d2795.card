@@ -6,19 +6,19 @@
   (subtypes elder giant)
   (pt 6 6)
   ; When Kroxa enters, sacrifice it unless it escaped.
-  (triggered (enters x (is this)) (if (not (holds this (cast-via escape))) (sacrifice this)))
+  (triggered (enters _ (is this)) (if (not (holds this (cast-via escape))) (sacrifice this)))
   ; Whenever Kroxa enters or attacks, each opponent discards a card, then each opponent who didn't discard a nonland card this way loses 3 life.
   ; (Rulings: each opponent in turn order chooses a card without revealing it, the chosen cards
   ; are discarded at the same time, then the life is lost; an opponent with no card loses 3.
   ; The life loss is proposed in the same batch as the discards: `together` can't carry a
   ; per-player result out of the loop.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (as ds
       (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
     (together
       (for-each p (opponents)
         (if (not (exists (objects any (and (is ds) (owned-by p) (not land))))) (lose-life p 3)))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as ds
       (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
     (together
@@ -26,4 +26,4 @@
         (if (not (exists (objects any (and (is ds) (owned-by p) (not land))))) (lose-life p 3)))))
   ; Escape—{B}{B}{R}{R}, Exile five other cards from your graveyard.
   (keyword escape
-    (cost {B}{B}{R}{R} (exile-from e (cards-in you graveyard (not (is this))) :count 5))))
+    (cost {B}{B}{R}{R} (exile-from _ (cards-in you graveyard (not (is this))) :count 5))))

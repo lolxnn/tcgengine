@@ -16,6 +16,6 @@
         (subtypes devil)
         (colors red)
         (pt 1 1)
-        (triggered (dies x (is this))
+        (triggered (dies _ (is this))
           (target t any-target)
           (damage this 1 t))))))

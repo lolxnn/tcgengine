@@ -10,5 +10,5 @@
   ; You may cast sorcery spells as though they had flash.
   (static (affect you (flash-for sorcery)))
   ; Whenever the Ring tempts you, if you chose a creature other than Gandalf as your Ring-bearer, draw a card.
-  (triggered (performs x (and (not (is this)) (controlled-by you)) :action the-ring-tempts)
+  (triggered (performs _ (and (not (is this)) (controlled-by you)) :action the-ring-tempts)
     (draw you 1)))

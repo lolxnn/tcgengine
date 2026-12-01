@@ -9,7 +9,7 @@
   ; You may have this creature enter as a copy of any creature card in a graveyard that was put
   ; there from the battlefield this turn, except it's a Phyrexian in addition to its other types.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c

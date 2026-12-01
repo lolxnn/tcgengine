@@ -10,7 +10,7 @@
   ; As long as your devotion to green and white is less than seven, Karametra isn't a creature.
   (static :if (< (devotion you green white) 7) (affect this (remove-types creature)))
   ; Whenever you cast a creature spell, you may search your library for a Forest or Plains card, put it onto the battlefield tapped, then shuffle.
-  (triggered (casts s creature :by you)
+  (triggered (casts _ creature :by you)
     (may :by you
       (search c you library (or (subtype forest) (subtype plains)) 1)
       (move c :to battlefield :tapped)

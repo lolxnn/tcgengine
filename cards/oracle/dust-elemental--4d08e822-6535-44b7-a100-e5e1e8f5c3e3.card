@@ -11,6 +11,6 @@
   (keyword fear)
   ; When this creature enters, return three creatures you control to their owner's hand.
   ; (Not targeted; this creature itself may be chosen, and with fewer than three all return.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose cs (permanents (and creature (controlled-by you))) :by you :count 3)
     (move cs :to hand)))

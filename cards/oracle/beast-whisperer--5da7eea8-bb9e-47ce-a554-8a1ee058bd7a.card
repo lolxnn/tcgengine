@@ -5,4 +5,4 @@
   (subtypes elf druid)
   (pt 2 3)
   ; Whenever you cast a creature spell, draw a card.
-  (triggered (casts s creature :by you) (draw you 1)))
+  (triggered (casts _ creature :by you) (draw you 1)))

@@ -7,6 +7,6 @@
   ; When this creature dies and when you discard this card, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
   ; Dying looks back (603.10a); a discard triggers from the zone the card went to (graveyard,
   ; or exile when a replacement sends it there).
-  (triggered (dies x (is this)) (create-food 1))
-  (triggered (discarded x (is this)) :zone graveyard (create-food 1))
-  (triggered (discarded x (is this)) :zone exile (create-food 1)))
+  (triggered (dies _ (is this)) (create-food 1))
+  (triggered (discarded _ (is this)) :zone graveyard (create-food 1))
+  (triggered (discarded _ (is this)) :zone exile (create-food 1)))

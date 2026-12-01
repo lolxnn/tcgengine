@@ -5,6 +5,6 @@
   ; Creatures you control have haste.
   (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
   ; Sacrifice this enchantment: Target creature gets +2/+2 until end of turn.
-  (activated (cost (sacrifice s (permanents (is this))))
+  (activated (cost (sacrifice _ (permanents (is this))))
     (target t creature-permanent)
     (effect :end-of-turn (affect t (modify-pt 2 2)))))

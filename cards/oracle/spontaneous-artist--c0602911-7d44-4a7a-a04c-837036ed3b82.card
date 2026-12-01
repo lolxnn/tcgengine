@@ -5,7 +5,7 @@
   (subtypes human rogue)
   (pt 3 3)
   ; When this creature enters, you get {E} (an energy counter).
-  (triggered (enters x (is this)) (put-counters you energy 1))
+  (triggered (enters _ (is this)) (put-counters you energy 1))
   ; Pay {E}: Target creature gains haste until end of turn.
   (activated (cost (pay-energy 1))
     (target t creature-permanent)

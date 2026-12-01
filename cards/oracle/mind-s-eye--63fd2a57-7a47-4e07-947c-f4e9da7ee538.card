@@ -3,6 +3,6 @@
   (cost {5})
   (types artifact)
   ; Whenever an opponent draws a card, you may pay {1}. If you do, draw a card.
-  (triggered (draws p (opponents))
+  (triggered (draws (opponents))
     (as paid (pay (cost {1}) :by you :optional))
     (if paid (draw you 1))))

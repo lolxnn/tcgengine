@@ -5,4 +5,4 @@
   (subtypes human druid)
   (pt 0 2)
   ; Whenever you cast an enchantment spell, you may draw a card.
-  (triggered (casts s enchantment :by you) (may :by you (draw you 1))))
+  (triggered (casts _ enchantment :by you) (may :by you (draw you 1))))

@@ -5,5 +5,5 @@
   ; Creatures you control get +1/+1.
   (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))
   ; Whenever a creature you control enters, this enchantment deals 1 damage to each opponent.
-  (triggered (enters x (and creature (controlled-by you)))
+  (triggered (enters _ (and creature (controlled-by you)))
     (together (for-each o (opponents) (damage this 1 o)))))

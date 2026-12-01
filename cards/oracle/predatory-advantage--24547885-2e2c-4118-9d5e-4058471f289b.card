@@ -5,5 +5,5 @@
   ; At the beginning of each opponent's end step, if that player didn't cast a creature spell this turn, create a 2/2 green Lizard creature token.
   ; (The end step's player is the active player, 500.1.)
   (triggered (step-begins end :of (opponents))
-    :if (= (this-turn (casts s creature :by (active-player))) 0)
+    :if (= (this-turn (casts _ creature :by (active-player))) 0)
     (create-tokens 1 (token "Lizard" (types creature) (subtypes lizard) (colors green) (pt 2 2)))))

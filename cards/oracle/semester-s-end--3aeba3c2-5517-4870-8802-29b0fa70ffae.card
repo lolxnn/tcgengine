@@ -11,7 +11,7 @@
     (delayed (step-begins end) :once
       (for-each c e
         (effect (:next-time)
-          (replace (enters h (and (is c) creature)) (modify (with-counters +1/+1 1))))
+          (replace (enters _ (and (is c) creature)) (modify (with-counters +1/+1 1))))
         (effect (:next-time)
-          (replace (enters h (and (is c) planeswalker)) (modify (with-counters loyalty 1)))))
+          (replace (enters _ (and (is c) planeswalker)) (modify (with-counters loyalty 1)))))
       (move e :to battlefield))))

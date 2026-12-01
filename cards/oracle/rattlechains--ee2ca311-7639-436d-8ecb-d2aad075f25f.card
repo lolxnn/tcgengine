@@ -9,7 +9,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, target Spirit gains hexproof until end of turn.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (subtype spirit)))
     (effect :end-of-turn (affect t (add-ability (keyword hexproof)))))
   ; You may cast Spirit spells as though they had flash.

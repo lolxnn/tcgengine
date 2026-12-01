@@ -7,4 +7,4 @@
   ; Flying
   (keyword flying)
   ; Creatures your opponents control enter tapped.
-  (static (replace (enters h (and creature (controlled-by (opponents)))) (modify tapped))))
+  (static (replace (enters _ (and creature (controlled-by (opponents)))) (modify tapped))))

@@ -148,6 +148,9 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 - 14 cards read `(holds X PRED)` on an object that may have left its zone; "if it was a …" needs
   `(was X PRED)`. Death's Caress is the likely case.
 - `hidden` keeps only one ability per name; a second with the same name is dropped.
+- Prelude hygiene renames a name a definition binds only right after a form's head (`(choose c …)`):
+  the name in a pair option (`:source (s …)`, `:to-player (p …)`) isn't renamed, so it could capture a
+  caller's name of the same spelling (found 2026-12-01 in step 1b, the Ring's emblem; no card hit).
 - Simultaneous damage from several sources is one event per source: a shield (615.7) is used up in event
   order, where the shielded player should choose which damage it prevents, and a one-shot "next time"
   prevention naming no source ends with the first event.

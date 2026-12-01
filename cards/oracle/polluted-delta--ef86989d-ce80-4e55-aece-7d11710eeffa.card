@@ -2,7 +2,7 @@
   (oracle-id "ef86989d-ce80-4e55-aece-7d11710eeffa")
   (types land)
   ; {T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.
-  (activated (cost (tap) (pay-life 1) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (pay-life 1) (sacrifice _ (permanents (is this))))
     (search c you library (or (subtype island) (subtype swamp)) 1)
     (move c :to battlefield)
     (shuffle you)))

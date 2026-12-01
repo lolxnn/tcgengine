@@ -8,7 +8,7 @@
   (keyword defender)
   ; Whenever this creature is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch.
   ; (Once for damage from several sources at once, with the total, 603.2c; it triggers on lethal damage too: ruling.)
-  (triggered (one-or-more (dealt-damage :to-object (o (is this))) :total n)
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))) :total n)
     (create-tokens n
       (token "Insect"
         (types creature)

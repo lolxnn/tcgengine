@@ -7,7 +7,7 @@
   ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
   (keyword ascend)
   ; Whenever equipped creature attacks, put a +1/+1 counter on each creature you control. If you have the city's blessing, put two +1/+1 counters on each creature you control instead.
-  (triggered (attacks x (is (enchanted)))
+  (triggered (attacks _ (is (enchanted)))
     (if (has-city-blessing you)
       (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)
       :else (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

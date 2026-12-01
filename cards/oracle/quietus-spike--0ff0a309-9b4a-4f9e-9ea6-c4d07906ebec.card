@@ -8,7 +8,7 @@
   ; Whenever equipped creature deals combat damage to a player, that player loses half their life, rounded up.
   ; Integer division truncates: (life + 1) / 2 rounds a positive total up; a negative result
   ; loses no life (107.1b).
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (p (players)) :combat)
     (lose-life p (/ (+ (life p) 1) 2)))
   ; Equip {3}
   (activated (cost {3}) :sorcery

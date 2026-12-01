@@ -5,12 +5,12 @@
   (subtypes vampire sorcerer)
   (pt 3 3)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   ; As long as an opponent was dealt noncombat damage this turn, this creature has flying and haste.
   ; (Noncombat damage events to opponents this turn: all damage events to them less the combat ones.)
   (static
-    :if (> (- (this-turn (dealt-damage :to-player (p (opponents))))
-        (this-turn (dealt-damage :to-player (p (opponents)) :combat)))
+    :if (> (- (this-turn (dealt-damage :to-player (_ (opponents))))
+        (this-turn (dealt-damage :to-player (_ (opponents)) :combat)))
       0)
     (affect this (add-ability (keyword flying)) (add-ability (keyword haste))))
   (prepare-spell "Vicious Verse"

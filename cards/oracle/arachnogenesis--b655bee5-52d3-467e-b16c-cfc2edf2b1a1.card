@@ -11,4 +11,4 @@
           (- 1 (count (permanents (is (attack-target a)))))))
       (token "Spider" (types creature) (subtypes spider) (colors green) (pt 1 2) (keyword reach)))
     (effect :end-of-turn
-      (prevent (dealt-damage :source (s (and creature (not (subtype spider)))) :combat)))))
+      (prevent (dealt-damage :source (_ (and creature (not (subtype spider)))) :combat)))))

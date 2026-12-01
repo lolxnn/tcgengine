@@ -5,4 +5,4 @@
   (subtypes human noble)
   (pt 2 1)
   ; Creatures your opponents control enter tapped.
-  (static (replace (enters h (and creature (controlled-by (opponents)))) (modify tapped))))
+  (static (replace (enters _ (and creature (controlled-by (opponents)))) (modify tapped))))

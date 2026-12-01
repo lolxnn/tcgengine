@@ -5,7 +5,7 @@
   (subtypes elf warrior)
   (pt 2 2)
   ; Whenever one or more other Elves you control enter, create a 1/1 green Elf Warrior creature token. This ability triggers only once each turn.
-  (triggered (one-or-more (enters x (and (subtype elf) other (controlled-by you)))) :once-each-turn
+  (triggered (one-or-more (enters _ (and (subtype elf) other (controlled-by you)))) :once-each-turn
     (create-tokens 1
       (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))
   ; {5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn.

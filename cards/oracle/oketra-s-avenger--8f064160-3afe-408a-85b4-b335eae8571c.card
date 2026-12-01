@@ -6,5 +6,5 @@
   (pt 3 1)
   ; You may exert this creature as it attacks. When you do, prevent all combat damage that would be dealt to it this turn.
   (static (affect this (may-exert-as-attacks)))
-  (triggered (performs x (is this) :action exert)
-    (effect :end-of-turn (prevent (dealt-damage :to-object (o (is this)) :combat)))))
+  (triggered (performs _ (is this) :action exert)
+    (effect :end-of-turn (prevent (dealt-damage :to-object (_ (is this)) :combat)))))

@@ -5,7 +5,7 @@
   (subtypes zombie warrior)
   (pt 2 1)
   ; When this creature enters, each player sacrifices a nontoken creature of their choice.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (each-player p
       (choose c (permanents (and creature (not token) (controlled-by p))) :by p)
       (sacrifice c))))

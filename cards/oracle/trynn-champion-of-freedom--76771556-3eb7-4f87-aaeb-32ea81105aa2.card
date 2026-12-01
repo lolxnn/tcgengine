@@ -9,6 +9,6 @@
   (keyword partner-with (name "Silvar, Devourer of the Free"))
   ; At the beginning of your end step, if you attacked this turn, create a 1/1 white Human Soldier creature token.
   ; (You attacked: you declared an attacking creature this turn.)
-  (triggered (step-begins end :of you) :if (> (this-turn (attacks a (controlled-by you))) 0)
+  (triggered (step-begins end :of you) :if (> (this-turn (attacks _ (controlled-by you))) 0)
     (create-tokens 1
       (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))

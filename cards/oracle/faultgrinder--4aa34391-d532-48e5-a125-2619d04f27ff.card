@@ -7,7 +7,7 @@
   ; Trample
   (keyword trample)
   ; When this creature enters, destroy target land.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents land))
     (destroy t))
   ; Evoke {4}{R}

@@ -12,5 +12,5 @@
     (affect (permanents (and creature (subtype elf) other (controlled-by you))) (modify-pt 1 1)))
   ; Whenever Dwynen attacks, you gain 1 life for each attacking Elf you control.
   ; (Counted as the ability resolves: ruling 2015-06-22.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (gain-life you (count (permanents (and (subtype elf) attacking (controlled-by you)))))))

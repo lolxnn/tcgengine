@@ -3,7 +3,7 @@
   (cost {1}{U}{U})
   (types instant)
   ; Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)
-  (keyword buyback (cost (discard d (cards-in you hand) :count 2)))
+  (keyword buyback (cost (discard _ (cards-in you hand) :count 2)))
   ; Counter target spell.
   (spell
     (target s (spells))

@@ -7,7 +7,7 @@
   ; Deathtouch
   (keyword deathtouch)
   ; Whenever this creature attacks while saddled, it gets +0/+3 until end of turn.
-  (triggered (attacks x (and (is this) saddled))
+  (triggered (attacks _ (and (is this) saddled))
     (effect :end-of-turn (affect this (modify-pt 0 3))))
   ; Saddle 2
   (keyword saddle 2))

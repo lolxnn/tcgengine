@@ -12,10 +12,10 @@
   ; (603.7: the delayed trigger is created as the ability resolves; it triggers even if Xira has
   ; left the battlefield, ruling. "If it has an egg counter" is read as the creature last
   ; existed on the battlefield, 603.10a.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (target t (permanents (and creature other (not (counters egg > 0)))))
     (put-counters t egg 1)
-    (delayed (dies d (and (is t) (counters egg > 0))) :once
+    (delayed (dies _ (and (is t) (counters egg > 0))) :once
       (draw you 1)
       (create-tokens 1
         (token "Insect" (types creature) (subtypes insect) (colors black) (pt 1 1) (keyword flying))))))

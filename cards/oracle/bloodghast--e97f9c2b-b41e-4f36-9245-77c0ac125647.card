@@ -10,5 +10,5 @@
   (static :if (some-player q (opponents) (<= (life q) 10))
     (affect this (add-ability (keyword haste))))
   ; Landfall — Whenever a land you control enters, you may return this card from your graveyard to the battlefield.
-  (triggered (enters x (and land (controlled-by you))) :zone graveyard
+  (triggered (enters _ (and land (controlled-by you))) :zone graveyard
     (may :by you (move this :to battlefield))))

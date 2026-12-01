@@ -6,7 +6,7 @@
   ; Equipped creature gets +6/+6.
   (static (affect (enchanted) (modify-pt 6 6)))
   ; Whenever equipped creature attacks, destroy target permanent.
-  (triggered (attacks x (is (enchanted)))
+  (triggered (attacks _ (is (enchanted)))
     (target t (permanents))
     (destroy t))
   ; Equip {6}

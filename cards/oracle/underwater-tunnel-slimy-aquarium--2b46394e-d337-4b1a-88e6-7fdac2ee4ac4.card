@@ -5,7 +5,7 @@
     (types enchantment)
     (subtypes room)
     ; When you unlock this door, surveil 2.
-    (triggered (door-unlocked x (is this)) (surveil you 2)))
+    (triggered (door-unlocked _ (is this)) (surveil you 2)))
   (half "Slimy Aquarium"
     (cost {3}{U})
     (types enchantment)
@@ -13,7 +13,7 @@
     ; When you unlock this door, manifest dread, then put a +1/+1 counter on that creature.
     ; (701.62a: look at the top two cards of your library, manifest one of them, then put the
     ; cards you looked at that weren't manifested into your graveyard.)
-    (triggered (door-unlocked x (is this))
+    (triggered (door-unlocked _ (is this))
       (let cs (top-of-library you 2))
       (look-at you cs)
       (choose m cs :by you :count 1 :hidden)

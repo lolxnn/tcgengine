@@ -10,7 +10,7 @@
   ; Vigilance
   (keyword vigilance)
   ; Whenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer and the Ring has tempted you two or more times this game, draw a card.
-  (triggered (attacks x (is this)) :if (>= (life-gained-this-turn you) 3)
+  (triggered (attacks _ (is this)) :if (>= (life-gained-this-turn you) 3)
     (the-ring-tempts-you)
     (if (and (holds this (and (designated ring-bearer) (controlled-by you)))
         (>= (ring-temptations) 2))

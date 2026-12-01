@@ -5,5 +5,5 @@
   ; Prevent all combat damage that would be dealt by target attacking or blocking creature this turn. If {R} was spent to cast this spell, Boros Fury-Shield deals damage to that creature's controller equal to the creature's power.
   (spell
     (target t (permanents (and creature (or attacking blocking))))
-    (effect :end-of-turn (prevent (dealt-damage :source (s (is t)) :combat)))
+    (effect :end-of-turn (prevent (dealt-damage :source (_ (is t)) :combat)))
     (if (>= (mana-spent this red) 1) (damage this (power t) (controller-of t)))))

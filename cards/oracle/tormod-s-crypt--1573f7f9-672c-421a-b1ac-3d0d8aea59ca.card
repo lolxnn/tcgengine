@@ -3,6 +3,6 @@
   (cost {0})
   (types artifact)
   ; {T}, Sacrifice this artifact: Exile target player's graveyard.
-  (activated (cost (tap) (sacrifice s (permanents (is this))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
     (target p (players))
     (exile (cards-in p graveyard))))

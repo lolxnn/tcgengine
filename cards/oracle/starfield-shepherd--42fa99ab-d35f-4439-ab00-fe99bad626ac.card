@@ -7,7 +7,7 @@
   ; Flying
   (keyword flying)
   ; When this creature enters, search your library for a basic Plains card or a creature card with mana value 1 or less, reveal it, put it into your hand, then shuffle.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (search c you library
       (or (and (supertype basic) (subtype plains)) (and creature (mana-value <= 1)))
       1)

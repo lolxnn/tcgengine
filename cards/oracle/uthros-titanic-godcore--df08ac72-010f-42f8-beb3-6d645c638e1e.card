@@ -3,7 +3,7 @@
   (types land)
   (subtypes planet)
   ; This land enters tapped.
-  (static (replace (enters h (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (modify tapped)))
   ; {T}: Add {U}.
   (activated (cost (tap)) (add-mana you {U}))
   ; Station

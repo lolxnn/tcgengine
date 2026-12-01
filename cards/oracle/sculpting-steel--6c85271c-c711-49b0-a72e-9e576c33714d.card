@@ -4,7 +4,7 @@
   (types artifact)
   ; You may have this artifact enter as a copy of any artifact on the battlefield.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents artifact) :by you)

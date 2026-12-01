@@ -3,5 +3,5 @@
   (cost {1})
   (types artifact)
   ; Whenever another permanent you control enters, each opponent mills a card.
-  (triggered (enters x (and other (controlled-by you)))
+  (triggered (enters _ (and other (controlled-by you)))
     (together (for-each p (opponents) (mill p 1)))))

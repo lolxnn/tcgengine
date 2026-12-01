@@ -11,7 +11,7 @@
   ; Flying
   (keyword flying)
   ; Whenever one or more Dragons you control attack, draw that many cards, then you may put a permanent card from your hand onto the battlefield.
-  (triggered (one-or-more (attacks x (and (subtype dragon) (controlled-by you))) :count n)
+  (triggered (one-or-more (attacks _ (and (subtype dragon) (controlled-by you))) :count n)
     (draw you n)
     (choose c (cards-in you hand (or artifact creature enchantment land planeswalker battle))
       :by you :up-to 1)

@@ -4,7 +4,7 @@
   (types instant)
   ; Create X 2/2 black Zombie Berserker creature tokens, where X is the number of nontoken creatures that died this turn.
   (spell
-    (create-tokens (this-turn (dies x (and creature (not token))))
+    (create-tokens (this-turn (dies _ (and creature (not token))))
       (token "Zombie Berserker"
         (types creature)
         (subtypes zombie berserker)

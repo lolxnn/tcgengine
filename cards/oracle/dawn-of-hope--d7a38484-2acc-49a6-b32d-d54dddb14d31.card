@@ -3,7 +3,7 @@
   (cost {1}{W})
   (types enchantment)
   ; Whenever you gain life, you may pay {2}. If you do, draw a card.
-  (triggered (gains-life p you)
+  (triggered (gains-life you)
     (as paid (pay (cost {2}) :by you :optional))
     (if paid (draw you 1)))
   ; {3}{W}: Create a 1/1 white Soldier creature token with lifelink.

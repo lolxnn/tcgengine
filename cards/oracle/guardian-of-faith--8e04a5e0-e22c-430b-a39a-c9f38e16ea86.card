@@ -9,6 +9,6 @@
   ; Vigilance
   (keyword vigilance)
   ; When this creature enters, any number of other target creatures you control phase out.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target ts (permanents (and creature other (controlled-by you))) :any-number)
     (phase-out ts)))

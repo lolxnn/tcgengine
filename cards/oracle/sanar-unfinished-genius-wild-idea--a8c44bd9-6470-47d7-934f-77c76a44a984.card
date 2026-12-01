@@ -6,9 +6,9 @@
   (subtypes goblin sorcerer)
   (pt 0 4)
   ; Sanar enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   ; {T}: Create a Treasure token. Activate only if you've cast an instant or sorcery spell this turn.
-  (activated (cost (tap)) :if (>= (this-turn (casts s (or instant sorcery) :by you)) 1)
+  (activated (cost (tap)) :if (>= (this-turn (casts _ (or instant sorcery) :by you)) 1)
     (create-treasures 1))
   (prepare-spell "Wild Idea"
     (cost {3}{U}{R})

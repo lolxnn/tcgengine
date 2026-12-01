@@ -3,11 +3,11 @@
   (types land)
   ; You may have this land enter tapped as a copy of any land on the battlefield.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (may :by you
           (choose c (permanents land) :by you)
           (if (exists c)
             (effect :forever (affect this (copy-of c)))
             (effect :forever (affect this (grant-own enters-tapped))))))))
-  (hidden enters-tapped (static (replace (enters h (is this)) (modify tapped)))))
+  (hidden enters-tapped (static (replace (enters _ (is this)) (modify tapped)))))

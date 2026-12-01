@@ -5,7 +5,7 @@
   (subtypes orc warlock)
   (pt 4 2)
   ; This creature enters prepared.
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Raise Dead"
     (cost {B})
     (types sorcery)

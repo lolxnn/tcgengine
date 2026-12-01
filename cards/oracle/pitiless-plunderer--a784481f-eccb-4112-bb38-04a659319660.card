@@ -5,4 +5,4 @@
   (subtypes human pirate)
   (pt 1 4)
   ; Whenever another creature you control dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
-  (triggered (dies x (and creature (controlled-by you) other)) (create-treasures 1)))
+  (triggered (dies _ (and creature (controlled-by you) other)) (create-treasures 1)))

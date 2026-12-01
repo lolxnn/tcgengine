@@ -10,5 +10,5 @@
       1))
   ; At the beginning of each upkeep, if an opponent was dealt noncombat damage last turn, return this card from your graveyard to your hand.
   (triggered (step-begins upkeep) :zone graveyard
-    :if (> (last-turn (dealt-damage :to-player (p (opponents)) :noncombat)) 0)
+    :if (> (last-turn (dealt-damage :to-player (_ (opponents)) :noncombat)) 0)
     (move this :to hand)))

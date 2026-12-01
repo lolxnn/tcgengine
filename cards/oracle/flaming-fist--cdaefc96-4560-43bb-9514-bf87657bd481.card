@@ -7,5 +7,5 @@
   ; Commander creatures you own have "Whenever this creature attacks, it gains double strike until end of turn."
   (static
     (affect (permanents (and creature commander (owned-by you)))
-      (add-ability (triggered (attacks x (is this))
+      (add-ability (triggered (attacks _ (is this))
           (effect :end-of-turn (affect this (add-ability (keyword double-strike)))))))))

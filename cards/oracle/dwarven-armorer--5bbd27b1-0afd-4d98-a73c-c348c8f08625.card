@@ -6,7 +6,7 @@
   (pt 0 2)
   ; {R}, {T}, Discard a card: Put a +0/+1 counter or a +1/+0 counter on target creature.
   ; (The choice is made on resolution.)
-  (activated (cost {R} (tap) (discard d (cards-in you hand)))
+  (activated (cost {R} (tap) (discard _ (cards-in you hand)))
     (target t (permanents creature))
     (choose-number k :by you :options ("a +0/+1 counter" "a +1/+0 counter"))
     (if (= k 0) (put-counters t +0/+1 1) :else (put-counters t +1/+0 1))))

@@ -10,10 +10,10 @@
   ; You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell
   ; would be put into a graveyard, exile it instead.
   ; (The spell is the object the exiled card becomes as it's cast, 400.7.)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (cards-in (opponents) graveyard (or instant sorcery)))
     (as e (exile t))
     (for-each c e
       (effect :end-of-turn (affect c (may-cast :from exile) (spend-mana-as any-type))
-        (replace (moves h (and (is (new-object c)) (controlled-by you)) :from stack :to graveyard)
+        (replace (moves _ (and (is (new-object c)) (controlled-by you)) :from stack :to graveyard)
           (modify (to exile)))))))

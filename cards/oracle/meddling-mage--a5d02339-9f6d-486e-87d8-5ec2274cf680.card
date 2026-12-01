@@ -6,7 +6,7 @@
   (pt 2 2)
   ; As this creature enters, choose a nonland card name.
   (static
-    (replace (enters h (is this))
+    (replace (enters _ (is this))
       (as-enters
         (choose-card-name n :by you :of (not land))
         (remember n))))

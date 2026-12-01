@@ -10,4 +10,4 @@
   (triggered (step-begins precombat-main :of you)
     (let n (counters this charge))
     (remove-counters this charge n)
-    (for-each i n (add-mana you (one-of W U B R G)))))
+    (for-each _ n (add-mana you (one-of W U B R G)))))

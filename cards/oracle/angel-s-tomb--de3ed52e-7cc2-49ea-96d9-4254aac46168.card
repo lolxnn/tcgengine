@@ -3,7 +3,7 @@
   (cost {3})
   (types artifact)
   ; Whenever a creature you control enters, you may have this artifact become a 3/3 white Angel artifact creature with flying until end of turn.
-  (triggered (enters x (and creature (controlled-by you)))
+  (triggered (enters _ (and creature (controlled-by you)))
     (may :by you
       (effect :end-of-turn
         (affect this (set-types artifact creature)

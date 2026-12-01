@@ -7,14 +7,14 @@
   ; recorded as an action of this enchantment; only the active player has main phases, so that player
   ; added it. With no Islands no mana is added, and it isn't recorded.)
   (triggered (step-begins precombat-main :of you)
-    :if (= (this-turn (performs c (is this) :action added-mana)) 0)
+    :if (= (this-turn (performs _ (is this) :action added-mana)) 0)
     (target o (opponents))
     (let n (count (permanents (and (subtype island) (controlled-by o)))))
     (may :by you
       (add-mana you (one-of W U B R G) :times n)
       (if (> n 0) (keyword-action you added-mana this))))
   (triggered (step-begins postcombat-main :of you)
-    :if (= (this-turn (performs c (is this) :action added-mana)) 0)
+    :if (= (this-turn (performs _ (is this) :action added-mana)) 0)
     (target o (opponents))
     (let n (count (permanents (and (subtype island) (controlled-by o)))))
     (may :by you

@@ -5,4 +5,4 @@
   (subtypes phyrexian human cleric)
   (pt 2 1)
   ; When this creature enters, add {R}{R}{R}.
-  (triggered (enters x (is this)) (add-mana you {R}{R}{R})))
+  (triggered (enters _ (is this)) (add-mana you {R}{R}{R})))

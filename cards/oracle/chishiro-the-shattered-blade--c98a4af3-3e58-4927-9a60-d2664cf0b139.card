@@ -6,7 +6,7 @@
   (subtypes snake samurai)
   (pt 4 4)
   ; Whenever an Aura or Equipment you control enters, create a 2/2 red Spirit creature token with menace.
-  (triggered (enters x (and (or (subtype aura) (subtype equipment)) (controlled-by you)))
+  (triggered (enters _ (and (or (subtype aura) (subtype equipment)) (controlled-by you)))
     (create-tokens 1
       (token "Spirit" (types creature) (subtypes spirit) (colors red) (pt 2 2) (keyword menace))))
   ; At the beginning of your end step, put a +1/+1 counter on each modified creature you control.

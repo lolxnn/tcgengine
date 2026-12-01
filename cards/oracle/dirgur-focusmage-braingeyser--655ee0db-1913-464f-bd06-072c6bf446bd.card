@@ -7,7 +7,7 @@
   ; Instant and sorcery spells you cast cost {1} less to cast.
   (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
   ; Whenever you cast an instant or sorcery spell with mana value 5 or greater from your hand, this creature becomes prepared.
-  (triggered (casts s (and (or instant sorcery) (mana-value >= 5)) :by you :from hand)
+  (triggered (casts _ (and (or instant sorcery) (mana-value >= 5)) :by you :from hand)
     (prepare this))
   (prepare-spell "Braingeyser"
     (cost {X}{U}{U})

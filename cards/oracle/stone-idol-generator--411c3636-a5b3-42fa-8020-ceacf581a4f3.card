@@ -3,7 +3,7 @@
   (cost {5})
   (types artifact)
   ; Whenever a creature you control attacks, you get {E} (an energy counter).
-  (triggered (attacks x (and creature (controlled-by you))) (put-counters you energy 1))
+  (triggered (attacks _ (and creature (controlled-by you))) (put-counters you energy 1))
   ; {T}, Pay six {E}: Create a 6/12 colorless Construct artifact creature token with trample. Activate only as a sorcery.
   (activated (cost (tap) (pay-energy 6)) :sorcery
     (create-tokens 1

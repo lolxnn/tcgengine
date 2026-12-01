@@ -9,12 +9,12 @@
   ; control. It gains haste and "When this token dies, draw a card." Sacrifice it at the
   ; beginning of the next end step. Activate only as a sorcery.
   ; (Haste and the ability aren't copiable, ruling: an effect on the token, not exceptions.)
-  (activated (cost {R} (tap) (discard d (cards-in you hand))) :sorcery
+  (activated (cost {R} (tap) (discard _ (cards-in you hand))) :sorcery
     (target t (permanents (and creature other (controlled-by you))))
     (as e (create-token-copy t))
     (effect :forever
       (affect e (add-ability (keyword haste))
-        (add-ability (triggered (dies x (is this)) (draw you 1)))))
+        (add-ability (triggered (dies _ (is this)) (draw you 1)))))
     (delayed (step-begins end) :once (sacrifice (permanents (and (is e) (controlled-by you))))))
   ; Blitz {1}{R}
   (keyword blitz (cost {1}{R})))

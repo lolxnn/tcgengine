@@ -4,7 +4,7 @@
   ; Whenever a creature deals combat damage to you, that creature's controller gains control of this land.
   ; {T}: Add {C}.
   ; {1}, {T}: Attacking creatures get +1/+0 until end of turn.
-  (triggered (dealt-damage :source (s creature) :to-player (p you) :combat)
+  (triggered (dealt-damage :source (s creature) :to-player (_ you) :combat)
     (effect :forever (affect this (control (controller-of s)))))
   (activated (cost (tap)) (add-mana you {C}))
   (activated (cost {1} (tap))

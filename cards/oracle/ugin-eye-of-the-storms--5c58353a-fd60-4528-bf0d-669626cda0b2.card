@@ -6,11 +6,11 @@
   (subtypes ugin)
   (loyalty 7)
   ; When you cast this spell, exile up to one target permanent that's one or more colors.
-  (triggered (casts s (is this)) :zone stack
+  (triggered (casts _ (is this)) :zone stack
     (target t (permanents (not colorless)) :up-to 1)
     (exile t))
   ; Whenever you cast a colorless spell, exile up to one target permanent that's one or more colors.
-  (triggered (casts s colorless :by you)
+  (triggered (casts _ colorless :by you)
     (target t (permanents (not colorless)) :up-to 1)
     (exile t))
   ; +2: You gain 3 life and draw a card.

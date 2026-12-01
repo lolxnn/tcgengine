@@ -10,7 +10,7 @@
   ; Sacrifice Xiahou Dun: Return target black card from your graveyard to your hand. Activate only during your turn, before attackers are declared.
   ; (Attackers are declared as the declare attackers step begins, 508.1; with several combats, only before
   ; the first one's: ruling. The target is chosen before the sacrifice, so it can't be Xiahou Dun: ruling.)
-  (activated (cost (sacrifice s (permanents (is this)))) :your-turn
+  (activated (cost (sacrifice _ (permanents (is this)))) :your-turn
     :if (= (this-turn (step-begins declare-attackers)) 0)
     (target t (cards-in you graveyard (color black)))
     (move t :to hand)))

@@ -6,7 +6,7 @@
   (subtypes shark human villain)
   (pt 2 3)
   ; Whenever Tiger Shark enters or attacks, he connives.
-  (triggered (enters x (is this)) (connive this 1))
-  (triggered (attacks x (is this)) (connive this 1))
+  (triggered (enters _ (is this)) (connive this 1))
+  (triggered (attacks _ (is this)) (connive this 1))
   ; {4}{U/B}: Tiger Shark can't be blocked this turn.
   (activated (cost {4}{U/B}) (effect :end-of-turn (affect this (unblockable)))))

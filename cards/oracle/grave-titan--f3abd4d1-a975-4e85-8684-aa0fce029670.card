@@ -6,7 +6,7 @@
   (pt 6 6)
   (keyword deathtouch)
   ; Whenever this creature enters or attacks, create two 2/2 black Zombie creature tokens.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

@@ -3,13 +3,13 @@
   (cost {1})
   (types artifact)
   ; {1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
-  (activated (cost {1} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
     (search c you library (and land (supertype basic)) 1)
     (reveal c)
     (move c :to hand)
     (shuffle you))
   ; {3}, {T}, Sacrifice this artifact: Search your library for a land card, reveal it, put it into your hand, then shuffle.
-  (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
+  (activated (cost {3} (tap) (sacrifice _ (permanents (is this))))
     (search c you library land 1)
     (reveal c)
     (move c :to hand)

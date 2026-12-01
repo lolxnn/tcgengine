@@ -6,8 +6,8 @@
     (subtypes room)
     ; Whenever one or more non-Toy creatures you control attack a player, create a 1/1 white Toy artifact creature token.
     ; (Ruling: once for each player attacked; 508.3b, the attack pattern binds the player.)
-    (triggered (one-or-more (attacks x (and creature (not (subtype toy)) (controlled-by you))
-          :defender (p (players))))
+    (triggered (one-or-more (attacks _ (and creature (not (subtype toy)) (controlled-by you))
+          :defender (_ (players))))
       (create-tokens 1
         (token "Toy" (types artifact creature) (subtypes toy) (colors white) (pt 1 1)))))
   (half "Porcelain Gallery"

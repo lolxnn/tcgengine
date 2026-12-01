@@ -6,15 +6,15 @@
   (subtypes efreet wizard)
   (pt 2 2)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, Veyran gets +1/+1 until end of turn.
-  (triggered (casts s (or instant sorcery) :by you)
+  (triggered (casts _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect this (modify-pt 1 1))))
-  (triggered (copies c (or instant sorcery) :by you)
+  (triggered (copies _ (or instant sorcery) :by you)
     (effect :end-of-turn (affect this (modify-pt 1 1))))
   ; If you casting or copying an instant or sorcery spell causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
   (static
-    (trigger-mod (casts s (or instant sorcery) :by you)
+    (trigger-mod (casts _ (or instant sorcery) :by you)
       :of (permanents (controlled-by you))
       (additional 1))
-    (trigger-mod (copies c (or instant sorcery) :by you)
+    (trigger-mod (copies _ (or instant sorcery) :by you)
       :of (permanents (controlled-by you))
       (additional 1))))

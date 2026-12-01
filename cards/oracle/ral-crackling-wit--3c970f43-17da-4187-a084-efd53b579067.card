@@ -6,7 +6,7 @@
   (subtypes ral)
   (loyalty 4)
   ; Whenever you cast a noncreature spell, put a loyalty counter on Ral.
-  (triggered (casts s (not creature) :by you) (put-counters this loyalty 1))
+  (triggered (casts _ (not creature) :by you) (put-counters this loyalty 1))
   ; +1: Create a 1/1 blue and red Otter creature token with prowess.
   (loyalty-ability +1
     (create-tokens 1

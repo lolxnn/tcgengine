@@ -7,10 +7,10 @@
     (as paid (pay (cost (pay-life (* 2 (counters this age)))) :by you :optional))
     (if (not paid) (sacrifice this)))
   ; When this land enters, sacrifice a land.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (choose c (permanents (and land (controlled-by you))) :by you)
     (sacrifice c))
   ; Creatures you control can't attack.
   (static (affect (permanents (and creature (controlled-by you))) (cant-attack)))
   ; Prevent all damage that would be dealt to you.
-  (static (prevent (dealt-damage :to-player (p you)))))
+  (static (prevent (dealt-damage :to-player (_ you)))))

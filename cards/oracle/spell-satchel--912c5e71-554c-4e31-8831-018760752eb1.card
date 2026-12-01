@@ -3,8 +3,8 @@
   (cost {2})
   (types artifact)
   ; Magecraft — Whenever you cast or copy an instant or sorcery spell, put a book counter on this artifact.
-  (triggered (casts s (or instant sorcery) :by you) (put-counters this book 1))
-  (triggered (copies c (or instant sorcery) :by you) (put-counters this book 1))
+  (triggered (casts _ (or instant sorcery) :by you) (put-counters this book 1))
+  (triggered (copies _ (or instant sorcery) :by you) (put-counters this book 1))
   ; {T}, Remove a book counter from this artifact: Add {C}.
   (activated (cost (tap) (remove-counters book 1)) (add-mana you {C}))
   ; {3}, {T}, Remove three book counters from this artifact: Draw a card.

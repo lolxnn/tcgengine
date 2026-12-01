@@ -5,4 +5,4 @@
   (subtypes human cleric)
   (pt 1 1)
   ; Whenever another creature enters, you may gain 1 life.
-  (triggered (enters x (and creature other)) (may :by you (gain-life you 1))))
+  (triggered (enters _ (and creature other)) (may :by you (gain-life you 1))))

@@ -8,7 +8,7 @@
   ; At the beginning of combat on your turn, create X tokens that are copies of another target creature you control, where X is one plus the number of instant and sorcery spells you've cast this turn. They gain haste. Exile them at the beginning of the next end step.
   (triggered (step-begins beginning-of-combat :of you)
     (target c (permanents (and creature other (controlled-by you))))
-    (let n (+ 1 (this-turn (casts s (or instant sorcery) :by you))))
+    (let n (+ 1 (this-turn (casts _ (or instant sorcery) :by you))))
     (as t (create-token-copy c :count n))
     (effect :forever (affect t (add-ability (keyword haste))))
     (delayed (step-begins end) :once (exile t))))

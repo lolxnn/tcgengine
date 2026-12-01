@@ -13,4 +13,4 @@
   (activated (cost (tap) (sacrifice s (permanents (and creature other (controlled-by you)))))
     (target p (players))
     (lose-life p 1)
-    (if (> (this-turn (sacrificed y (and (is s) (supertype legendary)))) 0) (amass you orc 2))))
+    (if (> (this-turn (sacrificed _ (and (is s) (supertype legendary)))) 0) (amass you orc 2))))

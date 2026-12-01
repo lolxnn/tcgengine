@@ -6,7 +6,7 @@
   ; Enchant creature
   (enchant creature)
   ; When this Aura enters, it deals 2 damage to any target.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t any-target)
     (damage this 2 t))
   ; Enchanted creature gets +2/+2.

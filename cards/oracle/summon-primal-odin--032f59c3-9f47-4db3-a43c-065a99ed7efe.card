@@ -11,7 +11,7 @@
   (chapter 2
     (effect :forever
       (affect this
-        (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
             (lose-game p))))))
   ; III — Hall of Sorrow — Draw two cards. Each player loses 2 life.
   (chapter 3 (draw you 2) (together (for-each p (players) (lose-life p 2)))))

@@ -5,6 +5,6 @@
   ; At the beginning of your upkeep, the Ring tempts you.
   (triggered (step-begins upkeep :of you) (the-ring-tempts-you))
   ; Whenever you choose a creature as your Ring-bearer, you may pay 2 life. If you do, draw a card.
-  (triggered (performs x (controlled-by you) :action the-ring-tempts)
+  (triggered (performs _ (controlled-by you) :action the-ring-tempts)
     (as paid (pay (cost (pay-life 2)) :by you :optional))
     (if paid (draw you 1))))

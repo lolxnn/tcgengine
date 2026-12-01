@@ -5,7 +5,7 @@
   (subtypes dwarf scout)
   (pt 3 1)
   ; Whenever this creature attacks, you get {E}{E} (two energy counters).
-  (triggered (attacks x (is this)) (put-counters you energy 2))
+  (triggered (attacks _ (is this)) (put-counters you energy 2))
   ; Pay {E}{E}: Exile this creature, then return it to the battlefield under its owner's control.
   (activated (cost (pay-energy 2))
     (as e (exile this))

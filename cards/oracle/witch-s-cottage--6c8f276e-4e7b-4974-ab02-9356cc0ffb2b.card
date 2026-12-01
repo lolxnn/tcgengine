@@ -5,10 +5,10 @@
   ; ({T}: Add {B}.)
   ; This land enters tapped unless you control three or more other Swamps.
   (static
-    (replace (enters x (is this))
+    (replace (enters _ (is this))
       :if (< (count (permanents (and (subtype swamp) (controlled-by you) other))) 3)
       (modify tapped)))
   ; When this land enters untapped, you may put target creature card from your graveyard on top of your library.
-  (triggered (enters x (and (is this) (not tapped)))
+  (triggered (enters _ (and (is this) (not tapped)))
     (target t (cards-in you graveyard creature))
     (may :by you (move t :to library :position top))))

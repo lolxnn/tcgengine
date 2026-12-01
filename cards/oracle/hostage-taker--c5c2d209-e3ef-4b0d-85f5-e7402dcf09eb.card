@@ -5,7 +5,7 @@
   (subtypes human pirate)
   (pt 2 3)
   ; When this creature enters, exile another target creature or artifact until this creature leaves the battlefield. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (and (or creature artifact) other)))
     (as e (exile-until t))
     (effect :forever (affect e (may-cast :from exile) (spend-mana-as any-type)))))

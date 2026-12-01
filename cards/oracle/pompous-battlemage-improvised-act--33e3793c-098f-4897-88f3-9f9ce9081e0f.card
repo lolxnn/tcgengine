@@ -7,11 +7,11 @@
   ; Prowess
   (keyword prowess)
   ; This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Improvised Act"
     (cost {R})
     (types sorcery)
     ; You may discard a card. If you do, draw a card.
     (spell
-      (as paid (pay (cost (discard d (cards-in you hand))) :by you :optional))
+      (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
       (if paid (draw you 1)))))

@@ -3,7 +3,7 @@
   (cost {X}{G}{G})
   (types enchantment)
   ; When this enchantment enters, create X 1/1 colorless Shapeshifter creature tokens with changeling. (They're every creature type.)
-  (triggered (enters e (is this))
+  (triggered (enters _ (is this))
     (create-tokens x
       (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 1 1) (keyword changeling))))
   ; Creature tokens you control have "{T}: Add one mana of any color."

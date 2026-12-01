@@ -7,7 +7,7 @@
   ; {5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)
   (activated (cost {5}{R}{R}) (monstrosity 3))
   ; When this creature becomes monstrous, each player sacrifices three lands of their choice.
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (each-player p
       (choose l (permanents (and land (controlled-by p))) :by p :count 3)
       (sacrifice l))))

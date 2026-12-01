@@ -34,7 +34,7 @@ fn settle(d: &mut tcg_harness::Driver) {
 #[test]
 fn token_gets_enters_replacements() {
     let src = r#"(card "Slow Entry" (cost {0}) (types enchantment)
-  (static (replace (enters h creature) (modify tapped))))
+  (static (replace (enters _ creature) (modify tapped))))
 (card "Make Token" (cost {0}) (types sorcery)
   (spell (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (pt 1 1)))))"#;
     let mut d = tcg_harness::scenario_with(
@@ -55,7 +55,7 @@ fn token_gets_enters_replacements() {
 #[test]
 fn tapping_a_tapped_permanent_does_nothing() {
     let src = r#"(card "Tap Watcher" (cost {0}) (types enchantment)
-  (triggered (becomes-tapped x creature) (gain-life you 1)))
+  (triggered (becomes-tapped _ creature) (gain-life you 1)))
 (card "Tap All" (cost {0}) (types sorcery)
   (spell (for-each c (permanents creature) (tap c))))"#;
     let mut d = tcg_harness::scenario_with(
@@ -92,7 +92,7 @@ fn intrinsic_mana_ability_obeys_cant_activate() {
 #[test]
 fn cant_win_is_obeyed() {
     let src = r#"(card "Angel Lock" (cost {0}) (types enchantment)
-  (static (forbid (wins-game p (opponents)))))
+  (static (forbid (wins-game (opponents)))))
 (card "I Win" (cost {0}) (types sorcery) (spell (win-game you)))"#;
     let sides = vec![
         Spec { hand: vec!["I Win"], ..Spec::default() },
@@ -133,7 +133,7 @@ fn tokens_enter_like_everything_else() {
 (card "Copy Walker" (cost {0}) (types sorcery)
   (spell (for-each w (permanents planeswalker) (create-token-copy w))))
 (card "Extra Counter" (cost {0}) (types enchantment)
-  (static (replace (enters h creature) (modify (with-counters +1/+1 1)))))
+  (static (replace (enters _ creature) (modify (with-counters +1/+1 1)))))
 (card "Make Token" (cost {0}) (types sorcery)
   (spell (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (pt 1 1)))))"#;
     let mut d = tcg_harness::scenario_with(
@@ -250,7 +250,7 @@ fn copy_of_a_kicked_spell_is_kicked() {
 #[test]
 fn damage_from_a_source_that_left_uses_lki() {
     let src = r#"(card "Parting Shot" (cost {0}) (types creature) (pt 1 1) (keyword lifelink)
-  (triggered (dies x (is this)) (target t (players)) (damage this 2 t)))
+  (triggered (dies _ (is this)) (target t (players)) (damage this 2 t)))
 (card "Kill All" (cost {0}) (types sorcery) (spell (for-each c (permanents creature) (destroy c))))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -310,10 +310,10 @@ fn land_played_during_resolution_counts_extra_plays() {
 #[test]
 fn enters_replacements_see_the_face_that_enters() {
     let src = r#"(card "Slow Creatures" (cost {0}) (types enchantment)
-  (static (replace (enters h creature) (modify tapped))))
+  (static (replace (enters _ creature) (modify tapped))))
 (card "Manifest Top" (cost {0}) (types sorcery) (spell (manifest (top-of-library you 1))))
 (card "Two Faced Slow" (cost {5}) (types creature) (pt 1 1)
-  (back-face "Slow Back" (types artifact) (static (replace (enters x (is this)) (modify tapped)))))
+  (back-face "Slow Back" (types artifact) (static (replace (enters _ (is this)) (modify tapped)))))
 (card "Raise Turned" (cost {0}) (types sorcery)
   (spell (for-each c (cards-in you graveyard (named-x)) (move c :to battlefield :transformed))))"#;
     let src = src.replace("(named-x)", "creature");
@@ -464,7 +464,7 @@ fn retarget_from_a_player() {
 #[test]
 fn first_time_each_turn_counts_departed_sources() {
     let src = r#"(card "First Hurt" (cost {0}) (types creature) (pt 3 3)
-  (triggered (dealt-damage :source (s any) :to-object (o (is this)) :amount n) :nth 1 (put-counters this +1/+1 n)))
+  (triggered (dealt-damage :source (_ any) :to-object (_ (is this)) :amount n) :nth 1 (put-counters this +1/+1 n)))
 (card "Ping" (cost {0}) (types instant) (spell (for-each c (permanents (and creature (named-x))) (damage this 1 c))))"#;
     let src = src.replace("(named-x)", "(power >= 3)");
     let mut d = tcg_harness::scenario_with(
@@ -495,7 +495,7 @@ fn copy_keeps_its_values() {
     let src = r#"(card "Two Face" (cost {0}) (types creature) (pt 1 1)
   (back-face "Other Face" (types creature) (colors red) (pt 5 5)))
 (card "Copy Cat" (cost {0}) (types creature) (pt 0 0)
-  (static (replace (enters h (is this))
+  (static (replace (enters _ (is this))
     (as-enters (choose c (permanents (and creature (named-x))) :by you) (effect :forever (affect this (copy-of c)))))))
 (card "Flip All" (cost {0}) (types sorcery) (spell (for-each c (permanents creature) (transform c))))"#;
     let src = src.replace("(named-x)", "(power = 1)");
@@ -667,7 +667,7 @@ fn free_cast_may_be_an_adventure() {
 #[test]
 fn starting_permanents_have_their_enters_with_counters() {
     let src = r#"(card "Oil Box" (cost {1}) (types artifact)
-  (static (replace (enters h (is this)) (modify (with-counters oil 2)))))"#;
+  (static (replace (enters _ (is this)) (modify (with-counters oil 2)))))"#;
     let d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Oil Box"], ..Spec::default() },
@@ -861,7 +861,7 @@ fn copy_of_a_prototyped_spell_is_prototyped() {
 #[test]
 fn prepare_spells() {
     let src = r#"(card "Prep Bear" (cost {1}{R}) (types creature) (subtypes bear) (pt 2 2)
-  (static (replace (enters h (is this)) (modify prepared)))
+  (static (replace (enters _ (is this)) (modify prepared)))
   (prepare-spell "Bear Gift" (cost {R}) (types sorcery) (spell (gain-life you 3))))
 (card "Unprep" (cost {0}) (types instant) (spell (target t (permanents creature)) (unprepare t)))
 (card "Prep Again" (cost {0}) (types instant) (spell (target t (permanents creature)) (prepare t)))"#;
@@ -987,7 +987,7 @@ fn token_copy_of_a_prototyped_permanent() {
 fn aura_entering_without_being_cast() {
     let src = r#"(card "Test Favor" (cost {W}) (types enchantment) (subtypes aura)
   (enchant creature)
-  (triggered (enters x (is this)) (gain-life you 3)))
+  (triggered (enters _ (is this)) (gain-life you 3)))
 (card "Return Enchantments" (cost {0}) (types sorcery)
   (spell (move (cards-in you graveyard enchantment) :to battlefield)))"#;
     for creature in [false, true] {
@@ -1042,7 +1042,7 @@ fn a_spell_entering_as_a_copy_of_an_aura_is_attached() {
   (enchant creature)
   (static (affect (enchanted) (modify-pt 1 1))))
 (card "Test Invocation" (cost {0}) (types enchantment)
-  (static (replace (enters h (is this))
+  (static (replace (enters _ (is this))
     (as-enters (may :by you
       (choose c (permanents (and enchantment (controlled-by you))) :by you)
       (effect :forever (affect this (copy-of c))))))))"#;
@@ -1084,7 +1084,7 @@ fn a_spell_entering_as_a_copy_of_an_aura_is_attached() {
 fn aura_token_with_nothing_to_enchant() {
     let src = r#"(card "Aura Maker" (cost {0}) (types sorcery)
   (spell (create-tokens 1 (token "Aura Tok" (types enchantment) (subtypes aura) (enchant creature)
-    (triggered (enters x (is this)) (gain-life you 3))))))"#;
+    (triggered (enters _ (is this)) (gain-life you 3))))))"#;
     for creature in [false, true] {
         let battlefield = if creature { vec!["Runeclaw Bear"] } else { Vec::new() };
         let mut d = tcg_harness::scenario_with(
@@ -1158,9 +1158,9 @@ fn cant_pay_life_or_sacrifice_creatures_for_costs() {
     let src = r#"(card "Life Engine" (cost {0}) (types artifact)
   (activated (cost (pay-life 2)) (draw you 1)))
 (card "Creature Altar" (cost {0}) (types artifact)
-  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) (draw you 1)))
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) (draw you 1)))
 (card "Artifact Altar" (cost {0}) (types artifact)
-  (activated (cost (sacrifice s (permanents (and artifact (not creature) other (controlled-by you))))) (draw you 1)))"#;
+  (activated (cost (sacrifice _ (permanents (and artifact (not creature) other (controlled-by you))))) (draw you 1)))"#;
     for angel in [false, true] {
         let mut battlefield =
             vec!["Life Engine", "Creature Altar", "Artifact Altar", "Runeclaw Bear", "Memnite", "Ornithopter"];
@@ -1325,7 +1325,7 @@ fn storm() {
 #[test]
 fn noncombat_damage_and_bolster() {
     let src = r#"(card "Burn Watch" (cost {0}) (types enchantment)
-  (triggered (dealt-damage :to-player (p (opponents)) :noncombat) (gain-life you 1)))
+  (triggered (dealt-damage :to-player (_ (opponents)) :noncombat) (gain-life you 1)))
 (card "Shock Them" (cost {0}) (types instant) (spell (for-each p (opponents) (damage this 2 p))))
 (card "Bolster Two" (cost {0}) (types sorcery) (spell (bolster 2)))"#;
     let mut d = tcg_harness::scenario_with(
@@ -1380,7 +1380,7 @@ fn excess_damage() {
 #[test]
 fn scry_triggers() {
     let src = r#"(card "Scry Watch" (cost {0}) (types enchantment)
-  (triggered (acts p you :action scry) (gain-life you 1)))
+  (triggered (acts you :action scry) (gain-life you 1)))
 (card "Scry Two" (cost {0}) (types sorcery) (spell (scry you 2)))
 (card "Scry Zero" (cost {0}) (types sorcery) (spell (scry you 0)))"#;
     let mut d = tcg_harness::scenario_with(
@@ -1441,7 +1441,7 @@ fn copy_of_a_permanent_spell_becomes_a_token() {
 #[test]
 fn put_into_a_graveyard_from_anywhere() {
     let src = r#"(card "Gy Watcher" (cost {0}) (types creature) (pt 1 1)
-  (triggered (moves x (is this) :to graveyard) :zone graveyard (gain-life you 1)))
+  (triggered (moves _ (is this) :to graveyard) :zone graveyard (gain-life you 1)))
 (card "Kill" (cost {0}) (types instant) (spell (target t (permanents creature)) (destroy t)))
 (card "Toss" (cost {0}) (types sorcery) (spell (discard (cards-in you hand (name "Gy Watcher")))))"#;
     let mut d = tcg_harness::scenario_with(
@@ -1668,7 +1668,7 @@ fn entwine() {
 fn evoke() {
     let src = r#"(card "Evoker" (cost {3}) (types creature) (pt 2 2)
   (keyword evoke {0})
-  (triggered (enters x (is this)) (gain-life you 2)))"#;
+  (triggered (enters _ (is this)) (gain-life you 2)))"#;
     for evoked in [true, false] {
         let mut d = tcg_harness::scenario_with(
             cards(src),
@@ -1779,7 +1779,7 @@ fn persist() {
 #[test]
 fn mana_spent_to_cast() {
     let src = r#"(card "Hybrid Thing" (cost {R/W}{R/W}) (types creature) (pt 1 1)
-  (triggered (enters x (is this)) :if (>= (mana-spent this red) 2) (gain-life you 5)))"#;
+  (triggered (enters _ (is this)) :if (>= (mana-spent this red) 2) (gain-life you 5)))"#;
     for (lands, expected) in [(vec!["Mountain", "Mountain"], 25), (vec!["Mountain", "Plains"], 20)] {
         let mut d = tcg_harness::scenario_with(
             cards(src),
@@ -1828,7 +1828,7 @@ fn was_reads_last_known_information() {
 #[test]
 fn nth_counts_per_player() {
     let src = r#"(card "Second Draw Watch" (cost {0}) (types enchantment)
-  (triggered (draws p (opponents)) :nth 2 (gain-life you 1)))
+  (triggered (draws (opponents)) :nth 2 (gain-life you 1)))
 (card "Each Draws" (cost {0}) (types sorcery) (spell (for-each p (opponents) (draw p 1))))
 (card "Each Draws Again" (cost {0}) (types sorcery) (spell (for-each p (opponents) (draw p 1))))"#;
     let lib = Some(vec!["Forest"; 10]);
@@ -1857,7 +1857,7 @@ fn nth_counts_per_player() {
 /// CR: 615.12, 615.12a
 #[test]
 fn damage_cant_be_prevented() {
-    let src = r#"(card "Shield" (cost {0}) (types enchantment) (static (prevent (dealt-damage :to-player (p you)))))
+    let src = r#"(card "Shield" (cost {0}) (types enchantment) (static (prevent (dealt-damage :to-player (_ you)))))
 (card "No Prevention" (cost {0}) (types enchantment) (static (affect (players) (damage-cant-be-prevented))))
 (card "Self Shock" (cost {0}) (types instant) (spell (damage this 2 you)))"#;
     for rule in [false, true] {
@@ -1876,7 +1876,7 @@ fn damage_cant_be_prevented() {
     // 615.12: the prevention effect still applies, preventing nothing, and its additional effect
     // happens: "that much" is the damage, "prevented this way" none (Polukranos, Phyrexian Hydra).
     let src = r#"(card "Echo Shield" (cost {0}) (types enchantment)
-  (static (prevent (dealt-damage :to-player (p you) :amount n) :then (gain-life you (+ n prevented)))))
+  (static (prevent (dealt-damage :to-player (_ you) :amount n) :then (gain-life you (+ n prevented)))))
 (card "No Prevention" (cost {0}) (types enchantment) (static (affect (players) (damage-cant-be-prevented))))
 (card "Self Shock" (cost {0}) (types instant) (spell (damage this 2 you)))"#;
     for rule in [false, true] {
@@ -1961,8 +1961,8 @@ fn saddle() {
 #[test]
 fn escape() {
     let src = r#"(card "Escaper" (cost {3}) (types creature) (pt 1 1)
-  (keyword escape (cost {0} (exile-from e (cards-in you graveyard (not (is this))) :count 1)))
-  (static (replace (enters h (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 1)))))"#;
+  (keyword escape (cost {0} (exile-from _ (cards-in you graveyard (not (is this))) :count 1)))
+  (static (replace (enters _ (is this)) :if (holds this (cast-via escape)) (modify (with-counters +1/+1 1)))))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { graveyard: vec!["Escaper", "Forest"], ..Spec::default() },
@@ -2040,7 +2040,7 @@ fn mana_spent_from_a_treasure() {
     let src = r#"(card "Hoard Watch" (cost {0}) (types enchantment)
   (triggered (casts s any :by you) (gain-life you (mana-spent s :from (subtype treasure)))))
 (card "Old Treasure" (cost {0}) (types artifact) (subtypes treasure)
-  (activated (cost (tap) (sacrifice c (permanents (is this)))) (add-mana you (one-of W U B R G))))
+  (activated (cost (tap) (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G))))
 (card "Two Ping" (cost {1}{R}) (types instant) (spell (gain-life you 0)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -2126,7 +2126,7 @@ fn buyback() {
 fn plot() {
     let src = r#"(card "Plotter" (cost {3}{R}) (types instant)
   (spell (target t (players)) (damage this 3 t))
-  (triggered (becomes-plotted x (is this)) :zone exile (gain-life you 5))
+  (triggered (becomes-plotted _ (is this)) :zone exile (gain-life you 5))
   (keyword plot (cost {R})))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
@@ -2479,7 +2479,7 @@ fn play_from_top_judges_the_face_cast() {
 #[test]
 fn alternative_cost_binding_stays_out_of_the_spell() {
     let src = r#"(card "Free Shatter" (cost {5}) (types instant)
-  (static :zone any (affect you (alternative-cost (is this) (cost (discard d (cards-in you hand (subtype plains)))))))
+  (static :zone any (affect you (alternative-cost (is this) (cost (discard _ (cards-in you hand (subtype plains)))))))
   (spell (target t (permanents artifact)) (destroy t)))
 (card "Trinket" (cost {0}) (types artifact))"#;
     let mut d = tcg_harness::scenario_with(
@@ -2517,7 +2517,7 @@ fn alternative_cost_binding_stays_out_of_the_spell() {
 fn cycle_trigger_from_the_graveyard() {
     let src = r#"(card "Cycler" (cost {5}) (types creature) (pt 1 1)
   (keyword cycling {0})
-  (triggered (cycles x (is this)) :zone graveyard (gain-life you 3)))"#;
+  (triggered (cycles _ (is this)) :zone graveyard (gain-life you 3)))"#;
     let mut d =
         tcg_harness::scenario_with(cards(src), Spec { hand: vec!["Cycler"], ..Spec::default() }, Spec::default());
     let o = d.find(P0, "Cycler", false);
@@ -2707,7 +2707,7 @@ fn drawing_makes_an_ability_not_a_mana_ability() {
 fn trigger_granted_by_a_resolved_spell_fires() {
     let src = r#"(card "Arm" (cost {0}) (types sorcery)
   (spell (effect :end-of-turn (affect (permanents (and creature (controlled-by you)))
-    (add-ability (triggered (dealt-damage :source (s (is this)) :to-player (p (opponents))) (gain-life you 5)))))))
+    (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (opponents))) (gain-life you 5)))))))
 (card "Pinger" (cost {0}) (types creature) (pt 1 1)
   (activated (cost (tap)) (target t (players)) (damage this 1 t)))"#;
     let mut d = tcg_harness::scenario_with(

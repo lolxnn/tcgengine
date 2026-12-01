@@ -9,6 +9,6 @@
   ; When this creature enters, you may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.
   (opening-hand (delayed (step-begins upkeep) :once (together (for-each p (opponents) (mill p 7)))))
   (keyword flying)
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target c (cards-in (opponents) graveyard (or instant sorcery)))
     (may :by you (play-free c))))

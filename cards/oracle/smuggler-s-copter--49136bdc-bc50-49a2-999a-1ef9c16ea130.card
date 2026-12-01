@@ -7,12 +7,12 @@
   ; Flying
   (keyword flying)
   ; Whenever this Vehicle attacks or blocks, you may draw a card. If you do, discard a card.
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (as drew (may :by you (draw you 1)))
     (if drew
       (choose d (cards-in you hand) :by you)
       (discard d)))
-  (triggered (blocks x (is this))
+  (triggered (blocks _ (is this))
     (as drew (may :by you (draw you 1)))
     (if drew
       (choose d (cards-in you hand) :by you)

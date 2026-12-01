@@ -6,6 +6,6 @@
   (subtypes illusion advisor)
   (pt 2 2)
   ; Whenever you draw a card, put a +1/+1 counter on target creature.
-  (triggered (draws p you)
+  (triggered (draws you)
     (target t (permanents creature))
     (put-counters t +1/+1 1)))

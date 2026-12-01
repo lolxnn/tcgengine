@@ -7,4 +7,4 @@
   ; Swampwalk
   ; When this creature dies, each opponent loses 2 life.
   (keyword swampwalk)
-  (triggered (dies x (is this)) (together (for-each p (opponents) (lose-life p 2)))))
+  (triggered (dies _ (is this)) (together (for-each p (opponents) (lose-life p 2)))))

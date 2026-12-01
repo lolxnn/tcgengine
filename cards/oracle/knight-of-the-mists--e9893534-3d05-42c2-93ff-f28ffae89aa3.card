@@ -7,6 +7,6 @@
   ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
   (keyword flanking)
   ; When this creature enters, you may pay {U}. If you don't, destroy target Knight and it can't be regenerated.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents (subtype knight)))
     (unless-pays you (cost {U}) (destroy t :no-regenerate))))

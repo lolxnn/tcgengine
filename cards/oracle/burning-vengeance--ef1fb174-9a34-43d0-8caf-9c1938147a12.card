@@ -3,6 +3,6 @@
   (cost {2}{R})
   (types enchantment)
   ; Whenever you cast a spell from your graveyard, this enchantment deals 2 damage to any target.
-  (triggered (casts s any :by you :from graveyard)
+  (triggered (casts _ any :by you :from graveyard)
     (target t any-target)
     (damage this 2 t)))

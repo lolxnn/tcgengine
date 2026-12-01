@@ -9,4 +9,4 @@
   ; You may play lands from your graveyard.
   (static (affect (cards-in you graveyard) (may-play :lands)))
   ; Landfall — Whenever a land you control enters, mill a card.
-  (triggered (enters x (and land (controlled-by you))) (mill you 1)))
+  (triggered (enters _ (and land (controlled-by you))) (mill you 1)))

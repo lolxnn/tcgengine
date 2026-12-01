@@ -5,6 +5,6 @@
   (subtypes goblin samurai)
   (pt 6 6)
   ; Whenever one or more modified creatures you control attack, untap all modified creatures you control. After this phase, there is an additional combat phase. This ability triggers only once each turn. (Equipment, Auras you control, and counters are modifications.)
-  (triggered (one-or-more (attacks x (and creature modified (controlled-by you)))) :once-each-turn
+  (triggered (one-or-more (attacks _ (and creature modified (controlled-by you)))) :once-each-turn
     (untap (permanents (and creature modified (controlled-by you))))
     (additional-phases combat)))

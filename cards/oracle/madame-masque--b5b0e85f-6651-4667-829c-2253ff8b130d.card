@@ -6,7 +6,7 @@
   (subtypes human villain)
   (pt 3 2)
   ; When Madame Masque enters, she connives.
-  (triggered (enters x (is this)) (connive this 1))
+  (triggered (enters _ (is this)) (connive this 1))
   ; Whenever you draw your second card each turn, create a 2/1 black Villain creature token with menace.
   (triggered (draws you) :nth 2
     (create-tokens 1

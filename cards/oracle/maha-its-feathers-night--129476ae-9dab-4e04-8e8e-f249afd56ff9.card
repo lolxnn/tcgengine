@@ -9,6 +9,6 @@
   (keyword flying)
   (keyword trample)
   ; Ward—Discard a card.
-  (keyword ward (cost (discard d (cards-in you hand))))
+  (keyword ward (cost (discard _ (cards-in you hand))))
   ; Creatures your opponents control have base toughness 1.
   (static (affect (permanents (and creature (controlled-by (opponents)))) (set-base-toughness 1))))

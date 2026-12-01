@@ -8,10 +8,10 @@
   (keyword menace)
   (keyword trample)
   ; When this creature enters or becomes monstrous, destroy target permanent.
-  (triggered (enters x (is this))
+  (triggered (enters _ (is this))
     (target t (permanents any))
     (destroy t))
-  (triggered (performs m (is this) :action monstrosity)
+  (triggered (performs _ (is this) :action monstrosity)
     (target t (permanents any))
     (destroy t))
   ; {5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)

@@ -10,7 +10,7 @@
       (power this)))
   ; Whenever this creature attacks, other modified creatures you control get +X/+X until end of turn, where X is this creature's power.
   ; (A negative power is 0, 107.1b.)
-  (triggered (attacks x (is this))
+  (triggered (attacks _ (is this))
     (let n (power this))
     (if (> n 0)
       (effect :end-of-turn

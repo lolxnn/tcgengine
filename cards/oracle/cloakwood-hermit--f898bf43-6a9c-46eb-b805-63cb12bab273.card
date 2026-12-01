@@ -9,7 +9,7 @@
   (static
     (affect (permanents (and creature commander (owned-by you)))
       (add-ability (triggered (step-begins end :of you)
-          :if (> (this-turn (moves x (and creature (not token) (owned-by you)) :to graveyard)) 0)
+          :if (> (this-turn (moves _ (and creature (not token) (owned-by you)) :to graveyard)) 0)
           (create-tokens 2
             (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))
             :tapped))))))

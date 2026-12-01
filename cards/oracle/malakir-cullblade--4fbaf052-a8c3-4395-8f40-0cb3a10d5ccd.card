@@ -5,4 +5,4 @@
   (subtypes vampire warrior)
   (pt 1 1)
   ; Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.
-  (triggered (dies x (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1)))
+  (triggered (dies _ (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1)))

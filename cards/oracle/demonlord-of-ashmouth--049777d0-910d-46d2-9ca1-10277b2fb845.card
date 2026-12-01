@@ -8,8 +8,8 @@
   (keyword flying)
   ; When this creature enters, exile it unless you sacrifice another creature.
   ; (You may choose not to sacrifice, ruling 2012-05-01.)
-  (triggered (enters x (is this))
-    (unless-pays you (cost (sacrifice c (permanents (and creature other (controlled-by you)))))
+  (triggered (enters _ (is this))
+    (unless-pays you (cost (sacrifice _ (permanents (and creature other (controlled-by you)))))
       (exile this)))
   ; Undying
   (keyword undying))

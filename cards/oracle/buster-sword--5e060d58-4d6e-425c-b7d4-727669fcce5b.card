@@ -7,7 +7,7 @@
   (static (affect (enchanted) (modify-pt 3 2)))
   ; Whenever equipped creature deals combat damage to a player, draw a card, then you may cast a spell from your hand with mana value less than or equal to that damage without paying its mana cost.
   ; (The spell is cast as the ability resolves: ruling 2025-06-06.)
-  (triggered (dealt-damage :source (s (is (enchanted))) :to-player (p (players)) :combat :amount n)
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
     (draw you 1)
     (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= n)))) :by you :up-to 1)
     (for-each o c (play-free o :as-spell (mana-value <= n))))

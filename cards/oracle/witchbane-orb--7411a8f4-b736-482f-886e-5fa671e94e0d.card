@@ -3,6 +3,6 @@
   (cost {4})
   (types artifact)
   ; When this artifact enters, destroy all Curses attached to you.
-  (triggered (enters x (is this)) (destroy (permanents (and (subtype curse) (attached-to you)))))
+  (triggered (enters _ (is this)) (destroy (permanents (and (subtype curse) (attached-to you)))))
   ; You have hexproof.
   (static (affect you (hexproof))))

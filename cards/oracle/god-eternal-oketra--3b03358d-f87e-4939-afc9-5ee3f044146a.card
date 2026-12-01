@@ -8,7 +8,7 @@
   ; Double strike
   (keyword double-strike)
   ; Whenever you cast a creature spell, create a 4/4 black Zombie Warrior creature token with vigilance.
-  (triggered (casts s creature :by you)
+  (triggered (casts _ creature :by you)
     (create-tokens 1
       (token "Zombie Warrior"
         (types creature)
