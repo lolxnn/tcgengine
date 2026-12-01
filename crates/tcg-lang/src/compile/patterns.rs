@@ -225,7 +225,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
         //: (state COND)
         //: A state trigger: the ability triggers as soon as the condition COND is true, and not again while it
-        //: is waiting to go on the stack or is on it (603.8). Triggers only; it binds nothing.
+        //: is waiting to go on the stack or is on it (603.8). Only a triggered ability's, on the battlefield, with
+        //: no trigger option; it binds nothing.
         "state" => {
             let c = pos.first().ok_or_else(|| Error { message: "(state COND)".into(), span: x.span() })?;
             let (e, t) = expr(c, cx)?;
@@ -238,7 +239,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in
         //: the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's
         //: turn. `:in PHASE`: only in that added phase ("at the beginning of that combat"), bound by `as` from
-        //: `additional-phases` (500.8). Triggers only.
+        //: `additional-phases` (500.8); not in a count (`this-turn` …), which doesn't keep the phase. Triggers only.
         "step-begins" => {
             let mut p = EventPattern::new(EventKind::StepBegan);
             let st =
@@ -261,8 +262,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: a creature put onto the battlefield attacking (508.1, 508.3a). `:defender`: only one attacking a
         //: player among PLAYERS, bound as P; `:or-planeswalkers` (read only with `:defender`) counts an attack
         //: on a planeswalker that player controls too. Under `one-or-more` with `:defender` it triggers once for
-        //: each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5).
-        //: Triggers only.
+        //: each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5), in a
+        //: triggered or delayed triggered ability only. Triggers only.
         "attacks" => {
             let mut p = object_kind(EventPattern::new(EventKind::AttackerDeclared), cx)?;
             if let Some((n, f)) = named_pair("defender", cx)? {
@@ -404,7 +405,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its
         //: controller's untap step"); `:untap-step-of`, of the untap step of one of PLAYERS, whoever controls
         //: it ("creatures don't untap during target player's next untap step"; an exerted creature, 701.43a,
-        //: under another player's control again, untaps in theirs). A trigger reads neither.
+        //: under another player's control again, untaps in theirs). A trigger reads neither: they are refused
+        //: there.
         "untaps" => {
             let mut p = object_kind(EventPattern::new(EventKind::Untap), cx)?;
             if named.contains_key("untap-step") {
@@ -524,7 +526,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty
         //: abilities (606.3); `:exhaust`: only exhaust abilities (702.177a: "whenever you activate an exhaust
         //: ability"); `:power-up`: only power-up abilities (702.193a); one of these flags at most, written last.
-        //: Triggers only.
+        //: Triggers only, and not counted (`this-turn` …, `:nth`): an ability that has resolved no longer matches.
         "activates" => {
             let name = pos.first().ok_or_else(|| Error { message: "(activates NAME …)".into(), span: x.span() })?;
             if pos.len() > 1 {

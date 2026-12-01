@@ -839,6 +839,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let pat = l.get(1).ok_or_else(|| Error { message: "(delayed PATTERN …)".into(), span: x.span() })?;
             cx.scoped(|cx| {
                 let pattern = pattern(pat, cx)?;
+                pattern_used(pat, &pattern, PatternUse::Delayed)?;
                 let mut i = 2;
                 let (mut once, mut this_turn, mut next_turn) = (false, false, false);
                 let mut cond = None;
@@ -1008,10 +1009,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //:   | (:next-time [:this-turn]) | (:while COND) RULE…)
         //: Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it
         //: affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2);
-        //: `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long
-        //: as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it
-        //: affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste,
-        //: 702.62a).
+        //: `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or
+        //: `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b).
+        //: `:until-control-lost` ends the first time no object it affects is under your control, following a
+        //: spell onto the battlefield (400.7a; suspend's haste, 702.62a): one of its rules affects objects.
         "effect" => {
             let d = l.get(1).ok_or_else(|| Error { message: "(effect DURATION RULE…)".into(), span: x.span() })?;
             // A duration given as a list is checked against its shape (an option too many was ignored).
@@ -1060,7 +1061,32 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 }
                 _ => return err(x, "(effect :end-of-turn|:forever|(:next-time [:this-turn])|(:while COND) RULE…)"),
             };
-            let rules = l[2..].iter().map(|r| rule(r, cx)).collect::<Result<Vec<_>, _>>()?;
+            let mut on_objects = false;
+            let rules = l[2..]
+                .iter()
+                .map(|r| {
+                    cx.affected = None;
+                    let rule = rule(r, cx);
+                    on_objects |= cx.affected == Some(Ty::Object);
+                    rule
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            // 615.8, 701.19a: only a replacement or prevention is used up as it applies.
+            if matches!(duration, Duration::NextTime { .. }) && !rules.iter().all(|r| matches!(r, Rule::Replace { .. }))
+            {
+                return err(
+                    x,
+                    "`(:next-time)` lasts until a replacement or prevention applies: its rules must be `replace` or `prevent` (615.8)",
+                );
+            }
+            // 611.2a: "until you lose control of it" ends when no object it affects is yours: an
+            // effect that affects no object would end at once.
+            if duration == Duration::UntilControlLost && !on_objects {
+                return err(
+                    x,
+                    "`:until-control-lost` needs a rule that affects objects: it ends when none is yours (611.2a)",
+                );
+            }
             Stmt::Effect { duration, rules }
         }
         //: (pay (cost …) :by P [:optional])

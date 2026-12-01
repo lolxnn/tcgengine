@@ -156,7 +156,8 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
         //: [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of
         //: simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the
-        //: pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn".
+        //: pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched,
+        //: `:total` their amounts together. A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn".
         //: `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been
         //: accepted this turn; declining leaves it free to trigger again.
         //: `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an
@@ -291,6 +292,38 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                 };
                 body.insert(0, tcg_ir::Stmt::DidOnce);
             }
+            pattern_used(inner, &pattern, PatternUse::Trigger)?;
+            // 603.8: a state trigger has no event: it is checked as the game state changes, on the
+            // battlefield; the options about events and batches (and an intervening "if", which is
+            // its condition) aren't read there.
+            if pattern.kind == EventKind::State {
+                let o = &opts;
+                if o.per_batch
+                    || o.once_each_turn
+                    || o.do_once
+                    || o.cond.is_some()
+                    || o.nth.is_some()
+                    || o.chapter.is_some()
+                    || o.zone.is_some_and(|z| z != ZoneName::Battlefield)
+                {
+                    return err(
+                        pat,
+                        "a state trigger takes no trigger option, and functions on the battlefield (603.8): write the condition in `state`",
+                    );
+                }
+            }
+            // 603.2c: `:each-object` keys the batch on the object the pattern binds.
+            if opts.each_object && pattern.object.is_none() {
+                return err(pat, ":each-object needs a pattern that binds an object (603.2c)");
+            }
+            // 602.2b: an activated ability that has resolved is no longer matched (its stack data is
+            // gone), so the turn's earlier activations can't be counted.
+            if opts.nth.is_some() && pattern.kind == EventKind::Activated {
+                return err(
+                    pat,
+                    "`:nth` can't count activated abilities yet: resolved ones are no longer matched (602.2b)",
+                );
+            }
             Ability::Triggered { pattern: Box::new(pattern), opts, program }
         }
         //: (keyword KEYWORD ARG…)
@@ -319,7 +352,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
     }))
 }
 
-/// A rule template (ir-v2 §8).
+/// A rule template (ir-v2 §8). An `affect` records what it affects in `cx.affected`.
 pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
     let l = list(x, "a rule")?;
     super::signature::check("rules", x)?;
@@ -337,6 +370,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 Ty::Player | Ty::Players => Ty::Player,
                 _ => return err(set_sx, "affect takes objects or players"),
             };
+            cx.affected = Some(it);
             let saved = cx.it.replace(it);
             let mods = l[2..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>();
             cx.it = saved;
@@ -432,15 +466,22 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         }
         //: (forbid PATTERN)
         //: Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17).
+        //: PATTERN is an event the replacement step sees, as for `replace`, or `wins-game`; a "Triggers only"
+        //: pattern is refused.
         "forbid" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(forbid PATTERN)".into(), span: x.span() })?;
-            cx.scoped(|cx| Ok(Rule::Forbid(cause_checked(pat, pattern(pat, cx)?)?)))
+            cx.scoped(|cx| {
+                let p = cause_checked(pat, pattern(pat, cx)?)?;
+                pattern_used(pat, &p, PatternUse::Forbid)?;
+                Ok(Rule::Forbid(p))
+            })
         }
         //: (replace PATTERN [:if COND] [:may PLAYER] ACTION)
         //: A replacement effect (614.1): an event matching PATTERN doesn't happen as it would have (614.6);
         //: ACTION says what happens: `(modify CHANGE…)`, `(instead STMT…)` or `(as-enters STMT…)`. `:if`: only
         //: if COND holds when the event would happen. `:may`: that player chooses whether to apply it ("you may
-        //: … instead").
+        //: … instead"). PATTERN is a draw, a move, damage, life gained or lost, mana, counters put, tokens
+        //: created, an untap or a loss of the game: a "Triggers only" pattern is refused.
         //: (prevent PATTERN [:amount Q] [:then STMT…])
         //: A prevention effect (615.1): damage matching PATTERN, which must be a damage pattern, is prevented,
         //: all of it or up to Q of it with `:amount`. `:then`: an additional effect right after the prevention,
@@ -452,6 +493,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         "replace" | "prevent" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(replace PATTERN …)".into(), span: x.span() })?;
             let pattern = cause_checked(pat, pattern(pat, cx)?)?;
+            pattern_used(pat, &pattern, PatternUse::Replace)?;
             if head_is(x, "prevent") {
                 if pattern.kind != EventKind::Damage {
                     return err(pat, "prevention applies to damage (615)");
@@ -513,7 +555,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 //: goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new
                 //: amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens.
                 //: `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't
-                //: fit the kind of event does nothing.
+                //: fit the kind of event is refused (`tapped`, `attacking`, `prepared` and `with-counters` need a
+                //: pattern onto the battlefield).
                 "modify" => {
                     let mut changes = Vec::new();
                     for c in &al[1..] {
@@ -579,6 +622,28 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                             }
                         });
                     }
+                    // 614.1: a change the event has nothing for would silently do nothing.
+                    let enters = pattern.kind == EventKind::Move && pattern.to == Some(ZoneName::Battlefield);
+                    for (c, sx) in changes.iter().zip(&al[1..]) {
+                        let fits = match c {
+                            Change::Tapped | Change::Attacking | Change::Prepared | Change::WithCounters(..) => enters,
+                            Change::To(..) => pattern.kind == EventKind::Move,
+                            Change::DamageToPlayer(_) => pattern.kind == EventKind::Damage,
+                            Change::Amount(_) => matches!(
+                                pattern.kind,
+                                EventKind::Damage
+                                    | EventKind::LifeGain
+                                    | EventKind::LifeLoss
+                                    | EventKind::AddMana
+                                    | EventKind::PutCounters
+                                    | EventKind::PutPlayerCounters
+                                    | EventKind::CreateTokens
+                            ),
+                        };
+                        if !fits {
+                            return err(sx, "this change doesn't fit the event the pattern matches (614.1)");
+                        }
+                    }
                     ReplaceAction::Modify(changes)
                 }
                 //: (as-enters STMT…)
@@ -618,10 +683,14 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: (trigger-mod PATTERN|any [:of OBJECTS] (suppress)|(additional N))
         //: Changes how events matching PATTERN (`any`: whatever the event) make abilities trigger. `(suppress)`: they don't cause abilities
         //: to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`:
-        //: only abilities of those objects.
+        //: only abilities of those objects. With `any`, a state trigger too (603.8 has no event). PATTERN can't be
+        //: `state`, nor use `:alone` or `:untap-step`, which only a triggered ability reads.
         "trigger-mod" => cx.scoped(|cx| {
             let pat = l.get(1).ok_or_else(|| Error { message: "(trigger-mod PATTERN …)".into(), span: x.span() })?;
             let pattern = if pat.atom() == Some("any") { None } else { Some(pattern(pat, cx)?) };
+            if let Some(p) = &pattern {
+                pattern_used(pat, p, PatternUse::TriggerMod)?;
+            }
             let mut i = 2;
             let mut sources = None;
             if l.get(i).and_then(Sx::atom) == Some(":of") {
@@ -671,4 +740,83 @@ fn cause_checked(pat: &Sx, p: EventPattern) -> Result<EventPattern, Error> {
         return err(pat, "`:under` can't be read by a replacement or prohibition yet: use `(controlled-by …)`");
     }
     Ok(p)
+}
+
+/// Where an event pattern is matched. Each place reads a different part of it (step 1d).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum PatternUse {
+    /// A triggered ability of an object.
+    Trigger,
+    /// A delayed triggered ability (603.7).
+    Delayed,
+    /// A trigger modifier (603.2d).
+    TriggerMod,
+    /// A count of the turn's or game's events (`this-turn`, `last-turn`, `this-game`).
+    Count,
+    /// A replacement or prevention effect (614.1, 615.1).
+    Replace,
+    /// A prohibition, "can't" (101.2).
+    Forbid,
+}
+
+/// A pattern whose kind or options the place it is used in never reads is refused: it would
+/// compile and silently never match, or match more than it says.
+pub(super) fn pattern_used(pat: &Sx, p: &EventPattern, at: PatternUse) -> Result<(), Error> {
+    use PatternUse as U;
+    use tcg_ir::{EventKind as K, PatCause as C};
+    let head = pat.head().unwrap_or("this pattern");
+    match at {
+        U::Replace | U::Forbid => {
+            // 614.1, 101.2: the events the replacement step proposes and matches.
+            let replaceable = matches!(
+                p.kind,
+                K::AddMana
+                    | K::Draw
+                    | K::LoseGame
+                    | K::LifeGain
+                    | K::LifeLoss
+                    | K::Move
+                    | K::PutCounters
+                    | K::CreateTokens
+                    | K::PutPlayerCounters
+                    | K::Untap
+                    | K::Damage
+            ) || (at == U::Forbid && p.kind == K::WinGame);
+            if !replaceable {
+                let what = if at == U::Forbid { "forbidden" } else { "replaced" };
+                return err(
+                    pat,
+                    format!("`{head}` can't be {what}: only a triggered ability matches it (614.1, 101.2)"),
+                );
+            }
+            return Ok(());
+        }
+        U::Trigger | U::Delayed | U::TriggerMod | U::Count => {}
+    }
+    // 502.3: only a replacement or prohibition reads which untap step it is.
+    if p.kind == K::Untap && p.cause == Some(C::UntapStep) {
+        return err(pat, "`:untap-step` is read only by `forbid` and `replace` (502.3)");
+    }
+    if at == U::Trigger {
+        return Ok(());
+    }
+    // 603.8: a state trigger is a triggered ability's: nothing else checks its condition.
+    if p.kind == K::State {
+        return err(pat, "`state` is only a triggered ability's pattern (603.8)");
+    }
+    // 506.5: the declaration's other attackers are read only where an ability triggers.
+    if p.cause == Some(C::Alone) && at != U::Delayed {
+        return err(pat, "`:alone` is read only by a triggered ability (506.5)");
+    }
+    if at == U::Count {
+        // 500.8: which added phase a step was in isn't kept in the turn's history.
+        if p.phase.is_some() {
+            return err(pat, "`:in` can't be counted: which added phase a step was in isn't kept (500.8)");
+        }
+        // 602.2b: an activated ability that has resolved is no longer matched.
+        if p.kind == K::Activated {
+            return err(pat, "activated abilities can't be counted yet: resolved ones are no longer matched (602.2b)");
+        }
+    }
+    Ok(())
 }

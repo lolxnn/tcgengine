@@ -222,7 +222,7 @@ A static ability (604.1): its rules hold while the object is in the zone the abi
 
 `(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
 
-A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds; `:count` is how many events matched, `:total` their amounts together. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched, `:total` their amounts together. A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
 
 ## Rules of a static ability or an effect
 
@@ -268,7 +268,7 @@ Spells matching PRED cost {N} less to cast (601.2f): only the generic part is re
 
 `(forbid PATTERN)`
 
-Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17).
+Events matching PATTERN can't happen: "can't" wins over what would make them happen (101.2, 614.17). PATTERN is an event the replacement step sees, as for `replace`, or `wins-game`; a "Triggers only" pattern is refused.
 
 ### `instead`
 
@@ -280,7 +280,7 @@ A `replace` action: the event doesn't happen and the statements run in its place
 
 `(modify CHANGE…)`
 
-A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that puts it there doesn't already say so; it enters tapped only with `tapped`. `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't fit the kind of event does nothing.
+A `replace` action: the event happens with these changes (614.1). `tapped`: the permanent enters tapped (614.1d). `attacking`: it enters attacking what the player it enters under chooses (508.4), if it is a creature of the attacking player (506.3a-b) and the effect that puts it there doesn't already say so; it enters tapped only with `tapped`. `prepared`: it enters prepared (723.3a). `(with-counters KIND Q)`: it enters with Q counters of that kind (614.1c, 122.6). `(to ZONE [:bottom])`: the object goes to that zone instead, on top of a library unless `:bottom`. `(amount Q)`: the new amount of damage, life gained or lost, mana, counters or tokens; at zero nothing happens. `(to-player P)`: the damage is dealt to that player instead (614.9). A change that doesn't fit the kind of event is refused (`tapped`, `attacking`, `prepared` and `with-counters` need a pattern onto the battlefield).
 
 ### `prevent`
 
@@ -292,13 +292,13 @@ A prevention effect (615.1): damage matching PATTERN, which must be a damage pat
 
 `(replace PATTERN [:if COND] [:may PLAYER] ACTION)`
 
-A replacement effect (614.1): an event matching PATTERN doesn't happen as it would have (614.6); ACTION says what happens: `(modify CHANGE…)`, `(instead STMT…)` or `(as-enters STMT…)`. `:if`: only if COND holds when the event would happen. `:may`: that player chooses whether to apply it ("you may … instead").
+A replacement effect (614.1): an event matching PATTERN doesn't happen as it would have (614.6); ACTION says what happens: `(modify CHANGE…)`, `(instead STMT…)` or `(as-enters STMT…)`. `:if`: only if COND holds when the event would happen. `:may`: that player chooses whether to apply it ("you may … instead"). PATTERN is a draw, a move, damage, life gained or lost, mana, counters put, tokens created, an untap or a loss of the game: a "Triggers only" pattern is refused.
 
 ### `trigger-mod`
 
 `(trigger-mod PATTERN|any [:of OBJECTS] (suppress)|(additional N))`
 
-Changes how events matching PATTERN (`any`: whatever the event) make abilities trigger. `(suppress)`: they don't cause abilities to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`: only abilities of those objects.
+Changes how events matching PATTERN (`any`: whatever the event) make abilities trigger. `(suppress)`: they don't cause abilities to trigger. `(additional N)`: an ability they make trigger triggers N more times (603.2d). `:of`: only abilities of those objects. With `any`, a state trigger too (603.8 has no event). PATTERN can't be `state`, nor use `:alone` or `:untap-step`, which only a triggered ability reads.
 
 ## Statements: targets, choices, control flow
 
@@ -392,7 +392,7 @@ Create a delayed triggered ability, which keeps this program's bindings (603.7).
 
 `(effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn | :until-control-lost | (:during-next-turn-of P) | (:through-next-untap-of P) | (:next-time [:this-turn]) | (:while COND) RULE…)`
 
-Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `(:next-time)` is used up the first time it applies (615.8, 701.19a); `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a).
+Create a continuous effect with these rules that lasts for the duration (611.2a); the objects it affects are fixed as it begins (611.2c). `:end-of-turn` ends in the cleanup step (514.2); `(:next-time)` is used up the first time it applies (615.8, 701.19a), and its rules are `replace` or `prevent`; `(:while COND)` is "for as long as", and doesn't resume once COND fails (611.2b). `:until-control-lost` ends the first time no object it affects is under your control, following a spell onto the battlefield (400.7a; suspend's haste, 702.62a): one of its rules affects objects.
 
 ### `for-each`
 
@@ -2372,7 +2372,7 @@ Compiled in `crates/tcg-lang/src/compile/patterns.rs` (`fn pattern`).
 
 `(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty] [:exhaust] [:power-up])`
 
-An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty abilities (606.3); `:exhaust`: only exhaust abilities (702.177a: "whenever you activate an exhaust ability"); `:power-up`: only power-up abilities (702.193a); one of these flags at most, written last. Triggers only.
+An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty abilities (606.3); `:exhaust`: only exhaust abilities (702.177a: "whenever you activate an exhaust ability"); `:power-up`: only power-up abilities (702.193a); one of these flags at most, written last. Triggers only, and not counted (`this-turn` …, `:nth`): an ability that has resolved no longer matches.
 
 ### `acts`
 
@@ -2390,7 +2390,7 @@ Mana is added to the pool of a player among PLAYERS (any player if left out): NA
 
 `(attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers] [:alone])`
 
-A creature matching PRED is declared as an attacker, bound as NAME: once for each attacker, never for a creature put onto the battlefield attacking (508.1, 508.3a). `:defender`: only one attacking a player among PLAYERS, bound as P; `:or-planeswalkers` (read only with `:defender`) counts an attack on a planeswalker that player controls too. Under `one-or-more` with `:defender` it triggers once for each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5). Triggers only.
+A creature matching PRED is declared as an attacker, bound as NAME: once for each attacker, never for a creature put onto the battlefield attacking (508.1, 508.3a). `:defender`: only one attacking a player among PLAYERS, bound as P; `:or-planeswalkers` (read only with `:defender`) counts an attack on a planeswalker that player controls too. Under `one-or-more` with `:defender` it triggers once for each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5), in a triggered or delayed triggered ability only. Triggers only.
 
 ### `becomes-blocked`
 
@@ -2564,13 +2564,13 @@ A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NA
 
 `(state COND)`
 
-A state trigger: the ability triggers as soon as the condition COND is true, and not again while it is waiting to go on the stack or is on it (603.8). Triggers only; it binds nothing.
+A state trigger: the ability triggers as soon as the condition COND is true, and not again while it is waiting to go on the stack or is on it (603.8). Only a triggered ability's, on the battlefield, with no trigger option; it binds nothing.
 
 ### `step-begins`
 
 `(step-begins STEP [:of PLAYERS] [:in PHASE])`
 
-The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's turn. `:in PHASE`: only in that added phase ("at the beginning of that combat"), bound by `as` from `additional-phases` (500.8). Triggers only.
+The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's turn. `:in PHASE`: only in that added phase ("at the beginning of that combat"), bound by `as` from `additional-phases` (500.8); not in a count (`this-turn` …), which doesn't keep the phase. Triggers only.
 
 ### `tokens-created`
 
@@ -2594,7 +2594,7 @@ An Aura, Equipment or Fortification matching PRED stops being attached to a perm
 
 `(untaps NAME [PRED] [:untap-step | :untap-step-of PLAYERS])`
 
-A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its controller's untap step"); `:untap-step-of`, of the untap step of one of PLAYERS, whoever controls it ("creatures don't untap during target player's next untap step"; an exerted creature, 701.43a, under another player's control again, untaps in theirs). A trigger reads neither.
+A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its controller's untap step"); `:untap-step-of`, of the untap step of one of PLAYERS, whoever controls it ("creatures don't untap during target player's next untap step"; an exerted creature, 701.43a, under another player's control again, untaps in theirs). A trigger reads neither: they are refused there.
 
 ### `wins-game`
 

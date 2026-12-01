@@ -13,6 +13,29 @@ fn cards(src: &str) -> Vec<tcg_ir::CardDef> {
     tcg_lang::compile_source(src, &prelude()).unwrap()
 }
 
+/// The compiler's error for a card that must be refused.
+fn refused(src: &str) -> String {
+    match tcg_lang::compile_source(src, &prelude()) {
+        Ok(_) => panic!("compiled, but must be refused:\n{src}"),
+        Err(e) => e.iter().map(|e| e.message.as_str()).collect::<Vec<_>>().join("; "),
+    }
+}
+
+/// Each probe body, put in a test card, is refused with a message naming `rule`; each `kept` one
+/// still compiles.
+fn probes(refuse: &[(&str, &str)], kept: &[&str]) {
+    let card = |body: &str| format!("(card \"Probe\" (cost {{0}}) (types creature) (pt 1 1) {body})");
+    for (body, rule) in refuse {
+        let e = refused(&card(body));
+        assert!(e.contains(rule), "{body}: refused with {e:?}, not naming {rule}");
+    }
+    for body in kept {
+        if let Err(e) = tcg_lang::compile_source(&card(body), &prelude()) {
+            panic!("{body}: must still compile: {e:?}");
+        }
+    }
+}
+
 fn named(d: &tcg_harness::Driver, name: &str) -> Option<ObjectId> {
     d.game.battlefield().iter().copied().find(|&o| d.game.chars(o).is_some_and(|c| c.name == name))
 }
@@ -187,4 +210,103 @@ fn attached_to_reads_a_departed_attachment() {
     d.cast(P0, "Test Offering", &[], vec![Response::Object(charm)]);
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.life(P0), 23, "it was attached to a creature");
+}
+
+// ---- Items 4-8, 11, 12: patterns and their hosts -------------------------------------------------
+
+/// A pattern its host never reads is refused: a trigger-only event under `replace` or `forbid` (4),
+/// a change the event has nothing for (5), options a delayed trigger, a trigger modifier or a count
+/// doesn't read (6), options on a state trigger (7), `:each-object` with no object (8), a
+/// `(:next-time)` effect that isn't a replacement (11), `:until-control-lost` affecting no object (12).
+/// CR: 614.1, 101.2, 603.7, 603.2d, 502.3, 506.5, 603.8, 603.2c, 602.2b, 615.8, 611.2a
+#[test]
+fn patterns_their_hosts_dont_read_are_refused() {
+    probes(
+        &[
+            ("(static (forbid (becomes-tapped _ (is this))))", "101.2"),
+            ("(static (replace (attacks _ (is this)) (instead)))", "614.1"),
+            ("(static (replace (wins-game you) (instead)))", "614.1"),
+            ("(static (replace (dies _ (is this)) (modify tapped)))", "614.1"),
+            ("(static (replace (draws you) (modify (amount 2))))", "614.1"),
+            ("(triggered (untaps _ (is this) :untap-step) (gain-life you 1))", "502.3"),
+            ("(triggered (enters _ (is this)) (delayed (state (> (life you) 30)) :once (gain-life you 1)))", "603.8"),
+            ("(static (trigger-mod (attacks _ creature :alone) (additional 1)))", "506.5"),
+            ("(static (trigger-mod (state (> (life you) 30)) (suppress)))", "603.8"),
+            ("(triggered (enters _ (is this)) (gain-life you (this-turn (activates _))))", "602.2b"),
+            ("(triggered (activates _ :by you) :nth 2 (gain-life you 1))", "602.2b"),
+            ("(triggered (state (> (life you) 30)) :once-each-turn (gain-life you 1))", "603.8"),
+            ("(triggered (one-or-more (draws you) :each-object) (gain-life you 1))", "603.2c"),
+            ("(triggered (enters _ (is this)) (effect (:next-time) (affect (players) (cant-gain-life))))", "615.8"),
+            (
+                "(triggered (enters _ (is this)) (effect :until-control-lost (affect (players) (cant-gain-life))))",
+                "611.2a",
+            ),
+        ],
+        &[
+            "(static (forbid (loses-game you)))",
+            "(static (forbid (wins-game you)))",
+            "(static (replace (enters _ (is this)) (modify tapped)))",
+            "(static (replace (draws you) (instead)))",
+            "(static (forbid (untaps _ (is this) :untap-step)))",
+            "(triggered (enters _ (is this)) (delayed (attacks _ (is this) :alone) :once (gain-life you 1)))",
+            "(static (trigger-mod (attacks _ creature) (additional 1)))",
+            "(triggered (state (> (life you) 30)) (gain-life you 1))",
+            "(triggered (one-or-more (dies _ creature) :each-object) (gain-life you 1))",
+            "(triggered (enters _ (is this)) (effect :until-control-lost (affect this (modify-pt 1 1))))",
+        ],
+    );
+}
+
+/// A delayed "whenever … attacks alone" reads the declaration's other attackers.
+/// CR: 506.5, 603.7
+#[test]
+fn a_delayed_trigger_reads_attacks_alone() {
+    let src = r#"(card "Test Pet" (cost {0}) (types creature) (pt 1 1))
+(card "Test Plan" (cost {0}) (types sorcery)
+  (spell (delayed (attacks _ creature :alone) :this-turn (gain-life you 5))))"#;
+    for n in [1usize, 2] {
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Test Pet"; n], hand: vec!["Test Plan"], ..Spec::default() },
+            Spec::default(),
+        );
+        d.cast(P0, "Test Plan", &[], vec![]);
+        d.pass_until(|g| g.stack_len() == 0);
+        let pets: Vec<ObjectId> = d
+            .game
+            .battlefield()
+            .iter()
+            .copied()
+            .filter(|&o| d.game.chars(o).is_some_and(|c| c.name == "Test Pet"))
+            .collect();
+        d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers))));
+        for &pet in &pets {
+            d.answer(Response::Attack { attacker: pet, defender: tcg_harness::P1 });
+        }
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        if legal.contains(&Response::Done) {
+            d.answer(Response::Done);
+        }
+        d.pass_until(|g| g.stack_len() == 0 && g.step() == Some(Step::DeclareBlockers));
+        assert_eq!(d.game.life(P0), if n == 1 { 25 } else { 20 }, "{n} attacker(s)");
+    }
+}
+
+/// "… abilities don't trigger" stops a state trigger too.
+/// CR: 603.2d, 603.8
+#[test]
+fn trigger_suppression_stops_a_state_trigger() {
+    let src = r#"(card "Test Watch" (cost {0}) (types enchantment)
+  (triggered (state (< (life you) 100)) (gain-life you 1)))
+(card "Test Hush" (cost {0}) (types enchantment)
+  (static (trigger-mod any :of (permanents enchantment) (suppress))))"#;
+    for hush in [false, true] {
+        let bf = if hush { vec!["Test Watch", "Test Hush"] } else { vec!["Test Watch"] };
+        let mut d =
+            tcg_harness::scenario_with(cards(src), Spec { battlefield: bf, ..Spec::default() }, Spec::default());
+        d.pass_until(|g| g.stack_len() > 0 || g.turn_number() > 1);
+        d.pass_until(|g| g.stack_len() == 0);
+        assert_eq!(d.game.life(P0) > 20, !hush, "suppressed: {hush}");
+    }
 }

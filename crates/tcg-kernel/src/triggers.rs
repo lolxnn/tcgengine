@@ -484,10 +484,14 @@ impl Game {
         });
         let mut times = 1;
         for m in &rules {
-            if let Rule::TriggerMod { pattern: None, sources, action: TriggerAction::Additional(n) } = &m.rule
+            if let Rule::TriggerMod { pattern: None, sources, action } = &m.rule
                 && sources.as_ref().is_none_or(|s| self.eval(m.ctx, &m.env, s).objects().contains(&source))
             {
-                times += n;
+                match action {
+                    // "… abilities don't trigger": whatever would make them trigger (603.2d).
+                    TriggerAction::Suppress => return 0,
+                    TriggerAction::Additional(n) => times += n,
+                }
             }
         }
         times
@@ -799,6 +803,13 @@ impl Game {
                 let mut env = d.env.clone();
                 env.resize(d.program.binds.len().max(env.len()), Value::None);
                 if !self.trigger_matches(&d.pattern, ctx, &mut env, *cause, e, before.seen(&d.pattern, e)) {
+                    continue;
+                }
+                // 506.5: "attacks alone", as for a triggered ability of an object.
+                if d.pattern.kind == EventKind::AttackerDeclared
+                    && d.pattern.cause == Some(PatCause::Alone)
+                    && applied.iter().filter(|(_, x)| matches!(x, Event::AttackerDeclared { .. })).count() != 1
+                {
                     continue;
                 }
                 // 603.4: an intervening "if" must hold for it to trigger (a `:once` one that didn't

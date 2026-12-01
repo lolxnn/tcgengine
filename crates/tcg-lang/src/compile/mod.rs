@@ -186,6 +186,8 @@ struct Cx<'p> {
     as_enters: bool,
     /// Inside `affect`: the type `it` has.
     it: Option<Ty>,
+    /// What the last `affect` compiled affects (`Ty::Object` or `Ty::Player`).
+    affected: Option<Ty>,
     /// The card's hidden abilities by name, for `grant-own`.
     hidden: HashMap<String, u16>,
     /// Multi-target slots with a division: (targets binding, shares binding).
@@ -314,6 +316,7 @@ impl<'p> Cx<'p> {
             modes_up_to: None,
             entwine: false,
             it: None,
+            affected: None,
             hidden,
             shares: Vec::new(),
             modes: None,

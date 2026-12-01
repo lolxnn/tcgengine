@@ -31,17 +31,29 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 - 4. 22 trigger-only pattern kinds compile under `replace`, `forbid` and `instead` and never match
   (`replace.rs:1380`): activates, acts, attacks, becomes-blocked/-plotted/-tapped/-target, blocked-by,
   blocks, casts, copies, counters-removed, door-unlocked, gains/loses-control, not-blocked, performs,
-  state, step-begins, turned-face-up, unattached; wins-game under `replace`. 101.2, 614.1. **R**
+  state, step-begins, turned-face-up, unattached; wins-game under `replace`. 101.2, 614.1. **R**:
+  **refused 2026-12-01** (compiler `pattern_used`: only the kinds the replacement step matches, and
+  `wins-game` under `forbid`; test `step1d::patterns_their_hosts_dont_read_are_refused`, with the next
+  items' probes)
 - 5. A `modify` change that doesn't fit the event (`(amount 2)` on a draw; `tapped` on damage):
-  `replace.rs:866-883`. 614.1. **R**
+  `replace.rs:866-883`. 614.1. **R**: **refused 2026-12-01** (`tapped`, `attacking`, `prepared`,
+  `with-counters` need a move onto the battlefield, `to` a move, `to-player` damage, `amount` an event with
+  an amount)
 - 6. In `delayed`, `trigger-mod` and turn counts, options checked only by `match_triggers` are dropped:
   `attacks :alone`, `untaps :untap-step(-of)`; `state` never matches there; `step-begins :in` never
   matches in a count; `activates` in a count or with `:nth` loses resolved abilities. 506.5, 502.3, 603.8,
-  500.8, 602.2b. **R** for each context (or W where small).
+  500.8, 602.2b. **R** for each context (or W where small). Checked: `:untap-step` is read by no trigger
+  at all (its doc line said so), so it is refused in every trigger context. **Fixed 2026-12-01**: `:alone`
+  in `delayed` (test `step1d::a_delayed_trigger_reads_attacks_alone`). **Refused 2026-12-01**: the rest
+  (`:alone` in `trigger-mod` and counts, `state` outside a triggered ability, `:in` and `activates` in
+  counts, `:nth` with `activates`)
 - 7. State triggers ignore trigger options and `(trigger-mod any (suppress))`; one outside the
-  battlefield is checked only after event batches (`triggers.rs:425-494`). 603.8, 603.2d. **R**
+  battlefield is checked only after event batches (`triggers.rs:425-494`). 603.8, 603.2d. **R**:
+  **refused 2026-12-01** (a state trigger with a trigger option or a `:zone` other than the battlefield);
+  **fixed 2026-12-01**: `(trigger-mod any (suppress))` stops a state trigger (test
+  `step1d::trigger_suppression_stops_a_state_trigger`)
 - 8. `(one-or-more … :each-object)` on a pattern that binds no object (`triggers.rs:621`; 1b did
-  `:each-player`). 603.2c. **R**
+  `:each-player`). 603.2c. **R**: **refused 2026-12-01**
 - 9. `:total` over `tokens-created` and `adds-mana` counts events, not amounts (`event_amount`). 603.2c. **W**:
   **fixed 2026-12-01** (test `step1d::total_sums_tokens_and_mana`; fails without the fix: 21 life, not 23)
 - 10. `(forbid (destroyed …))` misses "can't be regenerated" destructions (`replace.rs:1300-1304`).
@@ -50,8 +62,9 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 
 **Statements and abilities**
 - 11. `(effect (:next-time) RULE)` with a rule other than a replacement or prevention is never used up.
-  615.8. **R**
-- 12. `(effect :until-control-lost …)` affecting no object ends at once. 611.2a. **R**
+  615.8. **R**: **refused 2026-12-01** (test `step1d::patterns_their_hosts_dont_read_are_refused`)
+- 12. `(effect :until-control-lost …)` affecting no object ends at once. 611.2a. **R**: **refused
+  2026-12-01** (no rule that is an `affect` on objects; same test)
 - 13. `yield` outside a `for-each` bound by `as` does nothing. **R**
 - 14. `(as NAME VERB)` inside `together` is never bound (`interp/verbs.rs:1278`). 101.4. **R**
 - 15. Object verbs on `this` inside `as-enters` act on the card before it moves and are lost (only

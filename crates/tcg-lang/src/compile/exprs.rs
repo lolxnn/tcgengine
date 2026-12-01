@@ -426,6 +426,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                         .ok_or_else(|| Error { message: "(this-turn PATTERN :total EXPR)".into(), span: x.span() })?;
                     let (p, e) = cx.scoped(|cx| {
                         let p = pattern(pat, cx)?;
+                        pattern_used(pat, &p, PatternUse::Count)?;
                         let (e, t) = expr(ex, cx)?;
                         expect(ex, t, &[Ty::Int], "a number")?;
                         Ok((p, e))
@@ -435,6 +436,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 Some(o) => return err(x, format!("(this-turn PATTERN [:total EXPR]): unknown option {o}")),
                 None => {
                     let p = cx.scoped(|cx| pattern(pat, cx))?;
+                    pattern_used(pat, &p, PatternUse::Count)?;
                     (Expr::ThisTurn(Box::new(p)), Ty::Int)
                 }
             }
@@ -445,6 +447,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "this-game" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(this-game PATTERN)".into(), span: x.span() })?;
             let p = cx.scoped(|cx| pattern(pat, cx))?;
+            pattern_used(pat, &p, PatternUse::Count)?;
             (Expr::ThisGame(Box::new(p)), Ty::Int)
         }
         //: (last-turn PATTERN)
@@ -453,6 +456,7 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "last-turn" => {
             let pat = l.get(1).ok_or_else(|| Error { message: "(last-turn PATTERN)".into(), span: x.span() })?;
             let p = cx.scoped(|cx| pattern(pat, cx))?;
+            pattern_used(pat, &p, PatternUse::Count)?;
             (Expr::LastTurn(Box::new(p)), Ty::Int)
         }
         //: (attack-target ATTACKER)
