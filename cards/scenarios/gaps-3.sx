@@ -1779,8 +1779,29 @@
   (stop 2 precombat-main))
 
 ; Circle of Flame (fixed with this batch): Whenever a creature without flying attacks you or a
-; planeswalker you control, this enchantment deals 1 damage to that creature. (The three-player
-; case, a creature attacking the third player, isn't expressible: the runner has two players.)
+; planeswalker you control, this enchantment deals 1 damage to that creature.
+(test
+  "Circle of Flame: with three players, an opponent's creature attacking the third player is dealt nothing"
+  (player A (battlefield "Circle of Flame"))
+  (player B (battlefield "Savannah Lions" "Grizzly Bears"))
+  (player C)
+  (action 2 declare-attackers B attack "Savannah Lions" C)
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (check 2 end-of-combat B (assert damage B "Savannah Lions" 0))
+  (check 2 end-of-combat B (assert damage B "Grizzly Bears" 1))
+  (assert graveyard B "Savannah Lions" 0)
+  (assert life C 18)
+  (assert life A 18)
+  (stop 2 postcombat-main))
+
+(test "Circle of Flame: a creature attacking a planeswalker you control is dealt 1 damage"
+  (player A (battlefield "Circle of Flame" "Ajani Goldmane"))
+  (player B (battlefield "Savannah Lions"))
+  (action 2 declare-attackers B attack "Savannah Lions" (planeswalker "Ajani Goldmane"))
+  (assert graveyard B "Savannah Lions" 1)
+  (assert counters "Ajani Goldmane" "loyalty" 4)
+  (stop 2 postcombat-main))
+
 (test
   "Circle of Flame: the opponent's attacking Lions dies, the flier is dealt nothing; your own attack nothing"
   (player A (battlefield "Circle of Flame" "Grizzly Bears"))

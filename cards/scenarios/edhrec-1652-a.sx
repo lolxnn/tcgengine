@@ -130,7 +130,7 @@
   (action 2 precombat-main B check "Cast Shock" no)
   (action 2 precombat-main B check "Sacrifice" yes)
   (action 2 precombat-main B land "Forest")
-  (action 2 declare-attackers B attack "Air Elemental")
+  (action 2 declare-attackers B cant-attack "Air Elemental")
   (assert tapped - "Air Elemental" no)
   (assert life A 18)
   (assert permanents B "Forest" 1)

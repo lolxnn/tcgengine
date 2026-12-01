@@ -1,6 +1,6 @@
 # Card scenarios
 
-Small scripted two-player games with exact expected results, one file per batch of cards. They are a
+Small scripted games with exact expected results, one file per batch of cards. They are a
 check of the card files from outside: the author sees the Oracle text (`cards/raw`), the rulings
 (`cards/rulings`) and the rules (`cargo cr`), and **not** the `.card` files. Each expectation is derived
 before the scenario is run. The gate runs every file (`scenarios::card_scenarios_pass`); while writing:
@@ -21,6 +21,13 @@ The format is that of the translated XMage tests (`target/xmage/tests.sx`, for e
       (target A "Memnite")                                               ; targets of triggered abilities
       (assert hand A - 2)          ; "-": any card; also life, permanents, graveyard, exile, pt, counters, …
       (stop 1 end))
+
+- Players are `A` to `H`, in turn order (A starts): a test has as many as the last one it names, at
+  least two; one named without a `(player …)` form starts with nothing (`(player C)` gives it the
+  default library). `attack "Card"` attacks the next player in turn order; `attack "Card" C` a
+  player, `attack "Card" (planeswalker "Name")` a planeswalker. `cant-attack "Card"` (at
+  declare-attackers) fails if that creature is offered as an attacker.
+- An action scheduled after `stop` fails the test: it would never happen, so it tests nothing.
 
 - The name starts with the card's name. Each scenario tests one sentence of the text, or a ruling.
 - Prefer cases where a plausible wrong card would differ: "up to", "another", "you may", whose

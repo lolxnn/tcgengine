@@ -516,9 +516,15 @@ In order, each with what makes it done:
    - **Verdict:** the toolchain makes conversions more correct at the same cost. A saving can only show where
      drafts fill most lines (many converted cards saying the same text): measure it there before claiming one.
    - Found: Circle of Flame (not in the batch) triggered when an opponent attacked anyone; now `:defender (p you)
-     :or-planeswalkers` (the other four cards of that shape had it). The scenario runner knows only players A
-     and B and can't attack a planeswalker; an action at or after `stop` is skipped without a failure; `activate
+     :or-planeswalkers` (the other four cards of that shape had it).
+   - The scenario runner, fixed the same day: players A to H (as many as a test names, in turn order), `attack
+     "Card" (planeswalker "Name")`, `cant-attack "Card"`, and an action after `stop` fails the test (two
+     scenarios used one to hide an attack meant to be impossible: now `cant-attack`; Circle of Flame's
+     three-player and planeswalker cases are tests). The XMage results are unchanged. Still open: `activate
      "{T}: …"` may match another permanent's ability with the same cost text.
+   - `prose/attacked-or-blocked-this-combat` no longer matches melee's "each opponent you attacked this combat"
+     (24 cards to 9, no longer loose). Stripping reminder text from every pattern was tried and rejected: some
+     rows' rules are said only in reminder text (legendary sorceries, learn, omen lands).
 
 Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
 lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.

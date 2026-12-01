@@ -1,7 +1,8 @@
 //! Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside
 //! oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review §4).
 //!
-//! A test sets up both players' zones exactly (no shuffle, no opening hands: `Options::scenario`),
+//! A test sets up its players' zones exactly (two, or up to eight named A to H, in turn order; no
+//! shuffle, no opening hands: `Options::scenario`),
 //! performs its scripted actions when their player has priority (or declares) at the scripted
 //! turn and step, answers choices and targets from the script, pays costs with what it has, stops
 //! at the scripted point, and checks the assertions. XMage's turn 1 is player A's, as here (A is
@@ -59,12 +60,15 @@ enum Act {
     },
     Attack {
         card: String,
-        defender: PlayerId,
+        defender: Defender,
     },
     Block {
         blocker: String,
         attacker: String,
     },
+    /// A creature that must not be able to attack that turn: a failure if it is offered as an
+    /// attacker when its player declares (an attack nobody declares offers it nowhere: a pass).
+    CantAttack(String),
     Wait,
     /// waitStackResolved(…, true): until the object on top when it began has resolved.
     WaitOne(Option<ObjectId>),
@@ -76,6 +80,13 @@ enum Act {
     /// A mid-game check (checkPermanentCount, checkLife, …): an assertion when the player gets
     /// priority at that turn and step.
     Assert(Assert),
+}
+
+/// What a scripted attacker attacks: a player, or a planeswalker by name (508.1b).
+#[derive(Debug)]
+enum Defender {
+    Player(PlayerId),
+    Planeswalker(String),
 }
 
 #[derive(Debug)]
@@ -129,11 +140,24 @@ fn text(x: &Sx) -> Option<String> {
     }
 }
 
+/// The most players a test can name: A to H, A being P0 (the starting player), in turn order.
+const PLAYER_NAMES: &str = "ABCDEFGH";
+
 fn who(x: &Sx) -> Option<PlayerId> {
-    match text(x)?.as_str() {
-        "A" => Some(PlayerId(0)),
-        "B" => Some(PlayerId(1)),
-        _ => None,
+    let t = text(x)?;
+    if t.len() != 1 {
+        return None;
+    }
+    PLAYER_NAMES.find(t.as_str()).map(|i| PlayerId(i as u8))
+}
+
+/// How many players a test has: as many as the last player it names (an atom A–H anywhere in it),
+/// and never fewer than two. A player it names without a `(player …)` form starts with nothing.
+fn players_named(x: &Sx) -> usize {
+    match x {
+        Sx::Atom(..) => who(x).map_or(0, |p| p.0 as usize + 1),
+        Sx::List(v, _) => v.iter().map(players_named).max().unwrap_or(0),
+        Sx::Str(..) => 0,
     }
 }
 
@@ -514,10 +538,11 @@ pub fn test_name(form: &Sx) -> String {
 /// Run one `(test …)` form against the card pool in `db`.
 pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     let parts = items(form);
-    let mut sides: Vec<PlayerSetup> = (0..2).map(|_| PlayerSetup::deck(Vec::new())).collect();
+    let players = players_named(form).max(2);
+    let mut sides: Vec<PlayerSetup> = (0..players).map(|_| PlayerSetup::deck(Vec::new())).collect();
     let mut actions: Vec<Action> = Vec::new();
-    let mut choices: [VecDeque<Choice>; 2] = [VecDeque::new(), VecDeque::new()];
-    let mut targets: [VecDeque<Tgt>; 2] = [VecDeque::new(), VecDeque::new()];
+    let mut choices: Vec<VecDeque<Choice>> = vec![VecDeque::new(); players];
+    let mut targets: Vec<VecDeque<Tgt>> = vec![VecDeque::new(); players];
     let mut asserts: Vec<Assert> = Vec::new();
     let mut stop = (2u32, Step::Untap);
     let id = |n: &str| -> Result<tcg_kernel::CardId, Outcome> {
@@ -626,10 +651,28 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         text: arg(5),
                         targets: l.get(6).map(|x| items(x).iter().filter_map(tgt).collect()).unwrap_or_default(),
                     },
+                    // The defender: a player, `(planeswalker "Name")`, or by default the next player
+                    // in turn order (with two, the opponent).
                     "attack" => {
-                        Act::Attack { card: arg(5), defender: l.get(6).and_then(who).unwrap_or(PlayerId(1 - player.0)) }
+                        let defender = match l.get(6) {
+                            Some(x @ Sx::List(..))
+                                if items(x).first().and_then(text).as_deref() == Some("planeswalker") =>
+                            {
+                                match items(x).get(1).and_then(text) {
+                                    Some(n) => Defender::Planeswalker(n),
+                                    None => return Outcome::Unsupported("attack (planeswalker)".into()),
+                                }
+                            }
+                            Some(x) => match who(x) {
+                                Some(p) => Defender::Player(p),
+                                None => return Outcome::Unsupported("attack defender".into()),
+                            },
+                            None => Defender::Player(PlayerId(((player.0 as usize + 1) % players) as u8)),
+                        };
+                        Act::Attack { card: arg(5), defender }
                     }
                     "block" => Act::Block { blocker: arg(5), attacker: arg(6) },
+                    "cant-attack" => Act::CantAttack(arg(5)),
                     "wait" => Act::Wait,
                     "wait-one" => Act::WaitOne(None),
                     "check" => Act::Check { text: arg(5), want: arg(6) == "yes" },
@@ -1014,12 +1057,32 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 }
             }
             DecisionKind::Declare(DeclareKind::Attackers) => {
+                for a in actions.iter_mut().filter(|a| !a.done && a.player == pl && a.turn == turn) {
+                    if let Act::CantAttack(card) = &a.act {
+                        a.done = true;
+                        let offered = legal.iter().any(|x| match x {
+                            Response::Attack { attacker, .. } | Response::AttackPlaneswalker { attacker, .. } => {
+                                named(&g, *attacker, card)
+                            }
+                            _ => false,
+                        });
+                        if offered {
+                            fails.push(format!("{card} could attack"));
+                        }
+                    }
+                }
                 let mut r = None;
                 for a in actions.iter_mut().filter(|a| !a.done && a.player == pl && a.turn == turn) {
                     if let Act::Attack { card, defender } = &a.act {
-                        let hit = legal.iter().find(
-                            |x| matches!(x, Response::Attack { attacker, defender: d } if d == defender && named(&g, *attacker, card)),
-                        );
+                        let hit = legal.iter().find(|x| match (x, defender) {
+                            (Response::Attack { attacker, defender: d }, Defender::Player(p)) => {
+                                d == p && named(&g, *attacker, card)
+                            }
+                            (Response::AttackPlaneswalker { attacker, planeswalker }, Defender::Planeswalker(n)) => {
+                                named(&g, *attacker, card) && named(&g, *planeswalker, n)
+                            }
+                            _ => false,
+                        });
                         if let Some(x) = hit {
                             a.done = true;
                             r = Some(x.clone());
@@ -1577,11 +1640,14 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     for a in &actions {
         // A scripted block that never happened was illegal (no blockers asked, or the pair not
         // offered): XMage ignores it too (tests script illegal blocks on purpose).
-        if !a.done
-            && !matches!(a.act, Act::Wait | Act::WaitOne(_) | Act::Block { .. })
-            && (a.turn, order(a.step)) < (stop.0, order(stop.1))
-        {
+        if a.done || matches!(a.act, Act::Wait | Act::WaitOne(_) | Act::Block { .. } | Act::CantAttack(_)) {
+            continue;
+        }
+        if (a.turn, order(a.step)) < (stop.0, order(stop.1)) {
             fails.push(format!("action not performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
+        } else {
+            // Scheduled after the stop: it can never happen, so the test doesn't test it.
+            fails.push(format!("action after the stop, never performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
         }
     }
     // TCG_XMAGE_LOG=1: the omniscient event log of the run, for triage.
