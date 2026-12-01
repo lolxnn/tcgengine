@@ -569,6 +569,21 @@ In order, each with what makes it done:
      - Manifest dread (701.62): a prelude verb, `(manifest-dread NAME P)`, NAME the manifested creature for
        "then attach this Equipment to that creature"; "whenever you manifest dread" is
        `(acts p you :action manifest-dread)` (`manifest_dread_manifests_one_of_two`).
+     - Incubate (701.53): the prelude verb `(incubate P N)`, a double-faced token (111.10i). Built for it:
+       `create-tokens … :with-counters KIND AMOUNT` (122.6; the amount fixed as it's created, put by a companion
+       event of the token's move so replacement effects on counters apply; an IR variant of its own,
+       `CreateTokensWithCounters`, so other token verbs hash as before), and a token's back face registered as
+       a definition (it never was: a double-faced token couldn't transform)
+       (`incubate_creates_a_double_faced_token_with_counters`).
+     - Clash (701.30): `(clash WON P)` and `(clash-with WON P FOE)` ("clash with defending player"); WON for "if
+       you win"; the bottom-or-top choices in APNAP order, the cards moved at once; "whenever you clash" and
+       "whenever you win a clash" are `:action clash` and `:action won-clash` (`clash_with_an_opponent`). Not
+       yet: a trigger reading whether that clash was won (Rebellion of the Flamekin).
+     - **Vote (701.38) is not a prelude definition: it needs a statement of its own.** Its 41 cards vote for
+       words, objects or players, openly or secretly (Secret council), some with extra votes (Ballot Broker,
+       701.38d), and read the result per option (the most votes, ties), per vote ("for each death vote"), per
+       voter ("a permanent owned by the voter") and across the vote ("whenever players finish voting, each
+       opponent who voted for a choice you voted for"). Design it before building.
 
 Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
 lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.

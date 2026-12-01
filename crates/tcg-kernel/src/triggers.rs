@@ -1694,6 +1694,7 @@ mod tests {
                     tapped: false,
                     attacking: Vec::new(),
                     pt: None,
+                    counters: None,
                     created: Vec::new(),
                     copy: None,
                 },

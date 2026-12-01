@@ -249,10 +249,22 @@ impl CardDb {
             }
         }
         let generated = printed;
+        let first_token = cards.len();
         for mut t in tokens {
             t.normalize();
             if !cards.contains(&t) {
                 cards.push(t);
+            }
+        }
+        // 111.10i, 701.27a: a double-faced token's back face is a definition of its own too (an
+        // Incubator's Phyrexian Token): without it, transforming the token does nothing (701.27d).
+        for i in first_token..cards.len() {
+            if let Some(b) = cards[i].back.clone() {
+                let mut b = *b;
+                b.normalize();
+                back.resize(i + 1, None);
+                back[i] = Some(CardId(cards.len() as u32));
+                cards.push(b);
             }
         }
         let mut keyword_holders = Vec::new();
@@ -698,7 +710,9 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
         // 111.3: tokens whose power and toughness the creating effect gives (`:pt`).
         let mut sized: Vec<CardDef> = Vec::new();
         walk(&p.body, &mut |s| {
-            if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokens { def, pt: Some(_), .. }) = s {
+            if let tcg_ir::Stmt::Verb(v) = s
+                && let tcg_ir::Verb::CreateTokens { def, pt: Some(_), .. } = unwrap_counters(v)
+            {
                 sized.push((**def).clone());
             }
         });
@@ -821,10 +835,19 @@ fn nested_programs<'a>(a: &'a tcg_ir::Ability, out: &mut Vec<&'a tcg_ir::Program
     let _: Option<&Rule> = None;
 }
 
+/// The token verb inside a "with counters" one (122.6): the same token definition.
+pub(crate) fn unwrap_counters(v: &tcg_ir::Verb) -> &tcg_ir::Verb {
+    match v {
+        tcg_ir::Verb::CreateTokensWithCounters { create, .. } => create,
+        v => v,
+    }
+}
+
 /// Token definitions in program statements (111.1).
 fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
     walk(stmts, &mut |s| {
-        if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokens { def, .. } | tcg_ir::Verb::CreateEmblem { def, .. }) = s
+        if let tcg_ir::Stmt::Verb(v) = s
+            && let tcg_ir::Verb::CreateTokens { def, .. } | tcg_ir::Verb::CreateEmblem { def, .. } = unwrap_counters(v)
             && !out.contains(def)
         {
             out.push((**def).clone());

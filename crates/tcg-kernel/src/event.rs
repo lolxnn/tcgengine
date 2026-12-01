@@ -538,6 +538,9 @@ pub enum Event {
         /// refer to them).
         /// 111.3: power and toughness set by the creating effect ("an X/X token").
         pt: Option<(i32, i32)>,
+        /// 122.6: the counters each enters with (put by a companion event of its move onto the
+        /// battlefield, so replacement effects on counters apply).
+        counters: Option<(alloc::string::String, u32)>,
         created: Vec<ObjectId>,
         /// 707.2, 707.9: a token copy's copiable values beyond its definition's, applied as it's
         /// created (so enters triggers see them).

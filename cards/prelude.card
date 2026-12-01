@@ -368,6 +368,46 @@
   ; 701.25c, 701.25d: "whenever you surveil" (surveilling 0 is no surveil).
   (if (> n 0) (keyword-action p surveil)))
 
+; 701.30: P and FOE each clash ("clash with defending player"). 701.30a, 701.30c: both reveal the top card of
+; their library at the same time, then in APNAP order each decides whether to put theirs on the bottom, and
+; those cards move at the same time. 701.30d: WON is whether P revealed a card with a higher mana value than
+; all other cards revealed ("if you win, …"; read before the cards move). "Whenever you clash" is
+; `(acts p you :action clash)`; "whenever you win a clash", `:action won-clash`.
+(defverb clash-with (won p foe)
+  (let mine (top-of-library p 1))
+  (let theirs (top-of-library foe 1))
+  (reveal (union mine theirs))
+  (let won
+    (and (exists mine)
+      (or (not (exists theirs))
+        (> (sum-over c mine (mana-value c)) (sum-over c theirs (mana-value c))))))
+  (together
+    (for-each q (except (players-from (active-player)) (except (except (players) p) foe))
+      (may :by q (move (top-of-library q 1) :to library :position bottom))))
+  (keyword-action p clash)
+  (if won (keyword-action p won-clash)))
+
+; 701.30b "Clash with an opponent": P chooses an opponent, then P and that opponent each clash.
+(defverb clash (won p)
+  (choose-player foe (opponents p) :by p)
+  (clash-with won p foe))
+
+; 701.53a To incubate N, create an Incubator token that enters the battlefield with N +1/+1 counters on
+; it. 111.10i, 701.53b: a double-faced token; its front face a colorless Incubator artifact with "{2}:
+; Transform this token", its back face a 0/0 colorless Phyrexian artifact creature named "Phyrexian Token".
+(defverb incubate (p n)
+  (create-tokens 1
+    (token "Incubator"
+      (types artifact)
+      (subtypes incubator)
+      (activated (cost {2}) (transform this))
+      (back-face "Phyrexian Token"
+        (types artifact creature)
+        (subtypes phyrexian)
+        (pt 0 0)))
+    :under p :with-counters +1/+1
+    n))
+
 ; 701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a),
 ; then put the cards you looked at that weren't manifested into your graveyard. NAME is the manifested
 ; creature ("…, then attach this Equipment to that creature"); nothing when the library was empty.

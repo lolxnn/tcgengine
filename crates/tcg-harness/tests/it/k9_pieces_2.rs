@@ -274,6 +274,80 @@ fn manifest_dread_manifests_one_of_two() {
     }
 }
 
+/// Incubate 2: an Incubator token, a noncreature artifact, enters with two +1/+1 counters; for {2} it
+/// transforms into its back face, a Phyrexian artifact creature, 0/0 with the counters: a 2/2.
+/// CR: 701.53a, 701.53b, 111.10i, 122.6, 701.27a
+#[test]
+fn incubate_creates_a_double_faced_token_with_counters() {
+    use tcg_ir::CardType;
+    let src = r#"(card "Test Incubate" (cost {0}) (types sorcery) (spell (incubate you 2)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Plains", "Plains"], hand: vec!["Test Incubate"], ..Spec::default() },
+        Spec::default(),
+    );
+    d.cast(P0, "Test Incubate", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let t = named(&d, "Incubator").expect("an Incubator token");
+    assert_eq!(counters(&d, t, "+1/+1"), 2, "it entered with the counters");
+    let c = d.game.chars(t).unwrap();
+    assert!(c.is(CardType::Artifact) && !c.is(CardType::Creature), "a noncreature artifact");
+    d.activate(t);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let c = d.game.chars(t).unwrap();
+    assert_eq!(c.name, "Phyrexian Token");
+    assert!(c.is(CardType::Artifact) && c.is(CardType::Creature), "transformed: an artifact creature");
+    assert_eq!((c.power, c.toughness), (Some(2), Some(2)), "0/0 with two +1/+1 counters");
+}
+
+/// Clash with an opponent: each reveals the top card of their library; you win with a higher mana value
+/// (Craw Wurm, 6, against Grizzly Bears, 2; and lose with Memnite, 0). "If you win" reads the result;
+/// "whenever you clash" triggers either way, "whenever you win a clash" only on a win. Here both keep
+/// their card on top.
+/// CR: 701.30a, 701.30b, 701.30c, 701.30d
+#[test]
+fn clash_with_an_opponent() {
+    let src = r#"(card "Test Clash" (cost {0}) (types sorcery) (spell (clash w you) (if w (draw you 1))))
+(card "Test Clash Watcher" (cost {0}) (types enchantment)
+  (triggered (acts p you :action clash) (gain-life you 1))
+  (triggered (acts p you :action won-clash) (gain-life you 10)))"#;
+    for (mine, won) in [("Craw Wurm", true), ("Memnite", false)] {
+        let mut d = tcg_harness::scenario_with_n(
+            cards(src),
+            vec![
+                Spec {
+                    battlefield: vec!["Test Clash Watcher"],
+                    hand: vec!["Test Clash"],
+                    library: Some(vec!["Plains", mine]),
+                    ..Spec::default()
+                },
+                Spec { library: Some(vec!["Plains", "Grizzly Bears"]), ..Spec::default() },
+            ],
+            Options { scenario: true, ..Options::default() },
+        );
+        d.pass_until(|g| g.step().is_some_and(|s| s.is_main()));
+        d.cast(P0, "Test Clash", &[], vec![]);
+        // Resolving: each keeps the revealed card on top (no), the rest passes.
+        for _ in 0..50 {
+            match d.game.pending().map(|p| p.kind.clone()) {
+                Some(DecisionKind::Priority) if d.game.stack_len() == 0 => break,
+                Some(DecisionKind::Priority) => d.answer(Response::Pass),
+                Some(_) if legal(&d).contains(&Response::Bool(false)) => d.answer(Response::Bool(false)),
+                Some(_) => {
+                    let r = legal(&d)[0].clone();
+                    d.answer(r);
+                }
+                None => break,
+            }
+        }
+        let v = d.game.view(Audience::Omniscient);
+        assert_eq!(v.players[0].hand.len(), usize::from(won), "{mine}: drew a card only if it won");
+        assert_eq!(v.players[0].life, if won { 31 } else { 21 }, "{mine}: the clash triggers");
+        assert_eq!(v.players[0].library, if won { 1 } else { 2 }, "{mine}: kept on top (and drawn if won)");
+    }
+}
+
 /// Power-up: the turn the permanent enters, its cost is reduced by the permanent's mana cost; after
 /// that it is the full cost; and it is activated only once, ever, by that object. Brave Brawler
 /// ({1}{W}, power-up {4}{W}) cast with five Plains leaves three: {3} after the reduction, offered and

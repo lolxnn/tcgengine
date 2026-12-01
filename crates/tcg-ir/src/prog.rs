@@ -540,6 +540,14 @@ pub enum Verb {
         /// evaluated as it creates them.
         pt: Option<(Expr, Expr)>,
     },
+    /// 122.6, 111.1: `create` (a `CreateTokens`) with tokens that enter with `amount` counters of `kind`
+    /// ("create … with N +1/+1 counters on it"; incubate, 701.53a). A variant of its own, so that other
+    /// token verbs hash as before.
+    CreateTokensWithCounters {
+        create: Box<Verb>,
+        kind: alloc::string::String,
+        amount: Expr,
+    },
     /// 114.1: a player gets an emblem with these abilities.
     CreateEmblem {
         def: Box<CardDef>,

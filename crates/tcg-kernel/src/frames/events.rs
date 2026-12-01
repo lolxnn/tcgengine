@@ -204,7 +204,7 @@ impl Game {
             .map(|e| e.env.event.clone())
             .collect();
         for e in created {
-            let Event::CreateTokens { created: ids, controller, tapped, attacking, .. } = e else { continue };
+            let Event::CreateTokens { created: ids, controller, tapped, attacking, counters, .. } = e else { continue };
             for (i, id) in ids.into_iter().enumerate() {
                 if self.state.object(id).is_none_or(|o| o.zone != Zone::Staging) {
                     continue;
@@ -225,6 +225,15 @@ impl Game {
                 });
                 if let Some((player, walker)) = attack {
                     self.follow_up.push(Event::JoinCombat { object: id, player, walker });
+                }
+                // 122.6: the counters it enters with, a companion of the move (as `move :with-counters`).
+                if let Some((kind, amount)) = &counters {
+                    self.follow_up.push(Event::PutCounters {
+                        object: id,
+                        kind: kind.clone(),
+                        amount: *amount,
+                        by: Some(controller),
+                    });
                 }
             }
         }

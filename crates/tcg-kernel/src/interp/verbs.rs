@@ -38,7 +38,16 @@ impl Game {
                 g.db.def(face).subtypes.iter().any(|s| s == "aura")
             })
         };
+        // 122.6: tokens that enter with counters: the token verb, with the counters fixed now.
+        let (v, enter_counters) = match v {
+            Verb::CreateTokensWithCounters { create, kind, amount } => {
+                (create.as_ref(), Some((kind.clone(), ev(self, amount).int().max(0) as u32)))
+            }
+            v => (v, None),
+        };
         let (cause, events, kind): (Cause, Vec<Event>, Capture) = match v {
+            // (Unwrapped above.)
+            Verb::CreateTokensWithCounters { .. } => return None,
             // 614.12a: the event this program runs for is the innermost one being proposed for it.
             Verb::EnterTapped => {
                 if let Some(o) = f.entering {
@@ -753,6 +762,7 @@ impl Game {
                         tapped: *tapped,
                         attacking: attacks,
                         pt,
+                        counters: enter_counters.clone().filter(|(_, n)| *n > 0),
                         created: Vec::new(),
                         copy: None,
                     }],
@@ -817,6 +827,7 @@ impl Game {
                             tapped: *tapped,
                             attacking: attacks,
                             pt: s.pt,
+                            counters: None,
                             created: Vec::new(),
                             copy,
                         }]

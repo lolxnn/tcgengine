@@ -213,9 +213,12 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: The player rolls an N-sided die (706.2); `as` binds the number rolled.
         "roll-die" => Verb::RollDie(typed(0, &[Ty::Player], cx)?, typed(1, &[Ty::Int], cx)?),
         //: (create-tokens N (token "Name" FIELD…) [:under P] [:tapped] [:attacking] [:attacks TARGET]
-        //:   [:pt (POWER TOUGHNESS)])
+        //:   [:pt (POWER TOUGHNESS)] [:with-counters KIND AMOUNT])
         //: Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and
-        //: toughness computed by the effect (111.3). `as` binds the tokens.
+        //: toughness computed by the effect (111.3). `:with-counters`: each enters with AMOUNT counters of KIND,
+        //: fixed as it's created (122.6: "a token with N +1/+1 counters on it"; replacement effects on counters
+        //: apply). The token may have a `(back-face …)`: a double-faced token, which transforms (701.27a, 111.10i). `as` binds the
+        //: tokens.
         "create-tokens" => {
             let def =
                 pos.get(1).ok_or_else(|| Error { message: "(create-tokens N (token …))".into(), span: x.span() })?;
@@ -249,7 +252,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => None,
             };
-            Verb::CreateTokens {
+            let create = Verb::CreateTokens {
                 def: Box::new(card),
                 count: typed(0, &[Ty::Int], cx)?,
                 under,
@@ -257,6 +260,24 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 attacking: named.contains_key("attacking") || named.contains_key("attacks"),
                 attacks: attacks_opt(named, cx)?,
                 pt,
+            };
+            // 122.6: (create-tokens N (token …) :with-counters KIND AMOUNT): each enters with them.
+            match named.get("with-counters").copied().flatten() {
+                Some(k) => {
+                    super::counter_kind_supported(k)?;
+                    let n = pos.get(2).ok_or_else(|| Error {
+                        message: "(create-tokens N (token …) :with-counters KIND AMOUNT)".into(),
+                        span: x.span(),
+                    })?;
+                    let (amount, t) = expr(n, cx)?;
+                    expect(n, t, &[Ty::Int], "a number")?;
+                    Verb::CreateTokensWithCounters {
+                        create: Box::new(create),
+                        kind: atom(k, "counter kind")?.to_string(),
+                        amount,
+                    }
+                }
+                None => create,
             }
         }
         //: (create-emblem (emblem "Name" ABILITY…) [:under P])

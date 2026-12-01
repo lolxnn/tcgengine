@@ -20,7 +20,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 36 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 39 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
 | Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 94 | 0 |
 
@@ -538,9 +538,9 @@ Create tokens that are copies of the object (707.2: as modified by copy effects 
 
 ### `create-tokens`
 
-`(create-tokens N (token "Name" FIELD…) [:under P] [:tapped] [:attacking] [:attacks TARGET] [:pt (POWER TOUGHNESS)])`
+`(create-tokens N (token "Name" FIELD…) [:under P] [:tapped] [:attacking] [:attacks TARGET] [:pt (POWER TOUGHNESS)] [:with-counters KIND AMOUNT])`
 
-Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and toughness computed by the effect (111.3). `as` binds the tokens.
+Create N tokens of that definition (111.1), under P's control (default: you). `:pt` gives a power and toughness computed by the effect (111.3). `:with-counters`: each enters with AMOUNT counters of KIND, fixed as it's created (122.6: "a token with N +1/+1 counters on it"; replacement effects on counters apply). The token may have a `(back-face …)`: a double-faced token, which transforms (701.27a, 111.10i). `as` binds the tokens.
 
 ### `damage`
 
@@ -2630,6 +2630,18 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 701.39a Bolster N: "Choose a creature with the least toughness among creatures you control and put N +1/+1 counters on it." (The least toughness as the negated greatest negated toughness.)
 
+### `clash`
+
+`(clash WON P)`
+
+701.30b "Clash with an opponent": P chooses an opponent, then P and that opponent each clash.
+
+### `clash-with`
+
+`(clash-with WON P FOE)`
+
+701.30: P and FOE each clash ("clash with defending player"). 701.30a, 701.30c: both reveal the top card of their library at the same time, then in APNAP order each decides whether to put theirs on the bottom, and those cards move at the same time. 701.30d: WON is whether P revealed a card with a higher mana value than all other cards revealed ("if you win, …"; read before the cards move). "Whenever you clash" is `(acts p you :action clash)`; "whenever you win a clash", `:action won-clash`.
+
 ### `connive`
 
 `(connive O N)`
@@ -2725,6 +2737,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(goad X)`
 
 701.15a-b Goad: until your next turn, the creature is goaded: it attacks each combat if able, and attacks a player other than you if able. (A designation, not an ability: a rule effect on it, not copied.)
+
+### `incubate`
+
+`(incubate P N)`
+
+701.53a To incubate N, create an Incubator token that enters the battlefield with N +1/+1 counters on it. 111.10i, 701.53b: a double-faced token; its front face a colorless Incubator artifact with "{2}: Transform this token", its back face a 0/0 colorless Phyrexian artifact creature named "Phyrexian Token".
 
 ### `investigate`
 
