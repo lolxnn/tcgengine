@@ -594,3 +594,33 @@ fn protection_and_cant_be_targeted_by_on_players() {
         assert!(legal.contains(&Response::Target(TargetChoice::Player(tcg_harness::P1))), "{rule}: {legal:?}");
     }
 }
+
+/// A delayed triggered ability states its lifetime (the owner's decision O2): with none it is
+/// refused, and `:forever` is the whole lifetime, so it takes no other.
+/// CR: 603.7b
+#[test]
+fn a_delayed_ability_states_its_lifetime() {
+    probes(
+        &[
+            ("(triggered (enters _ (is this)) (delayed (step-begins end) (gain-life you 1)))", "603.7b"),
+            (
+                "(triggered (enters _ (is this)) (delayed (step-begins end) :if (> (life you) 1) (gain-life you 1)))",
+                "603.7b",
+            ),
+            (
+                "(triggered (enters _ (is this)) (delayed (step-begins end) :forever :once (gain-life you 1)))",
+                ":forever",
+            ),
+            (
+                "(triggered (enters _ (is this)) (delayed (step-begins end) :next-turn :forever (gain-life you 1)))",
+                ":forever",
+            ),
+        ],
+        &[
+            "(triggered (enters _ (is this)) (delayed (step-begins end) :forever (gain-life you 1)))",
+            "(triggered (enters _ (is this)) (delayed (step-begins end) :once (gain-life you 1)))",
+            "(triggered (enters _ (is this)) (delayed (step-begins end) :next-turn :once (gain-life you 1)))",
+            "(triggered (enters _ (is this)) (delayed (step-begins end) :this-turn :if (> (life you) 1) (gain-life you 1)))",
+        ],
+    );
+}

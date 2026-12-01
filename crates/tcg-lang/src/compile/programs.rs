@@ -591,7 +591,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without
         //: `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their
         //: order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order
-        //: chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet.
+        //: chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the
+        //: other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the
+        //: engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`).
         //: `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a
         //: negative power counts as it is (107.1b).
         "choose" => {
@@ -868,10 +870,12 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 otherwise.pop().expect("a mode")
             }
         }
-        //: (delayed PATTERN [:once] [:this-turn] [:next-turn] [:if COND] (target …)… BODY…)
-        //: Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers
-        //: the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the
-        //: next turn only; with none of them it triggers each time, for the rest of the game. `:if`: an
+        //: (delayed PATTERN [:once] [:this-turn] [:next-turn] [:forever] [:if COND] (target …)… BODY…)
+        //: Create a delayed triggered ability, which keeps this program's bindings (603.7). Its lifetime is
+        //: always stated (603.7b: once, unless the text states a duration): `:once`: it triggers the next time
+        //: only; `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only (with
+        //: `:once`, the first time in it); `:forever`: each time, for the rest of the game (alone). With none of
+        //: them it is refused. `:if`: an
         //: intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that
         //: didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are
         //: chosen as it is put on the stack (603.3d).
@@ -881,13 +885,14 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 let pattern = pattern(pat, cx)?;
                 pattern_used(pat, &pattern, PatternUse::Delayed)?;
                 let mut i = 2;
-                let (mut once, mut this_turn, mut next_turn) = (false, false, false);
+                let (mut once, mut this_turn, mut next_turn, mut forever) = (false, false, false, false);
                 let mut cond = None;
                 while let Some(a) = l.get(i).and_then(Sx::atom) {
                     match a {
                         ":once" => once = true,
                         ":this-turn" => this_turn = true,
                         ":next-turn" => next_turn = true,
+                        ":forever" => forever = true,
                         ":if" => {
                             let c =
                                 l.get(i + 1).ok_or_else(|| Error { message: ":if COND".into(), span: l[i].span() })?;
@@ -896,9 +901,22 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                             cond = Some(e);
                             i += 1;
                         }
-                        _ => return err(&l[i], ":once, :this-turn, :next-turn or :if"),
+                        _ => return err(&l[i], ":once, :this-turn, :next-turn, :forever or :if"),
                     }
                     i += 1;
+                }
+                if forever && (once || this_turn || next_turn) {
+                    return err(
+                        x,
+                        "(delayed …): `:forever` is the whole lifetime: not with :once, :this-turn or :next-turn",
+                    );
+                }
+                if !(forever || once || this_turn || next_turn) {
+                    return err(
+                        x,
+                        "(delayed …) states its lifetime: :once, :this-turn, :next-turn or :forever (603.7b: a delayed \
+                         triggered ability triggers only once unless it has a stated duration)",
+                    );
                 }
                 let mut header = Header { cond, ..Header::default() };
                 while let Some(f) = l.get(i).filter(|f| f.head() == Some("target")) {

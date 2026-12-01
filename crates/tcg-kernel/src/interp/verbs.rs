@@ -79,7 +79,7 @@ impl Game {
                 let under = under.as_ref().and_then(|u| player(self, u));
                 let c = match cause {
                     MoveCause::Exile => Cause::Exile,
-                    _ => Cause::Effect,
+                    MoveCause::Effect => Cause::Effect,
                 };
                 // 800.4b: an object that would be put onto the battlefield under the control of a
                 // player who left stays where it is.

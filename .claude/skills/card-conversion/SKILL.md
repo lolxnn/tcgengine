@@ -310,7 +310,8 @@ Patterns and their options:
 - **Zones:** triggered abilities may say `:zone exile`, `:zone stack`, `:zone graveyard`,
   `:zone command`.
 
-**Delayed triggers**: `(delayed PATTERN [:once] [:this-turn | :next-turn] [:if COND] BODY…)`. "At the
+**Delayed triggers**: `(delayed PATTERN [:once] [:this-turn] [:next-turn] [:forever] [:if COND] BODY…)`;
+one of the four lifetimes is required (603.7b: "once" unless the text states a duration). "At the
 beginning of the next turn's upkeep" is `(delayed (step-begins upkeep) :next-turn …)`. "At the
 beginning of the next end step, if any of those cards remain exiled, …" is an intervening "if"
 (603.4): `:if`, never an `if` in the body, which checks only on resolution (the ability would

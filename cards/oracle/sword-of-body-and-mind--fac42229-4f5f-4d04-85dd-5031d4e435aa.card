@@ -8,7 +8,7 @@
   ; Whenever equipped creature deals combat damage to a player, you create a 2/2 green Wolf creature token and that player mills ten cards.
   (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (p (players)) :combat)
     (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))
-    (move (top-of-library p 10) :to graveyard :cause mill))
+    (move (top-of-library p 10) :to graveyard))
   ; Equip {2}
   (activated (cost {2}) :sorcery
     (target t (permanents (and creature (controlled-by you))))

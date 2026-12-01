@@ -188,7 +188,8 @@ fixed; **master plan step 1d re-audits every form, starting from this list.**
 - `(play-from-top PRED)` is cast-only: lands can't be played from the top with it.
 - `(landwalk SUBTYPE)` covers land subtypes only (no nonbasic, snow or legendary landwalk).
 - `(delayed …)` with no lifetime flag fires every time for the rest of the game; 603.7b says once.
-- `(choose … :hidden)` is compiled and never read.
+  **Decided 2026-12-01 (O2):** every `delayed` states `:once`, `:this-turn`, `:next-turn` or `:forever`.
+- `(choose … :hidden)` is compiled and never read. **Decided 2026-12-01 (O1):** kept, as a hint for hosts.
 - Options possibly dropped (check against strict options): on cost parts; trailing arguments of
   `cost-increase`, `cost-reduction`, `ability-cost-reduction`, `forbid`, `replace`, `trigger-mod`,
   `enchant`, the changes inside `modify`, and several card fields.
@@ -202,6 +203,19 @@ fixed; **master plan step 1d re-audits every form, starting from this list.**
 - `subtypes` accepts any atom; types and supertypes are checked (205.3 has closed lists).
 - `transformed` (the predicate) doesn't check the zone; `targets` never matches a player target (115.9b);
   `activated-abilities-of` reads `:kind` and ignores it.
+
+**Left by step 1d, deferred by the owner until a card needs them** (2026-12-01;
+`docs/reports/2026-12-01-step-1d-audit.md`):
+
+- No form for "the one object of a set": with one, `create-token-copy` and `move :attached-to` could
+  require a single object; today 6 cards bind a one-object move as a set.
+- Subtype words are checked against CR 205.3 only, not against the subtypes printed on real cards
+  (Scryfall): Temple of Khonshu's Dimension is on no CR list (audit item 36).
+- `defending-player` with several defending players lacks 802.2a's choice.
+- Object-only rules put on players can't be refused until each modification's subjects are written down
+  (many doc lines say "Objects: …; players: …"; audit item 42).
+- Sets or spells given by a binding can't be judged at compile time: a `may-cast`/`may-play` permission's
+  set, a `control` of a spell (audit items 37, 39).
 
 **The language reference**: forms that aren't plain match arms are still outside
 `docs/language-reference.md` (`exile-from`, `move-counters`, the program header forms `target`, `x-color`,

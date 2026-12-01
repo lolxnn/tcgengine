@@ -7,4 +7,4 @@
   ; {T}: Target player mills X cards, where X is the number of charge counters on this artifact.
   (activated (cost (tap))
     (target p (players))
-    (move (top-of-library p (counters this charge)) :to graveyard :cause mill)))
+    (move (top-of-library p (counters this charge)) :to graveyard)))

@@ -320,7 +320,7 @@ Run the statement and bind its result to NAME. A verb or a `together`: the objec
 
 `(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])`
 
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden` is recorded; nothing reads it yet. `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b).
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b).
 
 ### `choose-card-name`
 
@@ -384,9 +384,9 @@ One of the players chosen at random, bound to NAME.
 
 ### `delayed`
 
-`(delayed PATTERN [:once] [:this-turn] [:next-turn] [:if COND] (target …)… BODY…)`
+`(delayed PATTERN [:once] [:this-turn] [:next-turn] [:forever] [:if COND] (target …)… BODY…)`
 
-Create a delayed triggered ability, which keeps this program's bindings (603.7). `:once`: it triggers the next time only (603.7b); `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only; with none of them it triggers each time, for the rest of the game. `:if`: an intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are chosen as it is put on the stack (603.3d).
+Create a delayed triggered ability, which keeps this program's bindings (603.7). Its lifetime is always stated (603.7b: once, unless the text states a duration): `:once`: it triggers the next time only; `:this-turn`: each time until this turn ends; `:next-turn`: during the next turn only (with `:once`, the first time in it); `:forever`: each time, for the rest of the game (alone). With none of them it is refused. `:if`: an intervening "if" (603.4): it triggers only if COND holds as the event happens (a `:once` ability that didn't trigger keeps waiting), and does nothing if COND doesn't hold as it resolves. Its targets are chosen as it is put on the stack (603.3d).
 
 ### `effect`
 
@@ -664,9 +664,9 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 ### `move`
 
-`(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])`
+`(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile])`
 
-Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
 
 ### `pair`
 

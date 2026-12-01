@@ -7,4 +7,4 @@
   ; {U}, {T}: Target player mills two cards.
   (activated (cost {U} (tap))
     (target p (players))
-    (move (top-of-library p 2) :to graveyard :cause mill)))
+    (move (top-of-library p 2) :to graveyard)))

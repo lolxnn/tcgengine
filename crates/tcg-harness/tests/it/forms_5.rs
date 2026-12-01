@@ -1461,7 +1461,7 @@ fn choose_numbers_at_the_edges() {
 }
 
 /// Delayed triggers: `:this-turn` each time until the turn ends, `:once` the next time only,
-/// `:next-turn` only during the next turn, without options each time.
+/// `:next-turn` only during the next turn, `:forever` each time.
 /// CR: 603.7, 603.7b
 #[test]
 fn delayed_options() {
@@ -1471,7 +1471,7 @@ fn delayed_options() {
     (delayed (casts _ creature) :once (gain-life you 10))
     (delayed (casts _ creature) :next-turn (gain-life you 100))
     (delayed (casts _ creature) :this-turn :once (gain-life you 1000))
-    (delayed (casts _ creature) (gain-life you 10000))))
+    (delayed (casts _ creature) :forever (gain-life you 10000))))
 (card "Test Flash" (cost {0}) (types creature) (pt 1 1) (keyword flash))"#;
     let mut d = scenario_with(
         cards(src),

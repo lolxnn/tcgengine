@@ -46,13 +46,14 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
     };
     Ok(match head {
         //: (move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET]
-        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])
+        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile])
         //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and
         //: `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
         //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library,
         //: `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the
         //: top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and
-        //: `:transformed` only for the battlefield: elsewhere they are refused. `as` binds the objects they became.
+        //: `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an
+        //: exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
         "move" => {
             let to = zone(
                 named
@@ -93,10 +94,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => None,
             };
-            let cause = match named.get("cause").copied().flatten().and_then(Sx::atom) {
-                Some("exile") => MoveCause::Exile,
-                Some("mill") => MoveCause::Mill,
-                _ => MoveCause::Effect,
+            let cause = match named.get("cause").copied().flatten() {
+                None => MoveCause::Effect,
+                Some(c) if c.atom() == Some("exile") => MoveCause::Exile,
+                Some(c) => return err(c, ":cause exile (701.13: the move is an exile)"),
             };
             // (move X :to battlefield :attacks TARGET): attacking that player or planeswalker.
             let attacks = attacks_opt(named, cx)?;

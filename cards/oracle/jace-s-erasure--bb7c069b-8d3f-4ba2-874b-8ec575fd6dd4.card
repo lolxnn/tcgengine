@@ -5,4 +5,4 @@
   ; Whenever you draw a card, you may have target player mill a card.
   (triggered (draws you)
     (target p (players))
-    (may :by you (move (top-of-library p 1) :to graveyard :cause mill))))
+    (may :by you (move (top-of-library p 1) :to graveyard))))

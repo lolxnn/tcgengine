@@ -1126,14 +1126,14 @@ fn one_or_more_damage_counted_for_each_player() {
 // ---------------------------------------------------------------------------------------------
 // Delayed triggers
 
-/// `:once` triggers the next time only, `:this-turn` each time until the turn ends, no option for
+/// `:once` triggers the next time only, `:this-turn` each time until the turn ends, `:forever` for
 /// the rest of the game; all of them belong to the player who created them.
 /// CR: 603.7, 603.7a, 603.7b, 603.7d
 #[test]
 fn delayed_lifetimes() {
     let src = instant("Once", "(delayed (gains-life (opponents)) :once (put-counters you energy 1))")
         + &instant("Turn", "(delayed (gains-life (opponents)) :this-turn (put-counters you poison 1))")
-        + &instant("Ever", "(delayed (gains-life (opponents)) (put-counters you experience 1))")
+        + &instant("Ever", "(delayed (gains-life (opponents)) :forever (put-counters you experience 1))")
         + &instant("Sip", "(gain-life you 1)")
         + "(card \"Test Flask\" (cost {0}) (types artifact) (activated (cost) (gain-life you 1)))";
     let mut d = two(
@@ -1309,7 +1309,7 @@ fn delayed_once_chooses_among_simultaneous_events() {
 fn delayed_about_an_object_that_came_back() {
     let src = r#"(card "Test Bell" (cost {0}) (types artifact)
   (activated (cost) (target t (permanents creature))
-    (delayed (moves _ (is t) :from battlefield) (gain-life you 1))))"#
+    (delayed (moves _ (is t) :from battlefield) :forever (gain-life you 1))))"#
         .to_string()
         + &instant("Blink", "(as e (exile (permanents creature))) (move e :to battlefield)");
     let mut d = two(&src, side(vec!["Test Bell", "Runeclaw Bear"], vec!["Test Blink", "Test Blink"]), Spec::default());

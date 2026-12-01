@@ -1005,7 +1005,7 @@
 (defkeyword paradigm ())
 (defverb paradigm ()
   (if (= (this-game (performs _ (and (same-name-as this) (controlled-by you)) :action resolve)) 1)
-    (delayed (step-begins precombat-main :of you)
+    (delayed (step-begins precombat-main :of you) :forever
       (as c (copy-card this))
       (may :by you (play-free c))))
   (move this :to exile))

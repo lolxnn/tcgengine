@@ -464,8 +464,6 @@ pub enum MoveCause {
     Effect,
     /// 701.13
     Exile,
-    /// 701.17
-    Mill,
 }
 
 /// Mana an effect adds (106).

@@ -503,9 +503,9 @@ other keywords no catalog card needs are gated.
 ; 701.13 Exile: a move with its own cause, so patterns can tell it apart.
 (defverb exile (objs) (move objs :to exile :cause exile))
 
-; 701.17 Mill: each card is its own Move; all in one batch.
-(defverb mill (p n)
-  (together (for-each c (top-of-library p n) (move c :to graveyard :cause mill))))
+; 701.17a Mill: a plain move of the top cards (the `:cause mill` this excerpt once had was read by
+; nothing, and was removed 2026-12-01).
+(defverb mill (p n) (move (top-of-library p n) :to graveyard))
 
 ; "Each player …": APNAP choices, simultaneous actions (101.4).
 (defverb each-player (p body) (together (for-each p (players) body)))

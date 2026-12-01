@@ -8,4 +8,4 @@
   ; Whenever a source deals damage to this creature, that source's controller mills that many cards.
   (keyword flying)
   (triggered (dealt-damage :source (s any) :to-object (_ (is this)) :amount n)
-    (move (top-of-library (controller-of s) n) :to graveyard :cause mill)))
+    (move (top-of-library (controller-of s) n) :to graveyard)))

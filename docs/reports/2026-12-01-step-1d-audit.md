@@ -183,12 +183,21 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 
 - O1. `choose :hidden` is recorded and never read (about 178 uses, most through `search`): hidden
   information is the page's job (`multiplayer.md`). Keep it as a note for hosts, or drop it?
+  **Decided 2026-12-01: kept**, its doc line says it is a hint for hosts, not read by the engine.
 - O2. `delayed` with no lifetime flag lasts the rest of the game; 603.7b's default is "once". Its one use
   (paradigm) means "rest of the game". Make the lifetime a required flag?
+  **Decided 2026-12-01: required.** Every `delayed` states `:once`, `:this-turn`, `:next-turn` or the new
+  `:forever` (the old default); none is a compile error naming 603.7b, and `:forever` takes no other.
+  Paradigm says `:forever`; every card's IR is unchanged (test
+  `step1d::a_delayed_ability_states_its_lifetime`).
 - O3. `targets` never matches a player target; "a spell that targets a player" has no form (a card needing
-  it would be blocked). Refuse `(targets any)`/negations, or leave as is?
+  it would be blocked). Refuse `(targets any)`/negations, or leave as is? **Decided 2026-12-01: left as is.**
 - O4. `move :cause mill` is never read (5 cards; same as a plain move). Remove the option, or keep it for
-  the event's cause?
+  the event's cause? **Decided 2026-12-01: removed** (with `MoveCause::Mill`, which the kernel mapped to
+  the plain move's cause, `Cause::Effect`). It was on 9 cards (10 uses), not 5; any other `:cause` than
+  `exile` is now refused. Their IR changed only in that field (`cause: Mill` to `cause: Effect`).
+- The five other items the audit left are deferred until a card needs them: `docs/ROADMAP.md`, "Left by
+  step 1d".
 
 ## Refuted items of the roadmap's latent-defect list
 
