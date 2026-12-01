@@ -103,6 +103,21 @@ impl<T: Canon + ?Sized> Canon for Box<T> {
     }
 }
 
+impl<T: Canon + ?Sized> Canon for alloc::sync::Arc<T> {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        (**self).canon(s);
+    }
+}
+
+/// A fixed-size array: its items, no length (the type fixes it).
+impl<T: Canon, const N: usize> Canon for [T; N] {
+    fn canon<S: Sink>(&self, s: &mut S) {
+        for x in self {
+            x.canon(s);
+        }
+    }
+}
+
 impl<A: Canon, B: Canon> Canon for (A, B) {
     fn canon<S: Sink>(&self, s: &mut S) {
         self.0.canon(s);
@@ -137,5 +152,7 @@ mod tests {
         assert_eq!(enc(&Some(7u8)), [1, 7]);
         assert_eq!(enc(&None::<u8>), [0]);
         assert_eq!(enc(&vec![1u16, 2]), [2, 0, 0, 0, 1, 0, 2, 0]);
+        assert_eq!(enc(&[1u16, 2]), [1, 0, 2, 0]);
+        assert_eq!(enc(&alloc::sync::Arc::new(7u8)), [7]);
     }
 }

@@ -41,7 +41,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/arena.rs`** (169 lines): Generational arena (v0.5 §9.1, B.11 ADR 009).
   - types: `Id`, `Slot`, `Arena`
   - fns: `canon`, `default`, `new`, `len`, `is_empty`, `insert`, `get`, `get_mut`, `contains`, `remove`, `iter`, `ids_are_never_reused`, `free_slots_are_reused_last_freed_first_and_iteration_is_in_slot_order`, `exhausted_generation_retires_the_slot`
-- **`src/canon.rs`** (142 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (v0.5 B.7).
+- **`src/canon.rs`** (159 lines): Canonical encoding: the byte form every hash and every cross-platform comparison is computed over (v0.5 B.7).
   - types: `Sink`, `Canon`
   - fns: `bytes`, `u8`, `u16`, `u32`, `u64`, `u128`, `i32`, `i64`, `bool`, `len`, `canon`, `enc`, `fixed_little_endian_widths`
 - **`src/lib.rs`** (28 lines): Deterministic foundations of the engine (v0.5 B.2 P4, P12; §9.1 Crates).
@@ -65,6 +65,12 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/main.rs`** (457 lines): `tcg-cr` (alias `cargo cr`): query and annotate the Comprehensive Rules.
   - types: `Args`, `Ctx`
   - fns: `parse`, `value`, `all`, `flag`, `load`, `entry`, `tests`, `save`, `heading`, `line`, `write_note`, `show`, `search`, `refs`, `term`, `annotate`, `status`, `check`, `rehash`, `reset`, `run`, `main`
+
+### tcg-derive
+
+- **`src/lib.rs`** (154 lines): `#[derive(Canon)]`: the stable encoding of a type (`tcg_base::Canon`; master plan step 4, `docs/reports/2026-12-02-step-4-record-proposal.md` §2).
+  - types: `Attrs`
+  - fns: `derive_canon`, `attrs`, `body`, `expand`
 
 ### tcg-golden
 

@@ -1,0 +1,18 @@
+[package]
+name = "tcg-derive"
+description = "derive(Canon): the stable encoding of a type (variants tagged by name, fields in a fixed order, fields added later written only when not default)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+proc-macro = true
+
+# The versions the lockfile already has (serde_derive's), without their default features.
+[dependencies]
+proc-macro2 = { version = "1", default-features = false, features = ["proc-macro"] }
+quote = { version = "1", default-features = false, features = ["proc-macro"] }
+syn = { version = "3", default-features = false, features = ["clone-impls", "derive", "parsing", "printing", "proc-macro"] }
+
+[dev-dependencies]
+tcg-base = { path = "../tcg-base" }

@@ -150,6 +150,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tcg-derive"
+version = "0.2.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+ "tcg-base",
+]
+
+[[package]]
 name = "tcg-golden"
 version = "0.2.0"
 dependencies = [
