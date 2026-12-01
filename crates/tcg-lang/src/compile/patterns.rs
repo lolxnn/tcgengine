@@ -433,8 +433,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: (destroyed NAME [PRED])
         //: A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not
         //: by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the
-        //: event regeneration replaces (701.19a): a destruction that can't be regenerated never matches, as a
-        //: trigger either (701.19c).
+        //: event regeneration replaces (701.19a): in a `replace`, a destruction that can't be regenerated never
+        //: matches (701.19c); as a trigger and in a `forbid` ("can't be destroyed") it matches every destruction.
         "destroyed" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Destroy));

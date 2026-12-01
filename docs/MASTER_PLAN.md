@@ -12,7 +12,7 @@ amendments. This file merges all three; where they differ, this file wins.
 
 | Step | State | Notes |
 |---|---|---|
-| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1a, 1b, 1c built 2026-12-01. 1d audited 2026-12-01: `docs/reports/2026-12-01-step-1d-audit.md` (52 gaps; 2 hit cards, 1 crash). **Next:** the owner chooses the handling policy (proposed: make the 2 card gaps and ~8 small ones work, refuse the rest at load time with the rule; verify each agent claim as handled) and answers O1–O4 in that report; then fix |
+| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1a, 1b, 1c built 2026-12-01. 1d audited 2026-12-01: `docs/reports/2026-12-01-step-1d-audit.md` (52 gaps; 2 hit cards, 1 crash). Fixed 2026-12-01: the 2 card gaps (`modified`, protection from everything vs Auras) and the crash. **Policy (the owner, 2026-12-01):** make the small clear ones work, refuse the rest at compile or load time with the rule; verify each agent claim as it is handled; O1–O4 still open |
 | Phase 0, step 2: one text said two ways | not started | |
 | Checkpoint A | — | wait for the owner's go before phase 2 |
 | Phase 1, steps 3–8 | not started | may run alongside phase 2 once Checkpoint A is approved |

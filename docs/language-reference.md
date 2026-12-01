@@ -1058,7 +1058,7 @@ The number of counters of that kind on the object or the player (122.1), on an o
 
 `(counters-of-kind OBJECT I)`
 
-How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i (counter-kinds X) …)` goes through them. Yields a number.
+How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i (counter-kinds X) …)` goes through them; an object that has left, as it last existed (608.2h). Yields a number.
 
 ### `dealt-damage-this-turn`
 
@@ -1124,7 +1124,7 @@ The first players without the second, "each other opponent". Yields players.
 
 `(excess-damage OBJECT)`
 
-The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10). Yields a number.
+The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10): 0 when the most recent damage dealt to it had none. Yields a number.
 
 ### `exists`
 
@@ -1488,7 +1488,7 @@ A card that could be cast as a spell matching the predicate: the card itself, it
 
 `(attached-to OBJECTS-OR-PLAYERS)`
 
-An Aura, Equipment or Fortification attached to the object, to any of the set, or to one of the players (301.5a, 303.4b); to an object that has left, what was attached to it then (608.2h).
+An Aura, Equipment or Fortification attached to the object, to any of the set, or to one of the players (301.5a, 303.4b); to an object that has left, what was attached to it then, and an attachment that has left, what it was attached to then (608.2h).
 
 ### `attacking`
 
@@ -1794,7 +1794,7 @@ Atom: an object with the card type sorcery (205.2a).
 
 `(spell)`
 
-Atom: a spell: a card or a copy on the stack, not an ability (112.1).
+Atom: a spell: a card or a copy on the stack, not an ability (112.1); one that has left the stack, as it last existed there (608.2h).
 
 ### `subtype`
 
@@ -1824,13 +1824,13 @@ Atom: a tapped permanent (110.5).
 
 `(targets PRED)`
 
-A spell or ability with a target that is an object matching the predicate, as that object is now (115.9b).
+A spell or ability with a target that is an object matching the predicate, as that object is now (115.9b); a spell or ability that has left the stack, by its targets then (608.2h).
 
 ### `targets-only`
 
 `(targets-only PRED)`
 
-A spell or ability whose targets are one single object, however many times it targets it, and that object matches the predicate (115.9c).
+A spell or ability whose targets are one single object, however many times it targets it, and that object matches the predicate (115.9c); one that has left the stack, by its targets then (608.2h).
 
 ### `token`
 
@@ -2468,7 +2468,7 @@ Damage is dealt (120.1): one event for each source and each player or permanent 
 
 `(destroyed NAME [PRED])`
 
-A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the event regeneration replaces (701.19a): a destruction that can't be regenerated never matches, as a trigger either (701.19c).
+A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the event regeneration replaces (701.19a): in a `replace`, a destruction that can't be regenerated never matches (701.19c); as a trigger and in a `forbid` ("can't be destroyed") it matches every destruction.
 
 ### `dies`
 

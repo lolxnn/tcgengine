@@ -1297,9 +1297,13 @@ impl Game {
                     Some(PatCause::DiscardByEffect) if cause != Cause::Discard => return None,
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return None,
                     Some(PatCause::Resolve) if cause != Cause::Resolve => return None,
-                    // 701.19c: a destruction that can't be regenerated, or of something that can't be.
+                    // 701.19c: a replacement of a destruction (regeneration) doesn't apply to one that
+                    // can't be regenerated, or to something that can't be. "Can't be destroyed"
+                    // (`forbid`) stops every destruction (701.8a).
+                    Some(PatCause::Destroy) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => return None,
                     Some(PatCause::Destroy)
-                        if cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>
+                        if matches!(r.rule, Rule::Replace { .. })
+                            && (cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated)) =>
                     {
                         return None;
                     }

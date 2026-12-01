@@ -211,7 +211,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::ManaSpent(b(e), color, from), Ty::Int)
         }
         //: (excess-damage OBJECT)
-        //: The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10).
+        //: The excess damage most recently dealt to the permanent, "the excess damage dealt this way" (120.10):
+        //: 0 when the most recent damage dealt to it had none.
         //: Yields a number.
         "excess-damage" => (Expr::ExcessDamage(b(one(cx, &[Ty::Object, Ty::Objects, Ty::Target])?)), Ty::Int),
         //: (owner-of OBJECT)
@@ -315,7 +316,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "kicked" => (Expr::Kicked, Ty::Bool),
         //: (counters-of-kind OBJECT I)
         //: How many counters there are of the object's kind of counters number I, from 0 (122.1): `(for-each i
-        //: (counter-kinds X) …)` goes through them. Yields a number.
+        //: (counter-kinds X) …)` goes through them; an object that has left, as it last existed (608.2h). Yields
+        //: a number.
         "counters-of-kind" => {
             let o = one(cx, &[Ty::Object])?;
             let i = l.get(2).ok_or_else(|| Error { message: "(counters-of-kind O I)".into(), span: x.span() })?;
@@ -799,7 +801,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: Atom: an unblocked creature: attacking, with blockers declared and none declared for it (509.1h).
             "unblocked" => Pred::Unblocked,
             //: (spell)
-            //: Atom: a spell: a card or a copy on the stack, not an ability (112.1).
+            //: Atom: a spell: a card or a copy on the stack, not an ability (112.1); one that has left the stack,
+            //: as it last existed there (608.2h).
             "spell" => Pred::Spell,
             //: (commander)
             //: Atom: a commander, in any zone: the designation stays with the card (903.3).
@@ -854,7 +857,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         "subtype" => Pred::Subtype(atom(arg(1)?, "subtype")?.to_lowercase()),
         //: (attached-to OBJECTS-OR-PLAYERS)
         //: An Aura, Equipment or Fortification attached to the object, to any of the set, or to one of the
-        //: players (301.5a, 303.4b); to an object that has left, what was attached to it then (608.2h).
+        //: players (301.5a, 303.4b); to an object that has left, what was attached to it then, and an attachment
+        //: that has left, what it was attached to then (608.2h).
         "attached-to" => {
             let (e, t) = expr(arg(1)?, cx)?;
             expect(arg(1)?, t, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], "objects or players")?;
@@ -958,11 +962,11 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         },
         //: (targets PRED)
         //: A spell or ability with a target that is an object matching the predicate, as that object is now
-        //: (115.9b).
+        //: (115.9b); a spell or ability that has left the stack, by its targets then (608.2h).
         "targets" => Pred::Targets(Box::new(pred(arg(1)?, cx)?)),
         //: (targets-only PRED)
         //: A spell or ability whose targets are one single object, however many times it targets it, and that
-        //: object matches the predicate (115.9c).
+        //: object matches the predicate (115.9c); one that has left the stack, by its targets then (608.2h).
         "targets-only" => Pred::TargetsOnly(Box::new(pred(arg(1)?, cx)?)),
         //: (as-spell PRED)
         //: A card that could be cast as a spell matching the predicate: the card itself, its Adventure, a modal

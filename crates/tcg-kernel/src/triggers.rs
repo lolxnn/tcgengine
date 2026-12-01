@@ -1529,7 +1529,7 @@ impl Game {
     }
 }
 
-/// The amount an event is about (counters, damage, life, cards), 1 for one of none.
+/// The amount an event is about (counters, damage, life, mana, tokens), 1 for one of none.
 fn event_amount(e: &Event) -> i64 {
     match e {
         Event::PutCounters { amount, .. }
@@ -1537,7 +1537,9 @@ fn event_amount(e: &Event) -> i64 {
         | Event::RemoveCounters { amount, .. }
         | Event::Damage { amount, .. }
         | Event::LifeGain { amount, .. }
-        | Event::LifeLoss { amount, .. } => i64::from(*amount),
+        | Event::LifeLoss { amount, .. }
+        | Event::AddMana { amount, .. }
+        | Event::CreateTokens { count: amount, .. } => i64::from(*amount),
         _ => 1,
     }
 }

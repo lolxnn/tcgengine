@@ -858,7 +858,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
         match f.head() {
             Some(
                 "spell" | "activated" | "static" | "keyword" | "triggered" | "enchant" | "flashback"
-                | "loyalty-ability" | "additional-cost",
+                | "loyalty-ability" | "additional-cost" | "opening-hand",
             ) => n += 1,
             Some("hidden") => {
                 let name = f.list().and_then(|l| l.get(1)).and_then(Sx::atom).unwrap_or("");

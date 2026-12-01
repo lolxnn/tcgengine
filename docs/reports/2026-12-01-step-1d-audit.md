@@ -42,9 +42,11 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
   battlefield is checked only after event batches (`triggers.rs:425-494`). 603.8, 603.2d. **R**
 - 8. `(one-or-more … :each-object)` on a pattern that binds no object (`triggers.rs:621`; 1b did
   `:each-player`). 603.2c. **R**
-- 9. `:total` over `tokens-created` and `adds-mana` counts events, not amounts (`event_amount`). 603.2c. **W**
+- 9. `:total` over `tokens-created` and `adds-mana` counts events, not amounts (`event_amount`). 603.2c. **W**:
+  **fixed 2026-12-01** (test `step1d::total_sums_tokens_and_mana`; fails without the fix: 21 life, not 23)
 - 10. `(forbid (destroyed …))` misses "can't be regenerated" destructions (`replace.rs:1300-1304`).
-  101.2, 701.19c. **W**
+  101.2, 701.19c. **W**: **fixed 2026-12-01** (the regeneration exclusion is for `replace` only; the
+  `destroyed` doc line corrected; test `step1d::forbid_destroyed_stops_a_no_regenerate_destruction`)
 
 **Statements and abilities**
 - 11. `(effect (:next-time) RULE)` with a rule other than a replacement or prevention is never used up.
@@ -57,7 +59,8 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 - 16. A repeated option (`:if A :if B`, two `:zone`): the last wins. **R** (the signature check)
 - 17. A second `additional-cost`, `opening-hand` or `enchant` field; `(enchant PRED EXTRA)`'s EXTRA. **R**
 - 18. `hidden` after `opening-hand`: `grant-own` grants the wrong ability (numbering, compiler
-  `mod.rs:858-862` vs 1029). 613.1f. **W**
+  `mod.rs:858-862` vs 1029). 613.1f. **W**: **fixed 2026-12-01** (test
+  `step1d::grant_own_counts_an_opening_hand_action`)
 - 19. A hidden `enchant` is never read; a hidden mana ability with a `:zone` passes the gate. **R**
 - 20. `spell :via NAME` with no alternative cost of that name. 702.96a. **R**
 - 21. `static :ignore` on a rule other than an `affect` on players is never offered. 116.2d. **R**
@@ -79,17 +82,22 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 **Expressions**
 - 29. `defending-player` with no attacker, when `this` isn't attacking (18 uses, all from an attacking
   `this`). 802.2a. **R**
-- 30. `counters-of-kind` reads no last known information (`counter-kinds` does). 608.2h. **W**
+- 30. `counters-of-kind` reads no last known information (`counter-kinds` does). 608.2h. **W**: **fixed
+  2026-12-01** (test `step1d::counters_of_kind_reads_a_departed_object`)
 - 31. `it` in an `affect` over players is always none (the kernel's `it` is an object). 611.3a. **R** (or W)
 - 32. `it` in legality modifications (must-attack, attack tax, can-block-only, must-block, toxic …) is
   none: only `block-restriction` sets it. **W** (set it where they're read) or **R**
 - 33. `players-or` used as a value drops the players. **R**
-- 34. `excess-damage` returns an earlier excess when this one is 0. 120.10. **W**
+- 34. `excess-damage` returns an earlier excess when this one is 0. 120.10. **W**: **fixed 2026-12-01**
+  (test `step1d::excess_damage_is_zero_when_this_damage_has_none`)
 
 **Predicates** (look-back contexts: `was`, leaves-the-battlefield patterns, turn history)
 - 35. `transformed` (no last known information, no zone check: 701.27h); `paired`; `attached-to`;
   `targets`/`targets-only`/`spell` read after the spell left the stack. 608.2h, 603.10a, 702.95b,
-  115.9b. **W** where the information is recorded (`attached-to`, targets), **R** otherwise
+  115.9b. **W** where the information is recorded (`attached-to`, targets), **R** otherwise. `attached-to`
+  (an attachment that left), `targets`, `targets-only` and `spell` (a spell that left the stack, from its
+  recorded stack data): **fixed 2026-12-01** (tests `step1d::attached_to_reads_a_departed_attachment`,
+  `step1d::a_countered_spell_is_read_as_it_last_existed`)
 - 36. `dealt-damage-by` and `subtype-value` take any argument type; `subtype`, `designated`, `cast-via`
   and `landwalk` take any word. 205.3. **R** (needs the subtype lists at compile time)
 

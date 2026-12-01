@@ -32,11 +32,15 @@ impl Game {
             Expr::Kicked => Value::Bool(self.kicked(ctx.this)),
             Expr::CountersOfKind(o, i) => {
                 let i = ev(i).int();
+                // 608.2h: a departed object's counters as it last existed.
                 let mut kinds: Vec<(alloc::string::String, u32)> = ev(o)
                     .objects()
                     .first()
-                    .and_then(|&o| self.state.object(o))
-                    .map(|x| x.counters.iter().filter(|c| c.1 > 0).cloned().collect())
+                    .and_then(|&o| match self.state.object(o) {
+                        Some(x) => Some(&x.counters),
+                        None => self.state.lki(o).map(|l| &l.counters),
+                    })
+                    .map(|c| c.iter().filter(|c| c.1 > 0).cloned().collect())
                     .unwrap_or_default();
                 kinds.sort();
                 Value::Int(usize::try_from(i).ok().and_then(|i| kinds.get(i)).map_or(0, |k| i64::from(k.1)))
@@ -376,9 +380,12 @@ impl Game {
             }
             Expr::ExcessDamage(x) => {
                 let t = ev(x).objects().first().copied();
+                // 120.10: the excess of the most recent damage dealt to it; a damage event with none
+                // (no `ExcessDamage` result follows it) is 0, not an earlier one's.
                 let n = t.and_then(|t| {
-                    self.state.log().iter().rev().find_map(|e| match e.env.event {
+                    self.state.log().iter().rev().filter(|e| !e.undone).find_map(|e| match e.env.event {
                         Event::ExcessDamage { object, amount } if object == t => Some(amount),
+                        Event::Damage { to: crate::event::DamageTarget::Object(o), .. } if o == t => Some(0),
                         _ => None,
                     })
                 });
@@ -824,6 +831,13 @@ impl Game {
         self.state.stack_data(spell).map(|d| d.x).or_else(|| self.state.lki(spell)?.spell.as_ref().map(|s| s.1.x))
     }
 
+    /// A spell or ability's decisions on the stack, or, once it left, as it last existed there (608.2h).
+    fn stack_data_or_lki(&self, id: ObjectId) -> Option<&crate::state::StackData> {
+        self.state.stack_data(id).or_else(|| {
+            self.state.object(id).is_none().then(|| self.state.lki(id)?.spell.as_ref().map(|s| &s.1)).flatten()
+        })
+    }
+
     pub(crate) fn power_or_lki(&self, cv: &dyn Fn(ObjectId) -> Option<Chars>, id: ObjectId) -> i32 {
         cv(id).and_then(|c| c.power).or_else(|| self.state.lki(id).and_then(|l| l.power)).unwrap_or(0)
     }
@@ -891,16 +905,24 @@ impl Game {
             Pred::ControlledBy(pl) => ev(pl).players().contains(&c.controller),
             // 301.5a; for an object that left the battlefield, what was attached to it then
             // (608.2h).
+            // An attachment that left, what it was attached to then (608.2h).
             Pred::AttachedTo(o) if matches!(ev(o), Value::Player(_) | Value::Players(_)) => {
                 let ps = ev(o).players();
-                self.state.object(id).and_then(|x| x.attached_player).is_some_and(|p| ps.contains(&p))
+                match self.state.object(id) {
+                    Some(x) => x.attached_player,
+                    None => self.state.lki(id).and_then(|l| l.attached_player),
+                }
+                .is_some_and(|p| ps.contains(&p))
             }
             Pred::AttachedTo(o) => ev(o).objects().into_iter().any(|a| {
                 let gone = self.state.object(a).is_none_or(|x| x.zone != Zone::Battlefield);
                 if gone {
                     self.state.lki(a).is_some_and(|l| l.attachments.contains(&id))
                 } else {
-                    self.state.object(id).is_some_and(|x| x.attached == Some(a))
+                    match self.state.object(id) {
+                        Some(x) => x.attached == Some(a),
+                        None => self.state.lki(id).is_some_and(|l| l.attached_to == Some(a)),
+                    }
                 }
             }),
             // 608.2h: an object that left is read as it last existed (its LKI): "whenever a
@@ -994,11 +1016,19 @@ impl Game {
             // 614.12: the object of a hypothetical projection is judged as being on the battlefield.
             Pred::InZone(z) if self.hypothetical.get() == Some(id) => zone_of(*z) == Zone::Battlefield,
             Pred::InZone(z) => self.state.object(id).is_some_and(|x| x.zone == zone_of(*z)),
+            // 608.2h: a spell that left the stack, as it last existed there.
             Pred::Spell => {
                 self.casting_probe.get() == Some(id)
-                    || self.state.object(id).is_some_and(|x| x.zone == Zone::Stack && x.instance != NO_INSTANCE)
+                    || match self.state.object(id) {
+                        Some(x) => x.zone == Zone::Stack && x.instance != NO_INSTANCE,
+                        None => self
+                            .state
+                            .lki(id)
+                            .and_then(|l| l.spell.as_ref())
+                            .is_some_and(|s| s.0.instance != NO_INSTANCE),
+                    }
             }
-            Pred::TargetsOnly(q) => self.state.stack_data(id).is_some_and(|d| {
+            Pred::TargetsOnly(q) => self.stack_data_or_lki(id).is_some_and(|d| {
                 let mut ts: Vec<crate::protocol::TargetChoice> = d.targets.iter().flatten().copied().collect();
                 ts.sort();
                 ts.dedup();
@@ -1022,7 +1052,7 @@ impl Game {
                 let Some(you) = self.target_pricing.get() else { return false };
                 self.could_target_matching(id, you, &|o| self.matches_in(cv, ctx, env, o, q))
             }
-            Pred::Targets(q) => self.state.stack_data(id).is_some_and(|d| {
+            Pred::Targets(q) => self.stack_data_or_lki(id).is_some_and(|d| {
                 d.targets.iter().flatten().any(|t| match t {
                     crate::protocol::TargetChoice::Object(o) => self.matches_in(cv, ctx, env, *o, q),
                     crate::protocol::TargetChoice::Player(_) => false,
