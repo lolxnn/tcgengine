@@ -115,13 +115,19 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 
 **Expressions**
 - 29. `defending-player` with no attacker, when `this` isn't attacking (18 uses, all from an attacking
-  `this`). 802.2a. **R**
+  `this`). 802.2a. **R**: **refused 2026-12-01** where `this` is never attacking: in a spell (gate; test
+  `step1d::expressions_that_read_nothing_are_refused`, which also covers 31, 33, 35's `paired`, 36).
+  Elsewhere whether `this` attacks is known only in play: left as is (2 players: the one defending
+  player; several: none, 802.2a's choice not offered), for the owner
 - 30. `counters-of-kind` reads no last known information (`counter-kinds` does). 608.2h. **W**: **fixed
   2026-12-01** (test `step1d::counters_of_kind_reads_a_departed_object`)
-- 31. `it` in an `affect` over players is always none (the kernel's `it` is an object). 611.3a. **R** (or W)
+- 31. `it` in an `affect` over players is always none (the kernel's `it` is an object). 611.3a. **R** (or W):
+  **refused 2026-12-01**
 - 32. `it` in legality modifications (must-attack, attack tax, can-block-only, must-block, toxic …) is
-  none: only `block-restriction` sets it. **W** (set it where they're read) or **R**
-- 33. `players-or` used as a value drops the players. **R**
+  none: only `block-restriction` sets it. **W** (set it where they're read) or **R**: **fixed 2026-12-01**
+  (the projection's legality rules carry `it` = the object they apply to; test
+  `step1d::it_in_a_legality_modification_is_the_affected_creature`)
+- 33. `players-or` used as a value drops the players. **R**: **refused 2026-12-01** (only in a `target` set)
 - 34. `excess-damage` returns an earlier excess when this one is 0. 120.10. **W**: **fixed 2026-12-01**
   (test `step1d::excess_damage_is_zero_when_this_damage_has_none`)
 
@@ -131,9 +137,17 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
   115.9b. **W** where the information is recorded (`attached-to`, targets), **R** otherwise. `attached-to`
   (an attachment that left), `targets`, `targets-only` and `spell` (a spell that left the stack, from its
   recorded stack data): **fixed 2026-12-01** (tests `step1d::attached_to_reads_a_departed_attachment`,
-  `step1d::a_countered_spell_is_read_as_it_last_existed`)
+  `step1d::a_countered_spell_is_read_as_it_last_existed`). `transformed`: **fixed 2026-12-01** (last known
+  information records it, and only a permanent on the battlefield is transformed; test
+  `step1d::transformed_reads_a_departed_permanent`). `paired`: **refused 2026-12-01** in `was`, in a
+  leaves-the-battlefield pattern and in a count (a pair is read on the battlefield now)
 - 36. `dealt-damage-by` and `subtype-value` take any argument type; `subtype`, `designated`, `cast-via`
-  and `landwalk` take any word. 205.3. **R** (needs the subtype lists at compile time)
+  and `landwalk` take any word. 205.3. **R** (needs the subtype lists at compile time): **refused
+  2026-12-01**: `dealt-damage-by` takes one object, `subtype-value` a number, `landwalk` a land type
+  (205.3i, `tcg_ir::LAND_TYPES`). **Not refused, for the owner**: checking `subtype` words against CR
+  205.3 makes Temple of Khonshu unplayable (`(subtype dimension)`: no card and no CR list has Dimension);
+  `designated` and `cast-via` names are open sets (any card's `designate`, alternative or optional cost),
+  so checking them needs a decision on where the names are declared
 
 **Modifications**
 - 37. `may-cast`/`may-play` from another player's graveyard or hand, a library below the top, a

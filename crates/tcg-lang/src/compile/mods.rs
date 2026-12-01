@@ -449,11 +449,16 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         //: (landwalk SUBTYPE)
         //: Objects: these attackers can't be blocked as long as the defending player controls a land with that
-        //: subtype (702.14c).
-        "landwalk" => Mod::Landwalk(
-            atom(l.get(1).ok_or_else(|| Error { message: "(landwalk SUBTYPE)".into(), span: x.span() })?, "subtype")?
-                .to_lowercase(),
-        ),
+        //: subtype (702.14c), a land type (205.3i; `urzas` for Urza's).
+        "landwalk" => {
+            let a = l.get(1).ok_or_else(|| Error { message: "(landwalk SUBTYPE)".into(), span: x.span() })?;
+            let s = atom(a, "subtype")?.to_lowercase();
+            // 702.14c: a land type (a word that is none would match no land).
+            if !tcg_ir::LAND_TYPES.contains(&s.as_str()) {
+                return err(a, format!("`{s}` is no land type (205.3i, 702.14c)"));
+            }
+            Mod::Landwalk(s)
+        }
         //: (can-block-only PRED)
         //: Objects: these creatures can block only attackers matching PRED (509.1b).
         "can-block-only" => Mod::CanBlockOnly(pred(

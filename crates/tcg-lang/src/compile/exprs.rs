@@ -4,10 +4,14 @@ use super::*;
 
 /// Whether a predicate asks for a zone.
 fn zoned(p: &Pred) -> bool {
-    match p {
-        Pred::InZone(_) => true,
-        Pred::Not(q) => zoned(q),
-        Pred::And(v) | Pred::Or(v) => v.iter().any(zoned),
+    has_pred(p, &|q| matches!(q, Pred::InZone(_)))
+}
+
+/// Whether a predicate, or one it combines with `not`, `and` or `or`, matches `f`.
+pub(super) fn has_pred(p: &Pred, f: &dyn Fn(&Pred) -> bool) -> bool {
+    f(p) || match p {
+        Pred::Not(q) => has_pred(q, f),
+        Pred::And(v) | Pred::Or(v) => v.iter().any(|q| has_pred(q, f)),
         _ => false,
     }
 }
@@ -32,8 +36,12 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             //: (107.3); a binding named `x` in scope shadows it. Yields a number.
             "x" if cx.lookup("x").is_none() => Ok((Expr::X, Ty::Int)),
             //: (it)
-            //: Atom: inside the modifications of an `affect`, the object or player being affected, one at a time.
-            //: Yields an object or a player.
+            //: Atom: inside the modifications of an `affect`, the object being affected, one at a time. Yields an
+            //: object. In an `affect` on players it is refused: nothing sets it to the player (611.3a).
+            "it" if cx.it == Some(Ty::Player) => err(
+                x,
+                "`it` in an `affect` on players is never the player: name the players in the modification (611.3a)",
+            ),
             "it" if cx.it.is_some() => Ok((Expr::It, cx.it.expect("it"))),
             //: (you)
             //: Atom: the ability's controller (109.5). Yields a player.
@@ -387,7 +395,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: (defending-player [ATTACKER])
         //: The player the attacker (default: this creature) attacks or was attacking, or who controls the
         //: planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only
-        //: defending player, none if there are several. Yields a player.
+        //: defending player, none if there are several; in a spell, which never attacks, it is refused at load.
+        //: Yields a player.
         "defending-player" if l.len() > 1 => (Expr::DefendingPlayerOf(b(one(cx, &[Ty::Object])?)), Ty::Player),
         "defending-player" => (Expr::DefendingPlayer, Ty::Player),
         //: (library-until PLAYER PRED | :total-mana-value N)
@@ -485,8 +494,13 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         "dealt-damage-this-turn" => (Expr::DealtDamageThisTurn(b(one(cx, &[Ty::Player, Ty::Players])?)), Ty::Bool),
         //: (players-or OBJECTS [PLAYERS])
         //: A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4;
-        //: "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets.
+        //: "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets. Only a
+        //: `target` slot's set: anywhere else its players would be dropped, and it is refused.
         "players-or" => {
+            // 115.4: only a target slot reads the players; as a value they would be dropped.
+            if !cx.target_set {
+                return err(x, "`players-or` is a set of targets: only a `target` slot reads its players (115.4)");
+            }
             let a = l.get(1).ok_or_else(|| Error { message: "(players-or OBJECTS)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
             expect(a, t, &[Ty::Objects], "objects")?;
@@ -616,6 +630,13 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                     x,
                     "in-zone inside was: an object that left is in no zone; ask (holds X (in-zone Z)) about the object \
                      as it is, or (holds (new-object X) (in-zone Z)) about what it became",
+                );
+            }
+            // 702.95b: a pairing isn't part of what is remembered of an object that left.
+            if has_pred(&p, &|q| matches!(q, Pred::Paired)) {
+                return err(
+                    x,
+                    "`paired` inside `was`: a pairing isn't remembered once the creature left (702.95b, 608.2h)",
                 );
             }
             (Expr::Was(b(o), p), Ty::Bool)
@@ -749,7 +770,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: Atom: a permanent with the prepared designation (723.3a).
             "prepared" => Pred::Prepared,
             //: (paired)
-            //: Atom: a creature paired with another by soulbond (702.95b).
+            //: Atom: a creature paired with another by soulbond (702.95b), read on the battlefield now: refused
+            //: in `was`, a leaves-the-battlefield pattern and a count.
             "paired" => Pred::Paired,
             //: (saddled)
             //: Atom: a saddled permanent; it stays saddled until end of turn (702.171b).
@@ -783,7 +805,8 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: Atom: a token (111.1); `(not token)` is "nontoken".
             "token" => Pred::Token,
             //: (transformed)
-            //: Atom: a transformed permanent: double-faced, with its back face up (701.27h).
+            //: Atom: a transformed permanent: double-faced, on the battlefield with its back face up (701.27h); one
+            //: that left, as it last existed there (608.2h).
             "transformed" => Pred::Transformed,
             //: (untapped)
             //: Atom: an untapped permanent (110.5).
@@ -1015,10 +1038,18 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: (subtype-value V)
         //: An object with the creature type a choice stored in V (205.3m): `choose-creature-type`, `(chosen)`.
         //: (dealt-damage-by OBJECT)
-        //: An object that was dealt damage this turn by the object.
+        //: An object that was dealt damage this turn by the object (one object; V of `subtype-value` is a number).
         "subtype-value" | "dealt-damage-by" => {
-            let (e, _) = expr(arg(1)?, cx)?;
-            if head == "subtype-value" { Pred::SubtypeValue(b(e)) } else { Pred::DealtDamageBy(b(e)) }
+            let a = arg(1)?;
+            let (e, t) = expr(a, cx)?;
+            // A choice of creature type is a number; the damage source one object.
+            if head == "subtype-value" {
+                expect(a, t, &[Ty::Int], "a chosen creature type")?;
+                Pred::SubtypeValue(b(e))
+            } else {
+                expect(a, t, &[Ty::Object], "an object")?;
+                Pred::DealtDamageBy(b(e))
+            }
         }
         //: (in-zone ZONE)
         //: An object that is in that zone now (400.1).

@@ -1060,10 +1060,15 @@ impl Game {
                 Rule::Affect { mods, .. } => {
                     for m in mods.into_iter().filter(|m| layer_of(m).is_none()) {
                         for &s in &inst.set {
+                            // 611.3a: `it` in the modification is the object it applies to.
+                            let it = match s {
+                                Subject::Object(o) => Some(o),
+                                Subject::Player(_) => inst.ctx.it,
+                            };
                             proj.legal.push(Legal {
                                 subject: s,
                                 rule: m.clone(),
-                                ctx: inst.ctx,
+                                ctx: Ctx { it, ..inst.ctx },
                                 env: inst.env.clone(),
                             });
                         }

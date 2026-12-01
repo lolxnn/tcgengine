@@ -346,14 +346,15 @@ fn rule_effect_applies_to_later_objects() {
     let src = r#"(card "Falter Test" (cost {0}) (types sorcery)
   (spell (effect :end-of-turn (affect (permanents (and creature (not (has flying)))) (cant-block)))))
 (card "Gift Bear" (cost {0}) (types sorcery)
-  (spell (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)) :under (defending-player))))"#;
+  (spell (target p (opponents))
+    (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)) :under p)))"#;
     let mut d = tcg_harness::scenario_with(
         cards(src),
         Spec { battlefield: vec!["Grizzly Bears"], hand: vec!["Falter Test", "Gift Bear"], ..Spec::default() },
         Spec::default(),
     );
-    for s in ["Falter Test", "Gift Bear"] {
-        d.cast(P0, s, &[], vec![]);
+    for (s, t) in [("Falter Test", vec![]), ("Gift Bear", vec![TargetChoice::Player(tcg_harness::P1)])] {
+        d.cast(P0, s, &t, vec![]);
         d.pass_until(|g| g.stack_len() == 0 && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Priority)));
     }
     let token = d

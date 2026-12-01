@@ -1070,7 +1070,7 @@ Whether any of those players was dealt damage this turn (bloodthirst, 702.54a). 
 
 `(defending-player [ATTACKER])`
 
-The player the attacker (default: this creature) attacks or was attacking, or who controls the planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only defending player, none if there are several. Yields a player.
+The player the attacker (default: this creature) attacks or was attacking, or who controls the planeswalker it attacks (506.2, 802.2a). Without an attacker and with this not attacking: the only defending player, none if there are several; in a spell, which never attacks, it is refused at load. Yields a player.
 
 ### `defending-players`
 
@@ -1160,7 +1160,7 @@ Whether the player is the monarch (726.1). Yields yes/no.
 
 `(it)`
 
-Atom: inside the modifications of an `affect`, the object or player being affected, one at a time. Yields an object or a player.
+Atom: inside the modifications of an `affect`, the object being affected, one at a time. Yields an object. In an `affect` on players it is refused: nothing sets it to the player (611.3a).
 
 ### `kicked`
 
@@ -1328,7 +1328,7 @@ Every player still in the game, in turn order starting with P ("starting with yo
 
 `(players-or OBJECTS [PLAYERS])`
 
-A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4; "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets.
+A set of targets to choose from: any player (of PLAYERS), or one of the objects ("any target", 115.4; "target player or planeswalker"; "target opponent or …" with `(opponents)`). Yields targets. Only a `target` slot's set: anywhere else its players would be dropped, and it is refused.
 
 ### `power`
 
@@ -1584,7 +1584,7 @@ Atom: an object that was dealt damage this turn, by any source.
 
 `(dealt-damage-by OBJECT)`
 
-An object that was dealt damage this turn by the object.
+An object that was dealt damage this turn by the object (one object; V of `subtype-value` is a number).
 
 ### `designated`
 
@@ -1722,7 +1722,7 @@ An object owned by the player, or by one of the players (108.3).
 
 `(paired)`
 
-Atom: a creature paired with another by soulbond (702.95b).
+Atom: a creature paired with another by soulbond (702.95b), read on the battlefield now: refused in `was`, a leaves-the-battlefield pattern and a count.
 
 ### `phyrexian-mana`
 
@@ -1848,7 +1848,7 @@ An object whose toughness compares so to N; never one without a toughness (208.1
 
 `(transformed)`
 
-Atom: a transformed permanent: double-faced, with its back face up (701.27h).
+Atom: a transformed permanent: double-faced, on the battlefield with its back face up (701.27h); one that left, as it last existed there (608.2h).
 
 ### `type`
 
@@ -2146,7 +2146,7 @@ Players: they may play lands from the top of their library (305.1, 401.5).
 
 `(landwalk SUBTYPE)`
 
-Objects: these attackers can't be blocked as long as the defending player controls a land with that subtype (702.14c).
+Objects: these attackers can't be blocked as long as the defending player controls a land with that subtype (702.14c), a land type (205.3i; `urzas` for Urza's).
 
 ### `life-cant-change`
 

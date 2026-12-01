@@ -194,6 +194,8 @@ struct Cx<'p> {
     yield_into: bool,
     /// Inside a `together`: its verbs make one event, and nothing binds their results one by one.
     together: bool,
+    /// Compiling a `target` slot's set: `players-or` may be read there.
+    target_set: bool,
     /// The card's hidden abilities by name, for `grant-own`.
     hidden: HashMap<String, u16>,
     /// Multi-target slots with a division: (targets binding, shares binding).
@@ -326,6 +328,7 @@ impl<'p> Cx<'p> {
             yields: false,
             yield_into: false,
             together: false,
+            target_set: false,
             hidden,
             shares: Vec::new(),
             modes: None,

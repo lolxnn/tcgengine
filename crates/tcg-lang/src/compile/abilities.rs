@@ -832,6 +832,16 @@ pub(super) fn pattern_used(pat: &Sx, p: &EventPattern, at: PatternUse) -> Result
         }
         U::Trigger | U::Delayed | U::TriggerMod | U::Count => {}
     }
+    // 702.95b, 603.10a: a pairing is read on the battlefield now: not of a permanent that left, nor in
+    // the turn's history.
+    let paired =
+        |q: &Option<tcg_ir::Pred>| q.as_ref().is_some_and(|q| has_pred(q, &|x| matches!(x, tcg_ir::Pred::Paired)));
+    if (p.from == Some(ZoneName::Battlefield) || at == U::Count) && (paired(&p.object_pred) || paired(&p.source_pred)) {
+        return err(
+            pat,
+            "`paired` of a permanent that left, or in a count, is never read: pairs are read on the battlefield (702.95b)",
+        );
+    }
     // 502.3: only a replacement or prohibition reads which untap step it is.
     if p.kind == K::Untap && p.cause == Some(C::UntapStep) {
         return err(pat, "`:untap-step` is read only by `forbid` and `replace` (502.3)");

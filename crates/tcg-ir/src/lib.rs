@@ -9,7 +9,9 @@
 extern crate alloc;
 
 mod creature_types;
+mod subtypes;
 pub use creature_types::CREATURE_TYPES;
+pub use subtypes::LAND_TYPES;
 pub mod prog;
 pub use prog::*;
 

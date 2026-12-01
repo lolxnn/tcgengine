@@ -954,7 +954,12 @@ impl Game {
                     None => self.state.witnessed(id).is_some_and(|w| w.token),
                 },
             },
-            Pred::Transformed => self.state.object(id).is_some_and(|o| o.transformed),
+            // 701.27h: a permanent with its back face up; one that left, as it last existed there (608.2h).
+            Pred::Transformed => match self.state.object(id) {
+                // (614.12: one entering is judged as on the battlefield.)
+                Some(o) => o.transformed && (o.zone == Zone::Battlefield || self.hypothetical.get() == Some(id)),
+                None => self.state.lki(id).is_some_and(|l| l.transformed && l.zone == Zone::Battlefield),
+            },
             Pred::Prepared => self.state.prepared(id),
             Pred::Paired => self.paired_with_by(id, &cv).is_some(),
             Pred::Saddled => self.state.saddled(id),

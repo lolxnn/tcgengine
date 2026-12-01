@@ -750,6 +750,15 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             if until {
                 return Err("`exile-until` in a spell, which never is on the battlefield (610.3)".into());
             }
+            // 802.2a: "defending player" with no attacker means the player `this` attacks; a spell
+            // never attacks, and with several defending players the value would be none.
+            let text = alloc::format!("{p:?}");
+            if text
+                .match_indices("DefendingPlayer")
+                .any(|(i, m)| !text[i + m.len()..].starts_with(|c: char| c.is_alphanumeric()))
+            {
+                return Err("`(defending-player)` without an attacker in a spell, which never attacks (802.2a)".into());
+            }
         }
     }
     // 702.96a, 118.9: a spell's text for a named alternative cost needs the card to have that cost.

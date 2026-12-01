@@ -363,6 +363,8 @@ pub(crate) struct Lki {
     pub tapped: bool,
     /// 708.2: face down as it last existed ("whenever a face-down creature you control dies").
     pub face_down: bool,
+    /// 701.27h: transformed (back face up) as it last existed.
+    pub transformed: bool,
     /// The zone it left (109.2: whether it was a permanent, "an ability of an artifact" whose source
     /// was sacrificed to activate it).
     pub zone: Zone,

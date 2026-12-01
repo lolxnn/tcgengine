@@ -434,3 +434,97 @@ fn verbs_that_would_do_nothing_are_refused() {
     assert!(g[0].as_ref().is_err_and(|e| e.contains("610.3")), "{:?}", g[0]);
     assert_eq!(g[1], Ok(()), "a permanent's exile-until");
 }
+
+// ---- Items 29, 31-33, 35, 36: expressions and predicates ------------------------------------------
+
+/// Expressions and predicates that would read nothing are refused: `it` in an `affect` on players
+/// (31), `players-or` outside a target slot (33), `paired` looked back at (35), a damage source or a
+/// chosen type of the wrong type and a landwalk that names no land type (36); and, at load,
+/// `(defending-player)` in a spell (29).
+/// CR: 611.3a, 115.4, 702.95b, 608.2h, 205.3i, 702.14c, 802.2a
+#[test]
+fn expressions_that_read_nothing_are_refused() {
+    probes(
+        &[
+            ("(static (affect (opponents) (cant-cast (controlled-by it))))", "611.3a"),
+            ("(triggered (enters _ (is this)) (for-each t (players-or (permanents creature)) (tap this)))", "115.4"),
+            ("(triggered (dies x (is this)) (if (was x paired) (gain-life you 1)))", "702.95b"),
+            ("(triggered (dies _ paired) (gain-life you 1))", "702.95b"),
+            ("(triggered (enters _ (is this)) (gain-life you (count (permanents (dealt-damage-by you)))))", "expected"),
+            ("(static (affect this (landwalk dragon)))", "702.14c"),
+        ],
+        &[
+            "(triggered (enters _ (is this)) (target t (players-or (permanents creature))) (damage this 1 t))",
+            "(static (affect this (landwalk swamp)))",
+            "(static (affect this (landwalk urzas)))",
+            "(triggered (enters _ (is this)) (gain-life you (count (permanents (dealt-damage-by this)))))",
+        ],
+    );
+    let g = gated(
+        r#"(card "Test Ambush" (cost {1}) (types instant)
+  (spell (target t (permanents (and creature (controlled-by (defending-player))))) (destroy t)))
+(card "Test Raider" (cost {1}) (types creature) (pt 1 1)
+  (triggered (attacks _ (is this)) (lose-life (defending-player) 1)))"#,
+    );
+    assert!(g[0].as_ref().is_err_and(|e| e.contains("802.2a")), "{:?}", g[0]);
+    assert_eq!(g[1], Ok(()), "an attacking creature's defending player");
+}
+
+/// `it` in a legality modification is the creature it applies to: "can block only creatures with
+/// power less than its power".
+/// CR: 611.3a, 509.1b
+#[test]
+fn it_in_a_legality_modification_is_the_affected_creature() {
+    let src = r#"(card "Test Wall" (cost {0}) (types creature) (pt 2 2)
+  (static (affect this (can-block-only (power < (power it))))))
+(card "Test Pup" (cost {0}) (types creature) (pt 1 1))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Wall"], ..Spec::default() },
+        Spec { battlefield: vec!["Test Pup"], ..Spec::default() },
+    );
+    let wall = named(&d, "Test Wall").unwrap();
+    let pup = named(&d, "Test Pup").unwrap();
+    d.pass_until(|g| {
+        g.active_player() == tcg_harness::P1
+            && g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Attackers)))
+    });
+    d.answer(Response::Attack { attacker: pup, defender: P0 });
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    if legal.contains(&Response::Done) {
+        d.answer(Response::Done);
+    }
+    d.pass_until(|g| g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::Declare(DeclareKind::Blockers))));
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    assert!(legal.contains(&Response::Block { blocker: wall, attacker: pup }), "a 1/1 has less power than the 2/2");
+}
+
+/// A permanent that left is read as it last existed: whether it was transformed.
+/// CR: 701.27h, 608.2h
+#[test]
+fn transformed_reads_a_departed_permanent() {
+    let src = r#"(card "Test Moon" (cost {0}) (types creature) (pt 1 1)
+  (activated (cost {0}) (transform this))
+  (back-face "Test Night" (types creature) (pt 2 2)))
+(card "Test Offering" (cost {0}) (types sorcery)
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (if (was c transformed) (gain-life you 3))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Moon"], hand: vec!["Test Offering"], ..Spec::default() },
+        Spec::default(),
+    );
+    let moon = named(&d, "Test Moon").unwrap();
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let act = legal.into_iter().find(|r| matches!(r, Response::Activate { source, .. } if *source == moon)).unwrap();
+    d.answer(act);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.chars(moon).map(|c| c.name), Some("Test Night".to_string()), "transformed");
+    d.cast(P0, "Test Offering", &[], vec![Response::Object(moon)]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(d.game.life(P0), 23, "it was transformed as it last existed");
+}

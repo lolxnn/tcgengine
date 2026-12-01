@@ -60,7 +60,10 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
     if let Some(m) = num("min") {
         min = m;
     }
-    let (from, ty) = expr(set, cx)?;
+    let outer = std::mem::replace(&mut cx.target_set, true);
+    let from = expr(set, cx);
+    cx.target_set = outer;
+    let (from, ty) = from?;
     let (one, many) = match ty {
         Ty::Objects => (Ty::Object, Ty::Objects),
         Ty::Targets => (Ty::Target, Ty::Targets),
