@@ -174,6 +174,8 @@ pub(crate) struct StackData {
     pub spent_from: Vec<(u8, ManaSource)>,
     /// 601.2b: the optional additional costs paid to cast it, by name (buyback).
     pub optional: Vec<alloc::string::String>,
+    /// 701.27g: for a delayed trigger, when it was created (`DelayedTrigger::created`); 0 otherwise.
+    pub created: u64,
 }
 
 /// What made a face-down object face down (708.2): the characteristics that rule lists and how it
@@ -216,6 +218,8 @@ pub(crate) struct PendingTrigger {
     pub origin: Option<crate::protocol::TriggerOrigin>,
     /// 603.7b: the bindings for the other events it could have triggered for.
     pub among: Vec<Vec<Value>>,
+    /// 701.27g: a delayed trigger's creation (`DelayedTrigger::created`); 0 for another trigger.
+    pub created: u64,
 }
 
 impl PendingTrigger {
@@ -245,6 +249,9 @@ pub(crate) struct DelayedTrigger {
     pub env: Vec<Value>,
     /// The ability that created it.
     pub from: Option<u16>,
+    /// 701.27g: when it was created, as the next timestamp then (none taken, so later timestamps
+    /// don't move): it transforms its permanent only if that hasn't transformed since.
+    pub created: u64,
 }
 
 /// A recorded continuous effect (611.2): its rules, and the sets they affect, fixed when it began

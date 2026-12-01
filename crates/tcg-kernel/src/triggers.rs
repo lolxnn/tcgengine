@@ -459,6 +459,7 @@ impl Game {
                 // 603.2d: the effects that double whatever triggers.
                 let times = self.state_trigger_times(l.source);
                 let event = Event::AbilityTriggered {
+                    created: 0,
                     source: l.source,
                     card: l.card,
                     ability: l.ability,
@@ -775,6 +776,7 @@ impl Game {
                     }
                     fired.push((l.source, l.instance));
                     out.push(Event::AbilityTriggered {
+                        created: 0,
                         source: l.source,
                         card: l.card,
                         ability: l.ability,
@@ -839,6 +841,7 @@ impl Game {
                 }
                 for _ in 0..times {
                     out.push(Event::AbilityTriggered {
+                        created: d.created,
                         source: d.source,
                         card,
                         ability: u16::MAX,
@@ -876,6 +879,7 @@ impl Game {
                 };
                 if let Some((program, env)) = program {
                     out.push(Event::AbilityTriggered {
+                        created: 0,
                         source: NO_SOURCE,
                         card: crate::db::CardId(0),
                         ability: u16::MAX,

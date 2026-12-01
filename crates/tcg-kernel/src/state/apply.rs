@@ -337,7 +337,7 @@ impl State {
                 let p = &mut self.core.players[player.0 as usize];
                 p.mana.clear();
             }
-            Event::AbilityOnStack { source, card, ability, controller, object, program } => {
+            Event::AbilityOnStack { source, card, ability, controller, object, program, created } => {
                 if self.core.objects.len() >= self.limits.max_objects {
                     return Err(Limit::Objects);
                 }
@@ -376,7 +376,12 @@ impl State {
                 self.core.stack.push(id);
                 self.core.stack_data.push((
                     id,
-                    StackData { ability: Some((*source, *ability)), program: program.clone(), ..StackData::default() },
+                    StackData {
+                        ability: Some((*source, *ability)),
+                        program: program.clone(),
+                        created: *created,
+                        ..StackData::default()
+                    },
                 ));
                 *object = Some(id);
             }
@@ -509,7 +514,18 @@ impl State {
                     e.started = true;
                 }
             }
-            Event::AbilityTriggered { source, card, ability, controller, env, program, origin, instance, among } => {
+            Event::AbilityTriggered {
+                source,
+                card,
+                ability,
+                controller,
+                env,
+                program,
+                origin,
+                instance,
+                among,
+                created,
+            } => {
                 self.core.triggered_this_turn.push((*source, *instance));
                 self.core.triggers.push(PendingTrigger {
                     source: *source,
@@ -520,6 +536,7 @@ impl State {
                     program: program.clone(),
                     origin: origin.clone(),
                     among: among.clone(),
+                    created: *created,
                 });
             }
             Event::TriggerEventChosen { index, which } => {
@@ -555,6 +572,8 @@ impl State {
                     program: program.clone(),
                     env: env.clone(),
                     from: *from,
+                    // (The next timestamp, not taken: creating it moves no later timestamp.)
+                    created: self.core.next_timestamp,
                 });
             }
             Event::EndDelayed { id } => self.core.delayed.retain(|d| d.id != *id),

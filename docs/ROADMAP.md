@@ -491,7 +491,9 @@ In order, each with what makes it done:
        - drafts fill little on mechanics this new (20–30%).
      - Found in review: a delayed trigger that transforms its permanent skips 701.27g (the kernel exempts
        delayed triggers, where the rule says "since that delayed triggered ability was created"). Aang, at the
-       Crossroads would transform back when two creatures leave in one turn. **Open, next.**
+       Crossroads would transform back when two creatures leave in one turn. **Fixed 2026-12-01:** a delayed
+       trigger records when it was created, and transforms only if its permanent hasn't transformed since;
+       reflexive triggers get the ordinary check (`a_delayed_trigger_transforms_once`).
 7. **The conversion batch as the measurement.**
    - About 200 cards: snow, power-up and earthbend, plus the 95 left from `gaps-2`; Wonder Man, Kang and Hulk's
      pieces with them.

@@ -3540,6 +3540,19 @@
       "text_hash": "c1fff4f356dfb2fb"
     },
     {
+      "rule": "701.27g",
+      "status": "implemented",
+      "reasoning": "Verb::Transform: an ability of the permanent transforms it only if transformed_at < since. since = the stack object's timestamp + 1 for an ability (reflexive triggers included), and for a delayed trigger its creation, DelayedTrigger::created (the next timestamp then, none taken), carried by AbilityTriggered, PendingTrigger, AbilityOnStack and StackData (encoded only when set). Before 2026-12-01 delayed and reflexive triggers were exempt: Aang, at the Crossroads flipped back when two creatures left in one turn (its ruling). Test k9_pieces_2::a_delayed_trigger_transforms_once.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/state/apply.rs"
+      ],
+      "tags": [
+        "lifetimes"
+      ],
+      "text_hash": "81eec691c08a6b7b"
+    },
+    {
       "rule": "701.34a",
       "status": "implemented",
       "reasoning": "Proliferate is a prelude verb composed of choose, may and the general add-counter-of-each-kind verb, all in one together batch.",

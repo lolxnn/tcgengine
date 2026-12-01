@@ -451,6 +451,7 @@ impl Game {
                     .or_else(|| self.state.lki(ctx.this).map(|l| l.card))
                     .unwrap_or(crate::db::CardId(0));
                 let e = Event::AbilityTriggered {
+                    created: 0,
                     source: ctx.this,
                     card,
                     ability: u16::MAX,

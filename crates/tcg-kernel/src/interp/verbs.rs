@@ -353,16 +353,20 @@ impl Game {
             // 406.3, 708: the players who know the card now keep knowing it face down.
             // 701.27
             Verb::Transform(x) => {
-                // 701.27g: an ability of the permanent transforms it only if it hasn't
-                // transformed since the ability was put on the stack (delayed triggers excepted).
+                // 701.27g: an ability of the permanent transforms it only if it hasn't transformed
+                // since the ability was put on the stack; a delayed trigger, since it was created. A
+                // transform after that point has a timestamp at least `since`. (Before, delayed and
+                // reflexive triggers were exempted: Aang, at the Crossroads flipped back when two
+                // creatures left in one turn.)
                 let since = f
                     .stack
                     .and_then(|s| self.state.object(s).map(|o| (s, o)))
-                    .filter(|(s, o)| {
-                        o.instance == crate::state::NO_INSTANCE
-                            && self.state.stack_data(*s).is_some_and(|d| d.program.is_none())
-                    })
-                    .map(|(_, o)| o.timestamp);
+                    .filter(|(_, o)| o.instance == crate::state::NO_INSTANCE)
+                    .map(|(s, o)| match self.state.stack_data(s).map(|d| d.created) {
+                        Some(created) if created > 0 => created,
+                        // (The stack object's own timestamp was taken as it went on the stack.)
+                        _ => o.timestamp + 1,
+                    });
                 let e = live(self, x)
                     .into_iter()
                     .filter(|&o| {
@@ -374,7 +378,7 @@ impl Game {
                             && !obj.face_down // 712.12a
                             && !d.has_type(tcg_ir::CardType::Instant) // 701.27e
                             && !d.has_type(tcg_ir::CardType::Sorcery)
-                            && (o != ctx.this || since.is_none_or(|t| obj.transformed_at <= t))
+                            && (o != ctx.this || since.is_none_or(|t| obj.transformed_at < t))
                     })
                     .map(|object| Event::Transform { object })
                     .collect();

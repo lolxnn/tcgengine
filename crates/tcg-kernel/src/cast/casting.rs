@@ -106,6 +106,12 @@ impl Game {
                         controller: c.player,
                         object: None,
                         program: c.rule.clone(),
+                        // 701.27g: a delayed trigger keeps when it was created.
+                        created: c
+                            .trigger
+                            .as_ref()
+                            .and_then(|(k, _)| self.state.triggers().get(*k as usize))
+                            .map_or(0, |t| t.created),
                     },
                 };
                 let mut events = vec![e];

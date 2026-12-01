@@ -142,6 +142,11 @@ impl State {
             s.u32(d.x);
             alloc::format!("{:?}", d.program).canon(s);
             s.bool(d.flashback);
+            // 701.27g: a delayed trigger's creation, written only when set (earlier encodings unchanged).
+            if d.created != 0 {
+                s.u8(0x63);
+                s.u64(d.created);
+            }
             // 716.3b: written only when set (earlier encodings unchanged).
             if d.adventure {
                 s.u8(0x41);
@@ -355,6 +360,11 @@ impl State {
                 for e in &t.among {
                     e.canon(s);
                 }
+            }
+            // 701.27g: a delayed trigger's creation, written only when set.
+            if t.created != 0 {
+                s.u8(0x64);
+                s.u64(t.created);
             }
         }
         c.drawn_this_turn.canon(s);

@@ -269,6 +269,8 @@ pub enum Event {
         object: Option<ObjectId>,
         /// A delayed trigger's program (603.7).
         program: Option<alloc::sync::Arc<tcg_ir::Program>>,
+        /// 701.27g: a delayed trigger's creation (`DelayedTrigger::created`); 0 otherwise.
+        created: u64,
     },
     /// 608.2n: an ability leaves the stack and ceases to exist.
     AbilityRemoved {
@@ -398,6 +400,8 @@ pub enum Event {
         /// 603.7b: the bindings for the other simultaneous events a delayed ability that triggers
         /// once could have triggered for; its controller chooses (`TriggerEventChosen`).
         among: Vec<Vec<Value>>,
+        /// 701.27g: a delayed trigger's creation (`DelayedTrigger::created`); 0 for another.
+        created: u64,
     },
     /// 603.7b: which event the pending trigger `index` triggered for (kernel-only): 0, the one it
     /// has, or one of its `among`.

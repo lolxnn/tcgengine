@@ -32,6 +32,35 @@ fn counters(d: &Driver, o: ObjectId, kind: &str) -> u32 {
         .map_or(0, |x| x.counters.iter().filter(|(k, _)| k == kind).map(|(_, n)| *n).sum())
 }
 
+// ---- A delayed trigger transforms only what hasn't transformed since (701.27g) ---------------------
+
+/// Two creatures leave the battlefield at once: Aang, at the Crossroads creates two delayed triggers
+/// "transform Aang at the beginning of the next upkeep". The first transforms it; the second finds it
+/// transformed since that delayed trigger was created and does nothing, so Aang stays Aang, Destined
+/// Savior (its ruling). Delayed triggers used to be exempt from the check, and it flipped back.
+/// CR: 701.27g, 603.7
+#[test]
+fn a_delayed_trigger_transforms_once() {
+    let src = r#"(card "Test Wrath" (cost {0}) (types instant) (spell (destroy (permanents (and creature (subtype bear))))))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec {
+            battlefield: vec!["Aang, at the Crossroads", "Grizzly Bears", "Grizzly Bears"],
+            hand: vec!["Test Wrath"],
+            ..Spec::default()
+        },
+        Spec::default(),
+    );
+    let aang = named(&d, "Aang, at the Crossroads").unwrap();
+    d.cast(P0, "Test Wrath", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    // Through the next upkeep, until both delayed triggers have resolved.
+    d.pass_until(|g| {
+        g.turn_number() >= 2 && g.stack_len() == 0 && g.step().is_some_and(|s| !matches!(s, Step::Untap | Step::Upkeep))
+    });
+    assert_eq!(d.game.chars(aang).map(|c| c.name), Some("Aang, Destined Savior".to_string()), "transformed once");
+}
+
 // ---- One target for each player, rechecked (608.2b) ------------------------------------------
 
 /// "For each player, … target creature that player controls": a target whose controller changed
