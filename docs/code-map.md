@@ -118,9 +118,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/combat.rs`** (212 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `subsets`, `choose`, `enumerate`
-- **`src/db.rs`** (1049 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (1067 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
-  - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `blank`, `keyword_holder`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `strip_tokens`, `list`, `grows_mana`, `kinds_looked_back_at`
+  - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `blank`, `keyword_holder`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `unfolded`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `strip_tokens`, `list`, `grows_mana`, `kinds_looked_back_at`
 - **`src/event.rs`** (817 lines): Events: the only way the game changes (v0.5 §5.3).
   - types: `Position`, `Cause`, `LossReason`, `DamageTarget`, `CopyOrigin`, `CopyExcept`, `Event`, `EventEnv`, `Visibility`, `LogEntry`
   - fns: `of`, `is_discard`, `canon`, `visible_to`

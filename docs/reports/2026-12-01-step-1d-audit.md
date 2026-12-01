@@ -23,7 +23,7 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 
 ## Crash
 
-| 3 ✔ | `mana-x`, `exile-from :count x` and `one-of` in a mana ability's cost (the first two also in a `static :ignore` cost) compile and pass the gate; paying them reaches `unreachable!` (`cast/pay.rs:454`): those paths never fold the part | 0 | 605.3a | R (gate) |
+| 3 ✔ | `mana-x`, `exile-from :count x` and `one-of` in a mana ability's cost (the first two also in a `static :ignore` cost) compile and pass the gate; paying them reaches `unreachable!` (`cast/pay.rs:454`): those paths never fold the part | 0 | 605.3a | R (gate): **refused 2026-12-01** (`db.rs` `unfolded`; test `unfolded_cost_parts_in_mana_abilities_are_refused`; 0 corpus cards gated) |
 
 ## Latent: no converted card uses the context (0 cards each)
 

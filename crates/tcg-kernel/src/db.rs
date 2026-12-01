@@ -749,6 +749,17 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             {
                 return Err("a mana ability outside the battlefield (605.1a)".into());
             }
+            // 605.3a: a mana ability's cost, and a `static :ignore` cost, are paid without the casting
+            // path's folding: an X or a choice of cost in them would never be announced (paying them
+            // reached `unreachable!`, step 1d).
+            Ability::Activated { cost, program, opts }
+                if !opts.loyalty && crate::cast::is_mana_ability(program) && unfolded(cost) =>
+            {
+                return Err("an X or a choice of cost in a mana ability's cost (605.3a)".into());
+            }
+            Ability::Static { opts, .. } if opts.ignore.as_ref().is_some_and(unfolded) => {
+                return Err("an X or a choice of cost in a cost to ignore a rule (116.2d)".into());
+            }
             Ability::Activated { .. } => {}
             Ability::Keyword(k, _) if !known(k) => return Err(alloc::format!("keyword {k} (not implemented yet)")),
             Ability::Static { rules, .. } => rules_ok(rules)?,
@@ -756,6 +767,13 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
         }
     }
     Ok(())
+}
+
+/// Cost parts only the casting and activation path folds before paying: X in generic mana, "exile X
+/// cards", and a choice between costs (601.2b, 601.2f).
+fn unfolded(cost: &tcg_ir::Cost) -> bool {
+    use tcg_ir::CostPart;
+    cost.parts.iter().any(|p| matches!(p, CostPart::GenericMana(_) | CostPart::ExileX { .. } | CostPart::OneOf(_)))
 }
 
 /// Every statement in a program body, nested ones and delayed triggers' programs included.

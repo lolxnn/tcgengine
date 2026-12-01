@@ -122,6 +122,30 @@ fn protection_from_everything_sheds_an_aura_on_a_player() {
     assert!(named(&d, "Test Curse").is_none(), "an Aura can't stay on a player with protection from everything");
 }
 
+/// An X or a choice of cost in a mana ability's cost, or in a cost to ignore a rule, is refused as the
+/// card database loads: those costs are paid without the casting path's folding, and paying one used
+/// to reach `unreachable!` (step 1d). A plain mana ability's cost is fine.
+/// CR: 605.3a, 116.2d, 601.2b
+#[test]
+fn unfolded_cost_parts_in_mana_abilities_are_refused() {
+    let src = r#"(card "Test X Mana" (cost {2}) (types artifact)
+  (activated (cost (tap) (mana-x 1)) (add-mana you {G}{G})))
+(card "Test Choice Mana" (cost {2}) (types artifact)
+  (activated (cost (one-of (cost (tap)) (cost (pay-life 1)))) (add-mana you {R})))
+(card "Test X Ignore" (cost {2}) (types artifact)
+  (static :ignore (cost (mana-x 2)) (affect (players) (cant-gain-life))))
+(card "Test Plain Mana" (cost {2}) (types artifact)
+  (activated (cost (tap) (pay-life 1)) (add-mana you {B})))"#;
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let db = tcg_kernel::CardDb::with_keywords(cards(src), prelude.keywords().unwrap()).unwrap();
+    let support: Vec<Result<(), String>> =
+        (0..4).map(|i| db.support(tcg_kernel::CardId(i)).cloned().expect("a card")).collect();
+    for (i, rule) in [(0, "605.3a"), (1, "605.3a"), (2, "116.2d")] {
+        assert!(support[i].as_ref().is_err_and(|e| e.contains(rule)), "card {i}: {:?}", support[i]);
+    }
+    assert_eq!(support[3], Ok(()), "a plain mana ability");
+}
+
 // ---- One target for each player, rechecked (608.2b) ------------------------------------------
 
 /// "For each player, … target creature that player controls": a target whose controller changed
