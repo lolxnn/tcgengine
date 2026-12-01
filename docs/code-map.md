@@ -113,13 +113,13 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `paying_pool`, `paying_colorless`, `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `remove_among`, `counter_kinds_on`, `remove_for_cost`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
 - **`src/cast/resolve.rs`** (312 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`, `resolved`, `inherited_grants`
-- **`src/chars.rs`** (2100 lines): Characteristics and the projection (P5; v0.5 §5.4).
+- **`src/chars.rs`** (2106 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Layer`, `Pass`, `Inst`, `Find`, `Partial`, `Hyp`
-  - fns: `printed`, `ident`, `is`, `intrinsic_mana`, `has`, `effect`, `layer_of`, `colors_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `face_card`, `room_chars`, `face_down_chars`, `base_chars`, `card_chars`, `mana_source`, `chars`, `chars_as_cast`, `creatures`, `with_projection`, `projection_now`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `depends`, `pt_reader`, `pt_amounts`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `top_and_ascend`, `lands_from_top`, `legal_mods_env`, `cost_change`, `cost_additions`, `cost_change_of`, `cost_delta`, `ability_cost`, `power_up_cost`, `powered_up`, `exhausted`, `ability_cost_change`, `event_rules`, `cant_lose`, `chars_or_lki`, `unbestowed`, `recorded_copy`, `apply_exceptions`, `copy_effects`, `last_copy_effect`, `copiable_values`, `copy_source`, `source_chars`, `cant_win`, `grant_values`, `half_cost`, `ability_instances`, `card_abilities`, `pt_counter`, `power_up_name`, `exhaust_name`, `zones_in`
+  - fns: `printed`, `ident`, `is`, `intrinsic_mana`, `has`, `effect`, `layer_of`, `copiable_exception`, `colors_of`, `gains_subtypes`, `own_subtypes`, `reads_pt`, `face_card`, `room_chars`, `face_down_chars`, `base_chars`, `card_chars`, `mana_source`, `chars`, `chars_as_cast`, `creatures`, `with_projection`, `projection_now`, `statics_of`, `instantiate`, `subjects_env`, `recorded`, `project_hypothetical`, `project`, `project_with`, `project_now`, `depends`, `pt_reader`, `pt_amounts`, `apply_keyword_counters`, `apply_counters`, `apply_layer`, `legal_mods`, `top_and_ascend`, `lands_from_top`, `legal_mods_env`, `cost_change`, `cost_additions`, `cost_change_of`, `cost_delta`, `ability_cost`, `power_up_cost`, `powered_up`, `exhausted`, `ability_cost_change`, `event_rules`, `cant_lose`, `chars_or_lki`, `unbestowed`, `recorded_copy`, `apply_exceptions`, `copy_effects`, `last_copy_effect`, `copiable_values`, `copy_source`, `source_chars`, `cant_win`, `grant_values`, `half_cost`, `ability_instances`, `card_abilities`, `pt_counter`, `power_up_name`, `exhaust_name`, `zones_in`
 - **`src/combat.rs`** (212 lines): Combat declarations validated as a whole (v0.5 §5.8.4; 509.1b–c).
   - types: `Choice`
   - fns: `block_choices`, `subsets`, `choose`, `enumerate`
-- **`src/db.rs`** (1165 lines): The card database and the capability gate (v0.5 B.12).
+- **`src/db.rs`** (1177 lines): The card database and the capability gate (v0.5 B.12).
   - types: `CardId`, `DbError`, `CardDb`
   - fns: `canon`, `has_spend_rule`, `has_library_rule`, `trigger_grows_mana`, `back_of`, `can_be_commander`, `color_identity`, `halves_of`, `prepare_of`, `prototype_of`, `bestow_of`, `bestow_base`, `adventure_of`, `is_generated`, `new`, `with_keywords`, `looks_back`, `resolution_recorded`, `creature_types`, `is_creature_type`, `token_id`, `is_cycling_holder`, `blank`, `keyword_holder`, `exile_triggers`, `keyword`, `len`, `is_empty`, `get`, `def`, `find`, `support`, `hash`, `gate`, `unfolded`, `walk`, `programs`, `nested_programs`, `rules`, `program`, `walk_ref`, `unwrap_counters`, `token_defs`, `strip_tokens`, `list`, `grows_mana`, `kinds_looked_back_at`
 - **`src/event.rs`** (817 lines): Events: the only way the game changes (v0.5 §5.3).
@@ -151,7 +151,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `turn_matches`, `with_departed`, `players_now`, `drop`, `names_of`
 - **`src/interp/exec.rs`** (1126 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
   - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `ask_wait`, `start_pay`, `capture`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
-- **`src/interp/mod.rs`** (479 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
+- **`src/interp/mod.rs`** (484 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
 - **`src/interp/verbs.rs`** (1323 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
@@ -192,7 +192,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (872 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (984 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - types: `PatternUse`
   - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `rule`, `cause_checked`, `pattern_used`
 - **`src/compile/exprs.rs`** (1117 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
@@ -200,19 +200,19 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/mod.rs`** (1147 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
-- **`src/compile/mods.rs`** (705 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/mods.rs`** (739 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (600 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (221 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (1195 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (1206 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
 - **`src/compile/signature.rs`** (447 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (569 lines)
-- **`src/compile/verbs.rs`** (738 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (739 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`

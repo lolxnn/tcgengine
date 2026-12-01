@@ -739,6 +739,18 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             gate(&checked, keywords).map_err(|e| alloc::format!("token {}: {e}", t.name))?;
         }
     }
+    // 707.9b: a token copy's exceptions are applied with its copiable values; others would do nothing.
+    for p in programs(c) {
+        let mut bad = false;
+        walk(&p.body, &mut |s| {
+            if let tcg_ir::Stmt::Verb(tcg_ir::Verb::CreateTokenCopy { except, .. }) = s {
+                bad |= !except.iter().all(crate::chars::copiable_exception);
+            }
+        });
+        if bad {
+            return Err("a token copy's exception that isn't a copiable value (707.9b)".into());
+        }
+    }
     // 610.3: "until this leaves the battlefield": an instant or sorcery is never there, so what its
     // spell exiles that way would never return.
     for a in &c.abilities {

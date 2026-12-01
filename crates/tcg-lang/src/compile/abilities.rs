@@ -149,6 +149,23 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                     "`:ignore` is offered only for rules that affect players: each is an `affect` on players (116.2d)",
                 );
             }
+            for r in &rules {
+                let Rule::Affect { set, mods } = r else { continue };
+                // 601.2b: a spell's optional costs are read from its own statics that function on the
+                // stack.
+                if mods.iter().any(|m| matches!(m, Mod::OptionalCost { .. }))
+                    && !(opts.zone == Some(ZoneName::Stack) && *set == Expr::This)
+                {
+                    return err(
+                        f,
+                        "`optional-cost` is read only as `(static :zone stack (affect this (optional-cost …)))` (601.2b)",
+                    );
+                }
+                // 707.9e: "enters with additional counters" happens as the copy enters: `as-enters` only.
+                if mods.iter().any(|m| matches!(m, Mod::CopyEntersWith(..))) {
+                    return err(f, "`copy-enters-with` happens as the copy enters: write it in `as-enters` (707.9e)");
+                }
+            }
             Ability::Static { opts, rules }
         }
         //: (loyalty-ability N HEADER… STMT…)
@@ -398,7 +415,9 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
         //: Each modification applies to every object or player in SET, `it` naming the one affected: in a
         //: static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification
         //: (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to
-        //: spells on the stack is refused.
+        //: spells on the stack is refused, and buyback, entwine, bargain, offspring, gift or foretell to
+        //: anything (118.8). A layer modification on players, and a rule only about players on objects, are
+        //: refused (613.1).
         "affect" => {
             let set_sx = l.get(1).ok_or_else(|| Error { message: "(affect SET MOD…)".into(), span: x.span() })?;
             let (set, ty) = expr(set_sx, cx)?;
@@ -407,11 +426,89 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                 Ty::Player | Ty::Players => Ty::Player,
                 _ => return err(set_sx, "affect takes objects or players"),
             };
-            cx.affected = Some(it);
             let saved = cx.it.replace(it);
             let mods = l[2..].iter().map(|m| modification(m, cx)).collect::<Result<Vec<_>, _>>();
             cx.it = saved;
             let mods = mods?;
+            cx.affected = Some(it);
+            // 613.1: the layers change objects' characteristics; a player has none.
+            if it == Ty::Player
+                && mods.iter().any(|m| {
+                    matches!(
+                        m,
+                        Mod::CopyOf(..)
+                            | Mod::Control(_)
+                            | Mod::SetTypes(_)
+                            | Mod::RemoveTypes(_)
+                            | Mod::AddTypes(_)
+                            | Mod::RemoveSupertypes(_)
+                            | Mod::AddSupertypes(_)
+                            | Mod::AllCreatureTypes
+                            | Mod::NoCreatureTypes
+                            | Mod::SetSubtypes(_)
+                            | Mod::AddSubtypes(_)
+                            | Mod::AddSubtypeValue(_)
+                            | Mod::CdaPt(..)
+                            | Mod::SetColors(_)
+                            | Mod::AddColors(_)
+                            | Mod::AddAbility(_)
+                            | Mod::LoseAbility(_)
+                            | Mod::LoseAllAbilities
+                            | Mod::GrantOwn(_)
+                            | Mod::Grant { .. }
+                            | Mod::AbilitiesOf { .. }
+                            | Mod::SetBasePt(..)
+                            | Mod::SetBaseToughness(_)
+                            | Mod::ModifyPt(..)
+                            | Mod::SwitchPt
+                    )
+                })
+            {
+                return err(x, "a layer modification changes objects' characteristics: a player has none (613.1)");
+            }
+            // 707.9b: "it has no mana cost" is a copy's exception, applied with its copiable values.
+            if mods.contains(&Mod::NoManaCost) {
+                return err(x, "`no-mana-cost` is a copy's exception: write it in `:except` (707.9b)");
+            }
+            // 112.2, 608.2c: a spell's controller is the player who cast it; resolution reads that.
+            if mods.iter().any(|m| matches!(m, Mod::Control(_)))
+                && matches!(&set, Expr::Objects { zones, .. } if zones.contains(&ZoneName::Stack))
+            {
+                return err(x, "`control` of a spell isn't read: resolution reads who cast it (112.2, 608.2c)");
+            }
+            // 601.3, 305.1: permissions to cast or play are offered for cards in the caster's hand and
+            // graveyard, in exile, and their commanders (cast/check.rs `castable`); a library's top
+            // card has its own rules (`cast-from-top`, `play-from-top`, `lands-from-top`).
+            let permits = |m: &Mod| {
+                matches!(
+                    m,
+                    Mod::MayCast { .. } | Mod::MayCastNamed { .. } | Mod::MayPlay | Mod::MayPlayFree | Mod::MayPlayLand
+                )
+            };
+            for m in &mods {
+                if let Mod::MayCast { from, .. } | Mod::MayCastNamed { from, .. } = m
+                    && !matches!(from, ZoneName::Hand | ZoneName::Graveyard | ZoneName::Exile)
+                {
+                    return err(
+                        x,
+                        "`may-cast` is offered from a hand, a graveyard or exile only (601.3): from the top of a library, `cast-from-top`",
+                    );
+                }
+            }
+            if mods.iter().any(permits)
+                && let Expr::Objects { zones, owner, .. } = &set
+            {
+                let yours = owner.as_deref() == Some(&Expr::You);
+                if zones.iter().any(|z| {
+                    matches!(z, ZoneName::Library | ZoneName::Command | ZoneName::Battlefield | ZoneName::Stack)
+                }) || (!yours && zones.iter().any(|z| matches!(z, ZoneName::Hand | ZoneName::Graveyard)))
+                {
+                    return err(
+                        x,
+                        "a permission to cast or play is offered only for cards in your hand or graveyard, or in exile (601.3, 305.1)",
+                    );
+                }
+            }
             if mods.iter().any(|m| matches!(m, Mod::CopyEntersWith(..)))
                 && !mods.iter().any(|m| matches!(m, Mod::CopyOf(..)))
             {
@@ -449,6 +546,21 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                     format!(
                         "granting {k} to spells doesn't work yet: the casting rules read it from the card before it's cast"
                     ),
+                );
+            }
+            // 118.8, 702.143a: the casting code reads these keywords' costs from the printed card, so
+            // granting one, to anything, does nothing.
+            const PRINTED: [&str; 6] = ["buyback", "entwine", "bargain", "offspring", "gift", "foretell"];
+            if let Some(k) = mods.iter().find_map(|m| match m {
+                Mod::AddAbility(a) => match a.as_ref() {
+                    Ability::Keyword(k, _) if PRINTED.contains(&k.as_str()) => Some(k.clone()),
+                    _ => None,
+                },
+                _ => None,
+            }) {
+                return err(
+                    x,
+                    format!("granting {k} doesn't work: the casting rules read it from the printed card (118.8)"),
                 );
             }
             Ok(Rule::Affect { set, mods })

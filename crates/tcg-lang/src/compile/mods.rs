@@ -26,6 +26,32 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     let l = list(x, "a modification")?;
     super::signature::check("modifications", x)?;
     let head = x.head().unwrap_or("");
+    // The rules only about players (their doc lines begin "Players:" and say nothing of objects)
+    // apply to no object.
+    const PLAYERS_ONLY: [&str; 19] = [
+        "alternative-cost",
+        "ascends",
+        "cant-cast",
+        "cant-gain-life",
+        "cant-pay-life-for-costs",
+        "cant-sacrifice-for-costs",
+        "cant-search",
+        "cast-from-top",
+        "damage-cant-be-prevented",
+        "extra-land-drops",
+        "flash-for",
+        "lands-from-top",
+        "life-cant-change",
+        "look-at-top",
+        "no-max-hand-size",
+        "play-from-top",
+        "protection-from-everything",
+        "repeat-action",
+        "reveal-top",
+    ];
+    if cx.it == Some(Ty::Object) && PLAYERS_ONLY.contains(&head) {
+        return err(x, format!("`{head}` is a rule about players: on objects it is never read"));
+    }
     let num = |i: usize, cx: &mut Cx| -> Result<Expr, Error> {
         let a = l.get(i).ok_or_else(|| Error { message: format!("({head} P T)"), span: x.span() })?;
         let (e, t) = expr(a, cx)?;
@@ -88,7 +114,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except it enters with N
         //: additional KIND counters on it" (707.9e): an additional effect, not part of the copiable values.
         //: It happens only if that copy effect is the last one applied as the object enters. `:if`: only if
-        //: the copy matches PRED (707.9f). N is fixed as the copy effect begins.
+        //: the copy matches PRED (707.9f). N is fixed as the copy effect begins. In a static it is refused.
         "copy-enters-with" => {
             let (k, n, p) = match l {
                 [_, k, n] => (k, n, None),
@@ -103,7 +129,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         //: (no-mana-cost)
         //: A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its
-        //: mana value is 0 (707.9b, 202.3a; embalm, eternalize).
+        //: mana value is 0 (707.9b, 202.3a; embalm, eternalize). In an `affect` it is refused.
         "no-mana-cost" => Mod::NoManaCost,
         //: (grant-own ABILITY-NAME)
         //: Objects: each gains the ability this card declares as `(hidden ABILITY-NAME …)`, in layer 6 (613.1f).
@@ -117,7 +143,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             )
         }
         //: (control PLAYER)
-        //: Objects: PLAYER controls them, in layer 2 (613.1b).
+        //: Objects: PLAYER controls them, in layer 2 (613.1b). Not spells (`(spells …)`, refused): a spell's
+        //: controller is who cast it (112.2).
         "control" => {
             let a = l.get(1).ok_or_else(|| Error { message: "(control PLAYER)".into(), span: x.span() })?;
             let (e, t) = expr(a, cx)?;
@@ -303,7 +330,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without
         //: paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost
         //: (118.9a), so neither bestowed nor face down. `:lands`: only as lands ("you may play lands from your
-        //: graveyard", 305.1).
+        //: graveyard", 305.1). A set of cards in a library, the command zone, or another player's hand or
+        //: graveyard is refused: playing is offered from your hand and graveyard and from exile (601.3).
         "may-play" => match l {
             [_] => Mod::MayPlay,
             [_, f] if f.atom() == Some(":lands") => Mod::MayPlayLand,
@@ -327,7 +355,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         }
         //: (spend-only-from PRED)
         //: Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast
-        //: them.
+        //: them. In a card's own static ability, not an effect.
         "spend-only-from" => {
             let p = l.get(1).ok_or_else(|| Error { message: "(spend-only-from PRED)".into(), span: x.span() })?;
             Mod::SpendOnlyFrom(super::exprs::source_pred(p, pred(p, cx)?)?)
@@ -442,7 +470,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: a source, matching PRED (101.2).
         //: (cant-be-targeted-by PRED)
         //: Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2);
-        //: `(cant-be-targeted-by any)` is shroud (702.18a). It isn't read for players.
+        //: `(cant-be-targeted-by any)` is shroud (702.18a). On players too: they can't be the target of such a
+        //: spell or ability (`cant-be-countered-by` is for spells only).
         "cant-be-countered-by" | "cant-be-targeted-by" => {
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED)"), span: x.span() })?, cx)?;
             if head == "cant-be-countered-by" { Mod::CantBeCounteredBy(p) } else { Mod::CantBeTargetedBy(p) }
@@ -468,7 +497,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (protection PRED)
         //: Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or
         //: equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e).
-        //: On players only `(protection any)` compiles; write `(protection-from-everything)` for them.
+        //: On players only `(protection any)` compiles: it is `(protection-from-everything)` (702.16j).
         "protection" => {
             let q = pred(l.get(1).ok_or_else(|| Error { message: "(protection PRED)".into(), span: x.span() })?, cx)?;
             // 702.16: a player's protection is enforced only from everything (702.16j); from a
@@ -478,6 +507,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                     x,
                     "a player's protection from a quality isn't implemented yet (CR 702.16): only (protection any)",
                 );
+            }
+            // 702.16j: a player's protection from everything (the kernel reads a player's that way).
+            if cx.it == Some(Ty::Player) {
+                return Ok(Mod::ProtectionFromEverything);
             }
             Mod::Protection(q)
         }
@@ -583,7 +616,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: which this doesn't reveal.
         "cast-from-top" => Mod::CastFromTop(pred_opt(l.get(1), cx)?),
         //: (may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])
-        //: Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by
+        //: Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile
+        //: (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by
         //: paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of
         //: putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From
         //: exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
@@ -614,7 +648,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (optional-cost (cost …) :as NAME [:opponent])
         //: Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b:
         //: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack
-        //: …)`. `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
+        //: (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
         "optional-cost" => {
             let c = l
                 .get(1)

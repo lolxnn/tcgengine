@@ -238,7 +238,7 @@ Activated abilities of sources matching PRED cost {N} less to activate (602.2b, 
 
 `(affect SET MOD…)`
 
-Each modification applies to every object or player in SET, `it` naming the one affected: in a static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to spells on the stack is refused.
+Each modification applies to every object or player in SET, `it` naming the one affected: in a static ability, to whatever is in SET at each moment (611.3a). The layer comes from the modification (613.1). Granting a keyword the casting rules read from the card (convoke, flash, kicker, …) to spells on the stack is refused, and buyback, entwine, bargain, offspring, gift or foretell to anything (118.8). A layer modification on players, and a rule only about players on objects, are refused (613.1).
 
 ### `as-enters`
 
@@ -534,7 +534,7 @@ The player gets an emblem with those abilities (114.1).
 
 `(create-token-copy OBJECT [:count N] [:under P] [:except (MOD…)] [:tapped] [:attacking] [:attacks TARGET])`
 
-Create tokens that are copies of the object (707.2: as modified by copy effects and being face down; of the face that is up, 707.8a; as it last existed if it left), with the exceptions given, which are part of the tokens' copiable values too (707.9b). `as` binds them.
+Create tokens that are copies of the object (707.2: as modified by copy effects and being face down; of the face that is up, 707.8a; as it last existed if it left), with the exceptions given, which are part of the tokens' copiable values too (707.9b): types, colors, abilities, base power and toughness, `no-mana-cost` (others are refused at load). `as` binds them.
 
 ### `create-tokens`
 
@@ -2020,7 +2020,7 @@ Objects: they can't be regenerated: a regeneration shield isn't applied to their
 
 `(cant-be-targeted-by PRED)`
 
-Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). It isn't read for players.
+Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). On players too: they can't be the target of such a spell or ability (`cant-be-countered-by` is for spells only).
 
 ### `cant-block`
 
@@ -2080,13 +2080,13 @@ Objects: a characteristic-defining ability setting their power and toughness to 
 
 `(control PLAYER)`
 
-Objects: PLAYER controls them, in layer 2 (613.1b).
+Objects: PLAYER controls them, in layer 2 (613.1b). Not spells (`(spells …)`, refused): a spell's controller is who cast it (112.2).
 
 ### `copy-enters-with`
 
 `(copy-enters-with KIND N [:if PRED])`
 
-Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except it enters with N additional KIND counters on it" (707.9e): an additional effect, not part of the copiable values. It happens only if that copy effect is the last one applied as the object enters. `:if`: only if the copy matches PRED (707.9f). N is fixed as the copy effect begins.
+Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except it enters with N additional KIND counters on it" (707.9e): an additional effect, not part of the copiable values. It happens only if that copy effect is the last one applied as the object enters. `:if`: only if the copy matches PRED (707.9f). N is fixed as the copy effect begins. In a static it is refused.
 
 ### `copy-of`
 
@@ -2182,7 +2182,7 @@ Objects: all creatures able to block one of these attackers do so (a blocking re
 
 `(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])`
 
-Objects (cards): the controller of the effect may cast them from ZONE (601.3). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c).
+Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c).
 
 ### `may-exert-as-attacks`
 
@@ -2194,7 +2194,7 @@ Objects: "you may exert this creature as it attacks" (701.43d): an optional cost
 
 `(may-play [:free | :lands])`
 
-Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down. `:lands`: only as lands ("you may play lands from your graveyard", 305.1).
+Objects (cards): the controller of the effect may play them from the zone they are in, casting them (601.3) or playing them as lands (116.2a), at the usual times and for the usual costs, as any face (712.8b, 709.3, 716.3). The permission ends when the card changes zones (400.7). `:free`: "without paying its mana cost": a spell cast this way costs {0} instead, with no other alternative cost (118.9a), so neither bestowed nor face down. `:lands`: only as lands ("you may play lands from your graveyard", 305.1). A set of cards in a library, the command zone, or another player's hand or graveyard is refused: playing is offered from your hand and graveyard and from exile (601.3).
 
 ### `min-blockers`
 
@@ -2242,7 +2242,7 @@ Objects: they lose all creature types (205.3m); their other subtypes stay. Layer
 
 `(no-mana-cost)`
 
-A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its mana value is 0 (707.9b, 202.3a; embalm, eternalize).
+A copy's exception only (`copy-of :except`, `create-token-copy :except`): it has no mana cost, so its mana value is 0 (707.9b, 202.3a; embalm, eternalize). In an `affect` it is refused.
 
 ### `no-max-hand-size`
 
@@ -2254,7 +2254,7 @@ Players: they have no maximum hand size, so they discard nothing in their cleanu
 
 `(optional-cost (cost …) :as NAME [:opponent])`
 
-Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack …)`. `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
+Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
 
 ### `play-from-top`
 
@@ -2266,7 +2266,7 @@ Players: they may cast spells matching PRED (default: any) from the top of their
 
 `(protection PRED)`
 
-Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e). On players only `(protection any)` compiles; write `(protection-from-everything)` for them.
+Objects: protection from what matches PRED (702.16a): they can't be targeted (702.16b), enchanted or equipped (702.16c) by it, or blocked by it (702.16f), and its damage to them is prevented (702.16e). On players only `(protection any)` compiles: it is `(protection-from-everything)` (702.16j).
 
 ### `protection-from-everything`
 
@@ -2338,7 +2338,7 @@ Players: they may spend mana as though it were mana of any color (of any type: {
 
 `(spend-only-from PRED)`
 
-Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast them.
+Objects (spells): only mana whose source (106.3) is a permanent matching PRED can be spent to cast them. In a card's own static ability, not an effect.
 
 ### `switch-pt`
 

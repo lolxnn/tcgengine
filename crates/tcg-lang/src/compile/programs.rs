@@ -1125,6 +1125,17 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             }
             // 611.2a: "until you lose control of it" ends when no object it affects is yours: an
             // effect that affects no object would end at once.
+            // 601.2b, 106.3: an optional cost and "spend only mana from …" are read from a card's own
+            // static abilities, never from an effect.
+            if rules.iter().any(|r| {
+                matches!(r, Rule::Affect { mods, .. }
+                    if mods.iter().any(|m| matches!(m, Mod::OptionalCost { .. } | Mod::SpendOnlyFrom(_))))
+            }) {
+                return err(
+                    x,
+                    "`optional-cost` and `spend-only-from` are read from a card's own static abilities, not an effect (601.2b, 106.3)",
+                );
+            }
             if duration == Duration::UntilControlLost && !on_objects {
                 return err(
                     x,

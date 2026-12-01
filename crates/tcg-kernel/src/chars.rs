@@ -237,6 +237,12 @@ fn layer_of(m: &Mod) -> Option<Layer> {
     })
 }
 
+/// 707.9b: an exception a copy effect applies (`apply_exceptions`): types, colors, abilities, base
+/// power and toughness, and "no mana cost".
+pub(crate) fn copiable_exception(m: &Mod) -> bool {
+    *m == Mod::NoManaCost || matches!(layer_of(m), Some(Layer::Type | Layer::Color | Layer::Ability | Layer::PtSet))
+}
+
 /// What an instantiation pass is for.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Pass {

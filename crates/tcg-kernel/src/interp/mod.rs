@@ -435,6 +435,11 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
     out.retain(|t| match t {
         TargetChoice::Player(p) => {
             !g.protected(*p)
+                // 101.2: "can't be the target of …" on a player.
+                && g.legal_mods_env(crate::chars::Subject::Player(*p)).iter().all(|(m, mctx, menv)| match m {
+                    tcg_ir::Mod::CantBeTargetedBy(q) => source.is_none() || !matches(*mctx, menv, q),
+                    _ => true,
+                })
                 && (*p == ctx.you
                     || !g
                         .legal_mods(crate::chars::Subject::Player(*p))

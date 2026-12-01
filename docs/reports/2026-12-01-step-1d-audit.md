@@ -151,17 +151,33 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 
 **Modifications**
 - 37. `may-cast`/`may-play` from another player's graveyard or hand, a library below the top, a
-  non-commander in the command zone; lands from a hand or library. 601.3, 305.1. **R**
+  non-commander in the command zone; lands from a hand or library. 601.3, 305.1. **R**: checked (`castable`
+  offers the caster's hand and graveyard, exile, the library's top and commanders). **Refused 2026-12-01**:
+  `may-cast :from` other than hand, graveyard, exile; a permission whose set (`cards-in`, `objects`) is in a
+  library, the command zone, a battlefield or stack, or another player's hand or graveyard. A set given by
+  a binding can't be judged when compiled: left (test `step1d::modifications_that_are_never_read_are_refused`,
+  which covers 37-39, 41, 42)
 - 38. `optional-cost` from another object or a non-stack static; buyback, entwine, bargain, offspring,
   gift and foretell granted by `add-ability` (the casting code reads the printed card). 118.8, 702.143a. **R**
-  (extend the existing casting-keyword refusal)
-- 39. `control` of a spell (resolution reads the base controller). 112.2, 608.2c. **R**
-- 40. `(protection any)` and `cant-be-targeted-by` on a player. 702.16b, 702.18a. **R** (or W)
+  (extend the existing casting-keyword refusal): **refused 2026-12-01** (`optional-cost` other than in
+  `(static :zone stack (affect this …))`, or in an effect; granting those six keywords to anything)
+- 39. `control` of a spell (resolution reads the base controller). 112.2, 608.2c. **R**: checked
+  (`step_resolve` reads the object's controller). **Refused 2026-12-01** on a set of spells (`Objects` on the
+  stack); a spell given by a binding can't be judged when compiled
+- 40. `(protection any)` and `cant-be-targeted-by` on a player. 702.16b, 702.18a. **R** (or W): **fixed
+  2026-12-01**: `(protection any)` on players is protection from everything (702.16j), and a player's
+  `cant-be-targeted-by` is read when targets are chosen (test
+  `step1d::protection_and_cant_be_targeted_by_on_players`; fails without the fix)
 - 41. `create-token-copy :except` with modifications the copy code doesn't apply; `copy-enters-with` in
   a static; `spend-only-from` in an effect or granted static; `no-mana-cost` in an `affect`. 707.9b,
-  707.9e, 106.3. **R**
+  707.9e, 106.3. **R**: **refused 2026-12-01** (a token copy's exceptions at load: types, colors, abilities,
+  base power and toughness, no mana cost, as `apply_exceptions` applies them; a granted static is already
+  refused by the gate)
 - 42. Subject misfits: a layer modification on players, a player rule on objects, an object rule on
-  players (`damage-cant-be-prevented` on objects). **R**
+  players (`damage-cant-be-prevented` on objects). **R**: **refused 2026-12-01**: layer modifications on
+  players, and the 19 rules only about players on objects (`spend-mana-as` is about both: 43 corpus cards
+  use it on a card). **Left, for the owner**: object-only rules on players: many doc lines say "Objects:"
+  and players too ("Objects: …; players: …"); each needs its subjects written down to be checked
 
 ## For the owner
 

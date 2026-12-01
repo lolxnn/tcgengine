@@ -327,7 +327,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (create-token-copy OBJECT [:count N] [:under P] [:except (MOD…)] [:tapped] [:attacking] [:attacks TARGET])
         //: Create tokens that are copies of the object (707.2: as modified by copy effects and being
         //: face down; of the face that is up, 707.8a; as it last existed if it left), with the exceptions given,
-        //: which are part of the tokens' copiable values too (707.9b). `as` binds them.
+        //: which are part of the tokens' copiable values too (707.9b): types, colors, abilities, base power and
+        //: toughness, `no-mana-cost` (others are refused at load). `as` binds them.
         "create-token-copy" => {
             let under = match named.get("under").copied().flatten() {
                 Some(p) => {

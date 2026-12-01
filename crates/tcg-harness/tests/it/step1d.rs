@@ -528,3 +528,69 @@ fn transformed_reads_a_departed_permanent() {
     d.pass_until(|g| g.stack_len() == 0);
     assert_eq!(d.game.life(P0), 23, "it was transformed as it last existed");
 }
+
+// ---- Items 37-42: modifications ------------------------------------------------------------------
+
+/// Modifications the kernel would never read are refused: a permission to cast or play from where
+/// casting isn't offered (37), an optional cost outside its spell's own stack static, a granted
+/// casting keyword, `spend-only-from` in an effect (38, 41), `control` of spells (39), `no-mana-cost`
+/// outside a copy's exceptions and `copy-enters-with` in a static (41), and a subject misfit (42);
+/// and, at load, a token copy's exception that isn't a copiable value (41).
+/// CR: 601.3, 305.1, 601.2b, 118.8, 106.3, 112.2, 608.2c, 707.9b, 707.9e, 613.1
+#[test]
+fn modifications_that_are_never_read_are_refused() {
+    probes(
+        &[
+            ("(static :zone graveyard (affect this (may-cast :from library)))", "601.3"),
+            ("(static (affect (cards-in (opponents) graveyard) (may-play)))", "601.3"),
+            ("(static (affect this (optional-cost (cost {1}) :as extra)))", "601.2b"),
+            ("(static (affect (permanents creature) (add-ability (keyword buyback (cost {2})))))", "118.8"),
+            (
+                "(triggered (enters _ (is this)) (effect :end-of-turn (affect (spells any) (spend-only-from creature))))",
+                "106.3",
+            ),
+            ("(static (affect (spells any) (control you)))", "112.2"),
+            ("(static (affect this (no-mana-cost)))", "707.9b"),
+            ("(static (affect (players) (modify-pt 1 1)))", "613.1"),
+            ("(static (affect this (cant-search)))", "rule about players"),
+        ],
+        &[
+            "(static :zone graveyard (affect this (may-cast :from graveyard)))",
+            "(static (affect (cards-in you graveyard creature) (may-play)))",
+            "(static :zone stack (affect this (optional-cost (cost {1}) :as extra)))",
+            "(static (affect (players) (cant-search)))",
+        ],
+    );
+    let g = gated(
+        r#"(card "Test Twin" (cost {1}) (types sorcery)
+  (spell (target t (permanents creature)) (create-token-copy t :except ((modify-pt 1 1)))))
+(card "Test Statue" (cost {1}) (types sorcery)
+  (spell (target t (permanents creature)) (create-token-copy t :except ((set-base-pt 4 4) (no-mana-cost)))))"#,
+    );
+    assert!(g[0].as_ref().is_err_and(|e| e.contains("707.9b")), "{:?}", g[0]);
+    assert_eq!(g[1], Ok(()), "copiable exceptions");
+}
+
+/// A player with protection from everything, or who can't be the target of what matches, isn't a
+/// legal target of it: `(protection any)` and `cant-be-targeted-by` on players.
+/// CR: 702.16j, 101.2, 115.4
+#[test]
+fn protection_and_cant_be_targeted_by_on_players() {
+    for rule in ["(protection any)", "(cant-be-targeted-by any)"] {
+        let src = format!(
+            r#"(card "Test Veil" (cost {{0}}) (types enchantment) (static (affect you {rule})))
+(card "Test Gift" (cost {{0}}) (types sorcery) (spell (target p (players)) (gain-life p 5)))"#
+        );
+        let mut d = tcg_harness::scenario_with(
+            cards(&src),
+            Spec { battlefield: vec!["Test Veil"], hand: vec!["Test Gift"], ..Spec::default() },
+            Spec::default(),
+        );
+        let gift = d.find(P0, "Test Gift", false);
+        d.answer(Response::Cast(gift));
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        assert!(!legal.contains(&Response::Target(TargetChoice::Player(P0))), "{rule}: {legal:?}");
+        assert!(legal.contains(&Response::Target(TargetChoice::Player(tcg_harness::P1))), "{rule}: {legal:?}");
+    }
+}
