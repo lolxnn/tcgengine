@@ -54,8 +54,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-cli
 
-- **`src/main.rs`** (642 lines): `tcg pool | run | bench`
+- **`src/main.rs`** (647 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `flag`, `main`
+- **`src/verify.rs`** (762 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
+  - types: `Row`, `Ctx`
+  - fns: `col`, `invalid`, `read_record`, `latest`, `field`, `write_run`, `today`, `git`, `new`, `compile`, `hash`, `row`, `card_files`, `corpus`, `about`, `stem`, `names`, `add`, `opt`, `positional`, `main`, `record`, `gate_now`, `gate`, `subject`, `changed_rows`, `scenarios`, `strings`, `xmage`, `variants`, `stale`
 
 ### tcg-cr
 
@@ -91,15 +94,17 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-ir
 
 - **`src/creature_types.rs`** (373 lines): 205.3m: every creature type, in the card language's spelling (lowercase, a two-word type hyphenated: `time-lord`), sorted.
-- **`src/lib.rs`** (429 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
+- **`src/lib.rs`** (430 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `fmt`, `reduced_by`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `mana_costs`, `reduced_by_mana`, `type_names`
-- **`src/normal.rs`** (1158 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
-  - types: `Layer`, `Pass`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
-  - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `renumber`, `walk`
+- **`src/normal.rs`** (1195 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
+  - types: `Layer`, `Pass`, `Names`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
+  - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `keywords_named`, `faces`, `renumber`, `walk`
 - **`src/prog.rs`** (1915 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `Purpose`, `TotalOf`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
+- **`src/stable.rs`** (165 lines): The hashes of the per-card verification record (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md` §2, decided 2026-12-02).
+  - fns: `hash64`, `keywords_named`, `card_hash`, `hex`, `empty`, `card`, `kw`, `pinned`, `keywords_followed`, `keywords_in_tokens`, `normal_form_hashed`
 - **`src/subtypes.rs`** (24 lines): 205.3i: the land types, in the card language's spelling (lowercase, a two-word type hyphenated: `power-plant`; Urza's is `urzas`, as the cards write it), sorted.
 
 ### tcg-kernel
@@ -213,13 +218,13 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (600 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
-- **`src/compile/prelude.rs`** (221 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
-  - fns: `parse`, `keywords`, `is_keyword`, `keyword_params`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
+- **`src/compile/prelude.rs`** (285 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
+  - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
 - **`src/compile/programs.rs`** (1224 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
-- **`src/compile/signature.rs`** (447 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
+- **`src/compile/signature.rs`** (478 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
-  - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
+  - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (569 lines)
 - **`src/compile/verbs.rs`** (740 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`

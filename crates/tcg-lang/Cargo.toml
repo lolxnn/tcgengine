@@ -6,4 +6,5 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+tcg-base = { path = "../tcg-base" }
 tcg-ir = { path = "../tcg-ir" }

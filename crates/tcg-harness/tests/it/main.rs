@@ -45,3 +45,4 @@ mod normal_form;
 mod properties;
 mod scenarios;
 mod step1d;
+mod verify_hashes;

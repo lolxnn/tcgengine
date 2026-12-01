@@ -14,6 +14,7 @@ pub use creature_types::CREATURE_TYPES;
 pub use subtypes::LAND_TYPES;
 pub mod normal;
 pub mod prog;
+pub mod stable;
 pub use normal::{LAYERS, Layer};
 pub use prog::*;
 

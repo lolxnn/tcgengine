@@ -7,6 +7,8 @@ use tcg_base::Pcg64;
 use tcg_harness::{db, play_out, random_setup};
 use tcg_kernel::{Audience, CardId, Event, Game, Limits, Outcome, Zone};
 
+mod verify;
+
 const USAGE: &str = "\
 usage:
   tcg pool                         the card pool, with capability status
@@ -34,7 +36,9 @@ usage:
   tcg fired [--games N]            firing coverage: random games over the pool; for each card's
                                    triggered ability, the games its card was in the ability's zone
                                    and the times it triggered (target/coverage/fired.tsv), and the
-                                   abilities present often that never triggered";
+                                   abilities present often that never triggered
+  tcg verify …                     the per-card verification record (cards/verify/): `tcg verify`
+                                   alone for its commands";
 
 /// Printed fields of a card's front face that differ from its raw file: starting loyalty,
 /// power and toughness (when printed as numbers), mana cost.
@@ -82,6 +86,7 @@ fn flag(args: &[String], name: &str) -> Option<u64> {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("verify") => return verify::main(&args[1..]),
         // The canonical layout (tcg-lang `format`): meaning and comments kept, checked by its tests.
         Some("fmt") => {
             let check = args.iter().any(|a| a == "--check");

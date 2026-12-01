@@ -277,6 +277,37 @@ fn table() -> &'static HashMap<(&'static str, &'static str), Signature> {
     T.get_or_init(|| super::signatures::SIGNATURES.iter().map(|&(f, h, s)| ((f, h), parse(s))).collect())
 }
 
+/// Every form's signature as parsed (family, head, options, argument counts, flags), in (family,
+/// head) order, for the corpus version (`Prelude::version`): the shape's text isn't in it, so a
+/// reworded doc line that takes the same arguments changes nothing.
+pub(super) fn canon<S: tcg_base::Sink>(s: &mut S) {
+    use tcg_base::Canon;
+    let mut all: Vec<(&(&str, &str), &Signature)> = table().iter().collect();
+    all.sort_by(|a, b| a.0.cmp(b.0));
+    s.len(all.len());
+    for ((family, head), sig) in all {
+        family.canon(s);
+        head.canon(s);
+        s.len(sig.options.len());
+        for (name, takes) in &sig.options {
+            name.canon(s);
+            match takes {
+                Takes::Nothing => s.u8(0),
+                Takes::One => s.u8(1),
+                Takes::N(n) => {
+                    s.u8(2);
+                    s.len(*n);
+                }
+                Takes::Many => s.u8(3),
+            }
+        }
+        s.len(sig.min);
+        sig.max.map(|m| u32::try_from(m).expect("argument count")).canon(s);
+        sig.unchecked.canon(s);
+        sig.binds.canon(s);
+    }
+}
+
 /// The nearest of `names` to `k` (edit distance at most 2, or a prefix of one), for "did you mean".
 fn nearest<'a>(k: &str, names: impl Iterator<Item = &'a str>) -> Option<&'a str> {
     fn dist(a: &str, b: &str) -> usize {

@@ -226,6 +226,42 @@ trait Pass {
     fn target(&mut self, _t: &mut Target) {}
     fn cost_part(&mut self, _p: &mut CostPart) {}
     fn mana(&mut self, _m: &mut ManaSpec) {}
+    /// After the ability's parts.
+    fn ability(&mut self, _a: &mut Ability) {}
+}
+
+/// The keywords a card names (`Ability::Keyword`), wherever: its faces, halves and alternative
+/// characteristics, abilities it grants, hidden ones, and the tokens and emblems it creates. Sorted,
+/// each once. (For the card hash, `stable`: a keyword is identity in the IR, its meaning is the
+/// prelude's definition.)
+pub fn keywords_named(c: &CardDef) -> Vec<alloc::string::String> {
+    struct Names(alloc::collections::BTreeSet<alloc::string::String>);
+    fn faces(c: &mut CardDef, p: &mut Names) {
+        for face in [&mut c.back, &mut c.adventure, &mut c.prototype, &mut c.prepare].into_iter().flatten() {
+            faces(face, p);
+        }
+        if let Some((def, cost)) = &mut c.bestow {
+            faces(def, p);
+            cost.walk(p);
+        }
+        for h in &mut c.halves {
+            faces(h, p);
+        }
+        c.abilities.walk(p);
+    }
+    impl Pass for Names {
+        fn card(&mut self, c: &mut CardDef) {
+            faces(c, self);
+        }
+        fn ability(&mut self, a: &mut Ability) {
+            if let Ability::Keyword(k, _) = a {
+                self.0.insert(k.clone());
+            }
+        }
+    }
+    let mut names = Names(alloc::collections::BTreeSet::new());
+    faces(&mut c.clone(), &mut names);
+    names.0.into_iter().collect()
 }
 
 struct Erase;
@@ -412,6 +448,7 @@ impl Walk for Ability {
             }
             Ability::Keyword(_, args) => args.walk(p),
         }
+        p.ability(self);
     }
 }
 

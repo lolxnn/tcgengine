@@ -134,13 +134,19 @@ cargo cr check               # every rule cited in code and notes still matches 
 
 ```sh
 scripts/check.sh quick [FILTER]   # seconds: changed cards, the harness tests matching FILTER
-scripts/check.sh commit           # before a commit: code map, fmt, clippy, all tests (150 random
+scripts/check.sh commit           # before a commit: code map, fmt, the verification record (a gate
+                                  # row per card hash), clippy, all tests (150 random
                                   # games), cargo cr check, the XMage ratchet, golden native ==
                                   # wasm, benchmark
 scripts/check.sh bench [--save]   # decisions/s vs scripts/bench-baseline.txt (fails below 85%)
 ```
 
 Each step is timed and has a time limit, so a hang fails instead of running on.
+
+**The verification record.** `cards/verify/` holds one row per card per check run (the commit gate,
+blind second conversions, scenarios, XMage tests, audits), with the card's hash: the normal form of its
+IR in a stable encoding, so a row says which meaning was checked. `tcg verify` writes and checks it;
+after changing a card, `tcg verify gate --write` adds its gate row (`cards/verify/README.md`).
 
 **XMage as an outside check.** XMage's unit tests (small scripted games with expected results) are
 translated by `scripts/xmage-import.py` and run by `tcg xmage`. The gate's ratchet

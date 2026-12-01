@@ -4,7 +4,7 @@ comparison of blind conversions with the cards (standard library only; cards/cen
 second run's searches over cards/oracle showed it the first conversions it was meant to check)
 
     scripts/census-blind.py BATCH STEMS_FILE     writes target/census-blind/BATCH/oracle/
-    scripts/census-blind.py --compare [--list] DIR...
+    scripts/census-blind.py --compare [--list] [--record [--batch B]] DIR...
                                                  compares each blind DIR/*.card with cards/oracle
 
 STEMS_FILE lists the batch's stems, one per line. The copy holds every other cards/oracle/*.card
@@ -16,8 +16,13 @@ compiled by `tcg ir --normal` (master plan step 3: the IR's normal form, order-f
 bindings renumbered; equal means the same). The same blind text found in several folders is one
 pair. Prints the counts (also "as compiled": plain `tcg ir`), and with --list one line per pair:
 equal | differs | refused (which side) | no-original, then the file. Needs target/release/tcg.
+
+--record: also writes the pairs to the verification record (cards/verify/, `tcg verify record --check
+blind`): equal, differs (not judged: a reviewer's verdict is a later row), blind-refused (the blind file
+doesn't compile); the ref is the blind file, the batch --batch B or the blind file's folder. A pair whose
+original doesn't compile or is gone is left out and named.
 """
-import concurrent.futures, hashlib, os, shutil, subprocess, sys
+import concurrent.futures, hashlib, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TCG = os.path.join(ROOT, 'target/release/tcg')
@@ -52,7 +57,34 @@ def ir(path, normal):
     return out if out.startswith('CardDef') else None
 
 
-def compare(dirs, show):
+def record(rows, batch):
+    """Write the compared pairs as blind rows of the verification record, in one run file."""
+    lines, left = [], []
+    for status, _, blind in rows:
+        orig = os.path.join('cards/oracle', os.path.basename(blind))
+        rel = os.path.relpath(blind, ROOT)
+        result = {'equal': 'equal', 'differs': 'differs', 'refused (blind)': 'blind-refused'}.get(status)
+        if result is None:
+            left.append(f'{status}\t{rel}')
+            continue
+        note = 'the blind file is refused by the compiler now' if result == 'blind-refused' else '-'
+        b = batch or os.path.basename(os.path.dirname(blind))
+        lines.append('\t'.join([orig, result, '-', '-', b, rel, note]))
+    if not lines:
+        print('nothing to record')
+        return
+    with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False, encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+    try:
+        args = [TCG, 'verify', 'record', '--check', 'blind', '--from', f.name, '--label', batch or 'compare']
+        subprocess.run(args, check=True, cwd=ROOT, timeout=300)
+    finally:
+        os.unlink(f.name)
+    for l in left:
+        print(f'not recorded: {l}')
+
+
+def compare(dirs, show, rec=False, batch=None):
     if not os.path.exists(TCG):
         sys.exit('build it first: cargo build --release -p tcg-cli')
     pairs = {}
@@ -85,16 +117,23 @@ def compare(dirs, show):
     print(f'{len(rows)} pairs; {compiled} compile on both sides; equal as compiled '
           f'{sum(raw for _, raw, _ in rows)}, equal in normal form {counts.get("equal", 0)}; ' +
           ', '.join(f'{k} {v}' for k, v in sorted(counts.items()) if k not in ('equal',)))
+    if rec:
+        record(rows, batch)
 
 
 def main():
     args = sys.argv[1:]
     if args[:1] == ['--compare']:
         show = '--list' in args
-        dirs = [a for a in args[1:] if a != '--list']
+        batch = None
+        if '--batch' in args:
+            i = args.index('--batch')
+            batch = args[i + 1]
+            del args[i:i + 2]
+        dirs = [a for a in args[1:] if a not in ('--list', '--record')]
         if not dirs:
             sys.exit(__doc__)
-        compare(dirs, show)
+        compare(dirs, show, '--record' in args, batch)
     elif len(args) == 2:
         copy(*args)
     else:

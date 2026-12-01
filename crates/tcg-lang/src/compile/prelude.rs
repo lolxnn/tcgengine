@@ -82,6 +82,67 @@ impl Prelude {
         Ok(out)
     }
 
+    /// The corpus version (master plan step 4, amendment 2: derived, not numbered): 64 bits of the
+    /// stable hash (`tcg_ir::stable::hash64`) of the prelude's definitions as parsed trees (names,
+    /// parameters, bodies; comments and layout are not in the tree), the keywords' compiled
+    /// abilities in normal form, and every form's signature as parsed from its shape (what it takes,
+    /// not the words of its doc line). `tcg fmt` changes none of them.
+    pub fn version(&self) -> Result<u64, Error> {
+        use tcg_base::{Canon, Sink};
+        fn sx<S: Sink>(x: &Sx, s: &mut S) {
+            match x {
+                Sx::Atom(a, _) => {
+                    s.u8(0);
+                    a.canon(s);
+                }
+                Sx::Str(t, _) => {
+                    s.u8(1);
+                    t.canon(s);
+                }
+                Sx::List(items, _) => {
+                    s.u8(2);
+                    s.len(items.len());
+                    items.iter().for_each(|i| sx(i, s));
+                }
+            }
+        }
+        fn macros<S: Sink>(table: &HashMap<String, Macro>, s: &mut S) {
+            let mut names: Vec<&String> = table.keys().collect();
+            names.sort();
+            s.len(names.len());
+            for n in names {
+                let m = &table[n];
+                n.canon(s);
+                m.params.canon(s);
+                s.len(m.body.len());
+                m.body.iter().for_each(|b| sx(b, s));
+            }
+        }
+        let mut h = tcg_base::SipHasher128::default();
+        macros(&self.verbs, &mut h);
+        macros(&self.selectors, &mut h);
+        let mut forms: Vec<&KeywordForm> = self.keyword_forms.iter().collect();
+        forms.sort_by(|a, b| a.0.cmp(&b.0));
+        h.len(forms.len());
+        for (name, params, body) in forms {
+            name.canon(&mut h);
+            h.len(params.len());
+            for (p, ty) in params {
+                p.canon(&mut h);
+                // A fieldless enum: its `Debug` text is its variant's name.
+                format!("{ty:?}").canon(&mut h);
+            }
+            h.len(body.len());
+            body.iter().for_each(|b| sx(b, &mut h));
+        }
+        let keywords: Vec<(String, Vec<Ability>)> =
+            self.keywords()?.into_iter().map(|(k, a)| (k, a.iter().map(tcg_ir::normal::ability).collect())).collect();
+        keywords.canon(&mut h);
+        super::signature::canon(&mut h);
+        let b = h.finish().0;
+        Ok(u64::from_le_bytes([b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]]))
+    }
+
     pub fn is_keyword(&self, name: &str) -> bool {
         self.keyword_forms.iter().any(|(n, ..)| n == name) || INTRINSIC.contains(&name)
     }

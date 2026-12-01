@@ -62,7 +62,10 @@ let results = tcg_harness::par_seeds(0..seeds(30), |seed| {
 ## The gate (before every commit)
 
 `scripts/check.sh commit` runs, in this order: the code map check, the language
-reference check, the card lint (`scripts/card-lint.py`), fmt (it formats the code),
+reference check, the card lint (`scripts/card-lint.py`), fmt (it formats the code), the card
+layout, the verification record (`tcg verify gate --check`: every card's current hash has a gate
+row in `cards/verify/`; after changing a card, the prelude or the IR, run
+`./target/release/tcg verify gate --write` and commit the new file; `cards/verify/README.md`),
 clippy, the tests (nextest, 150 random games), `cargo cr check`, the XMage ratchet, golden
 native == wasm, and the bench. A scenario test compiles only the cards it names (a process per test: the whole pool
 would cost each most of a second).
