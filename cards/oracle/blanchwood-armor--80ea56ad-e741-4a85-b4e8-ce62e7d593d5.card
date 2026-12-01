@@ -1,0 +1,12 @@
+(card "Blanchwood Armor"
+  (oracle-id "80ea56ad-e741-4a85-b4e8-ce62e7d593d5")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 for each Forest you control.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and (subtype forest) (controlled-by you))))
+        (count (permanents (and (subtype forest) (controlled-by you))))))))

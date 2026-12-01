@@ -1,0 +1,19 @@
+(card "Heaped Harvest"
+  (oracle-id "bbfc5011-a9b7-442d-a443-974a5a64de46")
+  (cost {2}{G})
+  (types artifact)
+  (subtypes food)
+  ; When this artifact enters and when you sacrifice it, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  ; (Sacrificed for any reason: ruling.)
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  (triggered (sacrificed s (and (is this) (controlled-by you)))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  ; {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you 3)))

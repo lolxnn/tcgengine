@@ -1,0 +1,12 @@
+(card "Fraying Sanity"
+  (oracle-id "ab4e9284-7904-413e-97b0-69793be79cc5")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; At the beginning of each end step, enchanted player mills X cards, where X is the number of cards put into their graveyard from anywhere this turn.
+  ; (X is counted as the ability resolves, and counts cards that have since left the graveyard: rulings. A token isn't a card.)
+  (triggered (step-begins end)
+    (let p (enchanted-player))
+    (mill p (this-turn (moves x (and (not token) (owned-by p)) :to graveyard)))))

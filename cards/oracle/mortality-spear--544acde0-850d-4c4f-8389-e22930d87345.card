@@ -1,0 +1,10 @@
+(card "Mortality Spear"
+  (oracle-id "544acde0-850d-4c4f-8389-e22930d87345")
+  (cost {2}{B}{G})
+  (types instant)
+  ; This spell costs {2} less to cast if you gained life this turn.
+  (static :zone stack :if (> (life-gained-this-turn you) 0) (cost-reduction (is this) 2))
+  ; Destroy target nonland permanent.
+  (spell
+    (target t (permanents (not land)))
+    (destroy t)))

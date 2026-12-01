@@ -1,0 +1,11 @@
+name: Lyse Hext
+oracle_id: 47bce63e-8edb-43c1-b273-4b86da5c616b
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Human Rebel Monk
+power/toughness: 2/2
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Noncreature spells you cast cost {1} less to cast.
+  As long as you've cast two or more noncreature spells this turn, Lyse Hext has double strike.
+keywords: Prowess

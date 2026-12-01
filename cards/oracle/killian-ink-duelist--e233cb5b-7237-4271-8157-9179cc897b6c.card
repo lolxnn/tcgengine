@@ -1,0 +1,15 @@
+(card "Killian, Ink Duelist"
+  (oracle-id "e233cb5b-7237-4271-8157-9179cc897b6c")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Spells you cast that target a creature cost {2} less to cast.
+  (static
+    (cost-reduction (and spell (controlled-by you) (targets (and creature (in-zone battlefield))))
+      2)))

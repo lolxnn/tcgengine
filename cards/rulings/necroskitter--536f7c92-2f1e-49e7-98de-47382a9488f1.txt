@@ -1,0 +1,7 @@
+name: Necroskitter
+oracle_id: 536f7c92-2f1e-49e7-98de-47382a9488f1
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): It doesn't matter how many -1/-1 counters were on the creature when it was put into a graveyard from the battlefield, as long as it had at least one.
+- 2008-08-01 (wotc): It doesn't matter whose graveyard the creature is put into. It matters only that an opponent controlled it when it left the battlefield.
+- 2008-08-01 (wotc): The card returns to the battlefield without any -1/-1 counters on it (unless some other effect causes it to enter with some).

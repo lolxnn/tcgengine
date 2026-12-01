@@ -1,0 +1,5 @@
+name: Zur the Enchanter
+oracle_id: d7950018-d744-48a8-81aa-0d8384703f48
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If you put an Aura card onto the battlefield with Zur's ability, you choose what it will enchant as it enters the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to an opponent's permanent with hexproof, for example), but the Aura's enchant ability restricts what it can be attached to. If the Aura can't legally be attached to anything, it remains in your library.

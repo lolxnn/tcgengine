@@ -1,0 +1,10 @@
+name: Stromkirk Captain
+oracle_id: 599c3fd6-3309-4b5d-adec-9c4062848ad5
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Creature — Vampire Soldier
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Other Vampire creatures you control get +1/+1 and have first strike.
+keywords: First strike

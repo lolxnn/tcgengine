@@ -1,0 +1,5 @@
+name: Thunderbreak Regent
+oracle_id: bb04f927-0348-4a14-9e74-381f18083f6a
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Thunderbreak Regent's ability will resolve before the spell or ability that caused it to trigger.

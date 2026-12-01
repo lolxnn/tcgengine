@@ -1,0 +1,12 @@
+(card "Dragon Mage"
+  (oracle-id "eab71e4e-27c3-4c41-b95f-259c1d14b97a")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dragon wizard)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, each player discards their hand, then draws seven cards.
+  (triggered (dealt-damage :source (s (is this)) :to-player (q (players)) :combat)
+    (each-player p (discard (cards-in p hand)))
+    (for-each p (players) (draw p 7))))

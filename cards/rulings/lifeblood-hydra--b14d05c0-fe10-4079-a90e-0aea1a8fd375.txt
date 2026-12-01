@@ -1,0 +1,5 @@
+name: Lifeblood Hydra
+oracle_id: b14d05c0-fe10-4079-a90e-0aea1a8fd375
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): Use Lifeblood Hydra's power when it died (including any +1/+1 counters it had) to determine how much life to gain and how many cards to draw.

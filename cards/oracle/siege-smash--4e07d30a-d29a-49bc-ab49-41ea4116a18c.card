@@ -1,0 +1,14 @@
+(card "Siege Smash"
+  (oracle-id "4e07d30a-d29a-49bc-ab49-41ea4116a18c")
+  (cost {1}{R})
+  (types instant)
+  ; Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  (keyword split-second)
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Target creature gets +3/+2 and gains trample until end of turn.
+  (spell
+    (choose-one (mode (target a (permanents artifact)) (destroy a))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt 3 2) (add-ability (keyword trample))))))))

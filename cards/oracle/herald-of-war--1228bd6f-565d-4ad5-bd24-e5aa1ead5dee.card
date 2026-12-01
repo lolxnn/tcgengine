@@ -1,0 +1,14 @@
+(card "Herald of War"
+  (oracle-id "1228bd6f-565d-4ad5-bd24-e5aa1ead5dee")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, put a +1/+1 counter on it.
+  (triggered (attacks x (is this)) (put-counters this +1/+1 1))
+  ; Angel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature.
+  (static
+    (cost-reduction (and spell (or (subtype angel) (subtype human)) (controlled-by you))
+      (counters this +1/+1))))

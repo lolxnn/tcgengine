@@ -1,0 +1,10 @@
+name: Canoptek Spyder
+oracle_id: bcad5b83-5513-4455-a9c9-716281505eaa
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Spider
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Fabricator Claw Array — Whenever another nontoken artifact creature or Vehicle you control enters, draw a card.
+keywords: Flying, Fabricator Claw Array

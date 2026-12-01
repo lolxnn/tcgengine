@@ -1,0 +1,8 @@
+name: Heaped Harvest
+oracle_id: bbfc5011-a9b7-442d-a443-974a5a64de46
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Heaped Harvest's first ability will trigger if it's sacrificed for any reason, not only if it's sacrificed to its last ability.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

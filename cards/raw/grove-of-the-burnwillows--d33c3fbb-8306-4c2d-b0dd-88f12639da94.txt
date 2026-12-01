@@ -1,0 +1,8 @@
+name: Grove of the Burnwillows
+oracle_id: d33c3fbb-8306-4c2d-b0dd-88f12639da94
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {R} or {G}. Each opponent gains 1 life.

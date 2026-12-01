@@ -1,0 +1,14 @@
+(card "Shoreline Looter"
+  (oracle-id "c15cad77-e70f-42cc-a9f5-50e1fd8c9c96")
+  (cost {1}{U})
+  (types creature)
+  (subtypes rat rogue)
+  (pt 1 1)
+  ; This creature can't be blocked.
+  (static (affect this (unblockable)))
+  ; Threshold — Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (draw you 1)
+    (if (< (count (cards-in you graveyard any)) 7)
+      (choose d (cards-in you hand) :by you :hidden)
+      (discard d))))

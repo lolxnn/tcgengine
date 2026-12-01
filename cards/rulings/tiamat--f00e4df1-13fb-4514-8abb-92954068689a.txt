@@ -1,0 +1,6 @@
+name: Tiamat
+oracle_id: f00e4df1-13fb-4514-8abb-92954068689a
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): A Dragon card is a card with the creature type Dragon in its type line. A card that has “Dragon” in the name (such as Dragon's Disciple) isn't a Dragon card unless it also has the Dragon creature type.
+- 2021-07-23 (wotc): Tiamat's enters-the-battlefield ability will trigger if you cast Tiamat from any zone, not just from your hand. Still thinking command zone over here.

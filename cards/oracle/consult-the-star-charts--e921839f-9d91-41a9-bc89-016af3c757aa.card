@@ -1,0 +1,19 @@
+(card "Consult the Star Charts"
+  (oracle-id "e921839f-9d91-41a9-bc89-016af3c757aa")
+  (cost {1}{U})
+  (types instant)
+  ; Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)
+  (keyword kicker {1}{U})
+  ; Look at the top X cards of your library, where X is the number of lands you control. Put one of those cards into your hand. If this spell was kicked, put two of those cards into your hand instead. Put the rest on the bottom of your library in a random order.
+  (spell
+    (let n (count (permanents (and land (controlled-by you)))))
+    (let top (top-of-library you n))
+    (look-at you top)
+    (if (kicked)
+      (choose c top :by you :count 2 :hidden)
+      (move c :to hand)
+      :else (choose c top :by you :hidden)
+      (move c :to hand))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

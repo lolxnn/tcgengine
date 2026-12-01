@@ -1,0 +1,19 @@
+(card "Betor, Kin to All"
+  (oracle-id "826a0db6-195a-4697-9bd6-f544b279e3cf")
+  (cost {2}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit dragon)
+  (pt 5 7)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, if creatures you control have total toughness 10 or greater, draw a card. Then if creatures you control have total toughness 20 or greater, untap each creature you control. Then if creatures you control have total toughness 40 or greater, each opponent loses half their life, rounded up.
+  ; (The first "if" is an intervening "if", 603.4; the others are checked as the ability resolves.
+  ; Integer division truncates: (life + 1) / 2 rounds a positive total up.)
+  (triggered (step-begins end :of you)
+    :if (>= (sum-over c (permanents (and creature (controlled-by you))) (toughness c)) 10)
+    (draw you 1)
+    (if (>= (sum-over c (permanents (and creature (controlled-by you))) (toughness c)) 20)
+      (untap (permanents (and creature (controlled-by you)))))
+    (if (>= (sum-over c (permanents (and creature (controlled-by you))) (toughness c)) 40)
+      (together (for-each o (opponents) (lose-life o (/ (+ (life o) 1) 2)))))))

@@ -1,0 +1,7 @@
+name: Killian, Ink Duelist
+oracle_id: e233cb5b-7237-4271-8157-9179cc897b6c
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If a spell has additional costs, apply those increases before applying cost reductions.
+- 2021-04-16 (wotc): Killian can reduce alternative costs. For example, if you choose to pay the {1}{B} alternative cost for Baleful Mastery while targeting a creature, that cost would be reduced to {B}.
+- 2021-04-16 (wotc): Killian, Ink Duelist can't reduce the colored mana requirement of a spell's mana cost.

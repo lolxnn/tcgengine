@@ -1,0 +1,6 @@
+name: Parhelion II
+oracle_id: 24d22bcb-8a77-4c47-a508-6f4bc093c1d0
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Although the tokens are attacking, they were never declared as attacking creatures (for the purposes of abilities that trigger whenever a creature attacks, for example).
+- 2019-05-03 (wotc): You choose which players or planeswalkers the two tokens are attacking. They don't have to be attacking the same player or planeswalker that Parhelion II is attacking, and they can each be attacking different players and/or planeswalkers.

@@ -1,0 +1,19 @@
+(card "Mutable Explorer"
+  (oracle-id "34b93a66-de1e-4133-a479-e0d90ba94a3a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; When this creature enters, create a tapped Mutavault token. (It's a land with "{T}: Add {C}" and "{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land.")
+  ; (Ruling: the token is a copy of the card Mutavault in the Oracle card reference.)
+  (triggered (enters x (is this))
+    (create-tokens 1
+      (token "Mutavault"
+        (types land)
+        (activated (cost (tap)) (add-mana you {C}))
+        (activated (cost {1})
+          (effect :end-of-turn
+            (affect this (add-types creature) (all-creature-types) (set-base-pt 2 2)))))
+      :tapped)))

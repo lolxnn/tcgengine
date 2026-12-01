@@ -1,0 +1,8 @@
+name: Skarrg, the Rage Pits
+oracle_id: 92bac34e-2045-4331-842f-185711c1ac56
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {R}{G}, {T}: Target creature gets +1/+1 and gains trample until end of turn.

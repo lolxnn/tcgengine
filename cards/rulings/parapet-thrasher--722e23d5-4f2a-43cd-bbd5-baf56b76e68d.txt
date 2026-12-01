@@ -1,0 +1,6 @@
+name: Parapet Thrasher
+oracle_id: 722e23d5-4f2a-43cd-bbd5-baf56b76e68d
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If the triggered ability triggers more than three times in a turn, no mode can be chosen for any instances of the ability after the third, and those will be removed from the stack and do nothing.
+- 2025-04-04 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

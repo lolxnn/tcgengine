@@ -1,0 +1,8 @@
+name: Hammer of Purphoros
+oracle_id: 212d058b-69c6-4dc2-8c93-bdfe26dc2ffe
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Legendary Enchantment Artifact
+oracle_text:
+  Creatures you control have haste.
+  {2}{R}, {T}, Sacrifice a land: Create a 3/3 colorless Golem enchantment artifact creature token.

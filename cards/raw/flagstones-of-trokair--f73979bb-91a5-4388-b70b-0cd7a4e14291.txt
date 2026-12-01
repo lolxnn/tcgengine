@@ -1,0 +1,8 @@
+name: Flagstones of Trokair
+oracle_id: f73979bb-91a5-4388-b70b-0cd7a4e14291
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {W}.
+  When Flagstones of Trokair is put into a graveyard from the battlefield, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.

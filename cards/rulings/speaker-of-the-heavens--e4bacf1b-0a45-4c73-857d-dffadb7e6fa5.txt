@@ -1,0 +1,5 @@
+name: Speaker of the Heavens
+oracle_id: e4bacf1b-0a45-4c73-857d-dffadb7e6fa5
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): In a Two-Headed Giant game, you can activate the ability only if your team's life total is at least 7 more than your team's starting life total.

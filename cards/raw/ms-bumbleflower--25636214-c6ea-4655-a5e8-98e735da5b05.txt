@@ -1,0 +1,10 @@
+name: Ms. Bumbleflower
+oracle_id: 25636214-c6ea-4655-a5e8-98e735da5b05
+layout: normal
+mana_cost: {1}{G}{W}{U}
+type_line: Legendary Creature — Rabbit Citizen
+power/toughness: 1/5
+oracle_text:
+  Vigilance
+  Whenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of turn. If this is the second time this ability has resolved this turn, you draw two cards.
+keywords: Vigilance

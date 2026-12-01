@@ -1,0 +1,6 @@
+name: Stonybrook Banneret
+oracle_id: 0d6202c7-b19c-429a-85c4-332024381dd7
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): A spell you cast that's both creature types costs {1} less to cast, not {2} less.
+- 2008-04-01 (wotc): The effect reduces the total cost of the spell, regardless of whether you chose to pay additional or alternative costs. For example, if you cast a Rogue spell by paying its prowl cost, Frogtosser Banneret causes that spell to cost {1} less.

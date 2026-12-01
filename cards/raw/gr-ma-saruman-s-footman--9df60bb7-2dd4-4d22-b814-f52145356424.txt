@@ -1,0 +1,9 @@
+name: Gríma, Saruman's Footman
+oracle_id: 9df60bb7-2dd4-4d22-b814-f52145356424
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 1/4
+oracle_text:
+  Gríma can't be blocked.
+  Whenever Gríma deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.

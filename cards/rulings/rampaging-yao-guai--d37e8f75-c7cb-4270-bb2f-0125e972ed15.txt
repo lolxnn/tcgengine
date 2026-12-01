@@ -1,0 +1,6 @@
+name: Rampaging Yao Guai
+oracle_id: d37e8f75-c7cb-4270-bb2f-0125e972ed15
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): A token that's not a copy of something else normally won't have a mana cost. Anything without a mana cost normally has a mana value of 0.
+- 2024-03-08 (wotc): If a permanent has {X} in its mana cost, X is 0 when determining its mana value.

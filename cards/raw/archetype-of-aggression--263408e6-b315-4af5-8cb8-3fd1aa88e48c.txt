@@ -1,0 +1,9 @@
+name: Archetype of Aggression
+oracle_id: 263408e6-b315-4af5-8cb8-3fd1aa88e48c
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Enchantment Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Creatures you control have trample.
+  Creatures your opponents control lose trample and can't have or gain trample.

@@ -1,0 +1,11 @@
+name: Siege Smash
+oracle_id: 4e07d30a-d29a-49bc-ab49-41ea4116a18c
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  Choose one —
+  • Destroy target artifact.
+  • Target creature gets +3/+2 and gains trample until end of turn.
+keywords: Split second

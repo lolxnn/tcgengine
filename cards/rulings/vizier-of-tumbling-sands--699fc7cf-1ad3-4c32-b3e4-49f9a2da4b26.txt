@@ -1,0 +1,6 @@
+name: Vizier of Tumbling Sands
+oracle_id: 699fc7cf-1ad3-4c32-b3e4-49f9a2da4b26
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): The cycling ability and the triggered ability are separate. If the triggered ability doesn't resolve (because, for example, it has been countered, or all of its targets have become illegal), the cycling ability will still resolve, and you'll draw a card.
+- 2022-12-08 (wotc): When you cycle this card, first the cycling ability goes on the stack, then the triggered ability goes on the stack on top of it. The triggered ability will resolve before you draw a card from the cycling ability.

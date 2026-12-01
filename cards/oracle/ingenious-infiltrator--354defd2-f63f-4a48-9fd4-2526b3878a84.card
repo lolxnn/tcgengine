@@ -1,0 +1,13 @@
+(card "Ingenious Infiltrator"
+  (oracle-id "354defd2-f63f-4a48-9fd4-2526b3878a84")
+  (cost {2}{U}{B})
+  (types creature)
+  (subtypes vedalken ninja)
+  (pt 2 3)
+  ; Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {U}{B})
+  ; Whenever a Ninja you control deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (s (and (subtype ninja) (controlled-by you)))
+      :to-player (p (players))
+      :combat)
+    (draw you 1)))

@@ -1,0 +1,10 @@
+name: Ingenious Infiltrator
+oracle_id: 354defd2-f63f-4a48-9fd4-2526b3878a84
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Creature — Vedalken Ninja
+power/toughness: 2/3
+oracle_text:
+  Ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever a Ninja you control deals combat damage to a player, draw a card.
+keywords: Ninjutsu

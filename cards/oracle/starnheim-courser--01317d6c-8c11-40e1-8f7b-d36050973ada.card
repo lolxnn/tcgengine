@@ -1,0 +1,10 @@
+(card "Starnheim Courser"
+  (oracle-id "01317d6c-8c11-40e1-8f7b-d36050973ada")
+  (cost {2}{W})
+  (types creature)
+  (subtypes pegasus)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Artifact and enchantment spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or artifact enchantment) (controlled-by you)) 1)))

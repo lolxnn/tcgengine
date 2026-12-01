@@ -120,6 +120,23 @@ pub fn words(text: &str) -> Vec<String> {
         .collect()
 }
 
+/// The text without its reminder text (in parentheses, 207.2a): what a sentence search matches, on the
+/// query and on the indexed sentences alike ("Battle cry (Whenever this creature attacks, …)" is not a
+/// sentence about attacking).
+pub fn without_reminder(text: &str) -> String {
+    let mut bare = String::new();
+    let mut depth = 0usize;
+    for c in text.chars() {
+        match c {
+            '(' => depth += 1,
+            ')' => depth = depth.saturating_sub(1),
+            _ if depth == 0 => bare.push(c),
+            _ => {}
+        }
+    }
+    bare
+}
+
 // ---- URIs --------------------------------------------------------------------------------------
 
 pub fn path_of(uri: &str) -> PathBuf {
@@ -523,18 +540,8 @@ impl Server {
     ///
     /// Deterministic: the same query over the same corpus gives the same list.
     pub fn workspace_symbols(&mut self, query: &str) -> Vec<Value> {
-        // Reminder text, in parentheses, isn't in the index: a pasted Oracle line drops it too.
-        let mut bare = String::new();
-        let mut depth = 0usize;
-        for c in query.chars() {
-            match c {
-                '(' => depth += 1,
-                ')' => depth = depth.saturating_sub(1),
-                _ if depth == 0 => bare.push(c),
-                _ => {}
-            }
-        }
-        let mut q = words(&bare);
+        // Reminder text is matched neither in the query nor in the indexed sentences.
+        let mut q = words(&without_reminder(query));
         // Each word once (the last kept last: it may be a prefix).
         let mut seen = std::collections::HashSet::new();
         q.reverse();
@@ -555,7 +562,7 @@ impl Server {
             if q.is_empty() {
                 break;
             }
-            let sw = words(&s.text);
+            let sw = words(&without_reminder(&s.text));
             let n = matched(&sw);
             if n == q.len() {
                 if out.len() < 200 {

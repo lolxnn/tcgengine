@@ -1,0 +1,10 @@
+name: Tiamat
+oracle_id: f00e4df1-13fb-4514-8abb-92954068689a
+layout: normal
+mana_cost: {2}{W}{U}{B}{R}{G}
+type_line: Legendary Creature — Dragon God
+power/toughness: 7/7
+oracle_text:
+  Flying
+  When Tiamat enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle.
+keywords: Flying

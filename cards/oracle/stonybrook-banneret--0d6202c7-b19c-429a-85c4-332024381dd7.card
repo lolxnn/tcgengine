@@ -1,0 +1,12 @@
+(card "Stonybrook Banneret"
+  (oracle-id "0d6202c7-b19c-429a-85c4-332024381dd7")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk)
+  ; Merfolk spells and Wizard spells you cast cost {1} less to cast.
+  ; (A spell that's both costs {1} less, not {2}: ruling.)
+  (static
+    (cost-reduction (and spell (or (subtype merfolk) (subtype wizard)) (controlled-by you)) 1)))

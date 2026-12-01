@@ -1,0 +1,11 @@
+name: Titanoth Rex
+oracle_id: 8656a32b-eb95-402b-9daf-0b6d876b4b13
+layout: normal
+mana_cost: {7}{G}{G}
+type_line: Creature — Dinosaur Beast
+power/toughness: 11/11
+oracle_text:
+  Trample
+  Cycling {1}{G} ({1}{G}, Discard this card: Draw a card.)
+  When you cycle this card, put a trample counter on target creature you control.
+keywords: Trample, Cycling

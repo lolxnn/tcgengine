@@ -1,0 +1,5 @@
+name: Axebane Guardian
+oracle_id: 060e0378-e335-4b3d-82aa-ae36639339f6
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): Axebane Guardian’s activated ability is a mana ability. It doesn’t use the stack and can’t be responded to. The number of creatures with defender you control is counted, and the color(s) of mana produced chosen, immediately after the ability is activated when the ability resolves.

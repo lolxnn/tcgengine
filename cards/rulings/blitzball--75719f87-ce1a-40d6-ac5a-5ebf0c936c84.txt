@@ -1,0 +1,5 @@
+name: Blitzball
+oracle_id: 75719f87-ce1a-40d6-ac5a-5ebf0c936c84
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Blitzball's last ability doesn't care who controls the legendary creature that dealt combat damage to an opponent this turn.

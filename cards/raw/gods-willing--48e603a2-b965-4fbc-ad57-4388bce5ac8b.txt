@@ -1,0 +1,9 @@
+name: Gods Willing
+oracle_id: 48e603a2-b965-4fbc-ad57-4388bce5ac8b
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Target creature you control gains protection from the color of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that color.)
+  Scry 1.
+keywords: Scry

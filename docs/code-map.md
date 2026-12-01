@@ -78,7 +78,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (714 lines): Runs games: the card pool (vanilla cards from `cards/raw/`, everything else compiled from `cards/oracle/` with the prelude), a deterministic random agent, random setups, and a …
   - types: `Skip`, `Driver`, `Spec`, `SetCard`
   - fns: `repo_root`, `parse_raw`, `vanilla_pool`, `oracle_pool`, `oracle_pool_skipping`, `pool`, `slug`, `named_pool`, `scenario_pool`, `keywords`, `db_skipping`, `db`, `random_setup`, `random_setup_n`, `random_commander_setup`, `pool_of`, `random_setup_among`, `random_response`, `par_seeds`, `par_seeds_on`, `play_out`, `start`, `pending`, `decider`, `answer`, `pass_until`, `find`, `pay`, `owed`, `cast`, `activate`, `tap_for_mana`, `scenario_start`, `scenario_start_n`, `scenario_with`, `scenario_with_n`, `scenario_start_db`, `scenario`, `scenario_n`, `set_status`
-- **`src/xmage.rs`** (1874 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
+- **`src/xmage.rs`** (1876 lines): Running translated XMage card tests (`scripts/xmage-import.py`, `tcg xmage`): an outside oracle written from real games (docs/archive/opinions/engine-and-calibration.md, review …
   - types: `Outcome`, `Tgt`, `Act`, `Defender`, `Action`, `Choice`, `Assert`
   - fns: `items`, `text`, `who`, `players_named`, `step`, `order`, `num`, `name_opt`, `names_match`, `unlock_text`, `land_named`, `adventure_named`, `norm`, `mana_text`, `cost_text`, `phyrexian_part`, `entwined_spell`, `ability_matches`, `mana_specs`, `spec_mask`, `adds_mana_of`, `same_cost`, `fold`, `spelled`, `test_name`, `run`, `parse_assert`, `eval_assert`
 
@@ -224,9 +224,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 ### tcg-lsp
 
 - **`src/forms.rs`** (563 lines)
-- **`src/lib.rs`** (727 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
+- **`src/lib.rs`** (734 lines): A language server for the card language (toolchain step 4, `docs/ROADMAP.md`): `.card` cards and the prelude, `.sx` scenarios.
   - types: `Loc`, `Sentence`, `Index`, `Server`, `Form`, `Named`
-  - fns: `position`, `offset`, `range`, `range_json`, `words`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `root`, `set_root`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
+  - fns: `position`, `offset`, `range`, `range_json`, `words`, `without_reminder`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `root`, `set_root`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`
 - **`src/main.rs`** (123 lines): `tcg-lsp`: the card language server over stdio (JSON-RPC with `Content-Length` framing).
   - fns: `modified`, `main`, `reexec`
 

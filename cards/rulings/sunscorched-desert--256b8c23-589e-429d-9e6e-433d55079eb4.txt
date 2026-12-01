@@ -1,0 +1,5 @@
+name: Sunscorched Desert
+oracle_id: 256b8c23-589e-429d-9e6e-433d55079eb4
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

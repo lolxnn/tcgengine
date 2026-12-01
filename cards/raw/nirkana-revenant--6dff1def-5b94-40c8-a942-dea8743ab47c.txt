@@ -1,0 +1,9 @@
+name: Nirkana Revenant
+oracle_id: 6dff1def-5b94-40c8-a942-dea8743ab47c
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Vampire Shade
+power/toughness: 4/4
+oracle_text:
+  Whenever you tap a Swamp for mana, add an additional {B}.
+  {B}: This creature gets +1/+1 until end of turn.

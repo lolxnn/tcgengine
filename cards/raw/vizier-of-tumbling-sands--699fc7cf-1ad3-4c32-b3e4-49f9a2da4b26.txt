@@ -1,0 +1,11 @@
+name: Vizier of Tumbling Sands
+oracle_id: 699fc7cf-1ad3-4c32-b3e4-49f9a2da4b26
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Cleric
+power/toughness: 1/3
+oracle_text:
+  {T}: Untap another target permanent.
+  Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)
+  When you cycle this card, untap target permanent.
+keywords: Cycling

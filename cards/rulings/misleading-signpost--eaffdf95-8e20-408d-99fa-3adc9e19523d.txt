@@ -1,0 +1,9 @@
+name: Misleading Signpost
+oracle_id: eaffdf95-8e20-408d-99fa-3adc9e19523d
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If an ability targets something controlled by the "defending player" of an attacking creature and the defending player for that creature changes before that ability resolves, the ability won't resolve because its target has become illegal.
+- 2023-09-01 (wotc): If you reselect which player or permanent an attacking creature is attacking, that creature is still considered to have attacked the player or permanent as declared, but it is now attacking the new player or permanent.
+- 2023-09-01 (wotc): Reselecting which player or permanent a creature is attacking doesn't cause "whenever this creature attacks" abilities to trigger.
+- 2023-09-01 (wotc): Reselecting which player or permanent a creature is attacking ignores all requirements, restrictions, and costs associated with attacking.
+- 2023-09-01 (wotc): You may cast Misleading Signpost outside of a declare attackers step. If Misleading Signpost enters the battlefield outside of a declare attackers step, its ability simply doesn't trigger.

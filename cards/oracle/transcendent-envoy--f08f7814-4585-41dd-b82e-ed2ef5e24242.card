@@ -1,0 +1,10 @@
+(card "Transcendent Envoy"
+  (oracle-id "f08f7814-4585-41dd-b82e-ed2ef5e24242")
+  (cost {1}{W})
+  (types enchantment creature)
+  (subtypes griffin)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Aura spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype aura) (controlled-by you)) 1)))

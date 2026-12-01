@@ -1,0 +1,18 @@
+(card "Titanoth Rex"
+  (oracle-id "8656a32b-eb95-402b-9daf-0b6d876b4b13")
+  (cost {7}{G}{G})
+  (types creature)
+  (subtypes dinosaur beast)
+  (pt 11 11)
+  ; Trample
+  (keyword trample)
+  ; Cycling {1}{G} ({1}{G}, Discard this card: Draw a card.)
+  (keyword cycling {1}{G})
+  ; When you cycle this card, put a trample counter on target creature you control.
+  (triggered (cycles x (is this)) :zone graveyard
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t trample 1))
+  ; (Also if a replacement exiled the cycled card, 702.29c.)
+  (triggered (cycles x (is this)) :zone exile
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t trample 1)))

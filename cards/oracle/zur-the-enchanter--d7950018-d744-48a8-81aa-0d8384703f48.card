@@ -1,0 +1,15 @@
+(card "Zur the Enchanter"
+  (oracle-id "d7950018-d744-48a8-81aa-0d8384703f48")
+  (cost {1}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.
+  (triggered (attacks x (is this))
+    (may :by you
+      (search c you library (and enchantment (mana-value <= 3)) 1)
+      (move c :to battlefield)
+      (shuffle you))))

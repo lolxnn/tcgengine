@@ -1,0 +1,8 @@
+name: Mortality Spear
+oracle_id: 544acde0-850d-4c4f-8389-e22930d87345
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Instant
+oracle_text:
+  This spell costs {2} less to cast if you gained life this turn.
+  Destroy target nonland permanent.

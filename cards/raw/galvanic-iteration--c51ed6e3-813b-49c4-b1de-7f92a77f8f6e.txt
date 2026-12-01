@@ -1,0 +1,9 @@
+name: Galvanic Iteration
+oracle_id: c51ed6e3-813b-49c4-b1de-7f92a77f8f6e
+layout: normal
+mana_cost: {U}{R}
+type_line: Instant
+oracle_text:
+  When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  Flashback {1}{U}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

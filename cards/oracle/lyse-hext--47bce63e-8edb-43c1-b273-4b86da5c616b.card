@@ -1,0 +1,14 @@
+(card "Lyse Hext"
+  (oracle-id "47bce63e-8edb-43c1-b273-4b86da5c616b")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rebel monk)
+  (pt 2 2)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Noncreature spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (not creature) (controlled-by you)) 1))
+  ; As long as you've cast two or more noncreature spells this turn, Lyse Hext has double strike.
+  (static :if (>= (this-turn (casts s (not creature) :by you)) 2)
+    (affect this (add-ability (keyword double-strike)))))

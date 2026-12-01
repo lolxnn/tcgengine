@@ -1,0 +1,6 @@
+name: Stonespeaker Crystal
+oracle_id: a494fcee-6885-434c-aad5-6f83640c4472
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): You choose any number of target players as you put Stonespeaker Crystal's ability on the stack and exile their graveyards as it resolves. You may not target a player and then choose not to exile their graveyard.
+- 2022-06-10 (wotc): You may choose to target no players while activating the last ability if you just want to draw a card.

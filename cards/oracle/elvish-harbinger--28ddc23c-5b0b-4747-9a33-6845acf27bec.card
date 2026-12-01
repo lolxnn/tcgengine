@@ -1,0 +1,15 @@
+(card "Elvish Harbinger"
+  (oracle-id "28ddc23c-5b0b-4747-9a33-6845acf27bec")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; When this creature enters, you may search your library for an Elf card, reveal it, then shuffle and put that card on top.
+  (triggered (enters x (is this))
+    (may :by you
+      (search c you library (subtype elf) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

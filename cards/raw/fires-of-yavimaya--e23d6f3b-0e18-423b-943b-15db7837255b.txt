@@ -1,0 +1,8 @@
+name: Fires of Yavimaya
+oracle_id: e23d6f3b-0e18-423b-943b-15db7837255b
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have haste.
+  Sacrifice this enchantment: Target creature gets +2/+2 until end of turn.

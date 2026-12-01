@@ -1,0 +1,10 @@
+name: Geode Rager
+oracle_id: 3969d1d6-0aed-4fa8-aa09-d9be50576fb4
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Elemental
+power/toughness: 4/3
+oracle_text:
+  First strike
+  Landfall — Whenever a land you control enters, goad each creature target player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+keywords: Goad, First strike, Landfall

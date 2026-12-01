@@ -1,0 +1,11 @@
+name: Rampaging Yao Guai
+oracle_id: d37e8f75-c7cb-4270-bb2f-0125e972ed15
+layout: normal
+mana_cost: {X}{G}{G}{G}
+type_line: Creature — Bear Mutant
+power/toughness: 2/2
+oracle_text:
+  Vigilance, trample
+  This creature enters with X +1/+1 counters on it.
+  When this creature enters, destroy any number of target artifacts and/or enchantments with total mana value X or less.
+keywords: Vigilance, Trample

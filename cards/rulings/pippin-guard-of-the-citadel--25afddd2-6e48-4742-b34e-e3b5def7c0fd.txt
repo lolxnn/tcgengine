@@ -1,0 +1,5 @@
+name: Pippin, Guard of the Citadel
+oracle_id: 25afddd2-6e48-4742-b34e-e3b5def7c0fd
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): You may choose any card type. The ones that may appear in a normal game of Magic are artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery. Supertypes such as legendary and basic may not be chosen. Subtypes such as Halfling, Aura, and Forest also may not be chosen.

@@ -1,0 +1,15 @@
+(card "Ink-Eyes, Servant of Oni"
+  (oracle-id "5d520476-740a-4005-801e-472b24fa6497")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rat ninja)
+  (pt 5 4)
+  ; Ninjutsu {3}{B}{B} ({3}{B}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {3}{B}{B})
+  ; Whenever Ink-Eyes deals combat damage to a player, you may put target creature card from that player's graveyard onto the battlefield under your control.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (target t (cards-in p graveyard creature))
+    (may :by you (move t :to battlefield :under you)))
+  ; {1}{B}: Regenerate Ink-Eyes.
+  (activated (cost {1}{B}) (regenerate this)))

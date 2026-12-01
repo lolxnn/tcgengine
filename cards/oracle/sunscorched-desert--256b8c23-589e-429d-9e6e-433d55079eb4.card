@@ -1,0 +1,10 @@
+(card "Sunscorched Desert"
+  (oracle-id "256b8c23-589e-429d-9e6e-433d55079eb4")
+  (types land)
+  (subtypes desert)
+  ; When this land enters, it deals 1 damage to target player or planeswalker.
+  (triggered (enters x (is this))
+    (target p (players-or (permanents planeswalker)))
+    (damage this 1 p))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

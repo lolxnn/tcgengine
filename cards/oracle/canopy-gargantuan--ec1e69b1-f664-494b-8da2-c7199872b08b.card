@@ -1,0 +1,14 @@
+(card "Canopy Gargantuan"
+  (oracle-id "ec1e69b1-f664-494b-8da2-c7199872b08b")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 7 7)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; At the beginning of your upkeep, put a number of +1/+1 counters on each other creature you control equal to that creature's toughness.
+  (triggered (step-begins upkeep :of you)
+    (together
+      (for-each c (permanents (and creature other (controlled-by you)))
+        (put-counters c +1/+1 (toughness c))))))

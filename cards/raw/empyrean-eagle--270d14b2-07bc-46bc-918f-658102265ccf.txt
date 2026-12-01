@@ -1,0 +1,10 @@
+name: Empyrean Eagle
+oracle_id: 270d14b2-07bc-46bc-918f-658102265ccf
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Creature — Bird Spirit
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Other creatures you control with flying get +1/+1.
+keywords: Flying

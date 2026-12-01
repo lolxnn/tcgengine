@@ -1,0 +1,12 @@
+(card "Axebane Guardian"
+  (oracle-id "060e0378-e335-4b3d-82aa-ae36639339f6")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; {T}: Add X mana in any combination of colors, where X is the number of creatures you control with defender.
+  (activated (cost (tap))
+    (for-each i (count (permanents (and creature (has defender) (controlled-by you))))
+      (add-mana you (one-of W U B R G)))))

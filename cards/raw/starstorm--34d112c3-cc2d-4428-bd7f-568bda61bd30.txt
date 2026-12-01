@@ -1,0 +1,9 @@
+name: Starstorm
+oracle_id: 34d112c3-cc2d-4428-bd7f-568bda61bd30
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Instant
+oracle_text:
+  Starstorm deals X damage to each creature.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

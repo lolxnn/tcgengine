@@ -1,0 +1,13 @@
+(card "Decorum Dissertation"
+  (oracle-id "f4c57454-d36f-4f38-b7ac-76477a516c3e")
+  (cost {3}{B}{B})
+  (types sorcery)
+  (subtypes lesson)
+  ; Target player draws two cards and loses 2 life.
+  ; Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  (keyword paradigm)
+  (spell
+    (target p (players))
+    (draw p 2)
+    (lose-life p 2)
+    (paradigm)))

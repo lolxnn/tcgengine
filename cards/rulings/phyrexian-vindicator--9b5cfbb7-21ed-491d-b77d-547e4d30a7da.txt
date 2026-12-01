@@ -1,0 +1,5 @@
+name: Phyrexian Vindicator
+oracle_id: 9b5cfbb7-21ed-491d-b77d-547e4d30a7da
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If multiple replacement or prevention effects try to modify damage that would be dealt to a creature, the controller of the creature chooses the order in which they apply.

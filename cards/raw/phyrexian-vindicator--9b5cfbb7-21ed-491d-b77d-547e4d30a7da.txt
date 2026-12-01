@@ -1,0 +1,10 @@
+name: Phyrexian Vindicator
+oracle_id: 9b5cfbb7-21ed-491d-b77d-547e4d30a7da
+layout: normal
+mana_cost: {W}{W}{W}{W}
+type_line: Creature — Phyrexian Horror
+power/toughness: 5/5
+oracle_text:
+  Flying
+  If damage would be dealt to this creature, prevent that damage. When damage is prevented this way, this creature deals that much damage to any other target.
+keywords: Flying

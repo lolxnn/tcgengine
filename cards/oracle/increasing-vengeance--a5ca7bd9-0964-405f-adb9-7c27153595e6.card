@@ -1,0 +1,14 @@
+(card "Increasing Vengeance"
+  (oracle-id "a5ca7bd9-0964-405f-adb9-7c27153595e6")
+  (cost {R}{R})
+  (types instant)
+  ; Copy target instant or sorcery spell you control. If this spell was cast from a graveyard, copy that spell twice instead. You may choose new targets for the copies.
+  (spell
+    (target t (spells (and (or instant sorcery) (controlled-by you))))
+    (as c1 (copy-spell t))
+    (choose-new-targets c1)
+    (if (holds this (cast-from graveyard))
+      (as c2 (copy-spell t))
+      (choose-new-targets c2)))
+  ; Flashback {3}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {3}{R}{R}))

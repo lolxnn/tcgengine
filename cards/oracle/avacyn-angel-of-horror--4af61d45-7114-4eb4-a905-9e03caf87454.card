@@ -1,0 +1,15 @@
+(card "Avacyn, Angel of Horror"
+  (oracle-id "4af61d45-7114-4eb4-a905-9e03caf87454")
+  (cost {5}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 8 8)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; Whenever Avacyn or another nontoken creature you control dies, return that card to the battlefield under your control at the beginning of the next end step.
+  ; (Only if it's still in the graveyard then: it's a new object elsewhere, 400.7.)
+  (triggered (dies x (or (is this) (and creature other (not token) (controlled-by you))))
+    (let card (new-object x))
+    (delayed (step-begins end) :once (move card :to battlefield :under you))))

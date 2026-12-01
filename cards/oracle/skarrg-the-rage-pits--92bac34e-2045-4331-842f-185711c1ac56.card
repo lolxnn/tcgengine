@@ -1,0 +1,9 @@
+(card "Skarrg, the Rage Pits"
+  (oracle-id "92bac34e-2045-4331-842f-185711c1ac56")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {R}{G}, {T}: Target creature gets +1/+1 and gains trample until end of turn.
+  (activated (cost {R}{G} (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 1 1) (add-ability (keyword trample))))))

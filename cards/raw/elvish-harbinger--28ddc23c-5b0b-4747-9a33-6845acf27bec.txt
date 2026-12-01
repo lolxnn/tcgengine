@@ -1,0 +1,9 @@
+name: Elvish Harbinger
+oracle_id: 28ddc23c-5b0b-4747-9a33-6845acf27bec
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you may search your library for an Elf card, reveal it, then shuffle and put that card on top.
+  {T}: Add one mana of any color.

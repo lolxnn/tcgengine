@@ -1,0 +1,5 @@
+name: Nautiloid Ship
+oracle_id: 613a8774-165e-4cf6-ad43-124f9ffc9980
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If Nautiloid Ship leaves the battlefield and later returns to the battlefield, it is a new object with no memory of its previous existence. Specifically, you can't use its third ability to put cards onto the battlefield that were exiled with it the last time it was on the battlefield.

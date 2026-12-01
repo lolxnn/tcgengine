@@ -1,0 +1,11 @@
+(card "Basilisk Gate"
+  (oracle-id "8733a4fc-4068-4af4-9598-dc3d895e8556")
+  (types land)
+  (subtypes gate)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery.
+  (activated (cost {2} (tap)) :sorcery
+    (target t creature-permanent)
+    (let n (count (permanents (and (subtype gate) (controlled-by you)))))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

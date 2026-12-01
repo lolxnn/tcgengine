@@ -1,0 +1,14 @@
+(card "Blitzball"
+  (oracle-id "75719f87-ce1a-40d6-ac5a-5ebf0c936c84")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; GOOOOAAAALLL! — {T}, Sacrifice this artifact: Draw two cards. Activate only if an opponent was dealt combat damage by a legendary creature this turn.
+  ; (Whoever controls the legendary creature: ruling.)
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    :if (> (this-turn (dealt-damage :source (c (and creature (supertype legendary)))
+          :to-player (q (opponents))
+          :combat))
+      0)
+    (draw you 2)))

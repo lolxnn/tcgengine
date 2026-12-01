@@ -1,0 +1,11 @@
+name: Lifeblood Hydra
+oracle_id: b14d05c0-fe10-4079-a90e-0aea1a8fd375
+layout: normal
+mana_cost: {X}{G}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 0/0
+oracle_text:
+  Trample
+  This creature enters with X +1/+1 counters on it.
+  When this creature dies, you gain life and draw cards equal to its power.
+keywords: Trample

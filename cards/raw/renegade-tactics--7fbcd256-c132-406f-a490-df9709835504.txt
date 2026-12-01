@@ -1,0 +1,8 @@
+name: Renegade Tactics
+oracle_id: 7fbcd256-c132-406f-a490-df9709835504
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Target creature can't block this turn.
+  Draw a card.

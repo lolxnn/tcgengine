@@ -1,0 +1,13 @@
+(card "Robe of Stars"
+  (oracle-id "416f49e2-feb1-43e7-befc-b0e02181b202")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +0/+3.
+  (static (affect (enchanted) (modify-pt 0 3)))
+  ; Astral Projection — {1}{W}: Equipped creature phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)
+  (activated (cost {1}{W}) (phase-out (enchanted)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

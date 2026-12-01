@@ -1,0 +1,10 @@
+name: Mutable Explorer
+oracle_id: 34b93a66-de1e-4133-a479-e0d90ba94a3a
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Changeling (This card is every creature type.)
+  When this creature enters, create a tapped Mutavault token. (It's a land with "{T}: Add {C}" and "{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land.")
+keywords: Changeling

@@ -1,0 +1,13 @@
+(card "Alseid of Life's Bounty"
+  (oracle-id "d371031e-78be-4964-b521-b1eaa22a5480")
+  (cost {W})
+  (types enchantment creature)
+  (subtypes nymph)
+  (pt 1 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; {1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.
+  (activated (cost {1} (sacrifice s (permanents (is this))))
+    (target t (permanents (and (or creature enchantment) (controlled-by you))))
+    (choose-color c :by you)
+    (effect :end-of-turn (affect t (protection (color-is c))))))

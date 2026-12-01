@@ -1,0 +1,9 @@
+(card "Grove of the Burnwillows"
+  (oracle-id "d33c3fbb-8306-4c2d-b0dd-88f12639da94")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R} or {G}. Each opponent gains 1 life.
+  (activated (cost (tap))
+    (add-mana you (one-of R G))
+    (together (for-each o (opponents) (gain-life o 1)))))

@@ -10,6 +10,7 @@ abilities/curses/CursesTest.java::testCurseOfExhaustion2
 abilities/curses/CursesTest.java::testCurseOfExhaustion4
 abilities/enters/AetherFigmentTest.java::testEnteringWithCounters
 abilities/enters/BanisherPriestTest.java::testBanisherPriestToken
+abilities/enters/BloodMoonTest.java::testBloodMoonFlagstonesOfTrokair
 abilities/enters/SearchEntersBattlefieldTest.java::testLandAfterFetchUntapped
 abilities/enters/SepulchralPrimordialTest.java::testETB2Effect
 abilities/enters/SkylineCascadeTest.java::testDoesNotStopUntappedCreatureUntapping
@@ -49,9 +50,11 @@ abilities/keywords/BargainTest.java::testNoBargainOn7ManaGlutton
 abilities/keywords/BattleCryTest.java::testBoostDurationNotNextTurn
 abilities/keywords/BestowTest.java::bestowCheckForCorrectCMC
 abilities/keywords/BestowTest.java::bestowEnchantmentBecomesCreature
+abilities/keywords/BestowTest.java::bestowEnchantmentToCreature
 abilities/keywords/BestowTest.java::bestowMogissWarhound
 abilities/keywords/BestowTest.java::bestowStaysEnchantment
 abilities/keywords/BestowTest.java::testCastBestowFlash
+abilities/keywords/BestowTest.java::testCastBestowWithCostReduction
 abilities/keywords/BlitzTest.java::testBlitzClone
 abilities/keywords/BlitzTest.java::testBlitzSacrificed
 abilities/keywords/BlitzTest.java::testTenaciousUnderdogSTP
@@ -463,6 +466,7 @@ cost/modification/CostModificationTest.java::testCard
 cost/modification/CostModificationTest.java::testCostReductionWithManaSourceRestrictionWorking
 cost/modification/CostReductionConditionPlayableTest.java::test_AnotherInstantOrSorceryThisTurn_MageDuel
 cost/modification/CostReductionConditionPlayableTest.java::test_CreatureAttackingYou_SwatAway
+cost/modification/CostReductionConditionPlayableTest.java::test_GainedLifeThisTurn_MortalitySpear
 cost/modification/CostReductionConditionPlayableTest.java::test_InstantsAndSorceriesInGraveyard_OctaviaLivingThesis
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentControlsNoBasicLands_HagraMauling
 cost/modification/CostReductionConditionPlayableTest.java::test_OpponentsControlCreatures_LashwhipPredator
@@ -733,6 +737,7 @@ single/dka/HollowhengeSpiritTest.java::testCard
 single/dka/HollowhengeSpiritTest.java::testCard1
 single/dka/HollowhengeSpiritTest.java::testCard2
 single/dka/IncreasingCardsTest.java::testIncreasingDevotion
+single/dka/IncreasingCardsTest.java::testIncreasingVengeance
 single/dka/SeanceTest.java::testCard
 single/dka/SeanceTest.java::testCard1
 single/dka/SecretsOfTheDeadTest.java::testCard1
@@ -825,6 +830,10 @@ single/ice/OathOfLimDulTest.java::test_3Discard
 single/ice/OathOfLimDulTest.java::test_3Sacrifice
 single/iko/KinnanBonderProdigyTest.java::testSacrificedPermanent
 single/iko/SkycatSovereignTest.java::test_BoostFromFlyers
+single/iko/TheOzolithTest.java::testTheOzolithCantGiveAnyCounters
+single/iko/TheOzolithTest.java::testTheOzolithGetCounters
+single/iko/TheOzolithTest.java::testTheOzolithGiveCounters
+single/iko/TheOzolithTest.java::testTheOzolithMinusPlus
 single/isd/GutterGrimeTest.java::testScenario1
 single/isd/HomicidalBruteTest.java::testCard
 single/isd/HomicidalBruteTest.java::testCardNegative
@@ -1383,6 +1392,7 @@ triggers/dies/BloodCultistTest.java::testDiedFromDirectDamage
 triggers/dies/BrainMaggotTest.java::testCardFromHandWillBeExiled
 triggers/dies/BrainMaggotTest.java::testCardFromHandWillBeExiledAndReturn
 triggers/dies/ElendaTheDuskRoseTest.java::testAddCounter
+triggers/dies/FlagstonesOfTrokairTest.java::testDontTriggerIfIsland
 triggers/dies/FootlightFiendTest.java::test_GrizzlyBearBlocksFootlightFiend_BothDie
 triggers/dies/GainedDiesTriggersTest.java::testInfernalScarring
 triggers/dies/HarvesterOfSoulsTest.java::testDisabledEffectOnChangeZone

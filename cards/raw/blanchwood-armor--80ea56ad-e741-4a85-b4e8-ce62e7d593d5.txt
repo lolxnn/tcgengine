@@ -1,0 +1,9 @@
+name: Blanchwood Armor
+oracle_id: 80ea56ad-e741-4a85-b4e8-ce62e7d593d5
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 for each Forest you control.
+keywords: Enchant

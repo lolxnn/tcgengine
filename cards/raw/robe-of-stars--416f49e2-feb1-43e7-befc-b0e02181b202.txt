@@ -1,0 +1,10 @@
+name: Robe of Stars
+oracle_id: 416f49e2-feb1-43e7-befc-b0e02181b202
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +0/+3.
+  Astral Projection — {1}{W}: Equipped creature phases out. (Treat it and anything attached to it as though they don't exist until its controller's next turn.)
+  Equip {1}
+keywords: Equip

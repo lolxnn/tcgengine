@@ -1,0 +1,5 @@
+name: Avacyn, Angel of Horror
+oracle_id: 4af61d45-7114-4eb4-a905-9e03caf87454
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): If Avacyn dies at the same time as another nontoken creature, her ability will trigger for each of them.

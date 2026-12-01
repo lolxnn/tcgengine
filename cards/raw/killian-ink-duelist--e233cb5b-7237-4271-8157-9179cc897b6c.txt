@@ -1,0 +1,11 @@
+name: Killian, Ink Duelist
+oracle_id: e233cb5b-7237-4271-8157-9179cc897b6c
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Spells you cast that target a creature cost {2} less to cast.
+keywords: Lifelink, Menace

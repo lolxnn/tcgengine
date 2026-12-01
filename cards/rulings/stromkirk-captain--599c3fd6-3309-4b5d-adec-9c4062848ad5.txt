@@ -1,0 +1,5 @@
+name: Stromkirk Captain
+oracle_id: 599c3fd6-3309-4b5d-adec-9c4062848ad5
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): If a creature with first strike deals damage in the first combat damage step, but then loses first strike before regular combat damage, it won't deal combat damage a second time (unless it also has double strike).

@@ -1,0 +1,10 @@
+name: Misleading Signpost
+oracle_id: eaffdf95-8e20-408d-99fa-3adc9e19523d
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact
+oracle_text:
+  Flash
+  When this artifact enters during the declare attackers step, you may reselect which player or permanent target attacking creature is attacking. (It can't attack its controller or their permanents.)
+  {T}: Add {U}.
+keywords: Flash

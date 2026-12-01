@@ -1,0 +1,10 @@
+name: Avacyn, Angel of Horror
+oracle_id: 4af61d45-7114-4eb4-a905-9e03caf87454
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Legendary Creature — Angel
+power/toughness: 8/8
+oracle_text:
+  Flying, deathtouch
+  Whenever Avacyn or another nontoken creature you control dies, return that card to the battlefield under your control at the beginning of the next end step.
+keywords: Deathtouch, Flying

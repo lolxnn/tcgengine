@@ -1,0 +1,10 @@
+(card "Shadow Rift"
+  (oracle-id "66810ef7-ea3a-4afa-92f0-b21ec52cc8d0")
+  (cost {U})
+  (types instant)
+  ; Target creature gains shadow until end of turn. (It can block or be blocked by only creatures with shadow.)
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword shadow))))
+    (draw you 1)))

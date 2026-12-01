@@ -1,0 +1,14 @@
+(card "Obyra, Dreaming Duelist"
+  (oracle-id "4162e60f-9d70-4b8c-a838-df57b83c208d")
+  (cost {U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes faerie warrior)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Whenever another Faerie you control enters, each opponent loses 1 life.
+  (triggered (enters x (and (subtype faerie) other (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1)))))

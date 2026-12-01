@@ -1,0 +1,11 @@
+(card "Necroskitter"
+  (oracle-id "536f7c92-2f1e-49e7-98de-47382a9488f1")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 4)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither)
+  ; Whenever a creature an opponent controls with a -1/-1 counter on it dies, you may return that card to the battlefield under your control.
+  (triggered (dies x (and creature (controlled-by (opponents)) (counters -1/-1 >= 1)))
+    (may :by you (move (new-object x) :to battlefield :under you))))

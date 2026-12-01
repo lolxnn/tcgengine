@@ -1,0 +1,14 @@
+(card "Fertilid"
+  (oracle-id "21f1c6d7-8289-44b2-b88f-c09e202be200")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 0)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 2))))
+  ; {1}{G}, Remove a +1/+1 counter from this creature: Target player searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles.
+  (activated (cost {1}{G} (remove-counters +1/+1 1))
+    (target p (players))
+    (search c p library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle p)))

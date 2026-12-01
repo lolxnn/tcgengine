@@ -1,0 +1,6 @@
+name: Celestial Armor
+oracle_id: 4f1b68d7-7d16-4bb1-af5f-f1708b23ca73
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Attaching Celestial Armor to a creature that has already been blocked won't cause it to become unblocked, even if one or more of the blocking creatures don't have flying or reach.
+- 2024-11-08 (wotc): If a creature gains hexproof in response to a spell or ability controlled by an opponent that only targets that creature, then when that spell or ability tries to resolve, all of its targets will be illegal. As a result, that spell or ability won't resolve and none of its effects will happen.

@@ -1,0 +1,11 @@
+name: Gods Willing
+oracle_id: 48e603a2-b965-4fbc-ad57-4388bce5ac8b
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Scry appears on some spells and abilities with one or more targets. If all of the spell or ability's targets are illegal when it tries to resolve, it won't resolve and none of its effects will happen. You won't scry.
+- 2013-09-15 (wotc): When you scry, you may put all the cards you look at back on top of your library, you may put all of those cards on the bottom of your library, or you may put some of those cards on top and the rest of them on the bottom.
+- 2013-09-15 (wotc): You choose how to order cards returned to your library after scrying no matter where you put them.
+- 2013-09-15 (wotc): You choose the color as Gods Willing resolves. Once the color is chosen, it's too late for players to respond.
+- 2013-09-15 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, that means you'll scry last. For others, that means you'll scry and then perform other actions.
+- 2019-07-12 (wotc): If the target creature is an illegal target by the time Gods Willing tries to resolve, the spell doesn't resolve. You won't scry 1. If the target creature becomes an illegal target while Gods Willing is resolving (most likely because you gave it protection from white), you do scry 1.
+- 2019-07-12 (wotc): You can't choose "artifact" or "colorless" as Gods Willing asks you to choose a color because those are not colors.

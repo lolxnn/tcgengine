@@ -1,0 +1,7 @@
+name: Silent-Blade Oni
+oracle_id: 4f515250-0f1f-4fb7-aa75-b703b81ccd4a
+source: Scryfall rulings API
+
+- 2012-06-01 (wotc): If you cast a card without paying its mana cost, you can't choose to cast it for any alternative costs, such as evoke or the alternative cost provided by the morph ability. If it has {X} in its mana cost, X must be 0. However, you can pay optional additional costs, such as kicker, and you must still pay mandatory additional costs, such as the one on Fling.
+- 2012-06-01 (wotc): If you cast a permanent spell this way, it will enter under your control when it resolves. If you cast an instant or sorcery spell this way, that card will be put into its owner's graveyard when it resolves.
+- 2012-06-01 (wotc): The nonland card you cast via the triggered ability is cast as part of the resolution of that ability. Timing restrictions based on the card's type are ignored. Other restrictions, such as "Cast [this card] only during an opponent's turn," are not.

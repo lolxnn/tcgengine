@@ -1,0 +1,20 @@
+(card "Eye of Nidhogg"
+  (oracle-id "c288f184-0beb-4cc9-9b0a-5f3c4b9e70d7")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature is a black Dragon with base power and toughness 4/2, has flying and deathtouch, and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  ; (Its colors and creature types are replaced; its other types and supertypes stay: ruling.)
+  (static
+    (affect (enchanted)
+      (set-colors black)
+      (set-subtypes dragon)
+      (set-base-pt 4 2)
+      (add-ability (keyword flying))
+      (add-ability (keyword deathtouch))
+      (goaded you)))
+  ; When Eye of Nidhogg is put into a graveyard from the battlefield, return it to its owner's hand.
+  (triggered (moves x (is this) :from battlefield :to graveyard) (move (new-object x) :to hand)))

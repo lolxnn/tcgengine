@@ -1,0 +1,11 @@
+name: Riptide Gearhulk
+oracle_id: f3838ff1-5403-4f3f-8531-36029c13fcfc
+layout: normal
+mana_cost: {1}{W}{W}{U}{U}
+type_line: Artifact Creature — Construct
+power/toughness: 2/5
+oracle_text:
+  Double strike
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  When this creature enters, for each opponent, put up to one target nonland permanent that player controls into its owner's library third from the top.
+keywords: Prowess, Double strike

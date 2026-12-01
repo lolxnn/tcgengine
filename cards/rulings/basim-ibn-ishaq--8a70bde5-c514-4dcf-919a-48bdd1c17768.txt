@@ -1,0 +1,8 @@
+name: Basim Ibn Ishaq
+oracle_id: 8a70bde5-c514-4dcf-919a-48bdd1c17768
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): A card, spell, or permanent is historic if it has the legendary supertype, the artifact card type, or the Saga subtype. Having two of those qualities doesn’t make an object more historic than another or provide an additional bonus—an object either is historic or it isn’t.
+- 2024-07-05 (wotc): An ability that triggers “whenever you cast a historic spell” doesn’t trigger if a historic card is put onto the battlefield without being cast.
+- 2024-07-05 (wotc): Lands are never cast, so abilities that trigger “whenever you cast a historic spell” won’t trigger if you play a legendary land. They also won’t trigger if a card on the battlefield transforms into a card with the legendary supertype, the artifact card type, or the Saga subtype.
+- 2024-07-05 (wotc): Some abilities trigger “whenever you cast a historic spell.” Such an ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

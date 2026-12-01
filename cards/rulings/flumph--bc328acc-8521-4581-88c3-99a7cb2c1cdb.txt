@@ -1,0 +1,8 @@
+name: Flumph
+oracle_id: bc328acc-8521-4581-88c3-99a7cb2c1cdb
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Flumph's ability only triggers once each time it is dealt damage, even if multiple sources are dealing damage to it at once.
+- 2021-07-23 (wotc): Flumph's ability will trigger even if it is dealt lethal damage.
+- 2021-07-23 (wotc): Flumph's triggered ability is not optional. You must target an opponent if able.
+- 2021-07-23 (wotc): If the opponent is somehow an illegal target for Flumph's ability when it tries to resolve, neither player will draw a card.

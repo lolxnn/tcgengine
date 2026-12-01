@@ -1,0 +1,13 @@
+name: Breeches, Eager Pillager
+oracle_id: 15361770-c6dc-4db7-b745-aa03e4b866ea
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Goblin Pirate
+power/toughness: 3/3
+oracle_text:
+  First strike
+  Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn —
+  • Create a Treasure token.
+  • Target creature can't block this turn.
+  • Exile the top card of your library. You may play it this turn.
+keywords: First strike, Treasure

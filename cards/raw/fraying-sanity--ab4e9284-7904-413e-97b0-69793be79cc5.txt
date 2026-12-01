@@ -1,0 +1,9 @@
+name: Fraying Sanity
+oracle_id: ab4e9284-7904-413e-97b0-69793be79cc5
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  At the beginning of each end step, enchanted player mills X cards, where X is the number of cards put into their graveyard from anywhere this turn.
+keywords: Enchant, Mill

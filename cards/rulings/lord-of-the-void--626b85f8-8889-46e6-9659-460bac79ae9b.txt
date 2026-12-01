@@ -1,0 +1,5 @@
+name: Lord of the Void
+oracle_id: 626b85f8-8889-46e6-9659-460bac79ae9b
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Lord of the Void’s ability isn’t optional. If there is a creature card among the seven cards you exiled, you must put one onto the battlefield under your control.

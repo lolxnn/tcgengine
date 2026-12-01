@@ -1,0 +1,10 @@
+name: Transcendent Envoy
+oracle_id: f08f7814-4585-41dd-b82e-ed2ef5e24242
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment Creature — Griffin
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Aura spells you cast cost {1} less to cast.
+keywords: Flying

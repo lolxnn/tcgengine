@@ -1,0 +1,13 @@
+(card "Lord of the Void"
+  (oracle-id "626b85f8-8889-46e6-9659-460bac79ae9b")
+  (cost {4}{B}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 7 7)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, exile the top seven cards of that player's library, then put a creature card from among them onto the battlefield under your control.
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat)
+    (as e (exile (top-of-library p 7)))
+    (choose c (objects exile (and (is e) creature)) :by you)
+    (move c :to battlefield :under you)))

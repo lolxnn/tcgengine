@@ -1,0 +1,10 @@
+name: Silent-Blade Oni
+oracle_id: 4f515250-0f1f-4fb7-aa75-b703b81ccd4a
+layout: normal
+mana_cost: {3}{U}{U}{B}{B}
+type_line: Creature — Demon Ninja
+power/toughness: 6/5
+oracle_text:
+  Ninjutsu {4}{U}{B} ({4}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever this creature deals combat damage to a player, look at that player's hand. You may cast a spell from among those cards without paying its mana cost.
+keywords: Ninjutsu

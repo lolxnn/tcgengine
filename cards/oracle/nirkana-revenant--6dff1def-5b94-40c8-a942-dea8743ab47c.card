@@ -1,0 +1,10 @@
+(card "Nirkana Revenant"
+  (oracle-id "6dff1def-5b94-40c8-a942-dea8743ab47c")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes vampire shade)
+  (pt 4 4)
+  ; Whenever you tap a Swamp for mana, add an additional {B}.
+  (triggered (becomes-tapped l (subtype swamp) :for-mana :by (p you)) (add-mana you {B}))
+  ; {B}: This creature gets +1/+1 until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (modify-pt 1 1)))))

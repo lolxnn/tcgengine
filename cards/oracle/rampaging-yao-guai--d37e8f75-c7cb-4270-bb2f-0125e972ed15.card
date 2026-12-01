@@ -1,0 +1,16 @@
+(card "Rampaging Yao Guai"
+  (oracle-id "d37e8f75-c7cb-4270-bb2f-0125e972ed15")
+  (cost {X}{G}{G}{G})
+  (types creature)
+  (subtypes bear mutant)
+  (pt 2 2)
+  ; Vigilance, trample
+  (keyword vigilance)
+  (keyword trample)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+1 x))))
+  ; When this creature enters, destroy any number of target artifacts and/or enchantments with total mana value X or less.
+  ; (X is the value announced for the spell this permanent was, 107.3.)
+  (triggered (enters e (is this))
+    (target ts (permanents (or artifact enchantment)) :any-number :total-mana-value-at-most x)
+    (destroy ts)))

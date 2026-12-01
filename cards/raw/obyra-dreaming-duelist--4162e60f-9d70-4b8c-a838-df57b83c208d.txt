@@ -1,0 +1,11 @@
+name: Obyra, Dreaming Duelist
+oracle_id: 4162e60f-9d70-4b8c-a838-df57b83c208d
+layout: normal
+mana_cost: {U}{B}
+type_line: Legendary Creature — Faerie Warrior
+power/toughness: 2/2
+oracle_text:
+  Flash
+  Flying
+  Whenever another Faerie you control enters, each opponent loses 1 life.
+keywords: Flying, Flash

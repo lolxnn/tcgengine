@@ -1,0 +1,10 @@
+(card "Skirge Familiar"
+  (oracle-id "ba95f24d-42da-48ce-bcf1-1b7c4b3c45b5")
+  (cost {4}{B})
+  (types creature)
+  (subtypes phyrexian imp)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; Discard a card: Add {B}.
+  (activated (cost (discard d (cards-in you hand))) (add-mana you {B})))

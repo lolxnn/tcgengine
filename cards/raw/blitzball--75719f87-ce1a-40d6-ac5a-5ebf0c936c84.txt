@@ -1,0 +1,9 @@
+name: Blitzball
+oracle_id: 75719f87-ce1a-40d6-ac5a-5ebf0c936c84
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  GOOOOAAAALLL! — {T}, Sacrifice this artifact: Draw two cards. Activate only if an opponent was dealt combat damage by a legendary creature this turn.
+keywords: GOOOOAAAALLL!

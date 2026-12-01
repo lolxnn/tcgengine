@@ -1,0 +1,11 @@
+(card "Empyrean Eagle"
+  (oracle-id "270d14b2-07bc-46bc-918f-658102265ccf")
+  (cost {1}{W}{U})
+  (types creature)
+  (subtypes bird spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Other creatures you control with flying get +1/+1.
+  (static
+    (affect (permanents (and creature (has flying) (controlled-by you) other)) (modify-pt 1 1))))

@@ -1,0 +1,6 @@
+name: Coalition Relic
+oracle_id: 008cb342-79f5-4df6-a6b7-0e9e22ed693f
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If you remove multiple charge counters from Coalition Relic at once, you may add a different color of mana for each one.
+- 2021-03-19 (wotc): Only the first main phase each turn is considered a precombat main phase, even if additional main phases or combat phases are created.

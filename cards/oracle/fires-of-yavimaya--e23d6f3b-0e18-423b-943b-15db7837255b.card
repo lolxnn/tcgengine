@@ -1,0 +1,10 @@
+(card "Fires of Yavimaya"
+  (oracle-id "e23d6f3b-0e18-423b-943b-15db7837255b")
+  (cost {1}{R}{G})
+  (types enchantment)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
+  ; Sacrifice this enchantment: Target creature gets +2/+2 until end of turn.
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 2)))))

@@ -1,0 +1,14 @@
+(card "Daze"
+  (oracle-id "70486bee-6ee7-41ea-b834-8caf4699302b")
+  (cost {1}{U})
+  (types instant)
+  ; You may return an Island you control to its owner's hand rather than pay this spell's mana cost.
+  ; (113.6d: it functions wherever the card could be cast from.)
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (return-to-hand r (permanents (and (subtype island) (controlled-by you))))))))
+  ; Counter target spell unless its controller pays {1}.
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost {1}) (counter s))))

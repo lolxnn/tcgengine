@@ -1,0 +1,7 @@
+name: Gluntch, the Bestower
+oracle_id: 0222dc7c-459b-4909-a037-72b2eb248599
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): All three players must be different players, although any one of them can be you. If there are only two players in the game, you won't choose a third player, and no one will create Treasure tokens.
+- 2022-06-10 (wotc): The first chosen player gets to choose which creature they will place the counters on.
+- 2022-06-10 (wotc): You may choose a player who doesn't control any creatures as the first chosen player.

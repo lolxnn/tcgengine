@@ -1,0 +1,12 @@
+(card "Thunderbreak Regent"
+  (oracle-id "bb04f927-0348-4a14-9e74-381f18083f6a")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, this creature deals 3 damage to that player.
+  (triggered (becomes-target t (and (in-zone battlefield) (subtype dragon) (controlled-by you))
+      :by (s (controlled-by (opponents))))
+    (damage this 3 (controller-of s))))

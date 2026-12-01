@@ -1,0 +1,11 @@
+name: Herald of War
+oracle_id: 1228bd6f-565d-4ad5-bd24-e5aa1ead5dee
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever this creature attacks, put a +1/+1 counter on it.
+  Angel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature.
+keywords: Flying

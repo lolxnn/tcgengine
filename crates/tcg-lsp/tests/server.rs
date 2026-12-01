@@ -103,6 +103,17 @@ fn symbols_name_cards_abilities_and_sentences() {
     assert!(w.len() > 20 && !w[0]["name"].as_str().unwrap().starts_with("(near)"), "{} results", w.len());
     let w = s.workspace_symbols("whenever you scr");
     assert!(w.iter().any(|x| x["name"].as_str().unwrap().to_lowercase().contains("scry")), "prefix");
+    // A card's reminder text isn't its sentence: battle cry's "(Whenever this creature attacks, each other
+    // attacking creature gets +1/+0 …)" made eight keyword cards exact matches for an attack trigger
+    // (2026-12-01). They may come back as near matches by "Battle cry", never as exact ones.
+    let w = s.workspace_symbols("Whenever this creature attacks, it gets +1/+0 until end of turn.");
+    assert!(
+        !w.iter().any(|x| {
+            let n = x["name"].as_str().unwrap();
+            n.starts_with("Battle cry") && !n.starts_with("(near)")
+        }),
+        "{w:?}"
+    );
     // Nothing near: one line that says so, not an empty list.
     let w = s.workspace_symbols("zyxxy quuxwhorl blorft");
     assert!(w[0]["name"].as_str().unwrap().starts_with("(none)"), "{w:?}");

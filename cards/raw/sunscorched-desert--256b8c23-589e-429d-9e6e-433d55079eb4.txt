@@ -1,0 +1,8 @@
+name: Sunscorched Desert
+oracle_id: 256b8c23-589e-429d-9e6e-433d55079eb4
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  When this land enters, it deals 1 damage to target player or planeswalker.
+  {T}: Add {C}.

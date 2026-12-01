@@ -1,0 +1,10 @@
+name: Dragon Mage
+oracle_id: eab71e4e-27c3-4c41-b95f-259c1d14b97a
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon Wizard
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, each player discards their hand, then draws seven cards.
+keywords: Flying

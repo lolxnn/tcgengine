@@ -1,0 +1,10 @@
+name: Skirge Familiar
+oracle_id: ba95f24d-42da-48ce-bcf1-1b7c4b3c45b5
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Phyrexian Imp
+power/toughness: 3/2
+oracle_text:
+  Flying
+  Discard a card: Add {B}.
+keywords: Flying

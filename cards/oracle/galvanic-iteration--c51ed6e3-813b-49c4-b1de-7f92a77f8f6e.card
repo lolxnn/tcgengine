@@ -1,0 +1,11 @@
+(card "Galvanic Iteration"
+  (oracle-id "c51ed6e3-813b-49c4-b1de-7f92a77f8f6e")
+  (cost {U}{R})
+  (types instant)
+  ; When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  (spell
+    (delayed (casts s (or instant sorcery) :by you) :once :this-turn
+      (as c (copy-spell s))
+      (choose-new-targets c)))
+  ; Flashback {1}{U}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {1}{U}{R}))

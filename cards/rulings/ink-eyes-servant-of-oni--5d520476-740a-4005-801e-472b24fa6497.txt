@@ -1,0 +1,5 @@
+name: Ink-Eyes, Servant of Oni
+oracle_id: 5d520476-740a-4005-801e-472b24fa6497
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): If, during the combat damage step, a creature is destroyed during combat and Ink-Eyes also deals combat damage to a player, the destroyed creature can be a legal target for Ink-Eyes's ability.

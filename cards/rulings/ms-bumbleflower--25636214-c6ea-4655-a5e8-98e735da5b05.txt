@@ -1,0 +1,5 @@
+name: Ms. Bumbleflower
+oracle_id: 25636214-c6ea-4655-a5e8-98e735da5b05
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Ms. Bumbleflower's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

@@ -1,0 +1,10 @@
+name: Axebane Guardian
+oracle_id: 060e0378-e335-4b3d-82aa-ae36639339f6
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Druid
+power/toughness: 0/3
+oracle_text:
+  Defender
+  {T}: Add X mana in any combination of colors, where X is the number of creatures you control with defender.
+keywords: Defender

@@ -1,0 +1,10 @@
+name: Alseid of Life's Bounty
+oracle_id: d371031e-78be-4964-b521-b1eaa22a5480
+layout: normal
+mana_cost: {W}
+type_line: Enchantment Creature — Nymph
+power/toughness: 1/1
+oracle_text:
+  Lifelink
+  {1}, Sacrifice this creature: Target creature or enchantment you control gains protection from the color of your choice until end of turn.
+keywords: Lifelink

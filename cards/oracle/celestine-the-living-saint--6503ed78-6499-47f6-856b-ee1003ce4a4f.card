@@ -1,0 +1,15 @@
+(card "Celestine, the Living Saint"
+  (oracle-id "6503ed78-6499-47f6-856b-ee1003ce4a4f")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 4)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Healing Tears — At the beginning of your end step, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.
+  ; (X is fixed as the target is chosen: ruling.)
+  (triggered (step-begins end :of you)
+    (target t (cards-in you graveyard (and creature (mana-value <= (life-gained-this-turn you)))))
+    (move t :to battlefield)))

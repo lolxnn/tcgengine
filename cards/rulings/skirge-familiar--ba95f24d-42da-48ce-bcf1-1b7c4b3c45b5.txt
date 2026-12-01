@@ -1,0 +1,5 @@
+name: Skirge Familiar
+oracle_id: ba95f24d-42da-48ce-bcf1-1b7c4b3c45b5
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Skirge Familiar's activated ability is a mana ability. It doesn't use the stack and can't be responded to.

@@ -1,0 +1,9 @@
+name: Alpha Authority
+oracle_id: 538fa2e0-d225-4232-b243-38868b695e26
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has hexproof and can't be blocked by more than one creature.
+keywords: Enchant

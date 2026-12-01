@@ -1,0 +1,12 @@
+(card "Canoptek Spyder"
+  (oracle-id "bcad5b83-5513-4455-a9c9-716281505eaa")
+  (cost {5})
+  (types artifact creature)
+  (subtypes spider)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Fabricator Claw Array — Whenever another nontoken artifact creature or Vehicle you control enters, draw a card.
+  (triggered (enters x
+      (and other (not token) (controlled-by you) (or (and artifact creature) (subtype vehicle))))
+    (draw you 1)))

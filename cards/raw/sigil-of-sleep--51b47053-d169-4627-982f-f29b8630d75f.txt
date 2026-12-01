@@ -1,0 +1,9 @@
+name: Sigil of Sleep
+oracle_id: 51b47053-d169-4627-982f-f29b8630d75f
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Whenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.
+keywords: Enchant

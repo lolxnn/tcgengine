@@ -1,0 +1,10 @@
+name: Shoreline Looter
+oracle_id: c15cad77-e70f-42cc-a9f5-50e1fd8c9c96
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Rat Rogue
+power/toughness: 1/1
+oracle_text:
+  This creature can't be blocked.
+  Threshold — Whenever this creature deals combat damage to a player, draw a card. Then discard a card unless there are seven or more cards in your graveyard.
+keywords: Threshold

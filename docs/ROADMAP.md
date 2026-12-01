@@ -525,6 +525,31 @@ In order, each with what makes it done:
    - `prose/attacked-or-blocked-this-combat` no longer matches melee's "each opponent you attacked this combat"
      (24 cards to 9, no longer loose). Stripping reminder text from every pattern was tried and rejected: some
      rows' rules are said only in reminder text (legendary sorceries, learn, omen lands).
+   - **Where drafts fill most: batch `drafted-1`, 2026-12-01.** The 400 most-played cards no row blocks were
+     drafted; the 101 whose drafts fill half their abilities or more were converted (125 of 228 abilities filled,
+     55%; `gaps-3` 33%), four agents, the same brief.
+     - 86 written and playable, 15 blocked and registered (1 new row, `prose/divide-up-to`). Tiamat withdrawn in
+       review: "up to five Dragon cards … that each have different names" is one search (701.23), not five;
+       `prose/chosen-objects-with-different-values` missed it ("cards not named Tiamat that each have …"), its
+       pattern widened. Five more cards were blocked by rows that exist (max-blockers, cant-have-ability,
+       mode-not-chosen-this-turn …): the selection by `card_gaps` still lets in cards of rows that don't classify.
+     - Blind check of 16: all the same meaning, 8 the same IR (`gaps-3`: 14 of 15); where they differ, the
+       batch's is the more faithful (Rankle's "each player loses 1 life and draws a card" all at once, 608.2c).
+       157 scenarios (`cards/scenarios/drafted-1.sx`), all passing.
+     - Tokens: conversion 847,445, **8,390 a card** (`gaps-3` 6,341), 3,720 an ability (3,440), 8,230 a line
+       not drafted (5,160); blind check 151,273, scenarios 266,159. These cards are larger and newer (2.3
+       abilities a card, 1.8); what drafts fill is cheap anyway (keywords, fields, mana abilities, equip), and the
+       cost is in the rest and in checking a card against its rulings.
+     - **Verdict, step 7 closed:** the toolchain doesn't lower the tokens of a conversion, even where drafts fill
+       the most; it makes conversions more correct (blind checks agree, the agents find their precedents). Don't
+       claim a saving; judge further tools by errors found, not tokens.
+     - Drafts were wrong in four lines the line self-test can't see: a line linked to another (Nautiloid Ship's
+       exile, 607), `(pt 0 0)` for a */* creature (Ulvenwald Hydra), and a spell's second sentence as a separate
+       `(spell …)` (Gods Willing, Renegade Tactics). The agents corrected all four. Open: fix the draft tool.
+     - The sentence search matched a card's reminder text: battle cry's "(Whenever this creature attacks, each
+       other attacking creature gets +1/+0 …)" made eight cards exact matches for an attack trigger and hid the
+       near ones (Benalish Veteran, Mortis Dogs). Fixed after the batch (`without_reminder`, both sides).
+     - The scenario runner answers a choice of player with the first one offered: a test can't script which.
 
 Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
 lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.

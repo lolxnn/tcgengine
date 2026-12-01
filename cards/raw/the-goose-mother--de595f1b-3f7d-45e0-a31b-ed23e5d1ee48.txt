@@ -1,0 +1,12 @@
+name: The Goose Mother
+oracle_id: de595f1b-3f7d-45e0-a31b-ed23e5d1ee48
+layout: normal
+mana_cost: {X}{G}{U}
+type_line: Legendary Creature — Bird Hydra
+power/toughness: 2/2
+oracle_text:
+  Flying
+  The Goose Mother enters with X +1/+1 counters on it.
+  When The Goose Mother enters, create half X Food tokens, rounded up.
+  Whenever The Goose Mother attacks, you may sacrifice a Food. If you do, draw a card.
+keywords: Flying, Food

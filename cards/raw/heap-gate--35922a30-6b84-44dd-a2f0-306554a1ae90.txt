@@ -1,0 +1,10 @@
+name: Heap Gate
+oracle_id: 35922a30-6b84-44dd-a2f0-306554a1ae90
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+  {1}, {T}, Tap an untapped Gate you control: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

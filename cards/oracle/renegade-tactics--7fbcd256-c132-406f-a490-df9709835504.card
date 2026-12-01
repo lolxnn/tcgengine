@@ -1,0 +1,10 @@
+(card "Renegade Tactics"
+  (oracle-id "7fbcd256-c132-406f-a490-df9709835504")
+  (cost {R})
+  (types sorcery)
+  ; Target creature can't block this turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))
+    (draw you 1)))

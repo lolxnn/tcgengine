@@ -1,0 +1,10 @@
+name: Betor, Kin to All
+oracle_id: 826a0db6-195a-4697-9bd6-f544b279e3cf
+layout: normal
+mana_cost: {2}{W}{B}{G}
+type_line: Legendary Creature — Spirit Dragon
+power/toughness: 5/7
+oracle_text:
+  Flying
+  At the beginning of your end step, if creatures you control have total toughness 10 or greater, draw a card. Then if creatures you control have total toughness 20 or greater, untap each creature you control. Then if creatures you control have total toughness 40 or greater, each opponent loses half their life, rounded up.
+keywords: Flying

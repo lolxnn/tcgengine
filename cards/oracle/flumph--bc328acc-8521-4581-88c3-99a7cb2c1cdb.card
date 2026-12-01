@@ -1,0 +1,14 @@
+(card "Flumph"
+  (oracle-id "bc328acc-8521-4581-88c3-99a7cb2c1cdb")
+  (cost {1}{W})
+  (types creature)
+  (subtypes jellyfish)
+  (pt 0 4)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying)
+  ; Whenever this creature is dealt damage, you and target opponent each draw a card.
+  ; (Once for damage from several sources at once: ruling, 603.2c. In turn order, 121.2c.)
+  (triggered (one-or-more (dealt-damage :to-object (o (is this))))
+    (target p (opponents))
+    (together (for-each q (except (players) (except (opponents) p)) (draw q 1)))))

@@ -1,0 +1,5 @@
+name: Renegade Tactics
+oracle_id: 7fbcd256-c132-406f-a490-df9709835504
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If the target creature is an illegal target by the time Renegade Tactics tries to resolve, the spell doesn't resolve. You don't draw a card.

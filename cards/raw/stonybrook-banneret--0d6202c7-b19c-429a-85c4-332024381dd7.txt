@@ -1,0 +1,10 @@
+name: Stonybrook Banneret
+oracle_id: 0d6202c7-b19c-429a-85c4-332024381dd7
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/1
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  Merfolk spells and Wizard spells you cast cost {1} less to cast.
+keywords: Landwalk, Islandwalk

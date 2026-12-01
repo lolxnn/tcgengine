@@ -1,0 +1,12 @@
+(card "Stonespeaker Crystal"
+  (oracle-id "a494fcee-6885-434c-aad5-6f83640c4472")
+  (cost {4})
+  (types artifact)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}))
+  ; {2}, {T}, Sacrifice this artifact: Exile any number of target players' graveyards. Draw a card.
+  ; (Zero targets is allowed, and each targeted player's graveyard is exiled: rulings.)
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this))))
+    (target ps (players) :any-number)
+    (together (for-each p ps (exile (cards-in p graveyard))))
+    (draw you 1)))

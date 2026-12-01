@@ -1,0 +1,8 @@
+name: Basilisk Gate
+oracle_id: 8733a4fc-4068-4af4-9598-dc3d895e8556
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Target creature gets +X/+X until end of turn, where X is the number of Gates you control. Activate only as a sorcery.

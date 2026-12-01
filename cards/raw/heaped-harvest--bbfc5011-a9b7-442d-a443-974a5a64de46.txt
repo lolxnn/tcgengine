@@ -1,0 +1,8 @@
+name: Heaped Harvest
+oracle_id: bbfc5011-a9b7-442d-a443-974a5a64de46
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Food
+oracle_text:
+  When this artifact enters and when you sacrifice it, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  {2}, {T}, Sacrifice this artifact: You gain 3 life.

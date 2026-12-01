@@ -1,0 +1,10 @@
+(card "Court of Ire"
+  (oracle-id "13f58292-9b78-4cd1-a16e-b1779a170d33")
+  (cost {3}{R}{R})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters x (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, this enchantment deals 2 damage to any target. If you're the monarch, it deals 7 damage instead.
+  (triggered (step-begins upkeep :of you)
+    (target t any-target)
+    (if (is-monarch you) (damage this 7 t) :else (damage this 2 t))))

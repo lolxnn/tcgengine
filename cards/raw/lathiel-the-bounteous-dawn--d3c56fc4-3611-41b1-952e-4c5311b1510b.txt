@@ -1,0 +1,10 @@
+name: Lathiel, the Bounteous Dawn
+oracle_id: d3c56fc4-3611-41b1-952e-4c5311b1510b
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Unicorn
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  At the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters among any number of other target creatures.
+keywords: Lifelink

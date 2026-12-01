@@ -1,0 +1,15 @@
+(card "March of the Multitudes"
+  (oracle-id "0c26ab0d-80f6-4e5b-9d0e-af17c1519583")
+  (cost {X}{G}{W}{W})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Create X 1/1 white Soldier creature tokens with lifelink.
+  (spell
+    (create-tokens x
+      (token "Soldier"
+        (types creature)
+        (subtypes soldier)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink)))))

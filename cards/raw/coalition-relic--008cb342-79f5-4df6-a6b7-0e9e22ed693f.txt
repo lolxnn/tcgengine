@@ -1,0 +1,9 @@
+name: Coalition Relic
+oracle_id: 008cb342-79f5-4df6-a6b7-0e9e22ed693f
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {T}: Put a charge counter on this artifact.
+  At the beginning of your first main phase, remove all charge counters from this artifact. Add one mana of any color for each charge counter removed this way.

@@ -1,0 +1,10 @@
+(card "Eiganjo Castle"
+  (oracle-id "895a0e00-20a9-44f8-9215-66edcdf016b7")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {W}, {T}: Prevent the next 2 damage that would be dealt to target legendary creature this turn.
+  (activated (cost {W} (tap))
+    (target t (permanents (and creature (supertype legendary))))
+    (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (o (is t))) :amount 2))))

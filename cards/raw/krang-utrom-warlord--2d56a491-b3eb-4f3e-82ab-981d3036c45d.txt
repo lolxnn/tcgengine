@@ -1,0 +1,10 @@
+name: Krang, Utrom Warlord
+oracle_id: 2d56a491-b3eb-4f3e-82ab-981d3036c45d
+layout: normal
+mana_cost: {9}
+type_line: Legendary Artifact Creature — Utrom Robot
+power/toughness: 9/9
+oracle_text:
+  Flying, trample, indestructible, haste
+  Other artifact creatures you control have flying, trample, indestructible, and haste.
+keywords: Flying, Indestructible, Haste, Trample

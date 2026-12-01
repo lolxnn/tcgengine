@@ -1,0 +1,24 @@
+(card "Parhelion II"
+  (oracle-id "24d22bcb-8a77-4c47-a508-6f4bc093c1d0")
+  (cost {6}{W}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; Flying, first strike, vigilance
+  (keyword flying)
+  (keyword first-strike)
+  (keyword vigilance)
+  ; Whenever Parhelion II attacks, create two 4/4 white Angel creature tokens with flying and vigilance that are attacking.
+  (triggered (attacks x (is this))
+    (create-tokens 2
+      (token "Angel"
+        (types creature)
+        (subtypes angel)
+        (colors white)
+        (pt 4 4)
+        (keyword flying)
+        (keyword vigilance))
+      :attacking))
+  ; Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 4))

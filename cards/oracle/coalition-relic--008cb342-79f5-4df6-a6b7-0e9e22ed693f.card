@@ -1,0 +1,13 @@
+(card "Coalition Relic"
+  (oracle-id "008cb342-79f5-4df6-a6b7-0e9e22ed693f")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {T}: Put a charge counter on this artifact.
+  (activated (cost (tap)) (put-counters this charge 1))
+  ; At the beginning of your first main phase, remove all charge counters from this artifact. Add one mana of any color for each charge counter removed this way.
+  (triggered (step-begins precombat-main :of you)
+    (let n (counters this charge))
+    (remove-counters this charge n)
+    (for-each i n (add-mana you (one-of W U B R G)))))

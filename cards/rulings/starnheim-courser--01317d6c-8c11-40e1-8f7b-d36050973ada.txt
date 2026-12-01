@@ -1,0 +1,6 @@
+name: Starnheim Courser
+oracle_id: 01317d6c-8c11-40e1-8f7b-d36050973ada
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): The cost reduction applies only to generic mana in the costs of artifact and enchantment spells you cast. It can't reduce requirements of specific colors of mana.
+- 2021-02-05 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Starnheim Courser). The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.

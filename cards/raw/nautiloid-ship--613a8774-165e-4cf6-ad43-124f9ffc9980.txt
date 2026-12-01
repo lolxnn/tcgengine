@@ -1,0 +1,12 @@
+name: Nautiloid Ship
+oracle_id: 613a8774-165e-4cf6-ad43-124f9ffc9980
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this Vehicle enters, exile target player's graveyard.
+  Whenever this Vehicle deals combat damage to a player, you may put a creature card exiled with this Vehicle onto the battlefield under your control.
+  Crew 3
+keywords: Flying, Crew

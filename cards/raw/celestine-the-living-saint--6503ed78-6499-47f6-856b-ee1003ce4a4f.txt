@@ -1,0 +1,10 @@
+name: Celestine, the Living Saint
+oracle_id: 6503ed78-6499-47f6-856b-ee1003ce4a4f
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/4
+oracle_text:
+  Flying, lifelink
+  Healing Tears — At the beginning of your end step, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.
+keywords: Flying, Lifelink, Healing Tears

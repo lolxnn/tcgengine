@@ -1,0 +1,5 @@
+name: Fertilid
+oracle_id: 21f1c6d7-8289-44b2-b88f-c09e202be200
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Although the targeted player doesn't need to find a basic land card if they don't want to, that player must shuffle their library.

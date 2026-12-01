@@ -1,0 +1,19 @@
+(card "Krang, Utrom Warlord"
+  (oracle-id "2d56a491-b3eb-4f3e-82ab-981d3036c45d")
+  (cost {9})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes utrom robot)
+  (pt 9 9)
+  ; Flying, trample, indestructible, haste
+  (keyword flying)
+  (keyword trample)
+  (keyword indestructible)
+  (keyword haste)
+  ; Other artifact creatures you control have flying, trample, indestructible, and haste.
+  (static
+    (affect (permanents (and artifact creature other (controlled-by you)))
+      (add-ability (keyword flying))
+      (add-ability (keyword trample))
+      (add-ability (keyword indestructible))
+      (add-ability (keyword haste)))))

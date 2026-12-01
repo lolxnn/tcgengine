@@ -1,0 +1,8 @@
+name: Daze
+oracle_id: 70486bee-6ee7-41ea-b834-8caf4699302b
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  You may return an Island you control to its owner's hand rather than pay this spell's mana cost.
+  Counter target spell unless its controller pays {1}.

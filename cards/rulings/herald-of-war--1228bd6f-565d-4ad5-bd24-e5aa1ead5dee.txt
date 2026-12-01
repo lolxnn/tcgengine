@@ -1,0 +1,9 @@
+name: Herald of War
+oracle_id: 1228bd6f-565d-4ad5-bd24-e5aa1ead5dee
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): A creature spell that's both an Angel and a Human will cost {1} less to cast for each +1/+1 counter on Herald of War.
+- 2012-05-01 (wotc): If there are additional costs to cast a creature spell, such as a kicker cost, apply those increases before applying cost reductions.
+- 2012-05-01 (wotc): The +1/+1 counter is put on Herald of War before blockers are declared and combat damage is dealt.
+- 2012-05-01 (wotc): The cost reduction is based on the total number of +1/+1 counters on Herald of War, not just the ones put on it by its own ability.
+- 2012-05-01 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a flashback cost) you're paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.
