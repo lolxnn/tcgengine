@@ -1,0 +1,16 @@
+(card "Oblivion Sower"
+  (oracle-id "d39b9f64-dc9b-413f-8d05-e21ef46d6756")
+  (cost {6})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 5 8)
+  ; When you cast this spell, target opponent exiles the top four cards of their library, then you may put any number of land cards that player owns from exile onto the battlefield under your control.
+  ; (Any land card that player owns in exile, however it got there; a face-down card has no
+  ; characteristics and isn't a land card: rulings.)
+  (triggered (casts _ (is this)) :zone stack
+    (target p (opponents))
+    (exile (top-of-library p 4))
+    (choose cs (objects exile (and land (owned-by p)))
+      :by you
+      :up-to (count (objects exile (and land (owned-by p)))))
+    (move cs :to battlefield :under you)))

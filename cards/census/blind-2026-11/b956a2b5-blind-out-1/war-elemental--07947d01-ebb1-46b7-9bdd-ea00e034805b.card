@@ -1,0 +1,11 @@
+(card "War Elemental"
+  (oracle-id "07947d01-ebb1-46b7-9bdd-ea00e034805b")
+  (cost {R}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 1)
+  ; When this creature enters, sacrifice it unless an opponent was dealt damage this turn.
+  (triggered (enters _ (is this))
+    (if (= (this-turn (dealt-damage :to-player (_ (opponents)))) 0) (sacrifice this)))
+  ; Whenever an opponent is dealt damage, put that many +1/+1 counters on this creature.
+  (triggered (dealt-damage :to-player (_ (opponents)) :amount n) (put-counters this +1/+1 n)))

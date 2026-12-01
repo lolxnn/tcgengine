@@ -1,0 +1,13 @@
+(card "Words of Wind"
+  (oracle-id "523d3e3d-8fdf-44f8-868d-7b00995e4577")
+  (cost {2}{U})
+  (types enchantment)
+  ; {1}: The next time you would draw a card this turn, each player returns a permanent they control to its owner's hand instead.
+  (activated (cost {1})
+    (effect (:next-time :this-turn)
+      (replace (draws you)
+        (instead
+          (together
+            (for-each p (players)
+              (choose r (permanents (controlled-by p)) :by p)
+              (move r :to hand))))))))

@@ -1,0 +1,29 @@
+(card "Kav Landseeker"
+  (oracle-id "528fe479-dab9-4cf8-bda0-1d226a644366")
+  (cost {3}{R})
+  (types creature)
+  (subtypes kavu soldier)
+  (pt 4 3)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, create a Lander token. At the beginning of the end step on your next turn, sacrifice that token.
+  ; (111.10u: a Lander is a colorless Lander artifact token with "{2}, {T}, Sacrifice this token: Search your library
+  ; for a basic land card, put it onto the battlefield tapped, then shuffle.")
+  ; The delayed trigger is for the end step of YOUR next turn, never this turn's: it is set up at the next upkeep
+  ; of yours, which then watches the end step of that turn only. Every token created is sacrificed (ruling
+  ; 2025-07-25), and only if you still control it.
+  (triggered (enters _ (is this))
+    (as l
+      (create-tokens 1
+        (token "Lander"
+          (types artifact)
+          (subtypes lander)
+          (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+            (search c you library (and land (supertype basic)) 1)
+            (move c :to battlefield :tapped)
+            (shuffle you)))))
+    (delayed (step-begins upkeep :of you)
+      :once
+      (delayed (step-begins end)
+        :this-turn
+        (sacrifice (permanents (and (is l) (controlled-by you))))))))

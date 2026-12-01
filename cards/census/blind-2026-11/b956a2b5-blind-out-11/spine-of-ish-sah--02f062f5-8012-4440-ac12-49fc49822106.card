@@ -1,0 +1,12 @@
+(card "Spine of Ish Sah"
+  (oracle-id "02f062f5-8012-4440-ac12-49fc49822106")
+  (cost {7})
+  (types artifact)
+  ; When this artifact enters, destroy target permanent.
+  (triggered (enters _ (is this))
+    (target t (permanents))
+    (destroy t))
+  ; When this artifact is put into a graveyard from the battlefield, return it to its owner's hand.
+  ; (Only if it is still in the graveyard when this resolves.)
+  (triggered (moves _ (is this) :from battlefield :to graveyard)
+    (move (objects graveyard (is (new-object this))) :to hand)))

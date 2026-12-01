@@ -1,0 +1,17 @@
+(card "Scythe of the Wretched"
+  (oracle-id "9dc26b9f-3b02-46f2-88f8-eb6dffa04ee5")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2)))
+  ; Whenever a creature dealt damage by equipped creature this turn dies, return that card to the battlefield under your control. Attach this Equipment to that creature.
+  ; (Judged as the creature dies: the Scythe must be equipping then, not when the damage was dealt. If the card isn't a creature
+  ; once it is back, the Scythe doesn't move.)
+  (triggered (dies x (and creature (dealt-damage-by (enchanted))))
+    (as c (move (new-object x) :to battlefield :under you))
+    (for-each t (permanents (and (is c) creature)) (attach this t)))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

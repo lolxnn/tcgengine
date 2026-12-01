@@ -1,0 +1,10 @@
+(card "Woodland Sleuth"
+  (oracle-id "8bca5627-27c2-4d10-85c5-2451daa94c5d")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 3)
+  ; Morbid — When this creature enters, if a creature died this turn, return a creature card at random from your graveyard to your hand.
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0)
+    (choose-random c (cards-in you graveyard creature))
+    (move c :to hand)))

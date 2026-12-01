@@ -1,0 +1,11 @@
+(card "Urza's Bauble"
+  (oracle-id "17dbbca3-ac1c-4d4e-9618-3e66ac3ccd24")
+  (cost {0})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Look at a card at random in target player's hand. You draw a card at the beginning of the next turn's upkeep.
+  ; (The draw is delayed whether or not the hand had a card.)
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (target p (players))
+    (choose-random c (cards-in p hand) :count 1)
+    (look-at you c)
+    (delayed (step-begins upkeep) :next-turn (draw you 1))))

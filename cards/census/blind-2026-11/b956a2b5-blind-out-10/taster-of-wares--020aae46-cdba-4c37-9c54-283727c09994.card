@@ -1,0 +1,20 @@
+(card "Taster of Wares"
+  (oracle-id "020aae46-cdba-4c37-9c54-283727c09994")
+  (cost {2}{B})
+  (types creature)
+  (subtypes goblin warlock)
+  (pt 3 2)
+  ; When this creature enters, target opponent reveals X cards from their hand, where X is the number of Goblins you control. You choose one of those cards. That player exiles it. If an instant or sorcery card is exiled this way, you may cast it for as long as you control this creature, and mana of any type can be spent to cast that spell.
+  ; (X is counted once, as the ability resolves, ruling 2025-11-17. The opponent picks which cards
+  ; to reveal. The permission is yours alone, the :while condition is read for the player who resolved it.)
+  (triggered (enters _ (is this))
+    (target o (opponents))
+    (let n (count (permanents (and (subtype goblin) (controlled-by you)))))
+    (choose rv (cards-in o hand) :by o :count n :hidden)
+    (reveal rv)
+    (choose c (cards-in o hand (is rv)) :by you)
+    (as e (exile c))
+    (effect (:while (holds this (controlled-by you)))
+      (affect (objects exile (and (is e) (or instant sorcery)))
+        (may-cast :from exile)
+        (spend-mana-as any-type)))))

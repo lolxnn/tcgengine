@@ -1,0 +1,16 @@
+(card "Wrathful Raptors"
+  (oracle-id "1ba92b64-d821-4c24-aed6-fc90d0c63c10")
+  (cost {4}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Whenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a Dinosaur.
+  ; (Once per Dinosaur for damage dealt at once by several sources, ruling.)
+  (triggered (one-or-more (dealt-damage :to-object (o (and (subtype dinosaur) (controlled-by you)))
+        :amount)
+      :each-object :total n)
+    (target t
+      (players-or (permanents (and (or creature planeswalker battle) (not (subtype dinosaur))))))
+    (damage o n t)))

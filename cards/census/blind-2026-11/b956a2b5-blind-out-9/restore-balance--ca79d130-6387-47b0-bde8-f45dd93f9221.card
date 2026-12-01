@@ -1,0 +1,24 @@
+(card "Restore Balance"
+  (oracle-id "ca79d130-6387-47b0-bde8-f45dd93f9221")
+  (types sorcery)
+  (colors white)
+  ; Suspend 6—{W}
+  (keyword suspend 6 (cost {W}))
+  ; Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players sacrifice creatures and discard cards the same way.
+  ; (Three passes, each with its own count: all players choose in turn order, then all the rest go at once, 101.4.)
+  (spell
+    (let nl (- 0 (max-over q (players) (- 0 (count (permanents (and land (controlled-by q))))))))
+    (together
+      (for-each p (players)
+        (choose keep (permanents (and land (controlled-by p))) :by p :count nl)
+        (sacrifice (permanents (and land (controlled-by p) (not (is keep)))))))
+    (let nc (- 0 (max-over q (players) (- 0 (count (permanents (and creature (controlled-by q))))))))
+    (together
+      (for-each p (players)
+        (choose keep (permanents (and creature (controlled-by p))) :by p :count nc)
+        (sacrifice (permanents (and creature (controlled-by p) (not (is keep)))))))
+    (let nh (- 0 (max-over q (players) (- 0 (count (cards-in q hand))))))
+    (together
+      (for-each p (players)
+        (choose keep (cards-in p hand) :by p :count nh :hidden)
+        (discard (cards-in p hand (not (is keep))))))))

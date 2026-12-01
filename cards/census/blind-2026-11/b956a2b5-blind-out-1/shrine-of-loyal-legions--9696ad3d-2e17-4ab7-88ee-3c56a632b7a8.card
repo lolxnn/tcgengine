@@ -1,0 +1,11 @@
+(card "Shrine of Loyal Legions"
+  (oracle-id "9696ad3d-2e17-4ab7-88ee-3c56a632b7a8")
+  (cost {2})
+  (types artifact)
+  ; At the beginning of your upkeep and whenever you cast a white spell, put a charge counter on this artifact.
+  (triggered (step-begins upkeep :of you) (put-counters this charge 1))
+  (triggered (casts _ (color white) :by you) (put-counters this charge 1))
+  ; {3}, {T}, Sacrifice this artifact: Create a 1/1 colorless Phyrexian Myr artifact creature token for each charge counter on this artifact.
+  (activated (cost {3} (tap) (sacrifice s (permanents (is this))))
+    (create-tokens (counters s charge)
+      (token "Phyrexian Myr" (types artifact creature) (subtypes phyrexian myr) (pt 1 1)))))

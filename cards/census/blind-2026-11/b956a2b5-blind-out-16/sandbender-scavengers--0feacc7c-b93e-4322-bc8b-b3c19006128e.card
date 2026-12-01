@@ -1,0 +1,17 @@
+(card "Sandbender Scavengers"
+  (oracle-id "0feacc7c-b93e-4322-bc8b-b3c19006128e")
+  (cost {W}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 1)
+  ; Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.
+  (triggered (sacrificed _ (and other (controlled-by you))) (put-counters this +1/+1 1))
+  ; When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
+  ; (Its power as it last existed on the battlefield, 608.2h.)
+  (triggered (dies x (is this))
+    (let pw (power x))
+    (may :by you
+      (as e (exile (new-object x)))
+      (if (exists e)
+        (reflexive (target t (cards-in you graveyard (and creature (mana-value <= pw))))
+          (move t :to battlefield))))))

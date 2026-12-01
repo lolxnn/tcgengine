@@ -1,0 +1,13 @@
+(card "Skull Raid"
+  (oracle-id "7d22c7ed-2f45-42af-b999-b921f4f4db25")
+  (cost {3}{B})
+  (types sorcery)
+  ; Target opponent discards two cards. If fewer than two cards were discarded this way, you draw cards equal to the difference.
+  ; (The opponent chooses what to discard; with one card in hand they discard it and you draw one, with none you draw two.)
+  (spell
+    (target o (opponents))
+    (choose d (cards-in o hand) :by o :count 2 :hidden)
+    (as r (discard d))
+    (draw you (- 2 (count r))))
+  ; Foretell {1}{B}
+  (keyword foretell (cost {1}{B})))

@@ -1,0 +1,15 @@
+(card "Copycrook"
+  (oracle-id "ce184565-71fb-4e23-b45b-8786727d21f7")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes shapeshifter rogue)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it has "Whenever this creature attacks, it connives."
+  ; (Rulings: chosen as it enters, so only a creature already on the battlefield; the exception is part of the copiable values, 707.9b.)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (permanents creature) :by you :up-to 1)
+        (for-each k c
+          (effect :forever (affect h (copy-of k :except (grant-own connive-on-attack))))))))
+  (hidden connive-on-attack (triggered (attacks _ (is this)) (connive this 1))))

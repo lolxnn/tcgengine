@@ -1,0 +1,19 @@
+(card "Emeria Shepherd"
+  (oracle-id "473da1b6-232b-4428-a66d-30262246b47a")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Landfall — Whenever a land you control enters, you may return target nonland permanent card from your graveyard to your hand. If that land is a Plains, you may return that nonland permanent card to the battlefield instead.
+  ; (Whether the land is a Plains is judged as the ability resolves, as it last existed if it has
+  ; left, 608.2h. A Plains: the battlefield, the hand, or neither.)
+  (triggered (enters l (and land (controlled-by you)))
+    (target t
+      (cards-in you graveyard
+        (and (not land) (or artifact creature enchantment planeswalker battle))))
+    (if (was l (subtype plains))
+      (as put (may :by you (move t :to battlefield)))
+      (if (not put) (may :by you (move t :to hand)))
+      :else (may :by you (move t :to hand)))))

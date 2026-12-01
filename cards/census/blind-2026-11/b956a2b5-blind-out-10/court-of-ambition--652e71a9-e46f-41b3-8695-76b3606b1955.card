@@ -1,0 +1,31 @@
+(card "Court of Ambition"
+  (oracle-id "652e71a9-e46f-41b3-8695-76b3606b1955")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, each opponent loses 3 life unless they discard a card. If you're the monarch, instead each opponent loses 6 life unless they discard two cards.
+  ; (Ruling 2020-11-10: each opponent in turn order chooses whether to discard and which cards, then
+  ; all chosen cards are discarded at once, then each who couldn't or didn't loses the life.)
+  (triggered (step-begins upkeep :of you)
+    (if (is-monarch you)
+      (as ds
+        (together
+          (for-each p (opponents)
+            (if (>= (count (cards-in p hand)) 2)
+              (may :by p
+                (choose d (cards-in p hand) :by p :count 2 :hidden)
+                (discard d))))))
+      (together
+        (for-each p (opponents)
+          (if (not (exists (objects any (and (is ds) (owned-by p))))) (lose-life p 6))))
+      :else (as ds
+        (together
+          (for-each p (opponents)
+            (if (>= (count (cards-in p hand)) 1)
+              (may :by p
+                (choose d (cards-in p hand) :by p :hidden)
+                (discard d))))))
+      (together
+        (for-each p (opponents)
+          (if (not (exists (objects any (and (is ds) (owned-by p))))) (lose-life p 3)))))))

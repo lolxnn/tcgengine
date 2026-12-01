@@ -1,0 +1,14 @@
+(card "Mythos of Brokkos"
+  (oracle-id "14596108-a8ed-4e68-b787-d655b28bdab4")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; If {U}{B} was spent to cast this spell, search your library for a card, put that card into your graveyard, then shuffle.
+  ; Return up to two permanent cards from your graveyard to your hand.
+  (spell
+    (if (and (>= (mana-spent this blue) 1) (>= (mana-spent this black) 1))
+      (search c you library any 1)
+      (move c :to graveyard)
+      (shuffle you))
+    (choose r (cards-in you graveyard (or artifact battle creature enchantment land planeswalker))
+      :by you :up-to 2)
+    (move r :to hand)))

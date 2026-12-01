@@ -1,0 +1,22 @@
+(card "Haunting Hymn"
+  (oracle-id "b9a0977a-6364-4358-bab1-112898a1b942")
+  (cost {4}{B}{B})
+  (types instant)
+  ; Target player discards two cards. If you cast this spell during your main phase, that player discards four cards instead.
+  ; (A copy wasn't cast, so it discards two.)
+  (spell
+    (target t (players))
+    (if (and (your-turn)
+        (or (during precombat-main) (during postcombat-main))
+        (holds this
+          (or (cast-from hand)
+            (cast-from graveyard)
+            (cast-from exile)
+            (cast-from library)
+            (cast-from command))))
+      (together
+        (choose d (cards-in t hand) :by t :count 4 :hidden)
+        (discard d))
+      :else (together
+        (choose d (cards-in t hand) :by t :count 2 :hidden)
+        (discard d)))))

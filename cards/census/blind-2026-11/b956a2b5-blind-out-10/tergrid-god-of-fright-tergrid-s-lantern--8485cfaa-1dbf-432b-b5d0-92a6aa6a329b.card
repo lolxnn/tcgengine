@@ -1,0 +1,33 @@
+(card "Tergrid, God of Fright // Tergrid's Lantern"
+  (oracle-id "8485cfaa-1dbf-432b-b5d0-92a6aa6a329b")
+  (layout modal-dfc)
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 4 5)
+  ; Menace
+  (keyword menace)
+  ; Whenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that card from a graveyard onto the battlefield under your control.
+  ; (The card must still be the same object in a graveyard as the ability resolves, 400.7.)
+  (triggered (sacrificed s (and (not token) (controlled-by (opponents))))
+    (let c (new-object s))
+    (if (holds c (in-zone graveyard)) (may :by you (move c :to battlefield :under you))))
+  (triggered (discarded d
+      (and (or artifact creature enchantment land planeswalker battle) (owned-by (opponents))))
+    (let c (new-object d))
+    (if (holds c (in-zone graveyard)) (may :by you (move c :to battlefield :under you))))
+  (back-face "Tergrid's Lantern"
+    (cost {3}{B})
+    (supertypes legendary)
+    (types artifact)
+    ; {T}: Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.
+    (activated (cost (tap))
+      (target p (players))
+      (as sacrificed
+        (pay (cost (sacrifice _ (permanents (and (not land) (controlled-by p))))) :by p :optional))
+      (if (not sacrificed)
+        (as discarded (pay (cost (discard _ (cards-in p hand))) :by p :optional))
+        (if (not discarded) (lose-life p 3))))
+    ; {3}{B}: Untap Tergrid's Lantern.
+    (activated (cost {3}{B}) (untap this))))

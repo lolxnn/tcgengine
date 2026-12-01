@@ -1,0 +1,15 @@
+(card "Grinning Totem"
+  (oracle-id "fa798a3d-7797-4795-b251-a45f0429d169")
+  (cost {4})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and exile it. Then that player shuffles. Until the beginning of your next upkeep, you may play that card. At the beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.
+  ; (The card is exiled face up; "if you haven't played it" is: still the same object in exile.)
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+    (target o (opponents))
+    (search-of c you o library any 1)
+    (as e (exile c))
+    (shuffle o)
+    (effect :until-your-next-turn (affect e (may-play)))
+    (delayed (step-begins upkeep :of you)
+      :once
+      (for-each k e (if (holds k (in-zone exile)) (move k :to graveyard))))))

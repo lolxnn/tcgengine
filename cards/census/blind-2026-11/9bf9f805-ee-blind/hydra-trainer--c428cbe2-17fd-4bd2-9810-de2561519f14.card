@@ -1,0 +1,15 @@
+(card "Hydra Trainer"
+  (oracle-id "c428cbe2-17fd-4bd2-9810-de2561519f14")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; You may exert this creature as it attacks. When you do, target creature gets +X/+X until end of turn, where X is the number of counters on permanents you control.
+  ; (X is counted as the reflexive ability resolves: rulings.)
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs _ (is this) :action exert)
+    (target t creature-permanent)
+    (let n (sum-over p (permanents (controlled-by you)) (counters p any)))
+    (effect :end-of-turn (affect t (modify-pt n n))))
+  ; {2}{G}: Adapt 2.
+  (activated (cost {2}{G}) (adapt 2)))

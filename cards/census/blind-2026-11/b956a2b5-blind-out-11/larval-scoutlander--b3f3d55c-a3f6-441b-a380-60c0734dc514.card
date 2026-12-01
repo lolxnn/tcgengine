@@ -1,0 +1,19 @@
+(card "Larval Scoutlander"
+  (oracle-id "b3f3d55c-a3f6-441b-a380-60c0734dc514")
+  (cost {2}{G})
+  (types artifact)
+  (subtypes spacecraft)
+  ; When this Spacecraft enters, you may sacrifice a land or Lander. If you do, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (as paid
+      (pay (cost (sacrifice _ (permanents (and (or land (subtype lander)) (controlled-by you)))))
+        :by you :optional))
+    (if paid
+      (search c you library (and land (supertype basic)) 2)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying [3/3] (722.2b: an artifact creature with base power and toughness 3/3)
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 3 3) (add-ability (keyword flying)))))

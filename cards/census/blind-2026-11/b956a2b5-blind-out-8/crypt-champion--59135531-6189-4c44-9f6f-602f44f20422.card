@@ -1,0 +1,19 @@
+(card "Crypt Champion"
+  (oracle-id "59135531-6189-4c44-9f6f-602f44f20422")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; Double strike
+  (keyword double-strike)
+  ; When this creature enters, each player puts a creature card with mana value 3 or less from their graveyard onto the battlefield.
+  ; (Not targeted: each player chooses on resolution, in turn order, then all are put onto the battlefield at once;
+  ; a player with no such card does nothing, ruling 2006-05-01.)
+  (triggered (enters _ (is this))
+    (together
+      (for-each p (players)
+        (choose c (cards-in p graveyard (and creature (mana-value <= 3))) :by p)
+        (move c :to battlefield :under p))))
+  ; When this creature enters, sacrifice it unless {R} was spent to cast it.
+  ; (Put onto the battlefield without being cast, no mana was spent, so it is sacrificed.)
+  (triggered (enters _ (is this)) (if (< (mana-spent this red) 1) (sacrifice this))))

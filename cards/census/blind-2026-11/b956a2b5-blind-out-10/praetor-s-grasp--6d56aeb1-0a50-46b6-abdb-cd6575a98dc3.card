@@ -1,0 +1,11 @@
+(card "Praetor's Grasp"
+  (oracle-id "6d56aeb1-0a50-46b6-abdb-cd6575a98dc3")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Search target opponent's library for a card and exile it face down. Then that player shuffles. You may play that card for as long as it remains exiled.
+  (spell
+    (target o (opponents))
+    (search-of c you o library any 1)
+    (as e (move c :to exile :face-down :cause exile))
+    (shuffle o)
+    (effect :forever (affect e (may-play)))))

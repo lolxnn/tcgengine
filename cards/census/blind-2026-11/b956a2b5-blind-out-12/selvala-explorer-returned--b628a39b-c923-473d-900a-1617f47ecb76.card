@@ -1,0 +1,17 @@
+(card "Selvala, Explorer Returned"
+  (oracle-id "b628a39b-c923-473d-900a-1617f47ecb76")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf scout)
+  (pt 2 4)
+  ; Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card.
+  ; (Not a mana ability: it moves cards in libraries, 605.1a.)
+  (activated (cost (tap))
+    (for-each p (players)
+      (let top (top-of-library p 1))
+      (reveal top)
+      (for-each _ (cards-in p library (and (is top) (not land)))
+        (add-mana you {G})
+        (gain-life you 1)))
+    (each-player p (draw p 1))))

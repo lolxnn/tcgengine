@@ -1,0 +1,17 @@
+(card "Flickerform"
+  (oracle-id "e5345c28-7046-4ff3-a5d6-eeb7a0fb230b")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; {2}{W}{W}: Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature.
+  ; (Everything is exiled at once. A token doesn't come back, so the Auras stay exiled; an Aura that can't enchant the returned card stays exiled.)
+  (activated (cost {2}{W}{W})
+    (let c (enchanted))
+    (as ex (together (exile c) (exile (permanents (and (subtype aura) (attached-to c))))))
+    (let cx (new-object c))
+    (delayed (step-begins end) :once
+      (as back (move cx :to battlefield))
+      (if (exists back)
+        (move (objects exile (and (is ex) (not (is cx)))) :to battlefield :attached-to back)))))

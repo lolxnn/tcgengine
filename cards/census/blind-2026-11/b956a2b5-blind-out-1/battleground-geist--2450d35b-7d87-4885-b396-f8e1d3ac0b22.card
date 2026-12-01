@@ -1,0 +1,11 @@
+(card "Battleground Geist"
+  (oracle-id "2450d35b-7d87-4885-b396-f8e1d3ac0b22")
+  (cost {4}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Other Spirit creatures you control get +1/+0.
+  (static
+    (affect (permanents (and creature (subtype spirit) other (controlled-by you))) (modify-pt 1 0))))

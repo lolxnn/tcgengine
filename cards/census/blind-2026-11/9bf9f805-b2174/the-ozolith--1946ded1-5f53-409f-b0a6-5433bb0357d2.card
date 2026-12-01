@@ -1,0 +1,14 @@
+(card "The Ozolith"
+  (oracle-id "1946ded1-5f53-409f-b0a6-5433bb0357d2")
+  (cost {1})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever a creature you control leaves the battlefield, if it had counters on it, put those counters on The Ozolith.
+  ; (The same counters are put, nothing is moved off the creature, ruling 2020-04-17.)
+  (triggered (moves x (and creature (controlled-by you)) :from battlefield)
+    :if (> (counters x any) 0)
+    (put-counters-of x this))
+  ; At the beginning of combat on your turn, if The Ozolith has counters on it, you may move all counters from The Ozolith onto target creature.
+  (triggered (step-begins beginning-of-combat :of you) :if (> (counters this any) 0)
+    (target t creature-permanent)
+    (may :by you (move-counters this t))))

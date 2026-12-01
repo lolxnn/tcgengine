@@ -1,0 +1,21 @@
+(card "Currency Converter"
+  (oracle-id "981298e6-ddee-49c0-9377-f47f019b4138")
+  (cost {1})
+  (types artifact)
+  ; Whenever you discard a card, you may exile that card from your graveyard.
+  (triggered (discarded d (owned-by you))
+    (if (holds d (in-zone graveyard)) (may :by you (exile-linked d))))
+  ; {2}, {T}: Draw a card, then discard a card.
+  (activated (cost {2} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; {T}: Put a card exiled with this artifact into its owner's graveyard. If it's a land card, create a Treasure token. If it's a nonland card, create a 2/2 black Rogue creature token.
+  (activated (cost (tap))
+    (choose c (linked) :by you)
+    (if (exists c)
+      (move c :to graveyard)
+      (if (was c land)
+        (create-treasures 1)
+        :else (create-tokens 1
+          (token "Rogue" (types creature) (subtypes rogue) (colors black) (pt 2 2)))))))

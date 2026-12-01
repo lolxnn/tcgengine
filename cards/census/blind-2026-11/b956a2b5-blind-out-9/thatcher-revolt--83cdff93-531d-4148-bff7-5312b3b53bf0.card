@@ -1,0 +1,10 @@
+(card "Thatcher Revolt"
+  (oracle-id "83cdff93-531d-4148-bff7-5312b3b53bf0")
+  (cost {2}{R})
+  (types sorcery)
+  ; Create three 1/1 red Human creature tokens with haste. Sacrifice those tokens at the beginning of the next end step.
+  (spell
+    (as a
+      (create-tokens 3
+        (token "Human" (types creature) (subtypes human) (colors red) (pt 1 1) (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice a))))

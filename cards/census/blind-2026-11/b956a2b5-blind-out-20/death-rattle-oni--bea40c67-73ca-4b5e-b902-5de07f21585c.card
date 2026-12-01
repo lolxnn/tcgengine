@@ -1,0 +1,14 @@
+(card "Death-Rattle Oni"
+  (oracle-id "bea40c67-73ca-4b5e-b902-5de07f21585c")
+  (cost {6}{B})
+  (types creature)
+  (subtypes demon spirit)
+  (pt 5 4)
+  ; Flash
+  (keyword flash)
+  ; This spell costs {2} less to cast for each creature that died this turn.
+  ; (Every creature counts, tokens too, whoever's it was; the mana value stays 7.)
+  (static :zone stack (cost-reduction (is this) (* 2 (this-turn (dies _ creature)))))
+  ; When this creature enters, destroy all other creatures that were dealt damage this turn.
+  (triggered (enters _ (is this))
+    (together (for-each c (permanents (and creature other damaged-this-turn)) (destroy c)))))

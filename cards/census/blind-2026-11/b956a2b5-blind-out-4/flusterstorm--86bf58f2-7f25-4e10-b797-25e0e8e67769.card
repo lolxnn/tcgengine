@@ -1,0 +1,10 @@
+(card "Flusterstorm"
+  (oracle-id "86bf58f2-7f25-4e10-b797-25e0e8e67769")
+  (cost {U})
+  (types instant)
+  ; Counter target instant or sorcery spell unless its controller pays {1}.
+  (spell
+    (target t (spells (or instant sorcery)))
+    (unless-pays (controller-of t) (cost {1}) (counter t)))
+  ; Storm
+  (keyword storm))

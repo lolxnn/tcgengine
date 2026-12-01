@@ -1,0 +1,10 @@
+(card "Voyager Staff"
+  (oracle-id "4573f044-7011-412e-81bd-ae8d0c21283b")
+  (cost {1})
+  (types artifact)
+  ; {2}, Sacrifice this artifact: Exile target creature. Return the exiled card to the battlefield under its owner's control at the beginning of the next end step.
+  ; (A token exiled this way ceases to exist and doesn't return, ruling 2024-01-12.)
+  (activated (cost {2} (sacrifice _ (permanents (is this))))
+    (target t creature-permanent)
+    (as e (exile t))
+    (delayed (step-begins end) :once (move e :to battlefield))))

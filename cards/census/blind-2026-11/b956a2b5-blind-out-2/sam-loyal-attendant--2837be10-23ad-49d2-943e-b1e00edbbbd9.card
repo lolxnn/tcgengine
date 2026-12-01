@@ -1,0 +1,13 @@
+(card "Sam, Loyal Attendant"
+  (oracle-id "2837be10-23ad-49d2-943e-b1e00edbbbd9")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling peasant)
+  (pt 2 4)
+  ; Partner with Frodo, Adventurous Hobbit
+  (keyword partner-with (name "Frodo, Adventurous Hobbit"))
+  ; At the beginning of combat on your turn, create a Food token.
+  (triggered (step-begins beginning-of-combat :of you) (create-food 1))
+  ; Activated abilities of Foods you control cost {1} less to activate.
+  (static (ability-cost-reduction (and (subtype food) (controlled-by you)) 1)))

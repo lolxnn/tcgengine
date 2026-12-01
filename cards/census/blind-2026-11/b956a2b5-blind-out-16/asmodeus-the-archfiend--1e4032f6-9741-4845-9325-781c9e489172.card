@@ -1,0 +1,15 @@
+(card "Asmodeus the Archfiend"
+  (oracle-id "1e4032f6-9741-4845-9325-781c9e489172")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes devil god)
+  (pt 6 6)
+  ; Binding Contract — If you would draw a card, exile the top card of your library face down instead.
+  (static (replace (draws you) (instead (exile-linked (top-of-library you 1) :face-down))))
+  ; {B}{B}{B}: Draw seven cards.
+  (activated (cost {B}{B}{B}) (draw you 7))
+  ; {B}: Return all cards exiled with Asmodeus to their owner's hand and you lose that much life.
+  (activated (cost {B})
+    (as r (move (linked) :to hand))
+    (lose-life you (count r))))

@@ -1,0 +1,14 @@
+(card "Pitchstone Wall"
+  (oracle-id "da6a9a2e-7bed-46d7-b7dc-18d4a220b81e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes wall)
+  (pt 2 5)
+  ; Defender
+  (keyword defender)
+  ; Whenever you discard a card, you may sacrifice this creature. If you do, return the discarded card from your graveyard to your hand.
+  ; (The discarded card must still be in the graveyard, 400.7: a madness card is in exile.)
+  (triggered (discarded d (owned-by you))
+    (let c (new-object d))
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
+    (if paid (if (holds c (in-zone graveyard)) (move c :to hand)))))

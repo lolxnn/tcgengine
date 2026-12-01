@@ -1,0 +1,11 @@
+(card "Savage Gorger"
+  (oracle-id "307d20fd-a9c9-4da9-b990-26c653054640")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, if an opponent lost life this turn, put a +1/+1 counter on this creature.
+  (triggered (step-begins end :of you) :if (> (life-lost-this-turn (opponents)) 0)
+    (put-counters this +1/+1 1)))

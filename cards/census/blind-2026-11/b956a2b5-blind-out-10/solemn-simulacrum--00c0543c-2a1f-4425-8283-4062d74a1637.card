@@ -1,0 +1,14 @@
+(card "Solemn Simulacrum"
+  (oracle-id "00c0543c-2a1f-4425-8283-4062d74a1637")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 2 2)
+  ; When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  ; When this creature dies, you may draw a card.
+  (triggered (dies _ (is this)) (may :by you (draw you 1))))

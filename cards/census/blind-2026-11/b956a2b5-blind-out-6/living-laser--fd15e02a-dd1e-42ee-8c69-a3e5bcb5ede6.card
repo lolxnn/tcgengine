@@ -1,0 +1,17 @@
+(card "Living Laser"
+  (oracle-id "fd15e02a-dd1e-42ee-8c69-a3e5bcb5ede6")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental villain)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; Whenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.
+  ; (You choose what each token attacks; they were never declared, so no attack triggers.)
+  (triggered (attacks _ (is this))
+    (as a
+      (create-token-copy this :count (this-turn (discarded _ (owned-by you)))
+        :except ((remove-supertypes legendary))
+        :tapped :attacking))
+    (delayed (step-begins end) :once (exile a))))

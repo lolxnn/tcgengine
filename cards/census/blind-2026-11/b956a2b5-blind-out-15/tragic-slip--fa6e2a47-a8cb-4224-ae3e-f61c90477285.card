@@ -1,0 +1,11 @@
+(card "Tragic Slip"
+  (oracle-id "fa6e2a47-a8cb-4224-ae3e-f61c90477285")
+  (cost {B})
+  (types instant)
+  ; Target creature gets -1/-1 until end of turn.
+  ; Morbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.
+  (spell
+    (target t creature-permanent)
+    (if (> (this-turn (dies _ creature)) 0)
+      (effect :end-of-turn (affect t (modify-pt -13 -13)))
+      :else (effect :end-of-turn (affect t (modify-pt -1 -1))))))

@@ -1,0 +1,25 @@
+(card "Daybreak Ranger"
+  (oracle-id "280624aa-5f9a-48fd-85ea-815c96c747b3")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human archer ranger werewolf)
+  (pt 2 2)
+  ; {T}: This creature deals 2 damage to target creature with flying.
+  (activated (cost (tap))
+    (target t (permanents (and creature (has flying))))
+    (damage this 2 t))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Nightfall Predator"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 4 4)
+    ; {R}, {T}: This creature fights target creature.
+    (activated (cost {R} (tap))
+      (target t creature-permanent)
+      (fight this t))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

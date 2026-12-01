@@ -1,0 +1,10 @@
+(card "Tunnel Ignus"
+  (oracle-id "41353001-eba4-45b5-8dd2-09d49b63b6b1")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 2 1)
+  ; Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under their control this turn, this creature deals 3 damage to that player.
+  (triggered (enters x (and land (controlled-by (opponents))))
+    :if (>= (this-turn (enters _ (and land (controlled-by (controller-of x))))) 2)
+    (damage this 3 (controller-of x))))

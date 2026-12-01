@@ -1,0 +1,15 @@
+(card "Rakdos, Lord of Riots"
+  (oracle-id "143a269a-b9ee-48ba-bd7b-4aa46eb36778")
+  (cost {B}{B}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; You can't cast Rakdos unless an opponent lost life this turn.
+  (static :zone any :if (= (life-lost-this-turn (opponents)) 0) (affect you (cant-cast (is this))))
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Creature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn.
+  (static
+    (cost-reduction (and spell creature (controlled-by you)) (life-lost-this-turn (opponents)))))

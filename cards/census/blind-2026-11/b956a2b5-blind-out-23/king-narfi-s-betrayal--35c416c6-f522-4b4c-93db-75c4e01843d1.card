@@ -1,0 +1,13 @@
+(card "King Narfi's Betrayal"
+  (oracle-id "35c416c6-f522-4b4c-93db-75c4e01843d1")
+  (cost {1}{U}{B})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.
+  (chapter 1 (together (for-each p (players) (mill p 4)))
+    (for-each p (players)
+      (choose c (cards-in p graveyard (or creature planeswalker)) :by you :up-to 1)
+      (exile-linked c)))
+  ; II, III — Until end of turn, you may cast spells from among cards exiled with this Saga, and you may spend mana as though it were mana of any color to cast those spells.
+  (chapter 2 3
+    (effect :end-of-turn (affect (linked) (may-cast :from exile) (spend-mana-as any-color)))))

@@ -14,8 +14,10 @@ usage:
   tcg fmt [--check] PATH...        rewrite card, prelude and scenario files in the canonical layout
                                    (a directory: its .card and .sx files; --check: change nothing,
                                    list the files that would change)
-  tcg ir FILE...                   the compiled IR of card files (names of bindings and prelude
-                                   definitions gone: two files with the same IR mean the same)
+  tcg ir [--normal] FILE...        the compiled IR of card files (names of bindings and prelude
+                                   definitions gone: two files with the same IR mean the same);
+                                   --normal: its normal form (order-free lists sorted, bindings
+                                   renumbered by first use: compare these)
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
   tcg bundle                       write web/src/lib/assets/pool.bundle (the simulator's card pool)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
@@ -143,12 +145,18 @@ fn main() -> ExitCode {
             let root = tcg_harness::repo_root();
             let prelude_src = std::fs::read_to_string(root.join("cards/prelude.card")).expect("prelude");
             let prelude = tcg_lang::load_prelude(&prelude_src).expect("prelude compiles");
-            for file in &args[1..] {
+            // The normal form (master plan step 3): order-free lists sorted, bindings renumbered.
+            let normal = args.iter().any(|a| a == "--normal");
+            for file in args[1..].iter().filter(|a| *a != "--normal") {
                 let src = std::fs::read_to_string(file).unwrap_or_default();
                 match tcg_lang::compile_source(&src, &prelude) {
                     Ok(defs) => {
                         for d in defs {
-                            println!("{d:?}");
+                            if normal {
+                                println!("{:?}", tcg_ir::normal::card(&d));
+                            } else {
+                                println!("{d:?}");
+                            }
                         }
                     }
                     Err(e) => println!("{file}: error: {e:?}"),

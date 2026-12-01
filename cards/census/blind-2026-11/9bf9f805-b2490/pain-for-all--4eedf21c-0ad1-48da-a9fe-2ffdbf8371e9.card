@@ -1,0 +1,18 @@
+(card "Pain for All"
+  (oracle-id "4eedf21c-0ad1-48da-a9fe-2ffdbf8371e9")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; When this Aura enters, enchanted creature deals damage equal to its power to any other target.
+  (triggered (enters _ (is this))
+    (target t
+      (players-or (permanents (and (or creature planeswalker battle) (not (is (enchanted)))))))
+    (let e (enchanted))
+    (damage e (power e) t))
+  ; Whenever enchanted creature is dealt damage, it deals that much damage to each opponent.
+  ; (Once for damage dealt at once by several sources, with the total, ruling.)
+  (triggered (one-or-more (dealt-damage :to-object (o (is (enchanted))) :amount)
+      :each-object :total n)
+    (together (for-each p (opponents) (damage o n p)))))

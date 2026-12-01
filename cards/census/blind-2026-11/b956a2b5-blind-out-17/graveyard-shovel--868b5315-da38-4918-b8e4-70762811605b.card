@@ -1,0 +1,11 @@
+(card "Graveyard Shovel"
+  (oracle-id "868b5315-da38-4918-b8e4-70762811605b")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}: Target player exiles a card from their graveyard. If it's a creature card, you gain 2 life.
+  ; (The targeted player chooses the card on resolution, ruling 2011-09-22.)
+  (activated (cost {2} (tap))
+    (target p (players))
+    (choose c (cards-in p graveyard) :by p)
+    (as e (exile c))
+    (if (exists (objects exile (and (is e) creature))) (gain-life you 2))))

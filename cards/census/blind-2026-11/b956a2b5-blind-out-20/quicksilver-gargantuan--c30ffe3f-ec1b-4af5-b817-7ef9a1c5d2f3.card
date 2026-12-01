@@ -1,0 +1,15 @@
+(card "Quicksilver Gargantuan"
+  (oracle-id "c30ffe3f-ec1b-4af5-b817-7ef9a1c5d2f3")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 7 7)
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it's
+  ; 7/7.
+  ; (Only a creature already on the battlefield, not one entering at the same time (614.12);
+  ; with no choice it enters as the 7/7 it is printed as.)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (permanents creature) :by you :up-to 1)
+        (for-each k c (effect :forever (affect h (copy-of k :except (set-base-pt 7 7)))))))))

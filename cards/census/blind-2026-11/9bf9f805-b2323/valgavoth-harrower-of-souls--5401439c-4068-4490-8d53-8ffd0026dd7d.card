@@ -1,0 +1,17 @@
+(card "Valgavoth, Harrower of Souls"
+  (oracle-id "5401439c-4068-4490-8d53-8ffd0026dd7d")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder demon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Ward—Pay 2 life.
+  (keyword ward (cost (pay-life 2)))
+  ; Whenever an opponent loses life for the first time during each of their turns, put a +1/+1 counter on Valgavoth and draw a card.
+  ; (The player losing life is the active player, and not you; `:nth` counts that player's losses
+  ; this turn, also those before Valgavoth entered (ruling).)
+  (triggered (loses-life (active-player)) :nth 1 :if (not (your-turn))
+    (put-counters this +1/+1 1)
+    (draw you 1)))

@@ -1,0 +1,10 @@
+(card "Crumbling Colossus"
+  (oracle-id "b7f72e54-7e3a-4720-be69-fc8c5eb4c190")
+  (cost {5})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 7 4)
+  ; Trample
+  (keyword trample)
+  ; When this creature attacks, sacrifice it at end of combat.
+  (triggered (attacks _ (is this)) (delayed (step-begins end-of-combat) :once (sacrifice this))))

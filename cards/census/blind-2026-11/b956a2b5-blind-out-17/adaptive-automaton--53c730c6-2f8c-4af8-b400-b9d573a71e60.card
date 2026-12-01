@@ -1,0 +1,14 @@
+(card "Adaptive Automaton"
+  (oracle-id "53c730c6-2f8c-4af8-b400-b9d573a71e60")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 2)
+  ; As this creature enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; This creature is the chosen type in addition to its other types.
+  (static (affect this (add-subtype-value (chosen))))
+  ; Other creatures you control of the chosen type get +1/+1.
+  (static
+    (affect (permanents (and creature other (controlled-by you) (subtype-value (chosen))))
+      (modify-pt 1 1))))

@@ -1,0 +1,10 @@
+(card "Wavebreak Hippocamp"
+  (oracle-id "3405c8a9-a8d6-4b45-9b64-94141076603b")
+  (cost {2}{U})
+  (types enchantment creature)
+  (subtypes horse fish)
+  (pt 2 2)
+  ; Whenever you cast your first spell during each opponent's turn, draw a card.
+  ; (Every other player is an opponent, so an opponent's turn is a turn that isn't yours; `:nth`
+  ; counts your spells this turn, also those cast before this was on the battlefield, ruling.)
+  (triggered (casts _ any :by you) :nth 1 :if (not (your-turn)) (draw you 1)))

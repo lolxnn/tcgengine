@@ -1,0 +1,11 @@
+(card "Dual Strike"
+  (oracle-id "a498ca5f-7743-47b7-a57a-471efa1a99e8")
+  (cost {R}{R})
+  (types instant)
+  ; When you next cast an instant or sorcery spell with mana value 4 or less this turn, copy that spell. You may choose new targets for the copy.
+  (spell
+    (delayed (casts s (and (or instant sorcery) (mana-value <= 4)) :by you) :once :this-turn
+      (as c (copy-spell s))
+      (choose-new-targets c)))
+  ; Foretell {R}
+  (keyword foretell (cost {R})))

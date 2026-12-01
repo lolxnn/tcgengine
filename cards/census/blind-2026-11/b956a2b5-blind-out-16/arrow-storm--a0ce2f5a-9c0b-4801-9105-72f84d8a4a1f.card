@@ -1,0 +1,11 @@
+(card "Arrow Storm"
+  (oracle-id "a0ce2f5a-9c0b-4801-9105-72f84d8a4a1f")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Arrow Storm deals 4 damage to any target.
+  ; Raid — If you attacked this turn, instead Arrow Storm deals 5 damage to that permanent or player and the damage can't be prevented.
+  (spell
+    (target t any-target)
+    (if (> (this-turn (attacks _ (controlled-by you))) 0)
+      (damage this 5 t :unpreventable)
+      :else (damage this 4 t))))

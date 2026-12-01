@@ -1,0 +1,14 @@
+(card "Cloakwood Hermit"
+  (oracle-id "f898bf43-6a9c-46eb-b805-63cb12bab273")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "At the beginning of your end step, if a creature card was put into your graveyard from anywhere this turn, create two tapped 1/1 green Squirrel creature tokens."
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (step-begins end :of you)
+          :if (> (this-turn (moves _ (and creature (not token) (owned-by you)) :to graveyard)) 0)
+          (create-tokens 2
+            (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))
+            :tapped))))))

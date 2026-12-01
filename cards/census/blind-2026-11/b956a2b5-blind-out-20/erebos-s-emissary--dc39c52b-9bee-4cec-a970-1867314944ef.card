@@ -1,0 +1,18 @@
+(card "Erebos's Emissary"
+  (oracle-id "dc39c52b-9bee-4cec-a970-1867314944ef")
+  (cost {3}{B})
+  (types enchantment creature)
+  (subtypes snake)
+  (pt 3 3)
+  ; Bestow {5}{B}
+  (bestow (cost {5}{B}))
+  ; Discard a creature card: This creature gets +2/+2 until end of turn. If this permanent is an
+  ; Aura, enchanted creature gets +2/+2 until end of turn instead.
+  ; (Only the Emissary's controller may activate it, even when it enchants another player's
+  ; creature: ruling.)
+  (activated (cost (discard _ (cards-in you hand creature)))
+    (if (holds this (subtype aura))
+      (effect :end-of-turn (affect (enchanted) (modify-pt 2 2)))
+      :else (effect :end-of-turn (affect this (modify-pt 2 2)))))
+  ; Enchanted creature gets +3/+3.
+  (static (affect (enchanted) (modify-pt 3 3))))

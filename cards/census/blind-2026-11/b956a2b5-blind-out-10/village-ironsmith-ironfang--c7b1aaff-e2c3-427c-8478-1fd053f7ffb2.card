@@ -1,0 +1,21 @@
+(card "Village Ironsmith // Ironfang"
+  (oracle-id "c7b1aaff-e2c3-427c-8478-1fd053f7ffb2")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Ironfang"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 3 1)
+    ; First strike
+    (keyword first-strike)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

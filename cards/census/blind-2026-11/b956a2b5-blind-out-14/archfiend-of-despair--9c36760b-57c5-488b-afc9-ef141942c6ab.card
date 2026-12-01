@@ -1,0 +1,14 @@
+(card "Archfiend of Despair"
+  (oracle-id "9c36760b-57c5-488b-afc9-ef141942c6ab")
+  (cost {6}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; Your opponents can't gain life.
+  (static (affect (opponents) (cant-gain-life)))
+  ; At the beginning of each end step, each opponent loses life equal to the life that player lost this turn.
+  ; (Read as the ability resolves, ruling 2018-06-08.)
+  (triggered (step-begins end)
+    (together (for-each p (opponents) (lose-life p (life-lost-this-turn p))))))

@@ -181,60 +181,12 @@ impl EventRule {
     }
 }
 
-/// Layers and sublayers in order (613.1–613.4). K3 has no text-changing effects (layer 3) and no
-/// characteristic-defining abilities (7a).
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-enum Layer {
-    Copy,
-    Control,
-    Type,
-    Color,
-    Ability,
-    PtCda,
-    PtSet,
-    PtModify,
-    PtSwitch,
-}
-
-const LAYERS: [Layer; 9] = [
-    Layer::Copy,
-    Layer::Control,
-    Layer::Type,
-    Layer::Color,
-    Layer::Ability,
-    Layer::PtCda,
-    Layer::PtSet,
-    Layer::PtModify,
-    Layer::PtSwitch,
-];
+// Layers and sublayers in order (613.1–613.4), and the layer of a modification: in `tcg-ir`
+// (`Mod::layer`), which the IR's normal form shares (master plan step 3).
+use tcg_ir::{LAYERS, Layer};
 
 fn layer_of(m: &Mod) -> Option<Layer> {
-    Some(match m {
-        Mod::CopyOf(..) => Layer::Copy,
-        Mod::Control(_) => Layer::Control,
-        Mod::SetTypes(_)
-        | Mod::RemoveTypes(_)
-        | Mod::AddTypes(_)
-        | Mod::RemoveSupertypes(_)
-        | Mod::AddSupertypes(_)
-        | Mod::AllCreatureTypes
-        | Mod::NoCreatureTypes
-        | Mod::SetSubtypes(_)
-        | Mod::AddSubtypes(_)
-        | Mod::AddSubtypeValue(_) => Layer::Type,
-        Mod::CdaPt(..) => Layer::PtCda,
-        Mod::SetColors(_) | Mod::AddColors(_) => Layer::Color,
-        Mod::AddAbility(_)
-        | Mod::LoseAbility(_)
-        | Mod::LoseAllAbilities
-        | Mod::GrantOwn(_)
-        | Mod::Grant { .. }
-        | Mod::AbilitiesOf { .. } => Layer::Ability,
-        Mod::SetBasePt(..) | Mod::SetBaseToughness(_) => Layer::PtSet,
-        Mod::ModifyPt(..) => Layer::PtModify,
-        Mod::SwitchPt => Layer::PtSwitch,
-        _ => return None,
-    })
+    m.layer()
 }
 
 /// 707.9b: an exception a copy effect applies (`apply_exceptions`): types, colors, abilities, base

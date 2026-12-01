@@ -1,0 +1,13 @@
+(card "Kang, Temporal Tyrant"
+  (oracle-id "b43350a8-fc4d-41ed-becd-f0277512bb5f")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 3 4)
+  ; Whenever Kang attacks, he connives.
+  (triggered (attacks _ (is this)) (connive this 1))
+  ; Whenever you draw your second card each turn, each opponent loses 1 life and you gain 1 life.
+  (triggered (draws you) :nth 2
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

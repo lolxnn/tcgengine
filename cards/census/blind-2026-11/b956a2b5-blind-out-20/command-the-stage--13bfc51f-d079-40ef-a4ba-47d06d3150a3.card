@@ -1,0 +1,15 @@
+(card "Command the Stage"
+  (oracle-id "13bfc51f-d079-40ef-a4ba-47d06d3150a3")
+  (cost {2}{R})
+  (types sorcery)
+  ; Create a 2/2 colorless Wizard Soldier creature token named Cadet, then put a +1/+1 counter on
+  ; each other Wizard token you control.
+  (spell
+    (as cad (create-tokens 1 (token "Cadet" (types creature) (subtypes wizard soldier) (pt 2 2))))
+    (for-each w (permanents (and token (subtype wizard) (controlled-by you) (not (is cad))))
+      (put-counters w +1/+1 1)))
+  ; At the beginning of each upkeep, if an opponent was dealt noncombat damage last turn, return
+  ; this card from your graveyard to your hand.
+  (triggered (step-begins upkeep) :zone graveyard
+    :if (> (last-turn (dealt-damage :to-player (_ (opponents)) :noncombat)) 0)
+    (move this :to hand)))

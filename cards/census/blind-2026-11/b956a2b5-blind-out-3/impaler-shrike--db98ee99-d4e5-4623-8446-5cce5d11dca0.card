@@ -1,0 +1,12 @@
+(card "Impaler Shrike"
+  (oracle-id "db98ee99-d4e5-4623-8446-5cce5d11dca0")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes phyrexian bird)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, draw three cards.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
+    (if paid (draw you 3))))

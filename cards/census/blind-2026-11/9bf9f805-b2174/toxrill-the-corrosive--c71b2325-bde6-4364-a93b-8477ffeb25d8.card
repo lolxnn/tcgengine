@@ -1,0 +1,20 @@
+(card "Toxrill, the Corrosive"
+  (oracle-id "c71b2325-bde6-4364-a93b-8477ffeb25d8")
+  (cost {5}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes slug horror)
+  (pt 7 7)
+  ; At the beginning of each end step, put a slime counter on each creature you don't control.
+  (triggered (step-begins end)
+    (put-counters (permanents (and creature (not (controlled-by you)))) slime 1))
+  ; Creatures you don't control get -1/-1 for each slime counter on them.
+  (static
+    (affect (permanents (and creature (not (controlled-by you))))
+      (modify-pt (- 0 (counters it slime)) (- 0 (counters it slime)))))
+  ; Whenever a creature you don't control with a slime counter on it dies, create a 1/1 black Slug creature token.
+  (triggered (dies _ (and creature (not (controlled-by you)) (counters slime >= 1)))
+    (create-tokens 1 (token "Slug" (types creature) (subtypes slug) (colors black) (pt 1 1))))
+  ; {U}{B}, Sacrifice a Slug: Draw a card.
+  (activated (cost {U}{B} (sacrifice _ (permanents (and (subtype slug) (controlled-by you)))))
+    (draw you 1)))

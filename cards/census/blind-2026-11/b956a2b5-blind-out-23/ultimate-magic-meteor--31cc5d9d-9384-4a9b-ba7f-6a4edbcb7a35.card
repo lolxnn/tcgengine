@@ -1,0 +1,15 @@
+(card "Ultimate Magic: Meteor"
+  (oracle-id "31cc5d9d-9384-4a9b-ba7f-6a4edbcb7a35")
+  (cost {5}{R})
+  (types sorcery)
+  ; Ultimate Magic: Meteor deals 7 damage to each creature. If this spell was cast from exile, for each opponent, choose an artifact or land that player controls. Destroy the chosen permanents.
+  ; (The choices are made in turn, then every chosen permanent is destroyed at once.)
+  (spell
+    (together (for-each c (permanents creature) (damage this 7 c)))
+    (if (holds this (cast-from exile))
+      (together
+        (for-each q (opponents)
+          (choose p (permanents (and (or artifact land) (controlled-by q))) :by you)
+          (destroy p)))))
+  ; Foretell {5}{R}
+  (keyword foretell (cost {5}{R})))

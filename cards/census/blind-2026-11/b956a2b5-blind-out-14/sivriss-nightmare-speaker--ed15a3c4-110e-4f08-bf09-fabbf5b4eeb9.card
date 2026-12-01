@@ -1,0 +1,16 @@
+(card "Sivriss, Nightmare Speaker"
+  (oracle-id "ed15a3c4-110e-4f08-bf09-fabbf5b4eeb9")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake cleric warlock)
+  (pt 3 3)
+  ; {T}, Sacrifice another creature or an artifact: For each opponent, you mill a card, then return that card from your graveyard to your hand unless that player pays 3 life.
+  ; (One opponent at a time, in turn order, ruling 2022-06-10. Sivriss may sacrifice itself if it is an artifact.)
+  (activated (cost (tap)
+      (sacrifice _ (permanents (and (or (and creature other) artifact) (controlled-by you)))))
+    (for-each o (opponents)
+      (as m (mill you 1))
+      (if (exists m) (unless-pays o (cost (pay-life 3)) (move m :to hand)))))
+  ; Choose a Background
+  (keyword choose-a-background))

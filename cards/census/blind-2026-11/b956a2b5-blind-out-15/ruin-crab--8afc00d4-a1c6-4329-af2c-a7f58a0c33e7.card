@@ -1,0 +1,9 @@
+(card "Ruin Crab"
+  (oracle-id "8afc00d4-a1c6-4329-af2c-a7f58a0c33e7")
+  (cost {U})
+  (types creature)
+  (subtypes crab)
+  (pt 0 3)
+  ; Landfall — Whenever a land you control enters, each opponent mills three cards.
+  (triggered (enters _ (and land (controlled-by you)))
+    (together (for-each p (opponents) (mill p 3)))))

@@ -1,0 +1,12 @@
+(card "Voidwing Hybrid"
+  (oracle-id "0dab592c-a230-408d-a383-044e561dbe5d")
+  (cost {U}{B})
+  (types creature)
+  (subtypes phyrexian bat)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Toxic 1
+  (keyword toxic 1)
+  ; When you proliferate, return this card from your graveyard to your hand.
+  (triggered (acts you :action proliferate) :zone graveyard (move this :to hand)))

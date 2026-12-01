@@ -1,0 +1,11 @@
+(card "Predatory Advantage"
+  (oracle-id "24547885-2e2c-4118-9d5e-4058471f289b")
+  (cost {3}{R}{G})
+  (types enchantment)
+  ; At the beginning of each opponent's end step, if that player didn't cast a creature spell this
+  ; turn, create a 2/2 green Lizard creature token.
+  ; (One trigger for each opponent whose turn it is; the intervening "if" is rechecked on
+  ; resolution, 603.4. It counts spells cast, not creatures entered, even countered ones.)
+  (triggered (step-begins end :of (opponents))
+    :if (= (this-turn (casts _ creature :by (active-player))) 0)
+    (create-tokens 1 (token "Lizard" (types creature) (subtypes lizard) (colors green) (pt 2 2)))))

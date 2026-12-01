@@ -1,0 +1,11 @@
+(card "Divine Favor"
+  (oracle-id "bffa18c3-642c-4239-b425-238599007976")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, you gain 3 life.
+  (triggered (enters _ (is this)) (gain-life you 3))
+  ; Enchanted creature gets +1/+3.
+  (static (affect (enchanted) (modify-pt 1 3))))

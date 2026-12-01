@@ -1,0 +1,12 @@
+(card "Nevermore"
+  (oracle-id "0a1f4892-c9fa-4c60-a41e-7986cdd59096")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; As this enchantment enters, choose a nonland card name.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-card-name n :by you :of (not land))
+        (remember n))))
+  ; Spells with the chosen name can't be cast.
+  (static (affect (players) (cant-cast (named (chosen))))))

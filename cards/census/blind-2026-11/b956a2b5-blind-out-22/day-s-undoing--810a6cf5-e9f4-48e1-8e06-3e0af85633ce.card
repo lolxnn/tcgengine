@@ -1,0 +1,12 @@
+(card "Day's Undoing"
+  (oracle-id "810a6cf5-e9f4-48e1-8e06-3e0af85633ce")
+  (cost {2}{U})
+  (types sorcery)
+  ; Each player shuffles their hand and graveyard into their library, then draws seven cards. If it's your turn, end the turn.
+  ; (The library is shuffled even if hand and graveyard are empty, ruling 2015-06-22.)
+  (spell
+    (each-player p
+      (move (union (cards-in p hand) (cards-in p graveyard)) :to library)
+      (shuffle p)
+      (draw p 7))
+    (if (your-turn) (end-turn))))

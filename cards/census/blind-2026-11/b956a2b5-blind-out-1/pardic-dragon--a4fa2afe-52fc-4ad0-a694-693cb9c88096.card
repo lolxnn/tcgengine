@@ -1,0 +1,16 @@
+(card "Pardic Dragon"
+  (oracle-id "a4fa2afe-52fc-4ad0-a694-693cb9c88096")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; Suspend 2—{R}{R}
+  (keyword suspend 2 (cost {R}{R}))
+  ; Whenever an opponent casts a spell, if this card is suspended, that player may put a time counter on this card.
+  (triggered (casts s any :by (opponents)) :zone exile
+    :if (holds this (and (has suspend) (counters time >= 1)))
+    (may :by (controller-of s) (put-counters this time 1))))

@@ -1,0 +1,13 @@
+(card "Thunderdrum Soloist"
+  (oracle-id "43b5794a-4ed6-471d-bc45-22fac486895d")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dwarf bard)
+  (pt 1 3)
+  ; Reach
+  (keyword reach)
+  ; Opus — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent. If five or more mana was spent to cast that spell, this creature deals 3 damage to each opponent instead.
+  (triggered (casts s (or instant sorcery) :by you)
+    (if (>= (mana-spent s) 5)
+      (together (for-each p (opponents) (damage this 3 p)))
+      :else (together (for-each p (opponents) (damage this 1 p))))))

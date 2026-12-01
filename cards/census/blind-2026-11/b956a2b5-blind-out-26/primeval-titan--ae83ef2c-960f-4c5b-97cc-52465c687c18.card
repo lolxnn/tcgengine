@@ -1,0 +1,19 @@
+(card "Primeval Titan"
+  (oracle-id "ae83ef2c-960f-4c5b-97cc-52465c687c18")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes giant)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library land 2)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  (triggered (attacks _ (is this))
+    (may :by you
+      (search c you library land 2)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

@@ -1,0 +1,12 @@
+(card "Neoform"
+  (oracle-id "420c6dcf-966d-4a4c-a0ef-23037ab8b325")
+  (cost {G}{U})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield with an additional +1/+1 counter on it, then shuffle.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+    (let n (+ 1 (mana-value s)))
+    (search f you library (and creature (mana-value = n)) 1)
+    (move f :to battlefield :with-counters +1/+1 1)
+    (shuffle you)))

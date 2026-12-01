@@ -1,0 +1,8 @@
+(card "Hollowhenge Scavenger"
+  (oracle-id "60116231-cc54-4c74-b3d9-74e517182f1f")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 5)
+  ; Morbid — When this creature enters, if a creature died this turn, you gain 5 life.
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0) (gain-life you 5)))

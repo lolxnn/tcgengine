@@ -1,0 +1,11 @@
+(card "Birthing Pod"
+  (oracle-id "f8b9dd54-0837-47f4-ad14-7a0322d46d5f")
+  (cost {3}{G/P})
+  (types artifact)
+  ; ({G/P} can be paid with either {G} or 2 life.)
+  ; {1}{G/P}, {T}, Sacrifice a creature: Search your library for a creature card with mana value equal to 1 plus the sacrificed creature's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.
+  (activated (cost {1}{G/P} (tap) (sacrifice s (permanents (and creature (controlled-by you)))))
+    :sorcery
+    (search c you library (and creature (mana-value = (+ 1 (mana-value s)))) 1)
+    (move c :to battlefield)
+    (shuffle you)))

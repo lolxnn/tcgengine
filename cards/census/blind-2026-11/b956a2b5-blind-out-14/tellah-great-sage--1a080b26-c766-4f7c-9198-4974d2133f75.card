@@ -1,0 +1,16 @@
+(card "Tellah, Great Sage"
+  (oracle-id "1a080b26-c766-4f7c-9198-4974d2133f75")
+  (cost {3}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 3)
+  ; Whenever you cast a noncreature spell, create a 1/1 colorless Hero creature token. If four or more mana was spent to cast that spell, draw two cards. If eight or more mana was spent to cast that spell, sacrifice Tellah and it deals that much damage to each opponent.
+  ; (Rulings: the damage is dealt even if Tellah is gone; it resolves before the spell.)
+  (triggered (casts s (not creature) :by you)
+    (create-tokens 1 (token "Hero" (types creature) (subtypes hero) (pt 1 1)))
+    (let n (mana-spent s))
+    (if (>= n 4) (draw you 2))
+    (if (>= n 8)
+      (sacrifice (permanents (and (is this) (controlled-by you))))
+      (together (for-each p (opponents) (damage this n p))))))

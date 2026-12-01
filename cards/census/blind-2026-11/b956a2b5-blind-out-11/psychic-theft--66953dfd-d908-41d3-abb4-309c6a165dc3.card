@@ -1,0 +1,13 @@
+(card "Psychic Theft"
+  (oracle-id "66953dfd-d908-41d3-abb4-309c6a165dc3")
+  (cost {1}{U})
+  (types sorcery)
+  ; Target player reveals their hand. You choose an instant or sorcery card from it and exile that card. You may cast that card for as long as it remains exiled. At the beginning of the next end step, if you haven't cast the card, return it to its owner's hand.
+  ; (Once cast, the card leaves exile, so only a card still exiled at the end step returns.)
+  (spell
+    (target p (players))
+    (reveal (cards-in p hand))
+    (choose c (cards-in p hand (or instant sorcery)) :by you)
+    (as e (exile c))
+    (effect :forever (affect e (may-cast :from exile)))
+    (delayed (step-begins end) :once (move (objects exile (is e)) :to hand))))

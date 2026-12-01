@@ -1,0 +1,21 @@
+(card "Grab the Reins"
+  (oracle-id "3ceda405-8175-416a-beda-9a95f5acc60c")
+  (cost {3}{R})
+  (types instant)
+  ; Choose one —
+  ; • Until end of turn, you gain control of target creature and it gains haste.
+  ; • Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.
+  ; Entwine {2}{R}
+  ; (The creature to sacrifice is chosen on resolution; with none, no damage: rulings.)
+  (keyword entwine (cost {2}{R}))
+  (spell
+    (choose-one :entwine
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (control you) (add-ability (keyword haste)))))
+      (mode
+        (target a any-target)
+        (choose c (permanents (and creature (controlled-by you))) :by you)
+        (let n (power c))
+        (as sac (sacrifice c))
+        (if (> (count sac) 0) (damage this n a))))))

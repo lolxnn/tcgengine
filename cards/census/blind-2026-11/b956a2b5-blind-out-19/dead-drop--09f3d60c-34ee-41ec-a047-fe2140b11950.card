@@ -1,0 +1,11 @@
+(card "Dead Drop"
+  (oracle-id "09f3d60c-34ee-41ec-a047-fe2140b11950")
+  (cost {9}{B})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; Target player sacrifices two creatures of their choice.
+  (spell
+    (target p (players))
+    (choose c (permanents (and creature (controlled-by p))) :by p :count 2)
+    (sacrifice c)))

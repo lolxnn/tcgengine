@@ -1,0 +1,7 @@
+(card "Antagonism"
+  (oracle-id "68f81fcf-2dcf-41b9-ad7c-588149feb12a")
+  (cost {3}{R})
+  (types enchantment)
+  ; At the beginning of each player's end step, this enchantment deals 2 damage to that player unless one of their opponents was dealt damage this turn.
+  (triggered (step-begins end)
+    (if (not (dealt-damage-this-turn (opponents (active-player)))) (damage this 2 (active-player)))))

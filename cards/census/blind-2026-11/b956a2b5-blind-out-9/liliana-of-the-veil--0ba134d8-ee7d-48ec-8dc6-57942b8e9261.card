@@ -1,0 +1,25 @@
+(card "Liliana of the Veil"
+  (oracle-id "0ba134d8-ee7d-48ec-8dc6-57942b8e9261")
+  (cost {1}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes liliana)
+  (loyalty 3)
+  ; +1: Each player discards a card.
+  (loyalty-ability +1
+    (together (for-each p (players) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+  ; -2: Target player sacrifices a creature.
+  (loyalty-ability -2
+    (target p (players))
+    (choose c (permanents (and creature (controlled-by p))) :by p)
+    (sacrifice c))
+  ; -6: Separate all permanents target player controls into two piles. That player sacrifices all permanents in the pile of their choice.
+  ; (Pile A is what you choose, any number including none; pile B is the rest. The player then picks a pile: 0 is A, 1 is B.)
+  (loyalty-ability -6
+    (target p (players))
+    (let all (permanents (controlled-by p)))
+    (choose pa all :by you :up-to (count all))
+    (choose-number pick :by p :max 1)
+    (if (= pick 0)
+      (sacrifice pa)
+      :else (sacrifice (permanents (and (controlled-by p) (not (is pa))))))))

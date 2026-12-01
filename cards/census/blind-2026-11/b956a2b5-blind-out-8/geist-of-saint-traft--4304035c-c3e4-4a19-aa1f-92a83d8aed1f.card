@@ -1,0 +1,19 @@
+(card "Geist of Saint Traft"
+  (oracle-id "4304035c-c3e4-4a19-aa1f-92a83d8aed1f")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 2 2)
+  ; Hexproof
+  (keyword hexproof)
+  ; Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.
+  ; (You choose which player or planeswalker it attacks (508.4); it was never declared as an attacker, so attack
+  ; triggers don't see it. Every token created is exiled; a copy of it is not, since the exile is a delayed
+  ; trigger and not part of the token.)
+  (triggered (attacks _ (is this))
+    (as a
+      (create-tokens 1
+        (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying))
+        :tapped :attacking))
+    (delayed (step-begins end-of-combat) :once (exile a))))

@@ -1,0 +1,16 @@
+(card "Shrine of Piercing Vision"
+  (oracle-id "9017da9a-2cd5-42fe-a82d-63c34e952344")
+  (cost {2})
+  (types artifact)
+  ; At the beginning of your upkeep and whenever you cast a blue spell, put a charge counter on this artifact.
+  (triggered (step-begins upkeep :of you) (put-counters this charge 1))
+  (triggered (casts _ (color blue) :by you) (put-counters this charge 1))
+  ; {T}, Sacrifice this artifact: Look at the top X cards of your library, where X is the number of charge counters on this artifact. Put one of those cards into your hand and the rest on the bottom of your library in any order.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (let top (top-of-library you (counters this charge)))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

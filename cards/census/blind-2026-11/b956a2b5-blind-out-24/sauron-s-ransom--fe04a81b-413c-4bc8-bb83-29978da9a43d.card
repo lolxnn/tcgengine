@@ -1,0 +1,21 @@
+(card "Sauron's Ransom"
+  (oracle-id "fe04a81b-413c-4bc8-bb83-29978da9a43d")
+  (cost {1}{U}{B})
+  (types instant)
+  ; Choose an opponent. They look at the top four cards of your library and separate them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard. The Ring tempts you.
+  ; (The opponent chooses which cards make the face-down pile, the rest is the face-up pile, revealed;
+  ; you choose which pile goes to your hand. Either pile may be empty: ruling.)
+  (spell
+    (choose-player o (opponents) :by you)
+    (let top (top-of-library you 4))
+    (look-at o top)
+    (choose down (objects library (is top)) :by o :up-to (count top))
+    (let up (objects library (and (is top) (not (is down)))))
+    (reveal up)
+    (as pick-down (may :by you))
+    (if pick-down
+      (move down :to hand)
+      (move up :to graveyard)
+      :else (move up :to hand)
+      (move down :to graveyard))
+    (the-ring-tempts-you)))

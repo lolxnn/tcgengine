@@ -1,0 +1,11 @@
+(card "Villainous Hideout"
+  (oracle-id "cd2888aa-71f3-47ee-ba33-7bb95d5bc836")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Villain spell or to activate an ability of a Villain source.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (subtype villain)))
+  ; {3}, {T}: Target Villain you control connives. Activate only as a sorcery.
+  (activated (cost {3} (tap)) :sorcery
+    (target t (permanents (and (subtype villain) (controlled-by you))))
+    (connive t 1)))

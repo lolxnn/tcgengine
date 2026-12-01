@@ -1,0 +1,6 @@
+(card "Ghoulcaller's Bell"
+  (oracle-id "36e1485d-3b8c-4c23-9d12-6937fd216b25")
+  (cost {1})
+  (types artifact)
+  ; {T}: Each player mills a card.
+  (activated (cost (tap)) (each-player p (mill p 1))))

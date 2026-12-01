@@ -1,0 +1,16 @@
+(card "Kjeldoran Outpost"
+  (oracle-id "8b370db5-dfb9-4ea0-9017-bae3e767b041")
+  (types land)
+  ; If this land would enter, sacrifice a Plains instead. If you do, put this land onto the battlefield.
+  ; If you don't, put it into its owner's graveyard.
+  (static
+    (replace (enters _ (is this))
+      (instead
+        (choose p (permanents (and (subtype plains) (controlled-by you))) :by you)
+        (as d (sacrifice p))
+        (if (exists d) (move this :to battlefield) :else (move this :to graveyard)))))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {1}{W}, {T}: Create a 1/1 white Soldier creature token.
+  (activated (cost {1}{W} (tap))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

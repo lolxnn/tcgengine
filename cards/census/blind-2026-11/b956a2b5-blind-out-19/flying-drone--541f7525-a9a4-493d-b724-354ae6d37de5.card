@@ -1,0 +1,21 @@
+(card "Flying Drone"
+  (oracle-id "541f7525-a9a4-493d-b724-354ae6d37de5")
+  (cost {1}{U})
+  (types artifact creature)
+  (subtypes robot scout)
+  (pt 1 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; {1}{U}, {T}: Draw a card, then discard a card. This ability costs {1}{U} less to activate if another creature with flying entered the battlefield under your control this turn.
+  ; (Written as two abilities: the language reduces only generic mana, and the whole cost {1}{U} is
+  ; removed when the condition holds, leaving just {T}.)
+  (activated (cost {1}{U} (tap))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d))
+  (activated (cost (tap))
+    :if (> (this-turn (enters _ (and creature (has flying) other (controlled-by you)))) 0)
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d)))

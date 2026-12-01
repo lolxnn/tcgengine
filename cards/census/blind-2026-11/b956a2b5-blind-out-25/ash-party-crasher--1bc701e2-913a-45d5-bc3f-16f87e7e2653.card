@@ -1,0 +1,13 @@
+(card "Ash, Party Crasher"
+  (oracle-id "1bc701e2-913a-45d5-bc3f-16f87e7e2653")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human peasant)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Celebration — Whenever Ash attacks, if two or more nonland permanents entered the battlefield under your control this turn, put a +1/+1 counter on Ash.
+  (triggered (attacks _ (is this))
+    :if (>= (this-turn (enters _ (and (not land) (controlled-by you)))) 2)
+    (put-counters this +1/+1 1)))

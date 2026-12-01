@@ -1,0 +1,29 @@
+(card "Mayor of Avabruck // Howlpack Alpha"
+  (oracle-id "6e638587-30b3-4c4b-b463-fb415ea048f7")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human advisor werewolf)
+  (pt 1 1)
+  ; Other Human creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (subtype human) other (controlled-by you))) (modify-pt 1 1)))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Howlpack Alpha"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 3 3)
+    ; Each other creature you control that's a Werewolf or a Wolf gets +1/+1.
+    (static
+      (affect (permanents (and creature (or (subtype werewolf) (subtype wolf))
+            other
+            (controlled-by you)))
+        (modify-pt 1 1)))
+    ; At the beginning of your end step, create a 2/2 green Wolf creature token.
+    (triggered (step-begins end :of you)
+      (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

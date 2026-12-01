@@ -1,0 +1,19 @@
+(card "Gatstaf Shepherd"
+  (oracle-id "c05c5375-d0d7-4cf2-92e6-76f86cd0febf")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 2)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Gatstaf Howler"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 3 3)
+    ; Intimidate
+    (keyword intimidate)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

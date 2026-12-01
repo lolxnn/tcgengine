@@ -1,0 +1,10 @@
+(card "Village Bell-Ringer"
+  (oracle-id "d7b50175-b473-452a-bb30-19a71c42e649")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 4)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, untap all creatures you control.
+  (triggered (enters _ (is this)) (untap (permanents (and creature (controlled-by you))))))

@@ -1,0 +1,16 @@
+(card "Cruel Ultimatum"
+  (oracle-id "01294ac9-1a06-4ee8-b3b1-db1f07c9d94e")
+  (cost {U}{U}{B}{B}{B}{R}{R})
+  (types sorcery)
+  ; Target opponent sacrifices a creature of their choice, discards three cards, then loses 5 life. You return a creature card from your graveyard to your hand, draw three cards, then gain 5 life.
+  (spell
+    (target t (opponents))
+    (choose c (permanents (and creature (controlled-by t))) :by t)
+    (sacrifice c)
+    (choose d (cards-in t hand) :by t :count 3 :hidden)
+    (discard d)
+    (lose-life t 5)
+    (choose r (cards-in you graveyard creature) :by you)
+    (move r :to hand)
+    (draw you 3)
+    (gain-life you 5)))

@@ -1,0 +1,20 @@
+(card "Fortune, Loyal Steed"
+  (oracle-id "dc440b62-0bf0-4f23-9210-3550ff0a8d4d")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes beast mount)
+  (pt 2 4)
+  ; When Fortune enters, scry 2.
+  (triggered (enters _ (is this)) (scry you 2))
+  ; Whenever Fortune attacks while saddled, at end of combat, exile it and up to one creature that saddled it this turn, then return those cards to the battlefield under their owner's control.
+  ; (Saddled is judged as it is declared as an attacker: in the pattern. The delayed trigger happens whether or not
+  ; Fortune is still on the battlefield. It targets nothing: the creature is chosen as it resolves. Tokens exiled
+  ; don't come back, ruling 2024-04-12.)
+  (triggered (attacks _ (and (is this) saddled))
+    (delayed (step-begins end-of-combat) :once
+      (choose s (permanents (and creature (is (saddlers this)))) :by you :up-to 1)
+      (as e (exile (union (permanents (is this)) s)))
+      (move e :to battlefield)))
+  ; Saddle 1
+  (keyword saddle 1))

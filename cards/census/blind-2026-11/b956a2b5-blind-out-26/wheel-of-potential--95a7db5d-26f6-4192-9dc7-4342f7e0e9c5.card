@@ -1,0 +1,23 @@
+(card "Wheel of Potential"
+  (oracle-id "95a7db5d-26f6-4192-9dc7-4342f7e0e9c5")
+  (cost {2}{R})
+  (types sorcery)
+  ; You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}.
+  ; Each player may exile their hand and draw a number of cards equal to the amount of {E} paid this way.
+  ; If seven or more {E} was paid this way, you may play cards you own exiled this way until the end of your next turn.
+  ; (Players choose in turn order, then the hands are exiled together (ruling 2024-06-07); a player with
+  ; no cards in hand exiles nothing, so that player's draw, which touches nobody else, is made at the choice.)
+  (spell
+    (put-counters you energy 3)
+    (choose-number n :by you :max (counters you energy))
+    (pay (cost (pay-energy n)) :by you)
+    (as ex
+      (for-each q (players)
+        (if (= (count (cards-in q hand)) 0)
+          (may :by q (draw q n))
+          :else (may :by q (yield (cards-in q hand))))))
+    (move ex :to exile)
+    (for-each q (players) (if (> (count (objects exile (and (is ex) (owned-by q)))) 0) (draw q n)))
+    (if (>= n 7)
+      (effect :until-end-of-your-next-turn
+        (affect (objects exile (and (is ex) (owned-by you))) (may-play))))))

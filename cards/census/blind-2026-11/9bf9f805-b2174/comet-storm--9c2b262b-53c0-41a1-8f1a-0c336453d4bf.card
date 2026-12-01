@@ -1,0 +1,12 @@
+(card "Comet Storm"
+  (oracle-id "9c2b262b-53c0-41a1-8f1a-0c336453d4bf")
+  (cost {X}{R}{R})
+  (types instant)
+  ; Multikicker {1} (You may pay an additional {1} any number of times as you cast this spell.)
+  (keyword multikicker {1})
+  ; Choose any target, then choose another target for each time this spell was kicked. Comet Storm deals X damage to each of them.
+  ; (One more target than the times kicked, all different, rulings 2010-03-01; the kicks are
+  ; announced before targets, 601.2b-c.)
+  (spell
+    (target ts any-target :count (+ 1 (times-kicked)))
+    (together (for-each c ts (damage this x c)))))

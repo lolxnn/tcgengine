@@ -1,0 +1,11 @@
+(card "Gruesome Encore"
+  (oracle-id "f87bf51e-6218-4418-ae3e-98055e9601e4")
+  (cost {2}{B})
+  (types sorcery)
+  ; Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of the next end step. If that creature would leave the battlefield, exile it instead of putting it anywhere else.
+  (spell
+    (target t (cards-in (opponents) graveyard creature))
+    (as m (move t :to battlefield :under you))
+    (effect :forever (affect m (add-ability (keyword haste)))
+      (replace (moves _ (is m) :from battlefield) (modify (to exile))))
+    (delayed (step-begins end) :once (exile m))))

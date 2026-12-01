@@ -1,0 +1,13 @@
+(card "Tales of the Ancestors"
+  (oracle-id "49e3c192-862f-483e-abd1-e22863ea88dd")
+  (cost {3}{U})
+  (types sorcery)
+  ; Each player with fewer cards in hand than the player with the most cards in hand draws cards
+  ; equal to the difference.
+  ; (The most is read once, before anyone draws; a player with the most draws 0.)
+  (spell
+    (let most (max-over q (players) (count (cards-in q hand))))
+    (each-player p
+      (if (< (count (cards-in p hand)) most) (draw p (- most (count (cards-in p hand)))))))
+  ; Foretell {1}{U}
+  (keyword foretell (cost {1}{U})))

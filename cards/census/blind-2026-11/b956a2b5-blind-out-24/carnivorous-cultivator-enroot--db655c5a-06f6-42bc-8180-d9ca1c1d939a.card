@@ -1,0 +1,22 @@
+(card "Carnivorous Cultivator // Enroot"
+  (oracle-id "db655c5a-06f6-42bc-8180-d9ca1c1d939a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf warlock)
+  (pt 2 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; This creature enters prepared.
+  (static (replace (enters _ (is this)) (modify prepared)))
+  ; Whenever this creature deals combat damage to a player, return target land card from your graveyard to your hand.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (target t (cards-in you graveyard land))
+    (move t :to hand))
+  (prepare-spell "Enroot"
+    (cost {G})
+    (types sorcery)
+    ; Search your library for a land card, put it into your graveyard, then shuffle.
+    (spell
+      (search c you library land 1)
+      (move c :to graveyard)
+      (shuffle you))))

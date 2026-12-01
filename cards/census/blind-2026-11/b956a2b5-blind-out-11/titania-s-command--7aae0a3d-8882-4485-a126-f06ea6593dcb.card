@@ -1,0 +1,22 @@
+(card "Titania's Command"
+  (oracle-id "7aae0a3d-8882-4485-a126-f06ea6593dcb")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Choose two —
+  ; • Exile target player's graveyard. You gain 1 life for each card exiled this way.
+  ; • Search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.
+  ; • Create two 2/2 green Bear creature tokens.
+  ; • Put two +1/+1 counters on each creature you control.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target p (players))
+        (as e (exile (cards-in p graveyard)))
+        (gain-life you (count e)))
+      (mode
+        (search c you library land 2)
+        (move c :to battlefield :tapped)
+        (shuffle you))
+      (mode
+        (create-tokens 2 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2))))
+      (mode (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)))))

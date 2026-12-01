@@ -1,0 +1,21 @@
+(card "Springheart Nantuko"
+  (oracle-id "8a3ad2ef-8bcb-40c0-85de-f03328c2b644")
+  (cost {1}{G})
+  (types enchantment creature)
+  (subtypes insect monk)
+  (pt 1 1)
+  ; Bestow {1}{G}
+  (bestow (cost {1}{G}))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Landfall — Whenever a land you control enters, you may pay {1}{G} if this permanent is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token.
+  (triggered (enters _ (and land (controlled-by you)))
+    (let c (permanents (and creature (controlled-by you) (is (enchanted)))))
+    (as tok
+      (for-each k c
+        (as paid (pay (cost {1}{G}) :by you :optional))
+        (if paid
+          (as made (create-token-copy k))
+          (yield made))))
+    (if (not (exists tok))
+      (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1))))))

@@ -1,0 +1,18 @@
+(card "Seedship Impact"
+  (oracle-id "c6d89c4a-351f-4d63-ba57-b978a695191e")
+  (cost {1}{G})
+  (types instant)
+  ; Destroy target artifact or enchantment. If its mana value was 2 or less, create a Lander token.
+  ; (Its mana value as it last existed; the token is made whether or not it was destroyed.)
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)
+    (if (<= (mana-value t) 2)
+      (create-tokens 1
+        (token "Lander"
+          (types artifact)
+          (subtypes lander)
+          (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+            (search c you library (and land (supertype basic)) 1)
+            (move c :to battlefield :tapped)
+            (shuffle you)))))))

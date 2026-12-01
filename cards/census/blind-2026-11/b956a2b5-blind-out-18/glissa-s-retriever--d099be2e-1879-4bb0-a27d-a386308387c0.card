@@ -1,0 +1,20 @@
+(card "Glissa's Retriever"
+  (oracle-id "d099be2e-1879-4bb0-a27d-a386308387c0")
+  (cost {5}{G})
+  (types creature)
+  (subtypes phyrexian beast)
+  (pt 6 6)
+  ; Haste, toxic 3
+  (keyword haste)
+  (keyword toxic 3)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Corrupted — When this creature dies, exile it. When you do, return up to X target cards from your graveyard to your hand, where X is the number of opponents who have three or more poison counters.
+  ; (X is counted as the reflexive ability goes on the stack: ruling.)
+  (triggered (dies _ (is this))
+    (as e (exile this))
+    (if (exists e)
+      (reflexive (target t (cards-in you graveyard any)
+          :up-to (sum-over q (opponents)
+            (count (when (>= (counters q poison) 3) (except (players) (opponents q))))))
+        (move t :to hand)))))

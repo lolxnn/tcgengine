@@ -1,0 +1,14 @@
+(card "Sandstorm Crasher"
+  (oracle-id "d1597137-5609-4012-93bb-19c49c9cf2c3")
+  (cost {3}{R})
+  (types creature)
+  (subtypes minotaur berserker wizard)
+  (pt 3 4)
+  ; Trample
+  (keyword trample)
+  ; You may exert this creature as it attacks. When you do, create a tapped and attacking token that's a copy of target creature you control. Sacrifice the token at the beginning of the next end step.
+  (static (affect this (may-exert-as-attacks)))
+  (triggered (performs _ (is this) :action exert)
+    (target t (permanents (and creature (controlled-by you))))
+    (as a (create-token-copy t :tapped :attacking))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is a) (controlled-by you)))))))

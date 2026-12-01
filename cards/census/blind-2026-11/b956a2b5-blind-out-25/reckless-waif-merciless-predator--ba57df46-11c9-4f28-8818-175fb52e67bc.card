@@ -1,0 +1,17 @@
+(card "Reckless Waif"
+  (oracle-id "ba57df46-11c9-4f28-8818-175fb52e67bc")
+  (cost {R})
+  (types creature)
+  (subtypes human rogue werewolf)
+  (pt 1 1)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Merciless Predator"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 3 2)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

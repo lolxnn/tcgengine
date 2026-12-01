@@ -1,0 +1,17 @@
+(card "Rohirrim Chargers"
+  (oracle-id "8e638c52-e7b9-445b-adcf-77b58e06c2ba")
+  (cost {2}{R}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 4 4)
+  ; You may exert this creature as it attacks.
+  (static (affect this (may-exert-as-attacks)))
+  ; Whenever you exert a creature, reveal cards from the top of your library until you reveal an Equipment card. Put that card onto the battlefield attached to that creature, then put the rest on the bottom of your library in a random order.
+  ; (An Equipment that can't be attached, or whose creature has left, enters unattached: rulings.)
+  (triggered (performs x (and creature (controlled-by you)) :action exert)
+    (let cs (library-until you (subtype equipment)))
+    (reveal cs)
+    (move (objects library (and (is cs) (subtype equipment))) :to battlefield :attached-to x)
+    (let rest (objects library (and (is cs) (not (subtype equipment)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

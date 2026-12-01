@@ -1,0 +1,10 @@
+(card "Morkrut Banshee"
+  (oracle-id "e2fe1847-4003-41c5-a64b-03afd888b81e")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; Morbid — When this creature enters, if a creature died this turn, target creature gets -4/-4 until end of turn.
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0)
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -4 -4)))))

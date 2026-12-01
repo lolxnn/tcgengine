@@ -1,0 +1,10 @@
+(card "Slagstorm"
+  (oracle-id "2ed1879a-83b8-48df-a6d2-fe28e912b4c5")
+  (cost {1}{R}{R})
+  (types sorcery)
+  ; Choose one —
+  ; • Slagstorm deals 3 damage to each creature.
+  ; • Slagstorm deals 3 damage to each player.
+  (spell
+    (choose-one (mode (together (for-each c (permanents creature) (damage this 3 c))))
+      (mode (together (for-each p (players) (damage this 3 p)))))))

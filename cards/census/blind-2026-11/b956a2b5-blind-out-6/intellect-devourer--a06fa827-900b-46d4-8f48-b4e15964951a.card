@@ -1,0 +1,16 @@
+(card "Intellect Devourer"
+  (oracle-id "a06fa827-900b-46d4-8f48-b4e15964951a")
+  (cost {3}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 2 4)
+  ; Devour Intellect — When this creature enters, each opponent exiles a card from their hand until this creature leaves the battlefield.
+  ; (Each opponent chooses their own card, hidden, in turn order; they stay exiled with this creature
+  ; and return to hand only if it leaves, 610.3. Exiled one opponent after another: `exile-until`
+  ; can't be in `together`.)
+  (triggered (enters _ (is this))
+    (for-each o (opponents)
+      (choose c (cards-in o hand) :by o :hidden)
+      (exile-until c)))
+  ; Body Thief — You may play lands and cast spells from among cards exiled with this creature. If you cast a spell this way, you may spend mana as though it were mana of any color to cast it.
+  (static (affect (linked) (may-play) (spend-mana-as any-color))))

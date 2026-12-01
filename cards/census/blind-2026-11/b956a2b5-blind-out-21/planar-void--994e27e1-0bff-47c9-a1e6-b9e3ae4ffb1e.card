@@ -1,0 +1,9 @@
+(card "Planar Void"
+  (oracle-id "994e27e1-0bff-47c9-a1e6-b9e3ae4ffb1e")
+  (cost {B})
+  (types enchantment)
+  ; Whenever another card is put into a graveyard from anywhere, exile that card.
+  ; (A token isn't a card. From the battlefield x is the permanent as it last existed, the card
+  ; is its new object; from any other zone x is already the card in the graveyard.)
+  (triggered (moves x (and (not (is this)) (not token)) :to graveyard)
+    (exile (objects graveyard (or (is x) (is (new-object x)))))))

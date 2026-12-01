@@ -1,0 +1,13 @@
+(card "Phyrexian Obliterator"
+  (oracle-id "41820f91-27cf-41c0-bb5e-9adf6845a6a4")
+  (cost {B}{B}{B}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Whenever a source deals damage to this creature, that source's controller sacrifices that many permanents of their choice.
+  (triggered (dealt-damage :source (s any) :to-object (_ (is this)) :amount n)
+    (let c (controller-of s))
+    (choose p (permanents (controlled-by c)) :by c :count n)
+    (sacrifice p)))

@@ -1,0 +1,13 @@
+(card "Dragonstorm"
+  (oracle-id "d74c3871-018a-4450-a613-f67703bb0d72")
+  (cost {8}{R})
+  (types sorcery)
+  ; Search your library for a Dragon permanent card, put it onto the battlefield, then shuffle.
+  (spell
+    (search c you library
+      (and (subtype dragon) (or artifact creature enchantment land planeswalker battle))
+      1)
+    (move c :to battlefield)
+    (shuffle you))
+  ; Storm
+  (keyword storm))

@@ -1,0 +1,13 @@
+(card "Fevered Suspicion"
+  (oracle-id "51545f6e-d0e3-4b4c-bc73-c731f85e26b0")
+  (cost {6}{B}{R})
+  (types sorcery)
+  ; Each opponent exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among those nonland cards without paying their mana costs.
+  ; (The spells are cast one at a time during the resolution, rulings; one chance per nonland card.)
+  (spell
+    (as e (together (for-each p (opponents) (exile (library-until p (not land))))))
+    (for-each _ (objects exile (and (is e) (not land)))
+      (choose c (objects exile (and (is e) (not land))) :by you :up-to 1)
+      (for-each k c (play-free k))))
+  ; Rebound
+  (keyword rebound))

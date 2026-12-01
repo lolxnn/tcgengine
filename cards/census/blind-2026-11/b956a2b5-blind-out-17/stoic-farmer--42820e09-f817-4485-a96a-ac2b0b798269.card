@@ -1,0 +1,19 @@
+(card "Stoic Farmer"
+  (oracle-id "42820e09-f817-4485-a96a-ac2b0b798269")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dwarf peasant)
+  (pt 3 3)
+  ; When this creature enters, search your library for a basic Plains card and reveal it. If an opponent controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into your hand. Then shuffle.
+  ; (Not an intervening "if": judged only as the ability resolves.)
+  (triggered (enters _ (is this))
+    (search c you library (and land (supertype basic) (subtype plains)) 1)
+    (reveal c)
+    (if (some-player q (opponents)
+        (> (count (permanents (and land (controlled-by q))))
+          (count (permanents (and land (controlled-by you))))))
+      (move c :to battlefield :tapped)
+      :else (move c :to hand))
+    (shuffle you))
+  ; Foretell {1}{W}
+  (keyword foretell (cost {1}{W})))

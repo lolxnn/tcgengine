@@ -1,0 +1,14 @@
+(card "Spymaster's Vault"
+  (oracle-id "69ddca4b-5cc0-45f3-b2e6-a047c8d601be")
+  (types land)
+  ; This land enters tapped unless you control a Swamp.
+  (static
+    (replace (enters _ (is this))
+      :if (not (exists (permanents (and (controlled-by you) (subtype swamp)))))
+      (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {B}, {T}: Target creature you control connives X, where X is the number of creatures that died this turn.
+  (activated (cost {B} (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (connive t (this-turn (dies _ creature)))))

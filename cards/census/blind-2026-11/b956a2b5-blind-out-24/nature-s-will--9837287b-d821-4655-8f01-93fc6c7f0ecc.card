@@ -1,0 +1,12 @@
+(card "Nature's Will"
+  (oracle-id "9837287b-d821-4655-8f01-93fc6c7f0ecc")
+  (cost {2}{G}{G})
+  (types enchantment)
+  ; Whenever one or more creatures you control deal combat damage to a player, tap all lands that player controls and untap all lands you control.
+  ; (Once for each player dealt combat damage at the same time, not once per creature: ruling 2004-12-01.)
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
+    (tap (permanents (and land (controlled-by p))))
+    (untap (permanents (and land (controlled-by you))))))

@@ -1,0 +1,19 @@
+(card "Brutalizer Exarch"
+  (oracle-id "bdec14d1-1b38-4223-869e-a0ffc76b2b0c")
+  (cost {5}{G})
+  (types creature)
+  (subtypes phyrexian cleric)
+  (pt 3 3)
+  ; When this creature enters, choose one —
+  (triggered (enters _ (is this))
+    (choose-one
+      ; • Search your library for a creature card, reveal it, then shuffle and put that card on top.
+      (mode
+        (search c you library creature 1)
+        (reveal c)
+        (shuffle you)
+        (move c :to library :position top))
+      ; • Put target noncreature permanent on the bottom of its owner's library.
+      (mode
+        (target t (permanents (not creature)))
+        (move t :to library :position bottom)))))

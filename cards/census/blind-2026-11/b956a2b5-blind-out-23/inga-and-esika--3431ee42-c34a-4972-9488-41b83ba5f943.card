@@ -1,0 +1,15 @@
+(card "Inga and Esika"
+  (oracle-id "3431ee42-c34a-4972-9488-41b83ba5f943")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human god)
+  (pt 4 4)
+  ; Creatures you control have vigilance and "{T}: Add one mana of any color. Spend this mana only to cast a creature spell."
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (keyword vigilance))
+      (add-ability (activated (cost (tap))
+          (add-mana you (one-of W U B R G) :only (and spell creature))))))
+  ; Whenever you cast a creature spell, if three or more mana from creatures was spent to cast it, draw a card.
+  (triggered (casts s creature :by you) :if (>= (mana-spent s :from creature) 3) (draw you 1)))

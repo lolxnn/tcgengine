@@ -1,0 +1,10 @@
+(card "Talisman of Progress"
+  (oracle-id "00e35322-1a9a-41e3-9ce1-359c8eaa3bc7")
+  (cost {2})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W} or {U}. This artifact deals 1 damage to you.
+  (activated (cost (tap))
+    (add-mana you (one-of W U))
+    (damage this 1 you)))

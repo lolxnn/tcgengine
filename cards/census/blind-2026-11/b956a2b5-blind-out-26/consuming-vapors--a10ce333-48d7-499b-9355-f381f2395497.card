@@ -1,0 +1,13 @@
+(card "Consuming Vapors"
+  (oracle-id "a10ce333-48d7-499b-9355-f381f2395497")
+  (cost {3}{B})
+  (types sorcery)
+  ; Target player sacrifices a creature of their choice. You gain life equal to that creature's toughness.
+  ; (Its toughness as it last existed on the battlefield; no creature sacrificed, no life.)
+  (spell
+    (target t (players))
+    (choose c (permanents (and creature (controlled-by t))) :by t)
+    (sacrifice c)
+    (gain-life you (toughness c)))
+  ; Rebound
+  (keyword rebound))

@@ -1,0 +1,30 @@
+(card "Osseous Sticktwister"
+  (oracle-id "33c3a81a-6cea-48c9-b966-67084d96e74f")
+  (cost {1}{B})
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Delirium — At the beginning of your end step, if there are four or more card types among cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a permanent or discard a card this way.
+  ; (Rulings: opponents choose in turn order, knowing earlier choices; then the sacrifices and
+  ; discards happen at the same time; the damage uses its power as it last existed.)
+  (triggered (step-begins end :of you) :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (as chosen
+      (for-each p (opponents)
+        (choose s (permanents (and (not land) (controlled-by p))) :by p :up-to 1)
+        (if (exists s)
+          (yield s)
+          :else (choose d (cards-in p hand) :by p :up-to 1 :hidden)
+          (yield d))))
+    (together
+      (sacrifice (permanents (is chosen)))
+      (discard (objects hand (is chosen))))
+    (together
+      (for-each p (opponents)
+        (as did
+          (for-each c chosen
+            (if (or (was c (and (in-zone battlefield) (controlled-by p)))
+                (was c (and (in-zone hand) (owned-by p))))
+              (yield c))))
+        (if (not (exists did)) (damage this (power this) p))))))

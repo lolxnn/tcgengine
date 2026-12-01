@@ -1,0 +1,16 @@
+(card "Funeral Charm"
+  (oracle-id "8866272d-89cb-478c-82ae-20e1d510eab7")
+  (cost {B})
+  (types instant)
+  ; Choose one —
+  ; • Target player discards a card.
+  ; • Target creature gets +2/-1 until end of turn.
+  ; • Target creature gains swampwalk until end of turn.
+  (spell
+    (choose-one (mode (target p (players)) (choose d (cards-in p hand) :by p :hidden) (discard d))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt 2 -1))))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (add-ability (keyword swampwalk))))))))

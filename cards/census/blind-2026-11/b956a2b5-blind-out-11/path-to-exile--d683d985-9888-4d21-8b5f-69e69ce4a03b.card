@@ -1,0 +1,14 @@
+(card "Path to Exile"
+  (oracle-id "d683d985-9888-4d21-8b5f-69e69ce4a03b")
+  (cost {W})
+  (types instant)
+  ; Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  ; (Controller read before the exile; a player who declines doesn't search, so doesn't shuffle.)
+  (spell
+    (target t creature-permanent)
+    (let p (controller-of t))
+    (exile t)
+    (may :by p
+      (search c p library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle p))))

@@ -1,0 +1,14 @@
+(card "Starscape Cleric"
+  (oracle-id "8d72ddb3-ef6e-4847-b6d4-5d85b1dd5802")
+  (cost {1}{B})
+  (types creature)
+  (subtypes bat cleric)
+  (pt 2 1)
+  ; Offspring {2}{B}
+  (keyword offspring {2}{B})
+  ; Flying
+  (keyword flying)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Whenever you gain life, each opponent loses 1 life.
+  (triggered (gains-life you) (together (for-each q (opponents) (lose-life q 1)))))

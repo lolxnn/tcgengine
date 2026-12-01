@@ -1,0 +1,27 @@
+(card "Innocent Traveler"
+  (oracle-id "7950a7ff-7c2e-40fe-b64a-324f4fbcf528")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes human)
+  (pt 1 3)
+  ; At the beginning of your upkeep, any opponent may sacrifice a creature of their choice. If no one does, transform this creature.
+  ; (Each opponent in turn order decides, knowing the earlier choices; the chosen creatures are
+  ; sacrificed at the same time; transform only when none was sacrificed.)
+  (triggered (step-begins upkeep :of you)
+    (as s
+      (together
+        (for-each o (opponents)
+          (may :by o
+            (choose c (permanents (and creature (controlled-by o))) :by o)
+            (sacrifice c)))))
+    (if (not (exists s)) (transform this)))
+  (back-face "Malicious Invader"
+    (types creature)
+    (subtypes vampire)
+    (colors black)
+    (pt 3 3)
+    ; Flying
+    (keyword flying)
+    ; This creature gets +2/+0 as long as an opponent controls a Human.
+    (static :if (exists (permanents (and (subtype human) (controlled-by (opponents)))))
+      (affect this (modify-pt 2 0)))))

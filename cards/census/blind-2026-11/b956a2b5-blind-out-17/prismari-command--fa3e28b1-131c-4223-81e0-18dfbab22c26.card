@@ -1,0 +1,30 @@
+(card "Prismari Command"
+  (oracle-id "fa3e28b1-131c-4223-81e0-18dfbab22c26")
+  (cost {1}{U}{R})
+  (types instant)
+  ; Choose two —
+  ; • Prismari Command deals 2 damage to any target.
+  ; • Target player draws two cards, then discards two cards.
+  ; • Target player creates a Treasure token.
+  ; • Destroy target artifact.
+  ; (The chosen modes happen in printed order; resolves if any target is legal, rulings 2021-04-16.)
+  (spell
+    (choose-one :count 2 (mode (target t any-target) (damage this 2 t))
+      (mode
+        (target p (players))
+        (draw p 2)
+        (choose d (cards-in p hand) :by p :count 2)
+        (discard d))
+      (mode
+        (target q (players))
+        ; 111.10a: a Treasure is a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one mana of any color."
+        (create-tokens 1
+          (token "Treasure"
+            (types artifact)
+            (subtypes treasure)
+            (activated (cost (tap) (sacrifice _ (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
+          :under q))
+      (mode
+        (target a (permanents artifact))
+        (destroy a)))))

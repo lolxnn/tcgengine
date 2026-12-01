@@ -1,0 +1,20 @@
+(card "Chandra, the Firebrand"
+  (oracle-id "536c1112-694f-42f8-a7b1-604389e54a95")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes chandra)
+  (loyalty 3)
+  ; +1: Chandra deals 1 damage to any target.
+  (loyalty-ability +1
+    (target t any-target)
+    (damage this 1 t))
+  ; −2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+  (loyalty-ability -2
+    (delayed (casts s (or instant sorcery) :by you) :once :this-turn
+      (as c (copy-spell s))
+      (choose-new-targets c)))
+  ; −6: Chandra deals 6 damage to each of up to six targets.
+  (loyalty-ability -6
+    (target ts any-target :up-to 6)
+    (together (for-each t ts (damage this 6 t)))))

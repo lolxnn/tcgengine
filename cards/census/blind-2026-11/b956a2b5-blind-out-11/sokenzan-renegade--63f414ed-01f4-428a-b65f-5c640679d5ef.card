@@ -1,0 +1,18 @@
+(card "Sokenzan Renegade"
+  (oracle-id "63f414ed-01f4-428a-b65f-5c640679d5ef")
+  (cost {2}{R})
+  (types creature)
+  (subtypes ogre samurai mercenary)
+  (pt 3 3)
+  ; Bushido 1
+  (keyword bushido 1)
+  ; At the beginning of your upkeep, if a player has more cards in hand than each other player, the player who has the most cards in hand gains control of this creature.
+  ; (Rechecked as it resolves: with a tie for the most, nothing happens.)
+  (triggered (step-begins upkeep :of you)
+    :if (some-player q (players)
+      (not (some-player r (except (players) q)
+          (>= (count (cards-in r hand)) (count (cards-in q hand))))))
+    (for-each q (players)
+      (if (not (some-player r (except (players) q)
+            (>= (count (cards-in r hand)) (count (cards-in q hand)))))
+        (effect :forever (affect this (control q)))))))

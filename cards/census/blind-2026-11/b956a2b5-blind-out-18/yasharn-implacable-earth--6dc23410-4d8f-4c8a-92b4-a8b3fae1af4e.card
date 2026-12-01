@@ -1,0 +1,18 @@
+(card "Yasharn, Implacable Earth"
+  (oracle-id "6dc23410-4d8f-4c8a-92b4-a8b3fae1af4e")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental boar)
+  (pt 4 4)
+  ; When Yasharn enters, search your library for a basic Forest card and a basic Plains card, reveal those cards, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (search f you library (and (supertype basic) (subtype forest)) 1)
+    (search p you library (and (supertype basic) (subtype plains)) 1)
+    (reveal f)
+    (reveal p)
+    (move f :to hand)
+    (move p :to hand)
+    (shuffle you))
+  ; Players can't pay life or sacrifice nonland permanents to cast spells or activate abilities.
+  (static (affect (players) (cant-pay-life-for-costs) (cant-sacrifice-for-costs (not land)))))

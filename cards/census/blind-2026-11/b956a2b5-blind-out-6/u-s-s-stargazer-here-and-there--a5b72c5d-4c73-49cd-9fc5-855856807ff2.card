@@ -1,0 +1,24 @@
+(card "U.S.S. Stargazer, Here and There"
+  (oracle-id "a5b72c5d-4c73-49cd-9fc5-855856807ff2")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Station
+  (keyword station)
+  ; 6+ | Flying
+  ; Picard Maneuver — Whenever U.S.S. Stargazer attacks, create a tapped and attacking 4/3 colorless Spacecraft Illusion artifact creature token with flying. Exile that token at end of combat. [4/3]
+  (static :if (>= (counters this charge) 6)
+    (affect this (add-types creature)
+      (set-base-pt 4 3)
+      (add-ability (keyword flying))
+      (add-ability (triggered (attacks _ (is this))
+          (as a
+            (create-tokens 1
+              (token "Spacecraft Illusion"
+                (types artifact creature)
+                (subtypes spacecraft illusion)
+                (pt 4 3)
+                (keyword flying))
+              :tapped :attacking))
+          (delayed (step-begins end-of-combat) :once (exile a)))))))

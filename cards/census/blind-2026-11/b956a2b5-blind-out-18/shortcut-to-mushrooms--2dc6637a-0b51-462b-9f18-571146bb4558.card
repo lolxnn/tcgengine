@@ -1,0 +1,12 @@
+(card "Shortcut to Mushrooms"
+  (oracle-id "2dc6637a-0b51-462b-9f18-571146bb4558")
+  (cost {1}{G})
+  (types enchantment)
+  ; When this enchantment enters, the Ring tempts you.
+  (triggered (enters _ (is this)) (the-ring-tempts-you))
+  ; At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on target creature you control.
+  ; (Counts from the whole turn, even before this entered: ruling.)
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

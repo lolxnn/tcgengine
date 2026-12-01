@@ -1,0 +1,26 @@
+(card "Liliana of the Dark Realms"
+  (oracle-id "92301066-8904-41bc-84bd-4aa286cbab9c")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes liliana)
+  (loyalty 3)
+  ; +1: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.
+  (loyalty-ability +1
+    (search c you library (subtype swamp) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; −3: Target creature gets +X/+X or -X/-X until end of turn, where X is the number of Swamps you control.
+  ; (Rulings: +X/+X or -X/-X is chosen as it resolves, and X is counted then.)
+  (loyalty-ability -3
+    (target t (permanents creature))
+    (let n (count (permanents (and (subtype swamp) (controlled-by you)))))
+    (as plus (may :by you (effect :end-of-turn (affect t (modify-pt n n)))))
+    (if (not plus) (effect :end-of-turn (affect t (modify-pt (- 0 n) (- 0 n))))))
+  ; −6: You get an emblem with "Swamps you control have '{T}: Add {B}{B}{B}{B}.'"
+  (loyalty-ability -6
+    (create-emblem (emblem "Liliana Emblem"
+        (static
+          (affect (permanents (and (subtype swamp) (controlled-by you)))
+            (add-ability (activated (cost (tap)) (add-mana you {B}{B}{B}{B})))))))))

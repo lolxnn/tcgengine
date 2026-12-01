@@ -1,0 +1,20 @@
+(card "Queen's Diamond"
+  (oracle-id "44837c9b-971a-44b6-8e55-301cebc3a361")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; {T}: Choose a color. Add one mana of that color for each charge counter on Queen's Diamond. Spend this mana only to cast your commander.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G)
+      :times (counters this charge)
+      :only (and spell commander (owned-by you))))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying, vigilance, haste [5/5] (722.2b: an artifact creature with base power and toughness 5/5)
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature)
+      (set-base-pt 5 5)
+      (add-ability (keyword flying))
+      (add-ability (keyword vigilance))
+      (add-ability (keyword haste)))))

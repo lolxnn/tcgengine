@@ -1,0 +1,18 @@
+(card "Sméagol, Helpful Guide"
+  (oracle-id "6b974499-bf1c-4e5b-a72c-c72220f4e591")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling horror)
+  (pt 4 2)
+  ; At the beginning of your end step, if a creature died under your control this turn, the Ring tempts you.
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (dies _ (and creature (controlled-by you)))) 0)
+    (the-ring-tempts-you))
+  ; Whenever the Ring tempts you, target opponent reveals cards from the top of their library until they reveal a land card. Put that card onto the battlefield tapped under your control and the rest into their graveyard.
+  (triggered (acts you :action the-ring-tempts)
+    (target o (opponents))
+    (let cs (library-until o land))
+    (reveal cs)
+    (move (objects library (and (is cs) land)) :to battlefield :tapped :under you)
+    (move (objects library (and (is cs) (not land))) :to graveyard)))

@@ -1,0 +1,12 @@
+(card "Batwing Brume"
+  (oracle-id "fc8247f5-f7b2-4fc4-a9ea-90babad5fa42")
+  (cost {1}{W/B})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn if {W} was spent to cast this spell. Each player loses 1 life for each attacking creature they control if {B} was spent to cast this spell. (Do both if {W}{B} was spent.)
+  ; (Checked on resolution against all the mana spent on the spell; a copy has none, ruling 2008-08-01.)
+  (spell
+    (if (>= (mana-spent this white) 1) (effect :end-of-turn (prevent (dealt-damage :combat))))
+    (if (>= (mana-spent this black) 1)
+      (together
+        (for-each p (players)
+          (lose-life p (count (permanents (and creature attacking (controlled-by p))))))))))

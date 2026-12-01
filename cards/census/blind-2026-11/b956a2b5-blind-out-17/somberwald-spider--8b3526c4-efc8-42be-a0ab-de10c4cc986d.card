@@ -1,0 +1,13 @@
+(card "Somberwald Spider"
+  (oracle-id "8b3526c4-efc8-42be-a0ab-de10c4cc986d")
+  (cost {4}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 2 4)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Morbid — This creature enters with two +1/+1 counters on it if a creature died this turn.
+  (static
+    (replace (enters _ (is this))
+      :if (> (this-turn (dies _ creature)) 0)
+      (modify (with-counters +1/+1 2)))))

@@ -1,0 +1,17 @@
+(card "Curzon Dax, Bound by Blood"
+  (oracle-id "035bee4c-6f79-4123-9b6c-feba190052e8")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes trill warrior)
+  (pt 4 3)
+  ; Whenever another Klingon or Warrior you control dies, Curzon Dax deals 1 damage to each opponent.
+  (triggered (dies _
+      (and creature other (or (subtype klingon) (subtype warrior)) (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; When Curzon Dax dies, you may put a creature card with mana value 3 or less from your hand onto the battlefield.
+  ; (X in a card's mana cost in hand is 0, ruling 2026-10-07.)
+  (triggered (dies _ (is this))
+    (may :by you
+      (choose c (cards-in you hand (and creature (mana-value <= 3))) :by you)
+      (move c :to battlefield))))

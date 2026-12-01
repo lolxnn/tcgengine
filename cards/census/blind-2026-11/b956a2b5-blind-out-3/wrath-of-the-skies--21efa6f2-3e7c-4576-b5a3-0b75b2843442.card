@@ -1,0 +1,13 @@
+(card "Wrath of the Skies"
+  (oracle-id "21efa6f2-3e7c-4576-b5a3-0b75b2843442")
+  (cost {X}{W}{W})
+  (types sorcery)
+  ; You get X {E} (energy counters), then you may pay any amount of {E}. Destroy each artifact, creature, and enchantment with mana value less than or equal to the amount of {E} paid this way.
+  ; (Paying 0 is the same as not paying: ruling 2024-06-07.)
+  (spell
+    (put-counters you energy x)
+    (choose-number n :by you :max (counters you energy))
+    (pay (cost (pay-energy n)) :by you)
+    (together
+      (for-each o (permanents (and (or artifact creature enchantment) (mana-value <= n)))
+        (destroy o)))))

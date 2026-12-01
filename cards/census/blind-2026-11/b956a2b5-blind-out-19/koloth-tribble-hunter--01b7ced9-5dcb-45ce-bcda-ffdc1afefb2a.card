@@ -1,0 +1,21 @@
+(card "Koloth, Tribble Hunter"
+  (oracle-id "01b7ced9-5dcb-45ce-bcda-ffdc1afefb2a")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes klingon warrior officer)
+  (pt 3 3)
+  ; At the beginning of your end step, each player creates two 1/1 white Tribble creature tokens with "This token can't block."
+  (triggered (step-begins end :of you)
+    (together
+      (for-each p (players)
+        (create-tokens 2
+          (token "Tribble"
+            (types creature)
+            (subtypes tribble)
+            (colors white)
+            (pt 1 1)
+            (static (affect this (cant-block))))
+          :under p))))
+  ; All Tribbles get +1/+0 and are goaded.
+  (static (affect (permanents (subtype tribble)) (modify-pt 1 0) (goaded you))))

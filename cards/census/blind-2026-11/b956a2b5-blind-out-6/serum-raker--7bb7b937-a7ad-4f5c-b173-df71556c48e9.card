@@ -1,0 +1,11 @@
+(card "Serum Raker"
+  (oracle-id "7bb7b937-a7ad-4f5c-b173-df71556c48e9")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes phyrexian drake)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, each player discards a card.
+  (triggered (dies _ (is this))
+    (together (for-each p (players) (choose c (cards-in p hand) :by p :hidden) (discard c)))))

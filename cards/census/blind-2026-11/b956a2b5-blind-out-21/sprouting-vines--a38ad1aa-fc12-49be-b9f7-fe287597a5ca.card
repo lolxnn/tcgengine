@@ -1,0 +1,12 @@
+(card "Sprouting Vines"
+  (oracle-id "a38ad1aa-fc12-49be-b9f7-fe287597a5ca")
+  (cost {2}{G})
+  (types instant)
+  ; Search your library for a basic land card, reveal that card, put it into your hand, then shuffle.
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; Storm
+  (keyword storm))

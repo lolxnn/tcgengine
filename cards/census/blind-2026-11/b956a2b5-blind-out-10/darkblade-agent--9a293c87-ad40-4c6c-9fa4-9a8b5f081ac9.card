@@ -1,0 +1,11 @@
+(card "Darkblade Agent"
+  (oracle-id "9a293c87-ad40-4c6c-9fa4-9a8b5f081ac9")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes human assassin)
+  (pt 2 3)
+  ; As long as you've surveilled this turn, this creature has deathtouch and "Whenever this creature deals combat damage to a player, you draw a card."
+  (static :if (> (this-turn (acts you :action surveil)) 0)
+    (affect this (add-ability (keyword deathtouch))
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+          (draw you 1))))))

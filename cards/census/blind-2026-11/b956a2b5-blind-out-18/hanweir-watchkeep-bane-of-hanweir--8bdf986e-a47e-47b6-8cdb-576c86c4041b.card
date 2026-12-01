@@ -1,0 +1,21 @@
+(card "Hanweir Watchkeep"
+  (oracle-id "8bdf986e-a47e-47b6-8cdb-576c86c4041b")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior werewolf)
+  (pt 1 5)
+  ; Defender
+  (keyword defender)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Bane of Hanweir"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 5 5)
+    ; This creature attacks each combat if able.
+    (static (affect this (must-attack)))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

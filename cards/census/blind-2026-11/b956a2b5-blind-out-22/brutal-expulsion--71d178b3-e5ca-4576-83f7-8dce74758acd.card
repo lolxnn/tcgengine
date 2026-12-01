@@ -1,0 +1,19 @@
+(card "Brutal Expulsion"
+  (oracle-id "71d178b3-e5ca-4576-83f7-8dce74758acd")
+  (cost {2}{U}{R})
+  (types instant)
+  ; Devoid
+  (keyword devoid)
+  ; Choose one or both —
+  ; • Return target spell or creature to its owner's hand.
+  ; • Brutal Expulsion deals 2 damage to target creature or planeswalker. If that creature or planeswalker would die this turn, exile it instead.
+  (spell
+    (choose-one :one-or-more
+      (mode
+        (target t (union (spells any) (permanents creature)))
+        (move t :to hand))
+      (mode
+        (target u (permanents (or creature planeswalker)))
+        (damage this 2 u)
+        (effect :end-of-turn
+          (replace (moves h (is u) :from battlefield :to graveyard) (instead (exile h))))))))

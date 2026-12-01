@@ -1,0 +1,22 @@
+(card "Atarka's Command"
+  (oracle-id "1943cbb0-2b12-4450-90af-060b8c8627c3")
+  (cost {R}{G})
+  (types instant)
+  ; Choose two —
+  ; • Your opponents can't gain life this turn.
+  ; • Atarka's Command deals 3 damage to each opponent.
+  ; • You may put a land card from your hand onto the battlefield.
+  ; • Creatures you control get +1/+1 and gain reach until end of turn.
+  ; (Modes run in printed order. The last affects the creatures you control as it resolves,
+  ; 611.2c. Putting a land onto the battlefield is not playing it.)
+  (spell
+    (choose-one :count 2 (mode (effect :end-of-turn (affect (opponents) (cant-gain-life))))
+      (mode (together (for-each p (opponents) (damage this 3 p))))
+      (mode
+        (choose c (cards-in you hand land) :by you :up-to 1)
+        (move c :to battlefield))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (modify-pt 1 1)
+            (add-ability (keyword reach))))))))

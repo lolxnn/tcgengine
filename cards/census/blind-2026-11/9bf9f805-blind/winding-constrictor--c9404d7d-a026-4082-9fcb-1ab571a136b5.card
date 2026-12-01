@@ -1,0 +1,13 @@
+(card "Winding Constrictor"
+  (oracle-id "c9404d7d-a026-4082-9fcb-1ab571a136b5")
+  (cost {B}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 2 3)
+  ; If one or more counters would be put on an artifact or creature you control, that many plus one of each of those kinds of counters are put on that permanent instead.
+  ; (Each kind is its own event; the counters a permanent enters with included, 122.6, ruling.)
+  (static
+    (replace (counters-put _ (and (or artifact creature) (controlled-by you)) :amount n)
+      (modify (amount (+ n 1)))))
+  ; If you would get one or more counters, you get that many plus one of each of those kinds of counters instead.
+  (static (replace (player-counters-put you :amount n) (modify (amount (+ n 1))))))

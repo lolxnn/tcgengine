@@ -1,0 +1,14 @@
+(card "Red Sun's Zenith"
+  (oracle-id "82e61db8-4625-488f-8a5f-66ace9bbf34a")
+  (cost {X}{R})
+  (types sorcery)
+  ; Red Sun's Zenith deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead. Shuffle Red Sun's Zenith into its owner's library.
+  (spell
+    (target t any-target)
+    (damage this x t)
+    (effect :end-of-turn
+      (replace (moves h (and (is t) creature (dealt-damage-by this))
+          :from battlefield :to graveyard)
+        (instead (exile h))))
+    (move this :to library)
+    (shuffle (owner-of this))))

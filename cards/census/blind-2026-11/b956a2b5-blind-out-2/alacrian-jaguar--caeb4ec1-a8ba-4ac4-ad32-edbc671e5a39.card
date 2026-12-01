@@ -1,0 +1,13 @@
+(card "Alacrian Jaguar"
+  (oracle-id "caeb4ec1-a8ba-4ac4-ad32-edbc671e5a39")
+  (cost {4}{G})
+  (types creature)
+  (subtypes cat mount)
+  (pt 4 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever this creature attacks while saddled, it gets +2/+2 until end of turn.
+  (triggered (attacks _ (and (is this) saddled))
+    (effect :end-of-turn (affect this (modify-pt 2 2))))
+  ; Saddle 1
+  (keyword saddle 1))

@@ -1,0 +1,15 @@
+(card "Blacksnag Buzzard"
+  (oracle-id "99da512c-e222-4e5c-aa64-a276ed9ebe87")
+  (cost {2}{B})
+  (types creature)
+  (subtypes bird)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with a +1/+1 counter on it if a creature died this turn.
+  (static
+    (replace (enters _ (is this))
+      :if (> (this-turn (dies _ creature)) 0)
+      (modify (with-counters +1/+1 1))))
+  ; Plot {1}{B}
+  (keyword plot (cost {1}{B})))

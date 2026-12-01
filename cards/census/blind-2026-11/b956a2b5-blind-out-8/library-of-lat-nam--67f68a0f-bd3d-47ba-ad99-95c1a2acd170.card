@@ -1,0 +1,17 @@
+(card "Library of Lat-Nam"
+  (oracle-id "67f68a0f-bd3d-47ba-ad99-95c1a2acd170")
+  (cost {4}{U})
+  (types sorcery)
+  ; An opponent chooses one —
+  ; • You draw three cards at the beginning of the next turn's upkeep.
+  ; • You search your library for a card, put that card into your hand, then shuffle.
+  ; (The opponent is chosen by you as this resolves; the choice is made on resolution, not as the spell is cast:
+  ; this is not a modal spell of 700.2. The opponent's yes/no picks the first mode, "no" the second.)
+  (spell
+    (choose-player o (opponents) :by you)
+    (as first (may :by o))
+    (if first
+      (delayed (step-begins upkeep) :next-turn (draw you 3))
+      :else (search c you library any 1)
+      (move c :to hand)
+      (shuffle you))))

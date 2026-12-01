@@ -1,0 +1,8 @@
+(card "Blasphemous Act"
+  (oracle-id "7a2484a9-04fd-41a0-8224-610c1c07ed10")
+  (cost {8}{R})
+  (types sorcery)
+  ; This spell costs {1} less to cast for each creature on the battlefield.
+  (static :zone stack (cost-reduction (is this) (count (permanents creature))))
+  ; Blasphemous Act deals 13 damage to each creature.
+  (spell (together (for-each c (permanents creature) (damage this 13 c)))))

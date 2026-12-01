@@ -1,0 +1,19 @@
+(card "Gandalf the White"
+  (oracle-id "5b3b5f6a-375e-4479-9384-a942eda83f9b")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar wizard)
+  (pt 4 5)
+  ; Flash
+  (keyword flash)
+  ; You may cast legendary spells and artifact spells as though they had flash.
+  (static (affect you (flash-for (or (supertype legendary) artifact))))
+  ; If a legendary permanent or an artifact entering or leaving the battlefield causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static
+    (trigger-mod (enters _ (or (supertype legendary) artifact))
+      :of (permanents (controlled-by you))
+      (additional 1))
+    (trigger-mod (moves _ (or (supertype legendary) artifact) :from battlefield)
+      :of (permanents (controlled-by you))
+      (additional 1))))

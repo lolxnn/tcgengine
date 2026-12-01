@@ -1,0 +1,10 @@
+(card "Priests of Norn"
+  (oracle-id "793fe31a-2b11-49f8-9851-719469ad1726")
+  (cost {2}{W})
+  (types creature)
+  (subtypes phyrexian cleric)
+  (pt 1 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Infect
+  (keyword infect))

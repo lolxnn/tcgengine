@@ -1,0 +1,14 @@
+(card "Postmortem Lunge"
+  (oracle-id "aacd1aae-1bf0-43e4-99f4-c6d738af812c")
+  (cost {X}{B/P})
+  (types sorcery)
+  ; Return target creature card with mana value X from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step.
+  ; (The exile happens only if that object is still on the battlefield: a different object after any zone change, 400.7.)
+  (spell
+    (target t (cards-in you graveyard (and creature (mana-value = x))))
+    (as m (move t :to battlefield))
+    (effect :forever (affect m (add-ability (keyword haste))))
+    (if (exists m)
+      (delayed (step-begins end)
+        :once
+        (for-each k m (if (holds k (in-zone battlefield)) (exile k)))))))

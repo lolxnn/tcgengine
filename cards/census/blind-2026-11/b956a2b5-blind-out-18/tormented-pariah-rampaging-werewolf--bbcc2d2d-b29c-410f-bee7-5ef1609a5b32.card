@@ -1,0 +1,17 @@
+(card "Tormented Pariah"
+  (oracle-id "bbcc2d2d-b29c-410f-bee7-5ef1609a5b32")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human warrior werewolf)
+  (pt 3 2)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Rampaging Werewolf"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 6 4)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

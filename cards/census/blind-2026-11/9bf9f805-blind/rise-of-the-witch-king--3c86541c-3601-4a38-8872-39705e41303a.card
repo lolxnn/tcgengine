@@ -1,0 +1,23 @@
+(card "Rise of the Witch-king"
+  (oracle-id "3c86541c-3601-4a38-8872-39705e41303a")
+  (cost {2}{B}{G})
+  (types sorcery)
+  ; Each player sacrifices a creature of their choice. If you sacrificed a creature this way, you may return another permanent card from your graveyard to the battlefield.
+  ; (Rulings: each player in turn order chooses, knowing the earlier choices, then the creatures
+  ; are sacrificed at once; the returned card is chosen afterwards and can't be the one you
+  ; sacrificed; a card of yours another player sacrificed may be returned. mine: the creature you
+  ; chose, at most one.)
+  (spell
+    (as cs
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (yield c)))
+    (let mine (permanents (and (is cs) (controlled-by you))))
+    (sacrifice cs)
+    (for-each m mine
+      (choose r
+        (cards-in you graveyard
+          (and (or creature artifact enchantment land planeswalker battle)
+            (not (is (new-object m)))))
+        :by you :up-to 1)
+      (move r :to battlefield))))

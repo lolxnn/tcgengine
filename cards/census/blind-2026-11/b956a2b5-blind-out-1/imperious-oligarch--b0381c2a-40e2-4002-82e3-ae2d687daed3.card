@@ -1,0 +1,10 @@
+(card "Imperious Oligarch"
+  (oracle-id "b0381c2a-40e2-4002-82e3-ae2d687daed3")
+  (cost {W}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 1)
+  ; Vigilance
+  (keyword vigilance)
+  ; Afterlife 1
+  (keyword afterlife 1))

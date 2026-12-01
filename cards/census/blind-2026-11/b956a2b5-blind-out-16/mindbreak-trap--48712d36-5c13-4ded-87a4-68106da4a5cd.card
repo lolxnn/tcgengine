@@ -1,0 +1,13 @@
+(card "Mindbreak Trap"
+  (oracle-id "48712d36-5c13-4ded-87a4-68106da4a5cd")
+  (cost {2}{U}{U})
+  (types instant)
+  (subtypes trap)
+  ; If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.
+  ; (A single opponent must have cast them: ruling.)
+  (static :zone any :if (some-player q (opponents) (>= (this-turn (casts _ any :by q)) 3))
+    (affect you (alternative-cost (is this) (cost {0}))))
+  ; Exile any number of target spells.
+  (spell
+    (target t (spells) :any-number)
+    (exile t)))

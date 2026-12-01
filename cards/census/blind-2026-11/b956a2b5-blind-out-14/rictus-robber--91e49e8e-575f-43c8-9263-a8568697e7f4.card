@@ -1,0 +1,12 @@
+(card "Rictus Robber"
+  (oracle-id "91e49e8e-575f-43c8-9263-a8568697e7f4")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie rogue)
+  (pt 4 3)
+  ; When this creature enters, if a creature died this turn, create a 2/2 blue and black Zombie Rogue creature token.
+  (triggered (enters _ (is this)) :if (> (this-turn (dies _ creature)) 0)
+    (create-tokens 1
+      (token "Zombie Rogue" (types creature) (subtypes zombie rogue) (colors blue black) (pt 2 2))))
+  ; Plot {2}{B}
+  (keyword plot (cost {2}{B})))

@@ -1,0 +1,12 @@
+(card "Sigarda's Splendor"
+  (oracle-id "71a3d0ce-052b-41eb-a70f-0c716149a55f")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; As this enchantment enters, note your life total.
+  (static (replace (enters _ (is this)) (as-enters (remember (life you)))))
+  ; At the beginning of your upkeep, draw a card if your life total is greater than or equal to the last noted life total for this enchantment. Then note your life total.
+  (triggered (step-begins upkeep :of you)
+    (if (>= (life you) (chosen)) (draw you 1))
+    (remember (life you)))
+  ; Whenever you cast a white spell, you gain 1 life.
+  (triggered (casts _ (color white) :by you) (gain-life you 1)))

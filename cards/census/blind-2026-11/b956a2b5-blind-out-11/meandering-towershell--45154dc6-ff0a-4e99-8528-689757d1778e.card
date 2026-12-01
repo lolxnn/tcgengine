@@ -1,0 +1,15 @@
+(card "Meandering Towershell"
+  (oracle-id "45154dc6-ff0a-4e99-8528-689757d1778e")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes turtle)
+  (pt 5 9)
+  ; Islandwalk
+  (keyword islandwalk)
+  ; Whenever this creature attacks, exile it. Return it to the battlefield under your control tapped and attacking at the beginning of the declare attackers step on your next turn.
+  ; (Its controller chooses what it attacks as it returns; it was never declared as an attacker, so nothing triggers.)
+  (triggered (attacks _ (is this))
+    (as e (exile this))
+    (delayed (step-begins declare-attackers :of you)
+      :once
+      (move e :to battlefield :under you :tapped :attacking))))

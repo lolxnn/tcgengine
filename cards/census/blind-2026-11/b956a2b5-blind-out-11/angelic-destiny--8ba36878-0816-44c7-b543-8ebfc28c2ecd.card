@@ -1,0 +1,17 @@
+(card "Angelic Destiny"
+  (oracle-id "8ba36878-0816-44c7-b543-8ebfc28c2ecd")
+  (cost {2}{W}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +4/+4, has flying and first strike, and is an Angel in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 4 4)
+      (add-ability (keyword flying))
+      (add-ability (keyword first-strike))
+      (add-subtypes angel)))
+  ; When enchanted creature dies, return this card to its owner's hand.
+  ; (Only if the card is still in a graveyard when this resolves.)
+  (triggered (dies _ (is (enchanted))) (move (objects graveyard (is (new-object this))) :to hand)))

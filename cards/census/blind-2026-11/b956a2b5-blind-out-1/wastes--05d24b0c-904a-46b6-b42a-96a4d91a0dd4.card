@@ -1,0 +1,6 @@
+(card "Wastes"
+  (oracle-id "05d24b0c-904a-46b6-b42a-96a4d91a0dd4")
+  (supertypes basic)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C})))

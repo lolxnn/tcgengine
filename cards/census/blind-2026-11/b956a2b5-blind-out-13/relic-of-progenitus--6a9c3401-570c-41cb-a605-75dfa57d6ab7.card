@@ -1,0 +1,14 @@
+(card "Relic of Progenitus"
+  (oracle-id "6a9c3401-570c-41cb-a605-75dfa57d6ab7")
+  (cost {1})
+  (types artifact)
+  ; {T}: Target player exiles a card from their graveyard.
+  ; (Ruling: the targeted player chooses the card as the ability resolves.)
+  (activated (cost (tap))
+    (target p (players))
+    (choose c (cards-in p graveyard) :by p)
+    (exile c))
+  ; {1}, Exile this artifact: Exile all graveyards. Draw a card.
+  (activated (cost {1} (exile-from _ (permanents (is this))))
+    (exile (objects graveyard))
+    (draw you 1)))

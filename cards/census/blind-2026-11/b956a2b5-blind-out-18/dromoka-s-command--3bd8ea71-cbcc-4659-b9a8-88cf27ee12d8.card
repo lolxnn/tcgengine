@@ -1,0 +1,25 @@
+(card "Dromoka's Command"
+  (oracle-id "3bd8ea71-cbcc-4659-b9a8-88cf27ee12d8")
+  (cost {G}{W})
+  (types instant)
+  ; Choose two —
+  ; • Prevent all damage target instant or sorcery spell would deal this turn.
+  ; • Target player sacrifices an enchantment of their choice.
+  ; • Put a +1/+1 counter on target creature.
+  ; • Target creature you control fights target creature you don't control.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target s (spells (or instant sorcery)))
+        (effect :end-of-turn (prevent (dealt-damage :source (_ (is s))))))
+      (mode
+        (target p (players))
+        (choose e (permanents (and enchantment (controlled-by p))) :by p)
+        (sacrifice e))
+      (mode
+        (target t creature-permanent)
+        (put-counters t +1/+1 1))
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (not (controlled-by you)))))
+        (fight a b)))))

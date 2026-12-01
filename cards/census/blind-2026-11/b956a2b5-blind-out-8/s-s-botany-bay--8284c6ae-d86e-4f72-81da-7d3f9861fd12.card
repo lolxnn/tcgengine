@@ -1,0 +1,23 @@
+(card "S.S. Botany Bay"
+  (oracle-id "8284c6ae-d86e-4f72-81da-7d3f9861fd12")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; {T}: Each opponent exiles a card from their graveyard. You may exile a card from your graveyard.
+  ; (Each opponent chooses their own card, all are exiled at once; then you choose. All are exiled with this ability.)
+  (activated (cost (tap))
+    (as cs (for-each p (opponents) (choose c (cards-in p graveyard) :by p) (yield c)))
+    (exile-linked cs)
+    (choose m (cards-in you graveyard) :by you :up-to 1)
+    (exile-linked m))
+  ; Station
+  (keyword station)
+  ; 8+ | Flying [3/5]
+  ; Whenever S.S. Botany Bay deals combat damage to a player, return each creature card you own exiled with it to the battlefield.
+  (static :if (>= (counters this charge) 8)
+    (affect this (add-types creature)
+      (set-base-pt 3 5)
+      (add-ability (keyword flying))
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+          (move (objects exile (and (is (linked)) creature (owned-by you))) :to battlefield))))))

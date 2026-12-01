@@ -1,0 +1,17 @@
+(card "Minion of the Wastes"
+  (oracle-id "2593944c-1bde-4307-b3ca-f7ecbeb027c1")
+  (cost {3}{B}{B}{B})
+  (types creature)
+  (subtypes minion)
+  ; Trample
+  (keyword trample)
+  ; As this creature enters, pay any amount of life.
+  ; (Remembers the life actually paid: 0 if the payment can't be made, 119.4, 119.8.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number n :by you :max (life you))
+        (as paid (pay (cost (pay-life n)) :by you))
+        (if paid (remember n) :else (remember 0)))))
+  ; Minion of the Wastes's power and toughness are each equal to the life paid as it entered.
+  (static (affect this (cda-pt (chosen) (chosen)))))

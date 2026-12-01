@@ -1,0 +1,21 @@
+(card "Basri, Devoted Paladin"
+  (oracle-id "1601e553-31c2-4e04-9f0c-bc17e49eeff7")
+  (cost {4}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes basri)
+  (loyalty 4)
+  ; +1: Put a +1/+1 counter on up to one target creature. It gains vigilance until end of turn.
+  (loyalty-ability +1
+    (target t (permanents creature) :up-to 1)
+    (for-each u t
+      (put-counters u +1/+1 1)
+      (effect :end-of-turn (affect u (add-ability (keyword vigilance))))))
+  ; −1: Whenever a creature attacks this turn, put a +1/+1 counter on it.
+  (loyalty-ability -1 (delayed (attacks x creature) :this-turn (put-counters x +1/+1 1)))
+  ; −6: Creatures you control get +2/+2 and gain flying until end of turn.
+  (loyalty-ability -6
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 2 2)
+        (add-ability (keyword flying))))))

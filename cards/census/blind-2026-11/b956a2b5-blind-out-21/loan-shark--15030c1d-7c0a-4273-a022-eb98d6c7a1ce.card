@@ -1,0 +1,10 @@
+(card "Loan Shark"
+  (oracle-id "15030c1d-7c0a-4273-a022-eb98d6c7a1ce")
+  (cost {3}{U})
+  (types creature)
+  (subtypes shark rogue)
+  (pt 3 4)
+  ; When this creature enters, if you've cast two or more spells this turn, draw a card.
+  (triggered (enters _ (is this)) :if (>= (this-turn (casts _ any :by you)) 2) (draw you 1))
+  ; Plot {3}{U}
+  (keyword plot (cost {3}{U})))

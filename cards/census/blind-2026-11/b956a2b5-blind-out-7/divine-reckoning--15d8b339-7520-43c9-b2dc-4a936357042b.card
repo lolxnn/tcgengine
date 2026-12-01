@@ -1,0 +1,13 @@
+(card "Divine Reckoning"
+  (oracle-id "15d8b339-7520-43c9-b2dc-4a936357042b")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Each player chooses a creature they control. Destroy the rest.
+  (spell
+    (as doomed
+      (for-each q (players)
+        (choose c (permanents (and creature (controlled-by q))) :by q)
+        (yield (permanents (and creature (controlled-by q) (not (is c)))))))
+    (destroy doomed))
+  ; Flashback {5}{W}{W}
+  (keyword flashback {5}{W}{W}))

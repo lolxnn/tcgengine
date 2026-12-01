@@ -1,0 +1,9 @@
+(card "Venser's Journal"
+  (oracle-id "f7907327-4df3-4bb2-a274-03d9e266af2f")
+  (cost {5})
+  (types artifact)
+  (subtypes book)
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; At the beginning of your upkeep, you gain 1 life for each card in your hand.
+  (triggered (step-begins upkeep :of you) (gain-life you (count (cards-in you hand)))))

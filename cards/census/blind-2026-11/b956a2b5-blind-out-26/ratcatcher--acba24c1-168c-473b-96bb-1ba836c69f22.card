@@ -1,0 +1,15 @@
+(card "Ratcatcher"
+  (oracle-id "acba24c1-168c-473b-96bb-1ba836c69f22")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes ogre rogue)
+  (pt 4 4)
+  ; Fear
+  (keyword fear)
+  ; At the beginning of your upkeep, you may search your library for a Rat card, reveal it, put it into your hand, then shuffle.
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (search c you library (subtype rat) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

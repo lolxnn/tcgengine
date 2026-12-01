@@ -1,0 +1,19 @@
+(card "Feather, the Redeemed"
+  (oracle-id "aa219936-661b-4ccb-8741-78b70cff2b1a")
+  (cost {R}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast an instant or sorcery spell that targets a creature you control, exile that card instead of putting it into your graveyard as it resolves. If you do, return it to your hand at the beginning of the next end step.
+  ; (The replacement lasts after Feather leaves; it applies only as that spell resolves (608.2n), and
+  ; only to a card you own, since it is your graveyard it would go to.)
+  (triggered (casts s (and (or instant sorcery) (targets (and creature (controlled-by you))))
+      :by you)
+    (effect :forever
+      (replace (moves h (and (is s) (owned-by you)) :from stack :to graveyard :resolves)
+        (instead
+          (as e (move h :to exile))
+          (delayed (step-begins end) :once (move e :to hand)))))))

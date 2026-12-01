@@ -1,0 +1,18 @@
+(card "Saheeli, Radiant Creator"
+  (oracle-id "20f602b3-814f-406c-b7eb-2d1fc98f8cf1")
+  (cost {1}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 4 4)
+  ; Whenever you cast an Artificer or artifact spell, you get {E} (an energy counter).
+  (triggered (casts _ (or (subtype artificer) artifact) :by you) (put-counters you energy 1))
+  ; At the beginning of combat on your turn, you may pay {E}{E}{E}. When you do, create a token that's a copy of target permanent you control, except it's a 5/5 artifact creature in addition to its other types and has haste. Sacrifice it at the beginning of the next end step.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (controlled-by you)))
+        (as c
+          (create-token-copy t
+            :except ((set-base-pt 5 5) (add-types artifact creature) (add-ability (keyword haste)))))
+        (delayed (step-begins end) :once (sacrifice c))))))

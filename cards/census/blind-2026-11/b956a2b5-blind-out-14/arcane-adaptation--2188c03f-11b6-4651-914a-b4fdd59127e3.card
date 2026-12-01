@@ -1,0 +1,16 @@
+(card "Arcane Adaptation"
+  (oracle-id "2188c03f-11b6-4651-914a-b4fdd59127e3")
+  (cost {2}{U})
+  (types enchantment)
+  ; As this enchantment enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type c :by you) (remember c))))
+  ; Creatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  (static
+    (affect (union (permanents (and creature (controlled-by you)))
+        (objects stack (and creature (controlled-by you)))
+        (cards-in you hand creature)
+        (cards-in you library creature)
+        (cards-in you graveyard creature)
+        (cards-in you exile creature)
+        (cards-in you command creature))
+      (add-subtype-value (chosen)))))

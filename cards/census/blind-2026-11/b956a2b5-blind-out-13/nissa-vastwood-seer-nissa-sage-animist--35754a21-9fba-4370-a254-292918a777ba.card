@@ -1,0 +1,45 @@
+(card "Nissa, Vastwood Seer // Nissa, Sage Animist"
+  (oracle-id "35754a21-9fba-4370-a254-292918a777ba")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf scout)
+  (pt 2 2)
+  ; When Nissa enters, you may search your library for a basic Forest card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and (supertype basic) (subtype forest)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you)))
+  ; Whenever a land you control enters, if you control seven or more lands, exile Nissa, then return her to the battlefield transformed under her owner's control.
+  (triggered (enters _ (and land (controlled-by you)))
+    :if (>= (count (permanents (and land (controlled-by you)))) 7)
+    (if (holds this (in-zone battlefield))
+      (as e (exile this))
+      (move e :to battlefield :transformed :under (owner-of this))))
+  (back-face "Nissa, Sage Animist"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes nissa)
+    (colors green)
+    (loyalty 3)
+    ; +1: Reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand.
+    (loyalty-ability +1
+      (choose c (top-of-library you 1) :by you)
+      (reveal c)
+      (if (holds c land) (move c :to battlefield) :else (move c :to hand)))
+    ; −2: Create Ashaya, the Awoken World, a legendary 4/4 green Elemental creature token.
+    (loyalty-ability -2
+      (create-tokens 1
+        (token "Ashaya, the Awoken World"
+          (supertypes legendary)
+          (types creature)
+          (subtypes elemental)
+          (colors green)
+          (pt 4 4))))
+    ; −7: Untap up to six target lands. They become 6/6 Elemental creatures. They're still lands.
+    (loyalty-ability -7
+      (target ts (permanents land) :up-to 6)
+      (untap ts)
+      (effect :forever (affect ts (add-types creature) (add-subtypes elemental) (set-base-pt 6 6))))))

@@ -1,0 +1,24 @@
+(card "Kroxa, Titan of Death's Hunger"
+  (oracle-id "2cb1c213-b3f2-4433-8f89-6a3b4c3d2795")
+  (cost {B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder giant)
+  (pt 6 6)
+  ; When Kroxa enters, sacrifice it unless it escaped.
+  (triggered (enters _ (is this)) (if (not (holds this (cast-via escape))) (sacrifice this)))
+  ; Whenever Kroxa enters or attacks, each opponent discards a card, then each opponent who didn't discard a nonland card this way loses 3 life.
+  ; (Choices in turn order, all discarded at once; a player who can't discard didn't discard a nonland card.)
+  (triggered (enters _ (is this))
+    (as pitched (together (for-each p (opponents) (choose c (cards-in p hand) :by p) (discard c))))
+    (together
+      (for-each p (opponents)
+        (if (not (exists (cards-in p graveyard (and (is pitched) (not land))))) (lose-life p 3)))))
+  (triggered (attacks _ (is this))
+    (as pitched (together (for-each p (opponents) (choose c (cards-in p hand) :by p) (discard c))))
+    (together
+      (for-each p (opponents)
+        (if (not (exists (cards-in p graveyard (and (is pitched) (not land))))) (lose-life p 3)))))
+  ; Escape—{B}{B}{R}{R}, Exile five other cards from your graveyard.
+  (keyword escape
+    (cost {B}{B}{R}{R} (exile-from _ (cards-in you graveyard (not (is this))) :count 5))))

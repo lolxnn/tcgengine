@@ -1,0 +1,14 @@
+(card "One Ring to Rule Them All"
+  (oracle-id "c75add5e-4e9d-4c68-a8ad-b878b1dbc0a4")
+  (cost {2}{B}{B})
+  (types enchantment)
+  (subtypes saga)
+  ; I — The Ring tempts you, then each player mills cards equal to your Ring-bearer's power.
+  (chapter 1 (the-ring-tempts-you)
+    (let n (sum-over r (permanents (and (designated ring-bearer) (controlled-by you))) (power r)))
+    (together (for-each p (players) (mill p n))))
+  ; II — Destroy all nonlegendary creatures.
+  (chapter 2 (destroy (permanents (and creature (not (supertype legendary))))))
+  ; III — Each opponent loses 1 life for each creature card in that player's graveyard.
+  (chapter 3
+    (together (for-each o (opponents) (lose-life o (count (cards-in o graveyard creature)))))))

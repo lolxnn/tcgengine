@@ -1,0 +1,11 @@
+(card "Kydele, Chosen of Kruphix"
+  (oracle-id "5fca0ce6-e6ba-4319-b3c4-b4d48901e9b4")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; {T}: Add {C} for each card you've drawn this turn.
+  (activated (cost (tap)) (add-mana you {C} :times (this-turn (draws you))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

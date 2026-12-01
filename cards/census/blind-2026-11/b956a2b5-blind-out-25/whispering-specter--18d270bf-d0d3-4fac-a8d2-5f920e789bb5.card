@@ -1,0 +1,17 @@
+(card "Whispering Specter"
+  (oracle-id "18d270bf-d0d3-4fac-a8d2-5f920e789bb5")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes phyrexian specter)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Infect
+  (keyword infect)
+  ; Whenever this creature deals combat damage to a player, you may sacrifice it. If you do, that player discards a card for each poison counter they have.
+  ; (The number of poison counters is counted as the ability resolves, ruling 2011-06-01.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (as paid (pay (cost (sacrifice _ (permanents (is this)))) :by you :optional))
+    (if paid
+      (choose d (cards-in p hand) :by p :count (counters p poison) :hidden)
+      (discard d))))

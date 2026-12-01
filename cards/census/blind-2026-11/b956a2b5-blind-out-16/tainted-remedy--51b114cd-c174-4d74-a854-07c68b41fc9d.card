@@ -1,0 +1,6 @@
+(card "Tainted Remedy"
+  (oracle-id "51b114cd-c174-4d74-a854-07c68b41fc9d")
+  (cost {2}{B})
+  (types enchantment)
+  ; If an opponent would gain life, that player loses that much life instead.
+  (static (replace (gains-life p (opponents) :amount n) (instead (lose-life p n)))))

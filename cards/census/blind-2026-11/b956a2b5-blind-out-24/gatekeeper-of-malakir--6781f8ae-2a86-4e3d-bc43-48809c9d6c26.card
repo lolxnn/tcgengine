@@ -1,0 +1,13 @@
+(card "Gatekeeper of Malakir"
+  (oracle-id "6781f8ae-2a86-4e3d-bc43-48809c9d6c26")
+  (cost {B}{B})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 2 2)
+  ; Kicker {B}
+  (keyword kicker {B})
+  ; When this creature enters, if it was kicked, target player sacrifices a creature of their choice.
+  (triggered (enters _ (is this)) :if (kicked)
+    (target p (players))
+    (choose c (permanents (and creature (controlled-by p))) :by p)
+    (sacrifice c)))

@@ -1,0 +1,21 @@
+(card "Incendiary Command"
+  (oracle-id "d45a4924-daa0-4ac3-afd7-b66f636ce870")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Choose two —
+  (spell
+    (choose-one :count 2
+      ; • Incendiary Command deals 4 damage to target player or planeswalker.
+      (mode
+        (target t (players-or (permanents planeswalker)))
+        (damage this 4 t))
+      ; • Incendiary Command deals 2 damage to each creature.
+      (mode (together (for-each c (permanents creature) (damage this 2 c))))
+      ; • Destroy target nonbasic land.
+      (mode
+        (target l (permanents (and land (not (supertype basic)))))
+        (destroy l))
+      ; • Each player discards all the cards in their hand, then draws that many cards.
+      (mode
+        (as d (discard (cards-in (players) hand)))
+        (each-player p (draw p (count (objects any (and (is d) (owned-by p))))))))))

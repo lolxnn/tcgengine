@@ -1,0 +1,20 @@
+(card "The Spot, Living Portal"
+  (oracle-id "a5dfa7ad-9637-4da8-9ed2-0ac863617d9a")
+  (cost {3}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scientist villain)
+  (pt 4 4)
+  ; When The Spot enters, exile up to one target nonland permanent and up to one target nonland permanent card from a graveyard.
+  (triggered (enters _ (is this))
+    (target a (permanents (not land)) :up-to 1)
+    (target b
+      (cards-in (players)
+        graveyard
+        (and (not land) (or artifact creature enchantment planeswalker battle)))
+      :up-to 1)
+    (exile-linked (union a b)))
+  ; When The Spot dies, put him on the bottom of his owner's library. If you do, return the exiled cards to their owners' hands.
+  (triggered (dies x (is this))
+    (as m (move (new-object x) :to library :position bottom))
+    (if (exists m) (move (linked) :to hand))))

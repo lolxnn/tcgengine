@@ -1,0 +1,6 @@
+(card "Thought Reflection"
+  (oracle-id "692a6833-3014-42f6-b1ad-333bb3292c65")
+  (cost {4}{U}{U}{U})
+  (types enchantment)
+  ; If you would draw a card, draw two cards instead.
+  (static (replace (draws you) (instead (draw you 2)))))

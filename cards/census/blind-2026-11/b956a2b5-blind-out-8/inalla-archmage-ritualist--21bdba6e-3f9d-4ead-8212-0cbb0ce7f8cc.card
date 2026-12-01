@@ -1,0 +1,31 @@
+(card "Inalla, Archmage Ritualist"
+  (oracle-id "21bdba6e-3f9d-4ead-8212-0cbb0ce7f8cc")
+  (cost {2}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 4 5)
+  ; Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in the command zone or on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The token gains haste. Exile it at the beginning of the next end step.
+  ; (603.4: an intervening if, checked again on resolution; a commander that went to the command zone meanwhile is a
+  ; new object and does nothing. The Wizard may have left by resolution: the token copies it as it last existed.
+  ; The {1} is paid at most once. The exile is a delayed trigger, not part of the token.)
+  (triggered (enters x (and (subtype wizard) (not token) (not (is this)) (controlled-by you)))
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (as k (create-token-copy x))
+      (effect :forever (affect k (add-ability (keyword haste))))
+      (delayed (step-begins end) :once (exile k))))
+  (triggered (enters x (and (subtype wizard) (not token) (not (is this)) (controlled-by you)))
+    :zone command
+    :if (holds this (or (in-zone battlefield) (in-zone command)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (as k (create-token-copy x))
+      (effect :forever (affect k (add-ability (keyword haste))))
+      (delayed (step-begins end) :once (exile k))))
+  ; Tap five untapped Wizards you control: Target player loses 7 life.
+  ; (Tapping for a cost isn't {T}: Wizards that just arrived, or Inalla itself, may be tapped, ruling 2017-08-25.)
+  (activated (cost (tap-untapped _ (permanents (and (subtype wizard) (controlled-by you))) :count 5))
+    (target p (players))
+    (lose-life p 7)))

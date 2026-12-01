@@ -1,0 +1,17 @@
+(card "Fiend of the Shadows"
+  (oracle-id "3891a3b6-d8ac-4cd3-b2f6-d6d786e89a67")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire wizard)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, that player exiles a card from their hand. You may play that card for as long as it remains exiled.
+  ; (The damaged player chooses the card; one trigger per player dealt damage. The permission stays if this leaves or changes controllers.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (choose d (cards-in p hand) :by p :hidden)
+    (as e (exile d))
+    (effect :forever (affect e (may-play))))
+  ; Sacrifice a Human: Regenerate this creature.
+  (activated (cost (sacrifice _ (permanents (and (subtype human) (controlled-by you)))))
+    (regenerate this)))

@@ -1,0 +1,24 @@
+(card "Venser, Fervent Forger"
+  (oracle-id "9b1ae6d8-0cf3-4a67-9241-37f4bc5ddbdd")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human sorcerer)
+  (pt 5 3)
+  ; Flash
+  (keyword flash)
+  ; When Venser enters, choose one —
+  ; • Copy target instant or sorcery spell an opponent controls twice. You may choose new targets for the copies.
+  ; • Create two tokens that are copies of target permanent an opponent controls. They gain haste. At the beginning of the next end step, sacrifice them.
+  (triggered (enters _ (is this))
+    (choose-one (mode
+        (target t (spells (and (or instant sorcery) (controlled-by (opponents)))))
+        (as c1 (copy-spell t :by you))
+        (as c2 (copy-spell t :by you))
+        (choose-new-targets c1)
+        (choose-new-targets c2))
+      (mode
+        (target t (permanents (controlled-by (opponents))))
+        (as k (create-token-copy t :count 2))
+        (effect :forever (affect k (add-ability (keyword haste))))
+        (delayed (step-begins end) :once (sacrifice (permanents (and (is k) (controlled-by you)))))))))

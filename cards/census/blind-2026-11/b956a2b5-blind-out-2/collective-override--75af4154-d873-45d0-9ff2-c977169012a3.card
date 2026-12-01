@@ -1,0 +1,13 @@
+(card "Collective Override"
+  (oracle-id "75af4154-d873-45d0-9ff2-c977169012a3")
+  (cost {2}{W}{U})
+  (types instant)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      ; • Create a 1/1 colorless Borg artifact creature token for each attacking creature.
+      (mode
+        (create-tokens (count (permanents (and creature attacking)))
+          (token "Borg" (types artifact creature) (subtypes borg) (pt 1 1))))
+      ; • Draw a card for each attacking creature.
+      (mode (draw you (count (permanents (and creature attacking))))))))

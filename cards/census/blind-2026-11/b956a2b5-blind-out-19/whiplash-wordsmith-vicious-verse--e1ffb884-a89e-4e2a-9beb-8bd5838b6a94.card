@@ -1,0 +1,18 @@
+(card "Whiplash Wordsmith"
+  (oracle-id "e1ffb884-a89e-4e2a-9beb-8bd5838b6a94")
+  (cost {3}{B/R})
+  (types creature)
+  (subtypes vampire sorcerer)
+  (pt 3 3)
+  ; This creature enters prepared.
+  (static (replace (enters _ (is this)) (modify prepared)))
+  ; As long as an opponent was dealt noncombat damage this turn, this creature has flying and haste.
+  (static :if (> (this-turn (dealt-damage :to-player (_ (opponents)) :noncombat)) 0)
+    (affect this (add-ability (keyword flying)) (add-ability (keyword haste))))
+  (prepare-spell "Vicious Verse"
+    (cost {B/R})
+    (types sorcery)
+    ; Vicious Verse deals 1 damage to target opponent.
+    (spell
+      (target t (opponents))
+      (damage this 1 t))))

@@ -1,0 +1,13 @@
+(card "Flesh Allergy"
+  (oracle-id "bd3ce6a2-9efc-4dab-a357-9f2aa0a4c0c6")
+  (cost {2}{B}{B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+  ; Destroy target creature. Its controller loses life equal to the number of creatures that died this turn.
+  ; (Counted as it resolves: tokens, the sacrificed creature and the destroyed one count; the controller is the target's as it was.)
+  (spell
+    (target t creature-permanent)
+    (let p (controller-of t))
+    (destroy t)
+    (lose-life p (this-turn (dies x creature)))))

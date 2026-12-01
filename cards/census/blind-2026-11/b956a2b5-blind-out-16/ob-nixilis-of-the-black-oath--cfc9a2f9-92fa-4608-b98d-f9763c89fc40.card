@@ -1,0 +1,26 @@
+(card "Ob Nixilis of the Black Oath"
+  (oracle-id "cfc9a2f9-92fa-4608-b98d-f9763c89fc40")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes nixilis)
+  (loyalty 3)
+  ; +2: Each opponent loses 1 life. You gain life equal to the life lost this way.
+  (loyalty-ability +2
+    (let before (life-lost-this-turn (opponents)))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you (- (life-lost-this-turn (opponents)) before)))
+  ; −2: Create a 5/5 black Demon creature token with flying. You lose 2 life.
+  (loyalty-ability -2
+    (create-tokens 1
+      (token "Demon" (types creature) (subtypes demon) (colors black) (pt 5 5) (keyword flying)))
+    (lose-life you 2))
+  ; −8: You get an emblem with "{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power."
+  (loyalty-ability -8
+    (create-emblem (emblem "Ob Nixilis Emblem"
+        (activated (cost {1}{B} (sacrifice s (permanents (and creature (controlled-by you)))))
+          (let x (power s))
+          (gain-life you x)
+          (draw you x)))))
+  ; Ob Nixilis of the Black Oath can be your commander.
+  (keyword can-be-your-commander))

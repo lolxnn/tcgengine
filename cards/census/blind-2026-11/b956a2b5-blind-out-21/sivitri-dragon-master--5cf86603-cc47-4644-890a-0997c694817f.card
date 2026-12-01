@@ -1,0 +1,21 @@
+(card "Sivitri, Dragon Master"
+  (oracle-id "5cf86603-cc47-4644-890a-0997c694817f")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sivitri)
+  (loyalty 4)
+  ; +1: Until your next turn, creatures can't attack you or planeswalkers you control unless their controller pays 2 life for each of those creatures.
+  (loyalty-ability +1
+    (effect :until-your-next-turn
+      (affect (permanents creature) (attack-tax you (cost (pay-life 2))))))
+  ; −3: Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.
+  (loyalty-ability -3
+    (search c you library (subtype dragon) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; −7: Destroy all non-Dragon creatures.
+  (loyalty-ability -7 (destroy (permanents (and creature (not (subtype dragon))))))
+  ; Sivitri, Dragon Master can be your commander.
+  (keyword can-be-your-commander))

@@ -1,0 +1,19 @@
+(card "Loki, the Deceiver"
+  (oracle-id "17e45fd8-c924-4b42-87ad-189469a8dd18")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god sorcerer villain)
+  (pt 4 4)
+  ; Whenever Loki attacks, create a tapped and attacking token that's a copy of another target Villain you control, except it isn't legendary and it's an Illusion in addition to its other types. Sacrifice that token at the beginning of the next end step.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and (subtype villain) other (controlled-by you))))
+    (as c
+      (create-token-copy t :except ((remove-supertypes legendary) (add-subtypes illusion)) :tapped
+        :attacking))
+    (delayed (step-begins end) :once (sacrifice c)))
+  ; Whenever one or more Villains you control deal combat damage to a player, draw a card.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype villain) (controlled-by you)))
+        :to-player (_ (players))
+        :combat))
+    (draw you 1)))

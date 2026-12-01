@@ -1,0 +1,15 @@
+(card "Soul-Scar Mage"
+  (oracle-id "009240f3-b7f8-4cbe-a3e9-974da66fb62c")
+  (cost {R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; Prowess
+  (keyword prowess)
+  ; If a source you control would deal noncombat damage to a creature an opponent controls, put that many -1/-1 counters on that creature instead.
+  ; (Not a prevention effect: damage that can't be prevented is still replaced, ruling 2017-04-18.)
+  (static
+    (replace (dealt-damage :source (_ (controlled-by you))
+        :to-object (o (and creature (controlled-by (opponents))))
+        :noncombat :amount n)
+      (instead (put-counters o -1/-1 n)))))

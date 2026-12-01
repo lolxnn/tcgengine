@@ -1,0 +1,15 @@
+(card "Bitterheart Witch"
+  (oracle-id "67466d56-9f28-4bbe-ae54-6fd834581e77")
+  (cost {4}{B})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature dies, you may search your library for a Curse card, put it onto the battlefield attached to target player, then shuffle.
+  (triggered (dies _ (is this))
+    (target p (players))
+    (may :by you
+      (search c you library (subtype curse) 1)
+      (move c :to battlefield :attached-to p)
+      (shuffle you))))

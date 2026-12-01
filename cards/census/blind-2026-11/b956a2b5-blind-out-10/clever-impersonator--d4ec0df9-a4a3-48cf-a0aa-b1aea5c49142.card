@@ -1,0 +1,13 @@
+(card "Clever Impersonator"
+  (oracle-id "d4ec0df9-a4a3-48cf-a0aa-b1aea5c49142")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any nonland permanent on the battlefield.
+  ; (Chosen as it enters, not targeted; a permanent entering at the same time can't be chosen, 614.12.)
+  (static
+    (replace (enters h (is this))
+      (as-enters
+        (choose c (permanents (not land)) :by you :up-to 1)
+        (for-each t c (effect :forever (affect h (copy-of t))))))))

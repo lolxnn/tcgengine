@@ -1,0 +1,30 @@
+(card "Hotheaded Giant"
+  (oracle-id "f90b2cc6-9edb-4666-849a-7c1f6d669daa")
+  (cost {3}{R})
+  (types creature)
+  (subtypes giant warrior)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; This creature enters with two -1/-1 counters on it unless you've cast another red spell this turn.
+  ; (Checked as it enters. If this was cast it is itself one of the red spells cast: ruling 2008-08-01.)
+  (static
+    (replace (enters _ (is this))
+      :if (and (holds this
+          (or (cast-from hand)
+            (cast-from graveyard)
+            (cast-from exile)
+            (cast-from library)
+            (cast-from command)))
+        (< (this-turn (casts _ (color red) :by you)) 2))
+      (modify (with-counters -1/-1 2))))
+  (static
+    (replace (enters _ (is this))
+      :if (and (not (holds this
+            (or (cast-from hand)
+              (cast-from graveyard)
+              (cast-from exile)
+              (cast-from library)
+              (cast-from command))))
+        (< (this-turn (casts _ (color red) :by you)) 1))
+      (modify (with-counters -1/-1 2)))))

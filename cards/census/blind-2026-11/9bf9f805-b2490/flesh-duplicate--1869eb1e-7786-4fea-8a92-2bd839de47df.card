@@ -1,0 +1,17 @@
+(card "Flesh Duplicate"
+  (oracle-id "1869eb1e-7786-4fea-8a92-2bd839de47df")
+  (cost {U}{U})
+  (types creature)
+  (subtypes shapeshifter rebel)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it has vanishing 3 if that creature doesn't have vanishing.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (if (exists c)
+            (if (holds c (has vanishing))
+              (effect :forever (affect this (copy-of c)))
+              :else (effect :forever
+                (affect this (copy-of c :except (add-ability (keyword vanishing 3))))))))))))

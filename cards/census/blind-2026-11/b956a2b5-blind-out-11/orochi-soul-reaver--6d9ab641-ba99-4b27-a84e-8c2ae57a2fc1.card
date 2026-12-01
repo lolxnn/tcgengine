@@ -1,0 +1,16 @@
+(card "Orochi Soul-Reaver"
+  (oracle-id "6d9ab641-ba99-4b27-a84e-8c2ae57a2fc1")
+  (cost {5}{B})
+  (types creature)
+  (subtypes snake ninja rogue)
+  (pt 5 4)
+  ; Ninjutsu {3}{B}
+  (keyword ninjutsu {3}{B})
+  ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token and manifest the top card of that player's library.
+  ; (Once for each player dealt combat damage: 603.2c.)
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
+    (create-treasures 1)
+    (manifest (top-of-library p 1))))

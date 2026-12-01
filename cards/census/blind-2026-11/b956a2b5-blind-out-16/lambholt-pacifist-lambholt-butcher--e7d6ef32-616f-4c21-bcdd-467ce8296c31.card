@@ -1,0 +1,22 @@
+(card "Lambholt Pacifist // Lambholt Butcher"
+  (oracle-id "e7d6ef32-616f-4c21-bcdd-467ce8296c31")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human shaman werewolf)
+  (pt 3 3)
+  ; This creature can't attack unless you control a creature with power 4 or greater.
+  (static
+    (affect this
+      (cant-attack :unless _ (exists (permanents (and creature (controlled-by you) (power >= 4)))))))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Lambholt Butcher"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 4 4)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform
+    ; this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

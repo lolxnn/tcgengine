@@ -1,0 +1,15 @@
+(card "Visage Bandit"
+  (oracle-id "db11596a-6704-427b-aaef-0211e7822127")
+  (cost {3}{U})
+  (types creature)
+  (subtypes shapeshifter rogue)
+  (pt 2 2)
+  ; You may have this creature enter as a copy of a creature you control, except it's a Shapeshifter Rogue in addition to its other types.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and creature (controlled-by you))) :by you)
+          (effect :forever (affect this (copy-of c :except (add-subtypes shapeshifter rogue))))))))
+  ; Plot {2}{U}
+  (keyword plot (cost {2}{U})))

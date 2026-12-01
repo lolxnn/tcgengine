@@ -1,0 +1,15 @@
+(card "Step Between Worlds"
+  (oracle-id "48b43d53-9a8a-47a2-8610-a54d276d7be7")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Each player may shuffle their hand and graveyard into their library. Each player who does draws seven cards. Exile Step Between Worlds.
+  ; (Players decide in turn order first, then those who chose shuffle and draw: ruling 2024-04-12.)
+  (spell
+    (each-player q
+      (may :by q
+        (move (union (cards-in q hand) (cards-in q graveyard)) :to library)
+        (shuffle q)
+        (draw q 7)))
+    (exile this))
+  ; Plot {4}{U}{U}
+  (keyword plot (cost {4}{U}{U})))

@@ -1,0 +1,19 @@
+(card "The Ur-Sphinx"
+  (oracle-id "4a3fdb8e-4699-4bd9-84e6-3cc7fea0e1ef")
+  (cost {6}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes sphinx avatar)
+  (pt 10 10)
+  ; Eminence — As long as The Ur-Sphinx is in the command zone or on the battlefield, other Sphinx spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype sphinx) other (controlled-by you)) 1))
+  (static :zone command (cost-reduction (and spell (subtype sphinx) other (controlled-by you)) 1))
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Sphinxes you control attack, each player mills that many cards. For each player, you may cast a card that player milled this way without paying its mana cost.
+  ; (Lands can't be cast, so only nonland cards are offered; the spells are cast during resolution.)
+  (triggered (one-or-more (attacks _ (and (subtype sphinx) (controlled-by you))) :count n)
+    (as milled (together (for-each p (players) (mill p n))))
+    (for-each p (players)
+      (choose c (objects graveyard (and (is milled) (owned-by p) (not land))) :by you :up-to 1)
+      (for-each k c (play-free k)))))

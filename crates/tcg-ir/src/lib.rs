@@ -12,7 +12,9 @@ mod creature_types;
 mod subtypes;
 pub use creature_types::CREATURE_TYPES;
 pub use subtypes::LAND_TYPES;
+pub mod normal;
 pub mod prog;
+pub use normal::{LAYERS, Layer};
 pub use prog::*;
 
 use alloc::string::String;
@@ -105,7 +107,7 @@ pub const HYBRID_PAIRS: [(u8, u8); 10] =
     [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)];
 
 /// A mana cost (107.4, 202.1).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct ManaCost {
     pub generic: u32,
     /// W U B R G
@@ -299,7 +301,7 @@ impl ManaCost {
 }
 
 /// One card (ir-v2 §4); a double-faced card's back face is `back` (712).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct CardDef {
     pub name: String,
     pub oracle_id: Option<String>,

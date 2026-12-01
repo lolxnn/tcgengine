@@ -1,0 +1,15 @@
+(card "Dune Mover"
+  (oracle-id "38d2176c-1a1e-4030-9c63-e28ba4a69b6d")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian golem)
+  (pt 2 1)
+  ; Toxic 1
+  (keyword toxic 1)
+  ; When this creature enters, you may search your library for a basic land card, reveal it, then shuffle and put that card on top.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library))))

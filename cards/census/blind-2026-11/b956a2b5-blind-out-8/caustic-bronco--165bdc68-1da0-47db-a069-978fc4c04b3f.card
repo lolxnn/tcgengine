@@ -1,0 +1,19 @@
+(card "Caustic Bronco"
+  (oracle-id "165bdc68-1da0-47db-a069-978fc4c04b3f")
+  (cost {1}{B})
+  (types creature)
+  (subtypes snake horse mount)
+  (pt 2 2)
+  ; Whenever this creature attacks, reveal the top card of your library and put it into your hand. You lose life equal to that card's mana value if this creature isn't saddled. Otherwise, each opponent loses that much life.
+  ; (Saddled is judged as the ability resolves, from the creature as it last existed if it has left, ruling 2024-04-12.
+  ; The mana value is read from the card as revealed: no cost is 0, X is 0, a split card is the sum of its halves.)
+  (triggered (attacks _ (is this))
+    (let c (top-of-library you 1))
+    (reveal c)
+    (let n (sum-over q c (mana-value q)))
+    (move c :to hand)
+    (if (was this saddled)
+      (together (for-each o (opponents) (lose-life o n)))
+      :else (lose-life you n)))
+  ; Saddle 3
+  (keyword saddle 3))

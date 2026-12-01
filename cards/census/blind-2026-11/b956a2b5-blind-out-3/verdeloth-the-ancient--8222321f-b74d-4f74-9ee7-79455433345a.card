@@ -1,0 +1,17 @@
+(card "Verdeloth the Ancient"
+  (oracle-id "8222321f-b74d-4f74-9ee7-79455433345a")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk)
+  (pt 4 7)
+  ; Kicker {X}
+  (keyword kicker {X})
+  ; Saproling creatures and other Treefolk creatures get +1/+1.
+  (static
+    (affect (permanents (and creature (or (subtype saproling) (and (subtype treefolk) other))))
+      (modify-pt 1 1)))
+  ; When Verdeloth enters, if it was kicked, create X 1/1 green Saproling creature tokens.
+  (triggered (enters _ (is this)) :if (kicked)
+    (create-tokens x
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))

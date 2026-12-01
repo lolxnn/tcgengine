@@ -1,0 +1,14 @@
+(card "Bloodghast"
+  (oracle-id "e97f9c2b-b41e-4f36-9245-77c0ac125647")
+  (cost {B}{B})
+  (types creature)
+  (subtypes vampire spirit)
+  (pt 2 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; This creature has haste as long as an opponent has 10 or less life.
+  (static :if (some-player q (opponents) (<= (life q) 10))
+    (affect this (add-ability (keyword haste))))
+  ; Landfall — Whenever a land you control enters, you may return this card from your graveyard to the battlefield.
+  (triggered (enters _ (and land (controlled-by you))) :zone graveyard
+    (may :by you (move this :to battlefield))))

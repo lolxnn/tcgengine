@@ -1,0 +1,20 @@
+(card "The Seriema"
+  (oracle-id "a6bcec1f-f515-4e63-9e84-8eb04cc582ff")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; When The Seriema enters, search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (search c you library (and creature (supertype legendary)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying
+  ; Other tapped legendary creatures you control have indestructible.  [5/5]
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 5 5) (add-ability (keyword flying)))
+    (affect (permanents (and creature (supertype legendary) tapped other (controlled-by you)))
+      (add-ability (keyword indestructible)))))

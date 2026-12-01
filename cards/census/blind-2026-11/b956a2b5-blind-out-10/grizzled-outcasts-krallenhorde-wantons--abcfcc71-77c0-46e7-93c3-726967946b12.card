@@ -1,0 +1,17 @@
+(card "Grizzled Outcasts // Krallenhorde Wantons"
+  (oracle-id "abcfcc71-77c0-46e7-93c3-726967946b12")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 4 4)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Krallenhorde Wantons"
+    (types creature)
+    (subtypes werewolf)
+    (colors green)
+    (pt 7 7)
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

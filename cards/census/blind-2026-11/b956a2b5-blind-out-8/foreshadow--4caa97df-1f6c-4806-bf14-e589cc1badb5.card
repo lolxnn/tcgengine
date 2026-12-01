@@ -1,0 +1,13 @@
+(card "Foreshadow"
+  (oracle-id "4caa97df-1f6c-4806-bf14-e589cc1badb5")
+  (cost {1}{U})
+  (types instant)
+  ; Choose a card name, then target opponent mills a card. If a card with the chosen name was milled this way, you draw a card.
+  ; Draw a card at the beginning of the next turn's upkeep.
+  ; (The name is chosen on resolution, ruling 2004-10-04; "milled this way" is a card that actually reached the graveyard.)
+  (spell
+    (target p (opponents))
+    (choose-card-name n :by you)
+    (as m (mill p 1))
+    (if (> (count (objects graveyard (and (is m) (named n)))) 0) (draw you 1))
+    (delayed (step-begins upkeep) :next-turn (draw you 1))))

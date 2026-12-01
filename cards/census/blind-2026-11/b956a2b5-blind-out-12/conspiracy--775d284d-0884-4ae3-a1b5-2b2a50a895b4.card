@@ -1,0 +1,15 @@
+(card "Conspiracy"
+  (oracle-id "775d284d-0884-4ae3-a1b5-2b2a50a895b4")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; As this enchantment enters, choose a creature type.
+  (static
+    (replace (enters _ (is this)) (as-enters (choose-creature-type ct :by you) (remember ct))))
+  ; Creatures you control are the chosen type. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  (static
+    (affect (union (permanents (and creature (controlled-by you)))
+        (spells (and creature (controlled-by you)))
+        (objects any (and creature (owned-by you) (not (in-zone battlefield))))
+        (cards-in you command creature))
+      (no-creature-types)
+      (add-subtype-value (chosen)))))

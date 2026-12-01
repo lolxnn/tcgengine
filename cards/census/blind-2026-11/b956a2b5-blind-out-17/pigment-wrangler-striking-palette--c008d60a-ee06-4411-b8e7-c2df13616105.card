@@ -1,0 +1,18 @@
+(card "Pigment Wrangler // Striking Palette"
+  (oracle-id "c008d60a-ee06-4411-b8e7-c2df13616105")
+  (cost {4}{R})
+  (types creature)
+  (subtypes orc sorcerer)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; This creature enters prepared.
+  (static (replace (enters _ (is this)) (modify prepared)))
+  (prepare-spell "Striking Palette"
+    (cost {R})
+    (types sorcery)
+    ; When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.
+    (spell
+      (delayed (casts s (or instant sorcery) :by you) :once :this-turn
+        (as c (copy-spell s))
+        (choose-new-targets c)))))

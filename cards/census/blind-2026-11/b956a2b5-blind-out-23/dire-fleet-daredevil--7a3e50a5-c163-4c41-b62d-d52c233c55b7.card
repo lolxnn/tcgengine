@@ -1,0 +1,18 @@
+(card "Dire Fleet Daredevil"
+  (oracle-id "7a3e50a5-c163-4c41-b62d-d52c233c55b7")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 1)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, exile target instant or sorcery card from an opponent's graveyard. You may cast it this turn, and mana of any type can be spent to cast that spell. If that spell would be put into a graveyard, exile it instead.
+  ; (The spell is the object the exiled card becomes as it's cast, 400.7; the trigger that finds it resolves before the spell does.)
+  (triggered (enters _ (is this))
+    (target t (cards-in (opponents) graveyard (or instant sorcery)))
+    (as e (exile t))
+    (effect :end-of-turn (affect e (may-cast :from exile) (spend-mana-as any-type)))
+    (for-each c e
+      (delayed (casts s (is (new-object c)) :by you)
+        :once :this-turn
+        (effect :forever (replace (moves h (is s) :from stack :to graveyard) (instead (exile h))))))))

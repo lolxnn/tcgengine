@@ -1,0 +1,12 @@
+(card "Wing Shards"
+  (oracle-id "b302bce5-d7ad-46d8-9dbf-8159e8709b4f")
+  (cost {1}{W}{W})
+  (types instant)
+  ; Target player sacrifices an attacking creature of their choice.
+  ; (It doesn't target the creature: the player chooses on resolution, ruling 2019-06-14.)
+  (spell
+    (target p (players))
+    (choose c (permanents (and creature attacking (controlled-by p))) :by p)
+    (sacrifice c))
+  ; Storm
+  (keyword storm))

@@ -1,0 +1,9 @@
+(card "Foggy Swamp Hunters"
+  (oracle-id "1941cf7a-ad53-4bce-beea-104951619a30")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human ranger ally)
+  (pt 3 4)
+  ; As long as you've drawn two or more cards this turn, this creature has lifelink and menace.
+  (static :if (>= (this-turn (draws you)) 2)
+    (affect this (add-ability (keyword lifelink)) (add-ability (keyword menace)))))

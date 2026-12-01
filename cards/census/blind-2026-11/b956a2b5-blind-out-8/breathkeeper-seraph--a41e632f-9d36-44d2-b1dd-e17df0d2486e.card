@@ -1,0 +1,19 @@
+(card "Breathkeeper Seraph"
+  (oracle-id "a41e632f-9d36-44d2-b1dd-e17df0d2486e")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 4 4)
+  ; Flying, soulbond
+  (keyword flying)
+  (keyword soulbond)
+  ; As long as Breathkeeper Seraph is paired with another creature, each of those creatures has "When this creature dies, you may return it to the battlefield under its owner's control at the beginning of your next upkeep."
+  ; (Each pair member's controller is "you" of its own granted ability. The card is found as the new object it
+  ; became in the graveyard (400.7); the return is chosen when the delayed ability resolves.)
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (triggered (dies x (is this))
+          (let c (new-object x))
+          (delayed (step-begins upkeep :of you)
+            :once
+            (may :by you (move c :to battlefield :under (owner-of c)))))))))

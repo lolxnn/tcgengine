@@ -1,0 +1,13 @@
+(card "Nagao, Bound by Honor"
+  (oracle-id "6207ec81-342a-49e4-ae07-426397eef0ec")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human samurai)
+  (pt 3 3)
+  ; Bushido 1
+  (keyword bushido 1)
+  ; Whenever Nagao attacks, Samurai creatures you control get +1/+1 until end of turn.
+  (triggered (attacks _ (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype samurai) (controlled-by you))) (modify-pt 1 1)))))

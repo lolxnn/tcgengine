@@ -1,0 +1,12 @@
+(card "Etherwrought Page"
+  (oracle-id "f1c87913-9374-41d7-ae70-444d427290b4")
+  (cost {1}{W}{U}{B})
+  (types artifact)
+  ; At the beginning of your upkeep, choose one —
+  ; • You gain 2 life.
+  ; • Surveil 1.
+  ; • Each opponent loses 1 life.
+  (triggered (step-begins upkeep :of you)
+    (choose-one (mode (gain-life you 2))
+      (mode (surveil you 1))
+      (mode (together (for-each p (opponents) (lose-life p 1)))))))

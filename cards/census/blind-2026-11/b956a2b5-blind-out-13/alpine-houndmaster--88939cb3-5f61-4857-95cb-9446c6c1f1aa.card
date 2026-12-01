@@ -1,0 +1,20 @@
+(card "Alpine Houndmaster"
+  (oracle-id "88939cb3-5f61-4857-95cb-9446c6c1f1aa")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; When this creature enters, you may search your library for a card named Alpine Watchdog and/or a card named Igneous Cur, reveal them, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search a you library (name "Alpine Watchdog") 1)
+      (search b you library (name "Igneous Cur") 1)
+      (reveal a)
+      (reveal b)
+      (move a :to hand)
+      (move b :to hand)
+      (shuffle you)))
+  ; Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of other attacking creatures.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and creature attacking other))))
+    (effect :end-of-turn (affect this (modify-pt n 0)))))

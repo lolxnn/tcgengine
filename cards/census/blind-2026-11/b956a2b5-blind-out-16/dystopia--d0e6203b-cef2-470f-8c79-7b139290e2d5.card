@@ -1,0 +1,15 @@
+(card "Dystopia"
+  (oracle-id "d0e6203b-cef2-470f-8c79-7b139290e2d5")
+  (cost {1}{B}{B})
+  (types enchantment)
+  ; Cumulative upkeep—Pay 1 life.
+  ; (702.24a written out: the prelude's keyword takes only a mana cost.)
+  (triggered (step-begins upkeep :of you)
+    (put-counters this age 1)
+    (as paid (pay (cost (pay-life (counters this age))) :by you :optional))
+    (if (not paid) (sacrifice this)))
+  ; At the beginning of each player's upkeep, that player sacrifices a green or white permanent of their choice.
+  (triggered (step-begins upkeep)
+    (let p (active-player))
+    (choose c (permanents (and (or (color green) (color white)) (controlled-by p))) :by p)
+    (sacrifice c)))

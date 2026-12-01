@@ -1,0 +1,17 @@
+(card "Chancellor of the Spires"
+  (oracle-id "e766a7ec-2761-453b-bfba-956de7b5e125")
+  (cost {4}{U}{U}{U})
+  (types creature)
+  (subtypes phyrexian sphinx)
+  (pt 5 7)
+  ; You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent mills seven cards.
+  ; (The first upkeep of the game, whoever's it is; each revealed Chancellor adds its own delayed trigger.)
+  (opening-hand (delayed (step-begins upkeep) :once (together (for-each p (opponents) (mill p 7)))))
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost.
+  ; (Cast as part of the ability's resolution, ignoring type timing; other restrictions and mandatory additional
+  ; costs still apply; if it can't be cast it stays in the graveyard.)
+  (triggered (enters _ (is this))
+    (target t (cards-in (opponents) graveyard (or instant sorcery)))
+    (may :by you (play-free t))))

@@ -1,0 +1,9 @@
+(card "Buried Alive"
+  (oracle-id "8203c621-a1a0-4865-8c9a-0d4064c86107")
+  (cost {2}{B})
+  (types sorcery)
+  ; Search your library for up to three creature cards, put them into your graveyard, then shuffle.
+  (spell
+    (search c you library creature 3)
+    (move c :to graveyard)
+    (shuffle you)))

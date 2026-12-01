@@ -1,0 +1,18 @@
+(card "Spellbook Seeker // Careful Study"
+  (oracle-id "df5e4100-8c83-42d6-af96-1a1ec84a9210")
+  (cost {3}{U})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; This creature enters prepared.
+  (static (replace (enters _ (is this)) (modify prepared)))
+  (prepare-spell "Careful Study"
+    (cost {U})
+    (types sorcery)
+    ; Draw two cards, then discard two cards.
+    (spell
+      (draw you 2)
+      (choose ds (cards-in you hand) :by you :count 2 :hidden)
+      (discard ds))))

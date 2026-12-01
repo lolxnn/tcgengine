@@ -1,0 +1,16 @@
+(card "Phelia, Exuberant Shepherd"
+  (oracle-id "5d86a59a-ba1f-45f7-b829-dca6f9f3e624")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dog)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and (not land) other)) :up-to 1)
+    (as e (exile t))
+    (delayed (step-begins end) :once
+      (as r (move e :to battlefield))
+      (if (exists (permanents (and (is r) (controlled-by you)))) (put-counters this +1/+1 1)))))

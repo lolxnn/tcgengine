@@ -1,0 +1,20 @@
+(card "Astral Drift"
+  (oracle-id "7aa5db50-5057-45fd-bce9-fb4a5e874263")
+  (cost {2}{W})
+  (types enchantment)
+  ; Whenever you cycle this card or cycle another card while this enchantment is on the battlefield, you may exile target creature. If you do, return that card to the battlefield under its owner's control at the beginning of the next end step.
+  ; (Two triggers, one per event: this card from the graveyard, another card from the battlefield.)
+  (triggered (cycles _ (is this)) :zone graveyard
+    (target t creature-permanent)
+    (may :by you
+      (exile t)
+      (let back (new-object t))
+      (delayed (step-begins end) :once (move back :to battlefield))))
+  (triggered (cycles _ (and (owned-by you) other))
+    (target t creature-permanent)
+    (may :by you
+      (exile t)
+      (let back (new-object t))
+      (delayed (step-begins end) :once (move back :to battlefield))))
+  ; Cycling {2}{W}
+  (keyword cycling {2}{W}))

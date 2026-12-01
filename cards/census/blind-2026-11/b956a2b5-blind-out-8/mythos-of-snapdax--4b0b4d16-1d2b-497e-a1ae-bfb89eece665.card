@@ -1,0 +1,29 @@
+(card "Mythos of Snapdax"
+  (oracle-id "4b0b4d16-1d2b-497e-a1ae-bfb89eece665")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest. If {B}{R} was spent to cast this spell, you choose the permanents for each player instead.
+  ; (Choices are made in turn order, each knowing the earlier ones, then everything not chosen is sacrificed at once,
+  ; ruling 2020-04-17. A permanent of several types may be chosen for each; a land with another type can't be
+  ; chosen and isn't sacrificed. Choosing for a player is still bound by what they control: a creature must be
+  ; chosen if there is one. A copy of this spell had no mana spent, so it gets no bonus.)
+  (spell
+    (if (and (>= (mana-spent this black) 1) (>= (mana-spent this red) 1))
+      (together
+        (for-each p (players)
+          (choose a (permanents (and artifact (not land) (controlled-by p))) :by you)
+          (choose c (permanents (and creature (not land) (controlled-by p))) :by you)
+          (choose e (permanents (and enchantment (not land) (controlled-by p))) :by you)
+          (choose w (permanents (and planeswalker (not land) (controlled-by p))) :by you)
+          (sacrifice (permanents (and (not land)
+                (controlled-by p)
+                (not (or (is a) (is c) (is e) (is w))))))))
+      :else (together
+        (for-each p (players)
+          (choose a (permanents (and artifact (not land) (controlled-by p))) :by p)
+          (choose c (permanents (and creature (not land) (controlled-by p))) :by p)
+          (choose e (permanents (and enchantment (not land) (controlled-by p))) :by p)
+          (choose w (permanents (and planeswalker (not land) (controlled-by p))) :by p)
+          (sacrifice (permanents (and (not land)
+                (controlled-by p)
+                (not (or (is a) (is c) (is e) (is w)))))))))))

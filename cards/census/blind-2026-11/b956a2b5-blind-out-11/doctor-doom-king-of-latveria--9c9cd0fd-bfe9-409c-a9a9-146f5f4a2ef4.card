@@ -1,0 +1,16 @@
+(card "Doctor Doom, King of Latveria"
+  (oracle-id "9c9cd0fd-bfe9-409c-a9a9-146f5f4a2ef4")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble villain)
+  (pt 3 3)
+  ; Whenever you discard one or more land cards, each opponent loses 2 life.
+  ; (One trigger for lands discarded at the same time: 603.2c.)
+  (triggered (one-or-more (discarded _ (and land (owned-by you))))
+    (together (for-each p (opponents) (lose-life p 2))))
+  ; At the beginning of combat on your turn, target Villain you control gains menace until end of turn. It connives.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and (subtype villain) (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword menace))))
+    (connive t 1)))

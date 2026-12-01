@@ -1,0 +1,30 @@
+(card "Curse of Opulence"
+  (oracle-id "ba0d3df2-3acf-46d7-8d64-8d67d1579adc")
+  (cost {R})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; Whenever enchanted player is attacked, create a Gold token. Each opponent attacking that player does the same.
+  ; (111.10c: a Gold is a colorless Gold artifact token with "Sacrifice this token: Add one mana of any color."
+  ; Triggers once however many creatures attack that player, not for an attack on its planeswalker,
+  ; rulings 2017-08-25. A player attacks another if they control a creature attacking that player.)
+  (triggered (one-or-more (attacks _ creature :defender (_ (enchanted-player))))
+    (let ep (enchanted-player))
+    (create-tokens 1
+      (token "Gold"
+        (types artifact)
+        (subtypes gold)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G)))))
+    (for-each o (opponents)
+      (if (> (sum-over c (permanents (and creature attacking (controlled-by o)))
+            (* (- 1 (count (except ep (defending-player c))))
+              (- 1 (count (permanents (is (attack-target c)))))))
+          0)
+        (create-tokens 1
+          (token "Gold"
+            (types artifact)
+            (subtypes gold)
+            (activated (cost (sacrifice _ (permanents (is this))))
+              (add-mana you (one-of W U B R G))))
+          :under o)))))

@@ -1,0 +1,21 @@
+(card "Hulking Metamorph"
+  (oracle-id "b2b09dc3-8239-4f3b-91d2-e7cbbdc062f7")
+  (cost {9})
+  (types artifact creature)
+  (subtypes shapeshifter)
+  (pt 7 7)
+  ; Prototype {2}{U}{U} — 3/3
+  (prototype {2}{U}{U} 3 3)
+  ; You may have this creature enter as a copy of an artifact or creature you control, except it's an artifact creature in addition to its other types, and its power and toughness are equal to this creature's power and toughness.
+  ; (Prototyped, this is a 3/3 with mana value 4, else a 7/7 with mana value 9; the exception's
+  ; numbers must be literals, 707.9b.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and (or artifact creature) (controlled-by you))) :by you)
+          (if (holds this (mana-value = 4))
+            (effect :forever
+              (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 3 3))))
+            :else (effect :forever
+              (affect this (copy-of c :except (add-types artifact creature) (set-base-pt 7 7))))))))))

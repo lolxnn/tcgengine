@@ -1,0 +1,15 @@
+(card "Chancellor of the Dross"
+  (oracle-id "8ce2a750-1137-4f8d-803c-9aac30db4193")
+  (cost {4}{B}{B}{B})
+  (types creature)
+  (subtypes phyrexian vampire)
+  (pt 6 6)
+  ; You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, each opponent loses 3 life, then you gain life equal to the life lost this way.
+  (opening-hand
+    (delayed (step-begins upkeep) :once
+      (let before (sum-over p (opponents) (life p)))
+      (together (for-each p (opponents) (lose-life p 3)))
+      (gain-life you (- before (sum-over p (opponents) (life p))))))
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink))

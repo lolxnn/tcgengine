@@ -1,0 +1,20 @@
+(card "Alpine Guide"
+  (oracle-id "55b12241-2495-45e6-b618-3746d5521291")
+  (cost {2}{R})
+  (supertypes snow)
+  (types creature)
+  (subtypes human scout)
+  (pt 3 3)
+  ; When this creature enters, you may search your library for a Mountain card, put that card onto the battlefield tapped, then shuffle.
+  ; (Declining to search means no shuffle; searching and finding nothing still shuffles.)
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (subtype mountain) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; When this creature leaves the battlefield, sacrifice a Mountain.
+  (triggered (moves _ (is this) :from battlefield)
+    (choose m (permanents (and (subtype mountain) (controlled-by you))) :by you)
+    (sacrifice m)))

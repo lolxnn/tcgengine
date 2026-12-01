@@ -1,0 +1,14 @@
+(card "Phyrexian Metamorph"
+  (oracle-id "340bbe8b-e987-4c3e-ab4e-9dee63e57d4f")
+  (cost {3}{U/P})
+  (types artifact creature)
+  (subtypes phyrexian shapeshifter)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any artifact or creature on the battlefield, except it's an artifact in addition to its other types.
+  ; (Chosen among permanents already on the battlefield, so not itself or anything entering with it: ruling.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (or artifact creature)) :by you)
+          (effect :forever (affect this (copy-of c :except (add-types artifact)))))))))

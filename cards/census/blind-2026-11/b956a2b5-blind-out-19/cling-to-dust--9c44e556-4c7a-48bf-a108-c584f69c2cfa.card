@@ -1,0 +1,11 @@
+(card "Cling to Dust"
+  (oracle-id "9c44e556-4c7a-48bf-a108-c584f69c2cfa")
+  (cost {B})
+  (types instant)
+  ; Exile target card from a graveyard. If it was a creature card, you gain 3 life. Otherwise, you draw a card.
+  (spell
+    (target t (cards-in (players) graveyard))
+    (exile t)
+    (if (was t creature) (gain-life you 3) :else (draw you 1)))
+  ; Escape—{3}{B}, Exile five other cards from your graveyard.
+  (keyword escape (cost {3}{B} (exile-from _ (cards-in you graveyard (not (is this))) :count 5))))

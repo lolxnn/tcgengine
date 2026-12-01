@@ -1,0 +1,14 @@
+(card "Ludevic, Necro-Alchemist"
+  (oracle-id "3b9d587c-39d2-44a2-9802-e4217ed389c0")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.
+  ; (Ruling: not an intervening if; checked only as the ability resolves.)
+  (triggered (step-begins end)
+    (let p (active-player))
+    (if (> (this-turn (loses-life (opponents))) 0) (may :by p (draw p 1))))
+  ; Partner
+  (keyword partner))

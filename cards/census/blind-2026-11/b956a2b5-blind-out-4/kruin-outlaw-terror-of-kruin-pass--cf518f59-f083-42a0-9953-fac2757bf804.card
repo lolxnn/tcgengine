@@ -1,0 +1,25 @@
+(card "Kruin Outlaw // Terror of Kruin Pass"
+  (oracle-id "cf518f59-f083-42a0-9953-fac2757bf804")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human rogue werewolf)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Terror of Kruin Pass"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 3 3)
+    ; Double strike
+    (keyword double-strike)
+    ; Werewolves you control have menace.
+    (static
+      (affect (permanents (and (subtype werewolf) (controlled-by you)))
+        (add-ability (keyword menace))))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

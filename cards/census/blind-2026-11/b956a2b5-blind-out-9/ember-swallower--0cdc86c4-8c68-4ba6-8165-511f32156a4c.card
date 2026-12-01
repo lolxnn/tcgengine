@@ -1,0 +1,14 @@
+(card "Ember Swallower"
+  (oracle-id "0cdc86c4-8c68-4ba6-8165-511f32156a4c")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 4 5)
+  ; {5}{R}{R}: Monstrosity 3.
+  (activated (cost {5}{R}{R}) (monstrosity 3))
+  ; When this creature becomes monstrous, each player sacrifices three lands of their choice.
+  (triggered (performs _ (is this) :action monstrosity)
+    (together
+      (for-each p (players)
+        (choose l (permanents (and land (controlled-by p))) :by p :count 3)
+        (sacrifice l)))))

@@ -1,0 +1,9 @@
+(card "Recalibrate"
+  (oracle-id "e6331b3a-81a8-48e8-8a28-237d381f9062")
+  (cost {1}{U})
+  (types instant)
+  ; Return target creature to its owner's hand. If you've discarded a card this turn, draw a card.
+  (spell
+    (target t creature-permanent)
+    (move t :to hand)
+    (if (> (this-turn (discarded _ (owned-by you))) 0) (draw you 1))))

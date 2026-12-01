@@ -1,0 +1,9 @@
+(card "Armory Mice"
+  (oracle-id "68f7d1bf-48c7-483e-b17f-a60008854b46")
+  (cost {1}{W})
+  (types creature)
+  (subtypes mouse)
+  (pt 3 1)
+  ; Celebration — This creature gets +0/+2 as long as two or more nonland permanents entered the battlefield under your control this turn.
+  (static :if (>= (this-turn (enters _ (and (not land) (controlled-by you)))) 2)
+    (affect this (modify-pt 0 2))))

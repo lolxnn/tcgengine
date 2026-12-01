@@ -1,0 +1,15 @@
+(card "Mirage Phalanx"
+  (oracle-id "d18dfca7-2947-4308-a9ef-501e1b4843f4")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as Mirage Phalanx is paired with another creature, each of those creatures has "At the beginning of combat on your turn, create a token that's a copy of this creature, except it has haste and loses soulbond. Exile it at end of combat."
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (triggered (step-begins beginning-of-combat :of you)
+          (as c
+            (create-token-copy this :except ((add-ability (keyword haste)) (lose-ability soulbond))))
+          (delayed (step-begins end-of-combat) :once (exile c)))))))

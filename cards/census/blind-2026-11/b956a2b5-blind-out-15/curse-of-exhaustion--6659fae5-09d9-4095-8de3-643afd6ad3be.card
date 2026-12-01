@@ -1,0 +1,9 @@
+(card "Curse of Exhaustion"
+  (oracle-id "6659fae5-09d9-4095-8de3-643afd6ad3be")
+  (cost {2}{W}{W})
+  (types enchantment)
+  (subtypes aura curse)
+  (enchant player)
+  ; Enchanted player can't cast more than one spell each turn.
+  (static :if (>= (this-turn (casts _ any :by (enchanted-player))) 1)
+    (affect (enchanted-player) (cant-cast))))

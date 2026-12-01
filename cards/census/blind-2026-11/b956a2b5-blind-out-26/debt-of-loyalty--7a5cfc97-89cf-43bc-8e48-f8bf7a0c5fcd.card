@@ -1,0 +1,15 @@
+(card "Debt of Loyalty"
+  (oracle-id "7a5cfc97-89cf-43bc-8e48-f8bf7a0c5fcd")
+  (cost {1}{W}{W})
+  (types instant)
+  ; Regenerate target creature. You gain control of that creature if it regenerates this way.
+  ; (A regeneration shield, 701.19a, whose replacement also gives you control with no duration.)
+  (spell
+    (target t creature-permanent)
+    (effect (:next-time :this-turn)
+      (replace (destroyed d (is t))
+        (instead
+          (remove-damage d)
+          (tap d)
+          (remove-from-combat d)
+          (effect :forever (affect d (control you))))))))

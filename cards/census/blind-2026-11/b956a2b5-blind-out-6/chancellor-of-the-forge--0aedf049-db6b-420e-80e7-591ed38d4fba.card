@@ -1,0 +1,26 @@
+(card "Chancellor of the Forge"
+  (oracle-id "0aedf049-db6b-420e-80e7-591ed38d4fba")
+  (cost {4}{R}{R}{R})
+  (types creature)
+  (subtypes phyrexian giant)
+  (pt 5 5)
+  ; You may reveal this card from your opening hand. If you do, at the beginning of the first upkeep, create a 1/1 red Phyrexian Goblin creature token with haste.
+  (opening-hand
+    (delayed (step-begins upkeep)
+      :once
+      (create-tokens 1
+        (token "Phyrexian Goblin"
+          (types creature)
+          (subtypes phyrexian goblin)
+          (colors red)
+          (pt 1 1)
+          (keyword haste)))))
+  ; When this creature enters, create X 1/1 red Phyrexian Goblin creature tokens with haste, where X is the number of creatures you control.
+  (triggered (enters _ (is this))
+    (create-tokens (count (permanents (and creature (controlled-by you))))
+      (token "Phyrexian Goblin"
+        (types creature)
+        (subtypes phyrexian goblin)
+        (colors red)
+        (pt 1 1)
+        (keyword haste)))))

@@ -1,0 +1,11 @@
+(card "Chandra's Spitfire"
+  (oracle-id "5a0eb270-b142-45da-87a2-2f1c4e25db17")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever an opponent is dealt noncombat damage, this creature gets +3/+0 until end of turn.
+  (triggered (dealt-damage :to-player (_ (opponents)) :noncombat)
+    (effect :end-of-turn (affect this (modify-pt 3 0)))))

@@ -1,0 +1,21 @@
+(card "The Sea Devils"
+  (oracle-id "09d7a2d5-9e6e-4d84-8f97-c36b11ccc6fb")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; I, II — Create a 2/2 green Alien Salamander creature token with islandwalk.
+  (chapter 1 2
+    (create-tokens 1
+      (token "Alien Salamander"
+        (types creature)
+        (subtypes alien salamander)
+        (colors green)
+        (pt 2 2)
+        (keyword islandwalk))))
+  ; III — Until end of turn, whenever a Salamander deals combat damage to a player, it deals that much damage to target creature that player controls.
+  (chapter 3
+    (delayed (dealt-damage :source (s (subtype salamander)) :to-player (p (players)) :combat
+        :amount n)
+      :this-turn
+      (target t (permanents (and creature (controlled-by p))))
+      (damage s n t))))

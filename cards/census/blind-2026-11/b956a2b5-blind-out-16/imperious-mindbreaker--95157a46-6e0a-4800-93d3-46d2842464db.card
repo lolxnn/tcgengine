@@ -1,0 +1,14 @@
+(card "Imperious Mindbreaker"
+  (oracle-id "95157a46-6e0a-4800-93d3-46d2842464db")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; Soulbond
+  (keyword soulbond)
+  ; As long as Imperious Mindbreaker is paired with another creature, each of those creatures has "Whenever this creature attacks, each opponent mills cards equal to its toughness."
+  (static
+    (affect (union (permanents (and (is this) paired)) (paired-with this))
+      (add-ability (triggered (attacks _ (is this))
+          (let n (toughness this))
+          (together (for-each p (opponents) (mill p n))))))))

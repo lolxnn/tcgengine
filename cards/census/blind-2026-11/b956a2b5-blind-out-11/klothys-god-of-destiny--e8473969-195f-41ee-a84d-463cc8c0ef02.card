@@ -1,0 +1,19 @@
+(card "Klothys, God of Destiny"
+  (oracle-id "e8473969-195f-41ee-a84d-463cc8c0ef02")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 4 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to red and green is less than seven, Klothys isn't a creature.
+  (static :if (< (devotion you red green) 7) (affect this (remove-types creature)))
+  ; At the beginning of your first main phase, exile target card from a graveyard. If it was a land card, add {R} or {G}. Otherwise, you gain 2 life and Klothys deals 2 damage to each opponent.
+  (triggered (step-begins precombat-main :of you)
+    (target t (objects graveyard any))
+    (exile t)
+    (if (was t land)
+      (add-mana you (one-of R G))
+      :else (gain-life you 2)
+      (together (for-each p (opponents) (damage this 2 p))))))

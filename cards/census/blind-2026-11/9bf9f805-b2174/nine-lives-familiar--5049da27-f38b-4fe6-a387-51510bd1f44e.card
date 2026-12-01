@@ -1,0 +1,17 @@
+(card "Nine-Lives Familiar"
+  (oracle-id "5049da27-f38b-4fe6-a387-51510bd1f44e")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes cat)
+  (pt 1 1)
+  ; This creature enters with eight revival counters on it if you cast it.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3.)
+  (static
+    (replace (enters _ (and (is this) (not token)) :from stack) (modify (with-counters revival 8))))
+  ; When this creature dies, if it had a revival counter on it, return it to the battlefield with one fewer revival counter on it at the beginning of the next end step.
+  (triggered (dies x (is this)) :if (> (counters x revival) 0)
+    (let n (- (counters x revival) 1))
+    (let card (new-object x))
+    (delayed (step-begins end)
+      :once
+      (if (holds card (in-zone graveyard)) (move card :to battlefield :with-counters revival n)))))

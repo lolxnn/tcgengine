@@ -1,0 +1,17 @@
+(card "Shirei, Shizo's Caretaker"
+  (oracle-id "7b5c3d28-6d8b-488b-b088-567b24faadc7")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Whenever a creature with power 1 or less is put into your graveyard from the battlefield, you may return that card to the battlefield at the beginning of the next end step if Shirei is still on the battlefield.
+  ; (Power as it last existed on the battlefield; the card returns only if Shirei is the same object
+  ; and the card is still in the graveyard then, 400.7.)
+  (triggered (moves x (and creature (power <= 1) (owned-by you)) :from battlefield :to graveyard)
+    (let s this)
+    (let card (new-object x))
+    (delayed (step-begins end)
+      :once
+      (if (and (holds s (in-zone battlefield)) (holds card (in-zone graveyard)))
+        (may :by you (move card :to battlefield))))))

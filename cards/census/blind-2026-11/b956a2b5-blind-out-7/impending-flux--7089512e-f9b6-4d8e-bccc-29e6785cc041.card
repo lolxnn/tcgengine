@@ -1,0 +1,13 @@
+(card "Impending Flux"
+  (oracle-id "7089512e-f9b6-4d8e-bccc-29e6785cc041")
+  (cost {2}{R})
+  (types sorcery)
+  ; Paradox — Impending Flux deals X damage to each opponent and each creature they control, where X is 1 plus the number of spells you've cast from anywhere other than your hand this turn.
+  ; (It counts itself if cast from elsewhere; copies that weren't cast don't count.)
+  (spell
+    (let x (+ 1 (this-turn (casts _ (not (cast-from hand)) :by you))))
+    (together
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this x c))
+      (for-each p (opponents) (damage this x p))))
+  ; Foretell {1}{R}{R}
+  (keyword foretell (cost {1}{R}{R})))

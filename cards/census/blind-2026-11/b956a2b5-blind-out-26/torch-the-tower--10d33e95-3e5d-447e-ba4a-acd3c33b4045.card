@@ -1,0 +1,17 @@
+(card "Torch the Tower"
+  (oracle-id "10d33e95-3e5d-447e-ba4a-acd3c33b4045")
+  (cost {R})
+  (types instant)
+  ; Bargain
+  (keyword bargain)
+  ; Torch the Tower deals 2 damage to target creature or planeswalker. If this spell was bargained, instead it deals 3 damage to that permanent and you scry 1.
+  ; If a permanent dealt damage by Torch the Tower would die this turn, exile it instead.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (if (holds this (cast-via bargain))
+      (damage this 3 t)
+      (scry you 1)
+      :else (damage this 2 t))
+    (if (holds t (dealt-damage-by this))
+      (effect :end-of-turn
+        (replace (moves h (is t) :from battlefield :to graveyard) (instead (exile h)))))))

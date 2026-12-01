@@ -1,0 +1,15 @@
+(card "Ephara, God of the Polis"
+  (oracle-id "5968ecb5-5728-429f-9324-0c108820ebe8")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 6 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to white and blue is less than seven, Ephara isn't a creature.
+  (static :if (< (devotion you white blue) 7) (affect this (remove-types creature)))
+  ; At the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.
+  (triggered (step-begins upkeep)
+    :if (> (last-turn (enters _ (and creature other (controlled-by you)))) 0)
+    (draw you 1)))

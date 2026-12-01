@@ -1,0 +1,14 @@
+(card "Living End"
+  (oracle-id "3939fbe0-3be4-41ef-828d-c93f2cb33b4f")
+  (types sorcery)
+  (colors black)
+  ; Suspend 3—{2}{B}{B}
+  (keyword suspend 3 (cost {2}{B}{B}))
+  ; Each player exiles all creature cards from their graveyard, then sacrifices all creatures they
+  ; control, then puts all cards they exiled this way onto the battlefield.
+  ; (Three steps, each simultaneous for all players, ruling 2021-03-19. Only the cards actually exiled
+  ; in the first step return; each player puts their own cards (all owned by them) onto the battlefield.)
+  (spell
+    (as ex (exile (objects graveyard creature)))
+    (sacrifice (permanents creature))
+    (together (for-each c ex (move c :to battlefield :under (owner-of c))))))

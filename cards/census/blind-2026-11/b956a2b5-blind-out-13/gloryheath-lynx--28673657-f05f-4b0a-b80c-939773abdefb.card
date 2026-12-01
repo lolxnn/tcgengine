@@ -1,0 +1,16 @@
+(card "Gloryheath Lynx"
+  (oracle-id "28673657-f05f-4b0a-b80c-939773abdefb")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat mount)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever this creature attacks while saddled, search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
+  (triggered (attacks _ (and (is this) saddled))
+    (search c you library (and (supertype basic) (subtype plains)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; Saddle 2
+  (keyword saddle 2))

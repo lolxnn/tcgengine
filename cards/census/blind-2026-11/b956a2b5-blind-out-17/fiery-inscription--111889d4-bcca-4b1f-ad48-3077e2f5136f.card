@@ -1,0 +1,9 @@
+(card "Fiery Inscription"
+  (oracle-id "111889d4-bcca-4b1f-ad48-3077e2f5136f")
+  (cost {2}{R})
+  (types enchantment)
+  ; When this enchantment enters, the Ring tempts you.
+  (triggered (enters _ (is this)) (the-ring-tempts-you))
+  ; Whenever you cast an instant or sorcery spell, this enchantment deals 2 damage to each opponent.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (together (for-each p (opponents) (damage this 2 p)))))

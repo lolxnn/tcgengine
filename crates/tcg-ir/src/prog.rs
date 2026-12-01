@@ -57,7 +57,7 @@ pub fn binds_of(parts: &[CostPart]) -> impl Iterator<Item = Bind> + '_ {
 }
 
 /// ir-v2 §6.2
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum BindKind {
     /// Targets, choices, selections: object references subject to 400.7, read through LKI after
     /// they leave (608.2h).
@@ -69,7 +69,7 @@ pub enum BindKind {
 }
 
 /// Zones a selector can range over (400.1).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum ZoneName {
     Library,
     Hand,
@@ -81,7 +81,7 @@ pub enum ZoneName {
     Command,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Cmp {
     Lt,
     Le,
@@ -91,7 +91,7 @@ pub enum Cmp {
 }
 
 /// A predicate over one object, with an implicit subject (ir-v2 §7.4).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Pred {
     Any,
     Type(CardType),
@@ -214,7 +214,7 @@ pub enum Pred {
 }
 
 /// An expression (ir-v2 §7). Typing is checked by the compiler.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Expr {
     /// A predicate as a value: only as a keyword's argument (`Pred::Param` reads it).
     PredLit(Box<Pred>),
@@ -449,7 +449,7 @@ pub enum Expr {
 }
 
 /// Where a moved object goes in its new zone.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Place {
     Top,
     Bottom,
@@ -459,7 +459,7 @@ pub enum Place {
 
 /// Why a move happens, when the CR distinguishes it (v0.5 §5.3.1: keyword actions are lowered to
 /// moves with their cause).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum MoveCause {
     Effect,
     /// 701.13
@@ -467,7 +467,7 @@ pub enum MoveCause {
 }
 
 /// Mana an effect adds (106).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum ManaSpec {
     Exactly(ManaCost),
     /// One mana of any one of these colors (W U B R G as indices 0..5); chosen on resolution.
@@ -490,7 +490,7 @@ pub enum ManaSpec {
 }
 
 /// ir-v2 §6.3: core verbs, one event kind each.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Verb {
     Move {
         objs: Expr,
@@ -754,7 +754,7 @@ pub enum Verb {
 }
 
 /// How many objects a choice takes.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Count {
     /// Exactly n, or all of them if fewer exist (609.3).
     Exactly(Expr),
@@ -763,7 +763,7 @@ pub enum Count {
 }
 
 /// ir-v2 §6.1
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Stmt {
     Let {
         bind: Bind,
@@ -896,7 +896,7 @@ pub enum Stmt {
 }
 
 /// One component of a cost (ir-v2 §10).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum CostPart {
     /// {T} (107.5)
     Tap,
@@ -984,14 +984,14 @@ pub enum CostPart {
     Given(Expr),
 }
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default)]
 pub struct Cost {
     pub mana: Option<ManaCost>,
     pub parts: Vec<CostPart>,
 }
 
 /// A target (115): one object or player from `from`.
-#[derive(Clone, PartialEq, Eq, Hash)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Target {
     pub bind: Bind,
     pub from: Expr,
@@ -1027,7 +1027,7 @@ pub struct Target {
 }
 
 /// What is done with objects chosen (the statement after a `choose`), for the question's words.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Purpose {
     Discard,
     Sacrifice,
@@ -1042,7 +1042,7 @@ pub enum Purpose {
 
 /// What a total of chosen objects adds up ("with total mana value 6 or less", "with total power 4
 /// or less"; 107.1b: a negative power counts as it is).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum TotalOf {
     ManaValue,
     Power,
@@ -1086,7 +1086,7 @@ impl Ability {
 }
 
 /// Domains of `choose-value` (v0.5 §5.10).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum ValueDomain {
     /// W U B R G = 0..5 (105.1).
     Color,
@@ -1109,7 +1109,7 @@ pub const PERMANENT_TYPES: [CardType; 6] = [
 ];
 
 /// What is chosen as the ability is put on the stack (ir-v2 §5.1).
-#[derive(Clone, PartialEq, Eq, Hash, Default)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct Header {
     pub targets: Vec<Target>,
     pub additional_cost: Option<Cost>,
@@ -1178,7 +1178,7 @@ impl core::fmt::Debug for Header {
 }
 
 /// A compiled program: the header, the body, and the kind of each binding slot.
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default)]
 pub struct Program {
     pub header: Header,
     pub body: Vec<Stmt>,
@@ -1186,7 +1186,7 @@ pub struct Program {
 }
 
 /// Activation options (ir-v2 §5.2).
-#[derive(Clone, PartialEq, Eq, Hash, Default)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct ActivationOpts {
     /// Activate only as a sorcery (602.5d).
     pub sorcery: bool,
@@ -1238,7 +1238,7 @@ impl core::fmt::Debug for ActivationOpts {
 }
 
 /// ir-v2 §5: K2 kinds.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Ability {
     Spell(Program),
     /// 103.6b: "You may reveal this card from your opening hand. If you do, …": offered once the
@@ -1281,7 +1281,7 @@ pub enum Ability {
 // K3: static abilities, keywords, rules (ir-v2 §5, §8, §11)
 
 /// Which abilities a grant by query takes (113.3).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum AbilityKind {
     Activated,
     Triggered,
@@ -1294,7 +1294,7 @@ pub type ColorIndex = u8;
 
 /// A characteristic or legality modification (ir-v2 §8.2, §8.4). The layer is derived from the
 /// variant (613.1), never authored.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Mod {
     /// Layer 1 (707.2): become a copy of an object's copiable values, with exceptions that are
     /// part of the copiable values (707.9b).
@@ -1543,7 +1543,7 @@ pub enum Mod {
 }
 
 /// The event kinds a pattern can name (v0.5 §5.3.1). K4: the replaceable kinds so far.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum EventKind {
     Draw,
     Move,
@@ -1606,14 +1606,14 @@ pub enum EventKind {
 }
 
 /// A phase an effect adds to a turn (500.8).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum PhaseName {
     Combat,
     Main,
 }
 
 /// Steps (500.1), for `step-begins` patterns.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum StepName {
     Untap,
     Upkeep,
@@ -1630,7 +1630,7 @@ pub enum StepName {
 }
 
 /// Options of a triggered ability (ir-v2 §9; v0.5 §5.6).
-#[derive(Clone, PartialEq, Eq, Hash, Default)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct TriggerOpts {
     /// "Whenever one or more …": once per batch with a match (`PerBatch`).
     pub per_batch: bool,
@@ -1701,7 +1701,7 @@ impl core::fmt::Debug for TriggerOpts {
 }
 
 /// What a trigger modifier does (603.2d, S1).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum TriggerAction {
     /// Matching events don't cause abilities to trigger.
     Suppress,
@@ -1710,7 +1710,7 @@ pub enum TriggerAction {
 }
 
 /// The cause a `Move` pattern requires (keyword actions lowered to moves, v0.5 §5.3.1).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum PatCause {
     /// 508.3b: an attack on a player's planeswalkers counts as attacking that player too ("attacks
     /// you or a planeswalker you control"); on `attacks` patterns with a defender.
@@ -1743,7 +1743,7 @@ pub enum PatCause {
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
 /// Unset parts match anything.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct EventPattern {
     pub kind: EventKind,
     /// The object: the one moving; a damaged permanent.
@@ -1803,7 +1803,7 @@ impl EventPattern {
 }
 
 /// A rewrite of one field of the matched event (614.1).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Change {
     /// A `Move` goes to this zone instead.
     To(ZoneName, Place),
@@ -1824,7 +1824,7 @@ pub enum Change {
 }
 
 /// What a replacement or prevention effect does (614, 615).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum ReplaceAction {
     Modify(Vec<Change>),
     /// 614.1a: the event doesn't happen; this program runs instead.
@@ -1840,7 +1840,7 @@ pub enum ReplaceAction {
 }
 
 /// A rule template (ir-v2 §8; v0.5 §5.5.1).
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Rule {
     /// Apply each mod to every object or player in the set (`It` names each one).
     Affect { set: Expr, mods: Vec<Mod> },
@@ -1870,7 +1870,7 @@ pub enum Rule {
 }
 
 /// Where and when a static ability functions (113.6, 611.3).
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Default)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default)]
 pub struct StaticOpts {
     /// `None`: the battlefield for permanents, the stack for spells (113.6).
     pub zone: Option<ZoneName>,
@@ -1883,7 +1883,7 @@ pub struct StaticOpts {
 }
 
 /// Durations of recorded effects (ir-v2 §8.6). K3: end of turn and forever.
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub enum Duration {
     EndOfTurn,
     Forever,

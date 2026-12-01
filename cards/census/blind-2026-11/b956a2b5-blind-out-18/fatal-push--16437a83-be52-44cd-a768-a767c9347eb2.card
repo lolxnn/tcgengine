@@ -1,0 +1,11 @@
+(card "Fatal Push"
+  (oracle-id "16437a83-be52-44cd-a768-a767c9347eb2")
+  (cost {B})
+  (types instant)
+  ; Destroy target creature if it has mana value 2 or less.
+  ; Revolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.
+  (spell
+    (target t creature-permanent)
+    (if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
+      (if (<= (mana-value t) 4) (destroy t))
+      :else (if (<= (mana-value t) 2) (destroy t)))))

@@ -1,0 +1,13 @@
+(card "Wildfire Cerberus"
+  (oracle-id "2e6be9ad-d726-4598-92a7-1ba7eda317a5")
+  (cost {4}{R})
+  (types creature)
+  (subtypes dog)
+  (pt 4 3)
+  ; {5}{R}{R}: Monstrosity 1.
+  (activated (cost {5}{R}{R}) (monstrosity 1))
+  ; When this creature becomes monstrous, it deals 2 damage to each opponent and each creature they control.
+  (triggered (performs _ (is this) :action monstrosity)
+    (together
+      (for-each o (opponents) (damage this 2 o))
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 2 c)))))

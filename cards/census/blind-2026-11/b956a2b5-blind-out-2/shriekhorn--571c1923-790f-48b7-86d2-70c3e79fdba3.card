@@ -1,0 +1,10 @@
+(card "Shriekhorn"
+  (oracle-id "571c1923-790f-48b7-86d2-70c3e79fdba3")
+  (cost {1})
+  (types artifact)
+  ; This artifact enters with three charge counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters charge 3))))
+  ; {T}, Remove a charge counter from this artifact: Target player mills two cards.
+  (activated (cost (tap) (remove-counters charge 1))
+    (target p (players))
+    (mill p 2)))

@@ -1,0 +1,12 @@
+(card "Viridian Emissary"
+  (oracle-id "c93bce5a-48cc-4dc5-930b-1e084c2bae7d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes phyrexian elf scout)
+  (pt 2 1)
+  ; When this creature dies, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (dies _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

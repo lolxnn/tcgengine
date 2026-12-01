@@ -1,0 +1,9 @@
+(card "Mind Rot"
+  (oracle-id "ad44cf74-b717-48fb-9fa2-77512024d76a")
+  (cost {2}{B})
+  (types sorcery)
+  ; Target player discards two cards.
+  (spell
+    (target t (players))
+    (choose d (cards-in t hand) :by t :count 2 :hidden)
+    (discard d)))

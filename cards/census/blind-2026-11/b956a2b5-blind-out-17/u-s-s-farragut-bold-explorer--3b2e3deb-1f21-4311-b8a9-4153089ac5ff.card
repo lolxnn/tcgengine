@@ -1,0 +1,20 @@
+(card "U.S.S. Farragut, Bold Explorer"
+  (oracle-id "3b2e3deb-1f21-4311-b8a9-4153089ac5ff")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Landfall — Whenever a land you control enters, you may put a creature card from your hand onto the battlefield. That creature gains haste. At the beginning of the next end step, put it on the bottom of your library. When you do, draw a card.
+  (triggered (enters _ (and land (controlled-by you)))
+    (may :by you
+      (choose c (cards-in you hand creature) :by you)
+      (as e (move c :to battlefield))
+      (effect :forever (affect e (add-ability (keyword haste))))
+      (delayed (step-begins end) :once
+        (as b (move e :to library :position bottom))
+        (if (exists (objects library (is b))) (reflexive (draw you 1))))))
+  ; Station
+  (keyword station)
+  ; 7+ | Flying [4/4] (722.2b: an artifact creature with base power and toughness 4/4)
+  (static :if (>= (counters this charge) 7)
+    (affect this (add-types creature) (set-base-pt 4 4) (add-ability (keyword flying)))))

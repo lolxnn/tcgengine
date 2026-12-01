@@ -1,0 +1,25 @@
+(card "Mishra's Command"
+  (oracle-id "25434ea3-bcfa-4dae-a16e-10ab87ce32af")
+  (cost {X}{R})
+  (types sorcery)
+  ; Choose two —
+  ; • Choose target player. They may discard up to X cards. Then they draw a card for each card discarded this way.
+  ; • This spell deals X damage to target creature.
+  ; • This spell deals X damage to target planeswalker.
+  ; • Target creature gets +X/+0 and gains haste until end of turn.
+  (spell
+    (choose-one :count 2
+      (mode
+        (target p (players))
+        (choose d (cards-in p hand) :by p :up-to x :hidden)
+        (as ds (discard d))
+        (draw p (count ds)))
+      (mode
+        (target t (permanents creature))
+        (damage this x t))
+      (mode
+        (target t (permanents planeswalker))
+        (damage this x t))
+      (mode
+        (target t (permanents creature))
+        (effect :end-of-turn (affect t (modify-pt x 0) (add-ability (keyword haste))))))))

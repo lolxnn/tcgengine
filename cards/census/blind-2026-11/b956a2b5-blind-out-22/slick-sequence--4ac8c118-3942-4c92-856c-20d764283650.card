@@ -1,0 +1,10 @@
+(card "Slick Sequence"
+  (oracle-id "4ac8c118-3942-4c92-856c-20d764283650")
+  (cost {U}{R})
+  (types instant)
+  ; Slick Sequence deals 2 damage to any target. If you've cast another spell this turn, draw a card.
+  ; (Checked as it resolves, counting spells cast in response or countered, ruling 2024-04-12; a copy isn't cast, so the original counts as another.)
+  (spell
+    (target t any-target)
+    (damage this 2 t)
+    (if (> (this-turn (casts _ (not (is this)) :by you)) 0) (draw you 1))))

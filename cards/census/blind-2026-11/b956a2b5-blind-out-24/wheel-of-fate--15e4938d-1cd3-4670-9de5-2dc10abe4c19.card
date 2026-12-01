@@ -1,0 +1,10 @@
+(card "Wheel of Fate"
+  (oracle-id "15e4938d-1cd3-4670-9de5-2dc10abe4c19")
+  (types sorcery)
+  (colors red)
+  ; Suspend 4—{1}{R}
+  (keyword suspend 4 (cost {1}{R}))
+  ; Each player discards their hand, then draws seven cards.
+  (spell
+    (together (for-each p (players) (discard (cards-in p hand))))
+    (for-each p (players) (draw p 7))))

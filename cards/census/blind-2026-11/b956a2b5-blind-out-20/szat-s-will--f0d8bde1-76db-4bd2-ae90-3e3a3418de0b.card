@@ -1,0 +1,25 @@
+(card "Szat's Will"
+  (oracle-id "f0d8bde1-76db-4bd2-ae90-3e3a3418de0b")
+  (cost {4}{B})
+  (types instant)
+  ; Choose one. If you control a commander as you cast this spell, you may choose both instead.
+  ; • Each opponent sacrifices a creature they control with the greatest power.
+  ; • Exile all opponents' graveyards, then create X 0/1 black Thrull creature tokens, where X is
+  ; the greatest power among creature cards exiled this way.
+  ; (Rulings: each opponent considers their own creatures; X uses the powers the creature cards
+  ; had in the graveyard, so it is read before they are exiled; with both modes, creature cards
+  ; sacrificed by the first are exiled by the second.)
+  (spell
+    (choose-one :one-or-more-if (> (count (permanents (and commander (controlled-by you)))) 0)
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c
+              (permanents (and creature (controlled-by p)
+                  (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+              :by p)
+            (sacrifice c))))
+      (mode
+        (let n (max-over c (cards-in (opponents) graveyard creature) (power c)))
+        (exile (cards-in (opponents) graveyard))
+        (create-tokens n (token "Thrull" (types creature) (subtypes thrull) (colors black) (pt 0 1)))))))

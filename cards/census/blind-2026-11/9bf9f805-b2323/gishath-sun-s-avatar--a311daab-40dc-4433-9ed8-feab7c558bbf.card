@@ -1,0 +1,22 @@
+(card "Gishath, Sun's Avatar"
+  (oracle-id "a311daab-40dc-4433-9ed8-feab7c558bbf")
+  (cost {5}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dinosaur avatar)
+  (pt 7 6)
+  ; Vigilance, trample, haste
+  (keyword vigilance)
+  (keyword trample)
+  (keyword haste)
+  ; Whenever Gishath deals combat damage to a player, reveal that many cards from the top of your library. Put any number of Dinosaur creature cards from among them onto the battlefield and the rest on the bottom of your library in a random order.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (let top (top-of-library you n))
+    (reveal top)
+    (choose ds (objects library (and (is top) creature (subtype dinosaur)))
+      :by you
+      :up-to (count (objects library (and (is top) creature (subtype dinosaur)))))
+    (move ds :to battlefield)
+    (let rest (objects library (and (is top) (not (is ds)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

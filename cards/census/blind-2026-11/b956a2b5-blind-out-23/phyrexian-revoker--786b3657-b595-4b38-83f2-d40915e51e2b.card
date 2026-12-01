@@ -1,0 +1,15 @@
+(card "Phyrexian Revoker"
+  (oracle-id "786b3657-b595-4b38-83f2-d40915e51e2b")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian horror)
+  (pt 2 1)
+  ; As this creature enters, choose a nonland card name.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-card-name n :by you :of (not land))
+        (remember n))))
+  ; Activated abilities of sources with the chosen name can't be activated.
+  ; (Every zone, mana abilities included: ruling.)
+  (static (affect (objects any (named (chosen))) (cant-activate))))

@@ -1,0 +1,10 @@
+(card "Geth's Verdict"
+  (oracle-id "0f575f18-4606-4b85-9a90-07f8d8d46d06")
+  (cost {B}{B})
+  (types instant)
+  ; Target player sacrifices a creature of their choice and loses 1 life.
+  (spell
+    (target t (players))
+    (choose c (permanents (and creature (controlled-by t))) :by t)
+    (sacrifice c)
+    (lose-life t 1)))

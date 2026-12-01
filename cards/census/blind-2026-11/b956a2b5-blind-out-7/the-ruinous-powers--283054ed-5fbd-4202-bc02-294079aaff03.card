@@ -1,0 +1,17 @@
+(card "The Ruinous Powers"
+  (oracle-id "283054ed-5fbd-4202-bc02-294079aaff03")
+  (cost {2}{B}{R})
+  (types enchantment)
+  ; At the beginning of your upkeep, choose an opponent at random. Exile the top card of that player's library. Until end of turn, you may play that card and you may spend mana as though it were mana of any color to cast it. When you cast a spell this way, its owner loses life equal to its mana value.
+  ; (A land is played with a plain permission; a spell is cast with a named one so the rider can tell it was cast this way.
+  ; The life loss uses the spell's mana value as it was on the stack, X included.)
+  (triggered (step-begins upkeep :of you)
+    (choose-random-player o (opponents))
+    (as e (exile (top-of-library o 1)))
+    (effect :end-of-turn (affect (objects exile (and (is e) land)) (may-play))
+      (affect (objects exile (and (is e) (not land)))
+        (may-cast :from exile :as ruinous-powers)
+        (spend-mana-as any-color)))
+    (delayed (casts s (and (cast-via ruinous-powers) (owned-by o)) :by you)
+      :this-turn
+      (lose-life (owner-of s) (mana-value s)))))

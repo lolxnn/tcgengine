@@ -1,0 +1,29 @@
+(card "Esika, God of the Tree"
+  (oracle-id "92023a5d-a143-4950-a71b-d736e6b8e959")
+  (layout modal-dfc)
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 1 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; Other legendary creatures you control have vigilance and "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and creature (supertype legendary) other (controlled-by you)))
+      (add-ability (keyword vigilance))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+  (back-face "The Prismatic Bridge"
+    (cost {W}{U}{B}{R}{G})
+    (supertypes legendary)
+    (types enchantment)
+    ; At the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+    (triggered (step-begins upkeep :of you)
+      (let cs (library-until you (or creature planeswalker)))
+      (reveal cs)
+      (move (objects library (and (is cs) (or creature planeswalker))) :to battlefield)
+      (let rest (objects library (and (is cs) (not (or creature planeswalker)))))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom))))

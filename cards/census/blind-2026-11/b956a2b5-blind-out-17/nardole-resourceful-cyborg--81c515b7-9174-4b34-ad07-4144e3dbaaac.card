@@ -1,0 +1,14 @@
+(card "Nardole, Resourceful Cyborg"
+  (oracle-id "81c515b7-9174-4b34-ad07-4144e3dbaaac")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes scientist)
+  (pt 1 2)
+  ; {T}: Add {U} for each counter on Nardole. Spend this mana only to cast noncreature spells.
+  (activated (cost (tap))
+    (add-mana you {U} :times (counters this any) :only (and spell (not creature))))
+  ; Undying
+  (keyword undying)
+  ; Doctor's companion
+  (keyword doctors-companion))

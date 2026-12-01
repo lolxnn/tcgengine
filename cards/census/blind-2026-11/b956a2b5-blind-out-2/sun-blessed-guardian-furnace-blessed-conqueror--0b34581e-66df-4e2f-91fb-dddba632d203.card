@@ -1,0 +1,18 @@
+(card "Sun-Blessed Guardian"
+  (oracle-id "0b34581e-66df-4e2f-91fb-dddba632d203")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; {5}{R/P}: Transform this creature. Activate only as a sorcery.
+  (activated (cost {5}{R/P}) :sorcery (transform this))
+  (back-face "Furnace-Blessed Conqueror"
+    (types creature)
+    (subtypes phyrexian cleric)
+    (colors red white)
+    (pt 3 3)
+    ; Whenever this creature attacks, create a tapped and attacking token that's a copy of it. Put a +1/+1 counter on that token for each +1/+1 counter on this creature. Sacrifice that token at the beginning of the next end step.
+    (triggered (attacks _ (is this))
+      (as t (create-token-copy this :tapped :attacking))
+      (put-counters t +1/+1 (counters this +1/+1))
+      (delayed (step-begins end) :once (sacrifice t)))))

@@ -1,0 +1,10 @@
+(card "Fabrication Module"
+  (oracle-id "b057c8ff-f169-41cd-a594-026f1a6cb0f9")
+  (cost {3})
+  (types artifact)
+  ; Whenever you get one or more {E} (energy counters), put a +1/+1 counter on target creature you control.
+  (triggered (player-counters-put you :kind energy)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; {4}, {T}: You get {E}.
+  (activated (cost {4} (tap)) (put-counters you energy 1)))

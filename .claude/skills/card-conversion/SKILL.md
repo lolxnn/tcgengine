@@ -598,8 +598,9 @@ The coordinator then:
 - **Blind check:** before a batch is accepted, another agent converts 10 to 20% of its cards again from
   a copy without them (`scripts/census-blind.py`; the list leaves out every card of the batch, and the
   agent looks forms up with `lang-ref.py --cards COPY NAME`, whose examples come from that copy; it may
-  read the compiler and `docs/language-reference.md`, which hold no card); compare with `tcg ir` and judge each difference by
-  the rules. The blind agent writes from scratch, **never from a draft**: a line filled in by a draft
+  read the compiler and `docs/language-reference.md`, which hold no card); compare through the IR's normal form
+  (`scripts/census-blind.py --compare --list DIR`, which runs `tcg ir --normal`: order-free lists sorted, bindings
+  renumbered) and judge each difference by the rules. The blind agent writes from scratch, **never from a draft**: a line filled in by a draft
   in both conversions would agree with itself, and a wrong draft would go unseen. Search the pool for the pattern of each mistake found, and make it a rule of
   `scripts/card-lint.py` when it can be seen mechanically.
 - `scripts/check.sh commit` (the test-loop skill): random games over the whole pool exercise

@@ -1,0 +1,13 @@
+(card "Othelm, Sigardian Outcast"
+  (oracle-id "4ee401bf-dc86-41a9-84f9-57aa0a314d08")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 2 2)
+  ; {2}, {T}: Choose target creature card in your graveyard that was put there from the battlefield this turn. Return it to the battlefield tapped.
+  (activated (cost {2} (tap))
+    (target t (cards-in you graveyard (and creature (arrived-this-turn :from battlefield))))
+    (move t :to battlefield :tapped))
+  ; Partner—Friends forever
+  (keyword partner-friends-forever))

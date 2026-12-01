@@ -1,0 +1,9 @@
+(card "Monomania"
+  (oracle-id "29c6935e-ef64-4298-af74-9b18eed93136")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Target player chooses a card in their hand and discards the rest.
+  (spell
+    (target p (players))
+    (choose c (cards-in p hand) :by p :hidden)
+    (discard (cards-in p hand (not (is c))))))

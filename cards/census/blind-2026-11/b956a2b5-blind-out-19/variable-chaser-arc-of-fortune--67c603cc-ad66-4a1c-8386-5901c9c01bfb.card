@@ -1,0 +1,16 @@
+(card "Variable Chaser"
+  (oracle-id "67c603cc-ad66-4a1c-8386-5901c9c01bfb")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; Flying, prowess
+  (keyword flying)
+  (keyword prowess)
+  ; This creature enters prepared.
+  (static (replace (enters _ (is this)) (modify prepared)))
+  (prepare-spell "Arc of Fortune"
+    (cost {2}{U})
+    (types sorcery)
+    ; Each player may discard their hand and draw seven cards.
+    (spell (together (for-each q (players) (may :by q (discard (cards-in q hand)) (draw q 7)))))))

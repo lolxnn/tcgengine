@@ -1,0 +1,21 @@
+(card "Bottomless Pool // Locker Room"
+  (oracle-id "b9ac4856-5cdb-479f-b0f5-7fa0b232a5ff")
+  (half "Bottomless Pool"
+    (cost {U})
+    (types enchantment)
+    (subtypes room)
+    ; When you unlock this door, return up to one target creature to its owner's hand.
+    (triggered (door-unlocked _ (is this))
+      (target t creature-permanent :up-to 1)
+      (move t :to hand)))
+  (half "Locker Room"
+    (cost {4}{U})
+    (types enchantment)
+    (subtypes room)
+    ; Whenever one or more creatures you control deal combat damage to a player, draw a card.
+    ; (Once for each player dealt combat damage at the same time: ruling 2024-09-20.)
+    (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+          :to-player (_ (players))
+          :combat)
+        :each-player)
+      (draw you 1))))

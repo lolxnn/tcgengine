@@ -1,0 +1,9 @@
+(card "Brimstone Volley"
+  (oracle-id "d12e374d-ed09-4d5e-bb7a-6c7d9ea80a1e")
+  (cost {2}{R})
+  (types instant)
+  ; Brimstone Volley deals 3 damage to any target.
+  ; Morbid — Brimstone Volley deals 5 damage instead if a creature died this turn.
+  (spell
+    (target t any-target)
+    (if (> (this-turn (dies _ creature)) 0) (damage this 5 t) :else (damage this 3 t))))

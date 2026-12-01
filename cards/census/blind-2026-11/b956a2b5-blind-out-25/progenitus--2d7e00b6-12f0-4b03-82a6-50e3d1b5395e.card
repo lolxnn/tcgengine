@@ -1,0 +1,18 @@
+(card "Progenitus"
+  (oracle-id "2d7e00b6-12f0-4b03-82a6-50e3d1b5395e")
+  (cost {W}{W}{U}{U}{B}{B}{R}{R}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes hydra avatar)
+  (pt 10 10)
+  ; Protection from everything
+  (static (affect this (protection any)))
+  ; If Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead.
+  ; (A replacement effect, 614.1a, that works in every zone: 112.6 / 113.6.)
+  (static :zone any
+    (replace (moves h (is this) :to graveyard)
+      (instead
+        (reveal h)
+        (let o (owner-of h))
+        (move h :to library)
+        (shuffle o)))))

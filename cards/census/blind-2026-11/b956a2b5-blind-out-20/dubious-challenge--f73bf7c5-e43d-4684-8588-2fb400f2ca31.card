@@ -1,0 +1,19 @@
+(card "Dubious Challenge"
+  (oracle-id "f73bf7c5-e43d-4684-8588-2fb400f2ca31")
+  (cost {3}{G})
+  (types sorcery)
+  ; Look at the top ten cards of your library, exile up to two creature cards from among them,
+  ; then shuffle. Target opponent may choose one of the exiled cards and put it onto the
+  ; battlefield under their control. Put the rest onto the battlefield under your control.
+  ; (The opponent is chosen as the spell is cast, before looking: ruling. The exiled cards are
+  ; face up. With one card exiled, the opponent chooses who gets it.)
+  (spell
+    (target o (opponents))
+    (let cs (top-of-library you 10))
+    (look-at you cs)
+    (choose c (objects library (and (is cs) creature)) :by you :up-to 2)
+    (as e (exile c))
+    (shuffle you)
+    (choose t (objects exile (is e)) :by o :up-to 1)
+    (move t :to battlefield :under o)
+    (move (objects exile (and (is e) (not (is t)))) :to battlefield :under you)))

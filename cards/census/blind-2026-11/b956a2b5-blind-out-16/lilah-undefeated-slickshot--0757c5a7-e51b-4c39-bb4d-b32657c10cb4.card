@@ -1,0 +1,17 @@
+(card "Lilah, Undefeated Slickshot"
+  (oracle-id "0757c5a7-e51b-4c39-bb4d-b32657c10cb4")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 3)
+  ; Prowess
+  (keyword prowess)
+  ; Whenever you cast a multicolored instant or sorcery spell from your hand, exile that spell
+  ; instead of putting it into your graveyard as it resolves. If you do, it becomes plotted.
+  (triggered (casts s (and (or instant sorcery) multicolored (cast-from hand)) :by you)
+    (effect :forever
+      (replace (moves h (and (is s) (owned-by you)) :from stack :to graveyard :resolves)
+        (instead
+          (as e (move h :to exile))
+          (plot e))))))

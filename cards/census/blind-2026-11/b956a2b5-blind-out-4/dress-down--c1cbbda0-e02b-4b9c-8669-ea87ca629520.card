@@ -1,0 +1,12 @@
+(card "Dress Down"
+  (oracle-id "c1cbbda0-e02b-4b9c-8669-ea87ca629520")
+  (cost {1}{U})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; When this enchantment enters, draw a card.
+  (triggered (enters _ (is this)) (draw you 1))
+  ; Creatures lose all abilities.
+  (static (affect (permanents creature) (lose-all-abilities)))
+  ; At the beginning of the end step, sacrifice this enchantment.
+  (triggered (step-begins end) (sacrifice this)))

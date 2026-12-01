@@ -1,0 +1,9 @@
+(card "Abstract Paintmage"
+  (oracle-id "bc899d5c-0a91-4f19-a3e4-3078ae966110")
+  (cost {U}{U/R}{R})
+  (types creature)
+  (subtypes djinn sorcerer)
+  (pt 2 2)
+  ; At the beginning of your first main phase, add {U}{R}. Spend this mana only to cast instant and sorcery spells.
+  (triggered (step-begins precombat-main :of you)
+    (add-mana you {U}{R} :only (and spell (or instant sorcery)))))

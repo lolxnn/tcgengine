@@ -1,0 +1,14 @@
+(card "Torrential Gearhulk"
+  (oracle-id "a6395447-677d-4c39-8eda-2d57e527c94e")
+  (cost {4}{U}{U})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 5 6)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, you may cast target instant card from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+  (triggered (enters _ (is this))
+    (target c (cards-in you graveyard instant))
+    (may :by you
+      (as s (play-free c))
+      (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h)))))))

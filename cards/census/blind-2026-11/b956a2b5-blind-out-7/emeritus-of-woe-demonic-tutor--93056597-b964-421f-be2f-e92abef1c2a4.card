@@ -1,0 +1,19 @@
+(card "Emeritus of Woe"
+  (oracle-id "93056597-b964-421f-be2f-e92abef1c2a4")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire warlock)
+  (pt 5 4)
+  ; This creature enters prepared.
+  (static (replace (enters _ (is this)) (modify prepared)))
+  ; At the beginning of your end step, if two or more creatures died this turn, this creature becomes prepared.
+  ; (Checked as the end step begins, intervening if; a creature that is already prepared isn't prepared twice.)
+  (triggered (step-begins end :of you) :if (>= (this-turn (dies _ creature)) 2) (prepare this))
+  (prepare-spell "Demonic Tutor"
+    (cost {1}{B})
+    (types sorcery)
+    ; Search your library for a card, put that card into your hand, then shuffle.
+    (spell
+      (search c you library any 1)
+      (move c :to hand)
+      (shuffle you))))

@@ -1,0 +1,18 @@
+(card "Shredder, Shadow Master"
+  (oracle-id "ee82947d-1cf0-4c53-84d4-81f81c6201ee")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human ninja)
+  (pt 5 5)
+  ; Whenever Shredder attacks a player, for each other opponent, create a token that's a copy of Shredder tapped and attacking that player, except it isn't legendary. Sacrifice those tokens at end of combat.
+  ; (The tokens were never declared as attackers: no attack triggers. They attack the player Shredder attacks.)
+  (triggered (attacks _ (is this) :defender (p (players)))
+    (for-each _ (except (opponents) p)
+      (as a (create-token-copy this :except ((remove-supertypes legendary)) :attacks p))
+      (delayed (step-begins end-of-combat) :once (sacrifice a))))
+  ; Whenever Shredder deals combat damage to a player, that player loses half their life, rounded up.
+  ; (Integer division truncates: (life + 1) / 2 rounds a positive total up; a negative total loses
+  ; no life, 107.1b.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (lose-life p (/ (+ (life p) 1) 2))))

@@ -1,0 +1,18 @@
+(card "Lulu, Loyal Hollyphant"
+  (oracle-id "d99197b9-143a-462f-ace4-f35228ba082e")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elephant angel)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on each tapped creature you control, then untap them.
+  ; (A token counts: it left the battlefield; the permanent is judged as it last existed there.)
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
+    (let cs (permanents (and creature tapped (controlled-by you))))
+    (for-each c cs (put-counters c +1/+1 1))
+    (untap cs))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

@@ -1,0 +1,19 @@
+(card "Grave Researcher // Reanimate"
+  (oracle-id "6cb8b8c4-0674-4f14-9d89-010969fbb80e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes troll warlock)
+  (pt 3 3)
+  ; At the beginning of your upkeep, surveil 1. Then if there are three or more creature cards in your graveyard, this creature becomes prepared.
+  (triggered (step-begins upkeep :of you)
+    (surveil you 1)
+    (if (>= (count (cards-in you graveyard creature)) 3) (prepare this)))
+  (prepare-spell "Reanimate"
+    (cost {B})
+    (types sorcery)
+    ; Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.
+    (spell
+      (target t (cards-in (players) graveyard creature))
+      (let n (mana-value t))
+      (move t :to battlefield :under you)
+      (lose-life you n))))

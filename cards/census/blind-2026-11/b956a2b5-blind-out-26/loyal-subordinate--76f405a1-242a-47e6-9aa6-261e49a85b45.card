@@ -1,0 +1,12 @@
+(card "Loyal Subordinate"
+  (oracle-id "76f405a1-242a-47e6-9aa6-261e49a85b45")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 1)
+  ; Menace
+  (keyword menace)
+  ; Lieutenant — At the beginning of combat on your turn, if you control your commander, each opponent loses 3 life.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (together (for-each p (opponents) (lose-life p 3)))))

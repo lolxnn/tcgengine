@@ -1,0 +1,18 @@
+(card "Mimic Vat"
+  (oracle-id "6ebdc9f3-6b23-4716-8011-48f00d7e30c8")
+  (cost {3})
+  (types artifact)
+  ; Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other card exiled with this artifact to its owner's graveyard.
+  ; (Any graveyard's creature; the card must still be in the graveyard as this resolves.)
+  (triggered (dies x (and creature (not token)))
+    (may :by you
+      (let old (linked))
+      (as e (exile-linked (objects graveyard (is (new-object x)))))
+      (if (exists e) (move old :to graveyard))))
+  ; {3}, {T}: Create a token that's a copy of a card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.
+  ; (The card is chosen as this resolves; a nonpermanent card makes no token.)
+  (activated (cost {3} (tap))
+    (choose c (linked) :by you)
+    (as a (create-token-copy c))
+    (effect :forever (affect a (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (exile a))))

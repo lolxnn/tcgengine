@@ -1,0 +1,10 @@
+(card "Myr Reservoir"
+  (oracle-id "82b327c6-5cd9-4bee-bef4-860522bded9c")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.
+  (activated (cost (tap)) (add-mana you {C}{C} :only (subtype myr)))
+  ; {3}, {T}: Return target Myr card from your graveyard to your hand.
+  (activated (cost {3} (tap))
+    (target t (cards-in you graveyard (subtype myr)))
+    (move t :to hand)))

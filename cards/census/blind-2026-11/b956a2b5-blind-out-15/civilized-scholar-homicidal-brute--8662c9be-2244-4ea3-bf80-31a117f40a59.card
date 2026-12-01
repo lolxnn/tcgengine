@@ -1,0 +1,23 @@
+(card "Civilized Scholar"
+  (oracle-id "8662c9be-2244-4ea3-bf80-31a117f40a59")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human advisor)
+  (pt 0 1)
+  ; {T}: Draw a card, then discard a card. If a creature card is discarded this way, untap this creature, then transform it.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (as d (discard c))
+    (if (exists (objects any (and (is d) creature)))
+      (untap this)
+      (transform this)))
+  (back-face "Homicidal Brute"
+    (types creature)
+    (subtypes human mutant)
+    (colors red)
+    (pt 5 1)
+    ; At the beginning of your end step, if this creature didn't attack this turn, tap this creature, then transform it.
+    (triggered (step-begins end :of you) :if (= (this-turn (attacks _ (is this))) 0)
+      (tap this)
+      (transform this))))

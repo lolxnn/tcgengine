@@ -41,6 +41,7 @@ mod k9_pieces;
 mod k9_pieces_2;
 mod m12;
 mod m1_constructs;
+mod normal_form;
 mod properties;
 mod scenarios;
 mod step1d;

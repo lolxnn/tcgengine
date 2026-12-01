@@ -1,0 +1,10 @@
+(card "Death-Hood Cobra"
+  (oracle-id "747dfffd-880c-48fe-9380-eb56071f5910")
+  (cost {1}{G})
+  (types creature)
+  (subtypes phyrexian snake)
+  (pt 2 2)
+  ; {1}{G}: This creature gains reach until end of turn.
+  (activated (cost {1}{G}) (effect :end-of-turn (affect this (add-ability (keyword reach)))))
+  ; {1}{G}: This creature gains deathtouch until end of turn.
+  (activated (cost {1}{G}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch))))))

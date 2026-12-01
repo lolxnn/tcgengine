@@ -1,0 +1,10 @@
+(card "Blistergrub"
+  (oracle-id "f5580a77-a69b-4ee8-9809-4523097cd7ac")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian horror)
+  (pt 2 2)
+  ; Swampwalk
+  (keyword swampwalk)
+  ; When this creature dies, each opponent loses 2 life.
+  (triggered (dies _ (is this)) (together (for-each p (opponents) (lose-life p 2)))))

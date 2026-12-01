@@ -1,0 +1,13 @@
+(card "Wort, Boggart Auntie"
+  (oracle-id "6f477e2e-220e-48d9-9236-9564478e796a")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 3 3)
+  ; Fear
+  (keyword fear)
+  ; At the beginning of your upkeep, you may return target Goblin card from your graveyard to your hand.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in you graveyard (subtype goblin)))
+    (may :by you (move t :to hand))))

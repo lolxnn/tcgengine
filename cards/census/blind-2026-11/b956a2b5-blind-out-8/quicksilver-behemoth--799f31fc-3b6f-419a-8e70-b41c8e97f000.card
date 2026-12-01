@@ -1,0 +1,11 @@
+(card "Quicksilver Behemoth"
+  (oracle-id "799f31fc-3b6f-419a-8e70-b41c8e97f000")
+  (cost {6}{U})
+  (types creature)
+  (subtypes beast)
+  (pt 4 5)
+  ; Affinity for artifacts
+  (keyword affinity artifact)
+  ; When this creature attacks or blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+  (triggered (attacks _ (is this)) (delayed (step-begins end-of-combat) :once (move this :to hand)))
+  (triggered (blocks _ (is this)) (delayed (step-begins end-of-combat) :once (move this :to hand))))

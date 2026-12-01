@@ -1,0 +1,17 @@
+(card "Glaring Fleshraker"
+  (oracle-id "0ffce5e0-6b1d-4d1a-9318-1a1a219df532")
+  (cost {2}{C})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 2)
+  ; Whenever you cast a colorless spell, create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  (triggered (casts _ colorless :by you)
+    (create-tokens 1
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))
+  ; Whenever another colorless creature you control enters, this creature deals 1 damage to each opponent.
+  (triggered (enters _ (and creature colorless other (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))))

@@ -1,0 +1,9 @@
+(card "Food Chain"
+  (oracle-id "5c8e5092-962e-49ef-ab82-8434e475e4e7")
+  (cost {2}{G})
+  (types enchantment)
+  ; Exile a creature you control: Add X mana of any one color, where X is 1 plus the exiled creature's mana value. Spend this mana only to cast creature spells.
+  ; (The mana value of the creature as it last existed, 608.2h; the restriction is on the spell
+  ; being cast, its additional costs included, rulings, 106.6.)
+  (activated (cost (exile-from e (permanents (and creature (controlled-by you)))))
+    (add-mana you (one-of W U B R G) :times (+ 1 (mana-value e)) :only (and spell creature))))

@@ -1,0 +1,8 @@
+(card "Hypnotic Grifter"
+  (oracle-id "5df80355-b12a-4989-94e5-1e0fa27350e8")
+  (cost {U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 2)
+  ; {3}: This creature connives.
+  (activated (cost {3}) (connive this 1)))

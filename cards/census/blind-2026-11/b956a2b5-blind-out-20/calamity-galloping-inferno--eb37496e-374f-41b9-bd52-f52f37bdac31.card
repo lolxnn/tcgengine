@@ -1,0 +1,22 @@
+(card "Calamity, Galloping Inferno"
+  (oracle-id "eb37496e-374f-41b9-bd52-f52f37bdac31")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes horse mount)
+  (pt 4 6)
+  ; Haste
+  (keyword haste)
+  ; Whenever Calamity attacks while saddled, choose a nonlegendary creature that saddled it this
+  ; turn and create a tapped and attacking token that's a copy of it. Sacrifice that token at the
+  ; beginning of the next end step. Repeat this process once.
+  ; (Saddled is judged as it is declared as an attacker, in the pattern. The choice is made again
+  ; the second time, and may be the same creature; the tokens were never declared as attackers.)
+  (triggered (attacks _ (and (is this) saddled))
+    (for-each _ 2
+      (choose c (permanents (and creature (not (supertype legendary)) (is (saddlers this))))
+        :by you)
+      (as t (create-token-copy c :tapped :attacking))
+      (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))
+  ; Saddle 1
+  (keyword saddle 1))

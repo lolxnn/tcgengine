@@ -1,0 +1,17 @@
+(card "Salvation Swan"
+  (oracle-id "0f68ae67-1671-4281-8b6b-3e52fdd4915f")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird cleric)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another Bird you control enters, exile up to one target creature you control without flying. Return it to the battlefield under its owner's control with a flying counter on it at the beginning of the next end step.
+  ; (A token exiled this way ceases to exist; what returns is a new object with nothing of the old one, ruling 2024-07-26.)
+  (triggered (enters _ (or (is this) (and (subtype bird) (controlled-by you))))
+    (target t (permanents (and creature (controlled-by you) (not (has flying)))) :up-to 1)
+    (as e (exile t))
+    (if (exists e)
+      (delayed (step-begins end) :once (move e :to battlefield :with-counters flying 1)))))

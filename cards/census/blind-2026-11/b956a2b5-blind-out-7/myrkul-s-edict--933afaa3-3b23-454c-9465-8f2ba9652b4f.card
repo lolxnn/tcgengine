@@ -1,0 +1,26 @@
+(card "Myrkul's Edict"
+  (oracle-id "933afaa3-3b23-454c-9465-8f2ba9652b4f")
+  (cost {1}{B})
+  (types sorcery)
+  ; Roll a d20.
+  ; 1—9 | Choose an opponent. That player sacrifices a creature of their choice.
+  ; 10—19 | Each opponent sacrifices a creature of their choice.
+  ; 20 | Each opponent sacrifices a creature with the greatest power among creatures that player controls.
+  (spell
+    (as r (roll-die you 20))
+    (if (<= r 9)
+      (choose-player o (opponents) :by you)
+      (choose c (permanents (and creature (controlled-by o))) :by o)
+      (sacrifice c)
+      :else (if (<= r 19)
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and creature (controlled-by p))) :by p)
+            (sacrifice c)))
+        :else (together
+          (for-each p (opponents)
+            (choose c
+              (permanents (and creature (controlled-by p)
+                  (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+              :by p)
+            (sacrifice c)))))))

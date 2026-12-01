@@ -1,0 +1,12 @@
+(card "Otherworld Atlas"
+  (oracle-id "8d907a1b-f301-46a3-aa1c-25fb7f29c949")
+  (cost {4})
+  (types artifact)
+  (subtypes book)
+  ; {T}: Put a charge counter on this artifact.
+  (activated (cost (tap)) (put-counters this charge 1))
+  ; {T}: Each player draws a card for each charge counter on this artifact.
+  ; (608.2h: the count is read as the artifact last existed if it has left.)
+  (activated (cost (tap))
+    (let n (counters this charge))
+    (each-player p (draw p n))))
