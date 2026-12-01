@@ -1,0 +1,9 @@
+name: Pacesetter Paragon
+oracle_id: 1acb289f-fb7f-4d83-aaef-4e7b9462c593
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Pilot
+power/toughness: 2/3
+oracle_text:
+  Exhaust — {2}{R}: Put a +1/+1 counter on this creature. It gains double strike until end of turn. (Activate each exhaust ability only once.)
+keywords: Exhaust

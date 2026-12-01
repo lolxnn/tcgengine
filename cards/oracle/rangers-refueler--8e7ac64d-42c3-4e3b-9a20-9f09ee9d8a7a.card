@@ -1,0 +1,15 @@
+(card "Rangers' Refueler"
+  (oracle-id "8e7ac64d-42c3-4e3b-9a20-9f09ee9d8a7a")
+  (cost {1}{U})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 3)
+  ; Whenever you activate an exhaust ability, draw a card.
+  (triggered (activates a :by you :exhaust) (draw you 1))
+  ; Exhaust — {4}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)
+  ; (No duration: it stays a creature while it is this object, 611.2a.)
+  (activated (cost {4}) :exhaust
+    (effect :forever (affect this (add-types artifact creature)))
+    (put-counters this +1/+1 1))
+  ; Crew 2
+  (keyword crew 2))

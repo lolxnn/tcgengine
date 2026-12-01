@@ -1,0 +1,5 @@
+name: Entangling Trap
+oracle_id: 229b1e23-8e91-46e8-b0c3-1c5b2c9411da
+source: Scryfall rulings API
+
+- 2013-09-20 (wotc): If you clash because of a spell or ability an opponent controls, the ability will still trigger. Likewise, you can still win the clash even if you weren’t the player to initiate it.

@@ -1,0 +1,10 @@
+(card "Phyrexian Awakening"
+  (oracle-id "0566ab5d-c804-4ac0-add2-87fc352b4c7e")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, incubate 4. (Create an Incubator token with four +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (enters x (is this)) (incubate you 4))
+  ; Phyrexians you control have vigilance.
+  (static
+    (affect (permanents (and (subtype phyrexian) (controlled-by you)))
+      (add-ability (keyword vigilance)))))

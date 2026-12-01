@@ -1,0 +1,5 @@
+name: Chrome Host Seedshark
+oracle_id: 837c5d0e-0a33-4f9d-ae25-68a687bdf640
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If the noncreature spell has {X} in its mana cost, use the value chosen for X when calculating that spell's mana value.

@@ -1,0 +1,9 @@
+name: Bashful Beastie
+oracle_id: e7aeabd9-a72c-47ee-b275-b025d7142766
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 5/4
+oracle_text:
+  When this creature dies, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+keywords: Manifest, Manifest dread

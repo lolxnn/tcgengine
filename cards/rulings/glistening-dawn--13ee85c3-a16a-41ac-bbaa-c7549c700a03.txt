@@ -1,0 +1,5 @@
+name: Glistening Dawn
+oracle_id: 13ee85c3-a16a-41ac-bbaa-c7549c700a03
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Use the number of lands you control as Glistening Dawn resolves to determine the value of X.

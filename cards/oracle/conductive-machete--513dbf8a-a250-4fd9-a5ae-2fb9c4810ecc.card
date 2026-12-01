@@ -1,0 +1,15 @@
+(card "Conductive Machete"
+  (oracle-id "513dbf8a-a250-4fd9-a5ae-2fb9c4810ecc")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, manifest dread, then attach this Equipment to that creature. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (enters x (is this))
+    (manifest-dread m)
+    (for-each t m (attach this t)))
+  ; Equipped creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1)))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

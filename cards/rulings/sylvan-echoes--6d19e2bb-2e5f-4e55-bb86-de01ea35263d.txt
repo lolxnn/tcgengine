@@ -1,0 +1,5 @@
+name: Sylvan Echoes
+oracle_id: 6d19e2bb-2e5f-4e55-bb86-de01ea35263d
+source: Scryfall rulings API
+
+- 2013-09-20 (wotc): If you win a clash initiated by a spell or ability an opponent controls, the ability will still trigger.

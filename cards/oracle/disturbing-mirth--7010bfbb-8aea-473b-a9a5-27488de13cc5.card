@@ -1,0 +1,12 @@
+(card "Disturbing Mirth"
+  (oracle-id "7010bfbb-8aea-473b-a9a5-27488de13cc5")
+  (cost {B}{R})
+  (types enchantment)
+  ; When this enchantment enters, you may sacrifice another enchantment or creature. If you do, draw two cards.
+  (triggered (enters x (is this))
+    (as paid
+      (pay (cost (sacrifice s (permanents (and (or enchantment creature) other (controlled-by you)))))
+        :by you :optional))
+    (if paid (draw you 2)))
+  ; When you sacrifice this enchantment, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (sacrificed s (and (is this) (controlled-by you))) (manifest-dread m)))

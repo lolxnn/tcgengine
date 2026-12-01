@@ -1,0 +1,10 @@
+name: Draconautics Engineer
+oracle_id: 380d8d64-9aec-4656-b5b8-d336ebf803c8
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Artificer
+power/toughness: 2/2
+oracle_text:
+  Exhaust — {R}: Other creatures you control gain haste until end of turn. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+  Exhaust — {3}{R}: Create a 4/4 red Dinosaur Dragon creature token with flying.
+keywords: Exhaust

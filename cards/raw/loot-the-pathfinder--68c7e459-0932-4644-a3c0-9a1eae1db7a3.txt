@@ -1,0 +1,12 @@
+name: Loot, the Pathfinder
+oracle_id: 68c7e459-0932-4644-a3c0-9a1eae1db7a3
+layout: normal
+mana_cost: {2}{G}{U}{R}
+type_line: Legendary Creature — Beast Noble
+power/toughness: 2/4
+oracle_text:
+  Double strike, vigilance, haste
+  Exhaust — {G}, {T}: Add three mana of any one color. (Activate each exhaust ability only once.)
+  Exhaust — {U}, {T}: Draw three cards.
+  Exhaust — {R}, {T}: Loot deals 3 damage to any target.
+keywords: Vigilance, Haste, Exhaust, Double strike

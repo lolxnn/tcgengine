@@ -1,0 +1,10 @@
+name: Afterburner Expert
+oracle_id: b4d19e3a-c2f8-4503-bcfa-1b46bde972e5
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Goblin Artificer
+power/toughness: 4/2
+oracle_text:
+  Exhaust — {2}{G}{G}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  Whenever you activate an exhaust ability, return this card from your graveyard to the battlefield.
+keywords: Exhaust

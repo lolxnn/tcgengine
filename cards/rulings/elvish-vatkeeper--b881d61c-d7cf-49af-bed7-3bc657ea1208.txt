@@ -1,0 +1,5 @@
+name: Elvish Vatkeeper
+oracle_id: b881d61c-d7cf-49af-bed7-3bc657ea1208
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): The target Incubator token transforms before its +1/+1 counters are doubled, so anything that cares about +1/+1 counters being placed on a creature will see them being placed on the Phyrexian artifact creature.

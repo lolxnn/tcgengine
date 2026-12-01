@@ -1,0 +1,13 @@
+(card "Sentry Oak"
+  (oracle-id "1b2e0a60-844e-4db7-91fd-323497ab3cbf")
+  (cost {4}{W})
+  (types creature)
+  (subtypes treefolk warrior)
+  (pt 3 5)
+  ; Defender
+  (keyword defender)
+  ; At the beginning of combat on your turn, you may clash with an opponent. If you win, this creature gets +2/+0 and loses defender until end of turn. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (may :by you
+      (clash w you)
+      (if w (effect :end-of-turn (affect this (modify-pt 2 0) (lose-ability defender)))))))

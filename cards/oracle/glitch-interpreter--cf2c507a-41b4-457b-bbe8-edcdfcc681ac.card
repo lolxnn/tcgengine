@@ -1,0 +1,17 @@
+(card "Glitch Interpreter"
+  (oracle-id "cf2c507a-41b4-457b-bbe8-edcdfcc681ac")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; When this creature enters, if you control no face-down permanents, return this creature to its owner's hand and manifest dread.
+  (triggered (enters x (is this))
+    :if (not (exists (permanents (and face-down (controlled-by you)))))
+    (move this :to hand)
+    (manifest-dread m))
+  ; Whenever one or more colorless creatures you control deal combat damage to a player, draw a card.
+  (triggered (one-or-more (dealt-damage :source (s (and colorless creature (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
+    (draw you 1)))

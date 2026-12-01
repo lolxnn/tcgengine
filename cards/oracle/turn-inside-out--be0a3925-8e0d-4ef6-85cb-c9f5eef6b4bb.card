@@ -1,0 +1,9 @@
+(card "Turn Inside Out"
+  (oracle-id "be0a3925-8e0d-4ef6-85cb-c9f5eef6b4bb")
+  (cost {R})
+  (types instant)
+  ; Target creature gets +3/+0 until end of turn. When it dies this turn, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (spell
+    (target c creature-permanent)
+    (effect :end-of-turn (affect c (modify-pt 3 0)))
+    (delayed (dies d (is c)) :once :this-turn (manifest-dread m))))

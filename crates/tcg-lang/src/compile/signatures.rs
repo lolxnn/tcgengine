@@ -451,7 +451,7 @@ pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
     ("prelude-verbs", "goad", "(goad X)"),
     ("prelude-verbs", "incubate", "(incubate P N)"),
     ("prelude-verbs", "investigate", "(investigate)"),
-    ("prelude-verbs", "manifest-dread", "(manifest-dread NAME P)"),
+    ("prelude-verbs", "manifest-dread", "(manifest-dread NAME)"),
     ("prelude-verbs", "mill", "(mill P N)"),
     ("prelude-verbs", "monstrosity", "(monstrosity N)"),
     ("prelude-verbs", "paradigm", "(paradigm)"),

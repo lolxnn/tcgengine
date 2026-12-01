@@ -1,0 +1,10 @@
+name: Blighted Burgeoning
+oracle_id: 5e10fd35-9768-48e4-8cdb-95224ad33b9b
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  When this Aura enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
+keywords: Incubate, Transform, Enchant

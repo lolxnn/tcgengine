@@ -47,6 +47,9 @@ pub struct Index {
 pub struct Server {
     root: PathBuf,
     prelude: Option<Prelude>,
+    /// When the prelude file loaded was last changed: a change reloads it (a definition changed while the
+    /// server runs gave cards false errors, 2026-12-01).
+    prelude_at: Option<std::time::SystemTime>,
     docs: HashMap<String, String>,
     index: Option<Index>,
 }
@@ -232,7 +235,7 @@ fn named<'a>(chain: &[&'a Sx], atom: &'a Sx) -> Option<Named<'a>> {
 
 impl Server {
     pub fn new(root: PathBuf) -> Server {
-        let mut s = Server { root: PathBuf::new(), prelude: None, docs: HashMap::new(), index: None };
+        let mut s = Server { root: PathBuf::new(), prelude: None, prelude_at: None, docs: HashMap::new(), index: None };
         s.set_root(root);
         s
     }
@@ -252,8 +255,19 @@ impl Server {
             }
         }
         self.root = r;
-        self.prelude =
-            std::fs::read_to_string(self.root.join("cards/prelude.card")).ok().and_then(|s| load_prelude(&s).ok());
+        self.prelude_at = None;
+        self.fresh_prelude();
+    }
+
+    /// The prelude as the file is now: reloaded (and the index rebuilt) when the file changed since.
+    fn fresh_prelude(&mut self) {
+        let path = self.root.join("cards/prelude.card");
+        let at = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+        if at.is_some() && at == self.prelude_at {
+            return;
+        }
+        self.prelude = std::fs::read_to_string(&path).ok().and_then(|s| load_prelude(&s).ok());
+        self.prelude_at = at;
         self.index = None;
     }
 
@@ -331,7 +345,8 @@ impl Server {
 
     /// The compiler's errors for a document: a card file is compiled with the prelude; the prelude
     /// is loaded; a scenario file is read.
-    pub fn diagnostics(&self, uri: &str, text: &str) -> Vec<Value> {
+    pub fn diagnostics(&mut self, uri: &str, text: &str) -> Vec<Value> {
+        self.fresh_prelude();
         let path = path_of(uri);
         let mut errors: Vec<(Span, String)> = Vec::new();
         if path.file_name().is_some_and(|n| n == "prelude.card") {

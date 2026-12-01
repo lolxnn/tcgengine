@@ -1,0 +1,8 @@
+name: Rebellion of the Flamekin
+oracle_id: 0e2a283b-c06a-4b54-a627-5b4959318b1a
+source: Scryfall rulings API
+
+- 2013-09-20 (wotc): If you clash because of a spell or ability an opponent controls, the ability will still trigger. Likewise, you can still win the clash even if you weren't the player to initiate it.
+- 2024-06-07 (wotc): Kindred is a card type that allows noncreature cards to have creature types. For example, Echoes of Eternity is an Eldrazi (although not a creature) while on the battlefield and an Eldrazi card (although not a creature card) in zones other than the battlefield.
+- 2024-06-07 (wotc): This cards was originally printed with the "tribal" card type. That card type has been replaced with "kindred". This change does not affect the gameplay function of this card.
+- 2024-06-07 (wotc): While it appears only on cards that already have other card types, kindred is a card type and will be counted by effects that refer to the number of card types among cards in a zone.

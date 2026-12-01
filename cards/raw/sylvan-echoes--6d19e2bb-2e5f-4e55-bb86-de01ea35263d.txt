@@ -1,0 +1,7 @@
+name: Sylvan Echoes
+oracle_id: 6d19e2bb-2e5f-4e55-bb86-de01ea35263d
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  Whenever you clash and win, you may draw a card. (This ability triggers after the clash ends.)

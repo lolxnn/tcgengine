@@ -1,0 +1,8 @@
+(card "Innocuous Rat"
+  (oracle-id "114725ef-ac81-4d13-9153-0a303c3ce9c4")
+  (cost {1}{B})
+  (types creature)
+  (subtypes rat)
+  (pt 1 1)
+  ; When this creature dies, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (dies x (is this)) (manifest-dread m)))

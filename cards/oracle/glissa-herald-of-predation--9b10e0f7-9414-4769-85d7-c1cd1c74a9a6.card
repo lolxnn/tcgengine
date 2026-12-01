@@ -1,0 +1,19 @@
+(card "Glissa, Herald of Predation"
+  (oracle-id "9b10e0f7-9414-4769-85d7-c1cd1c74a9a6")
+  (cost {3}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian zombie elf)
+  (pt 3 5)
+  ; At the beginning of combat on your turn, choose one —
+  ; • Incubate 2 twice. (To incubate 2, create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  ; • Transform all Incubator tokens you control.
+  ; • Phyrexians you control gain first strike and deathtouch until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose-one (mode (incubate you 2) (incubate you 2))
+      (mode (transform (permanents (and token (subtype incubator) (controlled-by you)))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (and (subtype phyrexian) (controlled-by you)))
+            (add-ability (keyword first-strike))
+            (add-ability (keyword deathtouch))))))))

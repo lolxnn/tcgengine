@@ -1,0 +1,9 @@
+name: Defiant Survivor
+oracle_id: 7b62c53a-46a2-4c57-9eab-0c6706795b4e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Survivor
+power/toughness: 3/2
+oracle_text:
+  Survival — At the beginning of your second main phase, if this creature is tapped, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+keywords: Manifest, Survival, Manifest dread

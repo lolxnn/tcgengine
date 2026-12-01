@@ -2752,7 +2752,7 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 ### `manifest-dread`
 
-`(manifest-dread NAME P)`
+`(manifest-dread NAME)`
 
 701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a), then put the cards you looked at that weren't manifested into your graveyard. NAME is the manifested creature ("…, then attach this Equipment to that creature"); nothing when the library was empty. 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it was impossible.
 

@@ -1,0 +1,10 @@
+name: Blight Titan
+oracle_id: f2c75577-c9be-48f3-8398-3020c79bd34e
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Phyrexian Giant
+power/toughness: 6/6
+oracle_text:
+  Deathtouch
+  Whenever this creature enters or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+keywords: Incubate, Transform, Mill, Deathtouch

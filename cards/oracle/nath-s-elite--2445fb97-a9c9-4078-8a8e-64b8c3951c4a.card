@@ -1,0 +1,12 @@
+(card "Nath's Elite"
+  (oracle-id "2445fb97-a9c9-4078-8a8e-64b8c3951c4a")
+  (cost {4}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 4 2)
+  ; All creatures able to block this creature do so.
+  (static (affect this (lure)))
+  ; When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (enters x (is this))
+    (clash w you)
+    (if w (put-counters this +1/+1 1))))

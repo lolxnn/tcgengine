@@ -1,0 +1,9 @@
+name: Greasewrench Goblin
+oracle_id: 952300de-766e-4ceb-bd36-e0b721bebc17
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Artificer
+power/toughness: 2/1
+oracle_text:
+  Exhaust — {2}{R}: Discard up to two cards, then draw that many cards. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+keywords: Exhaust

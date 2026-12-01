@@ -1,0 +1,10 @@
+name: Hauntwoods Shrieker
+oracle_id: 09c275bd-8323-485e-81f6-aff1f99d0d03
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Beast Mutant
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  {1}{G}: Reveal target face-down permanent. If it's a creature card, you may turn it face up.
+keywords: Manifest, Manifest dread

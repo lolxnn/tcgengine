@@ -1,0 +1,9 @@
+name: Tiller of Flesh
+oracle_id: b6d2f392-5637-49ec-b6cb-603edd89e788
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Phyrexian Knight
+power/toughness: 2/4
+oracle_text:
+  Whenever you cast a spell that targets one or more permanents, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+keywords: Incubate, Transform

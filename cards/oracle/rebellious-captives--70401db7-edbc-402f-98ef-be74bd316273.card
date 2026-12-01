@@ -1,0 +1,11 @@
+(card "Rebellious Captives"
+  (oracle-id "70401db7-edbc-402f-98ef-be74bd316273")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human peasant ally)
+  (pt 2 2)
+  ; Exhaust — {6}: Put two +1/+1 counters on this creature, then earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped. Activate each exhaust ability only once.)
+  (activated (cost {6}) :exhaust
+    (target t (permanents (and land (controlled-by you))))
+    (put-counters this +1/+1 2)
+    (earthbend t 2)))

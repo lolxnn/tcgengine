@@ -1,0 +1,11 @@
+(card "Essence of Orthodoxy"
+  (oracle-id "51329e73-aebe-4f42-a4db-e092b1984a4b")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes phyrexian)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another Phyrexian you control enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (enters x (or (is this) (and (subtype phyrexian) (controlled-by you))))
+    (incubate you 2)))

@@ -1,0 +1,10 @@
+name: Bog Hoodlums
+oracle_id: c48ce36d-46c3-4432-8711-1b10f12efc90
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Goblin Warrior
+power/toughness: 4/1
+oracle_text:
+  This creature can't block.
+  When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+keywords: Clash

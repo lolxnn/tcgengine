@@ -233,7 +233,7 @@ fn exhaust_activated_only_once_by_that_object() {
 #[test]
 fn manifest_dread_manifests_one_of_two() {
     let src = r#"(card "Test Dread" (cost {0}) (types sorcery)
-  (spell (manifest-dread m you) (put-counters m +1/+1 1)))
+  (spell (manifest-dread m) (put-counters m +1/+1 1)))
 (card "Test Dread Watcher" (cost {0}) (types enchantment)
   (triggered (acts p you :action manifest-dread) (gain-life you 3)))"#;
     for (library, graveyard) in [(vec!["Lightning Bolt", "Grizzly Bears"], 1usize), (vec!["Lightning Bolt"], 0)] {
@@ -303,8 +303,9 @@ fn incubate_creates_a_double_faced_token_with_counters() {
 
 /// Clash with an opponent: each reveals the top card of their library; you win with a higher mana value
 /// (Craw Wurm, 6, against Grizzly Bears, 2; and lose with Memnite, 0). "If you win" reads the result;
-/// "whenever you clash" triggers either way, "whenever you win a clash" only on a win. Here both keep
-/// their card on top.
+/// "whenever you clash" triggers either way, "whenever you win a clash" only on a win, and both for the
+/// opponent made to clash too (it clashes, and may win: the Bears beat the Memnite). Here both keep their
+/// card on top.
 /// CR: 701.30a, 701.30b, 701.30c, 701.30d
 #[test]
 fn clash_with_an_opponent() {
@@ -322,7 +323,11 @@ fn clash_with_an_opponent() {
                     library: Some(vec!["Plains", mine]),
                     ..Spec::default()
                 },
-                Spec { library: Some(vec!["Plains", "Grizzly Bears"]), ..Spec::default() },
+                Spec {
+                    battlefield: vec!["Test Clash Watcher"],
+                    library: Some(vec!["Plains", "Grizzly Bears"]),
+                    ..Spec::default()
+                },
             ],
             Options { scenario: true, ..Options::default() },
         );
@@ -345,6 +350,8 @@ fn clash_with_an_opponent() {
         assert_eq!(v.players[0].hand.len(), usize::from(won), "{mine}: drew a card only if it won");
         assert_eq!(v.players[0].life, if won { 31 } else { 21 }, "{mine}: the clash triggers");
         assert_eq!(v.players[0].library, if won { 1 } else { 2 }, "{mine}: kept on top (and drawn if won)");
+        // 701.30b, 701.30d: the opponent clashes too, and wins with the Bears against the Memnite.
+        assert_eq!(v.players[1].life, if won { 21 } else { 31 }, "{mine}: the opponent's clash triggers");
     }
 }
 

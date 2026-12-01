@@ -1,0 +1,10 @@
+(card "Skystreak Engineer"
+  (oracle-id "2f920bf2-6a49-47c2-be3c-9787c377673b")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human pilot)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; Exhaust — {4}{U}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {4}{U}) :exhaust (put-counters this +1/+1 2)))

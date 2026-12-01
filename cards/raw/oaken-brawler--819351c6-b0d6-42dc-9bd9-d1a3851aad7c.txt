@@ -1,0 +1,9 @@
+name: Oaken Brawler
+oracle_id: 819351c6-b0d6-42dc-9bd9-d1a3851aad7c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Treefolk Warrior
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+keywords: Clash

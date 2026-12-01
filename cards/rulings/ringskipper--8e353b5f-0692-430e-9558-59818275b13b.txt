@@ -1,0 +1,5 @@
+name: Ringskipper
+oracle_id: 8e353b5f-0692-430e-9558-59818275b13b
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): If Ringskipper is removed from the graveyard before the ability resolves, you still clash, but nothing will happen if you win.

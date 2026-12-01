@@ -1,0 +1,11 @@
+name: Stay Hidden, Stay Silent
+oracle_id: 266561cc-d014-48cc-ba5d-fa72f3a91736
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, tap enchanted creature.
+  Enchanted creature doesn't untap during its controller's untap step.
+  {4}{U}{U}: Shuffle enchanted creature into its owner's library, then manifest dread. Activate only as a sorcery.
+keywords: Manifest, Enchant, Manifest dread

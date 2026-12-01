@@ -381,11 +381,19 @@
     (and (exists mine)
       (or (not (exists theirs))
         (> (sum-over c mine (mana-value c)) (sum-over c theirs (mana-value c))))))
+  ; 701.30d: the opponent may win too.
+  (let foe-won
+    (and (exists theirs)
+      (or (not (exists mine))
+        (> (sum-over c theirs (mana-value c)) (sum-over c mine (mana-value c))))))
   (together
     (for-each q (except (players-from (active-player)) (except (except (players) p) foe))
       (may :by q (move (top-of-library q 1) :to library :position bottom))))
+  ; 701.30b: both clash ("whenever you clash" triggers for an opponent made to clash, its rulings).
   (keyword-action p clash)
-  (if won (keyword-action p won-clash)))
+  (keyword-action foe clash)
+  (if won (keyword-action p won-clash))
+  (if foe-won (keyword-action foe won-clash)))
 
 ; 701.30b "Clash with an opponent": P chooses an opponent, then P and that opponent each clash.
 (defverb clash (won p)
@@ -413,13 +421,15 @@
 ; creature ("…, then attach this Equipment to that creature"); nothing when the library was empty.
 ; 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it
 ; was impossible.
-(defverb manifest-dread (name p)
-  (let cs (top-of-library p 2))
-  (look-at p cs)
-  (choose pick cs :by p :hidden)
+(defverb manifest-dread (name)
+  ; You manifest dread: `manifest` puts the creature under the effect's controller, so "its controller
+  ; manifests dread" isn't this (prose/manifest-by-player).
+  (let cs (top-of-library you 2))
+  (look-at you cs)
+  (choose pick cs :by you :hidden)
   (as name (manifest pick))
   (move (objects library (and (is cs) (not (is pick)))) :to graveyard)
-  (keyword-action p manifest-dread))
+  (keyword-action you manifest-dread))
 
 ; 701.14a-b Fight: each creature deals damage equal to its power to the other (not combat
 ; damage); if either isn't a creature on the battlefield any more, neither deals damage.

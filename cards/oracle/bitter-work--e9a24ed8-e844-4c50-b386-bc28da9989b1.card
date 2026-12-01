@@ -1,0 +1,13 @@
+(card "Bitter Work"
+  (oracle-id "e9a24ed8-e844-4c50-b386-bc28da9989b1")
+  (cost {1}{R}{G})
+  (types enchantment)
+  ; Whenever you attack a player with one or more creatures with power 4 or greater, draw a card.
+  ; (Ruling: one card for each player attacked; 508.3b, the attack pattern binds the player.)
+  (triggered (one-or-more (attacks x (and creature (controlled-by you) (power >= 4))
+        :defender (p (players))))
+    (draw you 1))
+  ; Exhaust — {4}: Earthbend 4. Activate only during your turn. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped. Activate each exhaust ability only once.)
+  (activated (cost {4}) :your-turn :exhaust
+    (target t (permanents (and land (controlled-by you))))
+    (earthbend t 4)))

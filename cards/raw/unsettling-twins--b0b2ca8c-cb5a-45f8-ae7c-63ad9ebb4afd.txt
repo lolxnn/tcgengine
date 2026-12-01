@@ -1,0 +1,9 @@
+name: Unsettling Twins
+oracle_id: b0b2ca8c-cb5a-45f8-ae7c-63ad9ebb4afd
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+keywords: Manifest, Manifest dread

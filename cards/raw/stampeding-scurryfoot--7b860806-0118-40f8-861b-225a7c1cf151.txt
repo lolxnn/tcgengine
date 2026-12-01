@@ -1,0 +1,9 @@
+name: Stampeding Scurryfoot
+oracle_id: 7b860806-0118-40f8-861b-225a7c1cf151
+layout: normal
+mana_cost: {G}
+type_line: Creature — Mouse
+power/toughness: 1/1
+oracle_text:
+  Exhaust — {3}{G}: Put a +1/+1 counter on this creature. Create a 3/3 green Elephant creature token. (Activate each exhaust ability only once.)
+keywords: Exhaust

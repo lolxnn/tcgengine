@@ -1,0 +1,12 @@
+(card "Greenbelt Guardian"
+  (oracle-id "2d8aa053-289d-40d9-baa7-9bd1c5b8e957")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf ranger)
+  (pt 2 2)
+  ; {G}: Target creature gains trample until end of turn.
+  (activated (cost {G})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword trample)))))
+  ; Exhaust — {3}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {3}{G}) :exhaust (put-counters this +1/+1 3)))

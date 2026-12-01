@@ -1,0 +1,12 @@
+(card "Greasewrench Goblin"
+  (oracle-id "952300de-766e-4ceb-bd36-e0b721bebc17")
+  (cost {R})
+  (types creature)
+  (subtypes goblin artificer)
+  (pt 2 1)
+  ; Exhaust — {2}{R}: Discard up to two cards, then draw that many cards. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {2}{R}) :exhaust
+    (choose cs (cards-in you hand) :by you :up-to 2)
+    (as d (discard cs))
+    (draw you (count d))
+    (put-counters this +1/+1 1)))

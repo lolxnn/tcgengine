@@ -584,6 +584,24 @@ In order, each with what makes it done:
        701.38d), and read the result per option (the most votes, ties), per vote ("for each death vote"), per
        voter ("a permanent owned by the voter") and across the vote ("whenever players finish voting, each
        opponent who voted for a choice you voted for"). Design it before building.
+     - **Batch `pieces-1` (2026-12-01): the cards these four unblock.** 93 cards with no other known gap, one
+       agent a mechanic: 80 written and playable (exhaust 27, manifest dread 19, incubate 22, clash 12), 13
+       blocked and registered (6 new rows). Blind check of 16: all the same meaning (9 the same IR). 151
+       scenarios. Tokens: conversion 750,316 (8,070 a card), blind 138,768, scenarios 238,939.
+     - Found in the batch, in today's pieces, all fixed:
+       - clash: the opponent clashes too and may win (701.30b, 701.30d): its "whenever you clash / win a
+         clash" never triggered;
+       - manifest dread took a player but `manifest` gives the creature to the effect's controller: now
+         `(manifest-dread NAME)`, "you"; "its controller manifests dread" stays `prose/manifest-by-player`;
+       - an exhaust or power-up *mana* ability doesn't use the stack, so "only once" wasn't kept (Loot): such a
+         card is gated now (`db.rs` `gate`), `prose/exhaust-mana-ability` to build;
+       - Winter, Cursed Rider withdrawn: an X paid only by a non-mana activation cost is never announced
+         (601.2b), it compiled as 0 (`cost/x-in-nonmana-activation-cost`; Harvest Pyre's, a spell's additional
+         cost, works);
+       - Staff Room's "turn it face up or put a +1/+1 counter on it" was written as modes; it's chosen on
+         resolution (608.2d);
+       - tcg-lsp kept the prelude it started with: a changed definition gave cards false errors; it reloads
+         the prelude when the file changes.
 
 Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
 lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.

@@ -1,0 +1,10 @@
+name: Hog-Monkey
+oracle_id: e11591ee-7074-488e-8d2f-f8c89e385a55
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Boar Monkey
+power/toughness: 3/2
+oracle_text:
+  At the beginning of combat on your turn, target creature you control with a +1/+1 counter on it gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+  Exhaust — {5}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+keywords: Exhaust

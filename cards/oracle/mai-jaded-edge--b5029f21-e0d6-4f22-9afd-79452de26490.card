@@ -1,0 +1,11 @@
+(card "Mai, Jaded Edge"
+  (oracle-id "b5029f21-e0d6-4f22-9afd-79452de26490")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 1 3)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Exhaust — {3}: Put a double strike counter on Mai. (Activate each exhaust ability only once.)
+  (activated (cost {3}) :exhaust (put-counters this double-strike 1)))

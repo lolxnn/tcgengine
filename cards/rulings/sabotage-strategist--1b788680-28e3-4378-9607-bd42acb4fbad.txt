@@ -1,0 +1,7 @@
+name: Sabotage Strategist
+oracle_id: 1b788680-28e3-4378-9607-bd42acb4fbad
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): Exhaust abilities can be activated any time you could normally activate an ability.
+- 2025-02-07 (wotc): If an ability triggers whenever you activate an exhaust ability, that ability resolves before the exhaust ability resolves.
+- 2025-02-07 (wotc): If an exhaust ability of a permanent is activated, and then that permanent leaves the battlefield and returns to the battlefield, it becomes a new object so its exhaust ability can be activated again.

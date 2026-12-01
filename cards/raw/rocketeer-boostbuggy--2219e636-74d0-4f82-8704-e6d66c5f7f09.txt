@@ -1,0 +1,11 @@
+name: Rocketeer Boostbuggy
+oracle_id: 2219e636-74d0-4f82-8704-e6d66c5f7f09
+layout: normal
+mana_cost: {R}{G}
+type_line: Artifact — Vehicle
+power/toughness: 3/2
+oracle_text:
+  Whenever this Vehicle attacks, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Exhaust — {3}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)
+  Crew 1
+keywords: Treasure, Crew, Exhaust

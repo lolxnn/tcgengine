@@ -1,0 +1,12 @@
+(card "Blighted Burgeoning"
+  (oracle-id "5e10fd35-9768-48e4-8cdb-95224ad33b9b")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; When this Aura enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (enters x (is this)) (incubate you 2))
+  ; Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana)
+    (add-mana (controller-of l) (one-of W U B R G))))

@@ -1,0 +1,10 @@
+(card "Glistening Dawn"
+  (oracle-id "13ee85c3-a16a-41ac-bbaa-c7549c700a03")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Incubate X twice, where X is the number of lands you control. (To incubate X, create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  ; (X is counted as it resolves: ruling.)
+  (spell
+    (let n (count (permanents (and land (controlled-by you)))))
+    (incubate you n)
+    (incubate you n)))

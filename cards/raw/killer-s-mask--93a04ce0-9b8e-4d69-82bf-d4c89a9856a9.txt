@@ -1,0 +1,10 @@
+name: Killer's Mask
+oracle_id: 93a04ce0-9b8e-4d69-82bf-d4c89a9856a9
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, manifest dread, then attach this Equipment to that creature. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  Equipped creature has menace.
+  Equip {2}
+keywords: Manifest, Manifest dread, Equip

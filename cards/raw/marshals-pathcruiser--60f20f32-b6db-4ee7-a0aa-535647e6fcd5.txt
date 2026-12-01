@@ -1,0 +1,11 @@
+name: Marshals' Pathcruiser
+oracle_id: 60f20f32-b6db-4ee7-a0aa-535647e6fcd5
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 6/5
+oracle_text:
+  When this Vehicle enters, search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  Exhaust — {W}{U}{B}{R}{G}: This Vehicle becomes an artifact creature. Put two +1/+1 counters on it. (Activate each exhaust ability only once.)
+  Crew 5
+keywords: Crew, Exhaust

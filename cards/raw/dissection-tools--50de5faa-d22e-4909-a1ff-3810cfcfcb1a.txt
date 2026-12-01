@@ -1,0 +1,10 @@
+name: Dissection Tools
+oracle_id: 50de5faa-d22e-4909-a1ff-3810cfcfcb1a
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, manifest dread, then attach this Equipment to that creature.
+  Equipped creature gets +2/+2 and has deathtouch and lifelink.
+  Equip—Sacrifice a creature.
+keywords: Manifest, Manifest dread, Equip

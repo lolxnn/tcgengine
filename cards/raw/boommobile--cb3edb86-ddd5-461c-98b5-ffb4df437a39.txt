@@ -1,0 +1,11 @@
+name: Boommobile
+oracle_id: cb3edb86-ddd5-461c-98b5-ffb4df437a39
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  When this Vehicle enters, add four mana of any one color. Spend this mana only to activate abilities.
+  Exhaust — {X}{2}{R}: This Vehicle deals X damage to any target. Put a +1/+1 counter on this Vehicle. (Activate each exhaust ability only once.)
+  Crew 2
+keywords: Crew, Exhaust

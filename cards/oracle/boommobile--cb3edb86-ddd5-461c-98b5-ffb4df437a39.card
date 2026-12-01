@@ -1,0 +1,16 @@
+(card "Boommobile"
+  (oracle-id "cb3edb86-ddd5-461c-98b5-ffb4df437a39")
+  (cost {2}{R}{R})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; When this Vehicle enters, add four mana of any one color. Spend this mana only to activate abilities.
+  ; (106.6: `(not spell)` admits every activated ability and no spell, as Cryptic Trilobite.)
+  (triggered (enters x (is this)) (add-mana you (one-of W U B R G) :times 4 :only (not spell)))
+  ; Exhaust — {X}{2}{R}: This Vehicle deals X damage to any target. Put a +1/+1 counter on this Vehicle. (Activate each exhaust ability only once.)
+  (activated (cost {X}{2}{R}) :exhaust
+    (target t any-target)
+    (damage this x t)
+    (put-counters this +1/+1 1))
+  ; Crew 2
+  (keyword crew 2))

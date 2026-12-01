@@ -1,0 +1,7 @@
+name: Mai, Jaded Edge
+oracle_id: b5029f21-e0d6-4f22-9afd-79452de26490
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Exhaust abilities can be activated any time you could normally activate an ability.
+- 2025-10-02 (wotc): If an ability triggers whenever you activate an exhaust ability, that ability resolves before the exhaust ability resolves.
+- 2025-10-02 (wotc): If an exhaust ability of a permanent is activated, and then that permanent leaves the battlefield and returns to the battlefield, it becomes a new object so its exhaust ability can be activated again.

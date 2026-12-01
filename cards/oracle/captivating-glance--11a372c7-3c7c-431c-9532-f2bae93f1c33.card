@@ -1,0 +1,15 @@
+(card "Captivating Glance"
+  (oracle-id "11a372c7-3c7c-431c-9532-f2bae93f1c33")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; At the beginning of your end step, clash with an opponent. If you win, gain control of enchanted creature. Otherwise, that player gains control of enchanted creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  ; (701.30b: the opponent is chosen, then both clash; "that player" is that opponent. The control
+  ; change lasts after this Aura leaves: ruling; the creature is fixed before the clash, 611.2c.)
+  (triggered (step-begins end :of you)
+    (let c (enchanted))
+    (choose-player o (opponents) :by you)
+    (clash-with w you o)
+    (if w (effect :forever (affect c (control you))) :else (effect :forever (affect c (control o))))))

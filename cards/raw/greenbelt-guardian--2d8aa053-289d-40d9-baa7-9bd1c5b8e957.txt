@@ -1,0 +1,10 @@
+name: Greenbelt Guardian
+oracle_id: 2d8aa053-289d-40d9-baa7-9bd1c5b8e957
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Ranger
+power/toughness: 2/2
+oracle_text:
+  {G}: Target creature gains trample until end of turn.
+  Exhaust — {3}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+keywords: Exhaust

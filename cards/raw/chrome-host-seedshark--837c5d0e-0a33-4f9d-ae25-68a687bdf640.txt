@@ -1,0 +1,10 @@
+name: Chrome Host Seedshark
+oracle_id: 837c5d0e-0a33-4f9d-ae25-68a687bdf640
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Phyrexian Shark
+power/toughness: 2/4
+oracle_text:
+  Flying
+  Whenever you cast a noncreature spell, incubate X, where X is that spell's mana value. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+keywords: Flying, Incubate, Transform

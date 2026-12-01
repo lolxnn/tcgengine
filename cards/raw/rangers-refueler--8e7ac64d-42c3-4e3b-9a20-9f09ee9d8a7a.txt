@@ -1,0 +1,11 @@
+name: Rangers' Refueler
+oracle_id: 8e7ac64d-42c3-4e3b-9a20-9f09ee9d8a7a
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact — Vehicle
+power/toughness: 3/3
+oracle_text:
+  Whenever you activate an exhaust ability, draw a card.
+  Exhaust — {4}: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it. (Activate each exhaust ability only once.)
+  Crew 2
+keywords: Crew, Exhaust

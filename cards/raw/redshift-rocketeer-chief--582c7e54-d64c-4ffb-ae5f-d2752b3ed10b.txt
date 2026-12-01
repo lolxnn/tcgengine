@@ -1,0 +1,11 @@
+name: Redshift, Rocketeer Chief
+oracle_id: 582c7e54-d64c-4ffb-ae5f-d2752b3ed10b
+layout: normal
+mana_cost: {R}{G}
+type_line: Legendary Creature — Goblin Pilot
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  {T}: Add X mana of any one color, where X is Redshift's power. Spend this mana only to activate abilities.
+  Exhaust — {10}{R}{G}: Put any number of permanent cards from your hand onto the battlefield. (Activate each exhaust ability only once.)
+keywords: Vigilance, Exhaust

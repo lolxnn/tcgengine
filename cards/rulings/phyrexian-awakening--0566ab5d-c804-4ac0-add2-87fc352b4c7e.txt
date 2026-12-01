@@ -1,0 +1,5 @@
+name: Phyrexian Awakening
+oracle_id: 0566ab5d-c804-4ac0-add2-87fc352b4c7e
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Once a Phyrexian you control has legally attacked, causing it to lose vigilance by removing Phyrexian Awakening from the battlefield won't cause that Phyrexian to become tapped.

@@ -1,0 +1,8 @@
+name: Hog-Monkey
+oracle_id: e11591ee-7074-488e-8d2f-f8c89e385a55
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Exhaust abilities can be activated any time you could normally activate an ability.
+- 2025-10-02 (wotc): If an ability triggers whenever you activate an exhaust ability, that ability resolves before the exhaust ability resolves.
+- 2025-10-02 (wotc): If an exhaust ability of a permanent is activated, and then that permanent leaves the battlefield and returns to the battlefield, it becomes a new object so its exhaust ability can be activated again.
+- 2025-10-02 (wotc): The creature you target must have a +1/+1 counter on it when the ability goes on the stack at the beginning of combat. You cannot put the counter on it in response.

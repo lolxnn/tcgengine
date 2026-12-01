@@ -1,0 +1,11 @@
+name: Marauding Dreadship
+oracle_id: 12172602-89db-4c8b-b752-4f8380896589
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact — Vehicle
+power/toughness: 4/1
+oracle_text:
+  Haste
+  When this Vehicle enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Incubate, Transform, Haste, Crew

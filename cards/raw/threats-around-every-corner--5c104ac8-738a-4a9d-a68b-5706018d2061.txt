@@ -1,0 +1,9 @@
+name: Threats Around Every Corner
+oracle_id: 5c104ac8-738a-4a9d-a68b-5706018d2061
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, manifest dread.
+  Whenever a face-down permanent you control enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+keywords: Manifest, Manifest dread

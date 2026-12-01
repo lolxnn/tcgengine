@@ -1,0 +1,11 @@
+(card "Springjack Knight"
+  (oracle-id "97b0b719-d948-4671-97ba-1b2be8cc55e4")
+  (cost {2}{W})
+  (types creature)
+  (subtypes kithkin knight)
+  (pt 2 1)
+  ; Whenever this creature attacks, clash with an opponent. If you win, target creature gains double strike until end of turn. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (attacks x (is this))
+    (target t (permanents creature))
+    (clash w you)
+    (if w (effect :end-of-turn (affect t (add-ability (keyword double-strike)))))))

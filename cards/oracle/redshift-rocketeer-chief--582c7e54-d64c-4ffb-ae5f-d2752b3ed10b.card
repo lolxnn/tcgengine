@@ -1,0 +1,17 @@
+(card "Redshift, Rocketeer Chief"
+  (oracle-id "582c7e54-d64c-4ffb-ae5f-d2752b3ed10b")
+  (cost {R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin pilot)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Add X mana of any one color, where X is Redshift's power. Spend this mana only to activate abilities.
+  ; (106.6: `(not spell)` admits every activated ability and no spell, as Cryptic Trilobite.)
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times (power this) :only (not spell)))
+  ; Exhaust — {10}{R}{G}: Put any number of permanent cards from your hand onto the battlefield. (Activate each exhaust ability only once.)
+  (activated (cost {10}{R}{G}) :exhaust
+    (let ps (cards-in you hand (or artifact creature enchantment land planeswalker battle)))
+    (choose cs ps :by you :up-to (count ps))
+    (move cs :to battlefield)))

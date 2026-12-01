@@ -125,7 +125,7 @@ fn symbols_name_cards_abilities_and_sentences() {
 
 #[test]
 fn diagnostics_are_the_compilers_errors() {
-    let s = Server::new(root());
+    let mut s = Server::new(root());
     let uri = uri_of(&root().join("cards/oracle/test.card"));
     let src = "(card \"T\" (types instant) (spell (destroy (permanents creature) :no-regenrate)))";
     let d = s.diagnostics(&uri, src);

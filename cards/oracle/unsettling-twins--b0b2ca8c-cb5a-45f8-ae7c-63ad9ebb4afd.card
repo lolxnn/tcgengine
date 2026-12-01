@@ -1,0 +1,8 @@
+(card "Unsettling Twins"
+  (oracle-id "b0b2ca8c-cb5a-45f8-ae7c-63ad9ebb4afd")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human)
+  (pt 2 2)
+  ; When this creature enters, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (enters x (is this)) (manifest-dread m)))

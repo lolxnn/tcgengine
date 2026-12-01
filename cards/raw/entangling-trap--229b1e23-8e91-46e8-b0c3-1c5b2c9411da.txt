@@ -1,0 +1,7 @@
+name: Entangling Trap
+oracle_id: 229b1e23-8e91-46e8-b0c3-1c5b2c9411da
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever you clash, tap target creature an opponent controls. If you won, that creature doesn't untap during its controller's next untap step. (This ability triggers after the clash ends.)

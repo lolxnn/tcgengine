@@ -1,0 +1,12 @@
+(card "Excise the Imperfect"
+  (oracle-id "d3264482-2a5a-45e8-987f-593b8aceac12")
+  (cost {1}{W}{W})
+  (types instant)
+  ; Exile target nonland permanent. Its controller incubates X, where X is its mana value. (They create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  ; (Its controller and mana value as it last existed on the battlefield, 608.2h.)
+  (spell
+    (target t (permanents (not land)))
+    (let p (controller-of t))
+    (let n (mana-value t))
+    (exile t)
+    (incubate p n)))

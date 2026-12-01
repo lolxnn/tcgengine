@@ -1,0 +1,14 @@
+(card "Brimaz, Blight of Oreskos"
+  (oracle-id "a6e7cbfc-6d5a-4a67-9dad-d512d3c97bda")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian cat)
+  (pt 3 4)
+  ; Whenever you cast a Phyrexian creature or artifact creature spell, incubate X, where X is that spell's mana value. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (casts s (and creature (or (subtype phyrexian) artifact)) :by you)
+    (incubate you (mana-value s)))
+  ; At the beginning of each end step, if a Phyrexian died under your control this turn, proliferate.
+  (triggered (step-begins end)
+    :if (> (this-turn (dies x (and (subtype phyrexian) (controlled-by you)))) 0)
+    (proliferate you)))

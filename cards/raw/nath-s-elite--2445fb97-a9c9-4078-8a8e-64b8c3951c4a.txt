@@ -1,0 +1,10 @@
+name: Nath's Elite
+oracle_id: 2445fb97-a9c9-4078-8a8e-64b8c3951c4a
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 4/2
+oracle_text:
+  All creatures able to block this creature do so.
+  When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+keywords: Clash

@@ -1,0 +1,10 @@
+name: Marvo, Deep Operative
+oracle_id: 317ab0b3-1163-4893-a881-4c397feb213d
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Creature — Octopus Rogue
+power/toughness: 1/8
+oracle_text:
+  Whenever Marvo attacks, clash with defending player. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  Whenever you win a clash, draw a card. Then you may cast a spell from your hand with mana value 8 or less without paying its mana cost.
+keywords: Clash

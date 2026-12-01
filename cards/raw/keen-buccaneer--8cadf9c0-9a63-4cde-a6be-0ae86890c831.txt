@@ -1,0 +1,10 @@
+name: Keen Buccaneer
+oracle_id: 8cadf9c0-9a63-4cde-a6be-0ae86890c831
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Octopus Pirate
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  Exhaust — {1}{U}: Draw a card, then discard a card. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+keywords: Vigilance, Exhaust

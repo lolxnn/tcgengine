@@ -1,0 +1,11 @@
+(card "Furnace Gremlin"
+  (oracle-id "bcbef58b-0c16-40f2-9b5c-14dfcc00f5e5")
+  (cost {1}{R})
+  (types creature)
+  (subtypes phyrexian gremlin)
+  (pt 1 2)
+  ; {1}{R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; When this creature dies, incubate X, where X is its power. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  ; (Its power as it last existed on the battlefield: ruling, 603.10a.)
+  (triggered (dies x (is this)) (incubate you (power x))))

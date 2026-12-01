@@ -1,0 +1,12 @@
+(card "Ringskipper"
+  (oracle-id "8e353b5f-0692-430e-9558-59818275b13b")
+  (cost {1}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature dies, clash with an opponent. If you win, return this card to its owner's hand. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (dies x (is this))
+    (clash w you)
+    (if w (move (new-object x) :to hand))))

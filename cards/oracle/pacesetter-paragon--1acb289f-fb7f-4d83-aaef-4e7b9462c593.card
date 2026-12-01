@@ -1,0 +1,10 @@
+(card "Pacesetter Paragon"
+  (oracle-id "1acb289f-fb7f-4d83-aaef-4e7b9462c593")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human pilot)
+  (pt 2 3)
+  ; Exhaust — {2}{R}: Put a +1/+1 counter on this creature. It gains double strike until end of turn. (Activate each exhaust ability only once.)
+  (activated (cost {2}{R}) :exhaust
+    (put-counters this +1/+1 1)
+    (effect :end-of-turn (affect this (add-ability (keyword double-strike))))))

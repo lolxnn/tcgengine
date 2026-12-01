@@ -1,0 +1,10 @@
+(card "Oaken Brawler"
+  (oracle-id "819351c6-b0d6-42dc-9bd9-d1a3851aad7c")
+  (cost {3}{W})
+  (types creature)
+  (subtypes treefolk warrior)
+  (pt 2 4)
+  ; When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (enters x (is this))
+    (clash w you)
+    (if w (put-counters this +1/+1 1))))

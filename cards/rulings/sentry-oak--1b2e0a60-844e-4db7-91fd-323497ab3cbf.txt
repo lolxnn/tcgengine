@@ -1,0 +1,5 @@
+name: Sentry Oak
+oracle_id: 1b2e0a60-844e-4db7-91fd-323497ab3cbf
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): Specifically, this ability triggers when the beginning of combat step starts during your turn.

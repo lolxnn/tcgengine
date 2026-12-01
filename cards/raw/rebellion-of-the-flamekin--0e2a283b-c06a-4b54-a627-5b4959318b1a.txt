@@ -1,0 +1,7 @@
+name: Rebellion of the Flamekin
+oracle_id: 0e2a283b-c06a-4b54-a627-5b4959318b1a
+layout: normal
+mana_cost: {3}{R}
+type_line: Kindred Enchantment — Elemental
+oracle_text:
+  Whenever you clash, you may pay {1}. If you do, create a 3/1 red Elemental Shaman creature token. If you won, that token gains haste until end of turn. (This ability triggers after the clash ends.)

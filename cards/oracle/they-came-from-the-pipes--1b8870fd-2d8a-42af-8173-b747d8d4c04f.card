@@ -1,0 +1,10 @@
+(card "They Came from the Pipes"
+  (oracle-id "1b8870fd-2d8a-42af-8173-b747d8d4c04f")
+  (cost {4}{U})
+  (types enchantment)
+  ; When this enchantment enters, manifest dread twice. (To manifest dread, look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (triggered (enters x (is this))
+    (manifest-dread m)
+    (manifest-dread n))
+  ; Whenever a face-down creature you control enters, draw a card.
+  (triggered (enters x (and creature face-down (controlled-by you))) (draw you 1)))

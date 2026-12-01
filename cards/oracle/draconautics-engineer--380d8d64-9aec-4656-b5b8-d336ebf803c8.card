@@ -1,0 +1,20 @@
+(card "Draconautics Engineer"
+  (oracle-id "380d8d64-9aec-4656-b5b8-d336ebf803c8")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin artificer)
+  (pt 2 2)
+  ; Exhaust — {R}: Other creatures you control gain haste until end of turn. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {R}) :exhaust
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword haste))))
+    (put-counters this +1/+1 1))
+  ; Exhaust — {3}{R}: Create a 4/4 red Dinosaur Dragon creature token with flying.
+  (activated (cost {3}{R}) :exhaust
+    (create-tokens 1
+      (token "Dinosaur Dragon"
+        (types creature)
+        (subtypes dinosaur dragon)
+        (colors red)
+        (pt 4 4)
+        (keyword flying)))))

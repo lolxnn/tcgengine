@@ -1,0 +1,10 @@
+(card "Stampeding Scurryfoot"
+  (oracle-id "7b860806-0118-40f8-861b-225a7c1cf151")
+  (cost {G})
+  (types creature)
+  (subtypes mouse)
+  (pt 1 1)
+  ; Exhaust — {3}{G}: Put a +1/+1 counter on this creature. Create a 3/3 green Elephant creature token. (Activate each exhaust ability only once.)
+  (activated (cost {3}{G}) :exhaust
+    (put-counters this +1/+1 1)
+    (create-tokens 1 (token "Elephant" (types creature) (subtypes elephant) (colors green) (pt 3 3)))))

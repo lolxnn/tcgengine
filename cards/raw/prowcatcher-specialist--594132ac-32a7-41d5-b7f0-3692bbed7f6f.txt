@@ -1,0 +1,10 @@
+name: Prowcatcher Specialist
+oracle_id: 594132ac-32a7-41d5-b7f0-3692bbed7f6f
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/1
+oracle_text:
+  Haste
+  Exhaust — {3}{R}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+keywords: Haste, Exhaust

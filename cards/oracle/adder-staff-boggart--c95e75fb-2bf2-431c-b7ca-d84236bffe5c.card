@@ -1,0 +1,10 @@
+(card "Adder-Staff Boggart"
+  (oracle-id "c95e75fb-2bf2-431c-b7ca-d84236bffe5c")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 1)
+  ; When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (enters x (is this))
+    (clash w you)
+    (if w (put-counters this +1/+1 1))))

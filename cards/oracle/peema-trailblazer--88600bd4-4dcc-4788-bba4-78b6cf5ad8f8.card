@@ -1,0 +1,15 @@
+(card "Peema Trailblazer"
+  (oracle-id "88600bd4-4dcc-4788-bba4-78b6cf5ad8f8")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elephant warrior)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature deals combat damage to a player, you get that many {E} (energy counters).
+  (triggered (dealt-damage :source (s (is this)) :to-player (p (players)) :combat :amount n)
+    (put-counters you energy n))
+  ; Exhaust — Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control. (Activate each exhaust ability only once.)
+  (activated (cost (pay-energy 6)) :exhaust
+    (put-counters this +1/+1 2)
+    (draw you (max-over c (permanents (and creature (controlled-by you))) (power c)))))

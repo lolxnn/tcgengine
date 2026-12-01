@@ -1,0 +1,11 @@
+(card "Hazard of the Dunes"
+  (oracle-id "799664fc-279c-40c1-8e40-44a68c38801b")
+  (cost {3}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 4 4)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; Exhaust — {6}{G}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {6}{G}) :exhaust (put-counters this +1/+1 3)))

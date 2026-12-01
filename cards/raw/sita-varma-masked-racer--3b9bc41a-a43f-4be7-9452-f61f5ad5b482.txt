@@ -1,0 +1,9 @@
+name: Sita Varma, Masked Racer
+oracle_id: 3b9bc41a-a43f-4be7-9452-f61f5ad5b482
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Human Rogue
+power/toughness: 2/3
+oracle_text:
+  Exhaust — {X}{G}{G}{U}: Put X +1/+1 counters on Sita Varma. Then you may have the base power and toughness of each other creature you control become equal to Sita Varma's power until end of turn. (Activate each exhaust ability only once.)
+keywords: Exhaust

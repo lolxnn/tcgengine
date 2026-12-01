@@ -1,0 +1,14 @@
+(card "Keen Buccaneer"
+  (oracle-id "8cadf9c0-9a63-4cde-a6be-0ae86890c831")
+  (cost {2}{U})
+  (types creature)
+  (subtypes octopus pirate)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Exhaust — {1}{U}: Draw a card, then discard a card. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {1}{U}) :exhaust
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d)
+    (put-counters this +1/+1 1)))

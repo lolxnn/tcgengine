@@ -1,0 +1,11 @@
+name: Abhorrent Oculus
+oracle_id: b1a0e129-27f0-4a09-b00d-497e18777306
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Eye
+power/toughness: 5/5
+oracle_text:
+  As an additional cost to cast this spell, exile six cards from your graveyard.
+  Flying
+  At the beginning of each opponent's upkeep, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+keywords: Flying, Manifest, Manifest dread

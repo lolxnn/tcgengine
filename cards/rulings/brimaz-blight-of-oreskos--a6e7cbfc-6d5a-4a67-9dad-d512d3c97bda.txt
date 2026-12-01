@@ -1,0 +1,6 @@
+name: Brimaz, Blight of Oreskos
+oracle_id: a6e7cbfc-6d5a-4a67-9dad-d512d3c97bda
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Brimaz's last ability will check as the end step starts to see if a Phyrexian died under your control this turn. If one did not, the ability won't trigger at all.
+- 2023-04-14 (wotc): If you cast a Phyrexian artifact creature spell, Brimaz's first ability will trigger only once.

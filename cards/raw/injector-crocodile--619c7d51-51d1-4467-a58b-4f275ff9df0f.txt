@@ -1,0 +1,10 @@
+name: Injector Crocodile
+oracle_id: 619c7d51-51d1-4467-a58b-4f275ff9df0f
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Phyrexian Crocodile
+power/toughness: 5/5
+oracle_text:
+  When this creature dies, incubate 3. (Create an Incubator token with three +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+keywords: Incubate, Transform, Landcycling, Typecycling, Cycling, Swampcycling

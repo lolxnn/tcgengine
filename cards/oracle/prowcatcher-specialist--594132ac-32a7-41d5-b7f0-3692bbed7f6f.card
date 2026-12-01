@@ -1,0 +1,10 @@
+(card "Prowcatcher Specialist"
+  (oracle-id "594132ac-32a7-41d5-b7f0-3692bbed7f6f")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 1)
+  ; Haste
+  (keyword haste)
+  ; Exhaust — {3}{R}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {3}{R}) :exhaust (put-counters this +1/+1 2)))

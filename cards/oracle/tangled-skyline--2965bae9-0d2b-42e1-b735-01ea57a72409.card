@@ -1,0 +1,12 @@
+(card "Tangled Skyline"
+  (oracle-id "2965bae9-0d2b-42e1-b735-01ea57a72409")
+  (cost {4}{G})
+  (types enchantment)
+  ; When this enchantment enters, you gain 5 life and incubate 5. (Create an Incubator token with five +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (enters x (is this))
+    (gain-life you 5)
+    (incubate you 5))
+  ; Phyrexians you control have reach.
+  (static
+    (affect (permanents (and (subtype phyrexian) (controlled-by you)))
+      (add-ability (keyword reach)))))

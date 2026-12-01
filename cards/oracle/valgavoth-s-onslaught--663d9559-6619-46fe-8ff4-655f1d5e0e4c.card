@@ -1,0 +1,8 @@
+(card "Valgavoth's Onslaught"
+  (oracle-id "663d9559-6619-46fe-8ff4-655f1d5e0e4c")
+  (cost {X}{X}{G})
+  (types sorcery)
+  ; Manifest dread X times, then put X +1/+1 counters on each of those creatures. (To manifest dread, look at the top two cards of your library, then put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+  (spell
+    (as made (for-each i x (manifest-dread m) (yield m)))
+    (for-each c made (put-counters c +1/+1 x))))

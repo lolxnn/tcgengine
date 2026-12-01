@@ -1,0 +1,8 @@
+(card "Infected Defector"
+  (oracle-id "cff8dd65-e531-4496-aa49-e8d4350b9620")
+  (cost {4}{W})
+  (types creature)
+  (subtypes phyrexian knight)
+  (pt 4 3)
+  ; When this creature dies, incubate 3. (Create an Incubator token with three +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (dies x (is this)) (incubate you 3)))

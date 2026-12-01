@@ -1,0 +1,14 @@
+(card "Liliana the Repentant"
+  (oracle-id "5eb4403f-f199-4f75-a7c6-e76783f9b07d")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 2 2)
+  ; Whenever another creature or planeswalker you control enters, mill two cards.
+  (triggered (enters x (and (or creature planeswalker) other (controlled-by you))) (mill you 2))
+  ; Exhaust — {5}{B}: Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter on Liliana. Activate only as a sorcery. (Activate each exhaust ability only once.)
+  (activated (cost {5}{B}) :sorcery :exhaust
+    (target t (cards-in you graveyard (or creature planeswalker)))
+    (move t :to battlefield)
+    (put-counters this +1/+1 1)))

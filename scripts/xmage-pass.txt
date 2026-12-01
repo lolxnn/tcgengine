@@ -72,6 +72,7 @@ abilities/keywords/CelebrationTest.java::testBasic1
 abilities/keywords/CelebrationTest.java::testBasic2
 abilities/keywords/CelebrationTest.java::testContinuousModifier1
 abilities/keywords/ChangelingTest.java::testLoseAbilities
+abilities/keywords/ClashEffectTest.java::testHoardersGreed
 abilities/keywords/ConniveTest.java::test_LKI_PsychicPickpocket
 abilities/keywords/ConniveTest.java::test_LKI_Source_Normal
 abilities/keywords/ConniveTest.java::test_OnCreatureDiscard
@@ -111,6 +112,7 @@ abilities/keywords/FlashbackTest.java::testSnapcasterMageWithFracturingGust
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithRepeal
 abilities/keywords/ForetellTest.java::testForetellKeyword
 abilities/keywords/ForetellTest.java::testForetoldCastSameTurnAsForetold
+abilities/keywords/IncubateTest.java::test_Abilities_BackFaceOfIncubatorTokenMustNotHaveTransform
 abilities/keywords/InvestigateTest.java::testBriarbridgePatrol
 abilities/keywords/KickerTest.java::test_DontUse_Manual
 abilities/keywords/KickerTest.java::test_FreeCast_Normal

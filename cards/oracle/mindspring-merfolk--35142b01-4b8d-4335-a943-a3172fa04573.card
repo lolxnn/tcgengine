@@ -1,0 +1,11 @@
+(card "Mindspring Merfolk"
+  (oracle-id "35142b01-4b8d-4335-a943-a3172fa04573")
+  (cost {U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; Exhaust — {X}{U}{U}, {T}: Draw X cards. Put a +1/+1 counter on each Merfolk creature you control. (Activate each exhaust ability only once.)
+  (activated (cost {X}{U}{U} (tap)) :exhaust
+    (draw you x)
+    (for-each c (permanents (and creature (subtype merfolk) (controlled-by you)))
+      (put-counters c +1/+1 1))))

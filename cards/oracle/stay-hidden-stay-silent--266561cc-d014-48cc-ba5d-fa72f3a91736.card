@@ -1,0 +1,18 @@
+(card "Stay Hidden, Stay Silent"
+  (oracle-id "266561cc-d014-48cc-ba5d-fa72f3a91736")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, tap enchanted creature.
+  (triggered (enters x (is this)) (tap (enchanted)))
+  ; Enchanted creature doesn't untap during its controller's untap step.
+  (static (forbid (untaps u (is (enchanted)) :untap-step)))
+  ; {4}{U}{U}: Shuffle enchanted creature into its owner's library, then manifest dread. Activate only as a sorcery.
+  (activated (cost {4}{U}{U}) :sorcery
+    (for-each c (permanents (is (enchanted)))
+      (let o (owner-of c))
+      (move c :to library)
+      (shuffle o))
+    (manifest-dread m)))

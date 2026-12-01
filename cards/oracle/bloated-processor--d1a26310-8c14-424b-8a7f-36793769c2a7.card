@@ -1,0 +1,12 @@
+(card "Bloated Processor"
+  (oracle-id "d1a26310-8c14-424b-8a7f-36793769c2a7")
+  (cost {2}{B})
+  (types creature)
+  (subtypes phyrexian)
+  (pt 3 2)
+  ; Sacrifice another Phyrexian: Put a +1/+1 counter on this creature.
+  (activated (cost (sacrifice s (permanents (and (subtype phyrexian) other (controlled-by you)))))
+    (put-counters this +1/+1 1))
+  ; When this creature dies, incubate X, where X is its power. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  ; (Its power as it last existed on the battlefield, 603.10a.)
+  (triggered (dies x (is this)) (incubate you (power x))))

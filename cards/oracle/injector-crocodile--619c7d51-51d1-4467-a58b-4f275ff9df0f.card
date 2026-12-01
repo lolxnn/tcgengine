@@ -1,0 +1,10 @@
+(card "Injector Crocodile"
+  (oracle-id "619c7d51-51d1-4467-a58b-4f275ff9df0f")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes phyrexian crocodile)
+  (pt 5 5)
+  ; When this creature dies, incubate 3. (Create an Incubator token with three +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (dies x (is this)) (incubate you 3))
+  ; Swampcycling {2} ({2}, Discard this card: Search your library for a Swamp card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype swamp) {2}))

@@ -1,0 +1,9 @@
+name: Disturbing Mirth
+oracle_id: 7010bfbb-8aea-473b-a9a5-27488de13cc5
+layout: normal
+mana_cost: {B}{R}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you may sacrifice another enchantment or creature. If you do, draw two cards.
+  When you sacrifice this enchantment, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+keywords: Manifest, Manifest dread

@@ -1,0 +1,9 @@
+name: Captivating Glance
+oracle_id: 11a372c7-3c7c-431c-9532-f2bae93f1c33
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  At the beginning of your end step, clash with an opponent. If you win, gain control of enchanted creature. Otherwise, that player gains control of enchanted creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+keywords: Enchant, Clash

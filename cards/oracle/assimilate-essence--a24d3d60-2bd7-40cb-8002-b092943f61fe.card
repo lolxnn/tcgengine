@@ -1,0 +1,9 @@
+(card "Assimilate Essence"
+  (oracle-id "a24d3d60-2bd7-40cb-8002-b092943f61fe")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target creature or battle spell unless its controller pays {4}. If they do, you incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (spell
+    (target t (spells (or creature battle)))
+    (as paid (pay (cost {4}) :by (controller-of t) :optional))
+    (if (not paid) (counter t) :else (incubate you 2))))

@@ -1,0 +1,7 @@
+name: Stampeding Scurryfoot
+oracle_id: 7b860806-0118-40f8-861b-225a7c1cf151
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): Exhaust abilities can be activated any time you could normally activate an ability.
+- 2025-02-07 (wotc): If an ability triggers whenever you activate an exhaust ability, that ability resolves before the exhaust ability resolves.
+- 2025-02-07 (wotc): If an exhaust ability of a permanent is activated, and then that permanent leaves the battlefield and returns to the battlefield, it becomes a new object so its exhaust ability can be activated again.

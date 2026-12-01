@@ -1,0 +1,11 @@
+name: Spire Mechcycle
+oracle_id: 7d347d59-0cd5-4207-86cb-5d6244c7c70a
+layout: normal
+mana_cost: {4}{R}
+type_line: Artifact — Vehicle
+power/toughness: 5/4
+oracle_text:
+  Haste
+  Exhaust — Tap another untapped Mount or Vehicle you control: This Vehicle becomes an artifact creature. Put a +1/+1 counter on it for each Mount and/or Vehicle you control other than this Vehicle. (Activate each exhaust ability only once.)
+  Crew 2
+keywords: Haste, Crew, Exhaust

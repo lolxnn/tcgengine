@@ -1,0 +1,12 @@
+(card "Hog-Monkey"
+  (oracle-id "e11591ee-7074-488e-8d2f-f8c89e385a55")
+  (cost {2}{B})
+  (types creature)
+  (subtypes boar monkey)
+  (pt 3 2)
+  ; At the beginning of combat on your turn, target creature you control with a +1/+1 counter on it gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you) (counters +1/+1 >= 1))))
+    (effect :end-of-turn (affect t (add-ability (keyword menace)))))
+  ; Exhaust — {5}: Put two +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {5}) :exhaust (put-counters this +1/+1 2)))

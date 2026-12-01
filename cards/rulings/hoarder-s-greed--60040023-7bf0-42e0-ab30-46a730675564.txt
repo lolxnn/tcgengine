@@ -1,0 +1,5 @@
+name: Hoarder's Greed
+oracle_id: 60040023-7bf0-42e0-ab30-46a730675564
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): The effect will automatically repeat itself until its controller doesn't win the clash. There's no other way to stop it.

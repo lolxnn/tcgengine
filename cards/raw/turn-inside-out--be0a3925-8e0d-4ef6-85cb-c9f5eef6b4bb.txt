@@ -1,0 +1,8 @@
+name: Turn Inside Out
+oracle_id: be0a3925-8e0d-4ef6-85cb-c9f5eef6b4bb
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+0 until end of turn. When it dies this turn, manifest dread. (Look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+keywords: Manifest, Manifest dread

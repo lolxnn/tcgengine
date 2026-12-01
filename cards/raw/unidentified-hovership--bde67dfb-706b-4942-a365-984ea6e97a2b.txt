@@ -1,0 +1,12 @@
+name: Unidentified Hovership
+oracle_id: bde67dfb-706b-4942-a365-984ea6e97a2b
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Artifact — Vehicle
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this Vehicle enters, exile up to one target creature with toughness 5 or less.
+  When this Vehicle leaves the battlefield, the exiled card's owner manifests dread.
+  Crew 1
+keywords: Flying, Crew

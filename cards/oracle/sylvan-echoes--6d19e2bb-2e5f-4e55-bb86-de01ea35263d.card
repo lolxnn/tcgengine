@@ -1,0 +1,6 @@
+(card "Sylvan Echoes"
+  (oracle-id "6d19e2bb-2e5f-4e55-bb86-de01ea35263d")
+  (cost {G})
+  (types enchantment)
+  ; Whenever you clash and win, you may draw a card. (This ability triggers after the clash ends.)
+  (triggered (acts p you :action won-clash) (may :by you (draw you 1))))

@@ -1,0 +1,10 @@
+name: Fear of Impostors
+oracle_id: 628ae0e4-5d54-48a1-a24c-b9c1d862df9d
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 3/2
+oracle_text:
+  Flash
+  When this creature enters, counter target spell. Its controller manifests dread. (That player looks at the top two cards of their library, then puts one onto the battlefield face down as a 2/2 creature and the other into their graveyard. If it's a creature card, it can be turned face up any time for its mana cost.)
+keywords: Flash

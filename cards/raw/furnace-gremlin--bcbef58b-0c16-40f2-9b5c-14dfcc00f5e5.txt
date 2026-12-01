@@ -1,0 +1,10 @@
+name: Furnace Gremlin
+oracle_id: bcbef58b-0c16-40f2-9b5c-14dfcc00f5e5
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Phyrexian Gremlin
+power/toughness: 1/2
+oracle_text:
+  {1}{R}: This creature gets +1/+0 until end of turn.
+  When this creature dies, incubate X, where X is its power. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+keywords: Incubate, Transform

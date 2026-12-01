@@ -1,0 +1,9 @@
+name: Camera Launcher
+oracle_id: b46bac37-5b45-4be5-93d0-76e48dbd9f74
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  Exhaust — {3}: Put a +1/+1 counter on this creature. Create a 1/1 colorless Thopter artifact creature token with flying. (Activate each exhaust ability only once.)
+keywords: Exhaust

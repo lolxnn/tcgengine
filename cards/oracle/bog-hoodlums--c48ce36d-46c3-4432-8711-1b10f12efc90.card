@@ -1,0 +1,12 @@
+(card "Bog Hoodlums"
+  (oracle-id "c48ce36d-46c3-4432-8711-1b10f12efc90")
+  (cost {5}{B})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 4 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; When this creature enters, clash with an opponent. If you win, put a +1/+1 counter on this creature. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (enters x (is this))
+    (clash w you)
+    (if w (put-counters this +1/+1 1))))

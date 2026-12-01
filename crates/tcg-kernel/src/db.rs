@@ -613,6 +613,16 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
     if !spell_card && spells > 0 {
         return Err("a permanent card with a spell ability".into());
     }
+    // 702.177a, 702.193a: "only once" is kept on the stack path; a mana ability doesn't use the stack
+    // (605.3a), so an exhaust or power-up mana ability (Loot, the Pathfinder) would be activated again.
+    for a in &c.abilities {
+        if let Ability::Activated { opts, program, .. } = a.unhidden()
+            && (opts.exhaust || opts.power_up)
+            && crate::cast::is_mana_ability(program)
+        {
+            return Err("an exhaust or power-up mana ability (702.177a, 605.3a): its \"only once\" isn't kept".into());
+        }
+    }
     // Every trigger pattern it has must be one the kernel can match (triggers.rs, triggerable):
     // its triggered abilities, the delayed triggers its effects create, and trigger modifiers.
     let pattern_ok = |p: &tcg_ir::EventPattern| -> Result<(), String> {

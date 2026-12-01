@@ -1,0 +1,24 @@
+(card "Skyserpent Seeker"
+  (oracle-id "5da8b86a-a7be-4fb5-9a45-a47d5cb4b372")
+  (cost {G}{U})
+  (types creature)
+  (subtypes snake)
+  (pt 1 1)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; Exhaust — {4}: Reveal cards from the top of your library until you reveal two land cards. Put those land cards onto the battlefield tapped and the rest on the bottom of your library in a random order. Put a +1/+1 counter on this creature. (Activate each exhaust ability only once.)
+  ; The cards revealed: each card of the library with fewer than two lands above it (so, down to
+  ; and including the second land; the whole library if it has fewer), as The Ring Goes South.
+  (activated (cost {4}) :exhaust
+    (as cs
+      (for-each c (cards-in you library)
+        (let upto (library-until you (is c)))
+        (if (< (count (objects library (and land (not (is c)) (is upto)))) 2) (yield c))))
+    (reveal cs)
+    (let lands (objects library (and (is cs) land)))
+    (let rest (objects library (and (is cs) (not land))))
+    (move lands :to battlefield :tapped)
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)
+    (put-counters this +1/+1 1)))
