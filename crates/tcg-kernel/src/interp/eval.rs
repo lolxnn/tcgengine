@@ -1061,15 +1061,23 @@ impl Game {
                 // on the Aura counts, 613.1b).
                 // A permanent that left: what was attached to it then (608.2h).
                 let gone = self.state.object(id).is_none_or(|x| x.zone != Zone::Battlefield);
-                let lki_attached = |a: ObjectId| gone && self.state.lki(id).is_some_and(|l| l.attachments.contains(&a));
+                let counts = |ac: &Chars| {
+                    ac.subtypes.iter().any(|s| s == "equipment")
+                        || (ac.subtypes.iter().any(|s| s == "aura") && ac.controller == c.controller)
+                };
                 self.counters_on(id, "any") > 0
-                    || self.state.battlefield().iter().any(|&a| {
-                        (self.state.object(a).is_some_and(|x| x.attached == Some(id)) || lki_attached(a))
-                            && cv(a).is_some_and(|ac| {
-                                ac.subtypes.iter().any(|s| s == "equipment")
-                                    || (ac.subtypes.iter().any(|s| s == "aura") && ac.controller == c.controller)
-                            })
-                    })
+                    || if gone {
+                        // What was attached as it left, each as it last existed: an Aura put into a
+                        // graveyard with it (704.5m) still counted then (608.2h, 603.10a).
+                        self.state.lki(id).is_some_and(|l| {
+                            l.attachments.iter().any(|&a| cv(a).or_else(|| last(a)).is_some_and(|ac| counts(&ac)))
+                        })
+                    } else {
+                        self.state.battlefield().iter().any(|&a| {
+                            self.state.object(a).is_some_and(|x| x.attached == Some(id))
+                                && cv(a).is_some_and(|ac| counts(&ac))
+                        })
+                    }
             }
             Pred::Unblocked => {
                 let declared = matches!(

@@ -18,7 +18,7 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 
 | # | gap | cards | rules | action |
 |---|---|---|---|---|
-| 1 ✔ | `modified` on a creature that left misses the Aura or Equipment that left with it: the check walks today's battlefield (kernel `interp/eval.rs:1059-1073`), not the recorded attachments `enchanted` reads (1051) | 5 (Lethal Throwdown's `(was c modified)`, Guardian of the Forgotten and 3 `dies … modified` triggers) | 700.9, 608.2h, 603.10a | W |
+| 1 ✔ | `modified` on a creature that left misses the Aura or Equipment that left with it: the check walks today's battlefield (kernel `interp/eval.rs:1059-1073`), not the recorded attachments `enchanted` reads (1051) | Lethal Throwdown's `(was c modified)`; the agent also counted 4 `dies … modified` triggers, but the Aura is still on the battlefield when the dies event is matched, so those were right | 700.9, 608.2h, 603.10a | W: **fixed 2026-12-01** (reads the recorded attachments as they last existed; test `modified_looks_back_at_an_aura_that_left_with_it` fails without the fix: 20 life, not 23) |
 | 2 ✔ | A player with protection from everything can still be enchanted: an Aura entering attached keeps every player candidate (`replace.rs:418-424`), and no state-based action removes it | 3 (protection-from-everything cards) | 702.16j, 303.4i, 704.5m | W |
 
 ## Crash

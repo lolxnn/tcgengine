@@ -68,6 +68,39 @@ fn a_delayed_trigger_transforms_once() {
     assert_eq!(d.game.chars(aang).map(|c| c.name), Some("Aang, Destined Savior".to_string()), "transformed once");
 }
 
+// ---- `modified` looking back (step 1d) -----------------------------------------------------------
+
+/// A creature sacrificed as a cost is read as it last existed: its Aura, put into its owner's
+/// graveyard by state-based actions before the spell resolves, still made it modified (700.9, 608.2h).
+/// CR: 700.9, 608.2h, 704.5m
+#[test]
+fn modified_looks_back_at_an_aura_that_left_with_it() {
+    let src = r#"(card "Test Pet" (cost {0}) (types creature) (pt 1 1))
+(card "Test Charm" (cost {0}) (types enchantment) (subtypes aura) (enchant creature)
+  (static (affect (enchanted) (modify-pt 1 1))))
+(card "Test Offering" (cost {0}) (types sorcery)
+  (spell
+    (additional-cost (cost (sacrifice c (permanents (and creature (controlled-by you))))))
+    (if (was c modified) (gain-life you 3))))"#;
+    for (aura, life) in [(true, 23), (false, 20)] {
+        let hand = if aura { vec!["Test Charm", "Test Offering"] } else { vec!["Test Offering"] };
+        let mut d = tcg_harness::scenario_with(
+            cards(src),
+            Spec { battlefield: vec!["Test Pet"], hand, ..Spec::default() },
+            Spec::default(),
+        );
+        let pet = named(&d, "Test Pet").unwrap();
+        if aura {
+            d.cast(P0, "Test Charm", &[TargetChoice::Object(pet)], vec![]);
+            d.pass_until(|g| g.stack_len() == 0);
+            assert_eq!(d.game.chars(pet).and_then(|c| c.power), Some(2), "the Aura is attached");
+        }
+        d.cast(P0, "Test Offering", &[], vec![Response::Object(pet)]);
+        d.pass_until(|g| g.stack_len() == 0);
+        assert_eq!(d.game.life(P0), life, "with an Aura: {aura}");
+    }
+}
+
 // ---- One target for each player, rechecked (608.2b) ------------------------------------------
 
 /// "For each player, … target creature that player controls": a target whose controller changed
