@@ -7,3 +7,4 @@ license.workspace = true
 
 [dependencies]
 tcg-base = { path = "../tcg-base" }
+tcg-derive = { path = "../tcg-derive" }

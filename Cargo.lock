@@ -184,6 +184,7 @@ name = "tcg-ir"
 version = "0.2.0"
 dependencies = [
  "tcg-base",
+ "tcg-derive",
 ]
 
 [[package]]

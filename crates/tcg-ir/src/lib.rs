@@ -20,10 +20,12 @@ pub use prog::*;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use tcg_base::{Canon, Sink};
+// The stable encoding (`derive(Canon)`, `tcg-derive`): what the card database's hash and the card
+// hashes of the verification record (`stable`) are computed over.
+use tcg_derive::Canon;
 
-/// Card types (205.2a), in a fixed order that is also their canonical encoding.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+/// Card types (205.2a), in a fixed order.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum CardType {
     Artifact,
     Battle,
@@ -37,7 +39,7 @@ pub enum CardType {
 }
 
 /// Supertypes (205.4a).
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum Supertype {
     Basic,
     Legendary,
@@ -107,7 +109,7 @@ pub const HYBRID_PAIRS: [(u8, u8); 10] =
     [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)];
 
 /// A mana cost (107.4, 202.1).
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Canon)]
 pub struct ManaCost {
     pub generic: u32,
     /// W U B R G
@@ -130,8 +132,9 @@ pub struct ManaCost {
     pub snow: u32,
 }
 
-/// The derived text, with `snow` only when there is any: programs are hashed through their `Debug`
-/// text (`CardDef::canon`), so cards without {S} hash as before it existed.
+/// The derived text, with `snow` only when there is any, so `tcg ir` prints cards without {S} as before
+/// it existed (it was what programs were hashed through until 2026-12-02; hashes now use
+/// `derive(Canon)`).
 impl core::fmt::Debug for ManaCost {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let mut d = f.debug_struct("ManaCost");
@@ -301,7 +304,7 @@ impl ManaCost {
 }
 
 /// One card (ir-v2 §4); a double-faced card's back face is `back` (712).
-#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub struct CardDef {
     pub name: String,
     pub oracle_id: Option<String>,
@@ -362,84 +365,6 @@ impl CardDef {
     }
 }
 
-impl Canon for CardDef {
-    fn canon<S: Sink>(&self, s: &mut S) {
-        self.name.canon(s);
-        self.oracle_id.canon(s);
-        match &self.mana_cost {
-            None => s.u8(0),
-            Some(c) => {
-                s.u8(1);
-                s.u32(c.generic);
-                for n in c.colored {
-                    s.u32(n);
-                }
-                if c.x > 0 {
-                    s.u32(c.x);
-                }
-                // 107.4e: written only when present (other cards hash as before).
-                if c.hybrid != [0; 10] || c.twobrid != [0; 5] {
-                    s.u8(0x48);
-                    for n in c.hybrid.iter().chain(c.twobrid.iter()) {
-                        s.u8(*n);
-                    }
-                }
-                // 107.4h: likewise.
-                if c.snow > 0 {
-                    s.u8(0x73);
-                    s.u32(c.snow);
-                }
-            }
-        }
-        s.len(self.supertypes.len());
-        for t in &self.supertypes {
-            s.u8(*t as u8);
-        }
-        s.len(self.types.len());
-        for t in &self.types {
-            s.u8(*t as u8);
-        }
-        self.subtypes.canon(s);
-        self.power.canon(s);
-        self.toughness.canon(s);
-        if let Some(l) = self.loyalty {
-            s.u8(0x4c);
-            l.canon(s);
-        }
-        if !self.colors.is_empty() {
-            s.len(self.colors.len());
-            for c in &self.colors {
-                s.u8(*c);
-            }
-        }
-        // Programs are encoded through their derived `Debug` text: deterministic, identical on
-        // every platform, and it changes exactly when the IR does. A hand-written encoding can
-        // replace it if a format needs stability across IR versions.
-        s.len(self.abilities.len());
-        for a in &self.abilities {
-            alloc::format!("{a:?}").canon(s);
-        }
-        if let Some(b) = &self.back {
-            s.u8(0x42);
-            b.canon(s);
-        }
-        if let Some(a) = &self.adventure {
-            s.u8(0x41);
-            a.canon(s);
-        }
-        if self.modal {
-            s.u8(0x4d);
-        }
-        if !self.halves.is_empty() {
-            s.u8(0x53);
-            s.len(self.halves.len());
-            for h in &self.halves {
-                h.canon(s);
-            }
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -464,7 +389,7 @@ mod tests {
         // 107.4h: {S}, one mana from a snow source; it counts toward mana value.
         let s = ManaCost::parse("{2}{S}{S}").unwrap();
         assert_eq!((s.generic, s.snow, s.mana_value()), (2, 2, 4));
-        // Without {S}, the text (which programs are hashed by) is the derived one's.
+        // Without {S}, the text (`tcg ir`'s) is the derived one's.
         assert!(!alloc::format!("{c:?}").contains("snow"));
         assert!(alloc::format!("{s:?}").contains("snow: 2"));
     }

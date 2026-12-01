@@ -365,8 +365,9 @@ impl CardDb {
         prepare.resize(cards.len(), None);
         halves.resize(cards.len(), None);
         let mut h = SipHasher128::default();
+        // The stable encoding (`derive(Canon)`, master plan step 4), never `Debug` text.
         cards.canon(&mut h);
-        alloc::format!("{keywords:?}").canon(&mut h);
+        keywords.canon(&mut h);
         let spend_rules = cards
             .iter()
             .map(|c| {
