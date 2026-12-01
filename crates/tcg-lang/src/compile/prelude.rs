@@ -31,6 +31,9 @@ impl Prelude {
                         _ => return err(pdef, "(PARAM TYPE), TYPE: mana int object objects player pred cost"),
                     };
                     params.push((pn.unwrap_or("").to_string(), ty));
+                    if !KERNEL_READS_ARGS.contains(&name) {
+                        unmentioned(pn.unwrap_or(""), &items[3..], pdef, name)?;
+                    }
                 }
                 p.keyword_forms.push((name.to_string(), params, items[3..].to_vec()));
                 continue;
@@ -48,6 +51,9 @@ impl Prelude {
                     x.atom().map(String::from).ok_or_else(|| Error { message: "parameter".into(), span: x.span() })
                 })
                 .collect::<Result<Vec<_>, _>>()?;
+            for (param, at) in params.iter().zip(items[2].list().unwrap_or(&[])) {
+                unmentioned(param, &items[3..], at, name)?;
+            }
             let m = Macro { params, body: items[3..].to_vec() };
             let table = if kind == "defverb" { &mut p.verbs } else { &mut p.selectors };
             if table.insert(name.to_string(), m).is_some() {
@@ -141,6 +147,26 @@ impl Prelude {
             visit(n, &all, &verbs, &mut Vec::new(), &mut done)?;
         }
         Ok(())
+    }
+}
+
+/// A definition's parameter its body never mentions (MASTER_PLAN step 1c): the argument a card passes is
+/// dropped without a word, so the card compiles and means less than it says ("each player" taken and
+/// ignored). Every parameter appears in the body; a body that passes it to another definition is held to
+/// the same rule there. A keyword whose arguments a kernel procedure reads is listed in
+/// `KERNEL_READS_ARGS` with where they're read; any other keyword is held to the rule.
+fn unmentioned(param: &str, body: &[Sx], at: &Sx, def: &str) -> Result<(), Error> {
+    fn mentions(x: &Sx, param: &str) -> bool {
+        match x {
+            Sx::Atom(a, _) => a == param,
+            Sx::List(items, _) => items.iter().any(|i| mentions(i, param)),
+            Sx::Str(..) => false,
+        }
+    }
+    if body.iter().any(|b| mentions(b, param)) {
+        Ok(())
+    } else {
+        err(at, format!("`{param}` is a parameter of {def} its body never uses: a card's argument would be dropped"))
     }
 }
 

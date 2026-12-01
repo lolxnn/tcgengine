@@ -275,6 +275,14 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
     }
 }
 
+/// Prelude keywords whose arguments a kernel procedure reads from the keyword itself, not from the
+/// keyword's abilities: their parameters needn't appear in the body (step 1c, `prelude::unmentioned`).
+/// Kicker and multikicker costs: casting (`cast/casting.rs`, 702.33, 702.33c); morph, megamorph,
+/// disguise and foretell costs: the alternative ways to cast (`cast/check.rs`, 702.37, 702.168,
+/// 702.143); the deck limit of `deck-up-to` (`game.rs`, 100.2a).
+pub(super) const KERNEL_READS_ARGS: [&str; 7] =
+    ["kicker", "multikicker", "morph", "megamorph", "disguise", "foretell", "deck-up-to"];
+
 /// Keywords a kernel procedure reads (ir-v2 §11; v0.5 §5.9, D1).
 const INTRINSIC: [&str; 10] = [
     "first-strike",

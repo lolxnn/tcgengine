@@ -561,6 +561,11 @@ other keywords no catalog card needs are gated.
    `choose` forms, which do nothing when their result isn't read. A name never changes what a form
    matches: `:each-player` gets a player of the compiler's when none is written (`Cx::unread`,
    `Blank`; tests `crates/tcg-lang/tests/unread_names.rs`).
+9. **Every parameter is used** (2026-12-01, `docs/MASTER_PLAN.md` step 1c): a prelude definition's
+   parameter its body never mentions is refused as the prelude loads, since a card's argument would be
+   dropped without a word. The exceptions are the keywords whose arguments a kernel procedure reads from
+   the keyword itself (`KERNEL_READS_ARGS`: kicker and morph costs, the deck limit), each listed with
+   where it is read (`prelude::unmentioned`).
 
 ---
 

@@ -100,6 +100,37 @@ fn blank_where_a_name_is_required_compiles() {
     );
 }
 
+/// Step 1c: a definition's parameter its body never uses is refused as the prelude loads (a card's
+/// argument would be dropped without a word).
+#[test]
+fn a_parameter_never_used_is_refused() {
+    let src = std::fs::read_to_string(root().join("cards/prelude.card")).unwrap();
+    let load = |extra: &str| load_prelude(&format!("{src}\n{extra}")).map(|_| ()).map_err(|e| e.message);
+    let refused = |extra: &str| match load(extra) {
+        Ok(()) => panic!("loaded, and should not have:\n{extra}"),
+        Err(e) => assert!(e.contains("its body never uses"), "refused for another reason: {e}\n{extra}"),
+    };
+    // A verb, a selector and a keyword that take a value and ignore it.
+    refused("(defverb probe-gain (p n) (gain-life p 1))");
+    refused("(defselector probe-mine (p) (permanents (controlled-by you)))");
+    refused("(defkeyword probe-tough ((n int)) (static (affect this (modify-pt 1 1))))");
+    // A rest parameter never spliced in.
+    refused("(defverb probe-each (p &rest) (draw p 1))");
+    // A word in a string isn't a use.
+    refused("(defverb probe-say (p) (reveal-named \"p\"))");
+    // Used: as a value, as a name the body binds, spliced, inside a granted ability.
+    for ok in [
+        "(defverb probe-gain (p n) (gain-life p n))",
+        "(defverb probe-pick (name p) (choose name (permanents (controlled-by p)) :by p) (tap name))",
+        "(defverb probe-both (p &rest) (draw p 1) &rest)",
+        "(defkeyword probe-grow ((n int)) (triggered (attacks _ (is this)) (put-counters this +1/+1 n)))",
+    ] {
+        if let Err(e) = load(ok) {
+            panic!("refused: {e}\n{ok}");
+        }
+    }
+}
+
 #[test]
 fn prelude_definitions_are_held_to_it_too() {
     // `_` in a definition's body isn't renamed by hygiene, and binds nothing.

@@ -12,7 +12,7 @@ amendments. This file merges all three; where they differ, this file wins.
 
 | Step | State | Notes |
 |---|---|---|
-| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1b built 2026-12-01 (every name read; `_`); 1c measured 0, its check next; then 1a, 1d |
+| Phase 0, step 1: compiler refuses unguaranteed meanings | started 2026-12-01 | 1b and 1c built 2026-12-01 (every name read, `_`; every parameter used); next 1a, then 1d |
 | Phase 0, step 2: one text said two ways | not started | |
 | Checkpoint A | — | wait for the owner's go before phase 2 |
 | Phase 1, steps 3–8 | not started | may run alongside phase 2 once Checkpoint A is approved |
@@ -90,8 +90,10 @@ Decisions for 1b (amendment 1):
   after): unread names in mandatory positions 4,826 (pattern objects 4,034, cost parts 720, `for-each`
   32, `some-player`/`max-over` 28, `activates` 12); in pair options 896; optional (removed, no marker) 101
   (player-pattern names 80, `as` 15, `:amount` 6); in the prelude's own bodies 321 per expansion. No unread
-  `let` or `choose`. Step 1c measured at the same time: 0 of 137 prelude definitions have a parameter
-  their body never mentions.
+  `let` or `choose`. Step 1c, measured again when its check was written (the first count skipped
+  keywords' `(NAME TYPE)` parameters): 7 of 138 definitions have a parameter their body never mentions,
+  all keywords whose arguments the kernel reads (kicker, multikicker, morph, megamorph, disguise,
+  foretell, deck-up-to); none is dropped.
 
 Decisions for 1d:
 
