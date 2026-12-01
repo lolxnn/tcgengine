@@ -43,7 +43,7 @@ pub(super) fn ability_params(
     }
     Ok(Some(match f.head().unwrap_or("") {
         //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
-        //:   [:castable] [:power-up] HEADER… STMT…)
+        //:   [:castable] [:power-up] [:exhaust] HEADER… STMT…)
         //: An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack;
         //: HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d);
         //: `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND
@@ -53,6 +53,8 @@ pub(super) fn ability_params(
         //: casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up
         //: — [Cost]: [Effect]": activated only once by this object, and while it entered this turn its cost
         //: is reduced by its mana cost (702.193a, colored by colored, the rest generic: 702.193b, 118.7).
+        //: `:exhaust`, "Exhaust — [Cost]: [Effect]": activated only once by this object (702.177a; the
+        //: restriction stays with it if its controller changes, 602.5b; a new object may again, 400.7).
         "activated" => {
             let cost_form =
                 rest.first().ok_or_else(|| Error { message: "(activated (cost …) …)".into(), span: f.span() })?;
@@ -69,6 +71,7 @@ pub(super) fn ability_params(
                     ":your-turn" => opts.your_turn = true,
                     ":once-each-turn" => opts.once_each_turn = true,
                     ":power-up" => opts.power_up = true,
+                    ":exhaust" => opts.exhaust = true,
                     ":zone" => {
                         opts.zone = Some(zone(
                             rest.get(i + 1).ok_or_else(|| Error { message: ":zone ZONE".into(), span: f.span() })?,

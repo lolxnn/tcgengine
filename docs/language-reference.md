@@ -20,7 +20,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 35 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 36 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
 | Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 94 | 0 |
 
@@ -30,7 +30,7 @@ Compiled in `crates/tcg-lang/src/compile/mod.rs` (`fn compile_card_inner`).
 
 ### `activated`
 
-`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] HEADER… STMT…)`
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] [:exhaust] HEADER… STMT…)`
 
 An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
 
@@ -190,9 +190,9 @@ Compiled in `crates/tcg-lang/src/compile/abilities.rs` (`fn ability_params`).
 
 ### `activated`
 
-`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] HEADER… STMT…)`
+`(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] [:exhaust] HEADER… STMT…)`
 
-An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up — [Cost]: [Effect]": activated only once by this object, and while it entered this turn its cost is reduced by its mana cost (702.193a, colored by colored, the rest generic: 702.193b, 118.7).
+An activated ability, "[Cost]: [Effect]" (602.1): paying the cost puts the statements on the stack; HEADER is as in `spell`. Activation instructions (602.1b): `:sorcery`, only as a sorcery (602.5d); `:your-turn`, only during your turn; `:once-each-turn`, only once each turn; `:if`, only if COND holds. `:zone` is the zone it functions from, the battlefield unless given (113.6). `:special` makes it a special action: its effect happens at once, without the stack (116.1; plot, 702.170b). `:castable`: only when you could begin to cast this card: its timing allows it and no rule forbids casting it; targets and costs aren't considered (suspend, 702.62a, 702.62c). `:power-up`, "Power-up — [Cost]: [Effect]": activated only once by this object, and while it entered this turn its cost is reduced by its mana cost (702.193a, colored by colored, the rest generic: 702.193b, 118.7). `:exhaust`, "Exhaust — [Cost]: [Effect]": activated only once by this object (702.177a; the restriction stays with it if its controller changes, 602.5b; a new object may again, 400.7).
 
 ### `enchant`
 
@@ -2370,9 +2370,9 @@ Compiled in `crates/tcg-lang/src/compile/patterns.rs` (`fn pattern`).
 
 ### `activates`
 
-`(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty])`
+`(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty] [:exhaust] [:power-up])`
 
-An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty abilities (606.3); a flag, so written last. Triggers only.
+An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty abilities (606.3); `:exhaust`: only exhaust abilities (702.177a: "whenever you activate an exhaust ability"); `:power-up`: only power-up abilities (702.193a); one of these flags at most, written last. Triggers only.
 
 ### `acts`
 
@@ -2731,6 +2731,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(investigate)`
 
 701.16a Investigate: create a Clue token.
+
+### `manifest-dread`
+
+`(manifest-dread NAME P)`
+
+701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a), then put the cards you looked at that weren't manifested into your graveyard. NAME is the manifested creature ("…, then attach this Equipment to that creature"); nothing when the library was empty. 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it was impossible.
 
 ### `mill`
 

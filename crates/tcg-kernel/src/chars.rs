@@ -1735,6 +1735,11 @@ impl Game {
         self.state.designation(source, &power_up_name(ability)).is_some()
     }
 
+    /// 702.177a: whether this object has activated its exhaust ability (by its index) already.
+    pub(crate) fn exhausted(&self, source: ObjectId, ability: u16) -> bool {
+        self.state.designation(source, &exhaust_name(ability)).is_some()
+    }
+
     /// The change to the generic part of the activation costs of `source`'s abilities, and whether it
     /// can't take the mana below one.
     pub(crate) fn ability_cost_change(&self, source: ObjectId) -> (i32, bool) {
@@ -2075,6 +2080,11 @@ pub(crate) fn pt_counter(kind: &str) -> Option<(i32, i32)> {
 /// 702.193a: the designation of a power-up ability (by its index) that was activated.
 pub(crate) fn power_up_name(ability: u16) -> alloc::string::String {
     alloc::format!("powered-up {ability}")
+}
+
+/// 702.177a: the designation of an exhaust ability (by its index) that was activated.
+pub(crate) fn exhaust_name(ability: u16) -> alloc::string::String {
+    alloc::format!("exhausted {ability}")
 }
 
 /// Zones named in an expression, to decide what to project (v0.5 §5.4.6).

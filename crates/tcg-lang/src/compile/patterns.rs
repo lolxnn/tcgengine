@@ -511,14 +511,16 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty])
+        //: (activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty] [:exhaust] [:power-up])
         //: An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only
         //: abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is
         //: said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds
         //: that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an
         //: artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth
         //: are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty
-        //: abilities (606.3); a flag, so written last. Triggers only.
+        //: abilities (606.3); `:exhaust`: only exhaust abilities (702.177a: "whenever you activate an exhaust
+        //: ability"); `:power-up`: only power-up abilities (702.193a); one of these flags at most, written last.
+        //: Triggers only.
         "activates" => {
             let name = pos.first().ok_or_else(|| Error { message: "(activates NAME …)".into(), span: x.span() })?;
             if pos.len() > 1 {
@@ -538,9 +540,12 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
                 p.source_pred = Some(pred(f, cx)?);
                 p.source = Some(cx.bind(&n, Ty::Object, BindKind::Live));
             }
-            if named.contains_key("loyalty") {
-                p.action = Some("loyalty".into());
+            let kinds: Vec<&str> =
+                ["loyalty", "exhaust", "power-up"].into_iter().filter(|k| named.contains_key(k)).collect();
+            if kinds.len() > 1 {
+                return err(x, "(activates …): one of :loyalty, :exhaust, :power-up");
             }
+            p.action = kinds.first().map(|k| (*k).into());
             p
         }
         //: (dealt-damage [:source (S PRED)] [:to-player (P PLAYERS)] [:to-object (O PRED)]

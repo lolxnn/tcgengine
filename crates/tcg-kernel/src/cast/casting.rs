@@ -777,6 +777,14 @@ impl Game {
                     let times = self.state.designation(c.from, &name).unwrap_or(0) + 1;
                     events.push(Event::Designate { object: c.from, name, value: Some(times) });
                 }
+                // 702.177a: so is an exhaust ability.
+                if let Some(i) = c.ability
+                    && matches!(self.db.def(c.key.card).abilities.get(usize::from(i)).map(Ability::unhidden),
+                        Some(Ability::Activated { opts, .. }) if opts.exhaust)
+                {
+                    let name = crate::chars::exhaust_name(i);
+                    events.push(Event::Designate { object: c.from, name, value: Some(1) });
+                }
                 // 723.3c: casting a prepare spell's copy unprepares its permanent as it becomes cast.
                 if c.ability.is_none()
                     && let Some(perm) = self.state.prepare_copy_of(c.from)

@@ -23,6 +23,13 @@ fn activatable(d: &Driver, source: ObjectId) -> bool {
     legal(d).iter().any(|r| matches!(r, Response::Activate { source: s, .. } if *s == source))
 }
 
+/// Activate the nth ability of `source` among those offered now.
+fn activate_nth(d: &mut Driver, source: ObjectId, n: usize) {
+    let acts: Vec<Response> =
+        legal(d).into_iter().filter(|r| matches!(r, Response::Activate { source: s, .. } if *s == source)).collect();
+    d.answer(acts[n].clone());
+}
+
 fn counters(d: &Driver, o: ObjectId, kind: &str) -> u32 {
     d.game
         .view(Audience::Omniscient)
@@ -159,6 +166,112 @@ fn on_battlefield_with(lands: Vec<&'static str>, permanent: &'static str) -> Dri
     let mut b = lands;
     b.push(permanent);
     tcg_harness::scenario_with(vec![], Spec { battlefield: b, ..Spec::default() }, Spec::default())
+}
+
+/// Exhaust: activated only once by that object, this turn or any later one (not "each turn"); returned to
+/// its owner's hand and cast again, it is a new object (400.7) that may activate it once more. "Whenever
+/// you activate an exhaust ability" (`activates :exhaust`) triggers on it, not on another ability.
+/// CR: 702.177a, 602.5b, 400.7
+#[test]
+fn exhaust_activated_only_once_by_that_object() {
+    let src = r#"(card "Test Exhauster" (cost {0}) (types artifact)
+  (activated (cost {0}) :exhaust (gain-life you 1))
+  (activated (cost {0}) (lose-life you 1)))
+(card "Test Watcher" (cost {0}) (types enchantment)
+  (triggered (activates a :by you :exhaust) (gain-life you 10)))
+(card "Test Bounce" (cost {0}) (types instant)
+  (spell (target t (permanents artifact)) (move t :to hand)))"#;
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Exhauster", "Test Watcher"], hand: vec!["Test Bounce"], ..Spec::default() },
+        Spec::default(),
+    );
+    let life = |d: &Driver| d.game.view(Audience::Omniscient).players[0].life;
+    let x = named(&d, "Test Exhauster").unwrap();
+    assert!(activatable(&d, x));
+    activate_nth(&mut d, x, 0);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(life(&d), 31, "1, and 10 from the watcher");
+    // (The exhaust ability is no longer offered: the other one is the only one.)
+    activate_nth(&mut d, x, 0);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert_eq!(life(&d), 30, "the other ability doesn't trigger it");
+    let offered = |d: &Driver, o: ObjectId| {
+        legal(d).iter().filter(|r| matches!(r, Response::Activate { source, .. } if *source == o)).count()
+    };
+    assert_eq!(offered(&d, x), 1, "the exhaust ability isn't offered again, only the other");
+    d.cast(P0, "Test Bounce", &[TargetChoice::Object(x)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    d.cast(P0, "Test Exhauster", &[], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    let again = named(&d, "Test Exhauster").unwrap();
+    assert_ne!(again, x, "a new object");
+    assert_eq!(offered(&d, again), 2, "a new object may activate it once more");
+
+    // Not "each turn": two turns later it still can't (a new game, no cards in hand to discard).
+    let mut d = tcg_harness::scenario_with(
+        cards(src),
+        Spec { battlefield: vec!["Test Exhauster"], ..Spec::default() },
+        Spec::default(),
+    );
+    let x = named(&d, "Test Exhauster").unwrap();
+    activate_nth(&mut d, x, 0);
+    d.pay(vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    d.pass_until(|g| g.turn_number() >= 3 && g.stack_len() == 0 && g.step().is_some_and(|s| s.is_main()));
+    assert_eq!(named(&d, "Test Exhauster"), Some(x));
+    assert_eq!(offered(&d, x), 1, "once, ever: only the other ability");
+}
+
+/// Manifest dread: of the top two cards, the one chosen is manifested (a face-down 2/2) and the other
+/// goes to the graveyard; NAME is the manifested creature ("then put a +1/+1 counter on that creature");
+/// "whenever you manifest dread" triggers once it is done. With one card in the library, that one is
+/// manifested and nothing goes to the graveyard (701.62b: the trigger still happens).
+/// CR: 701.62a, 701.62b, 701.40a
+#[test]
+fn manifest_dread_manifests_one_of_two() {
+    let src = r#"(card "Test Dread" (cost {0}) (types sorcery)
+  (spell (manifest-dread m you) (put-counters m +1/+1 1)))
+(card "Test Dread Watcher" (cost {0}) (types enchantment)
+  (triggered (acts p you :action manifest-dread) (gain-life you 3)))"#;
+    for (library, graveyard) in [(vec!["Lightning Bolt", "Grizzly Bears"], 1usize), (vec!["Lightning Bolt"], 0)] {
+        let mut d = tcg_harness::scenario_with_n(
+            cards(src),
+            vec![
+                Spec {
+                    battlefield: vec!["Test Dread Watcher"],
+                    hand: vec!["Test Dread"],
+                    library: Some(library.clone()),
+                    ..Spec::default()
+                },
+                Spec::default(),
+            ],
+            Options { scenario: true, ..Options::default() },
+        );
+        d.pass_until(|g| g.step().is_some_and(|s| s.is_main()));
+        d.cast(P0, "Test Dread", &[], vec![]);
+        // Resolving: with two cards, the choice of the one to manifest (the Bolt).
+        d.pass_until(|g| {
+            g.stack_len() == 0 || g.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. }))
+        });
+        if d.game.pending().is_some_and(|p| matches!(p.kind, DecisionKind::ChooseObject { .. })) {
+            let bolt = legal(&d)
+                .into_iter()
+                .find(|r| matches!(r, Response::Object(o) if d.game.chars(*o).is_some_and(|c| c.name == "Lightning Bolt")))
+                .expect("the Bolt is offered");
+            d.answer(bolt);
+        }
+        d.pass_until(|g| g.stack_len() == 0);
+        let v = d.game.view(Audience::Omniscient);
+        let manifested: Vec<_> = v.battlefield.iter().filter(|o| o.power.is_some()).collect();
+        assert_eq!(manifested.len(), 1, "{library:?}: one manifested creature");
+        assert_eq!(counters(&d, manifested[0].id, "+1/+1"), 1, "that creature got the counter");
+        assert_eq!((manifested[0].power, manifested[0].toughness), (Some(3), Some(3)), "a 2/2 with a counter");
+        assert_eq!(v.players[0].graveyard.len(), graveyard + 1, "{library:?}: the other card, and Test Dread");
+        assert_eq!(v.players[0].life, 23, "the watcher triggered once");
+    }
 }
 
 /// Power-up: the turn the permanent enters, its cost is reduced by the permanent's mana cost; after

@@ -1194,14 +1194,20 @@ impl Game {
                 if let Some(a) = activator {
                     set(env, p.player, Value::Player(a));
                 }
-                // 606.3: a loyalty ability: the ability's definition, by the index into its object's
-                // card (as resolving reads it).
-                let loyalty_ok = p.action.as_deref() != Some("loyalty")
+                // A loyalty ability (606.3), an exhaust ability (702.177a) or a power-up ability
+                // (702.193a): the ability's definition, by the index into its object's card (as
+                // resolving reads it).
+                let kind_ok = p.action.is_none()
                     || self.state.object(*ability).is_some_and(|o| {
-                        matches!(
-                            self.db.def(o.card).abilities.get(usize::from(index)).map(Ability::unhidden),
-                            Some(Ability::Activated { opts, .. }) if opts.loyalty
-                        )
+                        match self.db.def(o.card).abilities.get(usize::from(index)).map(Ability::unhidden) {
+                            Some(Ability::Activated { opts, .. }) => match p.action.as_deref() {
+                                Some("loyalty") => opts.loyalty,
+                                Some("exhaust") => opts.exhaust,
+                                Some("power-up") => opts.power_up,
+                                _ => false,
+                            },
+                            _ => false,
+                        }
                     });
                 set(env, p.source, Value::Object(source));
                 // 109.2: "an ability of an artifact" is of a permanent: the source is on the
@@ -1211,7 +1217,7 @@ impl Game {
                     Some(o) => o.zone == Zone::Battlefield,
                     None => self.state.lki(source).is_some_and(|l| l.zone == Zone::Battlefield),
                 };
-                loyalty_ok
+                kind_ok
                     && activator.is_some_and(|a| player_ok(env, a))
                     && p.source_pred.as_ref().is_none_or(|q| permanent() && self.matches_in(&last, ctx, env, source, q))
             }

@@ -835,7 +835,7 @@ fn compile_card_inner(form: &Sx, prelude: &Prelude) -> Result<CardDef, Error> {
             //: or what revealing it does (103.6b), usually a `delayed` trigger.
             "opening-hand" => card.abilities.push(Ability::OpeningHand(program(rest, None, prelude)?)),
             //: (activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special]
-            //:   [:castable] [:power-up] HEADER… STMT…)
+            //:   [:castable] [:power-up] [:exhaust] HEADER… STMT…)
             //: An activated ability, "[Cost]: [Effect]" (602.1); described under Abilities.
             //: (static [:zone ZONE|any] [:if COND] [:ignore (cost …)] RULE…)
             //: A static ability and the rules it makes (604.1); described under Abilities.

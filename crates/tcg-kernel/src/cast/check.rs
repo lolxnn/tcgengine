@@ -1221,10 +1221,11 @@ impl Game {
                 let mut env = args.clone();
                 env.resize(program.binds.len().max(env.len()), Value::None);
                 // 606.3: one loyalty ability per permanent per turn; "only once each turn".
-                // 702.193a: a power-up ability only once.
+                // 702.193a, 702.177a: a power-up or exhaust ability only once.
                 if (opts.loyalty && self.state.loyalty_used(o))
                     || (opts.once_each_turn && self.state.activated_this_turn(o, i))
                     || (opts.power_up && self.powered_up(o, i))
+                    || (opts.exhaust && self.exhausted(o, i))
                 {
                     continue;
                 }

@@ -368,6 +368,19 @@
   ; 701.25c, 701.25d: "whenever you surveil" (surveilling 0 is no surveil).
   (if (> n 0) (keyword-action p surveil)))
 
+; 701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a),
+; then put the cards you looked at that weren't manifested into your graveyard. NAME is the manifested
+; creature ("…, then attach this Equipment to that creature"); nothing when the library was empty.
+; 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it
+; was impossible.
+(defverb manifest-dread (name p)
+  (let cs (top-of-library p 2))
+  (look-at p cs)
+  (choose pick cs :by p :hidden)
+  (as name (manifest pick))
+  (move (objects library (and (is cs) (not (is pick)))) :to graveyard)
+  (keyword-action p manifest-dread))
+
 ; 701.14a-b Fight: each creature deals damage equal to its power to the other (not combat
 ; damage); if either isn't a creature on the battlefield any more, neither deals damage.
 (defverb fight (a b)

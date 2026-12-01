@@ -4,7 +4,7 @@
 
 /// (family, head, shape)
 pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
-    ("card", "activated", "(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] HEADER… STMT…)"),
+    ("card", "activated", "(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] [:exhaust] HEADER… STMT…)"),
     ("card", "additional-cost", "(additional-cost (cost …))"),
     ("card", "adventure", "(adventure \"NAME\" FIELD… ABILITY…)"),
     ("card", "back-face", "(back-face \"NAME\" FIELD… ABILITY…)"),
@@ -30,7 +30,7 @@ pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
     ("card", "supertypes", "(supertypes SUPERTYPE…)"),
     ("card", "triggered", "(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)"),
     ("card", "types", "(types TYPE…)"),
-    ("abilities", "activated", "(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] HEADER… STMT…)"),
+    ("abilities", "activated", "(activated (cost …) [:sorcery] [:your-turn] [:once-each-turn] [:zone ZONE] [:if COND] [:special] [:castable] [:power-up] [:exhaust] HEADER… STMT…)"),
     ("abilities", "enchant", "(enchant PRED | player [PLAYERS])"),
     ("abilities", "keyword", "(keyword KEYWORD ARG…)"),
     ("abilities", "loyalty-ability", "(loyalty-ability N HEADER… STMT…)"),
@@ -388,7 +388,7 @@ pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
     ("modifications", "toxic-value", "(toxic-value N)"),
     ("modifications", "unblockable", "(unblockable)"),
     ("modifications", "untaps-during-others-untap-steps", "(untaps-during-others-untap-steps)"),
-    ("patterns", "activates", "(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty])"),
+    ("patterns", "activates", "(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty] [:exhaust] [:power-up])"),
     ("patterns", "acts", "(acts [[NAME] PLAYERS] :action ACTION)"),
     ("patterns", "adds-mana", "(adds-mana [[NAME] PLAYERS] [:amount N] [:tapped-for-mana])"),
     ("patterns", "attacks", "(attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers] [:alone])"),
@@ -448,6 +448,7 @@ pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
     ("prelude-verbs", "fight", "(fight A B)"),
     ("prelude-verbs", "goad", "(goad X)"),
     ("prelude-verbs", "investigate", "(investigate)"),
+    ("prelude-verbs", "manifest-dread", "(manifest-dread NAME P)"),
     ("prelude-verbs", "mill", "(mill P N)"),
     ("prelude-verbs", "monstrosity", "(monstrosity N)"),
     ("prelude-verbs", "paradigm", "(paradigm)"),

@@ -1203,10 +1203,13 @@ pub struct ActivationOpts {
     /// 702.193a: a power-up ability: activated only once (by this object), its cost reduced by the
     /// permanent's mana cost if it entered this turn.
     pub power_up: bool,
+    /// 702.177a: an exhaust ability: activated only once (by this object, 602.5b; a new object may again,
+    /// 400.7), and "an exhaust ability" to what asks (702.177b).
+    pub exhaust: bool,
 }
 
-/// The derived text, with `power_up` only when set: programs are hashed through their `Debug` text
-/// (`CardDef::canon`), so other abilities hash as before it existed.
+/// The derived text, with `power_up` and `exhaust` only when set: programs are hashed through their
+/// `Debug` text (`CardDef::canon`), so other abilities hash as before they existed.
 impl core::fmt::Debug for ActivationOpts {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         let mut d = f.debug_struct("ActivationOpts");
@@ -1220,6 +1223,9 @@ impl core::fmt::Debug for ActivationOpts {
             .field("castable", &self.castable);
         if self.power_up {
             d.field("power_up", &self.power_up);
+        }
+        if self.exhaust {
+            d.field("exhaust", &self.exhaust);
         }
         d.finish()
     }

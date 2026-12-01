@@ -550,6 +550,25 @@ In order, each with what makes it done:
        other attacking creature gets +1/+0 …)" made eight cards exact matches for an attack trigger and hid the
        near ones (Benalish Veteran, Mortis Dogs). Fixed after the batch (`without_reminder`, both sides).
      - The scenario runner answers a choice of player with the first one offered: a test can't script which.
+   - **After step 7 (2026-12-01): the drafts and the registry made reliable.**
+     - Drafts: a card-level pass the line self-test couldn't see. No (pt) for a P/T that isn't a number; no
+       line that exiles, chooses or notes filled in when any ability of the card is linked (607); an instant's
+       or sorcery's lines joined into one `(spell …)` or all left as TODOs; an empty `(spell)` for a spell of
+       keywords only. `template-cards.py --draft-selftest` drafts every converted card with its own lines left
+       out: of 3,230 drafts with no TODO, 3,225 have the card's IR; the other 5 mean the same (order, a filter
+       that changes nothing) but Into the Time Vortex's missing `(spell)`, fixed.
+     - The registry: 23 rows whose pattern matched a card we play classified nothing. 8 narrowed (each-player
+       may, Aura tokens attached, attacking a given player, named cost reductions, …), 13 closed as built
+       (commander, copy of a spell that left the stack, cast-from, mana spent, `was`, …). Left loose on purpose:
+       `prose/choose-damage-source` and `prose/enters-with-characteristics`, whose played cards are the
+       approximations those rows describe (to check or withdraw).
+   - **Gaps by the cards they unblock, first group (2026-12-01):**
+     - Exhaust (702.177a): `(activated … :exhaust …)`, activated only once by that object (602.5b; a new object
+       may again, 400.7), as power-up's designation; `(activates a :exhaust)` and `(activates a :power-up)`
+       for "whenever you activate an exhaust/power-up ability" (`exhaust_activated_only_once_by_that_object`).
+     - Manifest dread (701.62): a prelude verb, `(manifest-dread NAME P)`, NAME the manifested creature for
+       "then attach this Equipment to that creature"; "whenever you manifest dread" is
+       `(acts p you :action manifest-dread)` (`manifest_dread_manifests_one_of_two`).
 
 Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
 lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.

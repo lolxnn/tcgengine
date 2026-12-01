@@ -5,6 +5,7 @@
     scripts/template-cards.py --selftest
     scripts/template-cards.py --draft NAME… | --draft --file NAMES   drafts for an agent (target/drafts/)
     scripts/template-cards.py --line-selftest    drafts of converted abilities: coverage and precision
+    scripts/template-cards.py --draft-selftest   whole drafts of converted cards: the card's own IR?
     scripts/template-cards.py --two-ways         ability texts converted cards say with different code
 
 Drafts (toolchain step 6): each ability whose code is known is filled in under its Oracle text, the
@@ -276,33 +277,77 @@ def nearest(texts):
     return out if len(out) == len(texts) else [('none', [])] * len(texts)
 
 
-def draft(c, learned, shapes):
+# What a line does that another ability of the same card may refer back to (607): when the card has a
+# linked text anywhere, a line doing one of these is never filled in (Nautiloid Ship's "exile up to …" is
+# plain alone; its third ability's "exiled with this" makes it `exile-linked`, 2026-12-01).
+LINKS_TO = re.compile(r'\b(exiles?|choose|chooses|note|notes|secretly)\b', re.I)
+
+
+def draft(c, learned, shapes, own=None, hints=True):
     """A draft of a card for an agent to complete: the fields, then each ability's Oracle text, with its
     code under it when a keyword or `pick_strict` knows it, else a TODO line naming the converted cards
     that say it, or the nearest ones (never filled in from them: one example could be the wrong one).
-    (lines, known, total)."""
-    # (A power or toughness that isn't a number, `*`: left to the agent.)
-    out = fields(c) or (fields({**c, 'power': '0', 'toughness': '0'}) or []) + ['  ; TODO: the power and toughness']
-    known = total = 0
-    todo = []  # (line of out, the ability's Oracle text)
-    for g in groups(c.get('oracle_text') or ''):
+    Whole-card rules a line alone can't see (`--draft-selftest`, 2026-12-01):
+    - a power or toughness that isn't a number (`*`, `1+*`) gets no (pt) field: a TODO says so;
+    - when any ability of the card is linked (607), no line that exiles, chooses or notes is filled in;
+    - an instant's or sorcery's lines are one (spell …), joined in the order written (608.2c): when they
+      can't all be filled and joined, none is.
+    `own`: {ability text: the card's own code}, left out (the self-test); `hints`: name the cards that
+    say a TODO's text (one language-server search). (lines, known, total)."""
+    head = fields(c)
+    if head is None:
+        head = (fields({k: v for k, v in c.items() if k not in ('power', 'toughness')}) or []) + [
+            f'  ; TODO: power/toughness {c["power"]}/{c["toughness"]} is not a number: no (pt) field; say it as '
+            'converted cards with such a P/T do']
+    gs = [g for g in groups(c.get('oracle_text') or '') if re.sub(r'\s*\([^()]*\)', '', g[0]).strip()]
+    linked = any(LINKED.search(normal(g, c['name'])) for g in gs)
+    entries = []  # [Oracle lines, code lines or None]
+    for g in gs:
         bare = re.sub(r'\s*\([^()]*\)', '', g[0]).strip()
-        if not bare:
-            continue
-        total += 1
-        out += [f'  ; {line}' for line in g]
         ks = [keyword(k) for k in split(bare)] if len(g) == 1 else [None]
         body = ['  ' + x for k in ks for x in k] if all(ks) else None
         if body is None:
             key = normal(g, c['name'])
-            b = None if LINKED.search(key) else pick_strict(learned, key, None, shapes)
+            mine = (own or {}).get(key)
+            use = shapes
+            if mine and (learned.get(key) or {}).get(mine):
+                near = {k: v for k, v in learned.items() if k in LEARNED_BY_SHAPE.get(shape(key)[0], ())}
+                use = templates(near, (key, mine))
+            refuse = LINKED.search(key) or (linked and LINKS_TO.search(key))
+            b = None if refuse else pick_strict(learned, key, mine, use)
             body = b.split('\n') if b else None
+        entries.append([g, body])
+    # One (spell …): joined when every spell line is known, else every one is left to the agent.
+    spells = [e for e in entries if e[1] is None or e[1][0].startswith('  (spell')]
+    if len(spells) > 1 and any(e[1] and e[1][0].startswith('  (spell') for e in spells):
+        lines = [x for e in entries for x in [f'  ; {l}' for l in e[0]] + (e[1] or [])]
+        joined = one_spell(lines) if all(e[1] for e in entries) else None
+        if joined is None:
+            for e in spells:
+                e[1] = None
+        else:
+            return finish(head + joined, [], len(entries), len(entries), c)
+    out = list(head)
+    known = 0
+    todo = []  # (line of out, the ability's Oracle text)
+    for g, body in entries:
+        out += [f'  ; {line}' for line in g]
         if body:
             known += 1
             out += body
         else:
             todo.append((len(out), ' '.join(g)))
             out.append('  ; TODO: write this ability')
+    # An instant or sorcery whose lines are all keywords (cascade, suspend) still has its spell ability,
+    # one with no effect (Into the Time Vortex).
+    spell_card = re.search(r'\b(Instant|Sorcery)\b', c['type_line'].partition(' — ')[0])
+    if spell_card and not todo and not any(l.startswith('  (spell') for l in out):
+        out.append('  (spell)')
+    return finish(out, todo if hints else [], known, len(entries), c)
+
+
+def finish(out, todo, known, total, c):
+    """The TODO lines named with the converted cards that say their text, or the nearest."""
     # One search for all the TODO lines; the card itself doesn't count (a redraft of a converted one).
     said = {'exact': 'said so by', 'near': 'nearest'}
     for (i, _), (kind, cards) in zip(todo, nearest([t for _, t in todo])):
@@ -487,6 +532,47 @@ def fields(c):
     return out
 
 
+def draft_selftest():
+    """Each converted card drafted from the other cards' lines (its own left out): of the drafts with no
+    TODO, how many compile to the card's own IR. The line self-test judges one line at a time and can't
+    see what the card around it changes (a linked line, a P/T field, two lines of one spell): this does."""
+    learned = learn()
+    shapes = templates(learned)
+    ours = {os.path.basename(p).rsplit('--', 1)[1][:-5]: p for p in glob.glob(os.path.join(ROOT, 'cards/oracle/*.card'))}
+    tmp = os.path.join(ROOT, 'target/draft-selftest')
+    os.makedirs(tmp, exist_ok=True)
+
+    def ir(path):
+        r = subprocess.run(['./target/release/tcg', 'ir', path], cwd=ROOT, capture_output=True, text=True, timeout=60)
+        return r.stdout if r.returncode == 0 else 'error: ' + r.stderr.strip()[:160]
+    drafted = complete = 0
+    differ = []
+    for c in scryfall_bulk.records('oracle_cards'):
+        path = ours.get(c.get('oracle_id'))
+        if not path or c['layout'] != 'normal':
+            continue
+        bs = blocks(path)
+        own = {}
+        for i, (text, body) in enumerate(bs):
+            b = '\n'.join(body).rstrip()
+            own[normal(text, c['name'])] = b[:-1].rstrip() if i == len(bs) - 1 and b.endswith(')') else b
+        lines, known, total = draft(c, learned, shapes, own, hints=False)
+        drafted += 1
+        if known < total or any('TODO' in l for l in lines):
+            continue
+        complete += 1
+        again = os.path.join(tmp, os.path.basename(path))
+        with open(again, 'w') as f:
+            f.write('\n'.join(lines) + ')\n')
+        if ir(again) == ir(path):
+            os.remove(again)
+        else:
+            differ.append(os.path.basename(path))
+    print(f'{drafted} converted cards drafted, {complete} with no TODO: {complete - len(differ)} the card\'s own IR, '
+          f'{len(differ)} not (target/draft-selftest/):')
+    print('\n'.join(sorted(differ)))
+
+
 def selftest():
     """Each converted card written from the other cards' lines: is it the same card?"""
     learned = learn()
@@ -529,6 +615,8 @@ def main():
         return selftest()
     if '--line-selftest' in sys.argv:
         return line_selftest()
+    if '--draft-selftest' in sys.argv:
+        return draft_selftest()
     if '--two-ways' in sys.argv:
         return two_ways()
     if '--draft' in sys.argv:
