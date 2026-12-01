@@ -51,7 +51,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
         //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library,
         //: `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the
-        //: top"): no other card moves (400.5). `as` binds the objects they became.
+        //: top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and
+        //: `:transformed` only for the battlefield: elsewhere they are refused. `as` binds the objects they became.
         "move" => {
             let to = zone(
                 named
@@ -60,6 +61,17 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     .flatten()
                     .ok_or_else(|| Error { message: "(move OBJECTS :to ZONE …)".into(), span: x.span() })?,
             )?;
+            // 400.3, 110.5: options of a destination are refused elsewhere (they would do nothing).
+            for (opt, zone_ok, rule) in [
+                ("position", to == ZoneName::Library, "401.4"),
+                ("tapped", to == ZoneName::Battlefield, "110.5b"),
+                ("under", to == ZoneName::Battlefield, "110.2a"),
+                ("transformed", to == ZoneName::Battlefield, "712.11a"),
+            ] {
+                if named.contains_key(opt) && !zone_ok {
+                    return err(x, format!(":{opt} doesn't apply to that destination ({rule})"));
+                }
+            }
             // An unknown position is an error, not "top" (a macro binding named like the value
             // once turned `:position bottom` into top silently).
             let place = match named.get("position").copied().flatten() {
@@ -155,7 +167,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         "remove-from-combat" => Verb::RemoveFromCombat(objs(0, cx)?),
         //: (exile-until OBJECTS)
         //: Exile them until this object leaves the battlefield; they return then, each to the zone it was
-        //: exiled from (610.3).
+        //: exiled from (610.3). Not in a spell, which is never on the battlefield (refused at load).
         "exile-until" => Verb::ExileUntil(objs(0, cx)?),
         //: (phase-out OBJECTS)
         //: They phase out (702.26a).
@@ -186,7 +198,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this
         //: object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or
         //: last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy.
-        "copy-card" => Verb::CopyCard(typed(0, &[Ty::Object, Ty::Objects], cx)?),
+        //: CARD is one object.
+        "copy-card" => Verb::CopyCard(typed(0, &[Ty::Object], cx)?),
         //: (copy-spell SPELL [:by P])
         //: Put a copy of the spell on the stack, controlled by P (default: you); it isn't cast (707.10).
         //: `as` binds the copy.
@@ -580,8 +593,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             Verb::KeywordAction(typed(0, &[Ty::Player], cx)?, atom(n, "an action")?.to_string(), o)
         }
         //: (pair A B)
-        //: Pair two creatures (soulbond, 702.95a).
-        "pair" => Verb::Pair(typed(0, &[Ty::Object], cx)?, objs(1, cx)?),
+        //: Pair two creatures (soulbond, 702.95a): A and B are one object each.
+        "pair" => Verb::Pair(typed(0, &[Ty::Object], cx)?, typed(1, &[Ty::Object], cx)?),
         //: (unprepare OBJECTS)
         //: They become unprepared (723.3b).
         "unprepare" => Verb::Unprepare(objs(0, cx)?),

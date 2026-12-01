@@ -101,10 +101,17 @@ at compile or load time, with a message naming the rule; **O** the owner's decis
 **Verbs**
 - 26. A set given to a verb that reads one object: `create-token-copy` (104 uses, all single), `copy-card`,
   `pair`'s second argument; `move :attached-to` (UNSURE: no 303.4f choice). 707.2, 707.12, 702.95a. **R**
-  (type the argument as one object)
-- 27. `exile-until` where `this` is never on the battlefield (a spell). 610.3. **R**
+  (type the argument as one object). **Refused 2026-12-01** for `copy-card` and `pair` (test
+  `step1d::verbs_that_would_do_nothing_are_refused`, which also covers 27 and 28). **Not refused, for the
+  owner**: typing `create-token-copy`'s argument and `move :attached-to` as one object makes 6 corpus cards
+  unplayable (5 `create-token-copy e` and 1 `:attached-to r` on an `as` binding of a one-object move,
+  typed as a set: Lazotep Quarry, Lorehold Archivist, Mordor on the March, Séance, The Scarab God,
+  Flickerform). They need a way to say "the one object of this set" (a form, or `as` typing a one-object
+  move as an object): a design choice
+- 27. `exile-until` where `this` is never on the battlefield (a spell). 610.3. **R**: **refused 2026-12-01**
+  (gate: `exile-until` in a `spell`)
 - 28. `move` options that don't apply to the destination (`:tapped`, `:under`, `:transformed` off the
-  battlefield; `:position` off a library). 110.5, 400.3. **R**
+  battlefield; `:position` off a library). 110.5, 400.3. **R**: **refused 2026-12-01**
 
 **Expressions**
 - 29. `defending-player` with no attacker, when `this` isn't attacking (18 uses, all from an attacking

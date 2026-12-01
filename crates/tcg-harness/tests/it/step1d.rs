@@ -401,3 +401,36 @@ fn abilities_the_gate_refuses() {
     assert_eq!(g[1], Ok(()), "overload's spell text with the keyword");
     assert_eq!(g[5], Ok(()), "a cost reduction on the stack");
 }
+
+// ---- Items 26-28: verbs --------------------------------------------------------------------------
+
+/// A verb that reads one object given a set (26), `exile-until` in a spell (27), and `move` options
+/// for another destination (28) are refused.
+/// CR: 707.12, 702.95a, 610.3, 110.5b, 110.2a, 712.11a, 401.4
+#[test]
+fn verbs_that_would_do_nothing_are_refused() {
+    let enters = |body: &str| format!("(triggered (enters _ (is this)) {body})");
+    let refuse = [
+        (enters("(copy-card (cards-in you graveyard))"), "expected"),
+        (enters("(pair this (permanents creature))"), "expected"),
+        (enters("(move (permanents creature) :to graveyard :tapped)"), "110.5b"),
+        (enters("(move (permanents creature) :to hand :under you)"), "110.2a"),
+        (enters("(move (permanents creature) :to exile :transformed)"), "712.11a"),
+        (enters("(move (permanents creature) :to graveyard :position bottom)"), "401.4"),
+    ];
+    let kept = [
+        enters("(target t (cards-in you graveyard)) (copy-card t)"),
+        enters("(move (permanents creature) :to library :position bottom)"),
+        enters("(move (cards-in you graveyard) :to battlefield :tapped :under you)"),
+    ];
+    let refuse: Vec<(&str, &str)> = refuse.iter().map(|(b, r)| (b.as_str(), *r)).collect();
+    let kept: Vec<&str> = kept.iter().map(String::as_str).collect();
+    probes(&refuse, &kept);
+    let src = r#"(card "Test Banish" (cost {1}) (types sorcery)
+  (spell (target t (permanents creature)) (exile-until t)))
+(card "Test Warden" (cost {1}) (types enchantment)
+  (triggered (enters _ (is this)) (target t (permanents creature)) (exile-until t)))"#;
+    let g = gated(src);
+    assert!(g[0].as_ref().is_err_and(|e| e.contains("610.3")), "{:?}", g[0]);
+    assert_eq!(g[1], Ok(()), "a permanent's exile-until");
+}

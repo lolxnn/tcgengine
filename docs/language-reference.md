@@ -510,7 +510,7 @@ You control that player during their next turn (724.1).
 
 `(copy-card CARD)`
 
-Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy.
+Create a copy of the card in exile under your control, to be cast (707.12: "create a copy of this object in exile. You may cast the copy", with `play-free`): of the card the object is, or became, or last was, so also once it has left. Uncast, the copy ceases to exist (704.5e). `as` binds the copy. CARD is one object.
 
 ### `copy-spell`
 
@@ -600,7 +600,7 @@ Exile them, linked to this object's other abilities, which read them with `(link
 
 `(exile-until OBJECTS)`
 
-Exile them until this object leaves the battlefield; they return then, each to the zone it was exiled from (610.3).
+Exile them until this object leaves the battlefield; they return then, each to the zone it was exiled from (610.3). Not in a spell, which is never on the battlefield (refused at load).
 
 ### `extra-turn`
 
@@ -666,13 +666,13 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 `(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile|mill])`
 
-Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `as` binds the objects they became.
 
 ### `pair`
 
 `(pair A B)`
 
-Pair two creatures (soulbond, 702.95a).
+Pair two creatures (soulbond, 702.95a): A and B are one object each.
 
 ### `phase-out`
 

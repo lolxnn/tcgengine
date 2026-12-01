@@ -739,6 +739,19 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
             gate(&checked, keywords).map_err(|e| alloc::format!("token {}: {e}", t.name))?;
         }
     }
+    // 610.3: "until this leaves the battlefield": an instant or sorcery is never there, so what its
+    // spell exiles that way would never return.
+    for a in &c.abilities {
+        if let Ability::Spell(p) = a {
+            let mut until = false;
+            walk(&p.body, &mut |s| {
+                until |= matches!(s, tcg_ir::Stmt::Verb(tcg_ir::Verb::ExileUntil(_)));
+            });
+            if until {
+                return Err("`exile-until` in a spell, which never is on the battlefield (610.3)".into());
+            }
+        }
+    }
     // 702.96a, 118.9: a spell's text for a named alternative cost needs the card to have that cost.
     let labels: Vec<&str> = c
         .abilities
