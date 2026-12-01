@@ -1,0 +1,8 @@
+name: Kjeldoran Home Guard
+oracle_id: 5f7ae611-a78d-4535-9d76-755001bda34c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/6
+oracle_text:
+  At end of combat, if this creature attacked or blocked this combat, put a -0/-1 counter on this creature and create a 0/1 white Deserter creature token.

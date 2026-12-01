@@ -1,0 +1,10 @@
+name: Rootrunner
+oracle_id: 9c83c32e-798e-40aa-9bb6-6ef5500d273b
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Spirit
+power/toughness: 3/3
+oracle_text:
+  {G}{G}, Sacrifice this creature: Put target land on top of its owner's library.
+  Soulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)
+keywords: Soulshift

@@ -1,0 +1,16 @@
+(card "Consuming Ferocity"
+  (oracle-id "8efbe68c-622c-4986-a375-7e0bf780eb2e")
+  (cost {1}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant non-Wall creature
+  (enchant (and creature (not (subtype wall))))
+  ; Enchanted creature gets +1/+0.
+  (static (affect (enchanted) (modify-pt 1 0)))
+  ; At the beginning of your upkeep, put a +1/+0 counter on enchanted creature. If that creature has three or more +1/+0 counters on it, it deals damage equal to its power to its controller, then destroy that creature and it can't be regenerated.
+  (triggered (step-begins upkeep :of you)
+    (let c (enchanted))
+    (put-counters c +1/+0 1)
+    (if (>= (counters c +1/+0) 3)
+      (damage c (power c) (controller-of c))
+      (destroy c :no-regenerate))))

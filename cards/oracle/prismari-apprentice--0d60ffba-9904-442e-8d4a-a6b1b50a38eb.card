@@ -1,0 +1,13 @@
+(card "Prismari Apprentice"
+  (oracle-id "0d60ffba-9904-442e-8d4a-a6b1b50a38eb")
+  (cost {U}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can't be blocked this turn. If that spell has mana value 5 or greater, put a +1/+1 counter on this creature.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (unblockable)))
+    (if (>= (mana-value s) 5) (put-counters this +1/+1 1)))
+  (triggered (copies c (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (unblockable)))
+    (if (>= (mana-value c) 5) (put-counters this +1/+1 1))))

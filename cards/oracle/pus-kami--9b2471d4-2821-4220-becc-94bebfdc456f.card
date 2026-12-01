@@ -1,0 +1,12 @@
+(card "Pus Kami"
+  (oracle-id "9b2471d4-2821-4220-becc-94bebfdc456f")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 3)
+  ; {B}, Sacrifice this creature: Destroy target nonblack creature.
+  (activated (cost {B} (sacrifice s (permanents (is this))))
+    (target t (permanents (and creature (not (color black)))))
+    (destroy t))
+  ; Soulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)
+  (keyword soulshift 6))

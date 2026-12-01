@@ -1,0 +1,7 @@
+name: Guan Yu, Sainted Warrior
+oracle_id: f7ee3935-4510-485a-a863-ac38dffa1908
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn't interact with flying or reach.
+- 2009-10-01 (wotc): If Guan Yu, Sainted Warrior is removed from the graveyard after the ability triggers but before it resolves, it won't get shuffled into your library.
+- 2009-10-01 (wotc): If a replacement effect has Guan Yu move to a different zone instead of being put into the graveyard, the ability won't trigger at all.

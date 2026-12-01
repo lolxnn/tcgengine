@@ -1,0 +1,10 @@
+(card "Harbinger of Spring"
+  (oracle-id "11c2e14c-cee5-480d-b1be-a6b7e245332a")
+  (cost {4}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 1)
+  ; Protection from non-Spirit creatures
+  (static (affect this (protection (and creature (not (subtype spirit))))))
+  ; Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+  (keyword soulshift 4))

@@ -1,0 +1,8 @@
+(card "Riding Red Hare"
+  (oracle-id "ddd45d52-20c3-4731-8860-142af1ccaaa0")
+  (cost {2}{W})
+  (types sorcery)
+  ; Target creature gets +3/+3 and gains horsemanship until end of turn. (It can't be blocked except by creatures with horsemanship.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3) (add-ability (keyword horsemanship))))))

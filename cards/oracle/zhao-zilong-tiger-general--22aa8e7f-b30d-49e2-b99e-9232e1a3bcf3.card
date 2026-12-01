@@ -1,0 +1,11 @@
+(card "Zhao Zilong, Tiger General"
+  (oracle-id "22aa8e7f-b30d-49e2-b99e-9232e1a3bcf3")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier warrior)
+  (pt 3 3)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; Whenever Zhao Zilong blocks, it gets +1/+1 until end of turn.
+  (triggered (blocks x (is this)) (effect :end-of-turn (affect this (modify-pt 1 1)))))

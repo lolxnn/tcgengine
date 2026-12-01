@@ -1,0 +1,8 @@
+(card "Sidewinder Sliver"
+  (oracle-id "de8ccd32-f537-4a11-8dc4-e48836a0b139")
+  (cost {W})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; All Sliver creatures have flanking. (Whenever a creature without flanking blocks a Sliver, the blocking creature gets -1/-1 until end of turn.)
+  (static (affect (permanents (and creature (subtype sliver))) (add-ability (keyword flanking)))))

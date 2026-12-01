@@ -1,0 +1,11 @@
+name: Kami of the Honored Dead
+oracle_id: be6d78c7-b7fb-46a9-99ea-f10d21c3da58
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Spirit
+power/toughness: 3/5
+oracle_text:
+  Flying
+  Whenever this creature is dealt damage, you gain that much life.
+  Soulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)
+keywords: Flying, Soulshift

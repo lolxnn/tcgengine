@@ -1,0 +1,13 @@
+(card "Lightning Serpent"
+  (oracle-id "d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631")
+  (cost {X}{R})
+  (types creature)
+  (subtypes elemental serpent)
+  (pt 2 1)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; This creature enters with X +1/+0 counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters +1/+0 x))))
+  ; At the beginning of the end step, sacrifice this creature.
+  (triggered (step-begins end) (sacrifice this)))

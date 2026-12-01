@@ -1,0 +1,10 @@
+(card "Zhalfirin Knight"
+  (oracle-id "a534f06e-dae4-4d1a-96e9-7693bbb21e12")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; {W}{W}: This creature gains first strike until end of turn.
+  (activated (cost {W}{W}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

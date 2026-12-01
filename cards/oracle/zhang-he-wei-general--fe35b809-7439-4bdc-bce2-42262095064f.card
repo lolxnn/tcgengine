@@ -1,0 +1,13 @@
+(card "Zhang He, Wei General"
+  (oracle-id "fe35b809-7439-4bdc-bce2-42262095064f")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 2)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; Whenever Zhang He attacks, each other creature you control gets +1/+0 until end of turn.
+  (triggered (attacks x (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you))) (modify-pt 1 0)))))

@@ -1,0 +1,10 @@
+name: Zhalfirin Commander
+oracle_id: 1053a778-da6a-4b8e-81fb-537a355d4bfe
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  {1}{W}{W}: Target Knight creature gets +1/+1 until end of turn.
+keywords: Flanking

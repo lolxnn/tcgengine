@@ -1,0 +1,10 @@
+name: Tin-Wing Chimera
+oracle_id: 0d5fe27f-db51-4323-aa74-b6fdb4309425
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Chimera
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Sacrifice this creature: Put a +2/+2 counter on target Chimera creature. It gains flying. (This effect lasts indefinitely.)
+keywords: Flying

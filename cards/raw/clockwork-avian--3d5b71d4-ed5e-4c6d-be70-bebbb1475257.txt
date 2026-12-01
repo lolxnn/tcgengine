@@ -1,0 +1,12 @@
+name: Clockwork Avian
+oracle_id: 3d5b71d4-ed5e-4c6d-be70-bebbb1475257
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Bird
+power/toughness: 0/4
+oracle_text:
+  Flying
+  This creature enters with four +1/+0 counters on it.
+  At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+  {X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than four. Activate only during your upkeep.
+keywords: Flying

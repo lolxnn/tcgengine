@@ -1,0 +1,110 @@
+# n	oracle_id	name
+1	46b96552-830e-4732-9560-9872aeec858b	Rolling Earthquake
+2	70503280-6bdf-431d-8213-367a9783463a	Sun Quan, Lord of Wu
+3	de8ccd32-f537-4a11-8dc4-e48836a0b139	Sidewinder Sliver
+4	ad37551c-9d20-4902-8190-6a0aa32a7947	Found Footage
+5	7df50107-25d8-47dc-9a13-27b257cfbf6f	Lens of Clarity
+6	f27f91fb-009a-4cbd-858e-15db88b65b9f	Pentarch Paladin
+7	901eb916-f318-4a30-a43e-8e7f9eef358b	Clever Lumimancer
+8	0a865453-ddc8-4403-8f1e-5752e3582458	Keral Keep Disciples
+9	88188cc1-3211-4bf8-a591-613b66192695	Kodama of the Center Tree
+10	d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631	Lightning Serpent
+11	dfe51046-12db-4be8-a4b4-ffa6359cac15	Primal Whisperer
+12	4e92c705-19c2-42df-ad12-808d272c505e	Knight of the Holy Nimbus
+13	3858a2ff-cdc9-4e40-bc2c-42ed691aae08	Lorehold Apprentice
+14	031f629f-7a9a-4143-9f5d-434ed1c23b7f	Karok Wrangler
+15	f10039ae-2695-4b0a-82b2-82ee79a992c7	Witherbloom Pledgemage
+16	e6f5f80c-2620-4558-8a5f-8fc36cea4793	Wall of Resistance
+17	a7d20fb0-005b-4bcc-9592-cdbd3fbdd43a	Skirk Alarmist
+18	8a39809e-219e-4f59-a233-ea28d05c30ef	Quandrix Pledgemage
+19	49d149d6-de94-48cf-974b-6bb4a37ce77c	Rangers' Aetherhive
+20	0d60ffba-9904-442e-8d4a-a6b1b50a38eb	Prismari Apprentice
+21	a20093c6-b8b4-4051-808f-febd030f7fe4	Riftmarked Knight
+22	8593e899-8e6f-4d40-96ab-98788b3d9486	Burning-Tree Shaman
+23	dfc45c58-821c-42f3-ab48-05b912748bdf	Elemental Expressionist
+24	11c2e14c-cee5-480d-b1be-a6b7e245332a	Harbinger of Spring
+25	b7162f90-8430-4c1d-9f9a-a912bf1e9f50	Riding the Dilu Horse
+26	6b869c33-a77c-4eb7-9df9-9815d70f7444	Sumala Sentry
+27	e12681cc-c66e-4dac-882c-bd8638a2e12c	Qarsi Deceiver
+28	1d6a1dab-8724-4b07-b109-c6ba2a7ea1ad	Clockwork Steed
+29	c84adca4-19dd-432d-a363-e98d3b699af8	Necropolis
+30	0f5f8b47-d104-4e29-b052-02d730d76ec0	Agility
+31	905a6d6c-5ef8-4afa-89bb-9d85a854743f	Revealing Wind
+32	2b7ac3e8-0a7d-4b8a-a6a6-4cacc9b4f9de	Kobayashi Maru Scenario
+33	f7ee3935-4510-485a-a863-ac38dffa1908	Guan Yu, Sainted Warrior
+34	9b2471d4-2821-4220-becc-94bebfdc456f	Pus Kami
+35	fc728cd7-2b5b-45f3-896a-a45648bcb61d	Baron Sengir
+36	be6d78c7-b7fb-46a9-99ea-f10d21c3da58	Kami of the Honored Dead
+37	84b28100-ad70-4a78-b557-99f5ef6126a3	Keeper of the Lens
+38	2fc5fffa-2eb1-4a3c-af47-3ff8c7df608d	Yuan Shao, the Indecisive
+39	482f5fc8-ca3b-4280-8cf7-a1c55f8b9f12	Sarkhan's Whelp
+40	93b0185c-b86f-4137-bc6d-96212eee1708	Sun Ce, Young Conquerer
+41	8524a6a9-4d4c-4796-aad3-0f08f825a239	Moonlit Strider
+42	75fffc1b-db65-4c6b-9503-db50fccb837c	Broken Dam
+43	d24ee48a-86a9-4a72-9311-79b6ea3f41f2	Wei Night Raiders
+44	7a315db3-e66c-4648-b7a0-5aef2ce9b580	Marvel Boy, Noh-Varr
+45	f46416cc-0c3d-4d90-bdcb-910c5d4a2014	Liu Bei, Lord of Shu
+46	22aa8e7f-b30d-49e2-b99e-9232e1a3bcf3	Zhao Zilong, Tiger General
+47	ff72b900-ce3c-4cc4-a50e-e501e17631ca	Silverquill Pledgemage
+48	ddd45d52-20c3-4731-8860-142af1ccaaa0	Riding Red Hare
+49	5ab91144-5eb3-491b-a8be-7e1139d0d6c8	Silverquill Apprentice
+50	79334732-8db1-4393-9fed-3cde3c572c5c	Borrowing the East Wind
+51	fe35b809-7439-4bdc-bce2-42262095064f	Zhang He, Wei General
+52	cb637dfd-4022-43a4-8632-77e614436f38	Sidar Jabari
+53	47ecedec-7bf7-4a3b-ac33-2bf203fa50d9	Prismari Pledgemage
+54	5f0ad09f-a9ee-42df-b32d-9d842ce5dd00	Scars of the Veteran
+55	7083dedd-b246-4fe0-b1ca-00c490ed9c6b	Cavalry Master
+56	8930b1ce-80ac-48b6-a368-ccff9fd01d38	Jabari's Influence
+57	35453c9e-e1ae-4fe9-926d-75724deb0555	Armor Thrull
+58	023e26d8-b67d-43dd-89b1-8905b1183094	Ma Chao, Western Warrior
+59	cb5aa38e-6a76-4c0c-be14-3c546acd353d	Vizier of the Anointed
+60	79560d80-1745-4773-a5c4-4c8e98475135	Jabari's Banner
+61	1053a778-da6a-4b8e-81fb-537a355d4bfe	Zhalfirin Commander
+62	4d324f8c-2139-4910-b3c3-731a2e820d6b	Deathknell Kami
+63	1207881c-4c03-48e1-9ca7-a2330e8053d1	Frenzied Raider
+64	aba53a54-8666-430d-899e-45ad9f783a4a	Dwarven Armory
+65	37a40a53-2668-4521-a786-c5747eedeeb2	Coral Reef
+66	2c18d692-612c-4d43-b5dd-bd2bff37bbcb	Lorehold Pledgemage
+67	f9927216-edf2-4ef7-90eb-447b9e08f7b3	Scuttling Death
+68	eb527a7d-8957-4667-b50d-ed4398418664	Burr Grafter
+69	74788d52-dad7-4c10-8567-a2c86ed90a67	Eager First-Year
+70	eb97c8db-ac6c-476c-b14d-87785e9c82f0	Clockwork Beast
+71	2e818d7e-169c-4909-969e-42e9f5d5c08a	Gustcloak Cavalier
+72	f2edb543-de33-4eed-892c-98038eec96e2	Knight of Valor
+73	7a32b0d1-d9dc-4d24-ae60-3f3a0e18ec03	Living Armor
+74	a534f06e-dae4-4d1a-96e9-7693bbb21e12	Zhalfirin Knight
+75	f9275c99-0616-44b3-a19e-98c683e87ad3	Barbed Foliage
+76	3d5b71d4-ed5e-4c6d-be70-bebbb1475257	Clockwork Avian
+77	0501af1f-c67c-4cb1-aced-4be426c83316	Ebon Praetor
+78	9c83c32e-798e-40aa-9bb6-6ef5500d273b	Rootrunner
+79	6afe9cc7-80e4-4607-8633-6013d96bd19c	Lumbering Laundry
+80	100218ce-1572-4bce-bb00-d2df5f68705c	Frankenstein's Monster
+81	9e60c102-412e-4956-a7bb-a2cd737d6692	Zhalfirin Crusader
+82	8efbe68c-622c-4986-a375-7e0bf780eb2e	Consuming Ferocity
+83	042fd95a-5e85-4ce5-bb68-066a295c54fb	Burning Shield Askari
+84	b13a723d-80a9-4116-9857-baf3b373f87a	Telim'Tor
+85	d3c68573-95b1-4db5-bbea-363b86f713c1	Searing Spear Askari
+86	29a12f75-d66d-457f-85c4-6b9450adc0d8	Balduvian Hydra
+87	a6091c3e-b227-4e84-b75d-69512a0bddfb	Clockwork Swarm
+88	e9893534-3d05-42c2-93ff-f28ffae89aa3	Knight of the Mists
+89	e2770ebf-24e3-4787-956b-ca01aaa50a6f	Kami of the Tended Garden
+90	ae8773a3-05f2-4074-9a53-033b0c127235	Zuo Ci, the Mocking Sage
+91	a298b2aa-02e3-422a-8804-861fd6bb1068	Blazing Blade Askari
+92	9bdc79c9-c8b0-4db1-89d9-0ca7920b6576	Essence Flare
+93	ddb770c1-a783-49c9-a36d-2434b8580743	Spirit Shackle
+94	5f7ae611-a78d-4535-9d76-755001bda34c	Kjeldoran Home Guard
+95	8a3a8a02-b7da-4648-a772-c9efb7c332da	Teferi's Honor Guard
+96	fe7c70dd-76ff-4958-9973-6452c7f071ed	Iron-Heart Chimera
+97	e8fb2323-3eed-45a6-bfc4-44292c8b3697	Lead-Belly Chimera
+98	2e114d15-4356-4cef-8f89-260ab4c8d4b9	Brass-Talon Chimera
+99	0d5fe27f-db51-4323-aa74-b6fdb4309425	Tin-Wing Chimera
+100	32a8d49b-cdfb-4944-bfb5-afd704cc3658	Sacred Boon
+101	bbed284c-987a-4765-b3a8-4f18a228ad0e	Ceaseless Searblades
+102	3d3c5dd5-ad4e-48ca-92b1-91e1f4ad5c3b	Fungus Elemental
+103	609c3b1c-d9ad-4616-b685-52b85528fde8	Krovikan Plague
+104	1fcec3b2-47ba-4c56-9ce1-a4807e8ad262	Break Open
+105	7bca544e-08d8-4e83-aa30-c7201a649a66	Nosy Goblin
+106	e705ec38-b8f7-4f99-8cb9-8448dc3e50ec	Taoist Mystic
+107	e7ac8c1d-d298-4d57-8e0e-c60c7e61b247	Aven Soulgazer
+108	5751df7a-aa9a-4a27-b7ab-445ec4bcbdee	Trip Wire
+109	387a5937-cdbd-4e8e-8efb-4d444aa9cbc9	Smoke Teller

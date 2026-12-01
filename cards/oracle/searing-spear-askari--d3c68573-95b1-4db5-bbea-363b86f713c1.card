@@ -1,0 +1,10 @@
+(card "Searing Spear Askari"
+  (oracle-id "d3c68573-95b1-4db5-bbea-363b86f713c1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; {1}{R}: This creature gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (add-ability (keyword menace))))))

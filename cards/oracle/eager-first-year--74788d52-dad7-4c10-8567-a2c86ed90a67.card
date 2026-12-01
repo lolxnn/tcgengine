@@ -1,0 +1,11 @@
+(card "Eager First-Year"
+  (oracle-id "74788d52-dad7-4c10-8567-a2c86ed90a67")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gets +1/+0 until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 0))))
+  (triggered (copies c (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 0)))))

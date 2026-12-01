@@ -1,0 +1,1795 @@
+; Batch gaps-3: 83 cards (horsemanship and flanking, P/T counters of every kind, soulshift,
+; face-down creatures, magecraft, activating abilities), and Circle of Flame, fixed with them.
+; Wei Night Raiders (2/2, horsemanship) is the horsemanship creature of the cast; Zhalfirin Knight
+; (2/2, flanking) the flanking one; Glacial Stalker (Morph {4}{U}, 4/5) the face-down one, turned
+; face up by Expose the Culprit's first mode.
+
+; Rolling Earthquake: Rolling Earthquake deals X damage to each creature without horsemanship and
+; each player.
+(test
+  "Rolling Earthquake: X=2: the Bears dies, the Giant is dealt 2, the horsemanship creature nothing; 2 to each player"
+  (player A (hand "Rolling Earthquake")
+    (battlefield "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant" "Wei Night Raiders"))
+  (choice A "X=2")
+  (action 1 precombat-main A cast "Rolling Earthquake" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert damage B "Hill Giant" 2)
+  (assert damage B "Wei Night Raiders" 0)
+  (assert life A 18)
+  (assert life B 18)
+  (stop 1 beginning-of-combat))
+
+; Sun Quan, Lord of Wu: Creatures you control have horsemanship.
+(test
+  "Sun Quan, Lord of Wu: your creatures and Sun Quan have horsemanship, the opponent's not; a flier can't block the Bears (ruling)"
+  (player A (battlefield "Sun Quan, Lord of Wu" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant" "Wind Drake"))
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Wind Drake" "Grizzly Bears")
+  (check 1 precombat-main A (assert has A "Grizzly Bears" horsemanship yes))
+  (check 1 precombat-main A (assert has A "Sun Quan, Lord of Wu" horsemanship yes))
+  (check 1 precombat-main A (assert has B "Hill Giant" horsemanship no))
+  (assert life B 18)
+  (assert permanents B "Wind Drake" 1)
+  (stop 1 postcombat-main))
+(test "Sun Quan, Lord of Wu: a creature with horsemanship can block the Bears"
+  (player A (battlefield "Sun Quan, Lord of Wu" "Grizzly Bears"))
+  (player B (battlefield "Wei Night Raiders"))
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Wei Night Raiders" "Grizzly Bears")
+  (assert life B 20)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert graveyard B "Wei Night Raiders" 1)
+  (stop 1 postcombat-main))
+
+; Sidewinder Sliver: All Sliver creatures have flanking.
+(test
+  "Sidewinder Sliver: blocked by the Lions, the Lions get -1/-1 and die; the Bears has no flanking"
+  (player A (battlefield "Sidewinder Sliver" "Grizzly Bears"))
+  (player B (battlefield "Savannah Lions"))
+  (action 1 declare-attackers A attack "Sidewinder Sliver")
+  (action 1 declare-blockers B block "Savannah Lions" "Sidewinder Sliver")
+  (check 1 precombat-main A (assert has A "Sidewinder Sliver" flanking yes))
+  (check 1 precombat-main A (assert has A "Grizzly Bears" flanking no))
+  (assert graveyard B "Savannah Lions" 1)
+  (assert permanents A "Sidewinder Sliver" 1)
+  (assert life B 20)
+  (stop 1 postcombat-main))
+(test
+  "Sidewinder Sliver: two Slivers: each has flanking twice (ruling): the blocking Bears gets -2/-2"
+  (player A (battlefield "Sidewinder Sliver" "Sidewinder Sliver"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Sidewinder Sliver")
+  (action 1 declare-blockers B block "Grizzly Bears" "Sidewinder Sliver")
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents A "Sidewinder Sliver" 2)
+  (stop 1 postcombat-main))
+
+; Pentarch Paladin: Flanking. As this creature enters, choose a color. {W}{W}, {T}: Destroy target
+; permanent of the chosen color.
+(test "Pentarch Paladin: red chosen: the Giant destroyed, the green Bears kept"
+  (player A (hand "Pentarch Paladin") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (choice A "Red")
+  (action 1 precombat-main A cast "Pentarch Paladin" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "{W}{W}, {T}" ("Hill Giant"))
+  (action 3 precombat-main A wait)
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert tapped - "Pentarch Paladin" yes)
+  (stop 3 beginning-of-combat))
+(test "Pentarch Paladin: green chosen, no green permanent: nothing to activate it at"
+  (player A (hand "Pentarch Paladin") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Hill Giant"))
+  (choice A "Green")
+  (action 1 precombat-main A cast "Pentarch Paladin" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A check "{W}{W}, {T}" no)
+  (stop 3 beginning-of-combat))
+
+; Riftmarked Knight: Protection from black; flanking. Suspend 3—{1}{W}{W}. When the last time
+; counter is removed from this card while it's exiled, create a 2/2 black Knight creature token with
+; flanking, protection from white, and haste.
+(test
+  "Riftmarked Knight: suspended; the last counter in the third upkeep after: a 2/2 black Knight token with flanking and haste, and the Knight cast"
+  (player A (hand "Riftmarked Knight") (battlefield "Plains" "Plains" "Plains"))
+  (player B)
+  (choice A yes)
+  (action 1 precombat-main A activate "Suspend" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile A "Riftmarked Knight" 1))
+  (check 3 precombat-main A (assert exile A "Riftmarked Knight" 1))
+  (check 5 precombat-main A (assert permanents A "Knight" 0))
+  (assert permanents A "Knight" 1)
+  (assert pt A "Knight" 2 2)
+  (assert has A "Knight" flanking yes)
+  (assert has A "Knight" haste yes)
+  (assert permanents A "Riftmarked Knight" 1)
+  (assert has A "Riftmarked Knight" haste yes)
+  (stop 7 beginning-of-combat))
+(test "Riftmarked Knight: the black Knight can't block it; the Bears blocking gets -1/-1 and dies"
+  (player A (battlefield "Riftmarked Knight"))
+  (player B (battlefield "Black Knight" "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Riftmarked Knight")
+  (action 1 declare-blockers B block "Black Knight" "Riftmarked Knight")
+  (action 1 declare-blockers B block "Grizzly Bears" "Riftmarked Knight")
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents B "Black Knight" 1)
+  (assert permanents A "Riftmarked Knight" 1)
+  (assert life B 20)
+  (stop 1 postcombat-main))
+
+; Riding the Dilu Horse: Target creature gets +2/+2 and gains horsemanship. (This effect lasts
+; indefinitely.)
+(test "Riding the Dilu Horse: the Bears is 4/4 with horsemanship, and still is in the next turns"
+  (player A (hand "Riding the Dilu Horse") (battlefield "Forest" "Forest" "Forest" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Riding the Dilu Horse" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 3 declare-attackers A attack "Grizzly Bears")
+  (action 3 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (check 2 precombat-main B (assert pt A "Grizzly Bears" 4 4))
+  (check 2 precombat-main B (assert has A "Grizzly Bears" horsemanship yes))
+  (assert life B 16)
+  (stop 3 postcombat-main))
+
+; Agility: Enchanted creature gets +1/+1 and has flanking.
+(test "Agility: the Bears is 3/3 with flanking; the blocking Giant is 2/2 and dies, the Bears lives"
+  (player A (hand "Agility") (battlefield "Mountain" "Mountain" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Agility" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Grizzly Bears" 3 3))
+  (check 1 precombat-main A (assert has A "Grizzly Bears" flanking yes))
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+(test "Agility: on a creature with flanking, cumulative (ruling): the blocking Wurm gets -2/-2"
+  (player A (hand "Agility") (battlefield "Mountain" "Mountain" "Zhalfirin Knight"))
+  (player B (battlefield "Craw Wurm"))
+  (action 1 precombat-main A cast "Agility" ("Zhalfirin Knight"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Zhalfirin Knight")
+  (action 1 declare-blockers B block "Craw Wurm" "Zhalfirin Knight")
+  (action 1 declare-blockers A wait)
+  (check 1 declare-blockers A (assert pt B "Craw Wurm" 4 2))
+  (assert graveyard B "Craw Wurm" 1)
+  (assert graveyard A "Zhalfirin Knight" 1)
+  (stop 1 postcombat-main))
+
+; Guan Yu, Sainted Warrior: Horsemanship. When Guan Yu is put into your graveyard from the
+; battlefield, you may shuffle Guan Yu into your library.
+(test "Guan Yu, Sainted Warrior: destroyed, shuffled into the library"
+  (player A (battlefield "Guan Yu, Sainted Warrior"))
+  (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
+  (choice A yes)
+  (action 2 precombat-main B cast "Doom Blade" ("Guan Yu, Sainted Warrior"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Guan Yu, Sainted Warrior" 0)
+  (assert library A 41)
+  (stop 2 beginning-of-combat))
+(test "Guan Yu, Sainted Warrior: the shuffle is optional"
+  (player A (battlefield "Guan Yu, Sainted Warrior"))
+  (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
+  (choice A no)
+  (action 2 precombat-main B cast "Doom Blade" ("Guan Yu, Sainted Warrior"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Guan Yu, Sainted Warrior" 1)
+  (assert library A 40)
+  (stop 2 beginning-of-combat))
+(test
+  "Guan Yu, Sainted Warrior: stolen and destroyed, it goes to its owner's graveyard, not 'your' (its controller's, 109.5): no trigger"
+  (player A (battlefield "Guan Yu, Sainted Warrior"))
+  (player B (hand "Act of Treason" "Doom Blade")
+    (battlefield "Mountain" "Mountain" "Mountain" "Swamp" "Swamp"))
+  (choice A yes)
+  (choice B yes)
+  (action 2 precombat-main B cast "Act of Treason" ("Guan Yu, Sainted Warrior"))
+  (action 2 precombat-main B wait)
+  (action 2 precombat-main B cast "Doom Blade" ("Guan Yu, Sainted Warrior"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Guan Yu, Sainted Warrior" 1)
+  (assert library A 40)
+  (assert library B 39)
+  (stop 2 beginning-of-combat))
+
+; Sun Ce, Young Conquerer: Horsemanship. When Sun Ce enters, you may return target creature to its
+; owner's hand.
+(test "Sun Ce, Young Conquerer: the opponent's Giant returned to their hand"
+  (player A (hand "Sun Ce, Young Conquerer")
+    (battlefield "Island" "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Hill Giant"))
+  (target A "Hill Giant")
+  (choice A yes)
+  (action 1 precombat-main A cast "Sun Ce, Young Conquerer" ())
+  (action 1 precombat-main A wait)
+  (assert hand B "Hill Giant" 1)
+  (assert permanents B "Hill Giant" 0)
+  (assert has A "Sun Ce, Young Conquerer" horsemanship yes)
+  (stop 1 beginning-of-combat))
+(test "Sun Ce, Young Conquerer: the return is optional"
+  (player A (hand "Sun Ce, Young Conquerer")
+    (battlefield "Island" "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Hill Giant"))
+  (target A "Hill Giant")
+  (choice A no)
+  (action 1 precombat-main A cast "Sun Ce, Young Conquerer" ())
+  (action 1 precombat-main A wait)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 beginning-of-combat))
+
+; Broken Dam: Tap one or two target creatures without horsemanship.
+(test "Broken Dam: two creatures tapped"
+  (player A (hand "Broken Dam") (battlefield "Island"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears" "Wei Night Raiders"))
+  (action 1 precombat-main A cast "Broken Dam" ("Hill Giant" "Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert tapped - "Hill Giant" yes)
+  (assert tapped - "Grizzly Bears" yes)
+  (assert tapped - "Wei Night Raiders" no)
+  (stop 1 beginning-of-combat))
+(test "Broken Dam: one target is enough"
+  (player A (hand "Broken Dam") (battlefield "Island"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Broken Dam" ("Hill Giant" (skip)))
+  (action 1 precombat-main A wait)
+  (assert tapped - "Hill Giant" yes)
+  (assert tapped - "Grizzly Bears" no)
+  (assert graveyard A "Broken Dam" 1)
+  (stop 1 beginning-of-combat))
+(test "Broken Dam: only creatures with horsemanship: no target, not castable"
+  (player A (hand "Broken Dam") (battlefield "Island"))
+  (player B (battlefield "Wei Night Raiders"))
+  (action 1 precombat-main A check "Cast Broken Dam" no)
+  (stop 1 beginning-of-combat))
+
+; Wei Night Raiders: Horsemanship. Whenever this creature deals damage to an opponent, that player
+; discards a card.
+(test "Wei Night Raiders: unblocked, 2 damage and the opponent discards"
+  (player A (battlefield "Wei Night Raiders"))
+  (player B (hand "Grizzly Bears") (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Wei Night Raiders")
+  (action 1 declare-blockers B block "Hill Giant" "Wei Night Raiders")
+  (assert life B 18)
+  (assert hand B - 0)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+
+; Liu Bei, Lord of Shu: Horsemanship. Liu Bei gets +2/+2 as long as you control a permanent named
+; Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce Warrior.
+(test "Liu Bei, Lord of Shu: with Zhang Fei 4/6; alone 2/4"
+  (player A (battlefield "Liu Bei, Lord of Shu" "Zhang Fei, Fierce Warrior"))
+  (player B (battlefield "Liu Bei, Lord of Shu" "Grizzly Bears"))
+  (assert pt A "Liu Bei, Lord of Shu" 4 6)
+  (assert pt B "Liu Bei, Lord of Shu" 2 4)
+  (stop 1 beginning-of-combat))
+(test "Liu Bei, Lord of Shu: with your Guan Yu 4/6; the opponent's Guan Yu doesn't count"
+  (player A (battlefield "Liu Bei, Lord of Shu" "Guan Yu, Sainted Warrior"))
+  (player B (battlefield "Liu Bei, Lord of Shu"))
+  (assert pt A "Liu Bei, Lord of Shu" 4 6)
+  (assert pt B "Liu Bei, Lord of Shu" 2 4)
+  (stop 1 beginning-of-combat))
+(test "Liu Bei, Lord of Shu: only the opponent controls Guan Yu: 2/4"
+  (player A (battlefield "Liu Bei, Lord of Shu"))
+  (player B (battlefield "Guan Yu, Sainted Warrior"))
+  (assert pt A "Liu Bei, Lord of Shu" 2 4)
+  (stop 1 beginning-of-combat))
+
+; Zhao Zilong, Tiger General: Horsemanship. Whenever Zhao Zilong blocks, it gets +1/+1 until end of turn.
+(test
+  "Zhao Zilong, Tiger General: blocking the Giant it is 4/4 and survives; 3/3 again the next turn"
+  (player A (battlefield "Zhao Zilong, Tiger General"))
+  (player B (battlefield "Hill Giant"))
+  (action 2 declare-attackers B attack "Hill Giant")
+  (action 2 declare-blockers A block "Zhao Zilong, Tiger General" "Hill Giant")
+  (check 2 end-of-combat A (assert pt A "Zhao Zilong, Tiger General" 4 4))
+  (assert graveyard B "Hill Giant" 1)
+  (assert pt A "Zhao Zilong, Tiger General" 3 3)
+  (stop 3 precombat-main))
+
+; Riding Red Hare: Target creature gets +3/+3 and gains horsemanship until end of turn.
+(test "Riding Red Hare: the Bears 5/5 unblockable by the Giant this turn; 2/2 without it the next"
+  (player A (hand "Riding Red Hare") (battlefield "Plains" "Plains" "Plains" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Riding Red Hare" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (check 1 postcombat-main A (assert life B 15))
+  (assert pt A "Grizzly Bears" 2 2)
+  (assert has A "Grizzly Bears" horsemanship no)
+  (stop 2 precombat-main))
+
+; Borrowing the East Wind: Borrowing the East Wind deals X damage to each creature with
+; horsemanship and each player.
+(test "Borrowing the East Wind: X=2: the Raiders die, the Bears is dealt nothing; 2 to each player"
+  (player A (hand "Borrowing the East Wind")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Grizzly Bears"))
+  (player B (battlefield "Wei Night Raiders"))
+  (choice A "X=2")
+  (action 1 precombat-main A cast "Borrowing the East Wind" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Wei Night Raiders" 1)
+  (assert damage A "Grizzly Bears" 0)
+  (assert life A 18)
+  (assert life B 18)
+  (stop 1 beginning-of-combat))
+
+; Zhang He, Wei General: Horsemanship. Whenever Zhang He attacks, each other creature you control
+; gets +1/+0 until end of turn.
+(test
+  "Zhang He, Wei General: attacking, the Bears that stays home is 3/2; Zhang He and the opponent's Giant unchanged"
+  (player A (battlefield "Zhang He, Wei General" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Zhang He, Wei General")
+  (action 1 declare-attackers A wait)
+  (check 1 declare-attackers A (assert pt A "Grizzly Bears" 3 2))
+  (check 1 declare-attackers A (assert pt A "Zhang He, Wei General" 4 2))
+  (check 1 declare-attackers A (assert pt B "Hill Giant" 3 3))
+  (assert life B 16)
+  (assert pt A "Grizzly Bears" 2 2)
+  (stop 2 precombat-main))
+
+; Sidar Jabari: Flanking. Whenever Sidar Jabari attacks, tap target creature defending player controls.
+(test "Sidar Jabari: attacking, the Giant tapped; the Bears blocking gets -1/-1 and dies"
+  (player A (battlefield "Sidar Jabari"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (target A "Hill Giant")
+  (action 1 declare-attackers A attack "Sidar Jabari")
+  (action 1 declare-blockers B block "Grizzly Bears" "Sidar Jabari")
+  (assert tapped - "Hill Giant" yes)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents A "Sidar Jabari" 1)
+  (stop 1 postcombat-main))
+
+; Cavalry Master: Flanking. Other creatures you control with flanking have flanking.
+(test "Cavalry Master: the Knight has flanking twice: the blocking Giant gets -2/-2"
+  (player A (battlefield "Cavalry Master" "Zhalfirin Knight"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Zhalfirin Knight")
+  (action 1 declare-blockers B block "Hill Giant" "Zhalfirin Knight")
+  (action 1 declare-blockers A wait)
+  (check 1 declare-blockers A (assert pt B "Hill Giant" 1 1))
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents A "Zhalfirin Knight" 1)
+  (stop 1 postcombat-main))
+(test "Cavalry Master: its own flanking once (other creatures): the blocking Giant gets -1/-1"
+  (player A (battlefield "Cavalry Master"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Cavalry Master")
+  (action 1 declare-blockers B block "Hill Giant" "Cavalry Master")
+  (action 1 declare-blockers A wait)
+  (check 1 declare-blockers A (assert pt B "Hill Giant" 2 2))
+  (stop 1 end-of-combat))
+(test
+  "Cavalry Master: a Knight with flanking twice (Agility) gets only one more (ruling): the Wurm gets -3/-3"
+  (player A (hand "Agility")
+    (battlefield "Cavalry Master" "Zhalfirin Knight" "Mountain" "Mountain"))
+  (player B (battlefield "Craw Wurm"))
+  (action 1 precombat-main A cast "Agility" ("Zhalfirin Knight"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Zhalfirin Knight")
+  (action 1 declare-blockers B block "Craw Wurm" "Zhalfirin Knight")
+  (action 1 declare-blockers A wait)
+  (check 1 declare-blockers A (assert pt B "Craw Wurm" 3 1))
+  (assert graveyard B "Craw Wurm" 1)
+  (stop 1 postcombat-main))
+(test "Cavalry Master: a creature without flanking gets none"
+  (player A (battlefield "Cavalry Master" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (check 1 precombat-main A (assert has A "Grizzly Bears" flanking no))
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 postcombat-main))
+
+; Ma Chao, Western Warrior: Horsemanship. Whenever Ma Chao attacks alone, it can't be blocked this combat.
+(test "Ma Chao, Western Warrior: attacking alone, not even a horsemanship creature can block it"
+  (player A (battlefield "Ma Chao, Western Warrior"))
+  (player B (battlefield "Wei Night Raiders"))
+  (action 1 declare-attackers A attack "Ma Chao, Western Warrior")
+  (action 1 declare-blockers B block "Wei Night Raiders" "Ma Chao, Western Warrior")
+  (assert life B 17)
+  (assert permanents B "Wei Night Raiders" 1)
+  (stop 1 postcombat-main))
+(test "Ma Chao, Western Warrior: attacking with the Bears, the horsemanship creature blocks it"
+  (player A (battlefield "Ma Chao, Western Warrior" "Grizzly Bears"))
+  (player B (battlefield "Wei Night Raiders"))
+  (action 1 declare-attackers A attack "Ma Chao, Western Warrior")
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Wei Night Raiders" "Ma Chao, Western Warrior")
+  (assert life B 18)
+  (assert graveyard B "Wei Night Raiders" 1)
+  (assert damage A "Ma Chao, Western Warrior" 2)
+  (stop 1 postcombat-main))
+
+; Jabari's Banner: {1}, {T}: Target creature gains flanking until end of turn.
+(test "Jabari's Banner: the Bears with flanking: the blocking Giant is 2/2, both die"
+  (player A (battlefield "Jabari's Banner" "Mountain" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "{1}, {T}" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+(test "Jabari's Banner: flanking given after blockers are declared does nothing (ruling)"
+  (player A (battlefield "Jabari's Banner" "Mountain" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (action 1 declare-blockers A activate "{1}, {T}" ("Grizzly Bears"))
+  (action 1 declare-blockers A wait)
+  (check 1 declare-blockers A (assert has A "Grizzly Bears" flanking yes))
+  (check 1 declare-blockers A (assert pt B "Hill Giant" 3 3))
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 postcombat-main))
+
+; Zhalfirin Commander: Flanking. {1}{W}{W}: Target Knight creature gets +1/+1 until end of turn.
+(test "Zhalfirin Commander: the Knight 3/3 this turn"
+  (player A (battlefield "Zhalfirin Commander" "Zhalfirin Knight" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A activate "{1}{W}{W}" ("Zhalfirin Knight"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Zhalfirin Knight" 3 3))
+  (assert pt A "Zhalfirin Knight" 2 2)
+  (stop 2 precombat-main))
+
+; Gustcloak Cavalier: Flanking. Whenever this creature attacks, you may tap target creature.
+; Whenever this creature becomes blocked, you may untap this creature and remove it from combat.
+(test
+  "Gustcloak Cavalier: attacking, the Giant tapped; blocked by the Bears, untapped and removed from combat: no damage either way"
+  (player A (battlefield "Gustcloak Cavalier"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (target A "Hill Giant")
+  (action 1 declare-attackers A attack "Gustcloak Cavalier")
+  (action 1 declare-blockers B block "Grizzly Bears" "Gustcloak Cavalier")
+  (assert tapped - "Hill Giant" yes)
+  (assert tapped - "Gustcloak Cavalier" no)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage A "Gustcloak Cavalier" 0)
+  (assert life B 20)
+  (stop 1 postcombat-main))
+(test "Gustcloak Cavalier: both are optional: declined, nothing tapped, and the combat is fought"
+  (player A (battlefield "Gustcloak Cavalier"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (target A "Hill Giant")
+  (choice A no)
+  (choice A no)
+  (action 1 declare-attackers A attack "Gustcloak Cavalier")
+  (action 1 declare-blockers B block "Grizzly Bears" "Gustcloak Cavalier")
+  (assert tapped - "Hill Giant" no)
+  (assert tapped - "Gustcloak Cavalier" yes)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert damage A "Gustcloak Cavalier" 1)
+  (stop 1 postcombat-main))
+
+; Zhalfirin Knight: Flanking. {W}{W}: This creature gains first strike until end of turn.
+(test "Zhalfirin Knight: first strike: it kills the flanked 2/2 Giant before it strikes back"
+  (player A (battlefield "Zhalfirin Knight" "Plains" "Plains"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "{W}{W}" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Zhalfirin Knight")
+  (action 1 declare-blockers B block "Hill Giant" "Zhalfirin Knight")
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents A "Zhalfirin Knight" 1)
+  (assert damage A "Zhalfirin Knight" 0)
+  (stop 1 postcombat-main))
+(test "Zhalfirin Knight: without first strike, it and the flanked 2/2 Giant trade"
+  (player A (battlefield "Zhalfirin Knight"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Zhalfirin Knight")
+  (action 1 declare-blockers B block "Hill Giant" "Zhalfirin Knight")
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard A "Zhalfirin Knight" 1)
+  (stop 1 postcombat-main))
+
+; Barbed Foliage: Whenever a creature attacks you, it loses flanking until end of turn. Whenever a
+; creature without flying attacks you, this enchantment deals 1 damage to it.
+(test
+  "Barbed Foliage: the attacking Knight loses flanking and is dealt 1: the blocking Giant stays 3/3 and kills it"
+  (player A (battlefield "Barbed Foliage" "Hill Giant"))
+  (player B (battlefield "Zhalfirin Knight"))
+  (action 2 declare-attackers B attack "Zhalfirin Knight")
+  (action 2 declare-attackers B wait)
+  (check 2 declare-attackers B (assert damage B "Zhalfirin Knight" 1))
+  (check 2 declare-attackers B (assert has B "Zhalfirin Knight" flanking no))
+  (action 2 declare-blockers A block "Hill Giant" "Zhalfirin Knight")
+  (assert graveyard B "Zhalfirin Knight" 1)
+  (assert permanents A "Hill Giant" 1)
+  (assert pt A "Hill Giant" 3 3)
+  (stop 2 postcombat-main))
+(test
+  "Barbed Foliage: the flier attacking is dealt nothing, the Bears 1; its own controller's attack nothing"
+  (player A (battlefield "Barbed Foliage" "Savannah Lions"))
+  (player B (battlefield "Wind Drake" "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Savannah Lions")
+  (action 2 declare-attackers B attack "Wind Drake")
+  (action 2 declare-attackers B attack "Grizzly Bears")
+  (action 2 declare-attackers B wait)
+  (check 1 end-of-combat A (assert permanents A "Savannah Lions" 1))
+  (check 2 declare-attackers B (assert damage B "Grizzly Bears" 1))
+  (check 2 declare-attackers B (assert damage B "Wind Drake" 0))
+  (assert life A 16)
+  (assert life B 18)
+  (stop 2 postcombat-main))
+
+; Burning Shield Askari: Flanking. {R}{R}: This creature gains first strike until end of turn.
+(test "Burning Shield Askari: first strike: it kills the flanked 2/2 Giant unharmed"
+  (player A (battlefield "Burning Shield Askari" "Mountain" "Mountain"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "{R}{R}" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Burning Shield Askari")
+  (action 1 declare-blockers B block "Hill Giant" "Burning Shield Askari")
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents A "Burning Shield Askari" 1)
+  (assert damage A "Burning Shield Askari" 0)
+  (stop 1 postcombat-main))
+
+; Telim'Tor: Flanking. Whenever Telim'Tor attacks, all attacking creatures with flanking get +1/+1
+; until end of turn.
+(test "Telim'Tor: it and the attacking Knight 3/3, the attacking Bears 2/2"
+  (player A (battlefield "Telim'Tor" "Zhalfirin Knight" "Grizzly Bears" "Sidar Jabari"))
+  (player B)
+  (action 1 declare-attackers A attack "Telim'Tor")
+  (action 1 declare-attackers A attack "Zhalfirin Knight")
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-attackers A wait)
+  (check 1 declare-attackers A (assert pt A "Telim'Tor" 3 3))
+  (check 1 declare-attackers A (assert pt A "Zhalfirin Knight" 3 3))
+  (check 1 declare-attackers A (assert pt A "Grizzly Bears" 2 2))
+  (check 1 declare-attackers A (assert pt A "Sidar Jabari" 2 2))
+  (assert life B 12)
+  (stop 1 postcombat-main))
+
+; Searing Spear Askari: Flanking. {1}{R}: This creature gains menace until end of turn.
+(test "Searing Spear Askari: with menace, the lone Bears can't block it"
+  (player A (battlefield "Searing Spear Askari" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{1}{R}" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert has A "Searing Spear Askari" menace yes))
+  (action 1 declare-attackers A attack "Searing Spear Askari")
+  (action 1 declare-blockers B block "Grizzly Bears" "Searing Spear Askari")
+  (assert life B 18)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert has A "Searing Spear Askari" menace no)
+  (stop 2 precombat-main))
+
+; Knight of the Mists: Flanking. When this creature enters, you may pay {U}. If you don't, destroy
+; target Knight and it can't be regenerated.
+(test "Knight of the Mists: not paid: the opponent's Knight destroyed (ruling)"
+  (player A (hand "Knight of the Mists") (battlefield "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Zhalfirin Knight"))
+  (target A "Zhalfirin Knight")
+  (choice A no)
+  (action 1 precombat-main A cast "Knight of the Mists" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Zhalfirin Knight" 1)
+  (assert permanents A "Knight of the Mists" 1)
+  (assert tapped-count "Island" yes 3)
+  (stop 1 beginning-of-combat))
+(test "Knight of the Mists: {U} paid: no Knight destroyed"
+  (player A (hand "Knight of the Mists") (battlefield "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Zhalfirin Knight"))
+  (target A "Zhalfirin Knight")
+  (choice A yes)
+  (action 1 precombat-main A cast "Knight of the Mists" ())
+  (action 1 precombat-main A wait)
+  (assert permanents B "Zhalfirin Knight" 1)
+  (assert tapped-count "Island" yes 4)
+  (stop 1 beginning-of-combat))
+(test "Knight of the Mists: no other Knight and not paid: it destroys itself (ruling)"
+  (player A (hand "Knight of the Mists") (battlefield "Island" "Island" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (choice A no)
+  (action 1 precombat-main A cast "Knight of the Mists" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Knight of the Mists" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 beginning-of-combat))
+
+; Zuo Ci, the Mocking Sage: Hexproof. Zuo Ci can't be blocked by creatures with horsemanship.
+(test "Zuo Ci, the Mocking Sage: the horsemanship creature can't block it; it has hexproof"
+  (player A (battlefield "Zuo Ci, the Mocking Sage"))
+  (player B (battlefield "Wei Night Raiders"))
+  (action 1 declare-attackers A attack "Zuo Ci, the Mocking Sage")
+  (action 1 declare-blockers B block "Wei Night Raiders" "Zuo Ci, the Mocking Sage")
+  (check 1 precombat-main A (assert has A "Zuo Ci, the Mocking Sage" hexproof yes))
+  (assert life B 19)
+  (stop 1 postcombat-main))
+(test "Zuo Ci, the Mocking Sage: the Bears can block it"
+  (player A (battlefield "Zuo Ci, the Mocking Sage"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Zuo Ci, the Mocking Sage")
+  (action 1 declare-blockers B block "Grizzly Bears" "Zuo Ci, the Mocking Sage")
+  (assert life B 20)
+  (assert graveyard A "Zuo Ci, the Mocking Sage" 1)
+  (stop 1 postcombat-main))
+(test "Zuo Ci, the Mocking Sage: the opponent's Shock can't target it"
+  (player A (battlefield "Zuo Ci, the Mocking Sage"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Shock" ((player A)))
+  (action 2 precombat-main B wait)
+  (assert permanents A "Zuo Ci, the Mocking Sage" 1)
+  (assert life A 18)
+  (stop 2 beginning-of-combat))
+
+; Blazing Blade Askari: Flanking. {2}: This creature becomes colorless until end of turn.
+; Pentarch Paladin (red chosen) destroys a red permanent: the Askari made colorless in response
+; is no longer a legal target.
+(test "Blazing Blade Askari: made colorless in response, the Paladin's ability can't destroy it"
+  (player A (hand "Pentarch Paladin") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Blazing Blade Askari" "Mountain" "Mountain"))
+  (choice A "Red")
+  (action 1 precombat-main A cast "Pentarch Paladin" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "{W}{W}, {T}" ("Blazing Blade Askari"))
+  (action 3 precombat-main B activate "{2}" ())
+  (action 3 precombat-main A wait)
+  (assert permanents B "Blazing Blade Askari" 1)
+  (assert tapped - "Pentarch Paladin" yes)
+  (assert tapped-count "Mountain" yes 2)
+  (stop 3 beginning-of-combat))
+(test
+  "Blazing Blade Askari: red, it is destroyed by the Paladin's ability; flanking on the Bears blocking"
+  (player A (hand "Pentarch Paladin") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Blazing Blade Askari"))
+  (choice A "Red")
+  (action 1 precombat-main A cast "Pentarch Paladin" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "{W}{W}, {T}" ("Blazing Blade Askari"))
+  (action 3 precombat-main A wait)
+  (assert graveyard B "Blazing Blade Askari" 1)
+  (stop 3 beginning-of-combat))
+
+; Teferi's Honor Guard: Flanking. {U}{U}: This creature phases out.
+(test
+  "Teferi's Honor Guard: phased out in response to Bolt, the Bolt has no target; it phases in at its controller's untap"
+  (player A (battlefield "Teferi's Honor Guard" "Island" "Island"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" ("Teferi's Honor Guard"))
+  (action 2 precombat-main A activate "{U}{U}" ())
+  (action 2 precombat-main B wait)
+  (check 2 postcombat-main B (assert permanents A "Teferi's Honor Guard" 0))
+  (assert permanents A "Teferi's Honor Guard" 1)
+  (assert graveyard A "Teferi's Honor Guard" 0)
+  (assert damage A "Teferi's Honor Guard" 0)
+  (assert graveyard B "Lightning Bolt" 1)
+  (stop 3 precombat-main))
+
+; Taoist Mystic: This creature can't be blocked by creatures with horsemanship.
+(test "Taoist Mystic: the horsemanship creature can't block it, the Bears can"
+  (player A (battlefield "Taoist Mystic"))
+  (player B (battlefield "Wei Night Raiders" "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Taoist Mystic")
+  (action 1 declare-blockers B block "Wei Night Raiders" "Taoist Mystic")
+  (action 3 declare-attackers A attack "Taoist Mystic")
+  (action 3 declare-blockers B block "Grizzly Bears" "Taoist Mystic")
+  (check 1 postcombat-main A (assert life B 18))
+  (assert life B 18)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert graveyard A "Taoist Mystic" 1)
+  (stop 3 postcombat-main))
+
+; Trip Wire: Destroy target creature with horsemanship.
+(test "Trip Wire: the Raiders destroyed"
+  (player A (hand "Trip Wire") (battlefield "Forest" "Forest" "Forest"))
+  (player B (battlefield "Wei Night Raiders" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Trip Wire" ("Wei Night Raiders"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Wei Night Raiders" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 beginning-of-combat))
+(test "Trip Wire: no creature with horsemanship: not castable"
+  (player A (hand "Trip Wire") (battlefield "Forest" "Forest" "Forest"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Trip Wire" no)
+  (stop 1 beginning-of-combat))
+
+; Lightning Serpent: Trample, haste. This creature enters with X +1/+0 counters on it. At the
+; beginning of the end step, sacrifice this creature.
+(test
+  "Lightning Serpent: X=2: a 4/1 with two counters, attacking at once for 4; sacrificed at the end step"
+  (player A (hand "Lightning Serpent") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (choice A "X=2")
+  (action 1 precombat-main A cast "Lightning Serpent" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Lightning Serpent" "+1/+0" 2))
+  (check 1 precombat-main A (assert pt A "Lightning Serpent" 4 1))
+  (action 1 declare-attackers A attack "Lightning Serpent")
+  (check 1 postcombat-main A (assert permanents A "Lightning Serpent" 1))
+  (assert life B 16)
+  (assert graveyard A "Lightning Serpent" 1)
+  (stop 2 precombat-main))
+(test "Lightning Serpent: blocked by the Bears, trample: 2 to the Bears, 2 to the player"
+  (player A (hand "Lightning Serpent") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (choice A "X=2")
+  (action 1 precombat-main A cast "Lightning Serpent" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Lightning Serpent")
+  (action 1 declare-blockers B block "Grizzly Bears" "Lightning Serpent")
+  (assert life B 18)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+
+; Wall of Resistance: Defender. Flying. At the beginning of each end step, if this creature was
+; dealt damage this turn, put a +0/+1 counter on it.
+(test
+  "Wall of Resistance: dealt 2 by Shock: one counter at that end step (ruling: one, not two); none the next undamaged turn"
+  (player A (battlefield "Wall of Resistance"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Shock" ("Wall of Resistance"))
+  (action 1 precombat-main B wait)
+  (check 2 precombat-main B (assert counters "Wall of Resistance" "+0/+1" 1))
+  (check 2 precombat-main B (assert pt A "Wall of Resistance" 0 4))
+  (assert counters "Wall of Resistance" "+0/+1" 1)
+  (stop 3 precombat-main))
+
+; Necropolis: Defender. Exile a creature card from your graveyard: Put X +0/+1 counters on this
+; creature, where X is the exiled card's mana value.
+(test "Necropolis: the Giant exiled: four counters, 0/5"
+  (player A (battlefield "Necropolis") (graveyard "Hill Giant" "Lightning Bolt"))
+  (player B)
+  (choice A "Hill Giant")
+  (action 1 precombat-main A activate "Exile" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Necropolis" "+0/+1" 4)
+  (assert pt A "Necropolis" 0 5)
+  (assert exile - "Hill Giant" 1)
+  (assert graveyard A "Lightning Bolt" 1)
+  (stop 1 beginning-of-combat))
+(test "Necropolis: only a noncreature card in the graveyard: not activatable"
+  (player A (battlefield "Necropolis") (graveyard "Lightning Bolt"))
+  (player B)
+  (action 1 precombat-main A check "Exile" no)
+  (stop 1 beginning-of-combat))
+
+; Baron Sengir: Flying. Whenever a creature dealt damage by Baron Sengir this turn dies, put a
+; +2/+2 counter on Baron Sengir. {T}: Regenerate another target Vampire.
+(test "Baron Sengir: the blocking Sengir Vampire it dealt damage to dies: a +2/+2 counter"
+  (player A (battlefield "Baron Sengir"))
+  (player B (battlefield "Sengir Vampire"))
+  (action 1 declare-attackers A attack "Baron Sengir")
+  (action 1 declare-blockers B block "Sengir Vampire" "Baron Sengir")
+  (assert graveyard B "Sengir Vampire" 1)
+  (assert counters "Baron Sengir" "+2/+2" 1)
+  (assert pt A "Baron Sengir" 7 7)
+  (stop 1 postcombat-main))
+(test "Baron Sengir: a creature dying it didn't deal damage to: no counter"
+  (player A (hand "Lightning Bolt") (battlefield "Baron Sengir" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert counters "Baron Sengir" "+2/+2" 0)
+  (stop 1 beginning-of-combat))
+(test "Baron Sengir: the Sengir Vampire regenerated from Murder"
+  (player A (battlefield "Baron Sengir" "Sengir Vampire"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (action 2 upkeep A activate "{T}" ("Sengir Vampire"))
+  (action 2 upkeep A wait)
+  (action 2 precombat-main B cast "Murder" ("Sengir Vampire"))
+  (action 2 precombat-main B wait)
+  (assert permanents A "Sengir Vampire" 1)
+  (assert tapped - "Sengir Vampire" yes)
+  (assert graveyard B "Murder" 1)
+  (stop 2 beginning-of-combat))
+
+; Armor Thrull: {T}, Sacrifice this creature: Put a +1/+2 counter on target creature.
+(test "Armor Thrull: the Bears 3/4 with a +1/+2 counter; the Thrull sacrificed"
+  (player A (battlefield "Armor Thrull" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A activate "{T}, Sacrifice" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert counters "Grizzly Bears" "+1/+2" 1)
+  (assert pt A "Grizzly Bears" 3 4)
+  (assert graveyard A "Armor Thrull" 1)
+  (stop 1 beginning-of-combat))
+
+; Dwarven Armory: {2}, Sacrifice a land: Put a +2/+2 counter on target creature. Activate only
+; during any upkeep step.
+(test "Dwarven Armory: in the opponent's upkeep (ruling): a +2/+2 counter, a land sacrificed"
+  (player A (battlefield "Dwarven Armory" "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
+  (player B)
+  (choice A "Mountain")
+  (action 2 upkeep A activate "{2}, Sacrifice" ("Grizzly Bears"))
+  (action 2 upkeep A wait)
+  (assert counters "Grizzly Bears" "+2/+2" 1)
+  (assert pt A "Grizzly Bears" 4 4)
+  (assert permanents A "Mountain" 2)
+  (assert graveyard A "Mountain" 1)
+  (stop 2 precombat-main))
+(test "Dwarven Armory: not in a main phase"
+  (player A (battlefield "Dwarven Armory" "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A check "{2}, Sacrifice" no)
+  (stop 1 beginning-of-combat))
+
+; Coral Reef: This enchantment enters with four polyp counters on it. Sacrifice an Island: Put two
+; polyp counters on this enchantment. {U}, Tap an untapped blue creature you control, Remove a polyp
+; counter from this enchantment: Put a +0/+1 counter on target creature.
+(test
+  "Coral Reef: four polyp counters; an Island sacrificed: six; the Drake tapped and one removed: the Bears 2/3"
+  (player A (hand "Coral Reef")
+    (battlefield "Island" "Island" "Island" "Island" "Wind Drake" "Grizzly Bears"))
+  (player B)
+  (choice A "Island")
+  (action 1 precombat-main A cast "Coral Reef" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Coral Reef" "polyp" 4))
+  (action 1 precombat-main A activate "Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Coral Reef" "polyp" 6))
+  (check 1 precombat-main A (assert permanents A "Island" 3))
+  (action 1 precombat-main A activate "{U}, Tap" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert counters "Coral Reef" "polyp" 5)
+  (assert counters "Grizzly Bears" "+0/+1" 1)
+  (assert pt A "Grizzly Bears" 2 3)
+  (assert tapped - "Wind Drake" yes)
+  (stop 1 beginning-of-combat))
+(test "Coral Reef: no blue creature: the counter ability can't be activated"
+  (player A (hand "Coral Reef") (battlefield "Island" "Island" "Island" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Coral Reef" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "{U}, Tap" no)
+  (stop 1 beginning-of-combat))
+
+; Living Armor: {T}, Sacrifice this artifact: Put X +0/+1 counters on target creature, where X is
+; that creature's mana value.
+(test "Living Armor: on the Giant (mana value 4): four counters, 3/7"
+  (player A (battlefield "Living Armor" "Hill Giant"))
+  (player B)
+  (action 1 precombat-main A activate "{T}, Sacrifice" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (assert counters "Hill Giant" "+0/+1" 4)
+  (assert pt A "Hill Giant" 3 7)
+  (assert graveyard A "Living Armor" 1)
+  (stop 1 beginning-of-combat))
+
+; Ebon Praetor: First strike, trample. At the beginning of your upkeep, put a -2/-2 counter on this
+; creature. Sacrifice a creature: Remove a -2/-2 counter from this creature. If the sacrificed
+; creature was a Thrull, put a +1/+0 counter on this creature. Activate only during your upkeep and
+; only once each turn.
+(test
+  "Ebon Praetor: a -2/-2 counter in the upkeep; the Thrull sacrificed: removed, and a +1/+0 counter: 6/5; not twice a turn"
+  (player A (battlefield "Ebon Praetor" "Armor Thrull" "Grizzly Bears"))
+  (player B)
+  (choice A "Armor Thrull")
+  (action 1 upkeep A wait)
+  (check 1 upkeep A (assert counters "Ebon Praetor" "-2/-2" 1))
+  (action 1 upkeep A activate "Sacrifice" ())
+  (action 1 upkeep A wait)
+  (action 1 upkeep A check "Sacrifice" no)
+  (assert counters "Ebon Praetor" "-2/-2" 0)
+  (assert counters "Ebon Praetor" "+1/+0" 1)
+  (assert pt A "Ebon Praetor" 6 5)
+  (assert graveyard A "Armor Thrull" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 precombat-main))
+(test
+  "Ebon Praetor: the Bears (no Thrull) sacrificed: the counter removed, no +1/+0; not in the main phase"
+  (player A (battlefield "Ebon Praetor" "Grizzly Bears" "Savannah Lions"))
+  (player B)
+  (choice A "Grizzly Bears")
+  (action 1 upkeep A wait)
+  (action 1 upkeep A activate "Sacrifice" ())
+  (action 1 upkeep A wait)
+  (action 1 precombat-main A check "Sacrifice" no)
+  (assert counters "Ebon Praetor" "+1/+0" 0)
+  (assert pt A "Ebon Praetor" 5 5)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 beginning-of-combat))
+(test "Ebon Praetor: in the opponent's upkeep it gets no counter"
+  (player A (battlefield "Ebon Praetor"))
+  (player B)
+  (check 1 precombat-main A (assert pt A "Ebon Praetor" 3 3))
+  (assert pt A "Ebon Praetor" 3 3)
+  (stop 2 precombat-main))
+
+; Consuming Ferocity: Enchant non-Wall creature. Enchanted creature gets +1/+0. At the beginning
+; of your upkeep, put a +1/+0 counter on enchanted creature. If that creature has three or more
+; +1/+0 counters on it, it deals damage equal to its power to its controller, then destroy that
+; creature and it can't be regenerated.
+(test
+  "Consuming Ferocity: on the opponent's Giant: a counter each upkeep of yours; at the third, 7 damage to its controller and destroyed"
+  (player A (hand "Consuming Ferocity") (battlefield "Mountain" "Mountain"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Consuming Ferocity" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt B "Hill Giant" 4 3))
+  (check 2 precombat-main B (assert counters "Hill Giant" "+1/+0" 0))
+  (check 3 precombat-main A (assert counters "Hill Giant" "+1/+0" 1))
+  (check 3 precombat-main A (assert pt B "Hill Giant" 5 3))
+  (check 5 precombat-main A (assert counters "Hill Giant" "+1/+0" 2))
+  (check 5 precombat-main A (assert life B 20))
+  (assert life B 13)
+  (assert life A 20)
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard A "Consuming Ferocity" 1)
+  (stop 7 precombat-main))
+(test "Consuming Ferocity: a Wall can't be enchanted"
+  (player A (hand "Consuming Ferocity") (battlefield "Mountain" "Mountain"))
+  (player B (battlefield "Wall of Stone"))
+  (action 1 precombat-main A check "Cast Consuming Ferocity" no)
+  (stop 1 beginning-of-combat))
+(test
+  "Consuming Ferocity: destroyed with its upkeep trigger on the stack: the counter still goes on the creature it enchanted (608.2h)"
+  (player A (hand "Consuming Ferocity") (battlefield "Mountain" "Mountain"))
+  (player B (hand "Disenchant") (battlefield "Hill Giant" "Plains" "Plains"))
+  (action 1 precombat-main A cast "Consuming Ferocity" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (action 3 upkeep B cast "Disenchant"
+    ("Consuming Ferocity")
+    (stack "At the beginning of your upkeep"))
+  (action 3 upkeep B wait)
+  (assert graveyard A "Consuming Ferocity" 1)
+  (assert counters "Hill Giant" "+1/+0" 1)
+  (assert pt B "Hill Giant" 4 3)
+  (stop 3 precombat-main))
+
+; Balduvian Hydra: This creature enters with X +1/+0 counters on it. Remove a +1/+0 counter from
+; this creature: Prevent the next 1 damage that would be dealt to it this turn. {R}{R}{R}: Put a
+; +1/+0 counter on this creature. Activate only during your upkeep.
+(test
+  "Balduvian Hydra: X=3: 3/1; two counters removed, the opponent's Shock is prevented: 1/1, alive"
+  (player A (hand "Balduvian Hydra")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (choice A "X=3")
+  (action 1 precombat-main A cast "Balduvian Hydra" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Balduvian Hydra" 3 1))
+  (action 1 precombat-main A activate "Remove" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "Remove" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main B cast "Shock" ("Balduvian Hydra"))
+  (action 1 postcombat-main B wait)
+  (assert permanents A "Balduvian Hydra" 1)
+  (assert counters "Balduvian Hydra" "+1/+0" 1)
+  (assert pt A "Balduvian Hydra" 1 1)
+  (assert damage A "Balduvian Hydra" 0)
+  (assert graveyard B "Shock" 1)
+  (assert life A 20)
+  (stop 1 end))
+(test "Balduvian Hydra: one counter removed, Shock's 2: 1 prevented, 1 dealt: it dies"
+  (player A (hand "Balduvian Hydra") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (choice A "X=1")
+  (action 1 precombat-main A cast "Balduvian Hydra" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "Remove" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main B cast "Shock" ("Balduvian Hydra"))
+  (action 1 postcombat-main B wait)
+  (assert graveyard A "Balduvian Hydra" 1)
+  (assert life A 20)
+  (stop 1 end))
+(test "Balduvian Hydra: {R}{R}{R} in your upkeep: a counter; not in the main phase"
+  (player A (hand "Balduvian Hydra") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (choice A "X=1")
+  (action 1 precombat-main A cast "Balduvian Hydra" ())
+  (action 1 precombat-main A wait)
+  (action 3 upkeep A activate "{R}{R}{R}" ())
+  (action 3 upkeep A wait)
+  (action 3 precombat-main A check "{R}{R}{R}" no)
+  (assert counters "Balduvian Hydra" "+1/+0" 2)
+  (assert pt A "Balduvian Hydra" 2 1)
+  (stop 3 beginning-of-combat))
+
+; Essence Flare: Enchanted creature gets +2/+0. At the beginning of the upkeep of enchanted
+; creature's controller, put a -0/-1 counter on that creature.
+(test
+  "Essence Flare: on the opponent's Giant: 5/3; a -0/-1 counter in their upkeep, none in yours; the counters stay when it's gone (ruling)"
+  (player A (hand "Essence Flare") (battlefield "Island"))
+  (player B (hand "Disenchant") (battlefield "Hill Giant" "Plains" "Plains"))
+  (action 1 precombat-main A cast "Essence Flare" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt B "Hill Giant" 5 3))
+  (check 2 precombat-main B (assert counters "Hill Giant" "-0/-1" 1))
+  (check 2 precombat-main B (assert pt B "Hill Giant" 5 2))
+  (check 3 precombat-main A (assert counters "Hill Giant" "-0/-1" 1))
+  (action 4 precombat-main B cast "Disenchant" ("Essence Flare"))
+  (action 4 precombat-main B wait)
+  (assert counters "Hill Giant" "-0/-1" 2)
+  (assert pt B "Hill Giant" 3 1)
+  (stop 4 beginning-of-combat))
+
+; Spirit Shackle: Whenever enchanted creature becomes tapped, put a -0/-2 counter on it.
+(test "Spirit Shackle: the opponent's Giant attacks: tapped, a -0/-2 counter: 3/1"
+  (player A (hand "Spirit Shackle") (battlefield "Swamp" "Swamp"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Spirit Shackle" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (action 2 declare-attackers B attack "Hill Giant")
+  (assert counters "Hill Giant" "-0/-2" 1)
+  (assert pt B "Hill Giant" 3 1)
+  (stop 2 postcombat-main))
+(test
+  "Spirit Shackle: attached to an already tapped creature it does nothing (ruling); tapped again later, a counter"
+  (player A (hand "Spirit Shackle") (battlefield "Swamp" "Swamp" "Hill Giant"))
+  (player B)
+  (action 1 declare-attackers A attack "Hill Giant")
+  (action 1 postcombat-main A cast "Spirit Shackle" ("Hill Giant"))
+  (action 1 postcombat-main A wait)
+  (check 1 postcombat-main A (assert counters "Hill Giant" "-0/-2" 0))
+  (action 3 declare-attackers A attack "Hill Giant")
+  (assert counters "Hill Giant" "-0/-2" 1)
+  (assert pt A "Hill Giant" 3 1)
+  (stop 3 postcombat-main))
+
+; Iron-Heart Chimera: Vigilance. Sacrifice this creature: Put a +2/+2 counter on target Chimera
+; creature. It gains vigilance. (This effect lasts indefinitely.)
+(test "Iron-Heart Chimera: the Lead-Belly Chimera 4/4 with vigilance, still the next turn"
+  (player A (battlefield "Iron-Heart Chimera" "Lead-Belly Chimera"))
+  (player B)
+  (action 1 precombat-main A activate "Sacrifice" ("Lead-Belly Chimera"))
+  (action 1 precombat-main A wait)
+  (assert counters "Lead-Belly Chimera" "+2/+2" 1)
+  (assert pt A "Lead-Belly Chimera" 4 4)
+  (assert has A "Lead-Belly Chimera" vigilance yes)
+  (assert graveyard A "Iron-Heart Chimera" 1)
+  (stop 2 precombat-main))
+
+; Lead-Belly Chimera: Trample. Sacrifice this creature: Put a +2/+2 counter on target Chimera
+; creature. It gains trample.
+(test "Lead-Belly Chimera: the Brass-Talon Chimera 4/4 with trample, still the next turn"
+  (player A (battlefield "Lead-Belly Chimera" "Brass-Talon Chimera"))
+  (player B)
+  (action 1 precombat-main A activate "Sacrifice" ("Brass-Talon Chimera"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Brass-Talon Chimera" 4 4)
+  (assert has A "Brass-Talon Chimera" trample yes)
+  (assert graveyard A "Lead-Belly Chimera" 1)
+  (stop 2 precombat-main))
+
+; Brass-Talon Chimera: First strike. Sacrifice this creature: Put a +2/+2 counter on target Chimera
+; creature. It gains first strike.
+(test "Brass-Talon Chimera: the Tin-Wing Chimera 4/4 with first strike, still the next turn"
+  (player A (battlefield "Brass-Talon Chimera" "Tin-Wing Chimera"))
+  (player B)
+  (action 1 precombat-main A activate "Sacrifice" ("Tin-Wing Chimera"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Tin-Wing Chimera" 4 4)
+  (assert has A "Tin-Wing Chimera" first-strike yes)
+  (assert has A "Tin-Wing Chimera" flying yes)
+  (assert graveyard A "Brass-Talon Chimera" 1)
+  (stop 2 precombat-main))
+
+; Tin-Wing Chimera: Flying. Sacrifice this creature: Put a +2/+2 counter on target Chimera
+; creature. It gains flying.
+(test "Tin-Wing Chimera: the Iron-Heart Chimera 4/4 with flying, still the next turn"
+  (player A (battlefield "Tin-Wing Chimera" "Iron-Heart Chimera"))
+  (player B)
+  (action 1 precombat-main A activate "Sacrifice" ("Iron-Heart Chimera"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Iron-Heart Chimera" 4 4)
+  (assert has A "Iron-Heart Chimera" flying yes)
+  (assert has A "Iron-Heart Chimera" vigilance yes)
+  (assert graveyard A "Tin-Wing Chimera" 1)
+  (stop 2 precombat-main))
+
+; Fungus Elemental: {G}, Sacrifice a Forest: Put a +2/+2 counter on this creature. Activate only if
+; this creature entered this turn.
+(test "Fungus Elemental: the turn it entered, twice: 7/7; the next turn of yours, not activatable"
+  (player A (hand "Fungus Elemental")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A "Forest")
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Fungus Elemental" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{G}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{G}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Fungus Elemental" "+2/+2" 2))
+  (check 1 precombat-main A (assert pt A "Fungus Elemental" 7 7))
+  (check 1 precombat-main A (assert permanents A "Forest" 6))
+  (action 3 precombat-main A check "{G}, Sacrifice" no)
+  (stop 3 beginning-of-combat))
+
+; Krovikan Plague: Enchant non-Wall creature you control. When this Aura enters, draw a card at the
+; beginning of the next turn's upkeep. Tap enchanted creature: This Aura deals 1 damage to any
+; target. Put a -0/-1 counter on enchanted creature. Activate only if enchanted creature is untapped.
+(test
+  "Krovikan Plague: the Giant tapped: 1 damage to the opponent, a -0/-1 counter; not again while tapped; a card in the next turn's upkeep"
+  (player A (hand "Krovikan Plague") (battlefield "Swamp" "Swamp" "Swamp" "Hill Giant"))
+  (player B)
+  (action 1 precombat-main A cast "Krovikan Plague" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "Tap" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Tap" no)
+  (check 1 precombat-main A (assert life B 19))
+  (check 1 precombat-main A (assert counters "Hill Giant" "-0/-1" 1))
+  (check 1 precombat-main A (assert pt A "Hill Giant" 3 2))
+  (check 1 precombat-main A (assert tapped - "Hill Giant" yes))
+  (check 1 end A (assert hand A - 0))
+  (assert hand A - 1)
+  (stop 2 precombat-main))
+(test "Krovikan Plague: an opponent's creature can't be enchanted"
+  (player A (hand "Krovikan Plague") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A check "Cast Krovikan Plague" no)
+  (stop 1 beginning-of-combat))
+
+; Primal Whisperer: This creature gets +2/+2 for each face-down creature on the battlefield. Morph {3}{G}.
+(test "Primal Whisperer: a face-down creature of each player: 6/6"
+  (player A (hand "Glacial Stalker") (battlefield "Primal Whisperer" "Island" "Island" "Island"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (action 1 precombat-main A cast "Glacial Stalker" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Primal Whisperer" 4 4))
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (assert pt A "Primal Whisperer" 6 6)
+  (stop 2 beginning-of-combat))
+(test "Primal Whisperer: cast face down, it is a 2/2 without its ability"
+  (player A (hand "Primal Whisperer") (battlefield "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Primal Whisperer" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "" 1)
+  (assert pt A "" 2 2)
+  (stop 1 beginning-of-combat))
+
+; Skirk Alarmist: Haste. {T}: Turn target face-down creature you control face up. At the beginning
+; of the next end step, sacrifice it.
+(test "Skirk Alarmist: the Stalker turned face up: 4/5; sacrificed at this turn's end step"
+  (player A (hand "Glacial Stalker") (battlefield "Skirk Alarmist" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Glacial Stalker" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{T}" (""))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Glacial Stalker" 4 5))
+  (check 1 postcombat-main A (assert permanents A "Glacial Stalker" 1))
+  (assert graveyard A "Glacial Stalker" 1)
+  (stop 2 precombat-main))
+(test "Skirk Alarmist: used in an end step, the creature is sacrificed at the next turn's (ruling)"
+  (player A (hand "Glacial Stalker") (battlefield "Skirk Alarmist" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Glacial Stalker" ())
+  (action 1 precombat-main A wait)
+  (action 1 end A activate "{T}" (""))
+  (action 1 end A wait)
+  (check 2 precombat-main B (assert pt A "Glacial Stalker" 4 5))
+  (check 2 postcombat-main B (assert permanents A "Glacial Stalker" 1))
+  (assert graveyard A "Glacial Stalker" 1)
+  (stop 3 precombat-main))
+(test "Skirk Alarmist: the opponent's face-down creature isn't a target"
+  (player A (battlefield "Skirk Alarmist"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 2 postcombat-main A check "{T}" no)
+  (stop 2 end))
+
+; Harbinger of Spring: Protection from non-Spirit creatures. Soulshift 4.
+(test "Harbinger of Spring: the Giant can't block it; a Spirit can"
+  (player A (battlefield "Harbinger of Spring"))
+  (player B (battlefield "Hill Giant" "Burr Grafter"))
+  (action 1 declare-attackers A attack "Harbinger of Spring")
+  (action 1 declare-blockers B block "Hill Giant" "Harbinger of Spring")
+  (action 3 declare-attackers A attack "Harbinger of Spring")
+  (action 3 declare-blockers B block "Burr Grafter" "Harbinger of Spring")
+  (choice A no)
+  (check 1 postcombat-main A (assert life B 18))
+  (assert graveyard A "Harbinger of Spring" 1)
+  (assert life B 18)
+  (stop 3 postcombat-main))
+(test "Harbinger of Spring: dies: soulshift returns the Spirit of mana value 4, not the 7"
+  (player A (battlefield "Harbinger of Spring") (graveyard "Burr Grafter" "Pus Kami"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (choice A yes)
+  (target A "Burr Grafter")
+  (action 2 precombat-main B cast "Shock" ("Harbinger of Spring"))
+  (action 2 precombat-main B wait)
+  (assert hand A "Burr Grafter" 1)
+  (assert graveyard A "Pus Kami" 1)
+  (assert graveyard A "Harbinger of Spring" 1)
+  (stop 2 beginning-of-combat))
+
+; Sumala Sentry: Reach. Whenever a face-down permanent you control is turned face up, put a +1/+1
+; counter on it and a +1/+1 counter on this creature.
+(test "Sumala Sentry: the Stalker turned face up: a counter on each: 5/6 and 2/4"
+  (player A (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Sumala Sentry" "Island" "Island" "Island" "Mountain" "Mountain"))
+  (player B)
+  (choice A "mode=1")
+  (action 1 precombat-main A cast "Glacial Stalker" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A cast "Expose the Culprit" (""))
+  (action 1 postcombat-main A wait)
+  (assert pt A "Glacial Stalker" 5 6)
+  (assert pt A "Sumala Sentry" 2 4)
+  (assert has A "Sumala Sentry" reach yes)
+  (stop 1 end))
+(test
+  "Sumala Sentry: the Stalker destroyed in response: the Sentry's counter still goes on (ruling)"
+  (player A (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Sumala Sentry" "Island" "Island" "Island" "Mountain" "Mountain"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (choice A "mode=1")
+  (action 1 precombat-main A cast "Glacial Stalker" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main A cast "Expose the Culprit" (""))
+  (action 1 postcombat-main B cast "Murder"
+    ("Glacial Stalker")
+    (stack "Whenever a face-down permanent you control is turned face up"))
+  (action 1 postcombat-main A wait)
+  (assert graveyard A "Glacial Stalker" 1)
+  (assert counters "Sumala Sentry" "+1/+1" 1)
+  (assert pt A "Sumala Sentry" 2 4)
+  (stop 1 end))
+(test "Sumala Sentry: the opponent's face-down creature turned face up: no counter"
+  (player A (hand "Expose the Culprit") (battlefield "Sumala Sentry" "Mountain" "Mountain"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (choice A "mode=1")
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 2 postcombat-main A cast "Expose the Culprit" (""))
+  (action 2 postcombat-main A wait)
+  (assert pt B "Glacial Stalker" 4 5)
+  (assert pt A "Sumala Sentry" 1 3)
+  (stop 2 end))
+
+; Revealing Wind: Prevent all combat damage that would be dealt this turn. You may look at each
+; face-down creature that's attacking or blocking.
+(test "Revealing Wind: no combat damage at all: blocked, unblocked, both ways"
+  (player A (hand "Revealing Wind") (battlefield "Forest" "Forest" "Forest" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant" "Savannah Lions"))
+  (action 2 declare-attackers B attack "Hill Giant")
+  (action 2 declare-attackers B attack "Savannah Lions")
+  (action 2 declare-attackers A cast "Revealing Wind" ())
+  (action 2 declare-attackers A wait)
+  (action 2 declare-blockers A block "Grizzly Bears" "Hill Giant")
+  (assert life A 20)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert damage B "Hill Giant" 0)
+  (assert graveyard A "Revealing Wind" 1)
+  (stop 2 postcombat-main))
+(test "Revealing Wind: noncombat damage isn't prevented"
+  (player A (hand "Revealing Wind" "Shock") (battlefield "Forest" "Forest" "Forest" "Mountain"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Revealing Wind" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (stop 1 beginning-of-combat))
+
+; Pus Kami: {B}, Sacrifice this creature: Destroy target nonblack creature. Soulshift 6.
+(test "Pus Kami: the Giant destroyed; soulshift returns the Spirit of mana value 4"
+  (player A (battlefield "Pus Kami" "Swamp") (graveyard "Burr Grafter" "Kami of the Honored Dead"))
+  (player B (battlefield "Hill Giant" "Black Knight"))
+  (choice A yes)
+  (target A "Burr Grafter")
+  (action 1 precombat-main A activate "{B}, Sacrifice" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents B "Black Knight" 1)
+  (assert hand A "Burr Grafter" 1)
+  (assert graveyard A "Pus Kami" 1)
+  (assert graveyard A "Kami of the Honored Dead" 1)
+  (stop 1 beginning-of-combat))
+(test "Pus Kami: only a black creature: nothing to target"
+  (player A (battlefield "Pus Kami" "Swamp"))
+  (player B (battlefield "Black Knight"))
+  (action 1 precombat-main A check "{B}, Sacrifice" no)
+  (stop 1 beginning-of-combat))
+
+; Kami of the Honored Dead: Flying. Whenever this creature is dealt damage, you gain that much
+; life. Soulshift 6.
+(test "Kami of the Honored Dead: dealt 3 by Bolt: 3 life"
+  (player A (battlefield "Kami of the Honored Dead"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" ("Kami of the Honored Dead"))
+  (action 2 precombat-main B wait)
+  (assert life A 23)
+  (assert permanents A "Kami of the Honored Dead" 1)
+  (stop 2 beginning-of-combat))
+(test "Kami of the Honored Dead: dies: soulshift returns the Strider (4), not Pus Kami (7)"
+  (player A (battlefield "Kami of the Honored Dead") (graveyard "Moonlit Strider" "Pus Kami"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (choice A yes)
+  (target A "Moonlit Strider")
+  (action 2 precombat-main B cast "Murder" ("Kami of the Honored Dead"))
+  (action 2 precombat-main B wait)
+  (assert hand A "Moonlit Strider" 1)
+  (assert graveyard A "Pus Kami" 1)
+  (assert life A 20)
+  (stop 2 beginning-of-combat))
+(test "Kami of the Honored Dead: only a Spirit of mana value 7 in the graveyard: nothing returned"
+  (player A (battlefield "Kami of the Honored Dead") (graveyard "Pus Kami"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (choice A yes)
+  (action 2 precombat-main B cast "Murder" ("Kami of the Honored Dead"))
+  (action 2 precombat-main B wait)
+  (assert hand A - 0)
+  (assert graveyard A "Pus Kami" 1)
+  (assert graveyard A "Kami of the Honored Dead" 1)
+  (stop 2 beginning-of-combat))
+
+; Moonlit Strider: Sacrifice this creature: Target creature you control gains protection from the
+; color of your choice until end of turn. Soulshift 3.
+(test
+  "Moonlit Strider: in response to Bolt, the Bears gains protection from red: Bolt does nothing; soulshift returns Deathknell Kami"
+  (player A (battlefield "Moonlit Strider" "Grizzly Bears")
+    (graveyard "Deathknell Kami" "Burr Grafter"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (choice A "Red")
+  (target A "Deathknell Kami")
+  (action 2 precombat-main B cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 2 precombat-main A activate "Sacrifice" ("Grizzly Bears"))
+  (action 2 precombat-main B wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert damage A "Grizzly Bears" 0)
+  (assert graveyard A "Moonlit Strider" 1)
+  (assert hand A "Deathknell Kami" 1)
+  (assert graveyard A "Burr Grafter" 1)
+  (stop 2 beginning-of-combat))
+
+; Deathknell Kami: Flying. {2}: This creature gets +1/+1 until end of turn. Sacrifice it at the
+; beginning of the next end step. Soulshift 1.
+(test
+  "Deathknell Kami: twice: 2/3 this turn; sacrificed at the end step; soulshift returns Lantern Kami (1)"
+  (player A (battlefield "Deathknell Kami" "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Lantern Kami"))
+  (player B)
+  (choice A yes)
+  (target A "Lantern Kami")
+  (action 1 precombat-main A activate "{2}" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{2}" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Deathknell Kami" 2 3))
+  (check 1 postcombat-main A (assert permanents A "Deathknell Kami" 1))
+  (assert graveyard A "Deathknell Kami" 1)
+  (assert hand A "Lantern Kami" 1)
+  (stop 2 precombat-main))
+
+; Scuttling Death: Sacrifice this creature: Target creature gets -1/-1 until end of turn. Soulshift 4.
+(test "Scuttling Death: the opponent's Lions dies; soulshift returns Burr Grafter (4)"
+  (player A (battlefield "Scuttling Death") (graveyard "Burr Grafter"))
+  (player B (battlefield "Savannah Lions"))
+  (choice A yes)
+  (target A "Burr Grafter")
+  (action 1 precombat-main A activate "Sacrifice" ("Savannah Lions"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Savannah Lions" 1)
+  (assert hand A "Burr Grafter" 1)
+  (assert graveyard A "Scuttling Death" 1)
+  (stop 1 beginning-of-combat))
+
+; Burr Grafter: Sacrifice this creature: Target creature gets +2/+2 until end of turn. Soulshift 3.
+(test
+  "Burr Grafter: the Bears 4/4 this turn; soulshift returns Deathknell Kami (2), the Strider (4) stays"
+  (player A (battlefield "Burr Grafter" "Grizzly Bears")
+    (graveyard "Deathknell Kami" "Moonlit Strider"))
+  (player B)
+  (choice A yes)
+  (target A "Deathknell Kami")
+  (action 1 precombat-main A activate "Sacrifice" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Grizzly Bears" 4 4))
+  (assert hand A "Deathknell Kami" 1)
+  (assert graveyard A "Moonlit Strider" 1)
+  (assert pt A "Grizzly Bears" 2 2)
+  (stop 2 precombat-main))
+
+; Rootrunner: {G}{G}, Sacrifice this creature: Put target land on top of its owner's library. Soulshift 3.
+(test "Rootrunner: the opponent's Plains on top of their library; Burr Grafter (4) not returned"
+  (player A (battlefield "Rootrunner" "Forest" "Forest") (graveyard "Burr Grafter"))
+  (player B (battlefield "Plains"))
+  (choice A yes)
+  (action 1 precombat-main A activate "{G}{G}, Sacrifice" ("Plains"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents B "Plains" 0))
+  (check 1 precombat-main A (assert library B 41))
+  (check 1 precombat-main A (assert hand A - 0))
+  (check 1 precombat-main A (assert graveyard A "Rootrunner" 1))
+  (assert hand B "Plains" 1)
+  (stop 2 precombat-main))
+
+; Kami of the Tended Garden: At the beginning of your upkeep, sacrifice this creature unless you
+; pay {G}. Soulshift 3.
+(test "Kami of the Tended Garden: {G} paid in the upkeep: it stays"
+  (player A (battlefield "Kami of the Tended Garden" "Forest"))
+  (player B)
+  (choice A yes)
+  (assert permanents A "Kami of the Tended Garden" 1)
+  (assert tapped-count "Forest" yes 1)
+  (stop 1 precombat-main))
+(test "Kami of the Tended Garden: not paid: sacrificed; soulshift returns Deathknell Kami"
+  (player A (battlefield "Kami of the Tended Garden" "Forest") (graveyard "Deathknell Kami"))
+  (player B)
+  (choice A no)
+  (choice A yes)
+  (target A "Deathknell Kami")
+  (assert graveyard A "Kami of the Tended Garden" 1)
+  (assert hand A "Deathknell Kami" 1)
+  (assert tapped-count "Forest" yes 0)
+  (stop 1 precombat-main))
+
+; Break Open: Turn target face-down creature an opponent controls face up.
+(test "Break Open: the opponent's Stalker face up without its morph cost (ruling): 4/5"
+  (player A (hand "Break Open") (battlefield "Mountain" "Mountain"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 2 postcombat-main A cast "Break Open" (""))
+  (action 2 postcombat-main A wait)
+  (assert pt B "Glacial Stalker" 4 5)
+  (assert permanents B "" 0)
+  (stop 2 end))
+(test "Break Open: your own face-down creature isn't a target"
+  (player A (hand "Glacial Stalker" "Break Open")
+    (battlefield "Island" "Island" "Island" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Glacial Stalker" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Break Open" no)
+  (stop 1 beginning-of-combat))
+
+; Nosy Goblin: {T}, Sacrifice this creature: Destroy target face-down creature.
+(test "Nosy Goblin: the opponent's face-down creature destroyed"
+  (player A (battlefield "Nosy Goblin"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 3 precombat-main A activate "{T}, Sacrifice" (""))
+  (action 3 precombat-main A wait)
+  (assert graveyard B "Glacial Stalker" 1)
+  (assert graveyard A "Nosy Goblin" 1)
+  (stop 3 beginning-of-combat))
+(test
+  "Nosy Goblin: the target turned face up in response is no longer legal: not destroyed (ruling)"
+  (player A (battlefield "Nosy Goblin"))
+  (player B (hand "Glacial Stalker" "Expose the Culprit")
+    (battlefield "Island" "Island" "Island" "Mountain" "Mountain"))
+  (choice B "mode=1")
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 3 precombat-main A activate "{T}, Sacrifice" (""))
+  (action 3 precombat-main B cast "Expose the Culprit" (""))
+  (action 3 precombat-main A wait)
+  (assert permanents B "Glacial Stalker" 1)
+  (assert pt B "Glacial Stalker" 4 5)
+  (assert graveyard A "Nosy Goblin" 1)
+  (stop 3 beginning-of-combat))
+
+; Aven Soulgazer: Flying. {2}{W}: Look at target face-down creature.
+(test "Aven Soulgazer: it looks at the opponent's face-down creature, which stays face down"
+  (player A (battlefield "Aven Soulgazer" "Plains" "Plains" "Plains"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 2 postcombat-main A activate "{2}{W}" (""))
+  (action 2 postcombat-main A wait)
+  (assert tapped-count "Plains" yes 3)
+  (assert permanents B "" 1)
+  (assert pt B "" 2 2)
+  (stop 2 end))
+(test "Aven Soulgazer: no face-down creature: nothing to target"
+  (player A (battlefield "Aven Soulgazer" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "{2}{W}" no)
+  (stop 1 beginning-of-combat))
+
+; Smoke Teller: {1}{U}: Look at target face-down creature.
+(test "Smoke Teller: it looks at the opponent's face-down creature, which stays face down"
+  (player A (battlefield "Smoke Teller" "Island" "Island"))
+  (player B (hand "Glacial Stalker") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Glacial Stalker" ())
+  (action 2 precombat-main B wait)
+  (action 2 postcombat-main A activate "{1}{U}" (""))
+  (action 2 postcombat-main A wait)
+  (assert tapped-count "Island" yes 5)
+  (assert permanents B "" 1)
+  (stop 2 end))
+(test "Smoke Teller: no face-down creature: nothing to target"
+  (player A (battlefield "Smoke Teller" "Island" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "{1}{U}" no)
+  (stop 1 beginning-of-combat))
+
+; Magecraft (Whenever you cast or copy an instant or sorcery spell): Opt, then Twincast copying it:
+; three triggers (the cast of each, the copy).
+
+; Clever Lumimancer: Magecraft — this creature gets +2/+2 until end of turn.
+(test "Clever Lumimancer: Opt, Twincast and its copy: 6/7 this turn; 0/1 the next"
+  (player A (hand "Opt" "Twincast") (battlefield "Clever Lumimancer" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A cast "Twincast" ("Opt"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Clever Lumimancer" 6 7))
+  (assert pt A "Clever Lumimancer" 0 1)
+  (stop 2 precombat-main))
+(test "Clever Lumimancer: the opponent's spell and a creature spell: nothing"
+  (player A (hand "Grizzly Bears") (battlefield "Clever Lumimancer" "Forest" "Forest"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main B cast "Shock" ((player A)))
+  (action 1 precombat-main B wait)
+  (assert pt A "Clever Lumimancer" 0 1)
+  (stop 1 beginning-of-combat))
+
+; Keral Keep Disciples: Whenever you activate a loyalty ability of a Chandra planeswalker, this
+; creature deals 1 damage to each opponent.
+(test "Keral Keep Disciples: Chandra's +1: 1 from the Disciples and 1 from Chandra"
+  (player A (battlefield "Keral Keep Disciples" "Chandra, the Firebrand"))
+  (player B)
+  (action 1 precombat-main A activate "+1" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (assert life A 20)
+  (stop 1 beginning-of-combat))
+(test "Keral Keep Disciples: a loyalty ability of another planeswalker: nothing"
+  (player A (battlefield "Keral Keep Disciples" "Professor Onyx")
+    (library "Grizzly Bears" "Hill Giant" "Shivan Dragon"))
+  (player B)
+  (choice A "Hill Giant")
+  (action 1 precombat-main A activate "+1" ())
+  (action 1 precombat-main A wait)
+  (assert life B 20)
+  (assert life A 19)
+  (stop 1 beginning-of-combat))
+
+; Lorehold Apprentice: Magecraft — until end of turn, Spirit creatures you control gain "{T}: This
+; creature deals 1 damage to each opponent."
+(test "Lorehold Apprentice: after Opt, Lantern Kami taps for 1 damage; the Bears can't"
+  (player A (hand "Opt")
+    (battlefield "Lorehold Apprentice" "Lantern Kami" "Grizzly Bears" "Island"))
+  (player B)
+  (action 1 precombat-main A check "{T}" no)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "{T}" no)
+  (check 1 precombat-main A (assert life B 19))
+  (check 1 precombat-main A (assert tapped - "Lantern Kami" yes))
+  (action 3 precombat-main A check "{T}" no)
+  (stop 3 beginning-of-combat))
+
+; Karok Wrangler: Magecraft — put a +1/+1 counter on target creature you control.
+(test "Karok Wrangler: Opt: a counter on the Bears"
+  (player A (hand "Opt") (battlefield "Karok Wrangler" "Grizzly Bears" "Island"))
+  (player B (battlefield "Hill Giant"))
+  (target A "Grizzly Bears")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Grizzly Bears" "+1/+1" 1)
+  (assert pt A "Grizzly Bears" 3 3)
+  (stop 1 beginning-of-combat))
+
+; Witherbloom Pledgemage: Magecraft — you gain 1 life.
+(test "Witherbloom Pledgemage: Opt, Twincast and its copy: 3 life"
+  (player A (hand "Opt" "Twincast")
+    (battlefield "Witherbloom Pledgemage" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A cast "Twincast" ("Opt"))
+  (action 1 precombat-main A wait)
+  (assert life A 23)
+  (stop 1 beginning-of-combat))
+
+; Quandrix Pledgemage: Magecraft — put a +1/+1 counter on this creature.
+(test "Quandrix Pledgemage: Opt, Twincast and its copy: three counters, 5/5"
+  (player A (hand "Opt" "Twincast") (battlefield "Quandrix Pledgemage" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A cast "Twincast" ("Opt"))
+  (action 1 precombat-main A wait)
+  (assert counters "Quandrix Pledgemage" "+1/+1" 3)
+  (assert pt A "Quandrix Pledgemage" 5 5)
+  (stop 1 beginning-of-combat))
+
+; Prismari Apprentice: Magecraft — this creature can't be blocked this turn. If that spell has mana
+; value 5 or greater, put a +1/+1 counter on this creature.
+(test "Prismari Apprentice: after Opt the Bears can't block it; no counter (mana value 1)"
+  (player A (hand "Opt") (battlefield "Prismari Apprentice" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Prismari Apprentice")
+  (action 1 declare-blockers B block "Grizzly Bears" "Prismari Apprentice")
+  (assert life B 18)
+  (assert counters "Prismari Apprentice" "+1/+1" 0)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+(test "Prismari Apprentice: Lava Axe (mana value 5): a counter"
+  (player A (hand "Lava Axe")
+    (battlefield "Prismari Apprentice" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lava Axe" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert counters "Prismari Apprentice" "+1/+1" 1)
+  (assert pt A "Prismari Apprentice" 3 3)
+  (assert life B 15)
+  (stop 1 beginning-of-combat))
+(test "Prismari Apprentice: without a spell the Bears blocks it"
+  (player A (battlefield "Prismari Apprentice"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Prismari Apprentice")
+  (action 1 declare-blockers B block "Grizzly Bears" "Prismari Apprentice")
+  (assert life B 20)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 postcombat-main))
+
+; Burning-Tree Shaman: Whenever a player activates an ability that isn't a mana ability, this
+; creature deals 1 damage to that player.
+(test
+  "Burning-Tree Shaman: the opponent's Pyromancer: 1 to them; a mana ability nothing; its controller's own activation 1 to them"
+  (player A (battlefield "Burning-Tree Shaman" "Armor Thrull" "Grizzly Bears"))
+  (player B (battlefield "Prodigal Pyromancer" "Llanowar Elves"))
+  (action 1 precombat-main A activate "{T}, Sacrifice" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life A 19))
+  (action 2 precombat-main B activate "{T}" ((player A)))
+  (action 2 precombat-main B wait)
+  (check 2 precombat-main B (assert life B 19))
+  (action 2 precombat-main B activate "{T}: Add {G}" ())
+  (action 2 precombat-main B wait)
+  (check 2 precombat-main B (assert tapped - "Llanowar Elves" yes))
+  (assert life B 19)
+  (assert life A 18)
+  (stop 2 beginning-of-combat))
+
+; Elemental Expressionist: Magecraft — choose target creature you control. Until end of turn, it
+; gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else"
+; and "When this creature is put into exile, create a 4/4 blue and red Elemental creature token."
+(test
+  "Elemental Expressionist: after Opt, the Bears destroyed by the opponent is exiled: a 4/4 Elemental"
+  (player A (hand "Opt") (battlefield "Elemental Expressionist" "Grizzly Bears" "Island"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (target A "Grizzly Bears")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 1 postcombat-main B cast "Murder" ("Grizzly Bears"))
+  (action 1 postcombat-main B wait)
+  (assert exile - "Grizzly Bears" 1)
+  (assert graveyard A "Grizzly Bears" 0)
+  (assert permanents A "Elemental" 1)
+  (assert pt A "Elemental" 4 4)
+  (stop 1 end))
+(test "Elemental Expressionist: twice on the Bears (Opt, then Shock at it): two Elementals (ruling)"
+  (player A (hand "Opt" "Shock")
+    (battlefield "Elemental Expressionist" "Grizzly Bears" "Island" "Mountain"))
+  (player B)
+  (target A "Grizzly Bears" "Grizzly Bears")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert exile - "Grizzly Bears" 1)
+  (assert permanents A "Elemental" 2)
+  (stop 1 beginning-of-combat))
+(test
+  "Elemental Expressionist: the effect ends with the turn: the next turn the Bears dies normally"
+  (player A (hand "Opt") (battlefield "Elemental Expressionist" "Grizzly Bears" "Island"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp"))
+  (target A "Grizzly Bears")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Murder" ("Grizzly Bears"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents A "Elemental" 0)
+  (stop 2 beginning-of-combat))
+
+; Silverquill Pledgemage: Magecraft — this creature gains your choice of flying or lifelink until
+; end of turn.
+(test "Silverquill Pledgemage: lifelink chosen: attacking, 3 life; no flying"
+  (player A (hand "Opt") (battlefield "Silverquill Pledgemage" "Island"))
+  (player B)
+  (choice A "Lifelink")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert has A "Silverquill Pledgemage" lifelink yes))
+  (check 1 precombat-main A (assert has A "Silverquill Pledgemage" flying no))
+  (action 1 declare-attackers A attack "Silverquill Pledgemage")
+  (assert life A 23)
+  (assert life B 17)
+  (stop 1 postcombat-main))
+(test "Silverquill Pledgemage: flying chosen: the Bears can't block it; no lifelink"
+  (player A (hand "Opt") (battlefield "Silverquill Pledgemage" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (choice A "Flying")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Silverquill Pledgemage")
+  (action 1 declare-blockers B block "Grizzly Bears" "Silverquill Pledgemage")
+  (assert life A 20)
+  (assert life B 17)
+  (assert has A "Silverquill Pledgemage" flying yes)
+  (stop 1 postcombat-main))
+
+; Silverquill Apprentice: Magecraft — target creature gets +1/+0 until end of turn.
+(test "Silverquill Apprentice: Opt: the Bears 3/2 this turn"
+  (player A (hand "Opt") (battlefield "Silverquill Apprentice" "Grizzly Bears" "Island"))
+  (player B)
+  (target A "Grizzly Bears")
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Grizzly Bears" 3 2))
+  (assert pt A "Grizzly Bears" 2 2)
+  (stop 2 precombat-main))
+
+; Prismari Pledgemage: Defender. Magecraft — this creature can attack this turn as though it
+; didn't have defender.
+(test "Prismari Pledgemage: after Opt it attacks for 3"
+  (player A (hand "Opt") (battlefield "Prismari Pledgemage" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Prismari Pledgemage")
+  (assert life B 17)
+  (stop 1 postcombat-main))
+(test "Prismari Pledgemage: the next turn, defender again: it doesn't attack"
+  (player A (hand "Opt") (battlefield "Prismari Pledgemage" "Island" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (action 3 declare-attackers A attack "Grizzly Bears")
+  (assert life B 18)
+  (assert tapped - "Prismari Pledgemage" no)
+  (stop 3 postcombat-main))
+
+; Lorehold Pledgemage: First strike. Magecraft — this creature gets +1/+0 until end of turn.
+(test "Lorehold Pledgemage: Opt, Twincast and its copy: 5/2 this turn"
+  (player A (hand "Opt" "Twincast") (battlefield "Lorehold Pledgemage" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A cast "Twincast" ("Opt"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Lorehold Pledgemage" 5 2))
+  (check 1 precombat-main A (assert has A "Lorehold Pledgemage" first-strike yes))
+  (assert pt A "Lorehold Pledgemage" 2 2)
+  (stop 2 precombat-main))
+
+; Eager First-Year: Magecraft — this creature gets +1/+0 until end of turn.
+(test "Eager First-Year: Opt: 3/2 this turn, 2/2 the next"
+  (player A (hand "Opt") (battlefield "Eager First-Year" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Opt" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Eager First-Year" 3 2))
+  (assert pt A "Eager First-Year" 2 2)
+  (stop 2 precombat-main))
+
+; Circle of Flame (fixed with this batch): Whenever a creature without flying attacks you or a
+; planeswalker you control, this enchantment deals 1 damage to that creature. (The three-player
+; case, a creature attacking the third player, isn't expressible: the runner has two players.)
+(test
+  "Circle of Flame: the opponent's attacking Lions dies, the flier is dealt nothing; your own attack nothing"
+  (player A (battlefield "Circle of Flame" "Grizzly Bears"))
+  (player B (battlefield "Savannah Lions" "Wind Drake"))
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 2 declare-attackers B attack "Savannah Lions")
+  (action 2 declare-attackers B attack "Wind Drake")
+  (check 1 end-of-combat A (assert damage A "Grizzly Bears" 0))
+  (assert graveyard B "Savannah Lions" 1)
+  (assert life A 18)
+  (assert life B 18)
+  (stop 2 postcombat-main))

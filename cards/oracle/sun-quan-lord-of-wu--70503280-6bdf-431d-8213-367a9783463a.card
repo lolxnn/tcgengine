@@ -1,0 +1,10 @@
+(card "Sun Quan, Lord of Wu"
+  (oracle-id "70503280-6bdf-431d-8213-367a9783463a")
+  (cost {4}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 4)
+  ; Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)
+  (static
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword horsemanship)))))

@@ -1,0 +1,10 @@
+name: Lead-Belly Chimera
+oracle_id: e8fb2323-3eed-45a6-bfc4-44292c8b3697
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Chimera
+power/toughness: 2/2
+oracle_text:
+  Trample
+  Sacrifice this creature: Put a +2/+2 counter on target Chimera creature. It gains trample. (This effect lasts indefinitely.)
+keywords: Trample

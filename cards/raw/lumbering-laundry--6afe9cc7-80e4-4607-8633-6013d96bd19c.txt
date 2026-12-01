@@ -1,0 +1,10 @@
+name: Lumbering Laundry
+oracle_id: 6afe9cc7-80e4-4607-8633-6013d96bd19c
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Golem
+power/toughness: 4/5
+oracle_text:
+  {2}: Until end of turn, you may look at face-down creatures you don't control any time.
+  Disguise {5} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+keywords: Disguise

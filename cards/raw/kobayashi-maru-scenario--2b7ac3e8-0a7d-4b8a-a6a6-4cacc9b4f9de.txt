@@ -1,0 +1,12 @@
+name: Kobayashi Maru Scenario
+oracle_id: 2b7ac3e8-0a7d-4b8a-a6a6-4cacc9b4f9de
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, choose one that hasn't been chosen —
+  • Hail — Return up to one target creature an opponent controls with mana value 3 or less to its owner's hand.
+  • Sensors — Draw two cards.
+  • Transport — Create two 1/1 red Officer creature tokens.
+  • Abandon Ship — You lose the game.
+keywords: Sensors, Abandon Ship, Hail, Transport

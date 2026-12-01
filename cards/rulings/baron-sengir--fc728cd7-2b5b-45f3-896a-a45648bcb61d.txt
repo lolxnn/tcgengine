@@ -1,0 +1,6 @@
+name: Baron Sengir
+oracle_id: fc728cd7-2b5b-45f3-896a-a45648bcb61d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The Baron’s ability will only regenerate creatures with type “Vampire,” regardless of whether the creature has “Vampire” in its name.
+- 2007-09-16 (wotc): Although Baron Sengir is now a Vampire, it still can’t regenerate itself.

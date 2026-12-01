@@ -1,0 +1,10 @@
+name: Teferi's Honor Guard
+oracle_id: 8a3a8a02-b7da-4648-a772-c9efb7c332da
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  {U}{U}: This creature phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before you untap during your next untap step.)
+keywords: Flanking

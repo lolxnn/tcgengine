@@ -1,0 +1,10 @@
+(card "Blazing Blade Askari"
+  (oracle-id "a298b2aa-02e3-422a-8804-861fd6bb1068")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; {2}: This creature becomes colorless until end of turn.
+  (activated (cost {2}) (effect :end-of-turn (affect this (set-colors colorless)))))

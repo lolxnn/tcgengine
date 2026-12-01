@@ -1,0 +1,7 @@
+name: Jabari's Banner
+oracle_id: 79560d80-1745-4773-a5c4-4c8e98475135
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Target creature gains flanking until end of turn. (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)

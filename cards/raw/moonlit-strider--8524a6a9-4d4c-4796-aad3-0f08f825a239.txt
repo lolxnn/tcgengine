@@ -1,0 +1,10 @@
+name: Moonlit Strider
+oracle_id: 8524a6a9-4d4c-4796-aad3-0f08f825a239
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit
+power/toughness: 1/4
+oracle_text:
+  Sacrifice this creature: Target creature you control gains protection from the color of your choice until end of turn.
+  Soulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)
+keywords: Soulshift

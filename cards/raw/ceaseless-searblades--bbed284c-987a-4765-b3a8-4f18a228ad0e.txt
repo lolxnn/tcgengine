@@ -1,0 +1,8 @@
+name: Ceaseless Searblades
+oracle_id: bbed284c-987a-4765-b3a8-4f18a228ad0e
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Elemental Warrior
+power/toughness: 2/4
+oracle_text:
+  Whenever you activate an ability of an Elemental, this creature gets +1/+0 until end of turn.

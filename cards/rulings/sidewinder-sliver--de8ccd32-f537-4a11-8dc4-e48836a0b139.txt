@@ -1,0 +1,7 @@
+name: Sidewinder Sliver
+oracle_id: de8ccd32-f537-4a11-8dc4-e48836a0b139
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like flying, having more than one instance of the ability doesn't provide any additional benefit.
+- 2013-07-01 (wotc): If the creature type of a Sliver changes so it's no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures.
+- 2021-03-19 (wotc): Once a Sliver has become blocked by a creature without flanking, the blocking creature gets -1/-1 even if the blocked Sliver loses flanking before the ability resolves.

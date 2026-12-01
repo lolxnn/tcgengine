@@ -1,0 +1,8 @@
+name: Qarsi Deceiver
+oracle_id: e12681cc-c66e-4dac-882c-bd8638a2e12c
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Snake Wizard
+power/toughness: 0/4
+oracle_text:
+  {T}: Add {C}. Spend this mana only to cast a face-down creature spell, pay a mana cost to turn a manifested creature face up, or pay a morph cost. (A megamorph cost is a morph cost.)

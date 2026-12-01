@@ -1,0 +1,5 @@
+name: Krovikan Plague
+oracle_id: 609c3b1c-d9ad-4616-b685-52b85528fde8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The Aura will be put into the graveyard if you lose control of the creature or if it somehow becomes a Wall.

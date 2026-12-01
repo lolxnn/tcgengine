@@ -1,0 +1,9 @@
+name: Silverquill Pledgemage
+oracle_id: ff72b900-ce3c-4cc4-a50e-e501e17631ca
+layout: normal
+mana_cost: {1}{W/B}{W/B}
+type_line: Creature — Vampire Cleric
+power/toughness: 3/1
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gains your choice of flying or lifelink until end of turn.
+keywords: Magecraft

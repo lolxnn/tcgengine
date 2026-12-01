@@ -1,0 +1,5 @@
+name: Zhang He, Wei General
+oracle_id: fe35b809-7439-4bdc-bce2-42262095064f
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn't interact with flying or reach.

@@ -1,0 +1,8 @@
+name: Keral Keep Disciples
+oracle_id: 0a865453-ddc8-4403-8f1e-5752e3582458
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Human Monk
+power/toughness: 4/3
+oracle_text:
+  Whenever you activate a loyalty ability of a Chandra planeswalker, this creature deals 1 damage to each opponent.

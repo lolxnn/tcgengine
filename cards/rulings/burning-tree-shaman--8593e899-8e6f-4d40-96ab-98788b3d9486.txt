@@ -1,0 +1,6 @@
+name: Burning-Tree Shaman
+oracle_id: 8593e899-8e6f-4d40-96ab-98788b3d9486
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): A mana ability is an ability that adds mana, not one that costs mana to activate.
+- 2013-04-15 (wotc): A mana ability is an ability that (1) isn't a loyalty ability, (2) doesn't target, and (3) could add mana when it resolves.

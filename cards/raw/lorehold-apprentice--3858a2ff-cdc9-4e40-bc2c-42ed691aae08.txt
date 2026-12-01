@@ -1,0 +1,9 @@
+name: Lorehold Apprentice
+oracle_id: 3858a2ff-cdc9-4e40-bc2c-42ed691aae08
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, until end of turn, Spirit creatures you control gain "{T}: This creature deals 1 damage to each opponent."
+keywords: Magecraft

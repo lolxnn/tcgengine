@@ -1,0 +1,22 @@
+(card "Riftmarked Knight"
+  (oracle-id "a20093c6-b8b4-4051-808f-febd030f7fe4")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human rebel knight)
+  (pt 2 2)
+  ; Protection from black; flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (static (affect this (protection (color black))))
+  (keyword flanking)
+  ; Suspend 3—{1}{W}{W}
+  (keyword suspend 3 (cost {1}{W}{W}))
+  ; When the last time counter is removed from this card while it's exiled, create a 2/2 black Knight creature token with flanking, protection from white, and haste.
+  (triggered (counters-removed x (is this) :kind time :last) :zone exile
+    (create-tokens 1
+      (token "Knight"
+        (types creature)
+        (subtypes knight)
+        (colors black)
+        (pt 2 2)
+        (keyword flanking)
+        (static (affect this (protection (color white))))
+        (keyword haste)))))

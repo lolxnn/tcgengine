@@ -1,0 +1,10 @@
+name: Zhao Zilong, Tiger General
+oracle_id: 22aa8e7f-b30d-49e2-b99e-9232e1a3bcf3
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 3/3
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  Whenever Zhao Zilong blocks, it gets +1/+1 until end of turn.
+keywords: Horsemanship

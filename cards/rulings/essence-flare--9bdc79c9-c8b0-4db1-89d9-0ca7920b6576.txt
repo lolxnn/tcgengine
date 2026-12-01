@@ -1,0 +1,5 @@
+name: Essence Flare
+oracle_id: 9bdc79c9-c8b0-4db1-89d9-0ca7920b6576
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): The -0/-1 counters stay on the creature even if Essence Flare is removed.

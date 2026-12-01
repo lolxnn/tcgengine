@@ -1,0 +1,11 @@
+name: Baron Sengir
+oracle_id: fc728cd7-2b5b-45f3-896a-a45648bcb61d
+layout: normal
+mana_cost: {5}{B}{B}{B}
+type_line: Legendary Creature — Vampire Noble
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever a creature dealt damage by Baron Sengir this turn dies, put a +2/+2 counter on Baron Sengir.
+  {T}: Regenerate another target Vampire.
+keywords: Flying, Regenerate

@@ -1,0 +1,13 @@
+(card "Lead-Belly Chimera"
+  (oracle-id "e8fb2323-3eed-45a6-bfc4-44292c8b3697")
+  (cost {4})
+  (types artifact creature)
+  (subtypes chimera)
+  (pt 2 2)
+  ; Trample
+  (keyword trample)
+  ; Sacrifice this creature: Put a +2/+2 counter on target Chimera creature. It gains trample. (This effect lasts indefinitely.)
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t (permanents (and creature (subtype chimera))))
+    (put-counters t +2/+2 1)
+    (effect :forever (affect t (add-ability (keyword trample))))))

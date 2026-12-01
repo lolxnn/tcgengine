@@ -198,6 +198,7 @@ abilities/keywords/SurvivalTest.java::testExtraMainPhase
 abilities/keywords/SurvivalTest.java::testRegularAttack
 abilities/keywords/SurvivalTest.java::testRegularNoAttack
 abilities/keywords/SuspendTest.java::test_Single_AncestralVisionCantBeCastDirectly
+abilities/keywords/TransformTest.java::NissaVastwoodSeerTest
 abilities/keywords/TransformTest.java::testTransformCopy
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath

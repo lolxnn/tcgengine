@@ -1,0 +1,10 @@
+(card "Armor Thrull"
+  (oracle-id "35453c9e-e1ae-4fe9-926d-75724deb0555")
+  (cost {2}{B})
+  (types creature)
+  (subtypes thrull)
+  (pt 1 3)
+  ; {T}, Sacrifice this creature: Put a +1/+2 counter on target creature.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target t creature-permanent)
+    (put-counters t +1/+2 1)))

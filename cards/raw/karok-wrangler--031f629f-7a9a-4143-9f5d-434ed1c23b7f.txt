@@ -1,0 +1,9 @@
+name: Karok Wrangler
+oracle_id: 031f629f-7a9a-4143-9f5d-434ed1c23b7f
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Druid
+power/toughness: 3/3
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on target creature you control.
+keywords: Magecraft

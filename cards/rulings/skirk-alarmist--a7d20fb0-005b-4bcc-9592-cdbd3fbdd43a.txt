@@ -1,0 +1,5 @@
+name: Skirk Alarmist
+oracle_id: a7d20fb0-005b-4bcc-9592-cdbd3fbdd43a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If this ability is used during the end step, the creature is not sacrificed until the end of the next turn.

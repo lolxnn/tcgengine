@@ -1,0 +1,9 @@
+name: Spirit Shackle
+oracle_id: ddb770c1-a783-49c9-a36d-2434b8580743
+layout: normal
+mana_cost: {B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Whenever enchanted creature becomes tapped, put a -0/-2 counter on it.
+keywords: Enchant

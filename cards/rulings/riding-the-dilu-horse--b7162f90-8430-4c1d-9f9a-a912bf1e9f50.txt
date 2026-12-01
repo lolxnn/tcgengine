@@ -1,0 +1,5 @@
+name: Riding the Dilu Horse
+oracle_id: b7162f90-8430-4c1d-9f9a-a912bf1e9f50
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): The spell’s effect has no duration. The targeted creature gets +2/+2 until the game ends or it leaves the battlefield. It has horsemanship until the game ends, it leaves the battlefield, or some other effect causes it to lose horsemanship.

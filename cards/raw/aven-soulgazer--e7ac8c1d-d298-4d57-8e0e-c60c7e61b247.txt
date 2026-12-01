@@ -1,0 +1,10 @@
+name: Aven Soulgazer
+oracle_id: e7ac8c1d-d298-4d57-8e0e-c60c7e61b247
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Bird Cleric
+power/toughness: 3/3
+oracle_text:
+  Flying
+  {2}{W}: Look at target face-down creature.
+keywords: Flying

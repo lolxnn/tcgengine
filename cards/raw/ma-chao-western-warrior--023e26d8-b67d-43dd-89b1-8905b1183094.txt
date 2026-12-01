@@ -1,0 +1,10 @@
+name: Ma Chao, Western Warrior
+oracle_id: 023e26d8-b67d-43dd-89b1-8905b1183094
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 3/3
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  Whenever Ma Chao attacks alone, it can't be blocked this combat.
+keywords: Horsemanship

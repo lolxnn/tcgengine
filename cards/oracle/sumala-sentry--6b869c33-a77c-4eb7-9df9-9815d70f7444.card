@@ -1,0 +1,12 @@
+(card "Sumala Sentry"
+  (oracle-id "6b869c33-a77c-4eb7-9df9-9815d70f7444")
+  (cost {G}{W})
+  (types creature)
+  (subtypes elf archer)
+  (pt 1 3)
+  ; Reach
+  (keyword reach)
+  ; Whenever a face-down permanent you control is turned face up, put a +1/+1 counter on it and a +1/+1 counter on this creature.
+  (triggered (turned-face-up x (controlled-by you))
+    (put-counters x +1/+1 1)
+    (put-counters this +1/+1 1)))

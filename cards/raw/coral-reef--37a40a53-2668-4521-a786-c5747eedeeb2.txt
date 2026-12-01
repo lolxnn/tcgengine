@@ -1,0 +1,9 @@
+name: Coral Reef
+oracle_id: 37a40a53-2668-4521-a786-c5747eedeeb2
+layout: normal
+mana_cost: {U}{U}
+type_line: Enchantment
+oracle_text:
+  This enchantment enters with four polyp counters on it.
+  Sacrifice an Island: Put two polyp counters on this enchantment.
+  {U}, Tap an untapped blue creature you control, Remove a polyp counter from this enchantment: Put a +0/+1 counter on target creature.

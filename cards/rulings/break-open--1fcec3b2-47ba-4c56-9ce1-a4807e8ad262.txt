@@ -1,0 +1,5 @@
+name: Break Open
+oracle_id: 1fcec3b2-47ba-4c56-9ce1-a4807e8ad262
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The player does not have to pay the Morph cost (if any) of the creature.

@@ -1,0 +1,13 @@
+(card "Karok Wrangler"
+  (oracle-id "031f629f-7a9a-4143-9f5d-434ed1c23b7f")
+  (cost {4}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 3)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on target creature you control.
+  (triggered (casts s (or instant sorcery) :by you)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1))
+  (triggered (copies c (or instant sorcery) :by you)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

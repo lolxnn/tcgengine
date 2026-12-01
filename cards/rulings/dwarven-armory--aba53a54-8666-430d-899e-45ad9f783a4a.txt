@@ -1,0 +1,5 @@
+name: Dwarven Armory
+oracle_id: aba53a54-8666-430d-899e-45ad9f783a4a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability can be activated during your opponent’s upkeep as well as your own. The upkeep restriction is there to avoid its use during combat.

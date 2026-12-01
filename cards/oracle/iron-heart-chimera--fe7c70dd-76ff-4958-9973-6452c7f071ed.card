@@ -1,0 +1,13 @@
+(card "Iron-Heart Chimera"
+  (oracle-id "fe7c70dd-76ff-4958-9973-6452c7f071ed")
+  (cost {4})
+  (types artifact creature)
+  (subtypes chimera)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Sacrifice this creature: Put a +2/+2 counter on target Chimera creature. It gains vigilance. (This effect lasts indefinitely.)
+  (activated (cost (sacrifice s (permanents (is this))))
+    (target t (permanents (and creature (subtype chimera))))
+    (put-counters t +2/+2 1)
+    (effect :forever (affect t (add-ability (keyword vigilance))))))

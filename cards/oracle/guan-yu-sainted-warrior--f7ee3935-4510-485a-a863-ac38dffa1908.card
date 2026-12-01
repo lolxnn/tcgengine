@@ -1,0 +1,14 @@
+(card "Guan Yu, Sainted Warrior"
+  (oracle-id "f7ee3935-4510-485a-a863-ac38dffa1908")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier warrior)
+  (pt 3 5)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; When Guan Yu is put into your graveyard from the battlefield, you may shuffle Guan Yu into your library.
+  (triggered (moves x (and (is this) (owned-by you)) :from battlefield :to graveyard)
+    (may :by you
+      (move (new-object x) :to library)
+      (shuffle you))))

@@ -15,8 +15,9 @@ is checked on its program and its arguments (never on a pattern's text):
 rg/grep and the text tools on a pipe's output or on data (.tsv, .txt, cards/raw), and anything on logs,
 task outputs, target/, /tmp and the scratchpad, are free.
 
-A deliberate exception passes with a `# why: <reason>` comment (two words or more) in the command:
-the reason is then in the command the owner sees. `python3 -I .claude/hooks/better-tools.py --selftest`
+A deliberate exception to a search rule or the list of programs passes with a `# why: <reason>`
+comment (two words or more): the reason is then in the command the owner sees. A read, an edit or
+an inline program has no exception: Read, Edit, Write and a scratchpad script always can. `python3 -I .claude/hooks/better-tools.py --selftest`
 checks the examples at the end.
 """
 import json
@@ -399,6 +400,8 @@ def is_card(p: str) -> bool:
     if free(p):
         return False
     p = rel(p)
+    if ext(p) and "*" not in p:
+        return ext(p) in CARD_EXT  # a file's own extension decides (cards/scenarios/README.md is text)
     return (
         ext(p) in CARD_EXT
         or p.rstrip("/") in ("cards", "cards/oracle", "cards/scenarios")
@@ -600,9 +603,16 @@ FUNCTION = re.compile(r"(?:^|[;&|\n{(]|\bfunction)\s*([A-Za-z_][\w-]*)\s*\(\s*\)
 
 def decide(cmd: str, cwd: str | None = None) -> str | None:
     """The reason a command is refused, or None. `cwd`: the directory it runs in (the repository's
-    root if not given)."""
-    if WHY.search(cmd):
+    root if not given). `# why:` excuses a search (the LSP tool can fail) or an unknown program, never
+    a read, an edit or an inline program: Read, Edit, Write and a scratchpad script always can."""
+    reason = refusal(cmd, cwd)
+    excusable = reason in (SEARCH_MSG, CARD_MSG) or (reason or "").startswith("Refused: `")
+    if reason and excusable and WHY.search(cmd):
         return None
+    return reason
+
+
+def refusal(cmd: str, cwd: str | None) -> str | None:
     global CWD
     CWD = cwd or ROOT
     VARS.clear()
@@ -649,7 +659,8 @@ ALLOW = [
     "sed 's/a/b/' cards/gaps.tsv | head",
     "rg -n 'panicked' " + S + "/out.log",
     "python3 -I scripts/gaps.py sync > /dev/null",
-    "sed -n '1,20p' crates/x.rs # why: comparing two branches' copies",
+    "rg -n 'with-counters' crates/tcg-lang/src/compile/ # why: LSP can't search string literals",
+    "frobnicate --all # why: a tool installed for this one test",
     "X=$(git rev-parse HEAD); echo $X",
     "if [ -f Cargo.toml ]; then echo yes; fi",
     f"cd {S}; ./run.sh > out.txt; rg -c x out.txt",
@@ -666,6 +677,7 @@ ALLOW = [
     "for s in a b; do case $s in rise-of*|grist*) echo skip;; *) echo $s;; esac; done",
     "cd web/src; rg -n 'main {' routes/dev/kit/+page.svelte",
     "taskset -c 0-3 cargo bench 2>&1 | tail",
+    "rg -n -i 'judged' cards/scenarios/README.md",
     "D=target/census-blind/d3/oracle; rg -h 'opponent controls' $D -g '*.card' | sort | uniq -c",
     "cd target/census-blind/d3/oracle; rg -n 'this-turn' . -g '*.card' | head",
 ]
@@ -692,7 +704,10 @@ REFUSE = [
     ("frobnicate --all", "isn't on the hook's list"),
     ("$R -A2 foo", "isn't on the hook's list"),
     ("find crates -name '*.rs' -exec sed -i s/a/b/ {} +", "find -exec"),
-    ("ls; cat crates/x.rs # why: x", "reading a file"),  # a reason needs two words
+    ("rg 'fn x' crates # why: x", "rg/grep over code"),  # a reason needs two words
+    ("cd cards/oracle && cat a*.card | sed -n '/^  ;/,$p' # why: reference cards", "reading a file"),
+    ("sed -i 's/a/b/' crates/x.rs # why: a quick fix", "sed -i"),
+    ("python3 -c 'print(1)' # why: one quick number", "inline program"),
     ("cd cards/oracle; rg -i 'flying'", "over the card files"),
     ("cd cards/oracle && cat copycrook--*.card", "reading a file"),
     ("cd crates/tcg-kernel; rg 'fn eval' src", "rg/grep over code"),

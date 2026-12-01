@@ -1,0 +1,10 @@
+(card "Teferi's Honor Guard"
+  (oracle-id "8a3a8a02-b7da-4648-a772-c9efb7c332da")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; {U}{U}: This creature phases out. (While it's phased out, it's treated as though it doesn't exist. It phases in before you untap during your next untap step.)
+  (activated (cost {U}{U}) (phase-out this)))

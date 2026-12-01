@@ -1,0 +1,5 @@
+name: Vizier of the Anointed
+oracle_id: cb5aa38e-6a76-4c0c-be14-3c546acd353d
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): If you activate an eternalize or embalm ability, you’ll draw a card before that ability resolves, but after you’ve paid all of the costs for that ability. If an eternalize ability requires a discard to activate, you’ll need to have another card available to discard.

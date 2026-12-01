@@ -1,0 +1,9 @@
+name: Silverquill Apprentice
+oracle_id: 5ab91144-5eb3-491b-a8be-7e1139d0d6c8
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Human Warlock
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, target creature gets +1/+0 until end of turn.
+keywords: Magecraft

@@ -1,0 +1,15 @@
+(card "Lorehold Apprentice"
+  (oracle-id "3858a2ff-cdc9-4e40-bc2c-42ed691aae08")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, until end of turn, Spirit creatures you control gain "{T}: This creature deals 1 damage to each opponent."
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype spirit) (controlled-by you)))
+        (add-ability (activated (cost (tap)) (together (for-each p (opponents) (damage this 1 p))))))))
+  (triggered (copies c (or instant sorcery) :by you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (subtype spirit) (controlled-by you)))
+        (add-ability (activated (cost (tap)) (together (for-each p (opponents) (damage this 1 p)))))))))

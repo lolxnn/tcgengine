@@ -1,0 +1,9 @@
+(card "Barbed Foliage"
+  (oracle-id "f9275c99-0616-44b3-a19e-98c683e87ad3")
+  (cost {2}{G}{G})
+  (types enchantment)
+  ; Whenever a creature attacks you, it loses flanking until end of turn.
+  (triggered (attacks x creature :defender (p you))
+    (effect :end-of-turn (affect x (lose-ability flanking))))
+  ; Whenever a creature without flying attacks you, this enchantment deals 1 damage to it.
+  (triggered (attacks x (and creature (not (has flying))) :defender (p you)) (damage this 1 x)))

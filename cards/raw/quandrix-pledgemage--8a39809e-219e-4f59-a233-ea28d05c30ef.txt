@@ -1,0 +1,9 @@
+name: Quandrix Pledgemage
+oracle_id: 8a39809e-219e-4f59-a233-ea28d05c30ef
+layout: normal
+mana_cost: {1}{G/U}{G/U}
+type_line: Creature — Merfolk Druid
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on this creature.
+keywords: Magecraft

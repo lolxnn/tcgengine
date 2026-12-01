@@ -1,0 +1,10 @@
+(card "Fungus Elemental"
+  (oracle-id "3d3c5dd5-ad4e-48ca-92b1-91e1f4ad5c3b")
+  (cost {3}{G})
+  (types creature)
+  (subtypes fungus elemental)
+  (pt 3 3)
+  ; {G}, Sacrifice a Forest: Put a +2/+2 counter on this creature. Activate only if this creature entered this turn.
+  (activated (cost {G} (sacrifice s (permanents (and (subtype forest) (controlled-by you)))))
+    :if (holds this (arrived-this-turn))
+    (put-counters this +2/+2 1)))

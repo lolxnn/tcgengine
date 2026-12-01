@@ -1,0 +1,9 @@
+name: Prismari Apprentice
+oracle_id: 0d60ffba-9904-442e-8d4a-a6b1b50a38eb
+layout: normal
+mana_cost: {U}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can't be blocked this turn. If that spell has mana value 5 or greater, put a +1/+1 counter on this creature.
+keywords: Magecraft

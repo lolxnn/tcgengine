@@ -1,0 +1,6 @@
+name: Keral Keep Disciples
+oracle_id: 0a865453-ddc8-4403-8f1e-5752e3582458
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): In a Two-Headed Giant game, the ability of Keral Keep Disciples causes the opposing team to lose 2 life.
+- 2020-06-23 (wotc): The ability of Keral Keep Disciples resolves before the ability that caused it to trigger.

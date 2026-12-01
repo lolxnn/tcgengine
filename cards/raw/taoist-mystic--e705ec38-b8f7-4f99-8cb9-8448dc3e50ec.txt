@@ -1,0 +1,8 @@
+name: Taoist Mystic
+oracle_id: e705ec38-b8f7-4f99-8cb9-8448dc3e50ec
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Mystic
+power/toughness: 2/2
+oracle_text:
+  This creature can't be blocked by creatures with horsemanship.

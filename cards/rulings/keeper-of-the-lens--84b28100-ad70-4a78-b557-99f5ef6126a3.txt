@@ -1,0 +1,7 @@
+name: Keeper of the Lens
+oracle_id: 84b28100-ad70-4a78-b557-99f5ef6126a3
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Keeper of the Lens allows you to look at face-down creatures you don’t control whenever you want to, even if you don’t have priority. This action doesn’t use the stack.
+- 2015-02-25 (wotc): Keeper of the Lens doesn’t let you look at other players’ face-down spells while they’re on the stack.
+- 2015-02-25 (wotc): Keeper of the Lens doesn’t stop your opponents from looking at face-down creatures they control.

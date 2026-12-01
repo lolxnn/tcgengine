@@ -3,5 +3,5 @@
   (cost {1}{R})
   (types enchantment)
   ; Whenever a creature without flying attacks you or a planeswalker you control, this enchantment deals 1 damage to that creature.
-  (triggered (attacks x (and creature (not (has flying)) (controlled-by (opponents))))
+  (triggered (attacks x (and creature (not (has flying))) :defender (p you) :or-planeswalkers)
     (damage this 1 x)))

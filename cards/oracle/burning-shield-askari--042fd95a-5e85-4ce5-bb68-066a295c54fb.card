@@ -1,0 +1,10 @@
+(card "Burning Shield Askari"
+  (oracle-id "042fd95a-5e85-4ce5-bb68-066a295c54fb")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; {R}{R}: This creature gains first strike until end of turn.
+  (activated (cost {R}{R}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

@@ -1,0 +1,7 @@
+name: Revealing Wind
+oracle_id: 905a6d6c-5ef8-4afa-89bb-9d85a854743f
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Prevent all combat damage that would be dealt this turn. You may look at each face-down creature that's attacking or blocking.

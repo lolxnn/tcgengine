@@ -1,0 +1,12 @@
+(card "Wall of Resistance"
+  (oracle-id "e6f5f80c-2620-4558-8a5f-8fc36cea4793")
+  (cost {1}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of each end step, if this creature was dealt damage this turn, put a +0/+1 counter on it.
+  (triggered (step-begins end) :if (holds this damaged-this-turn) (put-counters this +0/+1 1)))

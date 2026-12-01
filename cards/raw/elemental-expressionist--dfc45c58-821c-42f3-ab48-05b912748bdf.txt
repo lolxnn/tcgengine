@@ -1,0 +1,9 @@
+name: Elemental Expressionist
+oracle_id: dfc45c58-821c-42f3-ab48-05b912748bdf
+layout: normal
+mana_cost: {U/R}{U/R}{U/R}{U/R}
+type_line: Creature — Orc Wizard
+power/toughness: 4/4
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, choose target creature you control. Until end of turn, it gains "If this creature would leave the battlefield, exile it instead of putting it anywhere else" and "When this creature is put into exile, create a 4/4 blue and red Elemental creature token." (Each instance of that ability triggers separately.)
+keywords: Magecraft

@@ -1,0 +1,13 @@
+(card "Prismari Pledgemage"
+  (oracle-id "47ecedec-7bf7-4a3b-ac33-2bf203fa50d9")
+  (cost {U/R}{U/R})
+  (types creature)
+  (subtypes orc wizard)
+  (pt 3 3)
+  ; Defender
+  (keyword defender)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can attack this turn as though it didn't have defender.
+  (triggered (casts s (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (attacks-despite-defender))))
+  (triggered (copies c (or instant sorcery) :by you)
+    (effect :end-of-turn (affect this (attacks-despite-defender)))))

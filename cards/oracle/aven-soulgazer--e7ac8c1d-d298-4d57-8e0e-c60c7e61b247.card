@@ -1,0 +1,12 @@
+(card "Aven Soulgazer"
+  (oracle-id "e7ac8c1d-d298-4d57-8e0e-c60c7e61b247")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes bird cleric)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; {2}{W}: Look at target face-down creature.
+  (activated (cost {2}{W})
+    (target t (permanents (and creature face-down)))
+    (look-at you t)))

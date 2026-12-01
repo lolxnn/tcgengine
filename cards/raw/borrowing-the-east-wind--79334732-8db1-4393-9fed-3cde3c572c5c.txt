@@ -1,0 +1,7 @@
+name: Borrowing the East Wind
+oracle_id: 79334732-8db1-4393-9fed-3cde3c572c5c
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Borrowing the East Wind deals X damage to each creature with horsemanship and each player.

@@ -1,0 +1,5 @@
+name: Spirit Shackle
+oracle_id: ddb770c1-a783-49c9-a36d-2434b8580743
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Spirit Shackle's ability triggers only when the enchanted creature changes from untapped to tapped. If Spirit Shackle enters attached to an already tapped creature, it won't do anything (until that creature untaps and becomes tapped again, that is).

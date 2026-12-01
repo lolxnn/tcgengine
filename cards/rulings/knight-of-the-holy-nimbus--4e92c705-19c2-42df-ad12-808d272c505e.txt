@@ -1,0 +1,5 @@
+name: Knight of the Holy Nimbus
+oracle_id: 4e92c705-19c2-42df-ad12-808d272c505e
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): After the last ability resolves, regeneration shields don't apply if Knight of the Holy Nimbus would be destroyed for the remainder of the turn. This includes its own effect as well as regeneration shields from other sources.

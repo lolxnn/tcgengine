@@ -1,0 +1,8 @@
+name: Smoke Teller
+oracle_id: 387a5937-cdbd-4e8e-8efb-4d444aa9cbc9
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  {1}{U}: Look at target face-down creature.

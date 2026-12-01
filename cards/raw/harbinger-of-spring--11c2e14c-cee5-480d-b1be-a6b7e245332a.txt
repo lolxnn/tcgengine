@@ -1,0 +1,10 @@
+name: Harbinger of Spring
+oracle_id: 11c2e14c-cee5-480d-b1be-a6b7e245332a
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Spirit
+power/toughness: 2/1
+oracle_text:
+  Protection from non-Spirit creatures
+  Soulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)
+keywords: Protection, Soulshift

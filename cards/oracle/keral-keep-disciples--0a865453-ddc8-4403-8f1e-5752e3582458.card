@@ -1,0 +1,9 @@
+(card "Keral Keep Disciples"
+  (oracle-id "0a865453-ddc8-4403-8f1e-5752e3582458")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes human monk)
+  (pt 4 3)
+  ; Whenever you activate a loyalty ability of a Chandra planeswalker, this creature deals 1 damage to each opponent.
+  (triggered (activates a :by you :source (s (and planeswalker (subtype chandra))) :loyalty)
+    (together (for-each p (opponents) (damage this 1 p)))))

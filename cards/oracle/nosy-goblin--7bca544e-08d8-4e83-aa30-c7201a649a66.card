@@ -1,0 +1,10 @@
+(card "Nosy Goblin"
+  (oracle-id "7bca544e-08d8-4e83-aa30-c7201a649a66")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 1)
+  ; {T}, Sacrifice this creature: Destroy target face-down creature.
+  (activated (cost (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and creature face-down)))
+    (destroy t)))

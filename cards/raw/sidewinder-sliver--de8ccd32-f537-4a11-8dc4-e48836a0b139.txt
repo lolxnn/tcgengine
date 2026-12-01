@@ -1,0 +1,8 @@
+name: Sidewinder Sliver
+oracle_id: de8ccd32-f537-4a11-8dc4-e48836a0b139
+layout: normal
+mana_cost: {W}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Sliver creatures have flanking. (Whenever a creature without flanking blocks a Sliver, the blocking creature gets -1/-1 until end of turn.)

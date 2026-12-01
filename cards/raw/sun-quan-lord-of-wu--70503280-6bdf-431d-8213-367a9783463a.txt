@@ -1,0 +1,8 @@
+name: Sun Quan, Lord of Wu
+oracle_id: 70503280-6bdf-431d-8213-367a9783463a
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 4/4
+oracle_text:
+  Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.)

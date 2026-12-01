@@ -1,0 +1,8 @@
+(card "Taoist Mystic"
+  (oracle-id "e705ec38-b8f7-4f99-8cb9-8448dc3e50ec")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human mystic)
+  (pt 2 2)
+  ; This creature can't be blocked by creatures with horsemanship.
+  (static (affect this (block-restriction (not (has horsemanship))))))

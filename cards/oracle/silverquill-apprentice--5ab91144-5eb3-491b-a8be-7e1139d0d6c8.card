@@ -1,0 +1,13 @@
+(card "Silverquill Apprentice"
+  (oracle-id "5ab91144-5eb3-491b-a8be-7e1139d0d6c8")
+  (cost {W}{B})
+  (types creature)
+  (subtypes human warlock)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, target creature gets +1/+0 until end of turn.
+  (triggered (casts s (or instant sorcery) :by you)
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 1 0))))
+  (triggered (copies c (or instant sorcery) :by you)
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 1 0)))))

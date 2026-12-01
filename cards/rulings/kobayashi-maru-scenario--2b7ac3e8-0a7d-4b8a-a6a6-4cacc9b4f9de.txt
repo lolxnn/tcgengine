@@ -1,0 +1,8 @@
+name: Kobayashi Maru Scenario
+oracle_id: 2b7ac3e8-0a7d-4b8a-a6a6-4cacc9b4f9de
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): If a creature has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2026-10-07 (wotc): If you choose the first mode with a target, and that target is illegal as the ability tries to resolve, the ability won't resolve, but that mode has still been chosen for subsequent instances of the ability.
+- 2026-10-07 (wotc): In some unusual situations, you may not be able to choose a mode because all modes have previously been chosen. In this case, the ability is simply removed from the stack with no effect. Clever, Captain.
+- 2026-10-07 (wotc): It doesn't matter who has chosen any particular mode. For example, if you have chosen the first three modes and an opponent gains control of that Kobayashi Maru Scenario, they'll be able to choose only the fourth mode. Very clever, Captain.

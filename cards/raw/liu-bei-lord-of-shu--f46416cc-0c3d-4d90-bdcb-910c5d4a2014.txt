@@ -1,0 +1,10 @@
+name: Liu Bei, Lord of Shu
+oracle_id: f46416cc-0c3d-4d90-bdcb-910c5d4a2014
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/4
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  Liu Bei gets +2/+2 as long as you control a permanent named Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce Warrior.
+keywords: Horsemanship

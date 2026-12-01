@@ -1,0 +1,5 @@
+name: Sumala Sentry
+oracle_id: 6b869c33-a77c-4eb7-9df9-9815d70f7444
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): If the permanent that was turned face up is no longer on the battlefield when Sumala Sentry's triggered ability resolves, you'll still put a +1/+1 counter on Sumala Sentry. Similarly, if Sumala Sentry is no longer on the battlefield, you'll still put a +1/+1 counter on the permanent that turned face up.

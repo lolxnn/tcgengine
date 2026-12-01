@@ -1,0 +1,10 @@
+(card "Kami of the Tended Garden"
+  (oracle-id "e2770ebf-24e3-4787-956b-ca01aaa50a6f")
+  (cost {3}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 4)
+  ; At the beginning of your upkeep, sacrifice this creature unless you pay {G}.
+  (triggered (step-begins upkeep :of you) (unless-pays you (cost {G}) (sacrifice this)))
+  ; Soulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)
+  (keyword soulshift 3))

@@ -1,0 +1,12 @@
+(card "Kami of the Honored Dead"
+  (oracle-id "be6d78c7-b7fb-46a9-99ea-f10d21c3da58")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature is dealt damage, you gain that much life.
+  (triggered (dealt-damage :to-object (o (is this)) :amount n) (gain-life you n))
+  ; Soulshift 6 (When this creature dies, you may return target Spirit card with mana value 6 or less from your graveyard to your hand.)
+  (keyword soulshift 6))

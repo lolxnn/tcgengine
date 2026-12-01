@@ -1,0 +1,7 @@
+name: Clockwork Avian
+oracle_id: 3d5b71d4-ed5e-4c6d-be70-bebbb1475257
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can attack or block even if it has no counters.
+- 2004-10-04 (wotc): If the ability to add counters resolves when there are already the maximum number of counters on it, any counters over the maximum are simply not added.
+- 2004-10-04 (wotc): Loses a counter even if it is affected by a Fog-like effect which prevents it from dealing damage.

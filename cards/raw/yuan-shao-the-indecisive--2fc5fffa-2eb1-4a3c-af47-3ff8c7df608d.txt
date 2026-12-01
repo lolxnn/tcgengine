@@ -1,0 +1,10 @@
+name: Yuan Shao, the Indecisive
+oracle_id: 2fc5fffa-2eb1-4a3c-af47-3ff8c7df608d
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/3
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  Each creature you control can't be blocked by more than one creature.
+keywords: Horsemanship

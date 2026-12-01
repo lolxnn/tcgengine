@@ -1,0 +1,14 @@
+(card "Ma Chao, Western Warrior"
+  (oracle-id "023e26d8-b67d-43dd-89b1-8905b1183094")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier warrior)
+  (pt 3 3)
+  ; Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  (keyword horsemanship)
+  ; Whenever Ma Chao attacks alone, it can't be blocked this combat.
+  ; (This combat: while it is attacking. It leaves combat at the latest as combat ends, 506.4, 511.3,
+  ; and the effect doesn't resume, 611.2b.)
+  (triggered (attacks x (is this) :alone)
+    (effect (:while (holds this attacking)) (affect this (unblockable)))))

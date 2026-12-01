@@ -1,0 +1,8 @@
+(card "Broken Dam"
+  (oracle-id "75fffc1b-db65-4c6b-9503-db50fccb837c")
+  (cost {U})
+  (types sorcery)
+  ; Tap one or two target creatures without horsemanship.
+  (spell
+    (target ts (permanents (and creature (not (has horsemanship)))) :up-to 2 :min 1)
+    (tap ts)))

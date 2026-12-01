@@ -1,0 +1,11 @@
+name: Rangers' Aetherhive
+oracle_id: 49d149d6-de94-48cf-974b-6bb4a37ce77c
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Artifact — Vehicle
+power/toughness: 3/5
+oracle_text:
+  Vigilance
+  Whenever you activate an exhaust ability, create a 1/1 colorless Thopter artifact creature token with flying.
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Vigilance, Crew

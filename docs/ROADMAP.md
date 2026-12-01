@@ -500,10 +500,25 @@ In order, each with what makes it done:
        Crossroads would transform back when two creatures leave in one turn. **Fixed 2026-12-01:** a delayed
        trigger records when it was created, and transforms only if its permanent hasn't transformed since;
        reflexive triggers get the ordinary check (`a_delayed_trigger_transforms_once`).
-7. **The conversion batch as the measurement.**
-   - About 200 cards: snow, power-up and earthbend, plus the 95 left from `gaps-2`; Wonder Man, Kang and Hulk's
-     pieces with them.
-   - Tokens per Oracle line and compile cycles per card, against the `edhrec-*` rows.
+7. **The conversion batch as the measurement: batch `gaps-3`, 2026-12-01.**
+   - Snow, power-up and earthbend went in `snow-powerup-earthbend` (step 6). `gaps-3` is the rest of `gaps-2`:
+     109 cards of the eight rows built 2026-11-30 (`cards/sets/gaps-3.tsv`), four agents grouped by mechanic,
+     after the fixes of step 6 and under the allowlist hook.
+   - 83 written and playable, 26 blocked and registered (7 new rows). Sarkhan's Whelp withdrawn in review: "an
+     ability" includes mana abilities (`prose/activates-including-mana-abilities`). 15 of the blocked wait on rows
+     that existed: `prose/attacked-or-blocked-this-combat` is loose (Depthshaker Titan), so the selection by
+     `card_gaps` let its cards in. Of the cards no known row blocks, 83 of 93.
+   - Blind check of 15: all mean the same, 14 the same IR (Revealing Wind's "you may look" with and without
+     `may`: no difference in the game). 147 scenarios (`cards/scenarios/gaps-3.sx`), all passing.
+   - Tokens: conversion 691,164 (6,341 a card of the list, against 6,270 in step 6), blind check 129,049,
+     scenarios 246,030. **No saving:** drafts filled 67 of 201 abilities, almost none past the fields on these old
+     cards. The agents found every template with the sentence search; the hook refused none of their commands.
+   - **Verdict:** the toolchain makes conversions more correct at the same cost. A saving can only show where
+     drafts fill most lines (many converted cards saying the same text): measure it there before claiming one.
+   - Found: Circle of Flame (not in the batch) triggered when an opponent attacked anyone; now `:defender (p you)
+     :or-planeswalkers` (the other four cards of that shape had it). The scenario runner knows only players A
+     and B and can't attack a planeswalker; an action at or after `stop` is skipped without a failure; `activate
+     "{T}: …"` may match another permanent's ability with the same cost text.
 
 Deferred: rendering cards back to English, inferring when each value is fixed, a semantic diff and codemods. A
 lint for "moved, then used without `new-object`" (400.7) comes with lint rules as ast-grep patterns.

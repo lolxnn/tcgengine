@@ -1,0 +1,14 @@
+(card "Coral Reef"
+  (oracle-id "37a40a53-2668-4521-a786-c5747eedeeb2")
+  (cost {U}{U})
+  (types enchantment)
+  ; This enchantment enters with four polyp counters on it.
+  (static (replace (enters h (is this)) (modify (with-counters polyp 4))))
+  ; Sacrifice an Island: Put two polyp counters on this enchantment.
+  (activated (cost (sacrifice s (permanents (and (subtype island) (controlled-by you)))))
+    (put-counters this polyp 2))
+  ; {U}, Tap an untapped blue creature you control, Remove a polyp counter from this enchantment: Put a +0/+1 counter on target creature.
+  (activated (cost {U} (tap-untapped c (permanents (and creature (color blue) (controlled-by you))))
+      (remove-counters polyp 1))
+    (target t creature-permanent)
+    (put-counters t +0/+1 1)))

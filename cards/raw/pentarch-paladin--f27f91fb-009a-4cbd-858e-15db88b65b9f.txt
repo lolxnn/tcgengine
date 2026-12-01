@@ -1,0 +1,11 @@
+name: Pentarch Paladin
+oracle_id: f27f91fb-009a-4cbd-858e-15db88b65b9f
+layout: normal
+mana_cost: {2}{W}{W}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  As this creature enters, choose a color.
+  {W}{W}, {T}: Destroy target permanent of the chosen color.
+keywords: Flanking

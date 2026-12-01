@@ -1,0 +1,10 @@
+name: Prismari Pledgemage
+oracle_id: 47ecedec-7bf7-4a3b-ac33-2bf203fa50d9
+layout: normal
+mana_cost: {U/R}{U/R}
+type_line: Creature — Orc Wizard
+power/toughness: 3/3
+oracle_text:
+  Defender
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature can attack this turn as though it didn't have defender.
+keywords: Magecraft, Defender

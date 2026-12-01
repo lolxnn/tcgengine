@@ -1,0 +1,10 @@
+name: Guan Yu, Sainted Warrior
+oracle_id: f7ee3935-4510-485a-a863-ac38dffa1908
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Human Soldier Warrior
+power/toughness: 3/5
+oracle_text:
+  Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+  When Guan Yu is put into your graveyard from the battlefield, you may shuffle Guan Yu into your library.
+keywords: Horsemanship

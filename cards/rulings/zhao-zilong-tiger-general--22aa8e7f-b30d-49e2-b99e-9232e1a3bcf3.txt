@@ -1,0 +1,5 @@
+name: Zhao Zilong, Tiger General
+oracle_id: 22aa8e7f-b30d-49e2-b99e-9232e1a3bcf3
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn't interact with flying or reach.

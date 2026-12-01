@@ -1,0 +1,8 @@
+name: Frankenstein's Monster
+oracle_id: 100218ce-1572-4bce-bb00-d2df5f68705c
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 0/1
+oracle_text:
+  As this creature enters, exile X creature cards from your graveyard. If you can't, put this creature into its owner's graveyard instead of onto the battlefield. For each creature card exiled this way, this creature enters with a +2/+0, +1/+1, or +0/+2 counter on it.

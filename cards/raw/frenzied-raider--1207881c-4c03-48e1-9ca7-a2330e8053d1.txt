@@ -1,0 +1,8 @@
+name: Frenzied Raider
+oracle_id: 1207881c-4c03-48e1-9ca7-a2330e8053d1
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Demon Berserker
+power/toughness: 2/2
+oracle_text:
+  Whenever you activate a boast ability, put a +1/+1 counter on this creature.

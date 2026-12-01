@@ -1,0 +1,9 @@
+(card "Quandrix Pledgemage"
+  (oracle-id "8a39809e-219e-4f59-a233-ea28d05c30ef")
+  (cost {1}{G/U}{G/U})
+  (types creature)
+  (subtypes merfolk druid)
+  (pt 2 2)
+  ; Magecraft — Whenever you cast or copy an instant or sorcery spell, put a +1/+1 counter on this creature.
+  (triggered (casts s (or instant sorcery) :by you) (put-counters this +1/+1 1))
+  (triggered (copies c (or instant sorcery) :by you) (put-counters this +1/+1 1)))

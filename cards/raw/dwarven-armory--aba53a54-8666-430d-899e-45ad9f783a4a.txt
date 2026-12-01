@@ -1,0 +1,7 @@
+name: Dwarven Armory
+oracle_id: aba53a54-8666-430d-899e-45ad9f783a4a
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment
+oracle_text:
+  {2}, Sacrifice a land: Put a +2/+2 counter on target creature. Activate only during any upkeep step.

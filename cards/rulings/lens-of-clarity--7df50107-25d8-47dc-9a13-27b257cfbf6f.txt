@@ -1,0 +1,7 @@
+name: Lens of Clarity
+oracle_id: 7df50107-25d8-47dc-9a13-27b257cfbf6f
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Lens of Clarity doesn’t let you look at face-down spells you don’t control on the stack.
+- 2014-09-20 (wotc): Lens of Clarity doesn’t stop your opponents from looking at face-down creatures they control.
+- 2014-09-20 (wotc): Lens of Clarity lets you look at the top card of your library and at face-down creatures you don’t control whenever you want, even if you don’t have priority. This action doesn’t use the stack. Knowing what those cards are becomes part of the information you have access to, just like you can look at the cards in your hand.

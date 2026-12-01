@@ -1,0 +1,10 @@
+name: Sarkhan's Whelp
+oracle_id: 482f5fc8-ca3b-4280-8cf7-a1c55f8b9f12
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dragon
+power/toughness: 2/2
+oracle_text:
+  Flying (This creature can't be blocked except by creatures with flying or reach.)
+  Whenever you activate an ability of a Sarkhan planeswalker, this creature deals 1 damage to any target.
+keywords: Flying

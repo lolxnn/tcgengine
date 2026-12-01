@@ -1,0 +1,10 @@
+name: Essence Flare
+oracle_id: 9bdc79c9-c8b0-4db1-89d9-0ca7920b6576
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+0.
+  At the beginning of the upkeep of enchanted creature's controller, put a -0/-1 counter on that creature.
+keywords: Enchant

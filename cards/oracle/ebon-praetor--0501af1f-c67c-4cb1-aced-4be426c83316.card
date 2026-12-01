@@ -1,0 +1,16 @@
+(card "Ebon Praetor"
+  (oracle-id "0501af1f-c67c-4cb1-aced-4be426c83316")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes avatar praetor)
+  (pt 5 5)
+  ; First strike, trample
+  (keyword first-strike)
+  (keyword trample)
+  ; At the beginning of your upkeep, put a -2/-2 counter on this creature.
+  (triggered (step-begins upkeep :of you) (put-counters this -2/-2 1))
+  ; Sacrifice a creature: Remove a -2/-2 counter from this creature. If the sacrificed creature was a Thrull, put a +1/+0 counter on this creature. Activate only during your upkeep and only once each turn.
+  (activated (cost (sacrifice s (permanents (and creature (controlled-by you))))) :once-each-turn
+    :if (and (your-turn) (during upkeep))
+    (remove-counters this -2/-2 1)
+    (if (was s (subtype thrull)) (put-counters this +1/+0 1))))

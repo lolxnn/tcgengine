@@ -1,0 +1,10 @@
+name: Lorehold Pledgemage
+oracle_id: 2c18d692-612c-4d43-b5dd-bd2bff37bbcb
+layout: normal
+mana_cost: {1}{R/W}{R/W}
+type_line: Creature — Kor Shaman
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gets +1/+0 until end of turn.
+keywords: First strike, Magecraft

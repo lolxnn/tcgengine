@@ -1,0 +1,14 @@
+(card "Gustcloak Cavalier"
+  (oracle-id "2e818d7e-169c-4909-969e-42e9f5d5c08a")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (keyword flanking)
+  ; Whenever this creature attacks, you may tap target creature.
+  (triggered (attacks x (is this))
+    (target t creature-permanent)
+    (may :by you (tap t)))
+  ; Whenever this creature becomes blocked, you may untap this creature and remove it from combat.
+  (triggered (becomes-blocked x (is this)) (may :by you (untap this) (remove-from-combat this))))

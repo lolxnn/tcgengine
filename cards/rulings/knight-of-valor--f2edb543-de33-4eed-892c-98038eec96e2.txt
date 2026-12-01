@@ -1,0 +1,5 @@
+name: Knight of Valor
+oracle_id: f2edb543-de33-4eed-892c-98038eec96e2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The second ability is not Flanking and is not removed by an effect that removes Flanking.

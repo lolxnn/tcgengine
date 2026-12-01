@@ -1,0 +1,5 @@
+name: Frankenstein's Monster
+oracle_id: 100218ce-1572-4bce-bb00-d2df5f68705c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): X can be any number and it does not have to match the total contents of your graveyard.

@@ -1,0 +1,7 @@
+name: Break Open
+oracle_id: 1fcec3b2-47ba-4c56-9ce1-a4807e8ad262
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Turn target face-down creature an opponent controls face up.

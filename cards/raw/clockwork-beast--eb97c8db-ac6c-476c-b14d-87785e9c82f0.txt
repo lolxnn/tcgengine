@@ -1,0 +1,10 @@
+name: Clockwork Beast
+oracle_id: eb97c8db-ac6c-476c-b14d-87785e9c82f0
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Beast
+power/toughness: 0/4
+oracle_text:
+  This creature enters with seven +1/+0 counters on it.
+  At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+  {X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than seven. Activate only during your upkeep.

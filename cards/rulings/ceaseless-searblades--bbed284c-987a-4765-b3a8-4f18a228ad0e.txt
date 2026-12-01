@@ -1,0 +1,5 @@
+name: Ceaseless Searblades
+oracle_id: bbed284c-987a-4765-b3a8-4f18a228ad0e
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): This triggers whenever you activate an activated ability of an Elemental permanent, but not when you activate an activated ability of an Elemental source that’s not on the battlefield.

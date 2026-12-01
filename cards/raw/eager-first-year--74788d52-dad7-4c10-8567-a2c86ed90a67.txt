@@ -1,0 +1,9 @@
+name: Eager First-Year
+oracle_id: 74788d52-dad7-4c10-8567-a2c86ed90a67
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gets +1/+0 until end of turn.
+keywords: Magecraft

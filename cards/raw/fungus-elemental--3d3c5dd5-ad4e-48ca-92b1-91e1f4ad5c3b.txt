@@ -1,0 +1,8 @@
+name: Fungus Elemental
+oracle_id: 3d3c5dd5-ad4e-48ca-92b1-91e1f4ad5c3b
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Fungus Elemental
+power/toughness: 3/3
+oracle_text:
+  {G}, Sacrifice a Forest: Put a +2/+2 counter on this creature. Activate only if this creature entered this turn.

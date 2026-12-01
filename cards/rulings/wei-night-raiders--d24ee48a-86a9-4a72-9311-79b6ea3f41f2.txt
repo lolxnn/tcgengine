@@ -1,0 +1,6 @@
+name: Wei Night Raiders
+oracle_id: d24ee48a-86a9-4a72-9311-79b6ea3f41f2
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Despite the similarities between horsemanship and flying, horsemanship doesn’t interact with flying or reach.
+- 2009-10-01 (wotc): Wei Night Raiders’s second ability triggers whenever it deals damage to an opponent for any reason. It’s not limited to combat damage.

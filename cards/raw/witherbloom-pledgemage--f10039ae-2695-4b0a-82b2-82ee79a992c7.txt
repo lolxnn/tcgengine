@@ -1,0 +1,9 @@
+name: Witherbloom Pledgemage
+oracle_id: f10039ae-2695-4b0a-82b2-82ee79a992c7
+layout: normal
+mana_cost: {3}{B/G}{B/G}
+type_line: Creature — Treefolk Warlock
+power/toughness: 5/5
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, you gain 1 life.
+keywords: Magecraft

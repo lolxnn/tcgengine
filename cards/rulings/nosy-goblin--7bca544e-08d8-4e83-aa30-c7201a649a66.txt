@@ -1,0 +1,5 @@
+name: Nosy Goblin
+oracle_id: 7bca544e-08d8-4e83-aa30-c7201a649a66
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the target is turned face up before the ability resolves, the creature is no longer a legal target and is not destroyed.

@@ -1,0 +1,5 @@
+name: Rolling Earthquake
+oracle_id: 46b96552-830e-4732-9560-9872aeec858b
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Horsemanship is a keyword ability that functions similarly to flying. It appears in the Portal: Three Kingdoms set and does not appear in the Double Masters set. This means that in most cases Rolling Earthquake will simply deal X damage to each creature and each player, even creatures depicted on horseback in their illustration.

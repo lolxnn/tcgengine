@@ -1,0 +1,9 @@
+(card "Break Open"
+  (oracle-id "1fcec3b2-47ba-4c56-9ce1-a4807e8ad262")
+  (cost {1}{R})
+  (types instant)
+  ; Turn target face-down creature an opponent controls face up.
+  ; (No morph cost is paid: ruling.)
+  (spell
+    (target t (permanents (and creature face-down (controlled-by (opponents)))))
+    (turn-face-up t)))

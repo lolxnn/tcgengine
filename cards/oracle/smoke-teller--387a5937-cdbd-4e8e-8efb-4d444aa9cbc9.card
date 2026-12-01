@@ -1,0 +1,10 @@
+(card "Smoke Teller"
+  (oracle-id "387a5937-cdbd-4e8e-8efb-4d444aa9cbc9")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; {1}{U}: Look at target face-down creature.
+  (activated (cost {1}{U})
+    (target t (permanents (and creature face-down)))
+    (look-at you t)))

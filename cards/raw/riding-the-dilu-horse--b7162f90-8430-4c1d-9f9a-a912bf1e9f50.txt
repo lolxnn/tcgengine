@@ -1,0 +1,7 @@
+name: Riding the Dilu Horse
+oracle_id: b7162f90-8430-4c1d-9f9a-a912bf1e9f50
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Target creature gets +2/+2 and gains horsemanship. (It can't be blocked except by creatures with horsemanship. This effect lasts indefinitely.)

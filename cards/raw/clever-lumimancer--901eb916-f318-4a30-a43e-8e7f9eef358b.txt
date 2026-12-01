@@ -1,0 +1,9 @@
+name: Clever Lumimancer
+oracle_id: 901eb916-f318-4a30-a43e-8e7f9eef358b
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Wizard
+power/toughness: 0/1
+oracle_text:
+  Magecraft — Whenever you cast or copy an instant or sorcery spell, this creature gets +2/+2 until end of turn.
+keywords: Magecraft

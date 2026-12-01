@@ -1,0 +1,6 @@
+name: Knight of the Mists
+oracle_id: e9893534-3d05-42c2-93ff-f28ffae89aa3
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can destroy an opponent’s knight.
+- 2004-10-04 (wotc): If no other Knights are on the battlefield, pay the mana or destroy this card.

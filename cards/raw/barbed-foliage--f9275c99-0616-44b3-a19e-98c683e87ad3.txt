@@ -1,0 +1,8 @@
+name: Barbed Foliage
+oracle_id: f9275c99-0616-44b3-a19e-98c683e87ad3
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature attacks you, it loses flanking until end of turn.
+  Whenever a creature without flying attacks you, this enchantment deals 1 damage to it.

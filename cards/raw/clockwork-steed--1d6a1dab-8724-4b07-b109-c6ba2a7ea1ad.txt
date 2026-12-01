@@ -1,0 +1,11 @@
+name: Clockwork Steed
+oracle_id: 1d6a1dab-8724-4b07-b109-c6ba2a7ea1ad
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Horse
+power/toughness: 0/3
+oracle_text:
+  This creature enters with four +1/+0 counters on it.
+  This creature can't be blocked by artifact creatures.
+  At end of combat, if this creature attacked or blocked this combat, remove a +1/+0 counter from it.
+  {X}, {T}: Put up to X +1/+0 counters on this creature. This ability can't cause the total number of +1/+0 counters on this creature to be greater than four. Activate only during your upkeep.

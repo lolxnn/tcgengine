@@ -1,0 +1,8 @@
+name: Nosy Goblin
+oracle_id: 7bca544e-08d8-4e83-aa30-c7201a649a66
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin
+power/toughness: 2/1
+oracle_text:
+  {T}, Sacrifice this creature: Destroy target face-down creature.

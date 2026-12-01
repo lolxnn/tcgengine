@@ -1,0 +1,10 @@
+name: Iron-Heart Chimera
+oracle_id: fe7c70dd-76ff-4958-9973-6452c7f071ed
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Chimera
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  Sacrifice this creature: Put a +2/+2 counter on target Chimera creature. It gains vigilance. (This effect lasts indefinitely.)
+keywords: Vigilance

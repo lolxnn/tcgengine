@@ -1,0 +1,10 @@
+name: Brass-Talon Chimera
+oracle_id: 2e114d15-4356-4cef-8f89-260ab4c8d4b9
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Chimera
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Sacrifice this creature: Put a +2/+2 counter on target Chimera creature. It gains first strike. (This effect lasts indefinitely.)
+keywords: First strike

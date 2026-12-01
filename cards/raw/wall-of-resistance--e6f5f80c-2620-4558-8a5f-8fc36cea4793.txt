@@ -1,0 +1,11 @@
+name: Wall of Resistance
+oracle_id: e6f5f80c-2620-4558-8a5f-8fc36cea4793
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Wall
+power/toughness: 0/3
+oracle_text:
+  Defender (This creature can't attack.)
+  Flying
+  At the beginning of each end step, if this creature was dealt damage this turn, put a +0/+1 counter on it.
+keywords: Flying, Defender

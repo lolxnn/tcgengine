@@ -1,0 +1,6 @@
+name: Found Footage
+oracle_id: ad37551c-9d20-4902-8190-6a0aa32a7947
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Found Footage's first ability doesn't let you look at face-down spells you don't control on the stack.
+- 2024-09-20 (wotc): Found Footage's first ability lets you look at face-down creatures whenever you want, even if you don't have priority. This action doesn't use the stack. Knowing what those cards are becomes part of the information you have access to, just like you can look at the cards in your hand.

@@ -1,0 +1,6 @@
+name: Cavalry Master
+oracle_id: 7083dedd-b246-4fe0-b1ca-00c490ed9c6b
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): Cavalry Master adds only one instance of flanking per creature, even if that creature already has multiple instances of flanking.
+- 2006-09-25 (wotc): If a creature without flanking is given flanking by another effect, then this ability will grant a second instance. Similarly, if a creature loses flanking, then it won’t get the Calvary Master instance either.

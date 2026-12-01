@@ -1,0 +1,8 @@
+name: Clockwork Steed
+oracle_id: 1d6a1dab-8724-4b07-b109-c6ba2a7ea1ad
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can attack or block even if it has no counters.
+- 2004-10-04 (wotc): Loses a counter even if it is affected by a Fog-like effect which prevents it from dealing damage.
+- 2008-10-01 (wotc): If Clockwork Steed has four or fewer +1/+0 counters on it when its last ability resolves, it can wind up with a maximum of four such counters on it. If it has four or more +1/+0 counters on it, the ability will have no effect.
+- 2008-10-01 (wotc): When Clockwork Steed's last ability resolves, you can choose to put fewer than X +1/+0 counters on it.

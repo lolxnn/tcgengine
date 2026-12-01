@@ -1,0 +1,6 @@
+name: Kodama of the Center Tree
+oracle_id: 88188cc1-3211-4bf8-a591-613b66192695
+source: Scryfall rulings API
+
+- 2005-02-01 (wotc): Kodama of the Center Tree can return itself to its owner’s hand if you control five or more Spirits when it is put into a graveyard from the battlefield.
+- 2005-02-01 (wotc): Soulshift is a leaves the battlefield trigger, so the gamestate is referenced immediately before the Soulshift trigger to determine the value of X. Soulshift X includes Kodama of the Center Tree. So, X is always at least 1.

@@ -1,0 +1,10 @@
+name: Searing Spear Askari
+oracle_id: d3c68573-95b1-4db5-bbea-363b86f713c1
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  {1}{R}: This creature gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+keywords: Flanking

@@ -1,0 +1,10 @@
+name: Krovikan Plague
+oracle_id: 609c3b1c-d9ad-4616-b685-52b85528fde8
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant non-Wall creature you control
+  When this Aura enters, draw a card at the beginning of the next turn's upkeep.
+  Tap enchanted creature: This Aura deals 1 damage to any target. Put a -0/-1 counter on enchanted creature. Activate only if enchanted creature is untapped.
+keywords: Enchant

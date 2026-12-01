@@ -1,0 +1,8 @@
+(card "Jabari's Banner"
+  (oracle-id "79560d80-1745-4773-a5c4-4c8e98475135")
+  (cost {2})
+  (types artifact)
+  ; {1}, {T}: Target creature gains flanking until end of turn. (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)
+  (activated (cost {1} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword flanking))))))

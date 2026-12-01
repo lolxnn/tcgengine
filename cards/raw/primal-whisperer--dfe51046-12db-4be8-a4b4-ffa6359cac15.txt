@@ -1,0 +1,10 @@
+name: Primal Whisperer
+oracle_id: dfe51046-12db-4be8-a4b4-ffa6359cac15
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Soldier
+power/toughness: 2/2
+oracle_text:
+  This creature gets +2/+2 for each face-down creature on the battlefield.
+  Morph {3}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+keywords: Morph

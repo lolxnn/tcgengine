@@ -1,0 +1,11 @@
+(card "Zuo Ci, the Mocking Sage"
+  (oracle-id "ae8773a3-05f2-4074-9a53-033b0c127235")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 2)
+  ; Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  (keyword hexproof)
+  ; Zuo Ci can't be blocked by creatures with horsemanship.
+  (static (affect this (block-restriction (not (has horsemanship))))))

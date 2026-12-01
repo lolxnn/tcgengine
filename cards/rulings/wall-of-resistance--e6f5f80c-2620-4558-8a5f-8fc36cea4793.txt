@@ -1,0 +1,5 @@
+name: Wall of Resistance
+oracle_id: e6f5f80c-2620-4558-8a5f-8fc36cea4793
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It gets only one counter a turn, not one per point of damage.

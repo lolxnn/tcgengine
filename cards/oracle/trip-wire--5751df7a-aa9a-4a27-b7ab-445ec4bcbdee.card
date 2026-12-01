@@ -1,0 +1,8 @@
+(card "Trip Wire"
+  (oracle-id "5751df7a-aa9a-4a27-b7ab-445ec4bcbdee")
+  (cost {2}{G})
+  (types sorcery)
+  ; Destroy target creature with horsemanship.
+  (spell
+    (target t (permanents (and creature (has horsemanship))))
+    (destroy t)))

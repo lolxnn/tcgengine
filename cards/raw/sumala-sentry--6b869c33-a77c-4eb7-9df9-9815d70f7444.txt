@@ -1,0 +1,10 @@
+name: Sumala Sentry
+oracle_id: 6b869c33-a77c-4eb7-9df9-9815d70f7444
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Elf Archer
+power/toughness: 1/3
+oracle_text:
+  Reach
+  Whenever a face-down permanent you control is turned face up, put a +1/+1 counter on it and a +1/+1 counter on this creature.
+keywords: Reach
