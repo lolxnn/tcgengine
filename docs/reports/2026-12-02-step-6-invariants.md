@@ -69,6 +69,10 @@ step6_invariants::hidden_zone`: 9 flags, all Arid Archway (it returns a land to 
 Desert was returned this way"). **Right**: the card reads the land's type through `was c` (last known
 information, 608.2h: "if the effect has moved it from a public zone to a hidden zone, the effect uses the
 object's last known information"); the captured hand object is used only to know that it reached the hand.
+`scripts/check.sh deep 300` (checked games clean, 15 s; captures 12 s): 19 flags, the same Arid Archway
+kind and Ancient Excavation ("discard a card for each card drawn this way"), which binds the drawn cards
+(library to hand) only to count them. **Right**: a number of cards drawn is no information from the objects
+(608.2h).
 
 ## Time
 
