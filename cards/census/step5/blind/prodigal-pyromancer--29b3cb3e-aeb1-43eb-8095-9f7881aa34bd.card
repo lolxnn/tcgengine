@@ -1,0 +1,10 @@
+(card "Prodigal Pyromancer"
+  (oracle-id "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t)))

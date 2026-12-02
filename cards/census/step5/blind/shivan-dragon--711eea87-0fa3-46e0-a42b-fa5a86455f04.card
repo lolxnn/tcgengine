@@ -1,0 +1,10 @@
+(card "Shivan Dragon"
+  (oracle-id "711eea87-0fa3-46e0-a42b-fa5a86455f04")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; {R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

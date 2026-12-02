@@ -1,0 +1,18 @@
+(card "Get Lost"
+  (oracle-id "522dd417-364b-44ab-8ca9-fb55db5f26a6")
+  (cost {1}{W})
+  (types instant)
+  ; Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens.
+  (spell
+    (target t (permanents (or creature enchantment planeswalker)))
+    (let p (controller-of t))
+    (destroy t)
+    ; 111.10: a Map is a colorless Map artifact token with "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery."
+    (create-tokens 2
+      (token "Map"
+        (types artifact)
+        (subtypes map)
+        (activated (cost {1} (tap) (sacrifice _ (permanents (is this)))) :sorcery
+          (target c (permanents (and creature (controlled-by you))))
+          (explore c)))
+      :under p)))

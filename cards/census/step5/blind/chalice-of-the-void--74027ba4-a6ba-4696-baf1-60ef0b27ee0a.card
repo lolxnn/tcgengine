@@ -1,0 +1,9 @@
+(card "Chalice of the Void"
+  (oracle-id "74027ba4-a6ba-4696-baf1-60ef0b27ee0a")
+  (cost {X}{X})
+  (types artifact)
+  ; This artifact enters with X charge counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters charge x))))
+  ; Whenever a player casts a spell with mana value equal to the number of charge counters on this artifact, counter that spell.
+  ; (The count is judged as the spell becomes cast: rulings.)
+  (triggered (casts s (mana-value = (counters this charge))) (counter s)))

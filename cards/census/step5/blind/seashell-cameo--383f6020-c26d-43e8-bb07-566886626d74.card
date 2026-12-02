@@ -1,0 +1,6 @@
+(card "Seashell Cameo"
+  (oracle-id "383f6020-c26d-43e8-bb07-566886626d74")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U))))

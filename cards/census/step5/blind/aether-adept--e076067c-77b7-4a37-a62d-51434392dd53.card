@@ -1,0 +1,10 @@
+(card "Aether Adept"
+  (oracle-id "e076067c-77b7-4a37-a62d-51434392dd53")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, return target creature to its owner's hand.
+  (triggered (enters _ (is this))
+    (target t creature-permanent)
+    (move t :to hand)))

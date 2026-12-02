@@ -1,0 +1,8 @@
+(card "Gnottvold Recluse"
+  (oracle-id "e7e65cc5-9ceb-43b6-acde-ae492b71daf6")
+  (cost {2}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 4 2)
+  ; Reach
+  (keyword reach))

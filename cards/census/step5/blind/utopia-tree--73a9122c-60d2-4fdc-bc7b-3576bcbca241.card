@@ -1,0 +1,8 @@
+(card "Utopia Tree"
+  (oracle-id "73a9122c-60d2-4fdc-bc7b-3576bcbca241")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant)
+  (pt 0 2)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

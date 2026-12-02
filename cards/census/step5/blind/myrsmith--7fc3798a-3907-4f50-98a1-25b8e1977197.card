@@ -1,0 +1,10 @@
+(card "Myrsmith"
+  (oracle-id "7fc3798a-3907-4f50-98a1-25b8e1977197")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 1)
+  ; Whenever you cast an artifact spell, you may pay {1}. If you do, create a 1/1 colorless Myr artifact creature token.
+  (triggered (casts _ artifact :by you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid (create-tokens 1 (token "Myr" (types artifact creature) (subtypes myr) (pt 1 1))))))

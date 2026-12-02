@@ -1,0 +1,8 @@
+(card "Myr Enforcer"
+  (oracle-id "2d8e1054-654f-42e8-8c29-12c3cf13a3eb")
+  (cost {7})
+  (types artifact creature)
+  (subtypes myr)
+  (pt 4 4)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact))

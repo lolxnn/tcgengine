@@ -6,7 +6,8 @@ Nothing about verification lives only in an uncommitted folder or in prose.
 
 - **One TSV per check run**, named `DATE-CHECK[-LABEL].tsv`: `#` lines saying where it comes from, the
   header line, the rows. **Append-only:** a file is never edited; a correction is a newer row, and the
-  latest row per (card, check, ref) wins (files in name order, rows in file order).
+  latest row per (card, check, ref) wins (files in order of their name without `.tsv`, so `DATE-CHECK` comes before `DATE-CHECK-2`
+  and `DATE-CHECK-LABEL`; rows in file order).
 - Written by `tcg verify` (it refuses an unknown check, result or class), and once by
   `scripts/verify-backfill.py` (2026-12-02, everything known before the record existed).
 
@@ -34,8 +35,10 @@ rows, also the kernel commits since that changed lines naming a form the card us
 ranking for re-audit, not a verdict).
 
 The batch protocol: `tcg verify record` after conversion and review, `scripts/census-blind.py --compare
---record` after the blind check, `tcg verify scenarios` after the scenarios, `tcg verify gate --write`
-before the commit.
+--record --batch B --tokens ~N` after the blind check (then `tcg verify record --check blind --from TSV`
+for the judged verdicts), `tcg verify scenarios --files PREFIX --batch B --tokens ~N` after the scenarios
+(only the batch's own files, so the batch and tokens go on its rows only), `tcg verify gate --write`
+before the commit. Step 5's run (`docs/reports/2026-12-02-step-5-baseline.md`) is an example.
 
 **The backfill (2026-12-02)** marks what it couldn't recover: `?` hashes (a past hash), commits taken
 from the date (the last commit of that day), `~` tokens (a batch's total over its cards).

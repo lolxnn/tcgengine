@@ -1,0 +1,9 @@
+(card "Highspire Infusion"
+  (oracle-id "c86ed70b-ab09-402e-8aaf-6332b4749453")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature gets +3/+3 until end of turn. You get {E}{E} (two energy counters).
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3)))
+    (put-counters you energy 2)))

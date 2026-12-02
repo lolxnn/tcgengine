@@ -1,0 +1,9 @@
+(card "Nasty End"
+  (oracle-id "f73da5d8-fd15-4315-ad3c-c86c28087285")
+  (cost {1}{B})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Draw two cards. If the sacrificed creature was legendary, draw three cards instead.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+    (if (was s (supertype legendary)) (draw you 3) :else (draw you 2))))

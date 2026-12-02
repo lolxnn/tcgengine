@@ -1,0 +1,10 @@
+(card "Puncture Blast"
+  (oracle-id "e296581d-01ac-43bf-898c-2edb4c81bcbe")
+  (cost {2}{R})
+  (types instant)
+  ; Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  (keyword wither)
+  ; Puncture Blast deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

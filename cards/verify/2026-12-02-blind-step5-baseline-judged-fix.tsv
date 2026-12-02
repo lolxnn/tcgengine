@@ -1,0 +1,4 @@
+# blind rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-02 at 4e35ac7c+, kernel 66eea4bf, lang 96b2f63ea6645799
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+spreading-flames--95bedd11-ed01-4cb1-bcdb-c5f9fdba8c79	2026-12-02	4e35ac7c+	66eea4bf	96b2f63ea6645799	88d8fadae3d933cd	blind	equal	-	~3750	step5-baseline	cards/census/step5/blind/spreading-flames--95bedd11-ed01-4cb1-bcdb-c5f9fdba8c79.card	after the fix (:min 1 removed), the card equals the blind conversion in normal form

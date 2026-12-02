@@ -1,0 +1,21 @@
+(card "Rakdos, Patron of Chaos"
+  (oracle-id "d08ce18a-0fd9-47ac-ad2f-6934b60070f1")
+  (cost {4}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; At the beginning of your end step, target opponent may sacrifice two nonland, nontoken permanents of their choice. If they don't, you draw two cards.
+  ; (608.2d: a player who controls fewer than two such permanents can't choose to sacrifice.)
+  (triggered (step-begins end :of you)
+    (target p (opponents))
+    (if (>= (count (permanents (and (not land) (not token) (controlled-by p)))) 2)
+      (as did
+        (may :by p
+          (choose s (permanents (and (not land) (not token) (controlled-by p))) :by p :count 2)
+          (sacrifice s)))
+      (if (not did) (draw you 2))
+      :else (draw you 2))))

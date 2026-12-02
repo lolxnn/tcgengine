@@ -1,0 +1,10 @@
+(card "Sundown Pass"
+  (oracle-id "5ad0b405-cca4-475e-985c-4d7e3599d87e")
+  (types land)
+  ; This land enters tapped unless you control two or more other lands.
+  (static
+    (replace (enters _ (is this))
+      :if (< (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W))))

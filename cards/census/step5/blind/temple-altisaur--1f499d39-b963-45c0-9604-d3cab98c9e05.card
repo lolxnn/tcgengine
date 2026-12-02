@@ -1,0 +1,11 @@
+(card "Temple Altisaur"
+  (oracle-id "1f499d39-b963-45c0-9604-d3cab98c9e05")
+  (cost {4}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 4)
+  ; If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage.
+  (static
+    (prevent (dealt-damage :to-object (_ (and (subtype dinosaur) (controlled-by you) other))
+        :amount n)
+      :amount (- n 1))))

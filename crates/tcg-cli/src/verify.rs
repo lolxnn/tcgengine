@@ -22,8 +22,11 @@ pub const USAGE: &str = "\
   tcg verify gate --write|--check  --write: a gate row for every card whose hash (or gate result)
                                    has none yet; --check: fail if one has none (the commit gate),
                                    or if a row of the record is invalid
-  tcg verify scenarios             run cards/scenarios; a row per test whose result or card hash
-                                   changed (the card: the test name's part before ':')
+  tcg verify scenarios [--files PREFIX] [--batch B] [--tokens N]
+                                   run cards/scenarios; a row per test whose result or card hash
+                                   changed (the card: the test name's part before ':'); --files:
+                                   only the files whose name starts with PREFIX (a batch's own, so
+                                   its --batch and --tokens go on its rows only)
   tcg verify xmage                 from target/xmage/report.tsv (run `tcg xmage` first): a row per
                                    card a test names, when its result or hash changed
   tcg verify stale [--check C]     rows whose card hash changed since (stale), and for blind and
@@ -122,7 +125,9 @@ pub fn read_record(root: &Path) -> Result<Vec<(String, Row)>, String> {
     let mut files: Vec<PathBuf> = std::fs::read_dir(&dir)
         .map(|rd| rd.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "tsv")).collect())
         .unwrap_or_default();
-    files.sort();
+    // By name without `.tsv`: `DATE-CHECK` before `DATE-CHECK-2` and `DATE-CHECK-LABEL` (by the full
+    // name, `-` sorts before `.`, and a later run of the same day would read as an earlier one).
+    files.sort_by_key(|p| p.file_stem().unwrap_or_default().to_os_string());
     let mut rows = Vec::new();
     for f in files {
         let name = f.file_name().unwrap_or_default().to_string_lossy().to_string();
@@ -399,7 +404,7 @@ pub fn main(args: &[String]) -> ExitCode {
         }
         Some("record") => record(&args[1..]).unwrap_or_else(fail),
         Some("gate") => gate(&args[1..]).unwrap_or_else(fail),
-        Some("scenarios") => scenarios().unwrap_or_else(fail),
+        Some("scenarios") => scenarios(&args[1..]).unwrap_or_else(fail),
         Some("xmage") => xmage().unwrap_or_else(fail),
         Some("stale") => stale(&args[1..]).unwrap_or_else(fail),
         _ => {
@@ -577,8 +582,12 @@ fn changed_rows(
         .collect())
 }
 
-fn scenarios() -> Result<ExitCode, String> {
+fn scenarios(args: &[String]) -> Result<ExitCode, String> {
     use tcg_harness::xmage;
+    if let Some(a) = positional(args, &["--files", "--batch", "--tokens"]).first() {
+        return Err(format!("unexpected argument {a}"));
+    }
+    let prefix = opt(args, "--files").unwrap_or("");
     let ctx = Ctx::new();
     let corpus = ctx.corpus();
     let names = names(&corpus);
@@ -590,8 +599,12 @@ fn scenarios() -> Result<ExitCode, String> {
         .flatten()
         .map(|e| e.path())
         .filter(|p| p.extension().is_some_and(|x| x == "sx"))
+        .filter(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(prefix)))
         .collect();
     files.sort();
+    if files.is_empty() {
+        return Err(format!("no scenario file starts with {prefix:?}"));
+    }
     let mut forms = Vec::new();
     for f in &files {
         let src = std::fs::read_to_string(f).map_err(|e| e.to_string())?;
@@ -617,7 +630,11 @@ fn scenarios() -> Result<ExitCode, String> {
         found.push((stem, hash, result.to_string(), format!("cards/scenarios/{file}::{name}"), note));
     }
     let tests = found.len();
-    let rows = changed_rows(&ctx, "scenario", found)?;
+    let mut rows = changed_rows(&ctx, "scenario", found)?;
+    for r in &mut rows {
+        r[col("tokens")] = field(opt(args, "--tokens").unwrap_or("-"));
+        r[col("batch")] = field(opt(args, "--batch").unwrap_or("-"));
+    }
     println!(
         "{} scenarios: {tests} about one card, {unattributed} not (their name doesn't start with a card's)",
         forms.len()
@@ -630,7 +647,7 @@ fn scenarios() -> Result<ExitCode, String> {
         &ctx.root,
         &ctx.date,
         "scenario",
-        "-",
+        opt(args, "--batch").unwrap_or("-"),
         &ctx.about("scenario rows: results or hashes that changed"),
         &rows,
     )?;

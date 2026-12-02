@@ -1,0 +1,13 @@
+(card "Stormblood Berserker"
+  (oracle-id "84e56125-3fbb-4229-8aa0-8f8acff27038")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 1 1)
+  ; Bloodthirst 2 (If an opponent was dealt damage this turn, this creature enters with two +1/+1 counters on it.)
+  (static
+    (replace (enters _ (is this))
+      :if (dealt-damage-this-turn (opponents))
+      (modify (with-counters +1/+1 2))))
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace))

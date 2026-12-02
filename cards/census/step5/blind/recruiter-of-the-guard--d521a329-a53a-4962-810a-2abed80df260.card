@@ -1,0 +1,13 @@
+(card "Recruiter of the Guard"
+  (oracle-id "d521a329-a53a-4962-810a-2abed80df260")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and creature (toughness <= 2)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

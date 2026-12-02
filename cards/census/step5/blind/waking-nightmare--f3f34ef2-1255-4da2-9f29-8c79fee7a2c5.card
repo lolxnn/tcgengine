@@ -1,0 +1,10 @@
+(card "Waking Nightmare"
+  (oracle-id "f3f34ef2-1255-4da2-9f29-8c79fee7a2c5")
+  (cost {2}{B})
+  (types sorcery)
+  (subtypes arcane)
+  ; Target player discards two cards.
+  (spell
+    (target p (players))
+    (choose c (cards-in p hand) :by p :count 2)
+    (discard c)))

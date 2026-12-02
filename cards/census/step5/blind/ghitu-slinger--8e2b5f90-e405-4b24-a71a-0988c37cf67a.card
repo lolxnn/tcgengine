@@ -1,0 +1,12 @@
+(card "Ghitu Slinger"
+  (oracle-id "8e2b5f90-e405-4b24-a71a-0988c37cf67a")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human nomad)
+  (pt 2 2)
+  ; Echo {2}{R}
+  (keyword echo (cost {2}{R}))
+  ; When this creature enters, it deals 2 damage to any target.
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this 2 t)))

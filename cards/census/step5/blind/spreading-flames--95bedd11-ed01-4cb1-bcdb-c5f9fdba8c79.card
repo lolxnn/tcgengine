@@ -1,0 +1,8 @@
+(card "Spreading Flames"
+  (oracle-id "95bedd11-ed01-4cb1-bcdb-c5f9fdba8c79")
+  (cost {6}{R})
+  (types instant)
+  ; Spreading Flames deals 6 damage divided as you choose among any number of target creatures.
+  (spell
+    (target ts creature-permanent :any-number :divide 6)
+    (together (for-each t ts (damage this (share ts t) t)))))

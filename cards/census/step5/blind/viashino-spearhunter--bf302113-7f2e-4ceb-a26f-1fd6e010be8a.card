@@ -1,0 +1,8 @@
+(card "Viashino Spearhunter"
+  (oracle-id "bf302113-7f2e-4ceb-a26f-1fd6e010be8a")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 2 1)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike))

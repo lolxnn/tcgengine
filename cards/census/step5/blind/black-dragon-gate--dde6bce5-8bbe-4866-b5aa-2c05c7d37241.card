@@ -1,0 +1,24 @@
+(card "Black Dragon Gate"
+  (oracle-id "dde6bce5-8bbe-4866-b5aa-2c05c7d37241")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; As this land enters, choose a color other than black.
+  ; (Remembered as one more than its place: 1 white, 2 blue, 3 red, 4 green; 0
+  ; means no color was chosen.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("white" "blue" "red" "green"))
+        (remember (+ k 1)))))
+  ; {T}: Add {B} or one mana of the chosen color.
+  ; (With no color chosen, only {B}.)
+  (activated (cost (tap))
+    (if (= (chosen) 1)
+      (add-mana you (color-mana {B} 0))
+      :else (if (= (chosen) 2)
+        (add-mana you (color-mana {B} 1))
+        :else (if (= (chosen) 3)
+          (add-mana you (color-mana {B} 3))
+          :else (if (= (chosen) 4) (add-mana you (color-mana {B} 4)) :else (add-mana you {B})))))))

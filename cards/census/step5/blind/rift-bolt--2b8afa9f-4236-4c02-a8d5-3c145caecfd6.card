@@ -1,0 +1,10 @@
+(card "Rift Bolt"
+  (oracle-id "2b8afa9f-4236-4c02-a8d5-3c145caecfd6")
+  (cost {2}{R})
+  (types sorcery)
+  ; Rift Bolt deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t))
+  ; Suspend 1—{R} (Rather than cast this card from your hand, you may pay {R} and exile it with a time counter on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)
+  (keyword suspend 1 (cost {R})))

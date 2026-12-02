@@ -1,0 +1,644 @@
+; Step 5 census, sample lines 78-102. Expectations derived from cards/raw, cards/rulings and the CR only.
+
+; Recruiter of the Guard: When this creature enters, you may search your library for a creature card
+; with toughness 2 or less, reveal it, put it into your hand, then shuffle.
+(test "Recruiter of the Guard: finds a creature card with toughness 2"
+  (player A (hand "Recruiter of the Guard")
+    (battlefield "Plains" "Plains" "Plains")
+    (library "Serra Angel" "Grizzly Bears" "Forest")
+    (no-library))
+  (player B)
+  (action 1 precombat-main A cast "Recruiter of the Guard" ())
+  (choice A yes)
+  (target A "Grizzly Bears")
+  (assert hand A "Grizzly Bears" 1)
+  (assert hand A - 1)
+  (assert library A 2)
+  (stop 1 end))
+(test "Recruiter of the Guard: a creature with toughness 4 can't be found"
+  (player A (hand "Recruiter of the Guard")
+    (battlefield "Plains" "Plains" "Plains")
+    (library "Serra Angel" "Forest")
+    (no-library))
+  (player B)
+  (action 1 precombat-main A cast "Recruiter of the Guard" ())
+  (choice A yes)
+  (target A "Serra Angel")
+  (assert hand A - 0)
+  (assert library A 2)
+  (stop 1 end))
+
+; Remove Soul: Counter target creature spell.
+(test "Remove Soul: counters a creature spell"
+  (player A (hand "Remove Soul") (battlefield "Island" "Island"))
+  (player B (hand "Grizzly Bears") (battlefield "Forest" "Forest"))
+  (action 2 precombat-main B cast "Grizzly Bears" ())
+  (action 2 precombat-main A cast "Remove Soul" ("Grizzly Bears"))
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents B "Grizzly Bears" 0)
+  (assert graveyard A "Remove Soul" 1)
+  (stop 2 end))
+(test "Remove Soul: an artifact creature spell is a creature spell"
+  (player A (hand "Remove Soul") (battlefield "Island" "Island"))
+  (player B (hand "Darksteel Myr") (battlefield "Forest" "Forest" "Forest"))
+  (action 2 precombat-main B cast "Darksteel Myr" ())
+  (action 2 precombat-main A cast "Remove Soul" ("Darksteel Myr"))
+  (assert graveyard B "Darksteel Myr" 1)
+  (assert permanents B "Darksteel Myr" 0)
+  (stop 2 end))
+(test "Remove Soul: a noncreature spell isn't a target"
+  (player A (battlefield "Island" "Island") (hand "Remove Soul"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Shock" ((player A)))
+  (action 1 precombat-main A check "Cast Remove Soul" no)
+  (assert life A 18)
+  (stop 1 end))
+
+; Ride's End: This spell costs {3} less to cast if it targets a tapped permanent. Exile target
+; creature or Vehicle.
+(test "Ride's End: a tapped (attacking) creature costs {1}{W}"
+  (player A (hand "Ride's End") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 2 declare-attackers B attack "Grizzly Bears")
+  (action 2 declare-attackers A cast "Ride's End" ("Grizzly Bears"))
+  (assert exile B "Grizzly Bears" 1)
+  (assert life A 20)
+  (assert tapped-count "Plains" yes 2)
+  (stop 2 end))
+(test "Ride's End: an untapped creature costs the full {4}{W}"
+  (player A (hand "Ride's End") (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Ride's End" ("Grizzly Bears"))
+  (assert exile B "Grizzly Bears" 1)
+  (assert tapped-count "Plains" yes 5)
+  (stop 1 end))
+(test "Ride's End: with two lands an untapped creature can't be exiled"
+  (player A (hand "Ride's End") (battlefield "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Ride's End" no)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 end))
+
+; Rift Bolt: 3 damage to any target. Suspend 1-{R}.
+(test "Rift Bolt: cast from hand, 3 damage to a player"
+  (player A (hand "Rift Bolt") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Rift Bolt" ((player B)))
+  (assert life B 17)
+  (assert graveyard A "Rift Bolt" 1)
+  (stop 1 end))
+(test "Rift Bolt: suspended for {R}, it's cast free at the next upkeep, targets chosen then"
+  (player A (hand "Rift Bolt") (battlefield "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "Suspend" ())
+  (check 1 end A (assert exile - "Rift Bolt" 1))
+  (check 1 end A (assert life B 20))
+  (choice A yes)
+  (target A "Grizzly Bears")
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert graveyard A "Rift Bolt" 1)
+  (assert exile - "Rift Bolt" 0)
+  (assert life B 20)
+  (stop 3 precombat-main))
+
+; Scrapdiver Serpent: can't be blocked as long as defending player controls an artifact.
+(test "Scrapdiver Serpent: unblockable when the defending player controls an artifact"
+  (player A (battlefield "Scrapdiver Serpent"))
+  (player B (battlefield "Grizzly Bears" "Skullclamp"))
+  (action 1 declare-attackers A attack "Scrapdiver Serpent")
+  (action 1 declare-blockers B block "Grizzly Bears" "Scrapdiver Serpent")
+  (assert life B 15)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Scrapdiver Serpent: blockable when the defending player has no artifact"
+  (player A (battlefield "Scrapdiver Serpent" "Skullclamp"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Scrapdiver Serpent")
+  (action 1 declare-blockers B block "Grizzly Bears" "Scrapdiver Serpent")
+  (assert life B 20)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Scrapdiver Serpent: another opponent's artifact doesn't count (three players)"
+  (player A (battlefield "Scrapdiver Serpent"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C (battlefield "Skullclamp"))
+  (action 1 declare-attackers A attack "Scrapdiver Serpent" B)
+  (action 1 declare-blockers B block "Grizzly Bears" "Scrapdiver Serpent")
+  (assert life B 20)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+
+; Seashell Cameo: {T}: Add {W} or {U}.
+(test "Seashell Cameo: adds {U}, and can't pay {G}"
+  (player A (hand "Pongify" "Fyndhorn Elves") (battlefield "Seashell Cameo"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Fyndhorn Elves" no)
+  (action 1 precombat-main A cast "Pongify" ("Grizzly Bears"))
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert tapped "" "Seashell Cameo" yes)
+  (stop 1 end))
+(test "Seashell Cameo: adds {W}"
+  (player A (hand "Recruiter of the Guard") (battlefield "Seashell Cameo" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Recruiter of the Guard" ())
+  (choice A no)
+  (assert permanents A "Recruiter of the Guard" 1)
+  (stop 1 end))
+
+; Shivan Dragon: Flying. {R}: +1/+0 until end of turn.
+(test "Shivan Dragon: flying, and each {R} adds +1/+0 until end of turn"
+  (player A (battlefield "Shivan Dragon" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Shivan Dragon")
+  (action 1 declare-blockers B block "Grizzly Bears" "Shivan Dragon")
+  (action 1 declare-blockers A activate "{R}" ())
+  (action 1 declare-blockers A wait)
+  (action 1 declare-blockers A activate "{R}" ())
+  (check 1 end A (assert pt A "Shivan Dragon" 7 5))
+  (assert life B 13)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert pt A "Shivan Dragon" 5 5)
+  (stop 2 precombat-main))
+
+; Skirsdag Cultist: {R}, {T}, Sacrifice a creature: 2 damage to any target.
+(test "Skirsdag Cultist: sacrifice another creature, 2 damage to a player"
+  (player A (battlefield "Skirsdag Cultist" "Grizzly Bears" "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "{R}, {T}" ((player B)))
+  (choice A "Grizzly Bears")
+  (assert life B 18)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents A "Skirsdag Cultist" 1)
+  (assert tapped "" "Skirsdag Cultist" yes)
+  (stop 1 end))
+(test "Skirsdag Cultist: it can sacrifice itself and still deals the damage"
+  (player A (battlefield "Skirsdag Cultist" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{R}, {T}" ("Grizzly Bears"))
+  (choice A "Skirsdag Cultist")
+  (assert graveyard A "Skirsdag Cultist" 1)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Skirsdag Cultist: an opponent's creature can't be sacrificed"
+  (player A (battlefield "Skirsdag Cultist" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{R}, {T}" ((player B)))
+  (choice A "Grizzly Bears")
+  (assert permanents B "Grizzly Bears" 1)
+  (assert graveyard A "Skirsdag Cultist" 1)
+  (assert life B 18)
+  (stop 1 end))
+
+; Sludge Titan: Trample. Whenever this creature enters or attacks, mill five cards. You may put a
+; creature card and/or a land card from among them into your hand.
+(test "Sludge Titan: attacks, mills five, takes a creature and a land"
+  (player A (battlefield "Sludge Titan")
+    (library "Shock" "Serra Angel" "Forest" "Island" "Grizzly Bears")
+    (no-library))
+  (player B)
+  (action 1 declare-attackers A attack "Sludge Titan")
+  (choice A "Grizzly Bears")
+  (choice A "Forest")
+  (assert hand A "Grizzly Bears" 1)
+  (assert hand A "Forest" 1)
+  (assert hand A - 2)
+  (assert graveyard A - 3)
+  (assert library A 0)
+  (assert life B 14)
+  (stop 1 end))
+(test "Sludge Titan: enters, mills five; only one land is taken when no creature is milled"
+  (player A (hand "Sludge Titan")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Island" "Shock" "Shock" "Plains" "Shock" "Shock"))
+  (player B)
+  (action 1 precombat-main A cast "Sludge Titan" ())
+  (choice A "Plains")
+  (assert hand A "Plains" 1)
+  (assert hand A - 1)
+  (assert graveyard A "Shock" 4)
+  (assert graveyard A - 4)
+  (assert library A 41)
+  (stop 1 end))
+(test "Sludge Titan: trample over a 2/2"
+  (player A (battlefield "Sludge Titan") (library "Shock" "Shock" "Shock" "Shock" "Shock"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Sludge Titan")
+  (action 1 declare-blockers B block "Grizzly Bears" "Sludge Titan")
+  (assert life B 16)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert graveyard A "Shock" 5)
+  (stop 1 end))
+
+; Spell Burst: Buyback {3}. Counter target spell with mana value X.
+(test
+  "Spell Burst: X=1 counters a spell with mana value 1; without buyback it's put into the graveyard"
+  (player A (hand "Shock") (battlefield "Mountain"))
+  (player B (hand "Spell Burst") (battlefield "Island" "Island"))
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main B cast "Spell Burst" ("Shock"))
+  (choice B no)
+  (choice B "X=1")
+  (assert life B 20)
+  (assert graveyard A "Shock" 1)
+  (assert graveyard B "Spell Burst" 1)
+  (stop 1 end))
+(test "Spell Burst: with buyback it returns to its owner's hand"
+  (player A (hand "Grizzly Bears") (battlefield "Forest" "Forest"))
+  (player B (hand "Spell Burst")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Island"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main B cast "Spell Burst" ("Grizzly Bears"))
+  (choice B yes)
+  (choice B "X=2")
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents A "Grizzly Bears" 0)
+  (assert hand B "Spell Burst" 1)
+  (assert tapped-count "Island" yes 6)
+  (stop 1 end))
+(test "Spell Burst: a spell with {X} has the mana value with X's value on the stack"
+  (player A (hand "Blaze") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Spell Burst") (battlefield "Island" "Island" "Island" "Island"))
+  (action 1 precombat-main A cast "Blaze" ((player B)))
+  (choice A "X=2")
+  (action 1 precombat-main B cast "Spell Burst" ("Blaze"))
+  (choice B no)
+  (choice B "X=3")
+  (assert life B 20)
+  (assert graveyard A "Blaze" 1)
+  (stop 1 end))
+
+; Spreading Flames: 6 damage divided as you choose among any number of target creatures.
+(test "Spreading Flames: one target takes all 6"
+  (player A (hand "Spreading Flames")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Spreading Flames" ("Serra Angel" (skip)))
+  (assert graveyard B "Serra Angel" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert life B 20)
+  (stop 1 end))
+(test "Spreading Flames: divided 5 and 1 between two creatures"
+  (player A (hand "Spreading Flames")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Spreading Flames" ("Serra Angel" "Grizzly Bears"))
+  (choice A "X=5")
+  (assert graveyard B "Serra Angel" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Spreading Flames: one target gone, the other still gets its share, no more"
+  (player A (hand "Spreading Flames")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Blood Pet" "Serra Angel"))
+  (action 1 precombat-main A cast "Spreading Flames" ("Blood Pet" "Serra Angel"))
+  (choice A "X=3")
+  (action 1 precombat-main B activate "Sacrifice" ())
+  (assert graveyard B "Blood Pet" 1)
+  (assert permanents B "Serra Angel" 1)
+  (assert damage B "Serra Angel" 3)
+  (stop 1 end))
+; "Any number" includes zero (115.6; the Kuldotha Flamefiend ruling for the same wording): cast with
+; no target, it still triggers prowess and deals no damage.
+(test "Spreading Flames: cast with no target, prowess triggers and nothing is dealt damage"
+  (player A (hand "Spreading Flames")
+    (battlefield "Monastery Swiftspear" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Spreading Flames" ((skip)))
+  (check 1 end A (assert pt A "Monastery Swiftspear" 2 3))
+  (assert graveyard A "Spreading Flames" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 0)
+  (assert life B 20)
+  (stop 1 end))
+
+; Squall Drifter: Flying. {W}, {T}: Tap target creature.
+(test "Squall Drifter: taps target creature"
+  (player A (battlefield "Squall Drifter" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{W}, {T}" ("Grizzly Bears"))
+  (assert tapped "" "Grizzly Bears" yes)
+  (assert tapped "" "Squall Drifter" yes)
+  (assert has A "Squall Drifter" flying yes)
+  (stop 1 end))
+(test "Squall Drifter: the {T} ability can't be activated the turn it enters"
+  (player A (hand "Squall Drifter") (battlefield "Plains" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Squall Drifter" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "{W}, {T}" no)
+  (stop 1 end))
+
+; Star Compass: enters tapped. {T}: Add one mana of any color that a basic land you control could produce.
+(test "Star Compass: enters tapped"
+  (player A (hand "Star Compass") (battlefield "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Star Compass" ())
+  (assert tapped "" "Star Compass" yes)
+  (stop 1 end))
+(test "Star Compass: the color of your basic land, not an opponent's"
+  (player A (hand "Pongify" "Shock") (battlefield "Star Compass" "Swamp"))
+  (player B (battlefield "Island" "Mountain" "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Pongify" no)
+  (action 1 precombat-main A check "Cast Shock" no)
+  (stop 1 end))
+(test "Star Compass: adds blue with an Island"
+  (player A (hand "Pongify" "Pongify") (battlefield "Star Compass" "Island"))
+  (player B (battlefield "Grizzly Bears" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Pongify" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Pongify" ("Grizzly Bears"))
+  (assert permanents B "Ape" 2)
+  (assert graveyard B "Grizzly Bears" 2)
+  (stop 1 end))
+
+; Stoneshock Giant: {6}{R}{R}: Monstrosity 3. When it becomes monstrous, creatures without flying
+; your opponents control can't block this turn.
+(test "Stoneshock Giant: monstrosity 3, and a creature without flying can't block"
+  (player A
+    (battlefield "Stoneshock Giant" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{6}{R}{R}" ())
+  (action 1 declare-attackers A attack "Stoneshock Giant")
+  (action 1 declare-blockers B block "Grizzly Bears" "Stoneshock Giant")
+  (assert counters "Stoneshock Giant" "+1/+1" 3)
+  (assert pt A "Stoneshock Giant" 8 7)
+  (assert life B 12)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Stoneshock Giant: a creature with flying can still block"
+  (player A
+    (battlefield "Stoneshock Giant" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A activate "{6}{R}{R}" ())
+  (action 1 declare-attackers A attack "Stoneshock Giant")
+  (action 1 declare-blockers B block "Serra Angel" "Stoneshock Giant")
+  (assert life B 20)
+  (assert graveyard B "Serra Angel" 1)
+  (stop 1 end))
+(test "Stoneshock Giant: monstrosity a second time does nothing"
+  (player A
+    (battlefield "Stoneshock Giant" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "{6}{R}{R}" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{6}{R}{R}" ())
+  (assert counters "Stoneshock Giant" "+1/+1" 3)
+  (assert tapped-count "Mountain" yes 16)
+  (stop 1 end))
+
+; Stormblood Berserker: Bloodthirst 2. Menace.
+(test "Stormblood Berserker: an opponent dealt damage this turn: two +1/+1 counters"
+  (player A (hand "Shock" "Stormblood Berserker") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Stormblood Berserker" ())
+  (assert counters "Stormblood Berserker" "+1/+1" 2)
+  (assert pt A "Stormblood Berserker" 3 3)
+  (stop 1 end))
+(test "Stormblood Berserker: damage to an opponent's creature doesn't count"
+  (player A (hand "Shock" "Stormblood Berserker") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Shock" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Stormblood Berserker" ())
+  (assert counters "Stormblood Berserker" "+1/+1" 0)
+  (assert pt A "Stormblood Berserker" 1 1)
+  (stop 1 end))
+(test "Stormblood Berserker: menace; one blocker can't block it"
+  (player A (battlefield "Stormblood Berserker"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Stormblood Berserker")
+  (action 1 declare-blockers B block "Grizzly Bears" "Stormblood Berserker")
+  (assert life B 19)
+  (stop 1 end))
+
+; Sundown Pass: enters tapped unless you control two or more other lands. {T}: Add {R} or {W}.
+(test "Sundown Pass: one other land of yours (opponent's don't count): tapped"
+  (player A (hand "Sundown Pass") (battlefield "Mountain"))
+  (player B (battlefield "Plains" "Plains" "Plains"))
+  (action 1 precombat-main A land "Sundown Pass")
+  (assert tapped "" "Sundown Pass" yes)
+  (stop 1 end))
+(test "Sundown Pass: two other lands: untapped, and adds {W}"
+  (player A (hand "Sundown Pass" "Squall Drifter") (battlefield "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A land "Sundown Pass")
+  (check 1 precombat-main A (assert tapped "" "Sundown Pass" no))
+  (action 1 precombat-main A cast "Squall Drifter" ())
+  (assert permanents A "Squall Drifter" 1)
+  (assert tapped "" "Sundown Pass" yes)
+  (stop 1 end))
+
+; Temple Altisaur: If a source would deal damage to another Dinosaur you control, prevent all but 1.
+(test "Temple Altisaur: another Dinosaur you control takes only 1"
+  (player A (battlefield "Temple Altisaur" "Colossal Dreadmaw"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Shock" ("Colossal Dreadmaw"))
+  (assert damage A "Colossal Dreadmaw" 1)
+  (stop 1 end))
+(test "Temple Altisaur: not itself"
+  (player A (battlefield "Temple Altisaur" "Colossal Dreadmaw"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Shock" ("Temple Altisaur"))
+  (assert damage A "Temple Altisaur" 2)
+  (stop 1 end))
+(test "Temple Altisaur: not an opponent's Dinosaur"
+  (player A (hand "Shock") (battlefield "Mountain"))
+  (player B (battlefield "Temple Altisaur" "Colossal Dreadmaw"))
+  (action 1 precombat-main A cast "Shock" ("Colossal Dreadmaw"))
+  (assert damage B "Colossal Dreadmaw" 1)
+  (stop 1 end))
+(test "Temple Altisaur: two Altisaurs don't reduce one source's damage below 1"
+  (player A (battlefield "Temple Altisaur" "Temple Altisaur" "Colossal Dreadmaw"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Shock" ("Colossal Dreadmaw"))
+  (assert damage A "Colossal Dreadmaw" 1)
+  (stop 1 end))
+
+; Terminal Moraine: {T}: Add {C}. {2}, {T}, Sacrifice: search for a basic land card, onto the
+; battlefield tapped, then shuffle.
+(test "Terminal Moraine: fetches a basic land tapped"
+  (player A (battlefield "Terminal Moraine" "Mountain" "Mountain") (library "Plains"))
+  (player B)
+  (action 1 precombat-main A activate "{2}, {T}, Sacrifice" ())
+  (target A "Plains")
+  (assert graveyard A "Terminal Moraine" 1)
+  (assert permanents A "Plains" 1)
+  (assert tapped "" "Plains" yes)
+  (assert library A 40)
+  (stop 1 end))
+(test "Terminal Moraine: a nonbasic land can't be found"
+  (player A (battlefield "Terminal Moraine" "Mountain" "Mountain")
+    (library "Command Tower" "Sundown Pass")
+    (no-library))
+  (player B)
+  (action 1 precombat-main A activate "{2}, {T}, Sacrifice" ())
+  (target A "Command Tower")
+  (assert graveyard A "Terminal Moraine" 1)
+  (assert permanents A - 2)
+  (assert library A 2)
+  (stop 1 end))
+(test "Terminal Moraine: {T}: Add {C}"
+  (player A (hand "Skullclamp") (battlefield "Terminal Moraine"))
+  (player B)
+  (action 1 precombat-main A cast "Skullclamp" ())
+  (assert permanents A "Skullclamp" 1)
+  (stop 1 end))
+
+; Thought Vessel: You have no maximum hand size. {T}: Add {C}.
+(test "Thought Vessel: no discard at cleanup with nine cards"
+  (player A (hand "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock")
+    (battlefield "Thought Vessel"))
+  (player B)
+  (assert hand A - 9)
+  (assert graveyard A - 0)
+  (stop 2 precombat-main))
+(test "Thought Vessel: only its controller has no maximum hand size"
+  (player A (hand "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock" "Shock"))
+  (player B (battlefield "Thought Vessel"))
+  (assert hand A - 7)
+  (assert graveyard A - 2)
+  (stop 2 precombat-main))
+(test "Thought Vessel: {T}: Add {C}"
+  (player A (hand "Skullclamp") (battlefield "Thought Vessel"))
+  (player B)
+  (action 1 precombat-main A cast "Skullclamp" ())
+  (assert permanents A "Skullclamp" 1)
+  (stop 1 end))
+
+; Thriving Bluff: enters tapped; choose a color other than red. {T}: Add {R} or the chosen color.
+(test "Thriving Bluff: enters tapped; adds the chosen color or {R}, not a third color"
+  (player A (hand "Thriving Bluff" "Fyndhorn Elves" "Pongify" "Shock"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A land "Thriving Bluff")
+  (choice A "Green")
+  (check 1 precombat-main A (assert tapped "" "Thriving Bluff" yes))
+  (action 3 precombat-main A check "Cast Fyndhorn Elves" yes)
+  (action 3 precombat-main A check "Cast Shock" yes)
+  (action 3 precombat-main A check "Cast Pongify" no)
+  (stop 3 end))
+
+; Utopia Tree: {T}: Add one mana of any color.
+(test "Utopia Tree: adds {U}"
+  (player A (hand "Pongify") (battlefield "Utopia Tree"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{T}" ())
+  (choice A "Blue")
+  (action 1 precombat-main A cast "Pongify" ("Grizzly Bears"))
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert pt A "Utopia Tree" 0 2)
+  (stop 1 end))
+
+; Viashino Branchrider: Kicker {2}{G}. Haste. Kicked: two +1/+1 counters. {2}{R}: +2/+0.
+(test "Viashino Branchrider: kicked, it enters with two counters and attacks at once"
+  (player A (hand "Viashino Branchrider") (battlefield "Mountain" "Mountain" "Mountain" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Viashino Branchrider" ())
+  (choice A yes)
+  (action 1 declare-attackers A attack "Viashino Branchrider")
+  (assert counters "Viashino Branchrider" "+1/+1" 2)
+  (assert life B 17)
+  (stop 1 end))
+(test "Viashino Branchrider: not kicked, no counters"
+  (player A (hand "Viashino Branchrider") (battlefield "Mountain" "Mountain" "Mountain" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Viashino Branchrider" ())
+  (choice A no)
+  (action 1 declare-attackers A attack "Viashino Branchrider")
+  (assert counters "Viashino Branchrider" "+1/+1" 0)
+  (assert life B 19)
+  (assert tapped-count "Mountain" yes 1)
+  (stop 1 end))
+(test "Viashino Branchrider: {2}{R}: +2/+0 until end of turn"
+  (player A (battlefield "Viashino Branchrider" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "{2}{R}" ())
+  (check 1 end A (assert pt A "Viashino Branchrider" 3 1))
+  (assert pt A "Viashino Branchrider" 1 1)
+  (stop 2 precombat-main))
+
+; Viashino Spearhunter: First strike.
+(test "Viashino Spearhunter: first strike kills a 2/2 blocker before it strikes back"
+  (player A (battlefield "Viashino Spearhunter"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Viashino Spearhunter")
+  (action 1 declare-blockers B block "Grizzly Bears" "Viashino Spearhunter")
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents A "Viashino Spearhunter" 1)
+  (assert life B 20)
+  (stop 1 end))
+
+; Vishgraz, the Doomhive: Menace, toxic 1. ETB: three 1/1 Mite tokens with toxic 1 and "can't
+; block". Gets +1/+1 for each poison counter your opponents have.
+(test "Vishgraz, the Doomhive: enters with three Mites"
+  (player A (hand "Vishgraz, the Doomhive")
+    (battlefield "Plains" "Swamp" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Vishgraz, the Doomhive" ())
+  (assert permanents A "Phyrexian Mite" 3)
+  (assert pt A "Phyrexian Mite" 1 1)
+  (assert type "Phyrexian Mite" "artifact" yes)
+  (assert pt A "Vishgraz, the Doomhive" 3 3)
+  (stop 1 end))
+(test "Vishgraz, the Doomhive: toxic 1 gives a poison counter and +1/+1"
+  (player A (battlefield "Vishgraz, the Doomhive"))
+  (player B)
+  (action 1 declare-attackers A attack "Vishgraz, the Doomhive")
+  (assert life B 17)
+  (assert pt A "Vishgraz, the Doomhive" 4 4)
+  (stop 1 end))
+(test "Vishgraz, the Doomhive: the Mites can't block; their poison counters on two opponents add up"
+  (player A (hand "Vishgraz, the Doomhive")
+    (battlefield "Plains" "Swamp" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C)
+  (action 1 precombat-main A cast "Vishgraz, the Doomhive" ())
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (action 2 declare-blockers A block "Phyrexian Mite" "Grizzly Bears")
+  (check 2 end B (assert life A 18))
+  (action 4 declare-attackers A attack "Phyrexian Mite" B)
+  (action 4 declare-attackers A attack "Phyrexian Mite" C)
+  (assert pt A "Vishgraz, the Doomhive" 5 5)
+  (assert life B 19)
+  (assert life C 19)
+  (stop 4 end))
+
+; Waking Nightmare: Target player discards two cards.
+(test "Waking Nightmare: the target player chooses the two cards"
+  (player A (hand "Waking Nightmare") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Forest" "Island" "Shock"))
+  (action 1 precombat-main A cast "Waking Nightmare" ((player B)))
+  (choice B "Forest")
+  (choice B "Island")
+  (assert hand B "Shock" 1)
+  (assert hand B - 1)
+  (assert graveyard B - 2)
+  (stop 1 end))
+(test "Waking Nightmare: with one card, that card is discarded"
+  (player A (hand "Waking Nightmare") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Shock"))
+  (action 1 precombat-main A cast "Waking Nightmare" ((player B)))
+  (assert hand B - 0)
+  (assert graveyard B "Shock" 1)
+  (stop 1 end))

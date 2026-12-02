@@ -1,0 +1,8 @@
+(card "Deathcoil Wurm"
+  (oracle-id "48408f60-56bc-402f-ba19-c9dc53836765")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 7 6)
+  ; You may have this creature assign its combat damage as though it weren't blocked.
+  (static (affect this (assign-as-though-unblocked))))

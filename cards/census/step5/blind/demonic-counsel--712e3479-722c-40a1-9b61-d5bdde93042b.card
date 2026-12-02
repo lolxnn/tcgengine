@@ -1,0 +1,16 @@
+(card "Demonic Counsel"
+  (oracle-id "712e3479-722c-40a1-9b61-d5bdde93042b")
+  (cost {1}{B})
+  (types sorcery)
+  ; Search your library for a Demon card, reveal it, put it into your hand, then shuffle.
+  ; Delirium — If there are four or more card types among cards in your graveyard, instead search your library for any card, put it into your hand, then shuffle.
+  ; (Ruling: with delirium the card isn't revealed.)
+  (spell
+    (if (>= (card-types-among (cards-in you graveyard)) 4)
+      (search c you library any 1)
+      (move c :to hand)
+      (shuffle you)
+      :else (search d you library (subtype demon) 1)
+      (reveal d)
+      (move d :to hand)
+      (shuffle you))))

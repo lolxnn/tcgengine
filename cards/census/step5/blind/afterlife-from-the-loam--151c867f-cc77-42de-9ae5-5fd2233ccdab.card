@@ -1,0 +1,11 @@
+(card "Afterlife from the Loam"
+  (oracle-id "151c867f-cc77-42de-9ae5-5fd2233ccdab")
+  (cost {5}{B}{B}{B})
+  (types sorcery)
+  ; Delve
+  (keyword delve)
+  ; For each player, choose up to one target creature card in that player's graveyard. Put those cards onto the battlefield under your control. They're Zombies in addition to their other types.
+  (spell
+    (target ts (cards-in (players) graveyard creature) :up-to (count (players)) :one-each owner)
+    (as returned (move ts :to battlefield :under you))
+    (effect :forever (affect returned (add-subtypes zombie)))))

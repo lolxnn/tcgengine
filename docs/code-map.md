@@ -56,7 +56,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 - **`src/main.rs`** (647 lines): `tcg pool | run | bench`
   - fns: `raw_mismatches`, `flag`, `main`
-- **`src/verify.rs`** (813 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
+- **`src/verify.rs`** (830 lines): `tcg verify`: the per-card verification record, `cards/verify/` (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md`, decided 2026-12-02; …
   - types: `Row`, `Ctx`
   - fns: `col`, `invalid`, `read_record`, `latest`, `field`, `write_run`, `today`, `git`, `new`, `compile`, `hash`, `row`, `card_files`, `corpus`, `about`, `stem`, `names`, `add`, `opt`, `positional`, `main`, `record`, `gate_now`, `gate`, `subject`, `changed_rows`, `scenarios`, `strings`, `xmage`, `variants`, `stale`
 

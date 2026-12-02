@@ -1,0 +1,9 @@
+(card "Jetmir's Garden"
+  (oracle-id "f5896356-5744-4f7e-a4e5-1cc36dde5958")
+  (types land)
+  (subtypes mountain forest plains)
+  ; ({T}: Add {R}, {G}, or {W}.)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; Cycling {3} ({3}, Discard this card: Draw a card.)
+  (keyword cycling {3}))

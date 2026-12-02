@@ -1,0 +1,16 @@
+(card "Localized Destruction"
+  (oracle-id "810e1371-e028-47e7-b97e-a627a35932e0")
+  (cost {3}{W}{W})
+  (types sorcery)
+  ; You get {E} (an energy counter), then you may pay one or more {E}. If you do, each creature you control with power equal to the amount of {E} paid this way gains indestructible until end of turn.
+  ; ("One or more": choosing 0 is not paying.)
+  ; Destroy all creatures.
+  (spell
+    (put-counters you energy 1)
+    (choose-number n :by you :max (counters you energy))
+    (if (>= n 1)
+      (pay (cost (pay-energy n)) :by you)
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you) (power = n)))
+          (add-ability (keyword indestructible)))))
+    (destroy (permanents creature))))

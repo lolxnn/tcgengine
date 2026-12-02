@@ -1,0 +1,10 @@
+(card "Ride's End"
+  (oracle-id "89e209f3-c474-453f-9659-ccebfc88bc0f")
+  (cost {4}{W})
+  (types instant)
+  ; This spell costs {3} less to cast if it targets a tapped permanent.
+  (static :zone stack (cost-reduction (and (is this) (targets tapped)) 3))
+  ; Exile target creature or Vehicle.
+  (spell
+    (target t (permanents (or creature (subtype vehicle))))
+    (exile t)))

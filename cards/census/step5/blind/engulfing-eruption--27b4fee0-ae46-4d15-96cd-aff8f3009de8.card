@@ -1,0 +1,8 @@
+(card "Engulfing Eruption"
+  (oracle-id "27b4fee0-ae46-4d15-96cd-aff8f3009de8")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Engulfing Eruption deals 5 damage to target creature.
+  (spell
+    (target t (permanents creature))
+    (damage this 5 t)))

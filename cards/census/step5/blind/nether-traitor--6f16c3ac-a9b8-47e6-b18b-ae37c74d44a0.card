@@ -1,0 +1,14 @@
+(card "Nether Traitor"
+  (oracle-id "6f16c3ac-a9b8-47e6-b18b-ae37c74d44a0")
+  (cost {B}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; Whenever another creature is put into your graveyard from the battlefield, you may pay {B}. If you do, return this card from your graveyard to the battlefield.
+  (triggered (dies _ (and creature (owned-by you) other)) :zone graveyard
+    (as paid (pay (cost {B}) :by you :optional))
+    (if paid (move this :to battlefield))))

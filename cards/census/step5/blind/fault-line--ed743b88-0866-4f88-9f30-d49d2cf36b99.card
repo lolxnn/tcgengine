@@ -1,0 +1,9 @@
+(card "Fault Line"
+  (oracle-id "ed743b88-0866-4f88-9f30-d49d2cf36b99")
+  (cost {X}{R}{R})
+  (types instant)
+  ; Fault Line deals X damage to each creature without flying and each player.
+  (spell
+    (together
+      (for-each c (permanents (and creature (not (has flying)))) (damage this x c))
+      (for-each p (players) (damage this x p)))))

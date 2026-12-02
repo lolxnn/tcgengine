@@ -1,0 +1,10 @@
+(card "Cytoshape"
+  (oracle-id "14221c18-7801-49c9-a2c8-53b8c5181d63")
+  (cost {1}{G}{U})
+  (types instant)
+  ; Choose a nonlegendary creature on the battlefield. Target creature becomes a copy of that creature until end of turn.
+  ; (Only the target is chosen on casting; the creature copied is chosen on resolution: rulings.)
+  (spell
+    (target t creature-permanent)
+    (choose c (permanents (and creature (not (supertype legendary)))) :by you)
+    (effect :end-of-turn (affect t (copy-of c)))))

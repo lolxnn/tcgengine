@@ -1,0 +1,10 @@
+(card "Blightwidow"
+  (oracle-id "282003f4-862a-4f80-8f45-e470fc0fe2fe")
+  (cost {3}{G})
+  (types creature)
+  (subtypes phyrexian spider)
+  (pt 2 4)
+  ; Reach
+  (keyword reach)
+  ; Infect
+  (keyword infect))

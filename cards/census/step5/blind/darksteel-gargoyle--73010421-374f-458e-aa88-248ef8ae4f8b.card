@@ -1,0 +1,10 @@
+(card "Darksteel Gargoyle"
+  (oracle-id "73010421-374f-458e-aa88-248ef8ae4f8b")
+  (cost {7})
+  (types artifact creature)
+  (subtypes gargoyle)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Indestructible
+  (keyword indestructible))

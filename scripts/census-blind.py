@@ -4,7 +4,7 @@ comparison of blind conversions with the cards (standard library only; cards/cen
 second run's searches over cards/oracle showed it the first conversions it was meant to check)
 
     scripts/census-blind.py BATCH STEMS_FILE     writes target/census-blind/BATCH/oracle/
-    scripts/census-blind.py --compare [--list] [--record [--batch B]] DIR...
+    scripts/census-blind.py --compare [--list] [--record [--batch B] [--tokens T]] DIR...
                                                  compares each blind DIR/*.card with cards/oracle
 
 STEMS_FILE lists the batch's stems, one per line. The copy holds every other cards/oracle/*.card
@@ -19,7 +19,8 @@ equal | differs | refused (which side) | no-original, then the file. Needs targe
 
 --record: also writes the pairs to the verification record (cards/verify/, `tcg verify record --check
 blind`): equal, differs (not judged: a reviewer's verdict is a later row), blind-refused (the blind file
-doesn't compile); the ref is the blind file, the batch --batch B or the blind file's folder. A pair whose
+doesn't compile); the ref is the blind file, the batch --batch B or the blind file's folder, the tokens
+--tokens T (per card, `~N` an estimate; `-` without it). A pair whose
 original doesn't compile or is gone is left out and named.
 """
 import concurrent.futures, hashlib, os, shutil, subprocess, sys, tempfile
@@ -57,7 +58,7 @@ def ir(path, normal):
     return out if out.startswith('CardDef') else None
 
 
-def record(rows, batch):
+def record(rows, batch, tokens='-'):
     """Write the compared pairs as blind rows of the verification record, in one run file."""
     lines, left = [], []
     for status, _, blind in rows:
@@ -69,7 +70,7 @@ def record(rows, batch):
             continue
         note = 'the blind file is refused by the compiler now' if result == 'blind-refused' else '-'
         b = batch or os.path.basename(os.path.dirname(blind))
-        lines.append('\t'.join([orig, result, '-', '-', b, rel, note]))
+        lines.append('\t'.join([orig, result, '-', tokens, b, rel, note]))
     if not lines:
         print('nothing to record')
         return
@@ -84,7 +85,7 @@ def record(rows, batch):
         print(f'not recorded: {l}')
 
 
-def compare(dirs, show, rec=False, batch=None):
+def compare(dirs, show, rec=False, batch=None, tokens='-'):
     if not os.path.exists(TCG):
         sys.exit('build it first: cargo build --release -p tcg-cli')
     pairs = {}
@@ -118,22 +119,23 @@ def compare(dirs, show, rec=False, batch=None):
           f'{sum(raw for _, raw, _ in rows)}, equal in normal form {counts.get("equal", 0)}; ' +
           ', '.join(f'{k} {v}' for k, v in sorted(counts.items()) if k not in ('equal',)))
     if rec:
-        record(rows, batch)
+        record(rows, batch, tokens)
 
 
 def main():
     args = sys.argv[1:]
     if args[:1] == ['--compare']:
         show = '--list' in args
-        batch = None
-        if '--batch' in args:
-            i = args.index('--batch')
-            batch = args[i + 1]
-            del args[i:i + 2]
+        opts = {'--batch': None, '--tokens': '-'}
+        for k in opts:
+            if k in args:
+                i = args.index(k)
+                opts[k] = args[i + 1]
+                del args[i:i + 2]
         dirs = [a for a in args[1:] if a not in ('--list', '--record')]
         if not dirs:
             sys.exit(__doc__)
-        compare(dirs, show, '--record' in args, batch)
+        compare(dirs, show, '--record' in args, opts['--batch'], opts['--tokens'])
     elif len(args) == 2:
         copy(*args)
     else:

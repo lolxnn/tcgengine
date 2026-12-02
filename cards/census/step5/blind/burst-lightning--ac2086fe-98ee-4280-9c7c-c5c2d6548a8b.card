@@ -1,0 +1,10 @@
+(card "Burst Lightning"
+  (oracle-id "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b")
+  (cost {R})
+  (types instant)
+  ; Kicker {4}
+  (keyword kicker {4})
+  ; Burst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.
+  (spell
+    (target t any-target)
+    (if (kicked) (damage this 4 t) :else (damage this 2 t))))

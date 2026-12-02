@@ -1,0 +1,7 @@
+(card "Black Lotus"
+  (oracle-id "5089ec1a-f881-4d55-af14-5d996171203b")
+  (cost {0})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Add three mana of any one color.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (add-mana you (one-of W U B R G) :times 3)))
