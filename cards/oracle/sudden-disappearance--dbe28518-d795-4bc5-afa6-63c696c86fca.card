@@ -6,4 +6,4 @@
   (spell
     (target p (players))
     (as e (exile (permanents (and (not land) (controlled-by p)))))
-    (delayed (step-begins end) :once (move e :to battlefield))))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

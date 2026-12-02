@@ -12,4 +12,4 @@
     (target t creature-permanent)
     (exile-linked t))
   ; When this enchantment leaves the battlefield, each player returns to the battlefield all cards they own exiled with it.
-  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

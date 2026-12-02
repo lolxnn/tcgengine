@@ -1064,7 +1064,7 @@ fn once_each_turn() {
         .to_string()
         + &instant("Sip", "(gain-life you 1)")
         + &instant("Both", "(together (for-each p (players) (gain-life p 1)))")
-        + &instant("Blink", "(as e (exile (permanents artifact))) (move e :to battlefield)")
+        + &instant("Blink", "(as e (exile (permanents artifact))) (move e :to battlefield :under owner)")
         + &steal();
     let mut d = two(
         &src,
@@ -2113,13 +2113,34 @@ fn a_move_under_its_owner_returns_a_stolen_permanent_to_its_owner() {
     assert_eq!(d.game.chars(back).unwrap().controller, P1, "under its owner's control");
 }
 
+/// "Return those cards to the battlefield under their owners' control": `:under owner` puts each
+/// card of a set under its own owner, all at once; three players.
+/// CR: 110.2a, 108.3, 400.7
+#[test]
+fn a_move_under_owner_returns_each_card_of_a_set_to_its_owner() {
+    let src =
+        steal() + &instant("Scatter", "(as e (exile (permanents creature))) (move e :to battlefield :under owner)");
+    let mut d = many(
+        &src,
+        vec![
+            side(vec!["Elite Vanguard"], vec!["Test Steal", "Test Scatter"]),
+            side(vec!["Runeclaw Bear"], vec![]),
+            Spec::default(),
+        ],
+    );
+    let bear = perm(&d, "Runeclaw Bear");
+    cast(&mut d, P0, "Test Steal", &[obj(bear)]);
+    cast(&mut d, P0, "Test Scatter", &[]);
+    for (n, owner) in [("Runeclaw Bear", P1), ("Elite Vanguard", P0)] {
+        assert_eq!(d.game.chars(perm(&d, n)).unwrap().controller, owner, "{n}");
+    }
+}
+
 /// A move onto the battlefield that names no controller: the card enters under the control of the
 /// player the effect instructs to put it there, the spell's controller (110.2a, 608.2c), not its
 /// owner; three players.
 /// CR: 110.2a, 608.2c
 #[test]
-#[ignore = "a bare move onto the battlefield still compiles to the kernel's owner default: the compiler's \
-            `:under you` waits for a per-object owner form (docs/reports/2026-12-02-bare-move-110-2a.md)"]
 fn a_bare_move_onto_the_battlefield_is_under_the_spells_controller() {
     let src = instant("Raise", "(target t (cards-in (players) graveyard creature)) (move t :to battlefield)");
     let mut d = many(

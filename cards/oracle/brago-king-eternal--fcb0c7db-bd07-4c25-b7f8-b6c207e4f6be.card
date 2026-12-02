@@ -11,4 +11,4 @@
   (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (target t (permanents (and (not land) (controlled-by you))) :any-number)
     (as e (exile t))
-    (move e :to battlefield)))
+    (move e :to battlefield :under owner)))

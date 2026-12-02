@@ -9,4 +9,4 @@
       (for-each p (players)
         (choose-creature-type ct :by p)
         (yield (cards-in (players) graveyard (and creature (subtype-value ct))))))
-    (move (objects graveyard (is found)) :to battlefield)))
+    (move (objects graveyard (is found)) :to battlefield :under owner)))

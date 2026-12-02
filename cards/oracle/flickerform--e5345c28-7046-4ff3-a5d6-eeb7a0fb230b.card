@@ -14,4 +14,5 @@
     (let back (new-object c))
     (delayed (step-begins end) :once
       (as r (move back :to battlefield :under (owner-of back)))
-      (if (> (count r) 0) (move (objects exile (is ex)) :to battlefield :attached-to r)))))
+      (if (> (count r) 0)
+        (move (objects exile (is ex)) :to battlefield :under owner :attached-to r)))))

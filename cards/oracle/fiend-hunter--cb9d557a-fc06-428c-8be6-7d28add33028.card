@@ -9,4 +9,4 @@
     (target t (permanents (and creature other)))
     (may :by you (exile-linked t)))
   ; When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.
-  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

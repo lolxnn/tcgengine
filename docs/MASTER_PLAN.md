@@ -27,11 +27,10 @@ over 17 set aside), 10 blocked (3 new gap rows); blind 15: 12 equal, 2 equivalen
 back face sacrificed with its last chapter on the stack, 704.5s; "can't pay life or sacrifice for costs"
 applied to payments while resolving, 118.12); ≈12.9k tokens per card written (batch 1
 ≈13.7k), ≈2 tool calls per card converted; **lean pipeline kept**. Open from it: the bare-move-to-battlefield
-default (owner, where 110.2a says the effect's player): **part done 2026-12-02**
-(`docs/reports/2026-12-02-bare-move-110-2a.md`): 48 cards and persist/undying now name the controller
-(`:under (owner-of X)` or the bound player); the compiler's `:under you` default **waits for the owner's
-choice of a per-object owner form** (25 cards move sets of cards with different owners; the default alone
-breaks 8 XMage tests); and the `(objects ZONE (is NAME))` audit |
+default (owner, where 110.2a says the effect's player): **done 2026-12-02**
+(`docs/reports/2026-12-02-bare-move-110-2a.md`): a bare move onto the battlefield compiles to `:under you`;
+`:under owner` (the owner's choice) is each object's own owner; 75 cards and persist/undying name the
+controller; XMage unchanged at 1,448; and the `(objects ZONE (is NAME))` audit |
 
 ## Starting a session on this plan
 

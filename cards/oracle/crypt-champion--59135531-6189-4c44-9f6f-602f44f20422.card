@@ -13,6 +13,6 @@
       (for-each q (players)
         (choose c (cards-in q graveyard (and creature (mana-value <= 3))) :by q)
         (yield c)))
-    (move returned :to battlefield))
+    (move returned :to battlefield :under owner))
   ; When this creature enters, sacrifice it unless {R} was spent to cast it.
   (triggered (enters _ (is this)) (if (< (mana-spent this red) 1) (sacrifice this))))

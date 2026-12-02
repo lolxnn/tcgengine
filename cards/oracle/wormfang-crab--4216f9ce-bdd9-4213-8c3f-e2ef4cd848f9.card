@@ -12,4 +12,4 @@
     (choose c (permanents (and (controlled-by you) other)) :by o)
     (exile-linked c))
   ; When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.
-  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

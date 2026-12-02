@@ -7,4 +7,4 @@
   (triggered (enters _ (is this))
     (target t (permanents (and (not land) other)))
     (exile-linked t))
-  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

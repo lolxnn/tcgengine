@@ -12,6 +12,6 @@
     (delayed (step-begins end-of-combat) :once
       (choose s (permanents (and creature (is (saddlers this)))) :by you :up-to 1)
       (as e (exile (union (permanents (is this)) s)))
-      (move e :to battlefield)))
+      (move e :to battlefield :under owner)))
   ; Saddle 1
   (keyword saddle 1))

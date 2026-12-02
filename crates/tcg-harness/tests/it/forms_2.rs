@@ -405,7 +405,7 @@ fn move_attacking_chosen_for_each() {
 fn move_attacking_several_owners() {
     let mut d = game(
         r#"(card "Test Horn" (cost {0}) (types creature) (pt 1 1)
-  (triggered (attacks _ (is this)) (move (objects graveyard creature) :to battlefield :attacking)))
+  (triggered (attacks _ (is this)) (move (objects graveyard creature) :to battlefield :under owner :attacking)))
 (card "Test Ox" (cost {0}) (types creature) (pt 5 5))
 (card "Test Elk" (cost {0}) (types creature) (pt 4 4))"#,
         vec![

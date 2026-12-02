@@ -9,4 +9,4 @@
   (chapter 2 (target t (permanents (and creature (controlled-by you))))
     (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword flying)))))
   ; III — Return the exiled card to the battlefield under its owner's control.
-  (chapter 3 (move (linked) :to battlefield)))
+  (chapter 3 (move (linked) :to battlefield :under owner)))

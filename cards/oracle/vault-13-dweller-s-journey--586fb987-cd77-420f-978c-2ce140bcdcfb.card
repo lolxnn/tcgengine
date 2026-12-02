@@ -13,5 +13,5 @@
   (chapter 2 (gain-life you 2) (scry you 2))
   ; III — Return two cards exiled with this Saga to the battlefield under their owners' control and put the rest on the bottom of their owners' libraries.
   (chapter 3 (choose two (linked) :by you :count 2)
-    (move two :to battlefield)
+    (move two :to battlefield :under owner)
     (move (objects exile (and (is (linked)) (not (is two)))) :to library :position bottom)))

@@ -7,5 +7,5 @@
   (spell
     (target t (permanents (and creature (controlled-by you))) :up-to 2)
     (as e (exile t))
-    (move e :to battlefield)
+    (move e :to battlefield :under owner)
     (draw you 1)))

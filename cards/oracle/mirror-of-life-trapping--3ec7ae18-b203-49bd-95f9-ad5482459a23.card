@@ -10,4 +10,4 @@
     (as e (exile-linked x))
     (move (objects exile
         (and (is (linked)) (not (is e)) (or artifact creature enchantment land planeswalker battle)))
-      :to battlefield)))
+      :to battlefield :under owner)))

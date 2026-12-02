@@ -10,4 +10,4 @@
       (for-each q (players)
         (choose c (cards-in q hand (or artifact creature enchantment land)) :by q :up-to 1)
         (yield c)))
-    (move chosen :to battlefield)))
+    (move chosen :to battlefield :under owner)))

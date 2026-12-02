@@ -9,4 +9,4 @@
   (triggered (enters _ (is this))
     (target t (permanents (or artifact enchantment)))
     (may :by you (exile-linked t)))
-  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield)))
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

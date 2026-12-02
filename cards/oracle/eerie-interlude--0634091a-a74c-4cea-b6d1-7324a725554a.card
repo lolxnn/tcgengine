@@ -6,4 +6,4 @@
   (spell
     (target t (permanents (and creature (controlled-by you))) :any-number)
     (as e (exile t))
-    (delayed (step-begins end) :once (move e :to battlefield))))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

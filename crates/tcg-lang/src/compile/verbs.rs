@@ -47,7 +47,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
     Ok(match head {
         //: (move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET]
         //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile])
-        //: Every zone change (400.7). Onto the battlefield: tapped (110.5b), attacking (508.4; `:attacking` and
+        //: Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the
+        //: player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its
+        //: own owner's control ("under its owner's control", "under their owners' control", also "each player
+        //: puts their own cards"), one object or a set, all at once; tapped (110.5b), attacking (508.4; `:attacking` and
         //: `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
         //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library,
         //: `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the
@@ -86,12 +89,18 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     _ => return err(v, ":position top, bottom, or N >= 2 (Nth from the top of a library)"),
                 },
             };
+            // 110.2a: onto the battlefield under the control of the player the effect instructs to put
+            // it there: with no `:under`, the ability's controller (`you`). The kernel's own default (the
+            // owner) is for rule-driven moves (610.3c), not for a card's move; `:under owner` asks for it
+            // ("under its owner's control"): each object under its own owner, the IR's `None`.
             let under = match named.get("under").copied().flatten() {
+                Some(p) if p.atom() == Some("owner") => None,
                 Some(p) => {
                     let (e, t) = expr(p, cx)?;
                     expect(p, t, &[Ty::Player], "a player")?;
                     Some(e)
                 }
+                None if to == ZoneName::Battlefield => Some(Expr::You),
                 None => None,
             };
             let cause = match named.get("cause").copied().flatten() {

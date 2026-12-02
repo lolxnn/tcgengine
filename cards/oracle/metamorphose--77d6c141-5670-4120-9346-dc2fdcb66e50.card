@@ -8,4 +8,4 @@
     (let o (controller-of t))
     (move t :to library)
     (choose c (cards-in o hand (or artifact creature enchantment land)) :by o :up-to 1)
-    (move c :to battlefield)))
+    (move c :to battlefield :under o)))

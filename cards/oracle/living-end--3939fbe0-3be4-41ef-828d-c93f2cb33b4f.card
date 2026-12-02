@@ -8,4 +8,4 @@
   (spell
     (as ex (together (for-each p (players) (exile (cards-in p graveyard creature)))))
     (each-player p (sacrifice (permanents (and creature (controlled-by p)))))
-    (move ex :to battlefield)))
+    (move ex :to battlefield :under owner)))

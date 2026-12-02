@@ -14,4 +14,4 @@
           (replace (enters _ (and (is c) creature)) (modify (with-counters +1/+1 1))))
         (effect (:next-time)
           (replace (enters _ (and (is c) planeswalker)) (modify (with-counters loyalty 1)))))
-      (move e :to battlefield))))
+      (move e :to battlefield :under owner))))

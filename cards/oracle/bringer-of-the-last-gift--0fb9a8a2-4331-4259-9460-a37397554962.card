@@ -12,4 +12,4 @@
   ; any zone.)
   (triggered (enters _ (and (is this) (not token)) :from stack)
     (as d (sacrifice (permanents (and creature other))))
-    (move (cards-in (players) graveyard (and creature (not (is d)))) :to battlefield)))
+    (move (cards-in (players) graveyard (and creature (not (is d)))) :to battlefield :under owner)))
