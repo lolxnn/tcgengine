@@ -17,6 +17,18 @@ impl Game {
         {
             let joined = f.joined.take();
             let v = self.capture(kind, log_from, &of, joined);
+            // 400.7j: an effect finds what it moved to a public zone; checked mode flags a capture
+            // in a hidden zone for judgement (step 6, invariant 4).
+            if matches!(kind, Capture::Moved) && self.state.checked() {
+                let source = self
+                    .state
+                    .object(f.ctx.this)
+                    .map(|o| o.card)
+                    .or_else(|| self.state.lki(f.ctx.this).map(|l| l.card));
+                for o in v.objects() {
+                    self.state.note_capture(o, source, &self.db);
+                }
+            }
             if let Some(slot) = f.env.get_mut(bind as usize) {
                 *slot = v;
             }

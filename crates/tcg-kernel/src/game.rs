@@ -212,6 +212,7 @@ impl Game {
         if state.object_count() > setup.limits.max_objects {
             return Err(SetupError::TooManyObjects);
         }
+        state.seal_setup();
         let mut game = Game {
             db,
             setup,
@@ -329,7 +330,13 @@ impl Game {
         let next = self.handle(frame, r);
         self.push(next);
         self.run();
+        self.after_action();
         Ok(())
+    }
+
+    /// How many host commands the game has taken (a replay's length).
+    pub(crate) fn commands_len(&self) -> usize {
+        self.commands.len()
     }
 
     /// 104.3a: a player may concede at any time. Applied outside replacement and `Forbid`
@@ -349,6 +356,7 @@ impl Game {
         self.apply_events(alloc::vec![(Cause::Procedure, loss, None)]);
         if self.state.outcome().is_some() {
             self.pending = None;
+            self.after_action();
             return Ok(());
         }
         // What leaving caused is carried out before play goes on: returns (610.3), then, as a
@@ -366,6 +374,7 @@ impl Game {
             }
             self.run();
         }
+        self.after_action();
         Ok(())
     }
 

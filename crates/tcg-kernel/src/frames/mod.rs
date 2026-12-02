@@ -65,8 +65,12 @@ pub(crate) enum Frame {
         passes: u8,
         sba: bool,
     },
-    /// 704.3: state-based actions until none apply.
-    Sba,
+    /// 704.3: state-based actions until none apply. `proposed`: the log's length when the last
+    /// pass proposed its actions; if the log hasn't grown since, none was performed (all were
+    /// replaced or forbidden into nothing) and the check is complete.
+    Sba {
+        proposed: Option<usize>,
+    },
     /// 704.5j: the controller keeps one of these legendary permanents.
     Legend {
         from: Vec<ObjectId>,
@@ -222,7 +226,7 @@ impl Game {
                 }
                 if sba {
                     // 117.5: state-based actions before a player receives priority.
-                    Next::Call(Frame::Priority { player, passes, sba: false }, Frame::Sba)
+                    Next::Call(Frame::Priority { player, passes, sba: false }, Frame::Sba { proposed: None })
                 } else if !self.state.triggers().is_empty() {
                     // 603.3: triggered abilities go on the stack before a player receives priority;
                     // then state-based actions are checked again (117.5).
@@ -236,8 +240,8 @@ impl Game {
             }
             // 903.9a, 704.6d: a commander put into a graveyard or exile since the last check: its
             // owner may put it into the command zone (a state-based action with a choice).
-            Frame::Sba if let Some(object) = self.state.commander_returns().first().copied() => {
-                Next::Call(Frame::Sba, Frame::CommandReturn { object })
+            Frame::Sba { .. } if let Some(object) = self.state.commander_returns().first().copied() => {
+                Next::Call(Frame::Sba { proposed: None }, Frame::CommandReturn { object })
             }
             Frame::CommandReturn { object } => {
                 let owner = self.state.commander_of(object).expect("a commander");
@@ -248,9 +252,9 @@ impl Game {
                 )
             }
             // 704.5j: the legend rule needs the controller's choice.
-            Frame::Sba if self.legend_violation().is_some() => {
+            Frame::Sba { .. } if self.legend_violation().is_some() => {
                 let (_, from) = self.legend_violation().expect("violation");
-                Next::Call(Frame::Sba, Frame::Legend { from })
+                Next::Call(Frame::Sba { proposed: None }, Frame::Legend { from })
             }
             Frame::Legend { from } => {
                 let controller = self.controller(from[0]);
@@ -262,13 +266,27 @@ impl Game {
                 };
                 Next::Ask(Frame::Legend { from }, controller, kind)
             }
-            Frame::Sba => match self.sba_events() {
-                // 603.8: with no state-based action left, state triggers.
-                events if events.is_empty() => match self.state_triggers() {
-                    t if t.is_empty() => Next::Pop,
-                    t => Next::Then(propose(Cause::Procedure, t)),
-                },
-                events => Next::Call(Frame::Sba, Frame::Propose(Box::new(ProposeFrame::mixed(events, None)))),
+            Frame::Sba { proposed } => match self.sba_events() {
+                // 603.8: with no state-based action left, state triggers. 704.3: also when the
+                // last pass performed none of the actions it found (each replaced or forbidden
+                // into nothing: a creature that can't be destroyed with lethal damage): the check
+                // is complete, not repeated forever (found by the step-6 invariant 2b).
+                events if events.is_empty() || proposed == Some(self.state.log().len()) => {
+                    self.sba_done();
+                    match self.state_triggers() {
+                        t if t.is_empty() => Next::Pop,
+                        t => Next::Then(propose(Cause::Procedure, t)),
+                    }
+                }
+                events => {
+                    // Checked mode (step 6, 2b): 704.3 repeats the check only after actions were
+                    // performed.
+                    self.sba_pass(&events);
+                    Next::Call(
+                        Frame::Sba { proposed: Some(self.state.log().len()) },
+                        Frame::Propose(Box::new(ProposeFrame::mixed(events, None))),
+                    )
+                }
             },
             Frame::AttackOptions { declared, at, exert } => self.attack_options(declared, at, exert),
             Frame::AttackTax { declared, at, exert } => {

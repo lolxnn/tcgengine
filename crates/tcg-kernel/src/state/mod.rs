@@ -21,6 +21,7 @@ use crate::value::Value;
 
 mod access;
 mod apply;
+mod check;
 mod encode;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -580,4 +581,7 @@ pub(crate) struct State {
     /// Physical cards that entered a public zone inside the open scopes (734 doesn't un-reveal).
     revealed: Vec<u32>,
     limits: Limits,
+    /// Runtime invariants (step 6, `crate::invariants`): checked mode's switch and findings. Not
+    /// part of the rules state (not encoded, hashed or rolled back).
+    checks: check::Checks,
 }

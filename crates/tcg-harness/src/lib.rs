@@ -395,7 +395,27 @@ pub fn par_seeds_on<T: Send>(jobs: usize, seeds: std::ops::Range<u64>, f: impl F
             .iter()
             .map(|c| {
                 let f = &f;
-                s.spawn(move || c.iter().map(|&seed| (seed, f(seed))).collect::<Vec<_>>())
+                s.spawn(move || {
+                    c.iter()
+                        .map(|&seed| {
+                            // A panic names its seed (a kernel invariant's message doesn't know it).
+                            match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(seed))) {
+                                Ok(t) => (seed, t),
+                                Err(e) => {
+                                    let msg = e
+                                        .downcast_ref::<String>()
+                                        .cloned()
+                                        .or_else(|| e.downcast_ref::<&str>().map(|s| s.to_string()))
+                                        .unwrap_or_default();
+                                    if msg.starts_with("seed ") {
+                                        std::panic::resume_unwind(e)
+                                    }
+                                    panic!("seed {seed}: {msg}")
+                                }
+                            }
+                        })
+                        .collect::<Vec<_>>()
+                })
             })
             .collect();
         handles.into_iter().flat_map(|h| h.join().unwrap_or_else(|e| std::panic::resume_unwind(e))).collect()
@@ -434,6 +454,8 @@ impl Driver {
     /// Start a scenario: P0 plays first, both keep their hands.
     pub fn start(db: Arc<CardDb>, setup: Setup) -> Driver {
         let mut d = Driver { game: Game::new(db, setup).expect("scenario setup") };
+        // The runtime invariants after every action (master plan step 6).
+        d.game.set_checked(true);
         while let Some(p) = d.game.pending().cloned() {
             match p.kind {
                 DecisionKind::ChoosePlayer { .. } => d.answer(Response::Player(PlayerId(0))),

@@ -311,7 +311,9 @@ impl Game {
             let new: Vec<ObjectId> = old
                 .iter()
                 .filter_map(|&o| {
-                    self.state.successor(o).filter(|n| self.state.object(*n).is_some_and(|x| x.zone.is_public()))
+                    self.state
+                        .follow(o, crate::invariants::Why::CostMoved)
+                        .filter(|n| self.state.object(*n).is_some_and(|x| x.zone.is_public()))
                 })
                 .collect();
             if new.len() == old.len() {

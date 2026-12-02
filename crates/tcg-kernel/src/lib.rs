@@ -24,6 +24,7 @@ mod frames;
 mod game;
 mod ids;
 mod interp;
+mod invariants;
 mod protocol;
 mod replace;
 mod setup;
@@ -40,6 +41,7 @@ pub use db::{CardDb, CardId, DbError};
 pub use event::{Cause, DamageTarget, Event, EventEnv, LogEntry, LossReason, Position, Visibility};
 pub use game::{Command, CommanderInfo, DecisionContext, Game, Replay, ReplayError};
 pub use ids::{BatchId, DecisionId, EventId, ObjectId, PlayerId, PlayerSet};
+pub use invariants::Violation;
 pub use protocol::{
     Audience, DecisionKind, DeclareKind, ManaAbility, Outcome, Pending, Reason, Response, RulesError, TargetChoice,
     TriggerOrigin,

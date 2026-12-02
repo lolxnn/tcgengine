@@ -97,6 +97,7 @@ impl State {
             scopes: Vec::new(),
             revealed: Vec::new(),
             limits,
+            checks: check::Checks::default(),
         }
     }
 
@@ -202,23 +203,29 @@ impl State {
         &self.core.triggers
     }
 
+    /// 400.7: the object `id` became by its zone change this turn (live or not).
+    pub(super) fn hop(&self, id: ObjectId) -> Option<ObjectId> {
+        self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b)
+    }
+
     /// 400.7: the object `id` became by its most recent zone change, if that object still exists (in
-    /// any zone: an effect finds it only in a public one, 400.7e, 400.7j).
-    pub fn successor(&self, id: ObjectId) -> Option<ObjectId> {
-        self.core.successors.iter().rev().find(|(a, _)| *a == id).map(|(_, b)| *b).filter(|b| self.object(*b).is_some())
+    /// any zone: an effect finds it only in a public one, 400.7e, 400.7j). Read only through
+    /// `follow`, which states why (step 6, invariant 4).
+    pub(super) fn successor(&self, id: ObjectId) -> Option<ObjectId> {
+        self.hop(id).filter(|b| self.object(*b).is_some())
     }
 
     /// The card an object is, or became through its zone changes (400.7), or was as it last
     /// existed: what a copy of "this object" is made from once it has left (Paradigm's ruling:
-    /// the copy is made even if the card has left exile).
+    /// the copy is made even if the card has left exile; 707.12).
     pub(crate) fn card_of(&self, id: ObjectId) -> Option<crate::db::CardId> {
         let mut cur = id;
         for _ in 0..64 {
             if let Some(o) = self.object(cur) {
                 return Some(o.card);
             }
-            match self.core.successors.iter().rev().find(|(a, _)| *a == cur) {
-                Some((_, b)) => cur = *b,
+            match self.follow_hop(cur, crate::invariants::Why::CardIdentity) {
+                Some(b) => cur = b,
                 None => break,
             }
         }

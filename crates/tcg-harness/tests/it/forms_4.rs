@@ -507,6 +507,22 @@ fn this_turn_tap_and_counters_after_it_died() {
     assert_eq!(worth(&mut d, P0, "Test Probe", &[]), 11);
 }
 
+/// "Counters were put on a tapped creature this turn", after it died: the creature is judged as
+/// it was when the counters were put on it (tapped), not as the card it became in the graveyard
+/// (400.7: a new object, untapped). Found by the step-6 invariant 4 (a follow to the new object
+/// with no reason: the move was in a later batch than the counters); `follow` now enforces
+/// `SameBatch`. Scenarios run checked, so the follow is verified here too.
+/// CR: 608.2i, 400.7, 122.6
+#[test]
+fn this_turn_counters_on_a_creature_that_died_judged_as_it_was() {
+    let src = format!("{TOUCH}\n{}", probe("(this-turn (counters-put _ (and creature tapped)))"));
+    let mut d = start(&src, vec![side(&["Test Bear"], &["Test Touch", "Test Probe", "Test Kill"]), Spec::default()]);
+    let bear = named(&d, "Test Bear");
+    run(&mut d, P0, "Test Touch", &at(bear));
+    run(&mut d, P0, "Test Kill", &at(bear));
+    assert_eq!(worth(&mut d, P0, "Test Probe", &[]), 1);
+}
+
 /// A step that began last turn, of the player whose turn it was.
 /// CR: 608.2i, 102.1
 #[test]

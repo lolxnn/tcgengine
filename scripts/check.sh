@@ -14,6 +14,10 @@
 #                                     with 150 random games, `cargo cr check`, the XMage ratchet
 #                                     (skipped without target/xmage/tests.sx), golden native ==
 #                                     wasm, bench
+#   scripts/check.sh deep [SEEDS]     on demand, in the background: the random games with the
+#                                     runtime invariants on (all of them run checked) at SEEDS
+#                                     seeds (default 1000), and the hidden-zone captures over them
+#                                     printed for judgement (master plan step 6)
 #   scripts/check.sh bench [--save]   decisions/s per core on fixed random games, run side by side
 #                                     on a quarter of the hardware threads (decks from the frozen
 #                                     pool scripts/bench-pool.txt) vs scripts/bench-baseline.txt
@@ -150,6 +154,16 @@ case "${1:-quick}" in
       page
     fi
     echo "  all green"
+    ;;
+  deep)
+    seeds=${2:-1000}
+    step build 300 cargo build -q --release -p tcg-cli
+    # nextest's profile `deep` (.config/nextest.toml) kills a test after 10 minutes, not 1: more
+    # seeds take longer on purpose.
+    step "checked random games ($seeds seeds)" 3000 env TCG_SEEDS="$seeds" cargo nextest run --release \
+      -P deep -p tcg-harness --test it -- properties::random commander::random step6_invariants
+    step "hidden-zone captures ($seeds seeds)" 3000 env TCG_SEEDS="$seeds" cargo nextest run --release \
+      -P deep -p tcg-harness --test it --run-ignored only --no-capture -- step6_invariants::hidden_zone
     ;;
   bench)
     bench "${2:-}" || exit 1

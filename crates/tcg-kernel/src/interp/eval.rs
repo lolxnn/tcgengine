@@ -2,6 +2,7 @@
 //! (projected, or last known information, 608.2h), and whether an object matches a predicate.
 
 use super::*;
+use crate::invariants::Why;
 
 impl Game {
     pub(crate) fn eval(&self, ctx: Ctx, env: &[Value], e: &Expr) -> Value {
@@ -117,11 +118,11 @@ impl Game {
             }
             // 202.1: no mana cost is no value (a spell with none can't be cast for "its mana
             // cost", e.g. with a granted flashback).
-            // A card that has since moved (exiled to pay a cost): the card it became.
+            // A card that has since moved (exiled to pay a cost): the card it became (400.7j).
             Expr::ManaCostOf(o) => ev(o)
                 .objects()
                 .first()
-                .and_then(|&o| cv(o).or_else(|| self.state.successor(o).and_then(cv)))
+                .and_then(|&o| cv(o).or_else(|| self.state.follow(o, Why::CostMoved).and_then(cv)))
                 .and_then(|c| c.mana_cost)
                 .map_or(Value::None, Value::Mana),
             Expr::CanSearch(p) => Value::Players(
@@ -434,7 +435,7 @@ impl Game {
             Expr::NewObject(o) => ev(o)
                 .objects()
                 .first()
-                .and_then(|&id| self.state.successor(id))
+                .and_then(|&id| self.state.follow(id, Why::NewObjectForm))
                 .filter(|&n| self.state.object(n).is_some_and(|x| x.zone.is_public()))
                 .map_or(Value::None, Value::Object),
             Expr::Was(o, p) => Value::Bool(ev(o).objects().first().is_some_and(|&id| {
@@ -877,7 +878,11 @@ impl Game {
                     if self.state.commander_of(x).is_some() {
                         break;
                     }
-                    o = if self.state.object(x).is_none() && hops < 4 { self.state.successor(x) } else { None };
+                    o = if self.state.object(x).is_none() && hops < 4 {
+                        self.state.follow(x, Why::CardIdentity)
+                    } else {
+                        None
+                    };
                     hops += 1;
                 }
                 o.is_some()

@@ -6,3 +6,8 @@ slow-timeout = { period = "15s", terminate-after = 4 }
 fail-fast = false
 status-level = "fail"
 final-status-level = "slow"
+
+# `scripts/check.sh deep`: the random games at many seeds, checked (master plan step 6), take
+# longer on purpose; a stuck one is still killed, after 10 minutes.
+[profile.deep]
+slow-timeout = { period = "60s", terminate-after = 10 }

@@ -45,4 +45,5 @@ mod normal_form;
 mod properties;
 mod scenarios;
 mod step1d;
+mod step6_invariants;
 mod verify_hashes;

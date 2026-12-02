@@ -745,6 +745,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         Ok(g) => g,
         Err(e) => return Outcome::Error(format!("setup: {e:?}")),
     };
+    // The runtime invariants after every action (master plan step 6): a violation is an error.
+    g.set_checked(true);
     let mut fails: Vec<String> = Vec::new();
     let mut casting: VecDeque<Tgt> = VecDeque::new();
     let mut buf: Vec<Response> = Vec::new();

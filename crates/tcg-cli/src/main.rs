@@ -23,7 +23,10 @@ usage:
   tcg set NAME                     a set's status: writes cards/sets/NAME.md
   tcg bundle                       write web/src/lib/assets/pool.bundle (the simulator's card pool)
   tcg replay FILE                  replay a simulator replay file; print the final state (JSON)
-  tcg run [--seed N] [--log]       play one random game; --log prints the omniscient event log
+  tcg run [--seed N] [--stream S] [--log] [--checked]
+                                   play one random game; --log prints the omniscient event log;
+                                   --checked checks the runtime invariants after every action;
+                                   --stream: the agent's random stream (property tests: 3)
   tcg bench [--games N] [--pool F] random games per second and decisions per second (--pool:
                                    decks from the card names in F only)
   tcg xmage [--only S] [--show]    run XMage's card tests translated by scripts/xmage-import.py
@@ -551,9 +554,15 @@ fn main() -> ExitCode {
         }
         Some("run") => {
             let seed = flag(&args, "--seed").unwrap_or(1);
+            // --stream S: the random agent's stream (the property tests use 3, replays 5).
+            let stream = flag(&args, "--stream").unwrap_or(1);
             let db = db();
             let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).expect("setup");
-            let decisions = play_out(&mut g, &mut Pcg64::new(u128::from(seed), 1));
+            // --checked: the runtime invariants after every action (a violation panics, naming it).
+            if args.iter().any(|a| a == "--checked") {
+                g.set_checked(true);
+            }
+            let decisions = play_out(&mut g, &mut Pcg64::new(u128::from(seed), u128::from(stream)));
             if args.iter().any(|a| a == "--log") {
                 for e in g.events(Audience::Omniscient) {
                     println!("{e:?}");

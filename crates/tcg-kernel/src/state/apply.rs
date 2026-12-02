@@ -2,6 +2,7 @@
 //! and the stack, within the limits (a limit reached ends the game in a draw).
 
 use super::*;
+use crate::invariants::{Batch, Why};
 
 impl State {
     /// Counts a batch against `max_batches_per_turn`. Returns the limit if it is reached.
@@ -32,6 +33,9 @@ impl State {
         // Owner of a card that moved between hidden zones: only they see which card it was.
         let mut hidden_move: Option<PlayerId> = None;
         let max = self.limits.max_magnitude;
+        // 122.6: an event that names an object moved earlier in its own batch acts on what it
+        // became (the move's companions: counters, attachment, face, Room door, attack).
+        let same_batch = Why::SameBatch(Batch::Id(env.batch));
         match &mut env.event {
             // 103.1: the engine's agreed method is random.
             Event::ChooserDetermined { player } => {
@@ -643,8 +647,11 @@ impl State {
             // 406.3: face down, known only to `known`; 708.8-style: face up, known to everyone.
             Event::TurnFace { object, down, known, how } => {
                 // The card itself, or what it became if it moved earlier in this batch (122.6-style).
-                let id =
-                    if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
+                let id = if self.core.objects.get(object.0).is_some() {
+                    Some(*object)
+                } else {
+                    self.follow(*object, same_batch)
+                };
                 let all = PlayerSet::all(self.players());
                 if let Some(id) = id {
                     let o = self.object_mut(id);
@@ -677,7 +684,7 @@ impl State {
                 let id = if self.core.objects.get(object.0).is_some() {
                     *object
                 } else {
-                    self.successor(*object).unwrap_or(*object)
+                    self.follow(*object, same_batch).unwrap_or(*object)
                 };
                 // (Replaced, the move it accompanies may have ended elsewhere.)
                 // 701.3c, 613.7e: to a different object, with a new timestamp.
@@ -696,7 +703,7 @@ impl State {
                 let id = if self.core.objects.get(object.0).is_some() {
                     *object
                 } else {
-                    self.successor(*object).unwrap_or(*object)
+                    self.follow(*object, same_batch).unwrap_or(*object)
                 };
                 if let Some(o) = self.core.objects.get_mut(id.0).filter(|o| o.zone == Zone::Battlefield) {
                     o.attached_player = Some(*to);
@@ -785,8 +792,11 @@ impl State {
             // 723.3a: not twice; 723.3c: the copy in exile, its controller's (a copy of a card:
             // token-like, it ceases to exist once the permanent leaves or is unprepared).
             Event::Prepare { object, face, copy } => {
-                let id =
-                    if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
+                let id = if self.core.objects.get(object.0).is_some() {
+                    Some(*object)
+                } else {
+                    self.follow(*object, same_batch)
+                };
                 let Some(id) = id.filter(|i| !self.core.prepared.contains(i)) else { return Ok(()) };
                 let Some(perm) = self.core.objects.get(id.0).cloned() else { return Ok(()) };
                 if perm.zone != Zone::Battlefield {
@@ -884,7 +894,7 @@ impl State {
                 let id = if self.core.objects.get(object.0).is_some() {
                     *object
                 } else {
-                    self.successor(*object).unwrap_or(*object)
+                    self.follow(*object, same_batch).unwrap_or(*object)
                 };
                 let bit = 1u8 << *half;
                 match self.core.unlocked.iter_mut().find(|(x, _)| *x == id) {
@@ -920,7 +930,7 @@ impl State {
                 // combat record began only with a declaration, so the creature never attacked:
                 // Meandering Towershell; found by XMage). Outside the combat phase it doesn't.
                 if self.in_combat_phase()
-                    && let Some(id) = self.successor(*object).filter(|n| self.core.battlefield.contains(n))
+                    && let Some(id) = self.follow(*object, same_batch).filter(|n| self.core.battlefield.contains(n))
                     && let Some(c) = Some(self.core.combat.get_or_insert_with(Combat::default))
                 {
                     // (Once, whoever says it enters attacking.)
@@ -960,8 +970,11 @@ impl State {
             }
             // 122.6: counters put on an object entering in the same batch go on what it became.
             Event::PutCounters { object, kind, amount, .. } => {
-                let id =
-                    if self.core.objects.get(object.0).is_some() { Some(*object) } else { self.successor(*object) };
+                let id = if self.core.objects.get(object.0).is_some() {
+                    Some(*object)
+                } else {
+                    self.follow(*object, same_batch)
+                };
                 if let Some(id) = id {
                     let max = self.limits.max_magnitude;
                     let o = self.object_mut(id);
@@ -1315,6 +1328,7 @@ impl State {
         // found by a conversion agent: a test had it the other way).
         let spell_to_permanent = old.zone == Zone::Stack && to == Zone::Battlefield;
         if old.zone == Zone::Staging || spell_to_permanent {
+            self.verify_entering(old.zone, to, Why::Entering);
             for e in &mut self.core.effects {
                 if spell_to_permanent && !e.rules.iter().all(|r| matches!(r, tcg_ir::Rule::Affect { .. })) {
                     continue;

@@ -53,6 +53,8 @@ fn random_games_terminate_and_conserve_cards() {
     // The games run on all cores (tcg_harness::par_seeds): the gate's longest test otherwise.
     let limit_draws = tcg_harness::par_seeds(0..seeds(30), |seed| {
         let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
+        // The runtime invariants after every action (master plan step 6; `tcg run --checked`).
+        g.set_checked(true);
         let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
         let mut buf = Vec::new();
@@ -104,6 +106,7 @@ fn random_games_with_any_number_of_players() {
         let seed = k % n;
         let options = Options { attack: attack[(seed % 3) as usize], ..Options::default() };
         let mut g = Game::new(db.clone(), random_setup_n(&db, seed, limits, players, options)).unwrap();
+        g.set_checked(true);
         let objects = g.card_count();
         let mut rng = Pcg64::new(u128::from(seed), 3);
         let mut buf = Vec::new();
@@ -182,6 +185,7 @@ fn replays_round_trip_and_detect_tampering() {
     let db = db();
     tcg_harness::par_seeds(0..seeds(30).min(30), |seed| {
         let mut g = Game::new(db.clone(), random_setup(&db, seed, Limits::default())).unwrap();
+        g.set_checked(true);
         play_out(&mut g, &mut Pcg64::new(u128::from(seed), 5));
         let mut replay = g.replay();
         let again = Game::from_replay(db.clone(), &replay).unwrap();

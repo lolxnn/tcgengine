@@ -362,6 +362,8 @@ fn random_commander_games() {
             c.starting_life = 20;
         }
         let mut g = Game::new(db.clone(), setup).unwrap();
+        // The runtime invariants after every action (master plan step 6).
+        g.set_checked(true);
         let cards = g.card_count();
         let mut rng = tcg_base::Pcg64::new(u128::from(seed), 5);
         let mut buf = Vec::new();
@@ -850,6 +852,8 @@ fn a_whole_real_deck() {
             options: Options { commander: Some(CommanderOptions::default()), ..Options::default() },
         };
         let mut g = Game::new(db.clone(), setup).expect("a game");
+        // The runtime invariants after every action (master plan step 6).
+        g.set_checked(true);
         let mut rng = tcg_base::Pcg64::new(u128::from(seed), 5);
         tcg_harness::play_out(&mut g, &mut rng)
     });

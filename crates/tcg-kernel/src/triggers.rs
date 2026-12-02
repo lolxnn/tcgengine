@@ -25,6 +25,7 @@ use crate::frames::{Frame, Next};
 use crate::game::Game;
 use crate::ids::{ObjectId, PlayerId};
 use crate::interp::{Ctx, zone_of};
+use crate::invariants::{Batch, Why};
 use crate::protocol::{DecisionKind, Reason};
 use crate::state::{Step, Zone};
 use crate::value::Value;
@@ -979,7 +980,9 @@ impl Game {
             .iter()
             .filter_map(|(_, e)| match e {
                 Event::PutCounters { object, kind, amount, .. }
-                    if kind == "lore" && (*object == saga || self.state.successor(*object) == Some(saga)) =>
+                    if kind == "lore"
+                        && (*object == saga
+                            || self.state.follow(*object, Why::SameBatch(Batch::Of(e))) == Some(saga)) =>
                 {
                     Some(*amount)
                 }
@@ -1266,7 +1269,7 @@ impl Game {
                 let o = if self.state.object(*object).is_some_and(|x| x.zone == Zone::Battlefield) {
                     *object
                 } else {
-                    self.state.successor(*object).unwrap_or(*object)
+                    self.state.follow(*object, Why::SameBatch(Batch::Of(e))).unwrap_or(*object)
                 };
                 set(env, p.object, Value::Object(o));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, o, q))
@@ -1405,7 +1408,7 @@ impl Game {
                 }
                 let o = match self.state.object(*object) {
                     Some(x) if x.zone == Zone::Battlefield => *object,
-                    _ => self.state.successor(*object).unwrap_or(*object),
+                    _ => self.state.follow(*object, Why::SameBatch(Batch::Of(e))).unwrap_or(*object),
                 };
                 // 122.6: counters put on an object are those put on a permanent, or on an object as it
                 // enters: not on a card that stayed in exile (suspend's time counters, a hit counter).

@@ -207,6 +207,17 @@ impl Game {
                 env[t.bind.0 as usize] = Value::None;
             }
         }
+        // Checked mode (step 6, invariant 4): no target that left is still bound.
+        if self.state.checked() {
+            let bound: Vec<Value> = prog
+                .header
+                .targets
+                .iter()
+                .filter(|t| mode_applies(t.mode, chosen_mode, prog.header.modes_any))
+                .filter_map(|t| env.get(t.bind.0 as usize).cloned())
+                .collect();
+            self.check_targets_dropped(object, &bound);
+        }
         if !any_legal && !untargeted {
             let e = if is_ability {
                 Event::AbilityRemoved { object }
