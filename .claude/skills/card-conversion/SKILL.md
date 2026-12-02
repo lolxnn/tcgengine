@@ -595,10 +595,17 @@ The coordinator then:
 - **Scenarios:** another agent, which doesn't read the `.card` files, writes scripted games with exact
   results for the batch in `cards/scenarios/<batch>.sx` from the Oracle text, rulings and rules
   (`cards/scenarios/README.md` has the format and how a failure is judged). The gate runs them.
-- **Blind check:** before a batch is accepted, another agent converts 10 to 20% of its cards again from
-  a copy without them (`scripts/census-blind.py`; the list leaves out every card of the batch, and the
-  agent looks forms up with `lang-ref.py --cards COPY NAME`, whose examples come from that copy; it may
-  read the compiler and `docs/language-reference.md`, which hold no card); compare through the IR's normal form
+- **Blind check:** before a batch is accepted, another agent converts about 15% of its cards again where
+  it can't see them. Draw them: `python3 -I scripts/sample-unchecked.py SEED 15% SAMPLE --batch-cards
+  BATCH.txt`. Build the workspace: `python3 -I scripts/blind-workspace.py create NAME SAMPLE` (a git
+  worktree at `target/blind/NAME` without the sample's card files, the scenarios, census files and record
+  rows that name them; `check NAME SAMPLE` confirms, `remove NAME` ends it). The blind agent's brief: work
+  with `target/blind/NAME` as the directory (every `ast-grep`, `rg`, `lang-ref.py` and
+  `./target/release/tcg check` there), write only to the printed output folder, and **don't use the LSP
+  tool** (its server indexes the coordinator's checkout): `./target/release/tcg-lsp --nearest` in the
+  worktree answers "how is this sentence said?" from the blind corpus. (`scripts/census-blind.py BATCH
+  STEMS`, a copy of `cards/oracle` alone, is the older way: step 5's three leaks were searches outside the
+  copy.) Then `remove` the worktree; compare through the IR's normal form
   (`scripts/census-blind.py --compare --list DIR`, which runs `tcg ir --normal`: order-free lists sorted, bindings
   renumbered) and judge each difference by the rules. The blind agent writes from scratch, **never from a draft**: a line filled in by a draft
   in both conversions would agree with itself, and a wrong draft would go unseen. Search the pool for the pattern of each mistake found, and make it a rule of

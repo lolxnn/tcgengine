@@ -40,5 +40,14 @@ for the judged verdicts), `tcg verify scenarios --files PREFIX --batch B --token
 (only the batch's own files, so the batch and tokens go on its rows only), `tcg verify gate --write`
 before the commit. Step 5's run (`docs/reports/2026-12-02-step-5-baseline.md`) is an example.
 
+**The blind draw and its workspace.** `python3 -I scripts/sample-unchecked.py SEED 15% SAMPLE --batch-cards
+BATCH.txt` draws a batch's blind sample (`SEED N OUT [--at COMMIT]`: from the cards with no blind or
+scenario row, as step 5 did). `python3 -I scripts/blind-workspace.py create NAME SAMPLE` makes a git worktree
+(`target/blind/NAME`) where the sample's card files, the files under `cards/` naming them and their rows here
+are gone, so no search can show a blind converter the card it converts (step 5's three leaks); `check NAME
+SAMPLE` confirms it, `remove NAME` ends it. Blind agents work there, without the LSP tool (it indexes the
+main checkout; `./target/release/tcg-lsp --nearest` in the worktree does), and write to the output folder it
+prints (`cards/census/NAME/blind/` by default), which `scripts/census-blind.py --compare --record` reads.
+
 **The backfill (2026-12-02)** marks what it couldn't recover: `?` hashes (a past hash), commits taken
 from the date (the last commit of that day), `~` tokens (a batch's total over its cards).

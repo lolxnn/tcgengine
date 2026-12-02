@@ -109,15 +109,13 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 
 **Found by the step 5 baseline audit** (2026-12-02, `docs/reports/2026-12-02-step-5-baseline.md`):
 
-- the "any number of targets" mistake of Spreading Flames (`:any-number :min 1`, 115.6) in 5 more cards:
-  Fiery Justice, Fireball, Fury, Kuldotha Flamefiend, Mythos of Vadrok (`ast-grep --lang card -p '(target $T
-  $S :any-number :min 1 $$$R)' cards/oracle`); fix as one class, with a lint rule;
-- token creation in a `for-each` outside `together` (101.4, 608.2e), to review: Mardu Siegebreaker, Adeline,
-  Resplendent Cathar;
 - Rakdos, Patron of Chaos: "target opponent may sacrifice two …" when the opponent controls fewer than two,
   or permanents that can't be sacrificed: whether the option exists (608.2d). Untested;
-- proposals waiting for the owner: a blind worktree for blind conversions (three leaks through ast-grep over
-  `cards/oracle`), `tcg verify sample`, compile/lint checks for the three error classes found.
+- Seize the Spotlight: "For each player who chose fortune, you draw a card and create a Treasure token" is a
+  `for-each` with a draw and a Treasure per player, outside `together`: whether the Treasures should enter at
+  once (101.4, 608.2e) is unjudged (the lint `create-apart` flags only bodies that only create).
+  (Closed 2026-12-02: the 5 "any number" cards fixed, the creation candidates judged right, the checks and
+  the blind worktree built: `docs/MASTER_PLAN.md`, step 5's row.)
 
 **XMage failures of ours** (`scripts/xmage-known.txt` has each failing test and its reason):
 

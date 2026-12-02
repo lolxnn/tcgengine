@@ -2,6 +2,12 @@
 step 5, the baseline audit; standard library only).
 
     python3 -I scripts/sample-unchecked.py SEED N OUT [--at COMMIT]
+    python3 -I scripts/sample-unchecked.py SEED N OUT --batch-cards FILE
+
+N is a count, or a percentage of the pool (`15%`, rounded up). With `--batch-cards FILE` the pool is the
+batch's own cards instead (FILE: one stem per line, `#` lines skipped): phase 2's blind draw, 15% of a
+batch (`python3 -I scripts/sample-unchecked.py SEED 15% OUT --batch-cards BATCH.txt`). Then
+`scripts/blind-workspace.py create NAME OUT` builds the worktree without them.
 
 The pool: every card with a gate row whose result is `pass` in the verification record (`cards/verify/`),
 less every card with a `blind` or `scenario` row. The sample: N stems drawn from the sorted pool with
@@ -43,14 +49,28 @@ def record_files(at):
 
 def main():
     args = sys.argv[1:]
-    at = None
-    if '--at' in args:
-        i = args.index('--at')
-        at = args[i + 1]
-        del args[i:i + 2]
-    if len(args) != 3:
+    opts = {}
+    for o in ('--at', '--batch-cards'):
+        if o in args:
+            i = args.index(o)
+            opts[o] = args[i + 1]
+            del args[i:i + 2]
+    at = opts.get('--at')
+    if len(args) != 3 or (at and '--batch-cards' in opts):
         sys.exit(__doc__)
-    seed, n, out = int(args[0]), int(args[1]), args[2]
+    seed, out = int(args[0]), args[2]
+    count = lambda size: -(-size * int(args[1][:-1]) // 100) if args[1].endswith('%') else int(args[1])
+    if '--batch-cards' in opts:
+        with open(opts['--batch-cards'], encoding='utf-8') as f:
+            pool = sorted({l.strip() for l in f if l.strip() and not l.startswith('#')})
+        n = count(len(pool))
+        sample = sorted(random.Random(seed).sample(pool, n))
+        with open(out, 'w', encoding='utf-8') as f:
+            f.write(f'# sample: seed {seed}, {n} of the {len(pool)} cards of {opts["--batch-cards"]}\n')
+            f.write(f'# drawn by scripts/sample-unchecked.py ({args[1]})\n')
+            f.writelines(s + '\n' for s in sample)
+        print(f'pool {len(pool)} (the batch); sample {len(sample)} -> {out}')
+        return
     gate, checked = set(), set()
     for _, text in record_files(at):
         rows = csv.DictReader((l for l in text.splitlines() if not l.startswith('#')), delimiter='\t')
@@ -60,6 +80,7 @@ def main():
             elif r['check'] in ('blind', 'scenario'):
                 checked.add(r['card'])
     pool = sorted(gate - checked)
+    n = count(len(pool))
     sample = sorted(random.Random(seed).sample(pool, n))
     where = f' at {at}' if at else ''
     with open(out, 'w', encoding='utf-8') as f:

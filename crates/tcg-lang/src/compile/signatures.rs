@@ -461,6 +461,7 @@ pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
     ("prelude-verbs", "scry", "(scry P N)"),
     ("prelude-verbs", "search", "(search NAME P Z PRED N)"),
     ("prelude-verbs", "search-any", "(search-any NAME P N)"),
+    ("prelude-verbs", "search-any-of", "(search-any-of NAME P OWNER N)"),
     ("prelude-verbs", "search-library-graveyard", "(search-library-graveyard NAME SEARCHED P PRED)"),
     ("prelude-verbs", "search-of", "(search-of NAME P OWNER Z PRED N)"),
     ("prelude-verbs", "set-life", "(set-life P N)"),
