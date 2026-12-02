@@ -563,13 +563,43 @@ A card that can't be written exactly is not written. Name what is missing:
 ## 14. Batch conversion with agents
 
 A batch agent converts its list and **does not change the language**: it doesn't edit
-`cards/prelude.card`, Rust code, or files outside its list (other agents work in parallel).
-For each card it either writes a `.card` file that `tcg check` reports `playable`, or leaves
-no file and reports the card. It doesn't rebuild the `tcg` binary. Its final report:
+`cards/prelude.card`, Rust code, `cards/gaps.tsv`, or files outside its list (other agents work in
+parallel). For each card it either writes a `.card` file that `tcg check` reports `playable`, or leaves
+no file and reports the card. It doesn't rebuild the `tcg` binary.
+
+### The lean protocol (phase 2, from batch 2)
+
+The compiler's checks, the gate, the 15% blind check and the stop rule guard correctness, so a
+converter works from a packet, not from research (owner, 2026-12-02; batch 1's converters spent ≈8k
+tokens and often hundreds of commands per card).
+
+1. **The coordinator** imports the batch's raw files (`scripts/next-batch.py --missing-raw`, then
+   `scripts/scryfall-import.py`), builds the packets, `python3 -I scripts/batch-packets.py BATCH.tsv
+   target/packets/NAME` (one `<stem>.card` per card: the draft, the card's rulings, and under each
+   TODO the code of the 2–3 converted cards that say that text or the nearest, with the reference
+   entry of each form they use; its summary gives the TODO histogram), and gives each converter a
+   share of the folder (40–50 cards).
+2. **The converter** writes each card from its packet into `cards/oracle/<stem>.card`: every TODO
+   written, every `;|` line deleted, the drafted lines read against the Oracle text and rulings like
+   the rest. **Budget: about 3–5 tool calls per card.** No per-sentence LSP lookups, `lang-ref.py`,
+   reference cards opened or per-file checks: the packet carries them.
+3. **Check once or twice per share, not per card:** `python3 -I scripts/batch-check.py FILE…` (or a
+   folder) runs `tcg check`, `card-lint.py` and `tcg fmt` over all the files at once and prints one
+   line per card (`ok`, or `ERR` with every reason: a compile error with its line, a gap, a lint rule,
+   a TODO or `;|` line left), then a summary; exit 0 only when every card is ok.
+4. **A card that needs research beyond its packet** (a rules question the rulings don't settle, a form
+   the packet doesn't show, a layout it can't draft) goes on the `HARD` list with a one-line reason,
+   unwritten: a second pass, on Opus, takes the hard list with the full workflow of section 2.
+5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet
+   cover them.
+6. **Blocked cards** are reported with a gap id, or a proposed `NEW:` row, never written
+   approximately. Don't edit `gaps.tsv`: the coordinator registers the lines.
+
+Its final report:
 
 ```
 CONVERTED (n): name, name, …
-XMAGE: tests run per card, pass or fail; for each failure, the verdict with the rule
+HARD (n): one line per card: NAME: why it needs more than the packet
 BLOCKED: one TSV line per (card, missing construct), in a fenced block:
   CARD NAME<TAB>GAP_ID<TAB>CR RULES<TAB>THE ORACLE SENTENCE
   GAP_ID is a row id of cards/gaps.tsv when one fits, else NEW:kind/short-name (kind: prose,
@@ -581,6 +611,9 @@ DOUBTS: converted cards whose reading of the rules the reviewer should check
 ```
 
 The coordinator then:
+- runs `python3 -I scripts/batch-check.py` over the whole batch, and `./target/release/tcg xmage` once
+  (the tests naming the batch's cards; failures judged as in section 2, step 5);
+- gives the `HARD` lists to the second (Opus) pass;
 - **registers every blocked line**: save the BLOCKED lines to a file and run
   `python3 -I scripts/gaps.py register FILE`. Each card's oracle id joins its row's `blocked`
   column, and a `NEW:` id becomes a new row. Check the rule numbers of new rows with

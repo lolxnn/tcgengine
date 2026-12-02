@@ -714,4 +714,6 @@ def main():
             f.writelines(f'{i}\t{c["oracle_id"]}\t{c["name"]}\n' for i, (c, _) in enumerate(picked, 1))
 
 
-main()
+# (Imported by scripts/batch-packets.py for its drafts.)
+if __name__ == '__main__':
+    main()
