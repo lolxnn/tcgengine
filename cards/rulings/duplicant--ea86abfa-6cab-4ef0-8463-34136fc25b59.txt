@@ -1,0 +1,8 @@
+name: Duplicant
+oracle_id: ea86abfa-6cab-4ef0-8463-34136fc25b59
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Abilities that define a * in a creature's power and toughness apply while that card is in exile, but abilities that add or subtract power and toughness don't. For example, the ability of Crusader of Odric applies to determine Duplicant's power and toughness, but the ability of Death's Shadow doesn't.
+- 2020-08-07 (wotc): Duplicant's base power and toughness change to the imprinted card's power and toughness. Counters and other effects that modify Duplicant's power and toughness still apply.
+- 2020-08-07 (wotc): Duplicant's power and toughness are constantly updated if the exiled card's power and/or toughness change.
+- 2020-08-07 (wotc): If a melded permanent or a merged permanent is exiled by Duplicant's triggered ability, that ability's controller chooses the relative timestamp of the exiled cards. Duplicant looks at the information of the one with the latest timestamp.

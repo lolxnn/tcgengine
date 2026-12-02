@@ -1,0 +1,9 @@
+(card "Impostor Syndrome"
+  (oracle-id "7be47440-b627-411e-a28f-d5a92e5e2fb7")
+  (cost {4}{U}{U})
+  (types enchantment)
+  ; Whenever a nontoken creature you control deals combat damage to a player, create a token that's a copy of it, except it isn't legendary.
+  (triggered (dealt-damage :source (s (and creature (not token) (controlled-by you)))
+      :to-player (_ (players))
+      :combat)
+    (create-token-copy s :except ((remove-supertypes legendary)))))

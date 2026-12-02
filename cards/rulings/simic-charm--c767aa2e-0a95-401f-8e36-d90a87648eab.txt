@@ -1,0 +1,5 @@
+name: Simic Charm
+oracle_id: c767aa2e-0a95-401f-8e36-d90a87648eab
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): If you choose the second mode, only permanents you control when Simic Charm resolves will gain hexproof. Permanents that come under your control later that turn will not.

@@ -1,0 +1,21 @@
+(card "Den of the Bugbear"
+  (oracle-id "f451b8f0-1ff5-4e8d-9f30-9352d83ed687")
+  (types land)
+  ; If you control two or more other lands, this land enters tapped.
+  (static
+    (replace (enters _ (is this))
+      :if (>= (count (permanents (and land (controlled-by you) other))) 2)
+      (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {3}{R}: Until end of turn, this land becomes a 3/2 red Goblin creature with "Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking." It's still a land.
+  (activated (cost {3}{R})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes goblin)
+        (set-colors red)
+        (set-base-pt 3 2)
+        (add-ability (triggered (attacks _ (is this))
+            (create-tokens 1
+              (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
+              :tapped :attacking)))))))

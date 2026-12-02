@@ -1,0 +1,10 @@
+name: Thraben Charm
+oracle_id: 7eccd10d-f224-4467-af25-f2b768993f9f
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Thraben Charm deals damage equal to twice the number of creatures you control to target creature.
+  • Destroy target enchantment.
+  • Exile any number of target players' graveyards.

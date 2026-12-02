@@ -1,0 +1,8 @@
+name: Maze's End
+oracle_id: 49479778-c4c0-43ba-a7b7-45f00d067462
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Controlling multiple Gates with the same name has no effect on your ability to win the game with Maze's End. The excess Gates are simply ignored.
+- 2013-04-15 (wotc): Putting a Gate onto the battlefield with Maze's End doesn't count as the one land you can play during your turn. If it's your turn, you can play Maze's End or a different land card from your hand after its ability has resolved.
+- 2013-04-15 (wotc): Returning Maze's End to its owner's hand is part of the cost to activate its last ability. Once that ability is announced, players can't respond to it until after you've paid its activation cost and returned Maze's End to hand.
+- 2013-04-15 (wotc): When the last ability of Maze's End resolves, you'll search for a Gate and put it onto the battlefield before checking to see if you win the game. This check will happen even if you don't put a Gate onto the battlefield this way. This check will happen only as the ability resolves, not at other times.

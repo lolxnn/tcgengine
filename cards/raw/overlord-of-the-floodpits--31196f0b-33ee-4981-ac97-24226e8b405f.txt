@@ -1,0 +1,11 @@
+name: Overlord of the Floodpits
+oracle_id: 31196f0b-33ee-4981-ac97-24226e8b405f
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment Creature — Avatar Horror
+power/toughness: 5/3
+oracle_text:
+  Impending 4—{1}{U}{U} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)
+  Flying
+  Whenever this permanent enters or attacks, draw two cards, then discard a card.
+keywords: Flying, Impending

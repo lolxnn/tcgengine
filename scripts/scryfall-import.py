@@ -132,10 +132,13 @@ def import_cards(names, list_name):
     if list_name:
         path = os.path.join(ROOT, f'cards/sets/{list_name}.tsv')
         have = open(path).read().splitlines() if os.path.exists(path) else ['# n\toracle_id\tname']
-        known = {l.split('\t')[1] for l in have[1:] if l.strip()}
+        # `#` lines (a header, how the list was made: scripts/next-batch.py) aren't rows.
+        data = [l for l in have if l.strip() and not l.startswith('#')]
+        known = {l.split('\t')[1] for l in data}
         for oid, name in rows:
             if oid not in known:
-                have.append(f'{len(have)}\t{oid}\t{name}')
+                data.append(f'{len(data) + 1}\t{oid}\t{name}')
+                have.append(data[-1])
         open(path, 'w').write('\n'.join(have) + '\n')
     print(f'{len(rows)} cards imported from the bulk file (0 API requests)')
 

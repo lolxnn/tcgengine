@@ -1,0 +1,9 @@
+name: Underrealm Lich
+oracle_id: e1bce9c3-300c-4a9d-abe0-a1f02d3a1105
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Creature — Zombie Elf Shaman
+power/toughness: 4/3
+oracle_text:
+  If you would draw a card, instead look at the top three cards of your library, then put one into your hand and the rest into your graveyard.
+  Pay 4 life: This creature gains indestructible until end of turn. Tap it.

@@ -1,0 +1,9 @@
+name: Biomancer's Familiar
+oracle_id: 923d44a9-774d-459c-9cec-1d5b081b51f0
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Mutant
+power/toughness: 2/2
+oracle_text:
+  Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.
+  {T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.

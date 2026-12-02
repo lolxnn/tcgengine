@@ -1,0 +1,6 @@
+(card "One with the Machine"
+  (oracle-id "757eadac-dd29-4a7f-8683-5bc823168326")
+  (cost {3}{U})
+  (types sorcery)
+  ; Draw cards equal to the greatest mana value among artifacts you control.
+  (spell (draw you (max-over c (permanents (and artifact (controlled-by you))) (mana-value c)))))

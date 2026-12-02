@@ -1,0 +1,6 @@
+name: Ulvenwald Tracker
+oracle_id: 63a37c08-7e38-4fe2-9a71-cc4604c4f831
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): If either target of Ulvenwald Tracker’s ability is an illegal target when the ability tries to resolve, neither creature will deal or be dealt damage.
+- 2017-03-14 (wotc): The second target of Ulvenwald Tracker’s ability can be another creature you control, but it can’t be the same creature as the first target.

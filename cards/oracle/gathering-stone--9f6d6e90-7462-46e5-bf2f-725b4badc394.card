@@ -1,0 +1,25 @@
+(card "Gathering Stone"
+  (oracle-id "9f6d6e90-7462-46e5-bf2f-725b4badc394")
+  (cost {4})
+  (types artifact)
+  ; As this artifact enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Spells you cast of the chosen type cost {1} less to cast.
+  (static (cost-reduction (and spell (controlled-by you) (subtype-value (chosen))) 1))
+  ; When this artifact enters and at the beginning of your upkeep, look at the top card of your library. If it's a card of the chosen type, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.
+  (triggered (enters _ (is this))
+    (let top (top-of-library you 1))
+    (look-at you top)
+    (choose c (objects library (and (is top) (subtype-value (chosen)))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (choose g (objects library (is top)) :by you :up-to 1)
+    (move g :to graveyard))
+  (triggered (step-begins upkeep :of you)
+    (let top (top-of-library you 1))
+    (look-at you top)
+    (choose c (objects library (and (is top) (subtype-value (chosen)))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (choose g (objects library (is top)) :by you :up-to 1)
+    (move g :to graveyard)))

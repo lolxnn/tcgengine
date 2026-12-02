@@ -1,0 +1,11 @@
+(card "Beacon of Immortality"
+  (oracle-id "bfcdf563-c6e5-4a54-bb63-4aba219b94e2")
+  (cost {5}{W})
+  (types instant)
+  ; Double target player's life total. Shuffle Beacon of Immortality into its owner's library.
+  ; (701.10d: the player gains or loses life so that their life total becomes twice its value.)
+  (spell
+    (target p (players))
+    (set-life p (* 2 (life p)))
+    (move this :to library)
+    (shuffle (owner-of this))))

@@ -1,0 +1,8 @@
+name: Beacon of Immortality
+oracle_id: bfcdf563-c6e5-4a54-bb63-4aba219b94e2
+layout: normal
+mana_cost: {5}{W}
+type_line: Instant
+oracle_text:
+  Double target player's life total. Shuffle Beacon of Immortality into its owner's library.
+keywords: Double

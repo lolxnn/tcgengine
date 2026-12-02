@@ -1,0 +1,14 @@
+name: Jodah, the Unifier
+oracle_id: 490a8045-e160-4ccf-a05e-658ad2b7ac2d
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Both Jodah, the Unifier’s triggered ability and the spell cast with that ability resolve before the spell that caused the ability to trigger, even if the original spell was countered in response.
+- 2022-09-09 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2022-09-09 (wotc): If the legendary nonland card exiled this way is a modal double-faced card, and the back face is also a nonland card face, you may cast either face, even if the back face isn’t legendary.
+- 2022-09-09 (wotc): If you cast a spell “without paying its mana cost,” you can’t choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, you must pay those to cast the spell.
+- 2022-09-09 (wotc): If you choose not to cast the card, it remains in exile. The rest of the cards will be put on the bottom of your library in a random order.
+- 2022-09-09 (wotc): If you exile your entire library without exiling a legendary nonland card with lesser mana value, you will randomize the exiled cards and they again become your library, ending the effect. You will not continue to exile and shuffle your library forever.
+- 2022-09-09 (wotc): The legendary nonland card exiled may be cast immediately. If you do not cast it immediately, you don’t get to cast it at a later time.
+- 2022-09-09 (wotc): The mana value of the spell that caused the ability to trigger is determined only by its mana cost, no matter what the total cost to cast the spell was. If that spell had an {X} in its cost, include the chosen value for X when determining its mana value.
+- 2022-09-09 (wotc): The types and mana value of a double-faced card in exile are determined by the characteristics of its front face. The mana value of a split card is the total mana value of both halves of the split card added together.
+- 2022-09-09 (wotc): You exile the cards face up. All players will be able to see them.

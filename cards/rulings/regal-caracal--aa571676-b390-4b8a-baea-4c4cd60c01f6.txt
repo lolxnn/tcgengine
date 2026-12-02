@@ -1,0 +1,6 @@
+name: Regal Caracal
+oracle_id: aa571676-b390-4b8a-baea-4c4cd60c01f6
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): All other Cats you control get +1/+1 and have lifelink, not just those created by Regal Caracal's last ability.
+- 2024-11-08 (wotc): Multiple instances of lifelink on the same creature are redundant.

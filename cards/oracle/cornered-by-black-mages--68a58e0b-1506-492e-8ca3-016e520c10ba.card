@@ -1,0 +1,18 @@
+(card "Cornered by Black Mages"
+  (oracle-id "68a58e0b-1506-492e-8ca3-016e520c10ba")
+  (cost {1}{B}{B})
+  (types sorcery)
+  ; Target opponent sacrifices a creature of their choice.
+  ; Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
+  (spell
+    (target o (opponents))
+    (choose s (permanents (and creature (controlled-by o))) :by o)
+    (sacrifice s)
+    (create-tokens 1
+      (token "Wizard"
+        (types creature)
+        (subtypes wizard)
+        (colors black)
+        (pt 0 1)
+        (triggered (casts _ (not creature) :by you)
+          (together (for-each p (opponents) (damage this 1 p))))))))

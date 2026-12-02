@@ -1,0 +1,9 @@
+name: Regal Caracal
+oracle_id: aa571676-b390-4b8a-baea-4c4cd60c01f6
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Cat
+power/toughness: 3/3
+oracle_text:
+  Other Cats you control get +1/+1 and have lifelink. (Damage dealt by those creatures also causes you to gain that much life.)
+  When this creature enters, create two 1/1 white Cat creature tokens with lifelink.

@@ -1,0 +1,16 @@
+# blind rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-02 at f9f56477+, kernel 66eea4bf, lang 3907108a27bec977
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+beacon-of-immortality--bfcdf563-c6e5-4a54-bb63-4aba219b94e2	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	c2373649332645ac	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/beacon-of-immortality--bfcdf563-c6e5-4a54-bb63-4aba219b94e2.card	-
+bitter-reunion--173e86f4-17f3-44f5-8073-78e7e2e12c4a	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	d6ff977abdd6056d	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/bitter-reunion--173e86f4-17f3-44f5-8073-78e7e2e12c4a.card	-
+blowfly-infestation--3859873f-2a0f-463b-8ed9-7f2ab5ed393a	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	7552f7b07f7c4c53	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/blowfly-infestation--3859873f-2a0f-463b-8ed9-7f2ab5ed393a.card	-
+comeuppance--01f29158-2dc9-4b9d-b726-add5d3fd5782	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	132869ce6ff8f5a9	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/comeuppance--01f29158-2dc9-4b9d-b726-add5d3fd5782.card	-
+gleaming-overseer--f7716dff-5de7-4b52-966e-72ee3adc8d9a	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	c7f4878e7bfc95c8	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/gleaming-overseer--f7716dff-5de7-4b52-966e-72ee3adc8d9a.card	-
+hollowmurk-siege--31061e34-042e-40c3-99ab-752795ab4324	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	d26a154e2b64d15d	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/hollowmurk-siege--31061e34-042e-40c3-99ab-752795ab4324.card	-
+lae-zel-s-acrobatics--3efe6ac8-f92e-4108-913b-077e41c0a841	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	133c42766782ef3e	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/lae-zel-s-acrobatics--3efe6ac8-f92e-4108-913b-077e41c0a841.card	-
+mirrex--5502741a-e3b9-454e-8121-4360a6db6750	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	4a14b8e321253f27	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/mirrex--5502741a-e3b9-454e-8121-4360a6db6750.card	-
+mudflat-village--aeeab1df-0b8b-4bc4-a5f9-aac413449bec	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	d5c0cd89be8b49de	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/mudflat-village--aeeab1df-0b8b-4bc4-a5f9-aac413449bec.card	-
+regal-caracal--aa571676-b390-4b8a-baea-4c4cd60c01f6	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	9c25c0bc4e028a82	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/regal-caracal--aa571676-b390-4b8a-baea-4c4cd60c01f6.card	-
+repercussion--f6069a4f-744e-43e8-9f8b-7c13b8b0187f	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	2e8ed24125ea5b67	blind	equal	-	~7000	batch-1	cards/census/batch-1/blind/repercussion--f6069a4f-744e-43e8-9f8b-7c13b8b0187f.card	-
+thraben-charm--7eccd10d-f224-4467-af25-f2b768993f9f	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	93ef36dae7d98c84	blind	differs	-	~7000	batch-1	cards/census/batch-1/blind/thraben-charm--7eccd10d-f224-4467-af25-f2b768993f9f.card	-
+underrealm-lich--e1bce9c3-300c-4a9d-abe0-a1f02d3a1105	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	0c50aced87035ebf	blind	differs	-	~7000	batch-1	cards/census/batch-1/blind/underrealm-lich--e1bce9c3-300c-4a9d-abe0-a1f02d3a1105.card	-

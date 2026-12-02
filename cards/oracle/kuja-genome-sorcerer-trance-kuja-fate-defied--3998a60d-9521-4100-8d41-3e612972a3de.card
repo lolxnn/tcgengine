@@ -1,0 +1,29 @@
+(card "Kuja, Genome Sorcerer"
+  (oracle-id "3998a60d-9521-4100-8d41-3e612972a3de")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human mutant wizard)
+  (pt 3 4)
+  ; At the beginning of your end step, create a tapped 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent." Then if you control four or more Wizards, transform Kuja.
+  (triggered (step-begins end :of you)
+    (create-tokens 1
+      (token "Wizard"
+        (types creature)
+        (subtypes wizard)
+        (colors black)
+        (pt 0 1)
+        (triggered (casts _ (not creature) :by you)
+          (together (for-each p (opponents) (damage this 1 p)))))
+      :tapped)
+    (if (>= (count (permanents (and (subtype wizard) (controlled-by you)))) 4) (transform this)))
+  (back-face "Trance Kuja, Fate Defied"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar wizard)
+    (colors black red)
+    (pt 4 6)
+    ; Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.
+    (static
+      (replace (dealt-damage :source (_ (and (subtype wizard) (controlled-by you))) :amount n)
+        (modify (amount (* 2 n)))))))

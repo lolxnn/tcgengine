@@ -1,0 +1,5 @@
+name: Oakhollow Village
+oracle_id: 177b7fe4-8565-4631-b4d9-8b2b4282f3ac
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Oakhollow Village’s last ability cares about permanents’ characteristics at the time the ability resolves, not their characteristics at the time they entered the battlefield. For example, say a Bear creature enters the battlefield and, later in the turn, gains the Frog creature type. When Oakhollow Village’s last ability resolves that turn, you’ll put a +1/+1 counter on that creature.

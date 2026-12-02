@@ -1,0 +1,6 @@
+name: Hall of the Bandit Lord
+oracle_id: 32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): The creature has haste if the mana is spent to cover any cost of the spell, even an additional cost.
+- 2004-12-01 (wotc): The effect that grants haste doesn’t wear off at end of turn.

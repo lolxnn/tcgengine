@@ -1,0 +1,15 @@
+(card "Regal Caracal"
+  (oracle-id "aa571676-b390-4b8a-baea-4c4cd60c01f6")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 3 3)
+  ; Other Cats you control get +1/+1 and have lifelink.
+  (static
+    (affect (permanents (and (subtype cat) other (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword lifelink))))
+  ; When this creature enters, create two 1/1 white Cat creature tokens with lifelink.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Cat" (types creature) (subtypes cat) (colors white) (pt 1 1) (keyword lifelink)))))

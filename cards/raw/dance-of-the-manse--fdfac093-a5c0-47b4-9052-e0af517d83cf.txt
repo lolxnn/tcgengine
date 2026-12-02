@@ -1,0 +1,7 @@
+name: Dance of the Manse
+oracle_id: fdfac093-a5c0-47b4-9052-e0af517d83cf
+layout: normal
+mana_cost: {X}{W}{U}
+type_line: Sorcery
+oracle_text:
+  Return up to X target artifact and/or non-Aura enchantment cards each with mana value X or less from your graveyard to the battlefield. If X is 6 or more, those permanents are 4/4 creatures in addition to their other types.

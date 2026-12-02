@@ -1,0 +1,11 @@
+name: Brimaz, King of Oreskos
+oracle_id: 49471b65-be9d-4ded-b2e5-dfc81b306b54
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Creature — Cat Soldier
+power/toughness: 3/4
+oracle_text:
+  Vigilance
+  Whenever Brimaz attacks, create a 1/1 white Cat Soldier creature token with vigilance that's attacking.
+  Whenever Brimaz blocks a creature, create a 1/1 white Cat Soldier creature token with vigilance that's blocking that creature.
+keywords: Vigilance

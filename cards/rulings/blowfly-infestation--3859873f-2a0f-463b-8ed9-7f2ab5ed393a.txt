@@ -1,0 +1,6 @@
+name: Blowfly Infestation
+oracle_id: 3859873f-2a0f-463b-8ed9-7f2ab5ed393a
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): This ability is mandatory. If you're the only player who controls any creatures when this ability triggers, you must target one of them.
+- 2008-05-01 (wotc): When Blowfly Infestation's ability resolves, it will put a single -1/-1 counter on the targeted creature. It doesn't matter how many -1/-1 counters were on the creature that went to a graveyard as long as it had at least one on it.

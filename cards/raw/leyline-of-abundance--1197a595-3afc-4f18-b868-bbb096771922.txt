@@ -1,0 +1,9 @@
+name: Leyline of Abundance
+oracle_id: 1197a595-3afc-4f18-b868-bbb096771922
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Enchantment
+oracle_text:
+  If this card is in your opening hand, you may begin the game with it on the battlefield.
+  Whenever you tap a creature for mana, add an additional {G}.
+  {6}{G}{G}: Put a +1/+1 counter on each creature you control.

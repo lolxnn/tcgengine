@@ -1,0 +1,7 @@
+name: Doppelgang
+oracle_id: d04c6375-25dd-4882-b8b3-a3b0d3081f32
+layout: normal
+mana_cost: {X}{X}{X}{G}{U}
+type_line: Sorcery
+oracle_text:
+  For each of X target permanents, create X tokens that are copies of that permanent.

@@ -1,0 +1,8 @@
+name: Oswald Fiddlebender
+oracle_id: dbc9ea19-cf68-41d3-88a8-b5ab8df75c5a
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Gnome Artificer
+power/toughness: 2/2
+oracle_text:
+  Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.

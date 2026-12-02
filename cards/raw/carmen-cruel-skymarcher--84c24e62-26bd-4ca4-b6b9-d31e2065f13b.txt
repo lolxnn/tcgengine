@@ -1,0 +1,11 @@
+name: Carmen, Cruel Skymarcher
+oracle_id: 84c24e62-26bd-4ca4-b6b9-d31e2065f13b
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Legendary Creature — Vampire Soldier
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever a player sacrifices a permanent, put a +1/+1 counter on Carmen and you gain 1 life.
+  Whenever Carmen attacks, return up to one target permanent card with mana value less than or equal to Carmen's power from your graveyard to the battlefield.
+keywords: Flying

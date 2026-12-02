@@ -1,0 +1,12 @@
+(card "Mudflat Village"
+  (oracle-id "aeeab1df-0b8b-4bc4-a5f9-aac413449bec")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B}. Spend this mana only to cast a creature spell.
+  (activated (cost (tap)) (add-mana you {B} :only (and spell creature)))
+  ; {1}{B}, {T}, Sacrifice this land: Return target Bat, Lizard, Rat, or Squirrel card from your graveyard to your hand.
+  (activated (cost {1}{B} (tap) (sacrifice _ (permanents (is this))))
+    (target t
+      (cards-in you graveyard (or (subtype bat) (subtype lizard) (subtype rat) (subtype squirrel))))
+    (move t :to hand)))

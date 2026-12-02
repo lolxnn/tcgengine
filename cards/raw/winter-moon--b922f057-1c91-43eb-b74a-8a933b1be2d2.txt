@@ -1,0 +1,7 @@
+name: Winter Moon
+oracle_id: b922f057-1c91-43eb-b74a-8a933b1be2d2
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Players can't untap more than one nonbasic land during their untap steps.

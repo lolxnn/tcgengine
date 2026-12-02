@@ -1,0 +1,21 @@
+(card "Carmen, Cruel Skymarcher"
+  (oracle-id "84c24e62-26bd-4ca4-b6b9-d31e2065f13b")
+  (cost {3}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire soldier)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever a player sacrifices a permanent, put a +1/+1 counter on Carmen and you gain 1 life.
+  (triggered (sacrificed _ any)
+    (put-counters this +1/+1 1)
+    (gain-life you 1))
+  ; Whenever Carmen attacks, return up to one target permanent card with mana value less than or equal to Carmen's power from your graveyard to the battlefield.
+  (triggered (attacks _ (is this))
+    (target t
+      (cards-in you graveyard
+        (and (or creature artifact enchantment land planeswalker battle)
+          (mana-value <= (power this))))
+      :up-to 1)
+    (move t :to battlefield)))

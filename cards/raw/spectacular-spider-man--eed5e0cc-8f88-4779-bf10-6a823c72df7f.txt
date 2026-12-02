@@ -1,0 +1,11 @@
+name: Spectacular Spider-Man
+oracle_id: eed5e0cc-8f88-4779-bf10-6a823c72df7f
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 3/2
+oracle_text:
+  Flash
+  {1}: Spectacular Spider-Man gains flying until end of turn.
+  {1}, Sacrifice Spectacular Spider-Man: Creatures you control gain hexproof and indestructible until end of turn.
+keywords: Flash

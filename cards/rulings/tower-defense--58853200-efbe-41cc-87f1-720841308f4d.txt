@@ -1,0 +1,5 @@
+name: Tower Defense
+oracle_id: 58853200-efbe-41cc-87f1-720841308f4d
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Only creatures you control when Tower Defense resolves will get the bonuses. Creatures that come under your control later that turn will not.

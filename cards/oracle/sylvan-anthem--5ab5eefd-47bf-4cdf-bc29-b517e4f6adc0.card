@@ -1,0 +1,8 @@
+(card "Sylvan Anthem"
+  (oracle-id "5ab5eefd-47bf-4cdf-bc29-b517e4f6adc0")
+  (cost {G}{G})
+  (types enchantment)
+  ; Green creatures you control get +1/+1.
+  (static (affect (permanents (and creature (color green) (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever a green creature you control enters, scry 1.
+  (triggered (enters _ (and creature (color green) (controlled-by you))) (scry you 1)))

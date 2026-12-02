@@ -1,0 +1,5 @@
+name: Eclipsed Realms
+oracle_id: 5715ed43-395c-4877-99a7-8e28e7bf9dce
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Sources of the chosen creature type include any objects with the chosen subtype. For example, if you chose Kithkin, you could spend the mana to activate the ability of a Kithkin permanent you control or a Kithkin card in your hand or graveyard.

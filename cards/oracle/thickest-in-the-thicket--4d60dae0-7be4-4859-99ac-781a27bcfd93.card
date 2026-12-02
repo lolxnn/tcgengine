@@ -1,0 +1,13 @@
+(card "Thickest in the Thicket"
+  (oracle-id "4d60dae0-7be4-4859-99ac-781a27bcfd93")
+  (cost {3}{G}{G})
+  (types enchantment)
+  ; When this enchantment enters, put X +1/+1 counters on target creature, where X is that creature's power.
+  (triggered (enters _ (is this))
+    (target t (permanents creature))
+    (put-counters t +1/+1 (power t)))
+  ; At the beginning of your end step, draw two cards if you control the creature with the greatest power or tied for the greatest power.
+  (triggered (step-begins end :of you)
+    (if (exists (permanents (and creature (controlled-by you)
+            (power >= (max-over c (permanents creature) (power c))))))
+      (draw you 2))))

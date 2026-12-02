@@ -1,0 +1,7 @@
+name: Magewright's Stone
+oracle_id: 9e500094-c430-4c10-89cc-97f4f18b08bc
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Untap target creature that has an activated ability with {T} in its cost.

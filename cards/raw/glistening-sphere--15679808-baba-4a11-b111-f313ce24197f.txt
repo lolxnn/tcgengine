@@ -1,0 +1,11 @@
+name: Glistening Sphere
+oracle_id: 15679808-baba-4a11-b111-f313ce24197f
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  When this artifact enters, proliferate.
+  {T}: Add one mana of any color.
+  Corrupted — {T}: Add three mana of any one color. Activate only if an opponent has three or more poison counters.
+keywords: Corrupted, Proliferate

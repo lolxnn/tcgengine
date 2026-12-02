@@ -1,0 +1,11 @@
+name: Angel of Destiny
+oracle_id: 02f46271-c90d-4318-9004-74e7bee64a89
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel Cleric
+power/toughness: 2/6
+oracle_text:
+  Flying, double strike
+  Whenever a creature you control deals combat damage to a player, you and that player each gain that much life.
+  At the beginning of your end step, if you have at least 15 life more than your starting life total, each player this creature attacked this turn loses the game.
+keywords: Flying, Double strike

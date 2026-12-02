@@ -1,0 +1,8 @@
+(card "Vedalken Archmage"
+  (oracle-id "568cf486-0261-4634-ac36-a6507101b2d0")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes vedalken wizard)
+  (pt 0 2)
+  ; Whenever you cast an artifact spell, draw a card.
+  (triggered (casts _ artifact :by you) (draw you 1)))

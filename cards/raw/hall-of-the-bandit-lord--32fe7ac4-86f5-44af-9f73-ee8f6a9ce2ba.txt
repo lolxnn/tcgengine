@@ -1,0 +1,8 @@
+name: Hall of the Bandit Lord
+oracle_id: 32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Hall of the Bandit Lord enters tapped.
+  {T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.

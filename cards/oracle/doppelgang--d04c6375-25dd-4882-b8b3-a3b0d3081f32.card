@@ -1,0 +1,8 @@
+(card "Doppelgang"
+  (oracle-id "d04c6375-25dd-4882-b8b3-a3b0d3081f32")
+  (cost {X}{X}{X}{G}{U})
+  (types sorcery)
+  ; For each of X target permanents, create X tokens that are copies of that permanent.
+  (spell
+    (target t (permanents any) :count x)
+    (together (for-each p t (create-token-copy p :count x)))))

@@ -1,0 +1,10 @@
+name: Archenemy's Charm
+oracle_id: edcb0248-e7c9-4df9-8dba-982048654fd2
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Exile target creature or planeswalker.
+  • Return one or two target creature and/or planeswalker cards from your graveyard to your hand.
+  • Put two +1/+1 counters on target creature you control. It gains lifelink until end of turn.

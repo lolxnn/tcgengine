@@ -1,0 +1,17 @@
+(card "Spectacular Spider-Man"
+  (oracle-id "eed5e0cc-8f88-4779-bf10-6a823c72df7f")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; {1}: Spectacular Spider-Man gains flying until end of turn.
+  (activated (cost {1}) (effect :end-of-turn (affect this (add-ability (keyword flying)))))
+  ; {1}, Sacrifice Spectacular Spider-Man: Creatures you control gain hexproof and indestructible until end of turn.
+  (activated (cost {1} (sacrifice _ (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

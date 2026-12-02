@@ -1,0 +1,8 @@
+name: Beseech the Queen
+oracle_id: cf94cafc-527e-4b27-8a28-7807435aaccf
+layout: normal
+mana_cost: {2/B}{2/B}{2/B}
+type_line: Sorcery
+oracle_text:
+  ({2/B} can be paid with any two mana or with {B}. This card's mana value is 6.)
+  Search your library for a card with mana value less than or equal to the number of lands you control, reveal it, put it into your hand, then shuffle.

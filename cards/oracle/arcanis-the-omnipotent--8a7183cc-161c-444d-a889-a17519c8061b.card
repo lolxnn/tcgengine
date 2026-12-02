@@ -1,0 +1,11 @@
+(card "Arcanis the Omnipotent"
+  (oracle-id "8a7183cc-161c-444d-a889-a17519c8061b")
+  (cost {3}{U}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wizard)
+  (pt 3 4)
+  ; {T}: Draw three cards.
+  (activated (cost (tap)) (draw you 3))
+  ; {2}{U}{U}: Return Arcanis to its owner's hand.
+  (activated (cost {2}{U}{U}) (move this :to hand)))

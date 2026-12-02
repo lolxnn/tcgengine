@@ -1,0 +1,7 @@
+name: Tasha's Hideous Laughter
+oracle_id: e352f5b9-6406-4914-bc79-f24608be6bc9
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Each opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or greater.

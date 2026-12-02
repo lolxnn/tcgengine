@@ -1,0 +1,8 @@
+name: Eye of Ugin
+oracle_id: 10d13ff6-c4d0-4753-8939-a8a90f0e92bb
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  Colorless Eldrazi spells you cast cost {2} less to cast.
+  {7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle.

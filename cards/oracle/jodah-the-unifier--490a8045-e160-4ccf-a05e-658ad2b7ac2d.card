@@ -1,0 +1,23 @@
+(card "Jodah, the Unifier"
+  (oracle-id "490a8045-e160-4ccf-a05e-658ad2b7ac2d")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 5 5)
+  ; Legendary creatures you control get +X/+X, where X is the number of legendary creatures you control.
+  (static
+    (affect (permanents (and creature (supertype legendary) (controlled-by you)))
+      (modify-pt (count (permanents (and creature (supertype legendary) (controlled-by you))))
+        (count (permanents (and creature (supertype legendary) (controlled-by you)))))))
+  ; Whenever you cast a legendary spell from your hand, exile cards from the top of your library until you exile a legendary nonland card with lesser mana value. You may cast that card without paying its mana cost. Put the rest on the bottom of your library in a random order.
+  ; (Lesser than the triggering spell's mana value, X included. A card not cast stays in exile; with
+  ; none found, every exiled card goes to the bottom: rulings.)
+  (triggered (casts s (supertype legendary) :by you :from hand)
+    (let n (mana-value s))
+    (as ex (exile (library-until you (and (supertype legendary) (not land) (mana-value < n)))))
+    (let found (objects exile (and (is ex) (supertype legendary) (not land) (mana-value < n))))
+    (for-each o found (may :by you (play-free o)))
+    (let rest (objects exile (and (is ex) (not (is found)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

@@ -1,0 +1,5 @@
+name: Arcanis the Omnipotent
+oracle_id: 8a7183cc-161c-444d-a889-a17519c8061b
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Arcanis's last ability can be activated only while it's on the battlefield.

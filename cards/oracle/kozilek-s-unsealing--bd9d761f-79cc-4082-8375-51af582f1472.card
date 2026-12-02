@@ -1,0 +1,16 @@
+(card "Kozilek's Unsealing"
+  (oracle-id "bd9d761f-79cc-4082-8375-51af582f1472")
+  (cost {2}{U})
+  (types enchantment)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Whenever you cast a creature spell with mana value 4, 5, or 6, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+  (triggered (casts _ (and creature (mana-value >= 4) (mana-value <= 6)) :by you)
+    (create-tokens 2
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C})))))
+  ; Whenever you cast a creature spell with mana value 7 or greater, draw three cards.
+  (triggered (casts _ (and creature (mana-value >= 7)) :by you) (draw you 3)))

@@ -1,0 +1,7 @@
+name: Finale of Glory
+oracle_id: 68273453-1059-4eab-8c27-5d96f998f3b1
+layout: normal
+mana_cost: {X}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Create X 2/2 white Soldier creature tokens with vigilance. If X is 10 or more, also create X 4/4 white Angel creature tokens with flying and vigilance.

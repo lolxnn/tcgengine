@@ -1,0 +1,6 @@
+(card "Tasha's Hideous Laughter"
+  (oracle-id "e352f5b9-6406-4914-bc79-f24608be6bc9")
+  (cost {1}{U}{U})
+  (types sorcery)
+  ; Each opponent exiles cards from the top of their library until that player has exiled cards with total mana value 20 or greater.
+  (spell (together (for-each p (opponents) (exile (library-until p :total-mana-value 20))))))

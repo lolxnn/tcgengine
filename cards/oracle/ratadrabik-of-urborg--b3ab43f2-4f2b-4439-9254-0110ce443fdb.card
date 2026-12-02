@@ -1,0 +1,22 @@
+(card "Ratadrabik of Urborg"
+  (oracle-id "b3ab43f2-4f2b-4439-9254-0110ce443fdb")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 3 3)
+  ; Vigilance, ward {2}
+  (keyword vigilance)
+  (keyword ward {2})
+  ; Other Zombies you control have vigilance.
+  (static
+    (affect (permanents (and (subtype zombie) other (controlled-by you)))
+      (add-ability (keyword vigilance))))
+  ; Whenever another legendary creature you control dies, create a token that's a copy of that creature, except it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types.
+  ; (The copy is of the creature as it last existed on the battlefield: 707.2, the ruling.)
+  (triggered (dies d (and creature (supertype legendary) other (controlled-by you)))
+    (create-token-copy d
+      :except ((remove-supertypes legendary)
+        (set-base-pt 2 2)
+        (add-colors black)
+        (add-subtypes zombie)))))

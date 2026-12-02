@@ -1,0 +1,12 @@
+(card "Bitter Reunion"
+  (oracle-id "173e86f4-17f3-44f5-8073-78e7e2e12c4a")
+  (cost {1}{R})
+  (types enchantment)
+  ; When this enchantment enters, you may discard a card. If you do, draw two cards.
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 2)))
+  ; {1}, Sacrifice this enchantment: Creatures you control gain haste until end of turn.
+  (activated (cost {1} (sacrifice _ (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))))

@@ -1,0 +1,15 @@
+name: Spikefield Hazard // Spikefield Cave
+oracle_id: 81036c9f-fe0a-45a7-bcd5-0d344f31055a
+layout: modal_dfc
+faces: 2
+face 1: Spikefield Hazard
+  mana_cost: {R}
+  type_line: Instant
+  oracle_text:
+    Spikefield Hazard deals 1 damage to any target. If a permanent dealt damage this way would die this turn, exile it instead.
+face 2: Spikefield Cave
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {R}.

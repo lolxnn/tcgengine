@@ -1,0 +1,8 @@
+name: Vedalken Archmage
+oracle_id: 568cf486-0261-4634-ac36-a6507101b2d0
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Vedalken Wizard
+power/toughness: 0/2
+oracle_text:
+  Whenever you cast an artifact spell, draw a card.

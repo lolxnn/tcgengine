@@ -1,0 +1,103 @@
+# edhrec-batch-1: the 100 most-played unattempted cards (phase 2, docs/MASTER_PLAN.md), edhrec_rank 1743-3080
+# selected 2026-12-02 by `python3 -I scripts/next-batch.py --out edhrec-batch-1` from target/corpus/cards.jsonl (oracle_cards-20261201100205.jsonl.gz)
+# n	oracle_id	name	edhrec_rank
+1	18e856b5-aab7-4802-8cec-1d44dd95d9f7	Hoarding Broodlord	1743
+2	4e7a8817-1a66-45c3-ade9-eac79b40b89f	Emrakul, the Promised End	1839
+3	c53b7602-5e36-4900-896c-844bf6eac22e	Smaug the Magnificent	2860
+4	c8d22139-7b25-4bb1-b0d9-d4c622401edf	Germination Practicum	2867
+5	490a8045-e160-4ccf-a05e-658ad2b7ac2d	Jodah, the Unifier	2881
+6	e9da499c-fa43-4e94-8395-5c030ff39502	Price of Progress	2882
+7	bd9d761f-79cc-4082-8375-51af582f1472	Kozilek's Unsealing	2885
+8	5958e9e3-9457-48e1-afc1-a5c89e3b0ed0	Struggle for Project Purity	2887
+9	757eadac-dd29-4a7f-8683-5bc823168326	One with the Machine	2891
+10	9f50ec9f-78e6-403f-8f41-84d603fee0eb	Charred Foyer // Warped Space	2894
+11	10d13ff6-c4d0-4753-8939-a8a90f0e92bb	Eye of Ugin	2898
+12	900b9409-9c16-414d-8674-2ea42c2415a1	Magmakin Artillerist	2901
+13	ea86abfa-6cab-4ef0-8463-34136fc25b59	Duplicant	2906
+14	5097f4e6-50af-4641-909f-db44abf0ce32	Rite of the Dragoncaller	2907
+15	b3ab43f2-4f2b-4439-9254-0110ce443fdb	Ratadrabik of Urborg	2910
+16	71a80491-eea2-4661-9446-26a87efbf4a8	Kykar, Wind's Fury	2911
+17	311e9368-696a-47e7-aa2f-3ef1b1a92e2b	Prime Speaker Zegana	2917
+18	bfcdf563-c6e5-4a54-bb63-4aba219b94e2	Beacon of Immortality	2919
+19	01e742ed-660c-43c6-b393-e589a54cbe1b	Voice of the Blessed	2920
+20	01dbf1bc-ca62-4fb6-959c-ef7c0dc03bb0	Benevolent Hydra	2922
+21	e7b92789-47a9-430a-ad57-be7b6c3d63cb	Starnheim Aspirant	2924
+22	173e86f4-17f3-44f5-8073-78e7e2e12c4a	Bitter Reunion	2925
+23	a2373025-20c1-4416-91f7-e51f68dbd146	Elven Ambush	2929
+24	7652f328-e142-494b-a869-772ced10c26a	Sulfuric Vortex	2930
+25	d23c3613-bc5e-4fc5-939c-62a090c53a79	Uncharted Haven	2933
+26	68a58e0b-1506-492e-8ca3-016e520c10ba	Cornered by Black Mages	2936
+27	5502741a-e3b9-454e-8121-4360a6db6750	Mirrex	2937
+28	9aebd891-c8c5-4309-a07b-6cab1b204172	Olivia's Wrath	2940
+29	fa98c367-0312-49c6-abef-72e5ead4cc7d	Gingerbread Cabin	2941
+30	e08c71aa-d35c-4c20-b4db-ae9d36ee3169	Miscast	2942
+31	131a7475-0b9e-46eb-9ade-fef1b9820184	Stormtide Leviathan	2945
+32	fdfac093-a5c0-47b4-9052-e0af517d83cf	Dance of the Manse	2946
+33	f7716dff-5de7-4b52-966e-72ee3adc8d9a	Gleaming Overseer	2947
+34	15679808-baba-4a11-b111-f313ce24197f	Glistening Sphere	2952
+35	84c24e62-26bd-4ca4-b6b9-d31e2065f13b	Carmen, Cruel Skymarcher	2954
+36	9e500094-c430-4c10-89cc-97f4f18b08bc	Magewright's Stone	2955
+37	a090be5a-b0f2-4c17-8f7d-e742f9de8f6b	Fecund Greenshell	2959
+38	9f6d6e90-7462-46e5-bf2f-725b4badc394	Gathering Stone	2960
+39	dbc9ea19-cf68-41d3-88a8-b5ab8df75c5a	Oswald Fiddlebender	2961
+40	5ab5eefd-47bf-4cdf-bc29-b517e4f6adc0	Sylvan Anthem	2966
+41	79254223-3fa6-4b7c-8163-1e48bf5cb708	Archetype of Endurance	2967
+42	68273453-1059-4eab-8c27-5d96f998f3b1	Finale of Glory	2968
+43	01f29158-2dc9-4b9d-b726-add5d3fd5782	Comeuppance	2971
+44	58853200-efbe-41cc-87f1-720841308f4d	Tower Defense	2973
+45	3998a60d-9521-4100-8d41-3e612972a3de	Kuja, Genome Sorcerer // Trance Kuja, Fate Defied	2976
+46	5715ed43-395c-4877-99a7-8e28e7bf9dce	Eclipsed Realms	2978
+47	dd96f145-73eb-4a6d-bcfd-5d6313fac1f9	Revenge of Ravens	2979
+48	edcb0248-e7c9-4df9-8dba-982048654fd2	Archenemy's Charm	2980
+49	31af78dd-e962-4d9a-b696-f3048be03486	Virtue of Strength // Garenbrig Growth	2982
+50	02f46271-c90d-4318-9004-74e7bee64a89	Angel of Destiny	2983
+51	568cf486-0261-4634-ac36-a6507101b2d0	Vedalken Archmage	2984
+52	eed5e0cc-8f88-4779-bf10-6a823c72df7f	Spectacular Spider-Man	2986
+53	d30d8968-ec24-4155-97e2-28efd52c8810	Malevolent Rumble	2993
+54	e5df4597-1647-4ac2-bdb3-a517598d1431	Summer Bloom	2997
+55	fd0f8fdc-4065-41f4-b8fb-ecb8f185774d	Royal Treatment	3000
+56	11f1d2b7-0c2b-40df-bf90-3c55b23449af	Farmer Cotton	3003
+57	e352f5b9-6406-4914-bc79-f24608be6bc9	Tasha's Hideous Laughter	3004
+58	3efe6ac8-f92e-4108-913b-077e41c0a841	Lae'zel's Acrobatics	3005
+59	cf94cafc-527e-4b27-8a28-7807435aaccf	Beseech the Queen	3007
+60	81036c9f-fe0a-45a7-bcd5-0d344f31055a	Spikefield Hazard // Spikefield Cave	3008
+61	09070db6-01f6-4a8a-b167-a7825e6959f4	Wolverine Riders	3013
+62	35e2f82e-7ca3-4a92-9134-b7999eef5337	Mana Sculpt	3018
+63	49479778-c4c0-43ba-a7b7-45f00d067462	Maze's End	3021
+64	31061e34-042e-40c3-99ab-752795ab4324	Hollowmurk Siege	3022
+65	923d44a9-774d-459c-9cec-1d5b081b51f0	Biomancer's Familiar	3024
+66	aa571676-b390-4b8a-baea-4c4cd60c01f6	Regal Caracal	3027
+67	c767aa2e-0a95-401f-8e36-d90a87648eab	Simic Charm	3028
+68	67afcfef-3f0c-4823-b690-01732f28a005	Revive the Shire	3029
+69	b081352b-d17b-4031-bbcc-c5c02cbfa6b6	Otharri, Suns' Glory	3030
+70	f6069a4f-744e-43e8-9f8b-7c13b8b0187f	Repercussion	3031
+71	7be47440-b627-411e-a28f-d5a92e5e2fb7	Impostor Syndrome	3032
+72	e2cd65f6-7cbc-497c-bdc9-698ff17da31e	Cosmogrand Zenith	3037
+73	177b7fe4-8565-4631-b4d9-8b2b4282f3ac	Oakhollow Village	3038
+74	3859873f-2a0f-463b-8ed9-7f2ab5ed393a	Blowfly Infestation	3039
+75	d04c6375-25dd-4882-b8b3-a3b0d3081f32	Doppelgang	3040
+76	4d60dae0-7be4-4859-99ac-781a27bcfd93	Thickest in the Thicket	3042
+77	ecff46b9-fcc9-4895-8b6f-c697fd15d01a	Rivaz of the Claw	3043
+78	b922f057-1c91-43eb-b74a-8a933b1be2d2	Winter Moon	3048
+79	49471b65-be9d-4ded-b2e5-dfc81b306b54	Brimaz, King of Oreskos	3049
+80	aeeab1df-0b8b-4bc4-a5f9-aac413449bec	Mudflat Village	3050
+81	63a37c08-7e38-4fe2-9a71-cc4604c4f831	Ulvenwald Tracker	3051
+82	f451b8f0-1ff5-4e8d-9f30-9352d83ed687	Den of the Bugbear	3055
+83	e1bce9c3-300c-4a9d-abe0-a1f02d3a1105	Underrealm Lich	3057
+84	32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba	Hall of the Bandit Lord	3058
+85	7eccd10d-f224-4467-af25-f2b768993f9f	Thraben Charm	3059
+86	df0b5995-117b-4ba8-964d-ea3c592621ef	The Warring Triad	3061
+87	8a7183cc-161c-444d-a889-a17519c8061b	Arcanis the Omnipotent	3062
+88	d36acdfe-2b1b-4c19-8b81-0b3127e480fe	Necroduality	3065
+89	bd655e8b-f192-4635-9e23-357b6f89ef8f	Uncivil Unrest	3066
+90	1197a595-3afc-4f18-b868-bbb096771922	Leyline of Abundance	3067
+91	a7dc2e62-1c50-4ed7-b71f-2d782a447a5e	Cauldron Familiar	3068
+92	f8640899-2458-40f2-98a3-35c402ee9a7a	Jolrael, Mwonvuli Recluse	3069
+93	c3974ec7-7af0-4b65-baf6-4c1c4fe8a5c4	Ajani, Strength of the Pride	3072
+94	8e7b079d-9ede-421c-bd2b-f9a5126a8e6f	Esika's Chariot	3074
+95	7c06a368-3306-48e0-825e-a8fdc81fa343	Biophagus	3075
+96	099b8d2c-b482-48dd-b6bc-dedf546d66c5	Marang River Regent // Coil and Catch	3076
+97	31196f0b-33ee-4981-ac97-24226e8b405f	Overlord of the Floodpits	3077
+98	5a242eab-204c-4411-860f-c0f3582a8f38	Tyvar, the Pummeler	3078
+99	63e2cba7-ec1a-44bf-b915-d2ae75851430	Hermes, Overseer of Elpis	3079
+100	b01649b8-b0b5-4cf6-aea7-291f3407859e	Oviya, Automech Artisan	3080

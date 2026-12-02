@@ -1,0 +1,10 @@
+name: Simic Charm
+oracle_id: c767aa2e-0a95-401f-8e36-d90a87648eab
+layout: normal
+mana_cost: {G}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target creature gets +3/+3 until end of turn.
+  • Permanents you control gain hexproof until end of turn.
+  • Return target creature to its owner's hand.

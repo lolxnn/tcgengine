@@ -1,0 +1,7 @@
+name: One with the Machine
+oracle_id: 757eadac-dd29-4a7f-8683-5bc823168326
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Draw cards equal to the greatest mana value among artifacts you control.

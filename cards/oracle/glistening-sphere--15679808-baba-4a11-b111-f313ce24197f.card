@@ -1,0 +1,13 @@
+(card "Glistening Sphere"
+  (oracle-id "15679808-baba-4a11-b111-f313ce24197f")
+  (cost {3})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this artifact enters, proliferate.
+  (triggered (enters _ (is this)) (proliferate you))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; Corrupted — {T}: Add three mana of any one color. Activate only if an opponent has three or more poison counters.
+  (activated (cost (tap)) :if (some-player q (opponents) (>= (counters q poison) 3))
+    (add-mana you (one-of W U B R G) :times 3)))

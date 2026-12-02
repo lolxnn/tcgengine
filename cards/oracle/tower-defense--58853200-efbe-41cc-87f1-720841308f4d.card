@@ -1,0 +1,10 @@
+(card "Tower Defense"
+  (oracle-id "58853200-efbe-41cc-87f1-720841308f4d")
+  (cost {1}{G})
+  (types instant)
+  ; Creatures you control get +0/+5 and gain reach until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 0 5)
+        (add-ability (keyword reach))))))

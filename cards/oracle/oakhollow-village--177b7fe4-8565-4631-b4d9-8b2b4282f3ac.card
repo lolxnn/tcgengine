@@ -1,0 +1,18 @@
+(card "Oakhollow Village"
+  (oracle-id "177b7fe4-8565-4631-b4d9-8b2b4282f3ac")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {G}. Spend this mana only to cast a creature spell.
+  (activated (cost (tap)) (add-mana you {G} :only (and spell creature)))
+  ; {G}, {T}: Put a +1/+1 counter on each Frog, Rabbit, Raccoon, or Squirrel you control that entered the battlefield this turn.
+  ; (Their types as the ability resolves: ruling.)
+  (activated (cost {G} (tap))
+    (put-counters (permanents (and (or (subtype frog)
+            (subtype rabbit)
+            (subtype raccoon)
+            (subtype squirrel))
+          (controlled-by you)
+          (arrived-this-turn)))
+      +1/+1
+      1)))

@@ -1,0 +1,7 @@
+name: Price of Progress
+oracle_id: e9da499c-fa43-4e94-8395-5c030ff39502
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls.

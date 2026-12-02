@@ -1,0 +1,11 @@
+name: Smaug the Magnificent
+oracle_id: c53b7602-5e36-4900-896c-844bf6eac22e
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 4/3
+oracle_text:
+  Flying, haste
+  Whenever Smaug attacks, he deals damage equal to the number of Treasures you control to any target.
+  At the beginning of your upkeep, create a Treasure token.
+keywords: Flying, Treasure, Haste

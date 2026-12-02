@@ -1,0 +1,13 @@
+(card "Farmer Cotton"
+  (oracle-id "11f1d2b7-0c2b-40df-bf90-3c55b23449af")
+  (cost {X}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling peasant)
+  (pt 1 1)
+  ; When this creature enters, create X 1/1 white Halfling creature tokens and X Food tokens. (They're artifacts with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (is this))
+    (together
+      (create-tokens x
+        (token "Halfling" (types creature) (subtypes halfling) (colors white) (pt 1 1)))
+      (create-food x))))

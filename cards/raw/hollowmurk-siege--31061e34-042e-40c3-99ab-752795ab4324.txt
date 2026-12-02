@@ -1,0 +1,9 @@
+name: Hollowmurk Siege
+oracle_id: 31061e34-042e-40c3-99ab-752795ab4324
+layout: normal
+mana_cost: {B}{G}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose Sultai or Abzan.
+  • Sultai — Whenever a counter is put on a creature you control, draw a card. This ability triggers only once each turn.
+  • Abzan — Whenever you attack, put a +1/+1 counter on target attacking creature. It gains menace until end of turn.

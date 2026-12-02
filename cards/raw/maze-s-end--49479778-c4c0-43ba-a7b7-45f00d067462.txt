@@ -1,0 +1,9 @@
+name: Maze's End
+oracle_id: 49479778-c4c0-43ba-a7b7-45f00d067462
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {3}, {T}, Return this land to its owner's hand: Search your library for a Gate card, put it onto the battlefield, then shuffle. If you control ten or more Gates with different names, you win the game.

@@ -1,0 +1,6 @@
+name: Hollowmurk Siege
+oracle_id: 31061e34-042e-40c3-99ab-752795ab4324
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): An ability that triggers when counters are put on a permanent will trigger if that permanent somehow enters the battlefield with those counters.
+- 2025-04-04 (wotc): If you somehow control Hollowmurk Siege and no choice was made for it (perhaps because another permanent on the battlefield became a copy of it), it has neither of the two abilities.

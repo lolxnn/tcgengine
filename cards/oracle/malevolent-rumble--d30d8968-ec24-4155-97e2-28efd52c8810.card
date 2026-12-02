@@ -1,0 +1,19 @@
+(card "Malevolent Rumble"
+  (oracle-id "d30d8968-ec24-4155-97e2-28efd52c8810")
+  (cost {1}{G})
+  (types sorcery)
+  ; Reveal the top four cards of your library. You may put a permanent card from among them into your hand. Put the rest into your graveyard. Create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  (spell
+    (let cs (top-of-library you 4))
+    (reveal cs)
+    (choose h
+      (objects library (and (is cs) (or artifact battle creature enchantment land planeswalker)))
+      :by you :up-to 1)
+    (move h :to hand)
+    (move (objects library (is cs)) :to graveyard)
+    (create-tokens 1
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C}))))))

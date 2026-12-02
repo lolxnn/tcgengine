@@ -1,0 +1,7 @@
+name: Summer Bloom
+oracle_id: e5df4597-1647-4ac2-bdb3-a517598d1431
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  You may play up to three additional lands this turn.

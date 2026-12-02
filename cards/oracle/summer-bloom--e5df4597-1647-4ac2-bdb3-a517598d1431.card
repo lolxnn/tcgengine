@@ -1,0 +1,6 @@
+(card "Summer Bloom"
+  (oracle-id "e5df4597-1647-4ac2-bdb3-a517598d1431")
+  (cost {1}{G})
+  (types sorcery)
+  ; You may play up to three additional lands this turn.
+  (spell (effect :end-of-turn (affect you (extra-land-drops 3)))))

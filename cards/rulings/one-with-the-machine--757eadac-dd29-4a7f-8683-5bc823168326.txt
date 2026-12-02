@@ -1,0 +1,5 @@
+name: One with the Machine
+oracle_id: 757eadac-dd29-4a7f-8683-5bc823168326
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.

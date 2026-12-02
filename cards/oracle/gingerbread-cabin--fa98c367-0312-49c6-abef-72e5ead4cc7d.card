@@ -1,0 +1,12 @@
+(card "Gingerbread Cabin"
+  (oracle-id "fa98c367-0312-49c6-abef-72e5ead4cc7d")
+  (types land)
+  (subtypes forest)
+  ; ({T}: Add {G}.)
+  ; This land enters tapped unless you control three or more other Forests.
+  (static
+    (replace (enters _ (is this))
+      :if (< (count (permanents (and (subtype forest) (controlled-by you) other))) 3)
+      (modify tapped)))
+  ; When this land enters untapped, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (and (is this) (not tapped))) (create-food 1)))

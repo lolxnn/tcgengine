@@ -1,0 +1,7 @@
+name: Cauldron Familiar
+oracle_id: a7dc2e62-1c50-4ed7-b71f-2d782a447a5e
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): In a Two-Headed Giant game, Cauldron Familiar's first ability causes the opposing team to lose 1 life twice, and you gain 1 life once.
+- 2019-10-04 (wotc): You can't activate Cauldron Familiar's last ability unless it's in your graveyard.
+- 2024-11-08 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Tough Cookie (an Artifact Creature — Food Golem) to activate Maraleaf Rider's ability (an ability with "Sacrifice a Food" in its cost).

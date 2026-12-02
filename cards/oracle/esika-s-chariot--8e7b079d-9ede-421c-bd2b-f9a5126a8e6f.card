@@ -1,0 +1,16 @@
+(card "Esika's Chariot"
+  (oracle-id "8e7b079d-9ede-421c-bd2b-f9a5126a8e6f")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; When Esika's Chariot enters, create two 2/2 green Cat creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2 (token "Cat" (types creature) (subtypes cat) (colors green) (pt 2 2))))
+  ; Whenever Esika's Chariot attacks, create a token that's a copy of target token you control.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and token (controlled-by you))))
+    (create-token-copy t))
+  ; Crew 4
+  (keyword crew 4))

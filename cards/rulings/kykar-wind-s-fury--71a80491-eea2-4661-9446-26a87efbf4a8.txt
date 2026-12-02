@@ -1,0 +1,5 @@
+name: Kykar, Wind's Fury
+oracle_id: 71a80491-eea2-4661-9446-26a87efbf4a8
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Kykar's triggered ability will resolve before the spell that caused it to trigger but after targets have been chosen for that spell, so the Spirit that will be created can't be a target of that spell. Kykar's ability resolves even if that spell is countered.

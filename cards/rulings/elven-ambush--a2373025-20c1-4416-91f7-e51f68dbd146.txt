@@ -1,0 +1,5 @@
+name: Elven Ambush
+oracle_id: a2373025-20c1-4416-91f7-e51f68dbd146
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Use the number of Elves you control as Elven Ambush resolves to determine how many Elf Warrior tokens to create.

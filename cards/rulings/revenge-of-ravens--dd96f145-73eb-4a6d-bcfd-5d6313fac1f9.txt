@@ -1,0 +1,5 @@
+name: Revenge of Ravens
+oracle_id: dd96f145-73eb-4a6d-bcfd-5d6313fac1f9
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): The triggered ability of Revenge of Ravens resolves before any abilities the attacking player controls. If this causes the attacking player to lose the game, that player's triggered abilities won't resolve and no combat damage will be dealt.

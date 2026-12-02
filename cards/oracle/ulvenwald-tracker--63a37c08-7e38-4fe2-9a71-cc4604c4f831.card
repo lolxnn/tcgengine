@@ -1,0 +1,11 @@
+(card "Ulvenwald Tracker"
+  (oracle-id "63a37c08-7e38-4fe2-9a71-cc4604c4f831")
+  (cost {G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 1)
+  ; {1}{G}, {T}: Target creature you control fights another target creature.
+  (activated (cost {1}{G} (tap))
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents creature) :other-than a)
+    (fight a b)))

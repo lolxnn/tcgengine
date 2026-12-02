@@ -1,0 +1,14 @@
+(card "Jolrael, Mwonvuli Recluse"
+  (oracle-id "f8640899-2458-40f2-98a3-35c402ee9a7a")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 1 2)
+  ; Whenever you draw your second card each turn, create a 2/2 green Cat creature token.
+  (triggered (draws you) :nth 2
+    (create-tokens 1 (token "Cat" (types creature) (subtypes cat) (colors green) (pt 2 2))))
+  ; {4}{G}{G}: Until end of turn, creatures you control have base power and toughness X/X, where X is the number of cards in your hand.
+  (activated (cost {4}{G}{G})
+    (let x (count (cards-in you hand)))
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (set-base-pt x x)))))

@@ -1,0 +1,13 @@
+(card "Voice of the Blessed"
+  (oracle-id "01e742ed-660c-43c6-b393-e589a54cbe1b")
+  (cost {W}{W})
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 2 2)
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life you) (put-counters this +1/+1 1))
+  ; As long as this creature has four or more +1/+1 counters on it, it has flying and vigilance.
+  (static :if (>= (counters this +1/+1) 4)
+    (affect this (add-ability (keyword flying)) (add-ability (keyword vigilance))))
+  ; As long as this creature has ten or more +1/+1 counters on it, it has indestructible.
+  (static :if (>= (counters this +1/+1) 10) (affect this (add-ability (keyword indestructible)))))

@@ -1,0 +1,6 @@
+name: Benevolent Hydra
+oracle_id: 01dbf1bc-ca62-4fb6-959c-ef7c0dc03bb0
+source: Scryfall rulings API
+
+- 2022-12-02 (wotc): "Put on another creature you control" includes creatures other than Benevolent Hydra that enter the battlefield with +1/+1 counters on them. If another creature would enter the battlefield with a number of +1/+1 counters on it while you control Benevolent Hydra, it enters with that many counters plus one.
+- 2022-12-02 (wotc): Each additional Benevolent Hydra you control will increase the number of +1/+1 counters placed on anther creature by one.

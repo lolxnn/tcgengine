@@ -1,0 +1,13 @@
+(card "Stormtide Leviathan"
+  (oracle-id "131a7475-0b9e-46eb-9ade-fef1b9820184")
+  (cost {5}{U}{U}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 8 8)
+  ; Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  (keyword islandwalk)
+  ; All lands are Islands in addition to their other types.
+  (static (affect (permanents land) (add-subtypes island)))
+  ; Creatures without flying or islandwalk can't attack.
+  (static
+    (affect (permanents (and creature (not (has flying)) (not (has islandwalk)))) (cant-attack))))

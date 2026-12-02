@@ -1,0 +1,17 @@
+(card "Archenemy's Charm"
+  (oracle-id "edcb0248-e7c9-4df9-8dba-982048654fd2")
+  (cost {B}{B}{B})
+  (types instant)
+  ; Choose one —
+  ; • Exile target creature or planeswalker.
+  ; • Return one or two target creature and/or planeswalker cards from your graveyard to your hand.
+  ; • Put two +1/+1 counters on target creature you control. It gains lifelink until end of turn.
+  (spell
+    (choose-one (mode (target t (permanents (or creature planeswalker))) (exile t))
+      (mode
+        (target cs (cards-in you graveyard (or creature planeswalker)) :up-to 2 :min 1)
+        (move cs :to hand))
+      (mode
+        (target t (permanents (and creature (controlled-by you))))
+        (put-counters t +1/+1 2)
+        (effect :end-of-turn (affect t (add-ability (keyword lifelink))))))))

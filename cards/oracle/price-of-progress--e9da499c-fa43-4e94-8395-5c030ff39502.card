@@ -1,0 +1,10 @@
+(card "Price of Progress"
+  (oracle-id "e9da499c-fa43-4e94-8395-5c030ff39502")
+  (cost {1}{R})
+  (types instant)
+  ; Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls.
+  (spell
+    (together
+      (for-each p (players)
+        (damage this (* 2 (count (permanents (and land (not (supertype basic)) (controlled-by p)))))
+          p)))))

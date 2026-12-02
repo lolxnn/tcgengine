@@ -1,0 +1,11 @@
+name: Fecund Greenshell
+oracle_id: a090be5a-b0f2-4c17-8f7d-e742f9de8f6b
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elemental Turtle
+power/toughness: 4/6
+oracle_text:
+  Reach
+  As long as you control ten or more lands, creatures you control get +2/+2.
+  Whenever this creature or another creature you control with toughness greater than its power enters, look at the top card of your library. If it's a land card, you may put it onto the battlefield tapped. Otherwise, put it into your hand.
+keywords: Reach

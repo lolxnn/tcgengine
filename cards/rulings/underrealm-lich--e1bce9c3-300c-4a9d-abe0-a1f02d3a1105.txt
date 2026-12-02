@@ -1,0 +1,7 @@
+name: Underrealm Lich
+oracle_id: e1bce9c3-300c-4a9d-abe0-a1f02d3a1105
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If an effect instructs you to draw multiple cards, each draw is performed—and replaced by Underrealm Lich's ability—one at a time. This means that if you're drawing two cards, you'll look at the top three cards of your library, put one into your hand, put the other two into your graveyard, and then repeat the process with the next three cards in your library.
+- 2018-10-05 (wotc): Underrealm Lich's first ability applies even if you have fewer than three cards in your library. If you have no cards in your library, you can't lose the game for trying to draw a card from an empty library.
+- 2018-10-05 (wotc): You can activate Underrealm Lich's last ability even if it's already tapped. It can't be tapped again, but it still gains indestructible.

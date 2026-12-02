@@ -1,0 +1,10 @@
+name: Kozilek's Unsealing
+oracle_id: bd9d761f-79cc-4082-8375-51af582f1472
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  Devoid (This card has no color.)
+  Whenever you cast a creature spell with mana value 4, 5, or 6, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+  Whenever you cast a creature spell with mana value 7 or greater, draw three cards.
+keywords: Devoid

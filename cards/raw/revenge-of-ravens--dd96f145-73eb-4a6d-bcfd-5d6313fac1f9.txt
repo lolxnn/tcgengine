@@ -1,0 +1,7 @@
+name: Revenge of Ravens
+oracle_id: dd96f145-73eb-4a6d-bcfd-5d6313fac1f9
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life and you gain 1 life.

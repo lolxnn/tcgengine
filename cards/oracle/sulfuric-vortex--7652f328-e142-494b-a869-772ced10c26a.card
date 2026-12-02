@@ -1,0 +1,8 @@
+(card "Sulfuric Vortex"
+  (oracle-id "7652f328-e142-494b-a869-772ced10c26a")
+  (cost {1}{R}{R})
+  (types enchantment)
+  ; At the beginning of each player's upkeep, this enchantment deals 2 damage to that player.
+  (triggered (step-begins upkeep) (damage this 2 (active-player)))
+  ; If a player would gain life, that player gains no life instead.
+  (static (replace (gains-life (players)) (instead))))

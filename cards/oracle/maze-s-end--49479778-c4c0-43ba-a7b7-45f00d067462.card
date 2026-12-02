@@ -1,0 +1,14 @@
+(card "Maze's End"
+  (oracle-id "49479778-c4c0-43ba-a7b7-45f00d067462")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}, Return this land to its owner's hand: Search your library for a Gate card, put it onto the battlefield, then shuffle. If you control ten or more Gates with different names, you win the game.
+  ; (Checked as the ability resolves, after the search, even if no Gate was found: ruling.)
+  (activated (cost {3} (tap) (return-to-hand _ (permanents (is this))))
+    (search c you library (subtype gate) 1)
+    (move c :to battlefield)
+    (shuffle you)
+    (if (>= (names-among (permanents (and (subtype gate) (controlled-by you)))) 10) (win-game you))))

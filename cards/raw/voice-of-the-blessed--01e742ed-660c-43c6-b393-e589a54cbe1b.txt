@@ -1,0 +1,10 @@
+name: Voice of the Blessed
+oracle_id: 01e742ed-660c-43c6-b393-e589a54cbe1b
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Spirit Cleric
+power/toughness: 2/2
+oracle_text:
+  Whenever you gain life, put a +1/+1 counter on this creature.
+  As long as this creature has four or more +1/+1 counters on it, it has flying and vigilance.
+  As long as this creature has ten or more +1/+1 counters on it, it has indestructible.

@@ -1,0 +1,10 @@
+name: Benevolent Hydra
+oracle_id: 01dbf1bc-ca62-4fb6-959c-ef7c0dc03bb0
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 1/1
+oracle_text:
+  This creature enters with X +1/+1 counters on it.
+  If one or more +1/+1 counters would be put on another creature you control, that many plus one +1/+1 counters are put on it instead.
+  {T}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on another target creature you control.

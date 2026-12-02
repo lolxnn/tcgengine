@@ -1,0 +1,5 @@
+name: Otharri, Suns' Glory
+oracle_id: b081352b-d17b-4031-bbcc-c5c02cbfa6b6
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Tapping a Rebel you control is part of the cost to activate the last ability of Otharri, Suns' Glory while it is in the graveyard. Once a player has begun to activate the ability, other players may not respond by removing that Rebel from the battlefield to prevent it from being tapped.

@@ -762,24 +762,65 @@ fn probe_rest(
     depth: u8,
 ) -> (Vec<usize>, Option<u32>, bool) {
     let mut colors: Option<Vec<usize>> = None;
-    for _ in 0..12 {
+    // 605.3a: a filter, whose own cost asks for mana: whether that cost has a price (anything but {T}:
+    // Chromatic Star's sacrifice was missed once, and auto-pay sacrificed it), and the mana every
+    // payment inside it cost. Its cost is paid on the copy as the careful player would, from the
+    // other sources, to see what the filter adds. (Read as "any color, any amount", a "{1}, {T}: Add
+    // {W}{U}" artifact made every Hall's-condition bound pass: 2,926 positions to find that {4}{G}{G}
+    // had one {G} source auto-pay may use, 2026-12-02.)
+    let mut filter: Option<(bool, u32)> = None;
+    let mut depth_seen = outer;
+    let mut known: Vec<(usize, Produces)> = Vec::new();
+    for _ in 0..40 {
         let Some(q) = h.pending().cloned() else { break };
         let inner = h.payments();
-        if inner.len() > outer && inner.last().is_some_and(|(n, c)| *n > 0 || c.iter().any(|&x| x > 0)) {
-            // 605.3a: its own cost asks for mana (a filter): any color, any amount. Whether it has a
-            // price is read from that cost's other parts: anything but {T} (Chromatic Star's
-            // sacrifice was missed here, and auto-pay sacrificed it).
-            let priced = matches!(h.decision_context(), Some(DecisionContext::Pay { parts, .. })
-                if parts.iter().any(|(_, x)| !matches!(x, tcg_ir::CostPart::Tap)));
-            return ((0..6).collect(), None, priced);
+        if inner.len() > depth_seen {
+            // A payment begun inside: its whole cost, once.
+            let cost = inner.last().map_or(0, |(n, c)| n + c.iter().sum::<u32>());
+            if filter.is_none() && cost > 0 {
+                let priced = matches!(h.decision_context(), Some(DecisionContext::Pay { parts, .. })
+                    if parts.iter().any(|(_, x)| !matches!(x, tcg_ir::CostPart::Tap)));
+                filter = Some((priced, 0));
+            }
+            if let Some((_, spent)) = &mut filter {
+                *spent += cost;
+            }
+        }
+        depth_seen = inner.len();
+        if inner.len() > outer && filter.is_some() {
+            let priced = filter.is_some_and(|(p, _)| p);
+            let i = match known.iter().position(|(d, _)| *d == inner.len()) {
+                Some(i) => i,
+                None => {
+                    known.push((inner.len(), Produces::new()));
+                    known.len() - 1
+                }
+            };
+            let mut legal = Vec::new();
+            h.legal(&mut legal);
+            let answer = match pay_pick_with(&h, &mut known[i].1) {
+                Some(k) => legal[k].clone(),
+                // The other sources can't pay it here: any color, any amount.
+                None if matches!(q.kind, DecisionKind::ManaAbilities | DecisionKind::Pay { .. }) => {
+                    return ((0..6).collect(), None, priced);
+                }
+                None => match legal.into_iter().find(|x| *x != Response::Cancel) {
+                    Some(x) => x,
+                    None => return ((0..6).collect(), None, priced),
+                },
+            };
+            if h.respond(q.id, answer).is_err() {
+                return ((0..6).collect(), None, priced);
+            }
+            continue;
         }
         // "Choose a color" as it resolves (Nyx Lotus, Nykthos): what it makes may depend on the color
         // (the devotion to it), so each is tried: the colors that make something, at the most any
         // makes. (Taken as the payment's own question, the probe stopped there and saw nothing:
         // Nyx Lotus was never used.)
         if let DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. } = q.kind {
-            if depth > 1 {
-                return ((0..6).collect(), None, false);
+            if depth > 1 || filter.is_some() {
+                return ((0..6).collect(), None, filter.is_some_and(|(p, _)| p));
             }
             let mut legal = Vec::new();
             h.legal(&mut legal);
@@ -831,10 +872,20 @@ fn probe_rest(
             Some(DecisionKind::ChooseNumber { reason: Reason::ManaColor { .. }, .. })
         );
     if !done {
-        // Still asking after a dozen answers: unknown.
-        return ((0..6).collect(), None, false);
+        // Still asking after all those answers: unknown.
+        return ((0..6).collect(), None, filter.is_some_and(|(p, _)| p));
     }
     let after = h.paying_pool(who);
+    if let Some((priced, spent)) = filter {
+        // What it added is at most the pool's growth plus the mana spent inside it (the spend may have
+        // taken mana already in the pool, of a color the filter also makes); its colors at most those
+        // offered, those the pool gained, and those it had (spent there, then made again).
+        let grew = (after.iter().sum::<u32>() + spent).saturating_sub(pool.iter().sum::<u32>());
+        let mut made: Vec<usize> = colors.unwrap_or_default();
+        made.extend((0..6).filter(|&c| (after[c] > pool[c] || pool[c] > 0) && !made.contains(&c)).collect::<Vec<_>>());
+        made.sort_unstable();
+        return (made, Some(grew), priced);
+    }
     let added: u32 = (0..6).map(|c| after[c].saturating_sub(pool[c])).sum();
     let made: Vec<usize> = match colors {
         // The colors offered, if the first one's mana is spendable here (the others alike, 106.6).

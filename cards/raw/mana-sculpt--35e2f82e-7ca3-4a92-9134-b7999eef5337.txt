@@ -1,0 +1,7 @@
+name: Mana Sculpt
+oracle_id: 35e2f82e-7ca3-4a92-9134-b7999eef5337
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. If you control a Wizard, add an amount of {C} equal to the amount of mana spent to cast that spell at the beginning of your next main phase.

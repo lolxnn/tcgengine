@@ -1,0 +1,9 @@
+(card "Miscast"
+  (oracle-id "e08c71aa-d35c-4c20-b4db-ae9d36ee3169")
+  (cost {U})
+  (types instant)
+  ; Counter target instant or sorcery spell unless its controller pays {3}.
+  (spell
+    (target s (spells (or instant sorcery)))
+    (let p (controller-of s))
+    (unless-pays p (cost {3}) (counter s))))

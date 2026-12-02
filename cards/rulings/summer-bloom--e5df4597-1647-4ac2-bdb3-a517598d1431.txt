@@ -1,0 +1,5 @@
+name: Summer Bloom
+oracle_id: e5df4597-1647-4ac2-bdb3-a517598d1431
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This spell increases the number of lands you can play in a turn. The land cards are played as you would normally play lands.

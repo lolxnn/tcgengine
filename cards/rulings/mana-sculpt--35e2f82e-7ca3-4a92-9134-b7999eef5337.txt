@@ -1,0 +1,5 @@
+name: Mana Sculpt
+oracle_id: 35e2f82e-7ca3-4a92-9134-b7999eef5337
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If the target spell is an illegal target when Mana Sculpt tries to resolve, it won't resolve and none of its effects will happen. You won't add mana at the beginning of your next main phase. If the target is legal but not countered (probably because an effect says that spell can't be countered) and you control a Wizard, you'll still add mana.

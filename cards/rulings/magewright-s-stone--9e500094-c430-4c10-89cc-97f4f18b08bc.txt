@@ -1,0 +1,6 @@
+name: Magewright's Stone
+oracle_id: 9e500094-c430-4c10-89cc-97f4f18b08bc
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If an activated ability with {T} in its cost is granted to a creature by an effect (such as Hypervolt Grasp’s effect, for instance), Magewright’s Stone can untap that creature.
+- 2006-05-01 (wotc): This looks for the {T} symbol. The phrase “tap an untapped creature you control” isn’t the same and doesn’t count.

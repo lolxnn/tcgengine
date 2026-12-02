@@ -1,0 +1,8 @@
+name: Bitter Reunion
+oracle_id: 173e86f4-17f3-44f5-8073-78e7e2e12c4a
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you may discard a card. If you do, draw two cards.
+  {1}, Sacrifice this enchantment: Creatures you control gain haste until end of turn.

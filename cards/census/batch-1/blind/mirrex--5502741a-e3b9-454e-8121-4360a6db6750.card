@@ -1,0 +1,17 @@
+(card "Mirrex"
+  (oracle-id "5502741a-e3b9-454e-8121-4360a6db6750")
+  (types land)
+  (subtypes sphere)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Activate only if this land entered this turn.
+  (activated (cost (tap)) :if (holds this (arrived-this-turn)) (add-mana you (one-of W U B R G)))
+  ; {3}, {T}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block."
+  (activated (cost {3} (tap))
+    (create-tokens 1
+      (token "Phyrexian Mite"
+        (types artifact creature)
+        (subtypes phyrexian mite)
+        (pt 1 1)
+        (keyword toxic 1)
+        (static (affect this (cant-block)))))))

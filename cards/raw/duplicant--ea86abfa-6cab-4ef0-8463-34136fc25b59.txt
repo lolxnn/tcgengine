@@ -1,0 +1,10 @@
+name: Duplicant
+oracle_id: ea86abfa-6cab-4ef0-8463-34136fc25b59
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 2/4
+oracle_text:
+  Imprint — When this creature enters, you may exile target nontoken creature.
+  As long as a card exiled with this creature is a creature card, this creature has the power, toughness, and creature types of the last creature card exiled with it. It's still a Shapeshifter.
+keywords: Imprint

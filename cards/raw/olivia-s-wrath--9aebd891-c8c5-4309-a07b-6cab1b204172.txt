@@ -1,0 +1,7 @@
+name: Olivia's Wrath
+oracle_id: 9aebd891-c8c5-4309-a07b-6cab1b204172
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Each non-Vampire creature gets -X/-X until end of turn, where X is the number of Vampires you control.

@@ -1,0 +1,8 @@
+name: Uncharted Haven
+oracle_id: d23c3613-bc5e-4fc5-939c-62a090c53a79
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped. As it enters, choose a color.
+  {T}: Add one mana of the chosen color.

@@ -1,0 +1,13 @@
+(card "Gleaming Overseer"
+  (oracle-id "f7716dff-5de7-4b52-966e-72ee3adc8d9a")
+  (cost {1}{U}{B})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 1 4)
+  ; When this creature enters, amass Zombies 1. (Put a +1/+1 counter on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)
+  (triggered (enters _ (is this)) (amass you zombie 1))
+  ; Zombie tokens you control have hexproof and menace.
+  (static
+    (affect (permanents (and (subtype zombie) token (controlled-by you)))
+      (add-ability (keyword hexproof))
+      (add-ability (keyword menace)))))

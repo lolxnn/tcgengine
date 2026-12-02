@@ -1,0 +1,7 @@
+name: Beacon of Immortality
+oracle_id: bfcdf563-c6e5-4a54-bb63-4aba219b94e2
+source: Scryfall rulings API
+
+- 2007-02-01 (wotc): If you double a negative life total, you do the real math. A life total of -10 becomes -20.
+- 2007-07-15 (wotc): Beacon of Immortality’s effect counts as life gain (or life loss, if the life total was negative) for effects that trigger on or replace life gain (or life loss).
+- 2007-07-15 (wotc): If a Beacon is countered or doesn’t resolve, it’s put into its owner’s graveyard, not shuffled into the library.

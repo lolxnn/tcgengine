@@ -1,0 +1,12 @@
+name: Rivaz of the Claw
+oracle_id: ecff46b9-fcc9-4895-8b6f-c697fd15d01a
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Lizard Warlock
+power/toughness: 3/3
+oracle_text:
+  Menace
+  {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells.
+  Once during each of your turns, you may cast a Dragon creature spell from your graveyard.
+  Whenever you cast a Dragon creature spell from your graveyard, it gains "When this creature dies, exile it."
+keywords: Menace

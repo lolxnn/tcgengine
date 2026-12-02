@@ -1,0 +1,18 @@
+name: Kuja, Genome Sorcerer // Trance Kuja, Fate Defied
+oracle_id: 3998a60d-9521-4100-8d41-3e612972a3de
+layout: transform
+faces: 2
+face 1: Kuja, Genome Sorcerer
+  mana_cost: {2}{B}{R}
+  type_line: Legendary Creature — Human Mutant Wizard
+  power/toughness: 3/4
+  oracle_text:
+    At the beginning of your end step, create a tapped 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent." Then if you control four or more Wizards, transform Kuja.
+face 2: Trance Kuja, Fate Defied
+  mana_cost: 
+  type_line: Legendary Creature — Avatar Wizard
+  power/toughness: 4/6
+  color_indicator: BR
+  oracle_text:
+    Flare Star — If a Wizard you control would deal damage to a permanent or player, it deals double that damage instead.
+keywords: Transform, Flare Star, Double

@@ -1,0 +1,22 @@
+(card "Hollowmurk Siege"
+  (oracle-id "31061e34-042e-40c3-99ab-752795ab4324")
+  (cost {B}{G})
+  (types enchantment)
+  ; As this enchantment enters, choose Sultai or Abzan.
+  ; (The anchor word is remembered as a number: 1 Sultai, 2 Abzan; 614.12c.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("Sultai" "Abzan"))
+        (remember (+ k 1)))))
+  ; • Sultai — Whenever a counter is put on a creature you control, draw a card. This ability triggers only once each turn.
+  (hidden sultai
+    (triggered (counters-put _ (and creature (controlled-by you))) :once-each-turn (draw you 1)))
+  (static :if (= (chosen) 1) (affect this (grant-own sultai)))
+  ; • Abzan — Whenever you attack, put a +1/+1 counter on target attacking creature. It gains menace until end of turn.
+  (hidden abzan
+    (triggered (one-or-more (attacks _ (controlled-by you)))
+      (target t (permanents (and creature attacking)))
+      (put-counters t +1/+1 1)
+      (effect :end-of-turn (affect t (add-ability (keyword menace))))))
+  (static :if (= (chosen) 2) (affect this (grant-own abzan))))

@@ -1,0 +1,7 @@
+name: Comeuppance
+oracle_id: 01f29158-2dc9-4b9d-b726-add5d3fd5782
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.

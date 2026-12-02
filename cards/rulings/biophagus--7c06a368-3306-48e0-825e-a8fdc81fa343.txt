@@ -1,0 +1,5 @@
+name: Biophagus
+oracle_id: 7c06a368-3306-48e0-825e-a8fdc81fa343
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If Biophagus's ability produces more than one mana, perhaps due to an effect such as that of Mana Reflection, each creature cast with that mana will enter the battlefield with an additional +1/+1 counter. If all of that mana is spent on the same creature, it will enter the battlefield with that many additional +1/+1 counters.

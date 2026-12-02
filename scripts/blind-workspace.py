@@ -15,7 +15,11 @@ create: `git worktree add --detach target/blind/NAME COMMIT` (default HEAD), the
     aside) whose path holds a stem, or whose text holds a stem or a face's name in quotes ("Fury"): the
     scenarios, earlier blind conversions and census lists that name them;
   - drops the record rows (cards/verify/*.tsv) of the sample's cards;
-  - links target/release/{tcg,tcg-lsp} to this checkout's builds, so `./target/release/tcg check` works;
+  - copies each sample card's cards/raw and cards/rulings file from this checkout when the worktree
+    lacks it (a batch's new imports are untracked until its commit), so `tcg check` there compares the
+    printed fields;
+  - links target/release/{tcg,tcg-lsp} to this checkout's builds, so `./target/release/tcg check` works,
+    and the card grammar every `libraryPath` of sgconfig.yml names, so `ast-grep --lang card` works;
   - creates the output folder (--out, default cards/census/NAME/blind in this checkout) and prints it.
   It lists, without deleting, files outside cards/ that name a face in quotes (docs, tests): check them.
 check: fails if a stem's card file, or a file under cards/ naming it, is still in the worktree.
@@ -27,6 +31,8 @@ worktree (the corpus of the current directory) instead. Then `scripts/census-bli
 checkout, on the output folder.
 """
 import os
+import re
+import shutil
 import subprocess
 import sys
 
@@ -112,18 +118,33 @@ def create(name, sample_path, at, out):
         rows += len(lines) - len(kept)
         with open(p, 'w', encoding='utf-8') as f:
             f.writelines(kept)
-    release = os.path.join(wt, 'target', 'release')
-    os.makedirs(release, exist_ok=True)
-    for exe in ('tcg', 'tcg-lsp'):
-        src = os.path.join(ROOT, 'target', 'release', exe)
+    copied = []
+    for s in sample:
+        for d in ('raw', 'rulings'):
+            rel = os.path.join('cards', d, s + '.txt')
+            if os.path.exists(os.path.join(ROOT, rel)) and not os.path.exists(os.path.join(wt, rel)):
+                shutil.copyfile(os.path.join(ROOT, rel), os.path.join(wt, rel))
+                copied.append(rel)
+    links = [os.path.join('target', 'release', exe) for exe in ('tcg', 'tcg-lsp')]
+    with open(os.path.join(ROOT, 'sgconfig.yml'), encoding='utf-8') as f:
+        links += re.findall(r'^\s*libraryPath:\s*(\S+)', f.read(), re.M)
+    linked = []
+    for rel in links:
+        src = os.path.join(ROOT, rel)
         if os.path.exists(src):
-            os.symlink(src, os.path.join(release, exe))
+            os.makedirs(os.path.dirname(os.path.join(wt, rel)), exist_ok=True)
+            os.symlink(src, os.path.join(wt, rel))
+            linked.append(rel)
     out = os.path.abspath(out or os.path.join(ROOT, 'cards', 'census', name, 'blind'))
     os.makedirs(out, exist_ok=True)
     print(f'worktree {wt} at {at}: {len(sample)} cards, {gone} card files, {len(inside)} other files under '
           f'cards/ naming them and {rows} record rows removed')
     for rel in inside:
         print(f'  removed {rel}')
+    print(f'{len(copied)} raw and rulings files copied in (untracked here); linked: {", ".join(linked)}')
+    missing = sorted(set(links) - set(linked))
+    if missing:
+        print(f'not built here, so not linked: {", ".join(missing)}')
     if outside:
         print(f'{len(outside)} files outside cards/ name a sample card (kept; check they hold no card code):')
         for rel in outside:

@@ -1,0 +1,7 @@
+name: Brimaz, King of Oreskos
+oracle_id: 49471b65-be9d-4ded-b2e5-dfc81b306b54
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): Although the tokens enter the battlefield attacking or blocking, they were never declared as attacking or blocking creatures. Abilities that trigger whenever a creature attacks or blocks won't trigger.
+- 2014-02-01 (wotc): For the first triggered ability, you declare which player, planeswalker, or battle the token is attacking as you put it onto the battlefield. It doesn't have to be the same player or planeswalker Brimaz is attacking.
+- 2014-02-01 (wotc): If Brimaz somehow blocks two or more creatures (note it can't naturally do this), its last ability will trigger that many times.

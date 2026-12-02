@@ -1,0 +1,9 @@
+name: Wolverine Riders
+oracle_id: 09070db6-01f6-4a8a-b167-a7825e6959f4
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 4/4
+oracle_text:
+  At the beginning of each upkeep, create a 1/1 green Elf Warrior creature token.
+  Whenever another Elf you control enters, you gain life equal to its toughness.

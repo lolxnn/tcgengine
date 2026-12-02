@@ -1,0 +1,8 @@
+name: Thickest in the Thicket
+oracle_id: 4d60dae0-7be4-4859-99ac-781a27bcfd93
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, put X +1/+1 counters on target creature, where X is that creature's power.
+  At the beginning of your end step, draw two cards if you control the creature with the greatest power or tied for the greatest power.

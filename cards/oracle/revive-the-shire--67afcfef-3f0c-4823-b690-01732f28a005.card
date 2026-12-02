@@ -1,0 +1,9 @@
+(card "Revive the Shire"
+  (oracle-id "67afcfef-3f0c-4823-b690-01732f28a005")
+  (cost {1}{G})
+  (types sorcery)
+  ; Return target permanent card from your graveyard to your hand. Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (spell
+    (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
+    (move t :to hand)
+    (create-food 1)))

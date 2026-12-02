@@ -1,0 +1,9 @@
+(card "Hall of the Bandit Lord"
+  (oracle-id "32fe7ac4-86f5-44af-9f73-ee8f6a9ce2ba")
+  (supertypes legendary)
+  (types land)
+  ; Hall of the Bandit Lord enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}, Pay 3 life: Add {C}. If that mana is spent on a creature spell, it gains haste.
+  (activated (cost (tap) (pay-life 3))
+    (add-mana you {C} :rider ((and spell creature) (add-ability (keyword haste))))))

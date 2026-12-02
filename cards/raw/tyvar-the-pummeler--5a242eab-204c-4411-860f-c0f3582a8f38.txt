@@ -1,0 +1,9 @@
+name: Tyvar, the Pummeler
+oracle_id: 5a242eab-204c-4411-860f-c0f3582a8f38
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  Tap another untapped creature you control: Tyvar gains indestructible until end of turn. Tap it.
+  {3}{G}{G}: Creatures you control get +X/+X until end of turn, where X is the greatest power among creatures you control.

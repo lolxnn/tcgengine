@@ -1,0 +1,8 @@
+name: Esika's Chariot
+oracle_id: 8e7b079d-9ede-421c-bd2b-f9a5126a8e6f
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Any enters-the-battlefield abilities of the token you create will trigger when it enters the battlefield. Any "As [this permanent] enters the battlefield" or "[This permanent] enters the battlefield with" abilities of the copied token will also work.
+- 2021-02-05 (wotc): If the original token is an Aura, the token you create is put onto the battlefield without being cast. The Aura's controller-to-be chooses what it will enchant as it enters the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to an opponent's permanent with hexproof, for example), but the Aura's enchant ability restricts what it can be attached to. If an Aura token can't legally be attached to anything, it isn't created.
+- 2021-02-05 (wotc): If the original token is copying something else, the token you create will use the copiable values of the original token. In most cases, it will be a copy of whatever the original token is copying. If it's copying a permanent or card with {X} in its mana cost, X is 0.
+- 2021-02-05 (wotc): The token you create copies the original characteristics of the token it's copying as stated by the effect that created that token. The newly created token doesn't copy whether the original token is tapped or untapped, whether it has any counters on it, whether it has any Auras and/or Equipment attached to it, or any non-copy effects that changed its power, toughness, types, color, and so on. Notably, the token you create won't be attacking, even if the original token is.

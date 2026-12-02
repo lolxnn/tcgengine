@@ -1,0 +1,16 @@
+(card "Smaug the Magnificent"
+  (oracle-id "c53b7602-5e36-4900-896c-844bf6eac22e")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 4 3)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever Smaug attacks, he deals damage equal to the number of Treasures you control to any target.
+  (triggered (attacks _ (is this))
+    (target t any-target)
+    (damage this (count (permanents (and (subtype treasure) (controlled-by you)))) t))
+  ; At the beginning of your upkeep, create a Treasure token.
+  (triggered (step-begins upkeep :of you) (create-treasures 1)))

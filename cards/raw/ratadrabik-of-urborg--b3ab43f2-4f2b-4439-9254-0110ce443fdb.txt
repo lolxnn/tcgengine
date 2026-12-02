@@ -1,0 +1,11 @@
+name: Ratadrabik of Urborg
+oracle_id: b3ab43f2-4f2b-4439-9254-0110ce443fdb
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Legendary Creature — Zombie Wizard
+power/toughness: 3/3
+oracle_text:
+  Vigilance, ward {2}
+  Other Zombies you control have vigilance.
+  Whenever another legendary creature you control dies, create a token that's a copy of that creature, except it's not legendary and it's a 2/2 black Zombie in addition to its other colors and types.
+keywords: Vigilance, Ward

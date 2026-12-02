@@ -1,0 +1,7 @@
+name: Repercussion
+oracle_id: f6069a4f-744e-43e8-9f8b-7c13b8b0187f
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature is dealt damage, this enchantment deals that much damage to that creature's controller.

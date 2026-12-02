@@ -1,0 +1,9 @@
+name: Ulvenwald Tracker
+oracle_id: 63a37c08-7e38-4fe2-9a71-cc4604c4f831
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Shaman
+power/toughness: 1/1
+oracle_text:
+  {1}{G}, {T}: Target creature you control fights another target creature.
+keywords: Fight

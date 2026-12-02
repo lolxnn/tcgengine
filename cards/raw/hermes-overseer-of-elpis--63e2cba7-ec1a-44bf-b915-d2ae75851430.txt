@@ -1,0 +1,10 @@
+name: Hermes, Overseer of Elpis
+oracle_id: 63e2cba7-ec1a-44bf-b915-d2ae75851430
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Elder Wizard
+power/toughness: 2/4
+oracle_text:
+  Whenever you cast a noncreature spell, create a 1/1 blue Bird creature token with flying and vigilance.
+  Whenever you attack with one or more Birds, scry 2.
+keywords: Scry

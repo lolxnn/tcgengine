@@ -1,0 +1,9 @@
+name: Mudflat Village
+oracle_id: aeeab1df-0b8b-4bc4-a5f9-aac413449bec
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {B}. Spend this mana only to cast a creature spell.
+  {1}{B}, {T}, Sacrifice this land: Return target Bat, Lizard, Rat, or Squirrel card from your graveyard to your hand.

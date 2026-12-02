@@ -1,0 +1,9 @@
+name: Oviya, Automech Artisan
+oracle_id: b01649b8-b0b5-4cf6-aea7-291f3407859e
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 1/2
+oracle_text:
+  Each creature that's attacking one of your opponents has trample.
+  {G}, {T}: You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield this way, put two +1/+1 counters on it.

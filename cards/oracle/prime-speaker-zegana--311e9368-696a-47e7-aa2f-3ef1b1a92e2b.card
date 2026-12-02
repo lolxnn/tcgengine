@@ -1,0 +1,14 @@
+(card "Prime Speaker Zegana"
+  (oracle-id "311e9368-696a-47e7-aa2f-3ef1b1a92e2b")
+  (cost {2}{G}{G}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; Prime Speaker Zegana enters with X +1/+1 counters on it, where X is the greatest power among other creatures you control.
+  (static
+    (replace (enters _ (is this))
+      (modify (with-counters +1/+1
+          (max-over c (permanents (and creature (controlled-by you) other)) (power c))))))
+  ; When Prime Speaker Zegana enters, draw cards equal to its power.
+  (triggered (enters _ (is this)) (draw you (power this))))

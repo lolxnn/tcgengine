@@ -1,0 +1,6 @@
+name: Thickest in the Thicket
+oracle_id: 4d60dae0-7be4-4859-99ac-781a27bcfd93
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The value of X is calculated only once, as Thickest in the Thicket's first ability resolves.
+- 2024-07-26 (wotc): Thickest in the Thicket's last ability will trigger at the beginning of your end step regardless of who controls the creature with the greatest power. As long as you control the creature with the greatest power or tied for the greatest power when the ability resolves, you'll draw two cards.

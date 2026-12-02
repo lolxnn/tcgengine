@@ -1,0 +1,11 @@
+name: Kykar, Wind's Fury
+oracle_id: 71a80491-eea2-4661-9446-26a87efbf4a8
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Legendary Creature — Bird Wizard
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever you cast a noncreature spell, create a 1/1 white Spirit creature token with flying.
+  Sacrifice a Spirit: Add {R}.
+keywords: Flying

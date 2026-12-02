@@ -1,0 +1,14 @@
+(card "Cosmogrand Zenith"
+  (oracle-id "e2cd65f6-7cbc-497c-bdc9-698ff17da31e")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 4)
+  ; Whenever you cast your second spell each turn, choose one —
+  ; • Create two 1/1 white Human Soldier creature tokens.
+  ; • Put a +1/+1 counter on each creature you control.
+  (triggered (casts _ any :by you) :nth 2
+    (choose-one (mode
+        (create-tokens 2
+          (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+      (mode (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))))

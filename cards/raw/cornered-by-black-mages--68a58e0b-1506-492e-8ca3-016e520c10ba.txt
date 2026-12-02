@@ -1,0 +1,8 @@
+name: Cornered by Black Mages
+oracle_id: 68a58e0b-1506-492e-8ca3-016e520c10ba
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Target opponent sacrifices a creature of their choice.
+  Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."

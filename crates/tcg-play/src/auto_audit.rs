@@ -469,6 +469,42 @@ fn auto_pay_counts_restricted_mana_the_spell_can_spend() {
     assert_eq!(untapped, vec!["Mountain".to_string()], "one Mountain is left untapped");
 }
 
+/// A cost the sources auto-pay may use can't cover is given up at once: {4}{G}{G} with one free {G}
+/// source, the other {G} sources with a price (the player's) and two filters making {W}{U}. A filter
+/// was probed as "any color, any amount", so the Hall's-condition bound never cut, and the plan proved
+/// the payment hopeless position by position (2026-12-02, a session's turn 12: 2,926 positions, 5,587
+/// answers of the engine, past `ANSWER_WORK`). The probe now pays the filter's own cost on the copy
+/// and sees what it adds.
+/// CR: 605.3a, 601.2g
+#[test]
+fn a_cost_the_free_sources_cant_cover_is_given_up_at_once() {
+    let src = r#"
+(card "Test Priced Green" (types land) (activated (cost (tap) (pay-life 3)) (add-mana you {G})))
+(card "Test Filter WU" (types artifact) (activated (cost {1} (tap)) (add-mana you {W}{U})))
+(card "Test Big Green" (cost {4}{G}{G}) (types creature) (pt 7 7))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let mut mine = vec!["Test Priced Green"; 6];
+    mine.extend(["Test Filter WU", "Test Filter WU", "Forest", "Plains", "Island", "Wastes", "Wastes"]);
+    let d = scenario_with(
+        cards,
+        Spec { battlefield: mine, hand: vec!["Test Big Green"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(tcg_harness::P0, "Test Big Green", false);
+    let mut h = d.game.clone();
+    let id = h.pending().unwrap().id;
+    h.respond(id, Response::Cast(o)).unwrap();
+    assert!(h.paying().is_some(), "the payment is asked");
+    let work = tcg_kernel::stats::RESPOND.get();
+    assert!(matches!(auto::plan_payment_within(&h, auto::PLAN_BUDGET), auto::Plan::None), "no plan without a price");
+    let work = tcg_kernel::stats::RESPOND.get() - work;
+    assert!(work <= 100, "given up within a small bound: {work} answers of the engine");
+    // The player can pay it (the priced lands): it stays offered, and isn't auto-castable.
+    assert!(!castable(&d, "Test Big Green"));
+}
+
 #[derive(Debug)]
 enum End {
     /// Auto-castable: auto-pay's plan paid it.

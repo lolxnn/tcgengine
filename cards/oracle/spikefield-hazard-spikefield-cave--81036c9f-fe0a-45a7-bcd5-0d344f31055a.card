@@ -1,0 +1,17 @@
+(card "Spikefield Hazard"
+  (oracle-id "81036c9f-fe0a-45a7-bcd5-0d344f31055a")
+  (layout modal-dfc)
+  (cost {R})
+  (types instant)
+  ; Spikefield Hazard deals 1 damage to any target. If a permanent dealt damage this way would die this turn, exile it instead.
+  (spell
+    (target t any-target)
+    (damage this 1 t)
+    (effect :end-of-turn
+      (replace (moves _ (dealt-damage-by this) :from battlefield :to graveyard) (modify (to exile)))))
+  (back-face "Spikefield Cave"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters _ (is this)) (modify tapped)))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

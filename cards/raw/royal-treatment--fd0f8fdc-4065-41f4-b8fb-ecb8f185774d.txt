@@ -1,0 +1,8 @@
+name: Royal Treatment
+oracle_id: fd0f8fdc-4065-41f4-b8fb-ecb8f185774d
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Target creature you control gains hexproof until end of turn. Create a Royal Role token attached to that creature. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has ward {1}.)
+keywords: Role token

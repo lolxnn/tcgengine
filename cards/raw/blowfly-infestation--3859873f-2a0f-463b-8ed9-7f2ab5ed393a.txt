@@ -1,0 +1,7 @@
+name: Blowfly Infestation
+oracle_id: 3859873f-2a0f-463b-8ed9-7f2ab5ed393a
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature.

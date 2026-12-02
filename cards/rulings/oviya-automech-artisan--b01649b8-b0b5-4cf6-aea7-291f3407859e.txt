@@ -1,0 +1,5 @@
+name: Oviya, Automech Artisan
+oracle_id: b01649b8-b0b5-4cf6-aea7-291f3407859e
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): In some rare cases, a nonartifact card put onto the battlefield this way will get two +1/+1 counters because some other effect (like that of Mycosynth Lattice) makes it an artifact on the battlefield.

@@ -1,0 +1,17 @@
+# sample: seed 20261203, 15 of the 100 cards of cards/census/batch-1/stems.txt
+# drawn by scripts/sample-unchecked.py (15%)
+beacon-of-immortality--bfcdf563-c6e5-4a54-bb63-4aba219b94e2
+bitter-reunion--173e86f4-17f3-44f5-8073-78e7e2e12c4a
+blowfly-infestation--3859873f-2a0f-463b-8ed9-7f2ab5ed393a
+comeuppance--01f29158-2dc9-4b9d-b726-add5d3fd5782
+duplicant--ea86abfa-6cab-4ef0-8463-34136fc25b59
+gleaming-overseer--f7716dff-5de7-4b52-966e-72ee3adc8d9a
+hollowmurk-siege--31061e34-042e-40c3-99ab-752795ab4324
+lae-zel-s-acrobatics--3efe6ac8-f92e-4108-913b-077e41c0a841
+mirrex--5502741a-e3b9-454e-8121-4360a6db6750
+mudflat-village--aeeab1df-0b8b-4bc4-a5f9-aac413449bec
+regal-caracal--aa571676-b390-4b8a-baea-4c4cd60c01f6
+repercussion--f6069a4f-744e-43e8-9f8b-7c13b8b0187f
+struggle-for-project-purity--5958e9e3-9457-48e1-afc1-a5c89e3b0ed0
+thraben-charm--7eccd10d-f224-4467-af25-f2b768993f9f
+underrealm-lich--e1bce9c3-300c-4a9d-abe0-a1f02d3a1105

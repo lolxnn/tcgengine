@@ -1,0 +1,9 @@
+(card "Blowfly Infestation"
+  (oracle-id "3859873f-2a0f-463b-8ed9-7f2ab5ed393a")
+  (cost {2}{B})
+  (types enchantment)
+  ; Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature.
+  ; (The counters it had as it last existed, 608.2h; one counter however many it had: rulings.)
+  (triggered (dies x creature) :if (> (counters x -1/-1) 0)
+    (target t (permanents creature))
+    (put-counters t -1/-1 1)))

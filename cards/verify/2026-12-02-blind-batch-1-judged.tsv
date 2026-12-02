@@ -1,0 +1,5 @@
+# blind rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-02 at f9f56477+, kernel 66eea4bf, lang 3907108a27bec977
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+thraben-charm--7eccd10d-f224-4467-af25-f2b768993f9f	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	93ef36dae7d98c84	blind	equivalent	-	~40000	batch-1	cards/census/batch-1/blind/thraben-charm--7eccd10d-f224-4467-af25-f2b768993f9f.card	judged blind (A/B), high confidence: exiling (cards-in PLAYERS graveyard) is one exile in together, per player, as the per-player form; eval.rs:475 reads a player set as owner
+underrealm-lich--e1bce9c3-300c-4a9d-abe0-a1f02d3a1105	2026-12-02	f9f56477+	66eea4bf	3907108a27bec977	0c50aced87035ebf	blind	equivalent	-	~40000	batch-1	cards/census/batch-1/blind/underrealm-lich--e1bce9c3-300c-4a9d-abe0-a1f02d3a1105.card	judged blind (A/B), medium confidence: hand then graveyard in sequence vs together, no observable difference; the corpus says it in sequence elsewhere

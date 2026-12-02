@@ -1,0 +1,5 @@
+name: Rite of the Dragoncaller
+oracle_id: 5097f4e6-50af-4641-909f-db44abf0ce32
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Rite of the Dragoncaller's ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.

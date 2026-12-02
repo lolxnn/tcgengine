@@ -1,0 +1,16 @@
+(card "Benevolent Hydra"
+  (oracle-id "01dbf1bc-ca62-4fb6-959c-ef7c0dc03bb0")
+  (cost {X}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 1 1)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
+  ; If one or more +1/+1 counters would be put on another creature you control, that many plus one +1/+1 counters are put on it instead.
+  (static
+    (replace (counters-put _ (and creature other (controlled-by you)) :kind +1/+1 :amount n)
+      (modify (amount (+ n 1)))))
+  ; {T}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on another target creature you control.
+  (activated (cost (tap) (remove-counters +1/+1 1))
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t +1/+1 1)))

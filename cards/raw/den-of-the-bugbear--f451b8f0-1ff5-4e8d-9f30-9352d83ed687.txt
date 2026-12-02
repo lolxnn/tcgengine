@@ -1,0 +1,9 @@
+name: Den of the Bugbear
+oracle_id: f451b8f0-1ff5-4e8d-9f30-9352d83ed687
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  If you control two or more other lands, this land enters tapped.
+  {T}: Add {R}.
+  {3}{R}: Until end of turn, this land becomes a 3/2 red Goblin creature with "Whenever this creature attacks, create a 1/1 red Goblin creature token that's tapped and attacking." It's still a land.

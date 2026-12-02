@@ -1,0 +1,9 @@
+name: Archetype of Endurance
+oracle_id: 79254223-3fa6-4b7c-8163-1e48bf5cb708
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Enchantment Creature — Boar
+power/toughness: 6/5
+oracle_text:
+  Creatures you control have hexproof.
+  Creatures your opponents control lose hexproof and can't have or gain hexproof.

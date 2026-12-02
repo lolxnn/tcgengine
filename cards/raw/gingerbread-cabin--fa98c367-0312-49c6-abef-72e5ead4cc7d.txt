@@ -1,0 +1,10 @@
+name: Gingerbread Cabin
+oracle_id: fa98c367-0312-49c6-abef-72e5ead4cc7d
+layout: normal
+mana_cost: 
+type_line: Land — Forest
+oracle_text:
+  ({T}: Add {G}.)
+  This land enters tapped unless you control three or more other Forests.
+  When this land enters untapped, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

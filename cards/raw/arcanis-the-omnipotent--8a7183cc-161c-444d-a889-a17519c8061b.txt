@@ -1,0 +1,9 @@
+name: Arcanis the Omnipotent
+oracle_id: 8a7183cc-161c-444d-a889-a17519c8061b
+layout: normal
+mana_cost: {3}{U}{U}{U}
+type_line: Legendary Creature — Wizard
+power/toughness: 3/4
+oracle_text:
+  {T}: Draw three cards.
+  {2}{U}{U}: Return Arcanis to its owner's hand.

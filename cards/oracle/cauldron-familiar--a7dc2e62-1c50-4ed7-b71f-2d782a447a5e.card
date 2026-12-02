@@ -1,0 +1,14 @@
+(card "Cauldron Familiar"
+  (oracle-id "a7dc2e62-1c50-4ed7-b71f-2d782a447a5e")
+  (cost {B})
+  (types creature)
+  (subtypes cat)
+  (pt 1 1)
+  ; When this creature enters, each opponent loses 1 life and you gain 1 life.
+  (triggered (enters _ (is this))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1))
+  ; Sacrifice a Food: Return this card from your graveyard to the battlefield.
+  (activated (cost (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
+    :zone graveyard
+    (move this :to battlefield)))

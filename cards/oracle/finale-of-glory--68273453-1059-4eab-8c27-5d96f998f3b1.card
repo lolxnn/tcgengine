@@ -1,0 +1,22 @@
+(card "Finale of Glory"
+  (oracle-id "68273453-1059-4eab-8c27-5d96f998f3b1")
+  (cost {X}{W}{W})
+  (types sorcery)
+  ; Create X 2/2 white Soldier creature tokens with vigilance. If X is 10 or more, also create X 4/4 white Angel creature tokens with flying and vigilance.
+  (spell
+    (create-tokens x
+      (token "Soldier"
+        (types creature)
+        (subtypes soldier)
+        (colors white)
+        (pt 2 2)
+        (keyword vigilance)))
+    (if (>= x 10)
+      (create-tokens x
+        (token "Angel"
+          (types creature)
+          (subtypes angel)
+          (colors white)
+          (pt 4 4)
+          (keyword flying)
+          (keyword vigilance))))))

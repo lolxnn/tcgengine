@@ -1,0 +1,5 @@
+name: Comeuppance
+oracle_id: 01f29158-2dc9-4b9d-b726-add5d3fd5782
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): Comeuppance's effect is not a redirection effect. If it prevents damage, Comeuppance (not the original source) deals damage to the permanent or player as part of that prevention effect. Comeuppance is the source of the new damage, so the characteristics of the original source (such as its color, or whether it had lifelink or deathtouch) don't affect the new damage. The new damage is not combat damage, even if the prevented damage was.

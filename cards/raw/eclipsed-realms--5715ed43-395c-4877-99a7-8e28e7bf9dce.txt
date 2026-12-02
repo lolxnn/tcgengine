@@ -1,0 +1,9 @@
+name: Eclipsed Realms
+oracle_id: 5715ed43-395c-4877-99a7-8e28e7bf9dce
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  As this land enters, choose Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, or Treefolk.
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a spell of the chosen type or activate an ability of a source of the chosen type.

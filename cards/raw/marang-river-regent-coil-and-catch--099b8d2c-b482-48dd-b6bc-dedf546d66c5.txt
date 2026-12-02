@@ -1,0 +1,17 @@
+name: Marang River Regent // Coil and Catch
+oracle_id: 099b8d2c-b482-48dd-b6bc-dedf546d66c5
+layout: adventure
+faces: 2
+face 1: Marang River Regent
+  mana_cost: {4}{U}{U}
+  type_line: Creature — Dragon
+  power/toughness: 6/7
+  oracle_text:
+    Flying
+    When this creature enters, return up to two other target nonland permanents to their owners' hands.
+face 2: Coil and Catch
+  mana_cost: {3}{U}
+  type_line: Instant — Omen
+  oracle_text:
+    Draw three cards, then discard a card. (Then shuffle this card into its owner's library.)
+keywords: Flying

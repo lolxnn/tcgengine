@@ -1,0 +1,11 @@
+name: The Warring Triad
+oracle_id: df0b5995-117b-4ba8-964d-ea3c592621ef
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — God
+power/toughness: 5/5
+oracle_text:
+  Flying, trample, haste
+  As long as there are fewer than eight cards in your graveyard, The Warring Triad isn't a creature.
+  {T}, Mill a card: Target player adds one mana of any color. (Activate only as an instant.)
+keywords: Flying, Haste, Trample, Mill

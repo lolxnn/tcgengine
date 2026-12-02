@@ -1,0 +1,16 @@
+(card "Magmakin Artillerist"
+  (oracle-id "900b9409-9c16-414d-8674-2ea42c2415a1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes elemental pirate)
+  (pt 1 4)
+  ; Whenever you discard one or more cards, this creature deals that much damage to each opponent.
+  (triggered (one-or-more (discarded _ (owned-by you)) :count n)
+    (together (for-each p (opponents) (damage this n p))))
+  ; Cycling {1}{R} ({1}{R}, Discard this card: Draw a card.)
+  (keyword cycling {1}{R})
+  ; When you cycle this card, it deals 1 damage to each opponent.
+  (triggered (cycles _ (is this)) :zone graveyard
+    (together (for-each p (opponents) (damage this 1 p))))
+  ; (Also if a replacement exiled the cycled card, 702.29c.)
+  (triggered (cycles _ (is this)) :zone exile (together (for-each p (opponents) (damage this 1 p)))))

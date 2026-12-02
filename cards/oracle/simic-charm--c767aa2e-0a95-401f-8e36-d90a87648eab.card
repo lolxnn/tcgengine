@@ -1,0 +1,18 @@
+(card "Simic Charm"
+  (oracle-id "c767aa2e-0a95-401f-8e36-d90a87648eab")
+  (cost {G}{U})
+  (types instant)
+  ; Choose one —
+  ; • Target creature gets +3/+3 until end of turn.
+  ; • Permanents you control gain hexproof until end of turn.
+  ; • Return target creature to its owner's hand.
+  (spell
+    (choose-one (mode
+        (target t (permanents creature))
+        (effect :end-of-turn (affect t (modify-pt 3 3))))
+      (mode
+        (effect :end-of-turn
+          (affect (permanents (controlled-by you)) (add-ability (keyword hexproof)))))
+      (mode
+        (target t (permanents creature))
+        (move t :to hand)))))

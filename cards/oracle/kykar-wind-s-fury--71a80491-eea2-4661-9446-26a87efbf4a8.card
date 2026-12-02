@@ -1,0 +1,16 @@
+(card "Kykar, Wind's Fury"
+  (oracle-id "71a80491-eea2-4661-9446-26a87efbf4a8")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird wizard)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a noncreature spell, create a 1/1 white Spirit creature token with flying.
+  (triggered (casts _ (not creature) :by you)
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+  ; Sacrifice a Spirit: Add {R}.
+  (activated (cost (sacrifice _ (permanents (and (subtype spirit) (controlled-by you)))))
+    (add-mana you {R})))

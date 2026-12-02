@@ -1,0 +1,7 @@
+name: Prime Speaker Zegana
+oracle_id: 311e9368-696a-47e7-aa2f-3ef1b1a92e2b
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Prime Speaker Zegana enters at the same time as another creature you control, you won't consider that creature when determining the greatest power among creatures you control.
+- 2024-11-08 (wotc): If Prime Speaker Zegana is no longer on the battlefield when its last ability resolves, use its power as it last existed on the battlefield to determine how many cards to draw.
+- 2024-11-08 (wotc): The value of X is calculated only once, as Prime Speaker Zegana's first ability resolves. If you control no other creatures at that time, X is 0.

@@ -1,0 +1,7 @@
+name: Rite of the Dragoncaller
+oracle_id: 5097f4e6-50af-4641-909f-db44abf0ce32
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an instant or sorcery spell, create a 5/5 red Dragon creature token with flying.

@@ -1,0 +1,17 @@
+(card "The Warring Triad"
+  (oracle-id "df0b5995-117b-4ba8-964d-ea3c592621ef")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes god)
+  (pt 5 5)
+  ; Flying, trample, haste
+  (keyword flying)
+  (keyword trample)
+  (keyword haste)
+  ; As long as there are fewer than eight cards in your graveyard, The Warring Triad isn't a creature.
+  (static :if (< (count (cards-in you graveyard)) 8) (affect this (set-types artifact)))
+  ; {T}, Mill a card: Target player adds one mana of any color. (Activate only as an instant.)
+  (activated (cost (tap) (mill 1))
+    (target p (players))
+    (add-mana p (one-of W U B R G))))

@@ -1,0 +1,9 @@
+name: Sylvan Anthem
+oracle_id: 5ab5eefd-47bf-4cdf-bc29-b517e4f6adc0
+layout: normal
+mana_cost: {G}{G}
+type_line: Enchantment
+oracle_text:
+  Green creatures you control get +1/+1.
+  Whenever a green creature you control enters, scry 1.
+keywords: Scry

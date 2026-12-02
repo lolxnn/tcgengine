@@ -1,0 +1,19 @@
+(card "Overlord of the Floodpits"
+  (oracle-id "31196f0b-33ee-4981-ac97-24226e8b405f")
+  (cost {3}{U}{U})
+  (types enchantment creature)
+  (subtypes avatar horror)
+  (pt 5 3)
+  ; Impending 4—{1}{U}{U}
+  (keyword impending 4 {1}{U}{U})
+  ; Flying
+  (keyword flying)
+  ; Whenever this permanent enters or attacks, draw two cards, then discard a card.
+  (triggered (enters _ (is this))
+    (draw you 2)
+    (choose d (cards-in you hand) :by you)
+    (discard d))
+  (triggered (attacks _ (is this))
+    (draw you 2)
+    (choose d (cards-in you hand) :by you)
+    (discard d)))

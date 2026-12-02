@@ -1,0 +1,9 @@
+name: Oakhollow Village
+oracle_id: 177b7fe4-8565-4631-b4d9-8b2b4282f3ac
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {G}. Spend this mana only to cast a creature spell.
+  {G}, {T}: Put a +1/+1 counter on each Frog, Rabbit, Raccoon, or Squirrel you control that entered the battlefield this turn.

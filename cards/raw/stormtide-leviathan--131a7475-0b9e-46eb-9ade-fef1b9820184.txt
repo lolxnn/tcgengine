@@ -1,0 +1,11 @@
+name: Stormtide Leviathan
+oracle_id: 131a7475-0b9e-46eb-9ade-fef1b9820184
+layout: normal
+mana_cost: {5}{U}{U}{U}
+type_line: Creature — Leviathan
+power/toughness: 8/8
+oracle_text:
+  Islandwalk (This creature can't be blocked as long as defending player controls an Island.)
+  All lands are Islands in addition to their other types.
+  Creatures without flying or islandwalk can't attack.
+keywords: Landwalk, Islandwalk

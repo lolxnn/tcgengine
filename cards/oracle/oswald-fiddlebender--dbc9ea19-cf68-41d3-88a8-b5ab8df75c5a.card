@@ -1,0 +1,13 @@
+(card "Oswald Fiddlebender"
+  (oracle-id "dbc9ea19-cf68-41d3-88a8-b5ab8df75c5a")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gnome artificer)
+  (pt 2 2)
+  ; Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put it onto the battlefield, then shuffle. Activate only as a sorcery.
+  (activated (cost {W} (tap) (sacrifice a (permanents (and artifact (controlled-by you))))) :sorcery
+    (let n (+ 1 (mana-value a)))
+    (search f you library (and artifact (mana-value = n)) 1)
+    (move f :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,5 @@
+name: Uncharted Haven
+oracle_id: d23c3613-bc5e-4fc5-939c-62a090c53a79
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If Uncharted Haven is somehow on the battlefield without a chosen color, its mana ability won't make any mana.

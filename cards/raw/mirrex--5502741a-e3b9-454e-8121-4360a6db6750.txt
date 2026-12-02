@@ -1,0 +1,9 @@
+name: Mirrex
+oracle_id: 5502741a-e3b9-454e-8121-4360a6db6750
+layout: normal
+mana_cost: 
+type_line: Land — Sphere
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Activate only if this land entered this turn.
+  {3}, {T}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and "This token can't block." (Players dealt combat damage by it also get a poison counter.)
