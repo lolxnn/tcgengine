@@ -18,14 +18,15 @@ amendments. This file merges all three; where they differ, this file wins.
 | Phase 1, step 3: mechanical equivalence | done 2026-12-01 | `docs/reports/2026-12-01-step-3-order-free.md`: the owner approved the order-free list 2026-12-01; built `tcg_ir::normal` (`tcg ir --normal`, `scripts/census-blind.py --compare`). Blind pairs recompared: 1,164 pairs, 1,157 compile, equal 687 as compiled → 705 in normal form; 452 differ in form (16 by `let` inlining, 15 by unread fields: not approved), for step 5. The 719 old blind files committed in `cards/census/blind-2026-11/` |
 | Phase 1, step 4: per-card verification record | done 2026-12-02 | `docs/reports/2026-12-02-step-4-record-proposal.md` (the owner approved all 13 decisions 2026-12-02). Built: `derive(Canon)` (`crates/tcg-derive`), every IR type on it, the card database's hash fixed (it hashed abilities as `Debug` text); `tcg_ir::stable` card hash, `Prelude::version` corpus version (layout and `tcg fmt` change neither: `verify_hashes` tests); `cards/verify/` and `tcg verify hash/record/gate/scenarios/xmage/stale`, `census-blind.py --compare --record`; `tcg verify gate --check` in the commit gate (about 1 s). Backfill (`scripts/verify-backfill.py`): gate 9,341, blind compared 1,356 (equal 850, differs 499, blind-refused 7) and judged 131, scenario 2,516 (1,449 cards), xmage 2,897 (1,138 cards), audit 165 |
 | Phase 1, step 5: baseline audit | done 2026-12-02 | `docs/reports/2026-12-02-step-5-baseline.md`. 100 cards (seed 20261202, of 6,869 unchecked; `scripts/sample-unchecked.py`), blind conversion (3 contaminated) and 196 scenarios (`cards/scenarios/step5-baseline-*.sx`). 6 pairs differed: 3 equivalent, 2 blind wrong, **1 card wrong** (Spreading Flames, `choice`, 115.6; fixed). **Baseline 1% [0.2%, 5.4%] (Wilson 95%); stop rule: more than 3 wrong per 100-card batch.** Same mistake found by shape in 5 more cards. **Follow-ups done 2026-12-02** (commit 6e86fd11 and the next): the 5 fixed (Fiery Justice, Fireball, Fury, Kuldotha Flamefiend, Mythos of Vadrok: 115.6); a check per class: lint `any-number-min`, lint `create-apart` (corpus: Satya only, right), compile-time refusal of a hidden up-to search of a library with no predicate (701.23d), which found 2 more wrong cards (Grinning Totem, Praetor's Grasp: fixed with the new prelude verb `search-any-of`); Mardu Siegebreaker and Adeline judged right; scenarios `cards/scenarios/step5-followup.sx`, rows in `cards/verify/` (batch `step5-followup`). Blind conversion can't leak: `scripts/blind-workspace.py` (a worktree without the sample) and `scripts/sample-unchecked.py SEED 15% OUT --batch-cards FILE` (phase 2's blind draw) |
-| Phase 1, steps 6–8 | not started | may run alongside phase 2 (Checkpoint A approved) |
+| Phase 1, steps 6–8 | 8b done 2026-12-02; 6, 7, 8a not started | may run alongside phase 2 (Checkpoint A approved). 8b: `docs/reports/2026-12-02-step-8b-form-counts.md` (423 compiled forms + 139 prelude definitions = 562; the paper's counts were IR enum variants) |
 | Phase 2: the final leg | in progress: batch 1 of 5 done 2026-12-02 | Checkpoint B after 5 batches. Batch 1 (`docs/reports/2026-12-02-batch-1.md`): 100 cards by play rank (`edhrec_rank` 1,743–3,080, `cards/sets/edhrec-batch-1.tsv`, `scripts/next-batch.py`); 78 written, 22 blocked (8 new gap rows), 0 refused; blind 15 (13 comparable: 11 equal, 2 equivalent), 154 scenarios all pass; **0 wrong (stop rule: more than 3)**; ≈13.7k tokens per card written, checks included. Its blind check runs in `scripts/blind-workspace.py`'s worktree (now with the sample's raw and rulings files and the card grammar) |
 
 ## Starting a session on this plan
 
 - Read this file, then `docs/reports/2026-12-01-implementation-facts.md` (what is implemented, with
   evidence) and the paper "What formalizing Magic's card text taught us" (claude.ai artifact
-  `Wx8vS9yt71PiSukfPFoPB5`; its per-family form counts are wrong, see step 8b).
+  `Wx8vS9yt71PiSukfPFoPB5`; its per-family form counts are IR variant counts, see step 8b and
+  `docs/reports/2026-12-02-step-8b-form-counts.md`).
 - `CLAUDE.md` and the skills (`card-conversion`, `code-search`, `cr-lookup`, `test-loop`) still hold for
   how to work.
 - Inputs already collected for this plan:
@@ -193,7 +194,9 @@ class and the cards each class blocks.
 - **8a.** Scenarios can state which player makes each choice, for any number of players.
 - **8b.** Write down in `docs/` that the paper's per-family form counts were IR enum variant counts, and
   give the real breakdown (from `docs/language-reference.md`: 423 compiled forms + 137 prelude
-  definitions = 560).
+  definitions = 560). **Done 2026-12-02:** `docs/reports/2026-12-02-step-8b-form-counts.md` (recount:
+  423 compiled + 139 prelude = 562; the paper's Verb 62, Pred 62, Mod 86, EventKind 33 are the IR enums'
+  variant counts).
 
 ## Phase 2: the final leg
 
