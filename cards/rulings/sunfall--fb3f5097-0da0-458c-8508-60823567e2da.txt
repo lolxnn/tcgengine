@@ -1,0 +1,5 @@
+name: Sunfall
+oracle_id: fb3f5097-0da0-458c-8508-60823567e2da
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If Sunfall resolves but doesn't exile any creatures, you'll incubate 0, creating an Incubator token but putting no +1/+1 counters on it. It will still have the ability to transform, but you might need to figure out how it's going to survive first.

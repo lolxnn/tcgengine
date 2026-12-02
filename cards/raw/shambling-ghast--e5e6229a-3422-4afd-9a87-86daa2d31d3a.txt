@@ -1,0 +1,11 @@
+name: Shambling Ghast
+oracle_id: e5e6229a-3422-4afd-9a87-86daa2d31d3a
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, choose one —
+  • Target creature an opponent controls gets -1/-1 until end of turn.
+  • Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

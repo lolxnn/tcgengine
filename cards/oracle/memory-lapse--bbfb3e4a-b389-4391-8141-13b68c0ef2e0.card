@@ -1,0 +1,10 @@
+(card "Memory Lapse"
+  (oracle-id "bbfb3e4a-b389-4391-8141-13b68c0ef2e0")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.
+  ; (A self-replacement, 608.2c: the countered spell is put on top of the library; flashback
+  ; still exiles it instead: ruling.)
+  (spell
+    (target t (spells any))
+    (counter t :to library)))

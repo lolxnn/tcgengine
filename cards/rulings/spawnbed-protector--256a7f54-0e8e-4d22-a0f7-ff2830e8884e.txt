@@ -1,0 +1,5 @@
+name: Spawnbed Protector
+oracle_id: 256a7f54-0e8e-4d22-a0f7-ff2830e8884e
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): You do not have to choose a target for Spawnbed Protector's ability, and if you don't, you will still create Eldrazi Scion tokens. If you do choose a target but the target Eldrazi creature card is illegal as Spawnbed Protector's ability tries to resolve, it won't resolve and none of its effects will happen. You won't create Eldrazi Scion tokens.

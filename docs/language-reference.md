@@ -2050,13 +2050,13 @@ Objects or players: counters can't be put on them (122.1); with KIND, only count
 
 `(cant-pay-life-for-costs)`
 
-Players: they can't pay life as a cost of a spell or an ability (118.3); a Phyrexian mana symbol is then paid with mana.
+Players: they can't pay life to cast a spell or activate an ability, a mana ability's included (118.3); a Phyrexian mana symbol is then paid with mana. Paying life as a spell or ability resolves ("unless", "you may", 118.12) or for a special action (116.1) is still allowed (unlike `life-cant-change`, which forbids every payment, 119.8).
 
 ### `cant-sacrifice-for-costs`
 
 `(cant-sacrifice-for-costs PRED)`
 
-Players: they can't sacrifice permanents matching PRED to pay a cost of a spell or an ability (118.3); sacrificing them for an effect is still allowed.
+Players: they can't sacrifice permanents matching PRED to pay the cost of casting a spell or activating an ability, a mana ability's included (118.3). Sacrificing them for an effect is still allowed, a cost paid as a spell or ability resolves too ("unless", "you may", 118.12), and so is a special action's cost (116.1).
 
 ### `cant-search`
 

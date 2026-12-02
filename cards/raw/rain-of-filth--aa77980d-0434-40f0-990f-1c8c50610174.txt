@@ -1,0 +1,7 @@
+name: Rain of Filth
+oracle_id: aa77980d-0434-40f0-990f-1c8c50610174
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Until end of turn, lands you control gain "Sacrifice this land: Add {B}."

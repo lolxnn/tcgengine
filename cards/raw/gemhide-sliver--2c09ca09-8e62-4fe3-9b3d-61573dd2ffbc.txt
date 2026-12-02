@@ -1,0 +1,8 @@
+name: Gemhide Sliver
+oracle_id: 2c09ca09-8e62-4fe3-9b3d-61573dd2ffbc
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Slivers have "{T}: Add one mana of any color."

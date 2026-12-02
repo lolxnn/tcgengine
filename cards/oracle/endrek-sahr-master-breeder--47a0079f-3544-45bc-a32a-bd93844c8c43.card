@@ -1,0 +1,15 @@
+(card "Endrek Sahr, Master Breeder"
+  (oracle-id "47a0079f-3544-45bc-a32a-bd93844c8c43")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Whenever you cast a creature spell, create X 1/1 black Thrull creature tokens, where X is that spell's mana value.
+  (triggered (casts s creature :by you)
+    (create-tokens (mana-value s)
+      (token "Thrull" (types creature) (subtypes thrull) (colors black) (pt 1 1))))
+  ; When you control seven or more Thrulls, sacrifice Endrek Sahr.
+  ; (A state trigger, 603.8: it is sacrificed however many Thrulls you control as it resolves: ruling.)
+  (triggered (state (>= (count (permanents (and (subtype thrull) (controlled-by you)))) 7))
+    (sacrifice this)))

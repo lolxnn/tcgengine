@@ -1,0 +1,6 @@
+name: Zombie Apocalypse
+oracle_id: 8241277d-654f-4985-9d49-a22c1e59eec2
+source: Scryfall rulings API
+
+- 2011-01-22 (wotc): All Humans are destroyed, not just ones you control.
+- 2011-01-22 (wotc): If a creature card in your graveyard is both a Zombie and a Human, it will be returned to the battlefield tapped, then be destroyed.

@@ -1,0 +1,8 @@
+name: Witch's Oven
+oracle_id: 8fa0fe02-2452-4386-8e0c-165757b0f0a3
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): No player may take actions between the time you announce you're activating Witch's Oven's ability and the time you sacrifice a creature. Notably, they can't try to remove or shrink the creature you'd like to bake.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

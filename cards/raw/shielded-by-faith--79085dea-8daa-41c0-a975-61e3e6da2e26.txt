@@ -1,0 +1,10 @@
+name: Shielded by Faith
+oracle_id: 79085dea-8daa-41c0-a975-61e3e6da2e26
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has indestructible.
+  Whenever a creature enters, you may attach this Aura to that creature.
+keywords: Enchant

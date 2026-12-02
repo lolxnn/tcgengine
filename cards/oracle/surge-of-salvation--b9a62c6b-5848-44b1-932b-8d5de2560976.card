@@ -1,0 +1,11 @@
+(card "Surge of Salvation"
+  (oracle-id "b9a62c6b-5848-44b1-932b-8d5de2560976")
+  (cost {W})
+  (types instant)
+  ; You and permanents you control gain hexproof until end of turn. Prevent all damage that black and/or red sources would deal to creatures you control this turn.
+  (spell
+    (effect :end-of-turn (affect you (hexproof))
+      (affect (permanents (controlled-by you)) (add-ability (keyword hexproof))))
+    (effect :end-of-turn
+      (prevent (dealt-damage :source (_ (or (color black) (color red)))
+          :to-object (_ (and creature (controlled-by you))))))))

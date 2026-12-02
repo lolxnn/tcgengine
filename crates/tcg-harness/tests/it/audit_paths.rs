@@ -1178,6 +1178,91 @@ fn cant_pay_life_or_sacrifice_creatures_for_costs() {
     }
 }
 
+/// 118.12: a payment asked as a spell or ability resolves ("unless you pay 3 life", "unless you
+/// sacrifice a creature") isn't a cost to cast a spell or activate an ability, so a rule against
+/// those (Angel of Jubilation) doesn't stop it (its rulings: "other things may still cause players
+/// to pay life or sacrifice creatures, such as a resolving spell or ability"; found by XMage's
+/// AngelOfJubilationTest, Athreos's "unless target opponent pays 3 life" never asked), while the
+/// activation costs stay forbidden. A life total that can't change forbids paying life for both
+/// (119.8).
+/// CR: 118.12, 118.3, 119.4, 119.8
+#[test]
+fn paying_for_an_effect_isnt_a_cost_to_cast_or_activate() {
+    let src = r#"(card "Life Engine" (cost {0}) (types artifact)
+  (activated (cost (pay-life 2)) (draw you 1)))
+(card "Creature Altar" (cost {0}) (types artifact)
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) (draw you 1)))
+(card "Life Toll" (cost {0}) (types sorcery)
+  (spell (unless-pays you (cost (pay-life 3)) (draw you 1))))
+(card "Creature Toll" (cost {0}) (types sorcery)
+  (spell (unless-pays you (cost (sacrifice _ (permanents (and creature (controlled-by you))))) (draw you 1))))
+(card "Life Lock" (cost {0}) (types enchantment)
+  (static (affect you (life-cant-change))))"#;
+    for rule in ["Angel of Jubilation", "Life Lock"] {
+        let d = |hand: &str| {
+            tcg_harness::scenario_with(
+                cards(src),
+                Spec {
+                    battlefield: vec!["Life Engine", "Creature Altar", "Runeclaw Bear", rule],
+                    hand: vec![hand],
+                    library: Some(vec!["Forest"; 10]),
+                    ..Spec::default()
+                },
+                Spec::default(),
+            )
+        };
+        // Cast the toll; say yes to paying, pay: whether it was asked, the life, the cards drawn
+        // (one when not paid), the Bears left.
+        let toll = |name: &str| {
+            let mut d = d(name);
+            let activatable = |d: &tcg_harness::Driver, name: &str| {
+                let o = d.find(P0, name, true);
+                legal(d).iter().any(|r| matches!(r, Response::Activate { source, .. } if *source == o))
+            };
+            assert!(!activatable(&d, "Life Engine"), "{rule}: an ability's life cost stays forbidden");
+            assert_eq!(
+                activatable(&d, "Creature Altar"),
+                rule == "Life Lock",
+                "{rule}: an ability's creature sacrifice (forbidden by the Angel only)"
+            );
+            let bear = d.find(P0, "Runeclaw Bear", true);
+            let o = d.find(P0, name, false);
+            let hand = |d: &tcg_harness::Driver| d.game.view(Audience::Omniscient).players[0].hand.len();
+            let before = hand(&d);
+            d.answer(Response::Cast(o));
+            let mut asked = false;
+            for _ in 0..40 {
+                match d.pending() {
+                    DecisionKind::YesNo { .. } => {
+                        asked = true;
+                        d.answer(Response::Bool(true));
+                    }
+                    DecisionKind::ManaAbilities | DecisionKind::Pay { .. } => d.pay(vec![Response::Object(bear)]),
+                    DecisionKind::ChooseObject { .. } => d.answer(Response::Object(bear)),
+                    DecisionKind::Priority if d.game.stack_len() > 0 => d.answer(Response::Pass),
+                    DecisionKind::Priority => break,
+                    k => panic!("unexpected {k:?}"),
+                }
+            }
+            let bears = d
+                .game
+                .view(Audience::Omniscient)
+                .battlefield
+                .iter()
+                .filter(|o| d.game.chars(o.id).is_some_and(|c| c.name == "Runeclaw Bear"))
+                .count();
+            // (The toll left the hand.)
+            (asked, d.game.life(P0), hand(&d) + 1 - before, bears)
+        };
+        let angel = rule == "Angel of Jubilation";
+        // The Angel: paid (3 life, nothing drawn); a life total that can't change: not asked, drawn.
+        let want = if angel { (true, 17, 0, 1) } else { (false, 20, 1, 1) };
+        assert_eq!(toll("Life Toll"), want, "{rule}: unless pays life");
+        // Sacrificing for the effect: allowed by both (the Bear sacrificed, nothing drawn).
+        assert_eq!(toll("Creature Toll"), (true, 20, 0, 0), "{rule}: unless sacrifices a creature");
+    }
+}
+
 /// 119.8: "a cost that involves having that player pay life can't be paid" by a player who can't
 /// lose life, whatever says they can't (here a rule forbidding the loss, as Everybody Lives!
 /// does): paying life is losing it (119.4), and a forbidden loss mustn't make the payment free.

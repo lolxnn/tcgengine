@@ -1,0 +1,10 @@
+name: Zimone, Paradox Sculptor
+oracle_id: 9dd674a7-becf-4106-b53f-bca88426d92d
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/4
+oracle_text:
+  At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures you control.
+  {G}{U}, {T}: Double the number of each kind of counter on up to two target creatures and/or artifacts you control.
+keywords: Double

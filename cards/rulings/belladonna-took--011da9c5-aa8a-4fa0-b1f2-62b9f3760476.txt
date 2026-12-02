@@ -1,0 +1,5 @@
+name: Belladonna Took
+oracle_id: 011da9c5-aa8a-4fa0-b1f2-62b9f3760476
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Belladonna Took's ability has no effect each time beyond the third it resolves in a turn.

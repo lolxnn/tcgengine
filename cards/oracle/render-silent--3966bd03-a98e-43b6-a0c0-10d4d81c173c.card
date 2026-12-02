@@ -1,0 +1,10 @@
+(card "Render Silent"
+  (oracle-id "3966bd03-a98e-43b6-a0c0-10d4d81c173c")
+  (cost {W}{U}{U})
+  (types instant)
+  ; Counter target spell. Its controller can't cast spells this turn.
+  (spell
+    (target t (spells any))
+    (let p (controller-of t))
+    (counter t)
+    (effect :end-of-turn (affect p (cant-cast)))))

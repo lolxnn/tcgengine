@@ -1,0 +1,12 @@
+(card "Ranging Raptors"
+  (oracle-id "2a86b70b-34ca-45df-8aa1-c3fb2da72dc3")
+  (cost {2}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 3)
+  ; Enrage — Whenever this creature is dealt damage, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

@@ -1,0 +1,10 @@
+name: Mindsplice Apparatus
+oracle_id: 4d0760fb-4e04-4f29-a268-14c13c30232d
+layout: normal
+mana_cost: {3}{U}
+type_line: Artifact
+oracle_text:
+  Flash
+  At the beginning of your upkeep, put an oil counter on this artifact.
+  Instant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact.
+keywords: Flash

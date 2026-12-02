@@ -1,0 +1,8 @@
+(card "Legion Lieutenant"
+  (oracle-id "5fa1b2f0-3ba4-49db-9cb5-b6130e4c255e")
+  (cost {W}{B})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 2 2)
+  ; Other Vampires you control get +1/+1.
+  (static (affect (permanents (and (subtype vampire) other (controlled-by you))) (modify-pt 1 1))))

@@ -1,0 +1,14 @@
+(card "Surly Badgersaur"
+  (oracle-id "0209dc74-ac49-4deb-907a-e9fa49d27a0f")
+  (cost {3}{R})
+  (types creature)
+  (subtypes badger dinosaur)
+  (pt 3 3)
+  ; Whenever you discard a creature card, put a +1/+1 counter on this creature.
+  (triggered (discarded _ (and creature (owned-by you))) (put-counters this +1/+1 1))
+  ; Whenever you discard a land card, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (discarded _ (and land (owned-by you))) (create-treasures 1))
+  ; Whenever you discard a noncreature, nonland card, this creature fights up to one target creature you don't control.
+  (triggered (discarded _ (and (not creature) (not land) (owned-by you)))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u))))

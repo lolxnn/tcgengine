@@ -1,0 +1,10 @@
+name: Pick Your Poison
+oracle_id: 9af4a832-d634-47aa-91ed-79d44fe08864
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Each opponent sacrifices an artifact of their choice.
+  • Each opponent sacrifices an enchantment of their choice.
+  • Each opponent sacrifices a creature with flying of their choice.

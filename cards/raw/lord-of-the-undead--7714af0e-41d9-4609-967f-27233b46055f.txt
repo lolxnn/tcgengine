@@ -1,0 +1,9 @@
+name: Lord of the Undead
+oracle_id: 7714af0e-41d9-4609-967f-27233b46055f
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Other Zombie creatures get +1/+1.
+  {1}{B}, {T}: Return target Zombie card from your graveyard to your hand.

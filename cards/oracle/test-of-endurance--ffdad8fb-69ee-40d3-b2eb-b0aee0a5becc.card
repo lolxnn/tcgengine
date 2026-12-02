@@ -1,0 +1,6 @@
+(card "Test of Endurance"
+  (oracle-id "ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; At the beginning of your upkeep, if you have 50 or more life, you win the game.
+  (triggered (step-begins upkeep :of you) :if (>= (life you) 50) (win-game you)))

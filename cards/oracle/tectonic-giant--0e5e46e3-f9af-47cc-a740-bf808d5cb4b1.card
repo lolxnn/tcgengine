@@ -1,0 +1,21 @@
+(card "Tectonic Giant"
+  (oracle-id "0e5e46e3-f9af-47cc-a740-bf808d5cb4b1")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes elemental giant)
+  (pt 3 4)
+  ; Whenever this creature attacks or becomes the target of a spell an opponent controls, choose one —
+  ; • This creature deals 3 damage to each opponent.
+  ; • Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.
+  (triggered (attacks _ (is this))
+    (choose-one (mode (together (for-each p (opponents) (damage this 3 p))))
+      (mode
+        (as e (exile (top-of-library you 2)))
+        (choose c e :by you)
+        (effect :until-end-of-your-next-turn (affect c (may-play))))))
+  (triggered (becomes-target _ (is this) :by (_ (and spell (controlled-by (opponents)))))
+    (choose-one (mode (together (for-each p (opponents) (damage this 3 p))))
+      (mode
+        (as e (exile (top-of-library you 2)))
+        (choose c e :by you)
+        (effect :until-end-of-your-next-turn (affect c (may-play)))))))

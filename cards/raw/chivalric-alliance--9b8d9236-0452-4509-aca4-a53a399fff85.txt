@@ -1,0 +1,8 @@
+name: Chivalric Alliance
+oracle_id: 9b8d9236-0452-4509-aca4-a53a399fff85
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever you attack with two or more creatures, draw a card.
+  {2}, Discard a card: Create a 2/2 white and blue Knight creature token with vigilance.

@@ -661,6 +661,48 @@ fn saga() {
     assert!(names.iter().any(|n| n == "History of Benalia"), "{names:?}");
 }
 
+/// A Saga that is the back face of a transforming card, with one chapter ability for two chapters
+/// ("II, III"): the abilities on the stack are the back face's, so while chapter III's is there
+/// the Saga isn't sacrificed; after it resolves, it is.
+/// CR: 704.5s, 715.4, 715.2c, 712.6d, 712.11a
+#[test]
+fn saga_back_face_waits_for_its_final_chapter() {
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string("../../cards/prelude.card").unwrap()).unwrap();
+    let src = r#"(card "Test Front"
+  (cost {W})
+  (types creature)
+  (pt 1 1)
+  (activated (cost {0}) :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed :under (owner-of this)))
+  (back-face "Test Back Saga"
+    (types enchantment creature)
+    (subtypes saga)
+    (pt 2 2)
+    (chapter 1 (gain-life you 1))
+    (chapter 2 3 (gain-life you 10))))"#;
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let mut d =
+        tcg_harness::scenario_with(cards, Spec { battlefield: vec!["Test Front"], ..Spec::default() }, Spec::default());
+    let life = |d: &Driver| d.game.view(Audience::Omniscient).players[0].life;
+    let front = d.find(P0, "Test Front", true);
+    d.activate(front);
+    d.pay(vec![]);
+    idle(&mut d);
+    let saga = d.find(P0, "Test Front", true);
+    assert_eq!(d.game.chars(saga).unwrap().name, "Test Back Saga", "returned transformed");
+    assert_eq!((lore(&d, saga), life(&d)), (1, 21), "chapter I");
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::PrecombatMain));
+    idle(&mut d);
+    assert_eq!((lore(&d, saga), life(&d)), (2, 31), "chapter II");
+    d.pass_until(|g| g.turn_number() == 5 && g.step() == Some(Step::PrecombatMain) && g.stack_len() == 1);
+    assert_eq!(lore(&d, saga), 3);
+    assert!(d.game.battlefield().contains(&saga), "704.5s: not while its chapter III ability is on the stack");
+    idle(&mut d);
+    assert_eq!(life(&d), 41, "chapter III");
+    assert!(!d.game.battlefield().contains(&saga), "704.5s: sacrificed after the final chapter");
+}
+
 /// 715.2b: a chapter ability triggers when the lore counters put on in one event take the number
 /// from below N to at least N; two counters at once trigger both chapters they cross, and a
 /// chapter already passed doesn't trigger again. The condition is about the event: it isn't an

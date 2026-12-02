@@ -1,0 +1,7 @@
+name: Render Silent
+oracle_id: 3966bd03-a98e-43b6-a0c0-10d4d81c173c
+layout: normal
+mana_cost: {W}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Its controller can't cast spells this turn.

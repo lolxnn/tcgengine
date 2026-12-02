@@ -1,0 +1,8 @@
+name: Heartless Hidetsugu
+oracle_id: b68e965a-96f4-447a-99be-35dbd27846e9
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Ogre Shaman
+power/toughness: 4/3
+oracle_text:
+  {T}: Heartless Hidetsugu deals damage to each player equal to half that player's life total, rounded down.

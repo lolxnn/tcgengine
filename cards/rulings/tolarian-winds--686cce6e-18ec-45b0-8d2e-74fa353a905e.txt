@@ -1,0 +1,5 @@
+name: Tolarian Winds
+oracle_id: 686cce6e-18ec-45b0-8d2e-74fa353a905e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It counts how many cards you discard. Since this card will not be in your hand at that time, this card is not counted.

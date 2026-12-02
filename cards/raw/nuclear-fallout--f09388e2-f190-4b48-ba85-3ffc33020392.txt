@@ -1,0 +1,7 @@
+name: Nuclear Fallout
+oracle_id: f09388e2-f190-4b48-ba85-3ffc33020392
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Each creature gets twice -X/-X until end of turn. Each player gets X rad counters.

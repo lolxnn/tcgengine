@@ -1,0 +1,7 @@
+name: Windgrace's Judgment
+oracle_id: de1ca6ed-b275-4f62-ba05-f31b3659b352
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Instant
+oracle_text:
+  For any number of opponents, destroy target nonland permanent that player controls.

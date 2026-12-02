@@ -1,0 +1,9 @@
+name: Citadel Gate
+oracle_id: 15f1fe23-5af4-4fc4-8cde-2e0bf9f9be0c
+layout: normal
+mana_cost: 
+type_line: Land — Gate
+oracle_text:
+  This land enters tapped.
+  As this land enters, choose a color other than white.
+  {T}: Add {W} or one mana of the chosen color.

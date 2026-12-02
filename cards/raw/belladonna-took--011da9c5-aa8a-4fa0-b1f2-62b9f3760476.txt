@@ -1,0 +1,8 @@
+name: Belladonna Took
+oracle_id: 011da9c5-aa8a-4fa0-b1f2-62b9f3760476
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Halfling Citizen
+power/toughness: 2/2
+oracle_text:
+  Whenever a token you control enters, you gain 1 life if this is the first time this ability has resolved this turn. If it's the second time, draw a card. If it's the third time, put a +1/+1 counter on each creature you control.

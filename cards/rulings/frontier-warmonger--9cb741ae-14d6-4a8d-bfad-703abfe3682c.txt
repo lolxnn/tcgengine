@@ -1,0 +1,5 @@
+name: Frontier Warmonger
+oracle_id: 9cb741ae-14d6-4a8d-bfad-703abfe3682c
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Creatures your opponents control attacking one of your opponents will cause Frontier Warmonger's ability to trigger.

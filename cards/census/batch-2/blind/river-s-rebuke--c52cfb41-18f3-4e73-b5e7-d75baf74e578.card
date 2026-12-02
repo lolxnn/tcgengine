@@ -1,0 +1,8 @@
+(card "River's Rebuke"
+  (oracle-id "c52cfb41-18f3-4e73-b5e7-d75baf74e578")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Return all nonland permanents target player controls to their owner's hand.
+  (spell
+    (target p (players))
+    (move (permanents (and (not land) (controlled-by p))) :to hand)))

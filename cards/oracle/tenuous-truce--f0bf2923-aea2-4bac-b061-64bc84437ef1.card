@@ -1,0 +1,22 @@
+(card "Tenuous Truce"
+  (oracle-id "f0bf2923-aea2-4bac-b061-64bc84437ef1")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant opponent
+  (enchant player (opponents))
+  ; At the beginning of enchanted opponent's end step, you and that player each draw a card.
+  (triggered (step-begins end :of (enchanted-player))
+    (let p (enchanted-player))
+    (together
+      (draw you 1)
+      (draw p 1)))
+  ; When you attack enchanted opponent or a planeswalker they control or when they attack you or a planeswalker you control, sacrifice this Aura.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))
+        :defender (_ (enchanted-player))
+        :or-planeswalkers))
+    (sacrifice (permanents (is this))))
+  (triggered (one-or-more (attacks _ (and creature (controlled-by (enchanted-player)))
+        :defender (_ you)
+        :or-planeswalkers))
+    (sacrifice (permanents (is this)))))

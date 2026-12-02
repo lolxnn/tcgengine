@@ -1,0 +1,16 @@
+(card "Chitterspitter"
+  (oracle-id "4a338863-d599-46e7-9c30-e11b898ae1b0")
+  (cost {2}{G})
+  (types artifact)
+  ; At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.
+  (triggered (step-begins upkeep :of you)
+    (as paid
+      (pay (cost (sacrifice _ (permanents (and token (controlled-by you))))) :by you :optional))
+    (if paid (put-counters this acorn 1)))
+  ; Squirrels you control get +1/+1 for each acorn counter on this artifact.
+  (static
+    (affect (permanents (and (subtype squirrel) (controlled-by you)))
+      (modify-pt (counters this acorn) (counters this acorn))))
+  ; {G}, {T}: Create a 1/1 green Squirrel creature token.
+  (activated (cost {G} (tap))
+    (create-tokens 1 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1)))))

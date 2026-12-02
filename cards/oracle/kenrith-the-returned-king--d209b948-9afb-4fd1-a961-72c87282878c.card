@@ -1,0 +1,27 @@
+(card "Kenrith, the Returned King"
+  (oracle-id "d209b948-9afb-4fd1-a961-72c87282878c")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 5 5)
+  ; {R}: All creatures gain trample and haste until end of turn.
+  (activated (cost {R})
+    (effect :end-of-turn
+      (affect (permanents creature) (add-ability (keyword trample)) (add-ability (keyword haste)))))
+  ; {1}{G}: Put a +1/+1 counter on target creature.
+  (activated (cost {1}{G})
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; {2}{W}: Target player gains 5 life.
+  (activated (cost {2}{W})
+    (target p (players))
+    (gain-life p 5))
+  ; {3}{U}: Target player draws a card.
+  (activated (cost {3}{U})
+    (target p (players))
+    (draw p 1))
+  ; {4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control.
+  (activated (cost {4}{B})
+    (target t (objects graveyard creature))
+    (move t :to battlefield :under (owner-of t))))

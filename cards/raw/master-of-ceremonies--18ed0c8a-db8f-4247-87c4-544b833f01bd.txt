@@ -1,0 +1,9 @@
+name: Master of Ceremonies
+oracle_id: 18ed0c8a-db8f-4247-87c4-544b833f01bd
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Rhino Druid
+power/toughness: 3/4
+oracle_text:
+  At the beginning of your upkeep, each opponent chooses money, friends, or secrets. For each player who chose money, you and that player each create a Treasure token. For each player who chose friends, you and that player each create a 1/1 green and white Citizen creature token. For each player who chose secrets, you and that player each draw a card.
+keywords: Treasure

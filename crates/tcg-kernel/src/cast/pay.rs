@@ -213,7 +213,7 @@ impl Game {
             .eval(f.ctx, &f.env, from)
             .objects()
             .into_iter()
-            .filter(|&o| o != f.ctx.this && !(sacrifice && self.sac_forbidden(f.player, o)))
+            .filter(|&o| o != f.ctx.this && !(sacrifice && self.sac_forbidden(f.player, o, f.spell_or_ability)))
             .count();
         others as u32 >= *count
     }
@@ -294,10 +294,10 @@ impl Game {
         // spent like any other).
         if matches!(part, CostPart::Phyrexian(_)) {
             // 119.8: not while the player's life total can't change.
-            return self.state.player(f.player).life >= 2 && !self.cant_pay_life(f.player);
+            return self.state.player(f.player).life >= 2 && !self.cant_pay_life(f.player, f.spell_or_ability);
         }
         let cost = Cost { mana: None, parts: vec![part.clone()] };
-        self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this)) != Afford::Unpayable
+        self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this), f.spell_or_ability) != Afford::Unpayable
     }
 
     pub(crate) fn step_pay(&mut self, mut f: Box<PayFrame>) -> Next {
@@ -438,7 +438,7 @@ impl Game {
                     self.eval(f.ctx, &f.env, from)
                         .objects()
                         .into_iter()
-                        .filter(|&o| !self.sac_forbidden(f.player, o))
+                        .filter(|&o| !self.sac_forbidden(f.player, o, f.spell_or_ability))
                         .collect(),
                     *count,
                 ),
@@ -834,7 +834,7 @@ impl Game {
                     .eval(f.ctx, &f.env, from)
                     .objects()
                     .into_iter()
-                    .filter(|&o| !self.sac_forbidden(f.player, o))
+                    .filter(|&o| !self.sac_forbidden(f.player, o, f.spell_or_ability))
                     .collect(),
                 CostPart::Discard { from, .. }
                 | CostPart::ExileFrom { from, .. }

@@ -1,0 +1,11 @@
+name: Reaver Titan
+oracle_id: 2951671b-ac01-4e65-857f-0b7b7c7478ce
+layout: normal
+mana_cost: {7}
+type_line: Artifact — Vehicle
+power/toughness: 10/10
+oracle_text:
+  Void Shields — Protection from mana value 3 or less
+  Gatling Blaster — Whenever this Vehicle attacks, it deals 5 damage to each opponent.
+  Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Gatling Blaster, Void Shields, Protection, Crew

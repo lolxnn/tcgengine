@@ -282,7 +282,8 @@ impl Game {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 // 118.3: a player can't pay a cost without the resources; an optional payment
                 // they can't afford isn't offered (as if declined).
-                if *optional && self.afford_env(by, ctx, &env, cost, None) == crate::cast::Afford::Unpayable {
+                // (118.12: a cost paid as this resolves, not a spell's or ability's.)
+                if *optional && self.afford_env(by, ctx, &env, cost, None, false) == crate::cast::Afford::Unpayable {
                     if let Some(b) = capture {
                         f.env[b as usize] = Value::Bool(false);
                     }

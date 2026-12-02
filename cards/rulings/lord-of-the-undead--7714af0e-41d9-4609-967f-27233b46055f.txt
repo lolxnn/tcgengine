@@ -1,0 +1,5 @@
+name: Lord of the Undead
+oracle_id: 7714af0e-41d9-4609-967f-27233b46055f
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): Lord of the Undead now has the Zombie creature type and its first ability has been reworded to affect *other* Zombies. This means that if two Lord of the Undead are on the battlefield, each gives the other a bonus.

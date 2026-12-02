@@ -1,0 +1,8 @@
+name: Welding Jar
+oracle_id: e4a6c421-bef1-4360-a2dc-ae9c61d86b2f
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  Sacrifice this artifact: Regenerate target artifact.
+keywords: Regenerate

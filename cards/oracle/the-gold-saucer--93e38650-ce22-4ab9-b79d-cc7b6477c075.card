@@ -1,0 +1,13 @@
+(card "The Gold Saucer"
+  (oracle-id "93e38650-ce22-4ab9-b79d-cc7b6477c075")
+  (types land)
+  (subtypes town)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Flip a coin. If you win the flip, create a Treasure token.
+  (activated (cost {2} (tap))
+    (as won (flip-coin you))
+    (if won (create-treasures 1)))
+  ; {3}, {T}, Sacrifice two artifacts: Draw a card.
+  (activated (cost {3} (tap) (sacrifice _ (permanents (and artifact (controlled-by you))) :count 2))
+    (draw you 1)))

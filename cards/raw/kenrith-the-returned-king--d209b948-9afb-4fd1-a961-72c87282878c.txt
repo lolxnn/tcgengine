@@ -1,0 +1,12 @@
+name: Kenrith, the Returned King
+oracle_id: d209b948-9afb-4fd1-a961-72c87282878c
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 5/5
+oracle_text:
+  {R}: All creatures gain trample and haste until end of turn.
+  {1}{G}: Put a +1/+1 counter on target creature.
+  {2}{W}: Target player gains 5 life.
+  {3}{U}: Target player draws a card.
+  {4}{B}: Put target creature card from a graveyard onto the battlefield under its owner's control.

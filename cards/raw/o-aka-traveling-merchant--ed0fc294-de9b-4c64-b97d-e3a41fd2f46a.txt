@@ -1,0 +1,8 @@
+name: O'aka, Traveling Merchant
+oracle_id: ed0fc294-de9b-4c64-b97d-e3a41fd2f46a
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Citizen
+power/toughness: 1/2
+oracle_text:
+  {T}, Remove a counter from a nonland permanent you control: Draw a card.

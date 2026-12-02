@@ -1,0 +1,5 @@
+name: Crawling Sensation
+oracle_id: 98441834-7da0-4d9f-88a4-a342a9b2a4c3
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If multiple land cards are put into your graveyard at once, Crawling Sensation's last ability triggers only once. This could happen because an effect (such as that of Crawling Sensation's first ability) put them there from your library at once, or because they were destroyed at the same time (such as two land creatures that were dealt lethal combat damage).

@@ -1,0 +1,7 @@
+name: Endrek Sahr, Master Breeder
+oracle_id: 47a0079f-3544-45bc-a32a-bd93844c8c43
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): Face-down spells are creature spells, but they have mana value 0.
+- 2006-09-25 (wotc): The second ability is a state trigger. Once it triggers, it won't trigger again as long as the ability is on the stack. If the ability is countered and the trigger condition is still true, it will immediately trigger again.
+- 2006-09-25 (wotc): When the second ability resolves, Endrek Sahr will be sacrificed regardless of how many Thrulls you control at that time, even if it's less than seven.

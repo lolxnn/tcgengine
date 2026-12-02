@@ -1,0 +1,10 @@
+name: Naya Charm
+oracle_id: 20cc0f3e-de69-4e5f-88b3-ae7e6c6b5996
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Naya Charm deals 3 damage to target creature.
+  • Return target card from a graveyard to its owner's hand.
+  • Tap all creatures target player controls.

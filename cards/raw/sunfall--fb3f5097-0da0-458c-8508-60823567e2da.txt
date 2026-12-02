@@ -1,0 +1,8 @@
+name: Sunfall
+oracle_id: fb3f5097-0da0-458c-8508-60823567e2da
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Exile all creatures. Incubate X, where X is the number of creatures exiled this way. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+keywords: Incubate, Transform

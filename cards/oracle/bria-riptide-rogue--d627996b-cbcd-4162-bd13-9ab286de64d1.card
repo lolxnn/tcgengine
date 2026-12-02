@@ -1,0 +1,16 @@
+(card "Bria, Riptide Rogue"
+  (oracle-id "d627996b-cbcd-4162-bd13-9ab286de64d1")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes otter rogue)
+  (pt 3 3)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Other creatures you control have prowess. (If a creature has multiple instances of prowess, each triggers separately.)
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword prowess))))
+  ; Whenever you cast a noncreature spell, target creature you control can't be blocked this turn.
+  (triggered (casts _ (not creature) :by you)
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (unblockable)))))

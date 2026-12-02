@@ -1,0 +1,24 @@
+(card "Lagomos, Hand of Hatred"
+  (oracle-id "12c98c1e-7e02-473d-b494-ad8a0731fe82")
+  (cost {1}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 3)
+  ; At the beginning of combat on your turn, create a 2/1 red Elemental creature token with trample and haste. Sacrifice it at the beginning of the next end step.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as t
+      (create-tokens 1
+        (token "Elemental"
+          (types creature)
+          (subtypes elemental)
+          (colors red)
+          (pt 2 1)
+          (keyword trample)
+          (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you))))))
+  ; {T}: Search your library for a card, put it into your hand, then shuffle. Activate only if five or more creatures died this turn.
+  (activated (cost (tap)) :if (>= (this-turn (dies _ creature)) 5)
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)))

@@ -1,0 +1,10 @@
+name: Honored Dreyleader
+oracle_id: 44bffa3e-4d31-4f9b-829c-e2066ab2f641
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If a permanent you control is both a Squirrel and a Food, count it only once when determining how many counters to put on Honored Dreyleader with its second ability.
+- 2024-07-26 (wotc): Similarly, if a permanent you control that is both a Squirrel and a Food enters, Honored Dreyleader's last ability will trigger only once.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Tough Cookie (an Artifact Creature — Food Golem) to activate Maraleaf Rider's ability (an ability with "Sacrifice a Food" in its cost).
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

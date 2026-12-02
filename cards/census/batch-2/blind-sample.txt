@@ -1,0 +1,17 @@
+# sample: seed 20261204, 15 of the 100 cards of cards/census/batch-2/stems.txt
+# drawn by scripts/sample-unchecked.py (15%)
+ardyn-the-usurper--9ae13026-960a-4d31-b775-d47209a1e313
+citadel-gate--15f1fe23-5af4-4fc4-8cde-2e0bf9f9be0c
+clive-ifrit-s-dominant-ifrit-warden-of-inferno--ceba3d03-be5a-4dd7-b829-7db216a0f44e
+elvish-piper--872ef617-7cdb-4a7a-85f5-efc9e12bece5
+favorable-winds--2361ca87-6352-4ba3-8d91-b3d71242914d
+lagomos-hand-of-hatred--12c98c1e-7e02-473d-b494-ad8a0731fe82
+light-paws-emperor-s-voice--1718a442-b878-4690-b608-a013de3d79fc
+lunar-convocation--cb68d1e4-36aa-4a00-b671-8959e7d526d4
+piper-of-the-swarm--a6c5c5ea-0bd0-4d5a-bd3f-6217f14c9939
+ravenous-squirrel--8fb48d65-406b-4231-83ea-9cf3bb8dff76
+render-silent--3966bd03-a98e-43b6-a0c0-10d4d81c173c
+river-s-rebuke--c52cfb41-18f3-4e73-b5e7-d75baf74e578
+surge-of-salvation--b9a62c6b-5848-44b1-932b-8d5de2560976
+treasure-map-treasure-cove--0b55eac6-a745-4bf4-8926-5ce83bc38d7d
+zimone-paradox-sculptor--9dd674a7-becf-4106-b53f-bca88426d92d

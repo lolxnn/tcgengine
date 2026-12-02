@@ -1,0 +1,10 @@
+(card "Selfless Savior"
+  (oracle-id "49dc3434-2501-4788-84f2-93e55730f67c")
+  (cost {W})
+  (types creature)
+  (subtypes dog)
+  (pt 1 1)
+  ; Sacrifice this creature: Another target creature you control gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target t (permanents (and creature other (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

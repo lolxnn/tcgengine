@@ -1,0 +1,20 @@
+(card "Treasure Map"
+  (oracle-id "0b55eac6-a745-4bf4-8926-5ce83bc38d7d")
+  (cost {2})
+  (types artifact)
+  ; {1}, {T}: Scry 1. Put a landmark counter on this artifact. Then if there are three or more landmark counters on it, remove those counters, transform this artifact, and create three Treasure tokens.
+  (activated (cost {1} (tap))
+    (scry you 1)
+    (put-counters this landmark 1)
+    (if (>= (counters this landmark) 3)
+      (remove-counters this landmark (counters this landmark))
+      (transform this)
+      (create-treasures 3)))
+  (back-face "Treasure Cove"
+    (types land)
+    ; (Transforms from Treasure Map.)
+    ; {T}: Add {C}.
+    (activated (cost (tap)) (add-mana you {C}))
+    ; {T}, Sacrifice a Treasure: Draw a card.
+    (activated (cost (tap) (sacrifice _ (permanents (and (subtype treasure) (controlled-by you)))))
+      (draw you 1))))

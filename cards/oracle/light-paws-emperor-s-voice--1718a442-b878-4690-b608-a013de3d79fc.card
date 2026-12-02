@@ -1,0 +1,20 @@
+(card "Light-Paws, Emperor's Voice"
+  (oracle-id "1718a442-b878-4690-b608-a013de3d79fc")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes fox advisor)
+  (pt 2 2)
+  ; Whenever an Aura you control enters, if you cast it, you may search your library for an Aura card with mana value less than or equal to that Aura and with a different name than each Aura you control, put that card onto the battlefield attached to Light-Paws, then shuffle.
+  ; (Cast: a nontoken Aura entering from the stack, a resolving spell, 608.3; a copy of a spell
+  ; becomes a token and wasn't cast, 707.10. An Aura that can't be attached to Light-Paws stays
+  ; in the library: ruling, 303.4g.)
+  (triggered (enters x (and (subtype aura) (not token) (controlled-by you)) :from stack)
+    (may :by you
+      (search c you library
+        (and (subtype aura)
+          (mana-value <= (mana-value x))
+          (not (same-name-as (permanents (and (subtype aura) (controlled-by you))))))
+        1)
+      (move c :to battlefield :attached-to this)
+      (shuffle you))))

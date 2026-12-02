@@ -1,0 +1,14 @@
+(card "Tiller Engine"
+  (oracle-id "62f6baba-da3b-45b8-a3c1-efb75763cca8")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 3)
+  ; Whenever a land you control enters tapped, choose one —
+  ; • Untap that land.
+  ; • Tap target nonland permanent an opponent controls.
+  (triggered (enters x (and land (controlled-by you) tapped))
+    (choose-one (mode (untap x))
+      (mode
+        (target t (permanents (and (not land) (controlled-by (opponents)))))
+        (tap t)))))

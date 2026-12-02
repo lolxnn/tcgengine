@@ -1,0 +1,10 @@
+(card "Devastating Onslaught"
+  (oracle-id "2e17cd4c-ebf0-40d0-b52d-b4d84bbcf7b3")
+  (cost {X}{X}{R})
+  (types sorcery)
+  ; Create X tokens that are copies of target artifact or creature you control. Those tokens gain haste until end of turn. Sacrifice them at the beginning of the next end step.
+  (spell
+    (target c (permanents (and (or artifact creature) (controlled-by you))))
+    (as t (create-token-copy c :count x))
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

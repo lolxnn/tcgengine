@@ -1,0 +1,12 @@
+(card "Power Conduit"
+  (oracle-id "2e358f7e-c282-4b92-8255-1436c99cda49")
+  (cost {2})
+  (types artifact)
+  ; {T}, Remove a counter from a permanent you control: Choose one —
+  ; • Put a charge counter on target artifact.
+  ; • Put a +1/+1 counter on target creature.
+  (activated (cost (tap) (remove-counters-from (permanents (controlled-by you)) 1))
+    (choose-one (mode (target a (permanents artifact)) (put-counters a charge 1))
+      (mode
+        (target c (permanents creature))
+        (put-counters c +1/+1 1)))))

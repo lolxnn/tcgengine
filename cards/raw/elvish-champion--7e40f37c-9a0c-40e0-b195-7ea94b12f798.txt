@@ -1,0 +1,8 @@
+name: Elvish Champion
+oracle_id: 7e40f37c-9a0c-40e0-b195-7ea94b12f798
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Elf
+power/toughness: 2/2
+oracle_text:
+  Other Elf creatures get +1/+1 and have forestwalk. (They can't be blocked as long as defending player controls a Forest.)

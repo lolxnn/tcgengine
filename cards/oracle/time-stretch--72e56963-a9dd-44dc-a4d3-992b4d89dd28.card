@@ -1,0 +1,9 @@
+(card "Time Stretch"
+  (oracle-id "72e56963-a9dd-44dc-a4d3-992b4d89dd28")
+  (cost {8}{U}{U})
+  (types sorcery)
+  ; Target player takes two extra turns after this one.
+  (spell
+    (target p (players))
+    (extra-turn p)
+    (extra-turn p)))

@@ -1,0 +1,10 @@
+(card "Khalni Garden"
+  (oracle-id "b2d5ba45-8674-4428-89db-c2bbbf0bf5c5")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters, create a 0/1 green Plant creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 1))))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

@@ -1,0 +1,5 @@
+name: Test of Endurance
+oracle_id: ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Test of Endurance’s ability will check your life total as your upkeep begins, before any player has the opportunity to take any actions. If you don’t have 50 or more life at that time, the ability won’t trigger at all. If the ability does trigger, it will check again as it tries to resolve. If your life total has fallen below 50 at that point, the ability won’t have any effect.

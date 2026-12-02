@@ -1,0 +1,5 @@
+name: Piper of the Swarm
+oracle_id: a6c5c5ea-0bd0-4d5a-bd3f-6217f14c9939
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): The control-change effect of Piper of the Swarm's last ability lasts indefinitely. It doesn't wear off during the cleanup step, and it doesn't expire if Piper of the Swarm leaves the battlefield. In a multiplayer game, it does expire if you leave the game.

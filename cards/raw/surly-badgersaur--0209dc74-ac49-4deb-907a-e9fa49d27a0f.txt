@@ -1,0 +1,11 @@
+name: Surly Badgersaur
+oracle_id: 0209dc74-ac49-4deb-907a-e9fa49d27a0f
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Badger Dinosaur
+power/toughness: 3/3
+oracle_text:
+  Whenever you discard a creature card, put a +1/+1 counter on this creature.
+  Whenever you discard a land card, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Whenever you discard a noncreature, nonland card, this creature fights up to one target creature you don't control.
+keywords: Treasure, Fight

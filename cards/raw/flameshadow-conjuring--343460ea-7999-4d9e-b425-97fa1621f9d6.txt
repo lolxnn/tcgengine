@@ -1,0 +1,7 @@
+name: Flameshadow Conjuring
+oracle_id: 343460ea-7999-4d9e-b425-97fa1621f9d6
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a nontoken creature you control enters, you may pay {R}. If you do, create a token that's a copy of that creature. That token gains haste. Exile it at the beginning of the next end step.

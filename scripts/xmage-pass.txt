@@ -243,6 +243,7 @@ abilities/oneshot/counterspell/CounterspellTest.java::testCopyCounterToCounterGr
 abilities/oneshot/counterspell/CrypticCommandTest.java::testCommand
 abilities/oneshot/counterspell/DisruptingShoalTest.java::testWithManaPaymentDifferent
 abilities/oneshot/counterspell/DisruptingShoalTest.java::testWithManaPaymentEqual
+abilities/oneshot/counterspell/EndrekSahrMasterBreederTest.java::testTokenAlsoIfCountered
 abilities/oneshot/counterspell/ForceOfWillTest.java::testWithBlueCardsInHand
 abilities/oneshot/counterspell/ForceOfWillTest.java::testWithBoromir
 abilities/oneshot/damage/LightningBoltTest.java::testDamageBigCreature
@@ -318,6 +319,7 @@ conditional/twofaced/TwoFacedCardEffectsTest.java::testCopyCantTransform
 conditional/twofaced/TwoFacedCardEffectsTest.java::testCopyCardWithTransform
 conditional/twofaced/TwoFacedCardEffectsTest.java::testTransformedDOesNotTriggerFrontsideAbilities
 conditional/twofaced/TwoFacedLandAllowedTest.java::testModalAllowed
+continuous/AngelOfJubilationTest.java::testAthreosLifePayNotPrevented
 continuous/AngelOfJubilationTest.java::testBoost
 continuous/AngelOfJubilationTest.java::testGriselbrandCantPay
 continuous/AngelOfJubilationTest.java::testNoBoostOnBattlefieldLeave
@@ -410,6 +412,7 @@ copy/CryptoplasmTest.java::testTransform
 copy/CryptoplasmTest.java::testTransformMultipleTime
 copy/EstridsInvocationTest.java::testCopyAura
 copy/FeldonOfTheThirdPathTest.java::testETB2Effect
+copy/FlameshadowConjuringTest.java::testWurmcoilEngine
 copy/KikiJikiMirrorBreakerTest.java::testTokenNotSacrificedIfNotControlled
 copy/MimicVatTest.java::TestClone
 copy/MimicVatTest.java::TestPhyrexianMetamorph
@@ -483,6 +486,7 @@ cost/sacrifice/OptionalSacrificeTests.java::testDrakeFamiliarNoEnchantmentContro
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkChooseArtifact
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkDoNotChooseArtifactControlled
 cost/sacrifice/OptionalSacrificeTests.java::testGlintHawkNoArtifactControlled
+cost/sacrifice/SacrificeTargetCostTest.java::testSimpleCost
 cost/splitcards/RoomCardTest.java::testBottomlessPoolETB
 cost/splitcards/RoomCardTest.java::testBottomlessPoolUnlock
 cost/splitcards/RoomCardTest.java::testCopyOnBattlefield
@@ -558,6 +562,7 @@ replacement/RegenerateTest.java::test_Source_Normal
 replacement/RegenerateTest.java::test_Target_Blinked
 replacement/RegenerateTest.java::test_Target_Normal
 replacement/SanctifierEnVecTest.java::testEntersBattlefieldAbility
+replacement/SanctifierEnVecTest.java::testReplacementEffect
 replacement/TorporOrbTest.java::testPitDweller
 replacement/TorporOrbTest.java::testWallOfOmens
 replacement/WouldDieExileInsteadTest.java::miseryShadowReplacement
@@ -600,6 +605,7 @@ requirement/BlockRequirementTest.java::testPrizedUnicorn
 restriction/CanBlockOnlyFlyingTest.java::testCanBlockCreatureWhichGainedFlying
 restriction/CanBlockOnlyFlyingTest.java::testCannotBlockCreatureWithoutFlying
 restriction/CantUseActivatedAbilitiesTest.java::testCantActivateActivatedAbility
+restriction/ElvishChampionForestwalkTest.java::testCannotBlockCreatureWithForestwalk
 restriction/MeddlingMageTest.java::testMeddlingMageDefaultScenario
 restriction/ReflectorMageTest.java::testReflectorMageAllowsOwnerToCastCreatureReturnedOnSameTurn
 restriction/ReflectorMageTest.java::testReflectorMageRestrictionEffect
@@ -749,6 +755,7 @@ single/dka/SorinLordOfInnistradTest.java::testCard
 single/dka/SuddenDisappearanceTest.java::testCard
 single/dka/SuddenDisappearanceTest.java::testCard1
 single/dka/UnhallowedCatharTest.java::testCard
+single/dka/ZombieApocalypseTest.java::testCard
 single/dmc/ActivatedSleeperTest.java::test_CopyIsPhyrexian
 single/dmu/BriarHydraTest.java::test_Domain_2
 single/dmu/BriarHydraTest.java::test_NoDomain
@@ -791,6 +798,7 @@ single/eve/HotheadedGiantTest.java::testNoSpell
 single/eve/HotheadedGiantTest.java::testSpell
 single/eve/SoulReapTest.java::testNoSpell
 single/eve/SoulReapTest.java::testSpell
+single/fic/FandanielTelophoroiAscianTest.java::testNoSacrifice
 single/fin/SorceresssSchemesTest.java::test_auto_target_in_graveyard
 single/frc/JhoiraWeatherlightCorsairTest.java::test_Attack_RevealsUntilHistoricPermanent
 single/frc/JhoiraWeatherlightCorsairTest.java::test_EmptyLibrary
@@ -1362,6 +1370,7 @@ triggers/OblivionRingTest.java::testFirstTriggeredAbility
 triggers/OblivionRingTest.java::testReturningHangarbackWalker
 triggers/OblivionRingTest.java::testSecondTriggeredAbility
 triggers/OblivionRingTest.java::testWithOblivionRingExile
+triggers/OneOrMoreCardsGoToGraveyardTest.java::TestCrawlingSensation
 triggers/PollutedBondsTest.java::PollutedBondsOwnLand
 triggers/PollutedBondsTest.java::PollutedBondsSimple
 triggers/SoulWardenTest.java::testDisabledEffectOnChangeZone

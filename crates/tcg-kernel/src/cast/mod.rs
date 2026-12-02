@@ -215,6 +215,10 @@ pub(crate) struct PayFrame {
     subject: Option<ObjectId>,
     /// 106.12: the cost of a mana ability: its {T} taps the permanent for mana.
     for_mana: bool,
+    /// The cost of a spell or an activated ability (a mana ability's included), which rules
+    /// forbidding costs restrict (118.3, `cant_pay_life`); not a special action's, nor one paid while
+    /// something resolves (118.12).
+    pub(crate) spell_or_ability: bool,
     /// The bindings the cost reads (the spell's or ability's, its arguments included).
     pub(crate) env: Vec<Value>,
     /// 400.7j: cards a cost just moved to a public zone (discarded, exiled): rebound to the
@@ -303,6 +307,7 @@ impl PayFrame {
             choosing: None,
             subject: None,
             for_mana: false,
+            spell_or_ability: false,
             env: Vec::new(),
             rebind: None,
             bound: Vec::new(),

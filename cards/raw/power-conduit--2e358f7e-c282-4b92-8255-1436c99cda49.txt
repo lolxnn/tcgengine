@@ -1,0 +1,9 @@
+name: Power Conduit
+oracle_id: 2e358f7e-c282-4b92-8255-1436c99cda49
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {T}, Remove a counter from a permanent you control: Choose one —
+  • Put a charge counter on target artifact.
+  • Put a +1/+1 counter on target creature.

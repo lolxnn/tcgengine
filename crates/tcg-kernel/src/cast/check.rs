@@ -559,7 +559,8 @@ impl Game {
                     continue;
                 }
                 let cost = Cost { mana: Some(self.db.def(h).mana_cost.unwrap_or_default()), parts: Vec::new() };
-                if self.afford(p, Ctx { this: o, you: p, it: None }, &cost, Some(o)) != Afford::Unpayable {
+                // 709.5e: unlocking is a special action (116.2m), not an activated ability.
+                if self.afford(p, Ctx { this: o, you: p, it: None }, &cost, Some(o), false) != Afford::Unpayable {
                     out.push((o, half));
                 }
             }
@@ -577,7 +578,8 @@ impl Game {
                 x.face_down
                     && self.controller(o) == p
                     && self.face_up_cost(o).is_some_and(|(c, _)| {
-                        self.afford(p, Ctx { this: o, you: p, it: None }, &c, Some(o)) != Afford::Unpayable
+                        // 116.2b: turning face up is a special action.
+                        self.afford(p, Ctx { this: o, you: p, it: None }, &c, Some(o), false) != Afford::Unpayable
                     })
             })
             .collect()
@@ -1000,7 +1002,7 @@ impl Game {
                 // creature spell") reads the card as the spell it would become (found with Jeweled
                 // Lotus: its mana couldn't pay for the commander it's for).
                 self.casting_probe.set(Some(o));
-                let ok = self.afford(p, ctx, &cost, None) != Afford::Unpayable;
+                let ok = self.afford(p, ctx, &cost, None, true) != Afford::Unpayable;
                 self.casting_probe.set(None);
                 self.convoking.set(None);
                 self.improvising.set(None);
@@ -1269,7 +1271,7 @@ impl Game {
                 // 116.1: nor is its cost an activation cost.
                 let cost = if opts.power_up { self.power_up_cost(o, cost) } else { cost.clone() };
                 let cost = if opts.special { cost } else { self.ability_cost(o, &cost) };
-                if self.afford_env(p, ctx, &env, &cost, Some(o)) != Afford::Unpayable {
+                if self.afford_env(p, ctx, &env, &cost, Some(o), !opts.special) != Afford::Unpayable {
                     out.push((o, card, i, nth));
                 }
             }

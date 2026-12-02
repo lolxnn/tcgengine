@@ -1,0 +1,8 @@
+name: Karametra's Acolyte
+oracle_id: e8cf80a1-6908-4adb-88e7-2015672d4905
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Druid
+power/toughness: 1/4
+oracle_text:
+  {T}: Add an amount of {G} equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)

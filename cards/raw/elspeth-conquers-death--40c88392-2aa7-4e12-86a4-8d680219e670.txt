@@ -1,0 +1,10 @@
+name: Elspeth Conquers Death
+oracle_id: 40c88392-2aa7-4e12-86a4-8d680219e670
+layout: saga
+mana_cost: {3}{W}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Exile target permanent an opponent controls with mana value 3 or greater.
+  II — Noncreature spells your opponents cast cost {2} more to cast until your next turn.
+  III — Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a loyalty counter on it.

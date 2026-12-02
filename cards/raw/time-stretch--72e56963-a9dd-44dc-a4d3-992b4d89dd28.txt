@@ -1,0 +1,7 @@
+name: Time Stretch
+oracle_id: 72e56963-a9dd-44dc-a4d3-992b4d89dd28
+layout: normal
+mana_cost: {8}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Target player takes two extra turns after this one.

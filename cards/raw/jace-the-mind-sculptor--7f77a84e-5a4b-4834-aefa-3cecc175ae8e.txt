@@ -1,0 +1,11 @@
+name: Jace, the Mind Sculptor
+oracle_id: 7f77a84e-5a4b-4834-aefa-3cecc175ae8e
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Legendary Planeswalker — Jace
+loyalty: 3
+oracle_text:
+  +2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.
+  0: Draw three cards, then put two cards from your hand on top of your library in any order.
+  −1: Return target creature to its owner's hand.
+  −12: Exile all cards from target player's library, then that player shuffles their hand into their library.

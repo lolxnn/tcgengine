@@ -191,7 +191,7 @@ impl Game {
                         .enumerate()
                         .filter(|(_, w)| {
                             let w = self.ability_cost(c.from, w);
-                            self.afford(c.player, ctx, &w, Some(c.from)) != Afford::Unpayable
+                            self.afford(c.player, ctx, &w, Some(c.from), true) != Afford::Unpayable
                         })
                         .map(|(k, _)| k as u8)
                         .collect();
@@ -327,11 +327,14 @@ impl Game {
                 // Sacrifice this land: …") announces X too; it is at most what the player has
                 // (found by an energy batch: X stayed 0).
                 // 601.2b: so does a spell's additional cost, or the alternative cost it's cast for.
-                let x_of = |parts: &[CostPart]| {
+                // (`spell_or_ability`: not a special action's cost, 116.1, as `PayFrame`'s.)
+                let x_of = |parts: &[CostPart], spell_or_ability: bool| {
                     parts.iter().find_map(|p| match p {
                         CostPart::PayEnergy(tcg_ir::Expr::X) => Some(self.player_counters(c.player, "energy")),
                         // 119.8
-                        CostPart::PayLifeExpr(tcg_ir::Expr::X) if self.cant_pay_life(c.player) => Some(0),
+                        CostPart::PayLifeExpr(tcg_ir::Expr::X) if self.cant_pay_life(c.player, spell_or_ability) => {
+                            Some(0)
+                        }
                         CostPart::PayLifeExpr(tcg_ir::Expr::X) => Some(self.state.player(c.player).life.max(0) as u32),
                         CostPart::RemoveFrom { from, n, one } if **n == tcg_ir::Expr::X => {
                             let ctx = Ctx { this: c.from, you: c.player, it: None };
@@ -343,14 +346,14 @@ impl Game {
                 let part_x = match (c.ability, &c.trigger) {
                     (_, Some(_)) => None,
                     (Some(i), None) => match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
-                        Some(Ability::Activated { cost, .. }) => x_of(&cost.parts),
+                        Some(Ability::Activated { cost, opts, .. }) => x_of(&cost.parts, !opts.special),
                         _ => None,
                     },
                     (None, None) => match self.header(c.key) {
-                        Some(p) => p.header.additional_cost.as_ref().and_then(|a| x_of(&a.parts)),
-                        None => self.card_additional_cost(c.key.card).and_then(|a| x_of(&a.parts)),
+                        Some(p) => p.header.additional_cost.as_ref().and_then(|a| x_of(&a.parts, true)),
+                        None => self.card_additional_cost(c.key.card).and_then(|a| x_of(&a.parts, true)),
                     }
-                    .or_else(|| c.mode.as_ref().and_then(|m| m.alt.as_ref()).and_then(|a| x_of(&a.parts))),
+                    .or_else(|| c.mode.as_ref().and_then(|m| m.alt.as_ref()).and_then(|a| x_of(&a.parts, true))),
                 };
                 // (A cost with X in its mana too announces that one X, below.)
                 let spell_x = c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0);
@@ -737,6 +740,8 @@ impl Game {
                 pay.improvise = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("improvise"));
                 pay.delve = c.ability.is_none() && self.chars(object).is_some_and(|ch| ch.has("delve"));
                 pay.subject = Some(ctx.this);
+                // 116.1: a special action's cost (plot, foretell) isn't an activated ability's.
+                pay.spell_or_ability = c.ability.is_none() || activation;
                 pay.wild = c.wild.max(self.wild_mana(c.player, Some(ctx.this)));
                 pay.env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
                 c.stage = 4;

@@ -1,0 +1,7 @@
+name: Songs of the Damned
+oracle_id: 39419d29-47e7-4d71-953b-96a2e14ae964
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Add {B} for each creature card in your graveyard.

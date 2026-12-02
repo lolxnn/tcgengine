@@ -1,0 +1,9 @@
+name: Lunar Convocation
+oracle_id: cb68d1e4-36aa-4a00-b671-8959e7d526d4
+layout: normal
+mana_cost: {W}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, if you gained life this turn, each opponent loses 1 life.
+  At the beginning of your end step, if you gained and lost life this turn, create a 1/1 black Bat creature token with flying.
+  {1}{B}, Pay 2 life: Draw a card.

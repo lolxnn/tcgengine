@@ -1,0 +1,12 @@
+name: Flameshadow Conjuring
+oracle_id: 343460ea-7999-4d9e-b425-97fa1621f9d6
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Any enters-the-battlefield abilities of the copied creature will trigger when the token enters the battlefield. Any “as [this permanent] enters the battlefield” or “[this permanent] enters the battlefield with” abilities of the copied creature will also work.
+- 2015-06-22 (wotc): If another creature becomes or enters the battlefield as a copy of the token, that creature won't have haste and it won't be exiled.
+- 2015-06-22 (wotc): If the ability resolves during a turn's end step, the token will be exiled at the beginning of the next turn's end step.
+- 2015-06-22 (wotc): If the copied creature has {X} in its mana cost, X is 0.
+- 2015-06-22 (wotc): If the copied creature is copying something else when the ability resolves, then the token enters the battlefield as a copy of whatever that creature is copying.
+- 2015-06-22 (wotc): If the token isn't exiled at the beginning of the next end step (perhaps because the delayed triggered ability is countered), it remains on the battlefield indefinitely. It continues to have haste.
+- 2015-06-22 (wotc): The token copies exactly what's printed on the original creature and nothing else (unless that creature is copying something else; see below). It doesn't copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2015-06-22 (wotc): The token is exiled at the beginning of the next end step regardless of who controls it at that time.

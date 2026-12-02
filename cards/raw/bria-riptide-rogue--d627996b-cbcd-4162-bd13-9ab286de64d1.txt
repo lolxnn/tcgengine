@@ -1,0 +1,11 @@
+name: Bria, Riptide Rogue
+oracle_id: d627996b-cbcd-4162-bd13-9ab286de64d1
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Otter Rogue
+power/toughness: 3/3
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Other creatures you control have prowess. (If a creature has multiple instances of prowess, each triggers separately.)
+  Whenever you cast a noncreature spell, target creature you control can't be blocked this turn.
+keywords: Prowess

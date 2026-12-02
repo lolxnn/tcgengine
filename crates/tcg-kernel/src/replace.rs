@@ -291,21 +291,25 @@ impl Game {
         self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| *m == tcg_ir::Mod::LifeCantChange)
     }
 
-    /// 119.4, 119.8, 118.3: whether `p` can't pay life as a cost (their life can't change, a rule
-    /// forbids paying life for costs, Angel of Jubilation, or they can't lose life: paying life is
-    /// losing it, 119.4, and a player who can't lose life can't pay it, 119.8; Everybody Lives!).
-    pub(crate) fn cant_pay_life(&self, p: PlayerId) -> bool {
-        self.legal_mods(crate::chars::Subject::Player(p))
-            .iter()
-            .any(|(m, _)| matches!(m, tcg_ir::Mod::LifeCantChange | tcg_ir::Mod::CantPayLifeForCosts))
-            || self.forbidden(&Event::LifeLoss { player: p, amount: 1 }, Cause::Cost)
+    /// 119.4, 119.8, 118.3: whether `p` can't pay life as a cost. Any cost (118.12: one paid as a
+    /// spell or ability resolves too) while their life can't change or they can't lose life (paying
+    /// life is losing it, 119.4, and a player who can't lose life can't pay it, 119.8; Everybody
+    /// Lives!). A rule forbidding paying life "to cast spells or activate abilities" (Angel of
+    /// Jubilation) only when `spell_or_ability`: the cost is a spell's or an activated ability's
+    /// (a mana ability's included), not an "unless pays" or "you may pay" while something resolves.
+    pub(crate) fn cant_pay_life(&self, p: PlayerId, spell_or_ability: bool) -> bool {
+        self.legal_mods(crate::chars::Subject::Player(p)).iter().any(|(m, _)| {
+            *m == tcg_ir::Mod::LifeCantChange || spell_or_ability && *m == tcg_ir::Mod::CantPayLifeForCosts
+        }) || self.forbidden(&Event::LifeLoss { player: p, amount: 1 }, Cause::Cost)
     }
 
-    /// 118.3: whether `p` can't sacrifice `o` as a cost.
-    pub(crate) fn sac_forbidden(&self, p: PlayerId, o: ObjectId) -> bool {
-        self.legal_mods_env(crate::chars::Subject::Player(p))
-            .iter()
-            .any(|(m, ctx, env)| matches!(m, tcg_ir::Mod::CantSacrificeForCosts(q) if self.matches(*ctx, env, o, q)))
+    /// 118.3: whether `p` can't sacrifice `o` as a cost: only a spell's or an activated ability's
+    /// (`spell_or_ability`, as `cant_pay_life`) is restricted by a rule forbidding it.
+    pub(crate) fn sac_forbidden(&self, p: PlayerId, o: ObjectId, spell_or_ability: bool) -> bool {
+        spell_or_ability
+            && self.legal_mods_env(crate::chars::Subject::Player(p)).iter().any(
+                |(m, ctx, env)| matches!(m, tcg_ir::Mod::CantSacrificeForCosts(q) if self.matches(*ctx, env, o, q)),
+            )
     }
 
     /// A predicate of a damage source: one that has left is read as it last existed (113.7a, 608.2h).

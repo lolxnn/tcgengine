@@ -1,0 +1,8 @@
+name: Witch's Oven
+oracle_id: 8fa0fe02-2452-4386-8e0c-165757b0f0a3
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice a creature: Create a Food token. If the sacrificed creature's toughness was 4 or greater, create two Food tokens instead. (They're artifacts with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

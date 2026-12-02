@@ -459,8 +459,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: saying so functions on the stack (113.6g): write it in a `(static :zone stack …)`.
         "cant-be-countered" => Mod::CantBeCountered,
         //: (cant-sacrifice-for-costs PRED)
-        //: Players: they can't sacrifice permanents matching PRED to pay a cost of a spell or an ability
-        //: (118.3); sacrificing them for an effect is still allowed.
+        //: Players: they can't sacrifice permanents matching PRED to pay the cost of casting a spell or
+        //: activating an ability, a mana ability's included (118.3). Sacrificing them for an effect is still
+        //: allowed, a cost paid as a spell or ability resolves too ("unless", "you may", 118.12), and so is a
+        //: special action's cost (116.1).
         "cant-sacrifice-for-costs" => Mod::CantSacrificeForCosts(pred(
             l.get(1).ok_or_else(|| Error { message: "(cant-sacrifice-for-costs PRED)".into(), span: x.span() })?,
             cx,
@@ -701,8 +703,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (119.8).
         "life-cant-change" => Mod::LifeCantChange,
         //: (cant-pay-life-for-costs)
-        //: Players: they can't pay life as a cost of a spell or an ability (118.3); a Phyrexian mana symbol is
-        //: then paid with mana.
+        //: Players: they can't pay life to cast a spell or activate an ability, a mana ability's included
+        //: (118.3); a Phyrexian mana symbol is then paid with mana. Paying life as a spell or ability resolves
+        //: ("unless", "you may", 118.12) or for a special action (116.1) is still allowed (unlike
+        //: `life-cant-change`, which forbids every payment, 119.8).
         "cant-pay-life-for-costs" => Mod::CantPayLifeForCosts,
         //: (cant-gain-life)
         //: Players: they can't gain life (119.7).

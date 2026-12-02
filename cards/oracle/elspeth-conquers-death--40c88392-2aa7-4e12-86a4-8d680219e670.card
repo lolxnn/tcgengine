@@ -1,0 +1,15 @@
+(card "Elspeth Conquers Death"
+  (oracle-id "40c88392-2aa7-4e12-86a4-8d680219e670")
+  (cost {3}{W}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Exile target permanent an opponent controls with mana value 3 or greater.
+  (chapter 1 (target t (permanents (and (controlled-by (opponents)) (mana-value >= 3)))) (exile t))
+  ; II — Noncreature spells your opponents cast cost {2} more to cast until your next turn.
+  (chapter 2
+    (effect :until-your-next-turn
+      (cost-increase (and spell (not creature) (controlled-by (opponents))) 2)))
+  ; III — Return target creature or planeswalker card from your graveyard to the battlefield. Put a +1/+1 counter or a loyalty counter on it.
+  (chapter 3 (target t (cards-in you graveyard (or creature planeswalker)))
+    (as m (move t :to battlefield))
+    (choose-one (mode (put-counters m +1/+1 1)) (mode (put-counters m loyalty 1)))))

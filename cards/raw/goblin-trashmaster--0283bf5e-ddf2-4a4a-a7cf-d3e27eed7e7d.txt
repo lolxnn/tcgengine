@@ -1,0 +1,9 @@
+name: Goblin Trashmaster
+oracle_id: 0283bf5e-ddf2-4a4a-a7cf-d3e27eed7e7d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/3
+oracle_text:
+  Other Goblins you control get +1/+1.
+  Sacrifice a Goblin: Destroy target artifact.

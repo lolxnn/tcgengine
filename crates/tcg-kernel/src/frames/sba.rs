@@ -108,11 +108,14 @@ impl Game {
                         Some(tcg_ir::Ability::Triggered { opts, .. }) if opts.chapter.is_some())
             };
             let waiting = self.state.triggers().iter().any(|t| t.source == id && chapter(t.card, t.ability));
+            // The ability's index is into the card it came from, which the ability object carries
+            // (`AbilityOnStack`): for a transformed permanent that is its back face's definition,
+            // not the source object's card (the front face).
             let on_stack = self.state.stack().iter().any(|&s| {
                 self.state
                     .stack_data(s)
                     .and_then(|d| d.ability)
-                    .is_some_and(|(src, ab)| src == id && self.state.object(src).is_some_and(|o| chapter(o.card, ab)))
+                    .is_some_and(|(src, ab)| src == id && self.state.object(s).is_some_and(|o| chapter(o.card, ab)))
             });
             if !waiting && !on_stack {
                 out.push((Cause::Sacrifice, move_to(id, Zone::Graveyard, Position::Top)));

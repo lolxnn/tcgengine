@@ -1,0 +1,8 @@
+name: Forth Eorlingas!
+oracle_id: 35807c14-4647-482f-9ba1-6d640fd5e8d8
+layout: normal
+mana_cost: {X}{R}{W}
+type_line: Sorcery
+oracle_text:
+  Create X 2/2 red Human Knight creature tokens with trample and haste.
+  Whenever one or more creatures you control deal combat damage to one or more players this turn, you become the monarch.

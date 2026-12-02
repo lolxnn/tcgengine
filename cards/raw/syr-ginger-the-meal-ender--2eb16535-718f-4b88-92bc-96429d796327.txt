@@ -1,0 +1,11 @@
+name: Syr Ginger, the Meal Ender
+oracle_id: 2eb16535-718f-4b88-92bc-96429d796327
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact Creature — Food Knight
+power/toughness: 3/1
+oracle_text:
+  Syr Ginger has trample, hexproof, and haste as long as an opponent controls a planeswalker.
+  Whenever another artifact you control is put into a graveyard from the battlefield, put a +1/+1 counter on Syr Ginger and scry 1.
+  {2}, {T}, Sacrifice Syr Ginger: You gain life equal to its power.
+keywords: Scry

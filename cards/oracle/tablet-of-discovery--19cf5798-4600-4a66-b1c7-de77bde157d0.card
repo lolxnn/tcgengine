@@ -1,0 +1,12 @@
+(card "Tablet of Discovery"
+  (oracle-id "19cf5798-4600-4a66-b1c7-de77bde157d0")
+  (cost {2}{R})
+  (types artifact)
+  ; When this artifact enters, mill a card. You may play that card this turn. (To mill a card, put the top card of your library into your graveyard.)
+  (triggered (enters _ (is this))
+    (as m (mill you 1))
+    (effect :end-of-turn (affect (milled-cards m any) (may-play))))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {T}: Add {R}{R}. Spend this mana only to cast instant and sorcery spells.
+  (activated (cost (tap)) (add-mana you {R}{R} :only (and spell (or instant sorcery)))))

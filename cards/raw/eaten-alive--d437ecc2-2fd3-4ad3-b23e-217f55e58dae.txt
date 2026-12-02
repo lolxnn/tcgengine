@@ -1,0 +1,8 @@
+name: Eaten Alive
+oracle_id: d437ecc2-2fd3-4ad3-b23e-217f55e58dae
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.
+  Exile target creature or planeswalker.

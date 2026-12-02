@@ -1,0 +1,12 @@
+(card "Weapons Manufacturing"
+  (oracle-id "e48a8160-cffe-4e00-a3e9-a59d7fc7b3a2")
+  (cost {1}{R})
+  (types enchantment)
+  ; Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with "When this token leaves the battlefield, it deals 2 damage to any target."
+  (triggered (enters _ (and artifact (not token) (controlled-by you)))
+    (create-tokens 1
+      (token "Munitions"
+        (types artifact)
+        (triggered (moves _ (is this) :from battlefield)
+          (target t any-target)
+          (damage this 2 t))))))

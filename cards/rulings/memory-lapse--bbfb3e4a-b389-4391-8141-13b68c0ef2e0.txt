@@ -1,0 +1,5 @@
+name: Memory Lapse
+oracle_id: bbfb3e4a-b389-4391-8141-13b68c0ef2e0
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Memory Lapse has a self-replacement effect that replaces the spell going to the graveyard before any other effect can replace that event. If the spell was cast using flashback, however, flashback will change the spell's destination from its owner's library to exile.

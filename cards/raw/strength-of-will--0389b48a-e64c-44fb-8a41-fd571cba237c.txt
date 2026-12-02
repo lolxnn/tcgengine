@@ -1,0 +1,7 @@
+name: Strength of Will
+oracle_id: 0389b48a-e64c-44fb-8a41-fd571cba237c
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Until end of turn, target creature you control gains indestructible and "Whenever this creature is dealt damage, put that many +1/+1 counters on it."

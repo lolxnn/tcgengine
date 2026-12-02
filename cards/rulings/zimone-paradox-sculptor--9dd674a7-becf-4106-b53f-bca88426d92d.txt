@@ -1,0 +1,5 @@
+name: Zimone, Paradox Sculptor
+oracle_id: 9dd674a7-becf-4106-b53f-bca88426d92d
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): To double the number of each kind of counter on a permanent, put another counter on it for each counter it already has. Effects that interact with counters being put onto permanents, such as the effect of Branching Evolution, apply as appropriate.

@@ -56,6 +56,7 @@ impl Game {
                     PayFrame::new(player, None, Ctx { this: source, you: player, it: None }, &cost, true, true);
                 pay.subject = Some(source);
                 pay.for_mana = true;
+                pay.spell_or_ability = true;
                 pay.wild = self.wild_mana(player, Some(source));
                 self.last_pay = None;
                 Next::Call(Frame::ManaAbility { player, source, ability, stage: 2 }, Frame::Pay(Box::new(pay)))
@@ -117,7 +118,7 @@ impl Game {
                 if let Ability::Static { opts, .. } = self.db.def(card).abilities[i as usize].unhidden()
                     && let Some(cost) = &opts.ignore
                     && !self.state.ignores(p, o, u32::from(i))
-                    && self.afford(p, Ctx { this: o, you: p, it: None }, cost, None) != Afford::Unpayable
+                    && self.afford(p, Ctx { this: o, you: p, it: None }, cost, None, false) != Afford::Unpayable
                 {
                     out.push((o, i));
                 }

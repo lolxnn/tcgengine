@@ -1,0 +1,9 @@
+name: Renata, Called to the Hunt
+oracle_id: 6761b077-7a89-42c9-93ab-675fe4231564
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Enchantment Creature — Demigod
+power/toughness: */3
+oracle_text:
+  Renata's power is equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)
+  Each other creature you control enters with an additional +1/+1 counter on it.

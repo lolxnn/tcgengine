@@ -1,0 +1,6 @@
+name: Creeping Tar Pit
+oracle_id: 250cb58b-2924-4dff-92fe-ac0ebbbeb218
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): A land that becomes a creature may be affected by "summoning sickness." You can't attack with it or use any of its {T} abilities (including its mana abilities) unless it began your most recent turn on the battlefield under your control. Note that summoning sickness cares about when that permanent came under your control, not when it became a creature.
+- 2010-03-01 (wotc): When a land becomes a creature, that doesn't count as having a creature enter. The permanent was already on the battlefield; it only changed its types. Abilities that trigger whenever a creature enters won't trigger.

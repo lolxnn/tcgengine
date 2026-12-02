@@ -1,0 +1,13 @@
+(card "Marrow-Gnawer"
+  (oracle-id "2b934761-5720-477b-94b7-d1d91dc581a6")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rat rogue)
+  (pt 2 3)
+  ; All Rats have fear.
+  (static (affect (permanents (subtype rat)) (add-ability (keyword fear))))
+  ; {T}, Sacrifice a Rat: Create X 1/1 black Rat creature tokens, where X is the number of Rats you control.
+  (activated (cost (tap) (sacrifice _ (permanents (and (subtype rat) (controlled-by you)))))
+    (create-tokens (count (permanents (and (subtype rat) (controlled-by you))))
+      (token "Rat" (types creature) (subtypes rat) (colors black) (pt 1 1)))))

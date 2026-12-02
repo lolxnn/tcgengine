@@ -1,0 +1,23 @@
+(card "Fandaniel, Telophoroi Ascian"
+  (oracle-id "3909ff79-2103-407c-a812-a5a5a996fce2")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder wizard)
+  (pt 4 5)
+  ; Whenever you cast an instant or sorcery spell, surveil 1.
+  (triggered (casts _ (or instant sorcery) :by you) (surveil you 1))
+  ; At the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard.
+  ; (Each opponent in turn order chooses up to one, then the chosen creatures are sacrificed at
+  ; once, then the life is lost: ruling, 101.4.)
+  (triggered (step-begins end :of you)
+    (as chosen
+      (for-each o (opponents)
+        (choose s (permanents (and creature (not token) (controlled-by o))) :by o :up-to 1)
+        (yield s)))
+    (sacrifice (permanents (is chosen)))
+    (let n (* 2 (count (cards-in you graveyard (or instant sorcery)))))
+    (together
+      (for-each o (opponents)
+        (as did (for-each c chosen (if (was c (controlled-by o)) (yield c))))
+        (if (not (exists did)) (lose-life o n))))))

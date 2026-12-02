@@ -1,0 +1,9 @@
+(card "Tolarian Winds"
+  (oracle-id "686cce6e-18ec-45b0-8d2e-74fa353a905e")
+  (cost {1}{U})
+  (types instant)
+  ; Discard all the cards in your hand, then draw that many cards.
+  (spell
+    (let n (count (cards-in you hand)))
+    (discard (cards-in you hand))
+    (draw you n)))

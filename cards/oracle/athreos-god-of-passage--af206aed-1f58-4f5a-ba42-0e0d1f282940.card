@@ -1,0 +1,15 @@
+(card "Athreos, God of Passage"
+  (oracle-id "af206aed-1f58-4f5a-ba42-0e0d1f282940")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 5 4)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to white and black is less than seven, Athreos isn't a creature.
+  (static :if (< (devotion you white black) 7) (affect this (remove-types creature)))
+  ; Whenever another creature you own dies, return it to your hand unless target opponent pays 3 life.
+  (triggered (dies x (and creature other (owned-by you)))
+    (target o (opponents))
+    (unless-pays o (cost (pay-life 3)) (move (new-object x) :to hand))))

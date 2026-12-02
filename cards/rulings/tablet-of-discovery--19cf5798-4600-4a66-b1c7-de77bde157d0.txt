@@ -1,0 +1,5 @@
+name: Tablet of Discovery
+oracle_id: 19cf5798-4600-4a66-b1c7-de77bde157d0
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If more than one card is milled by Tablet of Discovery's first ability (because of the effect of Bruvac the Grandiloquent's ability, for example), you may play any of the milled cards that turn.

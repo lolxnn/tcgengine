@@ -1,0 +1,11 @@
+(card "Shielded by Faith"
+  (oracle-id "79085dea-8daa-41c0-a975-61e3e6da2e26")
+  (cost {1}{W}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has indestructible.
+  (static (affect (enchanted) (add-ability (keyword indestructible))))
+  ; Whenever a creature enters, you may attach this Aura to that creature.
+  (triggered (enters x creature) (may :by you (attach this x))))

@@ -1,0 +1,10 @@
+(card "Mindsplice Apparatus"
+  (oracle-id "4d0760fb-4e04-4f29-a268-14c13c30232d")
+  (cost {3}{U})
+  (types artifact)
+  ; Flash
+  (keyword flash)
+  ; At the beginning of your upkeep, put an oil counter on this artifact.
+  (triggered (step-begins upkeep :of you) (put-counters this oil 1))
+  ; Instant and sorcery spells you cast cost {1} less to cast for each oil counter on this artifact.
+  (static (cost-reduction (and (or instant sorcery) (controlled-by you)) (counters this oil))))

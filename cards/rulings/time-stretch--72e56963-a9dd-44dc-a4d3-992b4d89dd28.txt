@@ -1,0 +1,5 @@
+name: Time Stretch
+oracle_id: 72e56963-a9dd-44dc-a4d3-992b4d89dd28
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If multiple "extra turn" effects resolve in the same turn, take them in the reverse of the order that the effects resolved. In other words, the most recently created extra turn is taken first.

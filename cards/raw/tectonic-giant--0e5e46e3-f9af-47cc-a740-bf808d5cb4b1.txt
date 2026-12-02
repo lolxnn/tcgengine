@@ -1,0 +1,10 @@
+name: Tectonic Giant
+oracle_id: 0e5e46e3-f9af-47cc-a740-bf808d5cb4b1
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Elemental Giant
+power/toughness: 3/4
+oracle_text:
+  Whenever this creature attacks or becomes the target of a spell an opponent controls, choose one —
+  • This creature deals 3 damage to each opponent.
+  • Exile the top two cards of your library. Choose one of them. Until the end of your next turn, you may play that card.

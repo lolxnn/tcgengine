@@ -1,0 +1,8 @@
+name: Spawnbed Protector
+oracle_id: 256a7f54-0e8e-4d22-a0f7-ff2830e8884e
+layout: normal
+mana_cost: {7}
+type_line: Creature — Eldrazi
+power/toughness: 6/8
+oracle_text:
+  At the beginning of your end step, return up to one target Eldrazi creature card from your graveyard to your hand. Create two 1/1 colorless Eldrazi Scion creature tokens with "Sacrifice this token: Add {C}."

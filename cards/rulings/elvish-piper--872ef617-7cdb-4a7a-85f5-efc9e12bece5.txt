@@ -1,0 +1,6 @@
+name: Elvish Piper
+oracle_id: 872ef617-7cdb-4a7a-85f5-efc9e12bece5
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Putting the card onto the battlefield is optional. When the ability resolves, you can choose not to.
+- 2009-10-01 (wotc): A "creature card" is any card with the type creature, even if it has other types such as artifact, enchantment, or land. Older cards of type summon are also creature cards.

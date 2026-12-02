@@ -1,0 +1,7 @@
+(card "Serra's Sanctum"
+  (oracle-id "34187c71-6033-4058-aadc-2bc266f762be")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {W} for each enchantment you control.
+  (activated (cost (tap))
+    (add-mana you {W} :times (count (permanents (and enchantment (controlled-by you)))))))

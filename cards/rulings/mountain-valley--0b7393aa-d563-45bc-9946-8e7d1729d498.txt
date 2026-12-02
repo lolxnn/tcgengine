@@ -1,0 +1,5 @@
+name: Mountain Valley
+oracle_id: 0b7393aa-d563-45bc-9946-8e7d1729d498
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You do not have to find a mountain or forest card if you do not want to.

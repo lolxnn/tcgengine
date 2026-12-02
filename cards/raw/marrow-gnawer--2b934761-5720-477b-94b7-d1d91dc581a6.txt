@@ -1,0 +1,9 @@
+name: Marrow-Gnawer
+oracle_id: 2b934761-5720-477b-94b7-d1d91dc581a6
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Rat Rogue
+power/toughness: 2/3
+oracle_text:
+  All Rats have fear.
+  {T}, Sacrifice a Rat: Create X 1/1 black Rat creature tokens, where X is the number of Rats you control.

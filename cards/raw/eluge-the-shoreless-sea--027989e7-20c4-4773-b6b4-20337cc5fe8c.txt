@@ -1,0 +1,10 @@
+name: Eluge, the Shoreless Sea
+oracle_id: 027989e7-20c4-4773-b6b4-20337cc5fe8c
+layout: normal
+mana_cost: {1}{U}{U}{U}
+type_line: Legendary Creature — Elemental Fish
+power/toughness: */*
+oracle_text:
+  Eluge's power and toughness are each equal to the number of Islands you control.
+  Whenever Eluge enters or attacks, put a flood counter on target land. It's an Island in addition to its other types for as long as it has a flood counter on it.
+  The first instant or sorcery spell you cast each turn costs {U} (or {1}) less to cast for each land you control with a flood counter on it.

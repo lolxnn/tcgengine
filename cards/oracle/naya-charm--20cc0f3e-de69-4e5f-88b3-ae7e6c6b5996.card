@@ -1,0 +1,16 @@
+(card "Naya Charm"
+  (oracle-id "20cc0f3e-de69-4e5f-88b3-ae7e6c6b5996")
+  (cost {R}{G}{W})
+  (types instant)
+  ; Choose one —
+  ; • Naya Charm deals 3 damage to target creature.
+  ; • Return target card from a graveyard to its owner's hand.
+  ; • Tap all creatures target player controls.
+  (spell
+    (choose-one (mode (target t (permanents creature)) (damage this 3 t))
+      (mode
+        (target c (cards-in (players) graveyard))
+        (move c :to hand))
+      (mode
+        (target p (players))
+        (tap (permanents (and creature (controlled-by p))))))))

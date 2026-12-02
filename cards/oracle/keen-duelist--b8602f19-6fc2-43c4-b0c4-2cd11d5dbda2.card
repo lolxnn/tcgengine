@@ -1,0 +1,20 @@
+(card "Keen Duelist"
+  (oracle-id "b8602f19-6fc2-43c4-b0c4-2cd11d5dbda2")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; At the beginning of your upkeep, you and target opponent each reveal the top card of your library. You each lose life equal to the mana value of the card revealed by the other player. You each put the card you revealed into your hand.
+  (triggered (step-begins upkeep :of you)
+    (target o (opponents))
+    (let a (top-of-library you 1))
+    (let b (top-of-library o 1))
+    (reveal a)
+    (reveal b)
+    (let va (sum-over c a (mana-value c)))
+    (let vb (sum-over c b (mana-value c)))
+    (together
+      (lose-life you vb)
+      (lose-life o va))
+    (move a :to hand)
+    (move b :to hand)))

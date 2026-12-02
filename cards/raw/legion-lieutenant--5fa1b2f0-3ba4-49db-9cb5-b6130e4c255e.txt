@@ -1,0 +1,8 @@
+name: Legion Lieutenant
+oracle_id: 5fa1b2f0-3ba4-49db-9cb5-b6130e4c255e
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 2/2
+oracle_text:
+  Other Vampires you control get +1/+1.

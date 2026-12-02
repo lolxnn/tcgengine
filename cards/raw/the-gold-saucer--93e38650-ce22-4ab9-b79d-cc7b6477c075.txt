@@ -1,0 +1,10 @@
+name: The Gold Saucer
+oracle_id: 93e38650-ce22-4ab9-b79d-cc7b6477c075
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Flip a coin. If you win the flip, create a Treasure token.
+  {3}, {T}, Sacrifice two artifacts: Draw a card.
+keywords: Treasure

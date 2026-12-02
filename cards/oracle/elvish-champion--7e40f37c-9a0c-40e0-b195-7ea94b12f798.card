@@ -1,0 +1,11 @@
+(card "Elvish Champion"
+  (oracle-id "7e40f37c-9a0c-40e0-b195-7ea94b12f798")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 2 2)
+  ; Other Elf creatures get +1/+1 and have forestwalk. (They can't be blocked as long as defending player controls a Forest.)
+  (static
+    (affect (permanents (and creature (subtype elf) other))
+      (modify-pt 1 1)
+      (add-ability (keyword forestwalk)))))

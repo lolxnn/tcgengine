@@ -1,0 +1,9 @@
+(card "Elvish Promenade"
+  (oracle-id "7df3e379-c217-416e-a1c8-46338608c49e")
+  (cost {3}{G})
+  (types kindred sorcery)
+  (subtypes elf)
+  ; Create a 1/1 green Elf Warrior creature token for each Elf you control.
+  (spell
+    (create-tokens (count (permanents (and (subtype elf) (controlled-by you))))
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))

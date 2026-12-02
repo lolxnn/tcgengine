@@ -1,0 +1,7 @@
+name: Splash Portal
+oracle_id: 29b537f5-4d9f-40ed-b38b-e8faa2b5af7d
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Exile target creature you control, then return it to the battlefield under its owner's control. If that creature is a Bird, Frog, Otter, or Rat, draw a card.

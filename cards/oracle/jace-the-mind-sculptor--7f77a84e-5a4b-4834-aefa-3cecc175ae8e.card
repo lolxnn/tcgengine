@@ -1,0 +1,28 @@
+(card "Jace, the Mind Sculptor"
+  (oracle-id "7f77a84e-5a4b-4834-aefa-3cecc175ae8e")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes jace)
+  (loyalty 3)
+  ; +2: Look at the top card of target player's library. You may put that card on the bottom of that player's library.
+  (loyalty-ability +2
+    (target p (players))
+    (let c (top-of-library p 1))
+    (look-at you c)
+    (may :by you (move c :to library :position bottom)))
+  ; 0: Draw three cards, then put two cards from your hand on top of your library in any order.
+  (loyalty-ability 0
+    (draw you 3)
+    (choose cs (cards-in you hand) :by you :count 2 :hidden :in-order)
+    (move cs :to library))
+  ; −1: Return target creature to its owner's hand.
+  (loyalty-ability -1
+    (target t creature-permanent)
+    (move t :to hand))
+  ; −12: Exile all cards from target player's library, then that player shuffles their hand into their library.
+  (loyalty-ability -12
+    (target p (players))
+    (exile (cards-in p library))
+    (move (cards-in p hand) :to library)
+    (shuffle p)))

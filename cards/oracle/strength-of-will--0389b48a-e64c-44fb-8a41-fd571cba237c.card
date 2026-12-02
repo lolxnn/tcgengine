@@ -1,0 +1,11 @@
+(card "Strength of Will"
+  (oracle-id "0389b48a-e64c-44fb-8a41-fd571cba237c")
+  (cost {1}{G})
+  (types instant)
+  ; Until end of turn, target creature you control gains indestructible and "Whenever this creature is dealt damage, put that many +1/+1 counters on it."
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword indestructible))
+        (add-ability (triggered (dealt-damage :to-object (_ (is this)) :amount n)
+            (put-counters this +1/+1 n)))))))

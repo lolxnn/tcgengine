@@ -1,0 +1,15 @@
+(card "Gimli of the Glittering Caves"
+  (oracle-id "f6747295-d21d-40d7-bc70-baa4a37ae668")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf warrior)
+  (pt 1 1)
+  ; Double strike
+  (keyword double-strike)
+  ; Whenever another legendary creature you control enters, put a +1/+1 counter on Gimli.
+  (triggered (enters _ (and creature (supertype legendary) (controlled-by you) other))
+    (put-counters this +1/+1 1))
+  ; Whenever Gimli deals combat damage to a player, create a Treasure token.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (create-treasures 1)))

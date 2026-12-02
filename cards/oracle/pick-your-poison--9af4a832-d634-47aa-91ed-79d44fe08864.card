@@ -1,0 +1,24 @@
+(card "Pick Your Poison"
+  (oracle-id "9af4a832-d634-47aa-91ed-79d44fe08864")
+  (cost {G})
+  (types sorcery)
+  ; Choose one —
+  ; • Each opponent sacrifices an artifact of their choice.
+  ; • Each opponent sacrifices an enchantment of their choice.
+  ; • Each opponent sacrifices a creature with flying of their choice.
+  (spell
+    (choose-one (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and artifact (controlled-by p))) :by p)
+            (sacrifice c))))
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and enchantment (controlled-by p))) :by p)
+            (sacrifice c))))
+      (mode
+        (together
+          (for-each p (opponents)
+            (choose c (permanents (and creature (has flying) (controlled-by p))) :by p)
+            (sacrifice c)))))))

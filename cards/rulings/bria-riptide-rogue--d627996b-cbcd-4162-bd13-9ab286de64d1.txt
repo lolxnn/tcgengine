@@ -1,0 +1,6 @@
+name: Bria, Riptide Rogue
+oracle_id: d627996b-cbcd-4162-bd13-9ab286de64d1
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Bria’s last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2024-07-26 (wotc): Once a prowess ability triggers, causing the creature to lose prowess by removing Bria from the battlefield won’t affect that ability. The creature will still get +1/+1 until end of turn.

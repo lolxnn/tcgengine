@@ -1,0 +1,18 @@
+(card "Syr Ginger, the Meal Ender"
+  (oracle-id "2eb16535-718f-4b88-92bc-96429d796327")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes food knight)
+  (pt 3 1)
+  ; Syr Ginger has trample, hexproof, and haste as long as an opponent controls a planeswalker.
+  (static :if (exists (permanents (and planeswalker (controlled-by (opponents)))))
+    (affect this (add-ability (keyword trample))
+      (add-ability (keyword hexproof))
+      (add-ability (keyword haste))))
+  ; Whenever another artifact you control is put into a graveyard from the battlefield, put a +1/+1 counter on Syr Ginger and scry 1.
+  (triggered (moves _ (and artifact other (controlled-by you)) :from battlefield :to graveyard)
+    (put-counters this +1/+1 1)
+    (scry you 1))
+  ; {2}, {T}, Sacrifice Syr Ginger: You gain life equal to its power.
+  (activated (cost {2} (tap) (sacrifice s (permanents (is this)))) (gain-life you (power s))))

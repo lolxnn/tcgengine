@@ -252,7 +252,7 @@ impl Game {
                     })
                     && (cost.mana.is_some()
                         || cost.parts.iter().all(|x| matches!(x, CostPart::Tap))
-                        || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.clone() }, Some(o)) != Afford::Unpayable)
+                        || self.afford(p, crate::interp::Ctx { this: o, you: p, it: None }, &Cost { mana: None, parts: cost.parts.clone() }, Some(o), true) != Afford::Unpayable)
                     // 602.1b (Mox Opal)
                     && opts.cond.as_ref().is_none_or(|c| {
                         self.eval(crate::interp::Ctx { this: o, you: p, it: None }, &[], c).truthy()
@@ -622,8 +622,18 @@ impl Game {
 
     /// v0.5 §5.8.3: whether `p` can pay `cost`. Exact (Hall's condition over the five colors)
     /// while every mana source gives one unit of one of a set of colors; `Unknown` otherwise.
-    pub(crate) fn afford(&self, p: PlayerId, ctx: Ctx, cost: &Cost, source: Option<ObjectId>) -> Afford {
-        self.afford_env(p, ctx, &[], cost, source)
+    /// `spell_or_ability`: the cost is a spell's or an activated ability's, which rules forbidding
+    /// costs restrict (118.3; `cant_pay_life`), not a special action's or one
+    /// paid while something resolves (118.12).
+    pub(crate) fn afford(
+        &self,
+        p: PlayerId,
+        ctx: Ctx,
+        cost: &Cost,
+        source: Option<ObjectId>,
+        spell_or_ability: bool,
+    ) -> Afford {
+        self.afford_env(p, ctx, &[], cost, source, spell_or_ability)
     }
 
     /// `afford`, with the bindings the cost reads (an ability instance's arguments).
@@ -634,12 +644,13 @@ impl Game {
         env: &[Value],
         cost: &Cost,
         source: Option<ObjectId>,
+        spell_or_ability: bool,
     ) -> Afford {
         // A whole cost given by a keyword's cost parameter: that cost, from the payer's point of
         // view (CostPart::Given).
         if let [CostPart::Given(e)] = cost.parts.as_slice() {
             return match self.eval(ctx, env, e) {
-                Value::Cost(c) => self.afford_env(p, Ctx { you: p, ..ctx }, &[], &c, source),
+                Value::Cost(c) => self.afford_env(p, Ctx { you: p, ..ctx }, &[], &c, source, spell_or_ability),
                 _ => Afford::Unpayable,
             };
         }
@@ -647,7 +658,7 @@ impl Game {
         if let Some(i) = cost.parts.iter().position(|p| matches!(p, CostPart::OneOf(_))) {
             let mut best = Afford::Unpayable;
             for c in one_of_ways(cost, i) {
-                match self.afford_env(p, ctx, env, &c, source) {
+                match self.afford_env(p, ctx, env, &c, source, spell_or_ability) {
                     Afford::Payable => return Afford::Payable,
                     Afford::Unknown => best = Afford::Unknown,
                     Afford::Unpayable => {}
@@ -698,14 +709,15 @@ impl Game {
                 }
                 CostPart::PayLife(n) => {
                     // 119.4; 119.8: not while the player's life total can't change (audit S8).
-                    if self.state.player(p).life < i64::from(*n) || (*n > 0 && self.cant_pay_life(p)) {
+                    if self.state.player(p).life < i64::from(*n) || (*n > 0 && self.cant_pay_life(p, spell_or_ability))
+                    {
                         return Afford::Unpayable;
                     }
                 }
                 // 119.4: any amount (0 always; negative is 0, 107.1b).
                 CostPart::PayLifeExpr(e) => {
                     let n = self.eval(ctx, env, e).int().max(0);
-                    if n > 0 && (self.state.player(p).life < n || self.cant_pay_life(p)) {
+                    if n > 0 && (self.state.player(p).life < n || self.cant_pay_life(p, spell_or_ability)) {
                         return Afford::Unpayable;
                     }
                 }
@@ -718,7 +730,7 @@ impl Game {
                 }
                 // 107.4f: 2 life, or else one mana of its color.
                 CostPart::Phyrexian(c) => {
-                    if self.state.player(p).life < 2 || self.cant_pay_life(p) {
+                    if self.state.player(p).life < 2 || self.cant_pay_life(p, spell_or_ability) {
                         extra_mana.colored[*c as usize] += 1;
                     }
                 }
@@ -791,7 +803,7 @@ impl Game {
                         .eval(ctx, env, from)
                         .objects()
                         .into_iter()
-                        .filter(|&o| !(sacrifice && self.sac_forbidden(p, o)))
+                        .filter(|&o| !(sacrifice && self.sac_forbidden(p, o, spell_or_ability)))
                         // 601.2a: the card being cast is on the stack when its costs are paid.
                         .filter(|&o| self.casting_probe.get() != Some(o))
                         .collect();
@@ -809,7 +821,7 @@ impl Game {
         let phyrexian: u32 = m.phyrexian.iter().sum();
         if phyrexian > 0 {
             // 119.8, 118.3: no life can be paid at all where it can't (all with mana).
-            let life = if self.cant_pay_life(p) { 0 } else { self.state.player(p).life };
+            let life = if self.cant_pay_life(p, spell_or_ability) { 0 } else { self.state.player(p).life };
             if life < 2 {
                 for k in 0..5 {
                     m.colored[k] += m.phyrexian[k];

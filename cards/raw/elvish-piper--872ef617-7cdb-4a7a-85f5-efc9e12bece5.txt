@@ -1,0 +1,8 @@
+name: Elvish Piper
+oracle_id: 872ef617-7cdb-4a7a-85f5-efc9e12bece5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 1/1
+oracle_text:
+  {G}, {T}: You may put a creature card from your hand onto the battlefield.

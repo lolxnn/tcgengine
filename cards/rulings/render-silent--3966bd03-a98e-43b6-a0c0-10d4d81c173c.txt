@@ -1,0 +1,9 @@
+name: Render Silent
+oracle_id: 3966bd03-a98e-43b6-a0c0-10d4d81c173c
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): A spell that “can’t be countered” is a legal target for Render Silent. The spell won’t be countered when Render Silent resolves, but that spell’s controller won’t be able to cast spells for the rest of the turn.
+- 2013-04-15 (wotc): If the spell is an illegal target when Render Silent tries to resolve (because it’s been countered by another spell, for example), Render Silent won’t resolve and none of its effects will happen.
+- 2013-04-15 (wotc): Render Silent doesn’t stop any player from casting spells in response to Render Silent before it resolves.
+- 2013-04-15 (wotc): The affected player can still activate abilities, including abilities of cards in their hand (such as bloodrush abilities), and the player can still play lands.
+- 2013-04-15 (wotc): You must be able to target a spell to cast Render Silent.

@@ -1,0 +1,7 @@
+name: Elvish Promenade
+oracle_id: 7df3e379-c217-416e-a1c8-46338608c49e
+layout: normal
+mana_cost: {3}{G}
+type_line: Kindred Sorcery — Elf
+oracle_text:
+  Create a 1/1 green Elf Warrior creature token for each Elf you control.

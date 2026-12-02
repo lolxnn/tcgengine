@@ -1,0 +1,8 @@
+name: Frontier Warmonger
+oracle_id: 9cb741ae-14d6-4a8d-bfad-703abfe3682c
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  Whenever one or more creatures attack one of your opponents or a planeswalker they control, those creatures gain menace until end of turn.

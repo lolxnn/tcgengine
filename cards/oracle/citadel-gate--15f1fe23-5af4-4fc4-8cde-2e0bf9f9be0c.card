@@ -1,0 +1,21 @@
+(card "Citadel Gate"
+  (oracle-id "15f1fe23-5af4-4fc4-8cde-2e0bf9f9be0c")
+  (types land)
+  (subtypes gate)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; As this land enters, choose a color other than white.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("blue" "black" "red" "green"))
+        (remember (+ k 1)))))
+  ; {T}: Add {W} or one mana of the chosen color.
+  (activated (cost (tap))
+    (if (= (chosen) 1)
+      (add-mana you (color-mana {W} 1))
+      :else (if (= (chosen) 2)
+        (add-mana you (color-mana {W} 2))
+        :else (if (= (chosen) 3)
+          (add-mana you (color-mana {W} 3))
+          :else (if (= (chosen) 4) (add-mana you (color-mana {W} 4)) :else (add-mana you {W})))))))

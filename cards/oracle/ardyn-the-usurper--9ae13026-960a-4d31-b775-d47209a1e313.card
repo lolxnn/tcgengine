@@ -1,0 +1,20 @@
+(card "Ardyn, the Usurper"
+  (oracle-id "9ae13026-960a-4d31-b775-d47209a1e313")
+  (cost {5}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder human noble)
+  (pt 4 4)
+  ; Demons you control have menace, lifelink, and haste.
+  (static
+    (affect (permanents (and (subtype demon) (controlled-by you)))
+      (add-ability (keyword menace))
+      (add-ability (keyword lifelink))
+      (add-ability (keyword haste))))
+  ; Starscourge — At the beginning of combat on your turn, exile up to one target creature card from a graveyard. If you exiled a card this way, create a token that's a copy of that card, except it's a 5/5 black Demon.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (objects graveyard creature) :up-to 1)
+    (as e (exile t))
+    (if (exists (objects exile (is e)))
+      (create-token-copy e
+        :except ((set-base-pt 5 5) (set-colors black) (set-types creature) (set-subtypes demon))))))

@@ -1,0 +1,6 @@
+name: Marauding Raptor
+oracle_id: b3fe2f61-c58e-4ebc-a5e3-99d6b6f62caf
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Effects that reduce the generic mana cost of a spell (such as that of Marauding Raptor) can't reduce that spell's colored mana requirements.
+- 2019-07-12 (wotc): Marauding Raptor's cost reduction doesn't affect itself.

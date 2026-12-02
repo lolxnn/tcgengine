@@ -1,0 +1,9 @@
+name: Sisay, Weatherlight Captain
+oracle_id: fb777610-7562-4d9d-8497-62c562e6d7cb
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  Sisay gets +1/+1 for each color among other legendary permanents you control.
+  {W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle.

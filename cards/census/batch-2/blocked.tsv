@@ -1,0 +1,11 @@
+Nuclear Fallout	prose/rad-counters	122.1i, 729.1	Each player gets X rad counters.
+Belladonna Took	prose/times-ability-resolved-this-turn	608.2	Whenever a token you control enters, you gain 1 life if this is the first time this ability has resolved this turn. If it's the second time, draw a card. If it's the third time, put a +1/+1 counter on each creature you control.
+Bothersome Quasit	prose/goaded-predicate	701.15b	Goaded creatures your opponents control can't block.
+Defend the Rider	prose/crew-power-as-though	702.122a	Create a 1/1 colorless Pilot creature token with "This token saddles Mounts and crews Vehicles as though its power were 2 greater."
+Defend the Rider	NEW:prose/saddle-power-as-though	702.171a	Create a 1/1 colorless Pilot creature token with "This token saddles Mounts and crews Vehicles as though its power were 2 greater."
+Eaten Alive	cost/choice-of-additional-costs	118.8, 601.2b	As an additional cost to cast this spell, sacrifice a creature or pay {3}{B}.
+Eluge, the Shoreless Sea	prose/colored-cost-reduction	601.2f	The first instant or sorcery spell you cast each turn costs {U} (or {1}) less to cast for each land you control with a flood counter on it.
+Forth Eorlingas!	prose/batch-pattern-in-delayed	603.2c, 603.7b	Whenever one or more creatures you control deal combat damage to one or more players this turn, you become the monarch.
+Frontier Warmonger	prose/batch-trigger-objects	603.2c	Whenever one or more creatures attack one of your opponents or a planeswalker they control, those creatures gain menace until end of turn.
+Lavinia, Azorius Renegade	NEW:prose/affected-player-in-cant-cast	601.3, 611.3a	Each opponent can't cast noncreature spells with mana value greater than the number of lands that player controls.
+Master of Ceremonies	NEW:prose/per-player-choice-record	101.4	At the beginning of your upkeep, each opponent chooses money, friends, or secrets. For each player who chose money, you and that player each create a Treasure token.

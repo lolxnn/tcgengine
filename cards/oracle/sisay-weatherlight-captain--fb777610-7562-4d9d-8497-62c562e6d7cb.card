@@ -1,0 +1,22 @@
+(card "Sisay, Weatherlight Captain"
+  (oracle-id "fb777610-7562-4d9d-8497-62c562e6d7cb")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Sisay gets +1/+1 for each color among other legendary permanents you control.
+  (static
+    (affect this
+      (modify-pt (colors-among (permanents (and (supertype legendary) other (controlled-by you))))
+        (colors-among (permanents (and (supertype legendary) other (controlled-by you)))))))
+  ; {W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than Sisay's power, put that card onto the battlefield, then shuffle.
+  (activated (cost {W}{U}{B}{R}{G})
+    (let n (power this))
+    (search c you library
+      (and (supertype legendary)
+        (or creature artifact enchantment land planeswalker battle)
+        (mana-value < n))
+      1)
+    (move c :to battlefield)
+    (shuffle you)))

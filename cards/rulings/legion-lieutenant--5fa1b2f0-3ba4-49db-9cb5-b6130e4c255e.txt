@@ -1,0 +1,5 @@
+name: Legion Lieutenant
+oracle_id: 5fa1b2f0-3ba4-49db-9cb5-b6130e4c255e
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Because damage remains marked on a creature until it's removed as the turn ends, nonlethal damage dealt to another Vampire you control may become lethal if Legion Lieutenant leaves the battlefield during that turn.

@@ -1,0 +1,9 @@
+name: Chitterspitter
+oracle_id: 4a338863-d599-46e7-9c30-e11b898ae1b0
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.
+  Squirrels you control get +1/+1 for each acorn counter on this artifact.
+  {G}, {T}: Create a 1/1 green Squirrel creature token.

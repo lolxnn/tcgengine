@@ -1,0 +1,8 @@
+name: Keen Duelist
+oracle_id: b8602f19-6fc2-43c4-b0c4-2cd11d5dbda2
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your upkeep, you and target opponent each reveal the top card of your library. You each lose life equal to the mana value of the card revealed by the other player. You each put the card you revealed into your hand.

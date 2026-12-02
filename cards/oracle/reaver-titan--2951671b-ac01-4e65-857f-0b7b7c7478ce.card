@@ -1,0 +1,12 @@
+(card "Reaver Titan"
+  (oracle-id "2951671b-ac01-4e65-857f-0b7b7c7478ce")
+  (cost {7})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 10 10)
+  ; Void Shields — Protection from mana value 3 or less
+  (static (affect this (protection (mana-value <= 3))))
+  ; Gatling Blaster — Whenever this Vehicle attacks, it deals 5 damage to each opponent.
+  (triggered (attacks _ (is this)) (together (for-each p (opponents) (damage this 5 p))))
+  ; Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 4))

@@ -1,0 +1,11 @@
+(card "Renata, Called to the Hunt"
+  (oracle-id "6761b077-7a89-42c9-93ab-675fe4231564")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes demigod)
+  ; Renata's power is equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)
+  (static (affect this (cda-pt (devotion you green) 3)))
+  ; Each other creature you control enters with an additional +1/+1 counter on it.
+  (static
+    (replace (enters _ (and creature other (controlled-by you))) (modify (with-counters +1/+1 1)))))

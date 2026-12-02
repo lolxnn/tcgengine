@@ -1,0 +1,9 @@
+name: Defend the Rider
+oracle_id: 561af57d-d43d-4d98-9ef6-18a0843f22ae
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target permanent you control gains hexproof and indestructible until end of turn.
+  • Create a 1/1 colorless Pilot creature token with "This token saddles Mounts and crews Vehicles as though its power were 2 greater."

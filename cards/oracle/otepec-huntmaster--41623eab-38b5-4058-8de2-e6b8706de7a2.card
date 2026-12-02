@@ -1,0 +1,12 @@
+(card "Otepec Huntmaster"
+  (oracle-id "41623eab-38b5-4058-8de2-e6b8706de7a2")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 1 2)
+  ; Dinosaur spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype dinosaur) (controlled-by you)) 1))
+  ; {T}: Target Dinosaur gains haste until end of turn.
+  (activated (cost (tap))
+    (target t (permanents (subtype dinosaur)))
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))))

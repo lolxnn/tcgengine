@@ -1,0 +1,5 @@
+name: Surge of Salvation
+oracle_id: b9a62c6b-5848-44b1-932b-8d5de2560976
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): The set of permanents that gain hexproof is determined as Surge of Salvation resolves. Permanents you begin to control later in the turn won't gain hexproof. However, the damage prevention effect will apply to all creatures you control throughout the turn, even if you didn't control them (or they weren't creatures) as Surge of Salvation resolved.

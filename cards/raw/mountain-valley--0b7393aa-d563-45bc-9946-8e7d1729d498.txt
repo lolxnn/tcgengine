@@ -1,0 +1,8 @@
+name: Mountain Valley
+oracle_id: 0b7393aa-d563-45bc-9946-8e7d1729d498
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.

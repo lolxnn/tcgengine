@@ -1,0 +1,9 @@
+name: Khalni Garden
+oracle_id: b2d5ba45-8674-4428-89db-c2bbbf0bf5c5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, create a 0/1 green Plant creature token.
+  {T}: Add {G}.

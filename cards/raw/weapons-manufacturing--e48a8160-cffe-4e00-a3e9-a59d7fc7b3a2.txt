@@ -1,0 +1,7 @@
+name: Weapons Manufacturing
+oracle_id: e48a8160-cffe-4e00-a3e9-a59d7fc7b3a2
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with "When this token leaves the battlefield, it deals 2 damage to any target."

@@ -1,0 +1,9 @@
+(card "Windgrace's Judgment"
+  (oracle-id "de1ca6ed-b275-4f62-ba05-f31b3659b352")
+  (cost {3}{B}{G})
+  (types instant)
+  ; For any number of opponents, destroy target nonland permanent that player controls.
+  (spell
+    (target ts (permanents (and (not land) (controlled-by (opponents))))
+      :any-number :one-each controller)
+    (destroy ts)))

@@ -1,0 +1,31 @@
+(card "Clive, Ifrit's Dominant"
+  (oracle-id "ceba3d03-be5a-4dd7-b829-7db216a0f44e")
+  (cost {4}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble warrior)
+  (pt 5 5)
+  ; When Clive enters, you may discard your hand, then draw cards equal to your devotion to red.
+  ; (Devotion counted as the ability resolves: ruling.)
+  (triggered (enters _ (is this))
+    (may :by you
+      (discard (cards-in you hand))
+      (draw you (devotion you red))))
+  ; {4}{R}{R}, {T}: Exile Clive, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+  (activated (cost {4}{R}{R} (tap)) :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed))
+  (back-face "Ifrit, Warden of Inferno"
+    (supertypes legendary)
+    (types enchantment creature)
+    (subtypes saga demon)
+    (colors red)
+    (pt 9 9)
+    ; (As this Saga enters and after your draw step, add a lore counter.)
+    ; I — Lunge — Ifrit fights up to one other target creature.
+    (chapter 1 (target t (permanents (and creature other)) :up-to 1) (for-each u t (fight this u)))
+    ; II, III — Brimstone — Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield (front face up).
+    (chapter 2 3 (add-mana you {R}{R}{R}{R})
+      (if (>= (counters this lore) 3)
+        (as e (exile this))
+        (move e :to battlefield)))))

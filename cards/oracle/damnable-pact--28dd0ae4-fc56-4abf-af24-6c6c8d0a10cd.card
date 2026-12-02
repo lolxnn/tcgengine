@@ -1,0 +1,9 @@
+(card "Damnable Pact"
+  (oracle-id "28dd0ae4-fc56-4abf-af24-6c6c8d0a10cd")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Target player draws X cards and loses X life.
+  (spell
+    (target p (players))
+    (draw p x)
+    (lose-life p x)))

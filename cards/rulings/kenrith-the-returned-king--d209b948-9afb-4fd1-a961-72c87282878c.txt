@@ -1,0 +1,6 @@
+name: Kenrith, the Returned King
+oracle_id: d209b948-9afb-4fd1-a961-72c87282878c
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): Kenrith's first ability affects only creatures on the battlefield at the time it resolves. Creatures that enter the battlefield later in the turn won't gain trample or haste.
+- 2023-04-14 (wotc): Kenrith's last ability can target a creature card in any player's graveyard. Its owner will control the creature, and it will remain on the battlefield even if you leave the game (if you don't own it).

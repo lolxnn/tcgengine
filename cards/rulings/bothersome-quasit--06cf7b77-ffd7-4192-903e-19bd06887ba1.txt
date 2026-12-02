@@ -1,0 +1,5 @@
+name: Bothersome Quasit
+oracle_id: 06cf7b77-ffd7-4192-903e-19bd06887ba1
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Goading a creature after it has been declared as a blocker will not remove it from combat.

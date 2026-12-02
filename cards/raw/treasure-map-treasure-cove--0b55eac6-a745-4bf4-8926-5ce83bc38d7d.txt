@@ -1,0 +1,17 @@
+name: Treasure Map // Treasure Cove
+oracle_id: 0b55eac6-a745-4bf4-8926-5ce83bc38d7d
+layout: transform
+faces: 2
+face 1: Treasure Map
+  mana_cost: {2}
+  type_line: Artifact
+  oracle_text:
+    {1}, {T}: Scry 1. Put a landmark counter on this artifact. Then if there are three or more landmark counters on it, remove those counters, transform this artifact, and create three Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+face 2: Treasure Cove
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Treasure Map.)
+    {T}: Add {C}.
+    {T}, Sacrifice a Treasure: Draw a card.
+keywords: Transform, Treasure, Scry

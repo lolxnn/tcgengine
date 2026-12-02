@@ -1,0 +1,7 @@
+name: River's Rebuke
+oracle_id: c52cfb41-18f3-4e73-b5e7-d75baf74e578
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return all nonland permanents target player controls to their owner's hand.

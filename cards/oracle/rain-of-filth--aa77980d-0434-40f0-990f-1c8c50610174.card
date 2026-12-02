@@ -1,0 +1,9 @@
+(card "Rain of Filth"
+  (oracle-id "aa77980d-0434-40f0-990f-1c8c50610174")
+  (cost {B})
+  (types instant)
+  ; Until end of turn, lands you control gain "Sacrifice this land: Add {B}."
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and land (controlled-by you)))
+        (add-ability (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {B})))))))

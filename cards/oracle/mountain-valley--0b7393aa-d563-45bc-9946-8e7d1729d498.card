@@ -1,0 +1,10 @@
+(card "Mountain Valley"
+  (oracle-id "0b7393aa-d563-45bc-9946-8e7d1729d498")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (search c you library (or (subtype mountain) (subtype forest)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

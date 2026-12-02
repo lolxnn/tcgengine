@@ -1,0 +1,10 @@
+name: Fandaniel, Telophoroi Ascian
+oracle_id: 3909ff79-2103-407c-a812-a5a5a996fce2
+layout: normal
+mana_cost: {4}{B}
+type_line: Legendary Creature — Elder Wizard
+power/toughness: 4/5
+oracle_text:
+  Whenever you cast an instant or sorcery spell, surveil 1.
+  At the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard.
+keywords: Surveil

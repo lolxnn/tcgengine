@@ -1,0 +1,8 @@
+name: Ghost Vacuum
+oracle_id: 4ef583ab-e0a0-4e4b-bd65-af766038b1fd
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}: Exile target card from a graveyard.
+  {6}, {T}, Sacrifice this artifact: Put each creature card exiled with this artifact onto the battlefield under your control with a flying counter on it. Each of them is a 1/1 Spirit in addition to its other types. Activate only as a sorcery.

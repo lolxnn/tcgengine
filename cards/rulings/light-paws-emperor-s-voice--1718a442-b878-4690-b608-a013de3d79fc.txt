@@ -1,0 +1,5 @@
+name: Light-Paws, Emperor's Voice
+oracle_id: 1718a442-b878-4690-b608-a013de3d79fc
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If the Aura card you find can't be attached to Light-Paws for any reason, it stays in your library and does not enter the battlefield.

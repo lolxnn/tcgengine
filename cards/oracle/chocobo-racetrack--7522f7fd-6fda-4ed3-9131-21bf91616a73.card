@@ -1,0 +1,14 @@
+(card "Chocobo Racetrack"
+  (oracle-id "7522f7fd-6fda-4ed3-9131-21bf91616a73")
+  (cost {3}{G}{G})
+  (types artifact)
+  ; Landfall — Whenever a land you control enters, create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1
+      (token "Bird"
+        (types creature)
+        (subtypes bird)
+        (colors green)
+        (pt 2 2)
+        (triggered (enters _ (and land (controlled-by you)))
+          (effect :end-of-turn (affect this (modify-pt 1 0))))))))

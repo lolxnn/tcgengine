@@ -1,0 +1,12 @@
+(card "Goblin Trashmaster"
+  (oracle-id "0283bf5e-ddf2-4a4a-a7cf-d3e27eed7e7d")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 3)
+  ; Other Goblins you control get +1/+1.
+  (static (affect (permanents (and (subtype goblin) other (controlled-by you))) (modify-pt 1 1)))
+  ; Sacrifice a Goblin: Destroy target artifact.
+  (activated (cost (sacrifice _ (permanents (and (subtype goblin) (controlled-by you)))))
+    (target t (permanents artifact))
+    (destroy t)))

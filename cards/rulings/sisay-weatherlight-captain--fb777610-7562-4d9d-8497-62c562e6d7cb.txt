@@ -1,0 +1,6 @@
+name: Sisay, Weatherlight Captain
+oracle_id: fb777610-7562-4d9d-8497-62c562e6d7cb
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If Sisay leaves the battlefield after you've activated its last ability but before that ability resolves, use its last known existence on the battlefield to determine what cards you can find.
+- 2019-06-14 (wotc): If a card in a library has {X} in its mana cost, X is considered to be 0.
