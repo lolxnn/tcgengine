@@ -118,6 +118,7 @@
   (action 1 declare-attackers A attack "Grizzly Bears")
   (action 1 declare-blockers B block "Sakura-Tribe Elder" "Grizzly Bears")
   (action 1 declare-blockers B activate "Sacrifice" ())
+  (choice B "Mountain")
   (assert life B 20)
   (assert permanents B "Mountain" 1)
   (assert damage A "Grizzly Bears" 0)
@@ -150,6 +151,7 @@
   (player B (battlefield "Darksteel Myr"))
   (action 1 precombat-main A cast "Assassin's Trophy" ("Darksteel Myr"))
   (choice B yes)
+  (choice B "Mountain")
   (assert permanents B "Darksteel Myr" 1)
   (assert permanents B "Mountain" 1)
   (stop 1 end))
@@ -185,10 +187,19 @@
     (library "Pacifism" "Grizzly Bears" "Grizzly Bears" "Grizzly Bears")
     (no-library))
   (action 1 precombat-main B cast "Enlightened Tutor" ())
-  (target B "Grizzly Bears")
+  (target B "Pacifism")
   (assert hand B "Pacifism" 1)
   (assert hand B - 1)
   (stop 2 precombat-main))
+(test "Enlightened Tutor: a creature that isn't an artifact isn't offered"
+  (player A)
+  (player B (hand "Enlightened Tutor") (battlefield "Plains") (library "Grizzly Bears"))
+  (action 1 precombat-main B cast "Enlightened Tutor" ())
+  ; Not offered: nothing is put on top of the shuffled library (40 Mountains and the Bears).
+  (target B "Grizzly Bears")
+  (assert library-at B 1 "Mountain")
+  (assert library B "Grizzly Bears" 1)
+  (stop 1 end))
 
 ; Black Market Connections.
 (test "Black Market Connections: all three modes"

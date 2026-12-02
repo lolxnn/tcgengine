@@ -989,7 +989,6 @@
   (player A (hand "Forest") (battlefield "Cloudstone Curio" "Mountain"))
   (player B)
   (action 1 precombat-main A land "Forest")
-  (choice A yes)
   (choice A "Mountain")
   (action 1 precombat-main A wait)
   (assert hand A "Mountain" 1)

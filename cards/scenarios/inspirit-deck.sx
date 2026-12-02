@@ -631,11 +631,11 @@
   (player A (hand "Ripples of Potential")
     (battlefield "Triskelion" "Ajani Goldmane" "Island" "Island"))
   (player B (battlefield "Gideon Jura"))
+  ; Proliferate: Triskelion and Gideon, then stop; phase out: Triskelion.
   (choice A "Triskelion")
   (choice A "Gideon Jura")
   (choice A no)
-  (choice A "Ajani Goldmane")
-  ; not offered
+  (choice A "Triskelion")
   (action 1 precombat-main A cast "Ripples of Potential" ())
   (action 1 precombat-main A wait)
   (check 1 precombat-main A (assert permanents A "Triskelion" 0))
@@ -645,6 +645,20 @@
   (check 2 end B (assert permanents A "Triskelion" 0))
   (assert pt A "Triskelion" 5 5)
   (stop 3 upkeep))
+(test "Ripples of Potential: Ajani, which got no counter, isn't offered to phase out"
+  (player A (hand "Ripples of Potential")
+    (battlefield "Triskelion" "Ajani Goldmane" "Island" "Island"))
+  (player B (battlefield "Gideon Jura"))
+  (choice A "Triskelion")
+  (choice A "Gideon Jura")
+  (choice A no)
+  ; Not offered: nothing phases out.
+  (choice A "Ajani Goldmane")
+  (action 1 precombat-main A cast "Ripples of Potential" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Ajani Goldmane" 1)
+  (assert permanents A "Triskelion" 1)
+  (stop 1 end))
 ; All Will Be One
 (test
   "All Will Be One: Triskelion cast enters with three counters, Ajani with four, his +1 puts one; your own creature can't be the target"
@@ -794,6 +808,7 @@
       "Forest"))
   (player B)
   (action 1 precombat-main A land "Urza's Saga")
+  (choice A "Memnite")
   (assert permanents A "Memnite" 1)
   (assert permanents A - 2)
   (assert graveyard A - 1)

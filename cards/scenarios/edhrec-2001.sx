@@ -53,7 +53,6 @@
 (test "Grist, the Hunger Tide: -2, a creature sacrificed: destroy target creature"
   (player A (battlefield "Grist, the Hunger Tide" "Memnite"))
   (player B (battlefield "Serra Angel"))
-  (choice A yes)
   (choice A "Memnite")
   (target A "Serra Angel")
   (action 1 precombat-main A activate "-2" ())

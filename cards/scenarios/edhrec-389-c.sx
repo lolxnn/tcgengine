@@ -96,6 +96,7 @@
   (player B)
   (action 1 precombat-main A cast "Chord of Calling" ())
   (choice A "X=3")
+  (choice A "Centaur Courser")
   (assert permanents A "Centaur Courser" 1)
   (stop 1 end))
 ; 701.21a: permanents sacrificed at the same time are still sacrificed.

@@ -68,7 +68,8 @@ enum Act {
     },
     /// A creature that must not be able to attack that turn: a failure if it is offered as an
     /// attacker when its player declares (an attack nobody declares offers it nowhere: a pass).
-    CantAttack(String),
+    /// With a defender, only an attack on that player or planeswalker is a failure (508.1c).
+    CantAttack(String, Option<Defender>),
     Wait,
     /// waitStackResolved(…, true): until the object on top when it began has resolved.
     WaitOne(Option<ObjectId>),
@@ -103,6 +104,46 @@ enum Choice {
     Yes,
     No,
     Name(String),
+    /// `(choice P (player C))`: a player chosen, or attacked by a creature put onto the battlefield
+    /// attacking (508.4).
+    Player(PlayerId),
+    /// `(choice P (planeswalker "Name"))`: the planeswalker such a creature attacks (508.4).
+    Planeswalker(String),
+    /// `(choice P 3)`: the answer to a number choice (X, an amount, a mode, an index).
+    Number(u32),
+    /// `(choice P done)`: stop an "up to" choice of objects.
+    Done,
+}
+
+/// Who wrote the script, which decides what an unscripted choice gets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Dialect {
+    /// A translated XMage test (`target/xmage/tests.sx`): XMage's test player's defaults (an
+    /// optional object choice takes the first object; cards put on top in the order offered).
+    Xmage,
+    /// One of our scenarios (`cards/scenarios`): an unscripted optional object choice stops
+    /// (`Done`), and cards put on top of a library in any order keep their current order (401.4).
+    Scenario,
+}
+
+/// One decision of a run: who was asked what, and the answer (the decision log).
+#[derive(Debug, Clone)]
+pub struct Asked {
+    pub turn: u32,
+    pub step: Step,
+    pub decider: PlayerId,
+    /// From the decision's kind and its `Reason` or `Purpose`: "sacrifice", "discard", "order-top",
+    /// "player", "may", "target", "priority", …
+    pub label: String,
+    pub answer: String,
+}
+
+/// A run in full: its outcome, its decision log, and the scripted answers never used.
+#[derive(Debug)]
+pub struct Run {
+    pub outcome: Outcome,
+    pub log: Vec<Asked>,
+    pub unused: Vec<String>,
 }
 
 #[derive(Debug)]
@@ -120,6 +161,23 @@ enum Assert {
     Subtype(String, String, bool),
     TappedCount(String, bool, usize),
     Library(PlayerId, usize),
+    /// How many cards of that name are in the player's library (401.1).
+    LibraryNamed(PlayerId, String, usize),
+    /// The card at a position of the player's library: 1 the top, -1 the bottom (401.4).
+    LibraryAt(PlayerId, i64, String),
+    /// Counters of a kind on a player (122.1f poison, 107.14 energy).
+    PlayerCounters(PlayerId, String, u32),
+    /// 104.2a: the game is over and the player won.
+    Won(PlayerId),
+    /// 104.3, 800.4a: the player has lost (left the game).
+    Lost(PlayerId),
+    /// 104.4a: the game is a draw.
+    Draw,
+    /// The player was asked this kind of question (decision log): at least once, or exactly n times.
+    /// A question is a run of decisions with the same decider and label (a sacrifice of two is one).
+    Asked(PlayerId, String, Option<usize>),
+    /// The players asked this kind of question, in order (101.4: APNAP for simultaneous choices).
+    AskedOrder(String, Vec<PlayerId>),
     Damage(PlayerId, String, u32),
     Stack(usize),
     /// The mana value of each permanent with that name.
@@ -158,6 +216,16 @@ fn players_named(x: &Sx) -> usize {
         Sx::Atom(..) => who(x).map_or(0, |p| p.0 as usize + 1),
         Sx::List(v, _) => v.iter().map(players_named).max().unwrap_or(0),
         Sx::Str(..) => 0,
+    }
+}
+
+/// A defender: a player `C`, or `(planeswalker "Name")` (508.1b).
+fn defender_of(x: &Sx) -> Option<Defender> {
+    match x {
+        Sx::List(v, _) if v.first().and_then(text).as_deref() == Some("planeswalker") => {
+            v.get(1).and_then(text).map(Defender::Planeswalker)
+        }
+        _ => who(x).map(Defender::Player),
     }
 }
 
@@ -535,8 +603,104 @@ pub fn test_name(form: &Sx) -> String {
     items(form).get(1).and_then(text).unwrap_or_default()
 }
 
-/// Run one `(test …)` form against the card pool in `db`.
-pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
+/// Run one `(test …)` form against the card pool in `db`, written in `dialect`.
+pub fn run(db: &Arc<CardDb>, form: &Sx, dialect: Dialect) -> Outcome {
+    run_full(db, form, dialect).outcome
+}
+
+/// What a decision is about, for the decision log and `(assert asked …)`: the purpose of the
+/// objects chosen ("sacrifice", "discard", "put-into-graveyard"), else the reason in kebab case
+/// ("order-top", "may", "choose-x", "legend-rule"), else the kind ("player", "target", "attacking").
+pub fn label(k: &DecisionKind) -> String {
+    // "PutInto(Graveyard)" → "put-into-graveyard"; "LegendRule" → "legend-rule".
+    let kebab = |s: &str| {
+        let mut out = String::new();
+        for c in s.chars() {
+            if c.is_ascii_uppercase() || c == '(' {
+                if !out.is_empty() && !out.ends_with('-') {
+                    out.push('-');
+                }
+                if c != '(' {
+                    out.push(c.to_ascii_lowercase());
+                }
+            } else if c.is_alphanumeric() {
+                out.push(c);
+            }
+        }
+        out
+    };
+    let reason = |r: &Reason, plain: &str| -> String {
+        match r {
+            Reason::For(p) => kebab(&format!("{p:?}")),
+            Reason::Order { bottom: Some(false) } => "order-top".into(),
+            Reason::Order { bottom: Some(true) } => "order-bottom".into(),
+            Reason::Order { bottom: None } => "order".into(),
+            Reason::Effect => plain.into(),
+            r => {
+                let d = format!("{r:?}");
+                kebab(d.split([' ', '(', '{']).next().unwrap_or(""))
+            }
+        }
+    };
+    match k {
+        DecisionKind::Priority => "priority".into(),
+        DecisionKind::ManaAbilities => "mana".into(),
+        DecisionKind::Pay { .. } => "pay".into(),
+        DecisionKind::Declare(DeclareKind::Attackers) => "attackers".into(),
+        DecisionKind::Declare(DeclareKind::Blockers) => "blockers".into(),
+        DecisionKind::ChooseTarget { .. } => "target".into(),
+        DecisionKind::Attacking { .. } => "attacking".into(),
+        DecisionKind::ChoosePlayer { reason: r, .. } => reason(r, "player"),
+        DecisionKind::YesNo { reason: r } => reason(r, "yes-no"),
+        DecisionKind::ChooseObject { reason: r, .. } => reason(r, "choose"),
+        DecisionKind::ChooseNumber { reason: r, .. } => reason(r, "number"),
+    }
+}
+
+/// The questions of a log with that label: runs of decisions with the same decider and label
+/// (choosing two objects is one question), as their deciders in order.
+fn questions(log: &[Asked], label: &str) -> Vec<PlayerId> {
+    let mut out = Vec::new();
+    let mut prev: Option<(PlayerId, &str)> = None;
+    for a in log {
+        if a.label == label && prev != Some((a.decider, a.label.as_str())) {
+            out.push(a.decider);
+        }
+        prev = Some((a.decider, a.label.as_str()));
+    }
+    out
+}
+
+/// A response in words, for the decision log: objects by name.
+fn describe(g: &Game, r: &Response) -> String {
+    let name = |o: &ObjectId| g.chars(*o).map_or_else(|| format!("{o:?}"), |c| format!("{:?}", c.name));
+    match r {
+        Response::Object(o) | Response::Target(TargetChoice::Object(o)) => name(o),
+        Response::Player(p) | Response::Target(TargetChoice::Player(p)) => player_name(*p).to_string(),
+        other => format!("{other:?}"),
+    }
+}
+
+/// A player by the letter scripts name them with (A is P0).
+fn player_name(p: PlayerId) -> char {
+    PLAYER_NAMES.chars().nth(p.0 as usize).unwrap_or('?')
+}
+
+/// Run one `(test …)` form, returning its decision log and unused answers with the outcome.
+pub fn run_full(db: &Arc<CardDb>, form: &Sx, dialect: Dialect) -> Run {
+    let mut log: Vec<Asked> = Vec::new();
+    let mut unused: Vec<String> = Vec::new();
+    let outcome = run_logged(db, form, dialect, &mut log, &mut unused);
+    Run { outcome, log, unused }
+}
+
+fn run_logged(
+    db: &Arc<CardDb>,
+    form: &Sx,
+    dialect: Dialect,
+    log: &mut Vec<Asked>,
+    unused: &mut Vec<String>,
+) -> Outcome {
     let parts = items(form);
     let players = players_named(form).max(2);
     let mut sides: Vec<PlayerSetup> = (0..players).map(|_| PlayerSetup::deck(Vec::new())).collect();
@@ -655,16 +819,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     // in turn order (with two, the opponent).
                     "attack" => {
                         let defender = match l.get(6) {
-                            Some(x @ Sx::List(..))
-                                if items(x).first().and_then(text).as_deref() == Some("planeswalker") =>
-                            {
-                                match items(x).get(1).and_then(text) {
-                                    Some(n) => Defender::Planeswalker(n),
-                                    None => return Outcome::Unsupported("attack (planeswalker)".into()),
-                                }
-                            }
-                            Some(x) => match who(x) {
-                                Some(p) => Defender::Player(p),
+                            Some(x) => match defender_of(x) {
+                                Some(d) => d,
                                 None => return Outcome::Unsupported("attack defender".into()),
                             },
                             None => Defender::Player(PlayerId(((player.0 as usize + 1) % players) as u8)),
@@ -672,7 +828,17 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         Act::Attack { card: arg(5), defender }
                     }
                     "block" => Act::Block { blocker: arg(5), attacker: arg(6) },
-                    "cant-attack" => Act::CantAttack(arg(5)),
+                    // `cant-attack "Card" C` / `(planeswalker "X")`: not that defender (508.1c).
+                    "cant-attack" => {
+                        let defender = match l.get(6) {
+                            None => None,
+                            Some(x) => match defender_of(x) {
+                                Some(d) => Some(d),
+                                None => return Outcome::Unsupported("cant-attack defender".into()),
+                            },
+                        };
+                        Act::CantAttack(arg(5), defender)
+                    }
                     "wait" => Act::Wait,
                     "wait-one" => Act::WaitOne(None),
                     "check" => Act::Check { text: arg(5), want: arg(6) == "yes" },
@@ -682,22 +848,43 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             "choice" => {
                 let Some(p) = l.get(1).and_then(who) else { return Outcome::Unsupported("choice".into()) };
-                let c = match l.get(2) {
-                    Some(Sx::Atom(a, _)) if a == "yes" => Choice::Yes,
-                    Some(Sx::Atom(a, _)) if a == "no" => Choice::No,
-                    // XMage's setChoice(player, "Yes") written as a string.
-                    Some(x) if text(x).is_some_and(|t| t.eq_ignore_ascii_case("yes")) => Choice::Yes,
-                    Some(x) if text(x).is_some_and(|t| t.eq_ignore_ascii_case("no")) => Choice::No,
-                    Some(x) => Choice::Name(text(x).unwrap_or_default()),
-                    None => return Outcome::Unsupported("choice".into()),
-                };
-                // "A^B": XMage's several picks in one choice ("Goblin Piker^Savannah"), queued as
-                // one name each.
-                match c {
-                    Choice::Name(n) if n.contains('^') => {
-                        choices[p.0 as usize].extend(n.split('^').map(|x| Choice::Name(x.to_string())))
+                if l.len() < 3 {
+                    return Outcome::Unsupported("choice".into());
+                }
+                // `(choice P "a" "b")`: several answers, queued in order.
+                for x in &l[2..] {
+                    let c = match x {
+                        Sx::Atom(a, _) if a == "yes" => Choice::Yes,
+                        Sx::Atom(a, _) if a == "no" => Choice::No,
+                        Sx::Atom(a, _) if a == "done" => Choice::Done,
+                        // A bare integer: a number choice's answer (XMage's "X=2" is a string).
+                        Sx::Atom(a, _) if a.parse::<u32>().is_ok() => Choice::Number(a.parse().expect("checked")),
+                        Sx::List(v, _) if v.first().and_then(text).as_deref() == Some("player") => {
+                            match v.get(1).and_then(who) {
+                                Some(q) => Choice::Player(q),
+                                None => return Outcome::Unsupported("choice (player)".into()),
+                            }
+                        }
+                        Sx::List(v, _) if v.first().and_then(text).as_deref() == Some("planeswalker") => {
+                            match v.get(1).and_then(text) {
+                                Some(n) => Choice::Planeswalker(n),
+                                None => return Outcome::Unsupported("choice (planeswalker)".into()),
+                            }
+                        }
+                        Sx::List(..) => return Outcome::Unsupported("choice".into()),
+                        // XMage's setChoice(player, "Yes") written as a string.
+                        x if text(x).is_some_and(|t| t.eq_ignore_ascii_case("yes")) => Choice::Yes,
+                        x if text(x).is_some_and(|t| t.eq_ignore_ascii_case("no")) => Choice::No,
+                        x => Choice::Name(text(x).unwrap_or_default()),
+                    };
+                    // "A^B": XMage's several picks in one choice ("Goblin Piker^Savannah"), queued as
+                    // one name each.
+                    match c {
+                        Choice::Name(n) if n.contains('^') => {
+                            choices[p.0 as usize].extend(n.split('^').map(|x| Choice::Name(x.to_string())))
+                        }
+                        c => choices[p.0 as usize].push_back(c),
                     }
-                    c => choices[p.0 as usize].push_back(c),
                 }
             }
             "target" => {
@@ -769,6 +956,8 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     let mut guessed = false;
     // The face a scripted cast asked for ("Treats to Share" is Curious Pair's Adventure).
     let mut face_want: Option<tcg_kernel::CastFace> = None;
+    // Whose choices the runner put "Cast with alternative cost" in front of (a cast "with Warp").
+    let mut alt_pushed: Option<PlayerId> = None;
     // TCG_XMAGE_TRACE=1: every decision and the answer given.
     let trace = std::env::var_os("TCG_XMAGE_TRACE").is_some();
     loop {
@@ -800,7 +989,55 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         let first = || legal.iter().find(|r| **r != Response::Cancel).cloned().unwrap_or(legal[0].clone());
         let r = match &p.kind {
             DecisionKind::ChoosePlayer { reason: Reason::StartingPlayer, .. } => Response::Player(PlayerId(0)),
+            // `(choice P (player C))`.
+            DecisionKind::ChoosePlayer { .. } => match choices[pl.0 as usize].front() {
+                Some(Choice::Player(q)) if legal.contains(&Response::Player(*q)) => {
+                    let q = *q;
+                    choices[pl.0 as usize].pop_front();
+                    Response::Player(q)
+                }
+                Some(Choice::Player(q)) => {
+                    fails.push(format!("player {} not offered (turn {turn} {st:?})", player_name(*q)));
+                    choices[pl.0 as usize].pop_front();
+                    first()
+                }
+                _ => first(),
+            },
+            // 508.4: what a creature put onto the battlefield attacking attacks: `(choice P (player
+            // C))` or `(choice P (planeswalker "Name"))`.
+            DecisionKind::Attacking { .. } => {
+                let hit = match choices[pl.0 as usize].front() {
+                    Some(Choice::Player(q)) => {
+                        Some(legal.iter().find(|r| **r == Response::Target(TargetChoice::Player(*q))).cloned())
+                    }
+                    Some(Choice::Planeswalker(n)) => Some(
+                        legal
+                            .iter()
+                            .find(|r| matches!(r, Response::Target(TargetChoice::Object(o)) if named(&g, *o, n)))
+                            .cloned(),
+                    ),
+                    _ => None,
+                };
+                match hit {
+                    Some(r) => {
+                        let c = choices[pl.0 as usize].pop_front();
+                        r.unwrap_or_else(|| {
+                            fails.push(format!("attacked {c:?} not offered (turn {turn} {st:?})"));
+                            first()
+                        })
+                    }
+                    None => first(),
+                }
+            }
             DecisionKind::Priority => {
+                // The way to cast that the runner queued for a "with Warp" cast, never asked (the
+                // alternative cost was the only way): dropped once the cast is over, so it doesn't
+                // stand in front of the script's own answers.
+                if let Some(q) = alt_pushed.take()
+                    && matches!(choices[q.0 as usize].front(), Some(Choice::Name(t)) if t == "Cast with alternative cost")
+                {
+                    choices[q.0 as usize].pop_front();
+                }
                 if after_x
                     && let (Some(i), Some(x)) = (casting_action, last_x)
                     && x > 0
@@ -883,6 +1120,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                                 Some(c) => {
                                     choices[pl.0 as usize]
                                         .push_front(Choice::Name("Cast with alternative cost".into()));
+                                    alt_pushed = Some(pl);
                                     c
                                 }
                                 None => card,
@@ -925,7 +1163,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                         }
                         Act::Assert(x) => {
                             a.done = true;
-                            if let Err(e) = eval_assert(&g, x) {
+                            if let Err(e) = eval_assert(&g, log, x) {
                                 fails.push(format!("check (turn {turn} {st:?}): {e}"));
                             }
                             continue;
@@ -1060,16 +1298,27 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             }
             DecisionKind::Declare(DeclareKind::Attackers) => {
                 for a in actions.iter_mut().filter(|a| !a.done && a.player == pl && a.turn == turn) {
-                    if let Act::CantAttack(card) = &a.act {
+                    if let Act::CantAttack(card, defender) = &a.act {
                         a.done = true;
-                        let offered = legal.iter().any(|x| match x {
-                            Response::Attack { attacker, .. } | Response::AttackPlaneswalker { attacker, .. } => {
-                                named(&g, *attacker, card)
+                        let offered = legal.iter().any(|x| match (x, defender) {
+                            (
+                                Response::Attack { attacker, .. } | Response::AttackPlaneswalker { attacker, .. },
+                                None,
+                            ) => named(&g, *attacker, card),
+                            (Response::Attack { attacker, defender: d }, Some(Defender::Player(p))) => {
+                                d == p && named(&g, *attacker, card)
                             }
+                            (
+                                Response::AttackPlaneswalker { attacker, planeswalker },
+                                Some(Defender::Planeswalker(n)),
+                            ) => named(&g, *attacker, card) && named(&g, *planeswalker, n),
                             _ => false,
                         });
                         if offered {
-                            fails.push(format!("{card} could attack"));
+                            match defender {
+                                None => fails.push(format!("{card} could attack")),
+                                Some(d) => fails.push(format!("{card} could attack {d:?}")),
+                            }
                         }
                     }
                 }
@@ -1299,13 +1548,25 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             // A scripted name answers the choice after the "may" (Phyrexian Metamorph's "you may
             // have it enter as a copy" then the creature: XMage asks only the second): yes, and
             // the name is kept for it.
+            // (Any other answer is kept for the question it answers.)
             DecisionKind::YesNo { .. } => match choices[pl.0 as usize].front() {
-                Some(Choice::Name(_)) => Response::Bool(true),
-                _ => match choices[pl.0 as usize].pop_front() {
-                    Some(Choice::No) => Response::Bool(false),
-                    _ => Response::Bool(true),
-                },
+                Some(Choice::Yes) => {
+                    choices[pl.0 as usize].pop_front();
+                    Response::Bool(true)
+                }
+                Some(Choice::No) => {
+                    choices[pl.0 as usize].pop_front();
+                    Response::Bool(false)
+                }
+                _ => Response::Bool(true),
             },
+            // `(choice P done)`: stop choosing.
+            DecisionKind::ChooseObject { .. }
+                if legal.contains(&Response::Done) && matches!(choices[pl.0 as usize].front(), Some(Choice::Done)) =>
+            {
+                choices[pl.0 as usize].pop_front();
+                Response::Done
+            }
             // "Choose any number" with a scripted skip first (TARGET_SKIP: Starving Revenant puts
             // nothing into the graveyard; Feather copies nothing): stop.
             DecisionKind::ChooseObject { .. }
@@ -1355,8 +1616,35 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                 match hit {
                     Some(r) => r,
                     None if picking_targets && legal.contains(&Response::Done) => Response::Done,
+                    // A scenario that scripts nothing for an optional choice stops (step 8a): a pick
+                    // is stated, never guessed.
+                    None if dialect == Dialect::Scenario && legal.contains(&Response::Done) => Response::Done,
+                    // 401.4: cards put on top of a library in any order, unscripted in a scenario, keep
+                    // their order. They are offered top first and the last chosen ends on top, so the
+                    // last offered is chosen first.
+                    None if dialect == Dialect::Scenario
+                        && let DecisionKind::ChooseObject {
+                            reason: Reason::Order { bottom: Some(false) },
+                            from,
+                            ..
+                        } = &p.kind
+                        && let Some(o) = from.last() =>
+                    {
+                        Response::Object(*o)
+                    }
                     // Unscripted, XMage's test player takes one (cascade's "you may cast it": yes).
                     None => first(),
+                }
+            }
+            // `(choice P 3)`: any number choice answered with that number (an X, an amount, a 1-based
+            // mode, an index among options).
+            DecisionKind::ChooseNumber { .. } if matches!(choices[pl.0 as usize].front(), Some(Choice::Number(_))) => {
+                let Some(Choice::Number(n)) = choices[pl.0 as usize].pop_front() else { unreachable!() };
+                if legal.contains(&Response::Number(n)) {
+                    Response::Number(n)
+                } else {
+                    fails.push(format!("number {n} not offered for {} (turn {turn} {st:?})", label(&p.kind)));
+                    first()
                 }
             }
             // A color by name ("Red"): 105.1, W U B R G = 0..4; a mana color among those offered.
@@ -1625,11 +1913,11 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
                     None => first(),
                 }
             }
-            _ => first(),
         };
         if trace {
             eprintln!("turn {turn} {st:?} P{} {:?} -> {r:?}", pl.0, p.kind);
         }
+        log.push(Asked { turn, step: st, decider: pl, label: label(&p.kind), answer: describe(&g, &r) });
         after_x = matches!(p.kind, DecisionKind::ChooseNumber { reason: Reason::ChooseX, .. });
         if !matches!(p.kind, DecisionKind::ChooseObject { .. }) || r == Response::Done {
             picking_targets = false;
@@ -1642,7 +1930,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
     for a in &actions {
         // A scripted block that never happened was illegal (no blockers asked, or the pair not
         // offered): XMage ignores it too (tests script illegal blocks on purpose).
-        if a.done || matches!(a.act, Act::Wait | Act::WaitOne(_) | Act::Block { .. } | Act::CantAttack(_)) {
+        if a.done || matches!(a.act, Act::Wait | Act::WaitOne(_) | Act::Block { .. } | Act::CantAttack(..)) {
             continue;
         }
         if (a.turn, order(a.step)) < (stop.0, order(stop.1)) {
@@ -1652,6 +1940,13 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
             fails.push(format!("action after the stop, never performed: {:?} turn {} {:?}", a.act, a.turn, a.step));
         }
     }
+    // Answers scripted but never asked for (reported, not failing: step 8a).
+    for (i, q) in choices.iter().enumerate() {
+        unused.extend(q.iter().map(|c| format!("{} choice {c:?}", player_name(PlayerId(i as u8)))));
+    }
+    for (i, q) in targets.iter().enumerate() {
+        unused.extend(q.iter().map(|t| format!("{} target {t:?}", player_name(PlayerId(i as u8)))));
+    }
     // TCG_XMAGE_LOG=1: the omniscient event log of the run, for triage.
     if std::env::var("TCG_XMAGE_LOG").is_ok() {
         for e in g.events(Audience::Omniscient) {
@@ -1659,7 +1954,7 @@ pub fn run(db: &Arc<CardDb>, form: &Sx) -> Outcome {
         }
     }
     for a in &asserts {
-        if let Err(e) = eval_assert(&g, a) {
+        if let Err(e) = eval_assert(&g, log, a) {
             fails.push(e);
         }
     }
@@ -1721,7 +2016,41 @@ fn parse_assert(l: &[Sx]) -> Option<Assert> {
             (Some(c), Some(n)) => Some(Assert::TappedCount(c, l.get(3).and_then(text).as_deref() == Some("yes"), n)),
             _ => None,
         },
-        "library" => l.get(2).and_then(who).zip(l.get(3).and_then(num)).map(|(p, n)| Assert::Library(p, n)),
+        // `(assert library A 40)`, or by name `(assert library A "Forest" 2)`.
+        "library" => match (l.get(2).and_then(who), l.get(3), l.get(4).and_then(num)) {
+            (Some(p), Some(Sx::Str(c, _)), Some(n)) => Some(Assert::LibraryNamed(p, c.clone(), n)),
+            (Some(p), Some(x), None) => num(x).map(|n| Assert::Library(p, n)),
+            _ => None,
+        },
+        // `(assert library-at A 1 "Swamp")`: 1 the top, 2 the next, -1 the bottom.
+        "library-at" => match (l.get(2).and_then(who), l.get(3).and_then(num::<i64>), l.get(4).and_then(text)) {
+            (Some(p), Some(i), Some(c)) if i != 0 && l.len() == 5 => Some(Assert::LibraryAt(p, i, c)),
+            _ => None,
+        },
+        "player-counters" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num)) {
+            (Some(p), Some(k), Some(n)) if l.len() == 5 => Some(Assert::PlayerCounters(p, k, n)),
+            _ => None,
+        },
+        "won" => l.get(2).and_then(who).filter(|_| l.len() == 3).map(Assert::Won),
+        "lost" => l.get(2).and_then(who).filter(|_| l.len() == 3).map(Assert::Lost),
+        "draw" => (l.len() == 2).then_some(Assert::Draw),
+        // `(assert asked B sacrifice)`, `(assert asked B sacrifice 2)`.
+        "asked" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4)) {
+            (Some(p), Some(k), None) => Some(Assert::Asked(p, k, None)),
+            (Some(p), Some(k), Some(x)) if l.len() == 5 => num(x).map(|n| Assert::Asked(p, k, Some(n))),
+            _ => None,
+        },
+        // `(assert asked-order sacrifice A B C)`.
+        "asked-order" => {
+            let ps: Option<Vec<PlayerId>> = l.get(4..).and_then(|v| v.iter().map(who).collect());
+            match (l.get(2).and_then(text), l.get(3).and_then(who), ps) {
+                (Some(k), Some(p), Some(mut rest)) => {
+                    rest.insert(0, p);
+                    Some(Assert::AskedOrder(k, rest))
+                }
+                _ => None,
+            }
+        }
         "damage" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num)) {
             (Some(p), Some(c), Some(n)) => Some(Assert::Damage(p, c, n)),
             _ => None,
@@ -1733,10 +2062,72 @@ fn parse_assert(l: &[Sx]) -> Option<Assert> {
 }
 
 /// Whether an assertion holds in the game now.
-fn eval_assert(g: &Game, a: &Assert) -> Result<(), String> {
+fn eval_assert(g: &Game, log: &[Asked], a: &Assert) -> Result<(), String> {
     let v = g.view(Audience::Omniscient);
     let name_is = |o: ObjectId, n: &str| names_match(g, o, n);
+    let names = |os: &[ObjectId]| -> Vec<String> {
+        os.iter().map(|o| g.chars(*o).map_or_else(|| "?".into(), |c| c.name.clone())).collect()
+    };
     match a {
+        Assert::LibraryNamed(p, c, n) => {
+            let k = g.library(*p).iter().filter(|o| name_is(**o, c)).count();
+            (k == *n).then_some(()).ok_or(format!("library of {}: {k} {c}, expected {n}", player_name(*p)))
+        }
+        Assert::LibraryAt(p, i, c) => {
+            // The library is stored bottom first: position 1 is its last card.
+            let lib = g.library(*p);
+            let at = if *i > 0 {
+                lib.len().checked_sub(*i as usize)
+            } else {
+                Some((-*i - 1) as usize).filter(|k| *k < lib.len())
+            };
+            match at.map(|k| lib[k]) {
+                Some(o) if name_is(o, c) => Ok(()),
+                found => Err(format!(
+                    "library of {} at {i}: {:?}, expected {c} (top first: {:?})",
+                    player_name(*p),
+                    found.map(|o| names(&[o])),
+                    names(&lib.iter().rev().copied().collect::<Vec<_>>())
+                )),
+            }
+        }
+        Assert::PlayerCounters(p, k, n) => {
+            let m: u32 = v.players[p.0 as usize].counters.iter().filter(|(x, _)| x == k).map(|(_, m)| *m).sum();
+            (m == *n).then_some(()).ok_or(format!("{k} counters on {}: {m}, expected {n}", player_name(*p)))
+        }
+        Assert::Won(p) => (g.outcome() == Some(tcg_kernel::Outcome::Win(*p))).then_some(()).ok_or(format!(
+            "{} won: the outcome is {:?}",
+            player_name(*p),
+            g.outcome()
+        )),
+        Assert::Lost(p) => v.players[p.0 as usize].lost.then_some(()).ok_or(format!(
+            "{} lost: still in the game (outcome {:?})",
+            player_name(*p),
+            g.outcome()
+        )),
+        Assert::Draw => (g.outcome() == Some(tcg_kernel::Outcome::Draw))
+            .then_some(())
+            .ok_or(format!("a draw: the outcome is {:?}", g.outcome())),
+        Assert::Asked(p, k, n) => {
+            let m = questions(log, k).iter().filter(|q| *q == p).count();
+            let ok = match n {
+                Some(n) => m == *n,
+                None => m > 0,
+            };
+            ok.then_some(()).ok_or(format!(
+                "{} asked {k}: {m} times, expected {}",
+                player_name(*p),
+                n.map_or("at least once".into(), |n| n.to_string())
+            ))
+        }
+        Assert::AskedOrder(k, want) => {
+            let got = questions(log, k);
+            (got == *want).then_some(()).ok_or(format!(
+                "asked {k} in order: {}, expected {}",
+                got.iter().map(|p| player_name(*p)).collect::<String>(),
+                want.iter().map(|p| player_name(*p)).collect::<String>()
+            ))
+        }
         Assert::Life(p, n) => {
             let l = g.life(*p);
             (l == *n).then_some(()).ok_or(format!("life of P{}: {l}, expected {n}", p.0))

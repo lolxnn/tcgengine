@@ -241,12 +241,16 @@
   (player A (hand "Lightning Bolt" "Twincast")
     (battlefield "Quandrix Apprentice" "Island" "Island" "Mountain"))
   (player B)
-  (choice A "Mountain")
-  (choice A "Mountain")
-  (choice A "Mountain")
+  ; Each look: a Mountain revealed, then the other two put on the bottom one by one.
+  (choice A "Mountain" "Mountain" "Mountain")
+  (choice A "Mountain" "Mountain" "Mountain")
+  (choice A "Mountain" "Mountain" "Mountain")
+  ; The copy keeps its target.
+  (target A (player B))
   (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
   (action 1 precombat-main A cast "Twincast" ("Lightning Bolt"))
   (action 1 precombat-main A wait)
+  (assert asked A reveal 3)
   (assert hand A "Mountain" 3)
   (assert library A 37)
   (stop 1 beginning-of-combat))
@@ -591,7 +595,7 @@
     (battlefield "Forest" "Forest" "Forest" "Forest")
     (library "Grizzly Bears" "Hill Giant"))
   (player B)
-  (choice A "Hill Giant")
+  (choice A "Grizzly Bears")
   (choice A yes)
   (action 1 precombat-main A cast "Summoner's Pact" ())
   (action 1 precombat-main A wait)
@@ -599,6 +603,18 @@
   (check 1 precombat-main A (assert hand A "Hill Giant" 0))
   (check 3 precombat-main A (assert tapped-count "Forest" yes 4))
   (stop 3 postcombat-main))
+(test "Summoner's Pact: the red creature card isn't offered"
+  (player A (hand "Summoner's Pact")
+    (battlefield "Forest" "Forest" "Forest" "Forest")
+    (library "Hill Giant"))
+  (player B)
+  ; Not offered: nothing found.
+  (choice A "Hill Giant")
+  (action 1 precombat-main A cast "Summoner's Pact" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 0)
+  (assert library A "Hill Giant" 1)
+  (stop 1 end))
 
 ; Intervention Pact: The next time a source of your choice would deal damage to you this turn,
 ; prevent that damage. You gain life equal to the damage prevented this way.

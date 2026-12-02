@@ -7,6 +7,7 @@
       "Mountain"
       "Mountain"))
   (player B)
+  (choice A "Memnite")
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
   (action 1 precombat-main A land "Mountain")
@@ -56,6 +57,7 @@
     (battlefield "Wild-Magic Sorcerer" "Wild-Magic Sorcerer" "Valakut Exploration" "Mountain"
       "Mountain"))
   (player B (hand "Counterspell") (battlefield "Island" "Island"))
+  (choice A "Ornithopter" "Memnite")
   (action 1 precombat-main A land "Mountain")
   (action 1 precombat-main A wait)
   (action 1 precombat-main A cast "Dragon Fodder" ())
@@ -177,13 +179,35 @@
   (action 1 precombat-main A wait)
   (action 1 precombat-main A check "{T}, Pay" yes)
   (action 2 precombat-main B cast "Grizzly Bears" ())
-  (choice A "Clearwater Pathway")
+  (choice A "Fell the Profane")
   (action 3 precombat-main A activate "{T}, Pay" ())
   (action 3 precombat-main A wait)
   (assert graveyard B "Grizzly Bears" 1)
   (assert graveyard A "Fell the Profane" 1)
   (assert permanents A "Clearwater Pathway" 0)
   (assert library A 45)
+  (stop 3 beginning-of-combat))
+(test "Aetherworks Marvel: a Pathway among the six isn't offered"
+  (player A (hand "Day of Judgment")
+    (library "Fell the Profane" "Clearwater Pathway" "Forest" "Island" "Swamp" "Wastes" "Opt")
+    (battlefield "Aetherworks Marvel" "Lotus Petal" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Plains"
+      "Plains"
+      "Plains"
+      "Plains"))
+  (player B (battlefield "Memnite" "Forest" "Forest"))
+  (action 1 precombat-main A cast "Day of Judgment" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{T}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  ; Not offered: nothing is played or cast, the six go to the bottom.
+  (choice A "Clearwater Pathway")
+  (action 3 precombat-main A activate "{T}, Pay" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Clearwater Pathway" 0)
+  (assert graveyard A "Fell the Profane" 0)
+  (assert library A 46)
   (stop 3 beginning-of-combat))
 ; Frostcliff Siege
 (test

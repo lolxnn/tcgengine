@@ -415,6 +415,12 @@ impl Game {
     pub fn stack_top(&self) -> Option<ObjectId> {
         self.state.stack().last().copied()
     }
+    /// 401.1: a player's library in order, bottom first (the top card last), every card known.
+    /// Omniscient, for tests and scenario runners: hidden information, so outside `View` (P8),
+    /// which shows only its size and a revealed top.
+    pub fn library(&self, p: PlayerId) -> &[ObjectId] {
+        &self.state.player(p).library
+    }
     /// 106.4: a player's mana pool, by color W U B R G C.
     pub fn pool(&self, p: PlayerId) -> [u32; 6] {
         self.state.player(p).pool()

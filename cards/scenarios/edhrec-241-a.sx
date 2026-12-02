@@ -107,10 +107,24 @@
   (player B)
   (action 1 precombat-main A cast "Harrow" ())
   (choice A "Forest")
-  (target A "Ketria Triome" "Plains")
+  (target A "Plains")
   (assert permanents A "Plains" 1)
   (assert permanents A - 3)
   (assert library A 1)
+  (assert library A "Ketria Triome" 1)
+  (stop 1 end))
+(test "Harrow: a nonbasic land with basic types isn't offered"
+  (player A (hand "Harrow")
+    (battlefield "Forest" "Forest" "Forest")
+    (library "Ketria Triome")
+    (no-library))
+  (player B)
+  (action 1 precombat-main A cast "Harrow" ())
+  (choice A "Forest")
+  ; Not offered: nothing found.
+  (target A "Ketria Triome")
+  (assert permanents A - 2)
+  (assert library A "Ketria Triome" 1)
   (stop 1 end))
 ; Viscera Seer.
 (test "Viscera Seer: sacrificed to its own ability; the card may go to the bottom"

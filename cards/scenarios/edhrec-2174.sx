@@ -1234,7 +1234,7 @@
   (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
   (action 1 declare-attackers A attack "Grizzly Bears")
-  (choice A yes)
+  (choice A "Forest")
   (assert permanents A "Forest" 1)
   (assert tapped "" "Forest" yes)
   (assert life B 18)

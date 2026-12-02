@@ -27,7 +27,40 @@ The format is that of the translated XMage tests (`target/xmage/tests.sx`, for e
   default library). `attack "Card"` attacks the next player in turn order; `attack "Card" C` a
   player, `attack "Card" (planeswalker "Name")` a planeswalker. `cant-attack "Card"` (at
   declare-attackers) fails if that creature is offered as an attacker.
+  `cant-attack "Card" C` (or `(planeswalker "Name")`) fails only if it is offered against that
+  defender (508.1c).
 - An action scheduled after `stop` fails the test: it would never happen, so it tests nothing.
+
+Answers (`choice`) are queued per player and spent in the order asked; `tcg xmage --show` prints a
+failing scenario's decisions (`asked: turn step player label -> answer`) and every answer never used.
+
+    (choice A "Grizzly Bears")           ; an object, a card name, a color, a creature type, an option
+    (choice A "Memnite" "Ornithopter")   ; several answers, in order
+    (choice A done)                      ; stop an "up to" choice
+    (choice A 3)                         ; a number: X, an amount, a mode (1-based), an index
+    (choice A (player C))                ; a player chosen (not targeted), or attacked by a creature
+    (choice A (planeswalker "Name"))     ;   put onto the battlefield attacking (508.4)
+    (choice A yes)                       ; a "may"; unscripted, the answer is yes
+
+- **State every pick.** An optional choice of objects nobody scripted stops (`Done`): a search finds
+  nothing, a "you may cast" casts nothing. Cards put on top of a library in any order (401.4) keep
+  their order unless scripted. (The translated XMage tests keep XMage's defaults: the first object.)
+- A scripted name that isn't offered is not spent: to show that a card can't be chosen, script only
+  that name and assert that nothing was found (the "… isn't offered" scenarios).
+
+Assertions on who was asked, the result and the library (`label`: the decision's purpose or reason in
+kebab case, `sacrifice`, `discard`, `put-into-battlefield`, `reveal`, `order-top`, `player`, `attacking`,
+`may`, `choose`, …; a question is a run of decisions with the same player and label, so a sacrifice of
+two is one):
+
+    (assert asked B sacrifice)            ; B was asked at least once; (assert asked B sacrifice 2): twice
+    (assert asked-order sacrifice A B C)  ; who was asked, in order (101.4: APNAP)
+    (assert player-counters B poison 3)   ; counters on a player (122.1f; energy 107.14)
+    (assert won A) (assert lost B) (assert draw)   ; 104.2a, 104.3, 104.4a; 800.4a
+    (assert library A "Forest" 2)         ; how many of a card in the library
+    (assert library-at A 1 "Swamp")       ; the card at a position: 1 the top, -1 the bottom
+
+All of them also work inside `(check …)`. `runner-forms.sx` has one case of each.
 
 - The name starts with the card's name. Each scenario tests one sentence of the text, or a ruling.
 - Prefer cases where a plausible wrong card would differ: "up to", "another", "you may", whose

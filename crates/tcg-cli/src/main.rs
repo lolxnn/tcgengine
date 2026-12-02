@@ -429,16 +429,35 @@ fn main() -> ExitCode {
                     *l = info.to_string().replace('\n', " ");
                 }
             }));
+            // `--file`: one of our scenario files, in the scenario dialect (step 8a).
+            let dialect =
+                if file.is_some() { tcg_harness::xmage::Dialect::Scenario } else { tcg_harness::xmage::Dialect::Xmage };
+            // Answers scripted but never asked for: reported, not failing (step 8a).
+            let (mut unused_answers, mut unused_tests) = (0, 0);
             for f in &forms {
                 let name = tcg_harness::xmage::test_name(f);
                 if only.as_ref().is_some_and(|o| !name.contains(o.as_str())) {
                     continue;
                 }
-                let out = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| tcg_harness::xmage::run(&db, f)))
-                    .unwrap_or_else(|_| {
-                        let why = LAST_PANIC.lock().map(|l| l.clone()).unwrap_or_default();
-                        tcg_harness::xmage::Outcome::Error(format!("panic: {why}"))
-                    });
+                let run = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    tcg_harness::xmage::run_full(&db, f, dialect)
+                }))
+                .unwrap_or_else(|_| {
+                    let why = LAST_PANIC.lock().map(|l| l.clone()).unwrap_or_default();
+                    tcg_harness::xmage::Run {
+                        outcome: tcg_harness::xmage::Outcome::Error(format!("panic: {why}")),
+                        log: Vec::new(),
+                        unused: Vec::new(),
+                    }
+                });
+                if !run.unused.is_empty() {
+                    unused_answers += run.unused.len();
+                    unused_tests += 1;
+                    if show {
+                        println!("UNUSED {name}: {}", run.unused.join("; "));
+                    }
+                }
+                let out = run.outcome;
                 let (status, detail) = match &out {
                     tcg_harness::xmage::Outcome::Pass => {
                         pass += 1;
@@ -494,6 +513,13 @@ fn main() -> ExitCode {
                     }
                 };
                 tsv.push_str(&format!("{name}\t{status}\t{detail}\n"));
+                // The decision log of a test that failed (priority and mana decisions left out).
+                if show && matches!(status, "fail" | "ambiguous" | "error") {
+                    for a in run.log.iter().filter(|a| !matches!(a.label.as_str(), "priority" | "mana" | "pay")) {
+                        let who = "ABCDEFGH".chars().nth(a.decider.0 as usize).unwrap_or('?');
+                        println!("     asked: turn {} {:?} {who} {} -> {}", a.turn, a.step, a.label, a.answer);
+                    }
+                }
             }
             if file.is_none() {
                 std::fs::write(root.join("target/xmage/report.tsv"), tsv).expect("write report");
@@ -502,6 +528,7 @@ fn main() -> ExitCode {
             println!(
                 "ran {ran}: {pass} pass, {fail} fail, {ambiguous} ambiguous (a guessed target), {disputes} disputed (scripts/xmage-disputed.txt), {error} error; not run: {missing} missing a card, {unsupported} unsupported"
             );
+            println!("unused answers (scripted, never asked for): {unused_answers} in {unused_tests} tests");
             let mut top: Vec<_> = missing_cards.into_iter().collect();
             top.sort_by_key(|x| std::cmp::Reverse(x.1));
             println!("most-wanted missing cards (tests each alone blocks): {:?}", &top[..top.len().min(12)]);

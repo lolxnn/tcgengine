@@ -146,8 +146,9 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 - Attacking tokens a replacement adds attack what the effect's own do: with several players their
   controller should choose for each (508.4), unless the effect says what they attack.
 - `may-play` on a land card also lets its Adventure or back face be cast (The Omenkeel's "play lands").
-- The scenario runner: abilities with the same cost text are told apart only by the mana they add; a choice
-  of player is answered with the first one offered (master plan step 8a).
+- The scenario runner: abilities with the same cost text are told apart only by the mana they add. (A choice
+  of player is scripted since master plan step 8a: `(choice P (player C))`.) Unused answers are reported,
+  not failing, until the 149 in scenarios are triaged (step 8a's report).
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only; 609.7a's
   sources include objects referred to elsewhere (`prose/choose-damage-source`, left loose on purpose: these
   played cards are the approximation the row describes; check or withdraw them).

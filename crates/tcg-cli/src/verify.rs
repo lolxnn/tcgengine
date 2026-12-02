@@ -613,7 +613,9 @@ fn scenarios(args: &[String]) -> Result<ExitCode, String> {
             .extend(tcg_lang::read(&src).map_err(|e| format!("{file}: {e:?}"))?.into_iter().map(|x| (file.clone(), x)));
     }
     let db = tcg_harness::db();
-    let outcomes = tcg_harness::par_seeds(0..forms.len() as u64, |i| xmage::run(&db, &forms[i as usize].1));
+    let outcomes = tcg_harness::par_seeds(0..forms.len() as u64, |i| {
+        xmage::run(&db, &forms[i as usize].1, xmage::Dialect::Scenario)
+    });
     let mut found = Vec::new();
     let mut unattributed = 0;
     for ((file, form), out) in forms.iter().zip(outcomes) {

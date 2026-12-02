@@ -51,12 +51,27 @@
   (action 1 precombat-main A activate "Equip" ("Memnite"))
   (action 1 declare-attackers A attack "Memnite")
   (action 1 combat-damage B cast "Lightning Bolt" ("Memnite"))
+  (choice A "Hill Giant")
   (assert life B 16)
   (assert graveyard A "Memnite" 1)
   (assert permanents A "Hill Giant" 1)
   (assert permanents A "Serra Angel" 0)
   (assert hand A "Serra Angel" 1)
   (assert hand A - 1)
+  (stop 1 end))
+(test "Buster Sword: the five-drop isn't offered"
+  (player A (hand "Serra Angel")
+    (battlefield "Buster Sword" "Memnite" "Mountain" "Mountain")
+    (library "Hill Giant"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A activate "Equip" ("Memnite"))
+  (action 1 declare-attackers A attack "Memnite")
+  (action 1 combat-damage B cast "Lightning Bolt" ("Memnite"))
+  ; Not offered: nothing is cast.
+  (choice A "Serra Angel")
+  (assert permanents A "Serra Angel" 0)
+  (assert hand A "Serra Angel" 1)
+  (assert hand A "Hill Giant" 1)
   (stop 1 end))
 ; Cyberdrive Awakener: the set is fixed on resolution (611.2c); "artifact creature" keeps other types (205.1b).
 (test

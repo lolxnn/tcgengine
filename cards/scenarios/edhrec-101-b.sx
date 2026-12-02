@@ -280,7 +280,7 @@
   (player B)
   (action 1 precombat-main A cast "Herald's Horn" ())
   (choice A "Elf")
-  (choice A yes)
+  (choice A "Llanowar Elves")
   (assert hand A "Llanowar Elves" 1)
   (assert hand A "Island" 1)
   (assert hand A - 2)
@@ -341,12 +341,21 @@
     (library "Grizzly Bears" "Lightning Bolt"))
   (player B)
   (action 1 precombat-main A cast "Worldly Tutor" ())
-  (choice A "Lightning Bolt")
+  (choice A "Grizzly Bears")
   (check 1 postcombat-main A (assert hand A - 0))
   (assert hand A "Grizzly Bears" 1)
   (assert hand A - 1)
   (assert life A 20)
   (stop 3 precombat-main))
+(test "Worldly Tutor: a noncreature card isn't offered"
+  (player A (hand "Worldly Tutor") (battlefield "Forest") (library "Lightning Bolt"))
+  (player B)
+  (action 1 precombat-main A cast "Worldly Tutor" ())
+  ; Not offered: nothing is put on top of the shuffled library (40 Mountains and the Bolt).
+  (choice A "Lightning Bolt")
+  (assert library-at A 1 "Mountain")
+  (assert library A "Lightning Bolt" 1)
+  (stop 1 end))
 ; Mystic Sanctuary
 (test
   "Mystic Sanctuary: with three other Islands, nonbasic ones too, untapped, and the instant goes on top"

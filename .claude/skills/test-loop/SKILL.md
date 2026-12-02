@@ -88,9 +88,22 @@ independently of us. They are a strong outside check, **not the specification**.
   Each test is one of: pass, fail, error (a panic, with its message), ambiguous (the runner
   guessed a target), disputed, missing (a card isn't playable yet), unsupported (the translator
   can't express the test).
-- **One test.** `./target/release/tcg xmage --only NAME --show` prints why it failed.
-  `TCG_XMAGE_TRACE=1` adds every decision and the answer given; `TCG_XMAGE_LOG=1` adds the
-  game's event log.
+- **One test.** `./target/release/tcg xmage --only NAME --show` prints why it failed and its
+  decisions (`asked: turn step player label -> answer`), and for every test the answers it
+  scripted that were never asked for (`UNUSED`; the run summary counts them; reported, not
+  failing). `TCG_XMAGE_TRACE=1` adds every decision and the answer given; `TCG_XMAGE_LOG=1`
+  adds the game's event log.
+- **Two dialects.** The runner (`xmage::run(db, form, dialect)`) reads translated XMage tests
+  (`Dialect::Xmage`: XMage's defaults, an unscripted optional choice of objects takes the first)
+  and our scenarios (`Dialect::Scenario`: `tcg xmage --file`, the gate's
+  `scenarios::card_scenarios_pass`, `tcg verify`): there an unscripted optional choice of
+  objects stops and cards put on top in any order keep their order, so a scenario states every
+  pick. Scenario forms: `(choice P "a" "b")`, `(choice P done)`, `(choice P 3)`,
+  `(choice P (player C))`, `(choice P (planeswalker "X"))`; `(assert asked B sacrifice [N])`,
+  `(assert asked-order sacrifice A B C)`, `(assert player-counters B poison 3)`,
+  `(assert won A)`/`lost B`/`draw`, `(assert library A "Forest" 2)`,
+  `(assert library-at A 1 "Swamp")`; `cant-attack "Card" C`. `cards/scenarios/README.md` says
+  what each means; `cards/scenarios/runner-forms.sx` has one case of each.
 - **The ratchet.** `scripts/xmage-ratchet.py` fails the gate when a test in
   `scripts/xmage-pass.txt` no longer passes, or when a test fails or errors without being
   listed. Ambiguous and disputed tests don't fail it. New passes are added to the list

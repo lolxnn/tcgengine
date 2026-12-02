@@ -1,0 +1,185 @@
+; The scenario runner's forms of master plan step 8a, one passing case each, at two, three and four
+; players: who answers (`(choice P (player C))`, `(choice P (planeswalker "X"))`, a bare number,
+; several values, `done`), who was asked (`asked`, `asked-order`), player counters, the game's result,
+; `cant-attack` against one defender, and the library by name and by position. Their failing
+; counterparts: `runner_forms_fail_when_wrong` in `crates/tcg-harness/tests/it/scenarios.rs`.
+
+; Who answers: a player chosen (not targeted), three players.
+(test "Slithermuse: the opponent chosen is answered with (choice P (player C)), three players"
+  (player A (hand "Lightning Bolt") (battlefield "Slithermuse" "Mountain"))
+  (player B (hand "Forest" "Forest" "Forest"))
+  (player C (hand "Forest"))
+  (action 1 precombat-main A cast "Lightning Bolt" ("Slithermuse"))
+  (choice A (player B))
+  (action 1 precombat-main A wait)
+  (assert asked A player 1)
+  (assert hand A - 3)
+  (stop 1 end))
+(test "Slithermuse: the other opponent chosen, three players"
+  (player A (hand "Lightning Bolt") (battlefield "Slithermuse" "Mountain"))
+  (player B (hand "Forest" "Forest" "Forest"))
+  (player C (hand "Forest"))
+  (action 1 precombat-main A cast "Lightning Bolt" ("Slithermuse"))
+  (choice A (player C))
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (stop 1 end))
+
+; 508.4: what a creature put onto the battlefield attacking attacks.
+(test "Geist of Saint Traft: the Angel attacks the planeswalker chosen (508.4), three players"
+  (player A (battlefield "Geist of Saint Traft"))
+  (player B (battlefield "Ajani Goldmane"))
+  (player C)
+  (action 1 declare-attackers A attack "Geist of Saint Traft" C)
+  (choice A (planeswalker "Ajani Goldmane"))
+  (assert asked A attacking 1)
+  (assert life C 18)
+  (assert life B 20)
+  (assert graveyard B "Ajani Goldmane" 1)
+  (stop 1 end))
+(test "Geist of Saint Traft: the Angel attacks the player chosen (508.4), four players"
+  (player A (battlefield "Geist of Saint Traft"))
+  (player B)
+  (player C)
+  (player D)
+  (action 1 declare-attackers A attack "Geist of Saint Traft" B)
+  (choice A (player D))
+  (assert life B 18)
+  (assert life C 20)
+  (assert life D 16)
+  (stop 1 end))
+
+; A number choice answered with a bare number.
+(test "Endless One: X answered with a bare number, two players"
+  (player A (hand "Endless One") (battlefield "Forest" "Forest" "Forest"))
+  (player B)
+  (choice A 2)
+  (action 1 precombat-main A cast "Endless One" ())
+  (assert counters "Endless One" "+1/+1" 2)
+  (assert tapped-count "Forest" yes 2)
+  (stop 1 end))
+
+; Several values in one form, then `done` to stop an "up to" choice.
+(test "Fact or Fiction: a pile of two named with several values and done, two players"
+  (player A (hand "Fact or Fiction")
+    (battlefield "Island" "Island" "Island" "Island")
+    (library "Memnite" "Sol Ring" "Forest" "Shatter" "Shock"))
+  (player B)
+  (action 1 precombat-main A cast "Fact or Fiction" ())
+  (choice B "Shock" "Shatter" done)
+  (choice A yes)
+  (assert asked B choose 1)
+  (assert hand A "Shock" 1)
+  (assert hand A "Shatter" 1)
+  (assert hand A - 2)
+  (assert graveyard A - 4)
+  (stop 1 end))
+
+; 101.4: each player in turn order, the active player first.
+(test "Innocent Blood: each player sacrifices in APNAP order (101.4), four players"
+  (player A (hand "Innocent Blood") (battlefield "Swamp" "Grizzly Bears" "Memnite"))
+  (player B (battlefield "Memnite" "Ornithopter"))
+  (player C (battlefield "Ornithopter" "Grizzly Bears"))
+  (player D (battlefield "Grizzly Bears" "Memnite"))
+  (action 1 precombat-main A cast "Innocent Blood" ())
+  (choice A "Memnite")
+  (choice B "Memnite")
+  (choice C "Ornithopter")
+  (choice D "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (assert asked-order sacrifice A B C D)
+  (assert asked C sacrifice 1)
+  (assert asked A sacrifice)
+  (assert permanents A "Memnite" 0)
+  (assert permanents B "Memnite" 0)
+  (assert permanents C "Ornithopter" 0)
+  (assert permanents D "Grizzly Bears" 0)
+  (stop 1 end))
+(test "Innocent Blood: a player with no choice to make isn't asked, three players"
+  (player A (hand "Innocent Blood") (battlefield "Swamp"))
+  (player B (battlefield "Memnite" "Ornithopter"))
+  (player C (battlefield "Ornithopter"))
+  (action 1 precombat-main A cast "Innocent Blood" ())
+  (choice B "Ornithopter")
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert asked-order sacrifice B))
+  (assert permanents B "Memnite" 1)
+  (assert graveyard C "Ornithopter" 1)
+  (stop 1 end))
+
+; Counters on a player (122.1f).
+(test "Glistener Elf: infect gives the defending player a poison counter, three players"
+  (player A (battlefield "Glistener Elf"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Glistener Elf" C)
+  (assert player-counters C poison 1)
+  (assert player-counters B poison 0)
+  (assert life C 20)
+  (stop 1 end))
+
+; The game's result: won, lost (104.2a, 104.3), a draw (104.4a).
+(test
+  "Jace's Archivist: two players draw from empty libraries at once: a draw (104.4a), two players"
+  (player A (hand "Forest") (battlefield "Jace's Archivist" "Island") (no-library))
+  (player B (hand "Forest") (no-library))
+  (action 1 precombat-main A activate "{U}, {T}" ())
+  (action 1 precombat-main A wait)
+  (assert draw)
+  (assert lost A)
+  (assert lost B)
+  (stop 1 end))
+(test "Jace's Archivist: one player decks out: the other wins (104.2a), two players"
+  (player A)
+  (player B (no-library))
+  (assert lost B)
+  (assert won A)
+  (stop 3 upkeep))
+(test "Jace's Archivist: in a multiplayer game the others play on (800.4a), three players"
+  (player A)
+  (player B (no-library))
+  (player C)
+  (assert lost B)
+  (assert life C 20)
+  (stop 3 precombat-main))
+
+; cant-attack against one defender (508.1c).
+(test "Sea Serpent: it can attack the player with an Island, not the other one, three players"
+  (player A (battlefield "Sea Serpent" "Island"))
+  (player B (battlefield "Island"))
+  (player C (battlefield "Ajani Goldmane"))
+  (action 1 declare-attackers A cant-attack "Sea Serpent" C)
+  (action 1 declare-attackers A cant-attack "Sea Serpent" (planeswalker "Ajani Goldmane"))
+  (action 1 declare-attackers A attack "Sea Serpent" B)
+  (assert life B 15)
+  (stop 1 end))
+
+; The library by name and by position (1 the top, -1 the bottom).
+(test "Brainstorm: the two put back in the order chosen (401.4), two players"
+  (player A (hand "Brainstorm" "Island") (battlefield "Island") (library "Forest" "Swamp" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Brainstorm" ())
+  (choice A "Plains" "Forest")
+  (action 1 precombat-main A wait)
+  (assert library-at A 1 "Forest")
+  (assert library-at A 2 "Plains")
+  (assert library-at A -1 "Mountain")
+  (assert library A "Plains" 1)
+  (assert library A "Mountain" 40)
+  (assert hand A "Swamp" 1)
+  (stop 1 end))
+(test "Ponder: unscripted, the three put back keep their order, four players"
+  (player A (hand "Ponder") (battlefield "Island") (library "Forest" "Swamp" "Plains"))
+  (player B)
+  (player C)
+  (player D)
+  (action 1 precombat-main A cast "Ponder" ())
+  ; Not shuffled. (A drew the Plains in the draw step: Ponder sees the Swamp, the Forest and a Mountain.)
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (assert asked A order-top 1)
+  (assert hand A "Plains" 1)
+  (assert hand A "Swamp" 1)
+  (assert library-at A 1 "Forest")
+  (assert library-at A 2 "Mountain")
+  (stop 1 end))
