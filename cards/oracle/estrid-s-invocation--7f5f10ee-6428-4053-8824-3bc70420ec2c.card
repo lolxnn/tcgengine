@@ -13,4 +13,4 @@
     (triggered (step-begins upkeep :of you)
       (may :by you
         (as e (exile this))
-        (if (exists e) (move e :to battlefield))))))
+        (if (exists e) (move e :to battlefield :under (owner-of this)))))))

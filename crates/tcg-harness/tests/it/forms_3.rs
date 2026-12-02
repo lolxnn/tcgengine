@@ -2090,6 +2090,52 @@ fn an_instead_move_onto_the_battlefield_keeps_how_it_enters() {
     assert_eq!(d.game.life(P0), 22, "both at once");
 }
 
+/// "Return it to the battlefield under its owner's control": a stolen permanent flickered with
+/// `:under (owner-of …)` returns to its owner, whoever controlled it; three players.
+/// CR: 110.2a, 108.3, 400.7
+#[test]
+fn a_move_under_its_owner_returns_a_stolen_permanent_to_its_owner() {
+    let src = steal()
+        + &instant(
+            "Home",
+            "(target t (permanents creature)) (as e (exile t)) (move e :to battlefield :under (owner-of t))",
+        );
+    let mut d = many(
+        &src,
+        vec![side(vec![], vec!["Test Steal", "Test Home"]), side(vec!["Runeclaw Bear"], vec![]), Spec::default()],
+    );
+    let bear = perm(&d, "Runeclaw Bear");
+    cast(&mut d, P0, "Test Steal", &[obj(bear)]);
+    assert_eq!(d.game.chars(bear).unwrap().controller, P0, "stolen");
+    cast(&mut d, P0, "Test Home", &[obj(bear)]);
+    let back = perm(&d, "Runeclaw Bear");
+    assert_ne!(back, bear, "a new object (400.7)");
+    assert_eq!(d.game.chars(back).unwrap().controller, P1, "under its owner's control");
+}
+
+/// A move onto the battlefield that names no controller: the card enters under the control of the
+/// player the effect instructs to put it there, the spell's controller (110.2a, 608.2c), not its
+/// owner; three players.
+/// CR: 110.2a, 608.2c
+#[test]
+#[ignore = "a bare move onto the battlefield still compiles to the kernel's owner default: the compiler's \
+            `:under you` waits for a per-object owner form (docs/reports/2026-12-02-bare-move-110-2a.md)"]
+fn a_bare_move_onto_the_battlefield_is_under_the_spells_controller() {
+    let src = instant("Raise", "(target t (cards-in (players) graveyard creature)) (move t :to battlefield)");
+    let mut d = many(
+        &src,
+        vec![
+            side(vec![], vec!["Test Raise"]),
+            Spec::default(),
+            Spec { graveyard: vec!["Elite Vanguard"], ..Spec::default() },
+        ],
+    );
+    let card = in_graveyard(&d, P2, "Elite Vanguard").unwrap();
+    cast(&mut d, P0, "Test Raise", &[obj(card)]);
+    let id = perm(&d, "Elite Vanguard");
+    assert_eq!(d.game.chars(id).unwrap().controller, P0, "the spell's controller");
+}
+
 /// A permanent that no longer enters gets nothing it would have entered with.
 /// CR: 614.6, 122.6
 #[test]

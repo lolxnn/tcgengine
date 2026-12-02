@@ -11,4 +11,4 @@
   (triggered (enters _ (is this))
     (target t (permanents other))
     (as e (exile t))
-    (delayed (step-begins end) :once (move e :to battlefield))))
+    (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t)))))

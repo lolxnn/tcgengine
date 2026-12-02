@@ -6,7 +6,7 @@
   (spell
     (target t (permanents (and creature (controlled-by you))))
     (as e (exile t))
-    (as b (move e :to battlefield))
+    (as b (move e :to battlefield :under (owner-of t)))
     (if (exists (permanents (and (is b)
             (or (subtype bird) (subtype frog) (subtype otter) (subtype rat)))))
       (draw you 1))))

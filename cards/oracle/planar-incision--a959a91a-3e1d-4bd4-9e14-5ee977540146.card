@@ -6,4 +6,4 @@
   (spell
     (target t (permanents (or artifact creature)))
     (as e (exile t))
-    (move e :to battlefield :with-counters +1/+1 1)))
+    (move e :to battlefield :under (owner-of t) :with-counters +1/+1 1)))

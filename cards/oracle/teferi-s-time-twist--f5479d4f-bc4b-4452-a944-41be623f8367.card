@@ -11,4 +11,4 @@
     (delayed (step-begins end) :once
       (effect (:next-time)
         (replace (enters _ (and (is e) creature)) (modify (with-counters +1/+1 1))))
-      (move e :to battlefield))))
+      (move e :to battlefield :under (owner-of t)))))

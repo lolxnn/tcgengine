@@ -8,6 +8,6 @@
       (replace (moves h (controlled-by you) :from battlefield :to graveyard)
         (instead
           (as e (move h :to exile))
-          (delayed (step-begins end) :once (move e :to battlefield))))))
+          (delayed (step-begins end) :once (move e :to battlefield :under (owner-of h)))))))
   ; Foretell {1}{W}
   (keyword foretell (cost {1}{W})))

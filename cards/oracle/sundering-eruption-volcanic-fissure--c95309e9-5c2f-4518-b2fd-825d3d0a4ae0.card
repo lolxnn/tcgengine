@@ -10,7 +10,7 @@
     (destroy t)
     (may :by q
       (search c q library (and land (supertype basic)) 1)
-      (move c :to battlefield :tapped)
+      (move c :to battlefield :under q :tapped)
       (shuffle q))
     (effect :end-of-turn (affect (permanents (and creature (not (has flying)))) (cant-block))))
   (back-face "Volcanic Fissure"

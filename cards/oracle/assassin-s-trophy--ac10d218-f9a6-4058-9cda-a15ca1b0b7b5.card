@@ -9,5 +9,5 @@
     (destroy t)
     (may :by q
       (search c q library (and land (supertype basic)) 1)
-      (move c :to battlefield)
+      (move c :to battlefield :under q)
       (shuffle q))))

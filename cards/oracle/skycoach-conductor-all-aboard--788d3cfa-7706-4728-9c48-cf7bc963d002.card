@@ -18,4 +18,4 @@
     (spell
       (target t (permanents (and creature (not (subtype pilot)) (controlled-by you))))
       (as e (exile t))
-      (move e :to battlefield))))
+      (move e :to battlefield :under (owner-of t)))))

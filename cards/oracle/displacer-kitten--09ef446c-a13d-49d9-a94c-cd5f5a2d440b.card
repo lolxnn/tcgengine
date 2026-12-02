@@ -8,4 +8,4 @@
   (triggered (casts _ (not creature) :by you)
     (target t (permanents (and (not land) (controlled-by you))) :up-to 1)
     (as e (exile t))
-    (move e :to battlefield)))
+    (for-each c e (move c :to battlefield :under (owner-of c)))))

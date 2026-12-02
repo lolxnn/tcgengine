@@ -11,4 +11,4 @@
       (add-ability (triggered (step-begins end :of you)
           (target ts (permanents (and creature tapped (controlled-by you))) :up-to 1)
           (as e (exile ts))
-          (move e :to battlefield))))))
+          (for-each c e (move c :to battlefield :under (owner-of c))))))))

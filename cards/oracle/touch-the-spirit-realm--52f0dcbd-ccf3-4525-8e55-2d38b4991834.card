@@ -10,4 +10,4 @@
   (activated (cost {1}{W} (discard _ (cards-in you hand (is this)))) :zone hand
     (target t (permanents (or artifact creature)))
     (as e (exile t))
-    (delayed (step-begins end) :once (move e :to battlefield))))
+    (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t)))))

@@ -11,6 +11,8 @@
   (triggered (attacks _ (is this))
     (target t (permanents (and (not land) other)) :up-to 1)
     (as e (exile t))
-    (delayed (step-begins end) :once
-      (as r (move e :to battlefield))
-      (if (exists (permanents (and (is r) (controlled-by you)))) (put-counters this +1/+1 1)))))
+    (delayed (step-begins end)
+      :once
+      (for-each c e
+        (as r (move c :to battlefield :under (owner-of c)))
+        (if (exists (permanents (and (is r) (controlled-by you)))) (put-counters this +1/+1 1))))))

@@ -14,4 +14,6 @@
     (affect (union (permanents (and (is this) paired)) (paired-with this))
       (add-ability (triggered (dies x (is this))
           (let d (new-object x))
-          (delayed (step-begins upkeep :of you) :once (may :by you (move d :to battlefield))))))))
+          (delayed (step-begins upkeep :of you)
+            :once
+            (may :by you (move d :to battlefield :under (owner-of d)))))))))

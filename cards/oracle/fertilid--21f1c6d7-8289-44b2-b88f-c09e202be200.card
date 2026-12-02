@@ -10,5 +10,5 @@
   (activated (cost {1}{G} (remove-counters +1/+1 1))
     (target p (players))
     (search c p library (and land (supertype basic)) 1)
-    (move c :to battlefield :tapped)
+    (move c :to battlefield :under p :tapped)
     (shuffle p)))

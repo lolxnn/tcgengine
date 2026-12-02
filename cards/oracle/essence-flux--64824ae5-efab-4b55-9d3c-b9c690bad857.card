@@ -6,5 +6,5 @@
   (spell
     (target t (permanents (and creature (controlled-by you))))
     (as e (exile t))
-    (as b (move e :to battlefield))
+    (as b (move e :to battlefield :under (owner-of t)))
     (put-counters (permanents (and (is b) (subtype spirit))) +1/+1 1)))

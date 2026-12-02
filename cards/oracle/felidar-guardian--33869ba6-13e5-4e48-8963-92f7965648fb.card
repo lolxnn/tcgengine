@@ -9,4 +9,4 @@
     (target t (permanents (and other (controlled-by you))))
     (may :by you
       (as e (exile t))
-      (move e :to battlefield))))
+      (move e :to battlefield :under (owner-of t)))))

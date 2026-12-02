@@ -10,6 +10,6 @@
   ; battlefield under its owner's control.
   (triggered (dies x (is this))
     :if (>= (this-turn (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)) 1)
-    (move (new-object x) :to battlefield))
+    (move (new-object x) :to battlefield :under (owner-of x)))
   ; Blitz {4}{B}
   (keyword blitz (cost {4}{B})))

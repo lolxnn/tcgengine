@@ -10,4 +10,4 @@
   (activated (cost {2}{C})
     (target t (permanents (and creature other)))
     (as x (exile t))
-    (move x :to battlefield :tapped)))
+    (move x :to battlefield :under (owner-of t) :tapped)))

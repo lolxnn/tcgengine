@@ -7,4 +7,4 @@
   (activated (cost {2} (sacrifice _ (permanents (is this))))
     (target t creature-permanent)
     (as e (exile t))
-    (delayed (step-begins end) :once (move e :to battlefield))))
+    (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t)))))

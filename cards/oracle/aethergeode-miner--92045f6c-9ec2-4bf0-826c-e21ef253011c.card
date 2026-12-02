@@ -9,4 +9,4 @@
   ; Pay {E}{E}: Exile this creature, then return it to the battlefield under its owner's control.
   (activated (cost (pay-energy 2))
     (as e (exile this))
-    (move e :to battlefield)))
+    (move e :to battlefield :under (owner-of this))))

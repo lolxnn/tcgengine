@@ -12,5 +12,5 @@
     (exile a)
     (may :by p
       (search c p library (and land (supertype basic)) n)
-      (move c :to battlefield :tapped)
+      (move c :to battlefield :under p :tapped)
       (shuffle p))))

@@ -6,4 +6,4 @@
   (spell
     (target t (permanents (or creature enchantment)))
     (as e (exile t))
-    (move e :to battlefield)))
+    (move e :to battlefield :under (owner-of t))))

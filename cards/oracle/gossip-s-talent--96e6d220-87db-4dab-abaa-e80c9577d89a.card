@@ -18,4 +18,4 @@
         :combat)
       (may :by you
         (as e (exile (permanents (is s))))
-        (move e :to battlefield)))))
+        (move e :to battlefield :under (owner-of s))))))

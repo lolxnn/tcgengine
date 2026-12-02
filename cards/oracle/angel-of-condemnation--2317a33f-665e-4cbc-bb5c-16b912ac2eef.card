@@ -12,7 +12,7 @@
   (activated (cost {2}{W} (tap))
     (target t (permanents (and creature other)))
     (as e (exile t))
-    (delayed (step-begins end) :once (move e :to battlefield)))
+    (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t))))
   ; {2}{W}, {T}, Exert this creature: Exile another target creature until this creature leaves the
   ; battlefield.
   (activated (cost {2}{W} (tap) (exert))

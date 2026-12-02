@@ -6,4 +6,6 @@
   (spell
     (target t creature-permanent)
     (as e (exile t))
-    (delayed (step-begins end) :once (move e :to battlefield :with-counters +1/+1 1))))
+    (delayed (step-begins end)
+      :once
+      (move e :to battlefield :under (owner-of t) :with-counters +1/+1 1))))

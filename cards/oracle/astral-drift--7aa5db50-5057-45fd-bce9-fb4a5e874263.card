@@ -7,17 +7,17 @@
     (target t creature-permanent)
     (may :by you
       (as e (exile t))
-      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield)))))
+      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t))))))
   ; (Also if a replacement exiled the cycled card, 702.29c.)
   (triggered (cycles _ (is this)) :zone exile
     (target t creature-permanent)
     (may :by you
       (as e (exile t))
-      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield)))))
+      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t))))))
   (triggered (cycles _ (and other (owned-by you)))
     (target t creature-permanent)
     (may :by you
       (as e (exile t))
-      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield)))))
+      (if (exists e) (delayed (step-begins end) :once (move e :to battlefield :under (owner-of t))))))
   ; Cycling {2}{W}
   (keyword cycling {2}{W}))
