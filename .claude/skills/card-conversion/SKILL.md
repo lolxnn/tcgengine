@@ -624,3 +624,7 @@ The coordinator then:
 - **`holds` after the object left** reads false. Use `was` (section 8).
 - **`(if COND A B)` is not if/else.** Use `:else` (section 7).
 - **Back-face colors** come from the raw file's color indicator, never from a guess.
+- **"Any number of targets" includes zero** (115.6): `:any-number` with no `:min` (lint `any-number-min`).
+- **A search "for a card" must find one** (701.23d): `search-any`, or `search-any-of` for another player's
+  library; the compiler refuses `(search … library any N)`.
+- **"For each …, create …" is one action**: the creation goes in `together` (101.4, 608.2e; lint `create-apart`).

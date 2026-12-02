@@ -5,7 +5,7 @@
   ; Search target opponent's library for a card and exile it face down. Then that player shuffles. You may play that card for as long as it remains exiled.
   (spell
     (target o (opponents))
-    (search-of c you o library any 1)
+    (search-any-of c you o 1)
     (look-at you c)
     (exile-linked c :face-down)
     (shuffle o)

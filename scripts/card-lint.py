@@ -32,6 +32,11 @@ Exits 1 when there are findings.
                       action, dealt at the same time (608.2f; "one or more are dealt damage" triggers once)
   both-names          a card with a back face, an Adventure or a prepare spell named "A // B": its name is the
                       front face's (only a split card, of two halves, has both: 709.4)
+  any-number-min      `:any-number` with `:min N` (N > 0) on a card whose text says "any number of": zero
+                      targets is a legal number (115.6). Drop the `:min` (step 5: Spreading Flames)
+  create-apart        a for-each whose body only creates tokens, outside `together`: "for each …, create …"
+                      is one action, so the tokens enter at once (101.4, 608.2e; the Mirror-Style Master
+                      ruling). Wrap it in `together` (step 5: Grist's blind conversion)
 """
 import glob, os, re, sys
 
@@ -126,6 +131,13 @@ def findings(src):
             h = head(x)
             if h == 'card' and len(x) > 1 and ' // ' in flat(x[1]) and not any(head(y) == 'half' for y in x):
                 yield 'both-names'
+            if h == 'target' and ':any-number' in x and option(x, ':min') not in (None, '0') \
+                    and re.search(r'\bany number of\b', text, re.I):
+                yield 'any-number-min'
+            if h == 'for-each' and len(x) > 3 \
+                    and all(isinstance(b, list) and (head(b) or '').startswith('create-') for b in x[3:]) \
+                    and not any(head(p) in ('together', 'each-player') for p in path):
+                yield 'create-apart'
             if h == 'for-each' and any(head(y) == 'damage' and any(has(z, 'share') for z in y[1:])
                                        for b in x[3:] for y, _ in walk(b)) \
                     and not any(head(p) == 'together' for p in path):

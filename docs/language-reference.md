@@ -20,7 +20,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 40 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 41 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
 | Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 94 | 0 |
 
@@ -320,7 +320,7 @@ Run the statement and bind its result to NAME. A verb or a `together`: the objec
 
 `(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])`
 
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b).
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`).
 
 ### `choose-card-name`
 
@@ -2809,6 +2809,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(search-any NAME P N)`
 
 701.23d: P searches their library simply for N cards ("a card"): they must find that many, or as many as there are.
+
+### `search-any-of`
+
+`(search-any-of NAME P OWNER N)`
+
+701.23d: player P searches OWNER's library simply for N cards ("search target opponent's library for a card"): P must find that many, or as many as there are; a P who can't search finds nothing. `search-any` is the case P = OWNER.
 
 ### `search-library-graveyard`
 

@@ -1,0 +1,10 @@
+# scenario rows: results or hashes that changed (tcg verify, cards/verify/README.md)
+# 2026-12-02 at a6a559af+, kernel 66eea4bf, lang eddd637225746d87
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+fiery-justice--333809cb-e196-45f2-8a67-31374438e56e	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	d176e3ae76bbec3a	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Fiery Justice: no damage target, the opponent still gains 5 life	-
+fireball--aa7714b0-2bfb-458a-8ebf-37ec2c53383e	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	c93a333ed1c8b015	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Fireball: cast with no target for X=2, it costs {2}{R}, prowess triggers, nothing is dealt damage	-
+fury--fbf9f8c5-849f-45d5-8129-5fc683c21a04	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	38a0f3b6b5fd7042	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Fury: its enters trigger may have no target; the opponent's creature is not dealt damage	-
+kuldotha-flamefiend--e93089b1-e790-402b-a994-69a7e422e4f2	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	49f8737a2fe07135	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Kuldotha Flamefiend: zero targets, and an artifact may still be sacrificed	-
+mythos-of-vadrok--0b72fdeb-80b2-4691-93b9-8df5307b4641	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	d2d0d9869156e4de	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Mythos of Vadrok: cast with no target, prowess triggers and nothing is dealt damage	-
+praetor-s-grasp--6d56aeb1-0a50-46b6-abdb-cd6575a98dc3	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	de0538e6787d9276	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Praetor's Grasp: the searcher can't find nothing; the opponent's only card is exiled	-
+grinning-totem--fa798a3d-7797-4795-b251-a45f0429d169	2026-12-02	a6a559af+	66eea4bf	eddd637225746d87	0ccb3fc2e37d8ac9	scenario	pass	-	~1500	step5-followup	cards/scenarios/step5-followup.sx::Grinning Totem: the searcher can't find nothing; the opponent's only card is exiled	-

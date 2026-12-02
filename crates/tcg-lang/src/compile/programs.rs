@@ -595,7 +595,8 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the
         //: engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`).
         //: `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a
-        //: negative power counts as it is (107.1b).
+        //: negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards
+        //: with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`).
         "choose" => {
             let [name, set] = pos[..] else { return err(x, "(choose NAME SET :by P [:count N | :up-to N] [:hidden])") };
             let (from, ty) = expr(set, cx)?;
@@ -616,6 +617,20 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 (None, None) => (Count::Exactly(Expr::Int(1)), true),
                 _ => return err(x, ":count and :up-to are exclusive"),
             };
+            // 701.23d: a hidden choice of up to N cards of a library with no stated quality is a search
+            // "simply for a quantity of cards", which must find that many (or as many as there are).
+            // Up to N is never what such a search means: `search-any` (`search-any-of`) says it.
+            if named.contains_key("hidden")
+                && matches!(count, Count::UpTo(_))
+                && matches!(&from, Expr::Objects { zones, pred: Pred::Any, .. } if zones[..] == [ZoneName::Library])
+            {
+                return err(
+                    x,
+                    "a search of a library for up to N cards with no stated quality: a search simply for a \
+                     number of cards must find that many (701.23d); write (search-any NAME P N), or \
+                     (search-any-of NAME P OWNER N) for another player's library",
+                );
+            }
             let total = total_option(&named, x, cx)?;
             let bind =
                 cx.bind_name(name, if one { Ty::Object } else { Ty::Objects }, BindKind::Live, Blank::Refused)?;

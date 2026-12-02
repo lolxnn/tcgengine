@@ -48,6 +48,13 @@
   (choose name (cards-in (when (some-player _ (can-search p) true) owner) z pred)
     :by p :up-to n :hidden))
 
+; 701.23d: player P searches OWNER's library simply for N cards ("search target opponent's library
+; for a card"): P must find that many, or as many as there are; a P who can't search finds nothing.
+; `search-any` is the case P = OWNER.
+(defverb search-any-of (name p owner n)
+  (choose name (cards-in (when (some-player _ (can-search p) true) owner) library)
+    :by p :count n :hidden))
+
 ; ---------------------------------------------------------------------------------------------
 ; Keywords (702). (defkeyword NAME () ABILITY…): the card keeps the keyword's identity; these
 ; abilities are instantiated from it when the projection reads the object's abilities (v0.5 §5.9).

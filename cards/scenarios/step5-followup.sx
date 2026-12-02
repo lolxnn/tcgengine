@@ -1,0 +1,105 @@
+; Step 5's follow-up (2026-12-02), two error classes.
+; "Any number of targets" includes zero (115.6). Each of the first five cards was written with a minimum
+; of one target; each scenario chooses none, which only the fixed card allows (against the old card the
+; runner has to guess a target: `ambiguous`).
+; A search "for a card" must find one (701.23d). The last two cards were written as a search for up to
+; one card.
+
+; Fiery Justice: Fiery Justice deals 5 damage divided as you choose among any number of targets. Target
+; opponent gains 5 life.
+(test "Fiery Justice: no damage target, the opponent still gains 5 life"
+  (player A (hand "Fiery Justice") (battlefield "Plains" "Mountain" "Forest"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Fiery Justice" ((skip) (player B)))
+  (assert graveyard A "Fiery Justice" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 0)
+  (assert life A 20)
+  (assert life B 25)
+  (stop 1 end))
+
+; Fireball: This spell costs {1} more to cast for each target beyond the first. Fireball deals X damage
+; divided evenly, rounded down, among any number of targets.
+(test
+  "Fireball: cast with no target for X=2, it costs {2}{R}, prowess triggers, nothing is dealt damage"
+  (player A (hand "Fireball") (battlefield "Monastery Swiftspear" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Fireball" ((skip)))
+  (choice A "X=2")
+  (check 1 end A (assert pt A "Monastery Swiftspear" 2 3))
+  (assert graveyard A "Fireball" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 0)
+  (assert life B 20)
+  (stop 1 end))
+
+; Fury: When this creature enters, it deals 4 damage divided as you choose among any number of target
+; creatures and/or planeswalkers.
+(test "Fury: its enters trigger may have no target; the opponent's creature is not dealt damage"
+  (player A (hand "Fury") (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Fury" ())
+  (target A (skip))
+  (assert permanents A "Fury" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 0)
+  (stop 1 end))
+
+; Kuldotha Flamefiend: When this creature enters, you may sacrifice an artifact. If you do, this creature
+; deals 4 damage divided as you choose among any number of targets.
+; Ruling (2020-08-07): "You may choose zero targets. If you do, Kuldotha Flamefiend deals no damage, but
+; you may sacrifice an artifact."
+(test "Kuldotha Flamefiend: zero targets, and an artifact may still be sacrificed"
+  (player A (hand "Kuldotha Flamefiend")
+    (battlefield "Memnite" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Kuldotha Flamefiend" ())
+  (target A (skip))
+  (choice A yes)
+  (assert graveyard A "Memnite" 1)
+  (assert permanents A "Kuldotha Flamefiend" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 0)
+  (assert life B 20)
+  (stop 1 end))
+
+; Mythos of Vadrok: Mythos of Vadrok deals 5 damage divided as you choose among any number of target
+; creatures and/or planeswalkers. …
+(test "Mythos of Vadrok: cast with no target, prowess triggers and nothing is dealt damage"
+  (player A (hand "Mythos of Vadrok")
+    (battlefield "Monastery Swiftspear" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Mythos of Vadrok" ((skip)))
+  (check 1 end A (assert pt A "Monastery Swiftspear" 2 3))
+  (assert graveyard A "Mythos of Vadrok" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert damage B "Grizzly Bears" 0)
+  (stop 1 end))
+
+; Praetor's Grasp: Search target opponent's library for a card and exile it face down. Then that player
+; shuffles. You may play that card for as long as it remains exiled.
+; The searcher tries to find nothing (`(skip)`): a search for "a card" can't fail to find (701.23d).
+(test "Praetor's Grasp: the searcher can't find nothing; the opponent's only card is exiled"
+  (player A (hand "Praetor's Grasp") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B (library "Grizzly Bears") (no-library))
+  (action 1 precombat-main A cast "Praetor's Grasp" ((player B)))
+  (target A (skip))
+  (assert graveyard A "Praetor's Grasp" 1)
+  (assert exile B "Grizzly Bears" 1)
+  (stop 1 end))
+
+; Grinning Totem: {2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and
+; exile it. … At the beginning of your next upkeep, if you haven't played it, put it into its owner's
+; graveyard.
+; Ruling (2006-09-25): "You must exile a card (unless the opponent's library is empty); you can't fail to
+; find anything."
+(test "Grinning Totem: the searcher can't find nothing; the opponent's only card is exiled"
+  (player A (battlefield "Mountain" "Mountain" "Grinning Totem"))
+  (player B (library "Grizzly Bears") (no-library))
+  (action 1 precombat-main A activate
+    "{2}, {T}, Sacrifice {this}: Search target opponent's library for a card and exile it"
+    ((player B)))
+  (target A (skip))
+  (assert graveyard A "Grinning Totem" 1)
+  (assert exile B "Grizzly Bears" 1)
+  (stop 1 end))

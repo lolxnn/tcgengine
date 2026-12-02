@@ -371,6 +371,31 @@ fn statements_and_abilities_that_do_nothing_are_refused() {
     assert!(e.contains("107.5"), "{e}");
 }
 
+/// A search of a library for up to N cards with no stated quality is refused: a search simply for "a
+/// card" must find one (step 5's error class "a search for a card written as up to one"). A search for a
+/// quality, `search-any`, `search-any-of`, and a choice that isn't hidden are kept.
+/// CR: 701.23d, 701.23b
+#[test]
+fn a_search_for_a_card_written_as_up_to_one_is_refused() {
+    let t = |body: &str| format!("(triggered (enters _ (is this)) {body})");
+    let refused = [
+        t("(search c you library any 1) (move c :to hand)"),
+        t("(target o (opponents)) (search-of c you o library any 1) (exile c)"),
+        t("(choose c (cards-in you library) :by you :up-to 2 :hidden) (move c :to hand)"),
+    ];
+    let kept = [
+        t("(search c you library land 1) (move c :to hand)"),
+        t("(search-any c you 1) (move c :to hand)"),
+        t("(target o (opponents)) (search-any-of c you o 1) (exile c)"),
+        t("(search c you graveyard creature 1) (move c :to hand)"),
+        t("(choose c (cards-in you library) :by you :up-to 1) (move c :to hand)"),
+    ];
+    probes(
+        &refused.iter().map(|b| (b.as_str(), "701.23d")).collect::<Vec<_>>(),
+        &kept.iter().map(String::as_str).collect::<Vec<_>>(),
+    );
+}
+
 /// Abilities the capability gate refuses as the card database loads: a spell text for an alternative
 /// cost the card doesn't have (20), a timing option on a mana ability or a turn limit on a triggered
 /// mana ability (23), a permanent card's own cost change or "can't be countered" off the stack (25),
