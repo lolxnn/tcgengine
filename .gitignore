@@ -10,6 +10,8 @@
 .DS_Store
 # Python bytecode caches.
 __pycache__/
+# Git worktrees Claude Code creates for isolated agents (each a checkout of its own).
+/.claude/worktrees/
 
 # Bug reports from the simulator (web/vite.config.ts); handled ones move to reports/done/.
 /reports/
