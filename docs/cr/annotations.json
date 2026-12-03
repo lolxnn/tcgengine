@@ -4932,9 +4932,11 @@
     {
       "rule": "704.5b",
       "status": "implemented",
-      "reasoning": "Drawing from an empty library loses at the next SBA check.",
+      "reasoning": "Drawing from an empty library sets a per-player flag; every state-based-action check (Frame::Sba) reads it and then clears it, whether or not the loss happened, so a loss replaced (If you would lose the game, instead) or forbidden (can't lose the game) isn't found again by a later check without a new draw.",
       "code": [
-        "crates/tcg-kernel/src/frames"
+        "crates/tcg-kernel/src/frames",
+        "crates/tcg-kernel/src/frames/mod.rs",
+        "crates/tcg-kernel/src/state/access.rs"
       ],
       "tags": [
         "k1"

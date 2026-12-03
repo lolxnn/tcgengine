@@ -155,6 +155,15 @@ impl State {
         }
     }
 
+    /// 704.5b: a state-based-action check happened, so no player has attempted a draw from an
+    /// empty library since the last check (whether or not the check made one lose: a replacement
+    /// or a "can't lose the game" effect leaves nothing for a later check to find).
+    pub(crate) fn sba_checked(&mut self) {
+        for p in &mut self.core.players {
+            p.drew_from_empty = false;
+        }
+    }
+
     /// 500.8: the phases added after the phase that ended, in the order they were created.
     pub(crate) fn take_added_phases(&mut self) -> Vec<Vec<(tcg_ir::PhaseName, u32)>> {
         core::mem::take(&mut self.core.added_phases)

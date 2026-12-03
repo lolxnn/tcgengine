@@ -1155,7 +1155,6 @@ impl State {
             Event::LoseGame { player, reason } => {
                 let p = &mut self.core.players[player.0 as usize];
                 p.lost = Some(*reason);
-                p.drew_from_empty = false; // K4 (Forbid on losing) needs a per-check reset here.
             }
             Event::GameOver { outcome } => self.core.outcome = Some(*outcome),
             Event::PlayerLeft { player } => {

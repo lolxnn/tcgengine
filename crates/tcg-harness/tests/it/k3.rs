@@ -1,7 +1,7 @@
 //! K3 exit scenarios (v0.5 §9.5, Q20): the projection, legality, costs, `Forbid`, first strike.
 //! Expected results are the stress catalog's traces, confirmed by rulings.
 
-use tcg_harness::{Driver, P0, P1, Spec, scenario};
+use tcg_harness::{Driver, P0, P1, P2, Spec, scenario, scenario_n, scenario_start_n};
 use tcg_ir::CardType;
 use tcg_kernel::*;
 
@@ -169,6 +169,55 @@ fn platinum_angel_prevents_losing_and_flies() {
     d.answer(Response::Attack { attacker: angel, defender: P1 });
     d.pass_until(|g| g.step() == Some(Step::EndOfCombat));
     assert_eq!(d.game.life(P1), 16, "unblocked: the Bear had no legal block");
+}
+
+/// 704.5b counts the draws from an empty library since the last check only: one made while the
+/// player couldn't lose isn't found again by a later check (three players, so the game goes on).
+/// CR: 704.5b, 704.3, 104.3c, 103.8c
+#[test]
+fn an_empty_library_draw_under_platinum_angel_isnt_found_again_later() {
+    let lost = |d: &Driver, p: PlayerId| d.game.view(Audience::Omniscient).players[p.0 as usize].lost;
+    // 103.8c: no one skips their first draw; P0 draws from an empty library under the Angel.
+    let mut d = scenario_n(
+        vec![
+            Spec {
+                battlefield: vec!["Platinum Angel", "Island"],
+                hand: vec!["Unsummon"],
+                library: Some(vec![]),
+                ..Spec::default()
+            },
+            Spec::default(),
+            Spec::default(),
+        ],
+        Options::default(),
+    );
+    assert_eq!((d.game.turn_number(), lost(&d, P0)), (1, false), "the Angel stops the loss");
+    // The Angel leaves; P0 draws nothing more: the earlier draw doesn't make P0 lose.
+    let angel = d.find(P0, "Platinum Angel", true);
+    d.cast(P0, "Unsummon", &[TargetChoice::Object(angel)], vec![]);
+    d.pass_until(|g| g.stack_len() == 0);
+    assert!(!d.game.view(Audience::Omniscient).battlefield.iter().any(|o| o.id == angel), "the Angel left");
+    d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::End));
+    assert!(!lost(&d, P0), "no draw since the Angel left: checks at many priorities find nothing");
+    // P0's next draw step, unprotected: P0 loses at the next check; the others play on.
+    d.pass_until(|g| g.turn_number() == 4 && g.step() == Some(Step::PrecombatMain));
+    assert!(lost(&d, P0), "a new draw from the empty library");
+    assert!(!lost(&d, P1) && !lost(&d, P2));
+    assert_eq!(d.game.outcome(), None);
+}
+
+/// CR: 704.5b, 104.3c, 103.8c
+#[test]
+fn an_empty_library_draw_loses_at_the_next_check_with_three_players() {
+    let mut d = scenario_start_n(
+        vec![Spec { library: Some(vec![]), ..Spec::default() }, Spec::default(), Spec::default()],
+        Options::default(),
+    );
+    d.pass_until(|g| g.view(Audience::Omniscient).players[0].lost);
+    assert_eq!(d.game.turn_number(), 1, "lost at the check after the first draw step's draw");
+    let v = d.game.view(Audience::Omniscient);
+    assert!(!v.players[1].lost && !v.players[2].lost);
+    assert_eq!(d.game.outcome(), None);
 }
 
 /// CR: 510.4, 702.7b

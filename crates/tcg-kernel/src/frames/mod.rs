@@ -266,28 +266,34 @@ impl Game {
                 };
                 Next::Ask(Frame::Legend { from }, controller, kind)
             }
-            Frame::Sba { proposed } => match self.sba_events() {
-                // 603.8: with no state-based action left, state triggers. 704.3: also when the
-                // last pass performed none of the actions it found (each replaced or forbidden
-                // into nothing: a creature that can't be destroyed with lethal damage): the check
-                // is complete, not repeated forever (found by the step-6 invariant 2b).
-                events if events.is_empty() || proposed == Some(self.state.log().len()) => {
-                    self.sba_done();
-                    match self.state_triggers() {
-                        t if t.is_empty() => Next::Pop,
-                        t => Next::Then(propose(Cause::Procedure, t)),
+            Frame::Sba { proposed } => {
+                // 704.5b: this check sees the draws from an empty library made since the last one,
+                // and only those (a loss replaced or forbidden now isn't found again later).
+                let events = self.sba_events();
+                self.state.sba_checked();
+                match events {
+                    // 603.8: with no state-based action left, state triggers. 704.3: also when the
+                    // last pass performed none of the actions it found (each replaced or forbidden
+                    // into nothing: a creature that can't be destroyed with lethal damage): the
+                    // check is complete, not repeated forever (found by the step-6 invariant 2b).
+                    events if events.is_empty() || proposed == Some(self.state.log().len()) => {
+                        self.sba_done();
+                        match self.state_triggers() {
+                            t if t.is_empty() => Next::Pop,
+                            t => Next::Then(propose(Cause::Procedure, t)),
+                        }
+                    }
+                    events => {
+                        // Checked mode (step 6, 2b): 704.3 repeats the check only after actions
+                        // were performed.
+                        self.sba_pass(&events);
+                        Next::Call(
+                            Frame::Sba { proposed: Some(self.state.log().len()) },
+                            Frame::Propose(Box::new(ProposeFrame::mixed(events, None))),
+                        )
                     }
                 }
-                events => {
-                    // Checked mode (step 6, 2b): 704.3 repeats the check only after actions were
-                    // performed.
-                    self.sba_pass(&events);
-                    Next::Call(
-                        Frame::Sba { proposed: Some(self.state.log().len()) },
-                        Frame::Propose(Box::new(ProposeFrame::mixed(events, None))),
-                    )
-                }
-            },
+            }
             Frame::AttackOptions { declared, at, exert } => self.attack_options(declared, at, exert),
             Frame::AttackTax { declared, at, exert } => {
                 if self.last_pay.take() == Some(true) {
