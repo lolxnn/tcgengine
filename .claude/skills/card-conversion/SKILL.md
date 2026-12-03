@@ -613,6 +613,8 @@ tokens and often hundreds of commands per card).
      Human Soldier / Warrior Ally / Warrior / Human Warrior gives 3, the form 4): blocked
      (`prose/most-creatures-sharing-a-creature-type`).
    - Protection is a modification, not a keyword: `(lose-ability protection)` removes nothing.
+   - A condition judged only as the event happens ("attacks with X and another …", "during your untap
+     step"): `:when COND` on the pattern; `:if` is rechecked on resolution (603.4).
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
      more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet

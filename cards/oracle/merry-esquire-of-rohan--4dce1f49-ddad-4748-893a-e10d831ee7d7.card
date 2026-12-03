@@ -11,8 +11,8 @@
   (static :if (exists (permanents (and (subtype equipment) (attached-to this))))
     (affect this (add-ability (keyword first-strike))))
   ; Whenever you attack with Merry and another legendary creature, draw a card.
-  ; (Judged as the attackers are declared, in the pattern, not again on resolution; the other
-  ; creature may attack another player, planeswalker or battle: ruling 2023-06-16.)
-  (triggered (attacks _
-      (is (when (exists (permanents (and creature (supertype legendary) attacking other))) this)))
+  ; (Judged as the attackers are declared, not again on resolution; the other creature may attack
+  ; another player, planeswalker or battle: ruling 2023-06-16.)
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and creature (supertype legendary) attacking other))))
     (draw you 1)))

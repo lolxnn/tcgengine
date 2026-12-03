@@ -753,14 +753,15 @@
 ; exiles it instead of putting it into their graveyard" and "When this card is exiled this way,
 ; its owner may cast it by paying [cost] rather than paying its mana cost. If that player doesn't,
 ; they put this card into their graveyard." (Still a discard: 701.9a. "Exiled this way": the trigger
-; is created by the replacement, so a card another effect exiled doesn't have it.)
-(defkeyword madness ((c mana))
+; is created by the replacement, so a card another effect exiled doesn't have it.) Any cost:
+; (keyword madness {1}{R}), (keyword madness (cost {2}{B} (pay-life 8))).
+(defkeyword madness ((c cost))
   (static :zone hand
     (replace (discarded h (is this) :to graveyard)
       (instead
         (as e (move h :to exile))
         (for-each x e
-          (reflexive (may :by you (cast-paying x (cost (mana c))))
+          (reflexive (may :by you (cast-paying x (cost (given c))))
             (if (holds x (in-zone exile)) (move x :to graveyard))))))))
 
 ; 702.88a Rebound: "If you cast this spell from your hand, exile it as it resolves. At the

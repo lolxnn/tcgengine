@@ -919,6 +919,11 @@ pub(super) fn pattern_used(pat: &Sx, p: &EventPattern, at: PatternUse) -> Result
     use PatternUse as U;
     use tcg_ir::{EventKind as K, PatCause as C};
     let head = pat.head().unwrap_or("this pattern");
+    // `:when` is judged as the event happens: only where an ability triggers. A count matches the
+    // turn's history now, when COND would read the present, not the event's moment.
+    if p.when.is_some() && matches!(at, U::Replace | U::Forbid | U::Count) {
+        return err(pat, "`:when` is read only where an ability triggers (603.2); use the pattern's PRED or `:if`");
+    }
     match at {
         U::Replace | U::Forbid => {
             // 614.1, 101.2: the events the replacement step proposes and matches.

@@ -1,0 +1,21 @@
+(card "Shadowgrange Archfiend"
+  (oracle-id "8f3705ff-e8e5-48e7-ab68-df6849d78867")
+  (cost {6}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 8 4)
+  ; When this creature enters, each opponent sacrifices a creature with the greatest power among creatures they control. You gain life equal to the greatest power among creatures sacrificed this way.
+  ; (Each opponent chooses among their tied creatures: ruling. The powers are read as the creatures
+  ; last existed on the battlefield, 608.2h.)
+  (triggered (enters _ (is this))
+    (as kept
+      (for-each p (opponents)
+        (choose c
+          (permanents (and creature (controlled-by p)
+              (power = (max-over d (permanents (and creature (controlled-by p))) (power d)))))
+          :by p)
+        (yield c)))
+    (sacrifice kept)
+    (gain-life you (max-over q kept (power q))))
+  ; Madness—{2}{B}, Pay 8 life.
+  (keyword madness (cost {2}{B} (pay-life 8))))

@@ -546,6 +546,7 @@ impl Walk for EventPattern {
         self.phase.walk(p);
         self.state.walk(p);
         self.by.walk(p);
+        self.when.walk(p);
     }
 }
 

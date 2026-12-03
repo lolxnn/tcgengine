@@ -2368,237 +2368,241 @@ Objects: these permanents untap during each other player's untap step too, with 
 
 Compiled in `crates/tcg-lang/src/compile/patterns.rs` (`fn pattern`).
 
+`(PATTERN … [:when COND])`
+
+Every event pattern takes `:when COND`: a condition judged as the event happens, when the trigger event is checked (603.2), with the pattern's names bound, and never again: the ability triggers if COND holds then, and resolves whether or not it still does. A trigger's `:if` is an intervening "if", checked as the event happens and again on resolution (603.4). "Whenever you attack with this and another legendary creature" is `(attacks _ (is this) :when (exists (permanents (and creature (supertype legendary) attacking other))))`; "during your untap step" is `:when (and (your-turn) (during untap))`. Triggered, delayed triggered abilities and trigger modifiers only: a replacement, a prohibition or a count of past events refuses it.
+
 ### `activates`
 
-`(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty] [:exhaust] [:power-up])`
+`(activates NAME [:by PLAYERS] [:activator P] [:source (S PRED)] [:loyalty] [:exhaust] [:power-up] [:when COND])`
 
 An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i): "copy that ability". Only abilities that use the stack: a mana ability never matches (605.3a), so "that isn't a mana ability" is said by writing nothing. `:by`: only when the player activating it is among PLAYERS; `:activator` binds that player as P. `:source`: its source is a permanent matching PRED (109.2: "an ability of an artifact" is a permanent's, never a card's in a hand or a graveyard, as cycling, ninjutsu or unearth are), read as it last existed (one sacrificed to activate it), bound as S. `:loyalty`: only loyalty abilities (606.3); `:exhaust`: only exhaust abilities (702.177a: "whenever you activate an exhaust ability"); `:power-up`: only power-up abilities (702.193a); one of these flags at most, written last. Triggers only, and not counted (`this-turn` …, `:nth`): an ability that has resolved no longer matches.
 
 ### `acts`
 
-`(acts [[NAME] PLAYERS] :action ACTION)`
+`(acts [[NAME] PLAYERS] :action ACTION [:when COND])`
 
 A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only.
 
 ### `adds-mana`
 
-`(adds-mana [[NAME] PLAYERS] [:amount N] [:tapped-for-mana])`
+`(adds-mana [[NAME] PLAYERS] [:amount N] [:tapped-for-mana] [:when COND])`
 
 Mana is added to the pool of a player among PLAYERS (any player if left out): NAME is that player, N the amount of that one event. `:tapped-for-mana`: only mana a permanent tapped for mana produces, not a triggered mana ability's (106.12, 106.12b).
 
 ### `attacks`
 
-`(attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers] [:alone])`
+`(attacks NAME [PRED] [:defender (P PLAYERS)] [:or-planeswalkers] [:alone] [:when COND])`
 
 A creature matching PRED is declared as an attacker, bound as NAME: once for each attacker, never for a creature put onto the battlefield attacking (508.1, 508.3a). `:defender`: only one attacking a player among PLAYERS, bound as P; `:or-planeswalkers` (read only with `:defender`) counts an attack on a planeswalker that player controls too. Under `one-or-more` with `:defender` it triggers once for each player attacked (508.3b). `:alone`: it is the only creature declared as an attacker (506.5), in a triggered or delayed triggered ability only. Triggers only.
 
 ### `becomes-blocked`
 
-`(becomes-blocked NAME [PRED])`
+`(becomes-blocked NAME [PRED] [:when COND])`
 
 An attacking creature matching PRED becomes blocked, bound as NAME: once each combat, however many creatures block it (509.3c). Triggers only.
 
 ### `becomes-plotted`
 
-`(becomes-plotted NAME [PRED])`
+`(becomes-plotted NAME [PRED] [:when COND])`
 
 A card matching PRED becomes plotted, by the plot action or by an effect (702.170a, 702.170c); NAME is the card in exile. Triggers only.
 
 ### `becomes-tapped`
 
-`(becomes-tapped NAME [PRED] [:for-mana] [:by (P PLAYERS)])`
+`(becomes-tapped NAME [PRED] [:for-mana] [:by (P PLAYERS)] [:when COND])`
 
 A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12). `:by` (with `:for-mana` only): only tapped by a player among PLAYERS, bound as P: the one who activated the ability, its controller then (602.2). Triggers only.
 
 ### `becomes-target`
 
-`(becomes-target NAME [PRED] [:by (S PRED)])`
+`(becomes-target NAME [PRED] [:by (S PRED)] [:when COND])`
 
 An object matching PRED becomes a target of a spell or ability (115.1), when its targets are chosen or changed: NAME is the object, and `:by` requires that spell or ability to match and binds it as S. A player becoming a target doesn't match. Triggers only.
 
 ### `blocked-by`
 
-`(blocked-by NAME [PRED] [:blocker (B PRED)])`
+`(blocked-by NAME [PRED] [:blocker (B PRED)] [:when COND])`
 
 The attacking creature NAME, matching PRED, becomes blocked by a creature: once for each creature declared as a blocker for it, bound as B when `:blocker` is given and its PRED matches (509.3d). Triggers only.
 
 ### `blocks`
 
-`(blocks NAME [PRED] [:attacker (A PRED)])`
+`(blocks NAME [PRED] [:attacker (A PRED)] [:when COND])`
 
 A creature matching PRED is declared as a blocker, bound as NAME: once each combat, however many creatures it blocks (509.3a). With `:attacker`, once for each attacker matching that PRED it blocks, bound as A (509.3b). Triggers only.
 
 ### `casts`
 
-`(casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE])`
+`(casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE] [:when COND])`
 
 A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later; `:from`: only when it was cast from that zone (601.2a). Triggers only.
 
 ### `copies`
 
-`(copies NAME [PRED] [:by PLAYERS] [:copier P])`
+`(copies NAME [PRED] [:by PLAYERS] [:copier P] [:when COND])`
 
 A copy of a spell matching PRED is put on the stack, bound as NAME, the copy (707.10; a copy isn't cast, so `casts` doesn't see it). `:by`: only when the player who controls the copy, who copied it, is among PLAYERS; `:copier` binds that player as P. A copied ability isn't a spell and never matches. "Whenever you cast or copy …" (magecraft) is two triggered abilities, `casts` and `copies`. Triggers only.
 
 ### `counters-put`
 
-`(counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N])`
+`(counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N] [:when COND])`
 
 Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. Under `replace`, an object entering is matched as the permanent it will be: "a permanent" is `(in-zone battlefield)` (614.12). `:kind`: only counters of that kind. `:by`: only put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's controller for damage (120.3), the controller of a permanent that enters with them (122.6a).
 
 ### `counters-removed`
 
-`(counters-removed NAME [PRED] [:kind KIND] [:amount N] [:last])`
+`(counters-removed NAME [PRED] [:kind KIND] [:amount N] [:last] [:when COND])`
 
 Counters are removed from an object matching PRED, in any zone (122.1): NAME is the object, N the number removed in that one event. `:kind`: only counters of that kind; `:last`: only a removal that left none of that kind on it ("when the last time counter is removed", 702.62a). Triggers only.
 
 ### `cycles`
 
-`(cycles NAME [PRED])`
+`(cycles NAME [PRED] [:when COND])`
 
 A card matching PRED is cycled: discarded from a hand to pay a cycling cost (702.29c); NAME is the card where it ended up. "Cycles or discards" is `discarded` alone, which matches a cycled card once (702.29d).
 
 ### `dealt-damage`
 
-`(dealt-damage [:source (S PRED)] [:to-player (P PLAYERS)] [:to-object (O PRED)] [:amount N] [:combat] [:noncombat])`
+`(dealt-damage [:source (S PRED)] [:to-player (P PLAYERS)] [:to-object (O PRED)] [:amount N] [:combat] [:noncombat] [:when COND])`
 
 Damage is dealt (120.1): one event for each source and each player or permanent it damages; N is that event's amount. `:source`: the source matches and is bound as S. `:to-player`: damage to a player among PLAYERS, bound as P; `:to-object`: damage to a permanent matching PRED, bound as O; with both, either; with neither, any damage. `:combat`: only combat damage (120.2a); `:noncombat`: only other damage (120.2b). Under `replace` and `prevent` it is damage that would be dealt (615.1).
 
 ### `destroyed`
 
-`(destroyed NAME [PRED])`
+`(destroyed NAME [PRED] [:when COND])`
 
 A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the event regeneration replaces (701.19a): in a `replace`, a destruction that can't be regenerated never matches (701.19c); as a trigger and in a `forbid` ("can't be destroyed") it matches every destruction.
 
 ### `dies`
 
-`(dies NAME [PRED])`
+`(dies NAME [PRED] [:when COND])`
 
 A permanent matching PRED is put into a graveyard from the battlefield (700.4), creature or not: "a creature dies" is `(dies x creature)`, "this creature dies" `(dies x (is this))`. NAME and PRED are the permanent as it last existed on the battlefield (603.10a).
 
 ### `discarded`
 
-`(discarded NAME [PRED] [:effect] [:to ZONE])`
+`(discarded NAME [PRED] [:effect] [:to ZONE] [:when COND])`
 
 A card matching PRED is discarded from a hand, by an effect, to pay a cost (cycling included) or down to the maximum hand size (514.1), wherever it goes (701.9a; a madness card goes to exile, 702.35a). `:effect`: only a discard an effect causes, "if an effect causes you to discard a card" (Library of Leng's ruling: not one that pays a cost). `:to`: only when it goes to that zone. NAME is the card in the zone it went to; under `replace`, the card still in hand.
 
 ### `door-unlocked`
 
-`(door-unlocked NAME [PRED])`
+`(door-unlocked NAME [PRED] [:when COND])`
 
 Written in a half of a Room: that half's door is unlocked, as the Room enters or later (709.5h); NAME is the Room and PRED must match it ("when you unlock this door" is `(door-unlocked x (is this))`). Triggers only.
 
 ### `draws`
 
-`(draws [[NAME] PLAYERS])`
+`(draws [[NAME] PLAYERS] [:when COND])`
 
 A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each draw that would happen (121.6).
 
 ### `enters`
 
-`(enters NAME [PRED] [:from ZONE] [:under (P PLAYERS)])`
+`(enters NAME [PRED] [:from ZONE] [:under (P PLAYERS)] [:when COND])`
 
 A permanent matching PRED enters the battlefield (from ZONE, when given); NAME and PRED are the permanent it became, tokens included (603.6a). Under `replace` it is the object about to enter, with the characteristics it would have on the battlefield (614.12). `:under`: only under the control of a player among PLAYERS, bound as P: "that player" of "a land an opponent controls enters", whoever controls the permanent later (603.10). `:under` isn't usable under `replace` or `forbid`.
 
 ### `gains-control`
 
-`(gains-control NAME [PRED])`
+`(gains-control NAME [PRED] [:when COND])`
 
 A permanent already on the battlefield comes under another player's control; NAME is the permanent and PRED reads it under its new controller ("you gain control of" is `(controlled-by you)` in PRED). Raised once for each permanent whose controller changed. Triggers only.
 
 ### `gains-life`
 
-`(gains-life [[NAME] PLAYERS] [:amount N])`
+`(gains-life [[NAME] PLAYERS] [:amount N] [:when COND])`
 
 A player among PLAYERS (any player if left out) gains life: NAME is that player, N the life gained in that one event. Matches as a trigger (119.9) and as a replacement of life that would be gained (119.10).
 
 ### `loses-control`
 
-`(loses-control NAME [PRED] [:by PLAYERS])`
+`(loses-control NAME [PRED] [:by PLAYERS] [:when COND])`
 
 A permanent's controller changes away from a player among PLAYERS (any player if left out); NAME is the permanent and PRED reads it after the change. Triggers only.
 
 ### `loses-game`
 
-`(loses-game [[NAME] PLAYERS])`
+`(loses-game [[NAME] PLAYERS] [:when COND])`
 
 A player among PLAYERS (any player if left out) loses the game (104.3); NAME is that player. Under `forbid`, those players can't lose the game.
 
 ### `loses-life`
 
-`(loses-life [[NAME] PLAYERS] [:amount N])`
+`(loses-life [[NAME] PLAYERS] [:amount N] [:when COND])`
 
 A player among PLAYERS (any player if left out) loses life: NAME is that player, N the life lost in that one event (119.3). Damage dealt to a player is also a loss of that much life (120.3a).
 
 ### `moves`
 
-`(moves NAME [PRED] [:from ZONE] [:to ZONE] [:resolves])`
+`(moves NAME [PRED] [:from ZONE] [:to ZONE] [:resolves] [:when COND])`
 
 An object matching PRED changes zones (603.6), from and to the zones named (either left out: any zone); it is bound as NAME. Leaving the battlefield, NAME and PRED are the permanent as it last existed there (603.10a), and with no `:to` a permanent leaving the game with its owner matches too (603.6c); from any other zone they are the object it became in the new zone. `:resolves`: only a spell put there as the last step of its own resolution (608.2n). Under `replace`, NAME is the object that would move.
 
 ### `not-blocked`
 
-`(not-blocked NAME [PRED])`
+`(not-blocked NAME [PRED] [:when COND])`
 
 "Attacks and isn't blocked": as blockers are declared, no creature is declared as a blocker for the attacking creature NAME, matching PRED, so it becomes an unblocked creature (509.1h). Triggers only.
 
 ### `performs`
 
-`(performs NAME [PRED] :action ACTION)`
+`(performs NAME [PRED] :action ACTION [:when COND])`
 
 An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action` statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the object. Triggers only. `:action resolve`: a spell resolves (608.2, after 608.2b's check; 608.3), performed by the spell, its controller the player: "the first time a spell you control with this name has resolved this game" is `(= (this-game (performs x (and (same-name-as this) (controlled-by you)) :action resolve)) 1)` as it resolves.
 
 ### `player-counters-put`
 
-`(player-counters-put [[NAME] PLAYERS] [:by PLAYERS] [:kind KIND] [:amount N])`
+`(player-counters-put [[NAME] PLAYERS] [:by PLAYERS] [:kind KIND] [:amount N] [:when COND])`
 
 Counters are put on a player among PLAYERS (122.1; "you get {E}", 107.14): NAME is that player, N the number put in that one event. `:kind`: only counters of that kind. Under `replace`, "if you would get one or more {E}" (614.1a). `:by`: only put by a player among those.
 
 ### `sacrificed`
 
-`(sacrificed NAME [PRED])`
+`(sacrificed NAME [PRED] [:when COND])`
 
 A permanent matching PRED is sacrificed, as a cost or by an effect (701.21a). NAME and PRED are the permanent as it last existed on the battlefield (603.10a), so "you sacrifice" is `(controlled-by you)` in PRED. Wherever the permanent goes: a sacrifice a replacement effect exiles instead is still a sacrifice. Not usable under `replace` or `forbid` (the cause isn't checked there).
 
 ### `state`
 
-`(state COND)`
+`(state COND [:when COND])`
 
 A state trigger: the ability triggers as soon as the condition COND is true, and not again while it is waiting to go on the stack or is on it (603.8). Only a triggered ability's, on the battlefield, with no trigger option; it binds nothing.
 
 ### `step-begins`
 
-`(step-begins STEP [:of PLAYERS] [:in PHASE])`
+`(step-begins STEP [:of PLAYERS] [:in PHASE] [:when COND])`
 
 The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `:of PLAYERS`: only in the turn of a player among PLAYERS ("your upkeep" is `upkeep :of you`); left out, in each player's turn. `:in PHASE`: only in that added phase ("at the beginning of that combat"), bound by `as` from `additional-phases` (500.8); not in a count (`this-turn` …), which doesn't keep the phase. Triggers only.
 
 ### `tokens-created`
 
-`(tokens-created [[NAME] PLAYERS] [:amount N])`
+`(tokens-created [[NAME] PLAYERS] [:amount N] [:when COND])`
 
 Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out): NAME is that player, N the number of tokens of that one event.
 
 ### `turned-face-up`
 
-`(turned-face-up NAME [PRED])`
+`(turned-face-up NAME [PRED] [:when COND])`
 
 A face-down permanent matching PRED is turned face up, bound as NAME (708.8); "when this is turned face up" is `(turned-face-up x (is this))`. Triggers only.
 
 ### `unattached`
 
-`(unattached NAME [PRED] [:host (H PRED)])`
+`(unattached NAME [PRED] [:host (H PRED)] [:when COND])`
 
 An Aura, Equipment or Fortification matching PRED stops being attached to a permanent: it is unattached, attached to something else, or leaves the battlefield while attached (701.3d). NAME is the attachment and H the permanent it was attached to, both read as they were before. Triggers only.
 
 ### `untaps`
 
-`(untaps NAME [PRED] [:untap-step | :untap-step-of PLAYERS])`
+`(untaps NAME [PRED] [:untap-step | :untap-step-of PLAYERS] [:when COND])`
 
 A permanent matching PRED untaps, bound as NAME. `:untap-step` is for `forbid` and `replace`: only the untapping of the untap step of the permanent's controller (502.3: "doesn't untap during its controller's untap step"); `:untap-step-of`, of the untap step of one of PLAYERS, whoever controls it ("creatures don't untap during target player's next untap step"; an exerted creature, 701.43a, under another player's control again, untaps in theirs). A trigger reads neither: they are refused there.
 
 ### `wins-game`
 
-`(wins-game [[NAME] PLAYERS])`
+`(wins-game [[NAME] PLAYERS] [:when COND])`
 
 For `forbid` only: the players among PLAYERS (every player if left out) can't win the game (104.2b, 101.2). No trigger matches it: a card with a trigger on it is refused.
 
@@ -3222,9 +3226,9 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 ### `madness`
 
-`(keyword madness MANA)`
+`(keyword madness COST)`
 
-702.35a Madness [cost]: "If a player would discard this card, that player discards it, but exiles it instead of putting it into their graveyard" and "When this card is exiled this way, its owner may cast it by paying [cost] rather than paying its mana cost. If that player doesn't, they put this card into their graveyard." (Still a discard: 701.9a. "Exiled this way": the trigger is created by the replacement, so a card another effect exiled doesn't have it.)
+702.35a Madness [cost]: "If a player would discard this card, that player discards it, but exiles it instead of putting it into their graveyard" and "When this card is exiled this way, its owner may cast it by paying [cost] rather than paying its mana cost. If that player doesn't, they put this card into their graveyard." (Still a discard: 701.9a. "Exiled this way": the trigger is created by the replacement, so a card another effect exiled doesn't have it.) Any cost: (keyword madness {1}{R}), (keyword madness (cost {2}{B} (pay-life 8))).
 
 ### `megamorph`
 

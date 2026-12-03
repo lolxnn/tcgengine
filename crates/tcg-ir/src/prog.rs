@@ -1777,6 +1777,10 @@ pub struct EventPattern {
     pub state: Option<Expr>,
     /// `PutCounters`, `PutPlayerCounters`: who puts them (122.6).
     pub by: Option<alloc::boxed::Box<Expr>>,
+    /// `:when COND`: a condition judged as the event happens, with the pattern's names bound, and
+    /// never again (unlike a trigger's intervening "if", 603.4). Triggers only.
+    #[canon(added)]
+    pub when: Option<alloc::boxed::Box<Expr>>,
 }
 
 impl EventPattern {
@@ -1801,6 +1805,7 @@ impl EventPattern {
             action: None,
             state: None,
             by: None,
+            when: None,
         }
     }
 }

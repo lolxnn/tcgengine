@@ -7,6 +7,15 @@ pub(super) fn head_is(x: &Sx, h: &str) -> bool {
     x.head() == Some(h)
 }
 
+//: (PATTERN … [:when COND])
+//: Every event pattern takes `:when COND`: a condition judged as the event happens, when the
+//: trigger event is checked (603.2), with the pattern's names bound, and never again: the ability
+//: triggers if COND holds then, and resolves whether or not it still does. A trigger's `:if` is an
+//: intervening "if", checked as the event happens and again on resolution (603.4). "Whenever you
+//: attack with this and another legendary creature" is `(attacks _ (is this) :when (exists
+//: (permanents (and creature (supertype legendary) attacking other))))`; "during your untap step"
+//: is `:when (and (your-turn) (during untap))`. Triggered, delayed triggered abilities and trigger
+//: modifiers only: a replacement, a prohibition or a count of past events refuses it.
 /// An event pattern (ir-v2 §9). Names it binds are visible to the rest of the rule. Positional
 /// arguments: `(draws [NAME] PLAYERS)`, `(moves NAME [PRED] :from Z :to Z)`,
 /// `(dealt-damage [:source (NAME PRED)] [:to-player (NAME PLAYERS)] [:to-object (NAME PRED)] [:amount NAME])`.
@@ -592,6 +601,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
         other => return err(x, format!("unknown event pattern `{other}`")),
     };
+    // `:when COND`, the option every pattern takes (documented above `fn pattern`): compiled after
+    // the pattern's own names are bound, so COND can read them.
+    let mut p = p;
+    if let Some(c) = named.get("when").copied().flatten() {
+        if p.kind == EventKind::State {
+            return err(c, "`state` takes no `:when`: its COND is the condition (603.8)");
+        }
+        let (e, t) = expr(c, cx)?;
+        expect(c, t, &[Ty::Bool], "a condition")?;
+        p.when = Some(Box::new(e));
+    }
     // An option no pattern form read is an error: `(step-begins upkeep :player you)` compiled and
     // triggered in every upkeep (the option is `:of`; two cards had it).
     named.finish(x)?;

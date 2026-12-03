@@ -40,6 +40,7 @@ mod k8_multiplayer;
 mod k9_cards;
 mod k9_pieces;
 mod k9_pieces_2;
+mod lang_when;
 mod m12;
 mod m1_constructs;
 mod normal_form;

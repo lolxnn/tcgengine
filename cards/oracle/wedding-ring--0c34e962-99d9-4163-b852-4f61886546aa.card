@@ -10,13 +10,13 @@
     (create-token-copy this :under p))
   ; Whenever an opponent who controls an artifact named Wedding Ring draws a card during their turn, you draw a card.
   ; (Judged as the card is drawn: the active player, if that's an opponent with such an artifact.)
-  (triggered (draws (when (and (not (your-turn))
-          (exists (permanents (and artifact (name "Wedding Ring") (controlled-by (active-player))))))
-        (active-player)))
+  (triggered (draws (active-player)
+      :when (and (not (your-turn))
+        (exists (permanents (and artifact (name "Wedding Ring") (controlled-by (active-player)))))))
     (draw you 1))
   ; Whenever an opponent who controls an artifact named Wedding Ring gains life during their turn, you gain that much life.
-  (triggered (gains-life (when (and (not (your-turn))
-          (exists (permanents (and artifact (name "Wedding Ring") (controlled-by (active-player))))))
-        (active-player))
-      :amount n)
+  (triggered (gains-life (active-player)
+      :amount n
+      :when (and (not (your-turn))
+        (exists (permanents (and artifact (name "Wedding Ring") (controlled-by (active-player)))))))
     (gain-life you n)))

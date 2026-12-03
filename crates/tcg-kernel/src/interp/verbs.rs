@@ -1095,6 +1095,14 @@ impl Game {
                 // A mana part given by an expression (a keyword's cost parameter) is fixed now,
                 // into the cost's mana (601.2f).
                 let mut cost = cost.clone();
+                // A whole cost given by a keyword's cost parameter (702.35a madness—[cost]): its
+                // mana and parts (its bindings are its own definition's, not this program's).
+                if let [tcg_ir::CostPart::Given(e)] = cost.parts.as_slice() {
+                    cost = match ev(self, e) {
+                        Value::Cost(c) => tcg_ir::Cost { mana: c.mana, parts: tcg_ir::unbound(&c.parts) },
+                        _ => tcg_ir::Cost::default(),
+                    };
+                }
                 let mut mana = cost.mana.unwrap_or_default();
                 cost.parts.retain(|part| match part {
                     tcg_ir::CostPart::Mana(e) => match ev(self, e) {

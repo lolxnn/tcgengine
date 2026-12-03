@@ -1032,8 +1032,23 @@ impl Game {
         })
     }
 
-    /// Match a pattern against an applied event, binding its names into `env`.
+    /// Match a pattern against an applied event, binding its names into `env`; then its `:when`
+    /// condition, judged now, as the event happens (603.2), with those names bound.
     pub(crate) fn trigger_matches(
+        &self,
+        p: &EventPattern,
+        ctx: Ctx,
+        env: &mut Vec<Value>,
+        cause: Cause,
+        e: &Event,
+        seen: Seen,
+    ) -> bool {
+        self.event_matches(p, ctx, env, cause, e, seen)
+            && p.when.as_ref().is_none_or(|c| self.eval(ctx, env, c).truthy())
+    }
+
+    /// The event part of `trigger_matches`: kind, participants, predicates.
+    fn event_matches(
         &self,
         p: &EventPattern,
         ctx: Ctx,

@@ -20,7 +20,9 @@ template with its options; the rest is what it means, with its rules in parenthe
         "destroy" => …
 
 An arm naming several forms (`"a" | "b" =>`) has one doc block per form, each starting with that
-form's shape. The checked-in reference holds only what comes from the compiler, so it changes
+form's shape. Options every form of a family takes are documented once, in a `//:` block above
+the family's function (before its `///` comment), shaped `(PATTERN … [:when COND])`: what follows
+`…` is added to the shape of each form of the family, so every use is checked against it. The checked-in reference holds only what comes from the compiler, so it changes
 only when the language does; card counts and examples are read from cards/oracle when a form is
 looked up.
 """
@@ -123,10 +125,45 @@ def parse(path):
     return arms
 
 
+def family_doc(path, fn):
+    """The options every form of a family takes: the `//:` block above the family's function (past
+    its `///` comment), as (shape, text, options), where options is what the shape adds after `…`
+    (`(PATTERN … [:when COND])` gives `[:when COND]`); None when there is no such block."""
+    lines = open(path, encoding='utf-8').read().split('\n')
+    for i, line in enumerate(lines):
+        f = FN.match(line)
+        if not f or f.group(1) != fn:
+            continue
+        j = i - 1
+        while j >= 0 and (lines[j].strip().startswith('///') or lines[j].strip().startswith('#[')):
+            j -= 1
+        doc = []
+        while j >= 0 and lines[j].strip().startswith('//:'):
+            doc.append(lines[j].strip()[3:].strip())
+            j -= 1
+        if not doc:
+            return None
+        shape, text = shape_and_text(list(reversed(doc)))
+        m = re.match(r'\([A-Z]+ … (.*)\)$', shape or '')
+        return (shape, text, m.group(1)) if m else None
+    return None
+
+
+def family_docs():
+    """family -> (shape, text, options) for the families whose function documents common options."""
+    out = {}
+    for fam, _, fname, fn, _, _ in FAMILIES:
+        d = family_doc(os.path.join(COMPILE, fname), fn)
+        if d:
+            out[fam] = d
+    return out
+
+
 def inventory():
     """family -> [(head, shape, text, file, line)], and family -> [undocumented heads]."""
     forms, missing = {}, {}
     parsed = {}
+    common = family_docs()
     for fam, _, fname, fn, depths, _ in FAMILIES:
         if fname not in parsed:
             parsed[fname] = parse(os.path.join(COMPILE, fname))
@@ -139,7 +176,11 @@ def inventory():
                 if h in blocks and h not in seen:
                     seen.add(h)
                     shape, text = shape_and_text(blocks[h])
-                    forms[fam].append((h, shape or f'({h} …)', text, fname, line))
+                    shape = shape or f'({h} …)'
+                    # The family's common options close every shape of it (checked like its own).
+                    if fam in common and shape.endswith(')') and not shape.endswith('…)'):
+                        shape = shape[:-1] + ' ' + common[fam][2] + ')'
+                    forms[fam].append((h, shape, text, fname, line))
         # A form matched by several arms of the family needs one doc block.
         for afn, depth, heads, blocks, line in parsed[fname]:
             if afn == fn and depth in depths:
@@ -229,10 +270,13 @@ def render(forms, missing):
     for fam, title, _ in all_families():
         out.append(f'| {title} | {len(forms[fam])} | {len(missing[fam])} |')
     out.append('')
+    common = family_docs()
     for fam, title, where in all_families():
         if not forms[fam]:
             continue
         out += [f'## {title}', '', where, '']
+        if fam in common:
+            out += [f'`{common[fam][0]}`', '', common[fam][1], '']
         for h, shape, text, _, _ in sorted(forms[fam]):
             out += [f'### `{h}`', '', f'`{shape}`', '', text, '']
     out += ['## Names', '']
@@ -318,6 +362,9 @@ def show(name, forms):
         where = 'cards/prelude.card' if fname == 'prelude.card' else f'crates/tcg-lang/src/compile/{fname}'
         print(f'{shape}\n  {fam}; {where}:{line}')
         print('  ' + text)
+        common = family_docs().get(fam)
+        if common:
+            print(f'  {common[0]}: {common[1]}')
         rules = sorted(set(RULE.findall(text)))
         if rules:
             print('  rules: ' + ', '.join(rules) + '   (cargo cr show RULE)')
