@@ -1,0 +1,13 @@
+name: Rashmi, Eternities Crafter
+oracle_id: 01a79429-7d57-4a51-9815-a20905ed4707
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine the spell's mana value. For cards in your library with {X} in their mana costs, X is considered to be 0.
+- 2016-09-20 (wotc): If Rashmi's ability resolves and the spell that caused it to trigger has been countered, use that spell's mana value as it last existed on the stack to determine whether or not you may cast the top card of your library.
+- 2016-09-20 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2016-09-20 (wotc): If the revealed card is a land card, you put it into your hand.
+- 2016-09-20 (wotc): If you cast a card "without paying its mana cost," you can't choose to cast it for any alternative costs, such as emerge costs. You can, however, pay additional costs. If the card has any mandatory additional costs, such as that of Cathartic Reunion, those must be paid to cast the card.
+- 2016-09-20 (wotc): If you cast the top card of your library, you do so as part of the resolution of Rashmi's ability. You can't wait to cast it later in the turn. Timing permissions based on the card's type are ignored, but other restrictions (such as "Cast [this card] only during combat") are not.
+- 2016-09-20 (wotc): Rashmi has to be on the battlefield at the moment you cast your first spell. If that spell is Rashmi itself, Rashmi's ability can't trigger. If that spell causes Rashmi to leave the battlefield as an additional cost to cast it, Rashmi's ability can't trigger.
+- 2016-09-20 (wotc): Rashmi's ability resolves before the spell that caused it to trigger. If you cast a spell using the ability, it will also resolve before the initial spell.
+- 2016-09-20 (wotc): Rashmi's ability triggers when you cast your first spell each turn, not just on your turn.

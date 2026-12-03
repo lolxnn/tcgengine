@@ -1,0 +1,9 @@
+(card "Absorb"
+  (oracle-id "132ca99a-a3c7-4ed6-b4d0-0edcd7140ca2")
+  (cost {W}{U}{U})
+  (types instant)
+  ; Counter target spell. You gain 3 life.
+  (spell
+    (target s (spells))
+    (counter s)
+    (gain-life you 3)))

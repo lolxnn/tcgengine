@@ -1,0 +1,8 @@
+name: Heartwood Storyteller
+oracle_id: 82e6da87-f8a4-4897-bf0f-c0f2cd06b8b1
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Treefolk
+power/toughness: 2/3
+oracle_text:
+  Whenever a player casts a noncreature spell, each of that player's opponents may draw a card.

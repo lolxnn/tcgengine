@@ -1,0 +1,5 @@
+name: Prosperity
+oracle_id: c586312d-d04a-4bfb-bbb2-b41186ca178e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If both players run out of cards during this effect, the game is a draw.

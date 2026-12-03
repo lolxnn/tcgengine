@@ -1,0 +1,6 @@
+name: Sphinx's Tutelage
+oracle_id: 158db438-52ba-4c30-b7bf-d1c4f76da917
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Colorless is not a color, so putting two colorless cards into a graveyard won’t cause the process to repeat.
+- 2015-06-22 (wotc): The process will keep repeating as long as both cards share a color and neither is a land card.

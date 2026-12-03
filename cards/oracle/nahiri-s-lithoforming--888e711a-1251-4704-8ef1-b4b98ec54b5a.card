@@ -1,0 +1,11 @@
+(card "Nahiri's Lithoforming"
+  (oracle-id "888e711a-1251-4704-8ef1-b4b98ec54b5a")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; Sacrifice X lands. For each land sacrificed this way, draw a card. You may play X additional lands this turn. Lands you control enter tapped this turn.
+  (spell
+    (choose s (permanents (and land (controlled-by you))) :by you :count x)
+    (as d (sacrifice s))
+    (draw you (count d))
+    (for-each _ x (effect :end-of-turn (affect you (extra-land-drops 1))))
+    (effect :end-of-turn (replace (enters _ (and land (controlled-by you))) (modify tapped)))))

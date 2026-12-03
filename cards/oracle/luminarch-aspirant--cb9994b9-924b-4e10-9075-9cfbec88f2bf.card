@@ -1,0 +1,10 @@
+(card "Luminarch Aspirant"
+  (oracle-id "cb9994b9-924b-4e10-9075-9cfbec88f2bf")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

@@ -1,0 +1,6 @@
+name: Wirewood Symbiote
+oracle_id: 67a52a74-9474-4f4e-8785-6ff54078a8ca
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Returning the Elf you control to its owner's hand is the cost to activate the ability. Once you activate the ability, no one can try to do anything to the Elf to stop you from activating the ability.
+- 2024-06-07 (wotc): You can target any creature with Wirewood Symbiote's ability, not just a tapped creature.

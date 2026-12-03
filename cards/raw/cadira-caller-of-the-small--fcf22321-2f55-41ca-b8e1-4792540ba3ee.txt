@@ -1,0 +1,10 @@
+name: Cadira, Caller of the Small
+oracle_id: fcf22321-2f55-41ca-b8e1-4792540ba3ee
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Orc Ranger
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Whenever Cadira deals combat damage to a player, for each token you control, create a 1/1 white Rabbit creature token.
+keywords: Trample

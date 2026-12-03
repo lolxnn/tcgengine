@@ -1,0 +1,10 @@
+(card "Dread Summons"
+  (oracle-id "642fa01d-025e-44dd-8360-5325e5a28282")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Each player mills X cards. For each creature card put into a graveyard this way, you create a tapped 2/2 black Zombie creature token. (To mill a card, a player puts the top card of their library into their graveyard.)
+  (spell
+    (as m (together (for-each p (players) (mill p x))))
+    (create-tokens (count (milled-cards m creature))
+      (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped)))

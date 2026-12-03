@@ -1,0 +1,8 @@
+name: The Book of Exalted Deeds
+oracle_id: 046add85-952f-46ac-974a-463d2a7d3fd4
+layout: normal
+mana_cost: {W}{W}{W}
+type_line: Legendary Artifact — Book
+oracle_text:
+  At the beginning of your end step, if you gained 3 or more life this turn, create a 3/3 white Angel creature token with flying.
+  {W}{W}{W}, {T}, Exile The Book of Exalted Deeds: Put an enlightened counter on target Angel. It gains "You can't lose the game and your opponents can't win the game." Activate only as a sorcery.

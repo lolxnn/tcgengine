@@ -1,0 +1,10 @@
+name: Sakashima's Student
+oracle_id: afcc68e2-3634-43ce-ae99-dd2ec735d146
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Ninja
+power/toughness: 0/0
+oracle_text:
+  Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  You may have this creature enter as a copy of any creature on the battlefield, except it's a Ninja in addition to its other creature types.
+keywords: Ninjutsu

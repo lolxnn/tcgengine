@@ -1,0 +1,8 @@
+name: Monstrous Rage
+oracle_id: 646a2371-54c0-4492-ac2f-20f109d6108c
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+0 until end of turn. Create a Monster Role token attached to it. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has trample.)
+keywords: Role token

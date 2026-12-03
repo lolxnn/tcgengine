@@ -1,0 +1,20 @@
+(card "Berserk"
+  (oracle-id "8b67d192-9a05-4a47-82ae-5fc4b7834d88")
+  (cost {G})
+  (types instant)
+  ; Cast this spell only before the combat damage step.
+  (static :zone any
+    :if (not (or (during upkeep)
+        (during draw)
+        (during precombat-main)
+        (during beginning-of-combat)
+        (during declare-attackers)
+        (during declare-blockers)))
+    (affect (players) (cant-cast (is this))))
+  ; Target creature gains trample and gets +X/+0 until end of turn, where X is its power. At the beginning of the next end step, destroy that creature if it attacked this turn.
+  (spell
+    (target t creature-permanent)
+    (let n (power t))
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))
+    (if (> n 0) (effect :end-of-turn (affect t (modify-pt n 0))))
+    (delayed (step-begins end) :once (if (> (this-turn (attacks _ (is t))) 0) (destroy t)))))

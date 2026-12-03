@@ -1,0 +1,8 @@
+name: Cori-Steel Cutter
+oracle_id: 46b1a169-bc32-47bf-b379-fa0c3d13878f
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If the triggered ability causes two or more Monks to be created (due to an effect such as that of Doubling Season), you may choose to attach Cori-Steel Cutter to one of them.
+- 2025-04-04 (wotc): No player may take any actions between the time you create the Monk token and the time you choose whether to attach Cori-Steel Cutter to it.
+- 2025-04-04 (wotc): Spells that were cast before a permanent with flurry count. If that permanent was the first spell you cast that turn, the next spell you cast that turn is your second spell.
+- 2025-04-04 (wotc): The Monk token that you create enters the battlefield as a 1/1 creature. Any abilities that trigger when a creature with a certain power enters the battlefield will see the token enter as a 1/1 creature. Static abilities that affect the Monk’s power and toughness may change this.

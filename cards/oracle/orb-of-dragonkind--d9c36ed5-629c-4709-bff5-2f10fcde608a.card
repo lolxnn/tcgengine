@@ -1,0 +1,17 @@
+(card "Orb of Dragonkind"
+  (oracle-id "d9c36ed5-629c-4709-bff5-2f10fcde608a")
+  (cost {1}{R})
+  (types artifact)
+  ; {1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.
+  (activated (cost {1} (tap))
+    (for-each _ 2 (add-mana you (one-of W U B R G) :only (subtype dragon))))
+  ; {R}, {T}, Sacrifice this artifact: Look at the top seven cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (activated (cost {R} (tap) (sacrifice _ (permanents (is this))))
+    (let top (top-of-library you 7))
+    (look-at you top)
+    (choose c (objects library (and (is top) (subtype dragon))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

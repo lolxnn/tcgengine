@@ -1,0 +1,6 @@
+name: Mech Hangar
+oracle_id: abc04775-171d-41f3-83ea-4b4eb72723d5
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If an effect that causes a Vehicle to become a creature doesn't specify its power and toughness, it has the same power and toughness that it would normally have if it were crewed.
+- 2022-02-18 (wotc): Mech Hangar's last ability doesn't count as “crewing” a Vehicle for any ability that would trigger off of a Vehicle becoming crewed.

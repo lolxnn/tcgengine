@@ -1,0 +1,10 @@
+(card "Spell Swindle"
+  (oracle-id "81fa8e6a-5fb8-43de-802f-df5b985c6a7d")
+  (cost {3}{U}{U})
+  (types instant)
+  ; Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (target s (spells any))
+    (let n (mana-value s))
+    (counter s)
+    (create-treasures n)))

@@ -1,0 +1,5 @@
+name: Might of the Meek
+oracle_id: 19b5c94b-b4fa-41a9-b649-51c4e6f03602
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If the target creature is an illegal target as Might of the Meek tries to resolve, it won’t resolve and none of its effects will happen. You won’t draw a card.

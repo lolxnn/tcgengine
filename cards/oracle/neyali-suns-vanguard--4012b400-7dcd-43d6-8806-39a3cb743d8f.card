@@ -1,0 +1,16 @@
+(card "Neyali, Suns' Vanguard"
+  (oracle-id "4012b400-7dcd-43d6-8806-39a3cb743d8f")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rebel)
+  (pt 3 3)
+  ; Attacking tokens you control have double strike.
+  (static
+    (affect (permanents (and creature token attacking (controlled-by you)))
+      (add-ability (keyword double-strike))))
+  ; Whenever one or more tokens you control attack a player, exile the top card of your library. During any turn you attacked with a token, you may play that card.
+  (triggered (one-or-more (attacks _ (and token (controlled-by you)) :defender (_ (players))))
+    (as e (exile (top-of-library you 1)))
+    (effect :forever
+      (affect (when (>= (this-turn (attacks _ (and token (controlled-by you)))) 1) e) (may-play)))))

@@ -1,0 +1,8 @@
+name: Apex of Power
+oracle_id: d06eedb4-bd5a-4864-9505-a570a745d165
+layout: normal
+mana_cost: {7}{R}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top seven cards of your library. Until end of turn, you may cast spells from among them.
+  If this spell was cast from your hand, add ten mana of any one color.

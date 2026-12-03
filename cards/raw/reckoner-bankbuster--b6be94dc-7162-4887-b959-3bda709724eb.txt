@@ -1,0 +1,11 @@
+name: Reckoner Bankbuster
+oracle_id: b6be94dc-7162-4887-b959-3bda709724eb
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  This Vehicle enters with three charge counters on it.
+  {2}, {T}, Remove a charge counter from this Vehicle: Draw a card. Then if there are no charge counters on this Vehicle, create a Treasure token and a 1/1 colorless Pilot creature token with "This token crews Vehicles as though its power were 2 greater."
+  Crew 3
+keywords: Treasure, Crew

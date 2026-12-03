@@ -1,0 +1,10 @@
+(card "Blasting Station"
+  (oracle-id "3a38d2d1-c4ff-4088-b1df-5feb9602ee2e")
+  (cost {3})
+  (types artifact)
+  ; {T}, Sacrifice a creature: This artifact deals 1 damage to any target.
+  (activated (cost (tap) (sacrifice _ (permanents (and creature (controlled-by you)))))
+    (target t any-target)
+    (damage this 1 t))
+  ; Whenever a creature enters, you may untap this artifact.
+  (triggered (enters _ creature) (may :by you (untap this))))

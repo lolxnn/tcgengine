@@ -1,0 +1,21 @@
+(card "Nissa's Pilgrimage"
+  (oracle-id "e83236f8-1c45-4d31-8937-1c76db549955")
+  (cost {2}{G})
+  (types sorcery)
+  ; Search your library for up to two basic Forest cards, reveal those cards, and put one onto the battlefield tapped and the rest into your hand. Then shuffle.
+  ; Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, search your library for up to three basic Forest cards instead of two.
+  (spell
+    (if (>= (count (cards-in you graveyard (or instant sorcery))) 2)
+      (search cs you library (and (supertype basic) (subtype forest)) 3)
+      (reveal cs)
+      (choose b cs :by you)
+      (together
+        (move b :to battlefield :tapped)
+        (move (objects library (and (is cs) (not (is b)))) :to hand))
+      :else (search cs you library (and (supertype basic) (subtype forest)) 2)
+      (reveal cs)
+      (choose b cs :by you)
+      (together
+        (move b :to battlefield :tapped)
+        (move (objects library (and (is cs) (not (is b)))) :to hand)))
+    (shuffle you)))

@@ -1,0 +1,5 @@
+name: Sphinx's Revelation
+oracle_id: 71d83fca-e40e-4d0e-956d-d0d6da9cc472
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If the value chosen for X is larger than the number of cards left in your library, you'll lose the game the next time state-based actions are performed.

@@ -1,0 +1,6 @@
+name: Jeweled Amulet
+oracle_id: e2ad4b4d-d5fe-4a64-9b40-296c8fc8bcce
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Charge counters are indistinguishable from one another. If some other spell or ability (such as Power Conduit’s ability) puts a charge counter on Jeweled Amulet, activating Jeweled Amulet’s second ability will still check the type of mana last noted by its first ability. If there is no type of mana noted by its first ability (because it hasn’t been activated by that point), the second ability will produce no mana.
+- 2008-10-01 (wotc): The types of mana are white, blue, black, red, green, and colorless.

@@ -1,0 +1,8 @@
+name: Beetleback Chief
+oracle_id: f5c5f64c-6911-430c-a825-b32b96d39c7d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create two 1/1 red Goblin creature tokens.

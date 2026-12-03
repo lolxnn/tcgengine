@@ -1,0 +1,5 @@
+name: Feline Sovereign
+oracle_id: 05f0feb6-6783-49fd-acf6-68b44aaff846
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a Cat you control may become lethal if Feline Sovereign leaves the battlefield during that turn.

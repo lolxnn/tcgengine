@@ -20,7 +20,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 45 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 46 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
 | Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 96 | 0 |
 
@@ -2875,6 +2875,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(unless-pays P C BODY…)`
 
 "unless P pays COST": P may pay; if they don't, the rest happens (118.12).
+
+### `villainous-choice`
+
+`(villainous-choice P FIRST… SECOND…)`
+
+701.55a "P faces a villainous choice — [option A], or [option B]": P chooses A or B, then all actions in the chosen option are performed: `(villainous-choice p (A…) (B…))`. 701.55b: either option may be chosen even if impossible (declining A is choosing B). 701.55d: several players face it one at a time in APNAP order (the card's `for-each`). "Whenever a player faces a villainous choice" is `(acts p _ :action villainous-choice)`.
 
 ## Prelude selectors: expressions defined in cards/prelude.card
 

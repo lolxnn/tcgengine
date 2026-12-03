@@ -1,0 +1,8 @@
+(card "Ambition's Cost"
+  (oracle-id "84de4fec-2f38-4293-93d3-b3882c5aac14")
+  (cost {3}{B})
+  (types sorcery)
+  ; You draw three cards and lose 3 life.
+  (spell
+    (draw you 3)
+    (lose-life you 3)))

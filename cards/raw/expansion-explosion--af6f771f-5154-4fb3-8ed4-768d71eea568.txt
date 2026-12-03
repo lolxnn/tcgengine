@@ -1,0 +1,14 @@
+name: Expansion // Explosion
+oracle_id: af6f771f-5154-4fb3-8ed4-768d71eea568
+layout: split
+faces: 2
+face 1: Expansion
+  mana_cost: {U/R}{U/R}
+  type_line: Instant
+  oracle_text:
+    Copy target instant or sorcery spell with mana value 4 or less. You may choose new targets for the copy.
+face 2: Explosion
+  mana_cost: {X}{U}{U}{R}{R}
+  type_line: Instant
+  oracle_text:
+    Explosion deals X damage to any target. Target player draws X cards.

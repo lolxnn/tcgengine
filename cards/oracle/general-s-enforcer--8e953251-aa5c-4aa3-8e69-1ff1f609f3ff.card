@@ -1,0 +1,18 @@
+(card "General's Enforcer"
+  (oracle-id "8e953251-aa5c-4aa3-8e69-1ff1f609f3ff")
+  (cost {W}{B})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Legendary Humans you control have indestructible.
+  (static
+    (affect (permanents (and creature (subtype human) (supertype legendary) (controlled-by you)))
+      (add-ability (keyword indestructible))))
+  ; {2}{W}{B}: Exile target card from a graveyard. If it was a creature card, create a 1/1 white Human Soldier creature token.
+  (activated (cost {2}{W}{B})
+    (target t (cards-in (players) graveyard))
+    (let was-creature (holds t creature))
+    (exile t)
+    (if was-creature
+      (create-tokens 1
+        (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))))

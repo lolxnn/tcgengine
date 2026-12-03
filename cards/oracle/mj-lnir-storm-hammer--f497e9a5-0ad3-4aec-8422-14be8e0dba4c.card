@@ -1,0 +1,22 @@
+(card "Mjölnir, Storm Hammer"
+  (oracle-id "f497e9a5-0ad3-4aec-8422-14be8e0dba4c")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; When Mjölnir enters, attach it to target legendary creature you control.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (supertype legendary) (controlled-by you))))
+    (attach this t))
+  ; Whenever equipped creature attacks, tap target creature defending player controls and put a stun counter on it. Then Mjölnir deals damage to each opponent equal to the number of tapped creatures that opponent controls.
+  (triggered (attacks x (is (enchanted)))
+    (target t (permanents (and creature (controlled-by (defending-player x)))))
+    (tap t)
+    (put-counters t stun 1)
+    (together
+      (for-each p (opponents)
+        (damage this (count (permanents (and creature tapped (controlled-by p)))) p))))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

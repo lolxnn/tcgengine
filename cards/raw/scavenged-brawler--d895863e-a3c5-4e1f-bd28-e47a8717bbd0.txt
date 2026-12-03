@@ -1,0 +1,10 @@
+name: Scavenged Brawler
+oracle_id: d895863e-a3c5-4e1f-bd28-e47a8717bbd0
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  Flying, vigilance, trample, lifelink
+  {5}, Exile this card from your graveyard: Choose target creature. Put four +1/+1 counters, a flying counter, a vigilance counter, a trample counter, and a lifelink counter on that creature. Activate only as a sorcery.
+keywords: Flying, Lifelink, Vigilance, Trample

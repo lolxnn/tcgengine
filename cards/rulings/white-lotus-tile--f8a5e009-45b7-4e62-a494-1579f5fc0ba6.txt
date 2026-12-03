@@ -1,0 +1,5 @@
+name: White Lotus Tile
+oracle_id: f8a5e009-45b7-4e62-a494-1579f5fc0ba6
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): You'll always use the greatest number possible for X. You don't need to choose any creature types. For example, if you control a Human Soldier, a Warrior Ally, a Warrior, and a Human Warrior, White Lotus Tile will add three mana.

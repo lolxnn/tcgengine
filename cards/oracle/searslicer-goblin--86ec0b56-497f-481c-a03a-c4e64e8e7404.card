@@ -1,0 +1,9 @@
+(card "Searslicer Goblin"
+  (oracle-id "86ec0b56-497f-481c-a03a-c4e64e8e7404")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 1)
+  ; Raid — At the beginning of your end step, if you attacked this turn, create a 1/1 red Goblin creature token.
+  (triggered (step-begins end :of you) :if (> (this-turn (attacks _ (controlled-by you))) 0)
+    (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

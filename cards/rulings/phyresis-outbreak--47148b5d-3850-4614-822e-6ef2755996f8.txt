@@ -1,0 +1,5 @@
+name: Phyresis Outbreak
+oracle_id: 47148b5d-3850-4614-822e-6ef2755996f8
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): The amount a creature's power and toughness are reduced is determined only once, at the time Phyresis Outbreak resolves. It won't change if that creature's controller later gets more poison counters or if another player takes control of it later in the same turn.

@@ -1,0 +1,15 @@
+(card "Moon-Circuit Hacker"
+  (oracle-id "7cd8b017-8d59-4b55-bb9a-8d8e492ef1ac")
+  (cost {1}{U})
+  (types enchantment creature)
+  (subtypes human ninja)
+  (pt 2 1)
+  ; Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {U})
+  ; Whenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card unless this creature entered this turn.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (may :by you
+      (as d (draw you 1))
+      (if (and (> (count d) 0) (not (was this (arrived-this-turn))))
+        (choose k (cards-in you hand) :by you)
+        (discard k)))))

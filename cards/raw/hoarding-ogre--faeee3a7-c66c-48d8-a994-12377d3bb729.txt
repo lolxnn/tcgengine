@@ -1,0 +1,12 @@
+name: Hoarding Ogre
+oracle_id: faeee3a7-c66c-48d8-a994-12377d3bb729
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, roll a d20.
+  1—9 | Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  10—19 | Create two Treasure tokens.
+  20 | Create three Treasure tokens.
+keywords: Treasure

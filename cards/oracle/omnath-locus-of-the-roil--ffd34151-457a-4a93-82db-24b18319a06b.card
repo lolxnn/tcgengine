@@ -1,0 +1,16 @@
+(card "Omnath, Locus of the Roil"
+  (oracle-id "ffd34151-457a-4a93-82db-24b18319a06b")
+  (cost {1}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 3 3)
+  ; When Omnath enters, it deals damage to any target equal to the number of Elementals you control.
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this (count (permanents (and (subtype elemental) (controlled-by you)))) t))
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on target Elemental you control. If you control eight or more lands, draw a card.
+  (triggered (enters _ (and land (controlled-by you)))
+    (target t (permanents (and (subtype elemental) (controlled-by you))))
+    (put-counters t +1/+1 1)
+    (if (>= (count (permanents (and land (controlled-by you)))) 8) (draw you 1))))

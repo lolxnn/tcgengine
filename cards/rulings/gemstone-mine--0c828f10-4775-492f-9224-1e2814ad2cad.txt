@@ -1,0 +1,5 @@
+name: Gemstone Mine
+oracle_id: 0c828f10-4775-492f-9224-1e2814ad2cad
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): If the last mining counter is removed from Gemstone Mine in some way other than activating its ability, Gemstone Mine won’t be sacrificed (and its ability can’t be activated).

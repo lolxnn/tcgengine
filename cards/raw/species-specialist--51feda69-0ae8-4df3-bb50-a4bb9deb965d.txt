@@ -1,0 +1,9 @@
+name: Species Specialist
+oracle_id: 51feda69-0ae8-4df3-bb50-a4bb9deb965d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Human Warrior
+power/toughness: 2/3
+oracle_text:
+  As this creature enters, choose a creature type.
+  Whenever a creature of the chosen type dies, you may draw a card.

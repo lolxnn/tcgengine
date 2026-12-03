@@ -1,0 +1,11 @@
+(card "Pestilence"
+  (oracle-id "dafe63ef-f3d6-45e7-877a-573da92ba85e")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.
+  (triggered (step-begins end) :if (not (exists (permanents creature))) (sacrifice this))
+  ; {B}: This enchantment deals 1 damage to each creature and each player.
+  (activated (cost {B})
+    (together
+      (for-each c (permanents creature) (damage this 1 c))
+      (for-each p (players) (damage this 1 p)))))

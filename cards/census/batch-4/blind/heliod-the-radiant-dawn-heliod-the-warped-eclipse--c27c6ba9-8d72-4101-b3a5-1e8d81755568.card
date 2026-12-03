@@ -1,0 +1,23 @@
+(card "Heliod, the Radiant Dawn"
+  (oracle-id "c27c6ba9-8d72-4101-b3a5-1e8d81755568")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 4 4)
+  ; When Heliod enters, return target enchantment card that isn't a God from your graveyard to your hand.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard (and enchantment (not (subtype god)))))
+    (move t :to hand))
+  ; {3}{U/P}: Transform Heliod. Activate only as a sorcery. ({U/P} can be paid with either {U} or 2 life.)
+  (activated (cost {3}{U/P}) :sorcery (transform this))
+  (back-face "Heliod, the Warped Eclipse"
+    (supertypes legendary)
+    (types enchantment creature)
+    (subtypes phyrexian god)
+    (colors white blue)
+    (pt 4 6)
+    ; You may cast spells as though they had flash.
+    (static (affect you (flash-for any)))
+    ; Spells you cast cost {1} less to cast for each card your opponents have drawn this turn.
+    (static (cost-reduction (and spell (controlled-by you)) (this-turn (draws (opponents)))))))

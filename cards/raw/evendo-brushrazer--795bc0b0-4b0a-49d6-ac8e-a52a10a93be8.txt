@@ -1,0 +1,10 @@
+name: Evendo Brushrazer
+oracle_id: 795bc0b0-4b0a-49d6-ac8e-a52a10a93be8
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Insect Warrior
+power/toughness: 2/2
+oracle_text:
+  Whenever you sacrifice a nontoken permanent, exile the top card of your library.
+  During your turn, as long as you've sacrificed a nontoken permanent this turn, you may play cards exiled with this creature.
+  {T}, Sacrifice a land: Add {R}{R}.

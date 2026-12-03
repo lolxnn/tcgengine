@@ -1,0 +1,7 @@
+name: Crucible of Fire
+oracle_id: 0c572396-4e53-4c86-9b04-f41341dcea05
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  Dragon creatures you control get +3/+3.

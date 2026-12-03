@@ -1,0 +1,15 @@
+(card "Skullwinder"
+  (oracle-id "d3d8dd6e-a80b-4063-a542-ff67ef8dad4f")
+  (cost {2}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 1 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature enters, return target card from your graveyard to your hand, then choose an opponent. That player returns a card from their graveyard to their hand.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard))
+    (move t :to hand)
+    (choose-player o (opponents) :by you)
+    (choose c (cards-in o graveyard) :by o)
+    (move c :to hand)))

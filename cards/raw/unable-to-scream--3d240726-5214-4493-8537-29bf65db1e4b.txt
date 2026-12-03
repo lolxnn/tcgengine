@@ -1,0 +1,10 @@
+name: Unable to Scream
+oracle_id: 3d240726-5214-4493-8537-29bf65db1e4b
+layout: normal
+mana_cost: {U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature loses all abilities and is a Toy artifact creature with base power and toughness 0/2 in addition to its other types.
+  As long as enchanted creature is face down, it can't be turned face up.
+keywords: Enchant

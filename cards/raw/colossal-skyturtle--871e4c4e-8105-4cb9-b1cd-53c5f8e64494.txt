@@ -1,0 +1,11 @@
+name: Colossal Skyturtle
+oracle_id: 871e4c4e-8105-4cb9-b1cd-53c5f8e64494
+layout: normal
+mana_cost: {4}{G}{G}{U}
+type_line: Enchantment Creature — Turtle
+power/toughness: 6/5
+oracle_text:
+  Flying, ward {2}
+  Channel — {2}{G}, Discard this card: Return target card from your graveyard to your hand.
+  Channel — {1}{U}, Discard this card: Return target creature to its owner's hand.
+keywords: Flying, Ward, Channel

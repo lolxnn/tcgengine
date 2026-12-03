@@ -1,0 +1,10 @@
+name: Jazal Goldmane
+oracle_id: 609d13dc-c850-4877-8ad3-e84171b58069
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Cat Warrior
+power/toughness: 4/4
+oracle_text:
+  First strike (This creature deals combat damage before creatures without first strike.)
+  {3}{W}{W}: Attacking creatures you control get +X/+X until end of turn, where X is the number of attacking creatures.
+keywords: First strike

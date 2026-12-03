@@ -1,0 +1,7 @@
+name: Deadbridge Chant
+oracle_id: 506667b1-7922-4959-a5b3-0f8abe8c3615
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Because the last ability doesn't target any card in your graveyard, any card put into your graveyard in response to the ability may be chosen.
+- 2013-04-15 (wotc): Each card in your graveyard must have an equal chance of being chosen. Assigning them each a number and rolling a die is an easy way to do this. In formats that allow you to rearrange your graveyard—including Standard, Modern, and Return to Ravnica block Limited formats, you may also shuffle your graveyard face down and choose a card at random.
+- 2013-04-15 (wotc): The card is chosen at random as the ability resolves. If any player responds to the ability, that player won't yet know what card will be chosen.

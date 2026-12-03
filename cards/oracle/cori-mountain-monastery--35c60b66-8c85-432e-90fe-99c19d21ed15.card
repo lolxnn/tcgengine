@@ -1,0 +1,14 @@
+(card "Cori Mountain Monastery"
+  (oracle-id "35c60b66-8c85-432e-90fe-99c19d21ed15")
+  (types land)
+  ; This land enters tapped unless you control a Plains or an Island.
+  (static
+    (replace (enters _ (is this))
+      :if (not (exists (permanents (and (controlled-by you) (or (subtype plains) (subtype island))))))
+      (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.
+  (activated (cost {3}{R} (tap))
+    (as e (exile (top-of-library you 1)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

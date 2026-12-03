@@ -1,0 +1,14 @@
+(card "Restoration Seminar"
+  (oracle-id "fd0a27a9-7d7e-4a16-9dd0-0715e6c97b36")
+  (cost {5}{W}{W})
+  (types sorcery)
+  (subtypes lesson)
+  ; Return target nonland permanent card from your graveyard to the battlefield.
+  ; Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  (keyword paradigm)
+  (spell
+    (target t
+      (cards-in you graveyard
+        (and (or artifact creature enchantment planeswalker battle) (not land))))
+    (move t :to battlefield)
+    (paradigm)))

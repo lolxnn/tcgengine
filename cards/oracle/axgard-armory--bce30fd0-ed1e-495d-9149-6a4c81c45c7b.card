@@ -1,0 +1,14 @@
+(card "Axgard Armory"
+  (oracle-id "bce30fd0-ed1e-495d-9149-6a4c81c45c7b")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {1}{R}{R}{W}, {T}, Sacrifice this land: Search your library for an Aura card and/or an Equipment card, reveal them, put them into your hand, then shuffle.
+  (activated (cost {1}{R}{R}{W} (tap) (sacrifice _ (permanents (is this))))
+    (choose a (cards-in you library (subtype aura)) :by you :up-to 1)
+    (choose b (cards-in you library (subtype equipment)) :by you :up-to 1)
+    (reveal (union a b))
+    (move (union a b) :to hand)
+    (shuffle you)))

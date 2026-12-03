@@ -1,0 +1,11 @@
+(card "Necromantic Selection"
+  (oracle-id "b48a149c-aead-43b2-a99e-c964d6d28aa0")
+  (cost {4}{B}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures, then return a creature card put into a graveyard this way to the battlefield under your control. It's a black Zombie in addition to its other colors and types. Exile Necromantic Selection.
+  (spell
+    (as d (destroy (permanents creature)))
+    (choose c (objects graveyard (and (is d) creature (not token))) :by you)
+    (as r (move c :to battlefield :under you))
+    (effect :forever (affect r (add-colors black) (add-subtypes zombie)))
+    (exile this)))

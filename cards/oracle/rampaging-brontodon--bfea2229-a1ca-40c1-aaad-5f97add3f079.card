@@ -1,0 +1,12 @@
+(card "Rampaging Brontodon"
+  (oracle-id "bfea2229-a1ca-40c1-aaad-5f97add3f079")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature attacks, it gets +1/+1 until end of turn for each land you control.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and land (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt n n)))))

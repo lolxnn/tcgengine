@@ -1,0 +1,8 @@
+name: Magus of the Candelabra
+oracle_id: 30e58e88-ac99-4d32-b2fe-6d6cb6288af3
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  {X}, {T}: Untap X target lands.

@@ -1,0 +1,11 @@
+name: Vincent, Vengeful Atoner
+oracle_id: b8961205-87fa-4cce-aba9-84fa2f91a67f
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Assassin
+power/toughness: 3/3
+oracle_text:
+  Menace
+  Whenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent.
+  Chaos — Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.
+keywords: Chaos, Menace

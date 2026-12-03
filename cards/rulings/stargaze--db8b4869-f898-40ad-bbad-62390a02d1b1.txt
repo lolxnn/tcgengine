@@ -1,0 +1,6 @@
+name: Stargaze
+oracle_id: db8b4869-f898-40ad-bbad-62390a02d1b1
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If your library contains fewer than X cards, you'll put them all into your hand. You can't choose to put any of them into your graveyard. You'll still lose X life.
+- 2024-07-26 (wotc): If your library contains fewer than twice X cards, you'll look at your whole library. You'll still lose X life.

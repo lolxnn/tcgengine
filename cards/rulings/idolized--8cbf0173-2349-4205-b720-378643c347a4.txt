@@ -1,0 +1,5 @@
+name: Idolized
+oracle_id: 8cbf0173-2349-4205-b720-378643c347a4
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): A creature attacks alone if it’s the only creature declared as an attacker during the declare attackers step (including creatures controlled by your teammates, if applicable). For example, the ability granted by Idolized won’t trigger if you attack with multiple creatures and all but one of them are removed from combat. Similarly, creatures that enter the battlefield attacking later in combat won’t be considered when determining whether or not a creature attacked alone.

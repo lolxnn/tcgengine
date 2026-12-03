@@ -1,0 +1,10 @@
+name: Clown Car
+oracle_id: e0a6947f-3d52-45e0-8fd7-0bc07cc8c784
+layout: normal
+mana_cost: {X}
+type_line: Artifact — Vehicle
+power/toughness: 1/1
+oracle_text:
+  When this Vehicle enters, roll X six-sided dice. For each odd result, create a 1/1 white Clown Robot artifact creature token. For each even result, put a +1/+1 counter on this Vehicle.
+  Crew 2
+keywords: Crew

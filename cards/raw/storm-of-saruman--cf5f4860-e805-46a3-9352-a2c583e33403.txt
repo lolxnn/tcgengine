@@ -1,0 +1,9 @@
+name: Storm of Saruman
+oracle_id: cf5f4860-e805-46a3-9352-a2c583e33403
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Ward {3}
+  Whenever you cast your second spell each turn, copy it, except the copy isn't legendary. You may choose new targets for the copy. (A copy of a permanent spell becomes a token.)
+keywords: Ward

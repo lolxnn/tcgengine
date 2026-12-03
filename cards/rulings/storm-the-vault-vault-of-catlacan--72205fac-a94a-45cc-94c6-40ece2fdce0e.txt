@@ -1,0 +1,7 @@
+name: Storm the Vault // Vault of Catlacan
+oracle_id: 72205fac-a94a-45cc-94c6-40ece2fdce0e
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): In a Two-Headed Giant game, if you control more than one creature that can attack, you attack different opponents so that Storm the Vault's first ability triggers twice.
+- 2018-01-19 (wotc): Storm the Vault's first ability can trigger more than once in a turn if creatures you control deal combat damage at different times in a turn (most likely because one or more has first strike) or if creatures you control deal combat damage to more than one player at once.
+- 2018-01-19 (wotc): The last ability of Storm the Vault doesn't trigger if you don't control five or more artifacts as your end step begins. If it does trigger but you don't control five or more artifacts as it resolves, it does nothing.

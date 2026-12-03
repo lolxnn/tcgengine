@@ -1,0 +1,17 @@
+name: Search for Azcanta // Azcanta, the Sunken Ruin
+oracle_id: f74c4d96-bc4a-4d32-9519-a753d192144e
+layout: transform
+faces: 2
+face 1: Search for Azcanta
+  mana_cost: {1}{U}
+  type_line: Legendary Enchantment
+  oracle_text:
+    At the beginning of your upkeep, surveil 1. Then if you have seven or more cards in your graveyard, you may transform Search for Azcanta. (Look at the top card of your library. You may put that card into your graveyard.)
+face 2: Azcanta, the Sunken Ruin
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    (Transforms from Search for Azcanta.)
+    {T}: Add {U}.
+    {2}{U}, {T}: Look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+keywords: Surveil, Transform

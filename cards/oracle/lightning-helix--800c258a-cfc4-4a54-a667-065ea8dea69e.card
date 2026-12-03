@@ -1,0 +1,9 @@
+(card "Lightning Helix"
+  (oracle-id "800c258a-cfc4-4a54-a667-065ea8dea69e")
+  (cost {R}{W})
+  (types instant)
+  ; Lightning Helix deals 3 damage to any target and you gain 3 life.
+  (spell
+    (target t any-target)
+    (damage this 3 t)
+    (gain-life you 3)))

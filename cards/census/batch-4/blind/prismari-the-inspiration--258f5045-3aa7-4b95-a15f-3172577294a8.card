@@ -1,0 +1,14 @@
+(card "Prismari, the Inspiration"
+  (oracle-id "258f5045-3aa7-4b95-a15f-3172577294a8")
+  (cost {5}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 7 7)
+  ; Flying
+  (keyword flying)
+  ; Ward—Pay 5 life.
+  (keyword ward (cost (pay-life 5)))
+  ; Instant and sorcery spells you cast have storm.
+  (static
+    (affect (spells (and (or instant sorcery) (controlled-by you))) (add-ability (keyword storm)))))

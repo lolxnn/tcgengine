@@ -1,0 +1,13 @@
+(card "Deadly Tempest"
+  (oracle-id "b5516bc9-ec8d-4323-8748-96c49d7d0622")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures. Each player loses life equal to the number of creatures they controlled that were destroyed this way.
+  (spell
+    (let cs (permanents creature))
+    (as d (destroy cs))
+    (together
+      (for-each p (players)
+        (lose-life p
+          (sum-over o cs
+            (count (when (was o (controlled-by p)) (objects any (and (is d) (is (new-object o))))))))))))

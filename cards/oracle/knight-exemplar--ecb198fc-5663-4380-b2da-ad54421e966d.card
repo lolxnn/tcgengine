@@ -1,0 +1,13 @@
+(card "Knight Exemplar"
+  (oracle-id "ecb198fc-5663-4380-b2da-ad54421e966d")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; Other Knight creatures you control get +1/+1 and have indestructible. (Damage and effects that say "destroy" don't destroy them.)
+  (static
+    (affect (permanents (and creature (subtype knight) (controlled-by you) other))
+      (modify-pt 1 1)
+      (add-ability (keyword indestructible)))))

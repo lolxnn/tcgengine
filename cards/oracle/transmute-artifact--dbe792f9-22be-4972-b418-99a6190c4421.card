@@ -1,0 +1,19 @@
+(card "Transmute Artifact"
+  (oracle-id "dbe792f9-22be-4972-b418-99a6190c4421")
+  (cost {U}{U})
+  (types sorcery)
+  ; Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.
+  (spell
+    (choose s (permanents (and artifact (controlled-by you))) :by you)
+    (as d (sacrifice s))
+    (if (exists d)
+      (let n (max-over q d (mana-value q)))
+      (search c you library artifact 1)
+      (if (exists c)
+        (let cv (max-over x c (mana-value x)))
+        (if (<= cv n)
+          (move c :to battlefield)
+          :else (let diff (- cv n))
+          (as paid (pay (cost (mana-x diff)) :by you :optional))
+          (if paid (move c :to battlefield) :else (move c :to graveyard))))
+      (shuffle you))))

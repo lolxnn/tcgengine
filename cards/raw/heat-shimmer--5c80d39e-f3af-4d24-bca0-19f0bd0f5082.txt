@@ -1,0 +1,7 @@
+name: Heat Shimmer
+oracle_id: 5c80d39e-f3af-4d24-bca0-19f0bd0f5082
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature, except it has haste and "At the beginning of the end step, exile this token."

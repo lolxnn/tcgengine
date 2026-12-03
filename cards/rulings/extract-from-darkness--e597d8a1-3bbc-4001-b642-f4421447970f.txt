@@ -1,0 +1,5 @@
+name: Extract from Darkness
+oracle_id: e597d8a1-3bbc-4001-b642-f4421447970f
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Extract from Darkness doesn't target a creature card. You choose which card you're putting onto the battlefield as it resolves. You can choose any creature card in a graveyard at that time, including one just put into a graveyard by Extract from Darkness. If there are no creature cards in graveyards at that time, Extract from Darkness simply finishes resolving.

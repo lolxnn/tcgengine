@@ -1,0 +1,10 @@
+name: Hungering Hydra
+oracle_id: d1dde190-8124-4590-9507-801ea4c8cde3
+layout: normal
+mana_cost: {X}{G}
+type_line: Creature — Hydra
+power/toughness: 0/0
+oracle_text:
+  This creature enters with X +1/+1 counters on it.
+  This creature can't be blocked by more than one creature.
+  Whenever this creature is dealt damage, put that many +1/+1 counters on it. (It must survive the damage to get the counters.)

@@ -1,0 +1,9 @@
+name: Transmutation Font
+oracle_id: a68e57f3-f138-4c26-b8d5-55d1adec44a8
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  {T}: Create your choice of a Blood token, a Clue token, or a Food token.
+  {3}, {T}, Sacrifice three artifact tokens with different names: Search your library for an artifact card, put it onto the battlefield, then shuffle. Activate only as a sorcery.
+keywords: Food

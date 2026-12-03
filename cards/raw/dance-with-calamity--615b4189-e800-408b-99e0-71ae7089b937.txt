@@ -1,0 +1,7 @@
+name: Dance with Calamity
+oracle_id: 615b4189-e800-408b-99e0-71ae7089b937
+layout: normal
+mana_cost: {7}{R}
+type_line: Sorcery
+oracle_text:
+  Shuffle your library. As many times as you choose, you may exile the top card of your library. If the total mana value of the cards exiled this way is 13 or less, you may cast any number of spells from among those cards without paying their mana costs.

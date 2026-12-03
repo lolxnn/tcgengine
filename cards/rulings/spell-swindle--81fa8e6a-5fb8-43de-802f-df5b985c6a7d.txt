@@ -1,0 +1,6 @@
+name: Spell Swindle
+oracle_id: 81fa8e6a-5fb8-43de-802f-df5b985c6a7d
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): For spells with {X} in their mana costs, use the value chosen for X to determine the spell's mana value.
+- 2017-09-29 (wotc): You may target a spell that can't be countered. When Spell Swindle resolves, the target spell will be unaffected, but you'll still get Treasures.

@@ -1,0 +1,10 @@
+name: The Mending of Dominaria
+oracle_id: 9b0b8f00-6367-4dc9-b33e-680470b3a36c
+layout: saga
+mana_cost: {3}{G}{G}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — Mill two cards, then you may return a creature card from your graveyard to your hand.
+  III — Return all land cards from your graveyard to the battlefield, then shuffle your graveyard into your library.
+keywords: Mill

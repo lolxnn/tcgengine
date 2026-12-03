@@ -1,0 +1,24 @@
+(card "Ertai Resurrected"
+  (oracle-id "3d038f7c-95fa-4b71-8f74-b9b4dd45cde0")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian human wizard)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; When Ertai Resurrected enters, choose up to one —
+  ; • Counter target spell, activated ability, or triggered ability. Its controller draws a card.
+  ; • Destroy another target creature or planeswalker. Its controller draws a card.
+  (triggered (enters _ (is this))
+    (choose-one :up-to 1
+      (mode
+        (target s (union (spells) (abilities)))
+        (let p (controller-of s))
+        (counter s)
+        (draw p 1))
+      (mode
+        (target t (permanents (and (or creature planeswalker) other)))
+        (let p (controller-of t))
+        (destroy t)
+        (draw p 1)))))

@@ -1,0 +1,14 @@
+(card "Traxos, Scourge of Kroog"
+  (oracle-id "c1c78144-b335-4d22-a668-9173ab6a0d04")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes dragon construct)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; Traxos enters tapped and doesn't untap during your untap step.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  (static (forbid (untaps _ (is this) :untap-step)))
+  ; Whenever you cast a historic spell, untap Traxos. (Artifacts, legendaries, and Sagas are historic.)
+  (triggered (casts _ (or artifact (supertype legendary) (subtype saga)) :by you) (untap this)))

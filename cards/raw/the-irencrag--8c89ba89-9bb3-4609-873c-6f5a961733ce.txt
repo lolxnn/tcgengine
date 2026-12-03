@@ -1,0 +1,8 @@
+name: The Irencrag
+oracle_id: 8c89ba89-9bb3-4609-873c-6f5a961733ce
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact
+oracle_text:
+  {T}: Add {C}.
+  Whenever a legendary creature you control enters, you may have The Irencrag become a legendary Equipment artifact named Everflame, Heroes' Legacy. If you do, it gains equip {3} and "Equipped creature gets +3/+3" and loses all other abilities.

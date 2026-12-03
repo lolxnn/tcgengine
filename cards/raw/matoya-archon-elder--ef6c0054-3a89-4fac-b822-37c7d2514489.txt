@@ -1,0 +1,8 @@
+name: Matoya, Archon Elder
+oracle_id: ef6c0054-3a89-4fac-b822-37c7d2514489
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 1/4
+oracle_text:
+  Whenever you scry or surveil, draw a card. (Draw after you scry or surveil.)

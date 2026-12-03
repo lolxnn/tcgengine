@@ -1,0 +1,10 @@
+name: Gisa and Geralf
+oracle_id: 20e94d0f-6887-45f8-a137-877011d786c6
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 4/4
+oracle_text:
+  When Gisa and Geralf enters, mill four cards.
+  Once during each of your turns, you may cast a Zombie creature spell from your graveyard.
+keywords: Mill

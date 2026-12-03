@@ -1,0 +1,7 @@
+name: Restless Anchorage
+oracle_id: 91320daf-f69c-4350-b0fc-4bb37a6904b1
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If this becomes a creature because of an effect other than its own ability, its last ability will still trigger whenever it attacks.
+- 2023-11-10 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.
+- 2023-11-10 (wotc): Map tokens are a kind of predefined token. Each one is a colorless artifact with the artifact subtype Map and the ability "{1}, {T}, Sacrifice this artifact: Target creature you control explores. Activate only as a sorcery."

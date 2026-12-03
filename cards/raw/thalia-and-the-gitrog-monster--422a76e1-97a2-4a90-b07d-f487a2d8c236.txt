@@ -1,0 +1,12 @@
+name: Thalia and The Gitrog Monster
+oracle_id: 422a76e1-97a2-4a90-b07d-f487a2d8c236
+layout: normal
+mana_cost: {1}{W}{B}{G}
+type_line: Legendary Creature — Human Frog Horror
+power/toughness: 4/4
+oracle_text:
+  First strike, deathtouch
+  You may play an additional land on each of your turns.
+  Creatures and nonbasic lands your opponents control enter tapped.
+  Whenever Thalia and The Gitrog Monster attacks, sacrifice a creature or land, then draw a card.
+keywords: First strike, Deathtouch

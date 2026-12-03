@@ -1,0 +1,6 @@
+name: Thalia and The Gitrog Monster
+oracle_id: 422a76e1-97a2-4a90-b07d-f487a2d8c236
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): As the last ability resolves, sacrificing a creature or land isn’t optional. If you control a creature or land (and if you control Thalia and The Gitrog Monster, you probably do), you must sacrifice one.
+- 2023-04-14 (wotc): The effect of Thalia and The Gitrog Monster’s ability that allows you to play an additional land is cumulative with similar effects. For example, if you control Thalia and The Gitrog Monster and another permanent with that ability, you’ll be able to play three lands during each of your turns.

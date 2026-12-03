@@ -1,0 +1,10 @@
+(card "Voyage Home"
+  (oracle-id "5c0cbc44-6c31-44fe-a3da-a97a37a01726")
+  (cost {5}{W}{U})
+  (types sorcery)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; You draw three cards and gain 3 life.
+  (spell
+    (draw you 3)
+    (gain-life you 3)))

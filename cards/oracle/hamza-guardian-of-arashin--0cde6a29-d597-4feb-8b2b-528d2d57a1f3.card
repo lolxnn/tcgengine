@@ -1,0 +1,15 @@
+(card "Hamza, Guardian of Arashin"
+  (oracle-id "0cde6a29-d597-4feb-8b2b-528d2d57a1f3")
+  (cost {4}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elephant warrior)
+  (pt 5 5)
+  ; This spell costs {1} less to cast for each creature you control with a +1/+1 counter on it.
+  (static :zone stack
+    (cost-reduction (is this)
+      (count (permanents (and creature (controlled-by you) (counters +1/+1 >= 1))))))
+  ; Creature spells you cast cost {1} less to cast for each creature you control with a +1/+1 counter on it.
+  (static
+    (cost-reduction (and spell creature (controlled-by you))
+      (count (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))))))

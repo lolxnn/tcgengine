@@ -1,0 +1,5 @@
+name: Kiora, the Rising Tide
+oracle_id: 5d748bce-dff8-46fa-a3d1-633863b7bbff
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Kiora's threshold ability checks your graveyard at the moment it would trigger to see if you have seven or more cards in your graveyard. If you don't, the ability won't trigger at all. If it does trigger, the ability will check again as it tries to resolve. If you don't have seven or more cards in your graveyard at that time, the ability won't resolve and none of its effects will happen.

@@ -1,0 +1,17 @@
+(card "Rashmi, Eternities Crafter"
+  (oracle-id "01a79429-7d57-4a51-9815-a20905ed4707")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 2 3)
+  ; Whenever you cast your first spell each turn, reveal the top card of your library. You may cast it without paying its mana cost if it's a spell with lesser mana value. If you don't cast it, put it into your hand.
+  ; (The triggering spell's mana value is read as it last existed if it has left the stack: ruling.
+  ; A card cast this way has left the library; what is still there goes to your hand.)
+  (triggered (casts s any :by you) :nth 1
+    (let n (mana-value s))
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each o (objects library (and (is top) (as-spell (mana-value < n))))
+      (may :by you (play-free o :as-spell (mana-value < n))))
+    (move (objects library (is top)) :to hand)))

@@ -1,0 +1,8 @@
+name: Caustic Caterpillar
+oracle_id: 45d35128-76e6-43f9-8d23-41f7506c3a71
+layout: normal
+mana_cost: {G}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  {1}{G}, Sacrifice this creature: Destroy target artifact or enchantment.

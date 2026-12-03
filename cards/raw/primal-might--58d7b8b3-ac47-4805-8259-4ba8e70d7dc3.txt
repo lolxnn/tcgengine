@@ -1,0 +1,8 @@
+name: Primal Might
+oracle_id: 58d7b8b3-ac47-4805-8259-4ba8e70d7dc3
+layout: normal
+mana_cost: {X}{G}
+type_line: Sorcery
+oracle_text:
+  Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+keywords: Fight

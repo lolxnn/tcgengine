@@ -1,0 +1,5 @@
+name: Dark Petition
+oracle_id: 79acdb37-8d52-4bc8-a7be-a7e92b6166e5
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Check to see if there are two or more instant and/or sorcery cards in your graveyard as the spell resolves to determine whether the spell mastery ability applies. The spell itself won’t count because it’s still on the stack as you make this check.

@@ -1,0 +1,5 @@
+name: Broodcaller Scourge
+oracle_id: 16aa790a-8f7c-401c-9d43-dc9440a6f585
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If a card in your hand has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

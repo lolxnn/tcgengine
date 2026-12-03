@@ -1,0 +1,11 @@
+name: Skyhunter Strike Force
+oracle_id: 8ade0824-9fd0-417d-94dd-ac399e35b582
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Cat Knight
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  Lieutenant — As long as you control your commander, other creatures you control have melee.
+keywords: Flying, Melee, Lieutenant

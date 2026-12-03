@@ -1,0 +1,5 @@
+name: Blossoming Bogbeast
+oracle_id: 30f3c3be-0fe9-463d-a245-e44701aec7f2
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): This ability counts the total amount of life gained without considering any life you lost during that turn. For example, if you lost 3 life and gained 3 life earlier in the turn, you'll gain 2 more life from Blossoming Bogbeast and creatures you control will get +5/+5.

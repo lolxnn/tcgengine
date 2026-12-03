@@ -1,0 +1,11 @@
+(card "Prowler's Helm"
+  (oracle-id "603ef53f-6191-4229-b85f-adad6f4503ce")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature can't be blocked except by Walls.
+  (static (affect (enchanted) (block-restriction (subtype wall))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

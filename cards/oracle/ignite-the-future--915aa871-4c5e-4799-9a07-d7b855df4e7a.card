@@ -1,0 +1,12 @@
+(card "Ignite the Future"
+  (oracle-id "915aa871-4c5e-4799-9a07-d7b855df4e7a")
+  (cost {3}{R})
+  (types sorcery)
+  ; Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs.
+  (spell
+    (as e (exile (top-of-library you 3)))
+    (if (holds this (cast-from graveyard))
+      (effect :until-end-of-your-next-turn (affect e (may-play :free)))
+      :else (effect :until-end-of-your-next-turn (affect e (may-play)))))
+  ; Flashback {7}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {7}{R}))

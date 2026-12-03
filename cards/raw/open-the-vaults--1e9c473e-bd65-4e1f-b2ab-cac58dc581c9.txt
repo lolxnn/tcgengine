@@ -1,0 +1,7 @@
+name: Open the Vaults
+oracle_id: 1e9c473e-bd65-4e1f-b2ab-cac58dc581c9
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control. (Auras with nothing to enchant remain in graveyards.)

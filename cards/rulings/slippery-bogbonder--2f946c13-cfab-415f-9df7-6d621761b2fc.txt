@@ -1,0 +1,9 @@
+name: Slippery Bogbonder
+oracle_id: 2f946c13-cfab-415f-9df7-6d621761b2fc
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If Slippery Bogbonder's triggered ability puts a hexproof counter on a creature an opponent controls, you can still move counters onto that creature.
+- 2020-04-17 (wotc): You can't move counters from the target creature to itself.
+- 2020-04-17 (wotc): You choose which counters to move as Slippery Bogbonder's triggered ability resolves.
+- 2020-04-17 (wotc): You may choose to move zero counters.
+- 2020-04-17 (wotc): You may move counters from any number of other creatures you control, not just from one.

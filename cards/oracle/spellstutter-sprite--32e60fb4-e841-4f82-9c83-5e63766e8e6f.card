@@ -1,0 +1,15 @@
+(card "Spellstutter Sprite"
+  (oracle-id "32e60fb4-e841-4f82-9c83-5e63766e8e6f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, counter target spell with mana value X or less, where X is the number of Faeries you control.
+  (triggered (enters _ (is this))
+    (target t
+      (spells (mana-value <= (count (permanents (and (subtype faerie) (controlled-by you)))))))
+    (counter t)))

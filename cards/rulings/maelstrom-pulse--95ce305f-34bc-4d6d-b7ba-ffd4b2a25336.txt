@@ -1,0 +1,7 @@
+name: Maelstrom Pulse
+oracle_id: 95ce305f-34bc-4d6d-b7ba-ffd4b2a25336
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If the target permanent is an illegal target by the time Maelstrom Pulse tries to resolve, the spell won't resolve. You won't destroy any permanents at all. If the target is legal but not destroyed (most likely because it has indestructible), you do destroy other permanents with the same name.
+- 2020-08-07 (wotc): Maelstrom Pulse has only one target. Other permanents with the same name will be destroyed even if they have hexproof or protection.
+- 2022-06-10 (wotc): Unless a token is a copy of another permanent or was explicitly given a name by the effect that created it, its name is the subtypes it was given when it was created plus the word "Token." For example, if an effect creates a 1/1 Soldier creature token, that token is named "Soldier Token."

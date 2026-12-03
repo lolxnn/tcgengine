@@ -1,0 +1,9 @@
+name: Nissa's Pilgrimage
+oracle_id: e83236f8-1c45-4d31-8937-1c76db549955
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic Forest cards, reveal those cards, and put one onto the battlefield tapped and the rest into your hand. Then shuffle.
+  Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, search your library for up to three basic Forest cards instead of two.
+keywords: Spell mastery

@@ -1,0 +1,21 @@
+(card "Heirloom Blade"
+  (oracle-id "7c3a8766-e440-48c5-a561-197490efdba5")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +3/+1.
+  (static (affect (enchanted) (modify-pt 3 1)))
+  ; Whenever equipped creature dies, you may reveal cards from the top of your library until you reveal a creature card that shares a creature type with it. Put that card into your hand and the rest on the bottom of your library in a random order.
+  (triggered (dies x (is (enchanted)))
+    (may :by you
+      (let cs (library-until you (and creature (shares-creature-type-with x))))
+      (reveal cs)
+      (let a (objects library (and (is cs) creature (shares-creature-type-with x))))
+      (move a :to hand)
+      (let rest (objects library (and (is cs) (not (is a)))))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom)))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

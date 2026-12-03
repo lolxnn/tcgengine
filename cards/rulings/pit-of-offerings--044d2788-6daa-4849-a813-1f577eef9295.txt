@@ -1,0 +1,6 @@
+name: Pit of Offerings
+oracle_id: 044d2788-6daa-4849-a813-1f577eef9295
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If no cards are exiled with Pit of Offerings, its last ability can't add mana.
+- 2023-11-10 (wotc): The five colors are white, blue, black, red, and green. The last ability of Pit of Offerings can't produce {C}.

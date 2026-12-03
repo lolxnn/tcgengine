@@ -1,0 +1,5 @@
+name: Behemoth Sledge
+oracle_id: 00573e77-8ff6-4acb-8683-8827d965288f
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Multiple instances of lifelink on the same creature are redundant. If a creature with multiple instances of lifelink deals damage, its controller still only gains life equal to the damage dealt.

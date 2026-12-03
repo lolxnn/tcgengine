@@ -1,0 +1,8 @@
+(card "Harbinger of the Seas"
+  (oracle-id "84910453-e5dc-4bff-8554-86a5f4ab2746")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 2)
+  ; Nonbasic lands are Islands.
+  (static (affect (permanents (and land (not (supertype basic)))) (set-subtypes island))))

@@ -1,0 +1,6 @@
+name: Lord of Extinction
+oracle_id: ea5e3401-bd6c-47bb-a52a-8eec5f09455d
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If an instant or sorcery spell deals damage to Lord of Extinction or lowers its toughness, that spell is put into its owner's graveyard before state-based actions are performed. That card will raise Lord of Extinction's toughness before the game checks to see if it dies.
+- 2018-12-07 (wotc): The ability that defines Lord of Extinction's power and toughness works in all zones, not just the battlefield. If Lord of Extinction is in your graveyard, it will count itself.

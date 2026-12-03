@@ -1,0 +1,17 @@
+(card "Bronzebeak Foragers"
+  (oracle-id "0f5f6f3e-1b3c-43e2-b11d-bd454366845c")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 4)
+  ; When this creature enters, for each opponent, exile up to one target nonland permanent that player controls until this creature leaves the battlefield.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and (not land) (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
+    (exile-until ts))
+  ; {X}{W}: Put target card with mana value X exiled with this creature into its owner's graveyard. You gain X life.
+  (activated (cost {X}{W})
+    (target t (objects exile (and (is (linked)) (mana-value = x))))
+    (move t :to graveyard)
+    (gain-life you x)))

@@ -1,0 +1,19 @@
+(card "Restless Cottage"
+  (oracle-id "7e16595f-bdeb-422e-b99a-bfc0ed52e9f8")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G)))
+  ; {2}{B}{G}: This land becomes a 4/4 black and green Horror creature until end of turn. It's still a land.
+  (activated (cost {2}{B}{G})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes horror)
+        (set-colors black green)
+        (set-base-pt 4 4))))
+  ; Whenever this land attacks, create a Food token and exile up to one target card from a graveyard.
+  (triggered (attacks _ (is this))
+    (target t (objects graveyard any) :up-to 1)
+    (create-food 1)
+    (exile t)))

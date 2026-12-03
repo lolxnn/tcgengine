@@ -1,0 +1,5 @@
+name: Prisoner's Dilemma
+oracle_id: fecbbc79-2f74-46b3-a049-45736f904f58
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Choices are made during the resolution of Prisoner's Dilemma, so any responses to Prisoner's Dilemma must be made without knowing the outcome of those choices. Have fun iterating!

@@ -1,0 +1,7 @@
+name: Omnath, Locus of the Roil
+oracle_id: ffd34151-457a-4a93-82db-24b18319a06b
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If the target Elemental is an illegal target by the time Omnath's second ability tries to resolve, the ability doesn't resolve. You don't draw a card if you control eight or more lands. If the target is legal but can't have a +1/+1 counter put on it (most likely because an opponent controls Blightbeetle), you do draw a card if you control eight or more lands.
+- 2019-07-12 (wotc): The number of Elementals you control is counted as Omnath's first ability resolves. If Omnath is still on the battlefield, it will count itself.
+- 2019-07-12 (wotc): You may choose Omnath as the target of its own second ability.

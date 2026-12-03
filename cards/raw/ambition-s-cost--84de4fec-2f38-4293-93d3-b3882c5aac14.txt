@@ -1,0 +1,7 @@
+name: Ambition's Cost
+oracle_id: 84de4fec-2f38-4293-93d3-b3882c5aac14
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  You draw three cards and lose 3 life.

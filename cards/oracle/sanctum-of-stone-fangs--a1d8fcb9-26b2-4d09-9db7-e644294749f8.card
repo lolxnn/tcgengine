@@ -1,0 +1,11 @@
+(card "Sanctum of Stone Fangs"
+  (oracle-id "a1d8fcb9-26b2-4d09-9db7-e644294749f8")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your first main phase, each opponent loses X life and you gain X life, where X is the number of Shrines you control.
+  (triggered (step-begins precombat-main :of you)
+    (let n (count (permanents (and (subtype shrine) (controlled-by you)))))
+    (together (for-each p (opponents) (lose-life p n)))
+    (gain-life you n)))

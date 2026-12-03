@@ -1,0 +1,8 @@
+name: Wirewood Channeler
+oracle_id: 8badfd34-9b63-4ada-8012-b8cddaf5b492
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Druid
+power/toughness: 2/2
+oracle_text:
+  {T}: Add X mana of any one color, where X is the number of Elves on the battlefield.

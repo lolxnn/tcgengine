@@ -1,0 +1,8 @@
+name: Good-Fortune Unicorn
+oracle_id: 1e0cdff3-3ec5-41fc-8053-f072bae156b3
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Unicorn
+power/toughness: 2/2
+oracle_text:
+  Whenever another creature you control enters, put a +1/+1 counter on that creature.

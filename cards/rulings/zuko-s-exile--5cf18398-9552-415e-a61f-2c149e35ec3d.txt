@@ -1,0 +1,6 @@
+name: Zuko's Exile
+oracle_id: 5cf18398-9552-415e-a61f-2c149e35ec3d
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Clue tokens are artifact tokens with "{2}, Sacrifice this token: Draw a card."
+- 2025-10-02 (wotc): Creating a Clue token this way isn't the same thing as investigating. Notably, an ability that triggers whenever you investigate won't trigger because of creating a Clue token this way.

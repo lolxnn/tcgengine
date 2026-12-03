@@ -1,0 +1,5 @@
+name: Hide on the Ceiling
+oracle_id: 376fa374-ead1-4728-ab8b-aca230b72031
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If a double-faced card is exiled this way, it will return to the battlefield with its front face up, regardless of which face was up when it was exiled.

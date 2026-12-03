@@ -1,0 +1,7 @@
+name: Doubling Cube
+oracle_id: 9afd8f12-0796-4500-aaa3-10b4a46ef6ec
+source: Scryfall rulings API
+
+- 2004-12-01 (wotc): Any restrictions on the unspent mana aren't copied. For example, if you have {C}{W}{W}{B} with no restrictions on it and {U}{U}{U} that can be used only to cast artifact spells, you'll end up with {C}{C}{W}{W}{W}{W}{B}{B}, {U}{U}{U} that can be used only to cast artifact spells, and {U}{U}{U} that can be used for anything.
+- 2004-12-01 (wotc): Doubling Cube's ability is a mana ability.
+- 2004-12-01 (wotc): The "type" of mana is its color, or lack thereof (if the mana is colorless).

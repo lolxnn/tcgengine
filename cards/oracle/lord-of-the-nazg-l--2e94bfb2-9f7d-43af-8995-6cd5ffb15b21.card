@@ -1,0 +1,20 @@
+(card "Lord of the Nazgûl"
+  (oracle-id "2e94bfb2-9f7d-43af-8995-6cd5ffb15b21")
+  (cost {3}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wraith noble)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Wraiths you control have protection from Ring-bearers.
+  (static
+    (affect (permanents (and (subtype wraith) (controlled-by you)))
+      (protection (designated ring-bearer))))
+  ; Whenever you cast an instant or sorcery spell, create a 3/3 black Wraith creature token with menace. Then if you control nine or more Wraiths, Wraiths you control have base power and toughness 9/9 until end of turn.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (create-tokens 1
+      (token "Wraith" (types creature) (subtypes wraith) (colors black) (pt 3 3) (keyword menace)))
+    (if (>= (count (permanents (and (subtype wraith) (controlled-by you)))) 9)
+      (effect :end-of-turn
+        (affect (permanents (and (subtype wraith) (controlled-by you))) (set-base-pt 9 9))))))

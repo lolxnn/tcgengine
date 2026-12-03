@@ -1,0 +1,19 @@
+(card "Blossoming Tortoise"
+  (oracle-id "5e1bf23b-7fb0-45ff-8544-fce9fa3eba00")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes turtle)
+  (pt 3 3)
+  ; Whenever this creature enters or attacks, mill three cards, then return a land card from your graveyard to the battlefield tapped.
+  (triggered (enters _ (is this))
+    (mill you 3)
+    (choose c (cards-in you graveyard land) :by you)
+    (move c :to battlefield :tapped))
+  (triggered (attacks _ (is this))
+    (mill you 3)
+    (choose c (cards-in you graveyard land) :by you)
+    (move c :to battlefield :tapped))
+  ; Activated abilities of lands you control cost {1} less to activate.
+  (static (ability-cost-reduction (and land (in-zone battlefield) (controlled-by you)) 1))
+  ; Land creatures you control get +1/+1.
+  (static (affect (permanents (and land creature (controlled-by you))) (modify-pt 1 1))))

@@ -1,0 +1,8 @@
+name: Jeweled Amulet
+oracle_id: e2ad4b4d-d5fe-4a64-9b40-296c8fc8bcce
+layout: normal
+mana_cost: {0}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Put a charge counter on this artifact. Note the type of mana spent to pay this activation cost. Activate only if there are no charge counters on this artifact.
+  {T}, Remove a charge counter from this artifact: Add one mana of this artifact's last noted type.

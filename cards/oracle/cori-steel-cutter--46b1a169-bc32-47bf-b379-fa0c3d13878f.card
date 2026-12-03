@@ -1,0 +1,21 @@
+(card "Cori-Steel Cutter"
+  (oracle-id "46b1a169-bc32-47bf-b379-fa0c3d13878f")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 and has trample and haste.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (keyword trample))
+      (add-ability (keyword haste))))
+  ; Flurry — Whenever you cast your second spell each turn, create a 1/1 white Monk creature token with prowess. You may attach this Equipment to it. (Whenever you cast a noncreature spell, the token gets +1/+1 until end of turn.)
+  (triggered (casts _ any :by you) :nth 2
+    (as m
+      (create-tokens 1
+        (token "Monk" (types creature) (subtypes monk) (colors white) (pt 1 1) (keyword prowess))))
+    (may :by you (for-each u m (attach this u))))
+  ; Equip {1}{R}
+  (activated (cost {1}{R}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,7 @@
+name: Elementalist's Palette
+oracle_id: 6d588e25-7b4d-43c0-b45b-1b0ffb277a78
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If you cast a spell with multiple {X} mana symbols in its cost, the first ability triggers only once.
+- 2021-04-16 (wotc): The mana added by the last ability can be used only to pay costs with at least one {X}, but it can be used to pay for any part of that cost, not just the {X}. That {X} could be in a spell's total cost, an ability's activation cost, or a cost you're asked to pay as a spell or ability resolves.
+- 2021-04-16 (wotc): The mana added by the last ability doesn't all have to spent on the same cost.

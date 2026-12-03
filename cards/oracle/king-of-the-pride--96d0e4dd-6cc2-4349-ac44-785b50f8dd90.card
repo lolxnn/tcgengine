@@ -1,0 +1,8 @@
+(card "King of the Pride"
+  (oracle-id "96d0e4dd-6cc2-4349-ac44-785b50f8dd90")
+  (cost {2}{W})
+  (types creature)
+  (subtypes cat)
+  (pt 2 1)
+  ; Other Cats you control get +2/+1.
+  (static (affect (permanents (and (subtype cat) other (controlled-by you))) (modify-pt 2 1))))

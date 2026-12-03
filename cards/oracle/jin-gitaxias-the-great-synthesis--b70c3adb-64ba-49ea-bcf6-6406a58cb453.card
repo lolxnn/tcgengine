@@ -1,0 +1,31 @@
+(card "Jin-Gitaxias"
+  (oracle-id "b70c3adb-64ba-49ea-bcf6-6406a58cb453")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 5 5)
+  ; Ward {2}
+  (keyword ward {2})
+  ; Whenever you cast a noncreature spell with mana value 3 or greater, draw a card.
+  (triggered (casts _ (and (not creature) (mana-value >= 3)) :by you) (draw you 1))
+  ; {3}{U}: Exile Jin-Gitaxias, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you have seven or more cards in hand.
+  (activated (cost {3}{U}) :sorcery :if (>= (count (cards-in you hand)) 7)
+    (as e (exile this))
+    (move e :to battlefield :transformed :under (owner-of this)))
+  (back-face "The Great Synthesis"
+    (types enchantment)
+    (subtypes saga)
+    (colors blue)
+    ; I — Draw cards equal to the number of cards in your hand. You have no maximum hand size for as long as you control this Saga.
+    (chapter 1 (draw you (count (cards-in you hand)))
+      (effect (:while (holds this (controlled-by you))) (affect you (no-max-hand-size))))
+    ; II — Return all non-Phyrexian creatures to their owners' hands.
+    (chapter 2 (move (permanents (and creature (not (subtype phyrexian)))) :to hand))
+    ; III — You may cast any number of spells from your hand without paying their mana costs. Exile this Saga, then return it to the battlefield (front face up).
+    (chapter 3
+      (for-each _ (cards-in you hand (as-spell any))
+        (choose c (cards-in you hand (as-spell any)) :by you :up-to 1)
+        (for-each k c (play-free k :as-spell any)))
+      (as e (exile this))
+      (move e :to battlefield :under owner))))

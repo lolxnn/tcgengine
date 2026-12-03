@@ -1,0 +1,13 @@
+(card "Keeper of Fables"
+  (oracle-id "c8ca3116-e0f0-4e27-aa0f-99ed85927040")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes cat)
+  (pt 4 5)
+  ; Whenever one or more non-Human creatures you control deal combat damage to a player, draw a card.
+  (triggered (one-or-more (dealt-damage
+        :source (_ (and creature (not (subtype human)) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (draw you 1)))

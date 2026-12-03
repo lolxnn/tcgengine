@@ -1,0 +1,10 @@
+(card "Apex of Power"
+  (oracle-id "d06eedb4-bd5a-4864-9505-a570a745d165")
+  (cost {7}{R}{R}{R})
+  (types sorcery)
+  ; Exile the top seven cards of your library. Until end of turn, you may cast spells from among them.
+  ; If this spell was cast from your hand, add ten mana of any one color.
+  (spell
+    (as e (exile (top-of-library you 7)))
+    (effect :end-of-turn (affect e (may-cast :from exile)))
+    (if (holds this (cast-from hand)) (add-mana you (one-of W U B R G) :times 10))))

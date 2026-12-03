@@ -1,0 +1,10 @@
+name: Malakir Bloodwitch
+oracle_id: 870e199e-1d54-44ec-8e24-f24af93ae9c5
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Shaman
+power/toughness: 4/4
+oracle_text:
+  Flying, protection from white
+  When this creature enters, each opponent loses life equal to the number of Vampires you control. You gain life equal to the life lost this way.
+keywords: Flying, Protection

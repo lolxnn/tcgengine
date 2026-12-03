@@ -1,0 +1,11 @@
+name: Traxos, Scourge of Kroog
+oracle_id: c1c78144-b335-4d22-a668-9173ab6a0d04
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact Creature — Dragon Construct
+power/toughness: 7/7
+oracle_text:
+  Trample
+  Traxos enters tapped and doesn't untap during your untap step.
+  Whenever you cast a historic spell, untap Traxos. (Artifacts, legendaries, and Sagas are historic.)
+keywords: Trample

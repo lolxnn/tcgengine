@@ -1,0 +1,15 @@
+(card "Malakir Bloodwitch"
+  (oracle-id "870e199e-1d54-44ec-8e24-f24af93ae9c5")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire shaman)
+  (pt 4 4)
+  ; Flying, protection from white
+  (keyword flying)
+  (static (affect this (protection (color white))))
+  ; When this creature enters, each opponent loses life equal to the number of Vampires you control. You gain life equal to the life lost this way.
+  (triggered (enters _ (is this))
+    (let n (count (permanents (and (subtype vampire) (controlled-by you)))))
+    (let before (sum-over p (opponents) (life p)))
+    (together (for-each p (opponents) (lose-life p n)))
+    (gain-life you (- before (sum-over p (opponents) (life p))))))

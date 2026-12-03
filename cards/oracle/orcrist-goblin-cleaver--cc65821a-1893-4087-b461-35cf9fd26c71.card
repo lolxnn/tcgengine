@@ -1,0 +1,16 @@
+(card "Orcrist, Goblin-cleaver"
+  (oracle-id "cc65821a-1893-4087-b461-35cf9fd26c71")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has trample.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword trample))))
+  ; Whenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
+    (choose-creature-type ct :by you)
+    (create-treasures (count (permanents (and creature (controlled-by you) (subtype-value ct))))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

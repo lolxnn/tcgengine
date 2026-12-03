@@ -1,0 +1,22 @@
+(card "Vohar, Vodalian Desecrator"
+  (oracle-id "4380df08-7be4-48ca-9783-d644fd2ea27d")
+  (cost {U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian merfolk wizard)
+  (pt 1 2)
+  ; {T}: Draw a card, then discard a card. If you discarded an instant or sorcery card this way, each opponent loses 1 life and you gain 1 life.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (let spell? (holds d (or instant sorcery)))
+    (discard d)
+    (if spell?
+      (together (for-each o (opponents) (lose-life o 1)))
+      (gain-life you 1)))
+  ; {2}, Sacrifice Vohar: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead. Activate only as a sorcery.
+  (activated (cost {2} (sacrifice _ (permanents (is this)))) :sorcery
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (effect :end-of-turn (affect t (may-cast :from graveyard))
+      (replace (moves _ (and (is (new-object t)) (controlled-by you)) :from stack :to graveyard)
+        (modify (to exile))))))

@@ -1,0 +1,11 @@
+(card "Dark Petition"
+  (oracle-id "79acdb37-8d52-4bc8-a7be-a7e92b6166e5")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Search your library for a card, put that card into your hand, then shuffle.
+  ; Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, add {B}{B}{B}.
+  (spell
+    (search-any c you 1)
+    (move c :to hand)
+    (shuffle you)
+    (if (>= (count (cards-in you graveyard (or instant sorcery))) 2) (add-mana you {B}{B}{B}))))

@@ -1,0 +1,10 @@
+(card "Fiendish Duo"
+  (oracle-id "ab0dfae5-b9d4-417b-8a0d-2525ae3a73b9")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes devil)
+  (pt 5 5)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; If a source would deal damage to an opponent, it deals double that damage to that player instead.
+  (static (replace (dealt-damage :to-player (_ (opponents)) :amount n) (modify (amount (* 2 n))))))

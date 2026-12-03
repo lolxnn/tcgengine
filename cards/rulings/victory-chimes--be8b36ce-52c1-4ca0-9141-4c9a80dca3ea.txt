@@ -1,0 +1,6 @@
+name: Victory Chimes
+oracle_id: be8b36ce-52c1-4ca0-9141-4c9a80dca3ea
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): The activated ability of Victory Chimes is a mana ability and doesn’t use the stack. However, you can’t normally activate mana abilities when another player is asked to pay mana. If you’d like to give someone else mana, you must give them mana before they need it.
+- 2018-06-08 (wotc): Victory Chimes also untaps as normal during your untap step.

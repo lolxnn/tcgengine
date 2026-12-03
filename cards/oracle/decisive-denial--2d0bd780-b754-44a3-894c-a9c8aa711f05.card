@@ -1,0 +1,15 @@
+(card "Decisive Denial"
+  (oracle-id "2d0bd780-b754-44a3-894c-a9c8aa711f05")
+  (cost {G}{U})
+  (types instant)
+  ; Choose one —
+  ; • Target creature you control fights target creature you don't control.
+  ; • Counter target noncreature spell unless its controller pays {3}.
+  (spell
+    (choose-one (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (not (controlled-by you)))))
+        (fight a b))
+      (mode
+        (target t (spells (not creature)))
+        (unless-pays (controller-of t) (cost {3}) (counter t))))))

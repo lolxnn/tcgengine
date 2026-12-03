@@ -1,0 +1,10 @@
+(card "Seeker of Skybreak"
+  (oracle-id "704723f3-0490-4d96-930a-aacc6d19ba8d")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 2 1)
+  ; {T}: Untap target creature.
+  (activated (cost (tap))
+    (target t (permanents creature))
+    (untap t)))

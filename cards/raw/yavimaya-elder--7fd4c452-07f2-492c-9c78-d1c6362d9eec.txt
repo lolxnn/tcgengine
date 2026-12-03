@@ -1,0 +1,9 @@
+name: Yavimaya Elder
+oracle_id: 7fd4c452-07f2-492c-9c78-d1c6362d9eec
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Human Druid
+power/toughness: 2/1
+oracle_text:
+  When this creature dies, you may search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.
+  {2}, Sacrifice this creature: Draw a card.

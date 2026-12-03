@@ -1,0 +1,10 @@
+name: Baloth Prime
+oracle_id: dba3dcc1-2177-4a8c-8cf3-7d4fb83c7a16
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Beast
+power/toughness: 10/10
+oracle_text:
+  This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Whenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.
+  {4}, Sacrifice a land: You gain 2 life.

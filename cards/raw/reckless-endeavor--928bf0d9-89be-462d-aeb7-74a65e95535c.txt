@@ -1,0 +1,8 @@
+name: Reckless Endeavor
+oracle_id: 928bf0d9-89be-462d-aeb7-74a65e95535c
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Roll two d12 and choose one result. Reckless Endeavor deals damage equal to that result to each creature. Then create a number of Treasure tokens equal to the other result.
+keywords: Treasure

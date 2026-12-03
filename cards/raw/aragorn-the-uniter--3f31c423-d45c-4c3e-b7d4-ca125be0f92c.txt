@@ -1,0 +1,12 @@
+name: Aragorn, the Uniter
+oracle_id: 3f31c423-d45c-4c3e-b7d4-ca125be0f92c
+layout: normal
+mana_cost: {R}{G}{W}{U}
+type_line: Legendary Creature — Human Noble
+power/toughness: 5/5
+oracle_text:
+  Whenever you cast a white spell, create a 1/1 white Human Soldier creature token.
+  Whenever you cast a blue spell, scry 2.
+  Whenever you cast a red spell, Aragorn deals 3 damage to target opponent.
+  Whenever you cast a green spell, target creature gets +4/+4 until end of turn.
+keywords: Scry

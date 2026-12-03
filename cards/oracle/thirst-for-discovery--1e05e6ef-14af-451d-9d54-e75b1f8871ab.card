@@ -1,0 +1,10 @@
+(card "Thirst for Discovery"
+  (oracle-id "1e05e6ef-14af-451d-9d54-e75b1f8871ab")
+  (cost {2}{U})
+  (types instant)
+  ; Draw three cards. Then discard two cards unless you discard a basic land card.
+  (spell
+    (draw you 3)
+    (unless-pays you (cost (discard _ (cards-in you hand (and land (supertype basic)))))
+      (choose c (cards-in you hand) :by you :count 2)
+      (discard c))))

@@ -1,0 +1,12 @@
+(card "Might of the Meek"
+  (oracle-id "19b5c94b-b4fa-41a9-b649-51c4e6f03602")
+  (cost {R})
+  (types instant)
+  ; Target creature gains trample until end of turn. It also gets +1/+0 until end of turn if you control a Mouse.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))
+    (if (exists (permanents (and (subtype mouse) (controlled-by you))))
+      (effect :end-of-turn (affect t (modify-pt 1 0))))
+    ; Draw a card.
+    (draw you 1)))

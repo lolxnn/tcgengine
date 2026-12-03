@@ -1,0 +1,33 @@
+(card "Dion, Bahamut's Dominant"
+  (oracle-id "4a0cc2a2-3711-473a-b2c5-b1e52b34e4fb")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble knight)
+  (pt 3 3)
+  ; Dragonfire Dive — During your turn, Dion and other Knights you control have flying.
+  (static :if (your-turn)
+    ; (Dion is named, a creature or not; the other Knights are "Knights you control": ruling.)
+    (affect (permanents (and (or (is this) (subtype knight)) (controlled-by you)))
+      (add-ability (keyword flying))))
+  ; When Dion enters, create a 2/2 white Knight creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors white) (pt 2 2))))
+  ; {4}{W}{W}, {T}: Exile Dion, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+  (activated (cost {4}{W}{W} (tap)) :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed :under (owner-of this)))
+  (back-face "Bahamut, Warden of Light"
+    (supertypes legendary)
+    (types enchantment creature)
+    (subtypes saga dragon)
+    (colors white)
+    (pt 5 5)
+    ; I, II — Wings of Light — Put a +1/+1 counter on each other creature you control. Those creatures gain flying until end of turn.
+    (chapter 1 2 (let cs (permanents (and creature other (controlled-by you))))
+      (put-counters cs +1/+1 1)
+      (effect :end-of-turn (affect cs (add-ability (keyword flying)))))
+    ; III — Gigaflare — Destroy target permanent. Exile Bahamut, then return it to the battlefield (front face up).
+    (chapter 3 (target t (permanents)) (destroy t) (as e (exile this)) (move e :to battlefield))
+    ; Flying
+    (keyword flying)))

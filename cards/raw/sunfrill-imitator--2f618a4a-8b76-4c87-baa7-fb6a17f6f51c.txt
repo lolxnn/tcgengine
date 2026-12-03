@@ -1,0 +1,8 @@
+name: Sunfrill Imitator
+oracle_id: 2f618a4a-8b76-4c87-baa7-fb6a17f6f51c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Dinosaur
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, you may have it become a copy of another target Dinosaur you control, except its name is Sunfrill Imitator and it has this ability.

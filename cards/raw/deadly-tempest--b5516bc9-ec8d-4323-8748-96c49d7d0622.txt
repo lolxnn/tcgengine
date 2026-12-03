@@ -1,0 +1,7 @@
+name: Deadly Tempest
+oracle_id: b5516bc9-ec8d-4323-8748-96c49d7d0622
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures. Each player loses life equal to the number of creatures they controlled that were destroyed this way.

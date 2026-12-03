@@ -1,0 +1,11 @@
+name: Thryx, the Sudden Storm
+oracle_id: 20004398-bd04-4583-8378-9df743246a32
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Creature — Elemental Giant
+power/toughness: 4/5
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+  Spells you cast with mana value 5 or greater cost {1} less to cast and can't be countered.
+keywords: Flying, Flash

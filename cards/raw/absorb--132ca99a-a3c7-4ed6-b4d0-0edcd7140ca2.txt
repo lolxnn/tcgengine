@@ -1,0 +1,7 @@
+name: Absorb
+oracle_id: 132ca99a-a3c7-4ed6-b4d0-0edcd7140ca2
+layout: normal
+mana_cost: {W}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. You gain 3 life.

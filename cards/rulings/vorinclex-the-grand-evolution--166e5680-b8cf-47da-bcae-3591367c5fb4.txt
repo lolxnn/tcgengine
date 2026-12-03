@@ -1,0 +1,8 @@
+name: Vorinclex // The Grand Evolution
+oracle_id: 166e5680-b8cf-47da-bcae-3591367c5fb4
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If some of the creatures are illegal targets as the chapter II ability tries to resolve, the original distribution of counters still applies and the counters that would have been put on the illegal targets are lost. They won’t be put instead on a legal target.
+- 2023-04-14 (wotc): The Forest cards you find can be any land cards with the Forest land type, not just ones named Forest.
+- 2023-04-14 (wotc): The set of creatures that gain the activated fight ability is determined as the chapter III ability resolves. Creatures you begin to control later in the turn and noncreature permanents that become creatures later in the turn won’t gain that ability. Notably, Vorinclex won’t be back on the battlefield yet, so it won’t gain the ability either.
+- 2023-04-14 (wotc): You choose how many targets the chapter II ability of The Grand Evolution has and how the counters are distributed as you put the ability onto the stack. Each target must receive at least one counter.

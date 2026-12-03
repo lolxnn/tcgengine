@@ -1,0 +1,6 @@
+name: Brave the Elements
+oracle_id: 9d73a51a-1c8e-40cd-8124-aeff406a0884
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Only white creatures you control at the time Brave the Elements resolves gain the protection ability. Creatures that come under your control later in the turn, or that turn white later in the turn, won’t have it.
+- 2009-10-01 (wotc): You choose a color as Brave the Elements resolves. Once the color is chosen, it’s too late for players to respond.

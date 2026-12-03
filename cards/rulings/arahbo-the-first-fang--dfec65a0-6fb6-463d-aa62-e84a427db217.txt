@@ -1,0 +1,5 @@
+name: Arahbo, the First Fang
+oracle_id: dfec65a0-6fb6-463d-aa62-e84a427db217
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Arahbo enters at the same time as one or more nontoken Cats you control, its last ability will trigger once for each of those Cats (as well as itself).

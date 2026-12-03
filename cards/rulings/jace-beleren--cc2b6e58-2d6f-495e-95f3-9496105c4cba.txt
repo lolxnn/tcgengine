@@ -1,0 +1,5 @@
+name: Jace Beleren
+oracle_id: cc2b6e58-2d6f-495e-95f3-9496105c4cba
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If there are fewer than twenty cards in the targeted player's library, that player puts all the cards from their library into their graveyard.

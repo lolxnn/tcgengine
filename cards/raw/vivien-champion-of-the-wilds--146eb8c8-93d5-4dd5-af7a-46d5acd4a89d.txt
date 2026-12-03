@@ -1,0 +1,10 @@
+name: Vivien, Champion of the Wilds
+oracle_id: 146eb8c8-93d5-4dd5-af7a-46d5acd4a89d
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Planeswalker — Vivien
+loyalty: 4
+oracle_text:
+  You may cast creature spells as though they had flash.
+  +1: Until your next turn, up to one target creature gains reach and vigilance.
+  −2: Look at the top three cards of your library. Exile one face down and put the rest on the bottom of your library in any order. For as long as it remains exiled, you may cast it if it's a creature spell.

@@ -1,0 +1,8 @@
+(card "Children of Korlis"
+  (oracle-id "d44a8f89-b9c0-4e8a-9179-baa0c448a3c9")
+  (cost {W})
+  (types creature)
+  (subtypes human rebel cleric)
+  (pt 1 1)
+  ; Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)
+  (activated (cost (sacrifice _ (permanents (is this)))) (gain-life you (life-lost-this-turn you))))

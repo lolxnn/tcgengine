@@ -1,0 +1,24 @@
+(card "Kellan, the Fae-Blooded"
+  (oracle-id "10c48d19-d91f-4674-b186-477acaf08e5a")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human faerie)
+  (pt 2 2)
+  ; Double strike
+  (keyword double-strike)
+  ; Other creatures you control get +1/+0 for each Aura and Equipment attached to Kellan.
+  (static
+    (affect (permanents (and creature other (controlled-by you)))
+      (modify-pt (count (permanents (and (or (subtype aura) (subtype equipment)) (attached-to this))))
+        0)))
+  (adventure "Birthright Boon"
+    (cost {1}{W})
+    (types sorcery)
+    (subtypes adventure)
+    ; Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.
+    (spell
+      (search c you library (or (subtype aura) (subtype equipment)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

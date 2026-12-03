@@ -1,0 +1,11 @@
+name: Ulamog's Dreadsire
+oracle_id: 2afefaab-c614-4fca-afba-d8d206d9a8b9
+layout: normal
+mana_cost: {10}
+type_line: Creature — Eldrazi
+power/toughness: 10/10
+oracle_text:
+  Vigilance
+  Ward—Sacrifice a permanent with mana value 1 or greater.
+  {T}: Create a 10/10 colorless Eldrazi creature token.
+keywords: Vigilance, Ward

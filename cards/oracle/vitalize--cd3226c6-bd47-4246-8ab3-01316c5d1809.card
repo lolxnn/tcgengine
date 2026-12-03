@@ -1,0 +1,6 @@
+(card "Vitalize"
+  (oracle-id "cd3226c6-bd47-4246-8ab3-01316c5d1809")
+  (cost {G})
+  (types instant)
+  ; Untap all creatures you control.
+  (spell (untap (permanents (and creature (controlled-by you))))))

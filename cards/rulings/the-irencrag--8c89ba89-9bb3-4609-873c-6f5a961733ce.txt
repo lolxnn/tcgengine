@@ -1,0 +1,5 @@
+name: The Irencrag
+oracle_id: 8c89ba89-9bb3-4609-873c-6f5a961733ce
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): The Irencrag's last ability lasts indefinitely.

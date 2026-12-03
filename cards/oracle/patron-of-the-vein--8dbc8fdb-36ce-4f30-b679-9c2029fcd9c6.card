@@ -1,0 +1,16 @@
+(card "Patron of the Vein"
+  (oracle-id "8dbc8fdb-36ce-4f30-b679-9c2029fcd9c6")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes vampire shaman)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, destroy target creature an opponent controls.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (destroy t))
+  ; Whenever a creature an opponent controls dies, exile it and put a +1/+1 counter on each Vampire you control.
+  (triggered (dies x (and creature (controlled-by (opponents))))
+    (exile (new-object x))
+    (put-counters (permanents (and (subtype vampire) (controlled-by you))) +1/+1 1)))

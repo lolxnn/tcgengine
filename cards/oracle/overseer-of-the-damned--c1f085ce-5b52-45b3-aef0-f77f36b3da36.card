@@ -1,0 +1,16 @@
+(card "Overseer of the Damned"
+  (oracle-id "c1f085ce-5b52-45b3-aef0-f77f36b3da36")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may destroy target creature.
+  (triggered (enters _ (is this))
+    (target t creature-permanent)
+    (may :by you (destroy t)))
+  ; Whenever a nontoken creature an opponent controls dies, create a tapped 2/2 black Zombie creature token.
+  (triggered (dies _ (and creature (not token) (controlled-by (opponents))))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped)))

@@ -1,0 +1,6 @@
+(card "Prosperity"
+  (oracle-id "c586312d-d04a-4bfb-bbb2-b41186ca178e")
+  (cost {X}{U})
+  (types sorcery)
+  ; Each player draws X cards.
+  (spell (each-player p (draw p x))))

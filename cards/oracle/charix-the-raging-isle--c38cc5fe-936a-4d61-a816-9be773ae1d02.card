@@ -1,0 +1,13 @@
+(card "Charix, the Raging Isle"
+  (oracle-id "c38cc5fe-936a-4d61-a816-9be773ae1d02")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes leviathan crab)
+  (pt 0 17)
+  ; Spells your opponents cast that target Charix cost {2} more to cast.
+  (static (cost-increase (and spell (controlled-by (opponents)) (targets (is this))) 2))
+  ; {3}: Charix gets +X/-X until end of turn, where X is the number of Islands you control.
+  (activated (cost {3})
+    (let n (count (permanents (and (subtype island) (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt n (- 0 n))))))

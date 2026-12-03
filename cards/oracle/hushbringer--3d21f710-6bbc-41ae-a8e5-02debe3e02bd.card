@@ -1,0 +1,13 @@
+(card "Hushbringer"
+  (oracle-id "3d21f710-6bbc-41ae-a8e5-02debe3e02bd")
+  (cost {1}{W})
+  (types creature)
+  (subtypes faerie)
+  (pt 1 2)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Creatures entering or dying don't cause abilities to trigger.
+  (static
+    (trigger-mod (enters _ creature) (suppress))
+    (trigger-mod (dies _ creature) (suppress))))

@@ -1,0 +1,9 @@
+name: Bag of Holding
+oracle_id: 63c04040-e109-494e-baa6-c639a6c9a996
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Whenever you discard a card, exile that card from your graveyard.
+  {2}, {T}: Draw a card, then discard a card.
+  {4}, {T}, Sacrifice this artifact: Return all cards exiled with this artifact to their owner's hand.

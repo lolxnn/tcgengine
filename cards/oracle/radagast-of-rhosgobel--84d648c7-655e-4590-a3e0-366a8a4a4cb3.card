@@ -1,0 +1,14 @@
+(card "Radagast of Rhosgobel"
+  (oracle-id "84d648c7-655e-4590-a3e0-366a8a4a4cb3")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar wizard)
+  (pt 2 5)
+  ; The first creature spell you cast each turn costs {2} less to cast and can be cast as though it had flash.
+  (static :if (= (this-turn (casts _ creature :by you)) 0)
+    (cost-reduction (and creature (controlled-by you)) 2))
+  (static :if (= (this-turn (casts _ creature :by you)) 0)
+    ; (`flash-for` judges the card before it's cast: outside the battlefield and stack its
+    ; controller is its owner, 108.4a; "you cast" is already the player this applies to.)
+    (affect you (flash-for creature))))

@@ -1,0 +1,8 @@
+name: Kor Haven
+oracle_id: 276cece9-f9f2-46e6-ae76-daddaa2fb9ab
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {1}{W}, {T}: Prevent all combat damage that would be dealt by target attacking creature this turn.

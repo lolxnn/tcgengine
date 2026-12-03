@@ -1,0 +1,11 @@
+name: Gadrak, the Crown-Scourge
+oracle_id: 42d7ec93-0943-43e2-9b65-b7edc3349410
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 5/4
+oracle_text:
+  Flying
+  Gadrak can't attack unless you control four or more artifacts.
+  At the beginning of your end step, create a Treasure token for each nontoken creature that died this turn. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Flying, Treasure

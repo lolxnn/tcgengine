@@ -1,0 +1,15 @@
+(card "Grow from the Ashes"
+  (oracle-id "645ab3c7-ee1d-4dd0-811f-2dc7f7c7e792")
+  (cost {2}{G})
+  (types sorcery)
+  ; Kicker {2} (You may pay an additional {2} as you cast this spell.)
+  (keyword kicker {2})
+  ; Search your library for a basic land card, put it onto the battlefield, then shuffle. If this spell was kicked, instead search your library for two basic land cards, put them onto the battlefield, then shuffle.
+  (spell
+    (if (holds this (cast-via kicker))
+      (search c you library (and land (supertype basic)) 2)
+      (move c :to battlefield)
+      (shuffle you)
+      :else (search d you library (and land (supertype basic)) 1)
+      (move d :to battlefield)
+      (shuffle you))))

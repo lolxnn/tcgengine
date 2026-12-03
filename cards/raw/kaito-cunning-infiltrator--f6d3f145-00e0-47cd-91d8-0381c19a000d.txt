@@ -1,0 +1,11 @@
+name: Kaito, Cunning Infiltrator
+oracle_id: f6d3f145-00e0-47cd-91d8-0381c19a000d
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Planeswalker — Kaito
+loyalty: 3
+oracle_text:
+  Whenever a creature you control deals combat damage to a player, put a loyalty counter on Kaito.
+  +1: Up to one target creature you control can't be blocked this turn. Draw a card, then discard a card.
+  −2: Create a 2/1 blue Ninja creature token.
+  −9: You get an emblem with "Whenever a player casts a spell, you create a 2/1 blue Ninja creature token."

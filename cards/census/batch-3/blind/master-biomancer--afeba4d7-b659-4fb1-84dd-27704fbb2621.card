@@ -1,0 +1,12 @@
+(card "Master Biomancer"
+  (oracle-id "afeba4d7-b659-4fb1-84dd-27704fbb2621")
+  (cost {2}{G}{U})
+  (types creature)
+  (subtypes elf wizard)
+  (pt 2 4)
+  ; Each other creature you control enters with a number of additional +1/+1 counters on it equal to this creature's power and as a Mutant in addition to its other types.
+  (static
+    (replace (enters _ (and creature other (controlled-by you)))
+      (modify (with-counters +1/+1 (power this))))
+    (replace (enters h (and creature other (controlled-by you)))
+      (as-enters (effect :forever (affect h (add-subtypes mutant)))))))

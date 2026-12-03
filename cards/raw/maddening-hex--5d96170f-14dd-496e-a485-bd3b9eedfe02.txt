@@ -1,0 +1,9 @@
+name: Maddening Hex
+oracle_id: 5d96170f-14dd-496e-a485-bd3b9eedfe02
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Whenever enchanted player casts a noncreature spell, roll a d6. This Aura deals damage to that player equal to the result. Then attach this Aura to another one of your opponents chosen at random.
+keywords: Enchant

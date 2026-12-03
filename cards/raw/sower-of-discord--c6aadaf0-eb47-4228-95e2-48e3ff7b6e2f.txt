@@ -1,0 +1,11 @@
+name: Sower of Discord
+oracle_id: c6aadaf0-eb47-4228-95e2-48e3ff7b6e2f
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  As this creature enters, choose two players.
+  Whenever damage is dealt to one of the chosen players, the other chosen player also loses that much life.
+keywords: Flying

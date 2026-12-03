@@ -1,0 +1,9 @@
+name: Yuna, Hope of Spira
+oracle_id: 3dee768a-612c-4960-bad2-2fe5b83a70c3
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 3/5
+oracle_text:
+  During your turn, Yuna and enchantment creatures you control have trample, lifelink, and ward {2}.
+  At the beginning of your end step, return up to one target enchantment card from your graveyard to the battlefield with a finality counter on it. (If a permanent with a finality counter on it would be put into a graveyard from the battlefield, exile it instead.)

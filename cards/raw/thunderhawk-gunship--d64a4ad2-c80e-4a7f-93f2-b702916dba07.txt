@@ -1,0 +1,12 @@
+name: Thunderhawk Gunship
+oracle_id: d64a4ad2-c80e-4a7f-93f2-b702916dba07
+layout: normal
+mana_cost: {6}
+type_line: Artifact — Vehicle
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this Vehicle enters, create two 2/2 white Astartes Warrior creature tokens with vigilance.
+  Whenever this Vehicle attacks, attacking creatures you control gain flying until end of turn.
+  Crew 2
+keywords: Flying, Crew

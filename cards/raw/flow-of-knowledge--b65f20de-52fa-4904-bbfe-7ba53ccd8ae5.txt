@@ -1,0 +1,7 @@
+name: Flow of Knowledge
+oracle_id: b65f20de-52fa-4904-bbfe-7ba53ccd8ae5
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  Draw a card for each Island you control, then discard two cards.

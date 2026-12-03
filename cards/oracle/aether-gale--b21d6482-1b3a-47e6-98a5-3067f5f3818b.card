@@ -1,0 +1,8 @@
+(card "Aether Gale"
+  (oracle-id "b21d6482-1b3a-47e6-98a5-3067f5f3818b")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Return six target nonland permanents to their owners' hands.
+  (spell
+    (target ts (permanents (not land)) :count 6)
+    (move ts :to hand)))

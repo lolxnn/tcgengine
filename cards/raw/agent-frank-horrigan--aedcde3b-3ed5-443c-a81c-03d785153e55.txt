@@ -1,0 +1,11 @@
+name: Agent Frank Horrigan
+oracle_id: aedcde3b-3ed5-443c-a81c-03d785153e55
+layout: normal
+mana_cost: {5}{B}{G}
+type_line: Legendary Creature — Mutant Warrior
+power/toughness: 8/6
+oracle_text:
+  Trample
+  Agent Frank Horrigan has indestructible as long as it attacked this turn.
+  Whenever Agent Frank Horrigan enters or attacks, proliferate twice. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Trample, Proliferate

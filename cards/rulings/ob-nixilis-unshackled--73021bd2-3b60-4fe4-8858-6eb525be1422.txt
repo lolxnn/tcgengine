@@ -1,0 +1,7 @@
+name: Ob Nixilis, Unshackled
+oracle_id: 73021bd2-3b60-4fe4-8858-6eb525be1422
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): If the opponent controls no creatures when the first triggered ability resolves, that player still loses 10 life.
+- 2014-07-18 (wotc): Ob Nixilis's first triggered ability won't trigger if you search an opponent's library or if an opponent searches another player's library.
+- 2014-07-18 (wotc): The first triggered ability won't be put on the stack until after the spell or ability causing the opponent to search their library finishes resolving. Notably, if that spell or ability causes any other abilities to trigger (for example, if the opponent searched for a creature card and put it onto the battlefield), those abilities and Ob Nixilis's triggered ability will go on the stack together. The active player puts all of their abilities on the stack in any order, then each other player in turn order does the same. The last ability put onto the stack this way will be the first to resolve, and so on.

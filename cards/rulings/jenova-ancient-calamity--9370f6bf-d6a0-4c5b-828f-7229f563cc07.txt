@@ -1,0 +1,7 @@
+name: Jenova, Ancient Calamity
+oracle_id: 9370f6bf-d6a0-4c5b-828f-7229f563cc07
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If Jenova dies at the same time as one or more Mutants you control, its last ability will trigger for each of those Mutants (including itself if it somehow became a mutant).
+- 2025-06-06 (wotc): If Jenova isn't on the battlefield at the time its first ability resolves, use Jenova's power as it last existed on the battlefield to determine how many counters to put on the target creature.
+- 2025-06-06 (wotc): Use the power of the Mutant that died as it last existed on the battlefield to determine how many cards to draw with Jenova's last ability.

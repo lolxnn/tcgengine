@@ -1,0 +1,16 @@
+(card "Earthquake Dragon"
+  (oracle-id "1903200d-0350-48a9-ac7c-b851f7df647f")
+  (cost {14}{G})
+  (types creature)
+  (subtypes elemental dragon)
+  (pt 10 10)
+  ; This spell costs {X} less to cast, where X is the total mana value of Dragons you control.
+  (static :zone stack
+    (cost-reduction (is this)
+      (sum-over d (permanents (and (subtype dragon) (controlled-by you))) (mana-value d))))
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; {2}{G}, Sacrifice a land: Return this card from your graveyard to your hand.
+  (activated (cost {2}{G} (sacrifice _ (permanents (and land (controlled-by you))))) :zone graveyard
+    (move this :to hand)))

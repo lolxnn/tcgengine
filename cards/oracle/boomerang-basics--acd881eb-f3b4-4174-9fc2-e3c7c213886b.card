@@ -1,0 +1,10 @@
+(card "Boomerang Basics"
+  (oracle-id "acd881eb-f3b4-4174-9fc2-e3c7c213886b")
+  (cost {U})
+  (types sorcery)
+  (subtypes lesson)
+  ; Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)
+    (if (was t (controlled-by you)) (draw you 1))))

@@ -1,0 +1,9 @@
+name: Yavimaya Hollow
+oracle_id: 53d6113d-acdb-4754-9641-f7991a96c7b9
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {C}.
+  {G}, {T}: Regenerate target creature.
+keywords: Regenerate

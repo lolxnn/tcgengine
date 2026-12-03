@@ -1,0 +1,9 @@
+name: Squall, SeeD Mercenary
+oracle_id: e2348e0e-eeca-47b5-9417-bf4470ec29bb
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): A creature attacks alone if it's the only creature declared as an attacker during the declare attackers step (including creatures controlled by your teammates, if applicable). For example, Squall's first ability won't trigger if you attack with multiple creatures and all but one of them are removed from combat. Similarly, creatures that enter the battlefield attacking later in combat won't be considered when determining whether or not a creature attacked alone.
+- 2025-06-06 (wotc): If Starting Town enters during another player's turn, it'll enter tapped no matter how many turns they've taken.
+- 2025-06-06 (wotc): If a card in your graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2025-06-06 (wotc): If an effect restarts the game, Starting Town will enter tapped in the new game unless it's your first, second, or third turn of that game.
+- 2025-06-06 (wotc): Starting Town's first ability cares about how many turns you have taken, not necessarily how many turns the game has had, in case you take an extra turn.

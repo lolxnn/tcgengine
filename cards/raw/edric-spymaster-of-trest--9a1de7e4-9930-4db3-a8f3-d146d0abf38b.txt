@@ -1,0 +1,8 @@
+name: Edric, Spymaster of Trest
+oracle_id: 9a1de7e4-9930-4db3-a8f3-d146d0abf38b
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Legendary Creature — Elf Rogue
+power/toughness: 2/2
+oracle_text:
+  Whenever a creature deals combat damage to one of your opponents, its controller may draw a card.

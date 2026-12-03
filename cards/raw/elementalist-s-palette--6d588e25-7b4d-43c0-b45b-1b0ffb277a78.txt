@@ -1,0 +1,9 @@
+name: Elementalist's Palette
+oracle_id: 6d588e25-7b4d-43c0-b45b-1b0ffb277a78
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.
+  {T}: Add one mana of any color.
+  {T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}.

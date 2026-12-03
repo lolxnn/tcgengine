@@ -1,0 +1,9 @@
+name: Mishra's Factory
+oracle_id: 5963e0ef-e0bc-4611-ad4f-813a4c0eacfb
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land.
+  {T}: Target Assembly-Worker creature gets +1/+1 until end of turn.

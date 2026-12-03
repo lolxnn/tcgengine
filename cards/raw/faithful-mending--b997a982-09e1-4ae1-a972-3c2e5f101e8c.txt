@@ -1,0 +1,9 @@
+name: Faithful Mending
+oracle_id: b997a982-09e1-4ae1-a972-3c2e5f101e8c
+layout: normal
+mana_cost: {W}{U}
+type_line: Instant
+oracle_text:
+  You gain 2 life, draw two cards, then discard two cards.
+  Flashback {1}{W}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

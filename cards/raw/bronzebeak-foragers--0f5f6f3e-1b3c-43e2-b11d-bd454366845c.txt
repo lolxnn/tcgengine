@@ -1,0 +1,9 @@
+name: Bronzebeak Foragers
+oracle_id: 0f5f6f3e-1b3c-43e2-b11d-bd454366845c
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dinosaur
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, for each opponent, exile up to one target nonland permanent that player controls until this creature leaves the battlefield.
+  {X}{W}: Put target card with mana value X exiled with this creature into its owner's graveyard. You gain X life.

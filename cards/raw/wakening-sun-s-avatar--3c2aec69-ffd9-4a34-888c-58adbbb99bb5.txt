@@ -1,0 +1,8 @@
+name: Wakening Sun's Avatar
+oracle_id: 3c2aec69-ffd9-4a34-888c-58adbbb99bb5
+layout: normal
+mana_cost: {5}{W}{W}{W}
+type_line: Creature — Dinosaur Avatar
+power/toughness: 7/7
+oracle_text:
+  When this creature enters, if you cast it from your hand, destroy all non-Dinosaur creatures.

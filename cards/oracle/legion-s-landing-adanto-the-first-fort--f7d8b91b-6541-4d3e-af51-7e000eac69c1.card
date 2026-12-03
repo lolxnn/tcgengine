@@ -1,0 +1,31 @@
+(card "Legion's Landing"
+  (oracle-id "f7d8b91b-6541-4d3e-af51-7e000eac69c1")
+  (cost {W})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Legion's Landing enters, create a 1/1 white Vampire creature token with lifelink.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Vampire"
+        (types creature)
+        (subtypes vampire)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink))))
+  ; When you attack with three or more creatures, transform Legion's Landing.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (>= n 3)
+    (transform this))
+  (back-face "Adanto, the First Fort"
+    (supertypes legendary)
+    (types land)
+    ; {T}: Add {W}.
+    (activated (cost (tap)) (add-mana you {W}))
+    ; {2}{W}, {T}: Create a 1/1 white Vampire creature token with lifelink.
+    (activated (cost {2}{W} (tap))
+      (create-tokens 1
+        (token "Vampire"
+          (types creature)
+          (subtypes vampire)
+          (colors white)
+          (pt 1 1)
+          (keyword lifelink))))))

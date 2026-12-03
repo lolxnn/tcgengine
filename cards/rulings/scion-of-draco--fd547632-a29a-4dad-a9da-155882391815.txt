@@ -1,0 +1,6 @@
+name: Scion of Draco
+oracle_id: fd547632-a29a-4dad-a9da-155882391815
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Domain abilities count the number of basic land types among lands you control, not how many lands you control or how many of any type.
+- 2021-06-18 (wotc): The basic land types are Plains, Island, Swamp, Mountain, and Forest. Land types other than basic land types (such as Desert) don't contribute to domain abilities.

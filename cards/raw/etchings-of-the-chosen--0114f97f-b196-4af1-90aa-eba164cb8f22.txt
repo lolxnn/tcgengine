@@ -1,0 +1,9 @@
+name: Etchings of the Chosen
+oracle_id: 0114f97f-b196-4af1-90aa-eba164cb8f22
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+1.
+  {1}, Sacrifice a creature of the chosen type: Target creature you control gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)

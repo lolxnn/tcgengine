@@ -1,0 +1,10 @@
+name: Goblin Sharpshooter
+oracle_id: d81285b7-a718-411a-8be3-ecc0cfe0bcb0
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  This creature doesn't untap during your untap step.
+  Whenever a creature dies, untap this creature.
+  {T}: This creature deals 1 damage to any target.

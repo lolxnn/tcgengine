@@ -1,0 +1,9 @@
+name: Grand Coliseum
+oracle_id: 1cea9b82-d2e9-4758-8ec8-729fcf4bb7d7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {T}: Add one mana of any color. This land deals 1 damage to you.

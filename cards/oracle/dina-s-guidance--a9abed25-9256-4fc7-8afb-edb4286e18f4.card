@@ -1,0 +1,11 @@
+(card "Dina's Guidance"
+  (oracle-id "a9abed25-9256-4fc7-8afb-edb4286e18f4")
+  (cost {1}{B}{G})
+  (types instant)
+  ; Search your library for a creature card, reveal it, put it into your hand or graveyard, then shuffle.
+  (spell
+    (search c you library creature 1)
+    (reveal c)
+    (as gy (may :by you (move c :to graveyard)))
+    (if (not gy) (move c :to hand))
+    (shuffle you)))

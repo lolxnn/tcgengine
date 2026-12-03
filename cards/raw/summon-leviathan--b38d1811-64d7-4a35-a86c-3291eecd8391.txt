@@ -1,0 +1,12 @@
+name: Summon: Leviathan
+oracle_id: b38d1811-64d7-4a35-a86c-3291eecd8391
+layout: saga
+mana_cost: {4}{U}{U}
+type_line: Enchantment Creature — Saga Leviathan
+power/toughness: 6/6
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Return each creature that isn't a Kraken, Leviathan, Merfolk, Octopus, or Serpent to its owner's hand.
+  II, III — Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card.
+  Ward {2}
+keywords: Ward

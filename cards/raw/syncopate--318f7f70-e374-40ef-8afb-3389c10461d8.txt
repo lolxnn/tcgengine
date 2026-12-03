@@ -1,0 +1,7 @@
+name: Syncopate
+oracle_id: 318f7f70-e374-40ef-8afb-3389c10461d8
+layout: normal
+mana_cost: {X}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.

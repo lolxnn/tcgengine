@@ -1,0 +1,10 @@
+(card "Primal Might"
+  (oracle-id "58d7b8b3-ac47-4805-8259-4ba8e70d7dc3")
+  (cost {X}{G})
+  (types sorcery)
+  ; Target creature you control gets +X/+X until end of turn. Then it fights up to one target creature you don't control. (Each deals damage equal to its power to the other.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (target u (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (effect :end-of-turn (affect t (modify-pt x x)))
+    (for-each v u (fight t v))))

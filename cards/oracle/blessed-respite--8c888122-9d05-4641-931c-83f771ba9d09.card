@@ -1,0 +1,10 @@
+(card "Blessed Respite"
+  (oracle-id "8c888122-9d05-4641-931c-83f771ba9d09")
+  (cost {1}{G})
+  (types instant)
+  ; Target player shuffles their graveyard into their library. Prevent all combat damage that would be dealt this turn.
+  (spell
+    (target p (players))
+    (move (cards-in p graveyard) :to library)
+    (shuffle p)
+    (effect :end-of-turn (prevent (dealt-damage :combat)))))

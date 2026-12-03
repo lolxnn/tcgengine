@@ -1,0 +1,9 @@
+(card "Honor-Worn Shaku"
+  (oracle-id "babeeaf6-0fe4-491f-bbf5-63a0568b3d6e")
+  (cost {3})
+  (types artifact)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; Tap an untapped legendary permanent you control: Untap this artifact.
+  (activated (cost (tap-untapped _ (permanents (and (supertype legendary) (controlled-by you)))))
+    (untap this)))

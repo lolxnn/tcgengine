@@ -1,0 +1,11 @@
+(card "Grand Coliseum"
+  (oracle-id "1cea9b82-d2e9-4758-8ec8-729fcf4bb7d7")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. This land deals 1 damage to you.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G))
+    (damage this 1 you)))

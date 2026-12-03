@@ -1,0 +1,20 @@
+(card "Rapacious Guest"
+  (oracle-id "54accd4a-b471-4ae5-b3b2-a5cec44023b7")
+  (cost {2}{B})
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; Whenever one or more creatures you control deal combat damage to a player, create a Food token.
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (create-food 1))
+  ; Whenever you sacrifice a Food, put a +1/+1 counter on this creature.
+  (triggered (sacrificed _ (and (subtype food) (controlled-by you))) (put-counters this +1/+1 1))
+  ; When this creature leaves the battlefield, target opponent loses life equal to its power.
+  (triggered (moves x (is this) :from battlefield)
+    (target p (opponents))
+    (lose-life p (power x))))

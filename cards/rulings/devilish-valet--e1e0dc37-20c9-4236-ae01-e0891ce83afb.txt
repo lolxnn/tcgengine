@@ -1,0 +1,5 @@
+name: Devilish Valet
+oracle_id: e1e0dc37-20c9-4236-ae01-e0891ce83afb
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): To double a creature's power means that creature gets +X/+0, where X is its power as the ability resolves.

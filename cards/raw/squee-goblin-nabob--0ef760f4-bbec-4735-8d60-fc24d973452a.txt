@@ -1,0 +1,8 @@
+name: Squee, Goblin Nabob
+oracle_id: 0ef760f4-bbec-4735-8d60-fc24d973452a
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  At the beginning of your upkeep, you may return this card from your graveyard to your hand.

@@ -1,0 +1,11 @@
+name: Blossoming Tortoise
+oracle_id: 5e1bf23b-7fb0-45ff-8544-fce9fa3eba00
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Turtle
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature enters or attacks, mill three cards, then return a land card from your graveyard to the battlefield tapped.
+  Activated abilities of lands you control cost {1} less to activate.
+  Land creatures you control get +1/+1.
+keywords: Mill

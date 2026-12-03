@@ -1,0 +1,11 @@
+name: Gisa, the Hellraiser
+oracle_id: 696363c9-e8a7-4c65-b65c-4a94891ec43d
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 4/4
+oracle_text:
+  Ward—{2}, Pay 2 life.
+  Skeletons and Zombies you control get +1/+1 and have menace.
+  Whenever you commit a crime, create two tapped 2/2 blue and black Zombie Rogue creature tokens. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+keywords: Ward

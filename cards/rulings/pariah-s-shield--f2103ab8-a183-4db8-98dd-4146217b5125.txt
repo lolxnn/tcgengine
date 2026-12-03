@@ -1,0 +1,5 @@
+name: Pariah's Shield
+oracle_id: f2103ab8-a183-4db8-98dd-4146217b5125
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If Pariah’s Shield isn’t attached to a creature, all damage that would be dealt to you is dealt to you normally.

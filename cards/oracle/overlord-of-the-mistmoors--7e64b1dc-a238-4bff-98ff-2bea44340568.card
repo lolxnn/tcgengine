@@ -1,0 +1,15 @@
+(card "Overlord of the Mistmoors"
+  (oracle-id "7e64b1dc-a238-4bff-98ff-2bea44340568")
+  (cost {5}{W}{W})
+  (types enchantment creature)
+  (subtypes avatar horror)
+  (pt 6 6)
+  ; Impending 4—{2}{W}{W} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)
+  (keyword impending 4 {2}{W}{W})
+  ; Whenever this permanent enters or attacks, create two 2/1 white Insect creature tokens with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Insect" (types creature) (subtypes insect) (colors white) (pt 2 1) (keyword flying))))
+  (triggered (attacks _ (is this))
+    (create-tokens 2
+      (token "Insect" (types creature) (subtypes insect) (colors white) (pt 2 1) (keyword flying)))))

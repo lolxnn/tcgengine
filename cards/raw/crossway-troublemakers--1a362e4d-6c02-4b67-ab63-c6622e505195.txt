@@ -1,0 +1,9 @@
+name: Crossway Troublemakers
+oracle_id: 1a362e4d-6c02-4b67-ab63-c6622e505195
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Vampire
+power/toughness: 5/5
+oracle_text:
+  Attacking Vampires you control have deathtouch and lifelink. (Any amount of damage they deal to a creature is enough to destroy it. Damage dealt by those creatures also causes their controller to gain that much life.)
+  Whenever a Vampire you control dies, you may pay 2 life. If you do, draw a card.

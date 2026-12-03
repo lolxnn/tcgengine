@@ -1,0 +1,15 @@
+(card "Rhys the Redeemed"
+  (oracle-id "f7252190-ad24-4ba3-a644-2790dd1d680d")
+  (cost {G/W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 1 1)
+  ; {2}{G/W}, {T}: Create a 1/1 green and white Elf Warrior creature token.
+  (activated (cost {2}{G/W} (tap))
+    (create-tokens 1
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green white) (pt 1 1))))
+  ; {4}{G/W}{G/W}, {T}: For each creature token you control, create a token that's a copy of that creature.
+  (activated (cost {4}{G/W}{G/W} (tap))
+    (together
+      (for-each t (permanents (and creature token (controlled-by you))) (create-token-copy t)))))

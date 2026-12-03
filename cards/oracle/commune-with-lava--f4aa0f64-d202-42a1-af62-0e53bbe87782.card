@@ -1,0 +1,8 @@
+(card "Commune with Lava"
+  (oracle-id "f4aa0f64-d202-42a1-af62-0e53bbe87782")
+  (cost {X}{R}{R})
+  (types instant)
+  ; Exile the top X cards of your library. Until the end of your next turn, you may play those cards.
+  (spell
+    (as e (exile (top-of-library you x)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

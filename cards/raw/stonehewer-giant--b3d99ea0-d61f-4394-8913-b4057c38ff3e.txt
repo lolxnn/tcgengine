@@ -1,0 +1,10 @@
+name: Stonehewer Giant
+oracle_id: b3d99ea0-d61f-4394-8913-b4057c38ff3e
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Giant Warrior
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  {1}{W}, {T}: Search your library for an Equipment card, put it onto the battlefield, attach it to a creature you control, then shuffle.
+keywords: Vigilance

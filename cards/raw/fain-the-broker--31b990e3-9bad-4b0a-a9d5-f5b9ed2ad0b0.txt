@@ -1,0 +1,12 @@
+name: Fain, the Broker
+oracle_id: 31b990e3-9bad-4b0a-a9d5-f5b9ed2ad0b0
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 3/3
+oracle_text:
+  {T}, Sacrifice a creature: Put two +1/+1 counters on target creature.
+  {T}, Remove a counter from a creature you control: Create a Treasure token.
+  {T}, Sacrifice an artifact: Create a 2/1 white and black Inkling creature token with flying.
+  {3}{B}: Untap Fain.
+keywords: Treasure

@@ -1,0 +1,11 @@
+name: Lord of the Nazgûl
+oracle_id: 2e94bfb2-9f7d-43af-8995-6cd5ffb15b21
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Creature — Wraith Noble
+power/toughness: 4/3
+oracle_text:
+  Flying
+  Wraiths you control have protection from Ring-bearers.
+  Whenever you cast an instant or sorcery spell, create a 3/3 black Wraith creature token with menace. Then if you control nine or more Wraiths, Wraiths you control have base power and toughness 9/9 until end of turn.
+keywords: Flying

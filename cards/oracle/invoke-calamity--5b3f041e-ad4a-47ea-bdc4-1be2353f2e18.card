@@ -1,0 +1,26 @@
+(card "Invoke Calamity"
+  (oracle-id "5b3f041e-ad4a-47ea-bdc4-1be2353f2e18")
+  (cost {1}{R}{R}{R}{R})
+  (types instant)
+  ; You may cast up to two instant and/or sorcery spells with total mana value 6 or less from your graveyard and/or hand without paying their mana costs. If those spells would be put into your graveyard, exile them instead. Exile Invoke Calamity.
+  ; (One after the other; the second's mana value is at most what the first left of 6. The
+  ; spells' mana values are judged, not the cards': ruling.)
+  (spell
+    (choose c1
+      (union (cards-in you graveyard (as-spell (and (or instant sorcery) (mana-value <= 6))))
+        (cards-in you hand (as-spell (and (or instant sorcery) (mana-value <= 6)))))
+      :by you :up-to 1)
+    (as s1
+      (for-each o c1
+        (as s (play-free o :as-spell (and (or instant sorcery) (mana-value <= 6))))
+        (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile))))
+        (yield s)))
+    (let left (- 6 (sum-over k s1 (mana-value k))))
+    (choose c2
+      (union (cards-in you graveyard (as-spell (and (or instant sorcery) (mana-value <= left))))
+        (cards-in you hand (as-spell (and (or instant sorcery) (mana-value <= left)))))
+      :by you :up-to 1)
+    (for-each o c2
+      (as s (play-free o :as-spell (and (or instant sorcery) (mana-value <= left))))
+      (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile)))))
+    (exile this)))

@@ -1,0 +1,8 @@
+name: Didn't Say Please
+oracle_id: b90bc464-a95a-42e4-9d9a-4b0882eb57ba
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Its controller mills three cards.
+keywords: Mill

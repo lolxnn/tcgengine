@@ -1,0 +1,19 @@
+(card "Leyline of Transformation"
+  (oracle-id "cfaa13d6-9992-4223-8bd7-c44046505555")
+  (cost {2}{U}{U})
+  (types enchantment)
+  ; If this card is in your opening hand, you may begin the game with it on the battlefield.
+  (opening-hand (move this :to battlefield))
+  ; As this enchantment enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures you control are the chosen type in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  (static
+    (affect (union (permanents (and creature (controlled-by you)))
+        ; (A spell is a card too, 112.1: one you own, whoever controls it.)
+        (spells (and creature (or (controlled-by you) (owned-by you))))
+        (cards-in you hand creature)
+        (cards-in you graveyard creature)
+        (cards-in you library creature)
+        (cards-in you exile creature)
+        (cards-in you command creature))
+      (add-subtype-value (chosen)))))

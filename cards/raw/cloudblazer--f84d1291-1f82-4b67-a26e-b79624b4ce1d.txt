@@ -1,0 +1,10 @@
+name: Cloudblazer
+oracle_id: f84d1291-1f82-4b67-a26e-b79624b4ce1d
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, you gain 2 life and draw two cards.
+keywords: Flying

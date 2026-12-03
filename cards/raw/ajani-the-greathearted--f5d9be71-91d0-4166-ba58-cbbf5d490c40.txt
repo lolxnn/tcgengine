@@ -1,0 +1,10 @@
+name: Ajani, the Greathearted
+oracle_id: f5d9be71-91d0-4166-ba58-cbbf5d490c40
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Planeswalker — Ajani
+loyalty: 5
+oracle_text:
+  Creatures you control have vigilance.
+  +1: You gain 3 life.
+  −2: Put a +1/+1 counter on each creature you control and a loyalty counter on each other planeswalker you control.

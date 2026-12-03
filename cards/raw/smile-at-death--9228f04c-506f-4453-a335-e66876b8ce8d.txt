@@ -1,0 +1,7 @@
+name: Smile at Death
+oracle_id: 9228f04c-506f-4453-a335-e66876b8ce8d
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, return up to two target creature cards with power 2 or less from your graveyard to the battlefield. Put a +1/+1 counter on each of those creatures.

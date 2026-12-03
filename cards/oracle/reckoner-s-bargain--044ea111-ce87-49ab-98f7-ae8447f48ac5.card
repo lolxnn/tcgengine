@@ -1,0 +1,11 @@
+(card "Reckoner's Bargain"
+  (oracle-id "044ea111-ce87-49ab-98f7-ae8447f48ac5")
+  (cost {1}{B})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice an artifact or creature.
+  ; You gain life equal to the sacrificed permanent's mana value. Draw two cards.
+  (spell
+    (additional-cost (cost (sacrifice c
+          (permanents (and (or artifact creature) (controlled-by you))))))
+    (gain-life you (mana-value c))
+    (draw you 2)))

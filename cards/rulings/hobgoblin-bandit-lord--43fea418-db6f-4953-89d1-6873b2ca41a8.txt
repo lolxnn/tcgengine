@@ -1,0 +1,6 @@
+name: Hobgoblin Bandit Lord
+oracle_id: 43fea418-db6f-4953-89d1-6873b2ca41a8
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Hobgoblin Bandit Lord's activated ability only counts the number of Goblins that entered the battlefield this turn. It doesn't matter if those Goblins are still on the battlefield as it resolves.
+- 2021-07-23 (wotc): If no Goblins have entered the battlefield this turn, no damage will be dealt. Abilities that trigger whenever damage is dealt won't trigger.

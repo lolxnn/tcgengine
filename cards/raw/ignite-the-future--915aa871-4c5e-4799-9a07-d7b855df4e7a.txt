@@ -1,0 +1,9 @@
+name: Ignite the Future
+oracle_id: 915aa871-4c5e-4799-9a07-d7b855df4e7a
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top three cards of your library. Until the end of your next turn, you may play those cards. If this spell was cast from a graveyard, you may play cards this way without paying their mana costs.
+  Flashback {7}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

@@ -1,0 +1,18 @@
+(card "Blight Mound"
+  (oracle-id "c4fe854e-8783-492e-bb2e-9f242ada8a5b")
+  (cost {2}{B})
+  (types enchantment)
+  ; Attacking Pests you control get +1/+0 and have menace.
+  (static
+    (affect (permanents (and (subtype pest) attacking (controlled-by you)))
+      (modify-pt 1 0)
+      (add-ability (keyword menace))))
+  ; Whenever a nontoken creature you control dies, create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  (triggered (dies _ (and creature (not token) (controlled-by you)))
+    (create-tokens 1
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
+        (triggered (dies _ (is this)) (gain-life you 1))))))

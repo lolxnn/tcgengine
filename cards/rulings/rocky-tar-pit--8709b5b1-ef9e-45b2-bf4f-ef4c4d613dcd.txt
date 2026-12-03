@@ -1,0 +1,5 @@
+name: Rocky Tar Pit
+oracle_id: 8709b5b1-ef9e-45b2-bf4f-ef4c4d613dcd
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don't have to find the card if you don't want to.

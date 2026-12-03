@@ -1,0 +1,10 @@
+name: Mjölnir, Storm Hammer
+oracle_id: f497e9a5-0ad3-4aec-8422-14be8e0dba4c
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  When Mjölnir enters, attach it to target legendary creature you control.
+  Whenever equipped creature attacks, tap target creature defending player controls and put a stun counter on it. Then Mjölnir deals damage to each opponent equal to the number of tapped creatures that opponent controls.
+  Equip {4}
+keywords: Equip

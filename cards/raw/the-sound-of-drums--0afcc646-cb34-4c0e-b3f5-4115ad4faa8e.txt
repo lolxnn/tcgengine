@@ -1,0 +1,11 @@
+name: The Sound of Drums
+oracle_id: 0afcc646-cb34-4c0e-b3f5-4115ad4faa8e
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature is goaded.
+  If enchanted creature would deal combat damage to a permanent or player, it deals double that damage instead.
+  {2}{R}: Return this card from your graveyard to your hand.
+keywords: Goad, Enchant, Double

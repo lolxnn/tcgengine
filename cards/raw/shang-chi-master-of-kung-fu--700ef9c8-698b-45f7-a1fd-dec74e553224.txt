@@ -1,0 +1,9 @@
+name: Shang-Chi, Master of Kung Fu
+oracle_id: 700ef9c8-698b-45f7-a1fd-dec74e553224
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Warrior Hero
+power/toughness: 2/2
+oracle_text:
+  You may activate abilities of creatures you control as though those creatures had haste.
+  {T}: Add two mana of any one color. Spend this mana only to activate abilities of creature sources.

@@ -1,0 +1,6 @@
+name: Plague Belcher
+oracle_id: f086a82d-8dbe-4d02-a076-03789704e9d4
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If another Zombie you control dies at the same time as Plague Belcher, Plague Belcher’s last ability will trigger for that Zombie.
+- 2017-04-18 (wotc): In a Two-Headed Giant game, the triggered ability of Plague Belcher causes the opposing team to lose 2 life.

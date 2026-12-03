@@ -1,0 +1,5 @@
+name: Yavimaya Elder
+oracle_id: 7fd4c452-07f2-492c-9c78-d1c6362d9eec
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If you activate Yavimaya Elder's last ability, its triggered ability will trigger and go on the stack. It will resolve first, meaning you'll do the search and shuffle before drawing a card.

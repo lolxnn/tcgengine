@@ -1,0 +1,5 @@
+name: Roadside Reliquary
+oracle_id: 2fb13687-0518-4ba0-a5ae-dd609464b026
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If you control both an artifact and an enchantment, you will draw two cards. If a single permanent is both an artifact and an enchantment, that counts as controlling both.

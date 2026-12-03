@@ -1,0 +1,11 @@
+(card "Champion of Dusk"
+  (oracle-id "5f7f0a38-fb7e-4ee8-a712-9aa911f17dae")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 4 4)
+  ; When this creature enters, you draw X cards and you lose X life, where X is the number of Vampires you control.
+  (triggered (enters _ (is this))
+    (let n (count (permanents (and (subtype vampire) (controlled-by you)))))
+    (draw you n)
+    (lose-life you n)))

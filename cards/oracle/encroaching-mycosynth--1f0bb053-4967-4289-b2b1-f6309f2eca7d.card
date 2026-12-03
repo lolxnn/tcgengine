@@ -1,0 +1,15 @@
+(card "Encroaching Mycosynth"
+  (oracle-id "1f0bb053-4967-4289-b2b1-f6309f2eca7d")
+  (cost {3}{U})
+  (types artifact)
+  ; Nonland permanents you control are artifacts in addition to their other types. The same is true for permanent spells you control and nonland permanent cards you own that aren't on the battlefield.
+  (static
+    (affect (union (permanents (and (not land) (controlled-by you)))
+        (spells (and (or artifact battle creature enchantment planeswalker) (controlled-by you)))
+        (objects hand (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
+        (objects library (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
+        (objects graveyard
+          (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
+        (objects exile (and (or artifact battle creature enchantment planeswalker) (owned-by you)))
+        (objects command (and (or artifact battle creature enchantment planeswalker) (owned-by you))))
+      (add-types artifact))))

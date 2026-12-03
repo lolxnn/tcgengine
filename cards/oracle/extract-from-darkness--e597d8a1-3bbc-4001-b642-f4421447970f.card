@@ -1,0 +1,9 @@
+(card "Extract from Darkness"
+  (oracle-id "e597d8a1-3bbc-4001-b642-f4421447970f")
+  (cost {3}{U}{B})
+  (types sorcery)
+  ; Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control.
+  (spell
+    (together (for-each p (players) (mill p 2)))
+    (choose c (objects graveyard creature) :by you)
+    (move c :to battlefield :under you)))

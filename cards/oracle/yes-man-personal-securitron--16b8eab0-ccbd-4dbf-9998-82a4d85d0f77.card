@@ -1,0 +1,18 @@
+(card "Yes Man, Personal Securitron"
+  (oracle-id "16b8eab0-ccbd-4dbf-9998-82a4d85d0f77")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes robot)
+  (pt 2 2)
+  ; {T}: Target opponent gains control of Yes Man. When they do, you draw two cards and put a quest counter on Yes Man. Activate only during your turn.
+  (activated (cost (tap)) :your-turn
+    (target o (opponents))
+    (effect :forever (affect this (control o)))
+    (if (holds this (controlled-by o)) (reflexive (draw you 2) (put-counters this quest 1))))
+  ; Wild Card — When Yes Man leaves the battlefield, its owner creates a tapped 1/1 white Soldier creature token for each quest counter on it.
+  (triggered (moves x (is this) :from battlefield)
+    (create-tokens (counters x quest)
+      (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))
+      :tapped
+      :under (owner-of x))))

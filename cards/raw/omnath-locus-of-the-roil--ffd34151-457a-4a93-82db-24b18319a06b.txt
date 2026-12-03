@@ -1,0 +1,10 @@
+name: Omnath, Locus of the Roil
+oracle_id: ffd34151-457a-4a93-82db-24b18319a06b
+layout: normal
+mana_cost: {1}{G}{U}{R}
+type_line: Legendary Creature — Elemental
+power/toughness: 3/3
+oracle_text:
+  When Omnath enters, it deals damage to any target equal to the number of Elementals you control.
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on target Elemental you control. If you control eight or more lands, draw a card.
+keywords: Landfall

@@ -1,0 +1,5 @@
+name: Captivating Crew
+oracle_id: 1049bc06-83de-4ed6-ae38-f259e5038a95
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): You can target and gain control of an untapped creature this way.

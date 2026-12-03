@@ -1,0 +1,16 @@
+(card "Curse of Verbosity"
+  (oracle-id "c6f76fa7-095e-4bfe-a38c-5c4531880880")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; Whenever enchanted player is attacked, you draw a card. Each opponent attacking that player does the same.
+  (triggered (one-or-more (attacks _ creature :defender (p (enchanted-player))))
+    (draw you 1)
+    (for-each q (opponents)
+      (if (> (sum-over a (permanents (and creature attacking (controlled-by q)))
+            (* (- 1 (count (except p (defending-player a))))
+              (- 1 (count (permanents (is (attack-target a)))))))
+          0)
+        (draw q 1)))))

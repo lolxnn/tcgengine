@@ -1,0 +1,24 @@
+(card "Restless Anchorage"
+  (oracle-id "91320daf-f69c-4350-b0fc-4bb37a6904b1")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {W} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of W U)))
+  ; {1}{W}{U}: Until end of turn, this land becomes a 2/3 white and blue Bird creature with flying. It's still a land.
+  (activated (cost {1}{W}{U})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes bird)
+        (set-colors white blue)
+        (set-base-pt 2 3)
+        (add-ability (keyword flying)))))
+  ; Whenever this land attacks, create a Map token.
+  (triggered (attacks _ (is this))
+    (create-tokens 1
+      (token "Map"
+        (types artifact)
+        (subtypes map)
+        (activated (cost {1} (tap) (sacrifice _ (permanents (is this)))) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (explore t))))))

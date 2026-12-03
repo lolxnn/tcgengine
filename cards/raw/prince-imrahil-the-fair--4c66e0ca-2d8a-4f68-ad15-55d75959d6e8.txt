@@ -1,0 +1,8 @@
+name: Prince Imrahil the Fair
+oracle_id: 4c66e0ca-2d8a-4f68-ad15-55d75959d6e8
+layout: normal
+mana_cost: {W}{U}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/2
+oracle_text:
+  Whenever you draw your second card each turn, create a 1/1 white Human Soldier creature token.

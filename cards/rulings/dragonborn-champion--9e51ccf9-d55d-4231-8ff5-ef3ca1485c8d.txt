@@ -1,0 +1,5 @@
+name: Dragonborn Champion
+oracle_id: 9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Dragonborn Champion's last ability only triggers if 5 or more damage is dealt by the same source at the same time. If a source deals 3 damage to a player and then later deals 2 more damage to the same player, this will not cause the ability to trigger.

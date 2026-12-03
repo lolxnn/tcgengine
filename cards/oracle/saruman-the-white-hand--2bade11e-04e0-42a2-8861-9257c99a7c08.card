@@ -1,0 +1,13 @@
+(card "Saruman, the White Hand"
+  (oracle-id "2bade11e-04e0-42a2-8861-9257c99a7c08")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar wizard)
+  (pt 2 5)
+  ; Whenever you cast a noncreature spell, amass Orcs X, where X is that spell's mana value. (Put X +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+  (triggered (casts s (not creature) :by you) (amass you orc (mana-value s)))
+  ; Goblins and Orcs you control have ward {2}.
+  (static
+    (affect (permanents (and (or (subtype goblin) (subtype orc)) (controlled-by you)))
+      (add-ability (keyword ward {2})))))

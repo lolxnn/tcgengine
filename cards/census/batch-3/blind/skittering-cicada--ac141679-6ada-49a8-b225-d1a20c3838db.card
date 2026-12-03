@@ -1,0 +1,14 @@
+(card "Skittering Cicada"
+  (oracle-id "ac141679-6ada-49a8-b225-d1a20c3838db")
+  (cost {3})
+  (types creature)
+  (subtypes insect)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; You may cast colorless spells as though they had flash.
+  (static (affect you (flash-for colorless)))
+  ; Whenever you cast a colorless spell, until end of turn, this creature gains trample and gets +X/+X, where X is that spell's mana value.
+  (triggered (casts s colorless :by you)
+    (let n (mana-value s))
+    (effect :end-of-turn (affect this (add-ability (keyword trample)) (modify-pt n n)))))

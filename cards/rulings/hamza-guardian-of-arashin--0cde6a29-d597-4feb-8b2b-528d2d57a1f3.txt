@@ -1,0 +1,7 @@
+name: Hamza, Guardian of Arashin
+oracle_id: 0cde6a29-d597-4feb-8b2b-528d2d57a1f3
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Hamza's first ability affects only generic mana costs. It can't reduce the total cost to cast the spell below {G}{W}.
+- 2020-11-10 (wotc): Once you announce you're casting a creature spell, no player may take actions until the spell has been paid for. Notably, opponents can't try to change the number of creatures you control with +1/+1 counters.
+- 2020-11-10 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions (such as that of Hamza, Guardian of Arashin). The total cost is locked in before any costs are paid. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.

@@ -1,0 +1,9 @@
+name: Beza, the Bounding Spring
+oracle_id: 020de6d7-f5a2-4036-ad25-451e5977b4d4
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Elemental Elk
+power/toughness: 4/5
+oracle_text:
+  When Beza enters, create a Treasure token if an opponent controls more lands than you. You gain 4 life if an opponent has more life than you. Create two 1/1 blue Fish creature tokens if an opponent controls more creatures than you. Draw a card if an opponent has more cards in hand than you.
+keywords: Treasure

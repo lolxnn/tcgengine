@@ -1,0 +1,5 @@
+name: Edgar, Charmed Groom // Edgar Markov's Coffin
+oracle_id: 96cb97ca-4ce0-4d33-86fb-4db4ce1956be
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If a card that isn't a double-faced card is a copy of Edgar, Charmed Groom, it won't return to the battlefield when it dies.

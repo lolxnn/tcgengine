@@ -1,0 +1,13 @@
+(card "Karlov of the Ghost Council"
+  (oracle-id "647d7988-9a5d-4700-9238-938d0d5fae12")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit advisor)
+  (pt 2 2)
+  ; Whenever you gain life, put two +1/+1 counters on Karlov.
+  (triggered (gains-life you) (put-counters this +1/+1 2))
+  ; {W}{B}, Remove six +1/+1 counters from Karlov: Exile target creature.
+  (activated (cost {W}{B} (remove-counters +1/+1 6))
+    (target t (permanents creature))
+    (exile t)))

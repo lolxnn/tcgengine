@@ -1,0 +1,15 @@
+(card "Lembas"
+  (oracle-id "f71fcdc3-5e96-416e-a49d-37019806e2e2")
+  (cost {2})
+  (types artifact)
+  (subtypes food)
+  ; When this artifact enters, scry 1, then draw a card.
+  (triggered (enters _ (is this))
+    (scry you 1)
+    (draw you 1))
+  ; {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this)))) (gain-life you 3))
+  ; When this artifact is put into a graveyard from the battlefield, its owner shuffles it into their library.
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (move (new-object x) :to library)
+    (shuffle (owner-of x))))

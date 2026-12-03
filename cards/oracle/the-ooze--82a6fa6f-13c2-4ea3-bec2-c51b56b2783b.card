@@ -1,0 +1,13 @@
+(card "The Ooze"
+  (oracle-id "82a6fa6f-13c2-4ea3-bec2-c51b56b2783b")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever a creature you control with a +1/+1 counter on it leaves the battlefield, create a Mutagen token for each +1/+1 counter on it. (A Mutagen token is an artifact with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+  (triggered (moves c (and creature (controlled-by you) (counters +1/+1 >= 1)) :from battlefield)
+    (create-mutagens (counters c +1/+1)))
+  ; {T}: Exile target card from a graveyard. Create a Mutagen token.
+  (activated (cost (tap))
+    (target t (cards-in (players) graveyard))
+    (exile t)
+    (create-mutagens 1)))

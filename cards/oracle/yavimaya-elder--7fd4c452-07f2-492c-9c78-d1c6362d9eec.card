@@ -1,0 +1,15 @@
+(card "Yavimaya Elder"
+  (oracle-id "7fd4c452-07f2-492c-9c78-d1c6362d9eec")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 1)
+  ; When this creature dies, you may search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.
+  (triggered (dies _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 2)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you)))
+  ; {2}, Sacrifice this creature: Draw a card.
+  (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))

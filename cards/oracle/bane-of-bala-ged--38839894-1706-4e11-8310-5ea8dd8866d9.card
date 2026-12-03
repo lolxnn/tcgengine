@@ -1,0 +1,11 @@
+(card "Bane of Bala Ged"
+  (oracle-id "38839894-1706-4e11-8310-5ea8dd8866d9")
+  (cost {7})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 7 5)
+  ; Whenever this creature attacks, defending player exiles two permanents they control.
+  (triggered (attacks _ (is this))
+    (let dp (defending-player this))
+    (choose c (permanents (controlled-by dp)) :by dp :count 2)
+    (exile c)))

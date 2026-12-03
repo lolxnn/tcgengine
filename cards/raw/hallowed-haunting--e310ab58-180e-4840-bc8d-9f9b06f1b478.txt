@@ -1,0 +1,8 @@
+name: Hallowed Haunting
+oracle_id: e310ab58-180e-4840-bc8d-9f9b06f1b478
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  As long as you control seven or more enchantments, creatures you control have flying and vigilance.
+  Whenever you cast an enchantment spell, create a white Spirit Cleric creature token with "This token's power and toughness are each equal to the number of Spirits you control."

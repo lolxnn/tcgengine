@@ -1,0 +1,24 @@
+(card "Ojer Pakpatiq, Deepest Epoch"
+  (oracle-id "34ef174e-1b3d-43d5-9f72-3d35befbdd7f")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast an instant spell from your hand, it gains rebound. (Exile it as it resolves. At the beginning of your next upkeep, you may cast it from exile without paying its mana cost.)
+  ; (The spell has rebound until it leaves the stack, 400.7; countered, it isn't exiled: ruling.)
+  (triggered (casts s instant :by you :from hand)
+    (effect :forever (affect s (add-ability (keyword rebound)))))
+  ; When Ojer Pakpatiq dies, return it to the battlefield tapped and transformed under its owner's control with three time counters on it.
+  (triggered (dies x (is this))
+    (move (new-object x) :to battlefield :tapped :transformed :under owner :with-counters time 3))
+  (back-face "Temple of Cyclical Time"
+    (types land)
+    ; {T}: Add {U}. Remove a time counter from this land.
+    (activated (cost (tap))
+      (add-mana you {U})
+      (remove-counters this time 1))
+    ; {2}{U}, {T}: Transform this land. Activate only if it has no time counters on it and only as a sorcery.
+    (activated (cost {2}{U} (tap)) :sorcery :if (= (counters this time) 0) (transform this))))

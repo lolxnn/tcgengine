@@ -1,0 +1,7 @@
+name: Flow State
+oracle_id: e7194bca-0cf4-4a86-8b84-d2f9219a08b3
+layout: normal
+mana_cost: {1}{U}
+type_line: Sorcery
+oracle_text:
+  Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order.

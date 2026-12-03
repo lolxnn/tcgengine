@@ -1,0 +1,16 @@
+(card "Mavren Fein, Dusk Apostle"
+  (oracle-id "1b94a11b-21b0-4465-a520-69608f022fb4")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 2 2)
+  ; Whenever one or more nontoken Vampires you control attack, create a 1/1 white Vampire creature token with lifelink.
+  (triggered (one-or-more (attacks _ (and (subtype vampire) (not token) (controlled-by you))))
+    (create-tokens 1
+      (token "Vampire"
+        (types creature)
+        (subtypes vampire)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink)))))

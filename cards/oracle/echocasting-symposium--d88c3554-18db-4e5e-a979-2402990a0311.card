@@ -1,0 +1,13 @@
+(card "Echocasting Symposium"
+  (oracle-id "d88c3554-18db-4e5e-a979-2402990a0311")
+  (cost {4}{U}{U})
+  (types sorcery)
+  (subtypes lesson)
+  ; Target player creates a token that's a copy of target creature you control.
+  ; Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+  (keyword paradigm)
+  (spell
+    (target p (players))
+    (target c (permanents (and creature (controlled-by you))))
+    (create-token-copy c :under p)
+    (paradigm)))

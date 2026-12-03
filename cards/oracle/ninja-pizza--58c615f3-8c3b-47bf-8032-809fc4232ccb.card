@@ -1,0 +1,13 @@
+(card "Ninja Pizza"
+  (oracle-id "58c615f3-8c3b-47bf-8032-809fc4232ccb")
+  (cost {2}{G})
+  (types enchantment)
+  ; Foods you control have "{T}, Sacrifice this artifact: Add one mana of any color."
+  (static
+    (affect (permanents (and (subtype food) (controlled-by you)))
+      (add-ability (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))))
+  ; At the beginning of your second main phase, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (step-begins postcombat-main :of you)
+    :if (= (this-turn (step-begins postcombat-main)) 1)
+    (create-food 1)))

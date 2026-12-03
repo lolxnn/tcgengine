@@ -1,0 +1,18 @@
+(card "Mob Rule"
+  (oracle-id "acca2128-6ebb-48a5-a6a2-1bc5e4aa86ce")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Choose one —
+  ; • Gain control of all creatures with power 4 or greater until end of turn. Untap those creatures. They gain haste until end of turn.
+  ; • Gain control of all creatures with power 3 or less until end of turn. Untap those creatures. They gain haste until end of turn.
+  (spell
+    (choose-one (mode
+        (let s (permanents (and creature (power >= 4))))
+        (effect :end-of-turn (affect s (control you)))
+        (untap s)
+        (effect :end-of-turn (affect s (add-ability (keyword haste)))))
+      (mode
+        (let s (permanents (and creature (power <= 3))))
+        (effect :end-of-turn (affect s (control you)))
+        (untap s)
+        (effect :end-of-turn (affect s (add-ability (keyword haste))))))))

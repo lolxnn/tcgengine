@@ -1,0 +1,12 @@
+(card "Spider Manifestation"
+  (oracle-id "8281f2b9-e81b-48da-812a-8713b2adf8ab")
+  (cost {1}{R/G})
+  (types creature)
+  (subtypes spider avatar)
+  (pt 2 2)
+  ; Reach
+  (keyword reach)
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G)))
+  ; Whenever you cast a spell with mana value 4 or greater, untap this creature.
+  (triggered (casts _ (mana-value >= 4) :by you) (untap this)))

@@ -1,0 +1,9 @@
+name: Papalymo Totolymo
+oracle_id: 334e83cd-b513-4bd4-89a2-86875667e6c4
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Dwarf Wizard
+power/toughness: 1/2
+oracle_text:
+  Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life.
+  {4}, {T}, Sacrifice Papalymo Totolymo: Each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control.

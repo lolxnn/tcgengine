@@ -1,0 +1,7 @@
+name: Raid Bombardment
+oracle_id: 1734e777-d34a-4526-ae24-ef034f147cc5
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control with power 2 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking.

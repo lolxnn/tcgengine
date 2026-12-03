@@ -1,0 +1,9 @@
+(card "Star of Extinction"
+  (oracle-id "48220e6c-5752-46e0-9b7f-f0eef274d929")
+  (cost {5}{R}{R})
+  (types sorcery)
+  ; Destroy target land. Star of Extinction deals 20 damage to each creature and each planeswalker.
+  (spell
+    (target t (permanents land))
+    (destroy t)
+    (together (for-each c (permanents (or creature planeswalker)) (damage this 20 c)))))

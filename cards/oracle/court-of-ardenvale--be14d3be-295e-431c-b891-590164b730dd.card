@@ -1,0 +1,12 @@
+(card "Court of Ardenvale"
+  (oracle-id "be14d3be-295e-431c-b891-590164b730dd")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, return target permanent card with mana value 3 or less from your graveyard to your hand. If you're the monarch, return that permanent card to the battlefield instead.
+  (triggered (step-begins upkeep :of you)
+    (target t
+      (cards-in you graveyard
+        (and (or artifact battle creature enchantment land planeswalker) (mana-value <= 3))))
+    (if (is-monarch you) (move t :to battlefield) :else (move t :to hand))))

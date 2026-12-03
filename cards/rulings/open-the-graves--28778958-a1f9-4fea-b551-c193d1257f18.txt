@@ -1,0 +1,5 @@
+name: Open the Graves
+oracle_id: 28778958-a1f9-4fea-b551-c193d1257f18
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If another creature you control dies at the same time that Open the Graves leaves the battlefield, you'll get a Zombie token.

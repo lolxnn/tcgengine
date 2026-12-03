@@ -1,0 +1,11 @@
+(card "Seizan, Perverter of Truth"
+  (oracle-id "04d0d20f-720e-4cb6-a3ad-ea2b57bb7efa")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon spirit)
+  (pt 6 5)
+  ; At the beginning of each player's upkeep, that player loses 2 life and draws two cards.
+  (triggered (step-begins upkeep)
+    (lose-life (active-player) 2)
+    (draw (active-player) 2)))

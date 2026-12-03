@@ -1,0 +1,5 @@
+name: Snapback
+oracle_id: e88de17c-086d-4e2a-b5b2-2f9f57ca7c0f
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as the alternative cost of Snapback), add any cost increases, then apply any cost reductions. The mana value of the spell is determined by only its mana cost, no matter what the total cost to cast that spell was.

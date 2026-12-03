@@ -1,0 +1,8 @@
+name: Apex of Power
+oracle_id: d06eedb4-bd5a-4864-9505-a570a745d165
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Any cards not cast, including land cards, remain in exile.
+- 2018-07-13 (wotc): Apex of Power doesn't change when you can cast the exiled cards. For example, if you exile a sorcery card, you can cast it only during your main phase when the stack is empty.
+- 2018-07-13 (wotc): Casting an exiled card causes it to leave exile. You can't cast it multiple times.
+- 2018-07-13 (wotc): If an effect copies Apex of Power, the copy wasn't cast at all, so you won't add ten mana.

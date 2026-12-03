@@ -1,0 +1,8 @@
+name: Snapback
+oracle_id: e88de17c-086d-4e2a-b5b2-2f9f57ca7c0f
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  You may exile a blue card from your hand rather than pay this spell's mana cost.
+  Return target creature to its owner's hand.

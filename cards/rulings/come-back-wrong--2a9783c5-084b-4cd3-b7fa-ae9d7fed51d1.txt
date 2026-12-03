@@ -1,0 +1,5 @@
+name: Come Back Wrong
+oracle_id: 2a9783c5-084b-4cd3-b7fa-ae9d7fed51d1
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Players can't take actions in between the time you destroy the target creature and the time it returns to the battlefield under your control. Notably, they can't try to remove that creature card from the graveyard to stop it from returning to the battlefield.

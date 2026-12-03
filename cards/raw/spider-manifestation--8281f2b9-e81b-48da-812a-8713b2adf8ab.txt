@@ -1,0 +1,11 @@
+name: Spider Manifestation
+oracle_id: 8281f2b9-e81b-48da-812a-8713b2adf8ab
+layout: normal
+mana_cost: {1}{R/G}
+type_line: Creature — Spider Avatar
+power/toughness: 2/2
+oracle_text:
+  Reach
+  {T}: Add {R} or {G}.
+  Whenever you cast a spell with mana value 4 or greater, untap this creature.
+keywords: Reach

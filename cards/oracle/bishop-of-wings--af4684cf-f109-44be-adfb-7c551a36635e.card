@@ -1,0 +1,12 @@
+(card "Bishop of Wings"
+  (oracle-id "af4684cf-f109-44be-adfb-7c551a36635e")
+  (cost {W}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 4)
+  ; Whenever an Angel you control enters, you gain 4 life.
+  (triggered (enters _ (and (subtype angel) (controlled-by you))) (gain-life you 4))
+  ; Whenever an Angel you control dies, create a 1/1 white Spirit creature token with flying.
+  (triggered (dies _ (and (subtype angel) (controlled-by you)))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

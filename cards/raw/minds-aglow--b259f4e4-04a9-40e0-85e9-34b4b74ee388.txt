@@ -1,0 +1,8 @@
+name: Minds Aglow
+oracle_id: b259f4e4-04a9-40e0-85e9-34b4b74ee388
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way.
+keywords: Join forces

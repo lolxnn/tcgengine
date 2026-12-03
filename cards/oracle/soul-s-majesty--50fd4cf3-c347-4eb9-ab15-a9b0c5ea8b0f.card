@@ -1,0 +1,8 @@
+(card "Soul's Majesty"
+  (oracle-id "50fd4cf3-c347-4eb9-ab15-a9b0c5ea8b0f")
+  (cost {4}{G})
+  (types sorcery)
+  ; Draw cards equal to the power of target creature you control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (draw you (power t))))

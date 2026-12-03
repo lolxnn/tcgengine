@@ -1,0 +1,8 @@
+name: Luminarch Ascension
+oracle_id: 90076bf5-aa9a-4a6e-9035-9aa97fd5561e
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each opponent's end step, if you didn't lose life this turn, you may put a quest counter on this enchantment. (Damage causes loss of life.)
+  {1}{W}: Create a 4/4 white Angel creature token with flying. Activate only if this enchantment has four or more quest counters on it.

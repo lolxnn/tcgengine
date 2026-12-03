@@ -1,0 +1,9 @@
+name: Rhys the Redeemed
+oracle_id: f7252190-ad24-4ba3-a644-2790dd1d680d
+layout: normal
+mana_cost: {G/W}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 1/1
+oracle_text:
+  {2}{G/W}, {T}: Create a 1/1 green and white Elf Warrior creature token.
+  {4}{G/W}{G/W}, {T}: For each creature token you control, create a token that's a copy of that creature.

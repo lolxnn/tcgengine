@@ -1,0 +1,11 @@
+name: Teferi, Temporal Pilgrim
+oracle_id: 5f0fa785-37ab-46a8-9ec0-6f8b29576d93
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Legendary Planeswalker — Teferi
+loyalty: 4
+oracle_text:
+  Whenever you draw a card, put a loyalty counter on Teferi.
+  0: Draw a card.
+  −2: Create a 2/2 blue Spirit creature token with vigilance and "Whenever you draw a card, put a +1/+1 counter on this token."
+  −12: Target opponent chooses a permanent they control and returns it to its owner's hand. Then they shuffle each nonland permanent they control into its owner's library.

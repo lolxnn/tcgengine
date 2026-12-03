@@ -1,0 +1,5 @@
+name: Captain of the Watch
+oracle_id: 9f2af06d-8fb7-4276-bb92-3559a6d1fa18
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Captain of the Watch grants +1/+1 and vigilance to all other Soldier creatures you control, not just the ones its ability puts onto the battlefield.

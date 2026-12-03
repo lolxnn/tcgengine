@@ -1,0 +1,9 @@
+name: General's Enforcer
+oracle_id: 8e953251-aa5c-4aa3-8e69-1ff1f609f3ff
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Human Soldier
+power/toughness: 2/3
+oracle_text:
+  Legendary Humans you control have indestructible.
+  {2}{W}{B}: Exile target card from a graveyard. If it was a creature card, create a 1/1 white Human Soldier creature token.

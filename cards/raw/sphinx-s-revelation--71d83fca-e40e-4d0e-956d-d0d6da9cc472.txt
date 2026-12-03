@@ -1,0 +1,7 @@
+name: Sphinx's Revelation
+oracle_id: 71d83fca-e40e-4d0e-956d-d0d6da9cc472
+layout: normal
+mana_cost: {X}{W}{U}{U}
+type_line: Instant
+oracle_text:
+  You gain X life and draw X cards.

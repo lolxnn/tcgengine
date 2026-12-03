@@ -1,0 +1,21 @@
+(card "Papalymo Totolymo"
+  (oracle-id "334e83cd-b513-4bd4-89a2-86875667e6c4")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf wizard)
+  (pt 1 2)
+  ; Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life.
+  (triggered (casts _ (not creature) :by you)
+    (together (for-each p (opponents) (damage this 1 p)))
+    (gain-life you 1))
+  ; {4}, {T}, Sacrifice Papalymo Totolymo: Each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control.
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this))))
+    (together
+      (for-each p (opponents)
+        (if (> (life-lost-this-turn p) 0)
+          (choose c
+            (permanents (and creature (controlled-by p)
+                (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+            :by p)
+          (sacrifice c))))))

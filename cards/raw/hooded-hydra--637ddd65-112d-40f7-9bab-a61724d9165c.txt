@@ -1,0 +1,12 @@
+name: Hooded Hydra
+oracle_id: 637ddd65-112d-40f7-9bab-a61724d9165c
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Creature — Snake Hydra
+power/toughness: 0/0
+oracle_text:
+  This creature enters with X +1/+1 counters on it.
+  When this creature dies, create a 1/1 green Snake creature token for each +1/+1 counter on it.
+  Morph {3}{G}{G}
+  As this creature is turned face up, put five +1/+1 counters on it.
+keywords: Morph

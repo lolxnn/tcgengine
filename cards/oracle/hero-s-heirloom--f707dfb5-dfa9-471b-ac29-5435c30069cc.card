@@ -1,0 +1,14 @@
+(card "Hero's Heirloom"
+  (oracle-id "f707dfb5-dfa9-471b-ac29-5435c30069cc")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+1.
+  (static (affect (enchanted) (modify-pt 2 1)))
+  ; As long as equipped creature is legendary, it has trample and haste.
+  (static :if (holds (enchanted) (supertype legendary))
+    (affect (enchanted) (add-ability (keyword trample)) (add-ability (keyword haste))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

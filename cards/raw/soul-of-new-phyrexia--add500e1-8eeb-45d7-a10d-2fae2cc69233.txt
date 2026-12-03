@@ -1,0 +1,11 @@
+name: Soul of New Phyrexia
+oracle_id: add500e1-8eeb-45d7-a10d-2fae2cc69233
+layout: normal
+mana_cost: {6}
+type_line: Artifact Creature — Phyrexian Avatar
+power/toughness: 6/6
+oracle_text:
+  Trample
+  {5}: Permanents you control gain indestructible until end of turn.
+  {5}, Exile this card from your graveyard: Permanents you control gain indestructible until end of turn.
+keywords: Trample

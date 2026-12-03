@@ -1,0 +1,9 @@
+name: Shadow of the Second Sun
+oracle_id: 2ee9d018-02c7-43e7-ba2e-95e36d8ac0e8
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant player
+  At the beginning of each of enchanted player's postcombat main phases, there is an additional beginning phase after this phase. (The end step happens after the added untap, upkeep, and draw steps.)
+keywords: Enchant

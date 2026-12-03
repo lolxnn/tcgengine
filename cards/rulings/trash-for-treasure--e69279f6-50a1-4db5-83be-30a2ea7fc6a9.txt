@@ -1,0 +1,7 @@
+name: Trash for Treasure
+oracle_id: e69279f6-50a1-4db5-83be-30a2ea7fc6a9
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): The artifact that you sacrifice is sacrificed after determining the total cost to cast Trash for Treasure. Its abilities may affect that cost.
+- 2020-08-07 (wotc): Trash for Treasure can't target the artifact that you sacrifice to pay its additional cost.
+- 2020-08-07 (wotc): You can't sacrifice an artifact to generate mana to pay towards Trash for Treasure's cost and also to pay its additional cost.

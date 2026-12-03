@@ -1,0 +1,17 @@
+(card "Chainsaw"
+  (oracle-id "3db40361-5f55-417e-a7cd-7e360cc91b4d")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, it deals 3 damage to up to one target creature.
+  (triggered (enters _ (is this))
+    (target t creature-permanent :up-to 1)
+    (for-each o t (damage this 3 o)))
+  ; Whenever one or more creatures die, put a rev counter on this Equipment.
+  (triggered (one-or-more (dies _ creature)) (put-counters this rev 1))
+  ; Equipped creature gets +X/+0, where X is the number of rev counters on this Equipment.
+  (static (affect (enchanted) (modify-pt (counters this rev) 0)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,7 @@
+name: Armageddon
+oracle_id: c9ed8b01-959a-47d6-891e-0abbdccf6e4f
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy all lands.

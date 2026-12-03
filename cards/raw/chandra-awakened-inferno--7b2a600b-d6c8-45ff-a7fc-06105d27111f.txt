@@ -1,0 +1,11 @@
+name: Chandra, Awakened Inferno
+oracle_id: 7b2a600b-d6c8-45ff-a7fc-06105d27111f
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Legendary Planeswalker — Chandra
+loyalty: 6
+oracle_text:
+  This spell can't be countered.
+  +2: Each opponent gets an emblem with "At the beginning of your upkeep, this emblem deals 1 damage to you."
+  −3: Chandra deals 3 damage to each non-Elemental creature.
+  −X: Chandra deals X damage to target creature or planeswalker. If a permanent dealt damage this way would die this turn, exile it instead.

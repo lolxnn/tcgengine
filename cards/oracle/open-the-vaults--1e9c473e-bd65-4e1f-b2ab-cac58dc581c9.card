@@ -1,0 +1,6 @@
+(card "Open the Vaults"
+  (oracle-id "1e9c473e-bd65-4e1f-b2ab-cac58dc581c9")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control. (Auras with nothing to enchant remain in graveyards.)
+  (spell (move (objects graveyard (or artifact enchantment)) :to battlefield :under owner)))

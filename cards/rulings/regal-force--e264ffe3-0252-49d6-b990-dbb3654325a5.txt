@@ -1,0 +1,5 @@
+name: Regal Force
+oracle_id: e264ffe3-0252-49d6-b990-dbb3654325a5
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): If Regal Force is still on the battlefield as its triggered ability resolves, its ability will count itself.

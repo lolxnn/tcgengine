@@ -1,0 +1,16 @@
+(card "Evendo Brushrazer"
+  (oracle-id "795bc0b0-4b0a-49d6-ac8e-a52a10a93be8")
+  (cost {2}{R})
+  (types creature)
+  (subtypes insect warrior)
+  (pt 2 2)
+  ; Whenever you sacrifice a nontoken permanent, exile the top card of your library.
+  (triggered (sacrificed _ (and (not token) (controlled-by you)))
+    (exile-linked (top-of-library you 1)))
+  ; During your turn, as long as you've sacrificed a nontoken permanent this turn, you may play cards exiled with this creature.
+  (static
+    :if (and (your-turn) (> (this-turn (sacrificed _ (and (not token) (controlled-by you)))) 0))
+    (affect (objects exile (is (linked))) (may-play)))
+  ; {T}, Sacrifice a land: Add {R}{R}.
+  (activated (cost (tap) (sacrifice _ (permanents (and land (controlled-by you)))))
+    (add-mana you {R}{R})))

@@ -1,0 +1,6 @@
+(card "Flame Rift"
+  (oracle-id "28479aa8-d1cd-421a-8bbb-0594bb4dd410")
+  (cost {1}{R})
+  (types sorcery)
+  ; Flame Rift deals 4 damage to each player.
+  (spell (together (for-each p (players) (damage this 4 p)))))

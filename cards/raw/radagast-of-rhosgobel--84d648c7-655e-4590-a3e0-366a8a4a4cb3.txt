@@ -1,0 +1,8 @@
+name: Radagast of Rhosgobel
+oracle_id: 84d648c7-655e-4590-a3e0-366a8a4a4cb3
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Avatar Wizard
+power/toughness: 2/5
+oracle_text:
+  The first creature spell you cast each turn costs {2} less to cast and can be cast as though it had flash.

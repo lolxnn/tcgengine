@@ -1,0 +1,7 @@
+name: Open the Graves
+oracle_id: 28778958-a1f9-4fea-b551-c193d1257f18
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a nontoken creature you control dies, create a 2/2 black Zombie creature token.

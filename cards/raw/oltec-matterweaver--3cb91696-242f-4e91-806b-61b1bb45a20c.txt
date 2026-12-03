@@ -1,0 +1,10 @@
+name: Oltec Matterweaver
+oracle_id: 3cb91696-242f-4e91-806b-61b1bb45a20c
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Artificer
+power/toughness: 2/4
+oracle_text:
+  Whenever you cast a creature spell, choose one —
+  • Create a 1/1 colorless Gnome artifact creature token.
+  • Create a token that's a copy of target artifact token you control.

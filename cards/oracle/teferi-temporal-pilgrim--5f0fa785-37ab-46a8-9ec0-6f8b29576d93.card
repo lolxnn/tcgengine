@@ -1,0 +1,32 @@
+(card "Teferi, Temporal Pilgrim"
+  (oracle-id "5f0fa785-37ab-46a8-9ec0-6f8b29576d93")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes teferi)
+  (loyalty 4)
+  ; Whenever you draw a card, put a loyalty counter on Teferi.
+  (triggered (draws you) (put-counters this loyalty 1))
+  ; 0: Draw a card.
+  (loyalty-ability 0 (draw you 1))
+  ; −2: Create a 2/2 blue Spirit creature token with vigilance and "Whenever you draw a card, put a +1/+1 counter on this token."
+  (loyalty-ability -2
+    (create-tokens 1
+      (token "Spirit"
+        (types creature)
+        (subtypes spirit)
+        (colors blue)
+        (pt 2 2)
+        (keyword vigilance)
+        (triggered (draws you) (put-counters this +1/+1 1)))))
+  ; −12: Target opponent chooses a permanent they control and returns it to its owner's hand. Then they shuffle each nonland permanent they control into its owner's library.
+  ; (Each owner of one of those permanents shuffles their library, even if a replacement sent it
+  ; elsewhere, 701.24c: the sum is nonzero exactly for a player who owned one of them, 608.2h.)
+  (loyalty-ability -12
+    (target o (opponents))
+    (choose c (permanents (controlled-by o)) :by o)
+    (move c :to hand)
+    (let ps (permanents (and (not land) (controlled-by o))))
+    (move ps :to library)
+    (for-each q (players)
+      (if (> (sum-over x ps (count (when (was x (owned-by q)) (players-from q)))) 0) (shuffle q)))))

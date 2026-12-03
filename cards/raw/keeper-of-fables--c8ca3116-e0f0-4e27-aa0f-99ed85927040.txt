@@ -1,0 +1,8 @@
+name: Keeper of Fables
+oracle_id: c8ca3116-e0f0-4e27-aa0f-99ed85927040
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Cat
+power/toughness: 4/5
+oracle_text:
+  Whenever one or more non-Human creatures you control deal combat damage to a player, draw a card.

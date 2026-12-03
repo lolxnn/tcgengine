@@ -1,0 +1,9 @@
+(card "Armorcraft Judge"
+  (oracle-id "d7f49243-a96e-499f-b2d7-8e9842432420")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf artificer)
+  (pt 3 3)
+  ; When this creature enters, draw a card for each creature you control with a +1/+1 counter on it.
+  (triggered (enters _ (is this))
+    (draw you (count (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))))))

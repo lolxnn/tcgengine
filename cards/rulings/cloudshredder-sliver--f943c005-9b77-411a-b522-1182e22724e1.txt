@@ -1,0 +1,5 @@
+name: Cloudshredder Sliver
+oracle_id: f943c005-9b77-411a-b522-1182e22724e1
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If Cloudshredder Sliver leaves the battlefield during combat, any attacking Slivers that came under your control this turn will continue to attack, even though they will no longer have haste.

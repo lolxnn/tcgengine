@@ -1,0 +1,11 @@
+name: Patron of the Vein
+oracle_id: 8dbc8fdb-36ce-4f30-b679-9c2029fcd9c6
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Vampire Shaman
+power/toughness: 4/4
+oracle_text:
+  Flying
+  When this creature enters, destroy target creature an opponent controls.
+  Whenever a creature an opponent controls dies, exile it and put a +1/+1 counter on each Vampire you control.
+keywords: Flying

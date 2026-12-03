@@ -1,0 +1,8 @@
+name: Mishra's Workshop
+oracle_id: ba284fe6-bb29-455c-8321-9714a0cdc05e
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The mana can't be used to pay Echo costs.
+- 2004-10-04 (wotc): This mana may be used on additional costs to cast the spell, such as Kicker.
+- 2004-10-04 (wotc): This mana may not be used to pay costs imposed after the spell is initially cast.
+- 2004-10-04 (wotc): You can spend the mana on costs on the spell's text.

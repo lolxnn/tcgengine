@@ -1,0 +1,15 @@
+(card "Crossway Troublemakers"
+  (oracle-id "1a362e4d-6c02-4b67-ab63-c6622e505195")
+  (cost {5}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 5 5)
+  ; Attacking Vampires you control have deathtouch and lifelink. (Any amount of damage they deal to a creature is enough to destroy it. Damage dealt by those creatures also causes their controller to gain that much life.)
+  (static
+    (affect (permanents (and creature attacking (subtype vampire) (controlled-by you)))
+      (add-ability (keyword deathtouch))
+      (add-ability (keyword lifelink))))
+  ; Whenever a Vampire you control dies, you may pay 2 life. If you do, draw a card.
+  (triggered (dies _ (and (subtype vampire) (controlled-by you)))
+    (as paid (pay (cost (pay-life 2)) :by you :optional))
+    (if paid (draw you 1))))

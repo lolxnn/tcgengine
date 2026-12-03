@@ -1,0 +1,13 @@
+(card "Breaching Dragonstorm"
+  (oracle-id "5370ee80-0354-454f-a16e-ec133e432ecb")
+  (cost {4}{R})
+  (types enchantment)
+  ; When this enchantment enters, exile cards from the top of your library until you exile a nonland card. You may cast it without paying its mana cost if that spell's mana value is 8 or less. If you don't, put that card into your hand.
+  (triggered (enters _ (is this))
+    (as ex (exile (library-until you (not land))))
+    (choose c (objects exile (and (is ex) (not land) (as-spell (mana-value <= 8))))
+      :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (mana-value <= 8)))
+    (move (objects exile (and (is ex) (not land))) :to hand))
+  ; When a Dragon you control enters, return this enchantment to its owner's hand.
+  (triggered (enters _ (and (subtype dragon) (controlled-by you))) (move this :to hand)))

@@ -1,0 +1,11 @@
+(card "Vorel of the Hull Clade"
+  (oracle-id "3001f971-c4db-4176-89b5-e7f4a8890c0f")
+  (cost {1}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human merfolk)
+  (pt 1 4)
+  ; {G}{U}, {T}: Double the number of each kind of counter on target artifact, creature, or land.
+  (activated (cost {G}{U} (tap))
+    (target t (permanents (or artifact creature land)))
+    (double-counters t any)))

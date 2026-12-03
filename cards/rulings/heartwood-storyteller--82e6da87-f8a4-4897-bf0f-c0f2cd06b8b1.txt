@@ -1,0 +1,6 @@
+name: Heartwood Storyteller
+oracle_id: 82e6da87-f8a4-4897-bf0f-c0f2cd06b8b1
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2021-03-19 (wotc): Players can cast spells and activate abilities after the triggered ability resolves but before the spell that caused it to trigger does.

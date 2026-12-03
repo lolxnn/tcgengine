@@ -1,0 +1,12 @@
+(card "Soulless Jailer"
+  (oracle-id "7866ab01-22f3-4d87-bdb0-c0ae0e91ffc9")
+  (cost {2})
+  (types artifact creature)
+  (subtypes phyrexian golem)
+  (pt 0 4)
+  ; Permanent cards in graveyards can't enter the battlefield.
+  (static
+    (forbid (enters _ (or artifact creature enchantment land planeswalker battle) :from graveyard)))
+  ; Players can't cast noncreature spells from graveyards or exile.
+  (static
+    (affect (players) (cant-cast (and (not creature) (or (in-zone graveyard) (in-zone exile)))))))

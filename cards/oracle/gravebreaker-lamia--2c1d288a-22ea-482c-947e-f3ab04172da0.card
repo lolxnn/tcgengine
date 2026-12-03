@@ -1,0 +1,15 @@
+(card "Gravebreaker Lamia"
+  (oracle-id "2c1d288a-22ea-482c-947e-f3ab04172da0")
+  (cost {4}{B})
+  (types enchantment creature)
+  (subtypes snake lamia)
+  (pt 4 4)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, search your library for a card, put it into your graveyard, then shuffle.
+  (triggered (enters _ (is this))
+    (search-any c you 1)
+    (move c :to graveyard)
+    (shuffle you))
+  ; Spells you cast from your graveyard cost {1} less to cast.
+  (static (cost-reduction (and spell (cast-from graveyard) (controlled-by you)) 1)))

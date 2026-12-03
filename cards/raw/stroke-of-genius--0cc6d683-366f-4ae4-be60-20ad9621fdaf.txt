@@ -1,0 +1,7 @@
+name: Stroke of Genius
+oracle_id: 0cc6d683-366f-4ae4-be60-20ad9621fdaf
+layout: normal
+mana_cost: {X}{2}{U}
+type_line: Instant
+oracle_text:
+  Target player draws X cards.

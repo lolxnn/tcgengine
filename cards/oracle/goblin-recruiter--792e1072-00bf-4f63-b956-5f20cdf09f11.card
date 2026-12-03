@@ -1,0 +1,14 @@
+(card "Goblin Recruiter"
+  (oracle-id "792e1072-00bf-4f63-b956-5f20cdf09f11")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; When this creature enters, search your library for any number of Goblin cards, reveal them, then shuffle and put those cards on top in any order.
+  (triggered (enters _ (is this))
+    (search c you library (subtype goblin) (count (cards-in you library (subtype goblin))))
+    (reveal c)
+    (shuffle you)
+    ; ("In any order", 401.4: the owner orders them, as the corpus's ordered moves do.)
+    (choose order c :by you :count (count c) :in-order)
+    (move order :to library :position top)))

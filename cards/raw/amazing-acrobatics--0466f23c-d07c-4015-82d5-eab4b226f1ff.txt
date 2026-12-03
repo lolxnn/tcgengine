@@ -1,0 +1,9 @@
+name: Amazing Acrobatics
+oracle_id: 0466f23c-d07c-4015-82d5-eab4b226f1ff
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose one or both —
+  • Counter target spell.
+  • Tap one or two target creatures.

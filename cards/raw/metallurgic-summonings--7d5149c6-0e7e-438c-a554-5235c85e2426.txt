@@ -1,0 +1,8 @@
+name: Metallurgic Summonings
+oracle_id: 7d5149c6-0e7e-438c-a554-5235c85e2426
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an instant or sorcery spell, create an X/X colorless Construct artifact creature token, where X is that spell's mana value.
+  {3}{U}{U}, Exile this enchantment: Return all instant and sorcery cards from your graveyard to your hand. Activate only if you control six or more artifacts.

@@ -1,0 +1,13 @@
+(card "Reya Dawnbringer"
+  (oracle-id "08d1a5d1-141d-48e3-ac22-c2529191cb13")
+  (cost {6}{W}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel)
+  (pt 4 6)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, you may return target creature card from your graveyard to the battlefield.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in you graveyard creature))
+    (may :by you (move t :to battlefield))))

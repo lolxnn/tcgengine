@@ -1,0 +1,12 @@
+(card "Court of Embereth"
+  (oracle-id "87a82441-9dfb-49bd-8b9e-eaab2c552843")
+  (cost {2}{R}{R})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, create a 3/1 red Knight creature token. Then if you're the monarch, this enchantment deals X damage to each opponent, where X is the number of creatures you control.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens 1 (token "Knight" (types creature) (subtypes knight) (colors red) (pt 3 1)))
+    (if (is-monarch you)
+      (let n (count (permanents (and creature (controlled-by you)))))
+      (together (for-each p (opponents) (damage this n p))))))

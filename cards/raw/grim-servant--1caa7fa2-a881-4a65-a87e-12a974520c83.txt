@@ -1,0 +1,10 @@
+name: Grim Servant
+oracle_id: 1caa7fa2-a881-4a65-a87e-12a974520c83
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Warlock
+power/toughness: 3/2
+oracle_text:
+  Menace
+  When this creature enters, search your library for a card with mana value less than or equal to your devotion to black, reveal it, put it into your hand, then shuffle. You lose 3 life. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)
+keywords: Menace

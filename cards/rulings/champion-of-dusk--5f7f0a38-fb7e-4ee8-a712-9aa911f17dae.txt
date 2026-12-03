@@ -1,0 +1,5 @@
+name: Champion of Dusk
+oracle_id: 5f7f0a38-fb7e-4ee8-a712-9aa911f17dae
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): The number of Vampires you control is counted only as Champion of Dusk's ability resolves. If Champion of Dusk is still on the battlefield, it'll count itself.

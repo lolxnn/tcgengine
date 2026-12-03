@@ -1,0 +1,14 @@
+(card "Court of Locthwain"
+  (oracle-id "6106ba65-f07b-41ec-8b59-e052bbde5529")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; When this enchantment enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; At the beginning of your upkeep, exile the top card of target opponent's library. You may play that card for as long as it remains exiled, and mana of any type can be spent to cast it. If you're the monarch, until end of turn, you may cast a spell from among cards exiled with this enchantment without paying its mana cost.
+  (triggered (step-begins upkeep :of you)
+    (target o (opponents))
+    (as e (exile-linked (top-of-library o 1)))
+    (effect :forever (affect e (may-play) (spend-mana-as any-type)))
+    (if (is-monarch you)
+      (let cs (objects exile (is (linked))))
+      (effect :end-of-turn (affect cs (may-cast :from exile :cost (cost {0}) :once))))))

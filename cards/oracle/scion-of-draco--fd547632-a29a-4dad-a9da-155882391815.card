@@ -1,0 +1,30 @@
+(card "Scion of Draco"
+  (oracle-id "fd547632-a29a-4dad-a9da-155882391815")
+  (cost {12})
+  (types artifact creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Domain — This spell costs {2} less to cast for each basic land type among lands you control.
+  ; (Each basic land type counts 1 if a land you control has it: max-over is 0 for none.)
+  (static :zone stack
+    (cost-reduction (is this)
+      (* 2
+        (+ (+ (max-over _ (permanents (and land (subtype plains) (controlled-by you))) 1)
+            (max-over _ (permanents (and land (subtype island) (controlled-by you))) 1))
+          (+ (+ (max-over _ (permanents (and land (subtype swamp) (controlled-by you))) 1)
+              (max-over _ (permanents (and land (subtype mountain) (controlled-by you))) 1))
+            (max-over _ (permanents (and land (subtype forest) (controlled-by you))) 1))))))
+  ; Flying
+  (keyword flying)
+  ; Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.
+  (static
+    (affect (permanents (and creature (controlled-by you) (color white)))
+      (add-ability (keyword vigilance)))
+    (affect (permanents (and creature (controlled-by you) (color blue)))
+      (add-ability (keyword hexproof)))
+    (affect (permanents (and creature (controlled-by you) (color black)))
+      (add-ability (keyword lifelink)))
+    (affect (permanents (and creature (controlled-by you) (color red)))
+      (add-ability (keyword first-strike)))
+    (affect (permanents (and creature (controlled-by you) (color green)))
+      (add-ability (keyword trample)))))

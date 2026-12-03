@@ -1,0 +1,20 @@
+(card "The Second Doctor"
+  (oracle-id "8a6eda31-2791-4def-b9e7-3adde155a4f0")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes time-lord doctor)
+  (pt 2 4)
+  ; Players have no maximum hand size.
+  (static (affect (players) (no-max-hand-size)))
+  ; How Civil of You — At the beginning of your end step, each player may draw a card. Each opponent who does can't attack you or permanents you control during their next turn.
+  ; (A defending player d is forbidden unless d is a player other than you, which forbids your
+  ; planeswalkers too. "Can't attack" isn't a change of characteristics: the creatures that player
+  ; controls are read again during that turn, 611.2c.)
+  (triggered (step-begins end :of you)
+    (for-each p (players)
+      (as drew (may :by p (draw p 1)))
+      (if (and drew (exists (except p you)))
+        (effect (:during-next-turn-of p)
+          (affect (permanents (and creature (controlled-by p)))
+            (cant-attack :unless d (exists (except d you)))))))))

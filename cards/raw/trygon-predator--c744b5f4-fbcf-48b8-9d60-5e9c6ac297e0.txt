@@ -1,0 +1,10 @@
+name: Trygon Predator
+oracle_id: c744b5f4-fbcf-48b8-9d60-5e9c6ac297e0
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Beast
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Whenever this creature deals combat damage to a player, you may destroy target artifact or enchantment that player controls.
+keywords: Flying

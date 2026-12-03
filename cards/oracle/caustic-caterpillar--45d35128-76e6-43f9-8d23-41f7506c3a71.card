@@ -1,0 +1,10 @@
+(card "Caustic Caterpillar"
+  (oracle-id "45d35128-76e6-43f9-8d23-41f7506c3a71")
+  (cost {G})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; {1}{G}, Sacrifice this creature: Destroy target artifact or enchantment.
+  (activated (cost {1}{G} (sacrifice _ (permanents (is this))))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

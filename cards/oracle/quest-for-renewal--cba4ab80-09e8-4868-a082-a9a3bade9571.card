@@ -1,0 +1,10 @@
+(card "Quest for Renewal"
+  (oracle-id "cba4ab80-09e8-4868-a082-a9a3bade9571")
+  (cost {1}{G})
+  (types enchantment)
+  ; Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.
+  (triggered (becomes-tapped _ (and creature (controlled-by you)))
+    (may :by you (put-counters this quest 1)))
+  ; As long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.
+  (static :if (>= (counters this quest) 4)
+    (affect (permanents (and creature (controlled-by you))) (untaps-during-others-untap-steps))))

@@ -1,0 +1,6 @@
+(card "Crucible of Fire"
+  (oracle-id "0c572396-4e53-4c86-9b04-f41341dcea05")
+  (cost {3}{R})
+  (types enchantment)
+  ; Dragon creatures you control get +3/+3.
+  (static (affect (permanents (and creature (subtype dragon) (controlled-by you))) (modify-pt 3 3))))

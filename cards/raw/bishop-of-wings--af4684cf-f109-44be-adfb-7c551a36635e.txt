@@ -1,0 +1,9 @@
+name: Bishop of Wings
+oracle_id: af4684cf-f109-44be-adfb-7c551a36635e
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/4
+oracle_text:
+  Whenever an Angel you control enters, you gain 4 life.
+  Whenever an Angel you control dies, create a 1/1 white Spirit creature token with flying.

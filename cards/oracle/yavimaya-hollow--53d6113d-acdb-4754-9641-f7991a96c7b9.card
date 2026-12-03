@@ -1,0 +1,10 @@
+(card "Yavimaya Hollow"
+  (oracle-id "53d6113d-acdb-4754-9641-f7991a96c7b9")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {G}, {T}: Regenerate target creature.
+  (activated (cost {G} (tap))
+    (target t creature-permanent)
+    (regenerate t)))

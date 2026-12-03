@@ -1,0 +1,21 @@
+(card "Hallowed Haunting"
+  (oracle-id "e310ab58-180e-4840-bc8d-9f9b06f1b478")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; As long as you control seven or more enchantments, creatures you control have flying and vigilance.
+  (static :if (>= (count (permanents (and enchantment (controlled-by you)))) 7)
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (keyword flying))
+      (add-ability (keyword vigilance))))
+  ; Whenever you cast an enchantment spell, create a white Spirit Cleric creature token with "This token's power and toughness are each equal to the number of Spirits you control."
+  (triggered (casts _ enchantment :by you)
+    (create-tokens 1
+      (token "Spirit Cleric"
+        (types creature)
+        (subtypes spirit cleric)
+        (colors white)
+        (pt 0 0)
+        (static
+          (affect this
+            (cda-pt (count (permanents (and (subtype spirit) (controlled-by you))))
+              (count (permanents (and (subtype spirit) (controlled-by you)))))))))))

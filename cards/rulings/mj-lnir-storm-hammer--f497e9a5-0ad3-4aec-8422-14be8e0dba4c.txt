@@ -1,0 +1,5 @@
+name: Mjölnir, Storm Hammer
+oracle_id: f497e9a5-0ad3-4aec-8422-14be8e0dba4c
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If the target creature is an illegal target as Mjölnir’s last ability triers to resolve, it won’t resolve and none of its effects will happen. No opponents will be dealt damage.

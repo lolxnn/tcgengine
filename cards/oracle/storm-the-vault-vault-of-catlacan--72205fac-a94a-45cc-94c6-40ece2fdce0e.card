@@ -1,0 +1,23 @@
+(card "Storm the Vault"
+  (oracle-id "72205fac-a94a-45cc-94c6-40ece2fdce0e")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types enchantment)
+  ; Whenever one or more creatures you control deal combat damage to a player, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (create-treasures 1))
+  ; At the beginning of your end step, if you control five or more artifacts, transform Storm the Vault.
+  (triggered (step-begins end :of you)
+    :if (>= (count (permanents (and artifact (controlled-by you)))) 5)
+    (transform this))
+  (back-face "Vault of Catlacan"
+    (supertypes legendary)
+    (types land)
+    ; {T}: Add one mana of any color.
+    (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+    ; {T}: Add {U} for each artifact you control.
+    (activated (cost (tap))
+      (add-mana you {U} :times (count (permanents (and artifact (controlled-by you))))))))

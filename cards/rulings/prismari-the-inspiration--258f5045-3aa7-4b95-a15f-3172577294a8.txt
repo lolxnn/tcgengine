@@ -1,0 +1,8 @@
+name: Prismari, the Inspiration
+oracle_id: 258f5045-3aa7-4b95-a15f-3172577294a8
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with storm won't affect the copies.
+- 2026-03-20 (wotc): If a spell has multiple instances of storm, each will trigger separately.
+- 2026-03-20 (wotc): Spells cast from zones other than a player's hand and spells that were countered or otherwise failed to resolve are counted by the storm ability.
+- 2026-03-20 (wotc): The copies of instant and sorcery spells you cast created by the storm ability are put directly onto the stack. They aren't cast and won't be counted by other spells with storm cast later in the turn.

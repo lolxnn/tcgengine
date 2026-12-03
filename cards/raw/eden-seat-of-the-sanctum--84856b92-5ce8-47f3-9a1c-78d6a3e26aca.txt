@@ -1,0 +1,9 @@
+name: Eden, Seat of the Sanctum
+oracle_id: 84856b92-5ce8-47f3-9a1c-78d6a3e26aca
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  {T}: Add {C}.
+  {5}, {T}: Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand.
+keywords: Mill

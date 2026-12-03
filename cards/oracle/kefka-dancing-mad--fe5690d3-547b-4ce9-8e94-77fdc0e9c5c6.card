@@ -1,0 +1,19 @@
+(card "Kefka, Dancing Mad"
+  (oracle-id "fe5690d3-547b-4ce9-8e94-77fdc0e9c5c6")
+  (cost {5}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 6 6)
+  ; During your turn, Kefka has indestructible.
+  (static :if (your-turn) (affect this (add-ability (keyword indestructible))))
+  ; At the beginning of your end step, exile a card at random from each opponent's graveyard. You may cast any number of spells from among cards exiled this way without paying their mana costs. Then each player who owns a spell you cast this way loses life equal to its mana value.
+  (triggered (step-begins end :of you)
+    (as ex (together (for-each p (opponents) (choose-random c (cards-in p graveyard)) (exile c))))
+    (as cast
+      (for-each _ (objects exile (and (is ex) (not land)))
+        (choose c (objects exile (and (is ex) (not land) (as-spell any))) :by you :up-to 1)
+        (for-each o c
+          (as s (play-free o :as-spell any))
+          (yield s))))
+    (together (for-each s cast (lose-life (owner-of s) (mana-value s))))))

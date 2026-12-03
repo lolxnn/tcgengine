@@ -1,0 +1,7 @@
+name: Titan's Presence
+oracle_id: b011d6b2-8930-4192-aa94-82869faa991b
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): Check the target creature’s power as Titan’s Presence resolves to see if it’s less than or equal to revealed creature card’s power. If it’s greater, Titan’s Presence will finish resolving with no effect.
+- 2015-08-25 (wotc): The colorless creature card stays revealed until Titan’s Presence leaves the stack.
+- 2015-08-25 (wotc): The colorless creature card you reveal doesn’t have to still be in your hand as Titan’s Presence resolves. If it’s not, use its power as it last existed in your hand.

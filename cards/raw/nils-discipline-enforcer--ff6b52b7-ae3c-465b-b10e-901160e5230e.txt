@@ -1,0 +1,9 @@
+name: Nils, Discipline Enforcer
+oracle_id: ff6b52b7-ae3c-465b-b10e-901160e5230e
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your end step, for each player, put a +1/+1 counter on up to one target creature that player controls.
+  Each creature with one or more counters on it can't attack you or planeswalkers you control unless its controller pays {X}, where X is the number of counters on that creature.

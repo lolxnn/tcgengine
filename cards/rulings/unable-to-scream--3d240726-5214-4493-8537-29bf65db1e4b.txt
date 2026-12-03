@@ -1,0 +1,7 @@
+name: Unable to Scream
+oracle_id: 3d240726-5214-4493-8537-29bf65db1e4b
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Effects that modify a creature's power and toughness, such as the effect of Jump Scare, will apply to that creature no matter when they started to take effect. The same is true for any counters that change its power and/or toughness and effects that switch its power and toughness.
+- 2024-09-20 (wotc): If the affected permanent gains an ability after Unable to Scream becomes attached to it, it will keep that ability.
+- 2024-09-20 (wotc): Unable to Scream's second ability overwrites all previous effects that set the creature's base power and toughness to specific values. Any power- or toughness-setting effects that start to apply afterward will overwrite this effect.

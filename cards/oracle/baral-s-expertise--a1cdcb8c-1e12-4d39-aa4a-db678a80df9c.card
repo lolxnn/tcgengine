@@ -1,0 +1,11 @@
+(card "Baral's Expertise"
+  (oracle-id "a1cdcb8c-1e12-4d39-aa4a-db678a80df9c")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Return up to three target artifacts and/or creatures to their owners' hands.
+  ; You may cast a spell with mana value 4 or less from your hand without paying its mana cost.
+  (spell
+    (target ts (permanents (or artifact creature)) :up-to 3)
+    (move ts :to hand)
+    (choose c (objects hand (and (owned-by you) (as-spell (mana-value <= 4)))) :by you :up-to 1)
+    (for-each o c (may :by you (play-free o :as-spell (mana-value <= 4))))))

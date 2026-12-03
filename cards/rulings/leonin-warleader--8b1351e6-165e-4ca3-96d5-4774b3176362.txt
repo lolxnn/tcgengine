@@ -1,0 +1,6 @@
+name: Leonin Warleader
+oracle_id: 8b1351e6-165e-4ca3-96d5-4774b3176362
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Although the tokens are attacking, they were never declared as attacking creatures (for the purposes of abilities that trigger whenever a creature attacks, for example).
+- 2018-07-13 (wotc): You choose which players or planeswalkers the two tokens are attacking. They don’t have to be attacking the same player or planeswalker that Leonin Warleader is attacking, and they can each be attacking different players and/or planeswalkers.

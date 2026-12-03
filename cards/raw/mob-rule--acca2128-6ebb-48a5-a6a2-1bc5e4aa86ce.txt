@@ -1,0 +1,9 @@
+name: Mob Rule
+oracle_id: acca2128-6ebb-48a5-a6a2-1bc5e4aa86ce
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Gain control of all creatures with power 4 or greater until end of turn. Untap those creatures. They gain haste until end of turn.
+  • Gain control of all creatures with power 3 or less until end of turn. Untap those creatures. They gain haste until end of turn.

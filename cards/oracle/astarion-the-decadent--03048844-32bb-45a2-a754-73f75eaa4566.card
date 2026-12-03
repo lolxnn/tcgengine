@@ -1,0 +1,16 @@
+(card "Astarion, the Decadent"
+  (oracle-id "03048844-32bb-45a2-a754-73f75eaa4566")
+  (cost {4}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire elf rogue)
+  (pt 4 4)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; At the beginning of your end step, choose one —
+  ; • Feed — Target opponent loses life equal to the amount of life they lost this turn.
+  ; • Friends — You gain life equal to the amount of life you gained this turn.
+  (triggered (step-begins end :of you)
+    (choose-one (mode (target p (opponents)) (lose-life p (life-lost-this-turn p)))
+      (mode (gain-life you (life-gained-this-turn you))))))

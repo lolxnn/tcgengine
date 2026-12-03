@@ -1,0 +1,11 @@
+name: Prismari, the Inspiration
+oracle_id: 258f5045-3aa7-4b95-a15f-3172577294a8
+layout: normal
+mana_cost: {5}{U}{R}
+type_line: Legendary Creature — Elder Dragon
+power/toughness: 7/7
+oracle_text:
+  Flying
+  Ward—Pay 5 life.
+  Instant and sorcery spells you cast have storm. (Whenever you cast an instant or sorcery spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)
+keywords: Flying, Ward

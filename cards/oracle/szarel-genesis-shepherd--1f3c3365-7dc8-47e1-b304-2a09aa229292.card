@@ -1,0 +1,15 @@
+(card "Szarel, Genesis Shepherd"
+  (oracle-id "1f3c3365-7dc8-47e1-b304-2a09aa229292")
+  (cost {2}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes insect druid)
+  (pt 2 5)
+  ; Flying
+  (keyword flying)
+  ; You may play lands from your graveyard.
+  (static (affect (cards-in you graveyard) (may-play :lands)))
+  ; Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature.
+  (triggered (sacrificed _ (and (not token) other (controlled-by you))) :if (your-turn)
+    (target t (permanents (and creature other)) :up-to 1)
+    (put-counters t +1/+1 (power this))))

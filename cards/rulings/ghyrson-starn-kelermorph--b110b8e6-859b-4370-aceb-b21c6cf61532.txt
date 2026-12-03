@@ -1,0 +1,5 @@
+name: Ghyrson Starn, Kelermorph
+oracle_id: b110b8e6-859b-4370-aceb-b21c6cf61532
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If another source deals exactly 1 damage to a permanent or player multiple times or deals exactly 1 damage to multiple permanents and/or players simultaneously, Ghryson Starn, Kellermorph's last ability triggers that many times.

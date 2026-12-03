@@ -1,0 +1,11 @@
+name: Earthquake Dragon
+oracle_id: 1903200d-0350-48a9-ac7c-b851f7df647f
+layout: normal
+mana_cost: {14}{G}
+type_line: Creature — Elemental Dragon
+power/toughness: 10/10
+oracle_text:
+  This spell costs {X} less to cast, where X is the total mana value of Dragons you control.
+  Flying, trample
+  {2}{G}, Sacrifice a land: Return this card from your graveyard to your hand.
+keywords: Flying, Trample

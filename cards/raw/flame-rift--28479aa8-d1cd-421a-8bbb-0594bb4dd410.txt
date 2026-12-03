@@ -1,0 +1,7 @@
+name: Flame Rift
+oracle_id: 28479aa8-d1cd-421a-8bbb-0594bb4dd410
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Flame Rift deals 4 damage to each player.

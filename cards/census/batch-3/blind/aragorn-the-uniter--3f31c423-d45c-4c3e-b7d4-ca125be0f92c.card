@@ -1,0 +1,21 @@
+(card "Aragorn, the Uniter"
+  (oracle-id "3f31c423-d45c-4c3e-b7d4-ca125be0f92c")
+  (cost {R}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 5 5)
+  ; Whenever you cast a white spell, create a 1/1 white Human Soldier creature token.
+  (triggered (casts _ (color white) :by you)
+    (create-tokens 1
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+  ; Whenever you cast a blue spell, scry 2.
+  (triggered (casts _ (color blue) :by you) (scry you 2))
+  ; Whenever you cast a red spell, Aragorn deals 3 damage to target opponent.
+  (triggered (casts _ (color red) :by you)
+    (target p (opponents))
+    (damage this 3 p))
+  ; Whenever you cast a green spell, target creature gets +4/+4 until end of turn.
+  (triggered (casts _ (color green) :by you)
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4)))))

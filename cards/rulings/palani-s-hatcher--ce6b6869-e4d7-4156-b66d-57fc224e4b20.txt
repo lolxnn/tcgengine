@@ -1,0 +1,5 @@
+name: Palani's Hatcher
+oracle_id: ce6b6869-e4d7-4156-b66d-57fc224e4b20
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Palani's Hatcher's last ability counts any creature you control with the creature type Egg, not just the tokens Palani's Hatcher creates.

@@ -1,0 +1,10 @@
+name: Martial Impetus
+oracle_id: c8decfdf-1421-4649-acde-5215e7f08bb9
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  Whenever enchanted creature attacks, each other creature that's attacking one of your opponents gets +1/+1 until end of turn.
+keywords: Goad, Enchant

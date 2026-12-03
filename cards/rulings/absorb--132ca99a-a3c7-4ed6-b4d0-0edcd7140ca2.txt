@@ -1,0 +1,5 @@
+name: Absorb
+oracle_id: 132ca99a-a3c7-4ed6-b4d0-0edcd7140ca2
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): A spell that can't be countered is a legal target for Absorb. The spell won't be countered when Absorb resolves, but you'll still gain 3 life.

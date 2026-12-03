@@ -1,0 +1,10 @@
+name: Warden of Evos Isle
+oracle_id: f424b5e9-8f02-4491-a7d8-c7e088611c6a
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Bird Wizard
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Creature spells with flying you cast cost {1} less to cast.
+keywords: Flying

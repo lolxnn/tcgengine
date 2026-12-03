@@ -1,0 +1,10 @@
+name: Svyelun of Sea and Sky
+oracle_id: 872bebff-720d-459b-8f86-fb9129a8d1fb
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Merfolk God
+power/toughness: 3/4
+oracle_text:
+  Svyelun has indestructible as long as you control at least two other Merfolk.
+  Whenever Svyelun attacks, draw a card.
+  Other Merfolk you control have ward {1}. (Whenever another Merfolk you control becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)

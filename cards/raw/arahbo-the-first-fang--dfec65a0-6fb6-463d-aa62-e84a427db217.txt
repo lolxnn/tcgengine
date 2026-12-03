@@ -1,0 +1,9 @@
+name: Arahbo, the First Fang
+oracle_id: dfec65a0-6fb6-463d-aa62-e84a427db217
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Cat Avatar
+power/toughness: 2/2
+oracle_text:
+  Other Cats you control get +1/+1.
+  Whenever Arahbo or another nontoken Cat you control enters, create a 1/1 white Cat creature token.

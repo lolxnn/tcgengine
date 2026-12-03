@@ -4,9 +4,12 @@ Also the SessionStart and SubagentStart hook: it tells Claude, and each subagent
 (deferred, so not there until asked for) first.
 
 A command is parsed into its simple commands (pipes, `&&`, `;`, `$( )`, redirects, heredocs), and each
-is checked on its program and its arguments (never on a pattern's text):
+is checked on its program and its arguments (on a pattern's text only for the one exception below):
 - the program must be on ALLOWED (or a path to a program: a project script, a built binary);
-- rg/grep over code (Rust, TypeScript, Python): the LSP tool or ast-grep first;
+- rg/grep over code (Rust, TypeScript, Python): the LSP tool or ast-grep first. Except a form's name, as
+  the quoted string literal it is in the compiler, searched there (`rg -n '"move"'
+  crates/tcg-lang/src/compile/`): what lang-ref.py and the card-conversion skill tell an agent to run,
+  and a string literal the LSP tool can't find (the owner's decision, 2026-12-03);
 - rg/grep over the card files (Oracle text included): the LSP tool (tcg-lsp) or ast-grep's card grammar;
 - cat/head/tail/less/sed/awk on a source file (code, cards, docs, configuration): Read;
 - sed -i, perl -i, or a redirect or tee into a source file: Edit/Write;
@@ -109,6 +112,9 @@ CODE_TYPES = {"rust", "ts", "typescript", "js", "javascript", "py", "python"}
 CARD_EXT = {"card", "sx"}
 SOURCE_EXT = CODE_EXT | CARD_EXT | {"svelte", "md", "css", "toml", "yml", "yaml", "sh", "html", "scm", "json"}
 ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\[[^\]]*\])?\+?=")
+# A card-language form's name as a quoted string literal: `"move"`, `"cant-be-targeted-by"`.
+FORM_NAME = re.compile(r'"[a-z0-9][a-z0-9-]*"')
+FORMS_DIR = "crates/tcg-lang/src/compile"
 
 
 # ---- parsing --------------------------------------------------------------------------------------
@@ -472,6 +478,17 @@ def search(words: list[str], grep: bool, piped: bool) -> str | None:
     paths = [p for p in paths if not free(p)]
     if not paths:
         return None
+    # A form's name in the compiler (module docstring): the pattern is exactly `"NAME"` and every path is
+    # inside crates/tcg-lang/src/compile.
+    pattern = None if pattern_given or not pos else pos[0]
+    if (
+        pattern
+        and FORM_NAME.fullmatch(pattern)
+        and not globs
+        and not types
+        and all(rel(p).rstrip("/") == FORMS_DIR or rel(p).startswith(FORMS_DIR + "/") for p in paths)
+    ):
+        return None
     pos_globs = [g for g in globs if not g.startswith("!")]
     if any(t in CODE_TYPES for t in types) or any(ext(g) in CODE_EXT for g in pos_globs):
         return SEARCH_MSG
@@ -636,6 +653,8 @@ ALLOW = [
     "git commit -q -F - <<'EOF'\nA change; \"quoted\" and $(not run)\n\nCo-Authored-By: x\nEOF",
     'git commit -m "$(cat <<\'EOF\'\nmessage with "quotes"\nEOF\n)"',
     "rg -n 'Equip' cards/raw docs",
+    "rg -n '\"cant-be-targeted-by\"' crates/tcg-lang/src/compile/",
+    "rg -n '\"defverb\"' crates/tcg-lang/src/compile/prelude.rs",
     "rg -l better-tools docs .claude CLAUDE.md",
     "rg -n 'flex' -g '*.svelte' web/src/lib",
     "rg 'foo' -g '!*.card' .",
@@ -685,6 +704,9 @@ REFUSE = [
     ("rg -n 'fn decide' crates/", "rg/grep over code"),
     ("grep -rn foo scripts", "rg/grep over code"),
     ("rg 'struct' -t rust", "rg/grep over code"),
+    ("rg -n '\"move\"' crates/tcg-kernel/src", "rg/grep over code"),  # a form's name, outside the compiler
+    ("rg -n 'fn move' crates/tcg-lang/src/compile/", "rg/grep over code"),  # not a quoted name
+    ("rg -n '\"move\"' crates/tcg-lang/src/compile/ crates/", "rg/grep over code"),  # one path outside
     ("rg -n 'Flying' cards/oracle", "over the card files"),
     ("rg -n 'Flying' -g '*.card'", "over the card files"),
     ("cat CLAUDE.md", "reading a file"),

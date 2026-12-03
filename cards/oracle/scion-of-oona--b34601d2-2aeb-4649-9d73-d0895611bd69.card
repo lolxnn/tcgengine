@@ -1,0 +1,17 @@
+(card "Scion of Oona"
+  (oracle-id "b34601d2-2aeb-4649-9d73-d0895611bd69")
+  (cost {2}{U})
+  (types creature)
+  (subtypes faerie soldier)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Other Faerie creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (subtype faerie) other (controlled-by you))) (modify-pt 1 1)))
+  ; Other Faeries you control have shroud. (They can't be the targets of spells or abilities.)
+  (static
+    (affect (permanents (and (subtype faerie) other (controlled-by you)))
+      (add-ability (keyword shroud)))))

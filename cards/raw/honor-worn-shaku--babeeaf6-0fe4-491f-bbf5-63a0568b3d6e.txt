@@ -1,0 +1,8 @@
+name: Honor-Worn Shaku
+oracle_id: babeeaf6-0fe4-491f-bbf5-63a0568b3d6e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  Tap an untapped legendary permanent you control: Untap this artifact.

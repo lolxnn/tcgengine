@@ -1,0 +1,15 @@
+(card "Commissar Severina Raine"
+  (oracle-id "c00074ec-5b31-44d3-b69b-e2bf6f6a2477")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and creature attacking other))))
+    (together (for-each p (opponents) (lose-life p n))))
+  ; Summary Execution — {2}, Sacrifice another creature: You gain 2 life and draw a card.
+  (activated (cost {2} (sacrifice _ (permanents (and creature other (controlled-by you)))))
+    (gain-life you 2)
+    (draw you 1)))

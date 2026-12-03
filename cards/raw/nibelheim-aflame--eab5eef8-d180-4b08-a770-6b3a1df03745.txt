@@ -1,0 +1,9 @@
+name: Nibelheim Aflame
+oracle_id: eab5eef8-d180-4b08-a770-6b3a1df03745
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose target creature you control. It deals damage equal to its power to each other creature. If this spell was cast from a graveyard, discard your hand and draw four cards.
+  Flashback {5}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

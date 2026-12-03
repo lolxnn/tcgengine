@@ -1,0 +1,7 @@
+(card "Nest of Scarabs"
+  (oracle-id "1f21cf59-6390-44b4-ab2e-ef290dfd8c85")
+  (cost {2}{B})
+  (types enchantment)
+  ; Whenever you put one or more -1/-1 counters on a creature, create that many 1/1 black Insect creature tokens.
+  (triggered (one-or-more (counters-put _ creature :by you :kind -1/-1) :each-object :total n)
+    (create-tokens n (token "Insect" (types creature) (subtypes insect) (colors black) (pt 1 1)))))

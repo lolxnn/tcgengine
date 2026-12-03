@@ -1,0 +1,8 @@
+name: Curse of Disturbance
+oracle_id: 6cbd36d9-de47-41b0-9ef4-a72ca01adccd
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): A player is attacking another player if they control a creature that’s attacking that player. If no creatures are attacking the enchanted player as a Curse’s ability resolves (most likely because they’ve left the battlefield), only the Curse’s controller performs its actions.
+- 2017-08-25 (wotc): Each Curse’s ability triggers only once, no matter how many creatures are attacking the enchanted player.
+- 2017-08-25 (wotc): If you enchant yourself with one of these Curses, you’ll get its effects whenever another player attacks you.
+- 2017-08-25 (wotc): The triggered ability of these Curses won’t trigger if only a planeswalker controlled by the enchanted player is attacked.

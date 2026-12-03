@@ -1,0 +1,8 @@
+name: Stone of Erech
+oracle_id: 73dad679-1edb-41c9-9d43-56dc93c3e9fe
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact
+oracle_text:
+  If a creature an opponent controls would die, exile it instead.
+  {2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card.

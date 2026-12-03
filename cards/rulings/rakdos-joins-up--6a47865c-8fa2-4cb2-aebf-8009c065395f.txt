@@ -1,0 +1,5 @@
+name: Rakdos Joins Up
+oracle_id: 6a47865c-8fa2-4cb2-aebf-8009c065395f
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Use the power of the legendary creature as it last existed on the battlefield to determine how much damage is dealt.

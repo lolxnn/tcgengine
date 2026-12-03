@@ -1,0 +1,8 @@
+name: Sanctum of Stone Fangs
+oracle_id: a1d8fcb9-26b2-4d09-9db7-e644294749f8
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Each Shrine has an ability that counts the number of Shrines you control. These abilities include the Shrine they're printed on.
+- 2020-06-23 (wotc): If Sanctum of Stone Fangs leaves the battlefield while its ability is on the stack, you may control no Shrines as the ability resolves. In that case, no player gains or loses any life.
+- 2020-06-23 (wotc): In a Two-Headed Giant game, Sanctum of Stone Fangs causes the opposing team to lose twice X life and you to gain X life.
+- 2020-06-23 (wotc): Shrines count only enchantments with the subtype Shrine. Other cards with “shrine” in their name (such as Jungle Shrine, Luxa River Shrine, and Nantuko Shrine) don't count.

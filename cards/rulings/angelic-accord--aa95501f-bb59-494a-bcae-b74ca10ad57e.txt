@@ -1,0 +1,7 @@
+name: Angelic Accord
+oracle_id: aa95501f-bb59-494a-bcae-b74ca10ad57e
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Angelic Accord’s ability checks how much life you’ve gained during the turn, not what your life total is compared to what it was when the turn began. For example, if you start the turn at 10 life, gain 6 life during the turn, then lose 6 life later that turn, the ability will trigger.
+- 2017-11-17 (wotc): If you haven’t gained 4 or more life during the turn when the end step begins, the ability won’t trigger at all. Gaining life during the end step won’t cause the ability to trigger.
+- 2017-11-17 (wotc): In a Two-Headed Giant game, life gained by your teammate isn’t considered, even though it causes your team’s life total to increase.

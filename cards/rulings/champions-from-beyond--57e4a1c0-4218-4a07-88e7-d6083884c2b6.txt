@@ -1,0 +1,6 @@
+name: Champions from Beyond
+oracle_id: 57e4a1c0-4218-4a07-88e7-d6083884c2b6
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The second and third abilities of Champions from Beyond don't care what happens to those creatures after you attack with them. Once the second ability triggers, you'll scry 2 and then draw a card when it resolves even if one or more of those creatures left the battlefield or were otherwise removed from combat. Similarly, once the third ability triggers, those creatures will get +4/+4 when it resolves, even if one or more of those creatures left the battlefield. Any of those creatures that were removed from combat but are still on the battlefield will still get +4/+4.
+- 2025-06-06 (wotc): While the second and third abilities of Champions from Beyond have "Party" in their flavor words, neither of them refer to a player's party (a mechanic from previous releases that also uses the term "full party").

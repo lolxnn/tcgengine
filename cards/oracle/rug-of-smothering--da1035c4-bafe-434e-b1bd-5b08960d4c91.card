@@ -1,0 +1,10 @@
+(card "Rug of Smothering"
+  (oracle-id "da1035c4-bafe-434e-b1bd-5b08960d4c91")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever a player casts a spell, they lose 1 life for each spell they've cast this turn.
+  (triggered (casts _ any :by (players) :caster q) (lose-life q (this-turn (casts _ any :by q)))))

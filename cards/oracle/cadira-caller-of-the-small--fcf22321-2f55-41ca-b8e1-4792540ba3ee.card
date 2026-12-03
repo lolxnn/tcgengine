@@ -1,0 +1,13 @@
+(card "Cadira, Caller of the Small"
+  (oracle-id "fcf22321-2f55-41ca-b8e1-4792540ba3ee")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes orc ranger)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever Cadira deals combat damage to a player, for each token you control, create a 1/1 white Rabbit creature token.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (create-tokens (count (permanents (and token (controlled-by you))))
+      (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1)))))

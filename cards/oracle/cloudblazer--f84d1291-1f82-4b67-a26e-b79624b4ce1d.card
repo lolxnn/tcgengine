@@ -1,0 +1,12 @@
+(card "Cloudblazer"
+  (oracle-id "f84d1291-1f82-4b67-a26e-b79624b4ce1d")
+  (cost {3}{W}{U})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you gain 2 life and draw two cards.
+  (triggered (enters _ (is this))
+    (gain-life you 2)
+    (draw you 2)))

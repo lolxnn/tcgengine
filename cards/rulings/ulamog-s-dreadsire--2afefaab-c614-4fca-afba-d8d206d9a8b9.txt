@@ -1,0 +1,7 @@
+name: Ulamog's Dreadsire
+oracle_id: 2afefaab-c614-4fca-afba-d8d206d9a8b9
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If a permanent on the battlefield has {X} in its mana cost, X is 0 when determining its mana value.
+- 2024-06-07 (wotc): The mana value of a face-down permanent is 0.
+- 2024-06-07 (wotc): The mana value of a token that isn't a copy of another object is 0.

@@ -1,0 +1,6 @@
+name: Armorcraft Judge
+oracle_id: d7f49243-a96e-499f-b2d7-8e9842432420
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Armorcraft Judge's ability counts the number of creatures, not the number of counters. A creature with more than one +1/+1 counter won't cause you to draw more than one card.
+- 2020-11-10 (wotc): The number of creatures you control with +1/+1 counters on them is counted only as Armorcraft Judge's triggered ability resolves. Players may respond to the triggered ability by trying to change that number.

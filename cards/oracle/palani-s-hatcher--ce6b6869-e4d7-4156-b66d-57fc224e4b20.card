@@ -1,0 +1,20 @@
+(card "Palani's Hatcher"
+  (oracle-id "ce6b6869-e4d7-4156-b66d-57fc224e4b20")
+  (cost {3}{R}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 3)
+  ; Other Dinosaurs you control have haste.
+  (static
+    (affect (permanents (and (subtype dinosaur) (controlled-by you) other))
+      (add-ability (keyword haste))))
+  ; When this creature enters, create two 0/1 green Dinosaur Egg creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Dinosaur Egg" (types creature) (subtypes dinosaur egg) (colors green) (pt 0 1))))
+  ; At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and (subtype egg) (controlled-by you)))) 0)
+    (choose e (permanents (and (subtype egg) (controlled-by you))) :by you)
+    (sacrifice e)
+    (create-tokens 1 (token "Dinosaur" (types creature) (subtypes dinosaur) (colors green) (pt 3 3)))))

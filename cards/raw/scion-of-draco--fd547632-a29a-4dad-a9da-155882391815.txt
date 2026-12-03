@@ -1,0 +1,11 @@
+name: Scion of Draco
+oracle_id: fd547632-a29a-4dad-a9da-155882391815
+layout: normal
+mana_cost: {12}
+type_line: Artifact Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Domain — This spell costs {2} less to cast for each basic land type among lands you control.
+  Flying
+  Each creature you control has vigilance if it's white, hexproof if it's blue, lifelink if it's black, first strike if it's red, and trample if it's green.
+keywords: Flying, Domain

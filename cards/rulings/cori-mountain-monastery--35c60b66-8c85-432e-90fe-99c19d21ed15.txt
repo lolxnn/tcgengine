@@ -1,0 +1,6 @@
+name: Cori Mountain Monastery
+oracle_id: 35c60b66-8c85-432e-90fe-99c19d21ed15
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): You must already control a Plains or Island as Cori Mountain Monastery enters for it to enter untapped. If it enters at the same time as a Plains or Island when you control no other Plains or Islands, it will enter tapped.
+- 2025-04-04 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

@@ -1,0 +1,10 @@
+name: Pit of Offerings
+oracle_id: 044d2788-6daa-4849-a813-1f577eef9295
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  This land enters tapped.
+  When this land enters, exile up to three target cards from graveyards.
+  {T}: Add {C}.
+  {T}: Add one mana of any of the exiled cards' colors.

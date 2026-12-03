@@ -1,0 +1,5 @@
+name: Deathsprout
+oracle_id: 793b0c73-601c-41dc-b49a-45fee4970d52
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If the target creature is an illegal target by the time Deathsprout tries to resolve, the spell doesn’t resolve. You don’t search for a land card. If the target is legal but not destroyed (most likely because it has indestructible), you do search.

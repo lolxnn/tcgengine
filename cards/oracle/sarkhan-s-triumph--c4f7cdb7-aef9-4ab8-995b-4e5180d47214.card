@@ -1,0 +1,10 @@
+(card "Sarkhan's Triumph"
+  (oracle-id "c4f7cdb7-aef9-4ab8-995b-4e5180d47214")
+  (cost {2}{R})
+  (types instant)
+  ; Search your library for a Dragon creature card, reveal it, put it into your hand, then shuffle.
+  (spell
+    (search c you library (and creature (subtype dragon)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

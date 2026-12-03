@@ -1,0 +1,10 @@
+name: Unctus, Grand Metatect
+oracle_id: 54c18f09-5c5a-46e7-9f66-ff91bc12537c
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Artifact Creature — Phyrexian Vedalken
+power/toughness: 2/4
+oracle_text:
+  Other blue creatures you control have "Whenever this creature becomes tapped, draw a card, then discard a card."
+  Other artifact creatures you control get +1/+1.
+  {U/P}: Until end of turn, target creature you control becomes a blue artifact in addition to its other colors and types. Activate only as a sorcery. ({U/P} can be paid with either {U} or 2 life.)

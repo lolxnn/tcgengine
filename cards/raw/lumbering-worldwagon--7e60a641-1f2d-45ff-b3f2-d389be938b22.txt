@@ -1,0 +1,11 @@
+name: Lumbering Worldwagon
+oracle_id: 7e60a641-1f2d-45ff-b3f2-d389be938b22
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Vehicle
+power/toughness: */4
+oracle_text:
+  This Vehicle's power is equal to the number of lands you control.
+  Whenever this Vehicle enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Crew 4
+keywords: Crew

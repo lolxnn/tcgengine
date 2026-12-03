@@ -1,0 +1,11 @@
+(card "And They Shall Know No Fear"
+  (oracle-id "0ea6d165-2c30-41a4-8829-6d0510afc03f")
+  (cost {1}{W})
+  (types instant)
+  ; Choose a creature type. Creatures you control of the chosen type get +1/+0 and gain indestructible until end of turn.
+  (spell
+    (choose-creature-type t :by you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (subtype-value t)))
+        (modify-pt 1 0)
+        (add-ability (keyword indestructible))))))

@@ -1,0 +1,5 @@
+name: Goblin King
+oracle_id: d236b3fc-0d3f-4d99-875d-e32a33fe5767
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): Goblin King now has the Goblin creature type and its ability has been reworded to affect *other* Goblins. This means that if two Goblin Kings are on the battlefield, each gives the other a bonus.

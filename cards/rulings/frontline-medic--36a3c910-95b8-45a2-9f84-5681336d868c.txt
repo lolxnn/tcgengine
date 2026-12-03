@@ -1,0 +1,8 @@
+name: Frontline Medic
+oracle_id: 36a3c910-95b8-45a2-9f84-5681336d868c
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): Once a battalion ability has triggered, it doesn't matter how many creatures are still attacking when that ability resolves.
+- 2013-04-15 (wotc): The effects of battalion abilities vary from card to card. Read each card carefully.
+- 2013-07-01 (wotc): Creatures that come under your control after Frontline Medic's battalion ability resolves will not be granted indestructible by this effect.
+- 2024-01-12 (wotc): The three attacking creatures don't have to be attacking the same player, planeswalker, or battle.

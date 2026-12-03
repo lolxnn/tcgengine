@@ -1,0 +1,10 @@
+name: Moon-Circuit Hacker
+oracle_id: 7cd8b017-8d59-4b55-bb9a-8d8e492ef1ac
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment Creature — Human Ninja
+power/toughness: 2/1
+oracle_text:
+  Ninjutsu {U} ({U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  Whenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card unless this creature entered this turn.
+keywords: Ninjutsu

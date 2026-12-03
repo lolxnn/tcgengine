@@ -1,0 +1,6 @@
+(card "Memory Erosion"
+  (oracle-id "f4a96881-586d-44ad-b427-5cdf8988f9a1")
+  (cost {1}{U}{U})
+  (types enchantment)
+  ; Whenever an opponent casts a spell, that player mills two cards.
+  (triggered (casts _ any :by (opponents) :caster p) (mill p 2)))

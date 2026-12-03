@@ -1,0 +1,30 @@
+(card "Vivien Reid"
+  (oracle-id "b5f20a6d-8c3e-452f-9d98-4886f0fa052a")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes vivien)
+  (loyalty 5)
+  ; +1: Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (loyalty-ability +1
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c (objects library (and (is top) (or creature land))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; −3: Destroy target artifact, enchantment, or creature with flying.
+  (loyalty-ability -3
+    (target t (permanents (or artifact enchantment (and creature (has flying)))))
+    (destroy t))
+  ; −8: You get an emblem with "Creatures you control get +2/+2 and have vigilance, trample, and indestructible."
+  (loyalty-ability -8
+    (create-emblem (emblem "Vivien Reid Emblem"
+        (static
+          (affect (permanents (and creature (controlled-by you)))
+            (modify-pt 2 2)
+            (add-ability (keyword vigilance))
+            (add-ability (keyword trample))
+            (add-ability (keyword indestructible))))))))

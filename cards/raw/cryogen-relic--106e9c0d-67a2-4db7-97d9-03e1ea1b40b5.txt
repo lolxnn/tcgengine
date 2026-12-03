@@ -1,0 +1,8 @@
+name: Cryogen Relic
+oracle_id: 106e9c0d-67a2-4db7-97d9-03e1ea1b40b5
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact
+oracle_text:
+  When this artifact enters or leaves the battlefield, draw a card.
+  {1}{U}, Sacrifice this artifact: Put a stun counter on up to one target tapped creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)

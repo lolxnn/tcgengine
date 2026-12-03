@@ -1,0 +1,10 @@
+name: Firespitter Whelp
+oracle_id: 1cad92ce-55c8-4b78-8d8c-56645ef8e6ee
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dragon
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever you cast a noncreature or Dragon spell, this creature deals 1 damage to each opponent.
+keywords: Flying

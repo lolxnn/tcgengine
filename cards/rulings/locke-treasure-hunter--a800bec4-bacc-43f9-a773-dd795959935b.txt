@@ -1,0 +1,10 @@
+name: Locke, Treasure Hunter
+oracle_id: a800bec4-bacc-43f9-a773-dd795959935b
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): As long as one or more lands were milled this way, you'll create a Treasure token. Additional land cards milled beyond the first won't cause you to create additional Treasures.
+- 2025-06-06 (wotc): If you cast a spell from among the milled cards using another permission, Locke's effect doesn't apply. You can cast another spell from among the milled cards using the permission granted by Locke's last ability.
+- 2025-06-06 (wotc): Losing control of Locke after the last ability has triggered won't affect your ability to cast a spell from among the milled cards.
+- 2025-06-06 (wotc): Once Locke has been blocked, changing its power or the power of the blocking creature won't cause Locke to become unblocked.
+- 2025-06-06 (wotc): You must follow the normal timing permissions and restrictions of the spell you cast from among those cards.
+- 2025-06-06 (wotc): You must pay the costs to cast that spell. If it has an alternative cost, you may cast it for that cost instead.

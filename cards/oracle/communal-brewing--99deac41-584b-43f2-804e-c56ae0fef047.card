@@ -1,0 +1,16 @@
+(card "Communal Brewing"
+  (oracle-id "99deac41-584b-43f2-804e-c56ae0fef047")
+  (cost {2}{G})
+  (types enchantment)
+  ; When this enchantment enters, any number of target opponents each draw a card. Put an ingredient counter on this enchantment, then put an ingredient counter on it for each card drawn this way.
+  (triggered (enters _ (is this))
+    (target os (opponents) :any-number)
+    (as ds (for-each p os (as d (draw p 1)) (yield d)))
+    (put-counters this ingredient 1)
+    (put-counters this ingredient (count ds)))
+  ; Whenever you cast a creature spell, that creature enters with X additional +1/+1 counters on it, where X is the number of ingredient counters on this enchantment.
+  ; (X is fixed as the ability resolves, from this enchantment as it last existed if it left:
+  ; rulings.)
+  (triggered (casts s creature :by you)
+    (let n (counters this ingredient))
+    (effect :forever (replace (enters _ (is s)) (modify (with-counters +1/+1 n))))))

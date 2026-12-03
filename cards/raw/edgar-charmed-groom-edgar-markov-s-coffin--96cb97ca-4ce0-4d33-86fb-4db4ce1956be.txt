@@ -1,0 +1,18 @@
+name: Edgar, Charmed Groom // Edgar Markov's Coffin
+oracle_id: 96cb97ca-4ce0-4d33-86fb-4db4ce1956be
+layout: transform
+faces: 2
+face 1: Edgar, Charmed Groom
+  mana_cost: {2}{W}{B}
+  type_line: Legendary Creature — Vampire Noble
+  power/toughness: 4/4
+  oracle_text:
+    Other Vampires you control get +1/+1.
+    When Edgar dies, return it to the battlefield transformed under its owner's control.
+face 2: Edgar Markov's Coffin
+  mana_cost: 
+  type_line: Legendary Artifact
+  color_indicator: BW
+  oracle_text:
+    At the beginning of your upkeep, create a 1/1 white and black Vampire creature token with lifelink and put a bloodline counter on Edgar Markov's Coffin. Then if there are three or more bloodline counters on it, remove those counters and transform it.
+keywords: Transform

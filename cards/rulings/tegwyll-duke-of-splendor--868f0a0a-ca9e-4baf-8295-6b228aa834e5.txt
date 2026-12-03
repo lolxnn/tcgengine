@@ -1,0 +1,5 @@
+name: Tegwyll, Duke of Splendor
+oracle_id: 868f0a0a-ca9e-4baf-8295-6b228aa834e5
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If Tegwyll, Duke of Splendor dies at the same time as one or more other Faeries you control, Tegwyll's ability triggers for each of those other Faeries.

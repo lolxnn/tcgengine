@@ -1,0 +1,5 @@
+name: Llanowar Loamspeaker
+oracle_id: 08377424-619e-48ae-bc3c-fb199cd77cf9
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Llanowar Loamspeaker's second ability doesn't untap the land that becomes a creature.

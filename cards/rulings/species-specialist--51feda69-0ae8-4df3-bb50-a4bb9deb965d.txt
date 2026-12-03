@@ -1,0 +1,7 @@
+name: Species Specialist
+oracle_id: 51feda69-0ae8-4df3-bb50-a4bb9deb965d
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If Species Specialist happens to have the chosen creature type, its ability triggers when it dies.
+- 2020-04-17 (wotc): If a creature of the chosen type dies at the same time as Species Specialist, its ability triggers for that creature.
+- 2020-04-17 (wotc): You must choose an existing creature type, such as Human or Warrior. Card types such as artifact and supertypes such as legendary can’t be chosen.

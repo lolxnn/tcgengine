@@ -1,0 +1,6 @@
+name: Mishra's Factory
+oracle_id: 5963e0ef-e0bc-4611-ad4f-813a4c0eacfb
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): A noncreature permanent that becomes a creature can attack, and its {T} abilities can be activated, only if its controller has continuously controlled that permanent since the beginning of their most recent turn. It doesn't matter how long the permanent has been a creature. Notably, if you turn Mishra's Factory into a creature on the turn it entered the battlefield, you won't be able to then activate its first or last abilities.
+- 2022-12-08 (wotc): After it becomes a creature, Mishra's Factory will still have all its abilities.

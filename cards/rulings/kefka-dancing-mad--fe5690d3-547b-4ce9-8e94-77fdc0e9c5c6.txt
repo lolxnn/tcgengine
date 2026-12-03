@@ -1,0 +1,9 @@
+name: Kefka, Dancing Mad
+oracle_id: fe5690d3-547b-4ce9-8e94-77fdc0e9c5c6
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Cards you choose not to cast this way (or can't cast this way) remain in exile.
+- 2025-06-06 (wotc): If a spell you cast has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2025-06-06 (wotc): If you cast a spell "without paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, those must be paid to cast the spell.
+- 2025-06-06 (wotc): You cast the spells one at a time, choosing modes, targets, and so on. The last spell you cast will be the first one to resolve.
+- 2025-06-06 (wotc): You choose which spells to cast (if any) as Kefka's last ability resolves. You can't wait to cast them later in the turn. Timing restrictions based on their types are ignored.

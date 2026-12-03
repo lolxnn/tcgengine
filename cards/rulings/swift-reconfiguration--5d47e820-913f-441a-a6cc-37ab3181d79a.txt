@@ -1,0 +1,8 @@
+name: Swift Reconfiguration
+oracle_id: 5d47e820-913f-441a-a6cc-37ab3181d79a
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If Swift Reconfiguration becomes attached to a creature that is also a planeswalker, that permanent loses its planeswalker type. Its controller may still activate its loyalty abilities as normal, but it can't be attacked and damage dealt to it doesn't remove loyalty counters.
+- 2022-02-18 (wotc): If Swift Reconfiguration becomes attached to a creature that is also an Equipment, that permanent becomes a Vehicle and loses the Equipment subtype. If it is attached to a creature, it becomes unattached from that creature.
+- 2022-02-18 (wotc): If the enchanted permanent was attacking or blocking (or being attacked if it's a planeswalker) when Swift Reconfiguration becomes attached to it, that permanent is removed from combat.
+- 2022-02-18 (wotc): The permanent keeps all of its abilities. Notably, if Swift Reconfiguration enchants a Vehicle, that Vehicle gains crew 5 in addition to any crew abilities it already had.

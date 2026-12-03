@@ -1,0 +1,16 @@
+(card "Lossarnach Captain"
+  (oracle-id "1251691e-3c4c-4e45-9f59-f156852f2268")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 1)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever this creature or another Human you control enters, tap target creature an opponent controls.
+  (triggered (enters _ (or (is this) (and (subtype human) (controlled-by you))))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t))
+  ; At the beginning of your upkeep, create a 1/1 white Human Soldier creature token.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens 1
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))

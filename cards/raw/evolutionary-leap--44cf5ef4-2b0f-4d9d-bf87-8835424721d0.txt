@@ -1,0 +1,7 @@
+name: Evolutionary Leap
+oracle_id: 44cf5ef4-2b0f-4d9d-bf87-8835424721d0
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  {G}, Sacrifice a creature: Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order.

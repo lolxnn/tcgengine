@@ -1,0 +1,8 @@
+(card "Count on Luck"
+  (oracle-id "73ad7bcd-4ffc-442c-b6b5-d935b9ccaaaf")
+  (cost {R}{R}{R})
+  (types enchantment)
+  ; At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.
+  (triggered (step-begins upkeep :of you)
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))))

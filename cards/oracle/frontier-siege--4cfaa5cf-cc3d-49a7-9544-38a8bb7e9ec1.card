@@ -1,0 +1,24 @@
+(card "Frontier Siege"
+  (oracle-id "4cfaa5cf-cc3d-49a7-9544-38a8bb7e9ec1")
+  (cost {3}{G})
+  (types enchantment)
+  ; As this enchantment enters, choose Khans or Dragons.
+  ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("Khans" "Dragons"))
+        (remember (+ k 1)))))
+  ; • Khans — At the beginning of each of your main phases, add {G}{G}.
+  ; (A main phase is the precombat one or a postcombat one, 505.1a; as long as Khans was chosen,
+  ; this permanent has the ability, 614.12c.)
+  (hidden khans-precombat (triggered (step-begins precombat-main :of you) (add-mana you {G}{G})))
+  (hidden khans-postcombat (triggered (step-begins postcombat-main :of you) (add-mana you {G}{G})))
+  (static :if (= (chosen) 1) (affect this (grant-own khans-precombat) (grant-own khans-postcombat)))
+  ; • Dragons — Whenever a creature you control with flying enters, you may have it fight target creature you don't control.
+  ; (Whether it fights is decided as the ability resolves: ruling.)
+  (hidden dragons
+    (triggered (enters c (and creature (has flying) (controlled-by you)))
+      (target t (permanents (and creature (not (controlled-by you)))))
+      (may :by you (fight c t))))
+  (static :if (= (chosen) 2) (affect this (grant-own dragons))))

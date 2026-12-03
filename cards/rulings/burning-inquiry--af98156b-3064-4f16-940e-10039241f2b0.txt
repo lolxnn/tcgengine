@@ -1,0 +1,6 @@
+name: Burning Inquiry
+oracle_id: af98156b-3064-4f16-940e-10039241f2b0
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Each player must discard three cards, even a player that (for some reason) didn’t actually draw three cards.
+- 2009-10-01 (wotc): First the player whose turn it is draws three cards, then each other player in turn order does so. Then the active player randomly chooses the three cards they will discard, then each other player in turn order does so. Then all the cards are discarded at the same time.

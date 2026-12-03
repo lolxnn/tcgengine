@@ -1,0 +1,10 @@
+name: Tifa, Martial Artist
+oracle_id: 0836c8d1-c453-4a3a-a52a-eb66839b8542
+layout: normal
+mana_cost: {1}{R}{G}{W}
+type_line: Legendary Creature — Human Monk
+power/toughness: 4/4
+oracle_text:
+  Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  Whenever one or more creatures you control with power 7 or greater deal combat damage to a player, untap all creatures you control. If it's the first combat phase of your turn, there is an additional combat phase after this phase.
+keywords: Melee

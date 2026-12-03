@@ -1,0 +1,8 @@
+name: Herald of Eternal Dawn
+oracle_id: 4080f7e3-06d3-4d3d-9929-4e826cb66713
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If you control Herald of Eternal Dawn in a Two-Headed Giant game, your team can't lose the game and the opposing team can't win the game.
+- 2024-11-08 (wotc): No game effect can cause you to lose the game or cause any opponent to win the game while you control Herald of Eternal Dawn. It doesn't matter whether you have 0 or less life, you're forced to draw a card while your library is empty, you have ten or more poison counters, you have no other choice out of your Demonic Pact, an opponent reaches the Maze's End, or so on. You keep playing.  
+- 2024-11-08 (wotc): Other circumstances can still cause you to lose the game. For example, you will lose a game if you concede or if you're penalized with a Game Loss or a Match Loss during a sanctioned tournament due to a tournament rules infraction.  
+- 2024-11-08 (wotc): You can't pay more life than you have, even if you won't lose the game.

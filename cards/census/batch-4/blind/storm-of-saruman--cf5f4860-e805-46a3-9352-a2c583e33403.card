@@ -1,0 +1,1 @@
+; BLOCKED: prose/copy-spell-with-exceptions (707.10, 707.9b: "copy it, except the copy isn't legendary"; copy-spell takes no :except)

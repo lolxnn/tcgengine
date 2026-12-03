@@ -1,0 +1,8 @@
+(card "Broken Wings"
+  (oracle-id "5e316864-d55c-496f-8f46-773567896864")
+  (cost {2}{G})
+  (types instant)
+  ; Destroy target artifact, enchantment, or creature with flying.
+  (spell
+    (target t (permanents (or artifact enchantment (and creature (has flying)))))
+    (destroy t)))

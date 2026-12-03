@@ -1,0 +1,6 @@
+name: Legion's Landing // Adanto, the First Fort
+oracle_id: f7d8b91b-6541-4d3e-af51-7e000eac69c1
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Once you've attacked with three or more creatures, Legion's Landing will transform even if some of those creatures leave the battlefield or are removed from combat.
+- 2017-09-29 (wotc): The last ability of Legion's Landing only counts creatures that you declare as attacking creatures. Creatures that enter the battlefield attacking won't count.

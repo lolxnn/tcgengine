@@ -1,0 +1,8 @@
+name: On Wings of Gold
+oracle_id: 3b6f608d-f27d-44cd-b0a1-0e1e1aa1c98a
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control that are Zombies and/or tokens get +1/+1 and have flying.
+  Whenever one or more cards leave your graveyard, create a 1/1 white Zombie creature token.

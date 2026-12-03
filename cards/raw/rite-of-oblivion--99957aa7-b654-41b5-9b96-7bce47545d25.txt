@@ -1,0 +1,10 @@
+name: Rite of Oblivion
+oracle_id: 99957aa7-b654-41b5-9b96-7bce47545d25
+layout: normal
+mana_cost: {W}{B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a nonland permanent.
+  Exile target nonland permanent.
+  Flashback {2}{W}{B} (You may cast this card from your graveyard for its flashback cost and any additional costs. Then exile it.)
+keywords: Flashback

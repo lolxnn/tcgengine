@@ -1,0 +1,8 @@
+name: Blossoming Bogbeast
+oracle_id: 30f3c3be-0fe9-463d-a245-e44701aec7f2
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Beast
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks, you gain 2 life. Then creatures you control gain trample and get +X/+X until end of turn, where X is the amount of life you gained this turn.

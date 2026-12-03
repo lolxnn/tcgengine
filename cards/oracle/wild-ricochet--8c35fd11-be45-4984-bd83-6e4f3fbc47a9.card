@@ -1,0 +1,10 @@
+(card "Wild Ricochet"
+  (oracle-id "8c35fd11-be45-4984-bd83-6e4f3fbc47a9")
+  (cost {2}{R}{R})
+  (types instant)
+  ; You may choose new targets for target instant or sorcery spell. Then copy that spell. You may choose new targets for the copy.
+  (spell
+    (target s (spells (or instant sorcery)))
+    (choose-new-targets s)
+    (as c (copy-spell s))
+    (choose-new-targets c)))

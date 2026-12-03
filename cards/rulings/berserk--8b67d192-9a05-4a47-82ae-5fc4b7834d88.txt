@@ -1,0 +1,5 @@
+name: Berserk
+oracle_id: 8b67d192-9a05-4a47-82ae-5fc4b7834d88
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): If the target permanent stops being a creature before the next end step, it is still destroyed when the delayed trigger resolves.

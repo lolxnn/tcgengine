@@ -1,0 +1,7 @@
+name: Necromantic Selection
+oracle_id: b48a149c-aead-43b2-a99e-c964d6d28aa0
+layout: normal
+mana_cost: {4}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures, then return a creature card put into a graveyard this way to the battlefield under your control. It's a black Zombie in addition to its other colors and types. Exile Necromantic Selection.

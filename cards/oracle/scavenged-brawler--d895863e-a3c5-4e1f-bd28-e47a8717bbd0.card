@@ -1,0 +1,19 @@
+(card "Scavenged Brawler"
+  (oracle-id "d895863e-a3c5-4e1f-bd28-e47a8717bbd0")
+  (cost {6})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; Flying, vigilance, trample, lifelink
+  (keyword flying)
+  (keyword vigilance)
+  (keyword trample)
+  (keyword lifelink)
+  ; {5}, Exile this card from your graveyard: Choose target creature. Put four +1/+1 counters, a flying counter, a vigilance counter, a trample counter, and a lifelink counter on that creature. Activate only as a sorcery.
+  (activated (cost {5} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard :sorcery
+    (target t (permanents creature))
+    (put-counters t +1/+1 4)
+    (put-counters t flying 1)
+    (put-counters t vigilance 1)
+    (put-counters t trample 1)
+    (put-counters t lifelink 1)))

@@ -1,0 +1,10 @@
+(card "Goblin Chirurgeon"
+  (oracle-id "ea55db87-a5c3-49f7-b968-77510cdeb469")
+  (cost {R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 0 2)
+  ; Sacrifice a Goblin: Regenerate target creature.
+  (activated (cost (sacrifice _ (permanents (and (subtype goblin) (controlled-by you)))))
+    (target t creature-permanent)
+    (regenerate t)))

@@ -1,0 +1,14 @@
+(card "Jazal Goldmane"
+  (oracle-id "609d13dc-c850-4877-8ad3-e84171b58069")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat warrior)
+  (pt 4 4)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; {3}{W}{W}: Attacking creatures you control get +X/+X until end of turn, where X is the number of attacking creatures.
+  (activated (cost {3}{W}{W})
+    (let n (count (permanents (and creature attacking))))
+    (effect :end-of-turn
+      (affect (permanents (and creature attacking (controlled-by you))) (modify-pt n n)))))

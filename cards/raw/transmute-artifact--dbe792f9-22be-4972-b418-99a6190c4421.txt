@@ -1,0 +1,7 @@
+name: Transmute Artifact
+oracle_id: dbe792f9-22be-4972-b418-99a6190c4421
+layout: normal
+mana_cost: {U}{U}
+type_line: Sorcery
+oracle_text:
+  Sacrifice an artifact. If you do, search your library for an artifact card. If that card's mana value is less than or equal to the sacrificed artifact's mana value, put it onto the battlefield. If it's greater, you may pay {X}, where X is the difference. If you do, put it onto the battlefield. If you don't, put it into its owner's graveyard. Then shuffle.

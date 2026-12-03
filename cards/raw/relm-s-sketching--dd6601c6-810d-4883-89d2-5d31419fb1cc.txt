@@ -1,0 +1,7 @@
+name: Relm's Sketching
+oracle_id: dd6601c6-810d-4883-89d2-5d31419fb1cc
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target artifact, creature, or land.

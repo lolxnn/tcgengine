@@ -1,0 +1,7 @@
+name: Searslicer Goblin
+oracle_id: 86ec0b56-497f-481c-a03a-c4e64e8e7404
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Raid abilities care only that you attacked with a creature. It doesn't matter how many creatures you attacked with or which player, planeswalker, or battle those creatures attacked.
+- 2024-11-08 (wotc): Raid abilities evaluate the entire turn to see if you attacked with a creature. That creature doesn't have to still be on the battlefield. Similarly, the player, planeswalker, or battle it attacked doesn't have to still be in the game or on the battlefield.
+- 2024-11-08 (wotc): Some raid abilities trigger at the beginning of your end step. These abilities trigger if you attacked with a creature that turn, even if the permanent with that raid ability wasn't on the battlefield when you attacked.

@@ -1,0 +1,10 @@
+name: Tidespout Tyrant
+oracle_id: 331b44e4-cf08-44f4-8afd-a7374e5dc5ed
+layout: normal
+mana_cost: {5}{U}{U}{U}
+type_line: Creature — Djinn
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever you cast a spell, return target permanent to its owner's hand.
+keywords: Flying

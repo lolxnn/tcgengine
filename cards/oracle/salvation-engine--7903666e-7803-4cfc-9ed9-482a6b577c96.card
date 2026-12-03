@@ -1,0 +1,14 @@
+(card "Salvation Engine"
+  (oracle-id "7903666e-7803-4cfc-9ed9-482a6b577c96")
+  (cost {4}{W})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 6 10)
+  ; Other artifact creatures you control get +2/+2.
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (modify-pt 2 2)))
+  ; Whenever this Vehicle attacks, return up to one target artifact card from your graveyard to the battlefield.
+  (triggered (attacks _ (is this))
+    (target t (cards-in you graveyard artifact) :up-to 1)
+    (move t :to battlefield))
+  ; Crew 6
+  (keyword crew 6))

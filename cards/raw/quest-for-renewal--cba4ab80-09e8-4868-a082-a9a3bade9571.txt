@@ -1,0 +1,8 @@
+name: Quest for Renewal
+oracle_id: cba4ab80-09e8-4868-a082-a9a3bade9571
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control becomes tapped, you may put a quest counter on this enchantment.
+  As long as there are four or more quest counters on this enchantment, untap all creatures you control during each other player's untap step.

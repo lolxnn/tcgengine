@@ -1,0 +1,8 @@
+(card "Ghostway"
+  (oracle-id "c8981af1-b0aa-4c19-8520-a7fb59018bc8")
+  (cost {2}{W})
+  (types instant)
+  ; Exile each creature you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+  (spell
+    (as e (exile (permanents (and creature (controlled-by you)))))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

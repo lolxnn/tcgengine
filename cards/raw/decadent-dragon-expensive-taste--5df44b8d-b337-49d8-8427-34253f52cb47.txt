@@ -1,0 +1,17 @@
+name: Decadent Dragon // Expensive Taste
+oracle_id: 5df44b8d-b337-49d8-8427-34253f52cb47
+layout: adventure
+faces: 2
+face 1: Decadent Dragon
+  mana_cost: {2}{R}{R}
+  type_line: Creature — Dragon
+  power/toughness: 4/4
+  oracle_text:
+    Flying, trample
+    Whenever this creature attacks, create a Treasure token.
+face 2: Expensive Taste
+  mana_cost: {2}{B}
+  type_line: Instant — Adventure
+  oracle_text:
+    Exile the top two cards of target opponent's library face down. You may look at and play those cards for as long as they remain exiled.
+keywords: Flying, Treasure, Trample

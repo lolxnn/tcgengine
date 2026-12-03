@@ -1,0 +1,8 @@
+name: Reckoner's Bargain
+oracle_id: 044ea111-ce87-49ab-98f7-ae8447f48ac5
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice an artifact or creature.
+  You gain life equal to the sacrificed permanent's mana value. Draw two cards.

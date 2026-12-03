@@ -1,0 +1,8 @@
+name: Stocking the Pantry
+oracle_id: 068b370f-a358-4244-8050-6c81680c55c7
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.
+  {2}, Remove a supply counter from this enchantment: Draw a card.

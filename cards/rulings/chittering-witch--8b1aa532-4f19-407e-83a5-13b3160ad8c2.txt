@@ -1,0 +1,6 @@
+name: Chittering Witch
+oracle_id: 8b1aa532-4f19-407e-83a5-13b3160ad8c2
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): In a multiplayer game, opponents who have left the game aren't counted by Chittering Witch's triggered ability.
+- 2019-10-04 (wotc): You can sacrifice Chittering Witch to pay the cost of its last ability.

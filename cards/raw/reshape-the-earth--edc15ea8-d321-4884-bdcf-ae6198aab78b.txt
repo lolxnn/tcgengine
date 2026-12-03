@@ -1,0 +1,7 @@
+name: Reshape the Earth
+oracle_id: edc15ea8-d321-4884-bdcf-ae6198aab78b
+layout: normal
+mana_cost: {6}{G}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to ten land cards, put them onto the battlefield tapped, then shuffle.

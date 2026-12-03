@@ -1,0 +1,13 @@
+(card "Ulamog's Dreadsire"
+  (oracle-id "2afefaab-c614-4fca-afba-d8d206d9a8b9")
+  (cost {10})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 10 10)
+  ; Vigilance
+  (keyword vigilance)
+  ; Ward—Sacrifice a permanent with mana value 1 or greater.
+  (keyword ward (cost (sacrifice _ (permanents (and (controlled-by you) (mana-value >= 1))))))
+  ; {T}: Create a 10/10 colorless Eldrazi creature token.
+  (activated (cost (tap))
+    (create-tokens 1 (token "Eldrazi" (types creature) (subtypes eldrazi) (pt 10 10)))))

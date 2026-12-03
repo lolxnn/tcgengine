@@ -1,0 +1,6 @@
+name: Final Act
+oracle_id: 335a6c6a-030f-45d4-806c-467a22962eed
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Counters that players could have include energy counters, experience counters, poison counters, rad counters, and ticket counters.
+- 2024-06-07 (wotc): If you choose more than one mode for Final Act, you perform the actions in the order written.

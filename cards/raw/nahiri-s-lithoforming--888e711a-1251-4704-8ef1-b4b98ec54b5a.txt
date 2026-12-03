@@ -1,0 +1,7 @@
+name: Nahiri's Lithoforming
+oracle_id: 888e711a-1251-4704-8ef1-b4b98ec54b5a
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Sacrifice X lands. For each land sacrificed this way, draw a card. You may play X additional lands this turn. Lands you control enter tapped this turn.

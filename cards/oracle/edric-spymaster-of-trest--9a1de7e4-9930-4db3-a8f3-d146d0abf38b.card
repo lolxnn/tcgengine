@@ -1,0 +1,10 @@
+(card "Edric, Spymaster of Trest"
+  (oracle-id "9a1de7e4-9930-4db3-a8f3-d146d0abf38b")
+  (cost {1}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf rogue)
+  (pt 2 2)
+  ; Whenever a creature deals combat damage to one of your opponents, its controller may draw a card.
+  (triggered (dealt-damage :source (s creature) :to-player (_ (opponents)) :combat)
+    (may :by (controller-of s) (draw (controller-of s) 1))))

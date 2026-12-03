@@ -1,0 +1,13 @@
+name: Hushbringer
+oracle_id: 3d21f710-6bbc-41ae-a8e5-02debe3e02bd
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A creature entering the battlefield or dying at the same time as Hushbringer (including Hushbringer itself entering or dying) won't cause abilities to trigger.
+- 2019-10-04 (wotc): Abilities that apply "as [this creature] enters the battlefield," such as choosing a color with Diamond Knight, are unaffected.
+- 2019-10-04 (wotc): An ability that triggers on an event that causes a creature to die will still trigger. For example, an ability that triggers "whenever you sacrifice a creature" still triggers.
+- 2019-10-04 (wotc): An ability that triggers when a card is put into a graveyard "from anywhere" may still trigger even if a creature dies. It will trigger if the ability is of a dying creature that triggers only when that creature is put into a graveyard from anywhere, if Hushbringer is the card being put into a graveyard, or if Hushbringer leaves the battlefield at the same time as the dying creature.
+- 2019-10-04 (wotc): An ability that triggers when a creature "leaves the battlefield" won't trigger if that creature leaves the battlefield by dying.
+- 2019-10-04 (wotc): Hushbringer affects a creature's own triggered abilities as well as other triggered abilities that trigger when that creature enters the battlefield or dies. Such triggered abilities start with "when" or "whenever."
+- 2019-10-04 (wotc): Look at each permanent as it exists on the battlefield, taking into account continuous effects that apply to it after entering or before dying, to determine whether any triggered abilities will be stopped from triggering. For example, if a land that has become a creature dies, an ability that triggers when it dies doesn't trigger.
+- 2019-10-04 (wotc): Replacement effects are unaffected by Hushbringer's ability. For example, a creature that enters the battlefield with one +1/+1 counter on it will still receive a +1/+1 counter, and Leyline of the Void will still exile creatures that would die.
+- 2019-10-04 (wotc): The trigger event doesn't have to specifically refer to "creatures." In these cases, the trigger event may also refer to something being "put into a graveyard from the battlefield." For example, an ability that triggers "whenever an artifact is put into a graveyard from the battlefield" won't trigger if an artifact creature dies while Hushbringer is on the battlefield.

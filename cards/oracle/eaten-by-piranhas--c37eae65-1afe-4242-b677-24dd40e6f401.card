@@ -1,0 +1,17 @@
+(card "Eaten by Piranhas"
+  (oracle-id "c37eae65-1afe-4242-b677-24dd40e6f401")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1. (It loses all other colors, card types, and creature types.)
+  (static
+    (affect (enchanted)
+      (lose-all-abilities)
+      (set-types creature)
+      (set-colors black)
+      (set-subtypes skeleton)
+      (set-base-pt 1 1))))

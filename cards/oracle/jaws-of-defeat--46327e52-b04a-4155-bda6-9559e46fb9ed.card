@@ -1,0 +1,10 @@
+(card "Jaws of Defeat"
+  (oracle-id "46327e52-b04a-4155-bda6-9559e46fb9ed")
+  (cost {3}{B})
+  (types enchantment)
+  ; Whenever a creature you control enters, target opponent loses life equal to the difference between that creature's power and its toughness.
+  (triggered (enters x (and creature (controlled-by you)))
+    (target o (opponents))
+    (if (> (power x) (toughness x))
+      (lose-life o (- (power x) (toughness x)))
+      :else (lose-life o (- (toughness x) (power x))))))

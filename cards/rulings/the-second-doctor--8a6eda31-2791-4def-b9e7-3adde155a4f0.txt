@@ -1,0 +1,7 @@
+name: The Second Doctor
+oracle_id: 8a6eda31-2791-4def-b9e7-3adde155a4f0
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): If an effect instructs you to choose a creature type, you may choose Time Lord.
+- 2023-10-13 (wotc): Neither "Time" nor "Lord" are creature types. Some older cards were printed with the subtype "Lord," but all of those cards have updated Oracle card text that removed that type.
+- 2023-10-13 (wotc): Unlike other creature types in Magic that are each only one word, the two words "Time Lord" represent a single creature subtype. Time Lord is the only two-word creature type.

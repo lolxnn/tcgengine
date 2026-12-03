@@ -472,6 +472,7 @@ pub(super) const SIGNATURES: &[(&str, &str, &str)] = &[
     ("prelude-verbs", "surveil", "(surveil P N)"),
     ("prelude-verbs", "the-ring-tempts-you", "(the-ring-tempts-you)"),
     ("prelude-verbs", "unless-pays", "(unless-pays P C BODY…)"),
+    ("prelude-verbs", "villainous-choice", "(villainous-choice P FIRST… SECOND…)"),
     ("prelude-selectors", "any-target", "(any-target)"),
     ("prelude-selectors", "creature-permanent", "(creature-permanent)"),
     ("prelude-selectors", "milled-cards", "(milled-cards MS PR)"),

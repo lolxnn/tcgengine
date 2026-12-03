@@ -1,0 +1,7 @@
+name: Mana Echoes
+oracle_id: 369e90e5-a31b-49cc-b594-8a853f244be1
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature enters, you may add an amount of {C} equal to the number of creatures you control that share a creature type with it.

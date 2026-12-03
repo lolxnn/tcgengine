@@ -1,0 +1,10 @@
+name: Broodcaller Scourge
+oracle_id: 16aa790a-8f7c-401c-9d43-dc9440a6f585
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Dragon
+power/toughness: 5/7
+oracle_text:
+  Flying
+  Whenever one or more Dragons you control deal combat damage to a player, you may put a permanent card with mana value less than or equal to that damage from your hand onto the battlefield.
+keywords: Flying

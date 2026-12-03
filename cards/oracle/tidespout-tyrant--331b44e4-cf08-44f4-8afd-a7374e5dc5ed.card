@@ -1,0 +1,12 @@
+(card "Tidespout Tyrant"
+  (oracle-id "331b44e4-cf08-44f4-8afd-a7374e5dc5ed")
+  (cost {5}{U}{U}{U})
+  (types creature)
+  (subtypes djinn)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a spell, return target permanent to its owner's hand.
+  (triggered (casts _ any :by you)
+    (target t (permanents))
+    (move t :to hand)))

@@ -1,0 +1,5 @@
+name: Jaws of Defeat
+oracle_id: 46327e52-b04a-4155-bda6-9559e46fb9ed
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): To find the difference between a creature’s power and its toughness, subtract the smaller of those two numbers from the larger one. For example, the difference between the power and toughness of a 3/5 creature is 2. The difference between the power and toughness of a 5/3 creature is also 2.

@@ -1,0 +1,8 @@
+name: Extract from Darkness
+oracle_id: e597d8a1-3bbc-4001-b642-f4421447970f
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Sorcery
+oracle_text:
+  Each player mills two cards. Then you put a creature card from a graveyard onto the battlefield under your control.
+keywords: Mill

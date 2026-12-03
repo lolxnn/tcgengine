@@ -1,0 +1,12 @@
+(card "Another Round"
+  (oracle-id "8095ca78-db19-4724-a6ff-eacc85fa2274")
+  (cost {X}{X}{2}{W})
+  (types sorcery)
+  ; Exile any number of creatures you control, then return them to the battlefield under their owner's control. Then repeat this process X more times.
+  ; (A new choice each time; X = 0 performs it once; an exiled token doesn't return: rulings.)
+  (spell
+    (for-each _ (+ x 1)
+      (let mine (permanents (and creature (controlled-by you))))
+      (choose cs mine :by you :up-to (count mine))
+      (as e (exile cs))
+      (move e :to battlefield :under owner))))

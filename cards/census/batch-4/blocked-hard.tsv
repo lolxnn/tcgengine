@@ -1,0 +1,30 @@
+Alania, Divergent Storm	NEW:prose/spell-this-permanent-was	201.5, 400.7	If it's the first instant spell, the first sorcery spell, or the first Otter spell other than Alania you've cast this turn.
+Chaos Dragon	NEW:prose/each-player-die-result	706.1, 706.2	Each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players.
+Chaos Dragon	prose/duration-this-combat	611.2a, 511.3	This creature can't attack those players or planeswalkers they control this combat.
+Clown Car	NEW:prose/roll-several-dice	706.1	Roll X six-sided dice. For each odd result, create a 1/1 Clown Robot token. For each even result, put a +1/+1 counter on this Vehicle.
+Eidolon of Rhetoric	prose/cast-limit-each-turn	101.2, 601.3	Each player can't cast more than one spell each turn.
+Elementalist's Palette	NEW:prose/x-in-mana-cost	107.3, 202.1	Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.
+Elementalist's Palette	NEW:prose/mana-only-for-x-costs	106.6, 107.3	Spend this mana only on costs that contain {X}.
+Final Act	NEW:prose/player-loses-all-counters	122.1	Each opponent loses all counters.
+Florian, Voldaren Scion	NEW:prose/life-lost-by-departed-players	119.3, 800.4a	X is the total amount of life your opponents lost this turn.
+Flourishing Defenses	NEW:prose/trigger-per-counter-put	603.2c, 122.6	Whenever a -1/-1 counter is put on a creature, you may create a 1/1 green Elf Warrior creature token.
+Frontline Medic	NEW:prose/x-in-mana-cost	107.3, 202.1	Counter target spell with {X} in its mana cost unless its controller pays {3}.
+Locke, Treasure Hunter	NEW:prose/cast-from-another-players-graveyard	601.3	Until end of turn, you may cast a spell from among those cards.
+Master of Cruelties	NEW:prose/can-only-attack-alone	506.5, 508.1c	This creature can only attack alone.
+Master of Cruelties	NEW:prose/assigns-no-combat-damage	510.1a	This creature assigns no combat damage this combat.
+Minds Aglow	NEW:prose/join-forces-total-mana-paid	107.1c, 207.2c	Join forces — Starting with you, each player may pay any amount of mana. Each player draws X cards.
+Nicol Bolas, Dragon-God	NEW:prose/abilities-of-loyalty-kind	613.1f, 606.3	Nicol Bolas has all loyalty abilities of all other planeswalkers on the battlefield.
+Oubliette	NEW:prose/phase-out-until	702.26b, 610.3	Target creature phases out until this enchantment leaves the battlefield.
+Oubliette	NEW:prose/phase-in-tapped	702.26b	Tap that creature as it phases in this way.
+Pariah's Shield	prose/redirect-damage-any-target	614.9	All damage that would be dealt to you is dealt to equipped creature instead.
+Pit of Offerings	prose/mana-of-a-color-among-objects	106.1a, 106.3, 202.2	{T}: Add one mana of any of the exiled cards' colors.
+Shadow of the Second Sun	prose/additional-beginning-phase	500.8, 501.1	There is an additional beginning phase after this phase.
+Shang-Chi, Master of Kung Fu	prose/activate-abilities-as-though-haste	302.6, 702.10c	You may activate abilities of creatures you control as though those creatures had haste.
+Sower of Discord	prose/chosen-player	614.12a	As this creature enters, choose two players.
+Sphinx's Tutelage	prose/repeat-until-condition	608.2c, 705.1	If two nonland cards that share a color were milled this way, repeat this process.
+The Irencrag	prose/set-name	201.1	You may have The Irencrag become a legendary Equipment artifact named Everflame, Heroes' Legacy.
+The Masamune	NEW:prose/emblems-owned-by-player	114.1, 603.2d	If a creature dying causes a triggered ability of this creature or an emblem you own to trigger, that ability triggers an additional time.
+Unable to Scream	NEW:prose/cant-be-turned-face-up	101.2, 702.37e, 708.8	As long as enchanted creature is face down, it can't be turned face up.
+Vesuvan Duplimancy	prose/target-of-spell-predicate	115.9c, 603.2	Create a token that's a copy of that artifact or creature, except it's not legendary.
+Stonehewer Giant	NEW:prose/could-be-attached-predicate	301.5c, 701.3b	Search your library for an Equipment card, put it onto the battlefield, attach it to a creature you control.
+White Lotus Tile	NEW:prose/most-creatures-sharing-a-creature-type	205.3m	X is the greatest number of creatures you control that have a creature type in common.

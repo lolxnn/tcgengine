@@ -1,0 +1,6 @@
+name: Muxus, Goblin Grandee
+oracle_id: 07c82cde-f00d-4454-9df4-9286e344c9bb
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0.
+- 2020-06-23 (wotc): The bonus Muxus gets is determined only as its last ability resolves. Once that happens, the bonus won't change later in the turn even if the number of Goblins you control changes.

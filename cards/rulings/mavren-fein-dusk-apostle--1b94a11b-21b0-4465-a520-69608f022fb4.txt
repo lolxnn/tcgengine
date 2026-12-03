@@ -1,0 +1,5 @@
+name: Mavren Fein, Dusk Apostle
+oracle_id: 1b94a11b-21b0-4465-a520-69608f022fb4
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Once you attack with one or more nontoken Vampires, Mavren Fein's ability will create a Vampire token even if some or all of those Vampires leave the battlefield or are removed from combat.

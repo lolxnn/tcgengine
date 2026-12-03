@@ -1,0 +1,10 @@
+name: Champions from Beyond
+oracle_id: 57e4a1c0-4218-4a07-88e7-d6083884c2b6
+layout: normal
+mana_cost: {X}{W}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create X 1/1 colorless Hero creature tokens.
+  Light Party — Whenever you attack with four or more creatures, scry 2, then draw a card.
+  Full Party — Whenever you attack with eight or more creatures, those creatures get +4/+4 until end of turn.
+keywords: Full Party, Light Party, Scry

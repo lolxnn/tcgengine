@@ -1,0 +1,21 @@
+name: Rona, Herald of Invasion // Rona, Tolarian Obliterator
+oracle_id: cf5bd3a4-3899-4c25-ad1f-f1778c1d9c60
+layout: transform
+faces: 2
+face 1: Rona, Herald of Invasion
+  mana_cost: {1}{U}
+  type_line: Legendary Creature — Human Wizard
+  power/toughness: 1/3
+  oracle_text:
+    Whenever you cast a legendary spell, untap Rona.
+    {T}: Draw a card, then discard a card.
+    {5}{B/P}: Transform Rona. Activate only as a sorcery. ({B/P} can be paid with either {B} or 2 life.)
+face 2: Rona, Tolarian Obliterator
+  mana_cost: 
+  type_line: Legendary Creature — Phyrexian Wizard
+  power/toughness: 5/5
+  color_indicator: BU
+  oracle_text:
+    Trample
+    Whenever a source deals damage to Rona, that source's controller exiles a card from their hand at random. If it's a land card, you may put it onto the battlefield under your control. Otherwise, you may cast it without paying its mana cost.
+keywords: Transform, Trample

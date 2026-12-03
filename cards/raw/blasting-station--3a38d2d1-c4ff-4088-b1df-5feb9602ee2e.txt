@@ -1,0 +1,8 @@
+name: Blasting Station
+oracle_id: 3a38d2d1-c4ff-4088-b1df-5feb9602ee2e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice a creature: This artifact deals 1 damage to any target.
+  Whenever a creature enters, you may untap this artifact.

@@ -1,0 +1,9 @@
+name: Voyage Home
+oracle_id: 5c0cbc44-6c31-44fe-a3da-a97a37a01726
+layout: normal
+mana_cost: {5}{W}{U}
+type_line: Sorcery
+oracle_text:
+  Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  You draw three cards and gain 3 life.
+keywords: Affinity

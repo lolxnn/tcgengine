@@ -1,0 +1,10 @@
+name: Whitemane Lion
+oracle_id: e8d6084b-9b72-438e-a30a-851b888f3e4d
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat
+power/toughness: 2/2
+oracle_text:
+  Flash
+  When this creature enters, return a creature you control to its owner's hand.
+keywords: Flash

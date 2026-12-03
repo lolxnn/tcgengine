@@ -1,0 +1,5 @@
+name: Master Biomancer
+oracle_id: afeba4d7-b659-4fb1-84dd-27704fbb2621
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): To determine how many additional +1/+1 counters a creature enters with, use Master Biomancer's power as that creature is entering.

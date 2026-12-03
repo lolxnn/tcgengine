@@ -1,0 +1,12 @@
+(card "Ramunap Ruins"
+  (oracle-id "d0d35864-1edc-4af1-9b89-3d7e94908011")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay 1 life: Add {R}.
+  (activated (cost (tap) (pay-life 1)) (add-mana you {R}))
+  ; {2}{R}{R}, {T}, Sacrifice a Desert: This land deals 2 damage to each opponent.
+  (activated (cost {2}{R}{R} (tap)
+      (sacrifice _ (permanents (and (subtype desert) (controlled-by you)))))
+    (together (for-each p (opponents) (damage this 2 p)))))

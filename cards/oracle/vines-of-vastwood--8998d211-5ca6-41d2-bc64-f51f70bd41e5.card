@@ -1,0 +1,11 @@
+(card "Vines of Vastwood"
+  (oracle-id "8998d211-5ca6-41d2-bc64-f51f70bd41e5")
+  (cost {G})
+  (types instant)
+  ; Kicker {G} (You may pay an additional {G} as you cast this spell.)
+  (keyword kicker {G})
+  ; Target creature can't be the target of spells or abilities your opponents control this turn. If this spell was kicked, that creature gets +4/+4 until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (cant-be-targeted-by (controlled-by (opponents)))))
+    (if (kicked) (effect :end-of-turn (affect t (modify-pt 4 4))))))

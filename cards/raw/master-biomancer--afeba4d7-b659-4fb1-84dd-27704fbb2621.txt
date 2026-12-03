@@ -1,0 +1,8 @@
+name: Master Biomancer
+oracle_id: afeba4d7-b659-4fb1-84dd-27704fbb2621
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Creature — Elf Wizard
+power/toughness: 2/4
+oracle_text:
+  Each other creature you control enters with a number of additional +1/+1 counters on it equal to this creature's power and as a Mutant in addition to its other types.

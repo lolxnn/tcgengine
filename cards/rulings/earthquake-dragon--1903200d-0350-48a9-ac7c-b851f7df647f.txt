@@ -1,0 +1,9 @@
+name: Earthquake Dragon
+oracle_id: 1903200d-0350-48a9-ac7c-b851f7df647f
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): Earthquake Dragon's last ability can be activated only if it is in your graveyard.
+- 2022-06-10 (wotc): If a permanent has {X} in its mana cost, X is 0 when calculating its mana value.
+- 2022-06-10 (wotc): If the total mana value of Dragons you control is 14 or greater, Earthquake Dragon costs {G} to cast.
+- 2022-06-10 (wotc): Once a player has announced that they are casting Earthquake Dragon, no player may take actions to try and change the number of Dragons its controller controls before that spell's cost is locked in.
+- 2022-06-10 (wotc): The total cost to cast Earthquake Dragon is locked in before you pay that cost. For example, if you control three Dragons, each with mana value 4, including one you can sacrifice to add {C}, the total cost of Earthquake Dragon is {2}{G}. Then you can sacrifice the Dragon as you activate mana abilities just before paying the cost.

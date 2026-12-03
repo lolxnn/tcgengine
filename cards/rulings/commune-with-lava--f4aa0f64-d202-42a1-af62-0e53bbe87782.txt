@@ -1,0 +1,8 @@
+name: Commune with Lava
+oracle_id: f4aa0f64-d202-42a1-af62-0e53bbe87782
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): Any cards you don't play will remain exiled.
+- 2015-02-25 (wotc): Playing a card this way follows the normal rules for playing the card. You must pay its costs, and you must follow all applicable timing rules. For example, if one of the cards is a creature card, you can cast that card only during your main phase while the stack is empty.
+- 2015-02-25 (wotc): The cards are exiled face up.
+- 2015-02-25 (wotc): Under normal circumstances, you can play a land card exiled with Commune with Lava only if you haven't played a land yet that turn.

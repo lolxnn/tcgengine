@@ -1,0 +1,13 @@
+(card "Crested Sunmare"
+  (oracle-id "054fedbb-062e-491e-9a94-594fda33094f")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes horse)
+  (pt 5 5)
+  ; Other Horses you control have indestructible.
+  (static
+    (affect (permanents (and (subtype horse) other (controlled-by you)))
+      (add-ability (keyword indestructible))))
+  ; At the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token.
+  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 1)
+    (create-tokens 1 (token "Horse" (types creature) (subtypes horse) (colors white) (pt 5 5)))))

@@ -1,0 +1,21 @@
+(card "Orzhov Advokist"
+  (oracle-id "d5e9942e-096f-433f-8668-4b594f3c1b02")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human advisor)
+  (pt 1 4)
+  ; At the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. If a player does, creatures that player controls can't attack you or planeswalkers you control until your next turn.
+  ; (Rulings: each player chooses in turn order, then the counters are put at once. The restriction
+  ; changes no characteristic, so it applies to creatures that player controls later too, 611.2c;
+  ; a defending player d is forbidden unless d is a player other than you.)
+  (triggered (step-begins upkeep :of you)
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (and creature (controlled-by q))) :by q :up-to 1)
+        (yield k)))
+    (as g (together (for-each o kept (put-counters o +1/+1 2 :by (controller-of o)))))
+    (for-each q (players)
+      (if (exists (permanents (and (is g) (controlled-by q))))
+        (effect :until-your-next-turn
+          (affect (permanents (and creature (controlled-by q)))
+            (cant-attack :unless d (exists (except d you)))))))))

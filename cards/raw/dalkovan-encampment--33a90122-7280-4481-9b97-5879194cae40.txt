@@ -1,0 +1,9 @@
+name: Dalkovan Encampment
+oracle_id: 33a90122-7280-4481-9b97-5879194cae40
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Swamp or a Mountain.
+  {T}: Add {W}.
+  {2}{W}, {T}: Whenever you attack this turn, create two 1/1 red Warrior creature tokens that are tapped and attacking. Sacrifice them at the beginning of the next end step.

@@ -1,0 +1,7 @@
+name: Skittering Cicada
+oracle_id: ac141679-6ada-49a8-b225-d1a20c3838db
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): If the colorless spell has {X} in its mana cost, use the value chosen for X when calculating that spell's mana value.
+- 2023-07-28 (wotc): Skittering Cicada's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2023-07-28 (wotc): Skittering Cicada's second ability applies only to casting spells. It does not, for example, change when you may activate abilities that can be activated "only as a sorcery."

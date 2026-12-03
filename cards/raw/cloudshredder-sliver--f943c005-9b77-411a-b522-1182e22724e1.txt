@@ -1,0 +1,8 @@
+name: Cloudshredder Sliver
+oracle_id: f943c005-9b77-411a-b522-1182e22724e1
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  Sliver creatures you control have flying and haste.

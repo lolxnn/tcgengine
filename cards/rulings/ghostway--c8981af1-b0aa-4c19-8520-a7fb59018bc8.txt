@@ -1,0 +1,6 @@
+name: Ghostway
+oracle_id: c8981af1-b0aa-4c19-8520-a7fb59018bc8
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): Auras attached to the exiled creatures will be put into their owners' graveyards. Equipment attached to the exiled creatures will become unattached and remain on the battlefield. Any counters on the exiled creatures will cease to exist.
+- 2024-01-12 (wotc): If a creature token is exiled, it ceases to exist. It won't be returned to the battlefield.

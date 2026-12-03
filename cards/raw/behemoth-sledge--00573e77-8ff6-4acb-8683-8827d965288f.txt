@@ -1,0 +1,9 @@
+name: Behemoth Sledge
+oracle_id: 00573e77-8ff6-4acb-8683-8827d965288f
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has trample and lifelink.
+  Equip {3}
+keywords: Equip

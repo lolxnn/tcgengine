@@ -1,0 +1,6 @@
+name: Rule of Law
+oracle_id: 53e88e64-6f82-4154-a66e-6aeb0154b368
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If you cast a spell that was countered, you can’t cast another spell during the same turn.
+- 2019-07-12 (wotc): Rule of Law looks at the entire turn to see if a player has cast a spell, even if Rule of Law wasn’t on the battlefield when that spell was cast. Notably, you can’t cast Rule of Law and then cast another spell during the same turn.

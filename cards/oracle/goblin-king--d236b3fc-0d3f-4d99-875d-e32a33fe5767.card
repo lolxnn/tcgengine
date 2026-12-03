@@ -1,0 +1,11 @@
+(card "Goblin King"
+  (oracle-id "d236b3fc-0d3f-4d99-875d-e32a33fe5767")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; Other Goblins get +1/+1 and have mountainwalk.
+  (static
+    (affect (permanents (and (subtype goblin) other))
+      (modify-pt 1 1)
+      (add-ability (keyword mountainwalk)))))

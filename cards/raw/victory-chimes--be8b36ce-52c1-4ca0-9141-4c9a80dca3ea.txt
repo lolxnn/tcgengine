@@ -1,0 +1,8 @@
+name: Victory Chimes
+oracle_id: be8b36ce-52c1-4ca0-9141-4c9a80dca3ea
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Untap this artifact during each other player's untap step.
+  {T}: A player of your choice adds {C}.

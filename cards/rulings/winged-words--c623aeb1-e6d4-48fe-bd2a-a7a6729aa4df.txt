@@ -1,0 +1,6 @@
+name: Winged Words
+oracle_id: c623aeb1-e6d4-48fe-bd2a-a7a6729aa4df
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Once you announce that you're casting Winged Words, no player may take actions until the spell has been paid for. Notably, opponents can't try to change whether you control a creature with flying.
+- 2019-07-12 (wotc): Winged Words costs only {1} less to cast if you control multiple creatures with flying.

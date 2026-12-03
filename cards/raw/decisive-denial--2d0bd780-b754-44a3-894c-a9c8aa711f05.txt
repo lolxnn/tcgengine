@@ -1,0 +1,10 @@
+name: Decisive Denial
+oracle_id: 2d0bd780-b754-44a3-894c-a9c8aa711f05
+layout: normal
+mana_cost: {G}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)
+  • Counter target noncreature spell unless its controller pays {3}.
+keywords: Fight

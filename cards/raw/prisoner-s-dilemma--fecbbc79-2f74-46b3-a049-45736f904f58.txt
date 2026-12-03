@@ -1,0 +1,9 @@
+name: Prisoner's Dilemma
+oracle_id: fecbbc79-2f74-46b3-a049-45736f904f58
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Each opponent secretly chooses silence or snitch, then the choices are revealed. If each opponent chose silence, Prisoner's Dilemma deals 4 damage to each of them. If each opponent chose snitch, Prisoner's Dilemma deals 8 damage to each of them. Otherwise, Prisoner's Dilemma deals 12 damage to each opponent who chose silence.
+  Flashback {5}{R}{R}
+keywords: Flashback

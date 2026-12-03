@@ -1,0 +1,20 @@
+(card "Sapling Nursery"
+  (oracle-id "8bcbae66-1854-480e-a449-33e5389610ab")
+  (cost {6}{G}{G})
+  (types enchantment)
+  ; Affinity for Forests (This spell costs {1} less to cast for each Forest you control.)
+  (keyword affinity (subtype forest))
+  ; Landfall — Whenever a land you control enters, create a 3/4 green Treefolk creature token with reach.
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1
+      (token "Treefolk"
+        (types creature)
+        (subtypes treefolk)
+        (colors green)
+        (pt 3 4)
+        (keyword reach))))
+  ; {1}{G}, Exile this enchantment: Treefolk and Forests you control gain indestructible until end of turn.
+  (activated (cost {1}{G} (exile-from _ (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and (or (subtype treefolk) (subtype forest)) (controlled-by you)))
+        (add-ability (keyword indestructible))))))

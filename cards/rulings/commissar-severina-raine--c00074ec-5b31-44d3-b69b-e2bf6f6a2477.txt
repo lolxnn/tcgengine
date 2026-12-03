@@ -1,0 +1,5 @@
+name: Commissar Severina Raine
+oracle_id: c00074ec-5b31-44d3-b69b-e2bf6f6a2477
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): In Two-Headed Giant and other formats where multiple players can attack at the same time, Commissar Severina Raine's triggered ability counts all attacking creatures, even those controlled by other players.

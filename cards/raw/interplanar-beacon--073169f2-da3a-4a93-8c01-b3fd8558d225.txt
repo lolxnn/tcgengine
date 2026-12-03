@@ -1,0 +1,9 @@
+name: Interplanar Beacon
+oracle_id: 073169f2-da3a-4a93-8c01-b3fd8558d225
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Whenever you cast a planeswalker spell, you gain 1 life.
+  {T}: Add {C}.
+  {1}, {T}: Add two mana of different colors. Spend this mana only to cast planeswalker spells.

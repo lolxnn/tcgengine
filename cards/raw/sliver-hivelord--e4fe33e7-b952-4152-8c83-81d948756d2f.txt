@@ -1,0 +1,8 @@
+name: Sliver Hivelord
+oracle_id: e4fe33e7-b952-4152-8c83-81d948756d2f
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Sliver
+power/toughness: 5/5
+oracle_text:
+  Sliver creatures you control have indestructible. (Damage and effects that say "destroy" don't destroy them.)

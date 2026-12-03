@@ -1,0 +1,15 @@
+(card "Summon: Ixion"
+  (oracle-id "1ccb8122-9135-4b8d-b1d1-18997fd7e9d2")
+  (cost {2}{W})
+  (types enchantment creature)
+  (subtypes saga unicorn)
+  (pt 3 3)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — Aerospark — Exile target creature an opponent controls until this Saga leaves the battlefield.
+  (chapter 1 (target t (permanents (and creature (controlled-by (opponents))))) (exile-until t))
+  ; II, III — Put a +1/+1 counter on each of up to two target creatures you control. You gain 2 life.
+  (chapter 2 3 (target ts (permanents (and creature (controlled-by you))) :up-to 2)
+    (put-counters ts +1/+1 1)
+    (gain-life you 2))
+  ; First strike
+  (keyword first-strike))

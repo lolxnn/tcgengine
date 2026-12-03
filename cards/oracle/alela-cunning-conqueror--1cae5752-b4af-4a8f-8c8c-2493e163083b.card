@@ -1,0 +1,26 @@
+(card "Alela, Cunning Conqueror"
+  (oracle-id "1cae5752-b4af-4a8f-8c8c-2493e163083b")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes faerie warlock)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast your first spell during each opponent's turn, create a 1/1 black Faerie Rogue creature token with flying.
+  (triggered (casts _ any :by you) :nth 1 :if (not (your-turn))
+    (create-tokens 1
+      (token "Faerie Rogue"
+        (types creature)
+        (subtypes faerie rogue)
+        (colors black)
+        (pt 1 1)
+        (keyword flying))))
+  ; Whenever one or more Faeries you control deal combat damage to a player, goad target creature that player controls.
+  (triggered (one-or-more (dealt-damage
+        :source (_ (and creature (subtype faerie) (controlled-by you)))
+        :to-player (q (players))
+        :combat)
+      :each-player)
+    (target t (permanents (and creature (controlled-by q))))
+    (goad t)))

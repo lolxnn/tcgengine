@@ -1,0 +1,7 @@
+name: Oubliette
+oracle_id: c753e9e3-9374-4e3c-8622-94576a8c1da3
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, target creature phases out until this enchantment leaves the battlefield. Tap that creature as it phases in this way. (Auras and Equipment phase out with it. While permanents are phased out, they're treated as though they don't exist.)

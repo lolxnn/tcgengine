@@ -1,0 +1,10 @@
+(card "Rocky Tar Pit"
+  (oracle-id "8709b5b1-ef9e-45b2-bf4f-ef4c4d613dcd")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (search c you library (or (subtype swamp) (subtype mountain)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

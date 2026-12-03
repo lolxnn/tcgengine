@@ -1,0 +1,13 @@
+(card "Merrow Reejerey"
+  (oracle-id "6b7e6ae4-2ee1-44bf-ac93-79fc87494515")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk soldier)
+  (pt 2 2)
+  ; Other Merfolk creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (subtype merfolk) (controlled-by you) other)) (modify-pt 1 1)))
+  ; Whenever you cast a Merfolk spell, you may tap or untap target permanent.
+  (triggered (casts _ (subtype merfolk) :by you)
+    (target t (permanents any))
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t)))))

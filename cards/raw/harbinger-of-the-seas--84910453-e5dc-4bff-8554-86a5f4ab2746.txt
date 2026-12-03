@@ -1,0 +1,8 @@
+name: Harbinger of the Seas
+oracle_id: 84910453-e5dc-4bff-8554-86a5f4ab2746
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  Nonbasic lands are Islands.

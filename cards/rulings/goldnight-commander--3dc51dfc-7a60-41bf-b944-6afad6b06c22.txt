@@ -1,0 +1,5 @@
+name: Goldnight Commander
+oracle_id: 3dc51dfc-7a60-41bf-b944-6afad6b06c22
+source: Scryfall rulings API
+
+- 2012-05-01 (wotc): The creature that entered will also get +1/+1 until end of turn if it's still on the battlefield when the ability resolves.

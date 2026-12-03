@@ -1,0 +1,11 @@
+(card "Cryogen Relic"
+  (oracle-id "106e9c0d-67a2-4db7-97d9-03e1ea1b40b5")
+  (cost {1}{U})
+  (types artifact)
+  ; When this artifact enters or leaves the battlefield, draw a card.
+  (triggered (enters _ (is this)) (draw you 1))
+  (triggered (moves _ (is this) :from battlefield) (draw you 1))
+  ; {1}{U}, Sacrifice this artifact: Put a stun counter on up to one target tapped creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (activated (cost {1}{U} (sacrifice _ (permanents (is this))))
+    (target t (permanents (and creature tapped)) :up-to 1)
+    (put-counters t stun 1)))

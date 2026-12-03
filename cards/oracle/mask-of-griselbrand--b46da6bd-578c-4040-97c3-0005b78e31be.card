@@ -1,0 +1,17 @@
+(card "Mask of Griselbrand"
+  (oracle-id "b46da6bd-578c-4040-97c3-0005b78e31be")
+  (cost {1}{B}{B})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has flying and lifelink.
+  (static (affect (enchanted) (add-ability (keyword flying)) (add-ability (keyword lifelink))))
+  ; Whenever equipped creature dies, you may pay X life, where X is its power. If you do, draw X cards.
+  (triggered (dies d (is (enchanted)))
+    (let n (power d))
+    (as paid (pay (cost (pay-life n)) :by you :optional))
+    (if paid (draw you n)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

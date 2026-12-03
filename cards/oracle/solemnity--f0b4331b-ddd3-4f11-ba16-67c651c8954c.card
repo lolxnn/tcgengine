@@ -1,0 +1,8 @@
+(card "Solemnity"
+  (oracle-id "f0b4331b-ddd3-4f11-ba16-67c651c8954c")
+  (cost {2}{W})
+  (types enchantment)
+  ; Players can't get counters.
+  (static (affect (players) (cant-have-counters)))
+  ; Counters can't be put on artifacts, creatures, enchantments, or lands.
+  (static (affect (permanents (or artifact creature enchantment land)) (cant-have-counters))))

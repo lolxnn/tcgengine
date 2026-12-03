@@ -1,0 +1,8 @@
+name: Ninja Pizza
+oracle_id: 58c615f3-8c3b-47bf-8032-809fc4232ccb
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2026-01-27 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Pizza Face (a Legendary Artifact Creature — Food Mutant) to activate Maraleaf Rider's ability (an ability with "Sacrifice a Food" in its cost). You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.
+- 2026-01-27 (wotc): Some spells and abilities that create Food tokens may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. You won't create any Food tokens.
+- 2026-01-27 (wotc): Whatever you do, don't eat the cards. (Also, don't make the pizzas pictured on the cards. You don't have the digestive system of a Ninja Turtle.)

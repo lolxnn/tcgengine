@@ -1,0 +1,14 @@
+(card "Steel of the Godhead"
+  (oracle-id "90d2e092-6eb8-4d13-bdad-19e7325a8b36")
+  (cost {2}{W/U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; As long as enchanted creature is white, it gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)
+  (static
+    (affect (permanents (and (is (enchanted)) (color white)))
+      (modify-pt 1 1)
+      (add-ability (keyword lifelink))))
+  ; As long as enchanted creature is blue, it gets +1/+1 and can't be blocked.
+  (static (affect (permanents (and (is (enchanted)) (color blue))) (modify-pt 1 1) (unblockable))))

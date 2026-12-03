@@ -407,6 +407,16 @@
   (choose-player foe (opponents p) :by p)
   (clash-with won p foe))
 
+; 701.55a "P faces a villainous choice — [option A], or [option B]": P chooses A or B, then all actions
+; in the chosen option are performed: `(villainous-choice p (A…) (B…))`. 701.55b: either option may be
+; chosen even if impossible (declining A is choosing B). 701.55d: several players face it one at a
+; time in APNAP order (the card's `for-each`). "Whenever a player faces a villainous choice" is
+; `(acts p _ :action villainous-choice)`.
+(defverb villainous-choice (p &first &second)
+  (keyword-action p villainous-choice)
+  (as chose-first (may :by p &first))
+  (if (not chose-first) &second))
+
 ; 701.53a To incubate N, create an Incubator token that enters the battlefield with N +1/+1 counters on
 ; it. 111.10i, 701.53b: a double-faced token; its front face a colorless Incubator artifact with "{2}:
 ; Transform this token", its back face a 0/0 colorless Phyrexian artifact creature named "Phyrexian Token".

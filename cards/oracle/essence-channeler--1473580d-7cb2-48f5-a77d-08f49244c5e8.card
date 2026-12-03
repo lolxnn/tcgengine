@@ -1,0 +1,15 @@
+(card "Essence Channeler"
+  (oracle-id "1473580d-7cb2-48f5-a77d-08f49244c5e8")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bat cleric)
+  (pt 2 1)
+  ; As long as you've lost life this turn, this creature has flying and vigilance.
+  (static :if (> (this-turn (loses-life you)) 0)
+    (affect this (add-ability (keyword flying)) (add-ability (keyword vigilance))))
+  ; Whenever you gain life, put a +1/+1 counter on this creature.
+  (triggered (gains-life you) (put-counters this +1/+1 1))
+  ; When this creature dies, put its counters on target creature you control.
+  (triggered (dies x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters-of x t)))

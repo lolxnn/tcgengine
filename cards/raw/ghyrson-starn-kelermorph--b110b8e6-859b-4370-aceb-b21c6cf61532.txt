@@ -1,0 +1,10 @@
+name: Ghyrson Starn, Kelermorph
+oracle_id: b110b8e6-859b-4370-aceb-b21c6cf61532
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Tyranid Human
+power/toughness: 3/2
+oracle_text:
+  Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  Three Autostubs — Whenever another source you control deals exactly 1 damage to a permanent or player, Ghyrson Starn deals 2 damage to that permanent or player.
+keywords: Three Autostubs, Ward

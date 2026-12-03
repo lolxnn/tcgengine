@@ -1,0 +1,9 @@
+name: Vorel of the Hull Clade
+oracle_id: 3001f971-c4db-4176-89b5-e7f4a8890c0f
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Legendary Creature — Human Merfolk
+power/toughness: 1/4
+oracle_text:
+  {G}{U}, {T}: Double the number of each kind of counter on target artifact, creature, or land.
+keywords: Double

@@ -1,0 +1,13 @@
+(card "Wildwood Scourge"
+  (oracle-id "b9dec104-c636-4770-a7fc-7a3331face15")
+  (cost {X}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 0 0)
+  ; This creature enters with X +1/+1 counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
+  ; Whenever one or more +1/+1 counters are put on another non-Hydra creature you control, put a +1/+1 counter on this creature.
+  (triggered (one-or-more (counters-put _
+        (and creature other (not (subtype hydra)) (controlled-by you))
+        :kind +1/+1))
+    (put-counters this +1/+1 1)))

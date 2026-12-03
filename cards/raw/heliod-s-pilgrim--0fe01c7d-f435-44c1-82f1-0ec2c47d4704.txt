@@ -1,0 +1,8 @@
+name: Heliod's Pilgrim
+oracle_id: 0fe01c7d-f435-44c1-82f1-0ec2c47d4704
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.

@@ -1,0 +1,15 @@
+(card "Etchings of the Chosen"
+  (oracle-id "0114f97f-b196-4af1-90aa-eba164cb8f22")
+  (cost {1}{W}{B})
+  (types enchantment)
+  ; As this enchantment enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Creatures you control of the chosen type get +1/+1.
+  (static
+    (affect (permanents (and creature (controlled-by you) (subtype-value (chosen))))
+      (modify-pt 1 1)))
+  ; {1}, Sacrifice a creature of the chosen type: Target creature you control gains indestructible until end of turn.
+  (activated (cost {1}
+      (sacrifice _ (permanents (and creature (controlled-by you) (subtype-value (chosen))))))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))))

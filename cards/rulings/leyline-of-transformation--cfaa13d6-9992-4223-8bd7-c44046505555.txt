@@ -1,0 +1,7 @@
+name: Leyline of Transformation
+oracle_id: cfaa13d6-9992-4223-8bd7-c44046505555
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): A player's "opening hand" is the hand of cards the player has after all players have taken mulligans. If players have any cards in hand that allow actions to be taken with them from a player's opening hand, the starting player takes all such actions first in any order, followed by each other player in turn order. Then the first turn begins.
+- 2024-09-20 (wotc): Replacement effects that modify creatures of a certain type as they enter will apply after you apply this effect. For example, if Warrior is the chosen creature type and you control Bramblewood Paragon (a creature with "Each other Warrior creature you control enters with an additional +1/+1 counter on it."), a Runeclaw Bear would enter with an additional +1/+1 counter.
+- 2024-09-20 (wotc): To choose a creature type, you must choose an existing creature type, such as Human or Survivor. You can't choose multiple creature types, such as "Human Survivor." Card types such as artifact can't be chosen, nor can subtypes that aren't creature types, such as Kaito, Vehicle, or Treasure.

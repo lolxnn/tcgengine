@@ -1,0 +1,16 @@
+(card "Tegwyll, Duke of Splendor"
+  (oracle-id "868f0a0a-ca9e-4baf-8295-6b228aa834e5")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes faerie noble)
+  (pt 2 3)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; Other Faeries you control get +1/+1.
+  (static (affect (permanents (and (subtype faerie) other (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever another Faerie you control dies, you draw a card and you lose 1 life.
+  (triggered (dies _ (and (subtype faerie) other (controlled-by you)))
+    (draw you 1)
+    (lose-life you 1)))

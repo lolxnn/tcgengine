@@ -1,0 +1,10 @@
+(card "Victory Chimes"
+  (oracle-id "be8b36ce-52c1-4ca0-9141-4c9a80dca3ea")
+  (cost {3})
+  (types artifact)
+  ; Untap this artifact during each other player's untap step.
+  (static (affect this (untaps-during-others-untap-steps)))
+  ; {T}: A player of your choice adds {C}.
+  (activated (cost (tap))
+    (choose-player p (players) :by you)
+    (add-mana p {C})))

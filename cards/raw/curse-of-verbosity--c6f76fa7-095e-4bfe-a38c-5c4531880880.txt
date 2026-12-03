@@ -1,0 +1,9 @@
+name: Curse of Verbosity
+oracle_id: c6f76fa7-095e-4bfe-a38c-5c4531880880
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Whenever enchanted player is attacked, you draw a card. Each opponent attacking that player does the same.
+keywords: Enchant

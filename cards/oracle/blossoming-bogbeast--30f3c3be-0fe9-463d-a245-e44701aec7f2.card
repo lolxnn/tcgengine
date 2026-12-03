@@ -1,0 +1,14 @@
+(card "Blossoming Bogbeast"
+  (oracle-id "30f3c3be-0fe9-463d-a245-e44701aec7f2")
+  (cost {4}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 3 3)
+  ; Whenever this creature attacks, you gain 2 life. Then creatures you control gain trample and get +X/+X until end of turn, where X is the amount of life you gained this turn.
+  (triggered (attacks _ (is this))
+    (gain-life you 2)
+    (let n (life-gained-this-turn you))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword trample))
+        (modify-pt n n)))))

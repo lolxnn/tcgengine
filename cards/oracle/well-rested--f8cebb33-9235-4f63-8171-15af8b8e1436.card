@@ -1,0 +1,14 @@
+(card "Well Rested"
+  (oracle-id "f8cebb33-9235-4f63-8171-15af8b8e1436")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has "Whenever this creature becomes untapped, put two +1/+1 counters on it, then you gain 2 life and draw a card. This ability triggers only once each turn."
+  (static
+    (affect (enchanted)
+      (add-ability (triggered (untaps _ (is this)) :once-each-turn
+          (put-counters this +1/+1 2)
+          (gain-life you 2)
+          (draw you 1))))))

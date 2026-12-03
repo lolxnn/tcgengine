@@ -1,0 +1,11 @@
+name: Deep Forest Hermit
+oracle_id: 80e9a42e-f4f4-4bfc-91a2-ad124737dca2
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+  When this creature enters, create four 1/1 green Squirrel creature tokens.
+  Squirrels you control get +1/+1.
+keywords: Vanishing

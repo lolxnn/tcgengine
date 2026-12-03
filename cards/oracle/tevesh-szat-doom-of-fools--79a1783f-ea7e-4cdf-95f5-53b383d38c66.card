@@ -1,0 +1,27 @@
+(card "Tevesh Szat, Doom of Fools"
+  (oracle-id "79a1783f-ea7e-4cdf-95f5-53b383d38c66")
+  (cost {4}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes szat)
+  (loyalty 4)
+  ; +2: Create two 0/1 black Thrull creature tokens.
+  (loyalty-ability +2
+    (create-tokens 2 (token "Thrull" (types creature) (subtypes thrull) (colors black) (pt 0 1))))
+  ; +1: You may sacrifice another creature or planeswalker. If you do, draw two cards, then draw another card if the sacrificed permanent was a commander.
+  (loyalty-ability +1
+    (as paid
+      (pay (cost (sacrifice s
+            (permanents (and (or creature planeswalker) other (controlled-by you)))))
+        :by you :optional))
+    (if paid
+      (draw you 2)
+      (if (was s commander) (draw you 1))))
+  ; −10: Gain control of all commanders. Put all commanders from the command zone onto the battlefield under your control.
+  (loyalty-ability -10
+    (effect :forever (affect (permanents commander) (control you)))
+    (move (objects command commander) :to battlefield :under you))
+  ; Tevesh Szat, Doom of Fools can be your commander.
+  (keyword can-be-your-commander)
+  ; Partner
+  (keyword partner))

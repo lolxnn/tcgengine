@@ -1,0 +1,5 @@
+name: Eidolon of Rhetoric
+oracle_id: 33017203-233e-498e-806e-94b1dccf5c35
+source: Scryfall rulings API
+
+- 2014-04-26 (wotc): Eidolon of Rhetoric will look at the entire turn to see if a player has cast a spell yet that turn, even if Eidolon of Rhetoric wasn't on the battlefield when that spell was cast. Specifically, you can't cast Eidolon of Rhetoric and then cast another spell that turn.

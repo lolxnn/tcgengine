@@ -1,0 +1,10 @@
+(card "Phyresis Outbreak"
+  (oracle-id "47148b5d-3850-4614-822e-6ef2755996f8")
+  (cost {2}{B})
+  (types sorcery)
+  ; Each opponent gets a poison counter. Then each creature your opponents control gets -1/-1 until end of turn for each poison counter its controller has.
+  (spell
+    (put-counters (opponents) poison 1)
+    (for-each c (permanents (and creature (controlled-by (opponents))))
+      (let n (counters (controller-of c) poison))
+      (effect :end-of-turn (affect c (modify-pt (- 0 n) (- 0 n)))))))

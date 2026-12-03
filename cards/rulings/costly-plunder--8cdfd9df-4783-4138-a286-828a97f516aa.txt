@@ -1,0 +1,6 @@
+name: Costly Plunder
+oracle_id: 8cdfd9df-4783-4138-a286-828a97f516aa
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): You can't cast Costly Plunder without sacrificing a permanent, and you can't sacrifice additional permanents.
+- 2020-08-07 (wotc): You can't sacrifice an artifact to generate mana to pay towards Costly Plunder's cost and also to pay its additional cost.

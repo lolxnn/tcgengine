@@ -1,0 +1,11 @@
+name: Slippery Bogbonder
+oracle_id: 2f946c13-cfab-415f-9df7-6d621761b2fc
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Druid
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Hexproof
+  When this creature enters, put a hexproof counter on target creature. Then move any number of counters from among creatures you control onto that creature.
+keywords: Hexproof, Flash

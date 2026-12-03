@@ -1,0 +1,5 @@
+name: Didn't Say Please
+oracle_id: b90bc464-a95a-42e4-9d9a-4b0882eb57ba
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A spell that can't be countered is a legal target for Didn't Say Please. The spell won't be countered when Didn't Say Please resolves, but its controller still puts the top three cards of their library into their graveyard.

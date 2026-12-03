@@ -1,0 +1,5 @@
+name: The Spear of Leonidas
+oracle_id: dac3a263-cc02-446a-88ec-882a21096b6c
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): You may choose the “Revelation” mode even if you have one or fewer cards in your hand.

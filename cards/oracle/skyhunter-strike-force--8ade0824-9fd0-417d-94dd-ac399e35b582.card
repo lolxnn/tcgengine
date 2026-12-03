@@ -1,0 +1,13 @@
+(card "Skyhunter Strike Force"
+  (oracle-id "8ade0824-9fd0-417d-94dd-ac399e35b582")
+  (cost {2}{W})
+  (types creature)
+  (subtypes cat knight)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  (keyword melee)
+  ; Lieutenant — As long as you control your commander, other creatures you control have melee.
+  (static :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword melee)))))

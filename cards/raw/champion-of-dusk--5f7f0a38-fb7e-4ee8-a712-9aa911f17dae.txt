@@ -1,0 +1,8 @@
+name: Champion of Dusk
+oracle_id: 5f7f0a38-fb7e-4ee8-a712-9aa911f17dae
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 4/4
+oracle_text:
+  When this creature enters, you draw X cards and you lose X life, where X is the number of Vampires you control.

@@ -1,0 +1,8 @@
+name: Eumidian Hatchery
+oracle_id: 5b6d933e-2830-4f5a-b244-a421aa9615dc
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}, Pay 1 life: Add {B}. Put a hatchling counter on this land.
+  When this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying.

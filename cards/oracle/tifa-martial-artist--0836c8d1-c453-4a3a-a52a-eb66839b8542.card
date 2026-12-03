@@ -1,0 +1,15 @@
+(card "Tifa, Martial Artist"
+  (oracle-id "0836c8d1-c453-4a3a-a52a-eb66839b8542")
+  (cost {1}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 4 4)
+  ; Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  (keyword melee)
+  ; Whenever one or more creatures you control with power 7 or greater deal combat damage to a player, untap all creatures you control. If it's the first combat phase of your turn, there is an additional combat phase after this phase.
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you) (power >= 7)))
+        :to-player (_ (players))
+        :combat))
+    (untap (permanents (and creature (controlled-by you))))
+    (if (= (this-turn (step-begins beginning-of-combat :of you)) 1) (additional-phases combat))))

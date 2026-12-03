@@ -1,0 +1,13 @@
+(card "Exalted Flamer of Tzeentch"
+  (oracle-id "6591a589-deb4-462f-a4f1-f6261f3433c3")
+  (cost {2}{U}{R})
+  (types creature)
+  (subtypes demon)
+  (pt 2 4)
+  ; Sorcerous Inspiration — At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.
+  (triggered (step-begins upkeep :of you)
+    (choose-random c (cards-in you graveyard (or instant sorcery)))
+    (move c :to hand))
+  ; Fire of Tzeentch — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (together (for-each o (opponents) (damage this 1 o)))))

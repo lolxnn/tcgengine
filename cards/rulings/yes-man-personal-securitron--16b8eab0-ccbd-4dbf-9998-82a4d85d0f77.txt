@@ -1,0 +1,7 @@
+name: Yes Man, Personal Securitron
+oracle_id: 16b8eab0-ccbd-4dbf-9998-82a4d85d0f77
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If Yes Man isn't on the battlefield as its first ability resolves, or if the target opponent is an illegal target as the ability tries to resolve, nothing will happen. You won't draw two cards, because that effect is part of a reflexive triggered ability that triggers only if the target opponent gains control of Yes Man.
+- 2024-03-08 (wotc): When Yes Man's controller leaves the game, if that player wasn't its owner, the effect giving that player control of Yes Man ends. Yes Man will return to the control of the player still in the game who most recently controlled it, ignoring any control effects whose durations have already expired.
+- 2024-03-08 (wotc): When Yes Man's owner leaves the game, Yes Man leaves the game along with that player. It's just doing what it's told.

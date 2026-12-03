@@ -1,0 +1,12 @@
+(card "Mech Hangar"
+  (oracle-id "abc04775-171d-41f3-83ea-4b4eb72723d5")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Pilot or Vehicle spell.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell (or (subtype pilot) (subtype vehicle)))))
+  ; {3}, {T}: Target Vehicle becomes an artifact creature until end of turn.
+  (activated (cost {3} (tap))
+    (target t (permanents (subtype vehicle)))
+    (effect :end-of-turn (affect t (add-types artifact creature)))))

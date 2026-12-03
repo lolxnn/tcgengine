@@ -1,0 +1,7 @@
+(card "Raid Bombardment"
+  (oracle-id "1734e777-d34a-4526-ae24-ef034f147cc5")
+  (cost {2}{R})
+  (types enchantment)
+  ; Whenever a creature you control with power 2 or less attacks, this enchantment deals 1 damage to the player or planeswalker that creature is attacking.
+  (triggered (attacks x (and creature (controlled-by you) (power <= 2)))
+    (damage this 1 (attack-target x))))

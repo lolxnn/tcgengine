@@ -1,0 +1,6 @@
+name: Eriette of the Charmed Apple
+oracle_id: f43f5855-f297-4433-984b-18263b734cfc
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): By default, the controller of a Role token is the player who created it, even if that Role token is attached to a creature they don't control.
+- 2023-09-01 (wotc): Count the number of Auras you control as the ability resolves to determine the value of X.

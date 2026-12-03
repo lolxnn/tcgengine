@@ -1,0 +1,8 @@
+name: Memory Erosion
+oracle_id: f4a96881-586d-44ad-b427-5cdf8988f9a1
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent casts a spell, that player mills two cards.
+keywords: Mill

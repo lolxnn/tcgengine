@@ -1,0 +1,9 @@
+(card "Wakening Sun's Avatar"
+  (oracle-id "3c2aec69-ffd9-4a34-888c-58adbbb99bb5")
+  (cost {5}{W}{W}{W})
+  (types creature)
+  (subtypes dinosaur avatar)
+  (pt 7 7)
+  ; When this creature enters, if you cast it from your hand, destroy all non-Dinosaur creatures.
+  (triggered (enters _ (is this)) :if (was this (cast-from hand))
+    (destroy (permanents (and creature (not (subtype dinosaur)))))))

@@ -1,0 +1,7 @@
+(card "Open the Graves"
+  (oracle-id "28778958-a1f9-4fea-b551-c193d1257f18")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; Whenever a nontoken creature you control dies, create a 2/2 black Zombie creature token.
+  (triggered (dies _ (and creature (not token) (controlled-by you)))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

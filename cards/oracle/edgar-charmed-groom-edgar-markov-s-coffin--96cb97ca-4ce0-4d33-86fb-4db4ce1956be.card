@@ -1,0 +1,28 @@
+(card "Edgar, Charmed Groom"
+  (oracle-id "96cb97ca-4ce0-4d33-86fb-4db4ce1956be")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire noble)
+  (pt 4 4)
+  ; Other Vampires you control get +1/+1.
+  (static (affect (permanents (and (subtype vampire) other (controlled-by you))) (modify-pt 1 1)))
+  ; When Edgar dies, return it to the battlefield transformed under its owner's control.
+  (triggered (dies x (is this)) (move (new-object x) :to battlefield :transformed :under owner))
+  (back-face "Edgar Markov's Coffin"
+    (supertypes legendary)
+    (types artifact)
+    (colors white black)
+    ; At the beginning of your upkeep, create a 1/1 white and black Vampire creature token with lifelink and put a bloodline counter on Edgar Markov's Coffin. Then if there are three or more bloodline counters on it, remove those counters and transform it.
+    (triggered (step-begins upkeep :of you)
+      (create-tokens 1
+        (token "Vampire"
+          (types creature)
+          (subtypes vampire)
+          (colors white black)
+          (pt 1 1)
+          (keyword lifelink)))
+      (put-counters this bloodline 1)
+      (if (>= (counters this bloodline) 3)
+        (remove-counters this bloodline (counters this bloodline))
+        (transform this)))))

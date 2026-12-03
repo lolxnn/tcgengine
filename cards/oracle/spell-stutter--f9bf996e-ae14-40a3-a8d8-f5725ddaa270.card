@@ -1,0 +1,10 @@
+(card "Spell Stutter"
+  (oracle-id "f9bf996e-ae14-40a3-a8d8-f5725ddaa270")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {2} plus an additional {1} for each Faerie you control.
+  (spell
+    (target t (spells))
+    (unless-pays (controller-of t)
+      (cost {2} (mana-x (count (permanents (and (subtype faerie) (controlled-by you))))))
+      (counter t))))

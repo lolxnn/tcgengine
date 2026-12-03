@@ -1,0 +1,8 @@
+name: Spell Swindle
+oracle_id: 81fa8e6a-5fb8-43de-802f-df5b985c6a7d
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Create X Treasure tokens, where X is that spell's mana value. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

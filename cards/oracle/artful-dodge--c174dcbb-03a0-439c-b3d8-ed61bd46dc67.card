@@ -1,0 +1,10 @@
+(card "Artful Dodge"
+  (oracle-id "c174dcbb-03a0-439c-b3d8-ed61bd46dc67")
+  (cost {U})
+  (types sorcery)
+  ; Target creature can't be blocked this turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable))))
+  ; Flashback {U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {U}))

@@ -1,0 +1,10 @@
+(card "Sygg, River Cutthroat"
+  (oracle-id "cd4db500-0017-46c6-be94-1bf48f686b6a")
+  (cost {U/B}{U/B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk rogue)
+  (pt 1 3)
+  ; At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)
+  (triggered (step-begins end) :if (some-player q (opponents) (>= (life-lost-this-turn q) 3))
+    (may :by you (draw you 1))))

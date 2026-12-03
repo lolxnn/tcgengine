@@ -1,0 +1,7 @@
+(card "Hop to It"
+  (oracle-id "e8a9350a-07c1-47ed-8c4f-88e4b3b17545")
+  (cost {2}{W})
+  (types sorcery)
+  ; Create three 1/1 white Rabbit creature tokens.
+  (spell
+    (create-tokens 3 (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1)))))

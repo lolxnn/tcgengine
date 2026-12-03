@@ -1,0 +1,9 @@
+name: Ninja Pizza
+oracle_id: 58c615f3-8c3b-47bf-8032-809fc4232ccb
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Foods you control have "{T}, Sacrifice this artifact: Add one mana of any color."
+  At the beginning of your second main phase, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

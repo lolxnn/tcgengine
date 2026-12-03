@@ -1,0 +1,9 @@
+name: Raid Bombardment
+oracle_id: 1734e777-d34a-4526-ae24-ef034f147cc5
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): A creature with 0 power can attack, as long as it doesn't also have defender.
+- 2018-12-07 (wotc): If the attacking creature leaves the battlefield before Raid Bombardment's triggered ability resolves, Raid Bombardment deals 1 damage to the player or planeswalker that creature was attacking before it left the battlefield.
+- 2018-12-07 (wotc): If you attack with multiple creatures with power 2 or less, Raid Bombardment's ability triggers for each of them separately.
+- 2018-12-07 (wotc): The power of the attacking creature is checked only when the ability triggers. Once it triggers, Raid Bombardment will deal 1 damage to the appropriate player or planeswalker even if the creature's power changes before the ability resolves.
+- 2023-09-01 (wotc): Raid Bombardment's ability won't do anything when a creature you control with power 2 or less attacks a battle.

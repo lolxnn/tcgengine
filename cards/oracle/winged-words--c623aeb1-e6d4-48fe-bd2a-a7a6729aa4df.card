@@ -1,0 +1,9 @@
+(card "Winged Words"
+  (oracle-id "c623aeb1-e6d4-48fe-bd2a-a7a6729aa4df")
+  (cost {2}{U})
+  (types sorcery)
+  ; This spell costs {1} less to cast if you control a creature with flying.
+  (static :zone stack :if (exists (permanents (and creature (has flying) (controlled-by you))))
+    (cost-reduction (is this) 1))
+  ; Draw two cards.
+  (spell (draw you 2)))

@@ -1,0 +1,10 @@
+name: Garruk, Cursed Huntsman
+oracle_id: e0cef79c-ad47-4cbc-9d73-a913e487ccb7
+layout: normal
+mana_cost: {4}{B}{G}
+type_line: Legendary Planeswalker — Garruk
+loyalty: 5
+oracle_text:
+  0: Create two 2/2 black and green Wolf creature tokens with "When this token dies, put a loyalty counter on each Garruk you control."
+  −3: Destroy target creature. Draw a card.
+  −6: You get an emblem with "Creatures you control get +3/+3 and have trample."

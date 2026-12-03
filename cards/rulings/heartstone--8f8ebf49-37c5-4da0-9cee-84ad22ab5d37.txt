@@ -1,0 +1,9 @@
+name: Heartstone
+oracle_id: 8f8ebf49-37c5-4da0-9cee-84ad22ab5d37
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It will never reduce any colored mana portion of an activation cost.
+- 2004-10-04 (wotc): It will not add a {1} to abilities with no generic mana in their activation cost.
+- 2004-10-04 (wotc): The cost reduction can be applied to additional costs.
+- 2006-07-15 (wotc): Can’t reduce Snow mana costs.
+- 2016-06-08 (wotc): Activated abilities contain a colon. They’re generally written “[Cost]: [Effect].” Some keywords are activated abilities and will have colons in their reminder text.

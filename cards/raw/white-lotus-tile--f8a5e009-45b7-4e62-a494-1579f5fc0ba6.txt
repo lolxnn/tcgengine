@@ -1,0 +1,8 @@
+name: White Lotus Tile
+oracle_id: f8a5e009-45b7-4e62-a494-1579f5fc0ba6
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add X mana of any one color, where X is the greatest number of creatures you control that have a creature type in common.

@@ -1,0 +1,14 @@
+(card "Reckless Endeavor"
+  (oracle-id "928bf0d9-89be-462d-aeb7-74a65e95535c")
+  (cost {5}{R}{R})
+  (types sorcery)
+  ; Roll two d12 and choose one result. Reckless Endeavor deals damage equal to that result to each creature. Then create a number of Treasure tokens equal to the other result.
+  (spell
+    (as a (roll-die you 12))
+    (as b (roll-die you 12))
+    (choose-number k :by you :options ("first result" "second result"))
+    (if (= k 0)
+      (together (for-each c (permanents creature) (damage this a c)))
+      (create-treasures b)
+      :else (together (for-each c (permanents creature) (damage this b c)))
+      (create-treasures a))))

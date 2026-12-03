@@ -1,0 +1,16 @@
+(card "Deceptive Frostkite"
+  (oracle-id "96d7b761-b0b2-4ba3-98bd-3a9191ba544e")
+  (cost {U}{U})
+  (types creature)
+  (subtypes dragon)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; You may have this creature enter as a copy of a creature you control with power 4 or greater, except it's a Dragon in addition to its other types and it has flying.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and creature (controlled-by you) (power >= 4))) :by you)
+          (effect :forever
+            (affect this (copy-of c :except (add-subtypes dragon) (add-ability (keyword flying))))))))))

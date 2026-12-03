@@ -1,0 +1,7 @@
+name: Burning Inquiry
+oracle_id: af98156b-3064-4f16-940e-10039241f2b0
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Each player draws three cards, then discards three cards at random.

@@ -1,0 +1,7 @@
+name: Sarkhan's Triumph
+oracle_id: c4f7cdb7-aef9-4ab8-995b-4e5180d47214
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Search your library for a Dragon creature card, reveal it, put it into your hand, then shuffle.

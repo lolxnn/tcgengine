@@ -1,0 +1,11 @@
+(card "Repurposing Bay"
+  (oracle-id "1787ac2f-762d-4f3a-b7e5-12db6d3d470d")
+  (cost {2}{U})
+  (types artifact)
+  ; {2}, {T}, Sacrifice another artifact: Search your library for an artifact card with mana value equal to 1 plus the sacrificed artifact's mana value, put that card onto the battlefield, then shuffle. Activate only as a sorcery.
+  (activated (cost {2} (tap) (sacrifice a (permanents (and artifact other (controlled-by you)))))
+    :sorcery
+    (let n (+ 1 (mana-value a)))
+    (search f you library (and artifact (mana-value = n)) 1)
+    (move f :to battlefield)
+    (shuffle you)))

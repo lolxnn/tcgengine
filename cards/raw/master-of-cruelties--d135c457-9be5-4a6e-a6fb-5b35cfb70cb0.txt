@@ -1,0 +1,11 @@
+name: Master of Cruelties
+oracle_id: d135c457-9be5-4a6e-a6fb-5b35cfb70cb0
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Creature — Demon
+power/toughness: 1/4
+oracle_text:
+  First strike, deathtouch
+  This creature can only attack alone.
+  Whenever this creature attacks a player and isn't blocked, that player's life total becomes 1. This creature assigns no combat damage this combat.
+keywords: First strike, Deathtouch

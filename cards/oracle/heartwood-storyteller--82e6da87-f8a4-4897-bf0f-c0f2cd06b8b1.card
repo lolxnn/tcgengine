@@ -1,0 +1,8 @@
+(card "Heartwood Storyteller"
+  (oracle-id "82e6da87-f8a4-4897-bf0f-c0f2cd06b8b1")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes treefolk)
+  (pt 2 3)
+  ; Whenever a player casts a noncreature spell, each of that player's opponents may draw a card.
+  (triggered (casts _ (not creature) :caster p) (for-each q (opponents p) (may :by q (draw q 1)))))

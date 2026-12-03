@@ -1,0 +1,10 @@
+name: Transmutation Font
+oracle_id: a68e57f3-f138-4c26-b8d5-55d1adec44a8
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.
+- 2025-01-24 (wotc): If an effect refers to a Blood token, it means any artifact token with the subtype Blood, even if it has gained other subtypes.
+- 2025-01-24 (wotc): Some triggered abilities trigger "whenever you sacrifice a Blood token." These abilities trigger regardless of why you sacrificed that Blood token.
+- 2025-01-24 (wotc): You can't sacrifice a Blood token to pay multiple costs.

@@ -1,0 +1,10 @@
+name: Savvy Hunter
+oracle_id: 602132c2-8ee8-41f8-bfac-cb17d32203f5
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever this creature attacks or blocks, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Sacrifice two Foods: Draw a card.
+keywords: Food

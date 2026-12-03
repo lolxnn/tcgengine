@@ -1,0 +1,30 @@
+(card "Rona, Herald of Invasion"
+  (oracle-id "cf5bd3a4-3899-4c25-ad1f-f1778c1d9c60")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 3)
+  ; Whenever you cast a legendary spell, untap Rona.
+  (triggered (casts _ (supertype legendary) :by you) (untap this))
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; {5}{B/P}: Transform Rona. Activate only as a sorcery. ({B/P} can be paid with either {B} or 2 life.)
+  (activated (cost {5}{B/P}) :sorcery (transform this))
+  (back-face "Rona, Tolarian Obliterator"
+    (supertypes legendary)
+    (types creature)
+    (subtypes phyrexian wizard)
+    (colors blue black)
+    (pt 5 5)
+    ; Trample
+    (keyword trample)
+    ; Whenever a source deals damage to Rona, that source's controller exiles a card from their hand at random. If it's a land card, you may put it onto the battlefield under your control. Otherwise, you may cast it without paying its mana cost.
+    (triggered (dealt-damage :source (s any) :to-object (_ (is this)))
+      (choose-random c (cards-in (controller-of s) hand))
+      (as e (exile c))
+      (for-each o e
+        (if (holds o land) (may :by you (move o :to battlefield)) :else (may :by you (play-free o)))))))

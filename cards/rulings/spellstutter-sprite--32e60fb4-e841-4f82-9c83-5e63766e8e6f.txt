@@ -1,0 +1,5 @@
+name: Spellstutter Sprite
+oracle_id: 32e60fb4-e841-4f82-9c83-5e63766e8e6f
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): The value of X needs to be determined both when the ability triggers (so you can choose a target) and again when the ability resolves (to check if that target is still legal). If the number of Faeries you control has decreased enough in that time to make the target illegal, Spellstutter Sprite’s ability won’t resolve (and the targeted spell will resolve as normal).

@@ -1,0 +1,6 @@
+name: Soul of New Phyrexia
+oracle_id: add500e1-8eeb-45d7-a10d-2fae2cc69233
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Exiling the Soul from your graveyard is part of the last ability's activation cost. A player can't remove the Soul in response to prevent you from activating the ability.
+- 2014-07-18 (wotc): You can activate the last ability only if the Soul is in your graveyard.

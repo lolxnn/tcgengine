@@ -1,0 +1,5 @@
+name: Goblin Recruiter
+oracle_id: 792e1072-00bf-4f63-b956-5f20cdf09f11
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): You can search for any card with the creature type Goblin, including creature or kindred cards. Older cards of type "Summon Goblin" and "Summon Goblins" also count. You can't search for cards that have Goblin in the name but don't have the creature type Goblin.

@@ -1,0 +1,8 @@
+name: Solemnity
+oracle_id: f0b4331b-ddd3-4f11-ba16-67c651c8954c
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Players can't get counters.
+  Counters can't be put on artifacts, creatures, enchantments, or lands.

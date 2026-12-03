@@ -1,0 +1,23 @@
+(card "Teferi, Hero of Dominaria"
+  (oracle-id "f2f165b6-ef0a-42ad-9352-ba68be8248b0")
+  (cost {3}{W}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes teferi)
+  (loyalty 4)
+  ; +1: Draw a card. At the beginning of the next end step, untap up to two lands.
+  (loyalty-ability +1
+    (draw you 1)
+    (delayed (step-begins end) :once
+      (choose ls (permanents (and land (controlled-by you))) :by you :up-to 2)
+      (untap ls)))
+  ; −3: Put target nonland permanent into its owner's library third from the top.
+  (loyalty-ability -3
+    (target t (permanents (not land)))
+    (move t :to library :position 3))
+  ; −8: You get an emblem with "Whenever you draw a card, exile target permanent an opponent controls."
+  (loyalty-ability -8
+    (create-emblem (emblem "Teferi Emblem"
+        (triggered (draws you)
+          (target t (permanents (controlled-by (opponents))))
+          (exile t))))))

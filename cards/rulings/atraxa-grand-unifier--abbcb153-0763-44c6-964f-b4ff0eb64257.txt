@@ -1,0 +1,6 @@
+name: Atraxa, Grand Unifier
+oracle_id: abbcb153-0763-44c6-964f-b4ff0eb64257
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): At the time of this document's publication, it is exceedingly unlikely you will reveal a battle this way. This likelihood will change over time.
+- 2023-02-04 (wotc): If a revealed card has more than one card type, you may choose to put it into your hand for any of its types. For example, an artifact creature card could be put into your hand as the artifact card you choose or as the creature card you choose. If you choose it as the artifact card, you could also put into your hand a creature card, and vice versa.

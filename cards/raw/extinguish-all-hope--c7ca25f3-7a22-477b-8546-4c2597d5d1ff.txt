@@ -1,0 +1,7 @@
+name: Extinguish All Hope
+oracle_id: c7ca25f3-7a22-477b-8546-4c2597d5d1ff
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all nonenchantment creatures.

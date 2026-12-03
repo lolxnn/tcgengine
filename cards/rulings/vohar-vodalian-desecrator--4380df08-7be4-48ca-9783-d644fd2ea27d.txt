@@ -1,0 +1,5 @@
+name: Vohar, Vodalian Desecrator
+oracle_id: 4380df08-7be4-48ca-9783-d644fd2ea27d
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): You must pay all costs and follow all normal timing rules for cards cast with Vohar, Vodalian Desecrator's last ability.

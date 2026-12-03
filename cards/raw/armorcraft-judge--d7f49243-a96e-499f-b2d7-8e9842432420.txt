@@ -1,0 +1,8 @@
+name: Armorcraft Judge
+oracle_id: d7f49243-a96e-499f-b2d7-8e9842432420
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Artificer
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, draw a card for each creature you control with a +1/+1 counter on it.

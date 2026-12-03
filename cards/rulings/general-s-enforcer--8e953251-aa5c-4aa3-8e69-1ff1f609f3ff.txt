@@ -1,0 +1,6 @@
+name: General's Enforcer
+oracle_id: 8e953251-aa5c-4aa3-8e69-1ff1f609f3ff
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a legendary Human you control may become lethal if General's Enforcer leaves the battlefield during that turn.
+- 2020-04-17 (wotc): Only creatures are Humans. Planeswalkers such as Lukka and Narset who represent human characters aren't affected by General's Enforcer.

@@ -1,0 +1,8 @@
+name: Primal Might
+oracle_id: 58d7b8b3-ac47-4805-8259-4ba8e70d7dc3
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If the creature you control is an illegal target as Primal Might tries to resolve, no creature gets +X/+X. If that creature is a legal target but the creature you don't control isn't, it still gets +X/+X.
+- 2020-06-23 (wotc): If you choose two target creatures and either target is an illegal target as Primal Might tries to resolve, neither creature will deal or be dealt damage.
+- 2020-06-23 (wotc): You can cast Primal Might targeting only the creature you control.
+- 2020-06-23 (wotc): You can cast Primal Might with 0 as the value of X to just have the two target creatures fight.

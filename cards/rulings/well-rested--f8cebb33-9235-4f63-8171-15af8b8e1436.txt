@@ -1,0 +1,5 @@
+name: Well Rested
+oracle_id: f8cebb33-9235-4f63-8171-15af8b8e1436
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If the ability granted by Well Rested triggers in an untap step, it goes onto the stack at the beginning of the next step (usually the upkeep).

@@ -1,0 +1,8 @@
+(card "Good-Fortune Unicorn"
+  (oracle-id "1e0cdff3-3ec5-41fc-8053-f072bae156b3")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes unicorn)
+  (pt 2 2)
+  ; Whenever another creature you control enters, put a +1/+1 counter on that creature.
+  (triggered (enters x (and creature other (controlled-by you))) (put-counters x +1/+1 1)))

@@ -1,0 +1,6 @@
+name: Hunting Velociraptor
+oracle_id: bca33fb6-cd37-4259-8c0b-7a4675754a00
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Prowl compares the creature types of the spell with the creature types of the creatures that dealt combat damage to players this turn. For example, this means that normally, if you control Hunting Velociraptor, you can cast Grim Giganotosaurus for its prowl cost only if a Dinosaur dealt combat damage to a player, but if an effect causes the spell to have other creature types, the prowl ability is also satisfied by a creature with those additional types having dealt combat damage to a player.
+- 2023-11-10 (wotc): You can cast a spell for its prowl cost any time in a turn after a creature you control of a matching type has dealt combat damage to a player. It doesn't matter if that player left the game, if that creature left the battlefield or left your control, or if that creature no longer has a matching type.

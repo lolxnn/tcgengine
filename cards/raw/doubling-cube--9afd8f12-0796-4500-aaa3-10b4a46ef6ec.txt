@@ -1,0 +1,8 @@
+name: Doubling Cube
+oracle_id: 9afd8f12-0796-4500-aaa3-10b4a46ef6ec
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {3}, {T}: Double the amount of each type of unspent mana you have.
+keywords: Double

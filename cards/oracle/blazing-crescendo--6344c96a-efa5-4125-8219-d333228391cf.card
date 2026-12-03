@@ -1,0 +1,11 @@
+(card "Blazing Crescendo"
+  (oracle-id "6344c96a-efa5-4125-8219-d333228391cf")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gets +3/+1 until end of turn.
+  ; Exile the top card of your library. Until the end of your next turn, you may play that card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 1)))
+    (as e (exile (top-of-library you 1)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

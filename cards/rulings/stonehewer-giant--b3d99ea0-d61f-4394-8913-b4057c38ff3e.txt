@@ -1,0 +1,6 @@
+name: Stonehewer Giant
+oracle_id: b3d99ea0-d61f-4394-8913-b4057c38ff3e
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): If there is no legal creature for you to attach the Equipment to, it remains on the battlefield unattached.
+- 2020-08-07 (wotc): Stonehewer Giant's ability doesn't target a creature. However, the creature must be able to be legally equipped by the Equipment. For example, you could attach the Equipment to a creature with shroud, but not to one with protection from artifacts.

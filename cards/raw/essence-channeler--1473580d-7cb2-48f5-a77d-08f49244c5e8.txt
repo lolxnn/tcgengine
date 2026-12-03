@@ -1,0 +1,10 @@
+name: Essence Channeler
+oracle_id: 1473580d-7cb2-48f5-a77d-08f49244c5e8
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Bat Cleric
+power/toughness: 2/1
+oracle_text:
+  As long as you've lost life this turn, this creature has flying and vigilance.
+  Whenever you gain life, put a +1/+1 counter on this creature.
+  When this creature dies, put its counters on target creature you control.

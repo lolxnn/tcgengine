@@ -1,0 +1,12 @@
+name: Smothering Abomination
+oracle_id: c3db28e5-6162-4642-a1c9-a7ace0737950
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Eldrazi
+power/toughness: 4/3
+oracle_text:
+  Devoid (This card has no color.)
+  Flying
+  At the beginning of your upkeep, sacrifice a creature.
+  Whenever you sacrifice a creature, draw a card.
+keywords: Flying, Devoid

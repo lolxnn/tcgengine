@@ -1,0 +1,9 @@
+name: Command Bridge
+oracle_id: 87c8e1ed-258a-4a89-bcc6-211405e49692
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, sacrifice it unless you tap an untapped permanent you control.
+  {T}: Add one mana of any color.

@@ -1,0 +1,12 @@
+name: Summon: Ixion
+oracle_id: 1ccb8122-9135-4b8d-b1d1-18997fd7e9d2
+layout: saga
+mana_cost: {2}{W}
+type_line: Enchantment Creature — Saga Unicorn
+power/toughness: 3/3
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Aerospark — Exile target creature an opponent controls until this Saga leaves the battlefield.
+  II, III — Put a +1/+1 counter on each of up to two target creatures you control. You gain 2 life.
+  First strike
+keywords: First strike

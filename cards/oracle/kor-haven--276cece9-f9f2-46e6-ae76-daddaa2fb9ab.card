@@ -1,0 +1,10 @@
+(card "Kor Haven"
+  (oracle-id "276cece9-f9f2-46e6-ae76-daddaa2fb9ab")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}{W}, {T}: Prevent all combat damage that would be dealt by target attacking creature this turn.
+  (activated (cost {1}{W} (tap))
+    (target t (permanents (and creature attacking)))
+    (effect :end-of-turn (prevent (dealt-damage :source (_ (is t)) :combat)))))

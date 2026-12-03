@@ -1,0 +1,28 @@
+(card "The Spear of Leonidas"
+  (oracle-id "dac3a263-cc02-446a-88ec-882a21096b6c")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, choose one —
+  ; • Bull Rush — It gains double strike until end of turn.
+  ; • Summon — Create Phobos, a legendary 3/2 red Horse creature token.
+  ; • Revelation — Discard two cards, then draw two cards.
+  (triggered (attacks x (is (enchanted)))
+    (choose-one (mode (effect :end-of-turn (affect x (add-ability (keyword double-strike)))))
+      (mode
+        (create-tokens 1
+          (token "Phobos"
+            (supertypes legendary)
+            (types creature)
+            (subtypes horse)
+            (colors red)
+            (pt 3 2))))
+      (mode
+        (choose ds (cards-in you hand) :by you :count 2 :hidden)
+        (discard ds)
+        (draw you 2))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

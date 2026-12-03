@@ -1,0 +1,5 @@
+name: Glorious Sunrise
+oracle_id: 844c1024-db80-4287-9770-3b10e53d0fc8
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Glorious Sunrise's third mode may be chosen even if you don't control any creatures with power 3 or greater as the ability goes on the stack. If you control a creature with power 3 or greater when it resolves, you will draw a card. If not, it will do nothing as it resolves.

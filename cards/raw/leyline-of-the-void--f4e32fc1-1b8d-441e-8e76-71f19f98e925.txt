@@ -1,0 +1,8 @@
+name: Leyline of the Void
+oracle_id: f4e32fc1-1b8d-441e-8e76-71f19f98e925
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  If this card is in your opening hand, you may begin the game with it on the battlefield.
+  If a card would be put into an opponent's graveyard from anywhere, exile it instead.

@@ -1,0 +1,11 @@
+name: Selfless Safewright
+oracle_id: ce19b337-9266-471d-bec3-49eb7f0e62ac
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 4/2
+oracle_text:
+  Flash
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  When this creature enters, choose a creature type. Other permanents you control of that type gain hexproof and indestructible until end of turn.
+keywords: Flash, Convoke

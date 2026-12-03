@@ -1,0 +1,16 @@
+(card "Svyelun of Sea and Sky"
+  (oracle-id "872bebff-720d-459b-8f86-fb9129a8d1fb")
+  (cost {1}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk god)
+  (pt 3 4)
+  ; Svyelun has indestructible as long as you control at least two other Merfolk.
+  (static :if (>= (count (permanents (and (subtype merfolk) other (controlled-by you)))) 2)
+    (affect this (add-ability (keyword indestructible))))
+  ; Whenever Svyelun attacks, draw a card.
+  (triggered (attacks _ (is this)) (draw you 1))
+  ; Other Merfolk you control have ward {1}. (Whenever another Merfolk you control becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  (static
+    (affect (permanents (and (subtype merfolk) other (controlled-by you)))
+      (add-ability (keyword ward {1})))))

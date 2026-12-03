@@ -1,0 +1,45 @@
+(card "Vorinclex"
+  (oracle-id "166e5680-b8cf-47da-bcae-3591367c5fb4")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 6 6)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; When Vorinclex enters, search your library for up to two Forest cards, reveal them, put them into your hand, then shuffle.
+  ; (Any card with the Forest land type: ruling.)
+  (triggered (enters _ (is this))
+    (search c you library (subtype forest) 2)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; {6}{G}{G}: Exile Vorinclex, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+  (activated (cost {6}{G}{G}) :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed :under owner))
+  (back-face "The Grand Evolution"
+    (types enchantment)
+    (subtypes saga)
+    (colors green)
+    ; (As this Saga enters and after your draw step, add a lore counter.)
+    ; I — Mill ten cards. Put up to two creature cards from among the milled cards onto the battlefield.
+    (chapter 1 (as m (mill you 10))
+      (choose cs (milled-cards m creature) :by you :up-to 2)
+      (move cs :to battlefield))
+    ; II — Distribute seven +1/+1 counters among any number of target creatures you control.
+    ; (Each target gets at least one, 601.2d; the shares of illegal targets are lost: ruling.)
+    (chapter 2 (target ts (permanents (and creature (controlled-by you))) :any-number :divide 7)
+      (together (for-each t ts (put-counters t +1/+1 (share ts t)))))
+    ; III — Until end of turn, creatures you control gain "{1}: This creature fights target creature you don't control." Exile this Saga, then return it to the battlefield (front face up).
+    ; (The creatures are fixed as it resolves, 611.2c: ruling. Returned under the control of the
+    ; player who puts it there, 110.2a, front face up, 712.11.)
+    (chapter 3
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you)))
+          (add-ability (activated (cost {1})
+              (target t (permanents (and creature (not (controlled-by you)))))
+              (fight this t)))))
+      (as e (exile this))
+      (move e :to battlefield))))

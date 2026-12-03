@@ -1,0 +1,14 @@
+(card "Herald of Eternal Dawn"
+  (oracle-id "4080f7e3-06d3-4d3d-9929-4e826cb66713")
+  (cost {4}{W}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 6 6)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; You can't lose the game and your opponents can't win the game.
+  (static
+    (forbid (loses-game you))
+    (forbid (wins-game (opponents)))))

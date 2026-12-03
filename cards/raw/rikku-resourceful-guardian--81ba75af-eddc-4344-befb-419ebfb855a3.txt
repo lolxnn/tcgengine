@@ -1,0 +1,10 @@
+name: Rikku, Resourceful Guardian
+oracle_id: 81ba75af-eddc-4344-befb-419ebfb855a3
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/3
+oracle_text:
+  Whenever you put one or more counters on a creature, until end of turn, that creature can't be blocked by creatures your opponents control.
+  Steal — {1}, {T}: Move a counter from target creature an opponent controls onto target creature you control. Activate only as a sorcery.
+keywords: Steal

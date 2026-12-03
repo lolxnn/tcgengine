@@ -1,0 +1,9 @@
+name: Neyali, Suns' Vanguard
+oracle_id: 4012b400-7dcd-43d6-8806-39a3cb743d8f
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Human Rebel
+power/toughness: 3/3
+oracle_text:
+  Attacking tokens you control have double strike.
+  Whenever one or more tokens you control attack a player, exile the top card of your library. During any turn you attacked with a token, you may play that card.

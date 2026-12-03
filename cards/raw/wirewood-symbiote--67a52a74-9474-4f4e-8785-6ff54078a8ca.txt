@@ -1,0 +1,8 @@
+name: Wirewood Symbiote
+oracle_id: 67a52a74-9474-4f4e-8785-6ff54078a8ca
+layout: normal
+mana_cost: {G}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn.

@@ -1,0 +1,6 @@
+name: Stone of Erech
+oracle_id: 73dad679-1edb-41c9-9d43-56dc93c3e9fe
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Because creatures controlled by opponents aren't being put into a graveyard, any "when [this creature] dies" triggered abilities those creatures have won't trigger.
+- 2023-06-16 (wotc): If the target is not legal as Stone of Erech's activated ability tries to resolve, the ability is removed from the stack. You won't draw a card.

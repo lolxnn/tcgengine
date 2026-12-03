@@ -1,0 +1,19 @@
+(card "Demonic Junker"
+  (oracle-id "88075828-a76e-412d-b738-182f50e3a133")
+  (cost {6}{B})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 3)
+  ; Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)
+  (keyword affinity artifact)
+  ; When this Vehicle enters, for each player, destroy up to one target creature that player controls. If a creature you controlled was destroyed this way, put two +1/+1 counters on this Vehicle.
+  (triggered (enters _ (is this))
+    (target ts creature-permanent :up-to (count (players)) :one-each controller)
+    (as d (destroy ts))
+    ; (Once, however many: the targets as they last existed, those destroyed being in d.)
+    (if (> (sum-over t ts
+          (count (when (was t (controlled-by you)) (objects any (and (is d) (is (new-object t)))))))
+        0)
+      (put-counters this +1/+1 2)))
+  ; Crew 2
+  (keyword crew 2))

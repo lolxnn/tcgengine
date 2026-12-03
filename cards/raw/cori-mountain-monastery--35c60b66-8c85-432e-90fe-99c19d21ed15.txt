@@ -1,0 +1,9 @@
+name: Cori Mountain Monastery
+oracle_id: 35c60b66-8c85-432e-90fe-99c19d21ed15
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control a Plains or an Island.
+  {T}: Add {R}.
+  {3}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.

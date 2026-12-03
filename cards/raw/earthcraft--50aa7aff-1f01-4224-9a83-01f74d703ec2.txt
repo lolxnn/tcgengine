@@ -1,0 +1,7 @@
+name: Earthcraft
+oracle_id: 50aa7aff-1f01-4224-9a83-01f74d703ec2
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Tap an untapped creature you control: Untap target basic land.

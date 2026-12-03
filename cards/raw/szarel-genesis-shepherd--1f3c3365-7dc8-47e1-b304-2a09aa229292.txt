@@ -1,0 +1,11 @@
+name: Szarel, Genesis Shepherd
+oracle_id: 1f3c3365-7dc8-47e1-b304-2a09aa229292
+layout: normal
+mana_cost: {2}{B}{R}{G}
+type_line: Legendary Creature — Insect Druid
+power/toughness: 2/5
+oracle_text:
+  Flying
+  You may play lands from your graveyard.
+  Whenever you sacrifice another nontoken permanent during your turn, put a number of +1/+1 counters equal to Szarel's power on up to one other target creature.
+keywords: Flying

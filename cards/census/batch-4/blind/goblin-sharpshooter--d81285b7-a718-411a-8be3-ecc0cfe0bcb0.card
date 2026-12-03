@@ -1,0 +1,14 @@
+(card "Goblin Sharpshooter"
+  (oracle-id "d81285b7-a718-411a-8be3-ecc0cfe0bcb0")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps _ (is this) :untap-step)))
+  ; Whenever a creature dies, untap this creature.
+  (triggered (dies _ creature) (untap this))
+  ; {T}: This creature deals 1 damage to any target.
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t)))

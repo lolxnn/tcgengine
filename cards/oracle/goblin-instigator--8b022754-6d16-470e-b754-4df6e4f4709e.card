@@ -1,0 +1,9 @@
+(card "Goblin Instigator"
+  (oracle-id "8b022754-6d16-470e-b754-4df6e4f4709e")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 1 1)
+  ; When this creature enters, create a 1/1 red Goblin creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

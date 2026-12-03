@@ -1,0 +1,9 @@
+name: Kefka, Dancing Mad
+oracle_id: fe5690d3-547b-4ce9-8e94-77fdc0e9c5c6
+layout: normal
+mana_cost: {5}{B}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 6/6
+oracle_text:
+  During your turn, Kefka has indestructible.
+  At the beginning of your end step, exile a card at random from each opponent's graveyard. You may cast any number of spells from among cards exiled this way without paying their mana costs. Then each player who owns a spell you cast this way loses life equal to its mana value.

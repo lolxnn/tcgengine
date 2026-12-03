@@ -1,0 +1,16 @@
+(card "Smothering Abomination"
+  (oracle-id "c3db28e5-6162-4642-a1c9-a7ace0737950")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 4 3)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, sacrifice a creature.
+  (triggered (step-begins upkeep :of you)
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice c))
+  ; Whenever you sacrifice a creature, draw a card.
+  (triggered (sacrificed _ (and creature (controlled-by you))) (draw you 1)))

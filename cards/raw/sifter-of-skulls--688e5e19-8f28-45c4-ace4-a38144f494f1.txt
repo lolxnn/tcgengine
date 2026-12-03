@@ -1,0 +1,10 @@
+name: Sifter of Skulls
+oracle_id: 688e5e19-8f28-45c4-ace4-a38144f494f1
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Eldrazi
+power/toughness: 4/3
+oracle_text:
+  Devoid (This card has no color.)
+  Whenever another nontoken creature you control dies, create a 1/1 colorless Eldrazi Scion creature token. It has "Sacrifice this token: Add {C}." ({C} represents colorless mana.)
+keywords: Devoid

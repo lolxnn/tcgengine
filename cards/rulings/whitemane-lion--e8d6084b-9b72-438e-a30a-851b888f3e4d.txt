@@ -1,0 +1,6 @@
+name: Whitemane Lion
+oracle_id: e8d6084b-9b72-438e-a30a-851b888f3e4d
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Whitemane Lion's ability doesn't target any creature, therefore no player may take actions between the time you choose the creature to return and the time you return it.
+- 2022-12-08 (wotc): You may return Whitemane Lion itself to its owner's hand as its triggered ability resolves. If you don't control any other creature, you must return it.

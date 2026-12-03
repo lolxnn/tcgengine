@@ -1,0 +1,10 @@
+name: Rampaging Brontodon
+oracle_id: bfea2229-a1ca-40c1-aaad-5f97add3f079
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 7/7
+oracle_text:
+  Trample
+  Whenever this creature attacks, it gets +1/+1 until end of turn for each land you control.
+keywords: Trample

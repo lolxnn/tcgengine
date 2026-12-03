@@ -1,0 +1,9 @@
+(card "Fanatic of Mogis"
+  (oracle-id "f19d06af-6caf-41d8-8d0a-d5d50bd67900")
+  (cost {3}{R})
+  (types creature)
+  (subtypes minotaur shaman)
+  (pt 4 2)
+  ; When this creature enters, it deals damage to each opponent equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)
+  (triggered (enters _ (is this))
+    (together (for-each q (opponents) (damage this (devotion you red) q)))))

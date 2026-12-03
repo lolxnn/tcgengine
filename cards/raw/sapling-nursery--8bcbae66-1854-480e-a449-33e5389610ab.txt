@@ -1,0 +1,10 @@
+name: Sapling Nursery
+oracle_id: 8bcbae66-1854-480e-a449-33e5389610ab
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Affinity for Forests (This spell costs {1} less to cast for each Forest you control.)
+  Landfall — Whenever a land you control enters, create a 3/4 green Treefolk creature token with reach.
+  {1}{G}, Exile this enchantment: Treefolk and Forests you control gain indestructible until end of turn.
+keywords: Affinity, Landfall

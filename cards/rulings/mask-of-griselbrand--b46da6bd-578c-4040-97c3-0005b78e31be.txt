@@ -1,0 +1,6 @@
+name: Mask of Griselbrand
+oracle_id: b46da6bd-578c-4040-97c3-0005b78e31be
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Use the equipped creature's power as it last existed on the battlefield to determine the value of X.
+- 2021-09-24 (wotc): You must pay exactly X life or nothing. You can't pay less life to draw fewer cards.

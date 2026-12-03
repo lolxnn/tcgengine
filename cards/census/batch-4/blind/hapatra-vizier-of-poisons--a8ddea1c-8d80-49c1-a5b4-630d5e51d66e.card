@@ -1,0 +1,16 @@
+(card "Hapatra, Vizier of Poisons"
+  (oracle-id "a8ddea1c-8d80-49c1-a5b4-630d5e51d66e")
+  (cost {B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Whenever Hapatra deals combat damage to a player, you may put a -1/-1 counter on target creature.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (target t creature-permanent)
+    (may :by you (put-counters t -1/-1 1)))
+  ; Whenever you put one or more -1/-1 counters on a creature, create a 1/1 green Snake creature token with deathtouch.
+  ; (Once for each creature given counters at once: ruling.)
+  (triggered (counters-put _ creature :by you :kind -1/-1)
+    (create-tokens 1
+      (token "Snake" (types creature) (subtypes snake) (colors green) (pt 1 1) (keyword deathtouch)))))

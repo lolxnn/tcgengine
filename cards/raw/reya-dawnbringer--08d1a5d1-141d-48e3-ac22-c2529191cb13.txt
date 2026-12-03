@@ -1,0 +1,10 @@
+name: Reya Dawnbringer
+oracle_id: 08d1a5d1-141d-48e3-ac22-c2529191cb13
+layout: normal
+mana_cost: {6}{W}{W}{W}
+type_line: Legendary Creature — Angel
+power/toughness: 4/6
+oracle_text:
+  Flying
+  At the beginning of your upkeep, you may return target creature card from your graveyard to the battlefield.
+keywords: Flying

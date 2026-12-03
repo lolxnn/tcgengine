@@ -1,0 +1,16 @@
+(card "Treebeard, Gracious Host"
+  (oracle-id "83860749-1603-46e9-9065-e98001244193")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk)
+  (pt 0 5)
+  ; Trample, ward {2}
+  (keyword trample)
+  (keyword ward {2})
+  ; When Treebeard enters, create two Food tokens.
+  (triggered (enters _ (is this)) (create-food 2))
+  ; Whenever you gain life, put that many +1/+1 counters on target Halfling or Treefolk.
+  (triggered (gains-life you :amount n)
+    (target t (permanents (or (subtype halfling) (subtype treefolk))))
+    (put-counters t +1/+1 n)))

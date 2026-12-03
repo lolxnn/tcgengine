@@ -1,0 +1,15 @@
+(card "The Sound of Drums"
+  (oracle-id "0afcc646-cb34-4c0e-b3f5-4115ad4faa8e")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature is goaded.
+  (static (affect (enchanted) (goaded you)))
+  ; If enchanted creature would deal combat damage to a permanent or player, it deals double that damage instead.
+  (static
+    (replace (dealt-damage :source (_ (is (enchanted))) :combat :amount n)
+      (modify (amount (* 2 n)))))
+  ; {2}{R}: Return this card from your graveyard to your hand.
+  (activated (cost {2}{R}) :zone graveyard (move this :to hand)))

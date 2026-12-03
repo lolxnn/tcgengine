@@ -1,0 +1,13 @@
+(card "Heliod's Pilgrim"
+  (oracle-id "0fe01c7d-f435-44c1-82f1-0ec2c47d4704")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 2)
+  ; When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (subtype aura) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

@@ -1,0 +1,15 @@
+(card "Jenova, Ancient Calamity"
+  (oracle-id "9370f6bf-d6a0-4c5b-828f-7229f563cc07")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes alien)
+  (pt 1 5)
+  ; At the beginning of combat on your turn, put a number of +1/+1 counters equal to Jenova's power on up to one other target creature. That creature becomes a Mutant in addition to its other types.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature other)) :up-to 1)
+    (put-counters t +1/+1 (power this))
+    (effect :forever (affect t (add-subtypes mutant))))
+  ; Whenever a Mutant you control dies during your turn, you draw cards equal to its power.
+  (triggered (dies x (and (subtype mutant) (controlled-by you))) :if (your-turn)
+    (draw you (power x))))

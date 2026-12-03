@@ -1,0 +1,6 @@
+name: Goblin Chirurgeon
+oracle_id: ea55db87-a5c3-49f7-b968-77510cdeb469
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can sacrifice itself.
+- 2007-09-16 (wotc): Can also regenerate itself. If it sacrifices itself in an attempt to regenerate itself, the ability won’t resolve for having an illegal target.

@@ -1,0 +1,7 @@
+name: Prosperity
+oracle_id: c586312d-d04a-4bfb-bbb2-b41186ca178e
+layout: normal
+mana_cost: {X}{U}
+type_line: Sorcery
+oracle_text:
+  Each player draws X cards.

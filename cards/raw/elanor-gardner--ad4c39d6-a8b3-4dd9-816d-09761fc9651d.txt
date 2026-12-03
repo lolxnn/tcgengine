@@ -1,0 +1,10 @@
+name: Elanor Gardner
+oracle_id: ad4c39d6-a8b3-4dd9-816d-09761fc9651d
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Creature — Halfling Scout
+power/toughness: 2/4
+oracle_text:
+  When Elanor enters, create a Food token.
+  At the beginning of your end step, if you sacrificed a Food this turn, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+keywords: Food

@@ -1,0 +1,5 @@
+name: Orb of Dragonkind
+oracle_id: d9c36ed5-629c-4709-bff5-2f10fcde608a
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): A Dragon card is a card with the creature type Dragon in its type line. Similarly, a creature on the battlefield is a Dragon if it has the Dragon creature type. A card that has “Dragon” in the name (such as Orb of Dragonkind) isn't a Dragon card unless it also has the Dragon creature type.

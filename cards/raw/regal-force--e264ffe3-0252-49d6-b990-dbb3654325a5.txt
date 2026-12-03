@@ -1,0 +1,8 @@
+name: Regal Force
+oracle_id: e264ffe3-0252-49d6-b990-dbb3654325a5
+layout: normal
+mana_cost: {4}{G}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, draw a card for each green creature you control.

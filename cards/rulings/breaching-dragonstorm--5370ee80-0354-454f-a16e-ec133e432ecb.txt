@@ -1,0 +1,7 @@
+name: Breaching Dragonstorm
+oracle_id: 5370ee80-0354-454f-a16e-ec133e432ecb
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2025-04-04 (wotc): If you choose to cast the exiled card, you do so while Breaching Dragonstorm’s first ability is resolving and still on the stack. You can’t wait to cast it later in the turn. Timing restrictions based on the card’s type are ignored.
+- 2025-04-04 (wotc): Since you are using an alternative cost to cast the spell, you can’t pay any other alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.

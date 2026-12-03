@@ -1,0 +1,14 @@
+name: Storm of Saruman
+oracle_id: cf5f4860-e805-46a3-9352-a2c583e33403
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Any choices made when the spell resolves won't have been made yet when it's copied. Any such choices will be made separately when the copy resolves.
+- 2023-06-16 (wotc): If a permanent spell is copied, it's put onto the battlefield as a token as the spell resolves rather than putting the copy of the spell onto the battlefield. The rules that apply to a permanent spell becoming a permanent apply to a copy of a spell becoming a token.
+- 2023-06-16 (wotc): If the spell has damage divided as it was put onto the stack, the division can't be changed, although the targets receiving that damage still can. The same is true of spells that distribute counters.
+- 2023-06-16 (wotc): If the spell that's copied has an X whose value was determined as it was cast, the copy has the same value of X.
+- 2023-06-16 (wotc): If the spell that's copied is modal (that is, it says "Choose one —" or the like), the copy will have the same mode or modes. You can't choose different ones.
+- 2023-06-16 (wotc): Spells that were cast before Storm of Saruman count. If Storm of Saruman was the first spell you cast this turn, the next spell you cast this turn is your second spell.
+- 2023-06-16 (wotc): The copy is created on the stack, so it's not "cast." Creating the copy won't cause abilities that trigger when a player casts a spell to trigger.
+- 2023-06-16 (wotc): The copy will have the same targets as the spell it's copying unless you choose new ones. You may change any number of the targets, including all of them or none of them. If the spell is a permanent spell with targets, such as an Aura, you may also choose a new target for that spell. The new targets must be legal. If, for any target, you can't choose a new legal target, then it remains unchanged (even if the current target is illegal).
+- 2023-06-16 (wotc): The token that a resolving copy of a permanent spell becomes isn't said to have been "created" and won't interact with abilities that care about tokens being created, such as that of Rosie Cotton of South Lane.
+- 2023-06-16 (wotc): You can't choose to pay any additional costs for a copied spell. However, effects based on any additional costs that were paid for the original spell are copied as though those same costs were paid for the copy too.

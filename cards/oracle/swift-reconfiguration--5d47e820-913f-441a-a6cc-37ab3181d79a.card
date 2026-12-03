@@ -1,0 +1,12 @@
+(card "Swift Reconfiguration"
+  (oracle-id "5d47e820-913f-441a-a6cc-37ab3181d79a")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature or Vehicle
+  (enchant (or creature (subtype vehicle)))
+  ; Enchanted permanent is a Vehicle artifact with crew 5 and it loses all other card types. (It's not a creature unless it's crewed.)
+  (static
+    (affect (enchanted) (set-types artifact) (set-subtypes vehicle) (add-ability (keyword crew 5)))))

@@ -1,0 +1,6 @@
+name: Winter Orb
+oracle_id: 1dcbd583-3388-4b34-a7cd-131648aa6abd
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): All permanents untap during a player’s untap step at once. If Winter Orb is tapped as your untap step begins, your lands will all untap.
+- 2016-06-08 (wotc): You can’t tap Winter Orb just because you want to. Another ability, such as that of Glare of Subdual, must instruct or allow you to do so.

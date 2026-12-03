@@ -1,0 +1,6 @@
+name: Svyelun of Sea and Sky
+oracle_id: 872bebff-720d-459b-8f86-fb9129a8d1fb
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Damage dealt to creatures remains on those creatures until the cleanup step or until an effect removes that damage. If you control Svyelun of Sea and Sky with at least 4 damage and two other Merfolk and one of those Merfolk leaves the battlefield (or stops being a Merfolk), Svyelun will be destroyed.
+- 2021-06-18 (wotc): If a player casts a spell that targets multiple permanents their opponent controls with ward, each of those ward abilities will trigger. If that player doesn't pay for all of them, the spell will be countered.

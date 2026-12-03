@@ -1,0 +1,16 @@
+Bloomvine Regent // Claim Territory	layout/omen	721	Claim Territory is a Sorcery — Omen (also shuffle this card).
+Gisa, the Hellraiser	prose/commits-a-crime	700.13	Whenever you commit a crime, create two tapped 2/2 blue and black Zombie Rogue creature tokens.
+Doubling Cube	NEW:prose/double-unspent-mana	106.4	{3}, {T}: Double the amount of each type of unspent mana you have.
+Monstrous Rage	prose/role-token-uniqueness	303.7a	Create a Monster Role token attached to it.
+Meathook Massacre II	prose/finality-counters	122.1h	Return that card to the battlefield under your control with a finality counter on it.
+Winter Orb	prose/untap-step-limit	502.3	As long as this artifact is untapped, players can't untap more than one land during their untap steps.
+Champions from Beyond	prose/batch-trigger-objects	603.2c	Full Party — Whenever you attack with eight or more creatures, those creatures get +4/+4 until end of turn.
+Chandra, Awakened Inferno	prose/loyalty-minus-x	606.4	−X: Chandra deals X damage to target creature or planeswalker.
+Dalkovan Encampment	prose/batch-pattern-in-delayed	603.2c, 603.7b	Whenever you attack this turn, create two 1/1 red Warrior creature tokens that are tapped and attacking.
+Jeweled Amulet	prose/noted-information	607.2e	Note the type of mana spent to pay this activation cost.
+Jeweled Amulet	NEW:prose/mana-spent-on-activation	602.2b, 601.2h	Note the type of mana spent to pay this activation cost.
+Jeweled Amulet	NEW:prose/add-mana-of-stored-type	106.1b	Add one mana of this artifact's last noted type.
+Rule of Law	prose/cast-limit-each-turn	101.2, 601.3	Each player can't cast more than one spell each turn.
+Titan's Presence	prose/reveal-card-cost	601.2b	As an additional cost to cast this spell, reveal a colorless creature card from your hand.
+Transmutation Font	prose/chosen-objects-with-different-values	601.2c, 701.23	Sacrifice three artifact tokens with different names.
+Yedora, Grave Gardener	prose/put-onto-battlefield-face-down-with-characteristics	708.2, 708.3	You may return it to the battlefield face down under its owner's control. It's a Forest land.

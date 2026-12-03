@@ -1,0 +1,6 @@
+name: Etchings of the Chosen
+oracle_id: 0114f97f-b196-4af1-90aa-eba164cb8f22
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): The last ability of Etchings of the Chosen can target any creature you control, not just one of the chosen type.
+- 2019-06-14 (wotc): You must choose an existing creature type, such as Sliver or Warrior. Card types such as artifact, and supertypes such as legendary or snow, can't be chosen.

@@ -1,0 +1,7 @@
+name: Count on Luck
+oracle_id: 73ad7bcd-4ffc-442c-b6b5-d935b9ccaaaf
+layout: normal
+mana_cost: {R}{R}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, exile the top card of your library. You may play that card this turn.

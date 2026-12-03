@@ -11,6 +11,9 @@ abilities/curses/CursesTest.java::testCurseOfExhaustion4
 abilities/enters/AetherFigmentTest.java::testEnteringWithCounters
 abilities/enters/BanisherPriestTest.java::testBanisherPriestToken
 abilities/enters/BloodMoonTest.java::testBloodMoonFlagstonesOfTrokair
+abilities/enters/MasterBiomancerTest.java::testCreatureGetsCounters
+abilities/enters/MasterBiomancerTest.java::testCreatureGetsDoubleCountersFromCorpsejackMenace
+abilities/enters/MasterBiomancerTest.java::testWithProgenitorMimic
 abilities/enters/SearchEntersBattlefieldTest.java::testLandAfterFetchUntapped
 abilities/enters/SepulchralPrimordialTest.java::testETB2Effect
 abilities/enters/SkylineCascadeTest.java::testDoesNotStopUntappedCreatureUntapping
@@ -273,6 +276,7 @@ abilities/oneshot/exile/CelestialPurgeTest.java::testExileWorks
 abilities/oneshot/exile/FiendHunterTest.java::testExileAndReturnWorks
 abilities/oneshot/exile/FiendHunterTest.java::testExileWorks
 abilities/oneshot/exile/OblivionSowerTest.java::testPlayLandsFromExile
+abilities/oneshot/library/ScryTest.java::Scry0_NoScryEvent_NoTriggers
 abilities/oneshot/sacrifice/ProtectionSacrificeTest.java::gethVerdictVersusProtectionFromBlack
 abilities/optional/IdentityThiefTests.java::shouldExileIfAbilityChosen
 abilities/optional/IdentityThiefTests.java::shouldntExileIfAbilityDeclined
@@ -287,6 +291,7 @@ abilities/other/PaupersCageTest.java::test_OpponentHaveFewCards
 abilities/other/PaupersCageTest.java::test_OpponentHaveFewCardsMultipleTurns
 abilities/other/PaupersCageTest.java::test_TooManyCards
 abilities/other/PaupersCageTest.java::test_YouHaveFewCards
+abilities/other/StormTheVaultTest.java::testAttackOnePlayer
 asthough/AlchemistsRefugeTest.java::testCastAsThoughHasFlash
 asthough/AlchemistsRefugeTest.java::testEffectOnlyForOneTurn
 asthough/AlchemistsRefugeTest.java::testNoCastPossibleOnOpponentsTurn
@@ -326,6 +331,7 @@ continuous/AngelOfJubilationTest.java::testAthreosLifePayNotPrevented
 continuous/AngelOfJubilationTest.java::testBoost
 continuous/AngelOfJubilationTest.java::testGriselbrandCantPay
 continuous/AngelOfJubilationTest.java::testNoBoostOnBattlefieldLeave
+continuous/AngelOfJubilationTest.java::testOpponentCantSacrificeCreatureSource
 continuous/BecomesCreatureTargetEffectTest.java::test_BecomeArtifactCreature_LifecraftAwakening_1
 continuous/BecomesCreatureTargetEffectTest.java::test_BecomeArtifactCreature_LifecraftAwakening_2
 continuous/BecomesCreatureTest.java::testChimericMass
@@ -431,7 +437,9 @@ copy/PhyrexianMetamorphTest.java::testHarmonicSliver
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative1
 copy/PhyrexianMetamorphTest.java::testHarmonicSliverNative2
 copy/PhyrexianMetamorphTest.java::testShowAndTell
+copy/ProgenitorMimicTest.java::testDeadbridgeChant
 copy/ReflectionOfKikiJikiTest.java::testTokenNotSacrificedIfNotControlled
+copy/UltronArtificialMalevolenceTest.java::testCopyArtifactCreature
 copy/VesuvaTest.java::testGlimmerpost
 cost/additional/PayXLifeTest.java::testToxicDeluge
 cost/adventure/AdventureCardsTest.java::testCantCastCuriousPairWithMelek
@@ -547,6 +555,7 @@ prevention/SwansOfBrynArgollTest.java::testSwansOfBrynArgollEffect
 protection/ProtectionTest.java::testProtectionFromColoredSpells
 replacement/DamageEffectsTest.java::testDamageIsDoubledWithLifelink
 replacement/DamageEffectsTest.java::testDamageToPlayer
+replacement/DoublingSeasonTest.java::test_Counters_ByPreventEffect
 replacement/DoublingSeasonTest.java::test_Counters_ByTrigger
 replacement/DoublingSeasonTest.java::test_RiteOfReplication_TokensFromController_CanAttack
 replacement/DoublingSeasonTest.java::test_Tokens_ByActivate
@@ -554,6 +563,8 @@ replacement/DoublingSeasonTest.java::test_Tokens_ByPlaneswalkerActivate
 replacement/DryadMilitantTest.java::test_DiesByDamage_MustWork
 replacement/DryadMilitantTest.java::test_DiesByDestroy_MustNotWork
 replacement/DryadMilitantTest.java::test_OnResolve_MustWork
+replacement/LeylineOfTheVoidTest.java::testMorbidAbility
+replacement/LeylineOfTheVoidTest.java::testMorbidAbilityWithAwakeningZoneTokens
 replacement/MistcutterHydraTest.java::testApocalypseHydraNormal3Counters
 replacement/MistcutterHydraTest.java::testHydraNormal3Counters
 replacement/MistcutterHydraTest.java::testHydraReturnsWithZeroCounters
@@ -566,6 +577,7 @@ replacement/RegenerateTest.java::test_Target_Blinked
 replacement/RegenerateTest.java::test_Target_Normal
 replacement/SanctifierEnVecTest.java::testEntersBattlefieldAbility
 replacement/SanctifierEnVecTest.java::testReplacementEffect
+replacement/TorporOrbTest.java::testHushbringer
 replacement/TorporOrbTest.java::testPitDweller
 replacement/TorporOrbTest.java::testWallOfOmens
 replacement/WouldDieExileInsteadTest.java::miseryShadowReplacement
@@ -614,6 +626,7 @@ restriction/ReflectorMageTest.java::testReflectorMageAllowsOwnerToCastCreatureRe
 restriction/ReflectorMageTest.java::testReflectorMageRestrictionEffect
 rules/AttachmentTest.java::testAuraMoveFromGraveyardWithNoAttachableObject
 rules/AttachmentTest.java::testCastAuraIllegalTarget
+rules/CantBeTargetTest.java::testVinesofVastwood
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityCantTriggerSameTurn
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityFizzlesSameTurn
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityRefusedThenTriggers
@@ -752,6 +765,7 @@ single/dka/IncreasingCardsTest.java::testIncreasingDevotion
 single/dka/IncreasingCardsTest.java::testIncreasingVengeance
 single/dka/SeanceTest.java::testCard
 single/dka/SeanceTest.java::testCard1
+single/dka/SecretsOfTheDeadTest.java::testCard
 single/dka/SecretsOfTheDeadTest.java::testCard1
 single/dka/SightlessGhoulTest.java::testUndying
 single/dka/SorinLordOfInnistradTest.java::testCard
@@ -769,6 +783,7 @@ single/dom/SimpleDominariaCards.java::jhoiraCastHistoric
 single/dom/SimpleDominariaCards.java::jhoiraCastNonHistoric
 single/dom/SimpleDominariaCards.java::testCharge
 single/dsk/TheJollyBalloonManTest.java::test_CopyMainSideAbilitiesOnly
+single/dtk/CommuneWithLavaTest.java::test_MayPlayUntilEndOfYourNextTurn
 single/dtk/LivingLoreTest.java::testCastSpell
 single/dtk/LivingLoreTest.java::testCountersAdded
 single/ecl/TasterOfWaresTest.java::testBasic
@@ -839,6 +854,7 @@ single/hob/AzogMoriasRuinTest.java::test_OpponentCreature_OpponentAmasses
 single/hob/AzogMoriasRuinTest.java::test_OwnCreature_YouAmassAndDraw
 single/hob/AzogMoriasRuinTest.java::test_PowerAsItLastExisted
 single/hou/ChampionOfWitsTest.java::testEternalize
+single/hou/HourOfRevelationTest.java::testCountAllPlayers
 single/ice/OathOfLimDulTest.java::test_1Sacrifice1Discard_NoOther
 single/ice/OathOfLimDulTest.java::test_3Discard
 single/ice/OathOfLimDulTest.java::test_3Sacrifice
@@ -1032,6 +1048,7 @@ single/mh3/ThiefOfExistenceTest.java::test_NoTarget_NoAddedTrigger
 single/mh3/ThiefOfExistenceTest.java::test_Target_AddedTrigger
 single/mh3/UlamogTheDefilerTest.java::test_Annihilator2_FromFreshlyExiled
 single/mh3/UlamogTheDefilerTest.java::test_Annihilator2_FromOldExiled
+single/mh3/UlamogTheDefilerTest.java::test_Annihilator4_Change_FromCounterLater
 single/mh3/UlamogTheDefilerTest.java::test_OnlyLandsExiled
 single/mir/BindingAgonyTest.java::test_NonCombat_NoTrigger
 single/mir/CinderCloudTest.java::testDamageWhenWhiteCreatureDies
@@ -1067,6 +1084,7 @@ single/mom/GhaltaAndMavrenTest.java::test_vanguard_and_ghalta_attack_dinosaur
 single/mom/GhaltaAndMavrenTest.java::test_vanguard_and_ghalta_attack_vampire
 single/mom/GhaltaAndMavrenTest.java::test_vanguard_attack_alone_dinosaur
 single/mom/GhaltaAndMavrenTest.java::test_varied_attackers_dinosaur
+single/mom/JinGitaxiasTest.java::test_SimplePlay
 single/mrd/ChaliceOfTheVoidTest.java::testCantBeCounteredByMentalMisstep
 single/mrd/ChaliceOfTheVoidTest.java::testX1CountsFor2CMC
 single/mrd/KembaKhaRegentTest.java::testKembaRemovedInResponse
@@ -1114,6 +1132,7 @@ single/msc/ThorAsgardsAvengerTest.java::test_OtherSourceDealsOneMore_ThorItselfD
 single/msc/UltronUnlimitedTest.java::test_Attack_ConnivesAndPayForRobot
 single/msc/VoraciousBroodTest.java::test_CreatureCardsMilled_ThatManyCounters
 single/msc/VoraciousBroodTest.java::test_OpponentCreatureCardsMilled_NoTrigger
+single/msh/MjolnirHammerOfThorTest.java::testDoubleDamageOnlyFromEquippedCreature
 single/nem/ParallaxWaveTest.java::testFirstAndSecondExileHandlingOfItself
 single/nem/ParallaxWaveTest.java::testFirstExileHandlingOfItself
 single/nph/ArmWithAetherTest.java::testNoncombatDamage
@@ -1190,6 +1209,7 @@ single/roe/CastThroughTimeTest.java::testCastWithDoubleRebound
 single/roe/CastThroughTimeTest.java::testCastWithRebound
 single/roe/CastThroughTimeTest.java::testCastWithoutRebound
 single/roe/CastThroughTimeTest.java::testInAnotherZone
+single/rtr/KarlovOfTheGhostCouncilTest.java::test_GainLifeAddsCounters
 single/shm/FracturingGustTest.java::testWithIndestructible
 single/shm/FracturingGustTest.java::testWithRestInPeace
 single/shm/GhastlordOfFugueTest.java::test_EmptyHand_NothingToChoose
@@ -1214,6 +1234,7 @@ single/soi/PrizedAmalgamTest.java::testReanimation
 single/soi/SageOfAncientLoreTest.java::testBackFacePowerToughness
 single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness
 single/soi/TheGitrogMonsterTest.java::hasLandsSacrificeLand
+single/soi/TheGitrogMonsterTest.java::noLandsSacrificeGitrog
 single/soi/TirelessTrackerTest.java::landfallUnderOwnControlTriggers
 single/som/ContagionEngineTest.java::testCountersArePut
 single/som/NimDeathmantleTest.java::test_Basic
@@ -1351,6 +1372,7 @@ triggers/DayOfTheDragonsTest.java::TestTokensAreCreatedAndExiled
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney1
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney2
 triggers/DrawTriggeredTest.java::DaysUndoingTriggeredDrewEventAreRemovedTest
+triggers/DrawTriggeredTest.java::EdricSpymasterOfTrestTest
 triggers/DrawTriggeredTest.java::TwoConsecratedSphinxDifferentPlayers
 triggers/DrawTriggeredTest.java::TwoConsecratedSphinxSamePlayer
 triggers/EnterLeaveBattlefieldExileTargetTest.java::testAngelOfSerenityExile
@@ -1369,6 +1391,7 @@ triggers/JourneyToNowhereTest.java::testTargetGetsExiledAndReturns
 triggers/KardurDoomscourgeAndKithkinMourncallerTest.java::testKDRemovedFromCombatViaRegenerateAbility
 triggers/KardurDoomscourgeAndKithkinMourncallerTest.java::testSuccessfulKDTrigger
 triggers/MelekIzzetParagonTest.java::testCopyZenith
+triggers/OblivionRingTest.java::testExilePlaneswalker
 triggers/OblivionRingTest.java::testFirstTriggeredAbility
 triggers/OblivionRingTest.java::testReturningHangarbackWalker
 triggers/OblivionRingTest.java::testSecondTriggeredAbility
@@ -1382,6 +1405,7 @@ triggers/SpellCastTriggerTest.java::testSunscorchRegent
 triggers/SpellskiteTest.java::testRedirectBolt
 triggers/UlamogTheInfiniteGyreTest.java::testDisabledEffectOnChangeZone
 triggers/UlamogTheInfiniteGyreTest.java::testFaceDownToGraveyard
+triggers/ZadaHedronGrinderTest.java::testTargetsByAI
 triggers/damage/ChandrasPhoenixTest.java::testReturnByInstantSpell
 triggers/damage/DealsCombatDamageTriggerTest.java::noTriggerOtherDealsDamage
 triggers/damage/DealsCombatDamageTriggerTest.java::triggerSourceDealsDamage

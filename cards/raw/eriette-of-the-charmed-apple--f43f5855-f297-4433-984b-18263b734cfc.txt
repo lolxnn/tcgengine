@@ -1,0 +1,9 @@
+name: Eriette of the Charmed Apple
+oracle_id: f43f5855-f297-4433-984b-18263b734cfc
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 2/4
+oracle_text:
+  Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.
+  At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.

@@ -1,0 +1,5 @@
+name: Seeker of Skybreak
+oracle_id: 704723f3-0490-4d96-930a-aacc6d19ba8d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It can use its tap ability to untap itself.

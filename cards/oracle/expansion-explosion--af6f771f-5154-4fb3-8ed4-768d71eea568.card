@@ -1,0 +1,19 @@
+(card "Expansion // Explosion"
+  (oracle-id "af6f771f-5154-4fb3-8ed4-768d71eea568")
+  (half "Expansion"
+    (cost {U/R}{U/R})
+    (types instant)
+    ; Copy target instant or sorcery spell with mana value 4 or less. You may choose new targets for the copy.
+    (spell
+      (target s (spells (and (or instant sorcery) (mana-value <= 4))))
+      (as c (copy-spell s))
+      (choose-new-targets c)))
+  (half "Explosion"
+    (cost {X}{U}{U}{R}{R})
+    (types instant)
+    ; Explosion deals X damage to any target. Target player draws X cards.
+    (spell
+      (target t any-target)
+      (target p (players))
+      (damage this x t)
+      (draw p x))))

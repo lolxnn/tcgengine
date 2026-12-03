@@ -1,0 +1,10 @@
+(card "Didn't Say Please"
+  (oracle-id "b90bc464-a95a-42e4-9d9a-4b0882eb57ba")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. Its controller mills three cards.
+  (spell
+    (target s (spells any))
+    (let p (controller-of s))
+    (counter s)
+    (mill p 3)))

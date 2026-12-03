@@ -1,0 +1,7 @@
+name: Zuko's Exile
+oracle_id: 5cf18398-9552-415e-a61f-2c149e35ec3d
+layout: normal
+mana_cost: {5}
+type_line: Instant — Lesson
+oracle_text:
+  Exile target artifact, creature, or enchantment. Its controller creates a Clue token. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")

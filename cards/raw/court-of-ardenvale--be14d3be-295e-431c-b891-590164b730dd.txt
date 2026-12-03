@@ -1,0 +1,8 @@
+name: Court of Ardenvale
+oracle_id: be14d3be-295e-431c-b891-590164b730dd
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you become the monarch.
+  At the beginning of your upkeep, return target permanent card with mana value 3 or less from your graveyard to your hand. If you're the monarch, return that permanent card to the battlefield instead.

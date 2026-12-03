@@ -1,0 +1,12 @@
+(card "Metallurgic Summonings"
+  (oracle-id "7d5149c6-0e7e-438c-a554-5235c85e2426")
+  (cost {3}{U}{U})
+  (types enchantment)
+  ; Whenever you cast an instant or sorcery spell, create an X/X colorless Construct artifact creature token, where X is that spell's mana value.
+  (triggered (casts s (or instant sorcery) :by you)
+    (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 0 0))
+      :pt ((mana-value s) (mana-value s))))
+  ; {3}{U}{U}, Exile this enchantment: Return all instant and sorcery cards from your graveyard to your hand. Activate only if you control six or more artifacts.
+  (activated (cost {3}{U}{U} (exile-from _ (permanents (is this))))
+    :if (>= (count (permanents (and artifact (controlled-by you)))) 6)
+    (move (cards-in you graveyard (or instant sorcery)) :to hand)))

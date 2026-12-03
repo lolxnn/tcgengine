@@ -1,0 +1,11 @@
+name: Nicol Bolas, Dragon-God
+oracle_id: 581eedc4-efe4-4ae4-baf2-88071e7e6f6d
+layout: normal
+mana_cost: {U}{B}{B}{B}{R}
+type_line: Legendary Planeswalker — Bolas
+loyalty: 4
+oracle_text:
+  Nicol Bolas has all loyalty abilities of all other planeswalkers on the battlefield.
+  +1: You draw a card. Each opponent exiles a card from their hand or a permanent they control.
+  −3: Destroy target creature or planeswalker.
+  −8: Each opponent who doesn't control a legendary creature or planeswalker loses the game.

@@ -1,0 +1,6 @@
+name: Interplanar Beacon
+oracle_id: 073169f2-da3a-4a93-8c01-b3fd8558d225
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Both mana produced by Interplanar Beacon’s last ability may be spent on the same planeswalker spell, or each may be spent on different planeswalker spells.
+- 2019-05-03 (wotc): Interplanar Beacon’s first ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

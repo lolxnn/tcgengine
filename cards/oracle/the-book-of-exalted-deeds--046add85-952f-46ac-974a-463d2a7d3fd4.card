@@ -1,0 +1,16 @@
+(card "The Book of Exalted Deeds"
+  (oracle-id "046add85-952f-46ac-974a-463d2a7d3fd4")
+  (cost {W}{W}{W})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes book)
+  ; At the beginning of your end step, if you gained 3 or more life this turn, create a 3/3 white Angel creature token with flying.
+  (triggered (step-begins end :of you) :if (>= (life-gained-this-turn you) 3)
+    (create-tokens 1
+      (token "Angel" (types creature) (subtypes angel) (colors white) (pt 3 3) (keyword flying))))
+  ; {W}{W}{W}, {T}, Exile The Book of Exalted Deeds: Put an enlightened counter on target Angel. It gains "You can't lose the game and your opponents can't win the game." Activate only as a sorcery.
+  (activated (cost {W}{W}{W} (tap) (exile-from _ (permanents (is this)))) :sorcery
+    (target t (permanents (subtype angel)))
+    (put-counters t enlightened 1)
+    (effect :forever
+      (affect t (add-ability (static (forbid (loses-game you)) (forbid (wins-game (opponents)))))))))

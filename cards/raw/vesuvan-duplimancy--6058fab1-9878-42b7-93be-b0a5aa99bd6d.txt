@@ -1,0 +1,7 @@
+name: Vesuvan Duplimancy
+oracle_id: 6058fab1-9878-42b7-93be-b0a5aa99bd6d
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast a spell that targets only a single artifact or creature you control, create a token that's a copy of that artifact or creature, except it's not legendary.

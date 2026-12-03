@@ -1,0 +1,9 @@
+(card "Beetleback Chief"
+  (oracle-id "f5c5f64c-6911-430c-a825-b32b96d39c7d")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; When this creature enters, create two 1/1 red Goblin creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

@@ -1,0 +1,17 @@
+(card "Selfless Safewright"
+  (oracle-id "ce19b337-9266-471d-bec3-49eb7f0e62ac")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 4 2)
+  ; Flash
+  (keyword flash)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; When this creature enters, choose a creature type. Other permanents you control of that type gain hexproof and indestructible until end of turn.
+  (triggered (enters _ (is this))
+    (choose-creature-type ct :by you)
+    (effect :end-of-turn
+      (affect (permanents (and other (controlled-by you) (subtype-value ct)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

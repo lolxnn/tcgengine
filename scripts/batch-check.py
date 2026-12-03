@@ -58,28 +58,35 @@ def main():
             errors[f].append(f'lint {rule} (scripts/card-lint.py)')
 
     r = subprocess.run([TCG, 'check'] + fs, cwd=ROOT, capture_output=True, text=True, timeout=300)
+    # `tcg check` may print several lines for one file: a mismatch with the raw file (a printed field,
+    # the oracle id) and then `NAME: playable`. Every line counts: a card is playable only when nothing
+    # else was said about it.
     status, cur, given = {}, None, set(fs)
     for line in (r.stdout + r.stderr).splitlines():
         hit = line.split(': ', 1)[0]
         if hit in given:
             cur = hit
-            status[hit] = line[len(hit) + 2:]
+            status.setdefault(hit, []).append(line[len(hit) + 2:])
         elif cur:
-            status[cur] += ' ' + line.strip()
+            status[cur][-1] += ' ' + line.strip()
     playable = []
     for f in fs:
-        s = status.get(f, 'no answer from tcg check')
-        if s.endswith(': playable'):
-            names[f] = s[:-len(': playable')]
+        said = status.get(f, ['no answer from tcg check'])
+        if said[-1].endswith(': playable'):
+            names[f] = said[-1][:-len(': playable')]
+        for s in said:
+            if s.endswith(': playable'):
+                continue
+            if s.startswith('error: '):
+                errors[f].append(where(src[f], s[len('error: '):]))
+            else:
+                # `NAME: gated: …` (the capability gap) or `NAME: <a mismatch with the raw file>`.
+                name, _, rest = s.partition(': ')
+                if rest:
+                    names[f] = name
+                errors[f].append(rest or s)
+        if said[-1].endswith(': playable') and not errors[f]:
             playable.append(f)
-        elif s.startswith('error: '):
-            errors[f].append(where(src[f], s[len('error: '):]))
-        else:
-            # `NAME: gated: …` (the capability gap) or `NAME: <a mismatch with the raw file>`.
-            name, _, rest = s.partition(': ')
-            if rest:
-                names[f] = name
-            errors[f].append(rest or s)
 
     formatted = []
     if playable:

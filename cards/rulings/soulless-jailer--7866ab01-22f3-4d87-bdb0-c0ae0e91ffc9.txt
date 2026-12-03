@@ -1,0 +1,6 @@
+name: Soulless Jailer
+oracle_id: 7866ab01-22f3-4d87-bdb0-c0ae0e91ffc9
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Players may still cast creature spells from graveyards and from exile if an effect allows them to do so.
+- 2023-02-04 (wotc): Putting a permanent card onto the battlefield from a graveyard is an impossible action while Soulless Jailer is on the battlefield.

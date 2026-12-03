@@ -1,0 +1,17 @@
+name: Bloomvine Regent // Claim Territory
+oracle_id: da1e019c-2ffb-412d-90d7-f2e5e5c44c4b
+layout: adventure
+faces: 2
+face 1: Bloomvine Regent
+  mana_cost: {3}{G}{G}
+  type_line: Creature — Dragon
+  power/toughness: 4/5
+  oracle_text:
+    Flying
+    Whenever this creature or another Dragon you control enters, you gain 3 life.
+face 2: Claim Territory
+  mana_cost: {2}{G}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Search your library for up to two basic Forest cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle. (Also shuffle this card.)
+keywords: Flying

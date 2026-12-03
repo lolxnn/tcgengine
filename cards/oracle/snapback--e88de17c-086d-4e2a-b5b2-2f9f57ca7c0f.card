@@ -1,0 +1,13 @@
+(card "Snapback"
+  (oracle-id "e88de17c-086d-4e2a-b5b2-2f9f57ca7c0f")
+  (cost {1}{U})
+  (types instant)
+  ; You may exile a blue card from your hand rather than pay this spell's mana cost.
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from _ (cards-in you hand (and (color blue) (not (is this)))))))))
+  ; Return target creature to its owner's hand.
+  (spell
+    (target t creature-permanent)
+    (move t :to hand)))

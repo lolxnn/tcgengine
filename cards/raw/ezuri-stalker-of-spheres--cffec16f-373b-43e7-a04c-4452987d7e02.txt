@@ -1,0 +1,10 @@
+name: Ezuri, Stalker of Spheres
+oracle_id: cffec16f-373b-43e7-a04c-4452987d7e02
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Phyrexian Elf Warrior
+power/toughness: 3/3
+oracle_text:
+  When Ezuri enters, you may pay {3}. If you do, proliferate twice.
+  Whenever you proliferate, draw a card.
+keywords: Proliferate

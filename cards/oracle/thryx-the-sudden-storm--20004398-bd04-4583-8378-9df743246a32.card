@@ -1,0 +1,14 @@
+(card "Thryx, the Sudden Storm"
+  (oracle-id "20004398-bd04-4583-8378-9df743246a32")
+  (cost {3}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental giant)
+  (pt 4 5)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Spells you cast with mana value 5 or greater cost {1} less to cast and can't be countered.
+  (static (cost-reduction (and spell (mana-value >= 5) (controlled-by you)) 1))
+  (static (affect (spells (and (mana-value >= 5) (controlled-by you))) (cant-be-countered))))

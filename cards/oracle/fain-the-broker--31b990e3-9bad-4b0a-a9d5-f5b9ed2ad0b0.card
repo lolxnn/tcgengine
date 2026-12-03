@@ -1,0 +1,25 @@
+(card "Fain, the Broker"
+  (oracle-id "31b990e3-9bad-4b0a-a9d5-f5b9ed2ad0b0")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 3 3)
+  ; {T}, Sacrifice a creature: Put two +1/+1 counters on target creature.
+  (activated (cost (tap) (sacrifice _ (permanents (and creature (controlled-by you)))))
+    (target t (permanents creature))
+    (put-counters t +1/+1 2))
+  ; {T}, Remove a counter from a creature you control: Create a Treasure token.
+  (activated (cost (tap) (remove-counters-from (permanents (and creature (controlled-by you))) 1))
+    (create-treasures 1))
+  ; {T}, Sacrifice an artifact: Create a 2/1 white and black Inkling creature token with flying.
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you)))))
+    (create-tokens 1
+      (token "Inkling"
+        (types creature)
+        (subtypes inkling)
+        (colors white black)
+        (pt 2 1)
+        (keyword flying))))
+  ; {3}{B}: Untap Fain.
+  (activated (cost {3}{B}) (untap this)))

@@ -1,0 +1,11 @@
+name: Chaos Dragon
+oracle_id: a04f46b4-b0b0-4aef-907f-1df1a2e261de
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  This creature attacks each combat if able.
+  At the beginning of combat on your turn, each player rolls a d20. If one or more opponents had the highest result, this creature can't attack those players or planeswalkers they control this combat.
+keywords: Flying, Haste

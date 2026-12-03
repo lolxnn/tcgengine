@@ -1,0 +1,5 @@
+name: Steel of the Godhead
+oracle_id: 90d2e092-6eb8-4d13-bdad-19e7325a8b36
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If the enchanted creature is both of the listed colors, it will get both bonuses.

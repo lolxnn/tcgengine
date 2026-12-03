@@ -1,0 +1,8 @@
+name: Seeker of Skybreak
+oracle_id: 704723f3-0490-4d96-930a-aacc6d19ba8d
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf
+power/toughness: 2/1
+oracle_text:
+  {T}: Untap target creature.

@@ -590,6 +590,26 @@ tokens and often hundreds of commands per card).
 4. **A card that needs research beyond its packet** (a rules question the rulings don't settle, a form
    the packet doesn't show, a layout it can't draft) goes on the `HARD` list with a one-line reason,
    unwritten: a second pass, on Opus, takes the hard list with the full workflow of section 2.
+   **Before setting a card aside because a form may not exist**, check it (two calls, allowed by the
+   hook): `python3 -I scripts/lang-ref.py NAME` (its shape and options), then, if it has no doc line,
+   `rg -n '"NAME"' crates/tcg-lang/src/compile/` (the form's name as the string literal it is in the
+   compiler).
+   **Lessons the batches paid for** (each was a wrong card; `docs/reports/2026-12-0[23]-batch*.md`):
+   - "Return it / that card" after it changed zones is `(new-object x)` (400.7), never `(objects ZONE (is x))`.
+   - Onto the battlefield, a bare move is under **you** (110.2a); "under its/their owner's control" is
+     `:under owner`; another player who puts it there is `:under p`.
+   - "Whenever one or more creatures … deal combat damage to a player" triggers once **per player**:
+     `(one-or-more … :each-player)` (603.2c).
+   - A named card ("Dion and other Knights you control") is the card, creature or not: don't add `creature`.
+   - A permission judged before a card is cast (`flash-for`, `may-cast` on cards) takes no `controlled-by you`:
+     a card in hand or exile has its owner as controller (108.4a); "you cast" is already the player.
+   - "On top/bottom in any order": `(choose order SET :by P :count (count SET) :in-order)` then
+     `(move order :to library :position top|bottom)` (401.4).
+   - A planeswalker has `(loyalty N)`, a `*/N` creature `(pt 0 N)` with its `cda-pt`: `batch-check` refuses
+     a printed field that doesn't match the raw file.
+   - "As many times as you choose": no loop form yet (`prose/repeat-until-condition`): blocked, not unrolled.
+   - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
+     more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet
    cover them.
 6. **Blocked cards** are reported with a gap id, or a proposed `NEW:` row, never written

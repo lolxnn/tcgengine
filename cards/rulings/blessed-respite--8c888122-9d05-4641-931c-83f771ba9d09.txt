@@ -1,0 +1,6 @@
+name: Blessed Respite
+oracle_id: 8c888122-9d05-4641-931c-83f771ba9d09
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If you target yourself with Blessed Respite, it will not be shuffled into your library. It will go to your graveyard after it resolves.
+- 2021-06-18 (wotc): You may cast Blessed Respite even if there are no cards in the target player's graveyard. If you do, they will still shuffle their library and combat damage will still be prevented.

@@ -1,0 +1,11 @@
+(card "Cloudshredder Sliver"
+  (oracle-id "f943c005-9b77-411a-b522-1182e22724e1")
+  (cost {R}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; Sliver creatures you control have flying and haste.
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword flying))
+      (add-ability (keyword haste)))))

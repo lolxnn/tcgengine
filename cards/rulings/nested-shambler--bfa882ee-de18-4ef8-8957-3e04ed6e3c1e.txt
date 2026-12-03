@@ -1,0 +1,5 @@
+name: Nested Shambler
+oracle_id: bfa882ee-de18-4ef8-8957-3e04ed6e3c1e
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): X is Nested Shambler's power the last time it was on the battlefield, not its power in the graveyard. If its power was 0 or less when it died, you won't create any tokens.

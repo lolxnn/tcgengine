@@ -1,0 +1,16 @@
+(card "Captain of the Watch"
+  (oracle-id "9f2af06d-8fb7-4276-bb92-3559a6d1fa18")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Other Soldier creatures you control get +1/+1 and have vigilance.
+  (static
+    (affect (permanents (and creature (subtype soldier) (controlled-by you) other))
+      (modify-pt 1 1)
+      (add-ability (keyword vigilance))))
+  ; When this creature enters, create three 1/1 white Soldier creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 3 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

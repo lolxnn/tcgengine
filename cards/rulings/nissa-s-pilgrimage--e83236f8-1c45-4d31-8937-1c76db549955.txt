@@ -1,0 +1,7 @@
+name: Nissa's Pilgrimage
+oracle_id: e83236f8-1c45-4d31-8937-1c76db549955
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): Check to see if there are two or more instant and/or sorcery cards in your graveyard as the spell resolves to determine whether the spell mastery ability applies. The spell itself won’t count because it’s still on the stack as you make this check.
+- 2015-06-22 (wotc): If the spell mastery ability applies, and you find three basic Forest cards, one of them will be put onto the battlefield tapped and two of them will be put into your hand.
+- 2015-06-22 (wotc): If you only find one basic Forest card, you’ll put it onto the battlefield tapped. You won’t be able to put it into your hand, even if you want to.

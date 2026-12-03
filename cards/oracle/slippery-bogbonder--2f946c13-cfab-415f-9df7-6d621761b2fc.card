@@ -1,0 +1,21 @@
+(card "Slippery Bogbonder"
+  (oracle-id "2f946c13-cfab-415f-9df7-6d621761b2fc")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Hexproof
+  (keyword hexproof)
+  ; When this creature enters, put a hexproof counter on target creature. Then move any number of counters from among creatures you control onto that creature.
+  ; (Any number from any number of other creatures you control, zero included, chosen as it
+  ; resolves; not from the target itself: rulings.)
+  (triggered (enters _ (is this))
+    (target t (permanents creature))
+    (put-counters t hexproof 1)
+    (together
+      (for-each c (permanents (and creature (controlled-by you) (not (is t))))
+        (for-each i (counter-kinds c)
+          (choose-number n :by you :max (counters-of-kind c (- i 1)) :counters-of c (- i 1))
+          (move-counters c t n :kind-number (- i 1)))))))

@@ -1,0 +1,12 @@
+name: Zada, Hedron Grinder
+oracle_id: 9f7d5e1c-bf5b-4ab9-bd6e-2627b4d22b36
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): Any creature you control that couldn't be targeted by the original spell (due to shroud, protection abilities, targeting restrictions, or any other reason) is just ignored by Zada's ability.
+- 2018-03-16 (wotc): If the spell that's copied has an X whose value was determined as it was cast (like Rolling Thunder does), the copies have the same value of X.
+- 2018-03-16 (wotc): If the spell that's copied is modal (that is, it says "Choose one —" or the like), the copies will have the same mode. You can't choose a different one.
+- 2018-03-16 (wotc): If you cast an instant or sorcery spell that has multiple targets, but it's targeting only Zada with all of them, Zada's ability will trigger. The copies will similarly each be targeting only one of your other creatures. You can't change any of the copy's targets to other creatures.
+- 2018-03-16 (wotc): The controller of a copy can't choose to pay any alternative or additional costs for the copy. However, effects based on any alternative or additional costs that were paid for the original spell are copied as though those same costs were paid for the copy.
+- 2018-03-16 (wotc): The copies that the ability creates are created on the stack, so they're not cast. Abilities that trigger when a player casts a spell (like Zada's ability itself) won't trigger.
+- 2018-03-16 (wotc): You control all the copies. You choose the order the copies are put onto the stack. The original spell will be on the stack beneath those copies and will resolve last.
+- 2018-03-16 (wotc): Zada's ability triggers whenever you cast an instant or sorcery spell that targets only Zada and no other object or player.

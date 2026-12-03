@@ -1,0 +1,15 @@
+(card "Oltec Matterweaver"
+  (oracle-id "3cb91696-242f-4e91-806b-61b1bb45a20c")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 4)
+  ; Whenever you cast a creature spell, choose one —
+  ; • Create a 1/1 colorless Gnome artifact creature token.
+  ; • Create a token that's a copy of target artifact token you control.
+  (triggered (casts _ creature :by you)
+    (choose-one (mode
+        (create-tokens 1 (token "Gnome" (types artifact creature) (subtypes gnome) (pt 1 1))))
+      (mode
+        (target t (permanents (and artifact token (controlled-by you))))
+        (create-token-copy t)))))

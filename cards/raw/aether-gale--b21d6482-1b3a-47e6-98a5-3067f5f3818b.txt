@@ -1,0 +1,7 @@
+name: Aether Gale
+oracle_id: b21d6482-1b3a-47e6-98a5-3067f5f3818b
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return six target nonland permanents to their owners' hands.

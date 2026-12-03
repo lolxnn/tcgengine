@@ -1,0 +1,14 @@
+(card "Lux Artillery"
+  (oracle-id "cbd76b22-d04e-48e7-bcab-c7f5466d67d8")
+  (cost {4})
+  (types artifact)
+  ; Whenever you cast an artifact creature spell, it gains sunburst. (It enters with a +1/+1 counter on it for each color of mana spent to cast it.)
+  ; (Each instance of sunburst works separately: ruling, 702.44d.)
+  (triggered (casts s (and artifact creature) :by you)
+    (effect :forever (affect s (add-ability (keyword sunburst)))))
+  ; At the beginning of your end step, if there are thirty or more counters among artifacts and creatures you control, this artifact deals 10 damage to each opponent.
+  (triggered (step-begins end :of you)
+    :if (>= (sum-over c (permanents (and (or artifact creature) (controlled-by you)))
+        (counters c any))
+      30)
+    (together (for-each p (opponents) (damage this 10 p)))))

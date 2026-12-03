@@ -1,0 +1,14 @@
+(card "Stone of Erech"
+  (oracle-id "73dad679-1edb-41c9-9d43-56dc93c3e9fe")
+  (cost {1})
+  (supertypes legendary)
+  (types artifact)
+  ; If a creature an opponent controls would die, exile it instead.
+  (static
+    (replace (moves _ (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+      (modify (to exile))))
+  ; {2}, {T}, Sacrifice Stone of Erech: Exile target player's graveyard. Draw a card.
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+    (target p (players))
+    (exile (cards-in p graveyard))
+    (draw you 1)))

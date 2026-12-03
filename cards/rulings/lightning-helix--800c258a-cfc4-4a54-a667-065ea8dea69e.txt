@@ -1,0 +1,6 @@
+name: Lightning Helix
+oracle_id: 800c258a-cfc4-4a54-a667-065ea8dea69e
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If the chosen target is illegal when Lightning Helix tries to resolve, it won't resolve and none of its effects will happen. You won't gain 3 life.
+- 2024-02-02 (wotc): If the chosen target is illegal when Lightning Helix tries to resolve, it won't resolve and none of its effects will happen. You won't gain 3 life.

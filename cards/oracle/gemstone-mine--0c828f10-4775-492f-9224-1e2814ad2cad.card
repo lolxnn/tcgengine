@@ -1,0 +1,9 @@
+(card "Gemstone Mine"
+  (oracle-id "0c828f10-4775-492f-9224-1e2814ad2cad")
+  (types land)
+  ; This land enters with three mining counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters mining 3))))
+  ; {T}, Remove a mining counter from this land: Add one mana of any color. If there are no mining counters on this land, sacrifice it.
+  (activated (cost (tap) (remove-counters mining 1))
+    (add-mana you (one-of W U B R G))
+    (if (= (counters this mining) 0) (sacrifice this))))

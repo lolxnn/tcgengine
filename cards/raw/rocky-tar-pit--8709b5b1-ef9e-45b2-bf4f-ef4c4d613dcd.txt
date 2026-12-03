@@ -1,0 +1,8 @@
+name: Rocky Tar Pit
+oracle_id: 8709b5b1-ef9e-45b2-bf4f-ef4c4d613dcd
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.

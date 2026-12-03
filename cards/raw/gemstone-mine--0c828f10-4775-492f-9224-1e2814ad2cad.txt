@@ -1,0 +1,8 @@
+name: Gemstone Mine
+oracle_id: 0c828f10-4775-492f-9224-1e2814ad2cad
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters with three mining counters on it.
+  {T}, Remove a mining counter from this land: Add one mana of any color. If there are no mining counters on this land, sacrifice it.

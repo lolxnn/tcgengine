@@ -1,0 +1,9 @@
+name: Flick a Coin
+oracle_id: 990583ef-5bf4-4e14-a8f1-61d32c6a75df
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Flick a Coin deals 1 damage to any target. You create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Draw a card.
+keywords: Treasure

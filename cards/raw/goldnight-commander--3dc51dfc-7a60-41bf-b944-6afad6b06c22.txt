@@ -1,0 +1,8 @@
+name: Goldnight Commander
+oracle_id: 3dc51dfc-7a60-41bf-b944-6afad6b06c22
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Cleric Soldier
+power/toughness: 2/2
+oracle_text:
+  Whenever another creature you control enters, creatures you control get +1/+1 until end of turn.

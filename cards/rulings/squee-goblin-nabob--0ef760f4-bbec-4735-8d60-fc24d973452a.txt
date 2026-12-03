@@ -1,0 +1,5 @@
+name: Squee, Goblin Nabob
+oracle_id: 0ef760f4-bbec-4735-8d60-fc24d973452a
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If Squee isn't in your graveyard as your upkeep begins, its ability won't trigger. You can't take any actions during your turn before your upkeep begins.

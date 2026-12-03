@@ -1,0 +1,9 @@
+name: Sphinx's Tutelage
+oracle_id: 158db438-52ba-4c30-b7bf-d1c4f76da917
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you draw a card, target opponent mills two cards. If two nonland cards that share a color were milled this way, repeat this process.
+  {5}{U}: Draw a card, then discard a card.
+keywords: Mill

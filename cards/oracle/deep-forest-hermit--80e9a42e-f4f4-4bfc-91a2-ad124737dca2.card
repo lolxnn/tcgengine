@@ -1,0 +1,13 @@
+(card "Deep Forest Hermit"
+  (oracle-id "80e9a42e-f4f4-4bfc-91a2-ad124737dca2")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Vanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)
+  (keyword vanishing 3)
+  ; When this creature enters, create four 1/1 green Squirrel creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 4 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
+  ; Squirrels you control get +1/+1.
+  (static (affect (permanents (and (subtype squirrel) (controlled-by you))) (modify-pt 1 1))))

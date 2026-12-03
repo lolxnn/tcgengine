@@ -1,0 +1,15 @@
+(card "Infestation Sage"
+  (oracle-id "d398dca3-f3a5-44c9-998f-b4fce9e5c2bf")
+  (cost {B})
+  (types creature)
+  (subtypes elf warlock)
+  (pt 1 1)
+  ; When this creature dies, create a 1/1 black and green Insect creature token with flying.
+  (triggered (dies _ (is this))
+    (create-tokens 1
+      (token "Insect"
+        (types creature)
+        (subtypes insect)
+        (colors black green)
+        (pt 1 1)
+        (keyword flying)))))

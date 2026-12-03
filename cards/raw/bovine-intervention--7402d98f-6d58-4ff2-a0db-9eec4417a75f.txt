@@ -1,0 +1,7 @@
+name: Bovine Intervention
+oracle_id: 7402d98f-6d58-4ff2-a0db-9eec4417a75f
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or creature. Its controller creates a 2/2 white Ox creature token.

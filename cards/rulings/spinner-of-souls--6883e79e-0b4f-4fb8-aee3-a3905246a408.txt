@@ -1,0 +1,5 @@
+name: Spinner of Souls
+oracle_id: 6883e79e-0b4f-4fb8-aee3-a3905246a408
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Spinner of Souls dies at the same time as one or more other nontoken creatures you control, its last ability will trigger for each of those other creatures.

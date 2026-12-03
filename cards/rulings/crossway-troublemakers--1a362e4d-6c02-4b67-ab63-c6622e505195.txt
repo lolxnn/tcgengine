@@ -1,0 +1,5 @@
+name: Crossway Troublemakers
+oracle_id: 1a362e4d-6c02-4b67-ab63-c6622e505195
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): You may pay 2 life only once for each Vampire that dies. You can't pay multiple times for the same triggered ability and draw multiple cards.

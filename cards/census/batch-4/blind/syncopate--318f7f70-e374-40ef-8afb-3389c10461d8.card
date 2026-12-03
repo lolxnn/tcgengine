@@ -1,0 +1,8 @@
+(card "Syncopate"
+  (oracle-id "318f7f70-e374-40ef-8afb-3389c10461d8")
+  (cost {X}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {X}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+  (spell
+    (target s (spells))
+    (unless-pays (controller-of s) (cost (mana-x x)) (counter s :to exile))))

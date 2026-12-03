@@ -1,0 +1,9 @@
+name: Hare Apparent
+oracle_id: 3c1619bd-db5e-4df6-a196-0a9d62374f6d
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Rabbit Noble
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create a number of 1/1 white Rabbit creature tokens equal to the number of other creatures you control named Hare Apparent.
+  A deck can have any number of cards named Hare Apparent.

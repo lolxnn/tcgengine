@@ -1,0 +1,10 @@
+(card "Trash for Treasure"
+  (oracle-id "e69279f6-50a1-4db5-83be-30a2ea7fc6a9")
+  (cost {2}{R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice an artifact.
+  ; Return target artifact card from your graveyard to the battlefield.
+  (spell
+    (additional-cost (cost (sacrifice _ (permanents (and artifact (controlled-by you))))))
+    (target t (cards-in you graveyard artifact))
+    (move t :to battlefield)))

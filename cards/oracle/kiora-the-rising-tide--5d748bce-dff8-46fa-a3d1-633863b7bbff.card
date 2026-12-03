@@ -1,0 +1,22 @@
+(card "Kiora, the Rising Tide"
+  (oracle-id "5d748bce-dff8-46fa-a3d1-633863b7bbff")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk noble)
+  (pt 3 2)
+  ; When Kiora enters, draw two cards, then discard two cards.
+  (triggered (enters _ (is this))
+    (draw you 2)
+    (choose c (cards-in you hand) :by you :count 2)
+    (discard c))
+  ; Threshold — Whenever Kiora attacks, if there are seven or more cards in your graveyard, you may create Scion of the Deep, a legendary 8/8 blue Octopus creature token.
+  (triggered (attacks _ (is this)) :if (>= (count (cards-in you graveyard)) 7)
+    (may :by you
+      (create-tokens 1
+        (token "Scion of the Deep"
+          (supertypes legendary)
+          (types creature)
+          (subtypes octopus)
+          (colors blue)
+          (pt 8 8))))))

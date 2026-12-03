@@ -1,0 +1,8 @@
+name: Winged Words
+oracle_id: c623aeb1-e6d4-48fe-bd2a-a7a6729aa4df
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  This spell costs {1} less to cast if you control a creature with flying.
+  Draw two cards.

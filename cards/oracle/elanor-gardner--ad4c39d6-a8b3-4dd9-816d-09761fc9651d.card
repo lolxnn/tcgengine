@@ -1,0 +1,16 @@
+(card "Elanor Gardner"
+  (oracle-id "ad4c39d6-a8b3-4dd9-816d-09761fc9651d")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling scout)
+  (pt 2 4)
+  ; When Elanor enters, create a Food token.
+  (triggered (enters _ (is this)) (create-food 1))
+  ; At the beginning of your end step, if you sacrificed a Food this turn, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (triggered (step-begins end :of you)
+    :if (>= (this-turn (sacrificed _ (and (subtype food) (controlled-by you)))) 1)
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

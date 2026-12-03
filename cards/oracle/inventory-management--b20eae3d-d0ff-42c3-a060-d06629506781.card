@@ -1,0 +1,12 @@
+(card "Inventory Management"
+  (oracle-id "b20eae3d-d0ff-42c3-a060-d06629506781")
+  (cost {R}{W})
+  (types instant)
+  ; Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  (keyword split-second)
+  ; For each Aura and Equipment you control, you may attach it to a creature you control.
+  (spell
+    (for-each a (permanents (and (or (subtype aura) (subtype equipment)) (controlled-by you)))
+      (may :by you
+        (choose h (permanents (and creature (controlled-by you))) :by you)
+        (attach a h)))))

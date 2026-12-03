@@ -1,0 +1,13 @@
+name: Vesuvan Duplimancy
+oracle_id: 6058fab1-9878-42b7-93be-b0a5aa99bd6d
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Any enters-the-battlefield abilities of the copied permanent will trigger when the token enters the battlefield. Any “as [this permanent] enters the battlefield” or “[this permanent] enters the battlefield with” abilities of the copied permanent will also work.
+- 2022-09-09 (wotc): If the copied permanent has {X} in its mana cost, X is considered to be 0.
+- 2022-09-09 (wotc): If the copied permanent is a token, the token that’s created copies the original characteristics of that token as stated by the effect that created that token.
+- 2022-09-09 (wotc): If the copied permanent is copying something else (for example, if the copied creature is a Clone), then the token enters the battlefield as whatever that permanent copied.
+- 2022-09-09 (wotc): If the target of the spell is changed after the triggered ability is put on the stack, the token that is created is a copy of the spell’s original target, not the new target.
+- 2022-09-09 (wotc): If the target of the spell leaves the battlefield before the triggered ability resolves, use its characteristics as it last existed on the battlefield to determine the characteristics of the token created.
+- 2022-09-09 (wotc): The token copies exactly what was printed on the original artifact or creature and nothing else (unless that permanent is copying something else or is a token; see below). It doesn’t copy whether that permanent is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.
+- 2022-09-09 (wotc): The token isn’t legendary, and this exception is copiable. If something else copies the token later, that copy also won’t be legendary. If you control two or more permanents with the same name but only one is legendary, the “legend rule” doesn’t apply.
+- 2022-09-09 (wotc): The triggered ability of Vesuvan Duplimancy triggers only if you cast a spell that targets a single artifact or a single creature and nothing else. The ability will resolve before the spell that caused it to trigger, and a token will be created even if the spell you cast was countered or permanent it was targeting is now an illegal target.

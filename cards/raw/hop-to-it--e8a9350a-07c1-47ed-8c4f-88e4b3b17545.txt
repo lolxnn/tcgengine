@@ -1,0 +1,7 @@
+name: Hop to It
+oracle_id: e8a9350a-07c1-47ed-8c4f-88e4b3b17545
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Create three 1/1 white Rabbit creature tokens.

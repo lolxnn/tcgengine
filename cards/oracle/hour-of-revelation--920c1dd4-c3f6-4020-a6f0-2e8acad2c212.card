@@ -1,0 +1,8 @@
+(card "Hour of Revelation"
+  (oracle-id "920c1dd4-c3f6-4020-a6f0-2e8acad2c212")
+  (cost {3}{W}{W}{W})
+  (types sorcery)
+  ; This spell costs {3} less to cast if there are ten or more nonland permanents on the battlefield.
+  (static :zone stack :if (>= (count (permanents (not land))) 10) (cost-reduction (is this) 3))
+  ; Destroy all nonland permanents.
+  (spell (destroy (permanents (not land)))))

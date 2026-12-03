@@ -1,0 +1,6 @@
+name: Ajani, the Greathearted
+oracle_id: f5d9be71-91d0-4166-ba58-cbbf5d490c40
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): If Ajani is somehow a creature as his last ability resolves, he’ll get a +1/+1 counter.
+- 2019-05-03 (wotc): If a planeswalker you control is also a creature (most likely because it’s Gideon), that planeswalker receives both a +1/+1 counter and a loyalty counter as Ajani’s last ability resolves.

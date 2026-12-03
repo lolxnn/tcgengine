@@ -1,0 +1,8 @@
+name: Bane of Bala Ged
+oracle_id: 38839894-1706-4e11-8310-5ea8dd8866d9
+layout: normal
+mana_cost: {7}
+type_line: Creature — Eldrazi
+power/toughness: 7/5
+oracle_text:
+  Whenever this creature attacks, defending player exiles two permanents they control.

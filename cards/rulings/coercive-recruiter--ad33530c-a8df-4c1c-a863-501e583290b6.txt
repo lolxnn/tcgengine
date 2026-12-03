@@ -1,0 +1,6 @@
+name: Coercive Recruiter
+oracle_id: ad33530c-a8df-4c1c-a863-501e583290b6
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Coercive Recruiter's ability can target any creature, even one that's untapped or one you already control. It can even target itself or the creature that caused the ability to trigger.
+- 2020-11-10 (wotc): Gaining control of a creature doesn't cause you to gain control of any Auras or Equipment attached to it.

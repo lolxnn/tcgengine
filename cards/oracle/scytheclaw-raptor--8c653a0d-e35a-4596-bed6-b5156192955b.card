@@ -1,0 +1,8 @@
+(card "Scytheclaw Raptor"
+  (oracle-id "8c653a0d-e35a-4596-bed6-b5156192955b")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 4 3)
+  ; Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.
+  (triggered (casts _ any :caster q) :if (exists (except q (active-player))) (damage this 4 q)))

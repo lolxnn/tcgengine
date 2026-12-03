@@ -1,0 +1,21 @@
+(card "Glorious Sunrise"
+  (oracle-id "844c1024-db80-4287-9770-3b10e53d0fc8")
+  (cost {3}{G}{G})
+  (types enchantment)
+  ; At the beginning of combat on your turn, choose one —
+  ; • Creatures you control get +1/+1 and gain trample until end of turn.
+  ; • Target land gains "{T}: Add {G}{G}{G}" until end of turn.
+  ; • Draw a card if you control a creature with power 3 or greater.
+  ; • You gain 3 life.
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose-one (mode
+        (effect :end-of-turn
+          (affect (permanents (and creature (controlled-by you)))
+            (modify-pt 1 1)
+            (add-ability (keyword trample)))))
+      (mode
+        (target t (permanents land))
+        (effect :end-of-turn
+          (affect t (add-ability (activated (cost (tap)) (add-mana you {G}{G}{G}))))))
+      (mode (if (exists (permanents (and creature (controlled-by you) (power >= 3)))) (draw you 1)))
+      (mode (gain-life you 3)))))

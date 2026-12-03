@@ -1,0 +1,9 @@
+(card "Reshape the Earth"
+  (oracle-id "edc15ea8-d321-4884-bdcf-ae6198aab78b")
+  (cost {6}{G}{G}{G})
+  (types sorcery)
+  ; Search your library for up to ten land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (search c you library land 10)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

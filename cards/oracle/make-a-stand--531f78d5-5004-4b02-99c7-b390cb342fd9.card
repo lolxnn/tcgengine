@@ -1,0 +1,10 @@
+(card "Make a Stand"
+  (oracle-id "531f78d5-5004-4b02-99c7-b390cb342fd9")
+  (cost {2}{W})
+  (types instant)
+  ; Creatures you control get +1/+0 and gain indestructible until end of turn.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 0)
+        (add-ability (keyword indestructible))))))

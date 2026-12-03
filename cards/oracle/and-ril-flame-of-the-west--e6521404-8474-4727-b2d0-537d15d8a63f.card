@@ -1,0 +1,21 @@
+(card "Andúril, Flame of the West"
+  (oracle-id "e6521404-8474-4727-b2d0-537d15d8a63f")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +3/+1.
+  (static (affect (enchanted) (modify-pt 3 1)))
+  ; Whenever equipped creature attacks, create two tapped 1/1 white Spirit creature tokens with flying. If that creature is legendary, instead create two of those tokens that are tapped and attacking.
+  (triggered (attacks x (is (enchanted)))
+    (if (holds x (supertype legendary))
+      (create-tokens 2
+        (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))
+        :tapped :attacking)
+      :else (create-tokens 2
+        (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))
+        :tapped)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

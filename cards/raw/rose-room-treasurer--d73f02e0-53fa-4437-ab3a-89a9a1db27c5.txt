@@ -1,0 +1,9 @@
+name: Rose Room Treasurer
+oracle_id: d73f02e0-53fa-4437-ab3a-89a9a1db27c5
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre Warrior
+power/toughness: 4/3
+oracle_text:
+  Alliance — Whenever another creature you control enters, create a Treasure token if this is the first or second time this ability has resolved this turn. Otherwise, you may pay {X}. When you do, this creature deals X damage to any target.
+keywords: Alliance, Treasure

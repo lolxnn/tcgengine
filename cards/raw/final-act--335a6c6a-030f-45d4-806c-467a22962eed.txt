@@ -1,0 +1,12 @@
+name: Final Act
+oracle_id: 335a6c6a-030f-45d4-806c-467a22962eed
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Choose one or more —
+  • Destroy all creatures.
+  • Destroy all planeswalkers.
+  • Destroy all battles.
+  • Exile all graveyards.
+  • Each opponent loses all counters.

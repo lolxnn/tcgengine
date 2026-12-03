@@ -1,0 +1,8 @@
+name: Infestation Sage
+oracle_id: d398dca3-f3a5-44c9-998f-b4fce9e5c2bf
+layout: normal
+mana_cost: {B}
+type_line: Creature — Elf Warlock
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, create a 1/1 black and green Insect creature token with flying.

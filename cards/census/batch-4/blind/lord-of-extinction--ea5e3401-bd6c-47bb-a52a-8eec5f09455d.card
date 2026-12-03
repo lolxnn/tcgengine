@@ -1,0 +1,9 @@
+(card "Lord of Extinction"
+  (oracle-id "ea5e3401-bd6c-47bb-a52a-8eec5f09455d")
+  (cost {3}{B}{G})
+  (types creature)
+  (subtypes elemental)
+  ; Lord of Extinction's power and toughness are each equal to the number of cards in all graveyards.
+  (static
+    (affect this
+      (cda-pt (count (cards-in (players) graveyard)) (count (cards-in (players) graveyard))))))

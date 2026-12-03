@@ -1,0 +1,16 @@
+(card "Greenwarden of Murasa"
+  (oracle-id "2facb1b3-4522-4610-a0ab-29ac53ca7fcd")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 4)
+  ; When this creature enters, you may return target card from your graveyard to your hand.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard))
+    (may :by you (move t :to hand)))
+  ; When this creature dies, you may exile it. If you do, return target card from your graveyard to your hand.
+  (triggered (dies x (is this))
+    (target t (cards-in you graveyard))
+    (may :by you
+      (as m (exile (new-object x)))
+      (if (exists m) (move t :to hand)))))

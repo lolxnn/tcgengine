@@ -1,0 +1,17 @@
+(card "Golbez, Crystal Collector"
+  (oracle-id "533d5bf9-0912-451f-a3f4-3842b0a75b1d")
+  (cost {U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; Whenever an artifact you control enters, surveil 1.
+  (triggered (enters _ (and artifact (controlled-by you))) (surveil you 1))
+  ; At the beginning of your end step, if you control four or more artifacts, return target creature card from your graveyard to your hand. Then if you control eight or more artifacts, each opponent loses life equal to that card's power.
+  (triggered (step-begins end :of you)
+    :if (>= (count (permanents (and artifact (controlled-by you)))) 4)
+    (target t (cards-in you graveyard creature))
+    (let n (power t))
+    (move t :to hand)
+    (if (>= (count (permanents (and artifact (controlled-by you)))) 8)
+      (together (for-each p (opponents) (lose-life p n))))))

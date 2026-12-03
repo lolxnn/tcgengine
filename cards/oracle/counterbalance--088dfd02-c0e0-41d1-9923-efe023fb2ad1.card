@@ -1,0 +1,10 @@
+(card "Counterbalance"
+  (oracle-id "088dfd02-c0e0-41d1-9923-efe023fb2ad1")
+  (cost {U}{U})
+  (types enchantment)
+  ; Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card.
+  (triggered (casts s any :by (opponents))
+    (may :by you
+      (let top (top-of-library you 1))
+      (reveal top)
+      (for-each c top (if (= (mana-value c) (mana-value s)) (counter s))))))

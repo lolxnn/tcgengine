@@ -1,0 +1,17 @@
+(card "Eden, Seat of the Sanctum"
+  (oracle-id "84856b92-5ce8-47f3-9a1c-78d6a3e26aca")
+  (types land)
+  (subtypes town)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}: Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand.
+  (activated (cost {5} (tap))
+    (mill you 2)
+    (may :by you
+      (as s (sacrifice this))
+      (if (exists s)
+        (reflexive (target t
+            (cards-in you graveyard
+              (and (or artifact creature enchantment land planeswalker battle)
+                (not (is (new-object this))))))
+          (move t :to hand))))))

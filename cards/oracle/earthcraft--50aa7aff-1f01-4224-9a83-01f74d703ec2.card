@@ -1,0 +1,8 @@
+(card "Earthcraft"
+  (oracle-id "50aa7aff-1f01-4224-9a83-01f74d703ec2")
+  (cost {1}{G})
+  (types enchantment)
+  ; Tap an untapped creature you control: Untap target basic land.
+  (activated (cost (tap-untapped _ (permanents (and creature (controlled-by you)))))
+    (target t (permanents (and land (supertype basic))))
+    (untap t)))

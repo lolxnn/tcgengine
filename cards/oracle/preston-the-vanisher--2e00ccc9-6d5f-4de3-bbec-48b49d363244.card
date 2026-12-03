@@ -1,0 +1,25 @@
+(card "Preston, the Vanisher"
+  (oracle-id "2e00ccc9-6d5f-4de3-bbec-48b49d363244")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rabbit wizard)
+  (pt 2 5)
+  ; Whenever another nontoken creature you control enters, if it wasn't cast, create a token that's a copy of that creature, except it's a 0/1 white Illusion.
+  ; (A spell is cast from one of these zones, 601.2a; whether it was cast never changes, so the
+  ; condition is judged as it enters. "It's a 0/1 white Illusion": its creature type, color and
+  ; base power and toughness become these, 707.9b.)
+  (triggered (enters x
+      (and creature other (not token)
+        (controlled-by you)
+        (not (or (cast-from hand)
+            (cast-from graveyard)
+            (cast-from exile)
+            (cast-from library)
+            (cast-from command)))))
+    (create-token-copy x :except ((set-base-pt 0 1) (set-colors white) (set-subtypes illusion))))
+  ; {1}{W}, Sacrifice five Illusions: Exile target nonland permanent.
+  (activated (cost {1}{W}
+      (sacrifice _ (permanents (and (subtype illusion) (controlled-by you))) :count 5))
+    (target t (permanents (not land)))
+    (exile t)))

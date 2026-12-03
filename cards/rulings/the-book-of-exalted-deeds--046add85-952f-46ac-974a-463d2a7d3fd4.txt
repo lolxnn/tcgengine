@@ -1,0 +1,6 @@
+name: The Book of Exalted Deeds
+oracle_id: 046add85-952f-46ac-974a-463d2a7d3fd4
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): The Angel won't lose the ability it gains if it stops being an Angel after the ability resolves.
+- 2021-07-23 (wotc): The enlightenment counter placed by the last ability serves as a memory aid. It isn't connected to the granted ability. The Angel keeps that ability even if it loses the counter. Similarly, if the counter is somehow moved to another permanent, that permanent doesn't gain the ability.

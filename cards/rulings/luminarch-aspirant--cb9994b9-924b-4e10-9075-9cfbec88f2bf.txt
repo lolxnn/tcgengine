@@ -1,0 +1,5 @@
+name: Luminarch Aspirant
+oracle_id: cb9994b9-924b-4e10-9075-9cfbec88f2bf
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): Luminarch Aspirant can be the target of its own ability.

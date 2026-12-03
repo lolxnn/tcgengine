@@ -1,0 +1,10 @@
+(card "Species Specialist"
+  (oracle-id "51feda69-0ae8-4df3-bb50-a4bb9deb965d")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 3)
+  ; As this creature enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; Whenever a creature of the chosen type dies, you may draw a card.
+  (triggered (dies _ (and creature (subtype-value (chosen)))) (may :by you (draw you 1))))

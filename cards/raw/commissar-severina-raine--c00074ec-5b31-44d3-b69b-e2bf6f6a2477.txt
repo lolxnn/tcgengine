@@ -1,0 +1,10 @@
+name: Commissar Severina Raine
+oracle_id: c00074ec-5b31-44d3-b69b-e2bf6f6a2477
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  Leading from the Front — Whenever Commissar Severina Raine attacks, each opponent loses X life, where X is the number of other attacking creatures.
+  Summary Execution — {2}, Sacrifice another creature: You gain 2 life and draw a card.
+keywords: Summary Execution, Leading from the Front

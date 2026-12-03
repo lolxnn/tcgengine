@@ -1,0 +1,15 @@
+(card "Behemoth Sledge"
+  (oracle-id "00573e77-8ff6-4acb-8683-8827d965288f")
+  (cost {1}{G}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has trample and lifelink.
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (keyword trample))
+      (add-ability (keyword lifelink))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,7 @@
+name: Angelic Accord
+oracle_id: aa95501f-bb59-494a-bcae-b74ca10ad57e
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each end step, if you gained 4 or more life this turn, create a 4/4 white Angel creature token with flying.

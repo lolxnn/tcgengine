@@ -1,0 +1,22 @@
+(card "Thalia and The Gitrog Monster"
+  (oracle-id "422a76e1-97a2-4a90-b07d-f487a2d8c236")
+  (cost {1}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human frog horror)
+  (pt 4 4)
+  ; First strike, deathtouch
+  (keyword first-strike)
+  (keyword deathtouch)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Creatures and nonbasic lands your opponents control enter tapped.
+  (static
+    (replace (enters _
+        (and (or creature (and land (not (supertype basic)))) (controlled-by (opponents))))
+      (modify tapped)))
+  ; Whenever Thalia and The Gitrog Monster attacks, sacrifice a creature or land, then draw a card.
+  (triggered (attacks _ (is this))
+    (choose c (permanents (and (or creature land) (controlled-by you))) :by you)
+    (sacrifice c)
+    (draw you 1)))

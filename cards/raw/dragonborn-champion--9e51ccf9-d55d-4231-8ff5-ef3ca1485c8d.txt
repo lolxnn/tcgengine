@@ -1,0 +1,10 @@
+name: Dragonborn Champion
+oracle_id: 9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Creature — Dragon Warrior
+power/toughness: 5/3
+oracle_text:
+  Trample
+  Whenever a source you control deals 5 or more damage to a player, draw a card.
+keywords: Trample

@@ -1,0 +1,11 @@
+name: Jace Beleren
+oracle_id: cc2b6e58-2d6f-495e-95f3-9496105c4cba
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Planeswalker — Jace
+loyalty: 3
+oracle_text:
+  +2: Each player draws a card.
+  −1: Target player draws a card.
+  −10: Target player mills twenty cards.
+keywords: Mill

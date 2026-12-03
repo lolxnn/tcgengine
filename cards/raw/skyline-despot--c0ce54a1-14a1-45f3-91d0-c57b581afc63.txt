@@ -1,0 +1,11 @@
+name: Skyline Despot
+oracle_id: c0ce54a1-14a1-45f3-91d0-c57b581afc63
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters, you become the monarch.
+  At the beginning of your upkeep, if you're the monarch, create a 5/5 red Dragon creature token with flying.
+keywords: Flying

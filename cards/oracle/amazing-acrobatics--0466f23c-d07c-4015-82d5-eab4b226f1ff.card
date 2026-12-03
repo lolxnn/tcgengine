@@ -1,0 +1,12 @@
+(card "Amazing Acrobatics"
+  (oracle-id "0466f23c-d07c-4015-82d5-eab4b226f1ff")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Choose one or both —
+  ; • Counter target spell.
+  ; • Tap one or two target creatures.
+  (spell
+    (choose-one :one-or-more (mode (target s (spells)) (counter s))
+      (mode
+        (target ts creature-permanent :up-to 2 :min 1)
+        (tap ts)))))

@@ -1,0 +1,17 @@
+(card "Experimental Confectioner"
+  (oracle-id "87f82d15-5b6b-400f-8a15-d45a2a735f7d")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human peasant)
+  (pt 2 3)
+  ; When this creature enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (is this)) (create-food 1))
+  ; Whenever you sacrifice a Food, create a 1/1 black Rat creature token with "This token can't block."
+  (triggered (sacrificed _ (and (subtype food) (controlled-by you)))
+    (create-tokens 1
+      (token "Rat"
+        (types creature)
+        (subtypes rat)
+        (colors black)
+        (pt 1 1)
+        (static (affect this (cant-block)))))))

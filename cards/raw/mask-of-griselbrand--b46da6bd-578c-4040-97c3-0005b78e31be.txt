@@ -1,0 +1,10 @@
+name: Mask of Griselbrand
+oracle_id: b46da6bd-578c-4040-97c3-0005b78e31be
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature has flying and lifelink.
+  Whenever equipped creature dies, you may pay X life, where X is its power. If you do, draw X cards.
+  Equip {3}
+keywords: Equip

@@ -1,0 +1,9 @@
+name: Ride the Shoopuf
+oracle_id: 81b67745-0b1f-4433-963d-9b9653fb4d95
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control.
+  {5}{G}{G}: This enchantment becomes a 7/7 Beast creature in addition to its other types.
+keywords: Landfall

@@ -1,0 +1,11 @@
+name: Treebeard, Gracious Host
+oracle_id: 83860749-1603-46e9-9065-e98001244193
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Treefolk
+power/toughness: 0/5
+oracle_text:
+  Trample, ward {2}
+  When Treebeard enters, create two Food tokens.
+  Whenever you gain life, put that many +1/+1 counters on target Halfling or Treefolk.
+keywords: Food, Trample, Ward

@@ -1,0 +1,5 @@
+name: Aragorn, the Uniter
+oracle_id: 3f31c423-d45c-4c3e-b7d4-ca125be0f92c
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If you cast a spell that's multiple colors, more than one of Aragorn, the Uniter's abilities may trigger. In that case, you choose the order in which the abilities are put onto the stack.

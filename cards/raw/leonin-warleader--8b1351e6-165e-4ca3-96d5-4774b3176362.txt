@@ -1,0 +1,8 @@
+name: Leonin Warleader
+oracle_id: 8b1351e6-165e-4ca3-96d5-4774b3176362
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Cat Soldier
+power/toughness: 4/4
+oracle_text:
+  Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking.

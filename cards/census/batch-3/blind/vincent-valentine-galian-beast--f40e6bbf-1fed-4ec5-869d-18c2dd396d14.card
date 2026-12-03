@@ -1,0 +1,23 @@
+(card "Vincent Valentine"
+  (oracle-id "f40e6bbf-1fed-4ec5-869d-18c2dd396d14")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes assassin)
+  (pt 2 2)
+  ; Whenever a creature an opponent controls dies, put a number of +1/+1 counters on Vincent Valentine equal to that creature's power.
+  (triggered (dies x (and creature (controlled-by (opponents))))
+    (put-counters this +1/+1 (power x)))
+  ; Whenever Vincent Valentine attacks, you may transform it.
+  (triggered (attacks _ (is this)) (may :by you (transform this)))
+  (back-face "Galian Beast"
+    (supertypes legendary)
+    (types creature)
+    (subtypes werewolf beast)
+    (colors black)
+    (pt 3 2)
+    ; Trample, lifelink
+    (keyword trample)
+    (keyword lifelink)
+    ; When Galian Beast dies, return it to the battlefield tapped (front face up).
+    (triggered (dies x (is this)) (move (new-object x) :to battlefield :tapped))))

@@ -1,0 +1,8 @@
+name: Open the Vaults
+oracle_id: 1e9c473e-bd65-4e1f-b2ab-cac58dc581c9
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): An Aura put onto the battlefield this way can't enchant an artifact or enchantment that's also being put onto the battlefield with Open the Vaults.
+- 2020-08-07 (wotc): If an Aura can be returned to the battlefield with Open the Vaults, it must be, even if its owner doesn't like what it would enchant.
+- 2020-08-07 (wotc): If an Aura is put onto the battlefield without being cast, the Aura's controller-to-be chooses what it will enchant as it enters the battlefield. An Aura put onto the battlefield this way doesn't target anything (so it could be attached to an opponent's permanent with hexproof, for example), but the Aura's enchant ability restricts what it can be attached to. If the Aura can't legally be attached to anything, it remains in its current zone.
+- 2020-08-07 (wotc): If multiple players have Auras in their graveyards, the player whose turn it is announces what their Auras will enchant, then each other player in turn order does the same, then all artifacts and enchantments (including both Auras and non-Auras) enter the battlefield at the same time.

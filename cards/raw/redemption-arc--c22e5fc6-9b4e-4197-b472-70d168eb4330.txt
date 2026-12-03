@@ -1,0 +1,10 @@
+name: Redemption Arc
+oracle_id: c22e5fc6-9b4e-4197-b472-70d168eb4330
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has indestructible and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  {1}{W}: Exile enchanted creature.
+keywords: Goad, Enchant

@@ -1,0 +1,10 @@
+name: Deceptive Frostkite
+oracle_id: 96d7b761-b0b2-4ba3-98bd-3a9191ba544e
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Dragon
+power/toughness: 1/1
+oracle_text:
+  Flying
+  You may have this creature enter as a copy of a creature you control with power 4 or greater, except it's a Dragon in addition to its other types and it has flying.
+keywords: Flying

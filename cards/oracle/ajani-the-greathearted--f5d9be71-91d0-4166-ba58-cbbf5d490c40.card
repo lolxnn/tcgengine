@@ -1,0 +1,17 @@
+(card "Ajani, the Greathearted"
+  (oracle-id "f5d9be71-91d0-4166-ba58-cbbf5d490c40")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ajani)
+  (loyalty 5)
+  ; Creatures you control have vigilance.
+  (static
+    (affect (permanents (and creature (controlled-by you))) (add-ability (keyword vigilance))))
+  ; +1: You gain 3 life.
+  (loyalty-ability +1 (gain-life you 3))
+  ; −2: Put a +1/+1 counter on each creature you control and a loyalty counter on each other planeswalker you control.
+  (loyalty-ability -2
+    (together
+      (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)
+      (put-counters (permanents (and planeswalker other (controlled-by you))) loyalty 1))))

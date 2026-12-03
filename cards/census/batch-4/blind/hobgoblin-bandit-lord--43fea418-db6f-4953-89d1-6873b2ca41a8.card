@@ -1,0 +1,13 @@
+(card "Hobgoblin Bandit Lord"
+  (oracle-id "43fea418-db6f-4953-89d1-6873b2ca41a8")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 2 3)
+  ; Other Goblins you control get +1/+1.
+  (static (affect (permanents (and (subtype goblin) other (controlled-by you))) (modify-pt 1 1)))
+  ; {R}, {T}: This creature deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target.
+  ; (Counted whether or not they are still there: ruling.)
+  (activated (cost {R} (tap))
+    (target t any-target)
+    (damage this (this-turn (enters _ (and (subtype goblin) (controlled-by you)))) t)))

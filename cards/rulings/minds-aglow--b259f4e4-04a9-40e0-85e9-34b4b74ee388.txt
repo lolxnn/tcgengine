@@ -1,0 +1,5 @@
+name: Minds Aglow
+oracle_id: b259f4e4-04a9-40e0-85e9-34b4b74ee388
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The card-drawing part of the effect is not optional. A player can’t choose to draw fewer than X cards.

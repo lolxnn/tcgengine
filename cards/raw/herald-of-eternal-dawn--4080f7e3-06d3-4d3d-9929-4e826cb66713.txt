@@ -1,0 +1,11 @@
+name: Herald of Eternal Dawn
+oracle_id: 4080f7e3-06d3-4d3d-9929-4e826cb66713
+layout: normal
+mana_cost: {4}{W}{W}{W}
+type_line: Creature — Angel
+power/toughness: 6/6
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+  You can't lose the game and your opponents can't win the game.
+keywords: Flying, Flash

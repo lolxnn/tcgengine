@@ -1,0 +1,8 @@
+name: Breaching Dragonstorm
+oracle_id: 5370ee80-0354-454f-a16e-ec133e432ecb
+layout: normal
+mana_cost: {4}{R}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile cards from the top of your library until you exile a nonland card. You may cast it without paying its mana cost if that spell's mana value is 8 or less. If you don't, put that card into your hand.
+  When a Dragon you control enters, return this enchantment to its owner's hand.

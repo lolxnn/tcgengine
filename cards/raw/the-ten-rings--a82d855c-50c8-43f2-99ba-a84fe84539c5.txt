@@ -1,0 +1,8 @@
+name: The Ten Rings
+oracle_id: a82d855c-50c8-43f2-99ba-a84fe84539c5
+layout: normal
+mana_cost: {8}
+type_line: Legendary Artifact
+oracle_text:
+  Your maximum hand size is ten.
+  At the beginning of your end step, if you have fewer than ten cards in hand, draw cards equal to the difference.

@@ -1,0 +1,7 @@
+name: Yedora, Grave Gardener
+oracle_id: 1fa20b05-cc06-4fb7-ae76-677a29e2185a
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If one of these Forests is turned face up, the effect making it a Forest land will expire. The face-up permanent will again have its printed name, type line, mana cost, abilities, and so on.
+- 2021-04-16 (wotc): If the face-down card has morph, you can pay its morph cost to turn it face up.
+- 2021-04-16 (wotc): The face-down card has no name or colors. Its only type is land, its only subtype is Forest, and its only ability is "{T}: Add {G}."

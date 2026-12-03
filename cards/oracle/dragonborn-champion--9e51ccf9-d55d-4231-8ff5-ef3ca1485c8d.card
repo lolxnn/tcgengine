@@ -1,0 +1,12 @@
+(card "Dragonborn Champion"
+  (oracle-id "9e51ccf9-d55d-4231-8ff5-ef3ca1485c8d")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes dragon warrior)
+  (pt 5 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever a source you control deals 5 or more damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (controlled-by you)) :to-player (_ (players)) :amount n)
+    :if (>= n 5)
+    (draw you 1)))

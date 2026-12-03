@@ -1,0 +1,8 @@
+name: Fanatic of Mogis
+oracle_id: f19d06af-6caf-41d8-8d0a-d5d50bd67900
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Minotaur Shaman
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, it deals damage to each opponent equal to your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)

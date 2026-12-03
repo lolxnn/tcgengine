@@ -1,0 +1,7 @@
+name: Lightning Helix
+oracle_id: 800c258a-cfc4-4a54-a667-065ea8dea69e
+layout: normal
+mana_cost: {R}{W}
+type_line: Instant
+oracle_text:
+  Lightning Helix deals 3 damage to any target and you gain 3 life.

@@ -1,0 +1,12 @@
+(card "Skyknight Vanguard"
+  (oracle-id "9180f77f-c288-4a24-a35d-a16270b3d737")
+  (cost {R}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 1 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.
+  (triggered (attacks _ (is this))
+    (create-tokens 1 (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))
+      :tapped :attacking)))

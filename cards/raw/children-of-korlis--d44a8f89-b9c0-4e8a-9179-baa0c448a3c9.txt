@@ -1,0 +1,8 @@
+name: Children of Korlis
+oracle_id: d44a8f89-b9c0-4e8a-9179-baa0c448a3c9
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Rebel Cleric
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)

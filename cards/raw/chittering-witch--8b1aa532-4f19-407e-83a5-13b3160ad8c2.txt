@@ -1,0 +1,9 @@
+name: Chittering Witch
+oracle_id: 8b1aa532-4f19-407e-83a5-13b3160ad8c2
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Warlock
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, create a number of 1/1 black Rat creature tokens equal to the number of opponents you have.
+  {1}{B}, Sacrifice a creature: Target creature gets -2/-2 until end of turn.

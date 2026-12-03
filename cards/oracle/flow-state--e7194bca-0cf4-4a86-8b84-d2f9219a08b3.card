@@ -1,0 +1,21 @@
+(card "Flow State"
+  (oracle-id "e7194bca-0cf4-4a86-8b84-d2f9219a08b3")
+  (cost {1}{U})
+  (types sorcery)
+  ; Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. If there is an instant card and a sorcery card in your graveyard, instead put two of them into your hand and the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (if (and (exists (cards-in you graveyard instant)) (exists (cards-in you graveyard sorcery)))
+      (together
+        (choose c top :by you :count 2 :hidden)
+        (move c :to hand)
+        (let rest (objects library (and (is top) (not (is c)))))
+        (choose order rest :by you :count (count rest) :hidden :in-order)
+        (move order :to library :position bottom))
+      :else (together
+        (choose c top :by you :hidden)
+        (move c :to hand)
+        (let rest (objects library (and (is top) (not (is c)))))
+        (choose order rest :by you :count (count rest) :hidden :in-order)
+        (move order :to library :position bottom)))))

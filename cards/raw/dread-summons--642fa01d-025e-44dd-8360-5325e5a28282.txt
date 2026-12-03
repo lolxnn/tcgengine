@@ -1,0 +1,8 @@
+name: Dread Summons
+oracle_id: 642fa01d-025e-44dd-8360-5325e5a28282
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Each player mills X cards. For each creature card put into a graveyard this way, you create a tapped 2/2 black Zombie creature token. (To mill a card, a player puts the top card of their library into their graveyard.)
+keywords: Mill

@@ -1,0 +1,9 @@
+(card "Abandon Attachments"
+  (oracle-id "82333385-631f-4abf-b159-bb367f1c6fd9")
+  (cost {1}{U/R})
+  (types instant)
+  (subtypes lesson)
+  ; You may discard a card. If you do, draw two cards.
+  (spell
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 2))))

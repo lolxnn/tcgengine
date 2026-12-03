@@ -1,0 +1,10 @@
+name: Eaten by Piranhas
+oracle_id: c37eae65-1afe-4242-b677-24dd40e6f401
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature loses all abilities and is a black Skeleton creature with base power and toughness 1/1. (It loses all other colors, card types, and creature types.)
+keywords: Enchant, Flash

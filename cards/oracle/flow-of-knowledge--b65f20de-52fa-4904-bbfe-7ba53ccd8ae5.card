@@ -1,0 +1,9 @@
+(card "Flow of Knowledge"
+  (oracle-id "b65f20de-52fa-4904-bbfe-7ba53ccd8ae5")
+  (cost {4}{U})
+  (types instant)
+  ; Draw a card for each Island you control, then discard two cards.
+  (spell
+    (draw you (count (permanents (and (subtype island) (controlled-by you)))))
+    (choose d (cards-in you hand) :by you :count 2 :hidden)
+    (discard d)))

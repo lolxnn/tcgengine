@@ -1,0 +1,9 @@
+name: Soulless Jailer
+oracle_id: 7866ab01-22f3-4d87-bdb0-c0ae0e91ffc9
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Phyrexian Golem
+power/toughness: 0/4
+oracle_text:
+  Permanent cards in graveyards can't enter the battlefield.
+  Players can't cast noncreature spells from graveyards or exile.

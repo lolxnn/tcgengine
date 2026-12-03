@@ -1,0 +1,8 @@
+(card "Stroke of Genius"
+  (oracle-id "0cc6d683-366f-4ae4-be60-20ad9621fdaf")
+  (cost {X}{2}{U})
+  (types instant)
+  ; Target player draws X cards.
+  (spell
+    (target p (players))
+    (draw p x)))

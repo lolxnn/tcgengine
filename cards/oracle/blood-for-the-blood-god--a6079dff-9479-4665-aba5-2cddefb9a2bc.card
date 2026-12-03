@@ -1,0 +1,12 @@
+(card "Blood for the Blood God!"
+  (oracle-id "a6079dff-9479-4665-aba5-2cddefb9a2bc")
+  (cost {8}{B}{B}{R})
+  (types instant)
+  ; This spell costs {1} less to cast for each creature that died this turn.
+  (static :zone stack (cost-reduction (is this) (this-turn (dies _ creature))))
+  ; Discard your hand, then draw eight cards. Blood for the Blood God! deals 8 damage to each opponent. Exile Blood for the Blood God!
+  (spell
+    (discard (cards-in you hand))
+    (draw you 8)
+    (together (for-each p (opponents) (damage this 8 p)))
+    (exile this)))

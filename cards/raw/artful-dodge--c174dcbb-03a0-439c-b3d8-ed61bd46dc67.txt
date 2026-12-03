@@ -1,0 +1,9 @@
+name: Artful Dodge
+oracle_id: c174dcbb-03a0-439c-b3d8-ed61bd46dc67
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Target creature can't be blocked this turn.
+  Flashback {U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

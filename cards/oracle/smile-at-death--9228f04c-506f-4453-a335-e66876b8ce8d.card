@@ -1,0 +1,9 @@
+(card "Smile at Death"
+  (oracle-id "9228f04c-506f-4453-a335-e66876b8ce8d")
+  (cost {3}{W}{W})
+  (types enchantment)
+  ; At the beginning of your upkeep, return up to two target creature cards with power 2 or less from your graveyard to the battlefield. Put a +1/+1 counter on each of those creatures.
+  (triggered (step-begins upkeep :of you)
+    (target cs (cards-in you graveyard (and creature (power <= 2))) :up-to 2)
+    (as m (move cs :to battlefield))
+    (put-counters m +1/+1 1)))

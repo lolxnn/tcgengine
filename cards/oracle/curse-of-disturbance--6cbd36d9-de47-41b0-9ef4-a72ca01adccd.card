@@ -1,0 +1,17 @@
+(card "Curse of Disturbance"
+  (oracle-id "6cbd36d9-de47-41b0-9ef4-a72ca01adccd")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; Whenever enchanted player is attacked, create a 2/2 black Zombie creature token. Each opponent attacking that player does the same.
+  (triggered (one-or-more (attacks _ creature :defender (p (enchanted-player))))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))
+    (for-each q (opponents)
+      (if (> (sum-over a (permanents (and creature attacking (controlled-by q)))
+            (* (- 1 (count (except p (defending-player a))))
+              (- 1 (count (permanents (is (attack-target a)))))))
+          0)
+        (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+          :under q)))))

@@ -1,0 +1,10 @@
+(card "Take Up the Shield"
+  (oracle-id "e8d0eafe-540a-4b2e-a989-e98ff3c31105")
+  (cost {1}{W})
+  (types instant)
+  ; Put a +1/+1 counter on target creature. It gains lifelink and indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)
+    (effect :end-of-turn
+      (affect t (add-ability (keyword lifelink)) (add-ability (keyword indestructible))))))

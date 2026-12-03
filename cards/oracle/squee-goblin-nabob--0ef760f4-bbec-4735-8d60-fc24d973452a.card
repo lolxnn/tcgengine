@@ -1,0 +1,9 @@
+(card "Squee, Goblin Nabob"
+  (oracle-id "0ef760f4-bbec-4735-8d60-fc24d973452a")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; At the beginning of your upkeep, you may return this card from your graveyard to your hand.
+  (triggered (step-begins upkeep :of you) :zone graveyard (may :by you (move this :to hand))))

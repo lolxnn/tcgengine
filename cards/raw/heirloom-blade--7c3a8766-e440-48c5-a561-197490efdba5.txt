@@ -1,0 +1,10 @@
+name: Heirloom Blade
+oracle_id: 7c3a8766-e440-48c5-a561-197490efdba5
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +3/+1.
+  Whenever equipped creature dies, you may reveal cards from the top of your library until you reveal a creature card that shares a creature type with it. Put that card into your hand and the rest on the bottom of your library in a random order.
+  Equip {1}
+keywords: Equip

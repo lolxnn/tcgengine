@@ -1,0 +1,28 @@
+(card "Summon: Leviathan"
+  (oracle-id "b38d1811-64d7-4a35-a86c-3291eecd8391")
+  (cost {4}{U}{U})
+  (types enchantment creature)
+  (subtypes saga leviathan)
+  (pt 6 6)
+  ; I — Return each creature that isn't a Kraken, Leviathan, Merfolk, Octopus, or Serpent to its owner's hand.
+  (chapter 1
+    (move (permanents (and creature
+          (not (or (subtype kraken)
+              (subtype leviathan)
+              (subtype merfolk)
+              (subtype octopus)
+              (subtype serpent)))))
+      :to hand))
+  ; II, III — Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card.
+  (chapter 2 3
+    (delayed (attacks _
+        (and creature
+          (or (subtype kraken)
+            (subtype leviathan)
+            (subtype merfolk)
+            (subtype octopus)
+            (subtype serpent))))
+      :this-turn
+      (draw you 1)))
+  ; Ward {2}
+  (keyword ward {2}))

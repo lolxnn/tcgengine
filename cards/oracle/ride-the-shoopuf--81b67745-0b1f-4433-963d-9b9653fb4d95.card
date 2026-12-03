@@ -1,0 +1,11 @@
+(card "Ride the Shoopuf"
+  (oracle-id "81b67745-0b1f-4433-963d-9b9653fb4d95")
+  (cost {1}{G})
+  (types enchantment)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control.
+  (triggered (enters _ (and land (controlled-by you)))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; {5}{G}{G}: This enchantment becomes a 7/7 Beast creature in addition to its other types.
+  (activated (cost {5}{G}{G})
+    (effect :forever (affect this (add-types creature) (add-subtypes beast) (set-base-pt 7 7)))))

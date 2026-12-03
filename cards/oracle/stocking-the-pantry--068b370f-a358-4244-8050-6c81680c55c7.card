@@ -1,0 +1,9 @@
+(card "Stocking the Pantry"
+  (oracle-id "068b370f-a358-4244-8050-6c81680c55c7")
+  (cost {G})
+  (types enchantment)
+  ; Whenever you put one or more +1/+1 counters on a creature you control, put a supply counter on this enchantment.
+  (triggered (counters-put _ (and creature (controlled-by you)) :by you :kind +1/+1)
+    (put-counters this supply 1))
+  ; {2}, Remove a supply counter from this enchantment: Draw a card.
+  (activated (cost {2} (remove-counters supply 1)) (draw you 1)))

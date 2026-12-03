@@ -1,0 +1,10 @@
+name: Hushbringer
+oracle_id: 3d21f710-6bbc-41ae-a8e5-02debe3e02bd
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Faerie
+power/toughness: 1/2
+oracle_text:
+  Flying, lifelink
+  Creatures entering or dying don't cause abilities to trigger.
+keywords: Flying, Lifelink

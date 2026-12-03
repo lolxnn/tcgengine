@@ -1,0 +1,5 @@
+name: Dread Summons
+oracle_id: 642fa01d-025e-44dd-8360-5325e5a28282
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): If a creature card has an ability that replaces going to the graveyard with moving somewhere else "instead," that card won't count toward the number of Zombies you get. Conversely, creature cards with a triggered ability that removes them from the graveyard when they're put there from anywhere (or your library) will count toward that number.

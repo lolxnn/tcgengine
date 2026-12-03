@@ -1,0 +1,7 @@
+name: Star of Extinction
+oracle_id: 48220e6c-5752-46e0-9b7f-f0eef274d929
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Destroy target land. Star of Extinction deals 20 damage to each creature and each planeswalker.

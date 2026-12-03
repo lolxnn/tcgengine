@@ -1,0 +1,7 @@
+name: Mana Echoes
+oracle_id: 369e90e5-a31b-49cc-b594-8a853f244be1
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Mana Echoes counts the number of creatures that share a type, not how many types they share. For example, if a Human Warrior enters while you control two Humans and two other Human Warriors, you'll add five {C}.
+- 2020-08-07 (wotc): The amount of mana to add is determined only as the triggered ability of Mana Echoes resolves. The ability isn't a mana ability; players may respond to it.
+- 2020-08-07 (wotc): The creature entering the battlefield shares a creature type with itself if it has any creature types, so Mana Echoes usually adds at least {C}.

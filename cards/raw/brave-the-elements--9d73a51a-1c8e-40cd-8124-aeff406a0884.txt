@@ -1,0 +1,7 @@
+name: Brave the Elements
+oracle_id: 9d73a51a-1c8e-40cd-8124-aeff406a0884
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Choose a color. White creatures you control gain protection from the chosen color until end of turn.

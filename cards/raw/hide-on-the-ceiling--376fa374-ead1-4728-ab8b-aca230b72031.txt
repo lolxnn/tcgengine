@@ -1,0 +1,7 @@
+name: Hide on the Ceiling
+oracle_id: 376fa374-ead1-4728-ab8b-aca230b72031
+layout: normal
+mana_cost: {X}{U}
+type_line: Instant
+oracle_text:
+  Exile X target artifacts and/or creatures. Return the exiled cards to the battlefield under their owners' control at the beginning of the next end step.

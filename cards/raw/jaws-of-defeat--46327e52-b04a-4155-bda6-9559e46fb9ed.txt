@@ -1,0 +1,7 @@
+name: Jaws of Defeat
+oracle_id: 46327e52-b04a-4155-bda6-9559e46fb9ed
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, target opponent loses life equal to the difference between that creature's power and its toughness.

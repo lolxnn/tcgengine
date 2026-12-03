@@ -1,0 +1,10 @@
+name: Sandstone Oracle
+oracle_id: 850e2dbd-b904-41b9-8ffe-0aa562837bde
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Sphinx
+power/toughness: 4/4
+oracle_text:
+  Flying
+  When this creature enters, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.
+keywords: Flying

@@ -1,0 +1,15 @@
+(card "Hoarding Ogre"
+  (oracle-id "faeee3a7-c66c-48d8-a994-12377d3bb729")
+  (cost {3}{R})
+  (types creature)
+  (subtypes ogre)
+  (pt 3 3)
+  ; Whenever this creature attacks, roll a d20.
+  ; 1—9 | Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  ; 10—19 | Create two Treasure tokens.
+  ; 20 | Create three Treasure tokens.
+  (triggered (attacks _ (is this))
+    (as r (roll-die you 20))
+    (if (<= r 9) (create-treasures 1))
+    (if (and (>= r 10) (<= r 19)) (create-treasures 2))
+    (if (= r 20) (create-treasures 3))))

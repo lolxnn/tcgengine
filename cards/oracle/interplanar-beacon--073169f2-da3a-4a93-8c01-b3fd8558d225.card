@@ -1,0 +1,23 @@
+(card "Interplanar Beacon"
+  (oracle-id "073169f2-da3a-4a93-8c01-b3fd8558d225")
+  (types land)
+  ; Whenever you cast a planeswalker spell, you gain 1 life.
+  (triggered (casts _ planeswalker :by you) (gain-life you 1))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add two mana of different colors. Spend this mana only to cast planeswalker spells.
+  ; (Two mana of different colors: one of the ten pairs of colors, the player's choice.)
+  (activated (cost {1} (tap))
+    (choose-number k :by you
+      :options ("{W}{U}" "{W}{B}" "{W}{R}" "{W}{G}" "{U}{B}" "{U}{R}" "{U}{G}" "{B}{R}" "{B}{G}"
+        "{R}{G}"))
+    (if (= k 0) (add-mana you {W}{U} :only (and spell planeswalker)))
+    (if (= k 1) (add-mana you {W}{B} :only (and spell planeswalker)))
+    (if (= k 2) (add-mana you {W}{R} :only (and spell planeswalker)))
+    (if (= k 3) (add-mana you {W}{G} :only (and spell planeswalker)))
+    (if (= k 4) (add-mana you {U}{B} :only (and spell planeswalker)))
+    (if (= k 5) (add-mana you {U}{R} :only (and spell planeswalker)))
+    (if (= k 6) (add-mana you {U}{G} :only (and spell planeswalker)))
+    (if (= k 7) (add-mana you {B}{R} :only (and spell planeswalker)))
+    (if (= k 8) (add-mana you {B}{G} :only (and spell planeswalker)))
+    (if (= k 9) (add-mana you {R}{G} :only (and spell planeswalker)))))

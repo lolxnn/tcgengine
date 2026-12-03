@@ -1,0 +1,8 @@
+name: Immaculate Magistrate
+oracle_id: e6e38bd4-e6dc-400b-8e08-956726842dc4
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 2/2
+oracle_text:
+  {T}: Put a +1/+1 counter on target creature for each Elf you control.

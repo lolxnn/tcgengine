@@ -1,0 +1,13 @@
+(card "Sandstone Oracle"
+  (oracle-id "850e2dbd-b904-41b9-8ffe-0aa562837bde")
+  (cost {7})
+  (types artifact creature)
+  (subtypes sphinx)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, choose an opponent. If that player has more cards in hand than you, draw cards equal to the difference.
+  (triggered (enters _ (is this))
+    (choose-player o (opponents) :by you)
+    (let n (- (count (cards-in o hand)) (count (cards-in you hand))))
+    (if (> n 0) (draw you n))))

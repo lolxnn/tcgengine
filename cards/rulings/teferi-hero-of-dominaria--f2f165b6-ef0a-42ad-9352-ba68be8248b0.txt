@@ -1,0 +1,6 @@
+name: Teferi, Hero of Dominaria
+oracle_id: f2f165b6-ef0a-42ad-9352-ba68be8248b0
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): You choose the target for the triggered ability of Teferi's emblem after you've seen the card you drew.
+- 2018-04-27 (wotc): You don't decide which two lands to untap until the next end step.

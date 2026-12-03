@@ -1,0 +1,8 @@
+name: Scytheclaw Raptor
+oracle_id: 8c653a0d-e35a-4596-bed6-b5156192955b
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dinosaur
+power/toughness: 4/3
+oracle_text:
+  Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.

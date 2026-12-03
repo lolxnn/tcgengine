@@ -1,0 +1,9 @@
+(card "Regal Force"
+  (oracle-id "e264ffe3-0252-49d6-b990-dbb3654325a5")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; When this creature enters, draw a card for each green creature you control.
+  (triggered (enters _ (is this))
+    (draw you (count (permanents (and creature (color green) (controlled-by you)))))))

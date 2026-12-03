@@ -1,0 +1,10 @@
+name: Heirloom Blade
+oracle_id: 7c3a8766-e440-48c5-a561-197490efdba5
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): "Artifact" isn't a creature type.
+- 2017-08-25 (wotc): Compare the revealed cards to the creature as it last existed before it died, not to the creature card as it exists in its owner's graveyard, to determine which one you put into your hand.
+- 2017-08-25 (wotc): If Heirloom Blade leaves the battlefield at the same time that the equipped creature dies, its triggered ability triggers.
+- 2017-08-25 (wotc): If the equipped creature has no creature type, no card can share a creature type with it.
+- 2017-08-25 (wotc): If you don't reveal a creature card that shares a type with the creature that died, you'll just reveal and randomize your library.
+- 2017-08-25 (wotc): You'll reveal cards until you find one that shares at least one creature type with the creature that died. For example, if a Cat Wizard dies, you'll stop if you reveal a Human Wizard or Cat Soldier.

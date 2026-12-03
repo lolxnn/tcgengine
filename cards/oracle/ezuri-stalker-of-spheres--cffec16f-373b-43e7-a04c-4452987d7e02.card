@@ -1,0 +1,15 @@
+(card "Ezuri, Stalker of Spheres"
+  (oracle-id "cffec16f-373b-43e7-a04c-4452987d7e02")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian elf warrior)
+  (pt 3 3)
+  ; When Ezuri enters, you may pay {3}. If you do, proliferate twice.
+  (triggered (enters _ (is this))
+    (as paid (pay (cost {3}) :by you :optional))
+    (if paid
+      (proliferate you)
+      (proliferate you)))
+  ; Whenever you proliferate, draw a card.
+  (triggered (acts you :action proliferate) (draw you 1)))

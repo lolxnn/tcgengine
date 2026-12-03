@@ -1,0 +1,9 @@
+name: Merrow Reejerey
+oracle_id: 6b7e6ae4-2ee1-44bf-ac93-79fc87494515
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Soldier
+power/toughness: 2/2
+oracle_text:
+  Other Merfolk creatures you control get +1/+1.
+  Whenever you cast a Merfolk spell, you may tap or untap target permanent.

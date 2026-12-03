@@ -1,0 +1,5 @@
+name: Blood for the Blood God!
+oracle_id: a6079dff-9479-4665-aba5-2cddefb9a2bc
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): The ability that reduces the mana cost only reduces its generic mana cost. It will cost at least {B}{B}{R}, even if more than eight creatures have died this turn.

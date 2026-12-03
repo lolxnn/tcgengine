@@ -1,0 +1,11 @@
+(card "Hour of Promise"
+  (oracle-id "51ff3e53-90bb-41bf-80e4-bb3fd51d574a")
+  (cost {4}{G})
+  (types sorcery)
+  ; Search your library for up to two land cards, put them onto the battlefield tapped, then shuffle. Then if you control three or more Deserts, create two 2/2 black Zombie creature tokens.
+  (spell
+    (search c you library land 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)
+    (if (>= (count (permanents (and (subtype desert) (controlled-by you)))) 3)
+      (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))))

@@ -1,0 +1,6 @@
+name: Gadrak, the Crown-Scourge
+oracle_id: 42d7ec93-0943-43e2-9b65-b7edc3349410
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Gadrak's last ability counts creatures that died during the entire turn, even ones that died before Gadrak entered the battlefield.
+- 2020-06-23 (wotc): Once Gadrak has attacked, it will remain an attacking creature even if you no longer control four or more artifacts.

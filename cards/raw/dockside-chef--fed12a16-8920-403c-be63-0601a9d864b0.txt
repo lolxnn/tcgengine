@@ -1,0 +1,8 @@
+name: Dockside Chef
+oracle_id: fed12a16-8920-403c-be63-0601a9d864b0
+layout: normal
+mana_cost: {B}
+type_line: Enchantment Creature — Human Citizen
+power/toughness: 1/2
+oracle_text:
+  {1}{B}, Sacrifice an artifact or creature: Draw a card.

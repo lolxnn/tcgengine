@@ -1,0 +1,14 @@
+(card "Nibelheim Aflame"
+  (oracle-id "eab5eef8-d180-4b08-a770-6b3a1df03745")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Choose target creature you control. It deals damage equal to its power to each other creature. If this spell was cast from a graveyard, discard your hand and draw four cards.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (let n (power t))
+    (together (for-each o (permanents (and creature (not (is t)))) (damage t n o)))
+    (if (holds this (cast-from graveyard))
+      (discard (cards-in you hand))
+      (draw you 4)))
+  ; Flashback {5}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {5}{R}{R}))

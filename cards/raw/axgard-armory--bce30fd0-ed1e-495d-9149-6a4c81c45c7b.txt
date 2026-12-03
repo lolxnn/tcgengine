@@ -1,0 +1,9 @@
+name: Axgard Armory
+oracle_id: bce30fd0-ed1e-495d-9149-6a4c81c45c7b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W}.
+  {1}{R}{R}{W}, {T}, Sacrifice this land: Search your library for an Aura card and/or an Equipment card, reveal them, put them into your hand, then shuffle.

@@ -1,0 +1,8 @@
+name: Nested Shambler
+oracle_id: bfa882ee-de18-4ef8-8957-3e04ed6e3c1e
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, create X tapped 1/1 green Squirrel creature tokens, where X is this creature's power.

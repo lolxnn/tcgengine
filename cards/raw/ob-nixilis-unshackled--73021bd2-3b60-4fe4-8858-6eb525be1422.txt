@@ -1,0 +1,11 @@
+name: Ob Nixilis, Unshackled
+oracle_id: 73021bd2-3b60-4fe4-8858-6eb525be1422
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Creature — Demon
+power/toughness: 4/4
+oracle_text:
+  Flying, trample
+  Whenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.
+  Whenever another creature dies, put a +1/+1 counter on Ob Nixilis.
+keywords: Flying, Trample

@@ -1,0 +1,11 @@
+(card "Wirewood Symbiote"
+  (oracle-id "67a52a74-9474-4f4e-8785-6ff54078a8ca")
+  (cost {G})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn.
+  (activated (cost (return-to-hand _ (permanents (and (subtype elf) (controlled-by you)))))
+    :once-each-turn
+    (target t creature-permanent)
+    (untap t)))

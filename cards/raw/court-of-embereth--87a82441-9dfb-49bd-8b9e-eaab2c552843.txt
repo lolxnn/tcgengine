@@ -1,0 +1,8 @@
+name: Court of Embereth
+oracle_id: 87a82441-9dfb-49bd-8b9e-eaab2c552843
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you become the monarch.
+  At the beginning of your upkeep, create a 3/1 red Knight creature token. Then if you're the monarch, this enchantment deals X damage to each opponent, where X is the number of creatures you control.

@@ -1,0 +1,8 @@
+(card "Maelstrom Pulse"
+  (oracle-id "95ce305f-34bc-4d6d-b7ba-ffd4b2a25336")
+  (cost {1}{B}{G})
+  (types sorcery)
+  ; Destroy target nonland permanent and all other permanents with the same name as that permanent.
+  (spell
+    (target t (permanents (not land)))
+    (destroy (permanents (or (is t) (same-name-as t))))))

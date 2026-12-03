@@ -1,0 +1,10 @@
+name: Palani's Hatcher
+oracle_id: ce6b6869-e4d7-4156-b66d-57fc224e4b20
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Creature — Dinosaur
+power/toughness: 5/3
+oracle_text:
+  Other Dinosaurs you control have haste.
+  When this creature enters, create two 0/1 green Dinosaur Egg creature tokens.
+  At the beginning of combat on your turn, if you control one or more Eggs, sacrifice an Egg, then create a 3/3 green Dinosaur creature token.

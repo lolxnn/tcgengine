@@ -1,0 +1,9 @@
+(card "Desolation Twin"
+  (oracle-id "c0cb1f37-1679-42c7-a794-81e088157eeb")
+  (cost {10})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 10 10)
+  ; When you cast this spell, create a 10/10 colorless Eldrazi creature token.
+  (triggered (casts _ (is this)) :zone stack
+    (create-tokens 1 (token "Eldrazi" (types creature) (subtypes eldrazi) (pt 10 10)))))

@@ -1,0 +1,8 @@
+name: Titan's Presence
+oracle_id: b011d6b2-8930-4192-aa94-82869faa991b
+layout: normal
+mana_cost: {3}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, reveal a colorless creature card from your hand.
+  Exile target creature if its power is less than or equal to the revealed card's power.

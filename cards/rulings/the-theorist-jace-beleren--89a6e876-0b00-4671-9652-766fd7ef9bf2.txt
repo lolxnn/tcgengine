@@ -1,0 +1,5 @@
+name: The Theorist, Jace Beleren
+oracle_id: 89a6e876-0b00-4671-9652-766fd7ef9bf2
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): Your opponent will draw the card they normally draw in their draw step before you draw a card from Jace's first ability.

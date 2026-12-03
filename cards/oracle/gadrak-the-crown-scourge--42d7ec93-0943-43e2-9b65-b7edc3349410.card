@@ -1,0 +1,15 @@
+(card "Gadrak, the Crown-Scourge"
+  (oracle-id "42d7ec93-0943-43e2-9b65-b7edc3349410")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon)
+  (pt 5 4)
+  ; Flying
+  (keyword flying)
+  ; Gadrak can't attack unless you control four or more artifacts.
+  (static :if (< (count (permanents (and artifact (controlled-by you)))) 4)
+    (affect this (cant-attack)))
+  ; At the beginning of your end step, create a Treasure token for each nontoken creature that died this turn. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (step-begins end :of you)
+    (create-treasures (this-turn (dies _ (and creature (not token)))))))

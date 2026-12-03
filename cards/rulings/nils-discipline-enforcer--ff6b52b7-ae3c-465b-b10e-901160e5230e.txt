@@ -1,0 +1,7 @@
+name: Nils, Discipline Enforcer
+oracle_id: ff6b52b7-ae3c-465b-b10e-901160e5230e
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): All counters on a creature are considered when determining the value of X, not only +1/+1 counters.
+- 2021-04-16 (wotc): For each player, choosing a target creature that player controls is optional.
+- 2021-04-16 (wotc): Your opponents can choose not to pay to attack with a creature with one or more counters on it that attacks "if able." If there's no other player or planeswalker to attack, the creature simply doesn't attack.

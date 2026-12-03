@@ -1,0 +1,10 @@
+name: Exalted Flamer of Tzeentch
+oracle_id: 6591a589-deb4-462f-a4f1-f6261f3433c3
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Creature — Demon
+power/toughness: 2/4
+oracle_text:
+  Sorcerous Inspiration — At the beginning of your upkeep, return an instant or sorcery card at random from your graveyard to your hand.
+  Fire of Tzeentch — Whenever you cast an instant or sorcery spell, this creature deals 1 damage to each opponent.
+keywords: Sorcerous Inspiration, Fire of Tzeentch

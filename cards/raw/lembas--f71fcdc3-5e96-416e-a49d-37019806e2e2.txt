@@ -1,0 +1,10 @@
+name: Lembas
+oracle_id: f71fcdc3-5e96-416e-a49d-37019806e2e2
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Food
+oracle_text:
+  When this artifact enters, scry 1, then draw a card.
+  {2}, {T}, Sacrifice this artifact: You gain 3 life.
+  When this artifact is put into a graveyard from the battlefield, its owner shuffles it into their library.
+keywords: Scry

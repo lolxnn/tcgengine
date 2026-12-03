@@ -1,0 +1,7 @@
+name: Commune with Lava
+oracle_id: f4aa0f64-d202-42a1-af62-0e53bbe87782
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Instant
+oracle_text:
+  Exile the top X cards of your library. Until the end of your next turn, you may play those cards.

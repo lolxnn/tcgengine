@@ -1,0 +1,8 @@
+(card "Relm's Sketching"
+  (oracle-id "dd6601c6-810d-4883-89d2-5d31419fb1cc")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Create a token that's a copy of target artifact, creature, or land.
+  (spell
+    (target t (permanents (or artifact creature land)))
+    (create-token-copy t)))

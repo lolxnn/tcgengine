@@ -1,0 +1,5 @@
+name: Soul's Majesty
+oracle_id: 50fd4cf3-c347-4eb9-ab15-a9b0c5ea8b0f
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): Soul's Majesty's only target is the creature. If that creature becomes an illegal target by the time Soul's Majesty would resolve, the entire spell doesn't resolve. You won't draw any cards.

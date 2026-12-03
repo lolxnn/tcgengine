@@ -1,0 +1,8 @@
+name: Trash for Treasure
+oracle_id: e69279f6-50a1-4db5-83be-30a2ea7fc6a9
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice an artifact.
+  Return target artifact card from your graveyard to the battlefield.

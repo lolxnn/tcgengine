@@ -1,0 +1,8 @@
+name: Blazing Crescendo
+oracle_id: 6344c96a-efa5-4125-8219-d333228391cf
+source: Scryfall rulings API
+
+- 2026-06-19 (wotc): If the target creature is an illegal target by the time the spell tries to resolve (most likely because it has left the battlefield in response), it won't resolve and none of its effects will happen. No card will be exiled.
+- 2026-06-19 (wotc): You pay all costs and follow all normal timing rules for a card played this way. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.
+- 2026-08-21 (wotc): If the target creature is an illegal target by the time the spell tries to resolve (most likely because it has left the battlefield in response), the spell will not resolve. No card will be exiled.
+- 2026-08-21 (wotc): You pay all costs and follow all normal timing rules for a card played this way. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

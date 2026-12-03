@@ -1,0 +1,10 @@
+name: Orcrist, Goblin-cleaver
+oracle_id: cc65821a-1893-4087-b461-35cf9fd26c71
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has trample.
+  Whenever equipped creature deals combat damage to a player, choose a creature type. Create a Treasure token for each creature you control of that type.
+  Equip {3}
+keywords: Treasure, Equip

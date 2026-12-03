@@ -1,0 +1,11 @@
+(card "Sliver Hivelord"
+  (oracle-id "e4fe33e7-b952-4152-8c83-81d948756d2f")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes sliver)
+  (pt 5 5)
+  ; Sliver creatures you control have indestructible. (Damage and effects that say "destroy" don't destroy them.)
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword indestructible)))))

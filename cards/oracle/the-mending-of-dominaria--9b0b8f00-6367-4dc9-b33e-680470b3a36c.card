@@ -1,0 +1,13 @@
+(card "The Mending of Dominaria"
+  (oracle-id "9b0b8f00-6367-4dc9-b33e-680470b3a36c")
+  (cost {3}{G}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; I, II — Mill two cards, then you may return a creature card from your graveyard to your hand.
+  (chapter 1 2 (mill you 2)
+    (choose c (cards-in you graveyard creature) :by you :up-to 1)
+    (move c :to hand))
+  ; III — Return all land cards from your graveyard to the battlefield, then shuffle your graveyard into your library.
+  (chapter 3 (move (cards-in you graveyard land) :to battlefield)
+    (move (cards-in you graveyard) :to library)
+    (shuffle you)))

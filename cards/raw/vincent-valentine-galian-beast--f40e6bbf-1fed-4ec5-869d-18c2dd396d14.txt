@@ -1,0 +1,20 @@
+name: Vincent Valentine // Galian Beast
+oracle_id: f40e6bbf-1fed-4ec5-869d-18c2dd396d14
+layout: transform
+faces: 2
+face 1: Vincent Valentine
+  mana_cost: {2}{B}{B}
+  type_line: Legendary Creature — Assassin
+  power/toughness: 2/2
+  oracle_text:
+    Whenever a creature an opponent controls dies, put a number of +1/+1 counters on Vincent Valentine equal to that creature's power.
+    Whenever Vincent Valentine attacks, you may transform it.
+face 2: Galian Beast
+  mana_cost: 
+  type_line: Legendary Creature — Werewolf Beast
+  power/toughness: 3/2
+  color_indicator: B
+  oracle_text:
+    Trample, lifelink
+    When Galian Beast dies, return it to the battlefield tapped (front face up).
+keywords: Lifelink, Transform, Trample

@@ -1,0 +1,8 @@
+name: Bronzebeak Foragers
+oracle_id: 0f5f6f3e-1b3c-43e2-b11d-bd454366845c
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Auras attached to the exiled permanents will be put into their owners' graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled permanents will cease to exist. When the cards return to the battlefield, they will be new objects with no connections to the cards that were exiled.
+- 2023-11-10 (wotc): If Bronzebeak Foragers leaves the battlefield before its first ability resolves, none of the target permanents will be exiled.
+- 2023-11-10 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2023-11-10 (wotc): If an exiled permanent card leaves exile, perhaps because of Bronzebeak Foragers's last ability, it won't return to the battlefield after Bronzebeak Foragers leaves the battlefield.

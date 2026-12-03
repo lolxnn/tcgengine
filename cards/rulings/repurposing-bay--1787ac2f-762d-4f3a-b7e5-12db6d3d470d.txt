@@ -1,0 +1,5 @@
+name: Repurposing Bay
+oracle_id: 1787ac2f-762d-4f3a-b7e5-12db6d3d470d
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): If there’s an {X} in the sacrificed artifact’s mana cost, X is 0 when determining its mana value.

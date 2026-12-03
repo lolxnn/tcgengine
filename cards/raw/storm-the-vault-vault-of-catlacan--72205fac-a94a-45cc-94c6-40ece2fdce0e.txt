@@ -1,0 +1,18 @@
+name: Storm the Vault // Vault of Catlacan
+oracle_id: 72205fac-a94a-45cc-94c6-40ece2fdce0e
+layout: transform
+faces: 2
+face 1: Storm the Vault
+  mana_cost: {2}{U}{R}
+  type_line: Legendary Enchantment
+  oracle_text:
+    Whenever one or more creatures you control deal combat damage to a player, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+    At the beginning of your end step, if you control five or more artifacts, transform Storm the Vault.
+face 2: Vault of Catlacan
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    (Transforms from Storm the Vault.)
+    {T}: Add one mana of any color.
+    {T}: Add {U} for each artifact you control.
+keywords: Transform, Treasure

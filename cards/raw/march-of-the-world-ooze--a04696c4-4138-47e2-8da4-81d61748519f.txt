@@ -1,0 +1,8 @@
+name: March of the World Ooze
+oracle_id: a04696c4-4138-47e2-8da4-81d61748519f
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have base power and toughness 6/6 and are Oozes in addition to their other types.
+  Whenever an opponent casts a spell, if it's not their turn, you create a 3/3 green Elephant creature token.

@@ -1,0 +1,5 @@
+name: Heliod's Pilgrim
+oracle_id: 0fe01c7d-f435-44c1-82f1-0ec2c47d4704
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Enchantment creatures with bestow from the Theros block aren’t Aura cards in your library. You can’t find one with Heliod’s Pilgrim.

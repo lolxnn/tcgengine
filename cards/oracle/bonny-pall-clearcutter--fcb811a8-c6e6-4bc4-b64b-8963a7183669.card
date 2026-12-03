@@ -1,0 +1,26 @@
+(card "Bonny Pall, Clearcutter"
+  (oracle-id "fcb811a8-c6e6-4bc4-b64b-8963a7183669")
+  (cost {3}{G}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes giant scout)
+  (pt 6 5)
+  ; Reach
+  (keyword reach)
+  ; When Bonny Pall enters, create Beau, a legendary blue Ox creature token with "Beau's power and toughness are each equal to the number of lands you control."
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Beau"
+        (supertypes legendary)
+        (types creature)
+        (subtypes ox)
+        (colors blue)
+        (static
+          (affect this
+            (cda-pt (count (permanents (and land (controlled-by you))))
+              (count (permanents (and land (controlled-by you))))))))))
+  ; Whenever you attack, draw a card, then you may put a land card from your hand or graveyard onto the battlefield.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (draw you 1)
+    (choose c (union (cards-in you hand land) (cards-in you graveyard land)) :by you :up-to 1)
+    (move c :to battlefield)))

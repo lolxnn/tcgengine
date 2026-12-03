@@ -1,0 +1,6 @@
+name: Immaculate Magistrate
+oracle_id: e6e38bd4-e6dc-400b-8e08-956726842dc4
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): The number of counters to put on the target creature is determined only as Immaculate Magistrate's ability resolves. Elves coming and going later won't cause that creature to gain or lose +1/+1 counters.
+- 2020-11-10 (wotc): The target creature doesn't have to be an Elf.

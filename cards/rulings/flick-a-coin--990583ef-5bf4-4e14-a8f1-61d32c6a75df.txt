@@ -1,0 +1,5 @@
+name: Flick a Coin
+oracle_id: 990583ef-5bf4-4e14-a8f1-61d32c6a75df
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If the target is not legal as Flick a Coin tries to resolve, Flick a Coin is removed from the stack. You won't create a Treasure token, and you won't draw a card.

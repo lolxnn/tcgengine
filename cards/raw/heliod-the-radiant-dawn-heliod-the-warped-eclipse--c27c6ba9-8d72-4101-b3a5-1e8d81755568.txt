@@ -1,0 +1,20 @@
+name: Heliod, the Radiant Dawn // Heliod, the Warped Eclipse
+oracle_id: c27c6ba9-8d72-4101-b3a5-1e8d81755568
+layout: transform
+faces: 2
+face 1: Heliod, the Radiant Dawn
+  mana_cost: {2}{W}{W}
+  type_line: Legendary Enchantment Creature — God
+  power/toughness: 4/4
+  oracle_text:
+    When Heliod enters, return target enchantment card that isn't a God from your graveyard to your hand.
+    {3}{U/P}: Transform Heliod. Activate only as a sorcery. ({U/P} can be paid with either {U} or 2 life.)
+face 2: Heliod, the Warped Eclipse
+  mana_cost: 
+  type_line: Legendary Enchantment Creature — Phyrexian God
+  power/toughness: 4/6
+  color_indicator: UW
+  oracle_text:
+    You may cast spells as though they had flash.
+    Spells you cast cost {1} less to cast for each card your opponents have drawn this turn.
+keywords: Transform

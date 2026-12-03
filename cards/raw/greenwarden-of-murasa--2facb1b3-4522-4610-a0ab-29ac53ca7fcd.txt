@@ -1,0 +1,9 @@
+name: Greenwarden of Murasa
+oracle_id: 2facb1b3-4522-4610-a0ab-29ac53ca7fcd
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Elemental
+power/toughness: 5/4
+oracle_text:
+  When this creature enters, you may return target card from your graveyard to your hand.
+  When this creature dies, you may exile it. If you do, return target card from your graveyard to your hand.

@@ -1,0 +1,6 @@
+name: Bishop of Wings
+oracle_id: af4684cf-f109-44be-adfb-7c551a36635e
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If Bishop of Wings dies at the same time as one or more Angels you control, its last ability triggers for each of those Angels.
+- 2019-07-12 (wotc): If an effect (such as that of Arcane Adaptation) causes Bishop of Wings to be an Angel, its first ability triggers as it enters the battlefield and its last ability triggers as it dies.

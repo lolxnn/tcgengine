@@ -1,0 +1,13 @@
+(card "Lilypad Village"
+  (oracle-id "5bb06e6f-e3af-4caa-b66d-77248ad46b61")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {U}. Spend this mana only to cast a creature spell.
+  (activated (cost (tap)) (add-mana you {U} :only (and spell creature)))
+  ; {U}, {T}: Surveil 2. Activate only if a Bird, Frog, Otter, or Rat entered the battlefield under your control this turn.
+  (activated (cost {U} (tap))
+    :if (> (this-turn (enters _
+          (and (or (subtype bird) (subtype frog) (subtype otter) (subtype rat)) (controlled-by you))))
+      0)
+    (surveil you 2)))

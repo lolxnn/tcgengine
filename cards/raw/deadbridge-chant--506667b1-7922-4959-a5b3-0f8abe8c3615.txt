@@ -1,0 +1,9 @@
+name: Deadbridge Chant
+oracle_id: 506667b1-7922-4959-a5b3-0f8abe8c3615
+layout: normal
+mana_cost: {4}{B}{G}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, mill ten cards.
+  At the beginning of your upkeep, choose a card at random in your graveyard. If it's a creature card, put it onto the battlefield. Otherwise, put it into your hand.
+keywords: Mill

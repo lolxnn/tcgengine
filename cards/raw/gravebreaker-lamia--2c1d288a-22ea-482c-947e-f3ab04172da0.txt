@@ -1,0 +1,11 @@
+name: Gravebreaker Lamia
+oracle_id: 2c1d288a-22ea-482c-947e-f3ab04172da0
+layout: normal
+mana_cost: {4}{B}
+type_line: Enchantment Creature — Snake Lamia
+power/toughness: 4/4
+oracle_text:
+  Lifelink
+  When this creature enters, search your library for a card, put it into your graveyard, then shuffle.
+  Spells you cast from your graveyard cost {1} less to cast.
+keywords: Lifelink

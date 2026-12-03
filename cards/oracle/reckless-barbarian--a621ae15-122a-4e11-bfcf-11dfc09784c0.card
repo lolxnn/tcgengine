@@ -1,0 +1,8 @@
+(card "Reckless Barbarian"
+  (oracle-id "a621ae15-122a-4e11-bfcf-11dfc09784c0")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dragon barbarian)
+  (pt 2 2)
+  ; Sacrifice this creature: Add {R}{R}.
+  (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {R}{R})))

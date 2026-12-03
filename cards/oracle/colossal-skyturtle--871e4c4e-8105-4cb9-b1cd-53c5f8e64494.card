@@ -1,0 +1,17 @@
+(card "Colossal Skyturtle"
+  (oracle-id "871e4c4e-8105-4cb9-b1cd-53c5f8e64494")
+  (cost {4}{G}{G}{U})
+  (types enchantment creature)
+  (subtypes turtle)
+  (pt 6 5)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; Channel — {2}{G}, Discard this card: Return target card from your graveyard to your hand.
+  (activated (cost {2}{G} (discard _ (cards-in you hand (is this)))) :zone hand
+    (target t (cards-in you graveyard))
+    (move t :to hand))
+  ; Channel — {1}{U}, Discard this card: Return target creature to its owner's hand.
+  (activated (cost {1}{U} (discard _ (cards-in you hand (is this)))) :zone hand
+    (target t creature-permanent)
+    (move t :to hand)))

@@ -1,0 +1,5 @@
+name: Sporemound
+oracle_id: 1be56a3d-a6c0-4b65-ae71-3d90ceefc6c0
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Sporemound's ability triggers whenever you play a land and also whenever a land enters the battlefield under your control for some other reason, such as the ability of Into the Wilds.

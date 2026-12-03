@@ -1,0 +1,10 @@
+(card "Matoya, Archon Elder"
+  (oracle-id "ef6c0054-3a89-4fac-b822-37c7d2514489")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 1 4)
+  ; Whenever you scry or surveil, draw a card. (Draw after you scry or surveil.)
+  (triggered (acts you :action scry) (draw you 1))
+  (triggered (acts you :action surveil) (draw you 1)))

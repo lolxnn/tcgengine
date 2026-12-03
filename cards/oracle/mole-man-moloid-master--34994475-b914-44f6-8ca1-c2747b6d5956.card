@@ -1,0 +1,18 @@
+(card "Mole Man, Moloid Master"
+  (oracle-id "34994475-b914-44f6-8ca1-c2747b6d5956")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human villain)
+  (pt 1 1)
+  ; You may play lands from your graveyard.
+  (static (affect (cards-in you graveyard) (may-play :lands)))
+  ; Landfall — Whenever a land you control enters, create a 1/1 green Minion creature token named Moloid with "Whenever this token attacks, you may mill a card."
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1
+      (token "Moloid"
+        (types creature)
+        (subtypes minion)
+        (colors green)
+        (pt 1 1)
+        (triggered (attacks _ (is this)) (may :by you (mill you 1)))))))

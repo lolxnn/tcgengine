@@ -1,0 +1,5 @@
+name: Count on Luck
+oracle_id: 73ad7bcd-4ffc-442c-b6b5-d935b9ccaaaf
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): You pay all costs and follow all normal timing rules for the card played from exile with this permanent’s ability. For example, if the exiled card is a land card, you may play it only during your main phase while the stack is empty.

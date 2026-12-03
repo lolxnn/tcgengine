@@ -1,0 +1,10 @@
+name: Skullwinder
+oracle_id: d3d8dd6e-a80b-4063-a542-ff67ef8dad4f
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): Skullwinder's enters-the-battlefield ability targets only the card in your graveyard. If that card is an illegal target as the ability tries to resolve, the ability won't resolve and none of its effects will happen. No cards will be returned to any player's hand.
+- 2015-11-04 (wotc): You choose the opponent as the ability is resolving. You may choose an opponent with no cards in their graveyard.
+- 2022-06-10 (wotc): Skullwinder's enters-the-battlefield ability targets only the card in your graveyard. If that card is an illegal target as the ability tries to resolve, the ability won't resolve and none of its effects will happen. No cards will be returned to any player's hand.
+- 2022-06-10 (wotc): The chosen opponent gets to choose which card to return from their graveyard to their hand.
+- 2022-06-10 (wotc): You choose the target card as you put Skullwinder's triggered ability on the stack, but you don't choose an opponent until after you have returned the card to your hand.
+- 2022-06-10 (wotc): You may choose an opponent with no cards in their graveyard. In that case, they will not get to return anything.

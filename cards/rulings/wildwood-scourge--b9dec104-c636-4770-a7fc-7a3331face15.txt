@@ -1,0 +1,6 @@
+name: Wildwood Scourge
+oracle_id: b9dec104-c636-4770-a7fc-7a3331face15
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Abilities that trigger when counters are put on a creature trigger when a creature enters with counters and when a player puts counters on a creature.
+- 2024-11-08 (wotc): Wildwood Scourge gets just one +1/+1 counter when its last ability resolves, no matter how many counters were put on the non-Hydra creature.

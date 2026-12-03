@@ -1,0 +1,15 @@
+(card "Nils, Discipline Enforcer"
+  (oracle-id "ff6b52b7-ae3c-465b-b10e-901160e5230e")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; At the beginning of your end step, for each player, put a +1/+1 counter on up to one target creature that player controls.
+  (triggered (step-begins end :of you)
+    (target ts (permanents creature) :up-to (count (players)) :one-each controller)
+    (put-counters ts +1/+1 1))
+  ; Each creature with one or more counters on it can't attack you or planeswalkers you control unless its controller pays {X}, where X is the number of counters on that creature.
+  (static
+    (affect (permanents (and creature (counters any >= 1)))
+      (attack-tax you (cost (mana-x (counters it any)))))))

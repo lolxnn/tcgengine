@@ -1,0 +1,6 @@
+name: Necromantic Selection
+oracle_id: b48a149c-aead-43b2-a99e-c964d6d28aa0
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): If the creature is normally colorless, it will simply become black. It can't be both black and colorless.
+- 2014-11-07 (wotc): Necromantic Selection doesn't overwrite any of the creature's colors or types. Rather, it adds another color and another creature type.

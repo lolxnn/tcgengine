@@ -1,0 +1,8 @@
+(card "Clone Legion"
+  (oracle-id "690bd111-5b32-4156-b650-9afad3d6ef3d")
+  (cost {7}{U}{U})
+  (types sorcery)
+  ; For each creature target player controls, create a token that's a copy of that creature.
+  (spell
+    (target p (players))
+    (together (for-each c (permanents (and creature (controlled-by p))) (create-token-copy c)))))

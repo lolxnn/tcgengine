@@ -1,0 +1,7 @@
+name: Rule of Law
+oracle_id: 53e88e64-6f82-4154-a66e-6aeb0154b368
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Each player can't cast more than one spell each turn.

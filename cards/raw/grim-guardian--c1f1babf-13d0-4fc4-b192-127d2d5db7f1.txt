@@ -1,0 +1,9 @@
+name: Grim Guardian
+oracle_id: c1f1babf-13d0-4fc4-b192-127d2d5db7f1
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment Creature — Zombie
+power/toughness: 1/4
+oracle_text:
+  Constellation — Whenever this creature or another enchantment you control enters, each opponent loses 1 life.
+keywords: Constellation

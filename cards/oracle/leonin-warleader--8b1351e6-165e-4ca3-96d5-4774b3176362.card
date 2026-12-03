@@ -1,0 +1,11 @@
+(card "Leonin Warleader"
+  (oracle-id "8b1351e6-165e-4ca3-96d5-4774b3176362")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 4 4)
+  ; Whenever this creature attacks, create two 1/1 white Cat creature tokens with lifelink that are tapped and attacking.
+  (triggered (attacks _ (is this))
+    (create-tokens 2
+      (token "Cat" (types creature) (subtypes cat) (colors white) (pt 1 1) (keyword lifelink))
+      :tapped :attacking)))

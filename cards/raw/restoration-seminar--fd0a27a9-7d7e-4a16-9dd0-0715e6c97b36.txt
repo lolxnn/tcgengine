@@ -1,0 +1,9 @@
+name: Restoration Seminar
+oracle_id: fd0a27a9-7d7e-4a16-9dd0-0715e6c97b36
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Sorcery — Lesson
+oracle_text:
+  Return target nonland permanent card from your graveyard to the battlefield.
+  Paradigm (Then exile this spell. After you first resolve a spell with this name, you may cast a copy of it from exile without paying its mana cost at the beginning of each of your first main phases.)
+keywords: Paradigm

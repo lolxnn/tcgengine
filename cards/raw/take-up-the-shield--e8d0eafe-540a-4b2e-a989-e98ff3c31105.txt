@@ -1,0 +1,7 @@
+name: Take Up the Shield
+oracle_id: e8d0eafe-540a-4b2e-a989-e98ff3c31105
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on target creature. It gains lifelink and indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)

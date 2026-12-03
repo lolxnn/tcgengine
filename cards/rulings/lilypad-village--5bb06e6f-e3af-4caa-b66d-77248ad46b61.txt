@@ -1,0 +1,5 @@
+name: Lilypad Village
+oracle_id: 5bb06e6f-e3af-4caa-b66d-77248ad46b61
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): It doesn’t matter what happens to the Bird, Frog, Otter, or Rat that turn after it enters. It could leave the battlefield, leave your control, or stop being one of those creature types. As long as one entered the battlefield under your control that turn, you can activate Lilypad Village’s last ability.

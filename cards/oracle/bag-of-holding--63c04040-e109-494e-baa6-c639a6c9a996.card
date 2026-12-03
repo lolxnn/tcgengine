@@ -1,0 +1,13 @@
+(card "Bag of Holding"
+  (oracle-id "63c04040-e109-494e-baa6-c639a6c9a996")
+  (cost {1})
+  (types artifact)
+  ; Whenever you discard a card, exile that card from your graveyard.
+  (triggered (discarded d (owned-by you)) (if (holds d (in-zone graveyard)) (exile-linked d)))
+  ; {2}, {T}: Draw a card, then discard a card.
+  (activated (cost {2} (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; {4}, {T}, Sacrifice this artifact: Return all cards exiled with this artifact to their owner's hand.
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this)))) (move (linked) :to hand)))

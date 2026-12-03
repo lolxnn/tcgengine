@@ -1,0 +1,7 @@
+name: Dina's Guidance
+oracle_id: a9abed25-9256-4fc7-8afb-edb4286e18f4
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Instant
+oracle_text:
+  Search your library for a creature card, reveal it, put it into your hand or graveyard, then shuffle.

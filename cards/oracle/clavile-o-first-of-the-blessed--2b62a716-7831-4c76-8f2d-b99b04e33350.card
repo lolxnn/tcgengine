@@ -1,0 +1,22 @@
+(card "Clavileño, First of the Blessed"
+  (oracle-id "2b62a716-7831-4c76-8f2d-b99b04e33350")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 2 2)
+  ; Whenever you attack, target attacking Vampire that isn't a Demon becomes a Demon in addition to its other types. It gains "When this creature dies, draw a card and create a tapped 4/3 white and black Vampire Demon creature token with flying."
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (target t (permanents (and creature attacking (subtype vampire) (not (subtype demon)))))
+    (effect :forever
+      (affect t (add-subtypes demon)
+        (add-ability (triggered (dies _ (is this))
+            (draw you 1)
+            (create-tokens 1
+              (token "Vampire Demon"
+                (types creature)
+                (subtypes vampire demon)
+                (colors white black)
+                (pt 4 3)
+                (keyword flying))
+              :tapped)))))))

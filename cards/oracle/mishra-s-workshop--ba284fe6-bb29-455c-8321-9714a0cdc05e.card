@@ -1,0 +1,5 @@
+(card "Mishra's Workshop"
+  (oracle-id "ba284fe6-bb29-455c-8321-9714a0cdc05e")
+  (types land)
+  ; {T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells.
+  (activated (cost (tap)) (add-mana you {C}{C}{C} :only (and spell artifact))))

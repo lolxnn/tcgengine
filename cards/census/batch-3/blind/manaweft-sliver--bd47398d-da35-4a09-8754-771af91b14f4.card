@@ -1,0 +1,10 @@
+(card "Manaweft Sliver"
+  (oracle-id "bd47398d-da35-4a09-8754-771af91b14f4")
+  (cost {1}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; Sliver creatures you control have "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

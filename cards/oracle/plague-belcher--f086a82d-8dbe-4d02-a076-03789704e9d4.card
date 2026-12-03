@@ -1,0 +1,15 @@
+(card "Plague Belcher"
+  (oracle-id "f086a82d-8dbe-4d02-a076-03789704e9d4")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie beast)
+  (pt 5 4)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, put two -1/-1 counters on target creature you control.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t -1/-1 2))
+  ; Whenever another Zombie you control dies, each opponent loses 1 life.
+  (triggered (dies _ (and (subtype zombie) other (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1)))))

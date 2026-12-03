@@ -76,7 +76,9 @@ renumber or delete a section; add to it or mark it.
   skill `code-search`. A hook enforces this (`.claude/hooks/better-tools.py`): it parses each Bash
   command and refuses programs not on its list, `rg` over code or cards, shell reads and edits of
   source files, heredocs into files and inline programs (`python3 -c`, `python3 - <<EOF`: Write a
-  script to the scratchpad and run it). A `# why: <reason>` comment excuses only a search (LSP can
+  script to the scratchpad and run it). One search needs no excuse: a form's name as the quoted string
+  literal it is in the compiler, `rg -n '"NAME"' crates/tcg-lang/src/compile/` (after `lang-ref.py NAME`
+  when it has no doc line). A `# why: <reason>` comment excuses only a search (LSP can
   fail) or a program not on its list, never a read, an edit or an inline program (Read, Edit, Write and
   a scratchpad script always can). At the start of a session, after a summary and for each subagent it
   says to load the LSP tool, which is deferred (ToolSearch `select:LSP`).

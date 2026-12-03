@@ -1,0 +1,9 @@
+name: Dark Petition
+oracle_id: 79acdb37-8d52-4bc8-a7be-a7e92b6166e5
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Search your library for a card, put that card into your hand, then shuffle.
+  Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, add {B}{B}{B}.
+keywords: Spell mastery

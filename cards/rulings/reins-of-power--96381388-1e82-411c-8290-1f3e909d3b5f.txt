@@ -1,0 +1,6 @@
+name: Reins of Power
+oracle_id: 96381388-1e82-411c-8290-1f3e909d3b5f
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It is perfectly legal for either or both players to have zero creatures. They give control of all their zero creatures as instructed.
+- 2007-05-01 (wotc): You only untap creatures controlled by you and the targeted opponent, not all creatures.

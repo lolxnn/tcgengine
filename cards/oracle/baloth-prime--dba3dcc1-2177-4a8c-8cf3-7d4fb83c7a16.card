@@ -1,0 +1,15 @@
+(card "Baloth Prime"
+  (oracle-id "dba3dcc1-2177-4a8c-8cf3-7d4fb83c7a16")
+  (cost {3}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 10 10)
+  ; This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (static (replace (enters _ (is this)) (modify tapped (with-counters stun 6))))
+  ; Whenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.
+  (triggered (sacrificed _ (and land (controlled-by you)))
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4))
+      :tapped)
+    (untap this))
+  ; {4}, Sacrifice a land: You gain 2 life.
+  (activated (cost {4} (sacrifice _ (permanents (and land (controlled-by you))))) (gain-life you 2)))

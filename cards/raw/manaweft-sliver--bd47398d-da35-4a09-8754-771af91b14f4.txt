@@ -1,0 +1,8 @@
+name: Manaweft Sliver
+oracle_id: bd47398d-da35-4a09-8754-771af91b14f4
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  Sliver creatures you control have "{T}: Add one mana of any color."

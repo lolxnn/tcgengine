@@ -1,0 +1,11 @@
+name: Restless Cottage
+oracle_id: 7e16595f-bdeb-422e-b99a-bfc0ed52e9f8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {G}.
+  {2}{B}{G}: This land becomes a 4/4 black and green Horror creature until end of turn. It's still a land.
+  Whenever this land attacks, create a Food token and exile up to one target card from a graveyard.
+keywords: Food

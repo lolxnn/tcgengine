@@ -1,0 +1,18 @@
+(card "Broodcaller Scourge"
+  (oracle-id "16aa790a-8f7c-401c-9d43-dc9440a6f585")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 7)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Dragons you control deal combat damage to a player, you may put a permanent card with mana value less than or equal to that damage from your hand onto the battlefield.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype dragon) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player :total n)
+    (choose c
+      (cards-in you hand
+        (and (or artifact creature enchantment land planeswalker battle) (mana-value <= n)))
+      :by you :up-to 1)
+    (move c :to battlefield)))

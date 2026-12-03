@@ -1,0 +1,8 @@
+name: Lord of Extinction
+oracle_id: ea5e3401-bd6c-47bb-a52a-8eec5f09455d
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Creature — Elemental
+power/toughness: */*
+oracle_text:
+  Lord of Extinction's power and toughness are each equal to the number of cards in all graveyards.

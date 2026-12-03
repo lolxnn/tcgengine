@@ -1,0 +1,9 @@
+(card "Hide on the Ceiling"
+  (oracle-id "376fa374-ead1-4728-ab8b-aca230b72031")
+  (cost {X}{U})
+  (types instant)
+  ; Exile X target artifacts and/or creatures. Return the exiled cards to the battlefield under their owners' control at the beginning of the next end step.
+  (spell
+    (target ts (permanents (or artifact creature)) :count x)
+    (as e (exile ts))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

@@ -1,0 +1,7 @@
+name: Karlov of the Ghost Council
+oracle_id: 647d7988-9a5d-4700-9238-938d0d5fae12
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): A creature with lifelink dealing combat damage is a single life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, the ability will trigger twice. However, if a single creature with lifelink deals combat damage to multiple players or permanents at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2015-11-04 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause the ability to trigger, even though it causes your team's life total to increase.
+- 2015-11-04 (wotc): The ability triggers just once for each life-gaining event, whether it's 1 life from an attacking creature with lifelink or 4 life from Faith's Fetters.

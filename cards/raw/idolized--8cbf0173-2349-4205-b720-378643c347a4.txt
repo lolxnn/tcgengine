@@ -1,0 +1,9 @@
+name: Idolized
+oracle_id: 8cbf0173-2349-4205-b720-378643c347a4
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control."
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: Rikku, Resourceful Guardian
+oracle_id: 81ba75af-eddc-4344-befb-419ebfb855a3
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Once a creature has been blocked, Rikku's first ability won't cause it to become unblocked.
+- 2025-06-06 (wotc): To move a counter from one permanent to another, the counter is removed from the first permanent and put on the second. Any abilities that care about a counter being removed from or put onto a permanent will apply.

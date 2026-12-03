@@ -1,0 +1,7 @@
+name: Ensnared by the Mara
+oracle_id: 16090270-0ac5-404c-b0c8-a6c8a4b508a4
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Each opponent faces a villainous choice — They exile cards from the top of their library until they exile a nonland card, then you may cast that card without paying its mana cost, or that player exiles the top four cards of their library and Ensnared by the Mara deals damage equal to the total mana value of those exiled cards to that player.

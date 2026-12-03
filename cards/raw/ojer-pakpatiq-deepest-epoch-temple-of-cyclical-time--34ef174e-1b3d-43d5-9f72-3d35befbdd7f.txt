@@ -1,0 +1,20 @@
+name: Ojer Pakpatiq, Deepest Epoch // Temple of Cyclical Time
+oracle_id: 34ef174e-1b3d-43d5-9f72-3d35befbdd7f
+layout: transform
+faces: 2
+face 1: Ojer Pakpatiq, Deepest Epoch
+  mana_cost: {2}{U}{U}
+  type_line: Legendary Creature — God
+  power/toughness: 4/3
+  oracle_text:
+    Flying
+    Whenever you cast an instant spell from your hand, it gains rebound. (Exile it as it resolves. At the beginning of your next upkeep, you may cast it from exile without paying its mana cost.)
+    When Ojer Pakpatiq dies, return it to the battlefield tapped and transformed under its owner's control with three time counters on it.
+face 2: Temple of Cyclical Time
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Ojer Pakpatiq, Deepest Epoch.)
+    {T}: Add {U}. Remove a time counter from this land.
+    {2}{U}, {T}: Transform this land. Activate only if it has no time counters on it and only as a sorcery.
+keywords: Flying, Transform

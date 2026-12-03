@@ -1,0 +1,17 @@
+name: Kellan, the Fae-Blooded // Birthright Boon
+oracle_id: 10c48d19-d91f-4674-b186-477acaf08e5a
+layout: adventure
+faces: 2
+face 1: Kellan, the Fae-Blooded
+  mana_cost: {2}{R}
+  type_line: Legendary Creature — Human Faerie
+  power/toughness: 2/2
+  oracle_text:
+    Double strike
+    Other creatures you control get +1/+0 for each Aura and Equipment attached to Kellan.
+face 2: Birthright Boon
+  mana_cost: {1}{W}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.
+keywords: Double strike

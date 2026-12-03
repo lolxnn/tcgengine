@@ -1,0 +1,11 @@
+name: Salvation Engine
+oracle_id: 7903666e-7803-4cfc-9ed9-482a6b577c96
+layout: normal
+mana_cost: {4}{W}
+type_line: Artifact — Vehicle
+power/toughness: 6/10
+oracle_text:
+  Other artifact creatures you control get +2/+2.
+  Whenever this Vehicle attacks, return up to one target artifact card from your graveyard to the battlefield.
+  Crew 6
+keywords: Crew

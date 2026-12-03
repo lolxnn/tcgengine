@@ -1,0 +1,8 @@
+(card "Risky Shortcut"
+  (oracle-id "a7c55495-6aca-4d17-b61a-cab8fa38b9f4")
+  (cost {2}{B})
+  (types sorcery)
+  ; Draw two cards. Each player loses 2 life.
+  (spell
+    (draw you 2)
+    (together (for-each p (players) (lose-life p 2)))))

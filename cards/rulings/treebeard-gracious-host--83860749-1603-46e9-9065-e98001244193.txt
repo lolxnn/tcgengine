@@ -1,0 +1,7 @@
+name: Treebeard, Gracious Host
+oracle_id: 83860749-1603-46e9-9065-e98001244193
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

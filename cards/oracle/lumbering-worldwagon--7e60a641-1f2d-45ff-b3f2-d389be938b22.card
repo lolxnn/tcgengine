@@ -1,0 +1,21 @@
+(card "Lumbering Worldwagon"
+  (oracle-id "7e60a641-1f2d-45ff-b3f2-d389be938b22")
+  (cost {2}{G})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 0 4)
+  ; This Vehicle's power is equal to the number of lands you control.
+  (static (affect this (cda-pt (count (permanents (and land (controlled-by you)))) 4)))
+  ; Whenever this Vehicle enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  (triggered (attacks _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you)))
+  ; Crew 4
+  (keyword crew 4))

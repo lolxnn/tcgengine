@@ -1,0 +1,10 @@
+(card "Brave the Elements"
+  (oracle-id "9d73a51a-1c8e-40cd-8124-aeff406a0884")
+  (cost {W})
+  (types instant)
+  ; Choose a color. White creatures you control gain protection from the chosen color until end of turn.
+  (spell
+    (choose-color c :by you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (color white) (controlled-by you)))
+        (protection (color-is c))))))

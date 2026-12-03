@@ -1,0 +1,15 @@
+(card "Rikku, Resourceful Guardian"
+  (oracle-id "81ba75af-eddc-4344-befb-419ebfb855a3")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 3)
+  ; Whenever you put one or more counters on a creature, until end of turn, that creature can't be blocked by creatures your opponents control.
+  (triggered (counters-put x creature :by you)
+    (effect :end-of-turn (affect x (block-restriction (not (controlled-by (opponents)))))))
+  ; Steal — {1}, {T}: Move a counter from target creature an opponent controls onto target creature you control. Activate only as a sorcery.
+  (activated (cost {1} (tap)) :sorcery
+    (target a (permanents (and creature (controlled-by (opponents)))))
+    (target b (permanents (and creature (controlled-by you))))
+    (move-counters a b 1)))

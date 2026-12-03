@@ -1,0 +1,5 @@
+name: Yuna, Grand Summoner
+oracle_id: ba72d4a9-6f36-4796-bd71-2342fa9b4a30
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Yuna's last ability counts all counters that were on the permanent, not just +1/+1 counters.

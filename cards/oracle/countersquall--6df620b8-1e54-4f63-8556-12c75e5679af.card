@@ -1,0 +1,10 @@
+(card "Countersquall"
+  (oracle-id "6df620b8-1e54-4f63-8556-12c75e5679af")
+  (cost {U}{B})
+  (types instant)
+  ; Counter target noncreature spell. Its controller loses 2 life.
+  (spell
+    (target s (spells (not creature)))
+    (let p (controller-of s))
+    (counter s)
+    (lose-life p 2)))

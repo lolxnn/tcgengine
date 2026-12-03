@@ -1,0 +1,8 @@
+name: Ultron, Artificial Malevolence
+oracle_id: a8f25e67-2112-4355-9298-363ed04a5cb8
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact Creature — Robot Villain
+power/toughness: 2/4
+oracle_text:
+  Whenever another nontoken artifact you control enters, you may pay {2}. If you do, create a token that's a copy of it. If the token isn't a creature, it becomes a 2/2 Robot Villain creature in addition to its other types.

@@ -1,0 +1,13 @@
+(card "Reins of Power"
+  (oracle-id "96381388-1e82-411c-8290-1f3e909d3b5f")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Untap all creatures you control and all creatures target opponent controls. You and that opponent each gain control of all creatures the other controls until end of turn. Those creatures gain haste until end of turn.
+  (spell
+    (target o (opponents))
+    (let mine (permanents (and creature (controlled-by you))))
+    (let theirs (permanents (and creature (controlled-by o))))
+    (untap mine)
+    (untap theirs)
+    (effect :end-of-turn (affect mine (control o) (add-ability (keyword haste)))
+      (affect theirs (control you) (add-ability (keyword haste))))))

@@ -1,0 +1,18 @@
+Aboleth Spawn	prose/copy-ability	707.10	Whenever a creature entering under an opponent's control causes a triggered ability of that creature to trigger, you may copy that ability.
+Charming Scoundrel	prose/role-token-uniqueness	303.7a	Create a Wicked Role token attached to target creature you control.
+Desecrate Reality	prose/mana-value-parity	202.3	Exile up to one target permanent that player controls with an even mana value.
+Detection Tower	prose/target-as-though-no-hexproof	702.11b	Your opponents and creatures your opponents control with hexproof can be the targets of spells and abilities you control as though they didn't have hexproof.
+Hooded Hydra	prose/as-turned-face-up-replacement	614.1e	As this creature is turned face up, put five +1/+1 counters on it.
+Hungering Hydra	prose/max-blockers	509.1b	This creature can't be blocked by more than one creature.
+Hunting Velociraptor	keyword/prowl	702.76	Dinosaur spells you cast have prowl {2}{R}.
+Ob Nixilis, Unshackled	prose/library-searched-trigger	701.23, 603.2	Whenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.
+Reckoner Bankbuster	prose/crew-power-as-though	702.122a	Create a Treasure token and a 1/1 colorless Pilot creature token with "This token crews Vehicles as though its power were 2 greater."
+Storm of Saruman	prose/copy-spell-with-exceptions	707.10, 707.9b	Whenever you cast your second spell each turn, copy it, except the copy isn't legendary.
+Sunfrill Imitator	prose/copy-exception-name	707.9b	You may have it become a copy of another target Dinosaur you control, except its name is Sunfrill Imitator and it has this ability.
+The Necrobloom	keyword/dredge	702.52	Land cards in your graveyard have dredge 2.
+The Ten Rings	prose/maximum-hand-size	402.2	Your maximum hand size is ten.
+Yuna, Hope of Spira	prose/finality-counters	122.1h	Return up to one target enchantment card from your graveyard to the battlefield with a finality counter on it.
+Prisoner's Dilemma	prose/secret-choice	702.106b	Each opponent secretly chooses silence or snitch, then the choices are revealed.
+Stensian Sanguinist // Exsanguinate	prose/duration-this-combat	611.2a, 511.3	Whenever that creature deals combat damage to a player this combat, this creature becomes prepared.
+Gisa and Geralf	prose/once-each-turn-cast-permission	601.3	Once during each of your turns, you may cast a Zombie creature spell from your graveyard.
+Rose Room Treasurer	prose/times-ability-resolved-this-turn	608.2	If this is the first or second time this ability has resolved this turn, create a Treasure token.

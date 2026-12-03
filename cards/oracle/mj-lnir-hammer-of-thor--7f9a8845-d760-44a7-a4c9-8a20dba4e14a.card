@@ -1,0 +1,23 @@
+(card "Mjölnir, Hammer of Thor"
+  (oracle-id "7f9a8845-d760-44a7-a4c9-8a20dba4e14a")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; When Mjölnir enters, it deals 4 damage to up to one target creature.
+  (triggered (enters _ (is this))
+    (target t creature-permanent :up-to 1)
+    (for-each o t (damage this 4 o)))
+  ; Double all damage equipped creature would deal.
+  (static (replace (dealt-damage :source (_ (is (enchanted))) :amount n) (modify (amount (* 2 n)))))
+  ; Equip worthy {1} (A creature is worthy if it's a legendary non-Villain that's red and/or white.)
+  (activated (cost {1}) :sorcery
+    (target t
+      (permanents (and creature (controlled-by you)
+          (supertype legendary)
+          (not (subtype villain))
+          (or (color red) (color white)))))
+    (attach this t))
+  ; {2}{R}, Discard this card: It deals 2 damage to each creature.
+  (activated (cost {2}{R} (discard _ (cards-in you hand (is this)))) :zone hand
+    (together (for-each c (permanents creature) (damage this 2 c)))))

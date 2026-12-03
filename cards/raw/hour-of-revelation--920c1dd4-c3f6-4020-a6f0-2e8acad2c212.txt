@@ -1,0 +1,8 @@
+name: Hour of Revelation
+oracle_id: 920c1dd4-c3f6-4020-a6f0-2e8acad2c212
+layout: normal
+mana_cost: {3}{W}{W}{W}
+type_line: Sorcery
+oracle_text:
+  This spell costs {3} less to cast if there are ten or more nonland permanents on the battlefield.
+  Destroy all nonland permanents.

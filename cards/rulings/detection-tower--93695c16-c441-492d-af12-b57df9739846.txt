@@ -1,0 +1,7 @@
+name: Detection Tower
+oracle_id: 93695c16-c441-492d-af12-b57df9739846
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Because Detection Tower’s last ability doesn’t change the characteristics of any permanents, the set of creatures affected by it is constantly updated. Creatures that come under your opponents’ control later in the turn can be targeted as though they didn’t have hexproof.
+- 2018-07-13 (wotc): Creatures your opponents control with “hexproof from [quality]” abilities can be targeted as though they didn’t have those abilities as well.
+- 2018-07-13 (wotc): Your opponents and creatures your opponents control don’t actually lose hexproof, although you will ignore hexproof for purposes of choosing targets of spells and abilities you control.

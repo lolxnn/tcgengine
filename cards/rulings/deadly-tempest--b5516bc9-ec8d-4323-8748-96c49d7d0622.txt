@@ -1,0 +1,5 @@
+name: Deadly Tempest
+oracle_id: b5516bc9-ec8d-4323-8748-96c49d7d0622
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): Creatures that aren’t destroyed this way (perhaps because they regenerated or have indestructible) don’t count toward the life lost.

@@ -232,9 +232,19 @@ fn unmentioned(param: &str, body: &[Sx], at: &Sx, def: &str) -> Result<(), Error
 }
 
 pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32, prelude: &Prelude) -> Result<Vec<Sx>, Error> {
-    // A last parameter `&rest` takes the remaining arguments and is spliced where it appears.
-    let variadic = m.params.last().is_some_and(|p| p.starts_with('&'));
+    // A last parameter `&rest` takes the remaining arguments and is spliced where it appears. A
+    // definition with several `&` parameters (`(p &first &second)`) takes one list per `&`
+    // parameter instead, and splices its items: two statement lists, `(verb p (A…) (B…))`.
+    let splices = m.params.iter().filter(|p| p.starts_with('&')).count();
+    let variadic = splices == 1 && m.params.last().is_some_and(|p| p.starts_with('&'));
     let fixed = m.params.len() - usize::from(variadic);
+    if splices > 1 {
+        for (p, a) in m.params.iter().zip(args) {
+            if p.starts_with('&') && a.list().is_none() {
+                return err(a, format!("`{p}` takes a list of statements: ({p}…)"));
+            }
+        }
+    }
     if args.len() < fixed || (!variadic && args.len() != fixed) {
         return err(
             at,
@@ -261,9 +271,12 @@ pub(super) fn expand(m: &Macro, args: &[Sx], at: &Sx, fresh: &mut u32, prelude: 
     fn subst(x: &Sx, m: &Macro, args: &[Sx], fixed: usize, renames: &HashMap<String, String>) -> Vec<Sx> {
         match x {
             Sx::Atom(a, s) => {
-                if a.starts_with('&') && m.params.last() == Some(a) {
+                let at = m.params.iter().position(|p| p == a);
+                if a.starts_with('&') && fixed < m.params.len() && m.params.last() == Some(a) {
                     args[fixed..].to_vec()
-                } else if let Some(i) = m.params.iter().position(|p| p == a) {
+                } else if let Some(i) = at.filter(|_| a.starts_with('&')) {
+                    args[i].list().map(<[Sx]>::to_vec).unwrap_or_default()
+                } else if let Some(i) = at {
                     vec![args[i].clone()]
                 } else if let Some(r) = renames.get(a) {
                     vec![Sx::Atom(r.clone(), *s)]

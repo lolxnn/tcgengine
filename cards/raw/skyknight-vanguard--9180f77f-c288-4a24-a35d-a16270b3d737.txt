@@ -1,0 +1,10 @@
+name: Skyknight Vanguard
+oracle_id: 9180f77f-c288-4a24-a35d-a16270b3d737
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Human Knight
+power/toughness: 1/2
+oracle_text:
+  Flying
+  Whenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.
+keywords: Flying

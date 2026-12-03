@@ -1,0 +1,16 @@
+(card "Krark, the Thumbless"
+  (oracle-id "18e421c0-2879-4ad8-b027-397f168dfbc2")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin wizard)
+  (pt 2 2)
+  ; Whenever you cast an instant or sorcery spell, flip a coin. If you lose the flip, return that spell to its owner's hand. If you win the flip, copy that spell, and you may choose new targets for the copy.
+  (triggered (casts s (or instant sorcery) :by you)
+    (as w (flip-coin you))
+    (if w
+      (as c (copy-spell s))
+      (choose-new-targets c)
+      :else (move s :to hand)))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -12,7 +12,9 @@ clearly: a symbol question goes to LSP, a code-shape question to `ast-grep`, a t
 **Enforced.** A hook (`.claude/hooks/better-tools.py`, in `.claude/settings.json`) refuses `rg`/`grep`
 over Rust, TypeScript or Python code, and reading or editing a source file through the shell (`cat`,
 `sed -n`, `sed -i`, `>`). A deliberate exception passes with a `# why: <reason>` comment in the
-command; say the reason in the reply too.
+command; say the reason in the reply too. One search is allowed as is: a card-language form's name as
+the quoted string literal it is in the compiler, `rg -n '"NAME"' crates/tcg-lang/src/compile/` (the
+LSP tool can't find a string literal; `python3 -I scripts/lang-ref.py NAME` first).
 
 ## Symbols: the LSP tool
 

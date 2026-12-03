@@ -1,0 +1,7 @@
+name: Edric, Spymaster of Trest
+oracle_id: 9a1de7e4-9930-4db3-a8f3-d146d0abf38b
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): A creature controlled by an opponent that deals combat damage to another opponent will cause Edric's ability to trigger. The creature's controller chooses whether to draw a card.
+- 2011-09-22 (wotc): When a creature you control deals combat damage to one of your opponents, you may draw a card.
+- 2015-01-19 (scryfall): Edric, Spymaster of Trest is banned as a commander in Duel Commander format, but it may be part of your deck.

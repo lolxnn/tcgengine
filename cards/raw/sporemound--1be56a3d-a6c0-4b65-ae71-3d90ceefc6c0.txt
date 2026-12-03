@@ -1,0 +1,9 @@
+name: Sporemound
+oracle_id: 1be56a3d-a6c0-4b65-ae71-3d90ceefc6c0
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Fungus
+power/toughness: 3/3
+oracle_text:
+  Landfall — Whenever a land you control enters, create a 1/1 green Saproling creature token.
+keywords: Landfall

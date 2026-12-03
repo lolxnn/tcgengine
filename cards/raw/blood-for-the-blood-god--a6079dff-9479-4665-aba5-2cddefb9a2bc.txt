@@ -1,0 +1,8 @@
+name: Blood for the Blood God!
+oracle_id: a6079dff-9479-4665-aba5-2cddefb9a2bc
+layout: normal
+mana_cost: {8}{B}{B}{R}
+type_line: Instant
+oracle_text:
+  This spell costs {1} less to cast for each creature that died this turn.
+  Discard your hand, then draw eight cards. Blood for the Blood God! deals 8 damage to each opponent. Exile Blood for the Blood God!

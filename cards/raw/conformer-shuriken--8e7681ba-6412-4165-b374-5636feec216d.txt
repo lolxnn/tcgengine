@@ -1,0 +1,9 @@
+name: Conformer Shuriken
+oracle_id: 8e7681ba-6412-4165-b374-5636feec216d
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature has "Whenever this creature attacks, tap target creature defending player controls. If that creature has greater power than this creature, put a number of +1/+1 counters on this creature equal to the difference."
+  Equip {2}
+keywords: Equip

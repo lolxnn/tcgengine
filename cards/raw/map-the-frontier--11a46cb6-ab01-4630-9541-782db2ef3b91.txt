@@ -1,0 +1,7 @@
+name: Map the Frontier
+oracle_id: 11a46cb6-ab01-4630-9541-782db2ef3b91
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two basic land cards and/or Desert cards, put them onto the battlefield tapped, then shuffle.

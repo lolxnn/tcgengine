@@ -1,0 +1,7 @@
+name: Search for Azcanta // Azcanta, the Sunken Ruin
+oracle_id: f74c4d96-bc4a-4d32-9519-a753d192144e
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If a seventh card is put into your graveyard by something other than resolving Search for Azcanta's triggered ability, you won't transform it yet. You'll have to wait until your next upkeep.
+- 2017-09-29 (wotc): If you don't put the top card of your library into your graveyard while resolving Search for Azcanta's triggered ability, you'll leave it on top of your library (and probably draw it during your draw step).
+- 2017-09-29 (wotc): If you have seven or more cards in your graveyard, you may transform Search for Azcanta while resolving its triggered ability even if you choose not to put the top card of your library into your graveyard.

@@ -1,0 +1,11 @@
+name: Spellstutter Sprite
+oracle_id: 32e60fb4-e841-4f82-9c83-5e63766e8e6f
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 1/1
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, counter target spell with mana value X or less, where X is the number of Faeries you control.
+keywords: Flying, Flash

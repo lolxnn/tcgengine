@@ -1,0 +1,12 @@
+name: Astarion, the Decadent
+oracle_id: 03048844-32bb-45a2-a754-73f75eaa4566
+layout: normal
+mana_cost: {4}{W}{B}
+type_line: Legendary Creature — Vampire Elf Rogue
+power/toughness: 4/4
+oracle_text:
+  Deathtouch, lifelink
+  At the beginning of your end step, choose one —
+  • Feed — Target opponent loses life equal to the amount of life they lost this turn.
+  • Friends — You gain life equal to the amount of life you gained this turn.
+keywords: Lifelink, Feed, Friends, Deathtouch

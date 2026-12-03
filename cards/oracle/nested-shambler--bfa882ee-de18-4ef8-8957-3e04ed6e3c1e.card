@@ -1,0 +1,11 @@
+(card "Nested Shambler"
+  (oracle-id "bfa882ee-de18-4ef8-8957-3e04ed6e3c1e")
+  (cost {B})
+  (types creature)
+  (subtypes zombie)
+  (pt 1 1)
+  ; When this creature dies, create X tapped 1/1 green Squirrel creature tokens, where X is this creature's power.
+  (triggered (dies x (is this))
+    (create-tokens (power x)
+      (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))
+      :tapped)))

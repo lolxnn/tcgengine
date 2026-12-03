@@ -1,0 +1,5 @@
+name: Bovine Intervention
+oracle_id: 7402d98f-6d58-4ff2-a0db-9eec4417a75f
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If the target artifact or creature is an illegal target by the time Bovine Intervention tries to resolve, the spell doesn’t resolve. No player creates an Ox token. If the target is legal but not destroyed (most likely because it has indestructible), its controller does create an Ox token.

@@ -1,0 +1,12 @@
+name: Ertai Resurrected
+oracle_id: 3d038f7c-95fa-4b71-8f74-b9b4dd45cde0
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Phyrexian Human Wizard
+power/toughness: 3/2
+oracle_text:
+  Flash
+  When Ertai Resurrected enters, choose up to one —
+  • Counter target spell, activated ability, or triggered ability. Its controller draws a card.
+  • Destroy another target creature or planeswalker. Its controller draws a card.
+keywords: Flash

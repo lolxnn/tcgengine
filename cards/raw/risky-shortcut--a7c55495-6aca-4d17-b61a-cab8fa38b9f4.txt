@@ -1,0 +1,7 @@
+name: Risky Shortcut
+oracle_id: a7c55495-6aca-4d17-b61a-cab8fa38b9f4
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Draw two cards. Each player loses 2 life.

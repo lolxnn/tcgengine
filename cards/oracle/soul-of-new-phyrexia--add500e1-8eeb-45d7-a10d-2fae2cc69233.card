@@ -1,0 +1,16 @@
+(card "Soul of New Phyrexia"
+  (oracle-id "add500e1-8eeb-45d7-a10d-2fae2cc69233")
+  (cost {6})
+  (types artifact creature)
+  (subtypes phyrexian avatar)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; {5}: Permanents you control gain indestructible until end of turn.
+  (activated (cost {5})
+    (effect :end-of-turn
+      (affect (permanents (controlled-by you)) (add-ability (keyword indestructible)))))
+  ; {5}, Exile this card from your graveyard: Permanents you control gain indestructible until end of turn.
+  (activated (cost {5} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    (effect :end-of-turn
+      (affect (permanents (controlled-by you)) (add-ability (keyword indestructible))))))

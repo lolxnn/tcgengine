@@ -1,0 +1,10 @@
+(card "Warden of Evos Isle"
+  (oracle-id "f424b5e9-8f02-4491-a7d8-c7e088611c6a")
+  (cost {2}{U})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Creature spells with flying you cast cost {1} less to cast.
+  (static (cost-reduction (and spell creature (has flying) (controlled-by you)) 1)))

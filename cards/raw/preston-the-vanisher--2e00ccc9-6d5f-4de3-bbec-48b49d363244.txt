@@ -1,0 +1,9 @@
+name: Preston, the Vanisher
+oracle_id: 2e00ccc9-6d5f-4de3-bbec-48b49d363244
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Rabbit Wizard
+power/toughness: 2/5
+oracle_text:
+  Whenever another nontoken creature you control enters, if it wasn't cast, create a token that's a copy of that creature, except it's a 0/1 white Illusion.
+  {1}{W}, Sacrifice five Illusions: Exile target nonland permanent.

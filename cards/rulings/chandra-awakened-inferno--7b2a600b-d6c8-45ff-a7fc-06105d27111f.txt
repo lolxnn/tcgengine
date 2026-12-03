@@ -1,0 +1,12 @@
+name: Chandra, Awakened Inferno
+oracle_id: 7b2a600b-d6c8-45ff-a7fc-06105d27111f
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A player may have more than one of Chandra's emblems. Each one's ability triggers separately.
+- 2019-07-12 (wotc): A spell or ability that counters spells can still target Chandra. When that spell or ability resolves, Chandra won't be countered, but any additional effects of that spell or ability will still happen.
+- 2019-07-12 (wotc): Emblems aren't permanents and can't be exiled or destroyed. Once you have an emblem, there's no way to remove it.
+- 2019-07-12 (wotc): If Chandra's last ability doesn't deal damage (most likely because the damage has been prevented in some way), the target won't be exiled if it would die.
+- 2019-07-12 (wotc): If you leave a multiplayer game, your opponents keep any emblems Chandra gave them. Each opponent owns the emblem Chandra gives them. In multiplayer, your opponents continue to burn after you and Chandra leave the game.
+- 2019-07-12 (wotc): In a Two-Headed Giant game, Chandra's first ability grants an emblem to each opponent. The opposing team will be dealt 1 damage twice during their upkeep.
+- 2019-07-12 (wotc): The ability of Chandra's emblem triggers at the beginning of the upkeep of the player who gets the emblem, not the upkeep of Chandra's controller.
+- 2019-07-12 (wotc): The replacement effect of Chandra's last ability will exile the target creature or planeswalker if it would die this turn for any reason, not just due to lethal damage.

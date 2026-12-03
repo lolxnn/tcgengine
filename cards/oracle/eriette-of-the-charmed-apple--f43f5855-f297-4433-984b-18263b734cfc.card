@@ -1,0 +1,19 @@
+(card "Eriette of the Charmed Apple"
+  (oracle-id "f43f5855-f297-4433-984b-18263b734cfc")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 2 4)
+  ; Each creature that's enchanted by an Aura you control can't attack you or planeswalkers you control.
+  ; (A defending player d is forbidden when d is you and an Aura you control is attached to it.)
+  (static
+    (affect (permanents (and creature enchanted))
+      (cant-attack :unless d
+        (or (exists (except d you))
+          (not (exists (permanents (and (subtype aura) (controlled-by you) (attached-to it)))))))))
+  ; At the beginning of your end step, each opponent loses X life and you gain X life, where X is the number of Auras you control.
+  (triggered (step-begins end :of you)
+    (let n (count (permanents (and (subtype aura) (controlled-by you)))))
+    (together (for-each p (opponents) (lose-life p n)))
+    (gain-life you n)))

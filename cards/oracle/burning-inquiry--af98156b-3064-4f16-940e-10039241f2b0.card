@@ -1,0 +1,10 @@
+(card "Burning Inquiry"
+  (oracle-id "af98156b-3064-4f16-940e-10039241f2b0")
+  (cost {R})
+  (types sorcery)
+  ; Each player draws three cards, then discards three cards at random.
+  (spell
+    (for-each p (players) (draw p 3))
+    (each-player p
+      (choose-random d (cards-in p hand) :count 3)
+      (discard d))))

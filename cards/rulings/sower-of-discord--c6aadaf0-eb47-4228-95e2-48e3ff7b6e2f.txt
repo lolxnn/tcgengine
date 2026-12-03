@@ -1,0 +1,8 @@
+name: Sower of Discord
+oracle_id: c6aadaf0-eb47-4228-95e2-48e3ff7b6e2f
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If Sower of Discord is dealt lethal damage at the same time that one of the chosen players is dealt damage, its ability will cause the second player to lose life.
+- 2018-07-13 (wotc): If Sower of Discord’s controller is dealt damage that causes them to lose the game at the same time that either of the chosen players is dealt damage, Sower of Discord’s triggered ability won’t resolve and the other chosen player won’t lose life.
+- 2018-07-13 (wotc): Sower of Discord’s triggered ability causes the second player to lose life. This isn’t damage and it’s not caused by the source that dealt damage to the first player.
+- 2018-07-13 (wotc): You must choose two different players. You can be one of those players.

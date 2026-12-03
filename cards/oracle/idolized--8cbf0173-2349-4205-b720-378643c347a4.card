@@ -1,0 +1,13 @@
+(card "Idolized"
+  (oracle-id "8cbf0173-2349-4205-b720-378643c347a4")
+  (cost {1}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has "Whenever this creature attacks alone, it gets +X/+X until end of turn, where X is the number of nonland permanents you control."
+  (static
+    (affect (enchanted)
+      (add-ability (triggered (attacks _ (is this) :alone)
+          (let n (count (permanents (and (not land) (controlled-by you)))))
+          (effect :end-of-turn (affect this (modify-pt n n))))))))

@@ -1,0 +1,5 @@
+name: Aether Gale
+oracle_id: b21d6482-1b3a-47e6-98a5-3067f5f3818b
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): You must choose six different legal targets in order to cast Aether Gale. If some, but not all, of those targets become illegal before Aether Gale resolves, the remaining legal targets will be put into their owners' hands.

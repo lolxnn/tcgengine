@@ -1,0 +1,9 @@
+name: Prowler's Helm
+oracle_id: 603ef53f-6191-4229-b85f-adad6f4503ce
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature can't be blocked except by Walls.
+  Equip {2}
+keywords: Equip

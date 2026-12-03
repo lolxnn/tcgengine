@@ -1,0 +1,5 @@
+name: Doomed Necromancer
+oracle_id: 155422a0-a0cd-4399-8ed9-fa68ac2c80a6
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Because targets are chosen before costs are paid, Doomed Necromancer can't be the target of its own ability.

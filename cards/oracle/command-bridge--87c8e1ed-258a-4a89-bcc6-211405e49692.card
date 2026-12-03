@@ -1,0 +1,10 @@
+(card "Command Bridge"
+  (oracle-id "87c8e1ed-258a-4a89-bcc6-211405e49692")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters, sacrifice it unless you tap an untapped permanent you control.
+  (triggered (enters _ (is this))
+    (unless-pays you (cost (tap-untapped _ (permanents (controlled-by you)))) (sacrifice this)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

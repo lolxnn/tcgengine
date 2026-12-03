@@ -1,0 +1,10 @@
+name: Mole Man, Moloid Master
+oracle_id: 34994475-b914-44f6-8ca1-c2747b6d5956
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Villain
+power/toughness: 1/1
+oracle_text:
+  You may play lands from your graveyard.
+  Landfall — Whenever a land you control enters, create a 1/1 green Minion creature token named Moloid with "Whenever this token attacks, you may mill a card."
+keywords: Mill, Landfall
