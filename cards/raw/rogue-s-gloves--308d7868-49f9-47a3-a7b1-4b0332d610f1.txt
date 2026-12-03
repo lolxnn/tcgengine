@@ -1,0 +1,9 @@
+name: Rogue's Gloves
+oracle_id: 308d7868-49f9-47a3-a7b1-4b0332d610f1
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage to a player, you may draw a card.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

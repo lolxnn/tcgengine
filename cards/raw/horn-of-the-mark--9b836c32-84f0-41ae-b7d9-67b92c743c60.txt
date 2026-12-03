@@ -1,0 +1,7 @@
+name: Horn of the Mark
+oracle_id: 9b836c32-84f0-41ae-b7d9-67b92c743c60
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact
+oracle_text:
+  Whenever two or more creatures you control attack a player, look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

@@ -1,0 +1,7 @@
+name: Phyrexian Censor
+oracle_id: 4c77de57-29fd-45ba-b2c7-eef231c6b7c7
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): A “non-Phyrexian spell” is any spell that doesn’t have the Phyrexian creature type, even if “Phyrexian” appears in its name. Artifact spells, battle spells, and Goblin creature spells are examples of non-Phyrexian spells.
+- 2023-04-14 (wotc): If a player casts a non-Phyrexian spell that was countered, they can’t cast another non-Phyrexian spell during the same turn.
+- 2023-04-14 (wotc): Phyrexian Censor looks at the entire turn to see if a player has cast a non-Phyrexian spell, even if Phyrexian Censor wasn’t on the battlefield when that spell was cast. Phyrexian Censor is a Phyrexian spell, so you could cast it and then a non-Phyrexian spell in the same turn.

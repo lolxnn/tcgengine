@@ -1,0 +1,6 @@
+(card "Keep Watch"
+  (oracle-id "847b5be5-cb0c-4857-bcd9-c5cfe55fdaeb")
+  (cost {2}{U})
+  (types instant)
+  ; Draw a card for each attacking creature.
+  (spell (draw you (count (permanents (and creature attacking))))))

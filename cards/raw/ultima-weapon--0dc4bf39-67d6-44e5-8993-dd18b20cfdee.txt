@@ -1,0 +1,10 @@
+name: Ultima Weapon
+oracle_id: 0dc4bf39-67d6-44e5-8993-dd18b20cfdee
+layout: normal
+mana_cost: {7}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever equipped creature attacks, destroy target creature an opponent controls.
+  Equipped creature gets +7/+7.
+  Equip {7}
+keywords: Equip

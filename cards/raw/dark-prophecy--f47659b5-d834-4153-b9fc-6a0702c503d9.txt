@@ -1,0 +1,7 @@
+name: Dark Prophecy
+oracle_id: f47659b5-d834-4153-b9fc-6a0702c503d9
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control dies, you draw a card and you lose 1 life.

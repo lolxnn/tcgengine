@@ -1,0 +1,9 @@
+(card "Patron of the Arts"
+  (oracle-id "47f8df80-abc9-4d46-8078-8fbc23430259")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dragon noble)
+  (pt 3 1)
+  ; When this creature enters or dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters _ (is this)) (create-treasures 1))
+  (triggered (dies _ (is this)) (create-treasures 1)))

@@ -1,0 +1,10 @@
+name: Archmage of Echoes
+oracle_id: f1ecb3d7-5ea0-45b2-b1b0-d7ae304db2a1
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 4/4
+oracle_text:
+  Flying, ward {2}
+  Whenever you cast a Faerie or Wizard permanent spell, copy it. (The copy becomes a token.)
+keywords: Flying, Ward

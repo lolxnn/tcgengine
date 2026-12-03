@@ -1,0 +1,6 @@
+name: Realmbreaker, the Invasion Tree
+oracle_id: 77398866-eebb-4091-b566-7726f8194a59
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well. If you leave the game, any lands you control from Realmbreaker's ability are exiled.
+- 2023-04-14 (wotc): The land card you put onto the battlefield can be one that was just milled, or it can be one that was already in their graveyard.

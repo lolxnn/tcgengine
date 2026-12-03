@@ -1,0 +1,8 @@
+name: Desert
+oracle_id: 195107ad-879d-4b02-a44a-a3ba70fedf88
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  {T}: Add {C}.
+  {T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.

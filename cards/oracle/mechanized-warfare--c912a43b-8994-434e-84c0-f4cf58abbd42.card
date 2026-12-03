@@ -1,0 +1,15 @@
+(card "Mechanized Warfare"
+  (oracle-id "c912a43b-8994-434e-84c0-f4cf58abbd42")
+  (cost {1}{R}{R})
+  (types enchantment)
+  ; If a red or artifact source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
+  (static
+    (replace (dealt-damage :source (_ (and (or (color red) artifact) (controlled-by you)))
+        :to-player (_ (opponents))
+        :amount n)
+      (modify (amount (+ n 1)))))
+  (static
+    (replace (dealt-damage :source (_ (and (or (color red) artifact) (controlled-by you)))
+        :to-object (_ (controlled-by (opponents)))
+        :amount n)
+      (modify (amount (+ n 1))))))

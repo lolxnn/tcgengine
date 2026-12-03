@@ -1,0 +1,11 @@
+name: High-Society Hunter
+oracle_id: 0dc158ba-7ec8-4558-91f5-0a87ef8380d4
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Vampire Noble
+power/toughness: 5/3
+oracle_text:
+  Flying
+  Whenever this creature attacks, you may sacrifice another creature. If you do, put a +1/+1 counter on this creature.
+  Whenever another nontoken creature dies, draw a card.
+keywords: Flying

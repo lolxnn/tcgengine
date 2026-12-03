@@ -1,0 +1,8 @@
+name: Spit Flame
+oracle_id: f63278e0-3c67-421d-87ce-67725e5e74df
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Spit Flame deals 4 damage to target creature.
+  Whenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand.

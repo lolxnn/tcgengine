@@ -1,0 +1,5 @@
+name: Resurrection Orb
+oracle_id: b410f294-cbb6-4016-981f-808fd9b7bbae
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Resurrection Orb's triggered ability creates a delayed triggered ability that will trigger at the beginning of the next end step. It triggers even if Resurrection Orb is no longer on the battlefield at that time.

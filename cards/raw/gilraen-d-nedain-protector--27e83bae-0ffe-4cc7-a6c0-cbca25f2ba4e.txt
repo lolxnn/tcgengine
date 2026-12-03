@@ -1,0 +1,8 @@
+name: Gilraen, Dúnedain Protector
+oracle_id: 27e83bae-0ffe-4cc7-a6c0-cbca25f2ba4e
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/3
+oracle_text:
+  {2}, {T}: Exile another target creature you control. You may return that card to the battlefield under its owner's control. If you don't, at the beginning of the next end step, return that card to the battlefield under its owner's control with a vigilance counter and a lifelink counter on it.

@@ -1,0 +1,11 @@
+(card "Twinblade Blessing"
+  (oracle-id "b3e1674f-dba1-4570-9990-e5dc643e237d")
+  (cost {1}{W}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has double strike. (It deals both first-strike and regular combat damage.)
+  (static (affect (enchanted) (add-ability (keyword double-strike)))))

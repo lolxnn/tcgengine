@@ -1,0 +1,10 @@
+name: Nerd Rage
+oracle_id: 4601e4c7-74bc-44ce-9274-68ba79f8aae1
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, draw two cards.
+  Enchanted creature has "You have no maximum hand size" and "Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn."
+keywords: Enchant

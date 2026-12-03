@@ -1,0 +1,11 @@
+(card "Scampering Surveyor"
+  (oracle-id "63c8f510-eba8-4f00-9f80-fbbc74801a4a")
+  (cost {4})
+  (types artifact creature)
+  (subtypes gnome)
+  (pt 3 2)
+  ; When this creature enters, search your library for a basic land card or Cave card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (search c you library (or (and land (supertype basic)) (subtype cave)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

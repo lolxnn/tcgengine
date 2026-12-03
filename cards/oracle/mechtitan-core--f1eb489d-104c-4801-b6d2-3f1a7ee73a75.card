@@ -1,0 +1,31 @@
+(card "Mechtitan Core"
+  (oracle-id "f1eb489d-104c-4801-b6d2-3f1a7ee73a75")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 2 4)
+  ; {5}, Exile this Vehicle and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with this Vehicle except this card to the battlefield tapped under their owners' control.
+  (activated (cost {5} (exile-from _ (permanents (is this)))
+      (exile-from e
+        (permanents (and (or (and artifact creature) (subtype vehicle))
+            (controlled-by you)
+            (not (is this))))
+        :count 4))
+    (as tok
+      (create-tokens 1
+        (token "Mechtitan"
+          (supertypes legendary)
+          (types artifact creature)
+          (subtypes construct)
+          (colors white blue black red green)
+          (pt 10 10)
+          (keyword flying)
+          (keyword vigilance)
+          (keyword trample)
+          (keyword lifelink)
+          (keyword haste))))
+    (delayed (moves _ (is tok) :from battlefield)
+      :once
+      (move e :to battlefield :tapped :under owner)))
+  ; Crew 2
+  (keyword crew 2))

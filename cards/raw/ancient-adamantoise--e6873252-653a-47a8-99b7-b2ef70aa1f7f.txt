@@ -1,0 +1,12 @@
+name: Ancient Adamantoise
+oracle_id: e6873252-653a-47a8-99b7-b2ef70aa1f7f
+layout: normal
+mana_cost: {5}{G}{G}{G}
+type_line: Creature — Turtle
+power/toughness: 8/20
+oracle_text:
+  Vigilance, ward {3}
+  Damage isn't removed from this creature during cleanup steps.
+  All damage that would be dealt to you and other permanents you control is dealt to this creature instead.
+  When this creature dies, exile it and create ten tapped Treasure tokens.
+keywords: Vigilance, Treasure, Ward

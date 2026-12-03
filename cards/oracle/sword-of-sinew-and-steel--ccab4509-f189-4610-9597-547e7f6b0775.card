@@ -1,0 +1,17 @@
+(card "Sword of Sinew and Steel"
+  (oracle-id "ccab4509-f189-4610-9597-547e7f6b0775")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from black and from red.
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color black)) (protection (color red))))
+  ; Whenever equipped creature deals combat damage to a player, destroy up to one target planeswalker and up to one target artifact.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
+    (target t (permanents planeswalker) :up-to 1)
+    (target u (permanents artifact) :up-to 1)
+    (destroy t)
+    (destroy u))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

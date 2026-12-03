@@ -1,0 +1,15 @@
+(card "Consuming Tide"
+  (oracle-id "24cd8f54-c1d4-4040-93bf-a7b9b719ac30")
+  (cost {2}{U}{U})
+  (types sorcery)
+  ; Each player chooses a nonland permanent they control. Return all nonland permanents not chosen this way to their owners' hands. Then you draw a card for each opponent who has more cards in their hand than you.
+  (spell
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (and (not land) (controlled-by q))) :by q)
+        (yield k)))
+    (move (permanents (and (not land) (not (is kept)))) :to hand)
+    (draw you
+      (sum-over q (opponents)
+        (count (when (> (count (cards-in q hand)) (count (cards-in you hand)))
+            (except (players) (except (players) q))))))))

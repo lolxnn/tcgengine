@@ -1,0 +1,19 @@
+(card "Malleable Impostor"
+  (oracle-id "acd209d1-37e9-4713-b320-ee52854790bb")
+  (cost {3}{U})
+  (types creature)
+  (subtypes faerie shapeshifter)
+  (pt 0 0)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; You may have this creature enter as a copy of a creature an opponent controls, except it's a Faerie Shapeshifter in addition to its other types and it has flying.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and creature (controlled-by (opponents)))) :by you)
+          (effect :forever
+            (affect this
+              (copy-of c :except (add-subtypes faerie shapeshifter) (add-ability (keyword flying))))))))))

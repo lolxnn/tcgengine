@@ -1,0 +1,13 @@
+(card "Cathartic Pyre"
+  (oracle-id "f7e55117-69fb-412e-b16e-d92e0f95f629")
+  (cost {1}{R})
+  (types instant)
+  ; Choose one —
+  ; • Cathartic Pyre deals 3 damage to target creature or planeswalker.
+  ; • Discard up to two cards, then draw that many cards.
+  (spell
+    (choose-one (mode (target t (permanents (or creature planeswalker))) (damage this 3 t))
+      (mode
+        (choose cs (cards-in you hand) :by you :up-to 2)
+        (as d (discard cs))
+        (draw you (count d))))))

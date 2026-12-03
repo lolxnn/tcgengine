@@ -1,0 +1,7 @@
+name: Bloodsoaked Champion
+oracle_id: cad09970-14c8-4d80-82fe-6c855efb0191
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): The activated ability can be activated only if Bloodsoaked Champion is in your graveyard. Notably, if it attacks and then dies later in the turn, you can use its ability to return it to the battlefield, as its attack satisfies its own activation instruction.
+- 2024-11-08 (wotc): Raid abilities care only that you attacked with a creature. It doesn't matter how many creatures you attacked with or which player, planeswalker, or battle those creatures attacked.
+- 2024-11-08 (wotc): Raid abilities evaluate the entire turn to see if you attacked with a creature. That creature doesn't have to still be on the battlefield. Similarly, the player, planeswalker, or battle it attacked doesn't have to still be in the game or on the battlefield.

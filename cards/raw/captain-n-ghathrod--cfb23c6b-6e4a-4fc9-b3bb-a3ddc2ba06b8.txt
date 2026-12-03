@@ -1,0 +1,11 @@
+name: Captain N'ghathrod
+oracle_id: cfb23c6b-6e4a-4fc9-b3bb-a3ddc2ba06b8
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Creature — Horror Pirate
+power/toughness: 3/6
+oracle_text:
+  Horrors you control have menace.
+  Whenever a Horror you control deals combat damage to a player, that player mills that many cards.
+  At the beginning of your end step, choose target artifact or creature card in an opponent's graveyard that was put there from their library this turn. Put it onto the battlefield under your control.
+keywords: Mill

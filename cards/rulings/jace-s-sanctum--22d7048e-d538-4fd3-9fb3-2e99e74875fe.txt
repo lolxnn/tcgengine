@@ -1,0 +1,8 @@
+name: Jace's Sanctum
+oracle_id: 22d7048e-d538-4fd3-9fb3-2e99e74875fe
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If there are additional costs to cast an instant or sorcery spell, apply those before applying cost reductions.
+- 2015-06-22 (wotc): Jace’s Sanctum can reduce alternative costs such as miracle or overload costs.
+- 2015-06-22 (wotc): Jace’s Sanctum’s scry ability will resolve before the instant or sorcery spell that caused it to trigger.
+- 2015-06-22 (wotc): The first ability of Jace’s Sanctum can’t reduce the colored mana requirement of an instant or sorcery spell.

@@ -1,0 +1,14 @@
+(card "Drogskol Reaver"
+  (oracle-id "68175b49-f1e6-4b34-aad9-20d61a43d427")
+  (cost {5}{W}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; Whenever you gain life, draw a card.
+  (triggered (gains-life you) (draw you 1)))

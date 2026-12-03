@@ -1,0 +1,9 @@
+name: Battle Mastery
+oracle_id: a06c7c1a-8534-40fb-8bb8-59f8f2530567
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has double strike. (It deals both first-strike and regular combat damage.)
+keywords: Enchant

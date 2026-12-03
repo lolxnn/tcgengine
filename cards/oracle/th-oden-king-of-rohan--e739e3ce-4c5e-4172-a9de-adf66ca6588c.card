@@ -1,0 +1,11 @@
+(card "Théoden, King of Rohan"
+  (oracle-id "e739e3ce-4c5e-4172-a9de-adf66ca6588c")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 2 3)
+  ; Whenever Théoden or another Human you control enters, target creature gains double strike until end of turn.
+  (triggered (enters _ (or (is this) (and (subtype human) (controlled-by you))))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))

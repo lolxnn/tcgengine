@@ -1,0 +1,17 @@
+(card "Kheru Goldkeeper"
+  (oracle-id "aef4ab0e-c81f-428c-ab23-64504a9fb989")
+  (cost {1}{B}{G}{U})
+  (types creature)
+  (subtypes dragon)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more cards leave your graveyard during your turn, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard)) :if (your-turn)
+    (create-treasures 1))
+  ; Renew — {2}{B}{G}{U}, Exile this card from your graveyard: Put two +1/+1 counters and a flying counter on target creature. Activate only as a sorcery.
+  (activated (cost {2}{B}{G}{U} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    :sorcery
+    (target t (permanents creature))
+    (put-counters t +1/+1 2)
+    (put-counters t flying 1)))

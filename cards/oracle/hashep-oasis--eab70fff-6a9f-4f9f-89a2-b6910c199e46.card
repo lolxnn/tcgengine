@@ -1,0 +1,14 @@
+(card "Hashep Oasis"
+  (oracle-id "eab70fff-6a9f-4f9f-89a2-b6910c199e46")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay 1 life: Add {G}.
+  (activated (cost (tap) (pay-life 1)) (add-mana you {G}))
+  ; {1}{G}{G}, {T}, Sacrifice a Desert: Target creature gets +3/+3 until end of turn. Activate only as a sorcery.
+  (activated (cost {1}{G}{G} (tap)
+      (sacrifice _ (permanents (and (subtype desert) (controlled-by you)))))
+    :sorcery
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 3)))))

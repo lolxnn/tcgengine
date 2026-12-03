@@ -1,0 +1,9 @@
+name: Sludge Monster
+oracle_id: 2802fc92-49a0-43c8-bc10-24882eeee3f1
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Horror
+power/toughness: 5/5
+oracle_text:
+  Whenever this creature enters or attacks, put a slime counter on up to one other target creature.
+  Non-Horror creatures with slime counters on them lose all abilities and have base power and toughness 2/2.

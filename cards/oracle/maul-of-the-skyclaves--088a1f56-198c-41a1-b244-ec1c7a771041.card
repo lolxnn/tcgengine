@@ -1,0 +1,19 @@
+(card "Maul of the Skyclaves"
+  (oracle-id "088a1f56-198c-41a1-b244-ec1c7a771041")
+  (cost {2}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
+  ; Equipped creature gets +2/+2 and has flying and first strike.(It deals combat damage before creatures without first strike.)
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (keyword flying))
+      (add-ability (keyword first-strike))))
+  ; Equip {2}{W}{W}
+  (activated (cost {2}{W}{W}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

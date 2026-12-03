@@ -1,0 +1,7 @@
+name: Blazing Volley
+oracle_id: 3656338d-ca08-465b-b09a-d8d8d1196eec
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Blazing Volley deals 1 damage to each creature your opponents control.

@@ -1,0 +1,13 @@
+(card "Michelangelo, Weirdness to 11"
+  (oracle-id "170ab932-9d50-4ce7-9a42-08e1edce7e7c")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja turtle)
+  (pt 1 1)
+  ; When Michelangelo enters, create a Mutagen token. (It's an artifact with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+  (triggered (enters _ (is this)) (create-mutagens 1))
+  ; If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.
+  (static
+    (replace (counters-put _ (and creature (controlled-by you)) :kind +1/+1 :amount n)
+      (modify (amount (+ n 1))))))

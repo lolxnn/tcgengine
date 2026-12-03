@@ -1,0 +1,9 @@
+name: V.A.T.S.
+oracle_id: d077d54c-6f1b-4795-a241-6073b0dc1dc8
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Instant
+oracle_text:
+  Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  Choose any number of target creatures with equal toughness. Destroy the chosen creatures.
+keywords: Split second

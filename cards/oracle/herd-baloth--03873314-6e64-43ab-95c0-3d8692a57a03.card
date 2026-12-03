@@ -1,0 +1,10 @@
+(card "Herd Baloth"
+  (oracle-id "03873314-6e64-43ab-95c0-3d8692a57a03")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 4 4)
+  ; Whenever one or more +1/+1 counters are put on this creature, you may create a 4/4 green Beast creature token.
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1))
+    (may :by you
+      (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 4 4))))))

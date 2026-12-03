@@ -1,0 +1,18 @@
+(card "Kiora Bests the Sea God"
+  (oracle-id "84d0c616-2fce-47f4-bfdd-783741a63fd2")
+  (cost {5}{U}{U})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Create an 8/8 blue Kraken creature token with hexproof.
+  (chapter 1
+    (create-tokens 1
+      (token "Kraken" (types creature) (subtypes kraken) (colors blue) (pt 8 8) (keyword hexproof))))
+  ; II — Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.
+  (chapter 2 (target p (opponents))
+    (let ps (permanents (and (not land) (controlled-by p))))
+    (tap ps)
+    (for-each t ps (effect (:through-next-untap-of p) (forbid (untaps _ (is t) :untap-step)))))
+  ; III — Gain control of target permanent an opponent controls. Untap it.
+  (chapter 3 (target t (permanents (controlled-by (opponents))))
+    (effect :forever (affect t (control you)))
+    (untap t)))

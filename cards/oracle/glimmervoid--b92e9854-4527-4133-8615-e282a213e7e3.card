@@ -1,0 +1,8 @@
+(card "Glimmervoid"
+  (oracle-id "b92e9854-4527-4133-8615-e282a213e7e3")
+  (types land)
+  ; At the beginning of the end step, if you control no artifacts, sacrifice this land.
+  (triggered (step-begins end) :if (not (exists (permanents (and artifact (controlled-by you)))))
+    (sacrifice this))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

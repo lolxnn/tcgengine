@@ -1,0 +1,5 @@
+name: Jinnie Fay, Jetmir's Second
+oracle_id: 61fbaaf2-4286-4e9a-b9cb-aa31262b596a
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): The tokens' characteristics are entirely replaced by either 2/2 green Cat creature token with haste or 3/1 green Dog creature token with vigilance. They don't have any other abilities the tokens would have been created with. Anything else specified in the effect creating the tokens (such as tapped, attacking, “That token gains haste,” or “Exile that token at end of combat”) still applies.

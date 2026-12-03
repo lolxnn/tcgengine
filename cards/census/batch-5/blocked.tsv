@@ -1,0 +1,35 @@
+Tezzeret, Betrayer of Flesh	prose/first-activation-each-turn	602.2b	The first activated ability of an artifact you activate each turn costs {2} less to activate.
+Galadriel, Light of Valinor	prose/mode-not-chosen-this-turn	700.2b	Whenever another creature you control enters, choose one that hasn't been chosen this turn.
+Kopala, Warden of Waves	prose/activated-ability-cost-increase	602.2b, 601.2f	Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.
+Feral Ghoul	prose/rad-counters	122.1i, 729.1	When this creature dies, each opponent gets a number of rad counters equal to its power.
+Tato Farmer	prose/rad-counters	122.1i, 729.1	Landfall — Whenever a land you control enters, you may get two rad counters.
+Crucible of the Spirit Dragon	cost/remove-x-counters	601.2b, 602.2b	{T}, Remove X storage counters from this land: Add X mana in any combination of colors.
+Omnath, Locus of Creation	prose/times-ability-resolved-this-turn	608.2	You gain 4 life if this is the first time this ability has resolved this turn.
+Old Stickfingers	prose/library-until-count	701.20	Reveal cards from the top of your library until you reveal X creature cards.
+Baeloth Barrityl, Entertainer	prose/goaded-predicate	701.15b	Whenever a goaded attacking or blocking creature dies, you create a Treasure token.
+Chandra, Hope's Beacon	prose/loyalty-minus-x	606.4	−X: Chandra deals X damage to each of up to two targets.
+Witch's Mark	prose/role-token-uniqueness	303.7a	Create a Wicked Role token attached to up to one target creature you control.
+Flickering Ward	prose/protection-doesnt-remove-source-aura	702.16c	Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura.
+Clockspinning	prose/chosen-counter-kind	122.1	Choose a counter on target permanent or suspended card. Remove that counter or put another of those counters on it.
+Collective Voyage	prose/join-forces-total-mana-paid	107.1c, 207.2c	Join forces — Starting with you, each player may pay any amount of mana.
+Archetype of Courage	prose/cant-have-ability	113.11, 613.1f	Creatures your opponents control lose first strike and can't have or gain first strike.
+Assault Suit	prose/cant-be-sacrificed	701.21a	Equipped creature can't be sacrificed.
+Assault Suit	prose/cant-attack-player-only	508.1c	Equipped creature can't attack you or planeswalkers you control.
+Avatar Roku, Firebender	prose/mana-doesnt-empty	106.4, 500.5	Until end of combat, you don't lose this mana as steps end.
+Balor	prose/modes-distinct-targets	601.2c, 115.3	Choose one or more. Each mode must target a different player.
+Calamity of the Titans	prose/reveal-card-cost	601.2b	As an additional cost to cast this spell, reveal a colorless creature card from your hand.
+With Great Power . . .	prose/redirect-damage-any-target	614.9	All damage that would be dealt to you is dealt to enchanted creature instead.
+Umbra Mystic	keyword/umbra armor	702.89	Auras attached to permanents you control have umbra armor.
+Jinnie Fay, Jetmir's Second	prose/token-creation-replacement-other-tokens	614.1a, 701.7a	If you would create one or more tokens, you may instead create that many 2/2 green Cat creature tokens.
+Katilda, Dawnhart Prime	prose/mana-of-a-color-among-objects	106.1a, 106.3	Human creatures you control have "{T}: Add one mana of any of this creature's colors."
+Kastral, the Windcrested	prose/finality-counters	122.1h	Put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it.
+Rydia, Summoner of Mist	prose/finality-counters	122.1h	Return target Saga card with mana value X from your graveyard to the battlefield with a finality counter on it.
+Luck Bobblehead	prose/roll-several-dice	706.1	Roll X six-sided dice, where X is the number of Bobbleheads you control.
+Sword of the Squeak	prose/base-power-query	208.4	Equipped creature gets +1/+1 for each creature you control with base power or toughness 1.
+Taigam, Master Opportunist	prose/granted-ability-functions-in-exile	113.6, 702.62a	If it doesn't have suspend, it gains suspend.
+New Blood	prose/text-changing-effect	612.1, 612.2	Change the text of that creature by replacing all instances of one creature type with Vampire.
+Helga, Skittish Seer	prose/x-in-mana-cost	107.3	Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs.
+Displaced Dinosaurs	prose/enters-with-characteristics	611.2e	As a historic permanent you control enters, it becomes a 7/7 Dinosaur creature in addition to its other types.
+Everything Comes to Dust	prose/creatures-that-convoked	702.51	Exile all creatures except those sharing a creature type with a creature that convoked this spell.
+Heartless Act	prose/remove-counters-of-any-kind	122.8	Remove up to three counters from target creature.
+Phyrexian Censor	prose/cast-limit-each-turn	101.2, 601.3	Each player can't cast more than one non-Phyrexian spell each turn.

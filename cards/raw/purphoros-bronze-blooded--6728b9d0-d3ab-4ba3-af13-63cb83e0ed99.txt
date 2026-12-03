@@ -1,0 +1,12 @@
+name: Purphoros, Bronze-Blooded
+oracle_id: 6728b9d0-d3ab-4ba3-af13-63cb83e0ed99
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 7/6
+oracle_text:
+  Indestructible
+  As long as your devotion to red is less than five, Purphoros isn't a creature.
+  Other creatures you control have haste.
+  {2}{R}: You may put a red creature card or an artifact creature card from your hand onto the battlefield. Sacrifice it at the beginning of the next end step.
+keywords: Indestructible

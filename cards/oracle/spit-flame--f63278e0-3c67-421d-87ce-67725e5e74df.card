@@ -1,0 +1,12 @@
+(card "Spit Flame"
+  (oracle-id "f63278e0-3c67-421d-87ce-67725e5e74df")
+  (cost {2}{R})
+  (types instant)
+  ; Spit Flame deals 4 damage to target creature.
+  (spell
+    (target t creature-permanent)
+    (damage this 4 t))
+  ; Whenever a Dragon you control enters, you may pay {R}. If you do, return this card from your graveyard to your hand.
+  (triggered (enters _ (and (subtype dragon) (controlled-by you))) :zone graveyard
+    (as paid (pay (cost {R}) :by you :optional))
+    (if paid (move this :to hand))))

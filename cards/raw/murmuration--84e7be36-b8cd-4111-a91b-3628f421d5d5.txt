@@ -1,0 +1,8 @@
+name: Murmuration
+oracle_id: 84e7be36-b8cd-4111-a91b-3628f421d5d5
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment
+oracle_text:
+  Birds you control get +1/+1 and have vigilance.
+  At the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow.

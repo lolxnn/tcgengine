@@ -1,0 +1,10 @@
+name: Maximum Carnage
+oracle_id: 7351fca5-8672-4ba3-a015-bd4b6b289efc
+layout: saga
+mana_cost: {4}{R}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Until your next turn, each creature attacks each combat if able and attacks a player other than you if able.
+  II — Add {R}{R}{R}.
+  III — This Saga deals 5 damage to each opponent.

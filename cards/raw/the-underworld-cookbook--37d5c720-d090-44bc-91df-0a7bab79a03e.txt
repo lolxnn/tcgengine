@@ -1,0 +1,9 @@
+name: The Underworld Cookbook
+oracle_id: 37d5c720-d090-44bc-91df-0a7bab79a03e
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Book
+oracle_text:
+  {T}, Discard a card: Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  {4}, {T}, Sacrifice this artifact: Return target creature card from your graveyard to your hand.
+keywords: Food

@@ -1,0 +1,13 @@
+(card "Metropolis Reformer"
+  (oracle-id "baec04a1-3bc9-4618-afab-e42013e36648")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 2 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; You have hexproof.
+  (static (affect you (hexproof)))
+  ; Whenever this creature is dealt damage, you gain that much life.
+  (triggered (dealt-damage :to-object (_ (is this)) :amount n) (gain-life you n)))

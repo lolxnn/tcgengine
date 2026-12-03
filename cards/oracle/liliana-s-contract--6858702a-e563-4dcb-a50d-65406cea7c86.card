@@ -1,0 +1,12 @@
+(card "Liliana's Contract"
+  (oracle-id "6858702a-e563-4dcb-a50d-65406cea7c86")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; When this enchantment enters, you draw four cards and you lose 4 life.
+  (triggered (enters _ (is this))
+    (draw you 4)
+    (lose-life you 4))
+  ; At the beginning of your upkeep, if you control four or more Demons with different names, you win the game.
+  (triggered (step-begins upkeep :of you)
+    :if (>= (names-among (permanents (and (subtype demon) (controlled-by you)))) 4)
+    (win-game you)))

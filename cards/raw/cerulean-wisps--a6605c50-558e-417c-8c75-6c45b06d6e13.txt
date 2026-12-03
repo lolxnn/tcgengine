@@ -1,0 +1,8 @@
+name: Cerulean Wisps
+oracle_id: a6605c50-558e-417c-8c75-6c45b06d6e13
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Target creature becomes blue until end of turn. Untap that creature.
+  Draw a card.

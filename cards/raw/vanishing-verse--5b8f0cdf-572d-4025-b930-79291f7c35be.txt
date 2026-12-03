@@ -1,0 +1,7 @@
+name: Vanishing Verse
+oracle_id: 5b8f0cdf-572d-4025-b930-79291f7c35be
+layout: normal
+mana_cost: {W}{B}
+type_line: Instant
+oracle_text:
+  Exile target monocolored permanent.

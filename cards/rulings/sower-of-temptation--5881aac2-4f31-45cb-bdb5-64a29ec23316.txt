@@ -1,0 +1,6 @@
+name: Sower of Temptation
+oracle_id: 5881aac2-4f31-45cb-bdb5-64a29ec23316
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): If Sower of Temptation leaves the battlefield before the ability resolves, the ability will have no effect.
+- 2007-10-01 (wotc): You retain control of the targeted creature as long as Sower of Temptation remains on the battlefield, even if a different player gains control of Sower of Temptation itself.

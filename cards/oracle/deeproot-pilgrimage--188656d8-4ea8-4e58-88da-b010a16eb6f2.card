@@ -1,0 +1,13 @@
+(card "Deeproot Pilgrimage"
+  (oracle-id "188656d8-4ea8-4e58-88da-b010a16eb6f2")
+  (cost {1}{U})
+  (types enchantment)
+  ; Whenever one or more nontoken Merfolk you control become tapped, create a 1/1 blue Merfolk creature token with hexproof.
+  (triggered (one-or-more (becomes-tapped _ (and (subtype merfolk) (not token) (controlled-by you))))
+    (create-tokens 1
+      (token "Merfolk"
+        (types creature)
+        (subtypes merfolk)
+        (colors blue)
+        (pt 1 1)
+        (keyword hexproof)))))

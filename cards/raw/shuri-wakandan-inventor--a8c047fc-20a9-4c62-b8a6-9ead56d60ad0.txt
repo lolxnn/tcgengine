@@ -1,0 +1,9 @@
+name: Shuri, Wakandan Inventor
+oracle_id: a8c047fc-20a9-4c62-b8a6-9ead56d60ad0
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Artificer Hero
+power/toughness: 2/1
+oracle_text:
+  Artifact spells you cast cost {1} less to cast.
+  {1}, {T}: Target artifact you control becomes a copy of a second target artifact you control until end of turn, except it isn't legendary. Activate only as a sorcery.

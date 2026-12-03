@@ -1,0 +1,8 @@
+name: Call the Spirit Dragons
+oracle_id: 3ceb23f5-abb1-4569-a1e4-1eed9a9babcf
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Enchantment
+oracle_text:
+  Dragons you control have indestructible.
+  At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.

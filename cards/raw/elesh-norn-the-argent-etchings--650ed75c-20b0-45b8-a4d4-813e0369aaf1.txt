@@ -1,0 +1,22 @@
+name: Elesh Norn // The Argent Etchings
+oracle_id: 650ed75c-20b0-45b8-a4d4-813e0369aaf1
+layout: transform
+faces: 2
+face 1: Elesh Norn
+  mana_cost: {2}{W}{W}
+  type_line: Legendary Creature — Phyrexian Praetor
+  power/toughness: 3/5
+  oracle_text:
+    Vigilance
+    Whenever a source an opponent controls deals damage to you or a permanent you control, that source's controller loses 2 life unless they pay {1}.
+    {2}{W}, Sacrifice three other creatures: Exile Elesh Norn, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+face 2: The Argent Etchings
+  mana_cost: 
+  type_line: Enchantment — Saga
+  color_indicator: W
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Incubate 2 five times, then transform all Incubator tokens you control.
+    II — Creatures you control get +1/+1 and gain double strike until end of turn.
+    III — Destroy all other permanents except for artifacts, lands, and Phyrexians. Exile this Saga, then return it to the battlefield (front face up).
+keywords: Incubate, Vigilance, Transform

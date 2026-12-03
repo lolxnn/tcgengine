@@ -1,0 +1,11 @@
+(card "Mai, Scornful Striker"
+  (oracle-id "953a2bd3-5bca-41fc-8785-66b2d7fa381a")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble ally)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever a player casts a noncreature spell, they lose 2 life.
+  (triggered (casts _ (not creature) :caster p) (lose-life p 2)))

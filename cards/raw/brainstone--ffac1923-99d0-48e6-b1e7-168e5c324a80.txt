@@ -1,0 +1,7 @@
+name: Brainstone
+oracle_id: ffac1923-99d0-48e6-b1e7-168e5c324a80
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order.

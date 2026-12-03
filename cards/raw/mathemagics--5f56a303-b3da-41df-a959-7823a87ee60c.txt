@@ -1,0 +1,7 @@
+name: Mathemagics
+oracle_id: 5f56a303-b3da-41df-a959-7823a87ee60c
+layout: normal
+mana_cost: {X}{X}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Target player draws 2ˣ cards. (2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, and so on.)

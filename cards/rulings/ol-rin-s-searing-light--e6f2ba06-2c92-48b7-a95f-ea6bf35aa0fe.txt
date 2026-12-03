@@ -1,0 +1,8 @@
+name: Olórin's Searing Light
+oracle_id: e6f2ba06-2c92-48b7-a95f-ea6bf35aa0fe
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): Check to see if there are two or more instant and/or sorcery cards in your graveyard as the spell resolves to determine whether the spell mastery ability applies. The spell itself won't count because it's still on the stack as you make this check.
+- 2023-11-03 (wotc): First, the active player (or, if it's not an opponent's turn, the next opponent in turn order) chooses which creature they'll exile, then each other opponent in turn order does the same, knowing choices made before their choice. Then all those creatures are exiled simultaneously.
+- 2023-11-03 (wotc): If a player controls two or more creatures tied for the greatest power among creatures they control, that player chooses one of them to exile.
+- 2023-11-03 (wotc): Use the power of each exiled creature as it last existed on the battlefield to determine how much damage is dealt to each opponent.

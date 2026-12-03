@@ -1,0 +1,9 @@
+name: Ossification
+oracle_id: e29bfd62-286f-4982-813f-7086573c333b
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant basic land you control
+  When this Aura enters, exile target creature or planeswalker an opponent controls until this Aura leaves the battlefield.
+keywords: Enchant

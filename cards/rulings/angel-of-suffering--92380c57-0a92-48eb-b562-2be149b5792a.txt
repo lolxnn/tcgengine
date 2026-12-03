@@ -1,0 +1,7 @@
+name: Angel of Suffering
+oracle_id: 92380c57-0a92-48eb-b562-2be149b5792a
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): Damage that would be dealt to you will be prevented even if you can't mill twice that many cards.
+- 2022-04-29 (wotc): If the damage can't be prevented for some reason, you'll still mill twice that many cards.
+- 2022-04-29 (wotc): If you would mill more cards than are in your library, you mill all cards in your library.

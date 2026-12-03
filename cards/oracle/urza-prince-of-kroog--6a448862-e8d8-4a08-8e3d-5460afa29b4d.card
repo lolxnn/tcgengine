@@ -1,0 +1,13 @@
+(card "Urza, Prince of Kroog"
+  (oracle-id "6a448862-e8d8-4a08-8e3d-5460afa29b4d")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 3)
+  ; Artifact creatures you control get +2/+2.
+  (static (affect (permanents (and artifact creature (controlled-by you))) (modify-pt 2 2)))
+  ; {6}: Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types.
+  (activated (cost {6})
+    (target t (permanents (and artifact (controlled-by you))))
+    (create-token-copy t :except ((set-base-pt 1 1) (add-types creature) (add-subtypes soldier)))))

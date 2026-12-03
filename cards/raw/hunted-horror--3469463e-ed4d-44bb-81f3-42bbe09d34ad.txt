@@ -1,0 +1,10 @@
+name: Hunted Horror
+oracle_id: 3469463e-ed4d-44bb-81f3-42bbe09d34ad
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Horror
+power/toughness: 7/7
+oracle_text:
+  Trample
+  When this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black.
+keywords: Trample

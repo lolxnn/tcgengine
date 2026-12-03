@@ -1,0 +1,11 @@
+(card "Mister Fantastic, Reed Richards"
+  (oracle-id "7fa5237e-dd79-4646-b935-cb8c6ee803ab")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scientist hero)
+  (pt 2 4)
+  ; Reach
+  (keyword reach)
+  ; Whenever one or more tokens you control enter, you may draw a card.
+  (triggered (one-or-more (enters _ (and token (controlled-by you)))) (may :by you (draw you 1))))

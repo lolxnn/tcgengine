@@ -1,0 +1,15 @@
+(card "Archmage of Echoes"
+  (oracle-id "f1ecb3d7-5ea0-45b2-b1b0-d7ae304db2a1")
+  (cost {4}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 4 4)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; Whenever you cast a Faerie or Wizard permanent spell, copy it. (The copy becomes a token.)
+  (triggered (casts s
+      (and (or (subtype faerie) (subtype wizard))
+        (or artifact battle creature enchantment planeswalker))
+      :by you)
+    (copy-spell s)))

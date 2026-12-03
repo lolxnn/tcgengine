@@ -1,0 +1,7 @@
+name: Annul
+oracle_id: d08e9784-75f7-4164-ac48-d06160f8c56b
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Counter target artifact or enchantment spell.

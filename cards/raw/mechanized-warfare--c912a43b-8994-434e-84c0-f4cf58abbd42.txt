@@ -1,0 +1,7 @@
+name: Mechanized Warfare
+oracle_id: c912a43b-8994-434e-84c0-f4cf58abbd42
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Enchantment
+oracle_text:
+  If a red or artifact source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.

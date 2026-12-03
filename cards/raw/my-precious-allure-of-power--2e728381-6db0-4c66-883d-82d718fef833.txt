@@ -1,0 +1,17 @@
+name: My Precious // Allure of Power
+oracle_id: 2e728381-6db0-4c66-883d-82d718fef833
+layout: adventure
+faces: 2
+face 1: My Precious
+  mana_cost: {3}
+  type_line: Legendary Artifact — Equipment
+  oracle_text:
+    Equipped creature has hexproof and can't be blocked.
+    Equip—{2}, Pay 2 life.
+face 2: Allure of Power
+  mana_cost: {1}{B}
+  type_line: Instant — Adventure
+  oracle_text:
+    As an additional cost to cast this spell, sacrifice a creature.
+    Draw two cards.
+keywords: Equip

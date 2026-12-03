@@ -1,0 +1,10 @@
+name: Wall of Reverence
+oracle_id: 0810983f-818a-43e6-a7b5-ebe0bc8b9f6a
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Spirit Wall
+power/toughness: 1/6
+oracle_text:
+  Defender, flying
+  At the beginning of your end step, you may gain life equal to the power of target creature you control.
+keywords: Flying, Defender

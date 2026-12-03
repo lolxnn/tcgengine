@@ -1,0 +1,11 @@
+(card "Super Shredder"
+  (oracle-id "b7ee76bf-d15a-489e-8f05-414788f8f649")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes mutant ninja human)
+  (pt 1 1)
+  ; Menace
+  (keyword menace)
+  ; Whenever another permanent leaves the battlefield, put a +1/+1 counter on Super Shredder.
+  (triggered (moves _ other :from battlefield) (put-counters this +1/+1 1)))

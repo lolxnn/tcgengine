@@ -1,0 +1,7 @@
+name: Permission Denied
+oracle_id: 95aae5ba-7634-4cad-a0be-496c3398fa3c
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Permission Denied resolves but the spell isn't countered (perhaps because it can't be countered), opponents will still be unable to cast noncreature spells this turn.
+- 2023-11-10 (wotc): If the spell is an illegal target as Permission Denied tries to resolve, it won't resolve and none of its effects will happen. Your opponents will still be able to cast noncreature spells this turn.
+- 2023-11-10 (wotc): Permission Denied's effect applies to all opponents, not just the player who controlled the spell targeted by Permission Denied.

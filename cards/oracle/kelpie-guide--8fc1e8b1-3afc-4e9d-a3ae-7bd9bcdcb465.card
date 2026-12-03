@@ -1,0 +1,14 @@
+(card "Kelpie Guide"
+  (oracle-id "8fc1e8b1-3afc-4e9d-a3ae-7bd9bcdcb465")
+  (cost {2}{U})
+  (types creature)
+  (subtypes beast)
+  (pt 2 2)
+  ; {T}: Untap another target permanent you control.
+  (activated (cost (tap))
+    (target t (permanents (and other (controlled-by you))))
+    (untap t))
+  ; {T}: Tap target permanent. Activate only if you control eight or more lands.
+  (activated (cost (tap)) :if (>= (count (permanents (and land (controlled-by you)))) 8)
+    (target t (permanents))
+    (tap t)))

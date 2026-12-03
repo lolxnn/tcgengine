@@ -1,0 +1,10 @@
+(card "Tidal Barracuda"
+  (oracle-id "edfc0a46-414e-467d-9f27-e42d08ec127a")
+  (cost {3}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 3 4)
+  ; Any player may cast spells as though they had flash.
+  (static (affect (players) (flash-for any)))
+  ; Your opponents can't cast spells during your turn.
+  (static :if (your-turn) (affect (opponents) (cant-cast any))))

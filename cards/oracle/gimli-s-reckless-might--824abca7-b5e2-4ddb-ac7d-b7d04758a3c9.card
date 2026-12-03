@@ -1,0 +1,12 @@
+(card "Gimli's Reckless Might"
+  (oracle-id "824abca7-b5e2-4ddb-ac7d-b7d04758a3c9")
+  (cost {3}{R})
+  (types enchantment)
+  ; Creatures you control have haste.
+  (static (affect (permanents (and creature (controlled-by you))) (add-ability (keyword haste))))
+  ; Formidable — Whenever you attack, if creatures you control have total power 8 or greater, target attacking creature you control fights up to one target creature you don't control.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    :if (>= (sum-over c (permanents (and creature (controlled-by you))) (power c)) 8)
+    (target a (permanents (and creature attacking (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u b (fight a u))))

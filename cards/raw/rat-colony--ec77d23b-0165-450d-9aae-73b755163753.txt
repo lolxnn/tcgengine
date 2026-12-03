@@ -1,0 +1,9 @@
+name: Rat Colony
+oracle_id: ec77d23b-0165-450d-9aae-73b755163753
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Rat
+power/toughness: 2/1
+oracle_text:
+  This creature gets +1/+0 for each other Rat you control.
+  A deck can have any number of cards named Rat Colony.

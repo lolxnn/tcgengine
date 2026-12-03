@@ -1,0 +1,22 @@
+(card "Firemind Vessel"
+  (oracle-id "d8afd7b0-7cd0-4caf-ac43-a0e24a93ca09")
+  (cost {4})
+  (types artifact)
+  ; This artifact enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add two mana of different colors.
+  ; (One of the ten pairs of colors, the player's choice.)
+  (activated (cost (tap))
+    (choose-number k :by you
+      :options ("{W}{U}" "{W}{B}" "{W}{R}" "{W}{G}" "{U}{B}" "{U}{R}" "{U}{G}" "{B}{R}" "{B}{G}"
+        "{R}{G}"))
+    (if (= k 0) (add-mana you {W}{U}))
+    (if (= k 1) (add-mana you {W}{B}))
+    (if (= k 2) (add-mana you {W}{R}))
+    (if (= k 3) (add-mana you {W}{G}))
+    (if (= k 4) (add-mana you {U}{B}))
+    (if (= k 5) (add-mana you {U}{R}))
+    (if (= k 6) (add-mana you {U}{G}))
+    (if (= k 7) (add-mana you {B}{R}))
+    (if (= k 8) (add-mana you {B}{G}))
+    (if (= k 9) (add-mana you {R}{G}))))

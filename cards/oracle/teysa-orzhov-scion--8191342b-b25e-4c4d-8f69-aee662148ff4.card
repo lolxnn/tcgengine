@@ -1,0 +1,16 @@
+(card "Teysa, Orzhov Scion"
+  (oracle-id "8191342b-b25e-4c4d-8f69-aee662148ff4")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; Sacrifice three white creatures: Exile target creature.
+  (activated (cost (sacrifice _ (permanents (and creature (color white) (controlled-by you)))
+        :count 3))
+    (target t creature-permanent)
+    (exile t))
+  ; Whenever another black creature you control dies, create a 1/1 white Spirit creature token with flying.
+  (triggered (dies _ (and creature (color black) other (controlled-by you)))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

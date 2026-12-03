@@ -1,0 +1,30 @@
+(card "King T'Challa"
+  (oracle-id "fe00278d-4385-4e3f-919c-12a794fd86f5")
+  (layout modal-dfc)
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble hero)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; Whenever a player draws their second card each turn, you draw a card.
+  (triggered (draws (players)) :nth 2 (draw you 1))
+  ; {4}{W}{U}: Transform King T'Challa. Activate only as a sorcery.
+  ; (Any double-faced card can transform, a modal one too, 701.27a; its back face then has its own
+  ; mana value, 712.6e.)
+  (activated (cost {4}{W}{U}) :sorcery (transform this))
+  (back-face "Black Panther, Hope Enduring"
+    (cost {4}{W}{U})
+    (supertypes legendary)
+    (types creature)
+    (subtypes human warrior hero)
+    (pt 3 3)
+    ; Flash
+    (keyword flash)
+    ; Double strike
+    (keyword double-strike)
+    ; Prevent all damage that would be dealt to Black Panther.
+    (static (prevent (dealt-damage :to-object (_ (is this)))))
+    ; Whenever Black Panther deals combat damage to a player, draw a card.
+    (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (draw you 1))))

@@ -1,0 +1,11 @@
+name: Rolling Hamsphere
+oracle_id: a6c3aa17-8338-4daa-889e-d36dc715e546
+layout: normal
+mana_cost: {7}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  This Vehicle gets +1/+1 for each Hamster you control.
+  Whenever this Vehicle attacks, create three 1/1 red Hamster creature tokens, then it deals X damage to any target, where X is the number of Hamsters you control.
+  Crew 3
+keywords: Crew

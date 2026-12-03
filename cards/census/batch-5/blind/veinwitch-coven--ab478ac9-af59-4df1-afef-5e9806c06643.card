@@ -1,0 +1,13 @@
+(card "Veinwitch Coven"
+  (oracle-id "ab478ac9-af59-4df1-afef-5e9806c06643")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire warlock)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever you gain life, you may pay {B}. If you do, return target creature card from your graveyard to your hand.
+  (triggered (gains-life you)
+    (target t (cards-in you graveyard creature))
+    (as paid (pay (cost {B}) :by you :optional))
+    (if paid (move t :to hand))))

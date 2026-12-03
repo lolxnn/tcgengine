@@ -1,0 +1,9 @@
+name: Nemesis of Reason
+oracle_id: b1d70845-869b-45f7-b4bf-1549bac51d58
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Creature — Leviathan Horror
+power/toughness: 3/7
+oracle_text:
+  Whenever this creature attacks, defending player mills ten cards.
+keywords: Mill

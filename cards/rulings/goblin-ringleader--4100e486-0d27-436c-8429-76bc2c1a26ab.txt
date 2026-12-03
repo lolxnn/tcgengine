@@ -1,0 +1,5 @@
+name: Goblin Ringleader
+oracle_id: 4100e486-0d27-436c-8429-76bc2c1a26ab
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): If an effect refers to a “[subtype] spell” or “[subtype] card,” it refers only to a spell or card that has that subtype. For example, Goblin Gathering is a card that creates Goblins and features Goblins in its illustration, but it isn’t a Goblin card.

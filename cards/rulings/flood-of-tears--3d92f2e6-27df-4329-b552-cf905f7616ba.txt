@@ -1,0 +1,7 @@
+name: Flood of Tears
+oracle_id: 3d92f2e6-27df-4329-b552-cf905f7616ba
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Any abilities that trigger as the nonland permanents are returned are put onto the stack at the same time as any abilities that trigger as the permanent card is put onto the battlefield (if applicable).
+- 2019-07-12 (wotc): If a permanent would be returned to your hand but ends up in another zone (most likely because an effect exiled it instead or because it's a player's commander in the Commander variant) Flood of Tears counts it when determining whether four or more of your nontoken permanents were returned.
+- 2019-07-12 (wotc): If you return four or more nontoken permanents, the permanent card you put onto the battlefield may be one of the cards returned to your hand this way.

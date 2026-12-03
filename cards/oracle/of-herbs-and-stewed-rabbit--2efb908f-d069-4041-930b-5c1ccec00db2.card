@@ -1,0 +1,13 @@
+(card "Of Herbs and Stewed Rabbit"
+  (oracle-id "2efb908f-d069-4041-930b-5c1ccec00db2")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Put a +1/+1 counter on up to one target creature. Create a Food token.
+  (chapter 1 (target t creature-permanent :up-to 1) (put-counters t +1/+1 1) (create-food 1))
+  ; II — Draw a card. Create a Food token.
+  (chapter 2 (draw you 1) (create-food 1))
+  ; III — Create a 1/1 white Halfling creature token for each Food you control.
+  (chapter 3
+    (create-tokens (count (permanents (and (subtype food) (controlled-by you))))
+      (token "Halfling" (types creature) (subtypes halfling) (colors white) (pt 1 1)))))

@@ -1,0 +1,15 @@
+(card "Banquet Guests"
+  (oracle-id "7f2579ef-0422-4cb1-a0f8-6ad0d942515b")
+  (cost {X}{G}{W})
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 0 0)
+  ; Affinity for Foods (This spell costs {1} less to cast for each Food you control.)
+  (keyword affinity (subtype food))
+  ; Trample
+  (keyword trample)
+  ; This creature enters with twice X +1/+1 counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 (* 2 x)))))
+  ; {2}, Sacrifice a Food: This creature gains indestructible until end of turn.
+  (activated (cost {2} (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible))))))

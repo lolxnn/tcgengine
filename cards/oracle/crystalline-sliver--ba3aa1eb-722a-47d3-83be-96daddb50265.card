@@ -1,0 +1,8 @@
+(card "Crystalline Sliver"
+  (oracle-id "ba3aa1eb-722a-47d3-83be-96daddb50265")
+  (cost {W}{U})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; All Slivers have shroud. (They can't be the targets of spells or abilities.)
+  (static (affect (permanents (subtype sliver)) (add-ability (keyword shroud)))))

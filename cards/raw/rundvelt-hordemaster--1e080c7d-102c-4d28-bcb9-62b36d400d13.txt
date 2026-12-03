@@ -1,0 +1,9 @@
+name: Rundvelt Hordemaster
+oracle_id: 1e080c7d-102c-4d28-bcb9-62b36d400d13
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Other Goblins you control get +1/+1.
+  Whenever this creature or another Goblin you control dies, exile the top card of your library. If it's a Goblin creature card, you may cast that card until the end of your next turn.

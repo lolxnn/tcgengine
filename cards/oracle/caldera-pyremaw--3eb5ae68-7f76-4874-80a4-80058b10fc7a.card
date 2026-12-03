@@ -1,0 +1,13 @@
+(card "Caldera Pyremaw"
+  (oracle-id "3eb5ae68-7f76-4874-80a4-80058b10fc7a")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. Then this creature deals damage equal to its power to target opponent.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (target t (opponents))
+    (put-counters this +1/+1 1)
+    (damage this (power this) t)))

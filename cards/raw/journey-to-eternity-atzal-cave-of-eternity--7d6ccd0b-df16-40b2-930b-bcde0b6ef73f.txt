@@ -1,0 +1,18 @@
+name: Journey to Eternity // Atzal, Cave of Eternity
+oracle_id: 7d6ccd0b-df16-40b2-930b-bcde0b6ef73f
+layout: transform
+faces: 2
+face 1: Journey to Eternity
+  mana_cost: {1}{B}{G}
+  type_line: Legendary Enchantment — Aura
+  oracle_text:
+    Enchant creature you control
+    When enchanted creature dies, return it to the battlefield under your control, then return this card to the battlefield transformed under your control.
+face 2: Atzal, Cave of Eternity
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    (Transforms from Journey to Eternity.)
+    {T}: Add one mana of any color.
+    {3}{B}{G}, {T}: Return target creature card from your graveyard to the battlefield.
+keywords: Transform, Enchant

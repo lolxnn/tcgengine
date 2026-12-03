@@ -1,0 +1,10 @@
+name: Dragonlord Atarka
+oracle_id: daff70a4-a990-47c9-b6ef-2c379272c8a3
+layout: normal
+mana_cost: {5}{R}{G}
+type_line: Legendary Creature — Elder Dragon
+power/toughness: 8/8
+oracle_text:
+  Flying, trample
+  When Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.
+keywords: Flying, Trample

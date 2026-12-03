@@ -1,0 +1,7 @@
+name: Bonescythe Sliver
+oracle_id: 1d95ad32-768f-40a1-a461-e0562326b2b7
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like flying, having more than one instance of the ability doesn’t provide any additional benefit.
+- 2013-07-01 (wotc): If Bonescythe Sliver leaves the battlefield after other Sliver creatures you control have dealt first-strike damage but before regular combat damage, those Slivers won’t deal regular combat damage (unless they still have double strike for some other reason).
+- 2013-07-01 (wotc): If you change the creature type of a Sliver you control so it’s no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures you control.

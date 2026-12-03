@@ -1,0 +1,9 @@
+(card "Brainstone"
+  (oracle-id "ffac1923-99d0-48e6-b1e7-168e5c324a80")
+  (cost {1})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Draw three cards, then put two cards from your hand on top of your library in any order.
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+    (draw you 3)
+    (choose cs (cards-in you hand) :by you :count 2 :hidden :in-order)
+    (move cs :to library :position top)))

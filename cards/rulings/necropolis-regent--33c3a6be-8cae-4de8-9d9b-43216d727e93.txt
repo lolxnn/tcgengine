@@ -1,0 +1,5 @@
+name: Necropolis Regent
+oracle_id: 33c3a6be-8cae-4de8-9d9b-43216d727e93
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): If that creature deals combat damage to a player at the same time it's dealt lethal damage (perhaps because it has trample and was blocked), it will die before the triggered ability resolves and puts +1/+1 counters on it.

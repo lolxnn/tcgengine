@@ -1,0 +1,5 @@
+name: Wall of Reverence
+oracle_id: 0810983f-818a-43e6-a7b5-ebe0bc8b9f6a
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): If an effect changes a creature’s power “until end of turn,” it will still have the modified power during your end step.

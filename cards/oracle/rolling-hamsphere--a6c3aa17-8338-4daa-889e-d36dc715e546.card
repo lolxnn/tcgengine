@@ -1,0 +1,18 @@
+(card "Rolling Hamsphere"
+  (oracle-id "a6c3aa17-8338-4daa-889e-d36dc715e546")
+  (cost {7})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; This Vehicle gets +1/+1 for each Hamster you control.
+  (static
+    (affect this
+      (modify-pt (count (permanents (and (subtype hamster) (controlled-by you))))
+        (count (permanents (and (subtype hamster) (controlled-by you)))))))
+  ; Whenever this Vehicle attacks, create three 1/1 red Hamster creature tokens, then it deals X damage to any target, where X is the number of Hamsters you control.
+  (triggered (attacks _ (is this))
+    (target t any-target)
+    (create-tokens 3 (token "Hamster" (types creature) (subtypes hamster) (colors red) (pt 1 1)))
+    (damage this (count (permanents (and (subtype hamster) (controlled-by you)))) t))
+  ; Crew 3
+  (keyword crew 3))

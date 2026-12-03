@@ -1,0 +1,5 @@
+name: Soaring Lightbringer
+oracle_id: 65ea7eb1-751b-4ecd-83cb-e9b6015ec194
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Soaring Lightbringer's last ability will trigger once for each player you attack.

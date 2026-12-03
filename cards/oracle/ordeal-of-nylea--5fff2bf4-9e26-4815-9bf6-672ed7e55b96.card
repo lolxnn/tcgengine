@@ -1,0 +1,16 @@
+(card "Ordeal of Nylea"
+  (oracle-id "5fff2bf4-9e26-4815-9bf6-672ed7e55b96")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Whenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.
+  (triggered (attacks x (is (enchanted)))
+    (put-counters x +1/+1 1)
+    (if (>= (counters x +1/+1) 3) (sacrifice this)))
+  ; When you sacrifice this Aura, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.
+  (triggered (sacrificed _ (is this))
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

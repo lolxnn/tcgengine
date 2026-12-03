@@ -1,0 +1,11 @@
+name: Defiler of Dreams
+oracle_id: 9d4ec5e5-5520-45c3-8071-53191811117d
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Phyrexian Sphinx
+power/toughness: 4/3
+oracle_text:
+  Flying
+  As an additional cost to cast blue permanent spells, you may pay 2 life. Those spells cost {U} less to cast if you paid life this way. This effect reduces only the amount of blue mana you pay.
+  Whenever you cast a blue permanent spell, draw a card.
+keywords: Flying

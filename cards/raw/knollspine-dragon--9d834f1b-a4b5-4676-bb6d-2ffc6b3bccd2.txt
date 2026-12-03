@@ -1,0 +1,10 @@
+name: Knollspine Dragon
+oracle_id: 9d834f1b-a4b5-4676-bb6d-2ffc6b3bccd2
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 7/5
+oracle_text:
+  Flying
+  When this creature enters, you may discard your hand and draw cards equal to the damage dealt to target opponent this turn.
+keywords: Flying

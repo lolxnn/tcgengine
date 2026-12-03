@@ -1,0 +1,10 @@
+name: Staff of Titania
+oracle_id: f99f4b52-21ae-47a2-8ae6-b0aa7386723a
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +X/+X, where X is the number of Forests you control.
+  Whenever equipped creature attacks, create a 1/1 green Forest Dryad land creature token. (It's affected by summoning sickness.)
+  Equip {3}
+keywords: Equip

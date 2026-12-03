@@ -1,0 +1,19 @@
+(card "Zodiark, Umbral God"
+  (oracle-id "f1190fb9-72a2-48f8-bc2d-61240f1e9119")
+  (cost {B}{B}{B}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 5 5)
+  ; Indestructible
+  (keyword indestructible)
+  ; When Zodiark enters, each player sacrifices half the non-God creatures they control of their choice, rounded down.
+  (triggered (enters _ (is this))
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (not (subtype god)) (controlled-by p)))
+          :by p
+          :count (/ (count (permanents (and creature (not (subtype god)) (controlled-by p)))) 2))
+        (sacrifice c))))
+  ; Whenever a player sacrifices another creature, put a +1/+1 counter on Zodiark.
+  (triggered (sacrificed _ (and creature other)) (put-counters this +1/+1 1)))

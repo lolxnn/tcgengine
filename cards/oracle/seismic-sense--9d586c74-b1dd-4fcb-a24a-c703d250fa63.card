@@ -1,0 +1,15 @@
+(card "Seismic Sense"
+  (oracle-id "9d586c74-b1dd-4fcb-a24a-c703d250fa63")
+  (cost {G})
+  (types sorcery)
+  (subtypes lesson)
+  ; Look at the top X cards of your library, where X is the number of lands you control. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (spell
+    (let top (top-of-library you (count (permanents (and land (controlled-by you))))))
+    (look-at you top)
+    (choose c (objects library (and (is top) (or creature land))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

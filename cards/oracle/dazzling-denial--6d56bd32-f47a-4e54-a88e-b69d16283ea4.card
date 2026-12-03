@@ -1,0 +1,10 @@
+(card "Dazzling Denial"
+  (oracle-id "6d56bd32-f47a-4e54-a88e-b69d16283ea4")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {2}. If you control a Bird, counter that spell unless its controller pays {4} instead.
+  (spell
+    (target t (spells))
+    (if (exists (permanents (and (subtype bird) (controlled-by you))))
+      (unless-pays (controller-of t) (cost {4}) (counter t))
+      :else (unless-pays (controller-of t) (cost {2}) (counter t)))))

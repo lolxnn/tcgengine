@@ -1,0 +1,8 @@
+(card "Vanishing Verse"
+  (oracle-id "5b8f0cdf-572d-4025-b930-79291f7c35be")
+  (cost {W}{B})
+  (types instant)
+  ; Exile target monocolored permanent.
+  (spell
+    (target t (permanents monocolored))
+    (exile t)))

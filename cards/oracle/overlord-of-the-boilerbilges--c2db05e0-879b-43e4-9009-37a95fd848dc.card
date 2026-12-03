@@ -1,0 +1,15 @@
+(card "Overlord of the Boilerbilges"
+  (oracle-id "c2db05e0-879b-43e4-9009-37a95fd848dc")
+  (cost {4}{R}{R})
+  (types enchantment creature)
+  (subtypes avatar horror)
+  (pt 5 5)
+  ; Impending 4—{2}{R}{R} (If you cast this spell for its impending cost, it enters with four time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it.)
+  (keyword impending 4 {2}{R}{R})
+  ; Whenever this permanent enters or attacks, it deals 4 damage to any target.
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this 4 t))
+  (triggered (attacks _ (is this))
+    (target t any-target)
+    (damage this 4 t)))

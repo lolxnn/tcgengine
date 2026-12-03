@@ -1,0 +1,11 @@
+(card "Entrapment Maneuver"
+  (oracle-id "2244bef9-1e4e-44ed-9b27-810f04f9e611")
+  (cost {3}{W})
+  (types instant)
+  ; Target player sacrifices an attacking creature of their choice. You create X 1/1 white Soldier creature tokens, where X is that creature's toughness.
+  (spell
+    (target p (players))
+    (choose c (permanents (and creature attacking (controlled-by p))) :by p)
+    (let n (toughness c))
+    (sacrifice c)
+    (create-tokens n (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

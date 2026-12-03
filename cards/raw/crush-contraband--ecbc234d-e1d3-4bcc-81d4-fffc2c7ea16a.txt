@@ -1,0 +1,9 @@
+name: Crush Contraband
+oracle_id: ecbc234d-e1d3-4bcc-81d4-fffc2c7ea16a
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Choose one or both —
+  • Exile target artifact.
+  • Exile target enchantment.

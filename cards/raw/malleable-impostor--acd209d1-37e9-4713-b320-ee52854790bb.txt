@@ -1,0 +1,11 @@
+name: Malleable Impostor
+oracle_id: acd209d1-37e9-4713-b320-ee52854790bb
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Faerie Shapeshifter
+power/toughness: 0/0
+oracle_text:
+  Flash
+  Flying
+  You may have this creature enter as a copy of a creature an opponent controls, except it's a Faerie Shapeshifter in addition to its other types and it has flying.
+keywords: Flying, Flash

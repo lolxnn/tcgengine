@@ -1,0 +1,16 @@
+(card "Brightglass Gearhulk"
+  (oracle-id "0c7019a7-3cca-481a-9af0-abedb89c15ad")
+  (cost {G}{G}{W}{W})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 4)
+  ; First strike, trample
+  (keyword first-strike)
+  (keyword trample)
+  ; When this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and (or artifact creature enchantment) (mana-value <= 1)) 2)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

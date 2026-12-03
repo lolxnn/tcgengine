@@ -1,0 +1,5 @@
+name: Flickering Ward
+oracle_id: 3e2ae59a-40a1-46ca-8f24-3231ebd4e4eb
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): If you choose White, the enchanted creature will have Protection from White. This will cause any other white Auras attached to that creature to be put into their owner's graveyard, but Flickering Ward will remain on the battlefield.

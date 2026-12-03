@@ -1,0 +1,9 @@
+name: Suplex
+oracle_id: 2d1bbeda-2e81-4aaa-9494-094ec3dd6c3b
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Suplex deals 3 damage to target creature. If that creature would die this turn, exile it instead.
+  • Exile target artifact.

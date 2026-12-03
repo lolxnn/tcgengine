@@ -1,0 +1,9 @@
+name: Urza, Prince of Kroog
+oracle_id: 6a448862-e8d8-4a08-8e3d-5460afa29b4d
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/3
+oracle_text:
+  Artifact creatures you control get +2/+2.
+  {6}: Create a token that's a copy of target artifact you control, except it's a 1/1 Soldier creature in addition to its other types.

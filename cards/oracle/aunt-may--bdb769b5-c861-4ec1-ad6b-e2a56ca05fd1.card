@@ -1,0 +1,11 @@
+(card "Aunt May"
+  (oracle-id "bdb769b5-c861-4ec1-ad6b-e2a56ca05fd1")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human citizen)
+  (pt 0 2)
+  ; Whenever another creature you control enters, you gain 1 life. If it's a Spider, put a +1/+1 counter on it.
+  (triggered (enters x (and creature other (controlled-by you)))
+    (gain-life you 1)
+    (if (holds x (subtype spider)) (put-counters x +1/+1 1))))

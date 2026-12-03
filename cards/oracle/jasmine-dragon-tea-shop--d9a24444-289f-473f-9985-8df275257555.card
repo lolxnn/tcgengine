@@ -1,0 +1,10 @@
+(card "Jasmine Dragon Tea Shop"
+  (oracle-id "d9a24444-289f-473f-9985-8df275257555")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast an Ally spell or activate an ability of an Ally source.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (subtype ally)))
+  ; {5}, {T}: Create a 1/1 white Ally creature token.
+  (activated (cost {5} (tap))
+    (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1)))))

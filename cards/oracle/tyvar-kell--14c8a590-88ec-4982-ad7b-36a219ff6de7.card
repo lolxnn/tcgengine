@@ -1,0 +1,28 @@
+(card "Tyvar Kell"
+  (oracle-id "14c8a590-88ec-4982-ad7b-36a219ff6de7")
+  (cost {2}{G}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes tyvar)
+  (loyalty 3)
+  ; Elves you control have "{T}: Add {B}."
+  (static
+    (affect (permanents (and (subtype elf) (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you {B})))))
+  ; +1: Put a +1/+1 counter on up to one target Elf. Untap it. It gains deathtouch until end of turn.
+  (loyalty-ability +1
+    (target t (permanents (subtype elf)) :up-to 1)
+    (for-each u t
+      (put-counters u +1/+1 1)
+      (untap u)
+      (effect :end-of-turn (affect u (add-ability (keyword deathtouch))))))
+  ; 0: Create a 1/1 green Elf Warrior creature token.
+  (loyalty-ability 0
+    (create-tokens 1
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))
+  ; −6: You get an emblem with "Whenever you cast an Elf spell, it gains haste until end of turn and you draw two cards."
+  (loyalty-ability -6
+    (create-emblem (emblem "Tyvar Kell Emblem"
+        (triggered (casts s (subtype elf) :by you)
+          (effect :end-of-turn (affect s (add-ability (keyword haste))))
+          (draw you 2))))))

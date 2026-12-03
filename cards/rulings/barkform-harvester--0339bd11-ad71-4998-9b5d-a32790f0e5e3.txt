@@ -1,0 +1,8 @@
+name: Barkform Harvester
+oracle_id: 0339bd11-ad71-4998-9b5d-a32790f0e5e3
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Changeling is a characteristic-defining ability. It functions in all zones, not only while a card that has it is on the battlefield.
+- 2024-07-26 (wotc): If an effect causes a creature with changeling to become a new creature type, it will be only that new creature type. It will still have changeling; the effect making it all creature types will simply be overwritten.
+- 2024-07-26 (wotc): If an effect causes a creature with changeling to lose all abilities, it will remain all creature types, even though it will no longer have changeling. This is because changeling applies before the effect that removes it.
+- 2024-07-26 (wotc): The subtype Shapeshifter that appears on the type line is mostly there to reinforce the flavor. A creature card with changeling is just as much a Mouse, a Frog, a Rabbit, a Lizard, and a Brushwagg as it is a Shapeshifter.

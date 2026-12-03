@@ -1,0 +1,5 @@
+name: Satsuki, the Living Lore
+oracle_id: e41be9ad-3717-4f25-a8e0-c9947a2a0227
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Putting a lore counter on a Saga will usually cause the next chapter ability to trigger. If it already has a number of lore counters on it equal to its final chapter number however, no abilities trigger. In particular, this doesn't cause the final chapter ability to trigger again.

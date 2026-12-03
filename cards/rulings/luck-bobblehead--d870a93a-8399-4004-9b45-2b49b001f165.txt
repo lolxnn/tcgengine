@@ -1,0 +1,7 @@
+name: Luck Bobblehead
+oracle_id: d870a93a-8399-4004-9b45-2b49b001f165
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If X is a very large number, you may be required to roll more dice than you physically can in a reasonable time frame. In such cases, we encourage you to use digital resources for simulating die rolls or generating random numbers.
+- 2024-03-08 (wotc): The value of X is determined only once, as Luck Bobblehead’s last ability resolves.
+- 2024-03-08 (wotc): You win the game only if you rolled 6 exactly seven times while resolving a single instance of Luck Bobblehead’s last ability. Results of previous die rolls, whether they’re from previous resolutions of Luck Bobblehead’s last ability or from other effects that instruct you to roll dice, don’t matter for the purposes of this effect.

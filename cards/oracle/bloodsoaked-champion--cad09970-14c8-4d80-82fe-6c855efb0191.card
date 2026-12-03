@@ -1,0 +1,11 @@
+(card "Bloodsoaked Champion"
+  (oracle-id "cad09970-14c8-4d80-82fe-6c855efb0191")
+  (cost {B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Raid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.
+  (activated (cost {1}{B}) :zone graveyard :if (> (this-turn (attacks _ (controlled-by you))) 0)
+    (move this :to battlefield)))

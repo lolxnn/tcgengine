@@ -1,0 +1,14 @@
+(card "Thraben Watcher"
+  (oracle-id "53cd9d9f-c1a7-404e-9934-4542415e3431")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 2 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Other nontoken creatures you control get +1/+1 and have vigilance.
+  (static
+    (affect (permanents (and creature (not token) (controlled-by you) other))
+      (modify-pt 1 1)
+      (add-ability (keyword vigilance)))))

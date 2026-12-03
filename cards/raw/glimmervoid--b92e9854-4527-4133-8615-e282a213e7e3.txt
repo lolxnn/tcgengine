@@ -1,0 +1,8 @@
+name: Glimmervoid
+oracle_id: b92e9854-4527-4133-8615-e282a213e7e3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  At the beginning of the end step, if you control no artifacts, sacrifice this land.
+  {T}: Add one mana of any color.

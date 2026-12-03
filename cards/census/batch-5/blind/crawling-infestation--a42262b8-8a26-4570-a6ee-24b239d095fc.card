@@ -1,0 +1,11 @@
+(card "Crawling Infestation"
+  (oracle-id "a42262b8-8a26-4570-a6ee-24b239d095fc")
+  (cost {2}{G})
+  (types enchantment)
+  ; At the beginning of your upkeep, you may mill two cards. (You may put the top two cards of your library into your graveyard.)
+  (triggered (step-begins upkeep :of you) (may :by you (mill you 2)))
+  ; Whenever one or more creature cards are put into your graveyard from anywhere during your turn, create a 1/1 green Insect creature token. This ability triggers only once each turn.
+  (triggered (one-or-more (moves _ (and creature (not token) (owned-by you)) :to graveyard))
+    :once-each-turn
+    :if (your-turn)
+    (create-tokens 1 (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)))))

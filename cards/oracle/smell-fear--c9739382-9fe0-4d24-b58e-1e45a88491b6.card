@@ -1,0 +1,11 @@
+(card "Smell Fear"
+  (oracle-id "c9739382-9fe0-4d24-b58e-1e45a88491b6")
+  (cost {1}{G})
+  (types sorcery)
+  ; Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  ; Target creature you control fights up to one target creature you don't control.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (target u (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (proliferate you)
+    (for-each v u (fight t v))))

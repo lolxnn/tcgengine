@@ -1,0 +1,16 @@
+(card "Divine Resilience"
+  (oracle-id "4f6e2e47-34df-4bf3-a546-e06b42840167")
+  (cost {W})
+  (types instant)
+  ; Kicker {2}{W} (You may pay an additional {2}{W} as you cast this spell.)
+  (keyword kicker {2}{W})
+  ; Target creature you control gains indestructible until end of turn. If this spell was kicked, instead any number of target creatures you control gain indestructible until end of turn. (Damage and effects that say "destroy" don't destroy them.)
+  ; (Kicked or not is announced before the targets are chosen, 601.2b-c: exactly one creature if it
+  ; isn't kicked, any number if it is; the other slot takes none.)
+  (spell
+    (target t (permanents (and creature (controlled-by you)))
+      :count (count (when (not (kicked)) (except (players) (except (players) you)))))
+    (target ts (permanents (and creature (controlled-by you)))
+      :up-to (count (when (kicked) (permanents (and creature (controlled-by you))))))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))
+    (effect :end-of-turn (affect ts (add-ability (keyword indestructible))))))

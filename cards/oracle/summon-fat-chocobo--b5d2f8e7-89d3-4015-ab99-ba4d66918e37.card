@@ -1,0 +1,21 @@
+(card "Summon: Fat Chocobo"
+  (oracle-id "b5d2f8e7-89d3-4015-ab99-ba4d66918e37")
+  (cost {4}{G})
+  (types enchantment creature)
+  (subtypes saga bird)
+  (pt 4 4)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I — Wark — Create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
+  (chapter 1
+    (create-tokens 1
+      (token "Bird"
+        (types creature)
+        (subtypes bird)
+        (colors green)
+        (pt 2 2)
+        (triggered (enters _ (and land (controlled-by you)))
+          (effect :end-of-turn (affect this (modify-pt 1 0)))))))
+  ; II, III, IV — Kerplunk — Creatures you control gain trample until end of turn.
+  (chapter 2 3 4
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword trample))))))

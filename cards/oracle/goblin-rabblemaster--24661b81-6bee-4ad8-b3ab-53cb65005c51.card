@@ -1,0 +1,17 @@
+(card "Goblin Rabblemaster"
+  (oracle-id "24661b81-6bee-4ad8-b3ab-53cb65005c51")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Other Goblin creatures you control attack each combat if able.
+  (static
+    (affect (permanents (and creature (subtype goblin) other (controlled-by you))) (must-attack)))
+  ; At the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.
+  (triggered (step-begins beginning-of-combat :of you)
+    (create-tokens 1
+      (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1) (keyword haste))))
+  ; Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Goblin.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and creature attacking other (subtype goblin)))))
+    (effect :end-of-turn (affect this (modify-pt n 0)))))

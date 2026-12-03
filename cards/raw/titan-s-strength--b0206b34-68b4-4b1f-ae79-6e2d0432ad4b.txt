@@ -1,0 +1,8 @@
+name: Titan's Strength
+oracle_id: b0206b34-68b4-4b1f-ae79-6e2d0432ad4b
+layout: normal
+mana_cost: {R}
+type_line: Instant
+oracle_text:
+  Target creature gets +3/+1 until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

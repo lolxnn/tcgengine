@@ -1,0 +1,10 @@
+name: Burning-Rune Demon
+oracle_id: d551fae8-6b40-4118-b9db-29d2f5dff405
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Demon Berserker
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, you may search your library for exactly two cards not named Burning-Rune Demon that have different names. If you do, reveal those cards. An opponent chooses one of them. Put the chosen card into your hand and the other into your graveyard, then shuffle.
+keywords: Flying

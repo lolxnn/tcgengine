@@ -1,0 +1,6 @@
+name: Blatant Thievery
+oracle_id: 8bb51dd2-cc62-48ea-ae8e-52351073a8c9
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If a permanent changes controller after being targeted but before this spell resolves, you won't gain control of that permanent.
+- 2004-10-04 (wotc): You gain control of only one permanent from each player.

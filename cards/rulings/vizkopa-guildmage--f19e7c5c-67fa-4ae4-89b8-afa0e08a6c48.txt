@@ -1,0 +1,7 @@
+name: Vizkopa Guildmage
+oracle_id: f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Each time Vizkopa Guildmage’s second ability resolves, a delayed triggered ability is created. Whenever you gain life that turn, each of those abilities will trigger. For example, if you activate the second ability twice, let those abilities resolve, then gain 2 life, each opponent will lose a total of 4 life.
+- 2017-11-17 (wotc): In a Two-Headed Giant game, Vizkopa Guildmage’s delayed triggered ability causes the opposing team to lose twice the life you gained.
+- 2017-11-17 (wotc): Multiple instances of lifelink on the same creature are redundant.

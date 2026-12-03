@@ -1,0 +1,7 @@
+name: Enter the Infinite
+oracle_id: 2adbb56a-45e9-4fbe-b586-3488ef8014a3
+layout: normal
+mana_cost: {8}{U}{U}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Draw cards equal to the number of cards in your library, then put a card from your hand on top of your library. You have no maximum hand size until your next turn.

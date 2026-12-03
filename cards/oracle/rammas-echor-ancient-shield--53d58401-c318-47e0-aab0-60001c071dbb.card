@@ -1,0 +1,15 @@
+(card "Rammas Echor, Ancient Shield"
+  (oracle-id "53d58401-c318-47e0-aab0-60001c071dbb")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever you cast your second spell each turn, draw a card, then create a 0/3 white Wall creature token with defender.
+  (triggered (casts _ any :by you) :nth 2
+    (draw you 1)
+    (create-tokens 1
+      (token "Wall" (types creature) (subtypes wall) (colors white) (pt 0 3) (keyword defender))))
+  ; At the beginning of combat on your turn, creatures you control with defender gain exalted until end of turn. (Whenever a creature you control attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents you control.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (has defender)))
+        (add-ability (keyword exalted))))))

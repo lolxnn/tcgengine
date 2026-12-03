@@ -1,0 +1,16 @@
+(card "Finneas, Ace Archer"
+  (oracle-id "69924636-138e-4baa-a378-0fd7df5b847d")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rabbit archer)
+  (pt 2 2)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance)
+  ; Whenever Finneas attacks, put a +1/+1 counter on each other creature you control that's a token or a Rabbit. Then if creatures you control have total power 10 or greater, draw a card.
+  (triggered (attacks _ (is this))
+    (put-counters (permanents (and creature other (controlled-by you) (or token (subtype rabbit))))
+      +1/+1
+      1)
+    (if (>= (sum-over c (permanents (and creature (controlled-by you))) (power c)) 10) (draw you 1))))

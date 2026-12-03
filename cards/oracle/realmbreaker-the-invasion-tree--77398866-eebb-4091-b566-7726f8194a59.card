@@ -1,0 +1,19 @@
+(card "Realmbreaker, the Invasion Tree"
+  (oracle-id "77398866-eebb-4091-b566-7726f8194a59")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; {2}, {T}: Target opponent mills three cards. Put a land card from their graveyard onto the battlefield tapped under your control. It gains "If this land would leave the battlefield, exile it instead of putting it anywhere else."
+  (activated (cost {2} (tap))
+    (target o (opponents))
+    (mill o 3)
+    (choose c (cards-in o graveyard land) :by you)
+    (as e (move c :to battlefield :tapped :under you))
+    (effect :forever
+      (affect e
+        (add-ability (static (replace (moves _ (is this) :from battlefield) (modify (to exile))))))))
+  ; {10}, {T}, Sacrifice Realmbreaker: Search your library for any number of Praetor cards, put them onto the battlefield, then shuffle.
+  (activated (cost {10} (tap) (sacrifice _ (permanents (is this))))
+    (search c you library (subtype praetor) (count (cards-in you library (subtype praetor))))
+    (move c :to battlefield)
+    (shuffle you)))

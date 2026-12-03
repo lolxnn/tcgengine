@@ -1,0 +1,5 @@
+name: Seafloor Oracle
+oracle_id: f9f719cb-7778-4109-bbd3-4504ee1b5f49
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If Seafloor Oracle is dealt lethal damage at the same time a Merfolk you control deals combat damage to a player, you'll draw a card.

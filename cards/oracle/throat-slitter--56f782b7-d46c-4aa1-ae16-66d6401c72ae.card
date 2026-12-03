@@ -1,0 +1,12 @@
+(card "Throat Slitter"
+  (oracle-id "56f782b7-d46c-4aa1-ae16-66d6401c72ae")
+  (cost {4}{B})
+  (types creature)
+  (subtypes rat ninja)
+  (pt 2 2)
+  ; Ninjutsu {2}{B} ({2}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {2}{B})
+  ; Whenever this creature deals combat damage to a player, destroy target nonblack creature that player controls.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and creature (not (color black)) (controlled-by p))))
+    (destroy t)))

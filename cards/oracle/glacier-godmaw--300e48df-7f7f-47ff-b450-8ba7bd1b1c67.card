@@ -1,0 +1,25 @@
+(card "Glacier Godmaw"
+  (oracle-id "300e48df-7f7f-47ff-b450-8ba7bd1b1c67")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes leviathan)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, create a Lander token. (It's an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Lander"
+        (types artifact)
+        (subtypes lander)
+        (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+          (search c you library (and land (supertype basic)) 1)
+          (move c :to battlefield :tapped)
+          (shuffle you)))))
+  ; Landfall — Whenever a land you control enters, creatures you control get +1/+1 and gain vigilance and haste until end of turn.
+  (triggered (enters _ (and land (controlled-by you)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 1)
+        (add-ability (keyword vigilance))
+        (add-ability (keyword haste))))))

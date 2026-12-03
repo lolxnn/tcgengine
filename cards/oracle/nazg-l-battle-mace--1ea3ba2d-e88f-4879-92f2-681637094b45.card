@@ -1,0 +1,17 @@
+(card "Nazgûl Battle-Mace"
+  (oracle-id "1ea3ba2d-e88f-4879-92f2-681637094b45")
+  (cost {5})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has menace, deathtouch, annihilator 1, and "Whenever an opponent sacrifices a nontoken permanent, put that card onto the battlefield under your control unless that player pays 3 life." (Whenever a creature with annihilator 1 attacks, defending player sacrifices a permanent of their choice.)
+  (static
+    (affect (enchanted)
+      (add-ability (keyword menace))
+      (add-ability (keyword deathtouch))
+      (add-ability (keyword annihilator 1))
+      (add-ability (triggered (sacrificed s (and (not token) (controlled-by (opponents))))
+          (unless-pays (controller-of s) (cost (pay-life 3)) (move (new-object s) :to battlefield))))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

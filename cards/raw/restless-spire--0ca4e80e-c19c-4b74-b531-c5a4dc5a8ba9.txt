@@ -1,0 +1,11 @@
+name: Restless Spire
+oracle_id: 0ca4e80e-c19c-4b74-b531-c5a4dc5a8ba9
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U} or {R}.
+  {U}{R}: Until end of turn, this land becomes a 2/1 blue and red Elemental creature with "During your turn, this creature has first strike." It's still a land.
+  Whenever this land attacks, scry 1.
+keywords: Scry

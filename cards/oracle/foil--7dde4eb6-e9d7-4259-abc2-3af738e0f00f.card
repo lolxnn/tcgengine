@@ -1,0 +1,14 @@
+(card "Foil"
+  (oracle-id "7dde4eb6-e9d7-4259-abc2-3af738e0f00f")
+  (cost {2}{U}{U})
+  (types instant)
+  ; You may discard an Island card and another card rather than pay this spell's mana cost.
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (discard i (cards-in you hand (subtype island)))
+          (discard _ (cards-in you hand (and (not (is this)) (not (is i)))))))))
+  ; Counter target spell.
+  (spell
+    (target s (spells any))
+    (counter s)))

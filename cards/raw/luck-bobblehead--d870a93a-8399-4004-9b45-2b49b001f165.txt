@@ -1,0 +1,9 @@
+name: Luck Bobblehead
+oracle_id: d870a93a-8399-4004-9b45-2b49b001f165
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Bobblehead
+oracle_text:
+  {T}: Add one mana of any color.
+  {1}, {T}: Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you rolled 6 exactly seven times, you win the game.
+keywords: Treasure

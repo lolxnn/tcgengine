@@ -1,0 +1,13 @@
+(card "Distinguished Conjurer"
+  (oracle-id "6df57d67-2fd9-4e7a-b67b-f361fc30e496")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; Whenever another creature you control enters, you gain 1 life.
+  (triggered (enters _ (and creature other (controlled-by you))) (gain-life you 1))
+  ; {4}{W}, {T}: Exile another target creature you control, then return it to the battlefield under its owner's control.
+  (activated (cost {4}{W} (tap))
+    (target t (permanents (and creature other (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield :under owner)))

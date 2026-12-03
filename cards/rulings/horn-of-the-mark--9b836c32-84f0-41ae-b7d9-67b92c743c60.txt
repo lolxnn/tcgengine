@@ -1,0 +1,6 @@
+name: Horn of the Mark
+oracle_id: 9b836c32-84f0-41ae-b7d9-67b92c743c60
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): In a multiplayer game, Horn of the Mark's triggered ability triggers once for each player you attack with at least two creatures.
+- 2023-06-16 (wotc): Two or more creatures you control must attack the same player in order for Horn of the Mark's ability to trigger. Creatures you control that attack planeswalkers that player controls or battles that player is protecting won't count toward Horn of the Mark's trigger condition.

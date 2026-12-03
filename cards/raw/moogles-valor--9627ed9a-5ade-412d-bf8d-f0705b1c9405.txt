@@ -1,0 +1,7 @@
+name: Moogles' Valor
+oracle_id: 9627ed9a-5ade-412d-bf8d-f0705b1c9405
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Instant
+oracle_text:
+  For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.

@@ -1,0 +1,10 @@
+(card "Urza's Factory"
+  (oracle-id "5a620d20-f14e-43d0-8e57-c2a197e2ec51")
+  (types land)
+  (subtypes urza's)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {7}, {T}: Create a 2/2 colorless Assembly-Worker artifact creature token.
+  (activated (cost {7} (tap))
+    (create-tokens 1
+      (token "Assembly-Worker" (types artifact creature) (subtypes assembly-worker) (pt 2 2)))))

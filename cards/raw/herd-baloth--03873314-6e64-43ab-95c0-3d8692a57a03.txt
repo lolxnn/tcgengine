@@ -1,0 +1,8 @@
+name: Herd Baloth
+oracle_id: 03873314-6e64-43ab-95c0-3d8692a57a03
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Beast
+power/toughness: 4/4
+oracle_text:
+  Whenever one or more +1/+1 counters are put on this creature, you may create a 4/4 green Beast creature token.

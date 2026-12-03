@@ -1,0 +1,16 @@
+(card "RMS Titanic"
+  (oracle-id "6754753d-790e-4a95-a150-76741c4a02d4")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes vehicle)
+  (pt 7 1)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; When RMS Titanic deals combat damage to a player, sacrifice it and create that many Treasure tokens.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (sacrifice this)
+    (create-treasures n))
+  ; Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 3))

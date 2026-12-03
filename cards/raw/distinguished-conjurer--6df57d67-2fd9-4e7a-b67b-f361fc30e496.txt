@@ -1,0 +1,9 @@
+name: Distinguished Conjurer
+oracle_id: 6df57d67-2fd9-4e7a-b67b-f361fc30e496
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Wizard
+power/toughness: 1/2
+oracle_text:
+  Whenever another creature you control enters, you gain 1 life.
+  {4}{W}, {T}: Exile another target creature you control, then return it to the battlefield under its owner's control.

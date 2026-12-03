@@ -1,0 +1,8 @@
+name: Serpent of Yawning Depths
+oracle_id: d31c6043-e005-4efe-9aa7-d82cb122eebe
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Enchantment Creature — Serpent
+power/toughness: 6/6
+oracle_text:
+  Krakens, Leviathans, Octopuses, and Serpents you control can't be blocked except by Krakens, Leviathans, Octopuses, and Serpents.

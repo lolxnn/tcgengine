@@ -1,0 +1,5 @@
+name: Vanishing Verse
+oracle_id: 5b8f0cdf-572d-4025-b930-79291f7c35be
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): A monocolored permanent is exactly one color. Colorless permanents aren't monocolored.

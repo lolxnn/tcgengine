@@ -1,0 +1,15 @@
+(card "Nerd Rage"
+  (oracle-id "4601e4c7-74bc-44ce-9274-68ba79f8aae1")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw two cards.
+  (triggered (enters _ (is this)) (draw you 2))
+  ; Enchanted creature has "You have no maximum hand size" and "Whenever this creature attacks, if you have ten or more cards in hand, it gets +10/+10 until end of turn."
+  (static
+    (affect (enchanted)
+      (add-ability (static (affect you (no-max-hand-size))))
+      (add-ability (triggered (attacks _ (is this)) :if (>= (count (cards-in you hand)) 10)
+          (effect :end-of-turn (affect this (modify-pt 10 10))))))))

@@ -1,0 +1,11 @@
+name: Orcish Siegemaster
+oracle_id: d852099f-46c6-4676-860c-20a582f733d1
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Orc Soldier
+power/toughness: 0/5
+oracle_text:
+  Trample
+  Other Orcs and Goblins you control have trample.
+  Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among creatures you control.
+keywords: Trample

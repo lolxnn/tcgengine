@@ -1,0 +1,10 @@
+name: Legion Loyalist
+oracle_id: 560a5452-0dc3-421d-bf16-8843a35dae6f
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Soldier
+power/toughness: 1/1
+oracle_text:
+  Haste
+  Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.
+keywords: Battalion, Haste

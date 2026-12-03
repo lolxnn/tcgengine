@@ -1,0 +1,8 @@
+name: Hajar, Loyal Bodyguard
+oracle_id: 63584001-7f58-42ee-b072-914baa66c78a
+layout: normal
+mana_cost: {R}{G}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  Sacrifice Hajar: Legendary creatures you control get +1/+0 and gain indestructible until end of turn.

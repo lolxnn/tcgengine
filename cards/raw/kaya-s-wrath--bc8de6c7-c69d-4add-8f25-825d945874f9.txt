@@ -1,0 +1,7 @@
+name: Kaya's Wrath
+oracle_id: bc8de6c7-c69d-4add-8f25-825d945874f9
+layout: normal
+mana_cost: {W}{W}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this way.

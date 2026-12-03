@@ -1,0 +1,23 @@
+(card "Aang's Journey"
+  (oracle-id "ddf461b9-a205-4dc7-a9c3-c047b1ff709f")
+  (cost {2})
+  (types sorcery)
+  (subtypes lesson)
+  ; Kicker {2} (You may pay an additional {2} as you cast this spell.)
+  (keyword kicker {2})
+  ; Search your library for a basic land card. If this spell was kicked, instead search your library for a basic land card and a Shrine card. Reveal those cards, put them into your hand, then shuffle.
+  ; You gain 2 life.
+  (spell
+    (if (holds this (cast-via kicker))
+      (search c you library (and land (supertype basic)) 1)
+      (search d you library (subtype shrine) 1)
+      (reveal c)
+      (reveal d)
+      (move c :to hand)
+      (move d :to hand)
+      (shuffle you)
+      :else (search e you library (and land (supertype basic)) 1)
+      (reveal e)
+      (move e :to hand)
+      (shuffle you))
+    (gain-life you 2)))

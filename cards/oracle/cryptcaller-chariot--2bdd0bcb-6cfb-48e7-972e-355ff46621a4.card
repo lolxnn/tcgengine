@@ -1,0 +1,14 @@
+(card "Cryptcaller Chariot"
+  (oracle-id "2bdd0bcb-6cfb-48e7-972e-355ff46621a4")
+  (cost {3}{B})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; Menace
+  (keyword menace)
+  ; Whenever you discard one or more cards, create that many tapped 2/2 black Zombie creature tokens.
+  (triggered (one-or-more (discarded _ (owned-by you)) :count n)
+    (create-tokens n (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped))
+  ; Crew 2
+  (keyword crew 2))

@@ -1,0 +1,19 @@
+(card "Zur, Eternal Schemer"
+  (oracle-id "cfc5dc9c-6f26-460b-a624-3681b8584eb3")
+  (cost {W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; Flying
+  (keyword flying)
+  ; Enchantment creatures you control have deathtouch, lifelink, and hexproof.
+  (static
+    (affect (permanents (and enchantment creature (controlled-by you)))
+      (add-ability (keyword deathtouch))
+      (add-ability (keyword lifelink))
+      (add-ability (keyword hexproof))))
+  ; {1}{W}: Target non-Aura enchantment you control becomes a creature in addition to its other types and has base power and base toughness each equal to its mana value.
+  (activated (cost {1}{W})
+    (target t (permanents (and enchantment (not (subtype aura)) (controlled-by you))))
+    (effect :forever (affect t (add-types creature) (set-base-pt (mana-value it) (mana-value it))))))

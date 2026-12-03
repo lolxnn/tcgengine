@@ -1,0 +1,9 @@
+name: Tinybones Joins Up
+oracle_id: 3d2bd4f6-174d-411a-b930-9161aeefd33a
+layout: normal
+mana_cost: {B}
+type_line: Legendary Enchantment
+oracle_text:
+  When Tinybones Joins Up enters, any number of target players each discard a card.
+  Whenever a legendary creature you control enters, any number of target players each mill a card and lose 1 life.
+keywords: Mill

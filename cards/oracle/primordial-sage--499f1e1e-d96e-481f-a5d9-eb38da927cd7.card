@@ -1,0 +1,8 @@
+(card "Primordial Sage"
+  (oracle-id "499f1e1e-d96e-481f-a5d9-eb38da927cd7")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes spirit)
+  (pt 4 5)
+  ; Whenever you cast a creature spell, you may draw a card.
+  (triggered (casts _ creature :by you) (may :by you (draw you 1))))

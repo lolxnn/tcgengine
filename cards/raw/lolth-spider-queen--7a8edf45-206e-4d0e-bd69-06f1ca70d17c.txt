@@ -1,0 +1,11 @@
+name: Lolth, Spider Queen
+oracle_id: 7a8edf45-206e-4d0e-bd69-06f1ca70d17c
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Planeswalker — Lolth
+loyalty: 4
+oracle_text:
+  Whenever a creature you control dies, put a loyalty counter on Lolth.
+  0: You draw a card and you lose 1 life.
+  −3: Create two 2/1 black Spider creature tokens with reach and menace.
+  −8: You get an emblem with "Whenever an opponent is dealt combat damage by one or more creatures you control, if that player lost less than 8 life this turn, they lose life equal to the difference."

@@ -1,0 +1,10 @@
+name: Eternal Skylord
+oracle_id: 324a30cc-bddd-463c-9f28-c94c93a26780
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Zombie Wizard
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, amass Zombies 2. (Put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)
+  Zombie tokens you control have flying.
+keywords: Amass

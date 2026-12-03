@@ -1,0 +1,5 @@
+name: Mind Flayer
+oracle_id: 8dd473c7-afd9-40f1-bb8e-0a00f4687318
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If Mind Flayer leaves the battlefield or you lose control of it before its Dominate Monster ability resolves, control of the target creature doesn't change at all.

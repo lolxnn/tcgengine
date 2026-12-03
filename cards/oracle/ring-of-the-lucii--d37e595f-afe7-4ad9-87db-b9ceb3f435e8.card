@@ -1,0 +1,11 @@
+(card "Ring of the Lucii"
+  (oracle-id "d37e595f-afe7-4ad9-87db-b9ceb3f435e8")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}))
+  ; {2}, {T}, Pay 1 life: Tap target nonland permanent.
+  (activated (cost {2} (tap) (pay-life 1))
+    (target t (permanents (not land)))
+    (tap t)))

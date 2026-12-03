@@ -1,0 +1,12 @@
+(card "Sower of Temptation"
+  (oracle-id "5881aac2-4f31-45cb-bdb5-64a29ec23316")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, gain control of target creature for as long as this creature remains on the battlefield.
+  (triggered (enters _ (is this))
+    (target t creature-permanent)
+    (effect (:while (holds this (in-zone battlefield))) (affect t (control you)))))

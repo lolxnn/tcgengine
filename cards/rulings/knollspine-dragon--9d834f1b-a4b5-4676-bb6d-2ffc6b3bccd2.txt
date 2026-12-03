@@ -1,0 +1,7 @@
+name: Knollspine Dragon
+oracle_id: 9d834f1b-a4b5-4676-bb6d-2ffc6b3bccd2
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): Knollspine Dragon's ability checks only whether damage was dealt. It doesn't care whether the player's life total also changed for other reasons (such as if the player paid life or gained life). For example, if an opponent was dealt 4 damage and gained 6 life during the turn, that player will have a higher life total than they started the turn with — but Knollspine Dragon's ability will let you discard your hand and draw four cards.
+- 2008-05-01 (wotc): This ability counts the total amount of damage (both combat and noncombat) dealt to the targeted opponent by all sources (including ones you controlled and ones you didn't) over the course of the turn. Damage that was prevented or replaced doesn't count. Damage that resolved but didn't cause loss of life (due to Worship, for example) will count.
+- 2008-05-01 (wotc): You target an opponent when the ability triggers. You don't decide whether you want to discard and draw until the ability resolves.

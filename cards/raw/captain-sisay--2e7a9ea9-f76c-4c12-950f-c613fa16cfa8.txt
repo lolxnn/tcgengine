@@ -1,0 +1,8 @@
+name: Captain Sisay
+oracle_id: 2e7a9ea9-f76c-4c12-950f-c613fa16cfa8
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  {T}: Search your library for a legendary card, reveal that card, put it into your hand, then shuffle.

@@ -1,0 +1,10 @@
+name: Super Shredder
+oracle_id: b7ee76bf-d15a-489e-8f05-414788f8f649
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Mutant Ninja Human
+power/toughness: 1/1
+oracle_text:
+  Menace
+  Whenever another permanent leaves the battlefield, put a +1/+1 counter on Super Shredder.
+keywords: Menace

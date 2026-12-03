@@ -1,0 +1,7 @@
+name: Fiend Artisan
+oracle_id: 43b8456a-3333-4936-a09c-324327619c36
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to Fiend Artisan may become lethal if creature cards leave your graveyard during that turn.
+- 2020-04-17 (wotc): Fiend Artisan's first ability applies only while it's on the battlefield.
+- 2020-04-17 (wotc): If a card in a player's library has {X} in its mana cost, X is considered to be 0.

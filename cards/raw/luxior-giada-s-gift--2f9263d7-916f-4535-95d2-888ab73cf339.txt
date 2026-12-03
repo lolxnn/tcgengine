@@ -1,0 +1,11 @@
+name: Luxior, Giada's Gift
+oracle_id: 2f9263d7-916f-4535-95d2-888ab73cf339
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each counter on it.
+  Equipped permanent isn't a planeswalker and is a creature in addition to its other types. (Loyalty abilities can still be activated.)
+  Equip planeswalker {1}
+  Equip {3}
+keywords: Equip

@@ -1,0 +1,9 @@
+(card "Permission Denied"
+  (oracle-id "95aae5ba-7634-4cad-a0be-496c3398fa3c")
+  (cost {W}{U})
+  (types instant)
+  ; Counter target noncreature spell. Your opponents can't cast noncreature spells this turn.
+  (spell
+    (target t (spells (not creature)))
+    (counter t)
+    (effect :end-of-turn (affect (opponents) (cant-cast (not creature))))))

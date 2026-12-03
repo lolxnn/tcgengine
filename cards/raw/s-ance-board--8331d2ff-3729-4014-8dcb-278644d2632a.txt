@@ -1,0 +1,9 @@
+name: Séance Board
+oracle_id: 8331d2ff-3729-4014-8dcb-278644d2632a
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Morbid — At the beginning of each end step, if a creature died this turn, put a soul counter on this artifact.
+  {T}: Add X mana of any one color, where X is the number of soul counters on this artifact. Spend this mana only to cast instant, sorcery, Demon, and Spirit spells.
+keywords: Morbid

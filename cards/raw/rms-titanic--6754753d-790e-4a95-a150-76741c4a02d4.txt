@@ -1,0 +1,11 @@
+name: RMS Titanic
+oracle_id: 6754753d-790e-4a95-a150-76741c4a02d4
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Artifact — Vehicle
+power/toughness: 7/1
+oracle_text:
+  Flying, trample
+  When RMS Titanic deals combat damage to a player, sacrifice it and create that many Treasure tokens.
+  Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Treasure, Crew, Trample

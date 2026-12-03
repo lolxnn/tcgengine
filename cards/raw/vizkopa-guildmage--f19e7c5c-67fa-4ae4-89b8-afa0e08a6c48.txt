@@ -1,0 +1,9 @@
+name: Vizkopa Guildmage
+oracle_id: f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  {1}{W}{B}: Target creature gains lifelink until end of turn.
+  {1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life.

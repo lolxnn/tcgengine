@@ -1,0 +1,6 @@
+name: Hashep Oasis
+oracle_id: eab70fff-6a9f-4f9f-89a2-b6910c199e46
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn't grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.
+- 2017-07-14 (wotc): If a Desert has an ability with a cost of "Sacrifice a Desert," you can sacrifice that Desert to pay the cost for its own ability.

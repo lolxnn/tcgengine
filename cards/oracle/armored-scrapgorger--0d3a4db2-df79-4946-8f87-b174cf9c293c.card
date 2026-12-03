@@ -1,0 +1,15 @@
+(card "Armored Scrapgorger"
+  (oracle-id "0d3a4db2-df79-4946-8f87-b174cf9c293c")
+  (cost {1}{G})
+  (types creature)
+  (subtypes phyrexian beast)
+  (pt 0 3)
+  ; This creature gets +3/+0 as long as it has three or more oil counters on it.
+  (static :if (>= (counters this oil) 3) (affect this (modify-pt 3 0)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; Whenever this creature becomes tapped, exile target card from a graveyard and put an oil counter on this creature.
+  (triggered (becomes-tapped _ (is this))
+    (target t (cards-in (players) graveyard any))
+    (exile t)
+    (put-counters this oil 1)))

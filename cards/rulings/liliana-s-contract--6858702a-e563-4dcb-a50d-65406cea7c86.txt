@@ -1,0 +1,6 @@
+name: Liliana's Contract
+oracle_id: 6858702a-e563-4dcb-a50d-65406cea7c86
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If the second ability does trigger, but you no longer control four Demons with different names as the ability resolves, you won’t win the game.
+- 2018-07-13 (wotc): If you don’t control four Demons with different names as your upkeep begins, the second ability of Liliana’s Contract won’t trigger. You can’t take any actions during your turn before your upkeep begins.

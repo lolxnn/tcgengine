@@ -1,0 +1,10 @@
+name: Freya Crescent
+oracle_id: 7e3085d8-9d46-41e0-ad9d-54c44d9ef267
+layout: normal
+mana_cost: {R}
+type_line: Legendary Creature — Rat Knight
+power/toughness: 1/1
+oracle_text:
+  Jump — During your turn, Freya Crescent has flying.
+  {T}: Add {R}. Spend this mana only to cast an Equipment spell or activate an equip ability.
+keywords: Jump

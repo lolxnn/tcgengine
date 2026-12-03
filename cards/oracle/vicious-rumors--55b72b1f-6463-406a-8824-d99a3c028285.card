@@ -1,0 +1,10 @@
+(card "Vicious Rumors"
+  (oracle-id "55b72b1f-6463-406a-8824-d99a3c028285")
+  (cost {B})
+  (types sorcery)
+  ; Vicious Rumors deals 1 damage to each opponent. Each opponent discards a card, then mills a card. You gain 1 life.
+  (spell
+    (together (for-each p (opponents) (damage this 1 p)))
+    (together (for-each p (opponents) (choose c (cards-in p hand) :by p) (discard c)))
+    (together (for-each p (opponents) (mill p 1)))
+    (gain-life you 1)))

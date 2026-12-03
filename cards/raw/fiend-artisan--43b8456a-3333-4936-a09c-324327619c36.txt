@@ -1,0 +1,9 @@
+name: Fiend Artisan
+oracle_id: 43b8456a-3333-4936-a09c-324327619c36
+layout: normal
+mana_cost: {B/G}{B/G}
+type_line: Creature — Nightmare
+power/toughness: 1/1
+oracle_text:
+  This creature gets +1/+1 for each creature card in your graveyard.
+  {X}{B/G}, {T}, Sacrifice another creature: Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. Activate only as a sorcery.

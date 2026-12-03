@@ -1,0 +1,10 @@
+name: Thieving Varmint
+oracle_id: b9f3cf9f-24c7-43ed-9ba1-f4570df3d09e
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Varmint
+power/toughness: 2/1
+oracle_text:
+  Deathtouch, lifelink
+  {T}, Pay 1 life: Add two mana of any one color. Spend this mana only to cast spells you don't own.
+keywords: Lifelink, Deathtouch

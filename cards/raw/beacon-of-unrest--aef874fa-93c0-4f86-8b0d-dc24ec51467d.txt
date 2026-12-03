@@ -1,0 +1,7 @@
+name: Beacon of Unrest
+oracle_id: aef874fa-93c0-4f86-8b0d-dc24ec51467d
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle Beacon of Unrest into its owner's library.

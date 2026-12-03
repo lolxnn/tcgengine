@@ -1,0 +1,46 @@
+(card "Ajani, Nacatl Pariah"
+  (oracle-id "2588f348-d7a3-46c8-9ace-dca53ed5ef99")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat warrior)
+  (pt 1 2)
+  ; When Ajani enters, create a 2/1 white Cat Warrior creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Cat Warrior" (types creature) (subtypes cat warrior) (colors white) (pt 2 1))))
+  ; Whenever one or more other Cats you control die, you may exile Ajani, then return him to the battlefield transformed under his owner's control.
+  (triggered (one-or-more (dies _ (and (subtype cat) other (controlled-by you))))
+    (may :by you
+      (as e (exile this))
+      (move e :to battlefield :transformed :under (owner-of this))))
+  (back-face "Ajani, Nacatl Avenger"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes ajani)
+    (colors red white)
+    (loyalty 3)
+    ; +2: Put a +1/+1 counter on each Cat you control.
+    (loyalty-ability +2 (put-counters (permanents (and (subtype cat) (controlled-by you))) +1/+1 1))
+    ; 0: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.
+    (loyalty-ability 0
+      (as tk
+        (create-tokens 1
+          (token "Cat Warrior" (types creature) (subtypes cat warrior) (colors white) (pt 2 1))))
+      ; (Once for each Cat Warrior made; tokens a replacement made instead, Divine Visitation's
+      ; Angels, don't trigger it: ruling, 603.12.)
+      (for-each _ (permanents (and (is tk) (name "Cat Warrior")))
+        (if (exists (permanents (and (color red) other (controlled-by you))))
+          (reflexive (target t any-target)
+            (if (exists (permanents (and (color red) other (controlled-by you))))
+              (damage this (count (permanents (and creature (controlled-by you)))) t))))))
+    ; −4: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.
+    (loyalty-ability -4
+      (as kept
+        (for-each q (opponents)
+          (choose a (permanents (and (not land) artifact (controlled-by q))) :by q)
+          (choose c (permanents (and (not land) creature (controlled-by q))) :by q)
+          (choose e (permanents (and (not land) enchantment (controlled-by q))) :by q)
+          (choose w (permanents (and (not land) planeswalker (controlled-by q))) :by q)
+          (yield (permanents (or (is a) (is c) (is e) (is w))))))
+      (sacrifice (permanents (and (not land) (controlled-by (opponents)) (not (is kept))))))))

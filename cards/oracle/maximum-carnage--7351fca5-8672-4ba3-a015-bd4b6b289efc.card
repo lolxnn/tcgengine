@@ -1,0 +1,12 @@
+(card "Maximum Carnage"
+  (oracle-id "7351fca5-8672-4ba3-a015-bd4b6b289efc")
+  (cost {4}{R})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Until your next turn, each creature attacks each combat if able and attacks a player other than you if able.
+  (chapter 1
+    (effect :until-your-next-turn (affect (permanents creature) (must-attack-other-than you))))
+  ; II — Add {R}{R}{R}.
+  (chapter 2 (add-mana you {R}{R}{R}))
+  ; III — This Saga deals 5 damage to each opponent.
+  (chapter 3 (together (for-each p (opponents) (damage this 5 p)))))

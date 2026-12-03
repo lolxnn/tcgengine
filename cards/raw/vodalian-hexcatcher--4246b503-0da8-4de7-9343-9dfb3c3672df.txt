@@ -1,0 +1,11 @@
+name: Vodalian Hexcatcher
+oracle_id: 4246b503-0da8-4de7-9343-9dfb3c3672df
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/1
+oracle_text:
+  Flash
+  Other Merfolk you control get +1/+1.
+  Sacrifice a Merfolk: Counter target noncreature spell unless its controller pays {1}.
+keywords: Flash

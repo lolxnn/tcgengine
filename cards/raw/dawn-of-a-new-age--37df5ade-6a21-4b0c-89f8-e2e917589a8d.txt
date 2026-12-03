@@ -1,0 +1,8 @@
+name: Dawn of a New Age
+oracle_id: 37df5ade-6a21-4b0c-89f8-e2e917589a8d
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  This enchantment enters with a hope counter on it for each creature you control.
+  At the beginning of your end step, remove a hope counter from this enchantment. If you do, draw a card. Then if this enchantment has no hope counters on it, sacrifice it and you gain 4 life.

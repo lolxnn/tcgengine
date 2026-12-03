@@ -1,0 +1,7 @@
+name: Crypt Incursion
+oracle_id: ce00e0d0-c6f4-4fe8-97c3-7279b06d8fdb
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way.

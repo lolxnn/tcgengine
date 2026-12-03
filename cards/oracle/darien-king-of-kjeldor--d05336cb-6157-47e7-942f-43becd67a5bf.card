@@ -1,0 +1,11 @@
+(card "Darien, King of Kjeldor"
+  (oracle-id "d05336cb-6157-47e7-942f-43becd67a5bf")
+  (cost {4}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens.
+  (triggered (dealt-damage :to-player (_ you) :amount n)
+    (may :by you
+      (create-tokens n (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))))))

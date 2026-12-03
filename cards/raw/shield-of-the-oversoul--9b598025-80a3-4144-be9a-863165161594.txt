@@ -1,0 +1,10 @@
+name: Shield of the Oversoul
+oracle_id: 9b598025-80a3-4144-be9a-863165161594
+layout: normal
+mana_cost: {2}{G/W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  As long as enchanted creature is green, it gets +1/+1 and has indestructible. (Damage and effects that say "destroy" don't destroy it. If its toughness is 0 or less, it still dies.)
+  As long as enchanted creature is white, it gets +1/+1 and has flying.
+keywords: Enchant

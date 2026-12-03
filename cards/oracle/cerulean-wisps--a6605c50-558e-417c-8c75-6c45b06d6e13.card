@@ -1,0 +1,11 @@
+(card "Cerulean Wisps"
+  (oracle-id "a6605c50-558e-417c-8c75-6c45b06d6e13")
+  (cost {U})
+  (types instant)
+  ; Target creature becomes blue until end of turn. Untap that creature.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (set-colors blue)))
+    (untap t)
+    (draw you 1)))

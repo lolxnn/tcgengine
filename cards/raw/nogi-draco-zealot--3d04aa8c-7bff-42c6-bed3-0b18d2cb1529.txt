@@ -1,0 +1,9 @@
+name: Nogi, Draco-Zealot
+oracle_id: 3d04aa8c-7bff-42c6-bed3-0b18d2cb1529
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Legendary Creature — Kobold Shaman
+power/toughness: 3/3
+oracle_text:
+  Dragon spells you cast cost {1} less to cast.
+  Whenever Nogi attacks, if you control three or more Dragons, until end of turn, Nogi becomes a Dragon with base power and toughness 5/5 and gains flying.

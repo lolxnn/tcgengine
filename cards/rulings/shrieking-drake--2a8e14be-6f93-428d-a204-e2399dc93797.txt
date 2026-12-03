@@ -1,0 +1,6 @@
+name: Shrieking Drake
+oracle_id: 2a8e14be-6f93-428d-a204-e2399dc93797
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): Shrieking Drake's ability doesn't target any creature. Therefore, no player may take actions between the time you choose the creature to return and the time you return it.
+- 2024-06-07 (wotc): You may return Shrieking Drake itself to its owner's hand as its triggered ability resolves. If you don't control any other creature, you must return it.

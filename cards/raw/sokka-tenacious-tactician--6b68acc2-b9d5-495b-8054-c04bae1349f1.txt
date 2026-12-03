@@ -1,0 +1,11 @@
+name: Sokka, Tenacious Tactician
+oracle_id: 6b68acc2-b9d5-495b-8054-c04bae1349f1
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 3/3
+oracle_text:
+  Menace, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Other Allies you control have menace and prowess.
+  Whenever you cast a noncreature spell, create a 1/1 white Ally creature token.
+keywords: Prowess, Menace

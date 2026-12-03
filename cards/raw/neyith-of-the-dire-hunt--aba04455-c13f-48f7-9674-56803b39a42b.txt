@@ -1,0 +1,10 @@
+name: Neyith of the Dire Hunt
+oracle_id: aba04455-c13f-48f7-9674-56803b39a42b
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Whenever one or more creatures you control fight or become blocked, draw a card.
+  At the beginning of combat on your turn, you may pay {2}{R/G}. If you do, double target creature's power until end of turn. That creature must be blocked this combat if able. ({R/G} can be paid with either {R} or {G}.)
+keywords: Double

@@ -1,0 +1,18 @@
+(card "The Millennium Calendar"
+  (oracle-id "1f250443-8d5e-46c9-920e-8e9373780e32")
+  (cost {1})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever you untap one or more permanents during your untap step, put that many time counters on The Millennium Calendar.
+  ; (The untap step is judged as they untap, not again when the ability resolves in the upkeep: ruling.
+  ; In your untap step you untap the permanents you control, 502.3.)
+  (triggered (one-or-more (untaps _
+        (is (when (and (your-turn) (during untap)) (permanents (controlled-by you)))))
+      :count n)
+    (put-counters this time n))
+  ; {2}, {T}: Double the number of time counters on The Millennium Calendar.
+  (activated (cost {2} (tap)) (double-counters this time))
+  ; When there are 1,000 or more time counters on The Millennium Calendar, sacrifice it and each opponent loses 1,000 life.
+  (triggered (state (>= (counters this time) 1000))
+    (sacrifice this)
+    (together (for-each o (opponents) (lose-life o 1000)))))

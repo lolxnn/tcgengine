@@ -1,0 +1,10 @@
+name: Midnight Banshee
+oracle_id: dd8b6067-a97f-402f-bba1-70ebc6ee1599
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Creature — Spirit
+power/toughness: 5/5
+oracle_text:
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  At the beginning of your upkeep, put a -1/-1 counter on each nonblack creature.
+keywords: Wither

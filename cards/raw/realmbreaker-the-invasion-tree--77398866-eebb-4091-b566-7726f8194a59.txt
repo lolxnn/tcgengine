@@ -1,0 +1,9 @@
+name: Realmbreaker, the Invasion Tree
+oracle_id: 77398866-eebb-4091-b566-7726f8194a59
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  {2}, {T}: Target opponent mills three cards. Put a land card from their graveyard onto the battlefield tapped under your control. It gains "If this land would leave the battlefield, exile it instead of putting it anywhere else."
+  {10}, {T}, Sacrifice Realmbreaker: Search your library for any number of Praetor cards, put them onto the battlefield, then shuffle.
+keywords: Mill

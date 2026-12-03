@@ -1,0 +1,9 @@
+(card "Fevered Visions"
+  (oracle-id "70763549-4b4e-4cb8-8c02-0639ba18bb1a")
+  (cost {1}{U}{R})
+  (types enchantment)
+  ; At the beginning of each player's end step, that player draws a card. If the player is your opponent and has four or more cards in hand, this enchantment deals 2 damage to that player.
+  (triggered (step-begins end)
+    (draw (active-player) 1)
+    (for-each o (except (opponents) (except (opponents) (active-player)))
+      (if (>= (count (cards-in o hand)) 4) (damage this 2 o)))))

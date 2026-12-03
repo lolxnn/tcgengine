@@ -1,0 +1,18 @@
+(card "Soaring Lightbringer"
+  (oracle-id "65ea7eb1-751b-4ecd-83cb-e9b6015ec194")
+  (cost {4}{W})
+  (types enchantment creature)
+  (subtypes bird glimmer)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Other enchantment creatures you control have flying.
+  (static
+    (affect (permanents (and enchantment creature other (controlled-by you)))
+      (add-ability (keyword flying))))
+  ; Whenever you attack a player, create a 1/1 white Glimmer enchantment creature token that's tapped and attacking that player.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you)) :defender (p (players)))
+      :each-player)
+    (create-tokens 1
+      (token "Glimmer" (types enchantment creature) (subtypes glimmer) (colors white) (pt 1 1))
+      :tapped :attacks p)))

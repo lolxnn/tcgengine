@@ -1,0 +1,10 @@
+name: Shalai and Hallar
+oracle_id: e7604cd9-d00d-4957-82c9-46a7cdb88209
+layout: normal
+mana_cost: {1}{R}{G}{W}
+type_line: Legendary Creature — Angel Elf
+power/toughness: 3/3
+oracle_text:
+  Flying, vigilance
+  Whenever one or more +1/+1 counters are put on a creature you control, Shalai and Hallar deals that much damage to target opponent.
+keywords: Flying, Vigilance

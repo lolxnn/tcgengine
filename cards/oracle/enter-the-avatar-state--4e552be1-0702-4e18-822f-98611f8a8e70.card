@@ -1,0 +1,14 @@
+(card "Enter the Avatar State"
+  (oracle-id "4e552be1-0702-4e18-822f-98611f8a8e70")
+  (cost {W})
+  (types instant)
+  (subtypes lesson)
+  ; Until end of turn, target creature you control becomes an Avatar in addition to its other types and gains flying, first strike, lifelink, and hexproof. (A creature with hexproof can't be the target of spells or abilities your opponents control.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-subtypes avatar)
+        (add-ability (keyword flying))
+        (add-ability (keyword first-strike))
+        (add-ability (keyword lifelink))
+        (add-ability (keyword hexproof))))))

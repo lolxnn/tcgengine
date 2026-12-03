@@ -1,0 +1,8 @@
+name: Tezzeret, Betrayer of Flesh
+oracle_id: 5dedd5a9-bc5d-47bb-9ae1-7d683843d041
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If Tezzeret's second loyalty ability causes a Vehicle to become an artifact creature, it doesn't count as "crewing" that Vehicle for any ability that would trigger off of a Vehicle becoming crewed.
+- 2022-02-18 (wotc): If you activate Tezzeret's second loyalty ability targeting a Vehicle, it will have its printed power and toughness.
+- 2022-02-18 (wotc): If you begin to activate an ability that costs mana before activating any mana abilities you need to pay for it, that ability will be the one to get Tezzeret's discount. The total cost for that ability becomes locked in, and then you can activate mana abilities to pay for it.
+- 2022-02-18 (wotc): Tezzeret, Betrayer of Flesh's first ability reduces the cost of the first activated ability of an artifact that you begin to activate each turn. The second ability (and any subsequent abilities) of an artifact you activate that turn won't cost {2} less to activate, even if the first ability you activated didn't cost any mana to begin with. Notably, this does not exclude mana abilities.

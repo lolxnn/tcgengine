@@ -1,0 +1,8 @@
+name: Ajani's Chosen
+oracle_id: 9c77eb0a-543a-41db-ba1f-aa0163837ae0
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Cat Soldier
+power/toughness: 3/3
+oracle_text:
+  Whenever an enchantment you control enters, create a 2/2 white Cat creature token. If that enchantment is an Aura, you may attach it to the token.

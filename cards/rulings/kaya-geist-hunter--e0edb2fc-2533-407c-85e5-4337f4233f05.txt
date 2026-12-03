@@ -1,0 +1,5 @@
+name: Kaya, Geist Hunter
+oracle_id: e0edb2fc-2533-407c-85e5-4337f4233f05
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): The tokens that Kaya's second ability creates are exact copies of the tokens that were being created in the first place.

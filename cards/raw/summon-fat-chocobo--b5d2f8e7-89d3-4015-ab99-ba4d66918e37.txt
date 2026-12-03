@@ -1,0 +1,10 @@
+name: Summon: Fat Chocobo
+oracle_id: b5d2f8e7-89d3-4015-ab99-ba4d66918e37
+layout: saga
+mana_cost: {4}{G}
+type_line: Enchantment Creature — Saga Bird
+power/toughness: 4/4
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I — Wark — Create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
+  II, III, IV — Kerplunk — Creatures you control gain trample until end of turn.

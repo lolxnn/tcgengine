@@ -1,0 +1,10 @@
+name: Goblin Rabblemaster
+oracle_id: 24661b81-6bee-4ad8-b3ab-53cb65005c51
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 2/2
+oracle_text:
+  Other Goblin creatures you control attack each combat if able.
+  At the beginning of combat on your turn, create a 1/1 red Goblin creature token with haste.
+  Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Goblin.

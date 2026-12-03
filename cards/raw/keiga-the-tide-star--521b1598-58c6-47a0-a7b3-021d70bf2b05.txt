@@ -1,0 +1,10 @@
+name: Keiga, the Tide Star
+oracle_id: 521b1598-58c6-47a0-a7b3-021d70bf2b05
+layout: normal
+mana_cost: {5}{U}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When Keiga dies, gain control of target creature.
+keywords: Flying

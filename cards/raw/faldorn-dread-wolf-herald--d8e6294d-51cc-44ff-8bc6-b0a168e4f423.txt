@@ -1,0 +1,9 @@
+name: Faldorn, Dread Wolf Herald
+oracle_id: d8e6294d-51cc-44ff-8bc6-b0a168e4f423
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Human Druid
+power/toughness: 3/3
+oracle_text:
+  Whenever you cast a spell from exile or a land you control enters from exile, create a 2/2 green Wolf creature token.
+  {1}, {T}, Discard a card: Exile the top card of your library. You may play it this turn.

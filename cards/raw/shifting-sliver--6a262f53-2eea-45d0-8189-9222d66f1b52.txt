@@ -1,0 +1,8 @@
+name: Shifting Sliver
+oracle_id: 6a262f53-2eea-45d0-8189-9222d66f1b52
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Slivers can't be blocked except by Slivers.

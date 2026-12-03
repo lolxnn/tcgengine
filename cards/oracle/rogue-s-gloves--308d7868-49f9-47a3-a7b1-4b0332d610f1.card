@@ -1,0 +1,12 @@
+(card "Rogue's Gloves"
+  (oracle-id "308d7868-49f9-47a3-a7b1-4b0332d610f1")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage to a player, you may draw a card.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
+    (may :by you (draw you 1)))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

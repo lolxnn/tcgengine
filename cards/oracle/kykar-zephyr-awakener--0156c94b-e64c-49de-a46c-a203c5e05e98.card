@@ -1,0 +1,27 @@
+(card "Kykar, Zephyr Awakener"
+  (oracle-id "0156c94b-e64c-49de-a46c-a203c5e05e98")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird wizard)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a noncreature spell, choose one —
+  ; • Exile another target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+  ; • Create a 1/1 white Spirit creature token with flying.
+  (triggered (casts _ (not creature) :by you)
+    (choose-one (mode
+        (target t (permanents (and creature other (controlled-by you))))
+        (as e (exile t))
+        (delayed (step-begins end)
+          :once
+          (for-each k e (move k :to battlefield :under (owner-of k)))))
+      (mode
+        (create-tokens 1
+          (token "Spirit"
+            (types creature)
+            (subtypes spirit)
+            (colors white)
+            (pt 1 1)
+            (keyword flying)))))))

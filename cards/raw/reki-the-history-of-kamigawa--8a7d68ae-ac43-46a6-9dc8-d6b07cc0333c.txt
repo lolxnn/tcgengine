@@ -1,0 +1,8 @@
+name: Reki, the History of Kamigawa
+oracle_id: 8a7d68ae-ac43-46a6-9dc8-d6b07cc0333c
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 1/2
+oracle_text:
+  Whenever you cast a legendary spell, draw a card.

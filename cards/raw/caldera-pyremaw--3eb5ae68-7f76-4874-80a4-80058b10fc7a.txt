@@ -1,0 +1,10 @@
+name: Caldera Pyremaw
+oracle_id: 3eb5ae68-7f76-4874-80a4-80058b10fc7a
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. Then this creature deals damage equal to its power to target opponent.
+keywords: Flying

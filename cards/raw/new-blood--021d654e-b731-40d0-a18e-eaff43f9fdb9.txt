@@ -1,0 +1,8 @@
+name: New Blood
+oracle_id: 021d654e-b731-40d0-a18e-eaff43f9fdb9
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, tap an untapped Vampire you control.
+  Gain control of target creature. Change the text of that creature by replacing all instances of one creature type with Vampire.

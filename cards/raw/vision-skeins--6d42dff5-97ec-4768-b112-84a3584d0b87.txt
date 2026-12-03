@@ -1,0 +1,7 @@
+name: Vision Skeins
+oracle_id: 6d42dff5-97ec-4768-b112-84a3584d0b87
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Each player draws two cards.

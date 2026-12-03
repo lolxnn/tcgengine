@@ -1,0 +1,5 @@
+name: Gimli's Reckless Might
+oracle_id: 824abca7-b5e2-4ddb-ac7d-b7d04758a3c9
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): Gimli's Reckless Might's formidable ability checks the total power of creatures you control twice: once at the appropriate time to see if the ability will trigger, and again as the ability tries to resolve. If, at that time, the total power of creatures you control is no longer 8 or greater, the ability will have no effect.

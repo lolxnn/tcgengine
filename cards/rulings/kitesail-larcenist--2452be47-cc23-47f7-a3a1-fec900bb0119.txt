@@ -1,0 +1,7 @@
+name: Kitesail Larcenist
+oracle_id: 2452be47-cc23-47f7-a3a1-fec900bb0119
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Kitesail Larcenist leaves the battlefield before its enters-the-battlefield ability resolves, that ability will have no effect. The target permanents won't become Treasures at all.
+- 2023-11-10 (wotc): If some of the targets, but not all, are illegal as the ability resolves, the illegal targets will be unaffected. Only the remaining legal targets will become Treasures.
+- 2023-11-10 (wotc): The targets of Kitesail Larcenist's enters-the-battlefield ability will lose any other subtypes and card types they previously had and will be only Treasure artifacts as long as Kitesail Larcenist remains on the battlefield. They will retain any supertypes they had.

@@ -1,0 +1,9 @@
+(card "Labyrinth of Skophos"
+  (oracle-id "9ec5a487-d8ed-459a-8f58-56f6e9a2dfe8")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}, {T}: Remove target attacking or blocking creature from combat.
+  (activated (cost {4} (tap))
+    (target t (permanents (and creature (or attacking blocking))))
+    (remove-from-combat t)))

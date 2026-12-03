@@ -1,0 +1,16 @@
+(card "Goblin Ringleader"
+  (oracle-id "4100e486-0d27-436c-8429-76bc2c1a26ab")
+  (cost {3}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; When this creature enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your hand and the rest on the bottom of your library in any order.
+  (triggered (enters _ (is this))
+    (let cs (top-of-library you 4))
+    (reveal cs)
+    (move (objects library (and (is cs) (subtype goblin))) :to hand)
+    (let rest (objects library (and (is cs) (not (subtype goblin)))))
+    (choose order rest :by you :count (count rest) :in-order)
+    (move order :to library :position bottom)))

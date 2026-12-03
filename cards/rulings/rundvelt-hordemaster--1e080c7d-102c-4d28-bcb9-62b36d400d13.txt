@@ -1,0 +1,5 @@
+name: Rundvelt Hordemaster
+oracle_id: 1e080c7d-102c-4d28-bcb9-62b36d400d13
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If Rundvelt Hordemaster and one or more other Goblins you control die at the same time, its ability will trigger once for each of them.

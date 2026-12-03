@@ -1,0 +1,13 @@
+(card "Polymorphist's Jest"
+  (oracle-id "5bc66b2d-a93c-449d-a090-b61e1613aa15")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1.
+  (spell
+    (target p (players))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by p)))
+        (lose-all-abilities)
+        (set-colors blue)
+        (set-subtypes frog)
+        (set-base-pt 1 1)))))

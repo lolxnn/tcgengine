@@ -1,0 +1,9 @@
+(card "Hydra Omnivore"
+  (oracle-id "8f504855-f3df-4284-a189-e799bcddf620")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 8 8)
+  ; Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (opponents)) :combat :amount n)
+    (together (for-each q (except (opponents) p) (damage this n q)))))

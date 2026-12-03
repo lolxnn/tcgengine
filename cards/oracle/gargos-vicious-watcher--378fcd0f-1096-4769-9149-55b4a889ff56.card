@@ -1,0 +1,15 @@
+(card "Gargos, Vicious Watcher"
+  (oracle-id "378fcd0f-1096-4769-9149-55b4a889ff56")
+  (cost {3}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes hydra)
+  (pt 8 7)
+  ; Vigilance
+  (keyword vigilance)
+  ; Hydra spells you cast cost {4} less to cast.
+  (static (cost-reduction (and spell (subtype hydra) (controlled-by you)) 4))
+  ; Whenever a creature you control becomes the target of a spell, Gargos fights up to one target creature you don't control.
+  (triggered (becomes-target _ (and creature (controlled-by you)) :by (_ spell))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u))))

@@ -1,0 +1,19 @@
+(card "Ajani, Caller of the Pride"
+  (oracle-id "1d5ff280-7f4d-4801-aefd-9b6e6b1f2818")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ajani)
+  (loyalty 4)
+  ; +1: Put a +1/+1 counter on up to one target creature.
+  (loyalty-ability +1
+    (target t creature-permanent :up-to 1)
+    (for-each u t (put-counters u +1/+1 1)))
+  ; −3: Target creature gains flying and double strike until end of turn.
+  (loyalty-ability -3
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t (add-ability (keyword flying)) (add-ability (keyword double-strike)))))
+  ; −8: Create X 2/2 white Cat creature tokens, where X is your life total.
+  (loyalty-ability -8
+    (create-tokens (life you) (token "Cat" (types creature) (subtypes cat) (colors white) (pt 2 2)))))

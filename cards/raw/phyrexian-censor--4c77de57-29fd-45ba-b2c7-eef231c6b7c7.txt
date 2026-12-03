@@ -1,0 +1,9 @@
+name: Phyrexian Censor
+oracle_id: 4c77de57-29fd-45ba-b2c7-eef231c6b7c7
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Phyrexian Wizard
+power/toughness: 3/3
+oracle_text:
+  Each player can't cast more than one non-Phyrexian spell each turn.
+  Non-Phyrexian creatures enter tapped.

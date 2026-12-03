@@ -1,0 +1,8 @@
+name: Ring of the Lucii
+oracle_id: d37e595f-afe7-4ad9-87db-b9ceb3f435e8
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact
+oracle_text:
+  {T}: Add {C}{C}.
+  {2}, {T}, Pay 1 life: Tap target nonland permanent.

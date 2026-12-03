@@ -1,0 +1,10 @@
+name: Mauhúr, Uruk-hai Captain
+oracle_id: 9966cac0-331f-4627-be5a-5060a6ac5a32
+layout: normal
+mana_cost: {B}{R}
+type_line: Legendary Creature — Orc Soldier
+power/toughness: 2/2
+oracle_text:
+  Menace
+  If one or more +1/+1 counters would be put on an Army, Goblin, or Orc you control, that many plus one +1/+1 counters are put on it instead.
+keywords: Menace

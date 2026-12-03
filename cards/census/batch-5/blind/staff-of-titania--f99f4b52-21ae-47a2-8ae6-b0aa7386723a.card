@@ -1,0 +1,18 @@
+(card "Staff of Titania"
+  (oracle-id "f99f4b52-21ae-47a2-8ae6-b0aa7386723a")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +X/+X, where X is the number of Forests you control.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and (subtype forest) (controlled-by you))))
+        (count (permanents (and (subtype forest) (controlled-by you)))))))
+  ; Whenever equipped creature attacks, create a 1/1 green Forest Dryad land creature token. (It's affected by summoning sickness.)
+  (triggered (attacks _ (is (enchanted)))
+    (create-tokens 1
+      (token "Forest Dryad" (types land creature) (subtypes forest dryad) (colors green) (pt 1 1))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

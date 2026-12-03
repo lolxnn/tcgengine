@@ -1,0 +1,10 @@
+name: Thraben Watcher
+oracle_id: 53cd9d9f-c1a7-404e-9934-4542415e3431
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel
+power/toughness: 2/2
+oracle_text:
+  Flying, vigilance
+  Other nontoken creatures you control get +1/+1 and have vigilance.
+keywords: Flying, Vigilance

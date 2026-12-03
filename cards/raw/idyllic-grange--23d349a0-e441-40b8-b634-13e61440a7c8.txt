@@ -1,0 +1,9 @@
+name: Idyllic Grange
+oracle_id: 23d349a0-e441-40b8-b634-13e61440a7c8
+layout: normal
+mana_cost: 
+type_line: Land — Plains
+oracle_text:
+  ({T}: Add {W}.)
+  This land enters tapped unless you control three or more other Plains.
+  When this land enters untapped, put a +1/+1 counter on target creature you control.

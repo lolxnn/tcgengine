@@ -1,0 +1,23 @@
+(card "Lost Jitte"
+  (oracle-id "a9d72f78-2ab5-4e2e-ab7b-ef875e0a0609")
+  (cost {1})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage, put a charge counter on Lost Jitte.
+  (triggered (one-or-more (dealt-damage :source (_ (is (enchanted))) :combat))
+    (put-counters this charge 1))
+  ; Remove a charge counter from Lost Jitte: Choose one —
+  ; • Untap target land.
+  ; • Target creature can't block this turn.
+  ; • Put a +1/+1 counter on equipped creature.
+  (activated (cost (remove-counters charge 1))
+    (choose-one (mode (target t (permanents land)) (untap t))
+      (mode
+        (target t (permanents creature))
+        (effect :end-of-turn (affect t (cant-block))))
+      (mode (put-counters (enchanted) +1/+1 1))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

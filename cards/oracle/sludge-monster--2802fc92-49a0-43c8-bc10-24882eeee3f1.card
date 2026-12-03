@@ -1,0 +1,18 @@
+(card "Sludge Monster"
+  (oracle-id "2802fc92-49a0-43c8-bc10-24882eeee3f1")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes horror)
+  (pt 5 5)
+  ; Whenever this creature enters or attacks, put a slime counter on up to one other target creature.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other)) :up-to 1)
+    (put-counters t slime 1))
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature other)) :up-to 1)
+    (put-counters t slime 1))
+  ; Non-Horror creatures with slime counters on them lose all abilities and have base power and toughness 2/2.
+  (static
+    (affect (permanents (and creature (not (subtype horror)) (counters slime > 0)))
+      (lose-all-abilities)
+      (set-base-pt 2 2))))

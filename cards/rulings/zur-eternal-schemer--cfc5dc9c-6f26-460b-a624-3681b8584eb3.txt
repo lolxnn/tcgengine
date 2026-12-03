@@ -1,0 +1,6 @@
+name: Zur, Eternal Schemer
+oracle_id: cfc5dc9c-6f26-460b-a624-3681b8584eb3
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If a permanent on the battlefield has an {X} in its mana cost, X is zero when determining its mana value.
+- 2022-09-09 (wotc): Zur, Eternal Schemer’s last ability does not have a duration. Once it resolves the target enchantment will be a creature until it leaves the battlefield or another effect causes it to stop being a creature.

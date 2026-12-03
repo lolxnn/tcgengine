@@ -1,0 +1,13 @@
+(card "Captain Sisay"
+  (oracle-id "2e7a9ea9-f76c-4c12-950f-c613fa16cfa8")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; {T}: Search your library for a legendary card, reveal that card, put it into your hand, then shuffle.
+  (activated (cost (tap))
+    (search c you library (supertype legendary) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

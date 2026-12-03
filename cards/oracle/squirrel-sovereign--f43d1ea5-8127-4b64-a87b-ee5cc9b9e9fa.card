@@ -1,0 +1,8 @@
+(card "Squirrel Sovereign"
+  (oracle-id "f43d1ea5-8127-4b64-a87b-ee5cc9b9e9fa")
+  (cost {1}{G})
+  (types creature)
+  (subtypes squirrel noble)
+  (pt 2 2)
+  ; Other Squirrels you control get +1/+1.
+  (static (affect (permanents (and (subtype squirrel) other (controlled-by you))) (modify-pt 1 1))))

@@ -1,0 +1,11 @@
+(card "Copy Artifact"
+  (oracle-id "80bc56a9-40e0-48da-ae86-190e39c8a4a3")
+  (cost {1}{U})
+  (types enchantment)
+  ; You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents artifact) :by you)
+          (effect :forever (affect this (copy-of c :except (add-types enchantment)))))))))

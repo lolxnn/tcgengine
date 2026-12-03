@@ -1,0 +1,13 @@
+(card "Portent"
+  (oracle-id "e744dbb6-2d56-462a-8d49-d79c73944048")
+  (cost {U})
+  (types sorcery)
+  ; Look at the top three cards of target player's library, then put them back in any order. You may have that player shuffle.
+  ; Draw a card at the beginning of the next turn's upkeep.
+  (spell
+    (target p (players))
+    (look-at you (top-of-library p 3))
+    (choose cs (top-of-library p 3) :by you :count 3 :hidden :in-order)
+    (move cs :to library)
+    (may :by you (shuffle p))
+    (delayed (step-begins upkeep) :next-turn (draw you 1))))

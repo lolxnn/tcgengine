@@ -1,0 +1,6 @@
+name: Murmuration
+oracle_id: 84e7be36-b8cd-4111-a91b-3628f421d5d5
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Murmuration's last ability counts spells you cast earlier in the turn even if you didn't control Murmuration as you cast them and even if those spells were countered or otherwise didn't resolve.
+- 2024-07-26 (wotc): The number of spells you've cast is counted only as Murmuration's last ability resolves. For example, say you've cast two spells this turn, and with Murmuration's last ability on the stack, you cast a Blizzard Strix (a Bird creature spell with flash that may have been chosen for this example due to being an adorable owl). When Murmuration's ability resolves, you'll have cast three spells so far this turn, so you'll create three Storm Crow tokens. Caw!

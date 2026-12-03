@@ -1,0 +1,7 @@
+name: Descendants' Fury
+oracle_id: 97079964-7a2e-42c5-ad4a-9015c18a1e97
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever one or more creatures you control deal combat damage to a player, you may sacrifice one of them. If you do, reveal cards from the top of your library until you reveal a creature card that shares a creature type with the sacrificed creature. Put that card onto the battlefield and the rest on the bottom of your library in a random order.

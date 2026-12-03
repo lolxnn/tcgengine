@@ -4,8 +4,9 @@
   (types sorcery)
   ; Tap all creatures target player controls. Those creatures don't untap during that player's
   ; next untap step.
+  ; (All are tapped at once, one event: a "one or more become tapped" trigger fires once, 603.2c.)
   (spell
     (target p (players))
-    (for-each c (permanents (and creature (controlled-by p)))
-      (tap c)
-      (effect (:through-next-untap-of p) (forbid (untaps _ (is c) :untap-step))))))
+    (let cs (permanents (and creature (controlled-by p))))
+    (tap cs)
+    (for-each c cs (effect (:through-next-untap-of p) (forbid (untaps _ (is c) :untap-step))))))

@@ -1,0 +1,20 @@
+(card "Ob Nixilis Reignited"
+  (oracle-id "65481ae1-54b2-44d2-91e1-20cd486386da")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes nixilis)
+  (loyalty 5)
+  ; +1: You draw a card and you lose 1 life.
+  (loyalty-ability +1
+    (draw you 1)
+    (lose-life you 1))
+  ; −3: Destroy target creature.
+  (loyalty-ability -3
+    (target t (permanents creature))
+    (destroy t))
+  ; −8: Target opponent gets an emblem with "Whenever a player draws a card, you lose 2 life."
+  (loyalty-ability -8
+    (target o (opponents))
+    (create-emblem (emblem "Ob Nixilis Reignited Emblem" (triggered (draws) (lose-life you 2)))
+      :under o)))

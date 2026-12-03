@@ -1,0 +1,10 @@
+(card "Beacon of Unrest"
+  (oracle-id "aef874fa-93c0-4f86-8b0d-dc24ec51467d")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Put target artifact or creature card from a graveyard onto the battlefield under your control. Shuffle Beacon of Unrest into its owner's library.
+  (spell
+    (target t (cards-in (players) graveyard (or artifact creature)))
+    (move t :to battlefield :under you)
+    (move this :to library)
+    (shuffle (owner-of this))))

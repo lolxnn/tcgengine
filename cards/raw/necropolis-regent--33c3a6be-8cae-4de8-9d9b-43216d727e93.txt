@@ -1,0 +1,10 @@
+name: Necropolis Regent
+oracle_id: 33c3a6be-8cae-4de8-9d9b-43216d727e93
+layout: normal
+mana_cost: {3}{B}{B}{B}
+type_line: Creature — Vampire
+power/toughness: 6/5
+oracle_text:
+  Flying
+  Whenever a creature you control deals combat damage to a player, put that many +1/+1 counters on it.
+keywords: Flying

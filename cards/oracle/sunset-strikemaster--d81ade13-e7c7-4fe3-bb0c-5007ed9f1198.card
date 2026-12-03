@@ -1,0 +1,12 @@
+(card "Sunset Strikemaster"
+  (oracle-id "d81ade13-e7c7-4fe3-bb0c-5007ed9f1198")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human monk)
+  (pt 3 1)
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {2}{R}, {T}, Sacrifice this creature: It deals 6 damage to target creature with flying.
+  (activated (cost {2}{R} (tap) (sacrifice s (permanents (is this))))
+    (target t (permanents (and creature (has flying))))
+    (damage s 6 t)))

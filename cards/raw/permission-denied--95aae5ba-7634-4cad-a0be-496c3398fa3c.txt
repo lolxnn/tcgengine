@@ -1,0 +1,7 @@
+name: Permission Denied
+oracle_id: 95aae5ba-7634-4cad-a0be-496c3398fa3c
+layout: normal
+mana_cost: {W}{U}
+type_line: Instant
+oracle_text:
+  Counter target noncreature spell. Your opponents can't cast noncreature spells this turn.

@@ -1,0 +1,7 @@
+name: Deadly Brew
+oracle_id: b831d3f8-07ce-4172-ba29-213cac414c9a
+layout: normal
+mana_cost: {B}{G}
+type_line: Sorcery
+oracle_text:
+  Each player sacrifices a creature or planeswalker of their choice. If you sacrificed a permanent this way, you may return another permanent card from your graveyard to your hand.

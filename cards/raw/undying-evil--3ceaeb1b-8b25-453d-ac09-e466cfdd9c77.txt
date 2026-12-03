@@ -1,0 +1,7 @@
+name: Undying Evil
+oracle_id: 3ceaeb1b-8b25-453d-ac09-e466cfdd9c77
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Target creature gains undying until end of turn. (When it dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)

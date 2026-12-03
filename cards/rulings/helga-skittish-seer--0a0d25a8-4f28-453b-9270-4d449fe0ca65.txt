@@ -1,0 +1,8 @@
+name: Helga, Skittish Seer
+oracle_id: 0a0d25a8-4f28-453b-9270-4d449fe0ca65
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Helga's last ability is a mana ability. It doesn't use the stack and can't be responded to.
+- 2024-07-26 (wotc): If a spell has {X} in its mana cost, use the value chosen for that X to determine the mana value of that spell.
+- 2024-07-26 (wotc): If you spend the mana added by Helga's last ability on a creature spell with {X} in its mana cost, the mana can be spent on any part of that spell's total cost. You're not limited to spending it only on the {X} part.
+- 2024-07-26 (wotc): You don't have to spend all the mana added by Helga's last ability on the same spell.

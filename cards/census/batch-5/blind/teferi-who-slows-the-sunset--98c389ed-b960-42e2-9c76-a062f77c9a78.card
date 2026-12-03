@@ -1,0 +1,1 @@
+; BLOCKED: NEW:prose/draw-during-opponents-draw-step (emblem: "You draw a card during each opponent's draw step": a static draw during another player's draw step, no trigger, no stack; 504.1, ruling: no priority between the draws)

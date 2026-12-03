@@ -1,0 +1,12 @@
+(card "Stormsplitter"
+  (oracle-id "4a9ae0d9-5ee7-4289-9333-ef0bcc3079ca")
+  (cost {3}{R})
+  (types creature)
+  (subtypes otter wizard)
+  (pt 1 4)
+  ; Haste
+  (keyword haste)
+  ; Whenever you cast an instant or sorcery spell, create a token that's a copy of this creature. Exile that token at the beginning of the next end step.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (as t (create-token-copy this))
+    (delayed (step-begins end) :once (exile t))))

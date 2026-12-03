@@ -1,0 +1,9 @@
+name: Jasmine Dragon Tea Shop
+oracle_id: d9a24444-289f-473f-9985-8df275257555
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast an Ally spell or activate an ability of an Ally source.
+  {5}, {T}: Create a 1/1 white Ally creature token.

@@ -1,0 +1,17 @@
+(card "Swashbuckler Extraordinaire"
+  (oracle-id "66f0f43c-829d-44d6-adda-d8885bfbfbaf")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dragon rogue warrior)
+  (pt 2 2)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters _ (is this)) (create-treasures 1))
+  ; Whenever you attack, you may sacrifice one or more Treasures. When you do, up to that many target creatures gain double strike until end of turn.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (choose ts (permanents (and (subtype treasure) (controlled-by you)))
+      :by you
+      :up-to (count (permanents (and (subtype treasure) (controlled-by you)))))
+    (as s (sacrifice ts))
+    (if (> (count s) 0)
+      (reflexive (target t (permanents creature) :up-to (count s))
+        (effect :end-of-turn (affect t (add-ability (keyword double-strike))))))))

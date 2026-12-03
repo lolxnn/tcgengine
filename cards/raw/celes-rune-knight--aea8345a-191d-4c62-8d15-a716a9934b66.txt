@@ -1,0 +1,9 @@
+name: Celes, Rune Knight
+oracle_id: aea8345a-191d-4c62-8d15-a716a9934b66
+layout: normal
+mana_cost: {1}{R}{W}{B}
+type_line: Legendary Creature — Human Wizard Knight
+power/toughness: 4/4
+oracle_text:
+  When Celes enters, discard any number of cards, then draw that many cards plus one.
+  Whenever one or more other creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put a +1/+1 counter on each creature you control.

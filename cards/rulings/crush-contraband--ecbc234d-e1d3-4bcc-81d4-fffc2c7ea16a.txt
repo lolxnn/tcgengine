@@ -1,0 +1,5 @@
+name: Crush Contraband
+oracle_id: ecbc234d-e1d3-4bcc-81d4-fffc2c7ea16a
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If you've chosen both modes and one of Crush Contraband's targets becomes an illegal target, the other is still exiled.

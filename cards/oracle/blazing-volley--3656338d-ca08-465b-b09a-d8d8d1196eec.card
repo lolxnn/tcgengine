@@ -1,0 +1,8 @@
+(card "Blazing Volley"
+  (oracle-id "3656338d-ca08-465b-b09a-d8d8d1196eec")
+  (cost {R})
+  (types sorcery)
+  ; Blazing Volley deals 1 damage to each creature your opponents control.
+  (spell
+    (together
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 1 c)))))

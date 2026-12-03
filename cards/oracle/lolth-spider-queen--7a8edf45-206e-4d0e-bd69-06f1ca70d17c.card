@@ -1,0 +1,32 @@
+(card "Lolth, Spider Queen"
+  (oracle-id "7a8edf45-206e-4d0e-bd69-06f1ca70d17c")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes lolth)
+  (loyalty 4)
+  ; Whenever a creature you control dies, put a loyalty counter on Lolth.
+  (triggered (dies _ (and creature (controlled-by you))) (put-counters this loyalty 1))
+  ; 0: You draw a card and you lose 1 life.
+  (loyalty-ability 0
+    (draw you 1)
+    (lose-life you 1))
+  ; −3: Create two 2/1 black Spider creature tokens with reach and menace.
+  (loyalty-ability -3
+    (create-tokens 2
+      (token "Spider"
+        (types creature)
+        (subtypes spider)
+        (colors black)
+        (pt 2 1)
+        (keyword reach)
+        (keyword menace))))
+  ; −8: You get an emblem with "Whenever an opponent is dealt combat damage by one or more creatures you control, if that player lost less than 8 life this turn, they lose life equal to the difference."
+  (loyalty-ability -8
+    (create-emblem (emblem "Lolth Emblem"
+        (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+              :to-player (p (opponents))
+              :combat)
+            :each-player)
+          :if (< (life-lost-this-turn p) 8)
+          (lose-life p (- 8 (life-lost-this-turn p))))))))

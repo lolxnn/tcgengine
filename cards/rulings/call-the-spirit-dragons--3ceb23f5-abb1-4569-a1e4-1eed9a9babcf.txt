@@ -1,0 +1,7 @@
+name: Call the Spirit Dragons
+oracle_id: 3ceb23f5-abb1-4569-a1e4-1eed9a9babcf
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a Dragon you control may become lethal if Call the Spirit Dragons leaves the battlefield during that turn.
+- 2025-04-04 (wotc): If you control a Dragon that is more than one color, you may put more than one +1/+1 counter on it with the last ability of Call the Spirit Dragons.
+- 2025-04-04 (wotc): The last ability will only cause you to win the game if you put a +1/+1 counter on each of five different Dragons with it.

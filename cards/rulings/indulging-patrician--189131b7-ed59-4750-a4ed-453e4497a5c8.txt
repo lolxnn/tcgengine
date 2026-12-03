@@ -1,0 +1,8 @@
+name: Indulging Patrician
+oracle_id: 189131b7-ed59-4750-a4ed-453e4497a5c8
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Each opponent loses just 3 life, no matter how much life you've gained past 3 life.
+- 2020-06-23 (wotc): If you haven't gained 3 life by the time your end step begins, Indulging Patrician's last ability won't trigger at all.
+- 2020-06-23 (wotc): In a Two-Headed Giant game, Indulging Patrician's last ability causes the opposing team to lose 6 life.
+- 2020-06-23 (wotc): Indulging Patrician's last ability looks at how much life you've gained in the turn, even if it wasn't on the battlefield when you gained life. It doesn't care if you also lost life, even if you lost more life than you gained.

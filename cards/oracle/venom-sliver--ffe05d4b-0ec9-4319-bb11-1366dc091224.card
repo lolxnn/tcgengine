@@ -1,0 +1,10 @@
+(card "Venom Sliver"
+  (oracle-id "ffe05d4b-0ec9-4319-bb11-1366dc091224")
+  (cost {1}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; Sliver creatures you control have deathtouch. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword deathtouch)))))

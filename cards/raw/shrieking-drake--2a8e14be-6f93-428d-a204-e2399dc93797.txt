@@ -1,0 +1,10 @@
+name: Shrieking Drake
+oracle_id: 2a8e14be-6f93-428d-a204-e2399dc93797
+layout: normal
+mana_cost: {U}
+type_line: Creature — Drake
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, return a creature you control to its owner's hand.
+keywords: Flying

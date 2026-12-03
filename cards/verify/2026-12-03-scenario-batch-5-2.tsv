@@ -1,0 +1,5 @@
+# scenario rows: results or hashes that changed (tcg verify, cards/verify/README.md)
+# 2026-12-03 at 5c3b5a5e+, kernel 5c3b5a5e, lang 0b1d5eeea7c91a67
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+ellie-brick-master--299ff264-c6db-4b48-88fb-ca006cb84f88	2026-12-03	5c3b5a5e+	5c3b5a5e	0b1d5eeea7c91a67	9cbf7e42d599a2ea	scenario	pass	-	~1500	batch-5	cards/scenarios/each-player-audit.sx::Ellie, Brick Master: attacking two opponents makes a token attacking each	-
+karazikar-the-eye-tyrant--47fde936-be71-4550-826b-b98d139cc57a	2026-12-03	5c3b5a5e+	5c3b5a5e	0b1d5eeea7c91a67	67c6e3d7fea6c1ba	scenario	pass	-	~1500	batch-5	cards/scenarios/each-player-audit.sx::Karazikar, the Eye Tyrant: an opponent attacking two other opponents triggers twice	-

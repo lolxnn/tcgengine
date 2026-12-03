@@ -1,0 +1,12 @@
+name: Summon: Valefor
+oracle_id: 67d29e56-9ca8-46bc-9ee0-20184e867ce4
+layout: saga
+mana_cost: {4}{U}
+type_line: Enchantment Creature — Saga Drake
+power/toughness: 5/4
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I — Sonic Wings — Each opponent chooses a creature with the greatest mana value among creatures they control. Return those creatures to their owners' hands.
+  II, III, IV — Tap up to one target creature and put a stun counter on it.
+  Flying
+keywords: Flying

@@ -1,0 +1,6 @@
+name: Deeproot Waters
+oracle_id: 8e7b31eb-7a91-4992-b24a-d81173e1dbc8
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): The ability of Deeproot Waters resolves before the spell that caused it to trigger.
+- 2018-01-19 (wotc): If an effect refers to a "[subtype] spell" or "[subtype] card," it refers only to a spell or card that has that subtype. For example, March of the Drowned is a card that benefits Pirates and features Pirates in its illustration, but it isn't a Pirate card.

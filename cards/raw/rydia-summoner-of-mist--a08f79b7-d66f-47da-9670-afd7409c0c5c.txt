@@ -1,0 +1,10 @@
+name: Rydia, Summoner of Mist
+oracle_id: a08f79b7-d66f-47da-9670-afd7409c0c5c
+layout: normal
+mana_cost: {R}{G}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 1/2
+oracle_text:
+  Landfall — Whenever a land you control enters, you may discard a card. If you do, draw a card.
+  Summon — {X}, {T}: Return target Saga card with mana value X from your graveyard to the battlefield with a finality counter on it. It gains haste until end of turn. Activate only as a sorcery.
+keywords: Summon, Landfall

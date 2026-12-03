@@ -1,0 +1,11 @@
+name: Pawpatch Formation
+oracle_id: fa99cf82-ebf1-4526-ab9c-b24eb2970f2a
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Destroy target creature with flying.
+  • Destroy target enchantment.
+  • Draw a card. Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

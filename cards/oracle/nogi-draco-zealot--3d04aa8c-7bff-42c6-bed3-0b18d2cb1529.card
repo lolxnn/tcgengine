@@ -1,0 +1,14 @@
+(card "Nogi, Draco-Zealot"
+  (oracle-id "3d04aa8c-7bff-42c6-bed3-0b18d2cb1529")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kobold shaman)
+  (pt 3 3)
+  ; Dragon spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype dragon) (controlled-by you)) 1))
+  ; Whenever Nogi attacks, if you control three or more Dragons, until end of turn, Nogi becomes a Dragon with base power and toughness 5/5 and gains flying.
+  (triggered (attacks _ (is this))
+    :if (>= (count (permanents (and (subtype dragon) (controlled-by you)))) 3)
+    (effect :end-of-turn
+      (affect this (set-subtypes dragon) (set-base-pt 5 5) (add-ability (keyword flying))))))

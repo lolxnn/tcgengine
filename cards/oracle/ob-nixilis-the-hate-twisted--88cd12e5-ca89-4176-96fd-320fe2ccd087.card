@@ -1,0 +1,15 @@
+(card "Ob Nixilis, the Hate-Twisted"
+  (oracle-id "88cd12e5-ca89-4176-96fd-320fe2ccd087")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes nixilis)
+  (loyalty 5)
+  ; Whenever an opponent draws a card, Ob Nixilis deals 1 damage to that player.
+  (triggered (draws p (opponents)) (damage this 1 p))
+  ; −2: Destroy target creature. Its controller draws two cards.
+  (loyalty-ability -2
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (destroy t)
+    (draw p 2)))

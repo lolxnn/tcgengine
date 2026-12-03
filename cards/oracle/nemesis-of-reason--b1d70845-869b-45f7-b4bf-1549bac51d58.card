@@ -1,0 +1,8 @@
+(card "Nemesis of Reason"
+  (oracle-id "b1d70845-869b-45f7-b4bf-1549bac51d58")
+  (cost {3}{U}{B})
+  (types creature)
+  (subtypes leviathan horror)
+  (pt 3 7)
+  ; Whenever this creature attacks, defending player mills ten cards.
+  (triggered (attacks x (is this)) (mill (defending-player x) 10)))

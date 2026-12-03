@@ -1,0 +1,9 @@
+name: Conspiracy Theorist
+oracle_id: fa81e7ff-0f2c-40df-9169-c0a22f00cd76
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature attacks, you may pay {1} and discard a card. If you do, draw a card.
+  Whenever you discard one or more nonland cards, you may exile one of them from your graveyard. If you do, you may cast it this turn.

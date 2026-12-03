@@ -1,0 +1,6 @@
+(card "Vision Skeins"
+  (oracle-id "6d42dff5-97ec-4768-b112-84a3584d0b87")
+  (cost {1}{U})
+  (types instant)
+  ; Each player draws two cards.
+  (spell (together (for-each p (players) (draw p 2)))))

@@ -1,0 +1,5 @@
+name: Hydra Omnivore
+oracle_id: 8f504855-f3df-4284-a189-e799bcddf620
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): The damage dealt by Hydra Omnivore as a result of its triggered ability is not combat damage (and doesn't cause the ability to trigger again).

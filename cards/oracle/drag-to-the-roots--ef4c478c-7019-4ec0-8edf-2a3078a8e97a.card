@@ -1,0 +1,11 @@
+(card "Drag to the Roots"
+  (oracle-id "ef4c478c-7019-4ec0-8edf-2a3078a8e97a")
+  (cost {2}{B}{G})
+  (types instant)
+  ; Delirium — This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard.
+  (static :zone stack :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (cost-reduction (is this) 2))
+  ; Destroy target nonland permanent.
+  (spell
+    (target t (permanents (not land)))
+    (destroy t)))

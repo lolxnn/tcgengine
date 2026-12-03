@@ -1,0 +1,10 @@
+(card "Planar Bridge"
+  (oracle-id "853c6cc0-ed2b-4d65-add1-2449ade8cf68")
+  (cost {6})
+  (supertypes legendary)
+  (types artifact)
+  ; {8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle.
+  (activated (cost {8} (tap))
+    (search f you library (or creature artifact enchantment land planeswalker battle) 1)
+    (move f :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,7 @@
+name: Jackdaw Savior
+oracle_id: 9e31ef54-b2f2-4f3f-9779-151b74470ce4
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If Jackdaw Savior and another creature you control with flying die at the same time, Jackdaw Savior’s last ability triggers for each of them.
+- 2024-07-26 (wotc): If a creature on the battlefield or a creature card in a graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2024-07-26 (wotc): The target creature card must have a lesser mana value than the creature that caused Jackdaw Savior’s last ability to trigger. Use the mana value of that creature as it last existed on the battlefield to determine which creature cards in your graveyard are legal targets for that ability.

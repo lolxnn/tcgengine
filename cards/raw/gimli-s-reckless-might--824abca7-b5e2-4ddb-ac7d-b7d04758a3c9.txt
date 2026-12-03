@@ -1,0 +1,9 @@
+name: Gimli's Reckless Might
+oracle_id: 824abca7-b5e2-4ddb-ac7d-b7d04758a3c9
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  Creatures you control have haste.
+  Formidable — Whenever you attack, if creatures you control have total power 8 or greater, target attacking creature you control fights up to one target creature you don't control.
+keywords: Fight, Formidable

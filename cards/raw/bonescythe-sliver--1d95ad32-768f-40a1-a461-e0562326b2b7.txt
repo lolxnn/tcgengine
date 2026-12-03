@@ -1,0 +1,8 @@
+name: Bonescythe Sliver
+oracle_id: 1d95ad32-768f-40a1-a461-e0562326b2b7
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Sliver creatures you control have double strike. (They deal both first-strike and regular combat damage.)

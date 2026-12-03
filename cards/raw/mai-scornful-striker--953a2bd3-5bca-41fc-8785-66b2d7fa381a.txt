@@ -1,0 +1,10 @@
+name: Mai, Scornful Striker
+oracle_id: 953a2bd3-5bca-41fc-8785-66b2d7fa381a
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Human Noble Ally
+power/toughness: 2/2
+oracle_text:
+  First strike
+  Whenever a player casts a noncreature spell, they lose 2 life.
+keywords: First strike

@@ -1,0 +1,18 @@
+(card "Sokka, Tenacious Tactician"
+  (oracle-id "6b68acc2-b9d5-495b-8054-c04bae1349f1")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 3 3)
+  ; Menace, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword menace)
+  (keyword prowess)
+  ; Other Allies you control have menace and prowess.
+  (static
+    (affect (permanents (and (subtype ally) other (controlled-by you)))
+      (add-ability (keyword menace))
+      (add-ability (keyword prowess))))
+  ; Whenever you cast a noncreature spell, create a 1/1 white Ally creature token.
+  (triggered (casts _ (not creature) :by you)
+    (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1)))))

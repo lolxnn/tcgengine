@@ -1,0 +1,10 @@
+name: Mechtitan Core
+oracle_id: f1eb489d-104c-4801-b6d2-3f1a7ee73a75
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Vehicle
+power/toughness: 2/4
+oracle_text:
+  {5}, Exile this Vehicle and four other artifact creatures and/or Vehicles you control: Create Mechtitan, a legendary 10/10 Construct artifact creature token with flying, vigilance, trample, lifelink, and haste that's all colors. When that token leaves the battlefield, return all cards exiled with this Vehicle except this card to the battlefield tapped under their owners' control.
+  Crew 2
+keywords: Crew

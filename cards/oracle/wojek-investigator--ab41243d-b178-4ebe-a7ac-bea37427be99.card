@@ -1,0 +1,13 @@
+(card "Wojek Investigator"
+  (oracle-id "ab41243d-b178-4ebe-a7ac-bea37427be99")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel detective)
+  (pt 2 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; At the beginning of your upkeep, investigate once for each opponent who has more cards in hand than you. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (step-begins upkeep :of you)
+    (for-each p (opponents)
+      (if (> (count (cards-in p hand)) (count (cards-in you hand))) (investigate)))))

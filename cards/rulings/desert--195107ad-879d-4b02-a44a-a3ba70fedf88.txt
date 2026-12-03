@@ -1,0 +1,7 @@
+name: Desert
+oracle_id: 195107ad-879d-4b02-a44a-a3ba70fedf88
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability can be used on any player's attacking creatures. This includes your own and creatures in an attack you are not involved in (for multiplayer games).
+- 2017-04-18 (wotc): Desert is a land subtype with no special meaning. It doesn't grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.
+- 2024-04-12 (wotc): The end of combat step happens after combat damage is dealt. You can't use Desert to destroy an attacking creature before it has a chance to deal combat damage.

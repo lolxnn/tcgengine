@@ -1,0 +1,10 @@
+(card "Dark Fortress"
+  (oracle-id "40760bfa-a423-487c-ba29-043b2d00c736")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {B} or {R}. Activate only if this land entered this turn or if you control a basic land.
+  (activated (cost (tap))
+    :if (or (holds this (arrived-this-turn))
+      (exists (permanents (and land (supertype basic) (controlled-by you)))))
+    (add-mana you (one-of B R))))

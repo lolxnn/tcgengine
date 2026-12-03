@@ -1,0 +1,8 @@
+name: Hydra Omnivore
+oracle_id: 8f504855-f3df-4284-a189-e799bcddf620
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 8/8
+oracle_text:
+  Whenever this creature deals combat damage to an opponent, it deals that much damage to each other opponent.

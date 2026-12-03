@@ -1,0 +1,8 @@
+name: Syphon Sliver
+oracle_id: 61f18560-8f26-4d7b-a6f8-ec388766123b
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Sliver creatures you control have lifelink. (Damage dealt by a Sliver creature you control also causes you to gain that much life.)

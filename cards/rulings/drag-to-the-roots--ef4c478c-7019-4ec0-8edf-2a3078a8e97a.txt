@@ -1,0 +1,5 @@
+name: Drag to the Roots
+oracle_id: ef4c478c-7019-4ec0-8edf-2a3078a8e97a
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Once you've announced that you're casting Drag to the Roots, players can't take any actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard to change the cost of Drag to the Roots.

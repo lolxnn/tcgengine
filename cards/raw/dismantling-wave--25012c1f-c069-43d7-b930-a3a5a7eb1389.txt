@@ -1,0 +1,10 @@
+name: Dismantling Wave
+oracle_id: 25012c1f-c069-43d7-b930-a3a5a7eb1389
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  For each opponent, destroy up to one target artifact or enchantment that player controls.
+  Cycling {6}{W}{W} ({6}{W}{W}, Discard this card: Draw a card.)
+  When you cycle this card, destroy all artifacts and enchantments.
+keywords: Cycling

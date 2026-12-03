@@ -1,0 +1,7 @@
+name: Ancient Adamantoise
+oracle_id: e6873252-653a-47a8-99b7-b2ef70aa1f7f
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Effects that remove all damage from a permanent (such as regeneration) will still remove damage from Ancient Adamantoise.
+- 2025-06-06 (wotc): If you control more than one Ancient Adamantoise, you choose which redirection effect to apply. You can't divide damage dealt by a single source between them. For example, if an attacking creature would deal 8 damage to you and you control two Ancient Adamantoises, you'll choose which of those Ancient Adamantoises will take that damage. You can't have 4 damage be dealt to each Ancient Adamantoise, and you can't choose to take the damage yourself.
+- 2025-06-06 (wotc): In the incredibly rare case where, during your cleanup step, Ancient Adamantoise is phased out with damage marked on it, Ancient Adamantoise's second ability won't apply and all marked damage will be removed from it during that cleanup step.

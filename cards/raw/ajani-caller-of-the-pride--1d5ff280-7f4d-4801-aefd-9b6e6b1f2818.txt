@@ -1,0 +1,10 @@
+name: Ajani, Caller of the Pride
+oracle_id: 1d5ff280-7f4d-4801-aefd-9b6e6b1f2818
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Planeswalker — Ajani
+loyalty: 4
+oracle_text:
+  +1: Put a +1/+1 counter on up to one target creature.
+  −3: Target creature gains flying and double strike until end of turn.
+  −8: Create X 2/2 white Cat creature tokens, where X is your life total.

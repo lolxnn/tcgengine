@@ -1,0 +1,14 @@
+(card "Slaughter Specialist"
+  (oracle-id "ab431f93-73bb-49d9-9321-a0712f096ed7")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 3 3)
+  ; When this creature enters, each opponent creates a 1/1 white Human creature token.
+  (triggered (enters _ (is this))
+    (together
+      (for-each o (opponents)
+        (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1))
+          :under o))))
+  ; Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.
+  (triggered (dies _ (and creature (controlled-by (opponents)))) (put-counters this +1/+1 1)))

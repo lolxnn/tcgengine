@@ -1,0 +1,19 @@
+(card "Hunted Horror"
+  (oracle-id "3469463e-ed4d-44bb-81f3-42bbe09d34ad")
+  (cost {B}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 7 7)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black.
+  (triggered (enters _ (is this))
+    (target o (opponents))
+    (create-tokens 2
+      (token "Centaur"
+        (types creature)
+        (subtypes centaur)
+        (colors green)
+        (pt 3 3)
+        (static (affect this (protection (color black)))))
+      :under o)))

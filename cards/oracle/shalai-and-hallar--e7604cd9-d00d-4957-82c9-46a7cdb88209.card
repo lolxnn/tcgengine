@@ -1,0 +1,15 @@
+(card "Shalai and Hallar"
+  (oracle-id "e7604cd9-d00d-4957-82c9-46a7cdb88209")
+  (cost {1}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes angel elf)
+  (pt 3 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Whenever one or more +1/+1 counters are put on a creature you control, Shalai and Hallar deals that much damage to target opponent.
+  (triggered (one-or-more (counters-put _ (and creature (controlled-by you)) :kind +1/+1)
+      :each-object :total n)
+    (target t (opponents))
+    (damage this n t)))

@@ -1,0 +1,5 @@
+name: Displaced Dinosaurs
+oracle_id: bc0daba2-c51c-44b0-a4a3-806f2acd9aa6
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): The permanent enters as a 7/7 Dinosaur creature that still has its other types and abilities; it doesn't enter and then become a 7/7 Dinosaur creature. Any triggered abilities that look for power, toughness, or creature types to determine whether or not they trigger will see those characteristics.

@@ -1,0 +1,8 @@
+name: Braid of Fire
+oracle_id: 796009b3-73b5-42c0-a490-66f12be5a42e
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Cumulative upkeep—Add {R}. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Cumulative upkeep

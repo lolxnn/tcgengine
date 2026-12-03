@@ -1,0 +1,13 @@
+name: Lost Jitte
+oracle_id: a9d72f78-2ab5-4e2e-ab7b-ef875e0a0609
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage, put a charge counter on Lost Jitte.
+  Remove a charge counter from Lost Jitte: Choose one —
+  • Untap target land.
+  • Target creature can't block this turn.
+  • Put a +1/+1 counter on equipped creature.
+  Equip {1}
+keywords: Equip

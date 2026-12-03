@@ -1,0 +1,5 @@
+name: Teysa, Orzhov Scion
+oracle_id: 8191342b-b25e-4c4d-8f69-aee662148ff4
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): You may sacrifice Teysa itself to help pay for its first ability, but Teysa dying won't cause its second ability to trigger. Any other white and black creatures you sacrifice to pay for the first ability will cause the second ability to trigger.

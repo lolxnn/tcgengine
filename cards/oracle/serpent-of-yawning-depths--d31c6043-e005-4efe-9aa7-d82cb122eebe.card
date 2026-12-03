@@ -1,0 +1,17 @@
+(card "Serpent of Yawning Depths"
+  (oracle-id "d31c6043-e005-4efe-9aa7-d82cb122eebe")
+  (cost {4}{U}{U})
+  (types enchantment creature)
+  (subtypes serpent)
+  (pt 6 6)
+  ; Krakens, Leviathans, Octopuses, and Serpents you control can't be blocked except by Krakens, Leviathans, Octopuses, and Serpents.
+  (static
+    (affect (permanents (and (or (subtype kraken)
+            (subtype leviathan)
+            (subtype octopus)
+            (subtype serpent))
+          (controlled-by you)))
+      (block-restriction (or (subtype kraken)
+          (subtype leviathan)
+          (subtype octopus)
+          (subtype serpent))))))

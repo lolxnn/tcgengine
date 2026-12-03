@@ -1,0 +1,14 @@
+(card "Joraga Warcaller"
+  (oracle-id "8959a147-75b1-4f4a-a699-cb354ff55e59")
+  (cost {G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 1 1)
+  ; Multikicker {1}{G} (You may pay an additional {1}{G} any number of times as you cast this spell.)
+  (keyword multikicker {1}{G})
+  ; This creature enters with a +1/+1 counter on it for each time it was kicked.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 (times-kicked)))))
+  ; Other Elf creatures you control get +1/+1 for each +1/+1 counter on this creature.
+  (static
+    (affect (permanents (and creature (subtype elf) other (controlled-by you)))
+      (modify-pt (counters this +1/+1) (counters this +1/+1)))))

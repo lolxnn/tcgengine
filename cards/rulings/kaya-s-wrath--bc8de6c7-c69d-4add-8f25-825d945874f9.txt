@@ -1,0 +1,5 @@
+name: Kaya's Wrath
+oracle_id: bc8de6c7-c69d-4add-8f25-825d945874f9
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): If a creature you control has indestructible, it isn't destroyed this way and you won't gain life for it. If a creature you control is destroyed but put into a zone other than a graveyard, you will gain life for it.

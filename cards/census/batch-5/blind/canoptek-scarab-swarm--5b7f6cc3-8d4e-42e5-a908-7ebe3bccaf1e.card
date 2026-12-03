@@ -1,0 +1,14 @@
+(card "Canoptek Scarab Swarm"
+  (oracle-id "5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e")
+  (cost {4})
+  (types artifact creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Feeder Mandibles — When this creature enters, exile target player's graveyard. For each artifact or land card exiled this way, create a 1/1 colorless Insect artifact creature token with flying.
+  (triggered (enters _ (is this))
+    (target p (players))
+    (as e (exile (cards-in p graveyard)))
+    (create-tokens (count (objects exile (and (is e) (or artifact land))))
+      (token "Insect" (types artifact creature) (subtypes insect) (pt 1 1) (keyword flying)))))

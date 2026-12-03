@@ -608,6 +608,11 @@ tokens and often hundreds of commands per card).
    - A planeswalker has `(loyalty N)`, a `*/N` creature `(pt 0 N)` with its `cda-pt`: `batch-check` refuses
      a printed field that doesn't match the raw file.
    - "As many times as you choose": no loop form yet (`prose/repeat-until-condition`): blocked, not unrolled.
+   - "The greatest number of creatures you control that have a creature type in common": no form ranges over
+     creature types; the max over creatures of the count sharing a type with it **overcounts** (the ruling's
+     Human Soldier / Warrior Ally / Warrior / Human Warrior gives 3, the form 4): blocked
+     (`prose/most-creatures-sharing-a-creature-type`).
+   - Protection is a modification, not a keyword: `(lose-ability protection)` removes nothing.
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
      more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet

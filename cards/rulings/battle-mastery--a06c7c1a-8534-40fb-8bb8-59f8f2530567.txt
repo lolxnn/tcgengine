@@ -1,0 +1,5 @@
+name: Battle Mastery
+oracle_id: a06c7c1a-8534-40fb-8bb8-59f8f2530567
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): If a creature loses double strike after dealing combat damage in the first combat damage step, it won’t assign combat damage in the second one.

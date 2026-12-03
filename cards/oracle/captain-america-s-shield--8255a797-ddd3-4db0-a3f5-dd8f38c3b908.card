@@ -1,0 +1,18 @@
+(card "Captain America's Shield"
+  (oracle-id "8255a797-ddd3-4db0-a3f5-dd8f38c3b908")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Indestructible
+  (keyword indestructible)
+  ; Equipped creature gets +0/+8 and has vigilance.
+  (static (affect (enchanted) (modify-pt 0 8) (add-ability (keyword vigilance))))
+  ; Whenever equipped creature attacks, tap target creature defending player controls.
+  (triggered (attacks x (is (enchanted)))
+    (target t (permanents (and creature (controlled-by (defending-player x)))))
+    (tap t))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

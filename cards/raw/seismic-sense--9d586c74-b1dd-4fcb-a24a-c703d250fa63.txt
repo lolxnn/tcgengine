@@ -1,0 +1,7 @@
+name: Seismic Sense
+oracle_id: 9d586c74-b1dd-4fcb-a24a-c703d250fa63
+layout: normal
+mana_cost: {G}
+type_line: Sorcery — Lesson
+oracle_text:
+  Look at the top X cards of your library, where X is the number of lands you control. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

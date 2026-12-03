@@ -1,0 +1,8 @@
+name: Kor Cartographer
+oracle_id: a5f537f6-3254-45a3-a4e7-d4d4fd7a972d
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Kor Scout
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.

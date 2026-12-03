@@ -1,0 +1,12 @@
+name: Banquet Guests
+oracle_id: 7f2579ef-0422-4cb1-a0f8-6ad0d942515b
+layout: normal
+mana_cost: {X}{G}{W}
+type_line: Creature — Halfling Citizen
+power/toughness: 0/0
+oracle_text:
+  Affinity for Foods (This spell costs {1} less to cast for each Food you control.)
+  Trample
+  This creature enters with twice X +1/+1 counters on it.
+  {2}, Sacrifice a Food: This creature gains indestructible until end of turn.
+keywords: Affinity, Trample

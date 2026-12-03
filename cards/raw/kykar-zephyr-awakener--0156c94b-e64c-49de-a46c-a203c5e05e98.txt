@@ -1,0 +1,12 @@
+name: Kykar, Zephyr Awakener
+oracle_id: 0156c94b-e64c-49de-a46c-a203c5e05e98
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Bird Wizard
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever you cast a noncreature spell, choose one —
+  • Exile another target creature you control. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+  • Create a 1/1 white Spirit creature token with flying.
+keywords: Flying

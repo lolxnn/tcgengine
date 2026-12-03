@@ -1,0 +1,40 @@
+(card "Elesh Norn"
+  (oracle-id "650ed75c-20b0-45b8-a4d4-813e0369aaf1")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 3 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever a source an opponent controls deals damage to you or a permanent you control, that source's controller loses 2 life unless they pay {1}.
+  ; (Once for each source and each player or permanent it damages: rulings.)
+  (triggered (dealt-damage :source (s (controlled-by (opponents))) :to-player (_ you)
+      :to-object (_ (controlled-by you)))
+    (let q (controller-of s))
+    (unless-pays q (cost {1}) (lose-life q 2)))
+  ; {2}{W}, Sacrifice three other creatures: Exile Elesh Norn, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+  (activated (cost {2}{W}
+      (sacrifice _ (permanents (and creature other (controlled-by you))) :count 3))
+    :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed :under owner))
+  (back-face "The Argent Etchings"
+    (types enchantment)
+    (subtypes saga)
+    (colors white)
+    ; (As this Saga enters and after your draw step, add a lore counter.)
+    ; I — Incubate 2 five times, then transform all Incubator tokens you control.
+    (chapter 1 (for-each _ 5 (incubate you 2))
+      (transform (permanents (and token (subtype incubator) (controlled-by you)))))
+    ; II — Creatures you control get +1/+1 and gain double strike until end of turn.
+    (chapter 2
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you)))
+          (modify-pt 1 1)
+          (add-ability (keyword double-strike)))))
+    ; III — Destroy all other permanents except for artifacts, lands, and Phyrexians. Exile this Saga, then return it to the battlefield (front face up).
+    (chapter 3
+      (destroy (permanents (and other (not artifact) (not land) (not (subtype phyrexian)))))
+      (as e (exile this))
+      (move e :to battlefield))))

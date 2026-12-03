@@ -1,0 +1,16 @@
+(card "Wojek Investigator"
+  (oracle-id "ab41243d-b178-4ebe-a7ac-bea37427be99")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel detective)
+  (pt 2 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; At the beginning of your upkeep, investigate once for each opponent who has more cards in hand than you.
+  (triggered (step-begins upkeep :of you)
+    (for-each _
+      (sum-over p (opponents)
+        (count (when (> (count (cards-in p hand)) (count (cards-in you hand)))
+            (except (players) (except (players) p)))))
+      (investigate))))

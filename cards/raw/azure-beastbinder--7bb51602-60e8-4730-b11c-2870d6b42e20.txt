@@ -1,0 +1,11 @@
+name: Azure Beastbinder
+oracle_id: 7bb51602-60e8-4730-b11c-2870d6b42e20
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Rat Rogue
+power/toughness: 1/3
+oracle_text:
+  Vigilance
+  This creature can't be blocked by creatures with power 2 or greater.
+  Whenever this creature attacks, up to one target artifact, creature, or planeswalker an opponent controls loses all abilities until your next turn. If it's a creature, it also has base power and toughness 2/2 until your next turn.
+keywords: Vigilance

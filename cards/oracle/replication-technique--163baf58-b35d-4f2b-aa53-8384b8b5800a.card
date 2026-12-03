@@ -1,0 +1,10 @@
+(card "Replication Technique"
+  (oracle-id "163baf58-b35d-4f2b-aa53-8384b8b5800a")
+  (cost {4}{U})
+  (types sorcery)
+  ; Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also copy it. Players may choose new targets for their copies.)
+  (keyword demonstrate)
+  ; Create a token that's a copy of target permanent you control.
+  (spell
+    (target t (permanents (controlled-by you)))
+    (create-token-copy t)))

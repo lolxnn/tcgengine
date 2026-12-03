@@ -1,0 +1,6 @@
+name: Reki, the History of Kamigawa
+oracle_id: 8a7d68ae-ac43-46a6-9dc8-d6b07cc0333c
+source: Scryfall rulings API
+
+- 2005-06-01 (wotc): Lands aren’t spells.
+- 2005-06-01 (wotc): Legendary spells are spells of any type that have the supertype legendary.

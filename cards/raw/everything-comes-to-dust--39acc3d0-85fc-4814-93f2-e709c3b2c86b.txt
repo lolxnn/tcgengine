@@ -1,0 +1,9 @@
+name: Everything Comes to Dust
+oracle_id: 39acc3d0-85fc-4814-93f2-e709c3b2c86b
+layout: normal
+mana_cost: {7}{W}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Exile all creatures except those that share a creature type with a creature that convoked this spell, all artifacts, and all enchantments.
+keywords: Convoke

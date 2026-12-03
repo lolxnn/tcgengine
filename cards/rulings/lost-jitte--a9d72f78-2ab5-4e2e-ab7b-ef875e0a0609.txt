@@ -1,0 +1,6 @@
+name: Lost Jitte
+oracle_id: a9d72f78-2ab5-4e2e-ab7b-ef875e0a0609
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Choosing a creature that’s already been declared as a blocker as the target of the second mode of the activated ability won’t cause that creature to stop blocking.
+- 2024-04-12 (wotc): You may target a land that is already untapped with the first mode of Lost Jitte’s activated ability.

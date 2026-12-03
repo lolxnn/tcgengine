@@ -1,0 +1,5 @@
+name: Rat Colony
+oracle_id: ec77d23b-0165-450d-9aae-73b755163753
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Rat Colony's last ability lets you ignore only the "four-of" rule. It doesn't let you ignore format legality. For example, during a Bloomburrow Limited event, you can't add Rat Colonies from your personal collection.

@@ -1,0 +1,11 @@
+name: Urabrask, Heretic Praetor
+oracle_id: 3fe61a65-b1c0-4d15-b379-e4ce22c96941
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Phyrexian Praetor
+power/toughness: 4/4
+oracle_text:
+  Haste
+  At the beginning of your upkeep, exile the top card of your library. You may play it this turn.
+  At the beginning of each opponent's upkeep, the next time they would draw a card this turn, instead they exile the top card of their library. They may play it this turn.
+keywords: Haste

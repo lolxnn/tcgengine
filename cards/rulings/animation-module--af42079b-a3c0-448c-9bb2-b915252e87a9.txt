@@ -1,0 +1,7 @@
+name: Animation Module
+oracle_id: af42079b-a3c0-448c-9bb2-b915252e87a9
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Abilities that trigger when counters are put on a permanent trigger when a permanent enters the battlefield with counters and when a player puts counters on a permanent.
+- 2016-09-20 (wotc): If +1/+1 counters are put on more than one permanent you control at the same time, Animation Module's first ability triggers once for each of those permanents.
+- 2016-09-20 (wotc): You can pay {1} only once each time Animation Module's first ability resolves. You can't pay more to create extra Servo tokens.

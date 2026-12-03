@@ -1,0 +1,10 @@
+name: Angel of Suffering
+oracle_id: 92380c57-0a92-48eb-b562-2be149b5792a
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Nightmare Angel
+power/toughness: 5/3
+oracle_text:
+  Flying
+  If damage would be dealt to you, prevent that damage and mill twice that many cards.
+keywords: Flying, Mill

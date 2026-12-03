@@ -1,0 +1,14 @@
+(card "Murmuration"
+  (oracle-id "84e7be36-b8cd-4111-a91b-3628f421d5d5")
+  (cost {4}{W})
+  (types enchantment)
+  ; Birds you control get +1/+1 and have vigilance.
+  (static
+    (affect (permanents (and (subtype bird) (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword vigilance))))
+  ; At the beginning of your end step, for each spell you've cast this turn, create a 1/2 blue Bird creature token with flying named Storm Crow.
+  (triggered (step-begins end :of you)
+    (let n (this-turn (casts _ any :by you)))
+    (create-tokens n
+      (token "Storm Crow" (types creature) (subtypes bird) (colors blue) (pt 1 2) (keyword flying)))))

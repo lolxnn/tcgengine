@@ -1,0 +1,5 @@
+name: Norn's Decree
+oracle_id: 92c43ee1-0f7d-4993-8d3a-689cc87d7480
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): A player is poisoned if that player has one or more poison counters.

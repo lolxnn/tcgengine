@@ -1,0 +1,20 @@
+(card "Baron Bertram Graywater"
+  (oracle-id "e25b516c-bf95-42bc-8b1e-04617a3d28df")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire noble)
+  (pt 3 4)
+  ; Whenever one or more tokens you control enter, create a 1/1 black Vampire Rogue creature token with lifelink. This ability triggers only once each turn.
+  (triggered (one-or-more (enters _ (and token (controlled-by you)))) :once-each-turn
+    (create-tokens 1
+      (token "Vampire Rogue"
+        (types creature)
+        (subtypes vampire rogue)
+        (colors black)
+        (pt 1 1)
+        (keyword lifelink))))
+  ; {1}{B}, Sacrifice another creature or artifact: Draw a card.
+  (activated (cost {1}{B}
+      (sacrifice _ (permanents (and (or artifact creature) other (controlled-by you)))))
+    (draw you 1)))

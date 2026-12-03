@@ -1,0 +1,6 @@
+name: Atla Palani, Nest Tender
+oracle_id: b56cebe0-3752-4ce5-afbd-911543784015
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): If Atla Palani dies at the same time as one or more Eggs you control, its last ability triggers for each of those Eggs.
+- 2019-08-23 (wotc): If there are no creature cards in your library as Atla Palani's last ability resolves, you reveal your library then put it back in a random order.

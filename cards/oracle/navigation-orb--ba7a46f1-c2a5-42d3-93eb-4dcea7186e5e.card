@@ -1,0 +1,13 @@
+(card "Navigation Orb"
+  (oracle-id "ba7a46f1-c2a5-42d3-93eb-4dcea7186e5e")
+  (cost {3})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+    (search cs you library (or (and land (supertype basic)) (subtype gate)) 2)
+    (reveal cs)
+    (choose b cs :by you)
+    (together
+      (move b :to battlefield :tapped)
+      (move (objects library (and (is cs) (not (is b)))) :to hand))
+    (shuffle you)))

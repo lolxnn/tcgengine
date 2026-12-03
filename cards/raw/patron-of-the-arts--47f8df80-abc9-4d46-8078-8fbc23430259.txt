@@ -1,0 +1,9 @@
+name: Patron of the Arts
+oracle_id: 47f8df80-abc9-4d46-8078-8fbc23430259
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dragon Noble
+power/toughness: 3/1
+oracle_text:
+  When this creature enters or dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

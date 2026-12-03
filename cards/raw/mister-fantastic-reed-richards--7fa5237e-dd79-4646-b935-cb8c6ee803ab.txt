@@ -1,0 +1,10 @@
+name: Mister Fantastic, Reed Richards
+oracle_id: 7fa5237e-dd79-4646-b935-cb8c6ee803ab
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Creature — Human Scientist Hero
+power/toughness: 2/4
+oracle_text:
+  Reach
+  Whenever one or more tokens you control enter, you may draw a card.
+keywords: Reach

@@ -1,0 +1,10 @@
+(card "Peek"
+  (oracle-id "873abbf4-c9b5-4b8f-8cd0-613cf3b9b1d5")
+  (cost {U})
+  (types instant)
+  ; Look at target player's hand.
+  ; Draw a card.
+  (spell
+    (target p (players))
+    (look-at you (cards-in p hand))
+    (draw you 1)))

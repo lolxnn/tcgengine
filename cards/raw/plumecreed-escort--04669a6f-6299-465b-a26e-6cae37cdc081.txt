@@ -1,0 +1,11 @@
+name: Plumecreed Escort
+oracle_id: 04669a6f-6299-465b-a26e-6cae37cdc081
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Bird Scout
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  When this creature enters, target creature you control gains hexproof until end of turn.
+keywords: Flying, Flash

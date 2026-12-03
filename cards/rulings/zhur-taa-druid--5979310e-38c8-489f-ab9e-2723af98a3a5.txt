@@ -1,0 +1,7 @@
+name: Zhur-Taa Druid
+oracle_id: 5979310e-38c8-489f-ab9e-2723af98a3a5
+source: Scryfall rulings API
+
+- 2013-04-15 (wotc): If you tap Zhur-Taa Druid for mana during the process of casting a spell or activating an ability, its triggered ability will resolve before that spell or ability.
+- 2013-04-15 (wotc): Zhur-Taa Druid’s last ability doesn’t trigger if it becomes tapped for any other reason. However, if Zhur-Taa Druid gains another mana ability that requires you tap it, its ability will trigger.
+- 2013-04-15 (wotc): Zhur-Taa Druid’s last ability isn’t a mana ability. It uses the stack and can be responded to.

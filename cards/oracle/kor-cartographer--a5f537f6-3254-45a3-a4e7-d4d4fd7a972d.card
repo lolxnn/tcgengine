@@ -1,0 +1,12 @@
+(card "Kor Cartographer"
+  (oracle-id "a5f537f6-3254-45a3-a4e7-d4d4fd7a972d")
+  (cost {3}{W})
+  (types creature)
+  (subtypes kor scout)
+  (pt 2 2)
+  ; When this creature enters, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (subtype plains) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

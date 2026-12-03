@@ -1,0 +1,10 @@
+name: Assault Suit
+oracle_id: c3b6e114-7bc8-4890-97d9-edbeea1f425f
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.
+  At the beginning of each opponent's upkeep, you may have that player gain control of equipped creature until end of turn. If you do, untap it.
+  Equip {3}
+keywords: Equip

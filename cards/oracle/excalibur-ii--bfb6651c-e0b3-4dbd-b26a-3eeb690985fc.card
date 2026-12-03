@@ -1,0 +1,14 @@
+(card "Excalibur II"
+  (oracle-id "bfb6651c-e0b3-4dbd-b26a-3eeb690985fc")
+  (cost {1})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever you gain life, put a charge counter on Excalibur II.
+  (triggered (gains-life you) (put-counters this charge 1))
+  ; Equipped creature gets +1/+1 for each charge counter on Excalibur II.
+  (static (affect (enchanted) (modify-pt (counters this charge) (counters this charge))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

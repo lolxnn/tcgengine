@@ -1,0 +1,8 @@
+name: Within Range
+oracle_id: cc8c1e21-4540-4e74-a513-eb6c17372de1
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create two 1/1 red Warrior creature tokens.
+  Whenever you attack, each opponent loses life equal to the number of creatures attacking them.

@@ -1,0 +1,10 @@
+(card "Tectonic Edge"
+  (oracle-id "4927150d-7ff6-4232-b20e-d2ea245ac710")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Destroy target nonbasic land. Activate only if an opponent controls four or more lands.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    :if (some-player q (opponents) (>= (count (permanents (and land (controlled-by q)))) 4))
+    (target t (permanents (and land (not (supertype basic)))))
+    (destroy t)))

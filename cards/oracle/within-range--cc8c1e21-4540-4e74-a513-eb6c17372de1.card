@@ -1,0 +1,15 @@
+(card "Within Range"
+  (oracle-id "cc8c1e21-4540-4e74-a513-eb6c17372de1")
+  (cost {3}{B})
+  (types enchantment)
+  ; When this enchantment enters, create two 1/1 red Warrior creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2 (token "Warrior" (types creature) (subtypes warrior) (colors red) (pt 1 1))))
+  ; Whenever you attack, each opponent loses life equal to the number of creatures attacking them.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (together
+      (for-each p (opponents)
+        (lose-life p
+          (sum-over a (permanents (and creature attacking))
+            (* (- 1 (count (except p (defending-player a))))
+              (- 1 (count (permanents (is (attack-target a))))))))))))

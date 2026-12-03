@@ -1,0 +1,8 @@
+name: Entrapment Maneuver
+oracle_id: 2244bef9-1e4e-44ed-9b27-810f04f9e611
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): An "attacking creature" is one that has been declared as an attacker or put onto the battlefield attacking during this combat. Unless that creature leaves combat, it continues to be an attacking creature through the end of combat step, even if the player it was attacking has left the game or the planeswalker it was attacking has left combat.
+- 2016-11-08 (wotc): Entrapment Maneuver doesn't target the creature to be sacrificed. The target player chooses one as it resolves. No player may take any other actions between the target player choosing the creature and you creating Soldier tokens.
+- 2016-11-08 (wotc): If you cast Entrapment Maneuver after combat damage has been dealt, only creatures that survived combat can be sacrificed.
+- 2016-11-08 (wotc): To determine how many Soldier tokens are created, use the toughness of the sacrificed creature as it last existed on the battlefield.

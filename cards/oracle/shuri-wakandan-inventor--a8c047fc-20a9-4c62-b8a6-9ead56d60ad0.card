@@ -1,0 +1,14 @@
+(card "Shuri, Wakandan Inventor"
+  (oracle-id "a8c047fc-20a9-4c62-b8a6-9ead56d60ad0")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer hero)
+  (pt 2 1)
+  ; Artifact spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell artifact (controlled-by you)) 1))
+  ; {1}, {T}: Target artifact you control becomes a copy of a second target artifact you control until end of turn, except it isn't legendary. Activate only as a sorcery.
+  (activated (cost {1} (tap)) :sorcery
+    (target a (permanents (and artifact (controlled-by you))))
+    (target b (permanents (and artifact (controlled-by you))) :other-than a)
+    (effect :end-of-turn (affect a (copy-of b :except (remove-supertypes legendary))))))

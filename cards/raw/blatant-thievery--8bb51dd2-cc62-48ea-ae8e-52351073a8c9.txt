@@ -1,0 +1,7 @@
+name: Blatant Thievery
+oracle_id: 8bb51dd2-cc62-48ea-ae8e-52351073a8c9
+layout: normal
+mana_cost: {4}{U}{U}{U}
+type_line: Sorcery
+oracle_text:
+  For each opponent, gain control of target permanent that player controls.

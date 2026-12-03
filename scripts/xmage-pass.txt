@@ -214,6 +214,7 @@ abilities/keywords/TransformTest.java::testTransformCopy
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndyingWrath
 abilities/keywords/UndyingTest.java::testUndyingCreatureReturnsUnderOwnersControl
+abilities/keywords/UndyingTest.java::testUndyingEvil
 abilities/keywords/UndyingTest.java::testUndyingMikaeusAndTatterkite
 abilities/keywords/UndyingTest.java::testUndyingMikaeusAndTatterkiteSacrifice
 abilities/keywords/UndyingTest.java::testUndyingMikaeusTheUnhallowed
@@ -397,6 +398,8 @@ control/ExchangeControlTest.java::testOneTargetBecomesIllegal2
 control/ExchangeControlTest.java::testSimpleExchange
 control/ExileAndReturnUnderYourControlTest.java::testPermanentControlEffect
 control/ExileAndReturnUnderYourControlTest.java::testVillainousWealthExilesSylvanLibrary
+control/GainControlDiedCastAgainTest.java::testBoostEffectsWorkForController
+control/GainControlDiedCastAgainTest.java::testBoostEffectsWorksForControllerOfElesh
 control/GontiLordOfLuxuryEffectTest.java::testCanBeCastAgainCyclonicRift
 control/GontiLordOfLuxuryEffectTest.java::testCanBeCastLaterWithFlashBack
 control/ItThatBetraysTest.java::testExileItThatBetraysEffect
@@ -567,6 +570,7 @@ replacement/LeylineOfTheVoidTest.java::testMorbidAbility
 replacement/LeylineOfTheVoidTest.java::testMorbidAbilityWithAwakeningZoneTokens
 replacement/MistcutterHydraTest.java::testApocalypseHydraNormal3Counters
 replacement/MistcutterHydraTest.java::testHydraNormal3Counters
+replacement/MistcutterHydraTest.java::testHydraReturnsAfterCounterWithZeroCounters
 replacement/MistcutterHydraTest.java::testHydraReturnsWithZeroCounters
 replacement/PanharmoniconTest.java::testAddsTrigger
 replacement/PanharmoniconTest.java::testDoesntAddLandsTriggers
@@ -613,6 +617,7 @@ replacement/prevent/DolmenGateTest.java::testDontPreventForBlockingCreature
 replacement/prevent/DolmenGateTest.java::testPreventForAttackingCreature
 replacement/prevent/MalignusNoPreventDamageTest.java::testBlockAnotherWithProRed
 replacement/prevent/TheMindskinnerTest.java::testPreventionAndMill
+requirement/AttackRequirementTest.java::testAttackRequirementGoblinRabblemaster
 requirement/AttackRequirementTest.java::testSimpleAttackRequirement
 requirement/AttackRequirementTest.java::testSimpleAttackRequirementBerserkersofBloodRidge
 requirement/AttackRequirementTest.java::test_SpecificDefender
@@ -625,6 +630,7 @@ restriction/MeddlingMageTest.java::testMeddlingMageDefaultScenario
 restriction/ReflectorMageTest.java::testReflectorMageAllowsOwnerToCastCreatureReturnedOnSameTurn
 restriction/ReflectorMageTest.java::testReflectorMageRestrictionEffect
 rules/AttachmentTest.java::testAuraMoveFromGraveyardWithNoAttachableObject
+rules/AttachmentTest.java::testAuraMoveFromHandWithNoAttachableObject
 rules/AttachmentTest.java::testCastAuraIllegalTarget
 rules/CantBeTargetTest.java::testVinesofVastwood
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityCantTriggerSameTurn
@@ -688,6 +694,7 @@ single/avr/GiselaBladeOfGoldnightTest.java::test_DamageToPlayer_UnpreventableWit
 single/bfz/UginsInsightTest.java::test_greatest_0
 single/blb/EarlyWinterTest.java::test_ExileEnchantment
 single/blb/EarlyWinterTest.java::test_ExileEnchantment_CheckControlled
+single/blb/EarlyWinterTest.java::test_ExileEnchantment_WorksOnShroud
 single/blb/SalvationSwanTest.java::test_Simple
 single/blb/StarseerMentorTest.java::test_LifeGain_Trigger
 single/blb/StarseerMentorTest.java::test_LifeLost_Trigger
@@ -817,6 +824,9 @@ single/eve/HotheadedGiantTest.java::testSpell
 single/eve/SoulReapTest.java::testNoSpell
 single/eve/SoulReapTest.java::testSpell
 single/fic/FandanielTelophoroiAscianTest.java::testNoSacrifice
+single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_0
+single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_1
+single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_2
 single/fin/SorceresssSchemesTest.java::test_auto_target_in_graveyard
 single/frc/JhoiraWeatherlightCorsairTest.java::test_Attack_RevealsUntilHistoricPermanent
 single/frc/JhoiraWeatherlightCorsairTest.java::test_EmptyLibrary
@@ -894,6 +904,10 @@ single/ktk/MeanderingTowershellTest.java::test_Simple
 single/ktk/MeanderingTowershellTest.java::test_TimeStop
 single/ktk/RakshasaVizierTest.java::test_CardsExiledFromGraveyard_ThatManyCounters
 single/ktk/RakshasaVizierTest.java::test_CardsExiledFromOpponentGraveyard_NoTrigger
+single/lci/DeeprootPilgrimageTest.java::test_batch_tapped
+single/lci/DeeprootPilgrimageTest.java::test_not_triggering_on_non_merfolk
+single/lci/DeeprootPilgrimageTest.java::test_not_triggering_on_opp_merfolks
+single/lci/DeeprootPilgrimageTest.java::test_triggering_on_attack
 single/lci/StarvingRevenantTest.java::surveil_both_graveyard
 single/lci/StarvingRevenantTest.java::surveil_both_on_top
 single/lci/StarvingRevenantTest.java::surveil_one_on_top
@@ -914,6 +928,8 @@ single/lrw/HostilityTest.java::testOpponentSpellDamage
 single/lrw/HostilityTest.java::testSpellDamage
 single/lrw/MulldrifterTest.java::testMulldrifterFlickered
 single/ltc/TauntFromTheRampartTest.java::testBlock
+single/ltr/FriendlyRivalryTest.java::test_target_both
+single/ltr/FriendlyRivalryTest.java::test_target_single
 single/ltr/GandalfTheWhiteTest.java::test_ArtifactDiesButNotCauseTrigger_NoAdditionalTrigger
 single/ltr/SavvyTraderTest.java::test_Play_Baneslayer
 single/ltr/SavvyTraderTest.java::test_Play_Swamp
@@ -1319,6 +1335,7 @@ single/ulg/NoMercyTest.java::testDamageTrigger
 single/usg/PlanarVoidTest.java::doesntTriggerForItself
 single/usg/PlanarVoidTest.java::triggersForOthers
 single/war/KioraTest.java::kioraUntapLand
+single/war/ObNixilisTheHateTwistedTest.java::testNixilis
 single/who/TraverseEternityTest.java::test_greatest_3
 single/who/WeepingAngelTests.java::testCreatureTypeRegain
 single/woe/AshPartyCrasherTest.java::celebrationBearThenItself
@@ -1365,6 +1382,8 @@ triggers/BonecladNecromancerTest.java::testBonecladNecromancerCanExileCreaturesF
 triggers/BonecladNecromancerTest.java::testBonecladNecromancerCanExileCreaturesFromOwnGraveyard
 triggers/BonecladNecromancerTest.java::testBonecladNecromancerCantExileNonCreatures
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_CastFromGraveyard
+triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_DuringYourTurn
+triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_Filter_CreatureCards
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_OpponentGraveyard_NoTrigger
 triggers/CardsLeaveGraveyardTriggeredAbilityTest.java::test_TwoCardsReturnToHand_OneTrigger
 triggers/DayOfTheDragonsTest.java::TestTokensAreCreated
@@ -1399,6 +1418,7 @@ triggers/OblivionRingTest.java::testWithOblivionRingExile
 triggers/OneOrMoreCardsGoToGraveyardTest.java::TestCrawlingSensation
 triggers/PollutedBondsTest.java::PollutedBondsOwnLand
 triggers/PollutedBondsTest.java::PollutedBondsSimple
+triggers/ReturnToBattlefieldEffectsTest.java::testReturnAttachedToBattlefield
 triggers/SoulWardenTest.java::testDisabledEffectOnChangeZone
 triggers/SpellCastTriggerTest.java::testMonasteryMentor
 triggers/SpellCastTriggerTest.java::testSunscorchRegent

@@ -1,0 +1,10 @@
+name: Obelisk of Urd
+oracle_id: e2ef3a24-9e78-47fc-9192-049aa0ddb7a0
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  As this artifact enters, choose a creature type.
+  Creatures you control of the chosen type get +2/+2.
+keywords: Convoke

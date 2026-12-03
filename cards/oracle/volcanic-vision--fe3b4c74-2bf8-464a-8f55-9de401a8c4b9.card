@@ -1,0 +1,12 @@
+(card "Volcanic Vision"
+  (oracle-id "fe3b4c74-2bf8-464a-8f55-9de401a8c4b9")
+  (cost {5}{R}{R})
+  (types sorcery)
+  ; Return target instant or sorcery card from your graveyard to your hand. Volcanic Vision deals damage equal to that card's mana value to each creature your opponents control. Exile Volcanic Vision.
+  (spell
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (let n (mana-value t))
+    (move t :to hand)
+    (together
+      (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this n c)))
+    (exile this)))

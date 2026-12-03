@@ -1,0 +1,6 @@
+name: Old Stickfingers
+oracle_id: 1d85eec2-80db-466c-bd48-d2a12866e8bd
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): The ability that defines the power and toughness of Old Stickfingers functions in all zones, not only while Old Stickfingers is on the battlefield. While Old Stickfingers is in a graveyard, the ability will count Old Stickfingers itself, presumably using a single, withered stickfinger.
+- 2021-09-24 (wotc): The triggered ability will resolve before Old Stickfingers does. If Old Stickfingers is countered in response to its own triggered ability, you will still follow all the instructions of the triggered ability, using the chosen value of X.

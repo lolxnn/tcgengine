@@ -1,0 +1,12 @@
+(card "Destroy Evil"
+  (oracle-id "b75e667a-1ceb-445a-acf4-ae1fd2dae9e7")
+  (cost {1}{W})
+  (types instant)
+  ; Choose one —
+  ; • Destroy target creature with toughness 4 or greater.
+  ; • Destroy target enchantment.
+  (spell
+    (choose-one (mode (target t (permanents (and creature (toughness >= 4)))) (destroy t))
+      (mode
+        (target t (permanents enchantment))
+        (destroy t)))))

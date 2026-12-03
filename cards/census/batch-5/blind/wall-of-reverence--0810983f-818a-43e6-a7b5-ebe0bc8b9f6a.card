@@ -1,0 +1,13 @@
+(card "Wall of Reverence"
+  (oracle-id "0810983f-818a-43e6-a7b5-ebe0bc8b9f6a")
+  (cost {3}{W})
+  (types creature)
+  (subtypes spirit wall)
+  (pt 1 6)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying)
+  ; At the beginning of your end step, you may gain life equal to the power of target creature you control.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (may :by you (gain-life you (power t)))))

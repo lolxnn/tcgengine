@@ -1,0 +1,17 @@
+(card "Shield of the Oversoul"
+  (oracle-id "9b598025-80a3-4144-be9a-863165161594")
+  (cost {2}{G/W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; As long as enchanted creature is green, it gets +1/+1 and has indestructible. (Damage and effects that say "destroy" don't destroy it. If its toughness is 0 or less, it still dies.)
+  (static
+    (affect (permanents (and (is (enchanted)) (color green)))
+      (modify-pt 1 1)
+      (add-ability (keyword indestructible))))
+  ; As long as enchanted creature is white, it gets +1/+1 and has flying.
+  (static
+    (affect (permanents (and (is (enchanted)) (color white)))
+      (modify-pt 1 1)
+      (add-ability (keyword flying)))))

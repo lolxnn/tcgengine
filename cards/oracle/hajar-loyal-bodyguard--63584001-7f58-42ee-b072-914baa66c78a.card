@@ -1,0 +1,13 @@
+(card "Hajar, Loyal Bodyguard"
+  (oracle-id "63584001-7f58-42ee-b072-914baa66c78a")
+  (cost {R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Sacrifice Hajar: Legendary creatures you control get +1/+0 and gain indestructible until end of turn.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (supertype legendary) (controlled-by you)))
+        (modify-pt 1 0)
+        (add-ability (keyword indestructible))))))

@@ -1,0 +1,8 @@
+(card "Nyx-Fleece Ram"
+  (oracle-id "5a20113c-7ea8-4edf-af9f-148ccd326a88")
+  (cost {1}{W})
+  (types enchantment creature)
+  (subtypes sheep)
+  (pt 0 5)
+  ; At the beginning of your upkeep, you gain 1 life.
+  (triggered (step-begins upkeep :of you) (gain-life you 1)))

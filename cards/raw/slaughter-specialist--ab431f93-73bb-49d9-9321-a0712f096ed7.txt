@@ -1,0 +1,9 @@
+name: Slaughter Specialist
+oracle_id: ab431f93-73bb-49d9-9321-a0712f096ed7
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Warrior
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, each opponent creates a 1/1 white Human creature token.
+  Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature.

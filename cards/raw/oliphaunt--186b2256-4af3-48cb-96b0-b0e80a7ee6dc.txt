@@ -1,0 +1,11 @@
+name: Oliphaunt
+oracle_id: 186b2256-4af3-48cb-96b0-b0e80a7ee6dc
+layout: normal
+mana_cost: {5}{R}
+type_line: Creature — Elephant
+power/toughness: 6/4
+oracle_text:
+  Trample
+  Whenever this creature attacks, another target creature you control gets +2/+0 and gains trample until end of turn.
+  Mountaincycling {1} ({1}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Trample, Typecycling, Cycling

@@ -1,0 +1,5 @@
+name: Staff of Titania
+oracle_id: f99f4b52-21ae-47a2-8ae6-b0aa7386723a
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Forest is a land subtype. Dryad is a creature subtype. If an effect causes the token to have a different land subtype, that won't affect its creature subtypes (or color), and vice versa.

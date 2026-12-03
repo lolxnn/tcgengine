@@ -1,0 +1,9 @@
+name: Drag to the Roots
+oracle_id: ef4c478c-7019-4ec0-8edf-2a3078a8e97a
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Instant
+oracle_text:
+  Delirium — This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard.
+  Destroy target nonland permanent.
+keywords: Delirium

@@ -1,0 +1,8 @@
+name: Animation Module
+oracle_id: af42079b-a3c0-448c-9bb2-b915252e87a9
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Whenever one or more +1/+1 counters are put on a permanent you control, you may pay {1}. If you do, create a 1/1 colorless Servo artifact creature token.
+  {3}, {T}: Choose a counter on target permanent or player. Give that permanent or player another counter of that kind.

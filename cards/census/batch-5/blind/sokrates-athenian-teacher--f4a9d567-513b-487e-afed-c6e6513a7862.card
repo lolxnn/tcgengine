@@ -1,0 +1,22 @@
+(card "Sokrates, Athenian Teacher"
+  (oracle-id "f4a9d567-513b-487e-afed-c6e6513a7862")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; Sokrates has hexproof as long as it's untapped.
+  (static :if (holds this untapped) (affect this (add-ability (keyword hexproof))))
+  ; Sokratic Dialogue — {T}: Until end of turn, target creature gains "If this creature would deal combat damage to a player, prevent that damage. This creature's controller and that player each draw half that many cards, rounded down."
+  ; ("That many" is the damage that would have been dealt, prevented or not: ruling, 615.12.)
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t
+        (add-ability (static
+            (prevent (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
+              :then (together
+                (draw (controller-of this) (/ n 2))
+                (draw p (/ n 2))))))))))

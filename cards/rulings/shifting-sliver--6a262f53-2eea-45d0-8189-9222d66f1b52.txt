@@ -1,0 +1,6 @@
+name: Shifting Sliver
+oracle_id: 6a262f53-2eea-45d0-8189-9222d66f1b52
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like flying, having more than one instance of the ability doesn’t provide any additional benefit.
+- 2013-07-01 (wotc): If the creature type of a Sliver changes so it’s no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures.

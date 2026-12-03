@@ -1,0 +1,8 @@
+name: Shay Cormac
+oracle_id: 95892392-2ed3-4c1a-bbaa-4083f526769c
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): Because damage remains marked on a creature until damage is removed as the turn ends, damage previously dealt to a creature with indestructible may cause it to be destroyed if Shay Cormac’s first ability resolves later during that turn. This is notably not the case with protection, as protection prevents damage.
+- 2024-07-05 (wotc): If a permanent enters the battlefield under an opponent’s control with hexproof, indestructible, protection, shroud, and/or ward after Shay Cormac’s first ability resolves, it won’t lose that ability until you activate Shay Cormac’s first ability again. The same is true if an opponent’s permanent gains one of those abilities after Shay Cormac’s first ability resolves.
+- 2024-07-05 (wotc): Shay Cormac’s last ability looks for any bounty counter on a creature, not just one from that Shay Cormac. For example, if players A and B each control a Shay Cormac and player A has put a bounty counter on player C’s creature, both players A and B will put two +1/+1 counters on their respective Shay Cormacs when that creature dies.
+- 2024-07-05 (wotc): Shay Cormac’s second ability resolves before the spell or ability that caused it to trigger. It resolves even if that spell or ability is countered.

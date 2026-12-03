@@ -1,0 +1,8 @@
+name: Diffusion Sliver
+oracle_id: 458ca9f4-4622-48e1-9ca1-6a8117188973
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like indestructible and the ability granted by Belligerent Sliver, having more than one instance of the ability doesn’t provide any additional benefit.
+- 2014-07-18 (wotc): If you change the creature type of a Sliver you control so it’s no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures you control.
+- 2014-07-18 (wotc): Slivers in this set affect only Sliver creatures you control. They don’t grant bonuses to your opponents’ Slivers. This is the same way Slivers from the Magic 2014 core set worked, while Slivers in earlier sets granted bonuses to all Slivers.
+- 2014-07-18 (wotc): The granted ability applies to any spell (including Aura spells), activated ability, or triggered ability that’s controlled by an opponent that targets a Sliver you control.

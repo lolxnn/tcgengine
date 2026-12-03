@@ -1,0 +1,8 @@
+name: Ajani's Chosen
+oracle_id: 9c77eb0a-543a-41db-ba1f-aa0163837ae0
+source: Scryfall rulings API
+
+- 2013-07-01 (wotc): If you cast an Aura targeting an opponent or a permanent controlled by an opponent, you control that Aura when it enters the battlefield. The ability of Ajani's Chosen will trigger.
+- 2013-07-01 (wotc): The ability doesn't trigger until the enchantment enters the battlefield. This means that, for example, you can't cast an Aura with enchant creature if there are no legal targets available, hoping to enchant the Cat token. Ajani's Chosen itself, however, may be a legal target for the Aura.
+- 2013-07-01 (wotc): You may attach the Aura to the Cat token only if the Aura and the token are both on the battlefield when the triggered ability resolves. If the Aura leaves the battlefield before the ability resolves, it won't become attached to the token. If the token leaves the battlefield before the ability resolves, the Aura won't become attached to that token.
+- 2013-07-01 (wotc): You may attach the Aura to the token only if it can legally enchant that token. For example, if the enchantment that entered the battlefield is an Aura with "enchant land," it won't become attached to that token.

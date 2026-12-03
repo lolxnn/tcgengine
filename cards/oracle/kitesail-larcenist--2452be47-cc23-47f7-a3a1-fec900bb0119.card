@@ -1,0 +1,20 @@
+(card "Kitesail Larcenist"
+  (oracle-id "2452be47-cc23-47f7-a3a1-fec900bb0119")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 3)
+  ; Flying, ward {1}
+  (keyword flying)
+  (keyword ward {1})
+  ; When this creature enters, for each player, choose up to one other target artifact or creature that player controls. For as long as this creature remains on the battlefield, the chosen permanents become Treasure artifacts with "{T}, Sacrifice this artifact: Add one mana of any color" and lose all other abilities.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and (or artifact creature) other))
+      :up-to (count (players))
+      :one-each controller)
+    (effect (:while (holds this (in-zone battlefield)))
+      (affect ts (set-types artifact)
+        (set-subtypes treasure)
+        (lose-all-abilities)
+        (add-ability (activated (cost (tap) (sacrifice _ (permanents (is this))))
+            (add-mana you (one-of W U B R G))))))))

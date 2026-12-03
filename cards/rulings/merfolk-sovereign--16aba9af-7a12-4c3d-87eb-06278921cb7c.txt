@@ -1,0 +1,5 @@
+name: Merfolk Sovereign
+oracle_id: 16aba9af-7a12-4c3d-87eb-06278921cb7c
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): To have any effect, Merfolk Sovereign's activated ability must be activated before the declare blockers step begins. Once a Merfolk has become blocked, activating Merfolk Sovereign's ability won't change that.

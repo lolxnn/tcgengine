@@ -1,0 +1,5 @@
+name: Shaman of the Pack
+oracle_id: 39c7d2cc-4fd1-4f1a-be1a-a6ae56d2356d
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Count the number of Elves you control as Shaman of the Pack’s ability resolves, including Shaman of the Pack if it’s still on the battlefield, to determine how much life is lost.

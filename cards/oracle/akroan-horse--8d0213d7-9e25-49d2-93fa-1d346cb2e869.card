@@ -1,0 +1,19 @@
+(card "Akroan Horse"
+  (oracle-id "8d0213d7-9e25-49d2-93fa-1d346cb2e869")
+  (cost {4})
+  (types artifact creature)
+  (subtypes horse)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; When this creature enters, an opponent gains control of it.
+  (triggered (enters _ (is this))
+    (choose-player p (opponents) :by you)
+    (effect :forever (affect this (control p))))
+  ; At the beginning of your upkeep, each opponent creates a 1/1 white Soldier creature token.
+  (triggered (step-begins upkeep :of you)
+    (together
+      (for-each p (opponents)
+        (create-tokens 1
+          (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1))
+          :under p)))))

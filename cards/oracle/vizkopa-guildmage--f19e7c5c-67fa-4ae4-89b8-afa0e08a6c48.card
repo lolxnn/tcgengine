@@ -1,0 +1,15 @@
+(card "Vizkopa Guildmage"
+  (oracle-id "f19e7c5c-67fa-4ae4-89b8-afa0e08a6c48")
+  (cost {W}{B})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; {1}{W}{B}: Target creature gains lifelink until end of turn.
+  (activated (cost {1}{W}{B})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword lifelink)))))
+  ; {1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life.
+  (activated (cost {1}{W}{B})
+    (delayed (gains-life you :amount n)
+      :this-turn
+      (together (for-each p (opponents) (lose-life p n))))))

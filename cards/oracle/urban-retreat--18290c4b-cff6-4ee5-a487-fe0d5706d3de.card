@@ -1,0 +1,11 @@
+(card "Urban Retreat"
+  (oracle-id "18290c4b-cff6-4ee5-a487-fe0d5706d3de")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G}, {W}, or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G W U)))
+  ; {2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.
+  (activated (cost {2} (return-to-hand _ (permanents (and creature tapped (controlled-by you)))))
+    :sorcery :zone hand
+    (move this :to battlefield)))

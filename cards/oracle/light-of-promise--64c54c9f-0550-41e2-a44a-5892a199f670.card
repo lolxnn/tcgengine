@@ -1,0 +1,11 @@
+(card "Light of Promise"
+  (oracle-id "64c54c9f-0550-41e2-a44a-5892a199f670")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has "Whenever you gain life, put that many +1/+1 counters on this creature."
+  (static
+    (affect (enchanted)
+      (add-ability (triggered (gains-life you :amount n) (put-counters this +1/+1 n))))))

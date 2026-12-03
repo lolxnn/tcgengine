@@ -1,0 +1,11 @@
+(card "Vraan, Executioner Thane"
+  (oracle-id "b2f2645f-5f74-456a-bd02-83169d8b8a7e")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian vampire)
+  (pt 2 2)
+  ; Whenever one or more other creatures you control die, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.
+  (triggered (one-or-more (dies _ (and creature other (controlled-by you)))) :once-each-turn
+    (together (for-each p (opponents) (lose-life p 2)))
+    (gain-life you 2)))

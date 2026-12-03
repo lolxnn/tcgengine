@@ -1,0 +1,16 @@
+(card "Witherbloom Charm"
+  (oracle-id "ee1db746-f5c1-4dce-82eb-24b273cc9507")
+  (cost {B}{G})
+  (types instant)
+  ; Choose one —
+  ; • You may sacrifice a permanent. If you do, draw two cards.
+  ; • You gain 5 life.
+  ; • Destroy target nonland permanent with mana value 2 or less.
+  (spell
+    (choose-one (mode
+        (as paid (pay (cost (sacrifice _ (permanents (controlled-by you)))) :by you :optional))
+        (if paid (draw you 2)))
+      (mode (gain-life you 5))
+      (mode
+        (target t (permanents (and (not land) (mana-value <= 2))))
+        (destroy t)))))

@@ -1,0 +1,9 @@
+name: Anti-Venom, Horrifying Healer
+oracle_id: 3c7bafe9-80cd-48d0-bcae-e7910c9fb83b
+layout: normal
+mana_cost: {W}{W}{W}{W}{W}
+type_line: Legendary Creature — Symbiote Hero
+power/toughness: 5/5
+oracle_text:
+  When Anti-Venom enters, if he was cast, return target creature card from your graveyard to the battlefield.
+  If damage would be dealt to Anti-Venom, prevent that damage and put that many +1/+1 counters on him.

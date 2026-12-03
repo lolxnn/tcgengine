@@ -1,0 +1,18 @@
+(card "Song of Freyalise"
+  (oracle-id "9fe1f3ef-2c30-4ccc-9a67-5349e98e2502")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I, II — Until your next turn, creatures you control gain "{T}: Add one mana of any color."
+  (chapter 1 2
+    (effect :until-your-next-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))
+  ; III — Put a +1/+1 counter on each creature you control. Those creatures gain vigilance, trample, and indestructible until end of turn.
+  (chapter 3 (let cs (permanents (and creature (controlled-by you))))
+    (for-each c cs (put-counters c +1/+1 1))
+    (effect :end-of-turn
+      (affect cs (add-ability (keyword vigilance))
+        (add-ability (keyword trample))
+        (add-ability (keyword indestructible))))))

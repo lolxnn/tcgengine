@@ -1,0 +1,9 @@
+name: Kopala, Warden of Waves
+oracle_id: 0237cccc-3161-4d91-8e69-e3d315dcb246
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Legendary Creature — Merfolk Wizard
+power/toughness: 2/2
+oracle_text:
+  Spells your opponents cast that target a Merfolk you control cost {2} more to cast.
+  Abilities your opponents activate that target a Merfolk you control cost {2} more to activate.

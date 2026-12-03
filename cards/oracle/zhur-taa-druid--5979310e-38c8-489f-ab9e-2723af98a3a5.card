@@ -1,0 +1,11 @@
+(card "Zhur-Taa Druid"
+  (oracle-id "5979310e-38c8-489f-ab9e-2723af98a3a5")
+  (cost {R}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Whenever you tap this creature for mana, it deals 1 damage to each opponent.
+  (triggered (becomes-tapped _ (is this) :for-mana :by (_ you))
+    (together (for-each p (opponents) (damage this 1 p)))))

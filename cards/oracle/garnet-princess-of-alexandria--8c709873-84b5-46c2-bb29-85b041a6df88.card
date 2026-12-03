@@ -1,0 +1,15 @@
+(card "Garnet, Princess of Alexandria"
+  (oracle-id "8c709873-84b5-46c2-bb29-85b041a6df88")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble cleric)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever Garnet attacks, you may remove a lore counter from each of any number of Sagas you control. Put a +1/+1 counter on Garnet for each lore counter removed this way.
+  (triggered (attacks _ (is this))
+    (let pool (permanents (and (subtype saga) (controlled-by you) (counters lore >= 1))))
+    (choose ss pool :by you :up-to (count pool))
+    (remove-counters ss lore 1)
+    (put-counters this +1/+1 (count ss))))

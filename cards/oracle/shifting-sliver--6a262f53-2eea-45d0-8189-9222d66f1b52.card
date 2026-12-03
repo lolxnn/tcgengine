@@ -1,0 +1,8 @@
+(card "Shifting Sliver"
+  (oracle-id "6a262f53-2eea-45d0-8189-9222d66f1b52")
+  (cost {3}{U})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Slivers can't be blocked except by Slivers.
+  (static (affect (permanents (subtype sliver)) (block-restriction (subtype sliver)))))

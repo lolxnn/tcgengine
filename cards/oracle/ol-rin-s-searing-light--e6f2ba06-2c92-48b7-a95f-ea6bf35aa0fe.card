@@ -1,0 +1,17 @@
+(card "Olórin's Searing Light"
+  (oracle-id "e6f2ba06-2c92-48b7-a95f-ea6bf35aa0fe")
+  (cost {2}{R}{W})
+  (types instant)
+  ; Each opponent exiles a creature with the greatest power among creatures that player controls.
+  ; Spell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Olórin's Searing Light deals damage to each opponent equal to the power of the creature they exiled.
+  (spell
+    (as ex
+      (for-each p (opponents)
+        (choose c
+          (permanents (and creature (controlled-by p)
+              (power >= (max-over q (permanents (and creature (controlled-by p))) (power q)))))
+          :by p)
+        (yield c)))
+    (exile ex)
+    (if (>= (count (cards-in you graveyard (or instant sorcery))) 2)
+      (together (for-each c ex (damage this (power c) (controller-of c)))))))

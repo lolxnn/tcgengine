@@ -1,0 +1,13 @@
+(card "Viridian Longbow"
+  (oracle-id "8b9119b0-9948-497f-aa92-2879d07bed1c")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has "{T}: This creature deals 1 damage to any target."
+  (static
+    (affect (enchanted)
+      (add-ability (activated (cost (tap)) (target t any-target) (damage this 1 t)))))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

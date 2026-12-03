@@ -1,0 +1,7 @@
+name: Copy Artifact
+oracle_id: 80bc56a9-40e0-48da-ae86-190e39c8a4a3
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  You may have this enchantment enter as a copy of any artifact on the battlefield, except it's an enchantment in addition to its other types.

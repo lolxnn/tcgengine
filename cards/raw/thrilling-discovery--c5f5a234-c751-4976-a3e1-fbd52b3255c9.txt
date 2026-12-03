@@ -1,0 +1,7 @@
+name: Thrilling Discovery
+oracle_id: c5f5a234-c751-4976-a3e1-fbd52b3255c9
+layout: normal
+mana_cost: {R}{W}
+type_line: Sorcery
+oracle_text:
+  You gain 2 life. Then you may discard two cards. If you do, draw three cards.

@@ -1,0 +1,10 @@
+name: Sword of Sinew and Steel
+oracle_id: ccab4509-f189-4610-9597-547e7f6b0775
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from black and from red.
+  Whenever equipped creature deals combat damage to a player, destroy up to one target planeswalker and up to one target artifact.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,11 @@
+name: Plundering Barbarian
+oracle_id: da2d27f7-cced-4118-bddc-41712e37e916
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Dwarf Barbarian
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, choose one —
+  • Smash the Chest — Destroy target artifact.
+  • Pry It Open — Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

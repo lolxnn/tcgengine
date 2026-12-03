@@ -1,0 +1,5 @@
+name: Sword of Sinew and Steel
+oracle_id: ccab4509-f189-4610-9597-547e7f6b0775
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Protection from a color means that the equipped creature can't be blocked by creatures of that color, can't be the target of spells of that color or abilities from sources of that color, can't be enchanted or equipped by Auras or Equipment of that color, and all damage that sources of that color would deal to it is prevented. Nothing other than these events is prevented or illegal.

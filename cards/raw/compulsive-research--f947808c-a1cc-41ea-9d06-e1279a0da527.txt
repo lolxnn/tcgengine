@@ -1,0 +1,7 @@
+name: Compulsive Research
+oracle_id: f947808c-a1cc-41ea-9d06-e1279a0da527
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Target player draws three cards. Then that player discards two cards unless they discard a land card.

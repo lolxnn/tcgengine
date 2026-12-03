@@ -1,0 +1,8 @@
+name: Scampering Surveyor
+oracle_id: 63c8f510-eba8-4f00-9f80-fbbc74801a4a
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Gnome
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, search your library for a basic land card or Cave card, put it onto the battlefield tapped, then shuffle.

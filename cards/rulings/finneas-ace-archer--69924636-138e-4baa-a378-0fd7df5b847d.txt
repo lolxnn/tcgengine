@@ -1,0 +1,5 @@
+name: Finneas, Ace Archer
+oracle_id: 69924636-138e-4baa-a378-0fd7df5b847d
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Players can't take actions in between the time you put counters on creatures with Finneas's last ability and the point at which that ability checks the total power of creatures you control. Notably, they can't try to reduce the total power of creatures you control by removing them from the battlefield or reducing their power directly.  

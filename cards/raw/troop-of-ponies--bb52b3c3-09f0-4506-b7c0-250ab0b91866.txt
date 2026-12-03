@@ -1,0 +1,8 @@
+name: Troop of Ponies
+oracle_id: bb52b3c3-09f0-4506-b7c0-250ab0b91866
+layout: normal
+mana_cost: {2}
+type_line: Creature — Horse
+power/toughness: 2/1
+oracle_text:
+  {2}, {T}, Sacrifice this creature: Search your library for up to two basic land cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle.

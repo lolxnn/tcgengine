@@ -1,0 +1,5 @@
+name: Tinybones Joins Up
+oracle_id: 3d2bd4f6-174d-411a-b930-9161aeefd33a
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): When Tinybones Joins Up’s first ability resolves, the next target player in turn order (or, if it’s a target player’s turn, that player) chooses a card in hand without revealing it, then each other target player in turn order (if any) does the same. All chosen cards are then discarded at the same time.

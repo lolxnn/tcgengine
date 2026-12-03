@@ -1,0 +1,12 @@
+(card "Big Game Hunter"
+  (oracle-id "ab55834f-c935-4773-89c6-bec9712284eb")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes human rebel assassin)
+  (pt 1 1)
+  ; When this creature enters, destroy target creature with power 4 or greater. It can't be regenerated.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (power >= 4))))
+    (destroy t :no-regenerate))
+  ; Madness {B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+  (keyword madness {B}))

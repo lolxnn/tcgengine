@@ -1,0 +1,10 @@
+name: Kalain, Reclusive Painter
+oracle_id: 4fca09ac-8134-43d9-a84b-686db5e2bf69
+layout: normal
+mana_cost: {B}{R}
+type_line: Legendary Creature — Human Elf Bard
+power/toughness: 1/2
+oracle_text:
+  When Kalain enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Other creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.
+keywords: Treasure

@@ -1,0 +1,9 @@
+name: Urban Retreat
+oracle_id: 18290c4b-cff6-4ee5-a487-fe0d5706d3de
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}, {W}, or {U}.
+  {2}, Return a tapped creature you control to its owner's hand: Put this card from your hand onto the battlefield. Activate only as a sorcery.

@@ -1,0 +1,21 @@
+(card "Kaya, Geist Hunter"
+  (oracle-id "e0edb2fc-2533-407c-85e5-4337f4233f05")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kaya)
+  (loyalty 3)
+  ; +1: Creatures you control gain deathtouch until end of turn. Put a +1/+1 counter on up to one target creature token you control.
+  (loyalty-ability +1
+    (target t (permanents (and creature token (controlled-by you))) :up-to 1)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword deathtouch))))
+    (for-each u t (put-counters u +1/+1 1)))
+  ; −2: Until end of turn, if one or more tokens would be created under your control, twice that many of those tokens are created instead.
+  (loyalty-ability -2
+    (effect :end-of-turn (replace (tokens-created you :amount n) (modify (amount (* 2 n))))))
+  ; −6: Exile all cards from all graveyards, then create a 1/1 white Spirit creature token with flying for each card exiled this way.
+  (loyalty-ability -6
+    (as e (exile (objects graveyard any)))
+    (create-tokens (count e)
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

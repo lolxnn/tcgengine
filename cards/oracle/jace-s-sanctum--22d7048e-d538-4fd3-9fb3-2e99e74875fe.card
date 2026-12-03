@@ -1,0 +1,8 @@
+(card "Jace's Sanctum"
+  (oracle-id "22d7048e-d538-4fd3-9fb3-2e99e74875fe")
+  (cost {3}{U})
+  (types enchantment)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
+  ; Whenever you cast an instant or sorcery spell, scry 1.
+  (triggered (casts _ (or instant sorcery) :by you) (scry you 1)))

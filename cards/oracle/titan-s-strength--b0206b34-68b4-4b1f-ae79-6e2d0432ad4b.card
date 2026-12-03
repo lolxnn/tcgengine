@@ -1,0 +1,9 @@
+(card "Titan's Strength"
+  (oracle-id "b0206b34-68b4-4b1f-ae79-6e2d0432ad4b")
+  (cost {R})
+  (types instant)
+  ; Target creature gets +3/+1 until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 1)))
+    (scry you 1)))

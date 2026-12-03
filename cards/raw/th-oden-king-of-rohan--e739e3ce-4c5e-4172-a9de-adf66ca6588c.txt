@@ -1,0 +1,8 @@
+name: Théoden, King of Rohan
+oracle_id: e739e3ce-4c5e-4172-a9de-adf66ca6588c
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/3
+oracle_text:
+  Whenever Théoden or another Human you control enters, target creature gains double strike until end of turn.

@@ -1,0 +1,6 @@
+name: Ajani, Caller of the Pride
+oracle_id: 1d5ff280-7f4d-4801-aefd-9b6e6b1f2818
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): The number of Cat tokens you put onto the battlefield is equal to your life total when the third ability resolves.
+- 2012-07-01 (wotc): You can activate the first ability without a target. You'll still put one loyalty counter on Ajani when you activate the ability.

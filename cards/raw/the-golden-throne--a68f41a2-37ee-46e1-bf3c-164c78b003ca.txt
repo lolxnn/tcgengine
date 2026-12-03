@@ -1,0 +1,9 @@
+name: The Golden Throne
+oracle_id: a68f41a2-37ee-46e1-bf3c-164c78b003ca
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact
+oracle_text:
+  Arcane Life-support — If you would lose the game, instead exile The Golden Throne and your life total becomes 1.
+  A Thousand Souls Die Every Day — {T}, Sacrifice a creature: Add three mana in any combination of colors.
+keywords: Arcane Life-support, A Thousand Souls Die Every Day

@@ -1,0 +1,16 @@
+(card "Abzan Charm"
+  (oracle-id "4137a22c-f793-4e27-a9b2-72740a6e2121")
+  (cost {W}{B}{G})
+  (types instant)
+  ; Choose one —
+  ; • Exile target creature with power 3 or greater.
+  ; • You draw two cards and you lose 2 life.
+  ; • Distribute two +1/+1 counters among one or two target creatures.
+  (spell
+    (choose-one (mode (target t (permanents (and creature (power >= 3)))) (exile t))
+      (mode
+        (draw you 2)
+        (lose-life you 2))
+      (mode
+        (target ts creature-permanent :up-to 2 :min 1 :divide 2)
+        (together (for-each t ts (put-counters t +1/+1 (share ts t))))))))

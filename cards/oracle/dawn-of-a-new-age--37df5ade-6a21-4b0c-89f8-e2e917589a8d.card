@@ -1,0 +1,16 @@
+(card "Dawn of a New Age"
+  (oracle-id "37df5ade-6a21-4b0c-89f8-e2e917589a8d")
+  (cost {1}{W})
+  (types enchantment)
+  ; This enchantment enters with a hope counter on it for each creature you control.
+  (static
+    (replace (enters _ (is this))
+      (modify (with-counters hope (count (permanents (and creature (controlled-by you))))))))
+  ; At the beginning of your end step, remove a hope counter from this enchantment. If you do, draw a card. Then if this enchantment has no hope counters on it, sacrifice it and you gain 4 life.
+  (triggered (step-begins end :of you)
+    (if (>= (counters this hope) 1)
+      (remove-counters this hope 1)
+      (draw you 1))
+    (if (= (counters this hope) 0)
+      (sacrifice this)
+      (gain-life you 4))))

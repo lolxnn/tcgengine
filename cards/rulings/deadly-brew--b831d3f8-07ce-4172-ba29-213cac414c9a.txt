@@ -1,0 +1,8 @@
+name: Deadly Brew
+oracle_id: b831d3f8-07ce-4172-ba29-213cac414c9a
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): First the active player chooses which creature or planeswalker they'll sacrifice, then each other player in turn order does the same, knowing choices made before their choice. Then all those permanents are sacrificed simultaneously.
+- 2021-04-16 (wotc): If you cast Deadly Brew and control any creatures or planeswalkers as it resolves, you must sacrifice one of them.
+- 2021-04-16 (wotc): You cannot return the same permanent card that you sacrificed.
+- 2021-04-16 (wotc): You choose which permanent card you're returning to your hand, if any, as Deadly Brew resolves, after permanents are sacrificed.

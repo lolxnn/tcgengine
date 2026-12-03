@@ -1,0 +1,7 @@
+name: Entrapment Maneuver
+oracle_id: 2244bef9-1e4e-44ed-9b27-810f04f9e611
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Target player sacrifices an attacking creature of their choice. You create X 1/1 white Soldier creature tokens, where X is that creature's toughness.

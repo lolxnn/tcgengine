@@ -1,0 +1,5 @@
+name: Thieving Varmint
+oracle_id: b9f3cf9f-24c7-43ed-9ba1-f4570df3d09e
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): You may spend the two mana added by the last ability on the same spell you don’t own or on two different spells you don’t own.

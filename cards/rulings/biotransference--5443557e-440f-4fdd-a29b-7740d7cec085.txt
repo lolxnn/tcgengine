@@ -1,0 +1,5 @@
+name: Biotransference
+oracle_id: 5443557e-440f-4fdd-a29b-7740d7cec085
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Replacement effects that modify artifacts as they enter the battlefield will apply after you apply Biotransference's effect. For example, if you control a Biotransference and there is an effect that says artifacts enter the battlefield tapped, creatures you control will enter the battlefield tapped.

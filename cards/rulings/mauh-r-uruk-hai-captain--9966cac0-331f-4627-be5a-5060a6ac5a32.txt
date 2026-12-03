@@ -1,0 +1,5 @@
+name: Mauhúr, Uruk-hai Captain
+oracle_id: 9966cac0-331f-4627-be5a-5060a6ac5a32
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Mauhúr's last ability applies to counters placed on Army tokens when you amass Orcs (or Zombies, or anything else.)

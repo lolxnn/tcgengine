@@ -1,0 +1,12 @@
+name: Ao, the Dawn Sky
+oracle_id: 697ac261-263b-4879-bf45-6d10d23312ae
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 5/4
+oracle_text:
+  Flying, vigilance
+  When Ao dies, choose one —
+  • Look at the top seven cards of your library. Put any number of nonland permanent cards with total mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+  • Put two +1/+1 counters on each permanent you control that's a creature or Vehicle.
+keywords: Flying, Vigilance

@@ -1,0 +1,11 @@
+name: Research Thief
+oracle_id: ba5055ce-6809-47a4-bee6-fb97a5b60f8a
+layout: normal
+mana_cost: {4}{U}
+type_line: Artifact Creature — Moonfolk Wizard
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Flying
+  Whenever an artifact creature you control deals combat damage to a player, draw a card.
+keywords: Flying, Flash

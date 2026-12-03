@@ -1,0 +1,12 @@
+(card "Braids, Cabal Minion"
+  (oracle-id "d85aa59b-c6aa-4b2f-885c-59d6e5e6e8b9")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human minion)
+  (pt 2 2)
+  ; At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of their choice.
+  (triggered (step-begins upkeep)
+    (choose c (permanents (and (or artifact creature land) (controlled-by (active-player))))
+      :by (active-player))
+    (sacrifice c)))

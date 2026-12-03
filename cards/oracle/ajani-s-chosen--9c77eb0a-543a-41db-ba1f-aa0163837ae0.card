@@ -1,0 +1,10 @@
+(card "Ajani's Chosen"
+  (oracle-id "9c77eb0a-543a-41db-ba1f-aa0163837ae0")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes cat soldier)
+  (pt 3 3)
+  ; Whenever an enchantment you control enters, create a 2/2 white Cat creature token. If that enchantment is an Aura, you may attach it to the token.
+  (triggered (enters x (and enchantment (controlled-by you)))
+    (as t (create-tokens 1 (token "Cat" (types creature) (subtypes cat) (colors white) (pt 2 2))))
+    (if (holds x (subtype aura)) (for-each k t (may :by you (attach x k))))))

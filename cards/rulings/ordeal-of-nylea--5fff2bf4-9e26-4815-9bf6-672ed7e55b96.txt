@@ -1,0 +1,6 @@
+name: Ordeal of Nylea
+oracle_id: 5fff2bf4-9e26-4815-9bf6-672ed7e55b96
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Ordeal of Nylea's last ability will trigger when you sacrifice it for any reason, not just when you sacrifice it because of the effect of its second ability.
+- 2024-11-08 (wotc): The check of whether the enchanted creature has three or more +1/+1 counters on it happens as part of the resolution of the attack triggered ability. If the third +1/+1 counter is put on the enchanted creature any other way, you won't sacrifice Ordeal of Nylea until the next time the creature attacks.

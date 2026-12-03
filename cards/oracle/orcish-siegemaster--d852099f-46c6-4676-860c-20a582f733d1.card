@@ -1,0 +1,16 @@
+(card "Orcish Siegemaster"
+  (oracle-id "d852099f-46c6-4676-860c-20a582f733d1")
+  (cost {2}{R})
+  (types creature)
+  (subtypes orc soldier)
+  (pt 0 5)
+  ; Trample
+  (keyword trample)
+  ; Other Orcs and Goblins you control have trample.
+  (static
+    (affect (permanents (and (or (subtype orc) (subtype goblin)) other (controlled-by you)))
+      (add-ability (keyword trample))))
+  ; Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among creatures you control.
+  (triggered (attacks _ (is this))
+    (let n (max-over c (permanents (and creature (controlled-by you))) (power c)))
+    (if (> n 0) (effect :end-of-turn (affect this (modify-pt n 0))))))

@@ -1,0 +1,6 @@
+name: Armored Scrapgorger
+oracle_id: 0d3a4db2-df79-4946-8f87-b174cf9c293c
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Armored Scrapgorger's last ability triggers whenever it becomes tapped for any reason, not just due to its mana ability.
+- 2023-02-04 (wotc): If the card chosen as the target of the last ability is an illegal target as the ability tries to resolve, most likely because it left the graveyard some other way, the ability will fail to resolve and none of its effects will happen. Armored Scrapgorger won't get an oil counter.

@@ -1,0 +1,11 @@
+name: Jan Jansen, Chaos Crafter
+oracle_id: cb491d8a-2e9f-46fe-9590-44c3b4a25f1b
+layout: normal
+mana_cost: {R}{W}{B}
+type_line: Legendary Creature — Gnome Artificer
+power/toughness: 3/3
+oracle_text:
+  Haste
+  {T}, Sacrifice an artifact creature: Create two Treasure tokens.
+  {T}, Sacrifice a noncreature artifact: Create two 1/1 colorless Construct artifact creature tokens.
+keywords: Treasure, Haste

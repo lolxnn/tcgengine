@@ -1,0 +1,12 @@
+(card "Eternal Skylord"
+  (oracle-id "324a30cc-bddd-463c-9f28-c94c93a26780")
+  (cost {4}{U})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 3 3)
+  ; When this creature enters, amass Zombies 2. (Put two +1/+1 counters on an Army you control. It's also a Zombie. If you don't control an Army, create a 0/0 black Zombie Army creature token first.)
+  (triggered (enters _ (is this)) (amass you zombie 2))
+  ; Zombie tokens you control have flying.
+  (static
+    (affect (permanents (and (subtype zombie) token (controlled-by you)))
+      (add-ability (keyword flying)))))

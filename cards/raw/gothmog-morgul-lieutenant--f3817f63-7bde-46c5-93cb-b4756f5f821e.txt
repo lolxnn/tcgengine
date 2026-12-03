@@ -1,0 +1,10 @@
+name: Gothmog, Morgul Lieutenant
+oracle_id: f3817f63-7bde-46c5-93cb-b4756f5f821e
+layout: normal
+mana_cost: {3}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  When Gothmog enters, amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+  Creature tokens you control have deathtouch.
+keywords: Amass

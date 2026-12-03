@@ -1,0 +1,5 @@
+name: Blue Sun's Twilight
+oracle_id: 11e637b4-6ce0-4514-98d6-02a2d073f73b
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If the target creature is an illegal target by the time the spell tries to resolve, the spell will not resolve. No token is created, even if X is 5 or more.

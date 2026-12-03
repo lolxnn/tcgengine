@@ -1,0 +1,10 @@
+name: Excalibur II
+oracle_id: bfb6651c-e0b3-4dbd-b26a-3eeb690985fc
+layout: normal
+mana_cost: {1}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever you gain life, put a charge counter on Excalibur II.
+  Equipped creature gets +1/+1 for each charge counter on Excalibur II.
+  Equip {3}
+keywords: Equip

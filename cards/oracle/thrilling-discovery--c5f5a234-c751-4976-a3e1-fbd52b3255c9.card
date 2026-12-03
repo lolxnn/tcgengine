@@ -1,0 +1,9 @@
+(card "Thrilling Discovery"
+  (oracle-id "c5f5a234-c751-4976-a3e1-fbd52b3255c9")
+  (cost {R}{W})
+  (types sorcery)
+  ; You gain 2 life. Then you may discard two cards. If you do, draw three cards.
+  (spell
+    (gain-life you 2)
+    (as paid (pay (cost (discard _ (cards-in you hand) :count 2)) :by you :optional))
+    (if paid (draw you 3))))

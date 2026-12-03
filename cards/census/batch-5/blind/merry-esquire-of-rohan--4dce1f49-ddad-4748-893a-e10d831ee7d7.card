@@ -1,0 +1,19 @@
+(card "Merry, Esquire of Rohan"
+  (oracle-id "4dce1f49-ddad-4748-893a-e10d831ee7d7")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling knight)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Merry has first strike as long as it's equipped.
+  (static :if (exists (permanents (and (subtype equipment) (attached-to this))))
+    (affect this (add-ability (keyword first-strike))))
+  ; Whenever you attack with Merry and another legendary creature, draw a card.
+  ; (Judged as attackers are declared, not again on resolution: in the pattern.)
+  (triggered (attacks _
+      (and (is this)
+        (is (when (exists (permanents (and creature (supertype legendary) attacking other)))
+            (permanents (is this))))))
+    (draw you 1)))

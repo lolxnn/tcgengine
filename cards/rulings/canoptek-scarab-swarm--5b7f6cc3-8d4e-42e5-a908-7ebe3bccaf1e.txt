@@ -1,0 +1,5 @@
+name: Canoptek Scarab Swarm
+oracle_id: 5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If an exiled card is both an artifact card and a land card, you will create one token, not two.

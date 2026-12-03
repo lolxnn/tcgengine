@@ -1,0 +1,11 @@
+name: Cryptcaller Chariot
+oracle_id: 2bdd0bcb-6cfb-48e7-972e-355ff46621a4
+layout: normal
+mana_cost: {3}{B}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  Menace
+  Whenever you discard one or more cards, create that many tapped 2/2 black Zombie creature tokens.
+  Crew 2
+keywords: Crew, Menace

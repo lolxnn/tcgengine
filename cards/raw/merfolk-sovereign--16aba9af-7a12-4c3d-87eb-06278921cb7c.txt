@@ -1,0 +1,9 @@
+name: Merfolk Sovereign
+oracle_id: 16aba9af-7a12-4c3d-87eb-06278921cb7c
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Merfolk Noble
+power/toughness: 2/2
+oracle_text:
+  Other Merfolk creatures you control get +1/+1.
+  {T}: Target Merfolk creature can't be blocked this turn.

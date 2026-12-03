@@ -1,0 +1,5 @@
+name: Ancestors' Aid
+oracle_id: a95a0b13-d50f-41cf-8668-de60d445e7b0
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If the target of Ancestors' Aid is illegal as the spell tries to resolve, it won't resolve and none of its effects will happen. You won't create a Treasure token.

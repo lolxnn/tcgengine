@@ -1,0 +1,9 @@
+name: Ob Nixilis, the Hate-Twisted
+oracle_id: 88cd12e5-ca89-4176-96fd-320fe2ccd087
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Planeswalker — Nixilis
+loyalty: 5
+oracle_text:
+  Whenever an opponent draws a card, Ob Nixilis deals 1 damage to that player.
+  −2: Destroy target creature. Its controller draws two cards.

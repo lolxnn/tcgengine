@@ -1,0 +1,13 @@
+(card "Submerge"
+  (oracle-id "99427ebe-c00d-4206-84ca-9764f6e952c6")
+  (cost {4}{U})
+  (types instant)
+  ; If an opponent controls a Forest and you control an Island, you may cast this spell without paying its mana cost.
+  (static :zone any
+    :if (and (exists (permanents (and (subtype forest) (controlled-by (opponents)))))
+      (exists (permanents (and (subtype island) (controlled-by you)))))
+    (affect you (alternative-cost (is this) (cost {0}))))
+  ; Put target creature on top of its owner's library.
+  (spell
+    (target t (permanents creature))
+    (move t :to library :position top)))

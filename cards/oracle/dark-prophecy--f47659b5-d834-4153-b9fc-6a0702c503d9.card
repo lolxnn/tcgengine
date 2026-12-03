@@ -1,0 +1,8 @@
+(card "Dark Prophecy"
+  (oracle-id "f47659b5-d834-4153-b9fc-6a0702c503d9")
+  (cost {B}{B}{B})
+  (types enchantment)
+  ; Whenever a creature you control dies, you draw a card and you lose 1 life.
+  (triggered (dies _ (and creature (controlled-by you)))
+    (draw you 1)
+    (lose-life you 1)))

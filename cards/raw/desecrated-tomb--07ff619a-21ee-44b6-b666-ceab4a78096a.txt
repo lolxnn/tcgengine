@@ -1,0 +1,7 @@
+name: Desecrated Tomb
+oracle_id: 07ff619a-21ee-44b6-b666-ceab4a78096a
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever one or more creature cards leave your graveyard, create a 1/1 black Bat creature token with flying.

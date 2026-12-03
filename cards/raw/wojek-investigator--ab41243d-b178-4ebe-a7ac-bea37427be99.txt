@@ -1,0 +1,10 @@
+name: Wojek Investigator
+oracle_id: ab41243d-b178-4ebe-a7ac-bea37427be99
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Angel Detective
+power/toughness: 2/4
+oracle_text:
+  Flying, vigilance
+  At the beginning of your upkeep, investigate once for each opponent who has more cards in hand than you. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Flying, Investigate, Vigilance

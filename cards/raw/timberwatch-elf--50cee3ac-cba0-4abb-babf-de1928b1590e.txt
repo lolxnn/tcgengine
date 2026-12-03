@@ -1,0 +1,8 @@
+name: Timberwatch Elf
+oracle_id: 50cee3ac-cba0-4abb-babf-de1928b1590e
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf
+power/toughness: 1/2
+oracle_text:
+  {T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.

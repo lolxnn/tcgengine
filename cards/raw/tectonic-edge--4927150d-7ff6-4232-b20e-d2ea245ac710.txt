@@ -1,0 +1,8 @@
+name: Tectonic Edge
+oracle_id: 4927150d-7ff6-4232-b20e-d2ea245ac710
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Destroy target nonbasic land. Activate only if an opponent controls four or more lands.

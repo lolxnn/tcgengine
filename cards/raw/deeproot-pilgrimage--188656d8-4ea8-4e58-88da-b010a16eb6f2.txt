@@ -1,0 +1,7 @@
+name: Deeproot Pilgrimage
+oracle_id: 188656d8-4ea8-4e58-88da-b010a16eb6f2
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever one or more nontoken Merfolk you control become tapped, create a 1/1 blue Merfolk creature token with hexproof.

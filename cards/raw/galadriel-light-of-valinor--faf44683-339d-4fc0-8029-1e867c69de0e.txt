@@ -1,0 +1,12 @@
+name: Galadriel, Light of Valinor
+oracle_id: faf44683-339d-4fc0-8029-1e867c69de0e
+layout: normal
+mana_cost: {2}{G}{W}{U}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 3/3
+oracle_text:
+  Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this turn —
+  • Add {G}{G}{G}.
+  • Put a +1/+1 counter on each creature you control.
+  • Scry 2, then draw a card.
+keywords: Alliance, Scry

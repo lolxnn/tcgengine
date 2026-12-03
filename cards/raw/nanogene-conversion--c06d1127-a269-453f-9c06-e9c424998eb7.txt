@@ -1,0 +1,7 @@
+name: Nanogene Conversion
+oracle_id: c06d1127-a269-453f-9c06-e9c424998eb7
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Choose target creature you control. Each other creature becomes a copy of that creature until end of turn, except it isn't legendary.

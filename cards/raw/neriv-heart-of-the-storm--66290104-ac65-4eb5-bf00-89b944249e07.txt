@@ -1,0 +1,10 @@
+name: Neriv, Heart of the Storm
+oracle_id: 66290104-ac65-4eb5-bf00-89b944249e07
+layout: normal
+mana_cost: {1}{R}{W}{B}
+type_line: Legendary Creature — Spirit Dragon
+power/toughness: 4/5
+oracle_text:
+  Flying
+  If a creature you control that entered this turn would deal damage, it deals twice that much damage instead.
+keywords: Flying

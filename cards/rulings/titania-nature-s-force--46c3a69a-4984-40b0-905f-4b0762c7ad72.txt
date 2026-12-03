@@ -1,0 +1,5 @@
+name: Titania, Nature's Force
+oracle_id: 46c3a69a-4984-40b0-905f-4b0762c7ad72
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Titania, Nature's Force doesn't change the times when you can play those Forests. You can still play only one land per turn, and only during your main phase when you have priority and the stack is empty.

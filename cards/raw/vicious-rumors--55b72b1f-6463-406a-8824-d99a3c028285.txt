@@ -1,0 +1,8 @@
+name: Vicious Rumors
+oracle_id: 55b72b1f-6463-406a-8824-d99a3c028285
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  Vicious Rumors deals 1 damage to each opponent. Each opponent discards a card, then mills a card. You gain 1 life.
+keywords: Mill

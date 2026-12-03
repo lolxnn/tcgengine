@@ -1,0 +1,6 @@
+name: Assault Suit
+oracle_id: c3b6e114-7bc8-4890-97d9-edbeea1f425f
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): If an effect instructs you to sacrifice a creature, and you control any creatures other than the creature equipped with Assault Suit, you must sacrifice one of them. You can't try to sacrifice the equipped creature, fail, and therefore ignore the effect.
+- 2014-11-07 (wotc): The equipped creature can't be sacrificed for any reason. If an effect instructs you to sacrifice it, you can't and it remains on the battlefield. You also can't sacrifice it to pay a cost that requires you to sacrifice a creature.

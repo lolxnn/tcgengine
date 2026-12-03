@@ -1,0 +1,5 @@
+name: Sokrates, Athenian Teacher
+oracle_id: f4a9d567-513b-487e-afed-c6e6513a7862
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If damage dealt by a creature with the ability granted by Sokrates's last ability can't be prevented for some reason, the appropriate players will still draw half that many cards, rounded down. (This won't come up often, but the unexamined ability is not worth activating.)

@@ -1,0 +1,10 @@
+name: Finneas, Ace Archer
+oracle_id: 69924636-138e-4baa-a378-0fd7df5b847d
+layout: normal
+mana_cost: {G}{W}
+type_line: Legendary Creature — Rabbit Archer
+power/toughness: 2/2
+oracle_text:
+  Reach, vigilance
+  Whenever Finneas attacks, put a +1/+1 counter on each other creature you control that's a token or a Rabbit. Then if creatures you control have total power 10 or greater, draw a card.
+keywords: Reach, Vigilance

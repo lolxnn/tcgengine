@@ -1,0 +1,10 @@
+name: Twinblade Blessing
+oracle_id: b3e1674f-dba1-4570-9990-e5dc643e237d
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Enchant creature
+  Enchanted creature has double strike. (It deals both first-strike and regular combat damage.)
+keywords: Enchant, Flash

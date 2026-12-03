@@ -1,0 +1,13 @@
+(card "Rundvelt Hordemaster"
+  (oracle-id "1e080c7d-102c-4d28-bcb9-62b36d400d13")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Other Goblins you control get +1/+1.
+  (static (affect (permanents (and (subtype goblin) other (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever this creature or another Goblin you control dies, exile the top card of your library. If it's a Goblin creature card, you may cast that card until the end of your next turn.
+  (triggered (dies _ (or (is this) (and (subtype goblin) other (controlled-by you))))
+    (as e (exile (top-of-library you 1)))
+    (if (exists (objects exile (and (is e) creature (subtype goblin))))
+      (effect :until-end-of-your-next-turn (affect e (may-cast :from exile))))))

@@ -1,0 +1,9 @@
+(card "Serum Snare"
+  (oracle-id "fbc7350c-d392-44bf-92f7-8dd4743a73b4")
+  (cost {1}{U})
+  (types instant)
+  ; Return target nonland permanent to its owner's hand. If that permanent had mana value 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)
+    (if (<= (mana-value t) 3) (proliferate you))))

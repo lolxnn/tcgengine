@@ -1,0 +1,11 @@
+name: Baeloth Barrityl, Entertainer
+oracle_id: 33b401b1-cf94-4c7a-8a8a-426ac3d87bd0
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Elf Shaman
+power/toughness: 2/5
+oracle_text:
+  Creatures your opponents control with power less than Baeloth Barrityl's power are goaded. (They attack each combat if able and attack a player other than you if able.)
+  Whenever a goaded attacking or blocking creature dies, you create a Treasure token.
+  Choose a Background (You can have a Background as a second commander.)
+keywords: Goad, Choose a background, Treasure

@@ -1,0 +1,10 @@
+name: Benthic Anomaly
+oracle_id: c12e2563-4ad4-4637-b9ae-72f23cca31d8
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Eldrazi Serpent
+power/toughness: 7/8
+oracle_text:
+  Devoid (This card has no color.)
+  When you cast this spell, for each opponent, choose a creature that player controls. Create a token that's a copy of one of those creatures, except its power is equal to the total power of those creatures, its toughness is equal to the total toughness of those creatures, and it's a colorless Eldrazi creature.
+keywords: Devoid

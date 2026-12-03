@@ -1,0 +1,17 @@
+(card "Aragorn, King of Gondor"
+  (oracle-id "be97c400-c690-426d-a39e-4082080a3823")
+  (cost {1}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 4 4)
+  ; Vigilance, lifelink
+  (keyword vigilance)
+  (keyword lifelink)
+  ; When Aragorn enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; Whenever Aragorn attacks, up to one target creature can't block this turn. If you're the monarch, creatures can't block this turn.
+  (triggered (attacks _ (is this))
+    (target t creature-permanent :up-to 1)
+    (effect :end-of-turn (affect t (cant-block)))
+    (if (is-monarch you) (effect :end-of-turn (affect (permanents creature) (cant-block))))))

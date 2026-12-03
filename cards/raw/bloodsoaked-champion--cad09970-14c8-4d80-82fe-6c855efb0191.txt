@@ -1,0 +1,10 @@
+name: Bloodsoaked Champion
+oracle_id: cad09970-14c8-4d80-82fe-6c855efb0191
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Warrior
+power/toughness: 2/1
+oracle_text:
+  This creature can't block.
+  Raid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.
+keywords: Raid

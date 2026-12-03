@@ -1,0 +1,5 @@
+name: Portent
+oracle_id: e744dbb6-2d56-462a-8d49-d79c73944048
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This does not cause a player to lose if they have less than 3 cards in their library. It allows you to look at and reorder or shuffle whatever remaining cards there might be.

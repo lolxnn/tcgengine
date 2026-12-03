@@ -1,0 +1,10 @@
+(card "Bonescythe Sliver"
+  (oracle-id "1d95ad32-768f-40a1-a461-e0562326b2b7")
+  (cost {3}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Sliver creatures you control have double strike. (They deal both first-strike and regular combat damage.)
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword double-strike)))))

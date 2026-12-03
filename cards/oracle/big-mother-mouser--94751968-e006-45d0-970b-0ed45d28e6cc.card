@@ -1,0 +1,14 @@
+(card "Big Mother Mouser"
+  (oracle-id "94751968-e006-45d0-970b-0ed45d28e6cc")
+  (cost {4})
+  (types artifact creature)
+  (subtypes robot)
+  (pt 0 0)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 2))))
+  ; Whenever this creature attacks, double the number of +1/+1 counters on it.
+  (triggered (attacks _ (is this)) (double-counters this +1/+1))
+  ; When this creature dies, create a number of 1/1 colorless Robot artifact creature tokens equal to the number of +1/+1 counters on this creature.
+  (triggered (dies x (is this))
+    (create-tokens (counters x +1/+1)
+      (token "Robot" (types artifact creature) (subtypes robot) (pt 1 1)))))

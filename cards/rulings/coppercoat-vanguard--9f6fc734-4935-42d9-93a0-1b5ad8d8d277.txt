@@ -1,0 +1,5 @@
+name: Coppercoat Vanguard
+oracle_id: 9f6fc734-4935-42d9-93a0-1b5ad8d8d277
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): Once a ward ability has triggered, causing that Human to lose ward by removing Coppercoat Vanguard won't affect that ability. The appropriate player will still have to pay {1} or see their spell or ability countered.

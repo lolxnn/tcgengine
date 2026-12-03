@@ -1,0 +1,8 @@
+name: Firemind Vessel
+oracle_id: d8afd7b0-7cd0-4caf-ac43-a0e24a93ca09
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped.
+  {T}: Add two mana of different colors.

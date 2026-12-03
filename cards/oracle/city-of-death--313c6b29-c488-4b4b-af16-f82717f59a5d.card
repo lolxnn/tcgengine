@@ -1,0 +1,11 @@
+(card "City of Death"
+  (oracle-id "313c6b29-c488-4b4b-af16-f82717f59a5d")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after VI.)
+  ; I — Create a Treasure token.
+  (chapter 1 (create-treasures 1))
+  ; II, III, IV, V, VI — Create a token that's a copy of target non-Saga token you control.
+  (chapter 2 3 4 5 6 (target t (permanents (and token (not (subtype saga)) (controlled-by you))))
+    (create-token-copy t)))

@@ -1,0 +1,8 @@
+name: Norn's Decree
+oracle_id: 92c43ee1-0f7d-4993-8d3a-689cc87d7480
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever one or more creatures an opponent controls deal combat damage to you, that opponent gets a poison counter.
+  Whenever a player attacks, if one or more players being attacked are poisoned, the attacking player draws a card.

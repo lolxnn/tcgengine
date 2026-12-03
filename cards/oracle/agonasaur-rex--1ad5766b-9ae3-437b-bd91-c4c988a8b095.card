@@ -1,0 +1,23 @@
+(card "Agonasaur Rex"
+  (oracle-id "1ad5766b-9ae3-437b-bd91-c4c988a8b095")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 8 8)
+  ; Trample
+  (keyword trample)
+  ; Cycling {2}{G} ({2}{G}, Discard this card: Draw a card.)
+  (keyword cycling {2}{G})
+  ; When you cycle this card, put two +1/+1 counters on up to one target creature or Vehicle. It gains trample and indestructible until end of turn.
+  (triggered (cycles _ (is this)) :zone graveyard
+    (target t (permanents (or creature (subtype vehicle))) :up-to 1)
+    (for-each u t
+      (put-counters u +1/+1 2)
+      (effect :end-of-turn
+        (affect u (add-ability (keyword trample)) (add-ability (keyword indestructible))))))
+  (triggered (cycles _ (is this)) :zone exile
+    (target t (permanents (or creature (subtype vehicle))) :up-to 1)
+    (for-each u t
+      (put-counters u +1/+1 2)
+      (effect :end-of-turn
+        (affect u (add-ability (keyword trample)) (add-ability (keyword indestructible)))))))

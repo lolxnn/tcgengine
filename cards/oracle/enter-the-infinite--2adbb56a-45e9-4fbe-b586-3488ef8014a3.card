@@ -1,0 +1,10 @@
+(card "Enter the Infinite"
+  (oracle-id "2adbb56a-45e9-4fbe-b586-3488ef8014a3")
+  (cost {8}{U}{U}{U}{U})
+  (types sorcery)
+  ; Draw cards equal to the number of cards in your library, then put a card from your hand on top of your library. You have no maximum hand size until your next turn.
+  (spell
+    (draw you (count (cards-in you library)))
+    (choose c (cards-in you hand) :by you :hidden)
+    (move c :to library :position top)
+    (effect :until-your-next-turn (affect you (no-max-hand-size)))))

@@ -1,0 +1,1 @@
+; BLOCKED: NEW:prose/lose-protection ("Permanents your opponents control lose ... protection ...": protection is the (protection PRED) modification, not a keyword ability, so (lose-ability protection) can't remove it; 702.16, 613.1f)

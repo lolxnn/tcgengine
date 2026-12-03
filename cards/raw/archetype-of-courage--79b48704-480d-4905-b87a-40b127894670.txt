@@ -1,0 +1,9 @@
+name: Archetype of Courage
+oracle_id: 79b48704-480d-4905-b87a-40b127894670
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  Creatures you control have first strike.
+  Creatures your opponents control lose first strike and can't have or gain first strike.

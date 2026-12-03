@@ -1,0 +1,5 @@
+name: Urza's Factory
+oracle_id: 5a620d20-f14e-43d0-8e57-c2a197e2ec51
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Urza's is a land subtype that has no inherent rules meaning. Other effects may refer to it.

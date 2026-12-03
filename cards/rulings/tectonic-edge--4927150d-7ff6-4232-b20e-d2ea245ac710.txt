@@ -1,0 +1,6 @@
+name: Tectonic Edge
+oracle_id: 4927150d-7ff6-4232-b20e-d2ea245ac710
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): Assuming you can activate Tectonic Edge’s second ability, you can target any nonbasic land with it (not just one controlled by an opponent that controls four or more lands).
+- 2010-03-01 (wotc): Tectonic Edge’s second ability checks how many lands an opponent controls only at the time you activate the ability.

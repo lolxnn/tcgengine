@@ -1,0 +1,5 @@
+name: Nemesis of Reason
+oracle_id: b1d70845-869b-45f7-b4bf-1549bac51d58
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): If the defending player has fewer than ten cards in their library, that player's entire library is put into their graveyard.

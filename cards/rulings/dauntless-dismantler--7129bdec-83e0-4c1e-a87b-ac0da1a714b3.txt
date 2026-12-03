@@ -1,0 +1,6 @@
+name: Dauntless Dismantler
+oracle_id: 7129bdec-83e0-4c1e-a87b-ac0da1a714b3
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Dauntless Dismantler's last ability destroys only artifacts whose mana values are exactly X.
+- 2023-11-10 (wotc): If an artifact an opponent controls enters the battlefield at the same time that Dauntless Dismantler enters the battlefield, Dauntless Dismantler's effect won't apply to that artifact.

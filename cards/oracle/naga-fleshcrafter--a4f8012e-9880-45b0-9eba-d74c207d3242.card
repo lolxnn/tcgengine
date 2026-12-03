@@ -1,0 +1,20 @@
+(card "Naga Fleshcrafter"
+  (oracle-id "a4f8012e-9880-45b0-9eba-d74c207d3242")
+  (cost {3}{U})
+  (types creature)
+  (subtypes snake shapeshifter)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature on the battlefield.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (effect :forever (affect this (copy-of c)))))))
+  ; Renew — {2}{U}, Exile this card from your graveyard: Put a +1/+1 counter on target nonlegendary creature you control. Each other creature you control becomes a copy of that creature until end of turn. Activate only as a sorcery.
+  (activated (cost {2}{U} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    :sorcery
+    (target t (permanents (and creature (not (supertype legendary)) (controlled-by you))))
+    (put-counters t +1/+1 1)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (not (is t)))) (copy-of t)))))

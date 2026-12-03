@@ -1,0 +1,17 @@
+(card "Celes, Rune Knight"
+  (oracle-id "aea8345a-191d-4c62-8d15-a716a9934b66")
+  (cost {1}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard knight)
+  (pt 4 4)
+  ; When Celes enters, discard any number of cards, then draw that many cards plus one.
+  (triggered (enters _ (is this))
+    (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)))
+    (as d (discard cs))
+    (draw you (+ (count d) 1)))
+  ; Whenever one or more other creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put a +1/+1 counter on each creature you control.
+  (triggered (one-or-more (enters _ (and creature other (controlled-by you)) :from graveyard))
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1))
+  (triggered (enters _ (and creature other (controlled-by you) (cast-from graveyard)))
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

@@ -1,0 +1,15 @@
+(card "Dragonlord Atarka"
+  (oracle-id "daff70a4-a990-47c9-b6ef-2c379272c8a3")
+  (cost {5}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 8 8)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; When Dragonlord Atarka enters, it deals 5 damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and (or creature planeswalker) (controlled-by (opponents))))
+      :any-number :divide 5)
+    (together (for-each t ts (damage this (share ts t) t)))))

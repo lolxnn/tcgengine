@@ -1,0 +1,10 @@
+name: Changeling Wayfinder
+oracle_id: 93409d98-93c8-4742-a635-2a4408e66c32
+layout: normal
+mana_cost: {3}
+type_line: Creature — Shapeshifter
+power/toughness: 1/2
+oracle_text:
+  Changeling (This card is every creature type.)
+  When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+keywords: Changeling

@@ -1,0 +1,16 @@
+(card "Suplex"
+  (oracle-id "2d1bbeda-2e81-4aaa-9494-094ec3dd6c3b")
+  (cost {1}{R})
+  (types sorcery)
+  ; Choose one —
+  ; • Suplex deals 3 damage to target creature. If that creature would die this turn, exile it instead.
+  ; • Exile target artifact.
+  (spell
+    (choose-one (mode
+        (target t creature-permanent)
+        (damage this 3 t)
+        (effect :end-of-turn
+          (replace (moves _ (is t) :from battlefield :to graveyard) (modify (to exile)))))
+      (mode
+        (target u (permanents artifact))
+        (exile u)))))

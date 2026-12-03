@@ -1,0 +1,7 @@
+name: Polymorphist's Jest
+oracle_id: 5bc66b2d-a93c-449d-a090-b61e1613aa15
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1.

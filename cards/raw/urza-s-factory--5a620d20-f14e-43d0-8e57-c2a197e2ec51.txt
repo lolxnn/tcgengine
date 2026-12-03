@@ -1,0 +1,8 @@
+name: Urza's Factory
+oracle_id: 5a620d20-f14e-43d0-8e57-c2a197e2ec51
+layout: normal
+mana_cost: 
+type_line: Land — Urza's
+oracle_text:
+  {T}: Add {C}.
+  {7}, {T}: Create a 2/2 colorless Assembly-Worker artifact creature token.

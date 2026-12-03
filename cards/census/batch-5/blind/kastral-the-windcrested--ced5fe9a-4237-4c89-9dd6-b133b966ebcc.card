@@ -1,0 +1,1 @@
+; BLOCKED: prose/finality-counters ("You may put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it.", 122.1h: the compiler refuses finality counters)

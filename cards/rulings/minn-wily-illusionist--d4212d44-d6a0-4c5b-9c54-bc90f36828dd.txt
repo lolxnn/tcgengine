@@ -1,0 +1,5 @@
+name: Minn, Wily Illusionist
+oracle_id: d4212d44-d6a0-4c5b-9c54-bc90f36828dd
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Minn's last ability uses the Illusion's power the last time it existed on the battlefield to determine what cards you may put onto the battlefield.

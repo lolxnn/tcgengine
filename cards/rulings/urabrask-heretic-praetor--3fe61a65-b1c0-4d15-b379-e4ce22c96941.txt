@@ -1,0 +1,5 @@
+name: Urabrask, Heretic Praetor
+oracle_id: 3fe61a65-b1c0-4d15-b379-e4ce22c96941
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): Players must pay all costs and follow all normal timing rules for cards played this way. For example, players may play a land card this way only during a main phase of their own turn when the stack is empty, and only if they haven't yet played a land this turn.

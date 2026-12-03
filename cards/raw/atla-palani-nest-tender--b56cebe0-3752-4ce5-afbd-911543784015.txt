@@ -1,0 +1,9 @@
+name: Atla Palani, Nest Tender
+oracle_id: b56cebe0-3752-4ce5-afbd-911543784015
+layout: normal
+mana_cost: {1}{R}{G}{W}
+type_line: Legendary Creature — Human Shaman
+power/toughness: 2/3
+oracle_text:
+  {2}, {T}: Create a 0/1 green Egg creature token with defender.
+  Whenever an Egg you control dies, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.

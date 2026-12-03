@@ -1,0 +1,8 @@
+name: City of Death
+oracle_id: 313c6b29-c488-4b4b-af16-f82717f59a5d
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): Any enters-the-battlefield abilities of the copied token will trigger when the token enters the battlefield. Any "as [this permanent] enters the battlefield" or "[this permanent] enters the battlefield with" abilities of the chosen token will also work.
+- 2023-10-13 (wotc): If the copied token has {X} in its mana cost, X is considered to be 0.
+- 2023-10-13 (wotc): If the copied token is copying something else (for example, if the copied token is one previously created by this ability), then the token enters the battlefield as whatever that token copied.
+- 2023-10-13 (wotc): The token you create copies the original characteristics of the token as stated by the effect that created that token, (unless that token is copying something else; see below). It doesn't copy whether that token is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, or so on.

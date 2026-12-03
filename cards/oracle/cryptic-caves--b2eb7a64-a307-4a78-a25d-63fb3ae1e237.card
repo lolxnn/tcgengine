@@ -1,0 +1,9 @@
+(card "Cryptic Caves"
+  (oracle-id "b2eb7a64-a307-4a78-a25d-63fb3ae1e237")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Draw a card. Activate only if you control five or more lands.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    :if (>= (count (permanents (and land (controlled-by you)))) 5)
+    (draw you 1)))

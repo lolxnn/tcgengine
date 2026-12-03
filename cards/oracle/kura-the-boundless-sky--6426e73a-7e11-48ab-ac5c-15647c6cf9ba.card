@@ -1,0 +1,19 @@
+(card "Kura, the Boundless Sky"
+  (oracle-id "6426e73a-7e11-48ab-ac5c-15647c6cf9ba")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 4 4)
+  ; Flying, deathtouch
+  (keyword flying)
+  (keyword deathtouch)
+  ; When Kura dies, choose one —
+  ; • Search your library for up to three land cards, reveal them, put them into your hand, then shuffle.
+  ; • Create an X/X green Spirit creature token, where X is the number of lands you control.
+  (triggered (dies _ (is this))
+    (choose-one (mode (search c you library land 3) (reveal c) (move c :to hand) (shuffle you))
+      (mode
+        (let x (count (permanents (and land (controlled-by you)))))
+        (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors green))
+          :pt (x x))))))

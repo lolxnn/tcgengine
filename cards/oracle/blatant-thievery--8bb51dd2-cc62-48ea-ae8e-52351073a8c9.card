@@ -1,0 +1,10 @@
+(card "Blatant Thievery"
+  (oracle-id "8bb51dd2-cc62-48ea-ae8e-52351073a8c9")
+  (cost {4}{U}{U}{U})
+  (types sorcery)
+  ; For each opponent, gain control of target permanent that player controls.
+  (spell
+    (target ts (permanents (controlled-by (opponents)))
+      :count (count (opponents))
+      :one-each controller)
+    (effect :forever (affect ts (control you)))))

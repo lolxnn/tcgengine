@@ -1,0 +1,9 @@
+name: Kelpie Guide
+oracle_id: 8fc1e8b1-3afc-4e9d-a3ae-7bd9bcdcb465
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Beast
+power/toughness: 2/2
+oracle_text:
+  {T}: Untap another target permanent you control.
+  {T}: Tap target permanent. Activate only if you control eight or more lands.

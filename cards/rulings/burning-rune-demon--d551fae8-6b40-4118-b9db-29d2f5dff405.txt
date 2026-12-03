@@ -1,0 +1,6 @@
+name: Burning-Rune Demon
+oracle_id: d551fae8-6b40-4118-b9db-29d2f5dff405
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): If you choose not to search your library, no cards are revealed or put anywhere else, and you don't shuffle.
+- 2021-02-05 (wotc): While in your library, a double-faced card has only the name of its front face. It's not possible to reveal two of the same double-faced card this way.

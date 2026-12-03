@@ -1,0 +1,27 @@
+(card "Ao, the Dawn Sky"
+  (oracle-id "697ac261-263b-4879-bf45-6d10d23312ae")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 5 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; When Ao dies, choose one —
+  ; • Look at the top seven cards of your library. Put any number of nonland permanent cards with total mana value 4 or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+  ; • Put two +1/+1 counters on each permanent you control that's a creature or Vehicle.
+  (triggered (dies _ (is this))
+    (choose-one (mode
+        (let top (top-of-library you 7))
+        (look-at you top)
+        (let pool (objects library (and (is top) (not (or land instant sorcery)))))
+        (choose c pool :by you :up-to (count pool) :total-mana-value-at-most 4)
+        (move c :to battlefield)
+        (let rest (objects library (is top)))
+        (choose-random order rest :count (count rest))
+        (move order :to library :position bottom))
+      (mode
+        (put-counters (permanents (and (controlled-by you) (or creature (subtype vehicle))))
+          +1/+1
+          2)))))

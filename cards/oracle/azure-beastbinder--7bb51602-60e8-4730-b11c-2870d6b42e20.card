@@ -1,0 +1,17 @@
+(card "Azure Beastbinder"
+  (oracle-id "7bb51602-60e8-4730-b11c-2870d6b42e20")
+  (cost {1}{U})
+  (types creature)
+  (subtypes rat rogue)
+  (pt 1 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature can't be blocked by creatures with power 2 or greater.
+  (static (affect this (block-restriction (not (power >= 2)))))
+  ; Whenever this creature attacks, up to one target artifact, creature, or planeswalker an opponent controls loses all abilities until your next turn. If it's a creature, it also has base power and toughness 2/2 until your next turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and (or artifact creature planeswalker) (controlled-by (opponents))))
+      :up-to 1)
+    (for-each u t
+      (effect :until-your-next-turn (affect u (lose-all-abilities)))
+      (if (holds u creature) (effect :until-your-next-turn (affect u (set-base-pt 2 2)))))))

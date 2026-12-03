@@ -1,0 +1,16 @@
+(card "Resurrection Orb"
+  (oracle-id "b410f294-cbb6-4016-981f-808fd9b7bbae")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has lifelink.
+  (static (affect (enchanted) (add-ability (keyword lifelink))))
+  ; Whenever equipped creature dies, return that card to the battlefield under its owner's control at the beginning of the next end step.
+  ; (Only if it's still in the graveyard then: a new object elsewhere, 400.7.)
+  (triggered (dies x (and creature (is (enchanted))))
+    (let card (new-object x))
+    (delayed (step-begins end) :once (move card :to battlefield :under owner)))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

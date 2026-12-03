@@ -1,0 +1,8 @@
+name: Squirrel Sovereign
+oracle_id: f43d1ea5-8127-4b64-a87b-ee5cc9b9e9fa
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Squirrel Noble
+power/toughness: 2/2
+oracle_text:
+  Other Squirrels you control get +1/+1.

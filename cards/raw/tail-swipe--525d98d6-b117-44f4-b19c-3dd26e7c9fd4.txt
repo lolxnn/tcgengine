@@ -1,0 +1,8 @@
+name: Tail Swipe
+oracle_id: 525d98d6-b117-44f4-b19c-3dd26e7c9fd4
+layout: normal
+mana_cost: {G}
+type_line: Instant
+oracle_text:
+  Choose target creature you control and target creature you don't control. If you cast this spell during your main phase, the creature you control gets +1/+1 until end of turn. Then those creatures fight each other. (Each deals damage equal to its power to the other.)
+keywords: Fight

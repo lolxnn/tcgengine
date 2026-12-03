@@ -1,0 +1,9 @@
+name: Snort
+oracle_id: ab94985c-5a3e-42c7-be10-29c5b638346b
+layout: normal
+mana_cost: {3}{R}
+type_line: Sorcery
+oracle_text:
+  Each player may discard their hand and draw five cards. Then Snort deals 5 damage to each opponent who discarded their hand this way.
+  Flashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

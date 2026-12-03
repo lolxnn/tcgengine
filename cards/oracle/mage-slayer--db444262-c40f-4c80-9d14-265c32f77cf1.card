@@ -1,0 +1,11 @@
+(card "Mage Slayer"
+  (oracle-id "db444262-c40f-4c80-9d14-265c32f77cf1")
+  (cost {1}{R}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, it deals damage equal to its power to the player or planeswalker it's attacking.
+  (triggered (attacks x (is (enchanted))) (damage x (power x) (attack-target x)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

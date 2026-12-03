@@ -1,0 +1,24 @@
+(card "Biotransference"
+  (oracle-id "5443557e-440f-4fdd-a29b-7740d7cec085")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  (static
+    (affect (union (permanents (and creature (controlled-by you)))
+        ; (A spell is a card too, 112.1: one you own, whoever controls it.)
+        (spells (and creature (or (controlled-by you) (owned-by you))))
+        (cards-in you hand creature)
+        (cards-in you graveyard creature)
+        (cards-in you library creature)
+        (cards-in you exile creature)
+        (cards-in you command creature))
+      (add-types artifact)))
+  ; Whenever you cast an artifact spell, you lose 1 life and create a 2/2 black Necron Warrior artifact creature token.
+  (triggered (casts _ artifact :by you)
+    (lose-life you 1)
+    (create-tokens 1
+      (token "Necron Warrior"
+        (types artifact creature)
+        (subtypes necron warrior)
+        (colors black)
+        (pt 2 2)))))

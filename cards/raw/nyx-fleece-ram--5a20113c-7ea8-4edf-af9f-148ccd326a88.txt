@@ -1,0 +1,8 @@
+name: Nyx-Fleece Ram
+oracle_id: 5a20113c-7ea8-4edf-af9f-148ccd326a88
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment Creature — Sheep
+power/toughness: 0/5
+oracle_text:
+  At the beginning of your upkeep, you gain 1 life.

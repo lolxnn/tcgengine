@@ -1,0 +1,9 @@
+name: Light of Promise
+oracle_id: 64c54c9f-0550-41e2-a44a-5892a199f670
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has "Whenever you gain life, put that many +1/+1 counters on this creature."
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: Elesh Norn // The Argent Etchings
+oracle_id: 650ed75c-20b0-45b8-a4d4-813e0369aaf1
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Elesh Norn’s triggered ability will trigger separately for each permanent dealt damage by a source an opponent controls, plus once if you’re dealt damage by that source. For example, if an opponent casts a spell that deals damage to you and two creatures you control, Elesh Norn’s ability will trigger three times. Each of those abilities will cause that opponent to lose 2 life unless they pay {1}.
+- 2023-04-14 (wotc): Similarly, the triggered ability will trigger separately for each source an opponent controls that deals damage to you or a permanent you control. For example, if three creatures controlled by an opponent block and deal damage to an attacking creature you control, Elesh Norn’s ability will trigger three times.

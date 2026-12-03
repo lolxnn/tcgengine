@@ -1,0 +1,15 @@
+(card "Mauhúr, Uruk-hai Captain"
+  (oracle-id "9966cac0-331f-4627-be5a-5060a6ac5a32")
+  (cost {B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes orc soldier)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; If one or more +1/+1 counters would be put on an Army, Goblin, or Orc you control, that many plus one +1/+1 counters are put on it instead.
+  (static
+    (replace (counters-put _
+        (and (or (subtype army) (subtype goblin) (subtype orc)) (controlled-by you))
+        :kind +1/+1 :amount n)
+      (modify (amount (+ n 1))))))

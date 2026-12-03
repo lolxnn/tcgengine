@@ -1,0 +1,11 @@
+name: Indulging Patrician
+oracle_id: 189131b7-ed59-4750-a4ed-453e4497a5c8
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Creature — Vampire Noble
+power/toughness: 1/4
+oracle_text:
+  Flying
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  At the beginning of your end step, if you gained 3 or more life this turn, each opponent loses 3 life.
+keywords: Flying, Lifelink

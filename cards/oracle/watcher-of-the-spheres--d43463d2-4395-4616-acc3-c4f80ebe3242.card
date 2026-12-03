@@ -1,0 +1,13 @@
+(card "Watcher of the Spheres"
+  (oracle-id "d43463d2-4395-4616-acc3-c4f80ebe3242")
+  (cost {W}{U})
+  (types creature)
+  (subtypes bird wizard)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Creature spells with flying you cast cost {1} less to cast.
+  (static (cost-reduction (and spell creature (has flying) (controlled-by you)) 1))
+  ; Whenever another creature you control with flying enters, this creature gets +1/+1 until end of turn.
+  (triggered (enters _ (and creature other (has flying) (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))

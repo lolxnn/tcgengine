@@ -1,0 +1,10 @@
+name: Angelic Skirmisher
+oracle_id: 29e07d57-0f05-441c-844f-cf1d71102b2d
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying
+  At the beginning of each combat, choose first strike, vigilance, or lifelink. Creatures you control gain that ability until end of turn.
+keywords: Flying, Vigilance

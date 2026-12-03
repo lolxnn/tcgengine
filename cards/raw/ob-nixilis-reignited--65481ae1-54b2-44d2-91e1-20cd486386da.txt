@@ -1,0 +1,10 @@
+name: Ob Nixilis Reignited
+oracle_id: 65481ae1-54b2-44d2-91e1-20cd486386da
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Planeswalker — Nixilis
+loyalty: 5
+oracle_text:
+  +1: You draw a card and you lose 1 life.
+  −3: Destroy target creature.
+  −8: Target opponent gets an emblem with "Whenever a player draws a card, you lose 2 life."

@@ -1,0 +1,6 @@
+name: Teferi, Who Slows the Sunset
+oracle_id: 98c389ed-b960-42e2-9c76-a062f77c9a78
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If one or more targets are illegal as the first ability resolves, but at least one target is still legal, the ability will affect only the remaining legal targets and you'll gain 2 life.
+- 2021-09-24 (wotc): If you create an emblem with the last ability, your permanents will untap at the same time as your opponent's permanents during their untap step. They will draw a card during their draw step and then you will draw a card during their draw step. No player gets priority to cast spells or activate abilities between those card draws.

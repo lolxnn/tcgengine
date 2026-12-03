@@ -1,0 +1,17 @@
+(card "Ardbert, Warrior of Darkness"
+  (oracle-id "a9243760-b9b1-4d43-8550-3528b5571dae")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit warrior)
+  (pt 2 2)
+  ; Whenever you cast a white spell, put a +1/+1 counter on each legendary creature you control. They gain vigilance until end of turn.
+  (triggered (casts _ (color white) :by you)
+    (let cs (permanents (and creature (supertype legendary) (controlled-by you))))
+    (put-counters cs +1/+1 1)
+    (effect :end-of-turn (affect cs (add-ability (keyword vigilance)))))
+  ; Whenever you cast a black spell, put a +1/+1 counter on each legendary creature you control. They gain menace until end of turn.
+  (triggered (casts _ (color black) :by you)
+    (let cs (permanents (and creature (supertype legendary) (controlled-by you))))
+    (put-counters cs +1/+1 1)
+    (effect :end-of-turn (affect cs (add-ability (keyword menace))))))

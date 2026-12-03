@@ -1,0 +1,5 @@
+name: Cloud, Ex-SOLDIER
+oracle_id: 653f0452-5802-4639-86c2-1500c3964fcb
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): You can't use Cloud's second ability to try to attach an Equipment to Cloud if that Equipment can't legally be attached to Cloud.

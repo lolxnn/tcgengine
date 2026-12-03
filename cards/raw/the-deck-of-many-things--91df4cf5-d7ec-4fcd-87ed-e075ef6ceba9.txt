@@ -1,0 +1,10 @@
+name: The Deck of Many Things
+oracle_id: 91df4cf5-d7ec-4fcd-87ed-e075ef6ceba9
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact
+oracle_text:
+  {2}, {T}: Roll a d20 and subtract the number of cards in your hand. If the result is 0 or less, discard your hand.
+  1—9 | Return a card at random from your graveyard to your hand.
+  10—19 | Draw two cards.
+  20 | Put a creature card from any graveyard onto the battlefield under your control. When that creature dies, its owner loses the game.

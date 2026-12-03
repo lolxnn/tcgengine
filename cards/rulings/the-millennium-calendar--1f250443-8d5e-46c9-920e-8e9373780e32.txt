@@ -1,0 +1,6 @@
+name: The Millennium Calendar
+oracle_id: 1f250443-8d5e-46c9-920e-8e9373780e32
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If The Millenium Calendar's last ability is countered or otherwise removed from the stack, it will just trigger again immediately if The Millenium Calendar still has 1,000 or more time counters on it.
+- 2023-11-10 (wotc): The Millenium Calendar's first ability triggers during the untap step. However, since no player gets priority during the untap step, the ability waits to be put on the stack until the upkeep starts. At that time, any "beginning of upkeep" triggers will also trigger. Those abilities and The Millenium Calendar's ability are put onto the stack at that time.

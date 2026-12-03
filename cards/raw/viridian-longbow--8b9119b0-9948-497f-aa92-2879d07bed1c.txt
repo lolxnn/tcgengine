@@ -1,0 +1,9 @@
+name: Viridian Longbow
+oracle_id: 8b9119b0-9948-497f-aa92-2879d07bed1c
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has "{T}: This creature deals 1 damage to any target."
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

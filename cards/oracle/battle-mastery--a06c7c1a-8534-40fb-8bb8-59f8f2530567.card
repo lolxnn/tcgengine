@@ -1,0 +1,9 @@
+(card "Battle Mastery"
+  (oracle-id "a06c7c1a-8534-40fb-8bb8-59f8f2530567")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has double strike. (It deals both first-strike and regular combat damage.)
+  (static (affect (enchanted) (add-ability (keyword double-strike)))))

@@ -1,0 +1,7 @@
+name: Retraction Helix
+oracle_id: 2707f9f4-2b80-47ac-af0a-99fc53af94bf
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Until end of turn, target creature gains "{T}: Return target nonland permanent to its owner's hand."

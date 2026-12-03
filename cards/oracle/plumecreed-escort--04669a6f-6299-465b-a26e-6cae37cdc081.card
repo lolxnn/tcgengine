@@ -1,0 +1,14 @@
+(card "Plumecreed Escort"
+  (oracle-id "04669a6f-6299-465b-a26e-6cae37cdc081")
+  (cost {1}{U})
+  (types creature)
+  (subtypes bird scout)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, target creature you control gains hexproof until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword hexproof))))))

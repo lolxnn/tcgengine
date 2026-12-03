@@ -1,0 +1,5 @@
+name: Merry, Esquire of Rohan
+oracle_id: 4dce1f49-ddad-4748-893a-e10d831ee7d7
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Merry and the other attacking legendary creature don't have to be attacking the same player, planeswalker, or battle.

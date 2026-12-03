@@ -1,0 +1,7 @@
+name: Vindictive Vampire
+oracle_id: 11ad664e-36d3-4d5b-8a87-59ea715877e0
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): If Vindictive Vampire dies at the same time as one or more other creatures you control, Vindictive Vampire’s ability triggers for each of those other creatures.
+- 2019-01-25 (wotc): If your life total is brought to 0 or less at the same time that creatures you control are dealt lethal damage, you lose the game before Vindictive Vampire’s triggered ability goes on the stack.
+- 2019-01-25 (wotc): In a Two-Headed Giant game, Vindictive Vampire’s ability causes the opposing team to lose 2 life and you gain 1 life.

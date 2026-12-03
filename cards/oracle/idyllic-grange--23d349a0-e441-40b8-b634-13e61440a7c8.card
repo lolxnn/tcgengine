@@ -1,0 +1,13 @@
+(card "Idyllic Grange"
+  (oracle-id "23d349a0-e441-40b8-b634-13e61440a7c8")
+  (types land)
+  (subtypes plains)
+  ; This land enters tapped unless you control three or more other Plains.
+  (static
+    (replace (enters _ (is this))
+      :if (< (count (permanents (and (subtype plains) (controlled-by you) other))) 3)
+      (modify tapped)))
+  ; When this land enters untapped, put a +1/+1 counter on target creature you control.
+  (triggered (enters _ (and (is this) (not tapped)))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

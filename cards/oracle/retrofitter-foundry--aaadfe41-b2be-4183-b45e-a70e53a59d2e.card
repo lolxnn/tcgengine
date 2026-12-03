@@ -1,0 +1,16 @@
+(card "Retrofitter Foundry"
+  (oracle-id "aaadfe41-b2be-4183-b45e-a70e53a59d2e")
+  (cost {1})
+  (types artifact)
+  ; {3}: Untap this artifact.
+  (activated (cost {3}) (untap this))
+  ; {2}, {T}: Create a 1/1 colorless Servo artifact creature token.
+  (activated (cost {2} (tap))
+    (create-tokens 1 (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))
+  ; {1}, {T}, Sacrifice a Servo: Create a 1/1 colorless Thopter artifact creature token with flying.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (and (subtype servo) (controlled-by you)))))
+    (create-tokens 1
+      (token "Thopter" (types artifact creature) (subtypes thopter) (pt 1 1) (keyword flying))))
+  ; {T}, Sacrifice a Thopter: Create a 4/4 colorless Construct artifact creature token.
+  (activated (cost (tap) (sacrifice _ (permanents (and (subtype thopter) (controlled-by you)))))
+    (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 4 4)))))

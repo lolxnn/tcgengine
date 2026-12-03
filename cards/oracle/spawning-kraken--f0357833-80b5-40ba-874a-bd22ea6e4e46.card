@@ -1,0 +1,13 @@
+(card "Spawning Kraken"
+  (oracle-id "f0357833-80b5-40ba-874a-bd22ea6e4e46")
+  (cost {5}{U})
+  (types creature)
+  (subtypes kraken)
+  (pt 6 6)
+  ; Whenever a Kraken, Leviathan, Octopus, or Serpent you control deals combat damage to a player, create a 9/9 blue Kraken creature token.
+  (triggered (dealt-damage
+      :source (_ (and (or (subtype kraken) (subtype leviathan) (subtype octopus) (subtype serpent))
+          (controlled-by you)))
+      :to-player (_ (players))
+      :combat)
+    (create-tokens 1 (token "Kraken" (types creature) (subtypes kraken) (colors blue) (pt 9 9)))))

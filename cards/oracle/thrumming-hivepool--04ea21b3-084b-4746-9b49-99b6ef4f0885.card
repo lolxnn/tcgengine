@@ -1,0 +1,14 @@
+(card "Thrumming Hivepool"
+  (oracle-id "04ea21b3-084b-4746-9b49-99b6ef4f0885")
+  (cost {6})
+  (types artifact)
+  ; Affinity for Slivers (This spell costs {1} less to cast for each Sliver you control.)
+  (keyword affinity (subtype sliver))
+  ; Slivers you control have double strike and haste.
+  (static
+    (affect (permanents (and (subtype sliver) (controlled-by you)))
+      (add-ability (keyword double-strike))
+      (add-ability (keyword haste))))
+  ; At the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens 2 (token "Sliver" (types creature) (subtypes sliver) (pt 1 1)))))

@@ -1,0 +1,8 @@
+name: Seer's Sundial
+oracle_id: 9929d7ba-cdc5-4099-a0ee-3a15073336f3
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Landfall — Whenever a land you control enters, you may pay {2}. If you do, draw a card.
+keywords: Landfall

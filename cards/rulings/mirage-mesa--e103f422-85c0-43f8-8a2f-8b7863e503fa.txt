@@ -1,0 +1,5 @@
+name: Mirage Mesa
+oracle_id: e103f422-85c0-43f8-8a2f-8b7863e503fa
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Desert is a land subtype with no special meaning. It doesn’t grant the land an intrinsic mana ability. Other cards may care about which lands are Deserts.

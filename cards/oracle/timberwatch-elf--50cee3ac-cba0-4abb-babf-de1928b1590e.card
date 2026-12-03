@@ -1,0 +1,11 @@
+(card "Timberwatch Elf"
+  (oracle-id "50cee3ac-cba0-4abb-babf-de1928b1590e")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 1 2)
+  ; {T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (let n (count (permanents (subtype elf))))
+    (effect :end-of-turn (affect t (modify-pt n n)))))

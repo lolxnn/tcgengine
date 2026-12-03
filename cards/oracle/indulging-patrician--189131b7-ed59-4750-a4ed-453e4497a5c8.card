@@ -1,0 +1,13 @@
+(card "Indulging Patrician"
+  (oracle-id "189131b7-ed59-4750-a4ed-453e4497a5c8")
+  (cost {1}{W}{B})
+  (types creature)
+  (subtypes vampire noble)
+  (pt 1 4)
+  ; Flying
+  (keyword flying)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; At the beginning of your end step, if you gained 3 or more life this turn, each opponent loses 3 life.
+  (triggered (step-begins end :of you) :if (>= (life-gained-this-turn you) 3)
+    (together (for-each o (opponents) (lose-life o 3)))))

@@ -1,0 +1,10 @@
+(card "Sentinel Sliver"
+  (oracle-id "1d0f1186-be6c-45c3-9703-f0c1e13892fb")
+  (cost {1}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Sliver creatures you control have vigilance. (Attacking doesn't cause them to tap.)
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (keyword vigilance)))))

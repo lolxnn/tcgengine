@@ -1,0 +1,5 @@
+name: Darien, King of Kjeldor
+oracle_id: d05336cb-6157-47e7-942f-43becd67a5bf
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If you're dealt damage that causes your life total to become 0 or less, you lose the game before the tokens can be created.

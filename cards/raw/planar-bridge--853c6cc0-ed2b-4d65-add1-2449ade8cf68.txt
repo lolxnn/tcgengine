@@ -1,0 +1,7 @@
+name: Planar Bridge
+oracle_id: 853c6cc0-ed2b-4d65-add1-2449ade8cf68
+layout: normal
+mana_cost: {6}
+type_line: Legendary Artifact
+oracle_text:
+  {8}, {T}: Search your library for a permanent card, put it onto the battlefield, then shuffle.

@@ -1,0 +1,12 @@
+(card "Crush Contraband"
+  (oracle-id "ecbc234d-e1d3-4bcc-81d4-fffc2c7ea16a")
+  (cost {3}{W})
+  (types instant)
+  ; Choose one or both —
+  ; • Exile target artifact.
+  ; • Exile target enchantment.
+  (spell
+    (choose-one :one-or-more (mode (target t (permanents artifact)) (exile t))
+      (mode
+        (target t (permanents enchantment))
+        (exile t)))))

@@ -1,0 +1,10 @@
+(card "Mirage Mesa"
+  (oracle-id "e103f422-85c0-43f8-8a2f-8b7863e503fa")
+  (types land)
+  (subtypes desert)
+  ; This land enters tapped. As it enters, choose a color.
+  ; (Remembered as the color's number plus one, so that 0 means no color was chosen.)
+  (static (replace (enters _ (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  ; {T}: Add one mana of the chosen color.
+  (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1)))))

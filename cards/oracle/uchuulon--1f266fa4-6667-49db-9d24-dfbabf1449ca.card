@@ -1,0 +1,17 @@
+(card "Uchuulon"
+  (oracle-id "1f266fa4-6667-49db-9d24-dfbabf1449ca")
+  (cost {3}{B})
+  (types creature)
+  (subtypes crab ooze horror)
+  (pt 0 4)
+  ; Uchuulon's power is equal to the number of Crabs, Oozes, and/or Horrors you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and (or (subtype crab) (subtype ooze) (subtype horror))
+              (controlled-by you))))
+        4)))
+  ; Horrific Symbiosis — At the beginning of your end step, exile up to one target creature card from an opponent's graveyard. If you do, create a token that's a copy of this creature.
+  (triggered (step-begins end :of you)
+    (target t (cards-in (opponents) graveyard creature) :up-to 1)
+    (as e (exile t))
+    (if (exists e) (create-token-copy this))))

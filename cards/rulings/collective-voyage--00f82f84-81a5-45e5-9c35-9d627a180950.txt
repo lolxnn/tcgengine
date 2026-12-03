@@ -1,0 +1,5 @@
+name: Collective Voyage
+oracle_id: 00f82f84-81a5-45e5-9c35-9d627a180950
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): You may find any number of basic lands up to X, including zero. However, searching and shuffling your library is not optional.

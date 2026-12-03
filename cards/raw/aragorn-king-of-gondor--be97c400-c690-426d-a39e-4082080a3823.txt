@@ -1,0 +1,11 @@
+name: Aragorn, King of Gondor
+oracle_id: be97c400-c690-426d-a39e-4082080a3823
+layout: normal
+mana_cost: {1}{U}{R}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 4/4
+oracle_text:
+  Vigilance, lifelink
+  When Aragorn enters, you become the monarch.
+  Whenever Aragorn attacks, up to one target creature can't block this turn. If you're the monarch, creatures can't block this turn.
+keywords: Lifelink, Vigilance

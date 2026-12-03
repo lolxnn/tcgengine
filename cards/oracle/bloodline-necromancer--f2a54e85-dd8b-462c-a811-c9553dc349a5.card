@@ -1,0 +1,12 @@
+(card "Bloodline Necromancer"
+  (oracle-id "f2a54e85-dd8b-462c-a811-c9553dc349a5")
+  (cost {4}{B})
+  (types creature)
+  (subtypes vampire wizard)
+  (pt 3 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, you may return target Vampire or Wizard creature card from your graveyard to the battlefield.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard (and creature (or (subtype vampire) (subtype wizard)))))
+    (may :by you (move t :to battlefield))))

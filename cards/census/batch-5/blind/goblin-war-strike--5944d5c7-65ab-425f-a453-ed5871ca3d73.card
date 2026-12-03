@@ -1,0 +1,8 @@
+(card "Goblin War Strike"
+  (oracle-id "5944d5c7-65ab-425f-a453-ed5871ca3d73")
+  (cost {R})
+  (types sorcery)
+  ; Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control.
+  (spell
+    (target t (players-or (permanents planeswalker)))
+    (damage this (count (permanents (and (subtype goblin) (controlled-by you)))) t)))

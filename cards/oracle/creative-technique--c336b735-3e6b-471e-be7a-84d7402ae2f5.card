@@ -1,0 +1,16 @@
+(card "Creative Technique"
+  (oracle-id "c336b735-3e6b-471e-be7a-84d7402ae2f5")
+  (cost {4}{R})
+  (types sorcery)
+  ; Demonstrate (When you cast this spell, you may copy it. If you do, choose an opponent to also copy it.)
+  (keyword demonstrate)
+  ; Shuffle your library, then reveal cards from the top of it until you reveal a nonland card. Exile that card and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost.
+  (spell
+    (shuffle you)
+    (let rev (library-until you (not land)))
+    (reveal rev)
+    (as ex (exile (objects library (and (is rev) (not land)))))
+    (let rest (objects library (is rev)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)
+    (for-each o ex (may :by you (play-free o)))))

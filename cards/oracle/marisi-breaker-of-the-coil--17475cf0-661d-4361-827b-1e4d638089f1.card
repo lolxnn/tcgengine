@@ -1,0 +1,19 @@
+(card "Marisi, Breaker of the Coil"
+  (oracle-id "17475cf0-661d-4361-827b-1e4d638089f1")
+  (cost {1}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat warrior)
+  (pt 5 4)
+  ; Your opponents can't cast spells during combat.
+  (static
+    :if (or (during beginning-of-combat)
+      (during declare-attackers)
+      (during declare-blockers)
+      (during combat-damage)
+      (during end-of-combat))
+    (affect (opponents) (cant-cast any)))
+  ; Whenever a creature you control deals combat damage to a player, goad each creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (p (players))
+      :combat)
+    (goad (permanents (and creature (controlled-by p))))))

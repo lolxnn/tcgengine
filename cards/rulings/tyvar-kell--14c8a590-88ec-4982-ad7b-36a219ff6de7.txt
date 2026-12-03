@@ -1,0 +1,7 @@
+name: Tyvar Kell
+oracle_id: 14c8a590-88ec-4982-ad7b-36a219ff6de7
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): The emblem will cause the Elf spell to gain haste. That change carries through to the permanent that the spell becomes.
+- 2021-02-05 (wotc): The first loyalty ability can target an Elf that's already untapped.
+- 2021-02-05 (wotc): Tyvar may look like an Elf, but he's not a creature with the creature type Elf, so he doesn't give himself the mana ability he gives Elves you control and he can't be the target of the first loyalty ability.

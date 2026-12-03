@@ -1,0 +1,5 @@
+name: Prishe's Wanderings
+oracle_id: bc92988c-d628-45ea-8606-516a1211cef3
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): You don't choose a target for Prishe's Wanderings at the time you cast it. Rather, a second "reflexive" ability triggers when you search your library this way. You choose a target for that ability as it goes on the stack. Each player may respond to this triggered ability as normal.

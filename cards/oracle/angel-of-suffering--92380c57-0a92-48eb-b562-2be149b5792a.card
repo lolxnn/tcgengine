@@ -1,0 +1,10 @@
+(card "Angel of Suffering"
+  (oracle-id "92380c57-0a92-48eb-b562-2be149b5792a")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes nightmare angel)
+  (pt 5 3)
+  ; Flying
+  (keyword flying)
+  ; If damage would be dealt to you, prevent that damage and mill twice that many cards.
+  (static (prevent (dealt-damage :to-player (_ you) :amount n) :then (mill you (* 2 n)))))

@@ -1,0 +1,8 @@
+name: Foil
+oracle_id: 7dde4eb6-e9d7-4259-abc2-3af738e0f00f
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  You may discard an Island card and another card rather than pay this spell's mana cost.
+  Counter target spell.

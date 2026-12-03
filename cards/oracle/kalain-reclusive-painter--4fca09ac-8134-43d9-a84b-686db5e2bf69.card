@@ -1,0 +1,13 @@
+(card "Kalain, Reclusive Painter"
+  (oracle-id "4fca09ac-8134-43d9-a84b-686db5e2bf69")
+  (cost {B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human elf bard)
+  (pt 1 2)
+  ; When Kalain enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters _ (is this)) (create-treasures 1))
+  ; Other creatures you control enter with an additional +1/+1 counter on them for each mana from a Treasure spent to cast them.
+  (static
+    (replace (enters c (and creature other (controlled-by you)))
+      (modify (with-counters +1/+1 (mana-spent c :from (subtype treasure)))))))

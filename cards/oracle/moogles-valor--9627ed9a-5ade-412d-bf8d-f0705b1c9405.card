@@ -1,0 +1,12 @@
+(card "Moogles' Valor"
+  (oracle-id "9627ed9a-5ade-412d-bf8d-f0705b1c9405")
+  (cost {3}{W}{W})
+  (types instant)
+  ; For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.
+  (spell
+    (let n (count (permanents (and creature (controlled-by you)))))
+    (create-tokens n
+      (token "Moogle" (types creature) (subtypes moogle) (colors white) (pt 1 2) (keyword lifelink)))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword indestructible))))))

@@ -1,0 +1,10 @@
+(card "Helix Pinnacle"
+  (oracle-id "9ddc5a06-b4e1-459a-9e39-7cd1aa994fe1")
+  (cost {G})
+  (types enchantment)
+  ; Shroud (This enchantment can't be the target of spells or abilities.)
+  (keyword shroud)
+  ; {X}: Put X tower counters on this enchantment.
+  (activated (cost {X}) (put-counters this tower x))
+  ; At the beginning of your upkeep, if there are 100 or more tower counters on this enchantment, you win the game.
+  (triggered (step-begins upkeep :of you) :if (>= (counters this tower) 100) (win-game you)))

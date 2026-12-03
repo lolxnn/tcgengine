@@ -1,0 +1,21 @@
+(card "Summon: Good King Mog XII"
+  (oracle-id "2148820c-85b6-4598-adf2-10873001a779")
+  (cost {4}{W})
+  (types enchantment creature)
+  (subtypes saga moogle)
+  (pt 4 4)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I — Create two 1/2 white Moogle creature tokens with lifelink.
+  (chapter 1
+    (create-tokens 2
+      (token "Moogle" (types creature) (subtypes moogle) (colors white) (pt 1 2) (keyword lifelink))))
+  ; II, III — Whenever you cast a noncreature spell this turn, create a token that's a copy of a non-Saga token you control.
+  (chapter 2 3
+    (delayed (casts _ (not creature) :by you) :this-turn
+      (choose c (permanents (and token (not (subtype saga)) (controlled-by you))) :by you)
+      (create-token-copy c)))
+  ; IV — Put two +1/+1 counters on each other Moogle you control.
+  (chapter 4 (put-counters (permanents (and (subtype moogle) other (controlled-by you))) +1/+1 2))
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink))

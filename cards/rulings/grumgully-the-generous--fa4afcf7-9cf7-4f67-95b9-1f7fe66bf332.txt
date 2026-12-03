@@ -1,0 +1,7 @@
+name: Grumgully, the Generous
+oracle_id: fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A non-Human creature you control that would enter the battlefield with no +1/+1 counters on it enters with one +1/+1 counter on it.
+- 2019-10-04 (wotc): Any other non-Human creatures that enter the battlefield at the same time as Grumgully won't get a +1/+1 counter.
+- 2019-10-04 (wotc): If a non-Human creature enters the battlefield as a copy of a Human creature, it won't get a +1/+1 counter. Similarly, if a Human enters as a non-Human creature, it will get a +1/+1 counter.

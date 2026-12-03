@@ -1,0 +1,16 @@
+(card "Faldorn, Dread Wolf Herald"
+  (oracle-id "d8e6294d-51cc-44ff-8bc6-b0a168e4f423")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 3 3)
+  ; Whenever you cast a spell from exile or a land you control enters from exile, create a 2/2 green Wolf creature token.
+  (triggered (casts _ any :by you :from exile)
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+  (triggered (enters _ (and land (controlled-by you)) :from exile)
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2))))
+  ; {1}, {T}, Discard a card: Exile the top card of your library. You may play it this turn.
+  (activated (cost {1} (tap) (discard _ (cards-in you hand)))
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))))

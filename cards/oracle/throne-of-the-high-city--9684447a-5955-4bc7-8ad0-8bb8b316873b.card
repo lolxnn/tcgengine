@@ -1,0 +1,7 @@
+(card "Throne of the High City"
+  (oracle-id "9684447a-5955-4bc7-8ad0-8bb8b316873b")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}, {T}, Sacrifice this land: You become the monarch.
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this)))) (become-monarch you)))

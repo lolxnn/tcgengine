@@ -1,0 +1,10 @@
+name: Queen Brahne
+oracle_id: 0527b7b5-a55d-4720-af1f-17fc1178f4a6
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/1
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Whenever Queen Brahne attacks, create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent."
+keywords: Prowess

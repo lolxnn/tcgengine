@@ -1,0 +1,5 @@
+name: Faldorn, Dread Wolf Herald
+oracle_id: d8e6294d-51cc-44ff-8bc6-b0a168e4f423
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): You must pay all costs and follow all normal timing rules for cards played this way. For example, you may only play a land from exile this way during your main phase while the stack is empty, and only if you haven't played a land yet this turn.

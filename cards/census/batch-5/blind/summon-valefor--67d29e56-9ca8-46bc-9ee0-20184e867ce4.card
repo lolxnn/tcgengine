@@ -1,0 +1,22 @@
+(card "Summon: Valefor"
+  (oracle-id "67d29e56-9ca8-46bc-9ee0-20184e867ce4")
+  (cost {4}{U})
+  (types enchantment creature)
+  (subtypes saga drake)
+  (pt 5 4)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I — Sonic Wings — Each opponent chooses a creature with the greatest mana value among creatures they control. Return those creatures to their owners' hands.
+  ; (Each opponent in turn order chooses, then all return at once: ruling.)
+  (chapter 1
+    (together
+      (for-each p (opponents)
+        (choose d
+          (permanents (and creature (controlled-by p)
+              (mana-value >=
+                (max-over q (permanents (and creature (controlled-by p))) (mana-value q)))))
+          :by p)
+        (move d :to hand))))
+  ; II, III, IV — Tap up to one target creature and put a stun counter on it.
+  (chapter 2 3 4 (target t creature-permanent :up-to 1) (tap t) (put-counters t stun 1))
+  ; Flying
+  (keyword flying))

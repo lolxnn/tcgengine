@@ -1,0 +1,9 @@
+(card "Zo-Zu the Punisher"
+  (oracle-id "0e412b68-9179-4094-960a-95692428855b")
+  (cost {1}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 2 2)
+  ; Whenever a land enters, Zo-Zu deals 2 damage to that land's controller.
+  (triggered (enters x land) (damage this 2 (controller-of x))))

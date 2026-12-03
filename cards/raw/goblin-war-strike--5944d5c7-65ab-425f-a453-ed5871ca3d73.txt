@@ -1,0 +1,7 @@
+name: Goblin War Strike
+oracle_id: 5944d5c7-65ab-425f-a453-ed5871ca3d73
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Goblin War Strike deals damage to target player or planeswalker equal to the number of Goblins you control.

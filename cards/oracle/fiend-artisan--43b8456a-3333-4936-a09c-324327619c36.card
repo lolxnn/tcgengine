@@ -1,0 +1,18 @@
+(card "Fiend Artisan"
+  (oracle-id "43b8456a-3333-4936-a09c-324327619c36")
+  (cost {B/G}{B/G})
+  (types creature)
+  (subtypes nightmare)
+  (pt 1 1)
+  ; This creature gets +1/+1 for each creature card in your graveyard.
+  (static
+    (affect this
+      (modify-pt (count (cards-in you graveyard creature))
+        (count (cards-in you graveyard creature)))))
+  ; {X}{B/G}, {T}, Sacrifice another creature: Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. Activate only as a sorcery.
+  (activated (cost {X}{B/G} (tap)
+      (sacrifice _ (permanents (and creature other (controlled-by you)))))
+    :sorcery
+    (search f you library (and creature (mana-value <= x)) 1)
+    (move f :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,8 @@
+name: Vindictive Vampire
+oracle_id: 11ad664e-36d3-4d5b-8a87-59ea715877e0
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Vampire
+power/toughness: 2/3
+oracle_text:
+  Whenever another creature you control dies, this creature deals 1 damage to each opponent and you gain 1 life.

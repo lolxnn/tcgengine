@@ -1,0 +1,13 @@
+(card "Deeproot Waters"
+  (oracle-id "8e7b31eb-7a91-4992-b24a-d81173e1dbc8")
+  (cost {2}{U})
+  (types enchantment)
+  ; Whenever you cast a Merfolk spell, create a 1/1 blue Merfolk creature token with hexproof. (A creature with hexproof can't be the target of spells or abilities your opponents control.)
+  (triggered (casts _ (subtype merfolk) :by you)
+    (create-tokens 1
+      (token "Merfolk"
+        (types creature)
+        (subtypes merfolk)
+        (colors blue)
+        (pt 1 1)
+        (keyword hexproof)))))

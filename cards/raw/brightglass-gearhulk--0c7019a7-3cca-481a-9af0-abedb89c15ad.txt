@@ -1,0 +1,10 @@
+name: Brightglass Gearhulk
+oracle_id: 0c7019a7-3cca-481a-9af0-abedb89c15ad
+layout: normal
+mana_cost: {G}{G}{W}{W}
+type_line: Artifact Creature — Construct
+power/toughness: 4/4
+oracle_text:
+  First strike, trample
+  When this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.
+keywords: First strike, Trample

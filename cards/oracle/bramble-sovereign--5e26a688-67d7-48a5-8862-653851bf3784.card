@@ -1,0 +1,10 @@
+(card "Bramble Sovereign"
+  (oracle-id "5e26a688-67d7-48a5-8862-653851bf3784")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes dryad)
+  (pt 4 4)
+  ; Whenever another nontoken creature enters, you may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature.
+  (triggered (enters x (and creature other (not token)))
+    (as paid (pay (cost {1}{G}) :by you :optional))
+    (if paid (create-token-copy x :under (controller-of x)))))

@@ -1,0 +1,5 @@
+name: Port of Karfell
+oracle_id: f500a8a4-6135-448c-9116-bd2695a72229
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): The last activated ability doesn't target any creature cards in graveyards. You may return a creature card that was just milled or one that was already there.

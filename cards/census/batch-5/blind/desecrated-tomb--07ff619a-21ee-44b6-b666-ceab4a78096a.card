@@ -1,0 +1,8 @@
+(card "Desecrated Tomb"
+  (oracle-id "07ff619a-21ee-44b6-b666-ceab4a78096a")
+  (cost {3})
+  (types artifact)
+  ; Whenever one or more creature cards leave your graveyard, create a 1/1 black Bat creature token with flying.
+  (triggered (one-or-more (moves _ (and creature (owned-by you)) :from graveyard))
+    (create-tokens 1
+      (token "Bat" (types creature) (subtypes bat) (colors black) (pt 1 1) (keyword flying)))))

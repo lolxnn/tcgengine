@@ -1,0 +1,10 @@
+(card "Master of the Feast"
+  (oracle-id "01dc86f3-5ebb-4b10-bf68-8fc9f232c724")
+  (cost {1}{B}{B})
+  (types enchantment creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your upkeep, each opponent draws a card.
+  (triggered (step-begins upkeep :of you) (together (for-each p (opponents) (draw p 1)))))

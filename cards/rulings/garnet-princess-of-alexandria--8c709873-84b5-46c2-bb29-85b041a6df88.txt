@@ -1,0 +1,5 @@
+name: Garnet, Princess of Alexandria
+oracle_id: 8c709873-84b5-46c2-bb29-85b041a6df88
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Removing lore counters won't cause a previous chapter ability to trigger. If lore counters are removed from a Saga, the appropriate chapter abilities will trigger again when the Saga receives more lore counters.

@@ -1,0 +1,6 @@
+(card "Mass Calcify"
+  (oracle-id "3ab3996f-aa3f-4041-8634-8e197d51f108")
+  (cost {5}{W}{W})
+  (types sorcery)
+  ; Destroy all nonwhite creatures.
+  (spell (destroy (permanents (and creature (not (color white)))))))

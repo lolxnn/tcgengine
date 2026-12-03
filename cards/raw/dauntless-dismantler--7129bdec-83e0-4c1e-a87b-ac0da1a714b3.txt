@@ -1,0 +1,9 @@
+name: Dauntless Dismantler
+oracle_id: 7129bdec-83e0-4c1e-a87b-ac0da1a714b3
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Artificer
+power/toughness: 1/4
+oracle_text:
+  Artifacts your opponents control enter tapped.
+  {X}{X}{W}, Sacrifice this creature: Destroy each artifact with mana value X.

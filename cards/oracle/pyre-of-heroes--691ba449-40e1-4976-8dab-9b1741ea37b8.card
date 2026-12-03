@@ -1,0 +1,10 @@
+(card "Pyre of Heroes"
+  (oracle-id "691ba449-40e1-4976-8dab-9b1741ea37b8")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}, Sacrifice a creature: Search your library for a creature card that shares a creature type with the sacrificed creature and has mana value equal to 1 plus that creature's mana value. Put that card onto the battlefield, then shuffle. Activate only as a sorcery.
+  (activated (cost {2} (tap) (sacrifice c (permanents (and creature (controlled-by you))))) :sorcery
+    (let n (+ 1 (mana-value c)))
+    (search f you library (and creature (shares-creature-type-with c) (mana-value = n)) 1)
+    (move f :to battlefield)
+    (shuffle you)))

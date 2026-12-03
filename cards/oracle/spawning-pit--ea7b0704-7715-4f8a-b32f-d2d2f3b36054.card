@@ -1,0 +1,10 @@
+(card "Spawning Pit"
+  (oracle-id "ea7b0704-7715-4f8a-b32f-d2d2f3b36054")
+  (cost {2})
+  (types artifact)
+  ; Sacrifice a creature: Put a charge counter on this artifact.
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you)))))
+    (put-counters this charge 1))
+  ; {1}, Remove two charge counters from this artifact: Create a 2/2 colorless Spawn artifact creature token.
+  (activated (cost {1} (remove-counters charge 2))
+    (create-tokens 1 (token "Spawn" (types artifact creature) (subtypes spawn) (pt 2 2)))))

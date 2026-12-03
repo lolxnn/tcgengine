@@ -1,0 +1,8 @@
+name: Biotransference
+oracle_id: 5443557e-440f-4fdd-a29b-7740d7cec085
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Creatures you control are artifacts in addition to their other types. The same is true for creature spells you control and creature cards you own that aren't on the battlefield.
+  Whenever you cast an artifact spell, you lose 1 life and create a 2/2 black Necron Warrior artifact creature token.

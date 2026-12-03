@@ -1,0 +1,15 @@
+(card "Knollspine Dragon"
+  (oracle-id "9d834f1b-a4b5-4676-bb6d-2ffc6b3bccd2")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 7 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may discard your hand and draw cards equal to the damage dealt to target opponent this turn.
+  (triggered (enters _ (is this))
+    (target p (opponents))
+    (may :by you
+      (let n (this-turn (dealt-damage :to-player (_ p) :amount a) :total a))
+      (discard (cards-in you hand))
+      (draw you n))))

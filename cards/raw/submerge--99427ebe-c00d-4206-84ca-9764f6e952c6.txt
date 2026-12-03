@@ -1,0 +1,8 @@
+name: Submerge
+oracle_id: 99427ebe-c00d-4206-84ca-9764f6e952c6
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  If an opponent controls a Forest and you control an Island, you may cast this spell without paying its mana cost.
+  Put target creature on top of its owner's library.

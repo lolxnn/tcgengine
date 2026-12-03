@@ -1,0 +1,10 @@
+name: Thrumming Hivepool
+oracle_id: 04ea21b3-084b-4746-9b49-99b6ef4f0885
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Affinity for Slivers (This spell costs {1} less to cast for each Sliver you control.)
+  Slivers you control have double strike and haste.
+  At the beginning of your upkeep, create two 1/1 colorless Sliver creature tokens.
+keywords: Affinity

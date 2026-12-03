@@ -1,0 +1,13 @@
+name: Kastral, the Windcrested
+oracle_id: ced5fe9a-4237-4c89-9dd6-b133b966ebcc
+layout: normal
+mana_cost: {3}{W}{U}
+type_line: Legendary Creature — Bird Scout
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Whenever one or more Birds you control deal combat damage to a player, choose one —
+  • You may put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it.
+  • Put a +1/+1 counter on each Bird you control.
+  • Draw a card.
+keywords: Flying

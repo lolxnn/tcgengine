@@ -1,0 +1,10 @@
+(card "Desert"
+  (oracle-id "195107ad-879d-4b02-a44a-a3ba70fedf88")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.
+  (activated (cost (tap)) :if (during end-of-combat)
+    (target t (permanents (and creature attacking)))
+    (damage this 1 t)))

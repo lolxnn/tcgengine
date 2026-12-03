@@ -1,0 +1,6 @@
+name: Conspiracy Theorist
+oracle_id: fa81e7ff-0f2c-40df-9169-c0a22f00cd76
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): The card exiled by the second ability is exiled face up. Casting it follows the normal rules for casting that card. You must pay its costs, and you must follow all applicable timing rules. For example, if it's a creature card, you can cast it only during your main phase while the stack is empty. In most cases, if you exile a non-instant card during an opponent's turn, you won't be able to cast it that turn.
+- 2021-04-16 (wotc): While resolving Conspiracy Theorist's ability, you can't pay {1} and discard a card multiple times to draw more cards.

@@ -1,0 +1,12 @@
+(card "Thieving Varmint"
+  (oracle-id "b9f3cf9f-24c7-43ed-9ba1-f4570df3d09e")
+  (cost {1}{B})
+  (types creature)
+  (subtypes varmint)
+  (pt 2 1)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; {T}, Pay 1 life: Add two mana of any one color. Spend this mana only to cast spells you don't own.
+  (activated (cost (tap) (pay-life 1))
+    (add-mana you (one-of W U B R G) :times 2 :only (and spell (not (owned-by you))))))

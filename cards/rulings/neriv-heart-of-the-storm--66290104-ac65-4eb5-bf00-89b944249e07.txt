@@ -1,0 +1,7 @@
+name: Neriv, Heart of the Storm
+oracle_id: 66290104-ac65-4eb5-bf00-89b944249e07
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If another effect (or effects) modifies how much damage a creature you control that entered this turn would deal (for example, by preventing some of that damage), the player being dealt damage or the controller of the permanent being dealt damage chooses the order in which any such effects, including the effect of Neriv’s last ability, apply. If all of the damage is prevented before the effect of Neriv’s last ability would apply, its effect no longer applies.
+- 2025-04-04 (wotc): If damage dealt is being divided or assigned among multiple permanents or players, that damage is divided or assigned before any effects modify how much damage would be dealt. For example, say you control Neriv and you attack an opponent with a 5/5 creature with trample and haste that entered this turn. If it’s blocked by a 2/2 creature, you can assign 2 damage to the blocker and 3 damage to the defending player. Those amounts are then doubled to 4 and 6, respectively.
+- 2025-04-04 (wotc): The damage is dealt by the same source as the original source of damage. The doubled damage isn’t dealt by Neriv unless it was the original source of damage.

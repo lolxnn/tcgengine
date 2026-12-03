@@ -1,0 +1,25 @@
+(card "Call the Spirit Dragons"
+  (oracle-id "3ceb23f5-abb1-4569-a1e4-1eed9a9babcf")
+  (cost {W}{U}{B}{R}{G})
+  (types enchantment)
+  ; Dragons you control have indestructible.
+  (static
+    (affect (permanents (and (subtype dragon) (controlled-by you)))
+      (add-ability (keyword indestructible))))
+  ; At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.
+  (triggered (step-begins upkeep :of you)
+    (choose w (permanents (and (subtype dragon) (controlled-by you) (color white)))
+      :by you :count 1)
+    (choose u (permanents (and (subtype dragon) (controlled-by you) (color blue))) :by you :count 1)
+    (choose b (permanents (and (subtype dragon) (controlled-by you) (color black)))
+      :by you :count 1)
+    (choose r (permanents (and (subtype dragon) (controlled-by you) (color red))) :by you :count 1)
+    (choose g (permanents (and (subtype dragon) (controlled-by you) (color green)))
+      :by you :count 1)
+    (together
+      (put-counters w +1/+1 1)
+      (put-counters u +1/+1 1)
+      (put-counters b +1/+1 1)
+      (put-counters r +1/+1 1)
+      (put-counters g +1/+1 1))
+    (if (>= (count (permanents (or (is w) (is u) (is b) (is r) (is g)))) 5) (win-game you))))

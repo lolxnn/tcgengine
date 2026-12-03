@@ -1,0 +1,8 @@
+name: Descendants' Fury
+oracle_id: 97079964-7a2e-42c5-ad4a-9015c18a1e97
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): Compare the revealed cards to the creature as it last existed before it was sacrificed, not to the creature card as it exists in its owner's graveyard, to determine which card from your library you put onto the battlefield.
+- 2023-07-28 (wotc): If the sacrificed creature has no creature type, no card can share a creature type with it.
+- 2023-07-28 (wotc): If you don't reveal a creature card that shares a creature type with the creature you sacrificed, you'll just reveal and randomize your library.
+- 2023-07-28 (wotc): You'll reveal cards until you find one that shares at least one creature type with the creature you sacrificed. For example, if you sacrificed a Cat Wizard, you'll stop if you reveal a Human Wizard or Cat Soldier.

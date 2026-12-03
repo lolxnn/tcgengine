@@ -1,0 +1,5 @@
+name: Consuming Tide
+oracle_id: 24cd8f54-c1d4-4040-93bf-a7b9b719ac30
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Starting with the player whose turn it is, each player chooses a nonland permanent they control. Players get to know what permanents have been chose by players that chose before them as they make their choice. Then all nonland permanents that weren't chosen by any player are returned to their owners' hands at the same time.

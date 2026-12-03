@@ -1,0 +1,10 @@
+name: With Great Power . . .
+oracle_id: dfedb968-f27c-4117-aff6-da707dd43e82
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  Enchanted creature gets +2/+2 for each Aura and Equipment attached to it.
+  All damage that would be dealt to you is dealt to enchanted creature instead.
+keywords: Enchant

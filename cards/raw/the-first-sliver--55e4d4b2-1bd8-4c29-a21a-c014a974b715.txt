@@ -1,0 +1,10 @@
+name: The First Sliver
+oracle_id: 55e4d4b2-1bd8-4c29-a21a-c014a974b715
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Sliver
+power/toughness: 7/7
+oracle_text:
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  Sliver spells you cast have cascade.
+keywords: Cascade

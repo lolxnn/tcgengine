@@ -1,0 +1,21 @@
+name: The Restoration of Eiganjo // Architect of Restoration
+oracle_id: 9d9b52b2-2edc-4f7f-a8d9-e024b1398847
+layout: transform
+faces: 2
+face 1: The Restoration of Eiganjo
+  mana_cost: {2}{W}
+  type_line: Enchantment — Saga
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Search your library for a basic Plains card, reveal it, put it into your hand, then shuffle.
+    II — You may discard a card. When you do, return target permanent card with mana value 2 or less from your graveyard to the battlefield tapped.
+    III — Exile this Saga, then return it to the battlefield transformed under your control.
+face 2: Architect of Restoration
+  mana_cost: 
+  type_line: Enchantment Creature — Fox Monk
+  power/toughness: 3/4
+  color_indicator: W
+  oracle_text:
+    Vigilance
+    Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token.
+keywords: Vigilance, Transform

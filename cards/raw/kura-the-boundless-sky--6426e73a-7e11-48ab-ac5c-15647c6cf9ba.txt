@@ -1,0 +1,12 @@
+name: Kura, the Boundless Sky
+oracle_id: 6426e73a-7e11-48ab-ac5c-15647c6cf9ba
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 4/4
+oracle_text:
+  Flying, deathtouch
+  When Kura dies, choose one —
+  • Search your library for up to three land cards, reveal them, put them into your hand, then shuffle.
+  • Create an X/X green Spirit creature token, where X is the number of lands you control.
+keywords: Deathtouch, Flying

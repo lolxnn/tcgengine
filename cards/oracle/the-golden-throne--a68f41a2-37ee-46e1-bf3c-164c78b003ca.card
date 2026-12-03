@@ -1,0 +1,10 @@
+(card "The Golden Throne"
+  (oracle-id "a68f41a2-37ee-46e1-bf3c-164c78b003ca")
+  (cost {4})
+  (supertypes legendary)
+  (types artifact)
+  ; Arcane Life-support — If you would lose the game, instead exile The Golden Throne and your life total becomes 1.
+  (static (replace (loses-game you) (instead (exile this) (set-life you 1))))
+  ; A Thousand Souls Die Every Day — {T}, Sacrifice a creature: Add three mana in any combination of colors.
+  (activated (cost (tap) (sacrifice _ (permanents (and creature (controlled-by you)))))
+    (for-each _ 3 (add-mana you (one-of W U B R G)))))

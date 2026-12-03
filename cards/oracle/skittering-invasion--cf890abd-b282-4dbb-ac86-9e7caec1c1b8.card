@@ -1,0 +1,13 @@
+(card "Skittering Invasion"
+  (oracle-id "cf890abd-b282-4dbb-ac86-9e7caec1c1b8")
+  (cost {7})
+  (types kindred sorcery)
+  (subtypes eldrazi)
+  ; Create five 0/1 colorless Eldrazi Spawn creature tokens. They have "Sacrifice this token: Add {C}."
+  (spell
+    (create-tokens 5
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C}))))))

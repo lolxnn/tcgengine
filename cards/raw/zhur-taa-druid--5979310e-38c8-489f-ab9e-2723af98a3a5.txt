@@ -1,0 +1,9 @@
+name: Zhur-Taa Druid
+oracle_id: 5979310e-38c8-489f-ab9e-2723af98a3a5
+layout: normal
+mana_cost: {R}{G}
+type_line: Creature — Human Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Add {G}.
+  Whenever you tap this creature for mana, it deals 1 damage to each opponent.

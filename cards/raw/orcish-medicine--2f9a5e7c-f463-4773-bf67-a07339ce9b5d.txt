@@ -1,0 +1,9 @@
+name: Orcish Medicine
+oracle_id: 2f9a5e7c-f463-4773-bf67-a07339ce9b5d
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Target creature gains your choice of lifelink or indestructible until end of turn.
+  Amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+keywords: Amass

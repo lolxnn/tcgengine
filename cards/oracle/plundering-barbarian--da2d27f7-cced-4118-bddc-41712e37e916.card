@@ -1,0 +1,11 @@
+(card "Plundering Barbarian"
+  (oracle-id "da2d27f7-cced-4118-bddc-41712e37e916")
+  (cost {2}{R})
+  (types creature)
+  (subtypes dwarf barbarian)
+  (pt 2 2)
+  ; When this creature enters, choose one —
+  ; • Smash the Chest — Destroy target artifact.
+  ; • Pry It Open — Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters _ (is this))
+    (choose-one (mode (target t (permanents artifact)) (destroy t)) (mode (create-treasures 1)))))

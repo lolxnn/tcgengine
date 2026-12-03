@@ -1,0 +1,5 @@
+name: Compulsive Research
+oracle_id: f947808c-a1cc-41ea-9d06-e1279a0da527
+source: Scryfall rulings API
+
+- 2017-03-14 (wotc): The target player can discard either one land card or two cards which may or may not be lands. The player can discard one land and one other card or two land cards if they choose.

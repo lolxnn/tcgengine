@@ -1,0 +1,13 @@
+(card "Keiga, the Tide Star"
+  (oracle-id "521b1598-58c6-47a0-a7b3-021d70bf2b05")
+  (cost {5}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When Keiga dies, gain control of target creature.
+  (triggered (dies _ (is this))
+    (target t creature-permanent)
+    (effect :forever (affect t (control you)))))

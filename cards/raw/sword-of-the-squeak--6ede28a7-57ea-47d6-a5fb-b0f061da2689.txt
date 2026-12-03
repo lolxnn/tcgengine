@@ -1,0 +1,10 @@
+name: Sword of the Squeak
+oracle_id: 6ede28a7-57ea-47d6-a5fb-b0f061da2689
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each creature you control with base power or toughness 1.
+  Whenever a Hamster, Mouse, Rat, or Squirrel you control enters, you may attach this Equipment to that creature.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,14 @@
+name: Marisi, Breaker of the Coil
+oracle_id: 17475cf0-661d-4361-827b-1e4d638089f1
+source: Scryfall rulings API
+
+- 2019-08-23 (wotc): Creatures that enter the battlefield after Marisi's second ability resolves won't be goaded.
+- 2019-08-23 (wotc): If an effect allows or instructs an opponent to cast a spell during a combat phase, they can't do so. Marisi's restriction takes precedence over that permission.
+- 2019-08-23 (wotc): In a multiplayer game, if you leave the game after Marisi's second ability resolves but before your next turn begins, its effect lasts until your next turn would have begun. It neither expires immediately nor lasts indefinitely.
+- 2019-08-23 (wotc): Opponents can still activate abilities during combat.
+- 2019-08-23 (wotc): The goaded creatures remain goaded even if Marisi leaves the battlefield before your next turn.
+- 2023-06-30 (wotc): Attacking with a goaded creature doesn't cause it to stop being goaded. If there is an additional combat phase that turn, or if another player gains control of it before it stops being goaded, it must attack again if able.
+- 2023-06-30 (wotc): Being goaded isn't an ability the creature has. Once it's been goaded, it must attack as detailed above even if it loses all abilities.
+- 2023-06-30 (wotc): If a creature you control has been goaded by multiple opponents, it must attack one of your opponents that hasn't goaded it, as that fulfills the maximum number of goad requirements. If a creature you control has been goaded by each of your opponents, the creature must attack an opponent (rather than a planeswalker or battle), but you choose which opponent it attacks.
+- 2023-06-30 (wotc): If the creature doesn't meet any of the above exceptions and can attack, it must attack a player other than the controller of the spell or ability that goaded it if able. If the creature can't attack any of those players but could otherwise attack, it must attack a planeswalker an opponent controls, a battle an opponent controls, or a player who goaded it.
+- 2023-06-30 (wotc): If, during a player's declare attackers step, a creature that player controls that's been goaded is tapped, is affected by a spell or ability that says it can't attack, or hasn't been under that player's control continuously since the turn began (and doesn't have haste), then it doesn't attack. If there's a cost associated with having a creature attack a player, its controller isn't forced to pay that cost, so it doesn't have to attack that player.

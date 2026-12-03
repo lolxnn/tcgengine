@@ -1,0 +1,6 @@
+name: Akroan Horse
+oracle_id: 8d0213d7-9e25-49d2-93fa-1d346cb2e869
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Akroan Horse's enters-the-battlefield ability doesn't target any opponent. In a multiplayer game, you choose the opponent as the ability resolves.
+- 2013-09-15 (wotc): In the last ability, “each opponent” refers to opponents of Akroan Horse's controller. In most situations in two-player games, your opponent will control Akroan Horse and you'll put Soldier tokens onto the battlefield.

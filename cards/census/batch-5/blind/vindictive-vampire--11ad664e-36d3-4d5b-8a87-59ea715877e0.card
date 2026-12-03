@@ -1,0 +1,10 @@
+(card "Vindictive Vampire"
+  (oracle-id "11ad664e-36d3-4d5b-8a87-59ea715877e0")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire)
+  (pt 2 3)
+  ; Whenever another creature you control dies, this creature deals 1 damage to each opponent and you gain 1 life.
+  (triggered (dies _ (and creature other (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))
+    (gain-life you 1)))

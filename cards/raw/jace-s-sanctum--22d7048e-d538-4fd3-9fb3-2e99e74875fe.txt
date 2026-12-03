@@ -1,0 +1,9 @@
+name: Jace's Sanctum
+oracle_id: 22d7048e-d538-4fd3-9fb3-2e99e74875fe
+layout: normal
+mana_cost: {3}{U}
+type_line: Enchantment
+oracle_text:
+  Instant and sorcery spells you cast cost {1} less to cast.
+  Whenever you cast an instant or sorcery spell, scry 1.
+keywords: Scry

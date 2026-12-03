@@ -1,0 +1,10 @@
+name: Mothdust Changeling
+oracle_id: 52237e6b-19f6-405c-a668-545c4ccb1b6d
+layout: normal
+mana_cost: {U}
+type_line: Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Changeling (This card is every creature type.)
+  Tap an untapped creature you control: This creature gains flying until end of turn.
+keywords: Changeling

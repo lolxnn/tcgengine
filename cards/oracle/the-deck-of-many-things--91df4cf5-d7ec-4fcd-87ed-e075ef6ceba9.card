@@ -1,0 +1,21 @@
+(card "The Deck of Many Things"
+  (oracle-id "91df4cf5-d7ec-4fcd-87ed-e075ef6ceba9")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  ; {2}, {T}: Roll a d20 and subtract the number of cards in your hand. If the result is 0 or less, discard your hand.
+  ; 1—9 | Return a card at random from your graveyard to your hand.
+  ; 10—19 | Draw two cards.
+  ; 20 | Put a creature card from any graveyard onto the battlefield under your control. When that creature dies, its owner loses the game.
+  (activated (cost {2} (tap))
+    (as r (roll-die you 20))
+    (let n (- r (count (cards-in you hand))))
+    (if (<= n 0) (discard (cards-in you hand)))
+    (if (and (>= n 1) (<= n 9))
+      (choose-random c (cards-in you graveyard))
+      (move c :to hand))
+    (if (and (>= n 10) (<= n 19)) (draw you 2))
+    (if (= n 20)
+      (choose g (cards-in (players) graveyard creature) :by you)
+      (as m (move g :to battlefield :under you))
+      (delayed (dies x (is m)) :once (lose-game (owner-of x))))))

@@ -1,0 +1,5 @@
+name: Apprentice Necromancer
+oracle_id: d1a6aa5f-2ad6-4bc7-82f0-4262f66af730
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): Apprentice Necromancer can’t be the target of its own ability. This is because targets are chosen for activated abilities before costs (such as “Sacrifice Apprentice Necromancer”) are paid.

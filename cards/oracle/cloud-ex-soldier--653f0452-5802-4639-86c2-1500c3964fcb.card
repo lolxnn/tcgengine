@@ -1,0 +1,20 @@
+(card "Cloud, Ex-SOLDIER"
+  (oracle-id "653f0452-5802-4639-86c2-1500c3964fcb")
+  (cost {2}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier mercenary)
+  (pt 4 4)
+  ; Haste
+  (keyword haste)
+  ; When Cloud enters, attach up to one target Equipment you control to it.
+  (triggered (enters _ (is this))
+    (target t (permanents (and (subtype equipment) (controlled-by you))) :up-to 1)
+    (for-each e t (attach e this)))
+  ; Whenever Cloud attacks, draw a card for each equipped attacking creature you control. Then if Cloud has power 7 or greater, create two Treasure tokens.
+  (triggered (attacks _ (is this))
+    (as eq
+      (for-each c (permanents (and creature attacking (controlled-by you)))
+        (if (exists (permanents (and (subtype equipment) (attached-to c)))) (yield c))))
+    (draw you (count eq))
+    (if (>= (power this) 7) (create-treasures 2))))

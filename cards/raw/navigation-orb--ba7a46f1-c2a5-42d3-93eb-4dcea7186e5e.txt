@@ -1,0 +1,7 @@
+name: Navigation Orb
+oracle_id: ba7a46f1-c2a5-42d3-93eb-4dcea7186e5e
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards and/or Gate cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.

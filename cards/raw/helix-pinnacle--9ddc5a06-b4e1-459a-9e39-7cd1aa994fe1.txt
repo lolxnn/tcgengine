@@ -1,0 +1,10 @@
+name: Helix Pinnacle
+oracle_id: 9ddc5a06-b4e1-459a-9e39-7cd1aa994fe1
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  Shroud (This enchantment can't be the target of spells or abilities.)
+  {X}: Put X tower counters on this enchantment.
+  At the beginning of your upkeep, if there are 100 or more tower counters on this enchantment, you win the game.
+keywords: Shroud

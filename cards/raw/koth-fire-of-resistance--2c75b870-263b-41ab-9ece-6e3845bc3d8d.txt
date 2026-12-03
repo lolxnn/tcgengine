@@ -1,0 +1,10 @@
+name: Koth, Fire of Resistance
+oracle_id: 2c75b870-263b-41ab-9ece-6e3845bc3d8d
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Planeswalker — Koth
+loyalty: 4
+oracle_text:
+  +2: Search your library for a basic Mountain card, reveal it, put it into your hand, then shuffle.
+  −3: Koth deals damage to target creature equal to the number of Mountains you control.
+  −7: You get an emblem with "Whenever a Mountain you control enters, this emblem deals 4 damage to any target."

@@ -1,0 +1,10 @@
+name: Armored Scrapgorger
+oracle_id: 0d3a4db2-df79-4946-8f87-b174cf9c293c
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Phyrexian Beast
+power/toughness: 0/3
+oracle_text:
+  This creature gets +3/+0 as long as it has three or more oil counters on it.
+  {T}: Add one mana of any color.
+  Whenever this creature becomes tapped, exile target card from a graveyard and put an oil counter on this creature.

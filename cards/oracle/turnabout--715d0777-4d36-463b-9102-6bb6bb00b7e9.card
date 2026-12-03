@@ -1,0 +1,17 @@
+(card "Turnabout"
+  (oracle-id "715d0777-4d36-463b-9102-6bb6bb00b7e9")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Choose artifact, creature, or land. Tap all untapped permanents of the chosen type target player controls, or untap all tapped permanents of that type that player controls.
+  (spell
+    (target p (players))
+    (choose-number k :by you :options ("artifact" "creature" "land"))
+    (choose-number m :by you
+      :options ("tap all untapped permanents of that type"
+        "untap all tapped permanents of that type"))
+    (if (and (= k 0) (= m 0)) (tap (permanents (and artifact untapped (controlled-by p)))))
+    (if (and (= k 0) (= m 1)) (untap (permanents (and artifact tapped (controlled-by p)))))
+    (if (and (= k 1) (= m 0)) (tap (permanents (and creature untapped (controlled-by p)))))
+    (if (and (= k 1) (= m 1)) (untap (permanents (and creature tapped (controlled-by p)))))
+    (if (and (= k 2) (= m 0)) (tap (permanents (and land untapped (controlled-by p)))))
+    (if (and (= k 2) (= m 1)) (untap (permanents (and land tapped (controlled-by p)))))))

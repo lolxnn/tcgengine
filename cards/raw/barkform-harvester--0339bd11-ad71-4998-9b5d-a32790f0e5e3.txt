@@ -1,0 +1,11 @@
+name: Barkform Harvester
+oracle_id: 0339bd11-ad71-4998-9b5d-a32790f0e5e3
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 2/3
+oracle_text:
+  Changeling (This card is every creature type.)
+  Reach
+  {2}: Put target card from your graveyard on the bottom of your library.
+keywords: Reach, Changeling

@@ -1,0 +1,12 @@
+(card "Flood of Tears"
+  (oracle-id "3d92f2e6-27df-4329-b552-cf905f7616ba")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Return all nonland permanents to their owners' hands. If you return four or more nontoken permanents you control this way, you may put a permanent card from your hand onto the battlefield.
+  (spell
+    (let n (count (permanents (and (not land) (not token) (controlled-by you)))))
+    (move (permanents (not land)) :to hand)
+    (if (>= n 4)
+      (choose c (cards-in you hand (or artifact creature enchantment land planeswalker battle))
+        :by you :up-to 1)
+      (move c :to battlefield))))

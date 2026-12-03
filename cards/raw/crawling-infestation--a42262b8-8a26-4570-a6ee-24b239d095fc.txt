@@ -1,0 +1,9 @@
+name: Crawling Infestation
+oracle_id: a42262b8-8a26-4570-a6ee-24b239d095fc
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, you may mill two cards. (You may put the top two cards of your library into your graveyard.)
+  Whenever one or more creature cards are put into your graveyard from anywhere during your turn, create a 1/1 green Insect creature token. This ability triggers only once each turn.
+keywords: Mill

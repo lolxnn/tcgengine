@@ -1,0 +1,9 @@
+name: Helga, Skittish Seer
+oracle_id: 0a0d25a8-4f28-453b-9270-4d449fe0ca65
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Legendary Creature — Frog Druid
+power/toughness: 1/3
+oracle_text:
+  Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga.
+  {T}: Add X mana of any one color, where X is Helga's power. Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs.

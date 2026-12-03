@@ -1,0 +1,14 @@
+(card "Tinybones Joins Up"
+  (oracle-id "3d2bd4f6-174d-411a-b930-9161aeefd33a")
+  (cost {B})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Tinybones Joins Up enters, any number of target players each discard a card.
+  (triggered (enters _ (is this))
+    (target ps (players) :any-number)
+    (together (for-each p ps (choose c (cards-in p hand) :by p) (discard c))))
+  ; Whenever a legendary creature you control enters, any number of target players each mill a card and lose 1 life.
+  (triggered (enters _ (and creature (supertype legendary) (controlled-by you)))
+    (target ps (players) :any-number)
+    (together (for-each p ps (mill p 1)))
+    (together (for-each p ps (lose-life p 1)))))

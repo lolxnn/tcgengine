@@ -1,0 +1,11 @@
+(card "Wizard's Retort"
+  (oracle-id "b828251c-86a9-454f-9852-d0876d0f5153")
+  (cost {1}{U}{U})
+  (types instant)
+  ; This spell costs {1} less to cast if you control a Wizard.
+  (static :zone stack :if (exists (permanents (and (subtype wizard) (controlled-by you))))
+    (cost-reduction (is this) 1))
+  ; Counter target spell.
+  (spell
+    (target s (spells))
+    (counter s)))

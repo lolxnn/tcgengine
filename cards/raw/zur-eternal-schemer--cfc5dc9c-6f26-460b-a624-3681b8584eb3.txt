@@ -1,0 +1,11 @@
+name: Zur, Eternal Schemer
+oracle_id: cfc5dc9c-6f26-460b-a624-3681b8584eb3
+layout: normal
+mana_cost: {W}{U}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/4
+oracle_text:
+  Flying
+  Enchantment creatures you control have deathtouch, lifelink, and hexproof.
+  {1}{W}: Target non-Aura enchantment you control becomes a creature in addition to its other types and has base power and base toughness each equal to its mana value.
+keywords: Flying, Lifelink

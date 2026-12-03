@@ -1,0 +1,11 @@
+(card "Dauntless Dismantler"
+  (oracle-id "7129bdec-83e0-4c1e-a87b-ac0da1a714b3")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 4)
+  ; Artifacts your opponents control enter tapped.
+  (static (replace (enters _ (and artifact (controlled-by (opponents)))) (modify tapped)))
+  ; {X}{X}{W}, Sacrifice this creature: Destroy each artifact with mana value X.
+  (activated (cost {X}{X}{W} (sacrifice _ (permanents (is this))))
+    (destroy (permanents (and artifact (mana-value = x))))))

@@ -1,0 +1,16 @@
+(card "Ultima Weapon"
+  (oracle-id "0dc4bf39-67d6-44e5-8993-dd18b20cfdee")
+  (cost {7})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks, destroy target creature an opponent controls.
+  (triggered (attacks _ (is (enchanted)))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (destroy t))
+  ; Equipped creature gets +7/+7.
+  (static (affect (enchanted) (modify-pt 7 7)))
+  ; Equip {7}
+  (activated (cost {7}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,12 @@
+name: Drogskol Reaver
+oracle_id: 68175b49-f1e6-4b34-aad9-20d61a43d427
+layout: normal
+mana_cost: {5}{W}{U}
+type_line: Creature — Spirit
+power/toughness: 3/5
+oracle_text:
+  Flying
+  Double strike (This creature deals both first-strike and regular combat damage.)
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Whenever you gain life, draw a card.
+keywords: Flying, Lifelink, Double strike

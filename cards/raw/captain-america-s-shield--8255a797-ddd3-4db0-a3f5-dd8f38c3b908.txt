@@ -1,0 +1,11 @@
+name: Captain America's Shield
+oracle_id: 8255a797-ddd3-4db0-a3f5-dd8f38c3b908
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Indestructible
+  Equipped creature gets +0/+8 and has vigilance.
+  Whenever equipped creature attacks, tap target creature defending player controls.
+  Equip {2}
+keywords: Indestructible, Equip

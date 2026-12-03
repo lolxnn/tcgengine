@@ -1,0 +1,5 @@
+name: Deeproot Pilgrimage
+oracle_id: 188656d8-4ea8-4e58-88da-b010a16eb6f2
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If more than one nontoken Merfolk you control becomes tapped at the same time (for example, to pay the cost of Adaptive Gemguard's activated ability), Deeproot Pilgrimage's ability will trigger only once.

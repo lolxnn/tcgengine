@@ -1,0 +1,5 @@
+name: Fevered Visions
+oracle_id: 70763549-4b4e-4cb8-8c02-0639ba18bb1a
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): No player may take any action in between the two steps of Fevered Visions's triggered ability, so if your opponent has four or more cards in hand after drawing a card, Fevered Visions will deal 2 damage to that player.

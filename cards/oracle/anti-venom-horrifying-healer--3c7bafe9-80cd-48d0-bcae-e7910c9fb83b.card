@@ -1,0 +1,20 @@
+(card "Anti-Venom, Horrifying Healer"
+  (oracle-id "3c7bafe9-80cd-48d0-bcae-e7910c9fb83b")
+  (cost {W}{W}{W}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes symbiote hero)
+  (pt 5 5)
+  ; When Anti-Venom enters, if he was cast, return target creature card from your graveyard to the battlefield.
+  (triggered (enters _ (is this))
+    :if (was this
+      (or (cast-from hand)
+        (cast-from graveyard)
+        (cast-from exile)
+        (cast-from library)
+        (cast-from command)))
+    (target t (cards-in you graveyard creature))
+    (move t :to battlefield))
+  ; If damage would be dealt to Anti-Venom, prevent that damage and put that many +1/+1 counters on him.
+  (static
+    (prevent (dealt-damage :to-object (_ (is this)) :amount n) :then (put-counters this +1/+1 n))))

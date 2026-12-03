@@ -1,0 +1,5 @@
+name: Koth, Fire of Resistance
+oracle_id: 2c75b870-263b-41ab-9ece-6e3845bc3d8d
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): Koth's emblem is colorless. Notably, this means that protection from red won't stop a permanent or player from being the target of the emblem's ability, nor will it prevent the damage being dealt. Replacement effects that care about damage from a red source don't apply to it.

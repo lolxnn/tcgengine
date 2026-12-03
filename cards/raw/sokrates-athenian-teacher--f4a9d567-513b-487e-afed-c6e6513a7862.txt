@@ -1,0 +1,11 @@
+name: Sokrates, Athenian Teacher
+oracle_id: f4a9d567-513b-487e-afed-c6e6513a7862
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 0/4
+oracle_text:
+  Defender
+  Sokrates has hexproof as long as it's untapped.
+  Sokratic Dialogue — {T}: Until end of turn, target creature gains "If this creature would deal combat damage to a player, prevent that damage. This creature's controller and that player each draw half that many cards, rounded down."
+keywords: Sokratic Dialogue, Defender

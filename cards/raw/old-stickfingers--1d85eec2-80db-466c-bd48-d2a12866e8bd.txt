@@ -1,0 +1,9 @@
+name: Old Stickfingers
+oracle_id: 1d85eec2-80db-466c-bd48-d2a12866e8bd
+layout: normal
+mana_cost: {X}{B}{G}
+type_line: Legendary Creature — Horror
+power/toughness: */*
+oracle_text:
+  When you cast this spell, reveal cards from the top of your library until you reveal X creature cards. Put all creature cards revealed this way into your graveyard, then put the rest on the bottom of your library in a random order.
+  Old Stickfingers's power and toughness are each equal to the number of creature cards in your graveyard.

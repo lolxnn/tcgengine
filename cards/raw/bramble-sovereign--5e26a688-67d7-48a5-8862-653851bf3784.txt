@@ -1,0 +1,8 @@
+name: Bramble Sovereign
+oracle_id: 5e26a688-67d7-48a5-8862-653851bf3784
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Dryad
+power/toughness: 4/4
+oracle_text:
+  Whenever another nontoken creature enters, you may pay {1}{G}. If you do, that creature's controller creates a token that's a copy of that creature.

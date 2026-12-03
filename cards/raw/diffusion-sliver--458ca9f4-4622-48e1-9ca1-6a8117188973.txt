@@ -1,0 +1,8 @@
+name: Diffusion Sliver
+oracle_id: 458ca9f4-4622-48e1-9ca1-6a8117188973
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  Whenever a Sliver creature you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.

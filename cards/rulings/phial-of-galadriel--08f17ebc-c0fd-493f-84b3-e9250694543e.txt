@@ -1,0 +1,10 @@
+name: Phial of Galadriel
+oracle_id: 08f17ebc-c0fd-493f-84b3-e9250694543e
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Any time you are instructed to draw more than one card, you draw them one at a time. For example, if you control Phial of Galadriel and have no cards in hand and you're instructed to "draw two cards," your first card draw is replaced by drawing two cards, then you'll draw the second card from the original instruction. In total, you'll draw three cards.
+- 2023-06-16 (wotc): If an effect would set your life total to a specific number that's higher than your current life total, that effect causes you to gain life equal to the difference. If your life total is 5 or less, Phial of Galadriel will then double the amount of life that effect would cause you to gain. For example, if you have 3 life and an effect says that your life total "becomes 10," you would gain 7 life which Phial doubles to 14, so your life total will actually become 17.
+- 2023-06-16 (wotc): If two or more replacement effects would apply to a card-drawing event, the player drawing the card chooses the order in which to apply them.
+- 2023-06-16 (wotc): If you somehow control more than one Phial of Galadriel, each one will effectively add one card. For example, if you control two Phials of Galadriel and would draw a card while you have no cards in hand, the effect of one Phial of Galadriel will replace the event "draw a card" with "draw two cards." The effect of the other Phial of Galadriel will replace the drawing of the first of those two cards with "draw two cards." In total, you would draw three cards.
+- 2023-06-16 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause Phial of Galadriel's second ability to apply, even though it will cause your team's life total to increase.
+- 2023-06-16 (wotc): The second abilities of multiple Phials of Galadriel are cumulative. If you control two, life gained while you have 5 or less life will be multiplied by 4. Three Phials will multiply that life gain by 8. And so on.

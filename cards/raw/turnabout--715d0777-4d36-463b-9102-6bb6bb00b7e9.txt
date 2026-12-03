@@ -1,0 +1,7 @@
+name: Turnabout
+oracle_id: 715d0777-4d36-463b-9102-6bb6bb00b7e9
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose artifact, creature, or land. Tap all untapped permanents of the chosen type target player controls, or untap all tapped permanents of that type that player controls.

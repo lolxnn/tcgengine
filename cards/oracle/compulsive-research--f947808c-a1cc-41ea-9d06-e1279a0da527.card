@@ -1,0 +1,11 @@
+(card "Compulsive Research"
+  (oracle-id "f947808c-a1cc-41ea-9d06-e1279a0da527")
+  (cost {2}{U})
+  (types sorcery)
+  ; Target player draws three cards. Then that player discards two cards unless they discard a land card.
+  (spell
+    (target p (players))
+    (draw p 3)
+    (unless-pays p (cost (discard _ (cards-in p hand land)))
+      (choose c (cards-in p hand) :by p :count 2)
+      (discard c))))

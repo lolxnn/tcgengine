@@ -1,0 +1,6 @@
+name: Archmage of Echoes
+oracle_id: f1ecb3d7-5ea0-45b2-b1b0-d7ae304db2a1
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): A resolving copy of a permanent spell becomes a token, so the token isn't "created." Effects that care about a token being created won't interact with a token that enters the battlefield from Archmage of Echoes's ability.
+- 2023-09-01 (wotc): The copy remembers any decisions that were made for the original spell as it was cast, including values chosen for X in its mana cost and whether any alternative or additional costs were chosen. For example, if the original creature spell had kicker and its kicker cost was paid, the copy will also be kicked.

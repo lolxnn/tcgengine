@@ -1,0 +1,6 @@
+name: Angelic Skirmisher
+oracle_id: 29e07d57-0f05-441c-844f-cf1d71102b2d
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Only creatures you control when the ability resolves will gain the chosen ability. Creatures that come under your control later in the turn will not gain the ability.
+- 2013-01-24 (wotc): You choose which ability creatures you control will gain when Angelic Skirmisher’s ability resolves. This happens before attacking creatures are declared.

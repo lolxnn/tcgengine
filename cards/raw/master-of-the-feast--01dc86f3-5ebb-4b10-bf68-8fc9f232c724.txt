@@ -1,0 +1,10 @@
+name: Master of the Feast
+oracle_id: 01dc86f3-5ebb-4b10-bf68-8fc9f232c724
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment Creature — Demon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  At the beginning of your upkeep, each opponent draws a card.
+keywords: Flying

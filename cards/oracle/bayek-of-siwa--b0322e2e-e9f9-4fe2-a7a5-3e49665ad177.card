@@ -1,0 +1,16 @@
+(card "Bayek of Siwa"
+  (oracle-id "b0322e2e-e9f9-4fe2-a7a5-3e49665ad177")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 3 4)
+  ; Double strike
+  (keyword double-strike)
+  ; During your turn, other historic creatures you control have double strike.
+  (static :if (your-turn)
+    (affect (permanents (and creature other (controlled-by you)
+          (or (supertype legendary) artifact (subtype saga))))
+      (add-ability (keyword double-strike))))
+  ; Disguise {1}{R}{W} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+  (keyword disguise {1}{R}{W}))

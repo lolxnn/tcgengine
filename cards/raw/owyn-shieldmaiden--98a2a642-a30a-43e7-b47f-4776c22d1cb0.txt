@@ -1,0 +1,10 @@
+name: Éowyn, Shieldmaiden
+oracle_id: 98a2a642-a30a-43e7-b47f-4776c22d1cb0
+layout: normal
+mana_cost: {2}{U}{R}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 5/4
+oracle_text:
+  First strike
+  At the beginning of combat on your turn, if another Human entered the battlefield under your control this turn, create two 2/2 red Human Knight creature tokens with trample and haste. Then if you control six or more Humans, draw a card.
+keywords: First strike

@@ -1,0 +1,8 @@
+name: Stormsplitter
+oracle_id: 4a9ae0d9-5ee7-4289-9333-ef0bcc3079ca
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If Stormsplitter splits… er, leaves the battlefield before its triggered ability resolves, the token will still enter as a copy of Stormsplitter, using Stormsplitter’s copiable values from when it was last on the battlefield.
+- 2024-07-26 (wotc): In the unusual case where Stormsplitter becomes a copy of something else while its triggered ability is on the stack but before it resolves, the token will enter as a copy of whatever Stormsplitter is copying.
+- 2024-07-26 (wotc): The token copy will have Stormsplitter’s abilities and will be able to create copies of itself.
+- 2024-07-26 (wotc): The token doesn’t copy whether Stormsplitter is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its power, toughness, types, color, and so on.

@@ -1,0 +1,4 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-03 at 5c3b5a5e+, kernel 5c3b5a5e, lang 0b1d5eeea7c91a67
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+sleep--9b93ff69-f195-4d72-8e1d-574c3e53bca8	2026-12-03	5c3b5a5e+	5c3b5a5e	0b1d5eeea7c91a67	bdb4477cf0ec4ce6	gate	pass	-	-	-	-	-

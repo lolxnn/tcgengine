@@ -1,0 +1,5 @@
+name: Celes, Rune Knight
+oracle_id: aea8345a-191d-4c62-8d15-a716a9934b66
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): You choose how many cards to discard as Celes's first ability resolves. You may choose to discard no cards and just draw a card.

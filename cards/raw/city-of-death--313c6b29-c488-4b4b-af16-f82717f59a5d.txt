@@ -1,0 +1,10 @@
+name: City of Death
+oracle_id: 313c6b29-c488-4b4b-af16-f82717f59a5d
+layout: saga
+mana_cost: {2}{G}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after VI.)
+  I — Create a Treasure token.
+  II, III, IV, V, VI — Create a token that's a copy of target non-Saga token you control.
+keywords: Treasure

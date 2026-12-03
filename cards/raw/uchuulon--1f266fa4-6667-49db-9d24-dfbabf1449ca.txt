@@ -1,0 +1,10 @@
+name: Uchuulon
+oracle_id: 1f266fa4-6667-49db-9d24-dfbabf1449ca
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Crab Ooze Horror
+power/toughness: */4
+oracle_text:
+  Uchuulon's power is equal to the number of Crabs, Oozes, and/or Horrors you control.
+  Horrific Symbiosis — At the beginning of your end step, exile up to one target creature card from an opponent's graveyard. If you do, create a token that's a copy of this creature.
+keywords: Horrific Symbiosis

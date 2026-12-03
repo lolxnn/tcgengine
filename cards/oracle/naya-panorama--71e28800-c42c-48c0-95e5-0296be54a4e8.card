@@ -1,0 +1,12 @@
+(card "Naya Panorama"
+  (oracle-id "71e28800-c42c-48c0-95e5-0296be54a4e8")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Search your library for a basic Mountain, Forest, or Plains card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    (search c you library
+      (and (supertype basic) (or (subtype mountain) (subtype forest) (subtype plains)))
+      1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

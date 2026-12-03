@@ -1,0 +1,20 @@
+(card "Deadly Brew"
+  (oracle-id "b831d3f8-07ce-4172-ba29-213cac414c9a")
+  (cost {B}{G})
+  (types sorcery)
+  ; Each player sacrifices a creature or planeswalker of their choice. If you sacrificed a permanent this way, you may return another permanent card from your graveyard to your hand.
+  (spell
+    (as picked
+      (for-each p (players)
+        (choose c (permanents (and (or creature planeswalker) (controlled-by p))) :by p)
+        (yield c)))
+    (let mine (permanents (and (is picked) (controlled-by you))))
+    (sacrifice picked)
+    (for-each m mine
+      (if (not (exists (permanents (is m))))
+        (choose r
+          (cards-in you graveyard
+            (and (or artifact creature enchantment land planeswalker battle)
+              (not (is (new-object m)))))
+          :by you :up-to 1)
+        (move r :to hand)))))

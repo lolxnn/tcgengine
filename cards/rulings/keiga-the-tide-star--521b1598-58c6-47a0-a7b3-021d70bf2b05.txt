@@ -1,0 +1,5 @@
+name: Keiga, the Tide Star
+oracle_id: 521b1598-58c6-47a0-a7b3-021d70bf2b05
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Keiga's effect lasts indefinitely. It doesn't wear off during the cleanup step.

@@ -1,0 +1,11 @@
+(card "Grumgully, the Generous"
+  (oracle-id "fa4afcf7-9cf7-4f67-95b9-1f7fe66bf332")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 3 3)
+  ; Each other non-Human creature you control enters with an additional +1/+1 counter on it.
+  (static
+    (replace (enters _ (and creature other (not (subtype human)) (controlled-by you)))
+      (modify (with-counters +1/+1 1)))))

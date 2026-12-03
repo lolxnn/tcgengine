@@ -1,0 +1,6 @@
+name: Mage Slayer
+oracle_id: db444262-c40f-4c80-9d14-265c32f77cf1
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): This ability triggers and resolves in the declare attackers step. The creature will still deal its combat damage as normal later on during the combat phase.
+- 2009-05-01 (wotc): When the equipped creature attacks, the first ability will trigger. When that ability resolves, that creature will deal damage equal to its power to player or planeswalker it's attacking, even if Mage Slayer has left the battlefield or is equipping a different creature by that time.

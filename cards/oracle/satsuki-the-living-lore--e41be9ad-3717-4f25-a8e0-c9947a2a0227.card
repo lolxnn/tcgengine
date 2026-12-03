@@ -1,0 +1,22 @@
+(card "Satsuki, the Living Lore"
+  (oracle-id "e41be9ad-3717-4f25-a8e0-c9947a2a0227")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 1 3)
+  ; {T}: Put a lore counter on each Saga you control. Activate only as a sorcery.
+  (activated (cost (tap)) :sorcery
+    (put-counters (permanents (and (subtype saga) (controlled-by you))) lore 1))
+  ; When Satsuki dies, choose up to one —
+  ; • Return target Saga or enchantment creature you control to its owner's hand.
+  ; • Return target Saga card from your graveyard to your hand.
+  (triggered (dies _ (is this))
+    (choose-one :up-to 1
+      (mode
+        (target t
+          (permanents (and (or (subtype saga) (and enchantment creature)) (controlled-by you))))
+        (move t :to hand))
+      (mode
+        (target t (cards-in you graveyard (subtype saga)))
+        (move t :to hand)))))

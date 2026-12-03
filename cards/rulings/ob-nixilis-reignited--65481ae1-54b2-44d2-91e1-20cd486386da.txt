@@ -1,0 +1,5 @@
+name: Ob Nixilis Reignited
+oracle_id: 65481ae1-54b2-44d2-91e1-20cd486386da
+source: Scryfall rulings API
+
+- 2015-08-25 (wotc): The emblem created by Ob Nixilis Reignited's last ability is both owned and controlled by the target opponent. In a multiplayer game, if you own Ob Nixilis Reignited and use him to give one of your opponents an emblem, the emblem remains even if you leave the game.

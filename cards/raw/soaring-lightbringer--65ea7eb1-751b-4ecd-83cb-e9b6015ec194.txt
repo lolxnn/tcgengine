@@ -1,0 +1,11 @@
+name: Soaring Lightbringer
+oracle_id: 65ea7eb1-751b-4ecd-83cb-e9b6015ec194
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment Creature — Bird Glimmer
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Other enchantment creatures you control have flying.
+  Whenever you attack a player, create a 1/1 white Glimmer enchantment creature token that's tapped and attacking that player.
+keywords: Flying

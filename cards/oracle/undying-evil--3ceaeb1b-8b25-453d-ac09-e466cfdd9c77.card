@@ -1,0 +1,8 @@
+(card "Undying Evil"
+  (oracle-id "3ceaeb1b-8b25-453d-ac09-e466cfdd9c77")
+  (cost {B})
+  (types instant)
+  ; Target creature gains undying until end of turn. (When it dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword undying))))))

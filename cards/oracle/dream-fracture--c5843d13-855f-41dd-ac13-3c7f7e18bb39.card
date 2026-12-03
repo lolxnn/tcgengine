@@ -1,0 +1,12 @@
+(card "Dream Fracture"
+  (oracle-id "c5843d13-855f-41dd-ac13-3c7f7e18bb39")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. Its controller draws a card.
+  ; Draw a card.
+  (spell
+    (target s (spells any))
+    (let p (controller-of s))
+    (counter s)
+    (draw p 1)
+    (draw you 1)))

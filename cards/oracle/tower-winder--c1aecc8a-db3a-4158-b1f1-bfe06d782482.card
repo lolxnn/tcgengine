@@ -1,0 +1,15 @@
+(card "Tower Winder"
+  (oracle-id "c1aecc8a-db3a-4158-b1f1-bfe06d782482")
+  (cost {1}{G})
+  (types creature)
+  (subtypes snake)
+  (pt 1 1)
+  ; Reach, deathtouch
+  (keyword reach)
+  (keyword deathtouch)
+  ; When this creature enters, search your library and/or graveyard for a card named Command Tower, reveal it, and put it into your hand. If you search your library this way, shuffle.
+  (triggered (enters _ (is this))
+    (search-library-graveyard a searched you (name "Command Tower"))
+    (reveal a)
+    (move a :to hand)
+    (if searched (shuffle you))))

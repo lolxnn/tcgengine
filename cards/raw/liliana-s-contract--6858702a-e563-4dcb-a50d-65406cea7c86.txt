@@ -1,0 +1,8 @@
+name: Liliana's Contract
+oracle_id: 6858702a-e563-4dcb-a50d-65406cea7c86
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, you draw four cards and you lose 4 life.
+  At the beginning of your upkeep, if you control four or more Demons with different names, you win the game.

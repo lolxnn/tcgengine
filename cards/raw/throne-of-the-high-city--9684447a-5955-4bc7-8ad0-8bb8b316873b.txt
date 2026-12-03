@@ -1,0 +1,8 @@
+name: Throne of the High City
+oracle_id: 9684447a-5955-4bc7-8ad0-8bb8b316873b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {4}, {T}, Sacrifice this land: You become the monarch.

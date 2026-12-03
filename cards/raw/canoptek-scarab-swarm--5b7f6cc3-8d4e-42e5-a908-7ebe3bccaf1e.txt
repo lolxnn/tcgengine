@@ -1,0 +1,10 @@
+name: Canoptek Scarab Swarm
+oracle_id: 5b7f6cc3-8d4e-42e5-a908-7ebe3bccaf1e
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Feeder Mandibles — When this creature enters, exile target player's graveyard. For each artifact or land card exiled this way, create a 1/1 colorless Insect artifact creature token with flying.
+keywords: Flying, Feeder Mandibles

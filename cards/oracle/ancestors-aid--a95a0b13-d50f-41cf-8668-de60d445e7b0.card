@@ -1,0 +1,10 @@
+(card "Ancestors' Aid"
+  (oracle-id "a95a0b13-d50f-41cf-8668-de60d445e7b0")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gets +2/+0 and gains first strike until end of turn.
+  ; Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword first-strike))))
+    (create-treasures 1)))

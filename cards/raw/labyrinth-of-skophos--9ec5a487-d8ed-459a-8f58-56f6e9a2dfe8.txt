@@ -1,0 +1,8 @@
+name: Labyrinth of Skophos
+oracle_id: 9ec5a487-d8ed-459a-8f58-56f6e9a2dfe8
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {4}, {T}: Remove target attacking or blocking creature from combat.

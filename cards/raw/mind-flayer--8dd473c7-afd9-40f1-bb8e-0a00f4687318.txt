@@ -1,0 +1,8 @@
+name: Mind Flayer
+oracle_id: 8dd473c7-afd9-40f1-bb8e-0a00f4687318
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Horror
+power/toughness: 3/3
+oracle_text:
+  Dominate Monster — When this creature enters, gain control of target creature for as long as you control this creature.

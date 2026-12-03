@@ -1,0 +1,9 @@
+(card "Crypt Incursion"
+  (oracle-id "ce00e0d0-c6f4-4fe8-97c3-7279b06d8fdb")
+  (cost {2}{B})
+  (types instant)
+  ; Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way.
+  (spell
+    (target p (players))
+    (as e (exile (cards-in p graveyard creature)))
+    (gain-life you (* 3 (count e)))))

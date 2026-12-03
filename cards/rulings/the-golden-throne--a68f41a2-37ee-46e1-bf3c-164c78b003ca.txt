@@ -1,0 +1,11 @@
+name: The Golden Throne
+oracle_id: a68f41a2-37ee-46e1-bf3c-164c78b003ca
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): For your life total to become 1, you will gain or lose the appropriate amount of life. For example, if your life total is -4 when The Golden Throne's ability applies, it will cause you to gain 5 life. Alternatively, if your life total is 20 when it applies (perhaps because you tried to draw a card from an empty library), you will lose 19 life. Other cards that interact with life gain or life loss will interact with this effect accordingly. Notably, this means that if you can't gain life or the life gain event is modified by another replacement effect, you might still have 0 or less life and still lose the game.
+- 2022-10-07 (wotc): If a spell or ability both destroys The Golden Throne and deals enough damage to you to reduce your life total to zero or less, you will still lose the game. This is because the state-based action that causes a player to lose the game due to having zero or less life won't be performed until after the spell or ability finishes resolving. At that point, The Golden Throne is no longer on the battlefield to apply its replacement effect.
+- 2022-10-07 (wotc): If an effect says that you can't lose the game, The Golden Throne's first ability doesn't apply.
+- 2022-10-07 (wotc): If an effect states that an opponent wins the game, The Golden Throne's effect doesn't apply.
+- 2022-10-07 (wotc): In a Two-Headed Giant game, The Golden Throne's ability set's the team's life total to 1, but only you gain or lose life.
+- 2022-10-07 (wotc): The Golden Throne's effect applies any time you would lose the game while it is on the battlefield, even if you're not losing due to your life total being 0 or less. If you would have lost the game because you tried to draw from an empty library, your life total becomes 1 and you won't lose again until you try to draw again and still can't do so. If you would have lost the game due to having ten or more poison counters, your life total becomes 1, but you will lose the game immediately afterward because you still have ten or more poison counters.
+- 2022-10-07 (wotc): The Golden Throne's effect does nothing if you concede the game. A player who concedes leaves the game.

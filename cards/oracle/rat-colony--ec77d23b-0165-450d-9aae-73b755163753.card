@@ -1,0 +1,11 @@
+(card "Rat Colony"
+  (oracle-id "ec77d23b-0165-450d-9aae-73b755163753")
+  (cost {1}{B})
+  (types creature)
+  (subtypes rat)
+  (pt 2 1)
+  ; This creature gets +1/+0 for each other Rat you control.
+  (static
+    (affect this (modify-pt (count (permanents (and (subtype rat) other (controlled-by you)))) 0)))
+  ; A deck can have any number of cards named Rat Colony.
+  (keyword deck-any-number))

@@ -1,0 +1,8 @@
+name: Liliana's Triumph
+oracle_id: c2e68ac5-cfff-4b76-8062-25a82fdf9a5c
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Controlling more than one planeswalker of the appropriate type won't have any more of a benefit than just controlling one.
+- 2019-05-03 (wotc): Whether you control an appropriate planeswalker is checked only as the spell resolves.
+- 2021-03-19 (wotc): As Liliana's Triumph resolves, the opponent whose turn it is (or, if it's your turn, the next opponent in turn order) chooses a creature to sacrifice, then each other opponent in turn order does the same, knowing the choices made before them. Then all the chosen creatures are sacrificed at the same time. Then, if you control a Liliana planeswalker, in the same order, each opponent chooses a card in their hand without revealing it, and those cards are discarded at the same time.
+- 2021-03-19 (wotc): You can cast Liliana's Triumph even if some or all of your opponents will be unable to sacrifice a creature. If you control a Liliana planeswalker, they'll still discard a card, even if they couldn't sacrifice a creature.

@@ -1,0 +1,5 @@
+name: Timberwatch Elf
+oracle_id: 50cee3ac-cba0-4abb-babf-de1928b1590e
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): The number of Elves on the battlefield is counted only as Timberwatch Elf’s ability resolves. If Timberwatch Elf is still on the battlefield, it’ll count itself.

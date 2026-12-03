@@ -1,0 +1,14 @@
+(card "Vodalian Hexcatcher"
+  (oracle-id "4246b503-0da8-4de7-9343-9dfb3c3672df")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Other Merfolk you control get +1/+1.
+  (static (affect (permanents (and (subtype merfolk) (controlled-by you) other)) (modify-pt 1 1)))
+  ; Sacrifice a Merfolk: Counter target noncreature spell unless its controller pays {1}.
+  (activated (cost (sacrifice _ (permanents (and (subtype merfolk) (controlled-by you)))))
+    (target s (spells (not creature)))
+    (unless-pays (controller-of s) (cost {1}) (counter s))))

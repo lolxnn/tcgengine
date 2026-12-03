@@ -1,0 +1,6 @@
+name: Braid of Fire
+oracle_id: 796009b3-73b5-42c0-a490-66f12be5a42e
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): Any of this mana that isn't spent during your upkeep step will be removed before your draw step begins. You cannot save it to be spent on the card you will draw this turn.
+- 2009-10-01 (wotc): Braid of Fire is a very unusual card. "Add {R}" is a cost. This enchantment does nothing but add increasing amounts of mana during your upkeep.

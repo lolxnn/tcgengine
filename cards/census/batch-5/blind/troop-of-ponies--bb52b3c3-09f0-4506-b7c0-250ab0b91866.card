@@ -1,0 +1,16 @@
+(card "Troop of Ponies"
+  (oracle-id "bb52b3c3-09f0-4506-b7c0-250ab0b91866")
+  (cost {2})
+  (types creature)
+  (subtypes horse)
+  (pt 2 1)
+  ; {2}, {T}, Sacrifice this creature: Search your library for up to two basic land cards, reveal them, put one onto the battlefield tapped and the other into your hand, then shuffle.
+  ; (Only one found: it goes onto the battlefield, ruling.)
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+    (search cs you library (and land (supertype basic)) 2)
+    (reveal cs)
+    (choose b cs :by you)
+    (together
+      (move b :to battlefield :tapped)
+      (move (objects library (and (is cs) (not (is b)))) :to hand))
+    (shuffle you)))

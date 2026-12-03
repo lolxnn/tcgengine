@@ -1,0 +1,21 @@
+name: Ajani, Nacatl Pariah // Ajani, Nacatl Avenger
+oracle_id: 2588f348-d7a3-46c8-9ace-dca53ed5ef99
+layout: transform
+faces: 2
+face 1: Ajani, Nacatl Pariah
+  mana_cost: {1}{W}
+  type_line: Legendary Creature — Cat Warrior
+  power/toughness: 1/2
+  oracle_text:
+    When Ajani enters, create a 2/1 white Cat Warrior creature token.
+    Whenever one or more other Cats you control die, you may exile Ajani, then return him to the battlefield transformed under his owner's control.
+face 2: Ajani, Nacatl Avenger
+  mana_cost: 
+  type_line: Legendary Planeswalker — Ajani
+  loyalty: 3
+  color_indicator: RW
+  oracle_text:
+    +2: Put a +1/+1 counter on each Cat you control.
+    0: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target.
+    −4: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.
+keywords: Transform

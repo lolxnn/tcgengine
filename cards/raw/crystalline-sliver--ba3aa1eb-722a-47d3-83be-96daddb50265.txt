@@ -1,0 +1,8 @@
+name: Crystalline Sliver
+oracle_id: ba3aa1eb-722a-47d3-83be-96daddb50265
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  All Slivers have shroud. (They can't be the targets of spells or abilities.)

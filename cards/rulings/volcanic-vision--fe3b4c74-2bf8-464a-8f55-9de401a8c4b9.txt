@@ -1,0 +1,6 @@
+name: Volcanic Vision
+oracle_id: fe3b4c74-2bf8-464a-8f55-9de401a8c4b9
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): If the target has {X} in its mana cost, X is 0.
+- 2015-02-25 (wotc): If the target instant or sorcery card becomes an illegal target before Volcanic Vision resolves, the spell won’t resolve and none of its effects will happen. No damage will be dealt and Volcanic Vision won’t be exiled.

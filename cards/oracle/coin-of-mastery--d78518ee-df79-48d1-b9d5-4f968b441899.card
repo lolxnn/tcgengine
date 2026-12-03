@@ -1,0 +1,10 @@
+(card "Coin of Mastery"
+  (oracle-id "d78518ee-df79-48d1-b9d5-4f968b441899")
+  (cost {4})
+  (types artifact)
+  ; Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it.
+  (static
+    (replace (enters x (and creature (controlled-by you)))
+      (modify (with-counters +1/+1 (mana-spent x :from artifact)))))
+  ; {T}: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (activated (cost (tap)) (create-treasures 1)))

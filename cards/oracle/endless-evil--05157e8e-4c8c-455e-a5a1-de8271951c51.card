@@ -1,0 +1,13 @@
+(card "Endless Evil"
+  (oracle-id "05157e8e-4c8c-455e-a5a1-de8271951c51")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; At the beginning of your upkeep, create a token that's a copy of enchanted creature, except the token is 1/1.
+  (triggered (step-begins upkeep :of you)
+    (create-token-copy (enchanted) :except ((set-base-pt 1 1))))
+  ; When enchanted creature dies, if that creature was a Horror, return this card to its owner's hand.
+  (triggered (dies x (and creature (is (enchanted)))) :if (was x (subtype horror))
+    (move (objects graveyard (is (new-object this))) :to hand)))

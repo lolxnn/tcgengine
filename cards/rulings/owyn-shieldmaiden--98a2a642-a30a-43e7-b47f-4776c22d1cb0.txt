@@ -1,0 +1,5 @@
+name: Éowyn, Shieldmaiden
+oracle_id: 98a2a642-a30a-43e7-b47f-4776c22d1cb0
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If another Human didn't enter the battlefield before your beginning of combat step, Éowyn, Shieldmaiden's ability won't trigger. You won't draw a card even if you control six or more Humans.

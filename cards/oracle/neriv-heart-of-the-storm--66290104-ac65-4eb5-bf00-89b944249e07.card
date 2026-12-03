@@ -1,0 +1,14 @@
+(card "Neriv, Heart of the Storm"
+  (oracle-id "66290104-ac65-4eb5-bf00-89b944249e07")
+  (cost {1}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit dragon)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; If a creature you control that entered this turn would deal damage, it deals twice that much damage instead.
+  (static
+    (replace (dealt-damage :source (_ (and creature (controlled-by you) (arrived-this-turn)))
+        :amount n)
+      (modify (amount (* n 2))))))

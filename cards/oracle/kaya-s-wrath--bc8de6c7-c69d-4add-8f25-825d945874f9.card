@@ -1,0 +1,11 @@
+(card "Kaya's Wrath"
+  (oracle-id "bc8de6c7-c69d-4add-8f25-825d945874f9")
+  (cost {W}{W}{B}{B})
+  (types sorcery)
+  ; Destroy all creatures. You gain life equal to the number of creatures you controlled that were destroyed this way.
+  (spell
+    (let cs (permanents creature))
+    (as d (destroy cs))
+    (gain-life you
+      (sum-over o cs
+        (count (when (was o (controlled-by you)) (objects any (and (is d) (is (new-object o))))))))))

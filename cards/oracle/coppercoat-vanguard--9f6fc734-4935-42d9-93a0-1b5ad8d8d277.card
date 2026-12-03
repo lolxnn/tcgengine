@@ -1,0 +1,11 @@
+(card "Coppercoat Vanguard"
+  (oracle-id "9f6fc734-4935-42d9-93a0-1b5ad8d8d277")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Each other Human you control gets +1/+0 and has ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+  (static
+    (affect (permanents (and (subtype human) other (controlled-by you)))
+      (modify-pt 1 0)
+      (add-ability (keyword ward {1})))))

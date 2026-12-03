@@ -1,0 +1,8 @@
+name: High Score
+oracle_id: d81fc181-ecb0-43a5-88e8-c61aca3428d8
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.
+  At the beginning of your end step, draw a card if you control a creature with the greatest power among creatures on the battlefield.

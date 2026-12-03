@@ -1,0 +1,6 @@
+name: Enter the Infinite
+oracle_id: 2adbb56a-45e9-4fbe-b586-3488ef8014a3
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): If you are playing with the top card of your library revealed (due to Garruk's Horde, for example), you'll reveal each card before you draw it.
+- 2013-01-24 (wotc): You won't have to discard any cards during the cleanup step of the turn you cast Enter the Infinite. You will have to discard down to your maximum hand size during the cleanup step of your next turn.

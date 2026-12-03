@@ -1,0 +1,6 @@
+name: Cleaver Skaab
+oracle_id: 9fa66e03-7b20-43f6-8c53-1ce18169c382
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If the sacrificed Zombie was itself copying a permanent, the tokens will be copies of whatever it was copying, as modified by that copy effect. The tokens won't copy any other effects that were applying to the sacrificed creature, including effects that changed its types, color, power, or toughness while it was on the battlefield.
+- 2021-09-24 (wotc): You can choose to sacrifice a Zombie token to activate the ability. You'll create two tokens that are copies of that token as normal.

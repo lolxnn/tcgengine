@@ -1,0 +1,5 @@
+name: Tezzeret, Artifice Master
+oracle_id: e22824cf-07a1-4c83-b6c4-9d8fcff3892f
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If you put a permanent onto the battlefield with Tezzeret’s emblem’s ability, any triggered abilities of that permanent that trigger during your end step won’t trigger during that same end step.

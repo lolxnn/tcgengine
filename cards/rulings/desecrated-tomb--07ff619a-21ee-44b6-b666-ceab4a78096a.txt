@@ -1,0 +1,5 @@
+name: Desecrated Tomb
+oracle_id: 07ff619a-21ee-44b6-b666-ceab4a78096a
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): You create one Bat token each time Desecrated Tomb’s ability triggers, no matter how many cards left your graveyard.

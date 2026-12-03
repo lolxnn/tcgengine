@@ -1,0 +1,13 @@
+(card "Jackdaw Savior"
+  (oracle-id "9e31ef54-b2f2-4f3f-9779-151b74470ce4")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird cleric)
+  (pt 3 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature or another creature you control with flying dies, return another target creature card with lesser mana value from your graveyard to the battlefield.
+  (triggered (dies x (or (is this) (and creature (controlled-by you) (has flying))))
+    (target t
+      (cards-in you graveyard (and creature (not (is (new-object x))) (mana-value < (mana-value x)))))
+    (move t :to battlefield)))

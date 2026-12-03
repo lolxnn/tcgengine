@@ -1,0 +1,7 @@
+name: Shield of the Oversoul
+oracle_id: 9b598025-80a3-4144-be9a-863165161594
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If an effect would simultaneously destroy Shield of the Oversoul and a green creature it’s enchanting, only the Shield is destroyed.
+- 2008-05-01 (wotc): If the enchanted creature is both of the listed colors, it will get both bonuses.
+- 2013-07-01 (wotc): If a green creature enchanted by Shield of the Oversoul is dealt lethal damage, the creature isn’t destroyed, but the damage remains on the creature. If Shield of the Oversoul stops enchanting that creature later in the turn, the creature will lose indestructible and will be destroyed.

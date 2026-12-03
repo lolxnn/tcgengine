@@ -1,0 +1,8 @@
+(card "Seer's Sundial"
+  (oracle-id "9929d7ba-cdc5-4099-a0ee-3a15073336f3")
+  (cost {4})
+  (types artifact)
+  ; Landfall — Whenever a land you control enters, you may pay {2}. If you do, draw a card.
+  (triggered (enters _ (and land (controlled-by you)))
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (draw you 1))))

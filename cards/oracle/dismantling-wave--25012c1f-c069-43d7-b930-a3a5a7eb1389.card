@@ -1,0 +1,15 @@
+(card "Dismantling Wave"
+  (oracle-id "25012c1f-c069-43d7-b930-a3a5a7eb1389")
+  (cost {2}{W})
+  (types sorcery)
+  ; For each opponent, destroy up to one target artifact or enchantment that player controls.
+  (spell
+    (target ts (permanents (and (or artifact enchantment) (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
+    (destroy ts))
+  ; Cycling {6}{W}{W} ({6}{W}{W}, Discard this card: Draw a card.)
+  (keyword cycling {6}{W}{W})
+  ; When you cycle this card, destroy all artifacts and enchantments.
+  (triggered (cycles _ (is this)) :zone graveyard (destroy (permanents (or artifact enchantment))))
+  (triggered (cycles _ (is this)) :zone exile (destroy (permanents (or artifact enchantment)))))

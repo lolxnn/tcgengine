@@ -1,0 +1,10 @@
+name: Kiora Bests the Sea God
+oracle_id: 84d0c616-2fce-47f4-bfdd-783741a63fd2
+layout: saga
+mana_cost: {5}{U}{U}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Create an 8/8 blue Kraken creature token with hexproof.
+  II — Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.
+  III — Gain control of target permanent an opponent controls. Untap it.

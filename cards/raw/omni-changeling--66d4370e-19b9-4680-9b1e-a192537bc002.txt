@@ -1,0 +1,11 @@
+name: Omni-Changeling
+oracle_id: 66d4370e-19b9-4680-9b1e-a192537bc002
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Shapeshifter
+power/toughness: 0/0
+oracle_text:
+  Changeling (This card is every creature type.)
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  You may have this creature enter as a copy of any creature on the battlefield, except it has changeling.
+keywords: Convoke, Changeling

@@ -1,0 +1,10 @@
+(card "Retraction Helix"
+  (oracle-id "2707f9f4-2b80-47ac-af0a-99fc53af94bf")
+  (cost {U})
+  (types instant)
+  ; Until end of turn, target creature gains "{T}: Return target nonland permanent to its owner's hand."
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t
+        (add-ability (activated (cost (tap)) (target u (permanents (not land))) (move u :to hand)))))))

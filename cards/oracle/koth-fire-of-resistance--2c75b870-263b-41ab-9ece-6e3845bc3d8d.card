@@ -1,0 +1,23 @@
+(card "Koth, Fire of Resistance"
+  (oracle-id "2c75b870-263b-41ab-9ece-6e3845bc3d8d")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes koth)
+  (loyalty 4)
+  ; +2: Search your library for a basic Mountain card, reveal it, put it into your hand, then shuffle.
+  (loyalty-ability +2
+    (search c you library (and (subtype mountain) (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; −3: Koth deals damage to target creature equal to the number of Mountains you control.
+  (loyalty-ability -3
+    (target t creature-permanent)
+    (damage this (count (permanents (and (subtype mountain) (controlled-by you)))) t))
+  ; −7: You get an emblem with "Whenever a Mountain you control enters, this emblem deals 4 damage to any target."
+  (loyalty-ability -7
+    (create-emblem (emblem "Koth Emblem"
+        (triggered (enters _ (and (subtype mountain) (controlled-by you)))
+          (target t any-target)
+          (damage this 4 t))))))

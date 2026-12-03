@@ -1,0 +1,15 @@
+(card "Titania, Nature's Force"
+  (oracle-id "46c3a69a-4984-40b0-905f-4b0762c7ad72")
+  (cost {4}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 6 6)
+  ; You may play Forests from your graveyard.
+  (static (affect (cards-in you graveyard (subtype forest)) (may-play :lands)))
+  ; Whenever a Forest you control enters, create a 5/3 green Elemental creature token.
+  (triggered (enters _ (and (subtype forest) (controlled-by you)))
+    (create-tokens 1
+      (token "Elemental" (types creature) (subtypes elemental) (colors green) (pt 5 3))))
+  ; Whenever an Elemental you control dies, you may mill three cards.
+  (triggered (dies _ (and (subtype elemental) (controlled-by you))) (may :by you (mill you 3))))

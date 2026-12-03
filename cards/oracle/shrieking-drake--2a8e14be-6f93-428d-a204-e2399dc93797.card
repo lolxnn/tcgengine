@@ -1,0 +1,12 @@
+(card "Shrieking Drake"
+  (oracle-id "2a8e14be-6f93-428d-a204-e2399dc93797")
+  (cost {U})
+  (types creature)
+  (subtypes drake)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, return a creature you control to its owner's hand.
+  (triggered (enters _ (is this))
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (move c :to hand)))

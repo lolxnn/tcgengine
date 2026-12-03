@@ -1,0 +1,17 @@
+(card "Norn's Decree"
+  (oracle-id "92c43ee1-0f7d-4993-8d3a-689cc87d7480")
+  (cost {2}{W})
+  (types enchantment)
+  ; Whenever one or more creatures an opponent controls deal combat damage to you, that opponent gets a poison counter.
+  ; (Only attacking creatures deal combat damage to a player, and they are the active player's: 506.2;
+  ; one that changes control is removed from combat, 506.4. So "that opponent" is the active player.)
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by (opponents))))
+        :to-player (_ you)
+        :combat))
+    (put-counters (active-player) poison 1))
+  ; Whenever a player attacks, if one or more players being attacked are poisoned, the attacking player draws a card.
+  ; (The attacking player is the active player, 506.2; a player is poisoned with one or more poison
+  ; counters, ruling.)
+  (triggered (one-or-more (attacks _ creature))
+    :if (some-player q (attacked-this-combat (active-player)) (>= (counters q poison) 1))
+    (draw (active-player) 1)))

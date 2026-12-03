@@ -1,0 +1,13 @@
+(card "Gothmog, Morgul Lieutenant"
+  (oracle-id "f3817f63-7bde-46c5-93cb-b4756f5f821e")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; When Gothmog enters, amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+  (triggered (enters _ (is this)) (amass you orc 1))
+  ; Creature tokens you control have deathtouch.
+  (static
+    (affect (permanents (and creature token (controlled-by you)))
+      (add-ability (keyword deathtouch)))))

@@ -1,0 +1,14 @@
+(card "Ifnir Deadlands"
+  (oracle-id "af698bd5-5f56-4d2a-9f02-8c3e781210cd")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay 1 life: Add {B}.
+  (activated (cost (tap) (pay-life 1)) (add-mana you {B}))
+  ; {2}{B}{B}, {T}, Sacrifice a Desert: Put two -1/-1 counters on target creature an opponent controls. Activate only as a sorcery.
+  (activated (cost {2}{B}{B} (tap)
+      (sacrifice _ (permanents (and (subtype desert) (controlled-by you)))))
+    :sorcery
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (put-counters t -1/-1 2)))

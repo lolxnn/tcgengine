@@ -1,0 +1,10 @@
+name: Nightmare Shepherd
+oracle_id: b8ee0dfc-f588-43b6-ab96-f3a3c58a8a3d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment Creature — Demon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare in addition to its other types.
+keywords: Flying

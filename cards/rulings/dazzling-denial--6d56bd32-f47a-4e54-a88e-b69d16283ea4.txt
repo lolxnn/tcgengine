@@ -1,0 +1,5 @@
+name: Dazzling Denial
+oracle_id: 6d56bd32-f47a-4e54-a88e-b69d16283ea4
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If you control more than one Bird, the controller of the target spell still only needs to pay {4}.

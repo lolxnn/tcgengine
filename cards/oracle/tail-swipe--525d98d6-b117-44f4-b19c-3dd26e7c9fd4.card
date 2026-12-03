@@ -1,0 +1,18 @@
+(card "Tail Swipe"
+  (oracle-id "525d98d6-b117-44f4-b19c-3dd26e7c9fd4")
+  (cost {G})
+  (types instant)
+  ; Choose target creature you control and target creature you don't control. If you cast this spell during your main phase, the creature you control gets +1/+1 until end of turn. Then those creatures fight each other. (Each deals damage equal to its power to the other.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (if (and (your-turn)
+        (or (during precombat-main) (during postcombat-main))
+        (holds this
+          (or (cast-from hand)
+            (cast-from graveyard)
+            (cast-from exile)
+            (cast-from library)
+            (cast-from command))))
+      (effect :end-of-turn (affect a (modify-pt 1 1))))
+    (fight a b)))

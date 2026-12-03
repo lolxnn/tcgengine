@@ -1,0 +1,22 @@
+name: King T'Challa // Black Panther, Hope Enduring
+oracle_id: fe00278d-4385-4e3f-919c-12a794fd86f5
+layout: modal_dfc
+faces: 2
+face 1: King T'Challa
+  mana_cost: {1}{W}{U}
+  type_line: Legendary Creature — Human Noble Hero
+  power/toughness: 3/2
+  oracle_text:
+    Flash
+    Whenever a player draws their second card each turn, you draw a card.
+    {4}{W}{U}: Transform King T'Challa. Activate only as a sorcery.
+face 2: Black Panther, Hope Enduring
+  mana_cost: {4}{W}{U}
+  type_line: Legendary Creature — Human Warrior Hero
+  power/toughness: 3/3
+  oracle_text:
+    Flash
+    Double strike
+    Prevent all damage that would be dealt to Black Panther.
+    Whenever Black Panther deals combat damage to a player, draw a card.
+keywords: Transform, Double strike, Flash

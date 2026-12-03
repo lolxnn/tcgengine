@@ -1,0 +1,11 @@
+name: Agonasaur Rex
+oracle_id: 1ad5766b-9ae3-437b-bd91-c4c988a8b095
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 8/8
+oracle_text:
+  Trample
+  Cycling {2}{G} ({2}{G}, Discard this card: Draw a card.)
+  When you cycle this card, put two +1/+1 counters on up to one target creature or Vehicle. It gains trample and indestructible until end of turn.
+keywords: Trample, Cycling

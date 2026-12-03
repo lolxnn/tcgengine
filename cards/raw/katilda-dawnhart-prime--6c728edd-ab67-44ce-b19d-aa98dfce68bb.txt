@@ -1,0 +1,11 @@
+name: Katilda, Dawnhart Prime
+oracle_id: 6c728edd-ab67-44ce-b19d-aa98dfce68bb
+layout: normal
+mana_cost: {G}{W}
+type_line: Legendary Creature — Human Warlock
+power/toughness: 1/1
+oracle_text:
+  Protection from Werewolves
+  Human creatures you control have "{T}: Add one mana of any of this creature's colors."
+  {4}{G}{W}, {T}: Put a +1/+1 counter on each creature you control.
+keywords: Protection

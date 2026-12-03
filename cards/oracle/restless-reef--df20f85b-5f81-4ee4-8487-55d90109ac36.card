@@ -1,0 +1,19 @@
+(card "Restless Reef"
+  (oracle-id "df20f85b-5f81-4ee4-8487-55d90109ac36")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {U} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of U B)))
+  ; {2}{U}{B}: Until end of turn, this land becomes a 4/4 blue and black Shark creature with deathtouch. It's still a land.
+  (activated (cost {2}{U}{B})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes shark)
+        (set-colors blue black)
+        (set-base-pt 4 4)
+        (add-ability (keyword deathtouch)))))
+  ; Whenever this land attacks, target player mills four cards.
+  (triggered (attacks _ (is this))
+    (target p (players))
+    (mill p 4)))

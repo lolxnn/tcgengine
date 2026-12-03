@@ -1,0 +1,27 @@
+Mathemagics	NEW:prose/power-of-two-expression	107.1, 121.2	Target player draws 2ˣ cards.
+Horizon Stone	prose/mana-doesnt-empty	106.4, 500.5	If you would lose unspent mana, that mana becomes colorless instead.
+Braid of Fire	NEW:keyword/cumulative-upkeep-any-cost	702.24a	Cumulative upkeep—Add {R}.
+Braid of Fire	NEW:cost/add-mana-as-cost	118.1, 106.4	Cumulative upkeep—Add {R}.
+Defiler of Dreams	NEW:cost/granted-optional-additional-cost	118.8, 601.2b, 601.2f	As an additional cost to cast blue permanent spells, you may pay 2 life. Those spells cost {U} less to cast if you paid life this way.
+Conspiracy Theorist	prose/batch-trigger-objects	603.2c	Whenever you discard one or more nonland cards, you may exile one of them from your graveyard.
+Hordewing Skaab	prose/batch-trigger-players	603.2c, 603.10	You may draw cards equal to the number of opponents dealt damage this way.
+Neyith of the Dire Hunt	NEW:prose/fight-event-trigger	701.14a, 603.2c	Whenever one or more creatures you control fight or become blocked, draw a card.
+Neyith of the Dire Hunt	prose/duration-this-combat	611.2a, 511.3	That creature must be blocked this combat if able.
+Teferi, Who Slows the Sunset	NEW:prose/draw-during-others-draw-step	504.1	You draw a card during each opponent's draw step.
+Legion Loyalist	prose/battalion-batch	508.1	Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn.
+Animation Module	prose/chosen-counter-kind	122.1	Choose a counter on target permanent or player. Give that permanent or player another counter of that kind.
+Luxior, Giada's Gift	NEW:keyword/equip-planeswalker	702.6e, 301.5	Equip planeswalker {1}
+Ancient Adamantoise	NEW:prose/damage-not-removed-in-cleanup	514.2	Damage isn't removed from this creature during cleanup steps.
+Ancient Adamantoise	prose/redirect-damage-any-target	614.9	All damage that would be dealt to you and other permanents you control is dealt to this creature instead.
+Shadowgrange Archfiend	NEW:keyword/madness-nonmana-cost	702.35a	Madness—{2}{B}, Pay 8 life.
+Urabrask, Heretic Praetor	prose/play-permission-for-another-player	601.3, 611.2a	They may play it this turn.
+Freya Crescent	NEW:prose/spend-only-on-equip-abilities	106.6, 702.6a	Spend this mana only to cast an Equipment spell or activate an equip ability.
+Descendants' Fury	prose/batch-trigger-objects	603.2c	Whenever one or more creatures you control deal combat damage to a player, you may sacrifice one of them.
+Mage-Ring Network	cost/remove-x-counters	601.2b, 602.2b	{T}, Remove any number of storage counters from this land: Add {C} for each storage counter removed this way.
+Snort	prose/per-player-choice-record	101.4	Each player may discard their hand and draw five cards. Then Snort deals 5 damage to each opponent who discarded their hand this way.
+Burning-Rune Demon	prose/chosen-objects-with-different-values	601.2c, 701.23	Search your library for exactly two cards not named Burning-Rune Demon that have different names.
+Zenos yae Galvus // Shinryu, Transcendent Rival	prose/as-transforms-replacement	701.27i, 614.1	As this creature transforms into Shinryu, choose an opponent.
+Zenos yae Galvus // Shinryu, Transcendent Rival	prose/chosen-player	614.12a	When the chosen player loses the game, you win the game.
+Gilraen, Dúnedain Protector	NEW:prose/enters-with-counters-of-several-kinds	122.6, 614.1c	Return that card to the battlefield under its owner's control with a vigilance counter and a lifelink counter on it.
+V.A.T.S.	prose/targets-constrained-by-each-other	608.2b	Choose any number of target creatures with equal toughness. Destroy the chosen creatures.
+Skemfar Shadowsage	prose/most-creatures-sharing-a-creature-type	205.3m	X is the greatest number of creatures you control that have a creature type in common.

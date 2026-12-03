@@ -1,0 +1,21 @@
+(card "Éowyn, Shieldmaiden"
+  (oracle-id "98a2a642-a30a-43e7-b47f-4776c22d1cb0")
+  (cost {2}{U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 5 4)
+  ; First strike
+  (keyword first-strike)
+  ; At the beginning of combat on your turn, if another Human entered the battlefield under your control this turn, create two 2/2 red Human Knight creature tokens with trample and haste. Then if you control six or more Humans, draw a card.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (>= (this-turn (enters _ (and (subtype human) (not (is this))) :under (_ you))) 1)
+    (create-tokens 2
+      (token "Human Knight"
+        (types creature)
+        (subtypes human knight)
+        (colors red)
+        (pt 2 2)
+        (keyword trample)
+        (keyword haste)))
+    (if (>= (count (permanents (and (subtype human) (controlled-by you)))) 6) (draw you 1))))

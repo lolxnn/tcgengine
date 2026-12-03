@@ -1,0 +1,8 @@
+name: Sentinel Sliver
+oracle_id: 1d0f1186-be6c-45c3-9703-f0c1e13892fb
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Sliver creatures you control have vigilance. (Attacking doesn't cause them to tap.)

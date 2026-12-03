@@ -1,0 +1,8 @@
+name: Mirage Mesa
+oracle_id: e103f422-85c0-43f8-8a2f-8b7863e503fa
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  This land enters tapped. As it enters, choose a color.
+  {T}: Add one mana of the chosen color.

@@ -1,0 +1,9 @@
+name: Crucible of the Spirit Dragon
+oracle_id: ecfbebc9-7fc7-474e-8c59-8ede800e082e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Put a storage counter on this land.
+  {T}, Remove X storage counters from this land: Add X mana in any combination of colors. Spend this mana only to cast Dragon spells or activate abilities of Dragons.

@@ -1,0 +1,9 @@
+name: Smell Fear
+oracle_id: c9739382-9fe0-4d24-b58e-1e45a88491b6
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  Target creature you control fights up to one target creature you don't control.
+keywords: Fight, Proliferate

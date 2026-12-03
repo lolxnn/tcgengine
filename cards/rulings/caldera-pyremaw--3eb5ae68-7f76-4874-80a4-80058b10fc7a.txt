@@ -1,0 +1,5 @@
+name: Caldera Pyremaw
+oracle_id: 3eb5ae68-7f76-4874-80a4-80058b10fc7a
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If Caldera Pyremaw leaves the battlefield in response to its ability, use its power the last time it existed on the battlefield to determine how much damage it deals as its ability resolves.

@@ -1,0 +1,10 @@
+name: Marisi, Breaker of the Coil
+oracle_id: 17475cf0-661d-4361-827b-1e4d638089f1
+layout: normal
+mana_cost: {1}{R}{G}{W}
+type_line: Legendary Creature — Cat Warrior
+power/toughness: 5/4
+oracle_text:
+  Your opponents can't cast spells during combat.
+  Whenever a creature you control deals combat damage to a player, goad each creature that player controls. (Until your next turn, those creatures attack each combat if able and attack a player other than you if able.)
+keywords: Goad

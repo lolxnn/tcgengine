@@ -1,0 +1,9 @@
+name: Tidal Barracuda
+oracle_id: edfc0a46-414e-467d-9f27-e42d08ec127a
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Fish
+power/toughness: 3/4
+oracle_text:
+  Any player may cast spells as though they had flash.
+  Your opponents can't cast spells during your turn.

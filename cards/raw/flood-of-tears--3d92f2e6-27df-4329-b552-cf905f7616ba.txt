@@ -1,0 +1,7 @@
+name: Flood of Tears
+oracle_id: 3d92f2e6-27df-4329-b552-cf905f7616ba
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return all nonland permanents to their owners' hands. If you return four or more nontoken permanents you control this way, you may put a permanent card from your hand onto the battlefield.

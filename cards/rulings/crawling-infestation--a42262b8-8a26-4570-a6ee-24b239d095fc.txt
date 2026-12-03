@@ -1,0 +1,5 @@
+name: Crawling Infestation
+oracle_id: a42262b8-8a26-4570-a6ee-24b239d095fc
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Crawling Infestation must be on the battlefield for its ability to trigger. If it's destroyed at the same time as one or more creatures you own, its ability won't trigger.

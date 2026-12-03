@@ -1,0 +1,11 @@
+(card "Mothdust Changeling"
+  (oracle-id "52237e6b-19f6-405c-a668-545c4ccb1b6d")
+  (cost {U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Tap an untapped creature you control: This creature gains flying until end of turn.
+  (activated (cost (tap-untapped _ (permanents (and creature (controlled-by you)))))
+    (effect :end-of-turn (affect this (add-ability (keyword flying))))))

@@ -1,0 +1,5 @@
+name: Wizard's Retort
+oracle_id: b828251c-86a9-454f-9852-d0876d0f5153
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Once you announce that you’re casting Wizard’s Retort, no player may take other actions until the spell’s been paid for. Notably, players can’t try to raise the spell’s cost by removing your Wizards.

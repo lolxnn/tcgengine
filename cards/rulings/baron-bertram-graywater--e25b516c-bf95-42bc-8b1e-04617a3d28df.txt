@@ -1,0 +1,5 @@
+name: Baron Bertram Graywater
+oracle_id: e25b516c-bf95-42bc-8b1e-04617a3d28df
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): If Baron Bertram Graywater enters under your control and is itself a token, its own ability will trigger and you’ll create a Vampire Rogue token. If you also control a nontoken Baron Bertram Graywater, that one’s ability will also trigger, netting you another Vampire Rogue. Of course, both Barons Bertram Graywater are legendary, so one Baron Bertram Graywater will soon be taking their leave. Farewell, Baron Bertram Graywater.

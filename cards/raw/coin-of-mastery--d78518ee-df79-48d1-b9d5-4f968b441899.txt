@@ -1,0 +1,9 @@
+name: Coin of Mastery
+oracle_id: d78518ee-df79-48d1-b9d5-4f968b441899
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it.
+  {T}: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

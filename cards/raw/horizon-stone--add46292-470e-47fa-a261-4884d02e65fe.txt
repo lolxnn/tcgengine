@@ -1,0 +1,7 @@
+name: Horizon Stone
+oracle_id: add46292-470e-47fa-a261-4884d02e65fe
+layout: normal
+mana_cost: {5}
+type_line: Artifact
+oracle_text:
+  If you would lose unspent mana, that mana becomes colorless instead.

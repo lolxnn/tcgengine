@@ -1,0 +1,8 @@
+name: Heartless Act
+oracle_id: 3641d572-8335-4804-88ad-edf4dc67a8e4
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If you choose the first mode and the creature gains a counter in response, you can't remove counters from it instead; the spell just doesn't resolve. Similarly, if you choose the second mode and the creature loses its counters in response, you can't destroy it instead.
+- 2020-04-17 (wotc): If you choose the second mode for Heartless Act, you choose which counters to remove from the creature, no matter who controls the creature. You may choose counters of different kinds.
+- 2025-10-02 (wotc): If you choose the first mode and the creature gains a counter in response, you can't remove counters from it instead; the spell just doesn't resolve. Similarly, if you choose the second mode and the creature loses its counters in response, you can't destroy it instead.
+- 2025-10-02 (wotc): If you choose the second mode for Heartless Act, you choose which counters to remove from the creature, no matter who controls the creature. You may choose counters of different kinds.

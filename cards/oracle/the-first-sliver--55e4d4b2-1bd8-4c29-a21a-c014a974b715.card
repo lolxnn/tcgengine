@@ -1,0 +1,12 @@
+(card "The First Sliver"
+  (oracle-id "55e4d4b2-1bd8-4c29-a21a-c014a974b715")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes sliver)
+  (pt 7 7)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade)
+  ; Sliver spells you cast have cascade.
+  (static
+    (affect (spells (and (subtype sliver) (controlled-by you))) (add-ability (keyword cascade)))))
