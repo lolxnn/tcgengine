@@ -1,0 +1,10 @@
+name: Putrid Imp
+oracle_id: 7192ff07-9a84-49ad-a40c-ce255ce21544
+layout: normal
+mana_cost: {B}
+type_line: Creature — Zombie Imp
+power/toughness: 1/1
+oracle_text:
+  Discard a card: This creature gains flying until end of turn.
+  Threshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and can't block.
+keywords: Threshold

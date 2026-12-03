@@ -1,0 +1,8 @@
+name: Oboro, Palace in the Clouds
+oracle_id: 645fb11b-d684-4bec-8532-8fa97e8f7b28
+layout: normal
+mana_cost: 
+type_line: Legendary Land
+oracle_text:
+  {T}: Add {U}.
+  {1}: Return Oboro to its owner's hand.

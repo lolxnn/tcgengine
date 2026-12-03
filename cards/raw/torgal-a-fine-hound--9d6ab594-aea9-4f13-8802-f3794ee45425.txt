@@ -1,0 +1,9 @@
+name: Torgal, A Fine Hound
+oracle_id: 9d6ab594-aea9-4f13-8802-f3794ee45425
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast your first Human creature spell each turn, that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control.
+  {T}: Add one mana of any color.

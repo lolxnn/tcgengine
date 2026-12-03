@@ -1,0 +1,11 @@
+name: Surgehacker Mech
+oracle_id: bf9421d2-54e2-44d8-8b39-2e41192a6517
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  Menace
+  When this Vehicle enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls.
+  Crew 4
+keywords: Crew, Menace

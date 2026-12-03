@@ -1,0 +1,10 @@
+name: Glacierwood Siege
+oracle_id: 295a831c-490e-42ba-afc1-dab3524a4f0c
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose Temur or Sultai.
+  • Temur — Whenever you cast an instant or sorcery spell, target player mills four cards.
+  • Sultai — You may play lands from your graveyard.
+keywords: Mill

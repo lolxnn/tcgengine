@@ -1,0 +1,11 @@
+name: Urza, Chief Artificer
+oracle_id: 9deced63-80d0-419e-a5ac-71b06ba1459e
+layout: normal
+mana_cost: {3}{W}{U}{B}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 4/5
+oracle_text:
+  Affinity for artifact creatures (This spell costs {1} less to cast for each artifact creature you control.)
+  Artifact creatures you control have menace.
+  At the beginning of your end step, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+keywords: Affinity

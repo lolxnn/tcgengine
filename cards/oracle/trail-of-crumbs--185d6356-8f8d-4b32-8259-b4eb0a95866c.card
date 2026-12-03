@@ -1,0 +1,20 @@
+(card "Trail of Crumbs"
+  (oracle-id "185d6356-8f8d-4b32-8259-b4eb0a95866c")
+  (cost {1}{G})
+  (types enchantment)
+  ; When this enchantment enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (is this)) (create-food 1))
+  ; Whenever you sacrifice a Food, you may pay {1}. If you do, look at the top two cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  (triggered (sacrificed _ (and (subtype food) (controlled-by you)))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (let top (top-of-library you 2))
+      (look-at you top)
+      (choose cs
+        (objects library (and (is top) (or artifact creature enchantment land planeswalker battle)))
+        :by you :up-to 1)
+      (reveal cs)
+      (move cs :to hand)
+      (let rest (top-of-library you (- 2 (count cs))))
+      (choose order rest :by you :count (count rest) :hidden :in-order)
+      (move order :to library :position bottom))))

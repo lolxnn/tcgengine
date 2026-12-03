@@ -1,0 +1,6 @@
+name: Fumulus, the Infestation
+oracle_id: c75f8365-71f1-415f-8bbc-9bacb8ddba0b
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If a nontoken creature is sacrificed to pay a cost of a spell or ability, Fumulus's thirdsecond ability will resolve before that spell or ability. Conversely, if a nontoken creature is sacrificed during the resolution of a spell or ability, that spell or ability will finish resolving before Fumulus's second ability is put onto the stack.
+- 2024-11-08 (wotc): If you sacrifice Fumulus, its thirdsecond ability will still trigger.

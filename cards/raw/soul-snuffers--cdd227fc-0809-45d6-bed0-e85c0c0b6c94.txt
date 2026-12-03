@@ -1,0 +1,8 @@
+name: Soul Snuffers
+oracle_id: cdd227fc-0809-45d6-bed0-e85c0c0b6c94
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Elemental Shaman
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, put a -1/-1 counter on each creature.

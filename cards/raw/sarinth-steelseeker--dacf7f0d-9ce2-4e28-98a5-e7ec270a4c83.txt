@@ -1,0 +1,8 @@
+name: Sarinth Steelseeker
+oracle_id: dacf7f0d-9ce2-4e28-98a5-e7ec270a4c83
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Artificer Scout
+power/toughness: 1/2
+oracle_text:
+  Whenever an artifact you control enters, look at the top card of your library. If it's a land card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.

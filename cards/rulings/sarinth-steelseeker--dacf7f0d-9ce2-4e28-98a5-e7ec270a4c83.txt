@@ -1,0 +1,5 @@
+name: Sarinth Steelseeker
+oracle_id: dacf7f0d-9ce2-4e28-98a5-e7ec270a4c83
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): You don't have to reveal the card if it's a land card. You may choose not to reveal it and instead put it into your graveyard.

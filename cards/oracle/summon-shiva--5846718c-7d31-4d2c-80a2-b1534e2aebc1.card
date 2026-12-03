@@ -1,0 +1,13 @@
+(card "Summon: Shiva"
+  (oracle-id "5846718c-7d31-4d2c-80a2-b1534e2aebc1")
+  (cost {3}{U}{U})
+  (types enchantment creature)
+  (subtypes saga elemental)
+  (pt 4 5)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I, II — Heavenly Strike — Tap target creature an opponent controls. Put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (chapter 1 2 (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1))
+  ; III — Diamond Dust — Draw a card for each tapped creature your opponents control.
+  (chapter 3 (draw you (count (permanents (and creature tapped (controlled-by (opponents))))))))

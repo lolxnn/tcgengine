@@ -1,0 +1,18 @@
+(card "Slinn Voda, the Rising Deep"
+  (oracle-id "753d98d3-d534-42c1-b728-a4f14c7f29ec")
+  (cost {6}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes leviathan)
+  (pt 8 8)
+  ; Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)
+  (keyword kicker {1}{U})
+  ; When Slinn Voda enters, if it was kicked, return all creatures to their owners' hands except for Merfolk, Krakens, Leviathans, Octopuses, and Serpents.
+  (triggered (enters _ (is this)) :if (kicked)
+    (move (permanents (and creature
+          (not (or (subtype merfolk)
+              (subtype kraken)
+              (subtype leviathan)
+              (subtype octopus)
+              (subtype serpent)))))
+      :to hand)))

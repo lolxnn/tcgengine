@@ -1,0 +1,6 @@
+(card "Ensnaring Bridge"
+  (oracle-id "dade5835-ccaf-45e3-b9a3-46017e0384b3")
+  (cost {3})
+  (types artifact)
+  ; Creatures with power greater than the number of cards in your hand can't attack.
+  (static (affect (permanents (and creature (power > (count (cards-in you hand))))) (cant-attack))))

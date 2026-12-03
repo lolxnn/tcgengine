@@ -1,0 +1,8 @@
+name: Lord of Atlantis
+oracle_id: cc7f290f-ca00-4285-9bdb-4b4402444f30
+layout: normal
+mana_cost: {U}{U}
+type_line: Creature — Merfolk
+power/toughness: 2/2
+oracle_text:
+  Other Merfolk get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)

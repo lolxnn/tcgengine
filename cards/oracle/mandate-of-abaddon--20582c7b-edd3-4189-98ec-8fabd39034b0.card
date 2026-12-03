@@ -1,0 +1,8 @@
+(card "Mandate of Abaddon"
+  (oracle-id "20582c7b-edd3-4189-98ec-8fabd39034b0")
+  (cost {3}{B})
+  (types sorcery)
+  ; Choose target creature you control. Destroy all creatures with power less than that creature's power.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (destroy (permanents (and creature (power < (power t)))))))

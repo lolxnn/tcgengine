@@ -1,0 +1,9 @@
+(card "Vengeful Dead"
+  (oracle-id "277c8ee9-0157-4e45-96ad-1b67716955ee")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 2)
+  ; Whenever this creature or another Zombie dies, each opponent loses 1 life.
+  (triggered (dies _ (or (is this) (and (subtype zombie) other)))
+    (together (for-each p (opponents) (lose-life p 1)))))

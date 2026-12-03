@@ -1,0 +1,17 @@
+(card "The Wandering Rescuer"
+  (oracle-id "b8ef65df-f8e7-44e3-9864-9c127232a2b6")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human samurai noble)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Double strike
+  (keyword double-strike)
+  ; Other tapped creatures you control have hexproof.
+  (static
+    (affect (permanents (and creature tapped other (controlled-by you)))
+      (add-ability (keyword hexproof)))))

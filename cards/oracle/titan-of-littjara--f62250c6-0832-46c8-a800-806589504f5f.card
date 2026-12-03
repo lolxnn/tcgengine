@@ -1,0 +1,29 @@
+(card "Titan of Littjara"
+  (oracle-id "f62250c6-0832-46c8-a800-806589504f5f")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes illusion)
+  (pt 6 6)
+  ; As this creature enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; This creature is the chosen type in addition to its other types.
+  (static (affect this (add-subtype-value (chosen))))
+  ; Whenever this creature enters or attacks, you may draw a card for each other creature you control that shares a creature type with it. If you do, discard a card.
+  (triggered (enters _ (is this))
+    (may :by you
+      (as dr
+        (draw you
+          (count (permanents (and creature other (controlled-by you)
+                (shares-creature-type-with this))))))
+      (if (exists dr)
+        (choose d (cards-in you hand) :by you :hidden)
+        (discard d))))
+  (triggered (attacks _ (is this))
+    (may :by you
+      (as dr
+        (draw you
+          (count (permanents (and creature other (controlled-by you)
+                (shares-creature-type-with this))))))
+      (if (exists dr)
+        (choose d (cards-in you hand) :by you :hidden)
+        (discard d)))))

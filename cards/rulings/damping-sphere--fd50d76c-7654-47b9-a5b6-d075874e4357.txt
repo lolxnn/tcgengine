@@ -1,0 +1,7 @@
+name: Damping Sphere
+oracle_id: fd50d76c-7654-47b9-a5b6-d075874e4357
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Damping Sphere’s second ability counts spells that were cast during a turn even if Damping Sphere wasn’t on the battlefield as they were cast. For example, if Damping Sphere itself is the third spell you cast in a turn, the next spell you cast costs {3} more to cast.
+- 2022-12-08 (wotc): If multiple replacement effects would modify the mana an ability you control produces, choose one to apply. After that, determine if any others are applicable. A replacement effect can’t apply to the same event more than once.
+- 2022-12-08 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost (such as a flashback cost) you’re paying, add any cost increases, then apply any cost reductions. The mana value of the spell is determined only by its mana cost, no matter what the total cost to cast the spell was.

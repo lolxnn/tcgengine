@@ -1,0 +1,7 @@
+name: Quick Sliver
+oracle_id: 530a5740-041c-42df-8fe0-fcea87258038
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The first ability applies when this card is not on the battlefield. The second ability applies when this card is on the battlefield.
+- 2013-07-01 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like flying, having more than one instance of the ability doesn’t provide any additional benefit.
+- 2013-07-01 (wotc): If the creature type of a Sliver changes so it’s no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures.

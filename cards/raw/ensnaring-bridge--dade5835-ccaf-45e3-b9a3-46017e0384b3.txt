@@ -1,0 +1,7 @@
+name: Ensnaring Bridge
+oracle_id: dade5835-ccaf-45e3-b9a3-46017e0384b3
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Creatures with power greater than the number of cards in your hand can't attack.

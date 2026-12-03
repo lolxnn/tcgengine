@@ -1,0 +1,7 @@
+name: Back in Town
+oracle_id: ce723db6-2a80-42a5-a176-cd322b4e1e27
+layout: normal
+mana_cost: {X}{2}{B}
+type_line: Sorcery
+oracle_text:
+  Return X target outlaw creature cards from your graveyard to the battlefield. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)

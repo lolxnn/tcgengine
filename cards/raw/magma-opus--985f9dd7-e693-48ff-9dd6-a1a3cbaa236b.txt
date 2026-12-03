@@ -1,0 +1,9 @@
+name: Magma Opus
+oracle_id: 985f9dd7-e693-48ff-9dd6-a1a3cbaa236b
+layout: normal
+mana_cost: {6}{U}{R}
+type_line: Instant
+oracle_text:
+  Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.
+  {U/R}{U/R}, Discard this card: Create a Treasure token.
+keywords: Treasure

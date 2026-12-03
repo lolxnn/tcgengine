@@ -1,0 +1,8 @@
+name: Faramir, Prince of Ithilien
+oracle_id: 8a8c7c20-beb7-4352-99ea-7f64a30b9f52
+layout: normal
+mana_cost: {2}{W}{U}
+type_line: Legendary Creature — Human Noble
+power/toughness: 3/3
+oracle_text:
+  At the beginning of your end step, choose an opponent. At the beginning of that player's next end step, you draw a card if they didn't attack you that turn. Otherwise, create three 1/1 white Human Soldier creature tokens.

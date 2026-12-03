@@ -1,0 +1,10 @@
+(card "Saruman's Trickery"
+  (oracle-id "1b415806-a3e3-4d87-b4c1-ccd11a8ee589")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell.
+  ; Amass Orcs 1. (Put a +1/+1 counter on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+  (spell
+    (target s (spells))
+    (counter s)
+    (amass you orc 1)))

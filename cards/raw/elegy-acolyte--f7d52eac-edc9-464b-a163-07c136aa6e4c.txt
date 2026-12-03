@@ -1,0 +1,11 @@
+name: Elegy Acolyte
+oracle_id: f7d52eac-edc9-464b-a163-07c136aa6e4c
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Human Cleric
+power/toughness: 4/4
+oracle_text:
+  Lifelink
+  Whenever one or more creatures you control deal combat damage to a player, you draw a card and lose 1 life.
+  Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a 2/2 colorless Robot artifact creature token.
+keywords: Lifelink, Void

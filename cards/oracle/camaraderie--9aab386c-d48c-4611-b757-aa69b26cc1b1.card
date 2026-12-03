@@ -1,0 +1,11 @@
+(card "Camaraderie"
+  (oracle-id "9aab386c-d48c-4611-b757-aa69b26cc1b1")
+  (cost {4}{G}{W})
+  (types sorcery)
+  ; You gain X life and draw X cards, where X is the number of creatures you control. Creatures you control get +1/+1 until end of turn.
+  (spell
+    (let cs (permanents (and creature (controlled-by you))))
+    (let n (count cs))
+    (gain-life you n)
+    (draw you n)
+    (effect :end-of-turn (affect cs (modify-pt 1 1)))))

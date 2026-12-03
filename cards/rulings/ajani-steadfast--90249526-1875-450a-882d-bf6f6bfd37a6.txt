@@ -1,0 +1,9 @@
+name: Ajani Steadfast
+oracle_id: 90249526-1875-450a-882d-bf6f6bfd37a6
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Each attacking creature is a separate source of damage. For example, if two 3/3 creatures attack you and are unblocked, the emblem will prevent 2 damage from each creature. You’ll be dealt a total of 2 damage.
+- 2014-07-18 (wotc): If a permanent you control is both a creature and a planeswalker, Ajani’s second ability will put both a +1/+1 counter and a loyalty counter on it.
+- 2014-07-18 (wotc): If multiple effects modify how damage is dealt, the player being dealt damage or the controller of the permanent being dealt damage chooses the order to apply the effects. For example, Dictate of the Twin Gods says, “If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.” Suppose you would be dealt 3 damage while Dictate of the Twin Gods is on the battlefield and you control Ajani’s emblem. You can either (a) prevent all but 1 damage first and then let Dictate of the Twin Gods’s effect double that, for a result of being dealt 2 damage, or (b) double the damage to 6 and then prevent all but 1 of that damage.
+- 2014-07-18 (wotc): The emblem’s ability doesn’t consider who controls the source dealing damage to you or a planeswalker you control.
+- 2014-07-18 (wotc): You may activate the first ability with no targets. If you do, you simply put a loyalty counter on Ajani to pay the cost of the ability.

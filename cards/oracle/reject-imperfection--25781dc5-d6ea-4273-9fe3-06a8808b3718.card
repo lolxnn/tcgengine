@@ -1,0 +1,10 @@
+(card "Reject Imperfection"
+  (oracle-id "25781dc5-d6ea-4273-9fe3-06a8808b3718")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. If that spell's mana value was 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (spell
+    (target t (spells any))
+    (let n (mana-value t))
+    (counter t)
+    (if (<= n 3) (proliferate you))))

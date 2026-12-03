@@ -1,0 +1,15 @@
+(card "Fell Specter"
+  (oracle-id "d655a1c9-b84d-4069-a2ca-3aa0dacab3e1")
+  (cost {3}{B})
+  (types creature)
+  (subtypes specter)
+  (pt 1 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, target opponent discards a card.
+  (triggered (enters _ (is this))
+    (target p (opponents))
+    (choose d (cards-in p hand) :by p)
+    (discard d))
+  ; Whenever an opponent discards a card, that player loses 2 life.
+  (triggered (discarded d (owned-by (opponents))) (lose-life (owner-of d) 2)))

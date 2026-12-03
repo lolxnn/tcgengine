@@ -1,0 +1,9 @@
+(card "Rite of Harmony"
+  (oracle-id "af94fd87-ea37-49eb-b5e6-0b1846f23859")
+  (cost {G}{W})
+  (types instant)
+  ; Whenever a creature or enchantment you control enters this turn, draw a card.
+  (spell
+    (delayed (enters _ (and (or creature enchantment) (controlled-by you))) :this-turn (draw you 1)))
+  ; Flashback {2}{G}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{G}{W}))

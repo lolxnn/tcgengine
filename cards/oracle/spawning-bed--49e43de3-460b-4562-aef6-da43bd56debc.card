@@ -1,0 +1,13 @@
+(card "Spawning Bed"
+  (oracle-id "49e43de3-460b-4562-aef6-da43bd56debc")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."
+  (activated (cost {6} (tap) (sacrifice _ (permanents (is this))))
+    (create-tokens 3
+      (token "Eldrazi Scion"
+        (types creature)
+        (subtypes eldrazi scion)
+        (pt 1 1)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C}))))))

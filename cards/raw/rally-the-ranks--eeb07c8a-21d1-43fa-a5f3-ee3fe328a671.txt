@@ -1,0 +1,8 @@
+name: Rally the Ranks
+oracle_id: eeb07c8a-21d1-43fa-a5f3-ee3fe328a671
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose a creature type.
+  Creatures you control of the chosen type get +1/+1.

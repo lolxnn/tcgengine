@@ -1,0 +1,13 @@
+(card "Biosynthic Burst"
+  (oracle-id "3abd2342-f783-4871-ac78-1a54b35722c2")
+  (cost {1}{G})
+  (types instant)
+  ; Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)
+    (effect :end-of-turn
+      (affect t (add-ability (keyword reach))
+        (add-ability (keyword trample))
+        (add-ability (keyword indestructible))))
+    (untap t)))

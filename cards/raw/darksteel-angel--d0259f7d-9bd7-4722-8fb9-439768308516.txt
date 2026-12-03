@@ -1,0 +1,11 @@
+name: Darksteel Angel
+oracle_id: d0259f7d-9bd7-4722-8fb9-439768308516
+layout: normal
+mana_cost: {9}
+type_line: Artifact Creature — Angel
+power/toughness: 4/4
+oracle_text:
+  Flying, indestructible
+  You can't lose the game and your opponents can't win the game.
+  Creatures you control can't have -1/-1 counters put on them.
+keywords: Flying, Indestructible

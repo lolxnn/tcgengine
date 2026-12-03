@@ -1,0 +1,23 @@
+(card "The Odd Acorn Gang"
+  (oracle-id "1d9d8028-d946-4245-ae0c-7508023f619a")
+  (cost {3}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes squirrel warrior)
+  (pt 5 5)
+  ; Reach, menace, trample
+  (keyword reach)
+  (keyword menace)
+  (keyword trample)
+  ; Squirrels you control have "{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery."
+  (static
+    (affect (permanents (and (subtype squirrel) (controlled-by you)))
+      (add-ability (activated (cost (tap)) :sorcery
+          (target t (permanents (subtype squirrel)))
+          (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword trample))))))))
+  ; Whenever one or more Squirrels you control deal combat damage to a player, draw a card.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype squirrel) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (draw you 1)))

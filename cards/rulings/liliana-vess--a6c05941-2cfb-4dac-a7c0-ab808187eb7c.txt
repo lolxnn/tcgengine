@@ -1,0 +1,5 @@
+name: Liliana Vess
+oracle_id: a6c05941-2cfb-4dac-a7c0-ab808187eb7c
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): A “creature card” is any card with the type creature, even if it has other types such as artifact, enchantment, or land. Older cards of type summon are also creature cards.

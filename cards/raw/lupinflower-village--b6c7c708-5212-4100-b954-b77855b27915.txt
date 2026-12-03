@@ -1,0 +1,9 @@
+name: Lupinflower Village
+oracle_id: b6c7c708-5212-4100-b954-b77855b27915
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {W}. Spend this mana only to cast a creature spell.
+  {1}{W}, {T}, Sacrifice this land: Look at the top six cards of your library. You may reveal a Bat, Bird, Mouse, or Rabbit card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.

@@ -1,0 +1,10 @@
+name: Sword of Once and Future
+oracle_id: 1e0cf860-6be6-4b4b-9a67-0c19b6018ae1
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+2 and has protection from blue and from black.
+  Whenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+  Equip {2}
+keywords: Surveil, Equip

@@ -1,0 +1,10 @@
+name: Peacewalker Colossus
+oracle_id: f89f7c7d-6eb3-4335-b9df-0ccaa9c50558
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: 6/6
+oracle_text:
+  {1}{W}: Another target Vehicle you control becomes an artifact creature until end of turn.
+  Crew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew

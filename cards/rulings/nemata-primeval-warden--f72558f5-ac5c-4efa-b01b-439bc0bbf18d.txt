@@ -1,0 +1,5 @@
+name: Nemata, Primeval Warden
+oracle_id: f72558f5-ac5c-4efa-b01b-439bc0bbf18d
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If a creature an opponent controls would die, and both Nemata and another effect are trying to exile it instead, that opponent chooses which effect to apply. If Nemata's effect ends up not applying because of this choice, the triggered ability that creates a Saproling token won't trigger, even if the creature card ends up in exile.

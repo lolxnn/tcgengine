@@ -1,0 +1,15 @@
+(card "Obelisk Spider"
+  (oracle-id "f7289e62-ce5e-4f11-8d64-9fb62531b578")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 1 4)
+  ; Reach
+  (keyword reach)
+  ; Whenever this creature deals combat damage to a creature, put a -1/-1 counter on that creature.
+  (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
+    (put-counters o -1/-1 1))
+  ; Whenever you put one or more -1/-1 counters on a creature, each opponent loses 1 life and you gain 1 life.
+  (triggered (one-or-more (counters-put _ creature :by you :kind -1/-1) :each-object)
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

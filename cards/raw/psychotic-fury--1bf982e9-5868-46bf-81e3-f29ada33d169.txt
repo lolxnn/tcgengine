@@ -1,0 +1,8 @@
+name: Psychotic Fury
+oracle_id: 1bf982e9-5868-46bf-81e3-f29ada33d169
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Target multicolored creature gains double strike until end of turn.
+  Draw a card.

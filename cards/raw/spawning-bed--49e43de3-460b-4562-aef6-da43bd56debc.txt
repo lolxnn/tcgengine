@@ -1,0 +1,8 @@
+name: Spawning Bed
+oracle_id: 49e43de3-460b-4562-aef6-da43bd56debc
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {6}, {T}, Sacrifice this land: Create three 1/1 colorless Eldrazi Scion creature tokens. They have "Sacrifice this token: Add {C}."

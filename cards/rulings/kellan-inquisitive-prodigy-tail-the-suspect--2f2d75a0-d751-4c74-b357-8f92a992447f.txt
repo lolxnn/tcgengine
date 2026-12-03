@@ -1,0 +1,11 @@
+name: Kellan, Inquisitive Prodigy // Tail the Suspect
+oracle_id: 2f2d75a0-d751-4c74-b357-8f92a992447f
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Clue is an artifact type. Even though it appears on some cards with other permanent types, it's never a creature type, a land type, or anything but an artifact type.
+- 2024-02-02 (wotc): If an effect refers to a Clue, it means any Clue artifact, not just a Clue artifact token. For example, you can sacrifice Wrench to pay for Alquist Proft, Master Sleuth's activated ability.
+- 2024-02-02 (wotc): If the artifact you target with Kellan, Inquisitive Prodigy's triggered ability isn't destroyed (perhaps because it's indestructible), you will still draw a card as long as you control the artifact.
+- 2024-02-02 (wotc): Some abilities trigger "whenever you sacrifice a Clue". Those abilities trigger whenever you sacrifice a Clue for any reason, not just to activate a Clue's activated ability.
+- 2024-02-02 (wotc): Some spells and abilities that investigate may require targets. If each target chosen is an illegal target as that spell or ability tries to resolve, it won't resolve. You won't create any Clue tokens.
+- 2024-02-02 (wotc): The effect of Tail the Suspect that allows you to play an additional land is cumulative with similar effects. For example, on a turn where you cast two Tail the Suspects, you'll be able to play three lands.
+- 2024-02-02 (wotc): You can't sacrifice a Clue to pay multiple costs. For example, you can't sacrifice a Clue token to activate its own ability and also to activate Alquist Proft, Master Sleuth's ability.

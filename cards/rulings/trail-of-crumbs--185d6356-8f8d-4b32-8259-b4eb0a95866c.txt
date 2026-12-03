@@ -1,0 +1,10 @@
+name: Trail of Crumbs
+oracle_id: 185d6356-8f8d-4b32-8259-b4eb0a95866c
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A permanent card is an artifact, creature, enchantment, land, or planeswalker card.
+- 2019-10-04 (wotc): While resolving the second triggered ability, you can't pay {1} multiple times to look at more cards.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): If an effect refers to a Food, it means any Food artifact, not just a Food artifact token. For example, you can sacrifice Tough Cookie (an Artifact Creature — Food Golem) to activate Maraleaf Rider's ability (an ability with "Sacrifice a Food" in its cost).
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

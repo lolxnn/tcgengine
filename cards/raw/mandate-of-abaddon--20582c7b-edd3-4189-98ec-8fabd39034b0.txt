@@ -1,0 +1,7 @@
+name: Mandate of Abaddon
+oracle_id: 20582c7b-edd3-4189-98ec-8fabd39034b0
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Choose target creature you control. Destroy all creatures with power less than that creature's power.

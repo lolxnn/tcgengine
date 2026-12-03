@@ -1,0 +1,8 @@
+name: Goblin Lackey
+oracle_id: 213fbbdd-f1bc-4bba-9124-7b26e9a706c8
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin
+power/toughness: 1/1
+oracle_text:
+  Whenever this creature deals damage to a player, you may put a Goblin permanent card from your hand onto the battlefield.

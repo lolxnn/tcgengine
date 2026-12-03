@@ -1,0 +1,14 @@
+(card "Haunted One"
+  (oracle-id "689cd6a8-8be0-49a6-9758-a81cc9f55cc8")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes background)
+  ; Commander creatures you own have "Whenever this creature becomes tapped, it and other creatures you control that share a creature type with it each get +2/+0 and gain undying until end of turn." (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+  (static
+    (affect (permanents (and creature commander (owned-by you)))
+      (add-ability (triggered (becomes-tapped _ (is this))
+          (let cs
+            (permanents (and creature (controlled-by you)
+                (or (is this) (shares-creature-type-with this)))))
+          (effect :end-of-turn (affect cs (modify-pt 2 0) (add-ability (keyword undying)))))))))

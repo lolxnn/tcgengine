@@ -1,0 +1,7 @@
+name: Open the Gates
+oracle_id: f38e43b6-9a8c-4f6a-bd1c-d5c4913a28a1
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card or Gate card, reveal it, put it into your hand, then shuffle.

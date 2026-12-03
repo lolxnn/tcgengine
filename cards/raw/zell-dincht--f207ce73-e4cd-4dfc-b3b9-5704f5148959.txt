@@ -1,0 +1,10 @@
+name: Zell Dincht
+oracle_id: f207ce73-e4cd-4dfc-b3b9-5704f5148959
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Monk
+power/toughness: 0/3
+oracle_text:
+  You may play an additional land on each of your turns.
+  Zell Dincht gets +1/+0 for each land you control.
+  At the beginning of your end step, return a land you control to its owner's hand.

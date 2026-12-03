@@ -1,0 +1,14 @@
+(card "Liliana the Faultless"
+  (oracle-id "22c2e66d-a2a1-46db-a70a-dff5ad5d6c14")
+  (cost {W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Whenever another creature or planeswalker you control enters, you gain 1 life.
+  (triggered (enters _ (and (or creature planeswalker) other (controlled-by you)))
+    (gain-life you 1))
+  ; {1}, {T}, Discard a card: Another target creature or planeswalker you control gains hexproof until end of turn.
+  (activated (cost {1} (tap) (discard _ (cards-in you hand)))
+    (target t (permanents (and (or creature planeswalker) other (controlled-by you))))
+    (effect :end-of-turn (affect t (hexproof)))))

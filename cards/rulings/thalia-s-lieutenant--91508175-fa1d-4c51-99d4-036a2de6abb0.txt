@@ -1,0 +1,5 @@
+name: Thalia's Lieutenant
+oracle_id: 91508175-fa1d-4c51-99d4-036a2de6abb0
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): If Thalia’s Lieutenant enters the battlefield at the same time as another Human, each of Thalia’s Lieutenant’s abilities will trigger. You’ll put a +1/+1 counter on both cards.

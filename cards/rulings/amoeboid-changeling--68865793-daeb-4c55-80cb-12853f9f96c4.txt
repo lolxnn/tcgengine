@@ -1,0 +1,5 @@
+name: Amoeboid Changeling
+oracle_id: 68865793-daeb-4c55-80cb-12853f9f96c4
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): If a creature loses all creature types but then gains a new creature type later in the turn, it will be that new creature type.

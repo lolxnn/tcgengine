@@ -1,0 +1,10 @@
+(card "Quick Sliver"
+  (oracle-id "530a5740-041c-42df-8fe0-fcea87258038")
+  (cost {1}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Any player may cast Sliver spells as though they had flash.
+  (static (affect (players) (flash-for (subtype sliver)))))

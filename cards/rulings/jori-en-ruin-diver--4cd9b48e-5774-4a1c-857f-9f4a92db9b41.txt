@@ -1,0 +1,6 @@
+name: Jori En, Ruin Diver
+oracle_id: 4cd9b48e-5774-4a1c-857f-9f4a92db9b41
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Jori En must be on the battlefield in order for the ability to function. Notably, the ability won’t trigger if Jori En is the second spell you cast in a turn.
+- 2016-01-22 (wotc): Jori En’s ability can trigger only once each turn. The ability will resolve before the second spell resolves. It doesn’t matter if the first spell you cast that turn has resolved, was countered, or is still on the stack.

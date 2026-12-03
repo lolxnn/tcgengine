@@ -1,0 +1,17 @@
+(card "Faramir, Prince of Ithilien"
+  (oracle-id "8a8c7c20-beb7-4352-99ea-7f64a30b9f52")
+  (cost {2}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 3 3)
+  ; At the beginning of your end step, choose an opponent. At the beginning of that player's next end step, you draw a card if they didn't attack you that turn. Otherwise, create three 1/1 white Human Soldier creature tokens.
+  ; (Only the active player attacks, 506.2; attacking a planeswalker or battle isn't attacking you: ruling.)
+  (triggered (step-begins end :of you)
+    (choose-player q (opponents) :by you)
+    (delayed (step-begins end :of q)
+      :once
+      (if (= (this-turn (attacks _ creature :defender (_ you))) 0)
+        (draw you 1)
+        :else (create-tokens 3
+          (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))))

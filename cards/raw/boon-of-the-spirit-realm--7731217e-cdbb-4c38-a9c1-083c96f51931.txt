@@ -1,0 +1,9 @@
+name: Boon of the Spirit Realm
+oracle_id: 7731217e-cdbb-4c38-a9c1-083c96f51931
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Constellation — Whenever this enchantment or another enchantment you control enters, put a blessing counter on this enchantment.
+  Creatures you control get +1/+1 for each blessing counter on this enchantment.
+keywords: Constellation

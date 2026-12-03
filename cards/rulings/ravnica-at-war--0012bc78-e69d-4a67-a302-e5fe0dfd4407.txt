@@ -1,0 +1,5 @@
+name: Ravnica at War
+oracle_id: 0012bc78-e69d-4a67-a302-e5fe0dfd4407
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): A land normally has no color, even if it can produce multiple colors of mana.

@@ -1,0 +1,7 @@
+name: Ruric Thar, the Unbowed
+oracle_id: 6ed13a89-4284-4c01-8099-75e2d68c8c63
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If Ruric Thar can't attack for any reason (such as being tapped or having come under that player's control that turn), then it doesn't attack. If there's a cost associated with having a creature attack, the player isn't forced to pay that cost, so Ruric Thar doesn't have to attack in that case either.
+- 2018-03-16 (wotc): Ruric Thar's triggered ability resolves before the spell that caused it to trigger. The ability will resolve even if that spell is countered.
+- 2018-03-16 (wotc): Ruric Thar's triggered ability triggers whenever any player casts a noncreature spell, including you.

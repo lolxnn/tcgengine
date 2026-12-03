@@ -1,0 +1,11 @@
+name: Rhonas the Indomitable
+oracle_id: 5d2acd3e-4782-42e3-bcd5-80f8b439cc28
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — God
+power/toughness: 5/5
+oracle_text:
+  Deathtouch, indestructible
+  Rhonas can't attack or block unless you control another creature with power 4 or greater.
+  {2}{G}: Another target creature gets +2/+0 and gains trample until end of turn.
+keywords: Indestructible, Deathtouch

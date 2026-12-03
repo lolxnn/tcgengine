@@ -1,0 +1,10 @@
+name: Restless Ridgeline
+oracle_id: 4c0f4a63-586a-4dde-9621-b0dd9118b2e5
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {R} or {G}.
+  {2}{R}{G}: This land becomes a 3/4 red and green Dinosaur creature until end of turn. It's still a land.
+  Whenever this land attacks, another target attacking creature gets +2/+0 until end of turn. Untap that creature.

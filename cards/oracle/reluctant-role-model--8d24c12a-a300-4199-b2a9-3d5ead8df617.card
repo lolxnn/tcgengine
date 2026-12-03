@@ -1,0 +1,16 @@
+(card "Reluctant Role Model"
+  (oracle-id "8d24c12a-a300-4199-b2a9-3d5ead8df617")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human survivor)
+  (pt 2 2)
+  ; Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.
+  (triggered (step-begins postcombat-main :of you)
+    :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
+    (choose-one (mode (put-counters this flying 1))
+      (mode (put-counters this lifelink 1))
+      (mode (put-counters this +1/+1 1))))
+  ; Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.
+  (triggered (dies x (and creature (controlled-by you) (counters any >= 1)))
+    (target t creature-permanent :up-to 1)
+    (for-each u t (put-counters-of x u))))

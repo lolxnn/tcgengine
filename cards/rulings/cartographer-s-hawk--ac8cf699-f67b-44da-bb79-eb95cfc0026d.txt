@@ -1,0 +1,5 @@
+name: Cartographer's Hawk
+oracle_id: ac8cf699-f67b-44da-bb79-eb95cfc0026d
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): If Cartographer’s Hawk leaves the battlefield before its triggered ability resolves, you can’t return it to its owner’s hand from its new zone.

@@ -1,0 +1,17 @@
+(card "Gyome, Master Chef"
+  (oracle-id "0f1b5cea-2035-444c-9f63-87dcb9782c74")
+  (supertypes legendary)
+  (cost {2}{B}{G})
+  (types creature)
+  (subtypes troll warlock)
+  (pt 5 3)
+  ; Trample
+  (keyword trample)
+  ; At the beginning of your end step, create a number of Food tokens equal to the number of nontoken creatures you had enter the battlefield under your control this turn.
+  (triggered (step-begins end :of you)
+    (create-food (this-turn (enters _ (and creature (not token) (controlled-by you))))))
+  ; {1}, Sacrifice a Food: Target creature gains indestructible until end of turn. Tap it.
+  (activated (cost {1} (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))
+    (tap t)))

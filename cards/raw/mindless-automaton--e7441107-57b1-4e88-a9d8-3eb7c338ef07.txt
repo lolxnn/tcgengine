@@ -1,0 +1,10 @@
+name: Mindless Automaton
+oracle_id: e7441107-57b1-4e88-a9d8-3eb7c338ef07
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 0/0
+oracle_text:
+  This creature enters with two +1/+1 counters on it.
+  {1}, Discard a card: Put a +1/+1 counter on this creature.
+  Remove two +1/+1 counters from this creature: Draw a card.

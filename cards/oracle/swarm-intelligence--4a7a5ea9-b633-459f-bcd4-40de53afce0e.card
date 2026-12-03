@@ -1,0 +1,9 @@
+(card "Swarm Intelligence"
+  (oracle-id "4a7a5ea9-b633-459f-bcd4-40de53afce0e")
+  (cost {6}{U})
+  (types enchantment)
+  ; Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.
+  (triggered (casts s (or instant sorcery) :by you)
+    (may :by you
+      (as c (copy-spell s))
+      (choose-new-targets c))))

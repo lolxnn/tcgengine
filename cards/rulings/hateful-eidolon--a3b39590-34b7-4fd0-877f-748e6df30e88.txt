@@ -1,0 +1,6 @@
+name: Hateful Eidolon
+oracle_id: a3b39590-34b7-4fd0-877f-748e6df30e88
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If Hateful Eidolon dies at the same time as one or more enchanted creatures, its last ability triggers for each of those creatures. This includes Hateful Eidolon itself if it's enchanted.
+- 2020-01-24 (wotc): If an Aura you control is destroyed at the same time as the creature it enchants, Hateful Eidolon's triggered ability counts that Aura to determine whether it triggers and how many cards you'll draw.

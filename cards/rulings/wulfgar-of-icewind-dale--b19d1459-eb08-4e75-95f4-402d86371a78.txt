@@ -1,0 +1,6 @@
+name: Wulfgar of Icewind Dale
+oracle_id: b19d1459-eb08-4e75-95f4-402d86371a78
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Wulfgar of Icewind Dale's last ability affects only triggered abilities with conditions that are directly related to attacking, such as “whenever this creature attacks” or “whenever you attack with one or more creatures.” It does not affect triggered abilities with other trigger conditions, such as “whenever this creature becomes tapped.”
+- 2021-07-23 (wotc): Wulfgar's last ability will cause its melee ability to trigger an additional time.

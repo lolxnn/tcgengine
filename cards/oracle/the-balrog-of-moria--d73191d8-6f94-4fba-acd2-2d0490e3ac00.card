@@ -1,0 +1,24 @@
+(card "The Balrog of Moria"
+  (oracle-id "d73191d8-6f94-4fba-acd2-2d0490e3ac00")
+  (cost {4}{B}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes avatar demon)
+  (pt 8 8)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; When The Balrog of Moria dies, you may exile it. When you do, for each opponent, exile up to one target creature that player controls.
+  (triggered (dies x (is this))
+    (may :by you
+      (as e (exile (new-object x)))
+      (if (exists e)
+        (reflexive (target ts (permanents (and creature (controlled-by (opponents))))
+            :up-to (count (opponents))
+            :one-each controller)
+          (exile ts)))))
+  ; Cycling {3}{R} ({3}{R}, Discard this card: Draw a card.)
+  (keyword cycling {3}{R})
+  ; When you cycle this card, create two Treasure tokens.
+  (triggered (cycles _ (is this)) :zone graveyard (create-treasures 2))
+  (triggered (cycles _ (is this)) :zone exile (create-treasures 2)))

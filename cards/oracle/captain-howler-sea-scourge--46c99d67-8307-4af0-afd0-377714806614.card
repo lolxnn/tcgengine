@@ -1,0 +1,16 @@
+(card "Captain Howler, Sea Scourge"
+  (oracle-id "46c99d67-8307-4af0-afd0-377714806614")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes shark pirate)
+  (pt 5 4)
+  ; Ward—{2}, Pay 2 life.
+  (keyword ward (cost {2} (pay-life 2)))
+  ; Whenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card.
+  (triggered (one-or-more (discarded _ (owned-by you)) :count n)
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt (* 2 n) 0)))
+    (delayed (dealt-damage :source (_ (is t)) :to-player (_ (players)) :combat)
+      :this-turn
+      (draw you 1))))

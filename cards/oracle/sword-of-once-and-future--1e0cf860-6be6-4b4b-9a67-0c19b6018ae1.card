@@ -1,0 +1,19 @@
+(card "Sword of Once and Future"
+  (oracle-id "1e0cf860-6be6-4b4b-9a67-0c19b6018ae1")
+  (cost {3})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+2 and has protection from blue and from black.
+  (static (affect (enchanted) (modify-pt 2 2) (protection (color blue)) (protection (color black))))
+  ; Whenever equipped creature deals combat damage to a player, surveil 2. Then you may cast an instant or sorcery spell with mana value 2 or less from your graveyard without paying its mana cost. If that spell would be put into your graveyard, exile it instead.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat)
+    (surveil you 2)
+    (choose c (cards-in you graveyard (as-spell (and (or instant sorcery) (mana-value <= 2))))
+      :by you :up-to 1)
+    (for-each o c
+      (as s (play-free o :as-spell (and (or instant sorcery) (mana-value <= 2))))
+      (effect :forever (replace (moves h (is s) :to graveyard) (instead (exile h))))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

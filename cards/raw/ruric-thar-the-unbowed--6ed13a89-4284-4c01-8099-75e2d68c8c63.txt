@@ -1,0 +1,11 @@
+name: Ruric Thar, the Unbowed
+oracle_id: 6ed13a89-4284-4c01-8099-75e2d68c8c63
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Legendary Creature — Ogre Warrior
+power/toughness: 6/6
+oracle_text:
+  Reach, vigilance
+  Ruric Thar attacks each combat if able.
+  Whenever a player casts a noncreature spell, Ruric Thar deals 6 damage to that player.
+keywords: Reach, Vigilance

@@ -1,0 +1,11 @@
+name: Amoeboid Changeling
+oracle_id: 68865793-daeb-4c55-80cb-12853f9f96c4
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  Changeling (This card is every creature type.)
+  {T}: Target creature gains all creature types until end of turn.
+  {T}: Target creature loses all creature types until end of turn.
+keywords: Changeling

@@ -1,0 +1,11 @@
+name: Brotherhood Vertibird
+oracle_id: 3b000071-3768-44cf-8957-180d0e94c988
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Vehicle
+power/toughness: */4
+oracle_text:
+  Flying
+  Brotherhood Vertibird's power is equal to the number of artifacts you control.
+  Crew 2 (Tap any number of creatures you control with total power 2 or greater: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Crew

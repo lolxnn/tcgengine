@@ -1,0 +1,19 @@
+(card "Restless Ridgeline"
+  (oracle-id "4c0f4a63-586a-4dde-9621-b0dd9118b2e5")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G)))
+  ; {2}{R}{G}: This land becomes a 3/4 red and green Dinosaur creature until end of turn. It's still a land.
+  (activated (cost {2}{R}{G})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes dinosaur)
+        (set-colors red green)
+        (set-base-pt 3 4))))
+  ; Whenever this land attacks, another target attacking creature gets +2/+0 until end of turn. Untap that creature.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature attacking other)))
+    (effect :end-of-turn (affect t (modify-pt 2 0)))
+    (untap t)))

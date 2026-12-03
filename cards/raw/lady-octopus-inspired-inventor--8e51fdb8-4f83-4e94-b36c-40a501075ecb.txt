@@ -1,0 +1,9 @@
+name: Lady Octopus, Inspired Inventor
+oracle_id: 8e51fdb8-4f83-4e94-b36c-40a501075ecb
+layout: normal
+mana_cost: {U}
+type_line: Legendary Creature — Human Scientist Villain
+power/toughness: 0/2
+oracle_text:
+  Whenever you draw your first or second card each turn, put an ingenuity counter on Lady Octopus.
+  {T}: You may cast an artifact spell from your hand with mana value less than or equal to the number of ingenuity counters on Lady Octopus without paying its mana cost.

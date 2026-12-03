@@ -1,0 +1,8 @@
+name: Shadow of Mortality
+oracle_id: 45378874-aa51-4bb6-a161-be336c164778
+layout: normal
+mana_cost: {13}{B}{B}
+type_line: Creature — Avatar
+power/toughness: 7/7
+oracle_text:
+  If your life total is less than your starting life total, this spell costs {X} less to cast, where X is the difference.

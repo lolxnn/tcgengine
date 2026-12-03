@@ -1,0 +1,6 @@
+name: Hammerhead Tyrant
+oracle_id: 7830f600-c7c7-48f8-8020-3493c5745eed
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If a permanent has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2025-04-04 (wotc): If a spell has {X} in its mana cost, use the value of X chosen as it was cast to determine that spell’s mana value.

@@ -1,0 +1,16 @@
+(card "Back in Town"
+  (oracle-id "ce723db6-2a80-42a5-a176-cd322b4e1e27")
+  (cost {X}{2}{B})
+  (types sorcery)
+  ; Return X target outlaw creature cards from your graveyard to the battlefield. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)
+  (spell
+    (target ts
+      (cards-in you graveyard
+        (and creature
+          (or (subtype assassin)
+            (subtype mercenary)
+            (subtype pirate)
+            (subtype rogue)
+            (subtype warlock))))
+      :count x)
+    (move ts :to battlefield)))

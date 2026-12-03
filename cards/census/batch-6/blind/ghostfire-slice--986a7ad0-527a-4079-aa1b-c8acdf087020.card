@@ -1,0 +1,13 @@
+(card "Ghostfire Slice"
+  (oracle-id "986a7ad0-527a-4079-aa1b-c8acdf087020")
+  (cost {2}{R})
+  (types instant)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; This spell costs {2} less to cast if an opponent controls a multicolored permanent.
+  (static :zone stack :if (exists (permanents (and multicolored (controlled-by (opponents)))))
+    (cost-reduction (is this) 2))
+  ; Ghostfire Slice deals 4 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 4 t)))

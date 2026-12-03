@@ -1,0 +1,10 @@
+name: Gyome, Master Chef
+oracle_id: 0f1b5cea-2035-444c-9f63-87dcb9782c74
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Gyome, Master Chef's second ability counts all nontoken creatures that entered the battlefield under your control this turn, even if some or all of those creatures are no longer on the battlefield, no longer creatures, or no longer under your control.
+- 2021-04-16 (wotc): The second ability will count Gyome itself on the turn it enters the battlefield.
+- 2021-04-16 (wotc): You can activate the last ability even if the creature is already tapped.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

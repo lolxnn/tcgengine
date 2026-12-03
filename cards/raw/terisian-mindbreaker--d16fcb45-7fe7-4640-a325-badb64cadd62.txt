@@ -1,0 +1,10 @@
+name: Terisian Mindbreaker
+oracle_id: d16fcb45-7fe7-4640-a325-badb64cadd62
+layout: normal
+mana_cost: {7}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 6/4
+oracle_text:
+  Whenever this creature attacks, defending player mills half their library, rounded up.
+  Unearth {1}{U}{U}{U} ({1}{U}{U}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+keywords: Unearth, Mill

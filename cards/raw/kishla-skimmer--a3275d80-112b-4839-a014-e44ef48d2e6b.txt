@@ -1,0 +1,10 @@
+name: Kishla Skimmer
+oracle_id: a3275d80-112b-4839-a014-e44ef48d2e6b
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Bird Scout
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever a card leaves your graveyard during your turn, draw a card. This ability triggers only once each turn.
+keywords: Flying

@@ -94,6 +94,7 @@ abilities/keywords/DashTest.java::testWarbringerCostReduction
 abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
+abilities/keywords/EarthbendTest.java::testEarthbendTDFC
 abilities/keywords/EarthbendTest.java::testMultipleEarthbend
 abilities/keywords/EntwineTest.java::test_CastEntwine_FreeFromHand
 abilities/keywords/EntwineTest.java::test_CastEntwine_Normal
@@ -300,6 +301,7 @@ asthough/YevaNaturesHeraldTest.java::testEffectGetRemovedOnExile
 asthough/YevaNaturesHeraldTest.java::testNonGreen
 asthough/YevaNaturesHeraldTest.java::testOnBattlefield
 asthough/YevaNaturesHeraldTest.java::testOtherZones
+conditional/ClutchOfUndeathTest.java::testEnchantChangeling
 conditional/ClutchOfUndeathTest.java::testEnchantNonZombie
 conditional/ClutchOfUndeathTest.java::testEnchantZombie
 conditional/ConditionalContinuousEffectTest.java::testManorGargoyle
@@ -658,6 +660,7 @@ single/aer/AjanisAidTest.java::test_DamageOnCreature_Prevent
 single/aer/AjanisAidTest.java::test_DamageOnYou_Prevent
 single/afc/DeathTyrantTest.java::attackerDies
 single/afc/DeathTyrantTest.java::blockerDies
+single/afc/IndomitableMightTest.java::testAsThoughEffect
 single/afr/PortableHoleTest.java::opponentsPermanentisExiled
 single/afr/PortableHoleTest.java::opponentsPermanentisReturned
 single/afr/ProsperousInnkeeperTest.java::createTreasureToken
@@ -669,6 +672,7 @@ single/akh/AnnointedProcessionTest.java::notTriggerWhenNotOwned
 single/akh/DecimatorBeetleTest.java::declineOptionalTargetWithDecimator
 single/akh/DecimatorBeetleTest.java::targetOpponentCreatureWithDecimator
 single/akh/HeartPiercerManticoreTest.java::test_Decline
+single/ala/DeathBaronTest.java::testBecomeSkeleton
 single/avr/CavernOfSoulsTest.java::testBouncedCreatureNotCountered
 single/avr/CavernOfSoulsTest.java::testCastDrake
 single/avr/CavernOfSoulsTest.java::testConditionlManaWorksIfCavernIsReplayed
@@ -911,6 +915,7 @@ single/lci/DeeprootPilgrimageTest.java::test_triggering_on_attack
 single/lci/StarvingRevenantTest.java::surveil_both_graveyard
 single/lci/StarvingRevenantTest.java::surveil_both_on_top
 single/lci/StarvingRevenantTest.java::surveil_one_on_top
+single/lci/TheMillenniumCalendarTest.java::test_untap_effect_not_triggering
 single/lci/TriumphantChompTest.java::test_chomp_nodinosaur
 single/lea/BalanceTest.java::testBalance
 single/lea/CircleOfProtectionTest.java::test_DamageOnCreature_NoPrevent
@@ -985,6 +990,7 @@ single/m21/ChromeReplicatorTest.java::controlTwoSameNonTokens
 single/m21/ChromeReplicatorTest.java::controlTwoSameTokens
 single/m21/ConclaveMentorTest.java::diesTrigger
 single/m21/ConclaveMentorTest.java::testIncreaseCounters
+single/m21/ContainmentPriestTest.java::replacementEffect
 single/m21/CrashThroughTest.java::crashThrough
 single/m21/DaybreakChargerTest.java::etbTrigger
 single/m21/DoubleVisionTest.java::testFirstInstant

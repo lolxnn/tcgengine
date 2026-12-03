@@ -1,0 +1,5 @@
+name: Mandate of Abaddon
+oracle_id: 20582c7b-edd3-4189-98ec-8fabd39034b0
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If the chosen creature is an illegal target as Mandate of Abaddon tries to resolve, it will be removed from the stack and no creatures will be destroyed.

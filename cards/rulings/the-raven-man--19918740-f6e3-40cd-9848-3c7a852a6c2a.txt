@@ -1,0 +1,5 @@
+name: The Raven Man
+oracle_id: 19918740-f6e3-40cd-9848-3c7a852a6c2a
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): The Raven Man's first ability triggers at the beginning of each player's end step as long as at least one player has discarded a card this turn. It only triggers once, not once for each card discarded or once for each player that discarded a card. It will trigger even if its controller is the one that discarded a card this turn.

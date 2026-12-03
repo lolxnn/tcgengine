@@ -1,0 +1,12 @@
+name: Kruphix, God of Horizons
+oracle_id: b2cefcd6-4b81-479c-86ff-1695b836972c
+layout: normal
+mana_cost: {3}{G}{U}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 4/7
+oracle_text:
+  Indestructible
+  As long as your devotion to green and blue is less than seven, Kruphix isn't a creature.
+  You have no maximum hand size.
+  If you would lose unspent mana, that mana becomes colorless instead.
+keywords: Indestructible

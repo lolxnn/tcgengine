@@ -1,0 +1,14 @@
+(card "Smoke Bomb"
+  (oracle-id "c262e015-f379-484f-894f-1a1deb3c75cc")
+  (cost {3})
+  (types artifact)
+  ; Flash
+  (keyword flash)
+  ; All creatures have shroud. (They can't be the targets of spells or abilities.)
+  (static (affect (permanents creature) (add-ability (keyword shroud))))
+  ; At the beginning of your upkeep, sacrifice this artifact. When you do, target creature you control can't be blocked this turn.
+  (triggered (step-begins upkeep :of you)
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (effect :end-of-turn (affect t (unblockable)))))))

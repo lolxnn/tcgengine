@@ -1,0 +1,5 @@
+name: Brotherhood Vertibird
+oracle_id: 3b000071-3768-44cf-8957-180d0e94c988
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): The ability that defines Brotherhood Vertibird’s power works in all zones, not just the battlefield. As long as Brotherhood Vertibird is on the battlefield (and still an artifact), that ability will count Brotherhood Vertibird itself.

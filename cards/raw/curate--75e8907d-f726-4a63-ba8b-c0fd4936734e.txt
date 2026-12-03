@@ -1,0 +1,9 @@
+name: Curate
+oracle_id: 75e8907d-f726-4a63-ba8b-c0fd4936734e
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  Draw a card.
+keywords: Surveil

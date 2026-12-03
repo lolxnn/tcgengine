@@ -1,0 +1,7 @@
+name: Smokebraider
+oracle_id: e970f2df-90cb-45b8-8ae5-71b762908925
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): The mana can be two mana of the same color, or one mana of each of two different colors. The mana can't be colorless.
+- 2007-10-01 (wotc): The mana can't be spent to activate activated abilities of Elemental sources that aren't on the battlefield.
+- 2007-10-01 (wotc): You can use this mana to pay an alternative cost (such as evoke) or additional cost incurred while casting an Elemental spell. It's not limited to just that spell's mana cost.

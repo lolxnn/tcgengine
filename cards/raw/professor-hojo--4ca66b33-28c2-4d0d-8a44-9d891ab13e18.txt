@@ -1,0 +1,9 @@
+name: Professor Hojo
+oracle_id: 4ca66b33-28c2-4d0d-8a44-9d891ab13e18
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Human Scientist
+power/toughness: 2/2
+oracle_text:
+  The first activated ability you activate during your turn that targets a creature you control costs {2} less to activate.
+  Whenever one or more creatures you control become the target of an activated ability, draw a card. This ability triggers only once each turn.

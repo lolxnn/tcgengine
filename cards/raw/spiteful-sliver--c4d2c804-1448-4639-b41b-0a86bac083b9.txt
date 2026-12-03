@@ -1,0 +1,8 @@
+name: Spiteful Sliver
+oracle_id: c4d2c804-1448-4639-b41b-0a86bac083b9
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  Sliver creatures you control have "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker."

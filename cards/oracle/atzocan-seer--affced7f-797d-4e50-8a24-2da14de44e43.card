@@ -1,0 +1,12 @@
+(card "Atzocan Seer"
+  (oracle-id "affced7f-797d-4e50-8a24-2da14de44e43")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 3)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; Sacrifice this creature: Return target Dinosaur card from your graveyard to your hand.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target t (cards-in you graveyard (subtype dinosaur)))
+    (move t :to hand)))

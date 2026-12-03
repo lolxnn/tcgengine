@@ -1,0 +1,12 @@
+(card "Mindless Automaton"
+  (oracle-id "e7441107-57b1-4e88-a9d8-3eb7c338ef07")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 0)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 2))))
+  ; {1}, Discard a card: Put a +1/+1 counter on this creature.
+  (activated (cost {1} (discard _ (cards-in you hand))) (put-counters this +1/+1 1))
+  ; Remove two +1/+1 counters from this creature: Draw a card.
+  (activated (cost (remove-counters +1/+1 2)) (draw you 1)))

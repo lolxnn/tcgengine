@@ -1,0 +1,12 @@
+(card "Brotherhood Vertibird"
+  (oracle-id "3b000071-3768-44cf-8957-180d0e94c988")
+  (cost {3})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 0 4)
+  ; Flying
+  (keyword flying)
+  ; Brotherhood Vertibird's power is equal to the number of artifacts you control.
+  (static (affect this (cda-pt (count (permanents (and artifact (controlled-by you)))) 4)))
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or greater: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2))

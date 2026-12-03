@@ -1,0 +1,6 @@
+name: Wakka, Devoted Guardian
+oracle_id: fbd37284-35ff-4409-b6d5-f813c06c4931
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Wakka's last ability checks at the moment it would trigger to see if a counter was put on Wakka this turn. If none were, the ability won't trigger at all. Once your end step begins, it's too late to put a counter on Wakka in order to cause this ability to trigger.
+- 2025-06-06 (wotc): You don't have to choose a target for Wakka's second ability. However, if you do and the target is illegal as the ability tries to resolve, it won't resolve and none of its effects will happen. You won't put a counter on Wakka.

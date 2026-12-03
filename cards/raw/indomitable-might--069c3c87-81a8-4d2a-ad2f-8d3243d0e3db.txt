@@ -1,0 +1,11 @@
+name: Indomitable Might
+oracle_id: 069c3c87-81a8-4d2a-ad2f-8d3243d0e3db
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature gets +3/+3.
+  Enchanted creature's controller may have it assign its combat damage as though it weren't blocked.
+keywords: Enchant, Flash

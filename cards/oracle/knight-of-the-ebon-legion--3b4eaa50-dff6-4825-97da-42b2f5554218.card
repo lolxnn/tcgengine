@@ -1,0 +1,12 @@
+(card "Knight of the Ebon Legion"
+  (oracle-id "3b4eaa50-dff6-4825-97da-42b2f5554218")
+  (cost {B})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 1 2)
+  ; {2}{B}: This creature gets +3/+3 and gains deathtouch until end of turn.
+  (activated (cost {2}{B})
+    (effect :end-of-turn (affect this (modify-pt 3 3) (add-ability (keyword deathtouch)))))
+  ; At the beginning of your end step, if a player lost 4 or more life this turn, put a +1/+1 counter on this creature. (Damage causes loss of life.)
+  (triggered (step-begins end :of you) :if (some-player q (players) (>= (life-lost-this-turn q) 4))
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,10 @@
+name: Mission Briefing
+oracle_id: c3a68018-9eff-47e6-a612-182886d28fe3
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): If you cast a spell this way and that card is exiled, it's considered a new object in the zone it's put into. It won't be exiled if it's put into your graveyard later in the turn.
+- 2018-10-05 (wotc): Mission Briefing doesn't change when you can cast the chosen card. For example, if you choose a sorcery card, you can cast it only during your main phase when the stack is empty.
+- 2018-10-05 (wotc): Mission Briefing is still on the stack while you choose an instant or sorcery card in your graveyard. Your Mission Briefing can't be to give yourself that same Mission Briefing.
+- 2018-10-05 (wotc): The instant or sorcery card you choose may be one that you just surveilled into your graveyard.
+- 2024-01-12 (wotc): When you surveil, you may put all the cards you look at back on top of your library, you may put all of those cards into your graveyard, or you may put some of those cards on top and the rest of them into your graveyard.
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

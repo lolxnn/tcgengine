@@ -1,0 +1,23 @@
+(card "Nemata, Primeval Warden"
+  (oracle-id "f72558f5-ac5c-4efa-b01b-439bc0bbf18d")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk)
+  (pt 3 4)
+  ; Reach
+  (keyword reach)
+  ; If a creature an opponent controls would die, exile it instead. When you do, create a 1/1 green Saproling creature token.
+  (static
+    (replace (moves h (and creature (controlled-by (opponents))) :from battlefield :to graveyard)
+      (instead
+        (move h :to exile)
+        (reflexive (create-tokens 1
+            (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1)))))))
+  ; {G}, Sacrifice a Saproling: Nemata gets +2/+2 until end of turn.
+  (activated (cost {G} (sacrifice _ (permanents (and (subtype saproling) (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt 2 2))))
+  ; {1}{B}, Sacrifice two Saprolings: Draw a card.
+  (activated (cost {1}{B}
+      (sacrifice _ (permanents (and (subtype saproling) (controlled-by you))) :count 2))
+    (draw you 1)))

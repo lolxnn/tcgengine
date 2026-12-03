@@ -1,0 +1,7 @@
+name: Swarm Intelligence
+oracle_id: 4a7a5ea9-b633-459f-bcd4-40de53afce0e
+layout: normal
+mana_cost: {6}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy.

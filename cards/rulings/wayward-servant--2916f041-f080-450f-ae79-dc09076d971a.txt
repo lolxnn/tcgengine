@@ -1,0 +1,6 @@
+name: Wayward Servant
+oracle_id: 2916f041-f080-450f-ae79-dc09076d971a
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If Wayward Servant enters the battlefield at the same time as another Zombie creature, its ability triggers for that Zombie.
+- 2017-04-18 (wotc): In a Two-Headed Giant game, the triggered ability of Wayward Servant causes the opposing team to lose 2 life and you gain 1 life.

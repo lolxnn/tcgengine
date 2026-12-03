@@ -1,0 +1,11 @@
+(card "Personify"
+  (oracle-id "e1708ad9-35d4-4243-92ca-ddf9d129aa32")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature you control, then return that card to the battlefield under its owner's control. Create a 1/1 colorless Shapeshifter creature token with changeling. (It's every creature type.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield :under owner)
+    (create-tokens 1
+      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 1 1) (keyword changeling)))))

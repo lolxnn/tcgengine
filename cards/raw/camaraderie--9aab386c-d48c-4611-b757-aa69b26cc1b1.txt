@@ -1,0 +1,7 @@
+name: Camaraderie
+oracle_id: 9aab386c-d48c-4611-b757-aa69b26cc1b1
+layout: normal
+mana_cost: {4}{G}{W}
+type_line: Sorcery
+oracle_text:
+  You gain X life and draw X cards, where X is the number of creatures you control. Creatures you control get +1/+1 until end of turn.

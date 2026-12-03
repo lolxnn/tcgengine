@@ -1,0 +1,15 @@
+(card "Zell Dincht"
+  (oracle-id "f207ce73-e4cd-4dfc-b3b9-5704f5148959")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 0 3)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Zell Dincht gets +1/+0 for each land you control.
+  (static (affect this (modify-pt (count (permanents (and land (controlled-by you)))) 0)))
+  ; At the beginning of your end step, return a land you control to its owner's hand.
+  (triggered (step-begins end :of you)
+    (choose l (permanents (and land (controlled-by you))) :by you)
+    (move l :to hand)))

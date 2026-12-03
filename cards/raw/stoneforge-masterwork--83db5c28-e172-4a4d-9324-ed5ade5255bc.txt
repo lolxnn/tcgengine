@@ -1,0 +1,9 @@
+name: Stoneforge Masterwork
+oracle_id: 83db5c28-e172-4a4d-9324-ed5ade5255bc
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.
+  Equip {2}
+keywords: Equip

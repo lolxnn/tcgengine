@@ -1,0 +1,5 @@
+name: Zell Dincht
+oracle_id: f207ce73-e4cd-4dfc-b3b9-5704f5148959
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): The effect of Zell Dincht's first ability is cumulative with similar effects. For example, if you control both Zell Dincht and Exploration (an enchantment with "You may play an additional land on each of your turns"), you'll be able to play three lands during each of your turns.

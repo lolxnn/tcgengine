@@ -1,0 +1,13 @@
+(test "Hateful Eidolon: draws for each Aura that was attached"
+  (player A (hand "Holy Strength" "Holy Strength" "Murder")
+    (battlefield "Hateful Eidolon" "Grizzly Bears" "Plains" "Plains" "Plains" "Plains" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp")
+    (library "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Holy Strength" ("Grizzly Bears"))
+  (action 1 postcombat-main A cast "Holy Strength" ("Grizzly Bears"))
+  (action 1 end A cast "Murder" ("Grizzly Bears"))
+  (assert hand A - 2)
+  (stop 1 end))

@@ -1,0 +1,5 @@
+name: Faramir, Prince of Ithilien
+oracle_id: 8a8c7c20-beb7-4352-99ea-7f64a30b9f52
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Attacking a planeswalker you control or battle you're protecting doesn't count as attacking you.

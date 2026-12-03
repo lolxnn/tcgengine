@@ -1,0 +1,5 @@
+name: Soul Snuffers
+oracle_id: cdd227fc-0809-45d6-bed0-e85c0c0b6c94
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): The ability puts a -1/-1 counter on Soul Snuffers, too.

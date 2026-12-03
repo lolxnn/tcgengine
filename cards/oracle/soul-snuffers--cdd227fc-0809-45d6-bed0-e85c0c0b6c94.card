@@ -1,0 +1,8 @@
+(card "Soul Snuffers"
+  (oracle-id "cdd227fc-0809-45d6-bed0-e85c0c0b6c94")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes elemental shaman)
+  (pt 3 3)
+  ; When this creature enters, put a -1/-1 counter on each creature.
+  (triggered (enters _ (is this)) (put-counters (permanents creature) -1/-1 1)))

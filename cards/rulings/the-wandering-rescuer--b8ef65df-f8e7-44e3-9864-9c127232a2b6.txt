@@ -1,0 +1,5 @@
+name: The Wandering Rescuer
+oracle_id: b8ef65df-f8e7-44e3-9864-9c127232a2b6
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): You can't tap more creatures to cast this spell using convoke than are required to pay its total cost.

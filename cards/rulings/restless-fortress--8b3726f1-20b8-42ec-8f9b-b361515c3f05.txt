@@ -1,0 +1,6 @@
+name: Restless Fortress
+oracle_id: 8b3726f1-20b8-42ec-8f9b-b361515c3f05
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If this becomes a creature because of an effect other than its own ability, its last ability will still trigger whenever it attacks.
+- 2023-09-01 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.

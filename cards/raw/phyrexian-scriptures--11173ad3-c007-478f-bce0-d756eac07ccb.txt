@@ -1,0 +1,10 @@
+name: Phyrexian Scriptures
+oracle_id: 11173ad3-c007-478f-bce0-d756eac07ccb
+layout: saga
+mana_cost: {2}{B}{B}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Put a +1/+1 counter on up to one target creature. That creature becomes an artifact in addition to its other types.
+  II — Destroy all nonartifact creatures.
+  III — Exile all opponents' graveyards.

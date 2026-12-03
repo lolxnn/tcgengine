@@ -1,0 +1,7 @@
+name: Tale's End
+oracle_id: 8ebb6fe0-3ed1-4cc9-bcb1-5317de199efc
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target activated ability, triggered ability, or legendary spell.

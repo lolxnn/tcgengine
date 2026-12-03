@@ -1,0 +1,14 @@
+(card "Ruric Thar, the Unbowed"
+  (oracle-id "6ed13a89-4284-4c01-8099-75e2d68c8c63")
+  (cost {4}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 6 6)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance)
+  ; Ruric Thar attacks each combat if able.
+  (static (affect this (must-attack)))
+  ; Whenever a player casts a noncreature spell, Ruric Thar deals 6 damage to that player.
+  (triggered (casts _ (not creature) :caster p) (damage this 6 p)))

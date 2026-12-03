@@ -1,0 +1,12 @@
+(card "Terisian Mindbreaker"
+  (oracle-id "d16fcb45-7fe7-4640-a325-badb64cadd62")
+  (cost {7})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 6 4)
+  ; Whenever this creature attacks, defending player mills half their library, rounded up.
+  (triggered (attacks _ (is this))
+    (let p (defending-player))
+    (mill p (/ (+ (count (cards-in p library)) 1) 2)))
+  ; Unearth {1}{U}{U}{U} ({1}{U}{U}{U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {1}{U}{U}{U}))

@@ -1,0 +1,10 @@
+name: Ghostfire Slice
+oracle_id: 986a7ad0-527a-4079-aa1b-c8acdf087020
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Devoid (This card has no color.)
+  This spell costs {2} less to cast if an opponent controls a multicolored permanent.
+  Ghostfire Slice deals 4 damage to any target.
+keywords: Devoid

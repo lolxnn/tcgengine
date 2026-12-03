@@ -1,0 +1,12 @@
+name: The Wandering Rescuer
+oracle_id: b8ef65df-f8e7-44e3-9864-9c127232a2b6
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Legendary Creature — Human Samurai Noble
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Double strike
+  Other tapped creatures you control have hexproof.
+keywords: Double strike, Flash, Convoke

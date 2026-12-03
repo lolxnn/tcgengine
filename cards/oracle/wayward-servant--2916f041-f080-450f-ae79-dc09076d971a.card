@@ -1,0 +1,10 @@
+(card "Wayward Servant"
+  (oracle-id "2916f041-f080-450f-ae79-dc09076d971a")
+  (cost {W}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; Whenever another Zombie you control enters, each opponent loses 1 life and you gain 1 life.
+  (triggered (enters _ (and (subtype zombie) other (controlled-by you)))
+    (together (for-each o (opponents) (lose-life o 1)))
+    (gain-life you 1)))

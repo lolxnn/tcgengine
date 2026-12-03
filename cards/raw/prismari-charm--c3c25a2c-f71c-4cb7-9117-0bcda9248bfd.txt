@@ -1,0 +1,11 @@
+name: Prismari Charm
+oracle_id: c3c25a2c-f71c-4cb7-9117-0bcda9248bfd
+layout: normal
+mana_cost: {U}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Surveil 2, then draw a card.
+  • Prismari Charm deals 1 damage to each of one or two targets.
+  • Return target nonland permanent to its owner's hand.
+keywords: Surveil

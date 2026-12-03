@@ -1,0 +1,5 @@
+name: Shadow of Mortality
+oracle_id: 45378874-aa51-4bb6-a161-be336c164778
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): In a Two-Headed Giant game, your starting life total is the life total your team started at, and your current life total is your team's current life total.

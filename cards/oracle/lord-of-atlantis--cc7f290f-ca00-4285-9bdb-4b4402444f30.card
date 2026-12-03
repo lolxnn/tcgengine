@@ -1,0 +1,11 @@
+(card "Lord of Atlantis"
+  (oracle-id "cc7f290f-ca00-4285-9bdb-4b4402444f30")
+  (cost {U}{U})
+  (types creature)
+  (subtypes merfolk)
+  (pt 2 2)
+  ; Other Merfolk get +1/+1 and have islandwalk. (They can't be blocked as long as defending player controls an Island.)
+  (static
+    (affect (permanents (and (subtype merfolk) other))
+      (modify-pt 1 1)
+      (add-ability (keyword islandwalk)))))

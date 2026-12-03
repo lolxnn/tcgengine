@@ -1,0 +1,11 @@
+(card "Kishla Skimmer"
+  (oracle-id "a3275d80-112b-4839-a014-e44ef48d2e6b")
+  (cost {G}{U})
+  (types creature)
+  (subtypes bird scout)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever a card leaves your graveyard during your turn, draw a card. This ability triggers only once each turn.
+  (triggered (moves _ (owned-by you) :from graveyard :when (your-turn)) :once-each-turn
+    (draw you 1)))

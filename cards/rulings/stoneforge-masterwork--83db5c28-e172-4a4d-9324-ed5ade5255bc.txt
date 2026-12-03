@@ -1,0 +1,6 @@
+name: Stoneforge Masterwork
+oracle_id: 83db5c28-e172-4a4d-9324-ed5ade5255bc
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): The bonus is only +1/+1 per applicable creature, even if it shares more than one creature type with the equipped creature. For example, if the equipped creature is a Human Shaman and you control a Human Warrior, a Goblin Shaman, and another Human Shaman, the equipped creature will get +3/+3.
+- 2016-01-22 (wotc): The bonus will change as the creatures you control change. This may cause the equipped creature to lose toughness and die because of damage dealt earlier in the turn.

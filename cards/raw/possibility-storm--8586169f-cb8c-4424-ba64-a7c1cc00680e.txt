@@ -1,0 +1,7 @@
+name: Possibility Storm
+oracle_id: 8586169f-cb8c-4424-ba64-a7c1cc00680e
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever a player casts a spell from their hand, that player exiles it, then exiles cards from the top of their library until they exile a card that shares a card type with it. That player may cast that card without paying its mana cost. Then they put all cards exiled with this enchantment on the bottom of their library in a random order.

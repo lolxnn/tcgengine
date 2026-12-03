@@ -1,0 +1,8 @@
+name: Knight of the Ebon Legion
+oracle_id: 3b4eaa50-dff6-4825-97da-42b2f5554218
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A player doesn't need to have lost 4 life all at once. If a player loses 2 life twice during a turn, that player lost 4 life during that turn, and Knight of the Ebon Legion receives a +1/+1 counter.
+- 2019-07-12 (wotc): A player loses life if they pay life.
+- 2019-07-12 (wotc): It doesn't matter whether a player has 4 or less life than they started the turn with. If a player lost 4 life but also gained 6 life, that player still lost 4 life.
+- 2019-07-12 (wotc): Knight of the Ebon Legion looks at your entire turn to determine whether a player lost 4 or more life. It doesn't matter how many players lost 4 or more life, only whether anyone did. It also doesn't matter whether Knight of the Ebon Legion was on the battlefield when they lost life.

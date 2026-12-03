@@ -1,0 +1,8 @@
+name: Vengeful Dead
+oracle_id: 277c8ee9-0157-4e45-96ad-1b67716955ee
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature or another Zombie dies, each opponent loses 1 life.

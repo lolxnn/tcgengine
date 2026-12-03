@@ -1,0 +1,9 @@
+(card "Vivid Grove"
+  (oracle-id "b7a68899-c0d3-49e0-854b-19268ae9b89d")
+  (types land)
+  ; This land enters tapped with two charge counters on it.
+  (static (replace (enters _ (is this)) (modify tapped (with-counters charge 2))))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {T}, Remove a charge counter from this land: Add one mana of any color.
+  (activated (cost (tap) (remove-counters charge 1)) (add-mana you (one-of W U B R G))))

@@ -1,0 +1,6 @@
+name: Sylvan Offering
+oracle_id: 732aaa4b-22ea-49e2-b09f-e6169f726537
+source: Scryfall rulings API
+
+- 2014-11-07 (wotc): You choose the opponents for each effect as the spell resolves.
+- 2014-11-07 (wotc): You may choose the same opponent for each of the effects, or you may choose different opponents. None of the affected players are targets of the spell.

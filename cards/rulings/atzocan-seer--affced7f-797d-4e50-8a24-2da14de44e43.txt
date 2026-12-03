@@ -1,0 +1,6 @@
+name: Atzocan Seer
+oracle_id: affced7f-797d-4e50-8a24-2da14de44e43
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Atzocan Seer's second ability doesn't include the {T} symbol. You can activate that ability even if it's already been tapped, perhaps because you activated its first ability.
+- 2018-01-19 (wotc): If an effect refers to a "[subtype] spell" or "[subtype] card," it refers only to a spell or card that has that subtype. For example, March of the Drowned is a card that benefits Pirates and features Pirates in its illustration, but it isn't a Pirate card.

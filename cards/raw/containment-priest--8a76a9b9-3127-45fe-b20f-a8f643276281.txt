@@ -1,0 +1,10 @@
+name: Containment Priest
+oracle_id: 8a76a9b9-3127-45fe-b20f-a8f643276281
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Flash
+  If a nontoken creature would enter and it wasn't cast, exile it instead.
+keywords: Flash

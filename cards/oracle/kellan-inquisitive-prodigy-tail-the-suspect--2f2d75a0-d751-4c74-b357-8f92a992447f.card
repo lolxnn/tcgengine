@@ -1,0 +1,26 @@
+(card "Kellan, Inquisitive Prodigy"
+  (oracle-id "2f2d75a0-d751-4c74-b357-8f92a992447f")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human faerie detective)
+  (pt 3 4)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Whenever Kellan attacks, destroy up to one target artifact. If you controlled that permanent, draw a card.
+  (triggered (attacks _ (is this))
+    (target t (permanents artifact) :up-to 1)
+    (for-each u t
+      (let mine (holds u (controlled-by you)))
+      (destroy u)
+      (if mine (draw you 1))))
+  ; Tail the Suspect {G}{U} — Sorcery — Adventure
+  (adventure "Tail the Suspect"
+    (cost {G}{U})
+    (types sorcery)
+    (subtypes adventure)
+    ; Investigate. You may play an additional land this turn. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (investigate)
+      (effect :end-of-turn (affect you (extra-land-drops 1))))))

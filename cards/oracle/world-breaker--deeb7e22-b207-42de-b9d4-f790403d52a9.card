@@ -1,0 +1,17 @@
+(card "World Breaker"
+  (oracle-id "deeb7e22-b207-42de-b9d4-f790403d52a9")
+  (cost {6}{G})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 5 7)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; When you cast this spell, exile target artifact, enchantment, or land.
+  (triggered (casts _ (is this)) :zone stack
+    (target t (permanents (or artifact enchantment land)))
+    (exile t))
+  ; Reach
+  (keyword reach)
+  ; {2}{C}, Sacrifice a land: Return this card from your graveyard to your hand. ({C} represents colorless mana.)
+  (activated (cost {2}{C} (sacrifice _ (permanents (and land (controlled-by you))))) :zone graveyard
+    (move this :to hand)))

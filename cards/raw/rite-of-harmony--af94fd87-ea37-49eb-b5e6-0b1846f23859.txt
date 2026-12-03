@@ -1,0 +1,9 @@
+name: Rite of Harmony
+oracle_id: af94fd87-ea37-49eb-b5e6-0b1846f23859
+layout: normal
+mana_cost: {G}{W}
+type_line: Instant
+oracle_text:
+  Whenever a creature or enchantment you control enters this turn, draw a card.
+  Flashback {2}{G}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

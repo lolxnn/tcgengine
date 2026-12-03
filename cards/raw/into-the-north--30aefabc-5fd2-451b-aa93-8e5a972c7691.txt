@@ -1,0 +1,7 @@
+name: Into the North
+oracle_id: 30aefabc-5fd2-451b-aa93-8e5a972c7691
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a snow land card, put it onto the battlefield tapped, then shuffle.

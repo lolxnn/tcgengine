@@ -1,0 +1,9 @@
+(card "Jori En, Ruin Diver"
+  (oracle-id "4cd9b48e-5774-4a1c-857f-9f4a92db9b41")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 3)
+  ; Whenever you cast your second spell each turn, draw a card.
+  (triggered (casts _ any :by you) :nth 2 (draw you 1)))

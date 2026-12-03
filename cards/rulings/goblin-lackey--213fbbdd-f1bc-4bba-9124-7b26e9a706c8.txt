@@ -1,0 +1,5 @@
+name: Goblin Lackey
+oracle_id: 213fbbdd-f1bc-4bba-9124-7b26e9a706c8
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): A Goblin permanent card is an artifact, creature, land, and/or enchantment card with the creature type "Goblin". Usually such cards will be creatures in addition to any other types, but they may be kindred instead. For example, you could put Boggart Shenanigans onto the battlefield with this effect.

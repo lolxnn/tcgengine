@@ -1,0 +1,18 @@
+(card "Restless Fortress"
+  (oracle-id "8b3726f1-20b8-42ec-8f9b-b361515c3f05")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B)))
+  ; {2}{W}{B}: This land becomes a 1/4 white and black Nightmare creature until end of turn. It's still a land.
+  (activated (cost {2}{W}{B})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes nightmare)
+        (set-colors white black)
+        (set-base-pt 1 4))))
+  ; Whenever this land attacks, defending player loses 2 life and you gain 2 life.
+  (triggered (attacks _ (is this))
+    (lose-life (defending-player) 2)
+    (gain-life you 2)))

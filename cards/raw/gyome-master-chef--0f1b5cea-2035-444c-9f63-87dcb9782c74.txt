@@ -1,0 +1,11 @@
+name: Gyome, Master Chef
+oracle_id: 0f1b5cea-2035-444c-9f63-87dcb9782c74
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Troll Warlock
+power/toughness: 5/3
+oracle_text:
+  Trample
+  At the beginning of your end step, create a number of Food tokens equal to the number of nontoken creatures you had enter the battlefield under your control this turn.
+  {1}, Sacrifice a Food: Target creature gains indestructible until end of turn. Tap it.
+keywords: Food, Trample

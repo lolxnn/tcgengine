@@ -1,0 +1,18 @@
+(card "Wakka, Devoted Guardian"
+  (oracle-id "fbd37284-35ff-4409-b6d5-f813c06c4931")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; Whenever Wakka deals combat damage to a player, destroy up to one target artifact that player controls and put a +1/+1 counter on Wakka.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and artifact (controlled-by p))) :up-to 1)
+    (destroy t)
+    (put-counters this +1/+1 1))
+  ; Blitzball Captain — At the beginning of your end step, if a counter was put on Wakka this turn, put a +1/+1 counter on each other creature you control.
+  (triggered (step-begins end :of you) :if (> (this-turn (counters-put _ (is this))) 0)
+    (put-counters (permanents (and creature other (controlled-by you))) +1/+1 1)))

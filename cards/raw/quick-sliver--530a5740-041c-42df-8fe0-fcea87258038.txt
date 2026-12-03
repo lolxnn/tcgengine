@@ -1,0 +1,10 @@
+name: Quick Sliver
+oracle_id: 530a5740-041c-42df-8fe0-fcea87258038
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  Flash
+  Any player may cast Sliver spells as though they had flash.
+keywords: Flash

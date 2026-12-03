@@ -1,0 +1,10 @@
+name: Liliana Vess
+oracle_id: a6c05941-2cfb-4dac-a7c0-ab808187eb7c
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Legendary Planeswalker — Liliana
+loyalty: 5
+oracle_text:
+  +1: Target player discards a card.
+  −2: Search your library for a card, then shuffle and put that card on top.
+  −8: Put all creature cards from all graveyards onto the battlefield under your control.

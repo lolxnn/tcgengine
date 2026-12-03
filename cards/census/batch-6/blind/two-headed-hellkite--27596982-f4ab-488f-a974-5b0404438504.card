@@ -1,0 +1,12 @@
+(card "Two-Headed Hellkite"
+  (oracle-id "27596982-f4ab-488f-a974-5b0404438504")
+  (cost {1}{W}{U}{B}{R}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying, menace, haste
+  (keyword flying)
+  (keyword menace)
+  (keyword haste)
+  ; Whenever this creature attacks, draw two cards.
+  (triggered (attacks _ (is this)) (draw you 2)))

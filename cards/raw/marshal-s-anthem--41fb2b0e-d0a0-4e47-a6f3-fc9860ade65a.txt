@@ -1,0 +1,10 @@
+name: Marshal's Anthem
+oracle_id: 41fb2b0e-d0a0-4e47-a6f3-fc9860ade65a
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Multikicker {1}{W} (You may pay an additional {1}{W} any number of times as you cast this spell.)
+  Creatures you control get +1/+1.
+  When this enchantment enters, return up to X target creature cards from your graveyard to the battlefield, where X is the number of times this enchantment was kicked.
+keywords: Multikicker

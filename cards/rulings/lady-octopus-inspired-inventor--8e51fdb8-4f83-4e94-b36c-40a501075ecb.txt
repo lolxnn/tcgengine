@@ -1,0 +1,6 @@
+name: Lady Octopus, Inspired Inventor
+oracle_id: 8e51fdb8-4f83-4e94-b36c-40a501075ecb
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): The spell is cast as Lady Octopus's last ability resolves. You can't wait and cast it later.
+- 2025-09-19 (wotc): You don't have to cast a spell as that ability resolves. If you choose not to for some reason, don't let anyone judge your genius plans.

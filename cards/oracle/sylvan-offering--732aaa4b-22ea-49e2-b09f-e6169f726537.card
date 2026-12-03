@@ -1,0 +1,21 @@
+(card "Sylvan Offering"
+  (oracle-id "732aaa4b-22ea-49e2-b09f-e6169f726537")
+  (cost {X}{G})
+  (types sorcery)
+  ; Choose an opponent. You and that player each create an X/X green Treefolk creature token.
+  ; Choose an opponent. You and that player each create X 1/1 green Elf Warrior creature tokens.
+  (spell
+    (choose-player o (opponents) :by you)
+    (together
+      (create-tokens 1 (token "Treefolk" (types creature) (subtypes treefolk) (colors green))
+        :pt (x x))
+      (create-tokens 1 (token "Treefolk" (types creature) (subtypes treefolk) (colors green))
+        :pt (x x)
+        :under o))
+    (choose-player q (opponents) :by you)
+    (together
+      (create-tokens x
+        (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))
+      (create-tokens x
+        (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))
+        :under q))))

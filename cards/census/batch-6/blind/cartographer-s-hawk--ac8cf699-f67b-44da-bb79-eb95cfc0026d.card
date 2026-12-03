@@ -1,0 +1,1 @@
+; BLOCKED: prose/trigger-event-condition ("deals combat damage to a player who controls more lands than you": a condition on the damaged player judged as the damage is dealt, 603.2/603.4; not an intervening if, and dealt-damage :to-player takes no filtered player set)

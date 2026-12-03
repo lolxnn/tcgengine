@@ -1,0 +1,12 @@
+(card "Barbarian Ring"
+  (oracle-id "eeb9377b-72c1-4214-9a66-0f55577c17d1")
+  (types land)
+  ; {T}: Add {R}. This land deals 1 damage to you.
+  (activated (cost (tap))
+    (add-mana you {R})
+    (damage this 1 you))
+  ; Threshold — {R}, {T}, Sacrifice this land: It deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard.
+  (activated (cost {R} (tap) (sacrifice _ (permanents (is this))))
+    :if (>= (count (cards-in you graveyard any)) 7)
+    (target t any-target)
+    (damage this 2 t)))

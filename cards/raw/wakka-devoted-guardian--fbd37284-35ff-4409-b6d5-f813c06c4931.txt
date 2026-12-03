@@ -1,0 +1,11 @@
+name: Wakka, Devoted Guardian
+oracle_id: fbd37284-35ff-4409-b6d5-f813c06c4931
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 4/4
+oracle_text:
+  Reach, trample
+  Whenever Wakka deals combat damage to a player, destroy up to one target artifact that player controls and put a +1/+1 counter on Wakka.
+  Blitzball Captain — At the beginning of your end step, if a counter was put on Wakka this turn, put a +1/+1 counter on each other creature you control.
+keywords: Reach, Trample, Blitzball Captain

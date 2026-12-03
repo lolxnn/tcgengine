@@ -1,0 +1,5 @@
+name: Urza, Chief Artificer
+oracle_id: 9deced63-80d0-419e-a5ac-71b06ba1459e
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): The ability of that Construct token does count the Construct itself, so it'll be at least 1/1.

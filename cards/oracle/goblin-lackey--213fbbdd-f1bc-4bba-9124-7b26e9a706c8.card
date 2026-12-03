@@ -1,0 +1,13 @@
+(card "Goblin Lackey"
+  (oracle-id "213fbbdd-f1bc-4bba-9124-7b26e9a706c8")
+  (cost {R})
+  (types creature)
+  (subtypes goblin)
+  (pt 1 1)
+  ; Whenever this creature deals damage to a player, you may put a Goblin permanent card from your hand onto the battlefield.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)))
+    (choose c
+      (cards-in you hand
+        (and (subtype goblin) (or artifact creature enchantment land planeswalker battle)))
+      :by you :up-to 1)
+    (move c :to battlefield)))

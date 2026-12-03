@@ -1,0 +1,9 @@
+(card "Long-Term Plans"
+  (oracle-id "d1dfb359-d8f9-491e-88f7-95193b220200")
+  (cost {2}{U})
+  (types instant)
+  ; Search your library for a card, then shuffle and put that card third from the top.
+  (spell
+    (search-any c you 1)
+    (shuffle you)
+    (move c :to library :position 3)))

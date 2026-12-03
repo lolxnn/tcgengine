@@ -1,0 +1,10 @@
+(card "Psychotic Fury"
+  (oracle-id "1bf982e9-5868-46bf-81e3-f29ada33d169")
+  (cost {1}{R})
+  (types instant)
+  ; Target multicolored creature gains double strike until end of turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature multicolored)))
+    (effect :end-of-turn (affect t (add-ability (keyword double-strike))))
+    (draw you 1)))

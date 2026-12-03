@@ -1,0 +1,18 @@
+(card "Cartographer's Hawk"
+  (oracle-id "ac8cf699-f67b-44da-bb79-eb95cfc0026d")
+  (cost {1}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature deals combat damage to a player who controls more lands than you, return it to its owner's hand. If you do, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat
+      :when (> (count (permanents (and land (controlled-by p))))
+        (count (permanents (and land (controlled-by you))))))
+    (as r (move this :to hand))
+    (if (exists r)
+      (may :by you
+        (search c you library (subtype plains) 1)
+        (move c :to battlefield :tapped)
+        (shuffle you)))))

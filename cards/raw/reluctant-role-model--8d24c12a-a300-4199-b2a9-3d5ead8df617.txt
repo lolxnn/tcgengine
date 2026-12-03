@@ -1,0 +1,10 @@
+name: Reluctant Role Model
+oracle_id: 8d24c12a-a300-4199-b2a9-3d5ead8df617
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Survivor
+power/toughness: 2/2
+oracle_text:
+  Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.
+  Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.
+keywords: Lifelink, Survival

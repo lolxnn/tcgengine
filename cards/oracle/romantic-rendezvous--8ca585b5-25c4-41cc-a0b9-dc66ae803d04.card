@@ -1,0 +1,9 @@
+(card "Romantic Rendezvous"
+  (oracle-id "8ca585b5-25c4-41cc-a0b9-dc66ae803d04")
+  (cost {1}{R})
+  (types sorcery)
+  ; Discard a card, then draw two cards.
+  (spell
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    (draw you 2)))

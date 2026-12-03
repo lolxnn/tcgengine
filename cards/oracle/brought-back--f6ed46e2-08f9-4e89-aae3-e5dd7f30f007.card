@@ -1,0 +1,12 @@
+(card "Brought Back"
+  (oracle-id "f6ed46e2-08f9-4e89-aae3-e5dd7f30f007")
+  (cost {W}{W})
+  (types instant)
+  ; Choose up to two target permanent cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield tapped.
+  (spell
+    (target t
+      (cards-in you graveyard
+        (and (or creature artifact enchantment land planeswalker battle)
+          (arrived-this-turn :from battlefield)))
+      :up-to 2)
+    (move t :to battlefield :tapped)))

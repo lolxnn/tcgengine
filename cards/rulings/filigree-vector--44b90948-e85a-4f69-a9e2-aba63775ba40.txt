@@ -1,0 +1,5 @@
+name: Filigree Vector
+oracle_id: 44b90948-e85a-4f69-a9e2-aba63775ba40
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): You may choose an artifact creature as a target for both parts of the triggered ability. It will get a +1/+1 counter and a charge counter.

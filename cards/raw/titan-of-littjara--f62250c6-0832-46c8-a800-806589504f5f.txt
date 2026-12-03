@@ -1,0 +1,10 @@
+name: Titan of Littjara
+oracle_id: f62250c6-0832-46c8-a800-806589504f5f
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Illusion
+power/toughness: 6/6
+oracle_text:
+  As this creature enters, choose a creature type.
+  This creature is the chosen type in addition to its other types.
+  Whenever this creature enters or attacks, you may draw a card for each other creature you control that shares a creature type with it. If you do, discard a card.

@@ -1,0 +1,12 @@
+(card "Spiteful Sliver"
+  (oracle-id "c4d2c804-1448-4639-b41b-0a86bac083b9")
+  (cost {2}{R})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Sliver creatures you control have "Whenever this creature is dealt damage, it deals that much damage to target player or planeswalker."
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (triggered (one-or-more (dealt-damage :to-object (_ (is this))) :total n)
+          (target t (players-or (permanents planeswalker)))
+          (damage this n t))))))

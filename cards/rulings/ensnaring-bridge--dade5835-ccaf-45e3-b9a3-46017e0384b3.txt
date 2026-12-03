@@ -1,0 +1,5 @@
+name: Ensnaring Bridge
+oracle_id: dade5835-ccaf-45e3-b9a3-46017e0384b3
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Ensnaring Bridge's effect checks the number of cards in your hand only while a player (including you) is declaring attackers. Once a creature has legally attacked, changing its power or the number of cards in your hand won't remove it from combat.

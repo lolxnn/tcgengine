@@ -1,0 +1,11 @@
+name: Bilbo's Ring
+oracle_id: a7cc0f6b-6b17-4e76-b2a6-6a6ee2519b61
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  During your turn, equipped creature has hexproof and can't be blocked.
+  Whenever equipped creature attacks alone, you draw a card and you lose 1 life.
+  Equip Halfling {1} ({1}: Attach to target Halfling you control. Equip only as a sorcery.)
+  Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,14 @@
+(card "Trenzalore Clocktower"
+  (oracle-id "69143645-97b6-4c7c-9fa2-844fb3b99822")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {U}. Put a time counter on Trenzalore Clocktower.
+  (activated (cost (tap))
+    (add-mana you {U})
+    (put-counters this time 1))
+  ; {1}{U}, {T}, Remove twelve time counters from Trenzalore Clocktower and exile it: Shuffle your graveyard and hand into your library, then draw seven cards. Activate only if you control a Time Lord.
+  (activated (cost {1}{U} (tap) (remove-counters time 12) (exile-from _ (permanents (is this))))
+    :if (> (count (permanents (and (subtype time-lord) (controlled-by you)))) 0)
+    (move (union (cards-in you graveyard) (cards-in you hand)) :to library)
+    (shuffle you)
+    (draw you 7)))

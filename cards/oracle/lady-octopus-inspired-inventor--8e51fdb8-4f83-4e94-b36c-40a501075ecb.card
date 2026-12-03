@@ -1,0 +1,16 @@
+(card "Lady Octopus, Inspired Inventor"
+  (oracle-id "8e51fdb8-4f83-4e94-b36c-40a501075ecb")
+  (cost {U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scientist villain)
+  (pt 0 2)
+  ; Whenever you draw your first or second card each turn, put an ingenuity counter on Lady Octopus.
+  (triggered (draws you) :nth 1 (put-counters this ingenuity 1))
+  (triggered (draws you) :nth 2 (put-counters this ingenuity 1))
+  ; {T}: You may cast an artifact spell from your hand with mana value less than or equal to the number of ingenuity counters on Lady Octopus without paying its mana cost.
+  (activated (cost (tap))
+    (let n (counters this ingenuity))
+    (choose c (objects hand (and (owned-by you) (as-spell (and artifact (mana-value <= n)))))
+      :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (and artifact (mana-value <= n))))))

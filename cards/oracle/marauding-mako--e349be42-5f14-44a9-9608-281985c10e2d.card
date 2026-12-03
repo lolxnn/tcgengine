@@ -1,0 +1,10 @@
+(card "Marauding Mako"
+  (oracle-id "e349be42-5f14-44a9-9608-281985c10e2d")
+  (cost {R})
+  (types creature)
+  (subtypes shark pirate)
+  (pt 1 1)
+  ; Whenever you discard one or more cards, put that many +1/+1 counters on this creature.
+  (triggered (one-or-more (discarded _ (owned-by you)) :count n) (put-counters this +1/+1 n))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,10 @@
+name: Slinn Voda, the Rising Deep
+oracle_id: 753d98d3-d534-42c1-b728-a4f14c7f29ec
+layout: normal
+mana_cost: {6}{U}{U}
+type_line: Legendary Creature — Leviathan
+power/toughness: 8/8
+oracle_text:
+  Kicker {1}{U} (You may pay an additional {1}{U} as you cast this spell.)
+  When Slinn Voda enters, if it was kicked, return all creatures to their owners' hands except for Merfolk, Krakens, Leviathans, Octopuses, and Serpents.
+keywords: Kicker

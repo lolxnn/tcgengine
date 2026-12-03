@@ -1,0 +1,16 @@
+(card "Nullpriest of Oblivion"
+  (oracle-id "c1111228-ef88-4b64-91e0-66ee32a1f5e4")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 2 1)
+  ; Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)
+  (keyword kicker {3}{B})
+  ; Lifelink
+  (keyword lifelink)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; When this creature enters, if it was kicked, return target creature card from your graveyard to the battlefield.
+  (triggered (enters _ (is this)) :if (kicked)
+    (target t (cards-in you graveyard creature))
+    (move t :to battlefield)))

@@ -1,0 +1,6 @@
+name: Ancestral Anger
+oracle_id: e0828e8d-f01f-4088-9123-6d923ddb3242
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Ancestral Anger isn't put into your graveyard until after it finishes resolving, so it doesn't count itself for its own effect.
+- 2026-03-20 (wotc): Ancestral Anger isn't put into your graveyard until after it finishes resolving, so it doesn't count itself for its own effect.

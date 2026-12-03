@@ -1,0 +1,19 @@
+(card "Liliana Vess"
+  (oracle-id "a6c05941-2cfb-4dac-a7c0-ab808187eb7c")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes liliana)
+  (loyalty 5)
+  ; +1: Target player discards a card.
+  (loyalty-ability +1
+    (target p (players))
+    (choose c (cards-in p hand) :by p :hidden)
+    (discard c))
+  ; −2: Search your library for a card, then shuffle and put that card on top.
+  (loyalty-ability -2
+    (search-any c you 1)
+    (shuffle you)
+    (move c :to library :position top))
+  ; −8: Put all creature cards from all graveyards onto the battlefield under your control.
+  (loyalty-ability -8 (move (objects graveyard creature) :to battlefield :under you)))

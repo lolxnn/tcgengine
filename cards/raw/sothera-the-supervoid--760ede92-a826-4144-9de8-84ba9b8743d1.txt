@@ -1,0 +1,8 @@
+name: Sothera, the Supervoid
+oracle_id: 760ede92-a826-4144-9de8-84ba9b8743d1
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Enchantment
+oracle_text:
+  Whenever a creature you control dies, each opponent chooses a creature they control and exiles it.
+  At the beginning of your end step, if a player controls no creatures, sacrifice Sothera, then put a creature card exiled with it onto the battlefield under your control with two additional +1/+1 counters on it.

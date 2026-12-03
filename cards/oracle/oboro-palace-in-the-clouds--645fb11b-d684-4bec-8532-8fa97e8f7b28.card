@@ -1,0 +1,8 @@
+(card "Oboro, Palace in the Clouds"
+  (oracle-id "645fb11b-d684-4bec-8532-8fa97e8f7b28")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {1}: Return Oboro to its owner's hand.
+  (activated (cost {1}) (move this :to hand)))

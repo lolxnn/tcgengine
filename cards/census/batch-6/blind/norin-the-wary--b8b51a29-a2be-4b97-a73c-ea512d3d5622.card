@@ -1,0 +1,14 @@
+(card "Norin the Wary"
+  (oracle-id "b8b51a29-a2be-4b97-a73c-ea512d3d5622")
+  (cost {R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 1)
+  ; When a player casts a spell or a creature attacks, exile Norin. Return it to the battlefield under its owner's control at the beginning of the next end step.
+  (triggered (casts _ any)
+    (as e (exile this))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner)))
+  (triggered (attacks _ creature)
+    (as e (exile this))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

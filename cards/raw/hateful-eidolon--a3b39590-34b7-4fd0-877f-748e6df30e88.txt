@@ -1,0 +1,10 @@
+name: Hateful Eidolon
+oracle_id: a3b39590-34b7-4fd0-877f-748e6df30e88
+layout: normal
+mana_cost: {B}
+type_line: Enchantment Creature — Spirit
+power/toughness: 1/2
+oracle_text:
+  Lifelink
+  Whenever an enchanted creature dies, draw a card for each Aura you controlled that was attached to it.
+keywords: Lifelink

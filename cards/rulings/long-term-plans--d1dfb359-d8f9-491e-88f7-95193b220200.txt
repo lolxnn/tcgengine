@@ -1,0 +1,5 @@
+name: Long-Term Plans
+oracle_id: d1dfb359-d8f9-491e-88f7-95193b220200
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If there are fewer than 3 cards in your library, put the card on the bottom of your library.

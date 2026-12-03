@@ -1,0 +1,17 @@
+name: Kellan, Inquisitive Prodigy // Tail the Suspect
+oracle_id: 2f2d75a0-d751-4c74-b357-8f92a992447f
+layout: adventure
+faces: 2
+face 1: Kellan, Inquisitive Prodigy
+  mana_cost: {2}{G}{U}
+  type_line: Legendary Creature — Human Faerie Detective
+  power/toughness: 3/4
+  oracle_text:
+    Flying, vigilance
+    Whenever Kellan attacks, destroy up to one target artifact. If you controlled that permanent, draw a card.
+face 2: Tail the Suspect
+  mana_cost: {G}{U}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Investigate. You may play an additional land this turn. (Then exile this card. You may cast the creature later from exile.)
+keywords: Flying, Investigate, Vigilance

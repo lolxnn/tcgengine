@@ -1,0 +1,10 @@
+(card "Triple Triad"
+  (oracle-id "9567d963-4815-466b-a319-6d138b6a0cd2")
+  (cost {3}{R}{R}{R})
+  (types enchantment)
+  ; At the beginning of your upkeep, each player exiles the top card of their library. Until end of turn, you may play the card you own exiled this way and each other card exiled this way with lesser mana value than it without paying their mana costs.
+  (triggered (step-begins upkeep :of you)
+    (as ex (together (for-each p (players) (exile (top-of-library p 1)))))
+    (let n (sum-over c (objects exile (and (is ex) (owned-by you))) (mana-value c)))
+    (let cs (objects exile (and (is ex) (or (owned-by you) (mana-value < n)))))
+    (effect :end-of-turn (affect cs (may-play :free)))))

@@ -1,0 +1,11 @@
+(card "Ancestral Anger"
+  (oracle-id "e0828e8d-f01f-4088-9123-6d923ddb3242")
+  (cost {R})
+  (types sorcery)
+  ; Target creature gains trample and gets +X/+0 until end of turn, where X is 1 plus the number of cards named Ancestral Anger in your graveyard.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (let n (+ 1 (count (cards-in you graveyard (name "Ancestral Anger")))))
+    (effect :end-of-turn (affect t (add-ability (keyword trample)) (modify-pt n 0)))
+    (draw you 1)))

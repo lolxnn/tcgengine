@@ -1,0 +1,9 @@
+name: Sudden Breakthrough
+oracle_id: f5576cd4-6b21-4b29-902c-9c1fbdd7b2be
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Target creature gets +2/+0 and gains first strike until end of turn.
+  Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

@@ -1,0 +1,12 @@
+(card "Elfsworn Giant"
+  (oracle-id "f6abdf34-cfdc-465c-b067-cdebb659406e")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes giant)
+  (pt 5 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Landfall — Whenever a land you control enters, create a 1/1 green Elf Warrior creature token.
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))

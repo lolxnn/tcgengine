@@ -1,0 +1,13 @@
+(card "Hateful Eidolon"
+  (oracle-id "a3b39590-34b7-4fd0-877f-748e6df30e88")
+  (cost {B})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever an enchanted creature dies, draw a card for each Aura you controlled that was attached to it.
+  (triggered (dies x (and creature enchanted))
+    (draw you
+      (this-turn (moves _ (and (subtype aura) (controlled-by you) (attached-to x))
+          :from battlefield)))))

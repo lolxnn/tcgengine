@@ -1,0 +1,9 @@
+name: Liliana the Faultless
+oracle_id: 22c2e66d-a2a1-46db-a70a-dff5ad5d6c14
+layout: normal
+mana_cost: {W}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Whenever another creature or planeswalker you control enters, you gain 1 life.
+  {1}, {T}, Discard a card: Another target creature or planeswalker you control gains hexproof until end of turn.

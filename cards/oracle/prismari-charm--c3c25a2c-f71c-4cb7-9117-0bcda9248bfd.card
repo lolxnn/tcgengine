@@ -1,0 +1,16 @@
+(card "Prismari Charm"
+  (oracle-id "c3c25a2c-f71c-4cb7-9117-0bcda9248bfd")
+  (cost {U}{R})
+  (types instant)
+  ; Choose one —
+  ; • Surveil 2, then draw a card.
+  ; • Prismari Charm deals 1 damage to each of one or two targets.
+  ; • Return target nonland permanent to its owner's hand.
+  (spell
+    (choose-one (mode (surveil you 2) (draw you 1))
+      (mode
+        (target ts any-target :up-to 2 :min 1)
+        (together (for-each t ts (damage this 1 t))))
+      (mode
+        (target t (permanents (not land)))
+        (move t :to hand)))))

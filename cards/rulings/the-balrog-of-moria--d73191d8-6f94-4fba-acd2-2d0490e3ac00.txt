@@ -1,0 +1,6 @@
+name: The Balrog of Moria
+oracle_id: d73191d8-6f94-4fba-acd2-2d0490e3ac00
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Some cards with cycling have an ability that triggers when you cycle them, and some cards have an ability that triggers whenever you cycle any card. These triggered abilities resolve before you draw from the cycling ability.
+- 2023-06-16 (wotc): Triggered abilities from cycling a card and the cycling ability itself aren't spells. Effects that interact with spells (such as Saruman's Trickery) won't affect them.

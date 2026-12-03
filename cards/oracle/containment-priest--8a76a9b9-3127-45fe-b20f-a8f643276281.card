@@ -1,0 +1,19 @@
+(card "Containment Priest"
+  (oracle-id "8a76a9b9-3127-45fe-b20f-a8f643276281")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; If a nontoken creature would enter and it wasn't cast, exile it instead.
+  (static
+    (replace (enters h
+        (and creature (not token)
+          other
+          (not (or (cast-from hand)
+              (cast-from graveyard)
+              (cast-from exile)
+              (cast-from library)
+              (cast-from command)))))
+      (instead (exile h)))))

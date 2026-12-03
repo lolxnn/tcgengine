@@ -1,0 +1,6 @@
+name: Titan of Littjara
+oracle_id: f62250c6-0832-46c8-a800-806589504f5f
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): The choice of creature type is made as Titan of Littjara enters the battlefield. Players can't respond to this choice. Titan of Littjara's second ability starts applying immediately.
+- 2023-07-28 (wotc): To choose a creature type, you must choose an existing creature type, such as Vampire or Knight. You can't choose multiple creature types, such as "Vampire Knight." Card types such as artifact can't be chosen, nor can subtypes that aren't creature types, such as Jace, Vehicle, or Treasure.

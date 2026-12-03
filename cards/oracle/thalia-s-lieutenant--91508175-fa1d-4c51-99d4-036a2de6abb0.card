@@ -1,0 +1,11 @@
+(card "Thalia's Lieutenant"
+  (oracle-id "91508175-fa1d-4c51-99d4-036a2de6abb0")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; When this creature enters, put a +1/+1 counter on each other Human you control.
+  (triggered (enters _ (is this))
+    (put-counters (permanents (and (subtype human) (controlled-by you) other)) +1/+1 1))
+  ; Whenever another Human you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters _ (and (subtype human) (controlled-by you) other)) (put-counters this +1/+1 1)))

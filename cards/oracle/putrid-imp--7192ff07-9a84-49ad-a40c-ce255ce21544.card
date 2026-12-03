@@ -1,0 +1,12 @@
+(card "Putrid Imp"
+  (oracle-id "7192ff07-9a84-49ad-a40c-ce255ce21544")
+  (cost {B})
+  (types creature)
+  (subtypes zombie imp)
+  (pt 1 1)
+  ; Discard a card: This creature gains flying until end of turn.
+  (activated (cost (discard _ (cards-in you hand)))
+    (effect :end-of-turn (affect this (add-ability (keyword flying)))))
+  ; Threshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and can't block.
+  (static :if (>= (count (cards-in you graveyard any)) 7)
+    (affect this (modify-pt 1 1) (cant-block))))

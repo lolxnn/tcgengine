@@ -1,0 +1,10 @@
+name: Elfsworn Giant
+oracle_id: f6abdf34-cfdc-465c-b067-cdebb659406e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Giant
+power/toughness: 5/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Landfall — Whenever a land you control enters, create a 1/1 green Elf Warrior creature token.
+keywords: Reach, Landfall

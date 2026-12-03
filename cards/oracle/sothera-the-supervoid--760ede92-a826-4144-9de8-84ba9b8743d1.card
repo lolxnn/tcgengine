@@ -1,0 +1,18 @@
+(card "Sothera, the Supervoid"
+  (oracle-id "760ede92-a826-4144-9de8-84ba9b8743d1")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types enchantment)
+  ; Whenever a creature you control dies, each opponent chooses a creature they control and exiles it.
+  (triggered (dies _ (and creature (controlled-by you)))
+    (as picked
+      (for-each o (opponents)
+        (choose c (permanents (and creature (controlled-by o))) :by o)
+        (yield c)))
+    (exile-linked picked))
+  ; At the beginning of your end step, if a player controls no creatures, sacrifice Sothera, then put a creature card exiled with it onto the battlefield under your control with two additional +1/+1 counters on it.
+  (triggered (step-begins end :of you)
+    :if (some-player q (players) (not (exists (permanents (and creature (controlled-by q))))))
+    (sacrifice this)
+    (choose c (objects exile (and (is (linked)) creature)) :by you)
+    (move c :to battlefield :under you :with-counters +1/+1 2)))

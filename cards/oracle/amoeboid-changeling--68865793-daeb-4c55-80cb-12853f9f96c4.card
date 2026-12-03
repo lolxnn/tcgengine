@@ -1,0 +1,16 @@
+(card "Amoeboid Changeling"
+  (oracle-id "68865793-daeb-4c55-80cb-12853f9f96c4")
+  (cost {1}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; {T}: Target creature gains all creature types until end of turn.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (all-creature-types))))
+  ; {T}: Target creature loses all creature types until end of turn.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (no-creature-types)))))

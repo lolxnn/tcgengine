@@ -1,0 +1,13 @@
+(card "Lilysplash Mentor"
+  (oracle-id "20194297-f2a4-4473-95bc-7c6835e5b6b3")
+  (cost {2}{G}{U})
+  (types creature)
+  (subtypes frog druid)
+  (pt 4 4)
+  ; Reach
+  (keyword reach)
+  ; {1}{G}{U}: Exile another target creature you control, then return it to the battlefield under its owner's control with a +1/+1 counter on it. Activate only as a sorcery.
+  (activated (cost {1}{G}{U}) :sorcery
+    (target t (permanents (and creature other (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield :under owner :with-counters +1/+1 1)))

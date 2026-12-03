@@ -1,0 +1,7 @@
+name: Ravnica at War
+oracle_id: 0012bc78-e69d-4a67-a302-e5fe0dfd4407
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Exile all multicolored permanents.

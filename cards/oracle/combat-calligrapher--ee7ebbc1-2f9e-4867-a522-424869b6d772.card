@@ -1,0 +1,24 @@
+(card "Combat Calligrapher"
+  (oracle-id "ee7ebbc1-2f9e-4867-a522-424869b6d772")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird cleric)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Inklings can't attack you or planeswalkers you control.
+  (static
+    (affect (permanents (and creature (subtype inkling)))
+      (cant-attack :unless d (exists (except d you)))))
+  ; Whenever a player attacks one of your opponents, that attacking player creates a tapped 2/1 white and black Inkling creature token with flying that's attacking that opponent.
+  (triggered (one-or-more (attacks _ creature :defender (p (opponents))))
+    (create-tokens 1
+      (token "Inkling"
+        (types creature)
+        (subtypes inkling)
+        (colors white black)
+        (pt 2 1)
+        (keyword flying))
+      :tapped
+      :under (active-player)
+      :attacks p)))

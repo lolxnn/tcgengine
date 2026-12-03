@@ -1,0 +1,5 @@
+name: Bilbo's Ring
+oracle_id: a7cc0f6b-6b17-4e76-b2a6-6a6ee2519b61
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): A creature attacks alone if it's the only creature declared as an attacker during the declare attackers step. For example, Bilbo's Ring's second ability won't trigger if you attack with multiple creatures and all but one of them are removed from combat.

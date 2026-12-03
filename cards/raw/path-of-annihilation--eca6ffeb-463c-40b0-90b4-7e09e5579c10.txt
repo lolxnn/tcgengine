@@ -1,0 +1,11 @@
+name: Path of Annihilation
+oracle_id: eca6ffeb-463c-40b0-90b4-7e09e5579c10
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  Devoid (This card has no color.)
+  When this enchantment enters, create two 0/1 colorless Eldrazi Spawn creature tokens with "Sacrifice this token: Add {C}."
+  Eldrazi you control have "{T}: Add one mana of any color."
+  Whenever you cast a creature spell with mana value 7 or greater, you gain 4 life.
+keywords: Devoid

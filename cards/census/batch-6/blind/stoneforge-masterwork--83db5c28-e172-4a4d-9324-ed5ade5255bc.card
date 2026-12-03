@@ -1,0 +1,18 @@
+(card "Stoneforge Masterwork"
+  (oracle-id "83db5c28-e172-4a4d-9324-ed5ade5255bc")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and creature (not (is it))
+              (controlled-by you)
+              (shares-creature-type-with it))))
+        (count (permanents (and creature (not (is it))
+              (controlled-by you)
+              (shares-creature-type-with it)))))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

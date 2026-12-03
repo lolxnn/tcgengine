@@ -1,0 +1,6 @@
+name: Restless Ridgeline
+oracle_id: 4c0f4a63-586a-4dde-9621-b0dd9118b2e5
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If this becomes a creature because of an effect other than its own ability, its last ability will still trigger whenever it attacks.
+- 2023-11-10 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.

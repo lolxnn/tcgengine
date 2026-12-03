@@ -1,0 +1,6 @@
+name: Rhonas the Indomitable
+oracle_id: 5d2acd3e-4782-42e3-bcd5-80f8b439cc28
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): Once Rhonas has attacked or blocked, it will remain in combat even if you no longer control another creature with power 4 or greater.
+- 2017-04-18 (wotc): You don't have to attack with another creature with power 4 or greater for Rhonas to be able to attack. The same is true of blocking.

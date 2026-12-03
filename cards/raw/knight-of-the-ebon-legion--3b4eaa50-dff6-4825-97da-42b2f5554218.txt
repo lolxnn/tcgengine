@@ -1,0 +1,9 @@
+name: Knight of the Ebon Legion
+oracle_id: 3b4eaa50-dff6-4825-97da-42b2f5554218
+layout: normal
+mana_cost: {B}
+type_line: Creature — Vampire Knight
+power/toughness: 1/2
+oracle_text:
+  {2}{B}: This creature gets +3/+3 and gains deathtouch until end of turn.
+  At the beginning of your end step, if a player lost 4 or more life this turn, put a +1/+1 counter on this creature. (Damage causes loss of life.)

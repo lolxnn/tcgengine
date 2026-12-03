@@ -1,0 +1,8 @@
+name: Ancestral Anger
+oracle_id: e0828e8d-f01f-4088-9123-6d923ddb3242
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Target creature gains trample and gets +X/+0 until end of turn, where X is 1 plus the number of cards named Ancestral Anger in your graveyard.
+  Draw a card.

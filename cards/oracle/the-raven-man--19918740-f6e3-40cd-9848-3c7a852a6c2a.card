@@ -1,0 +1,21 @@
+(card "The Raven Man"
+  (oracle-id "19918740-f6e3-40cd-9848-3c7a852a6c2a")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; At the beginning of each end step, if a player discarded a card this turn, create a 1/1 black Bird creature token with flying and "This token can't block."
+  (triggered (step-begins end) :if (> (this-turn (discarded _)) 0)
+    (create-tokens 1
+      (token "Bird"
+        (types creature)
+        (subtypes bird)
+        (colors black)
+        (pt 1 1)
+        (keyword flying)
+        (static (affect this (cant-block))))))
+  ; {3}{B}, {T}: Each opponent discards a card. Activate only as a sorcery.
+  (activated (cost {3}{B} (tap)) :sorcery
+    (as ds (for-each q (opponents) (choose d (cards-in q hand) :by q :hidden) (yield d)))
+    (discard ds)))

@@ -1,0 +1,11 @@
+name: Éomer, King of Rohan
+oracle_id: 4f8191e6-a6aa-4426-9014-eff4e0efee9e
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/2
+oracle_text:
+  Double strike
+  Éomer enters with a +1/+1 counter on it for each other Human you control.
+  When Éomer enters, target player becomes the monarch. Éomer deals damage equal to its power to any target.
+keywords: Double strike

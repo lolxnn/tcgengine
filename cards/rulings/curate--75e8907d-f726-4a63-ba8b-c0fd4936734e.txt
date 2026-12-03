@@ -1,0 +1,6 @@
+name: Curate
+oracle_id: 75e8907d-f726-4a63-ba8b-c0fd4936734e
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): When you surveil, you may put all the cards you look at back on top of your library, you may put all of those cards into your graveyard, or you may put some of those cards on top and the rest of them into your graveyard.
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

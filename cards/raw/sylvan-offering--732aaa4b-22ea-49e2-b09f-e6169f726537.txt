@@ -1,0 +1,8 @@
+name: Sylvan Offering
+oracle_id: 732aaa4b-22ea-49e2-b09f-e6169f726537
+layout: normal
+mana_cost: {X}{G}
+type_line: Sorcery
+oracle_text:
+  Choose an opponent. You and that player each create an X/X green Treefolk creature token.
+  Choose an opponent. You and that player each create X 1/1 green Elf Warrior creature tokens.

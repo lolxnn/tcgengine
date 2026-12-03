@@ -1,0 +1,7 @@
+name: Brought Back
+oracle_id: f6ed46e2-08f9-4e89-aae3-e5dd7f30f007
+layout: normal
+mana_cost: {W}{W}
+type_line: Instant
+oracle_text:
+  Choose up to two target permanent cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield tapped.

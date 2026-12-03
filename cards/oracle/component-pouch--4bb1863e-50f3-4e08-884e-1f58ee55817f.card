@@ -1,0 +1,25 @@
+(card "Component Pouch"
+  (oracle-id "4bb1863e-50f3-4e08-884e-1f58ee55817f")
+  (cost {3})
+  (types artifact)
+  ; {T}, Remove a component counter from this artifact: Add two mana of different colors.
+  (activated (cost (tap) (remove-counters component 1))
+    (choose-number k :by you
+      :options ("{W}{U}" "{W}{B}" "{W}{R}" "{W}{G}" "{U}{B}" "{U}{R}" "{U}{G}" "{B}{R}" "{B}{G}"
+        "{R}{G}"))
+    (if (= k 0) (add-mana you {W}{U}))
+    (if (= k 1) (add-mana you {W}{B}))
+    (if (= k 2) (add-mana you {W}{R}))
+    (if (= k 3) (add-mana you {W}{G}))
+    (if (= k 4) (add-mana you {U}{B}))
+    (if (= k 5) (add-mana you {U}{R}))
+    (if (= k 6) (add-mana you {U}{G}))
+    (if (= k 7) (add-mana you {B}{R}))
+    (if (= k 8) (add-mana you {B}{G}))
+    (if (= k 9) (add-mana you {R}{G})))
+  ; {T}: Roll a d20.
+  ; 1—9 | Put a component counter on this artifact.
+  ; 10—20 | Put two component counters on this artifact.
+  (activated (cost (tap))
+    (as r (roll-die you 20))
+    (if (<= r 9) (put-counters this component 1) :else (put-counters this component 2))))

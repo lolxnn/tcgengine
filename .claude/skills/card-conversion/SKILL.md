@@ -613,6 +613,19 @@ tokens and often hundreds of commands per card).
      Human Soldier / Warrior Ally / Warrior / Human Warrior gives 3, the form 4): blocked
      (`prose/most-creatures-sharing-a-creature-type`).
    - Protection is a modification, not a keyword: `(lose-ability protection)` removes nothing.
+   - "Whenever this is dealt damage" triggers once per simultaneous batch, with the total:
+     `(one-or-more (dealt-damage :to-object (_ (is this))) :total n)` (Screaming Nemesis's ruling); "whenever a
+     **source** deals damage to this" is per source.
+   - What was attached to a creature that died has left too (new objects, 400.7): count it from the history
+     with last known information, `(this-turn (moves _ (and … (attached-to x)) :from battlefield))`, not
+     `(permanents …)` on resolution.
+   - "Was kicked": `(kicked)` (the game's record), never `(holds this (cast-via kicker))` in an `:if`, which
+     fails once the permanent has left.
+   - "You may draw … If you do, discard": `(as dr (draw …))` then `(if (exists dr) …)`.
+   - "You and that player each create …": one simultaneous action, `(together …)` (101.4, 608.2e).
+   - Equip (and "Equip [quality]") targets a **creature** you control (702.6a, c): `(and creature …)`.
+   - A condition judged as the event happens ("a player who controls more lands than you", "during your
+     turn" on a "whenever"): `:when COND` on the pattern, never `:if` (rechecked on resolution, 603.4).
    - A condition judged only as the event happens ("attacks with X and another …", "during your untap
      step"): `:when COND` on the pattern; `:if` is rechecked on resolution (603.4).
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and

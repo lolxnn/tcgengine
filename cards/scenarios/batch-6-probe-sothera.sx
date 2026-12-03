@@ -1,0 +1,10 @@
+(test "Sothera: opponent exiles, then returns under your control with two counters"
+  (player A (hand "Murder")
+    (battlefield "Sothera, the Supervoid" "Grizzly Bears" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Llanowar Elves"))
+  (action 1 precombat-main A cast "Murder" ("Grizzly Bears"))
+  (assert permanents A "Llanowar Elves" 1)
+  (assert permanents B "Llanowar Elves" 0)
+  (assert counters "Llanowar Elves" "+1/+1" 2)
+  (assert graveyard A "Sothera, the Supervoid" 1)
+  (stop 2 upkeep))

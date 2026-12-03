@@ -1,0 +1,11 @@
+name: The Odd Acorn Gang
+oracle_id: 1d9d8028-d946-4245-ae0c-7508023f619a
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Squirrel Warrior
+power/toughness: 5/5
+oracle_text:
+  Reach, menace, trample
+  Squirrels you control have "{T}: Target Squirrel gets +2/+2 and gains trample until end of turn. Activate only as a sorcery."
+  Whenever one or more Squirrels you control deal combat damage to a player, draw a card.
+keywords: Reach, Trample, Menace

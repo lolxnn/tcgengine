@@ -1,0 +1,7 @@
+name: Biosynthic Burst
+oracle_id: 3abd2342-f783-4871-ac78-1a54b35722c2
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Put a +1/+1 counter on target creature you control. It gains reach, trample, and indestructible until end of turn. Untap it. (Damage and effects that say "destroy" don't destroy it.)

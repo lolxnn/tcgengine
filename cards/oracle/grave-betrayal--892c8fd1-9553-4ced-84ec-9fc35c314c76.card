@@ -1,0 +1,12 @@
+(card "Grave Betrayal"
+  (oracle-id "892c8fd1-9553-4ced-84ec-9fc35c314c76")
+  (cost {5}{B}{B})
+  (types enchantment)
+  ; Whenever a creature you don't control dies, return it to the battlefield under your control with an additional +1/+1 counter on it at the beginning of the next end step. That creature is a black Zombie in addition to its other colors and types.
+  (triggered (dies d (and creature (not (controlled-by you))))
+    (let c (new-object d))
+    (delayed (step-begins end)
+      :once
+      (if (holds c (in-zone graveyard))
+        (as r (move c :to battlefield :under you :with-counters +1/+1 1))
+        (effect :forever (affect r (add-colors black) (add-subtypes zombie)))))))

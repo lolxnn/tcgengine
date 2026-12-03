@@ -1,0 +1,10 @@
+name: Kishla Village
+oracle_id: 4eb428ab-f5b0-46ca-98dd-b3466a91ef97
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped unless you control an Island or a Swamp.
+  {T}: Add {G}.
+  {3}{G}, {T}: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

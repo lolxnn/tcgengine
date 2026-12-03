@@ -1,0 +1,17 @@
+(card "Rhonas the Indomitable"
+  (oracle-id "5d2acd3e-4782-42e3-bcd5-80f8b439cc28")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 5 5)
+  ; Deathtouch, indestructible
+  (keyword deathtouch)
+  (keyword indestructible)
+  ; Rhonas can't attack or block unless you control another creature with power 4 or greater.
+  (static :if (not (exists (permanents (and creature other (controlled-by you) (power >= 4)))))
+    (affect this (cant-attack) (cant-block)))
+  ; {2}{G}: Another target creature gets +2/+0 and gains trample until end of turn.
+  (activated (cost {2}{G})
+    (target t (permanents (and creature other)))
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword trample))))))

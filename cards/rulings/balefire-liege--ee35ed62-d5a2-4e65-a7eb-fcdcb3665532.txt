@@ -1,0 +1,5 @@
+name: Balefire Liege
+oracle_id: ee35ed62-d5a2-4e65-a7eb-fcdcb3665532
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): The abilities are separate and cumulative. If another creature you control is both of the listed colors, it will get a total of +2/+2.

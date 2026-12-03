@@ -1,0 +1,16 @@
+(card "Magma Opus"
+  (oracle-id "985f9dd7-e693-48ff-9dd6-a1a3cbaa236b")
+  (cost {6}{U}{R})
+  (types instant)
+  ; Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.
+  (spell
+    (target ts any-target :any-number :divide 4)
+    (target ps (permanents) :count 2)
+    (together (for-each t ts (damage this (share ts t) t)))
+    (tap ps)
+    (create-tokens 1
+      (token "Elemental" (types creature) (subtypes elemental) (colors blue red) (pt 4 4)))
+    (draw you 2))
+  ; {U/R}{U/R}, Discard this card: Create a Treasure token.
+  (activated (cost {U/R}{U/R} (discard _ (cards-in you hand (is this)))) :zone hand
+    (create-treasures 1)))

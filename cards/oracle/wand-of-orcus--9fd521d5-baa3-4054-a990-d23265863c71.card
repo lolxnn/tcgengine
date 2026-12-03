@@ -1,0 +1,22 @@
+(card "Wand of Orcus"
+  (oracle-id "9fd521d5-baa3-4054-a990-d23265863c71")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.
+  (triggered (attacks x (is (enchanted)))
+    (effect :end-of-turn
+      (affect (permanents (or (is x) (and (subtype zombie) (controlled-by you))))
+        (add-ability (keyword deathtouch)))))
+  (triggered (blocks x (is (enchanted)))
+    (effect :end-of-turn
+      (affect (permanents (or (is x) (and (subtype zombie) (controlled-by you))))
+        (add-ability (keyword deathtouch)))))
+  ; Whenever equipped creature deals combat damage to a player, create that many 2/2 black Zombie creature tokens.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
+    (create-tokens n (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

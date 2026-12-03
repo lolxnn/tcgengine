@@ -1,0 +1,10 @@
+name: Filigree Vector
+oracle_id: 44b90948-e85a-4f69-a9e2-aba63775ba40
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact Creature — Phyrexian Construct
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, put a +1/+1 counter on each of any number of target creatures and a charge counter on each of any number of target artifacts.
+  {1}, {T}, Sacrifice another artifact: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

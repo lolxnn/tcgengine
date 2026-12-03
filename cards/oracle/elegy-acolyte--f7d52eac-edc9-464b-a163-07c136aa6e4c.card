@@ -1,0 +1,20 @@
+(card "Elegy Acolyte"
+  (oracle-id "f7d52eac-edc9-464b-a163-07c136aa6e4c")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 4 4)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever one or more creatures you control deal combat damage to a player, you draw a card and lose 1 life.
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (draw you 1)
+    (lose-life you 1))
+  ; Void — At the beginning of your end step, if a nonland permanent left the battlefield this turn or a spell was warped this turn, create a 2/2 colorless Robot artifact creature token.
+  (triggered (step-begins end :of you)
+    :if (or (> (this-turn (moves _ (not land) :from battlefield)) 0)
+      (> (this-turn (casts _ (cast-via warp))) 0))
+    (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2)))))

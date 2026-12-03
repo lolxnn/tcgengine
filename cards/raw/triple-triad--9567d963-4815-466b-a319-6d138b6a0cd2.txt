@@ -1,0 +1,7 @@
+name: Triple Triad
+oracle_id: 9567d963-4815-466b-a319-6d138b6a0cd2
+layout: normal
+mana_cost: {3}{R}{R}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, each player exiles the top card of their library. Until end of turn, you may play the card you own exiled this way and each other card exiled this way with lesser mana value than it without paying their mana costs.

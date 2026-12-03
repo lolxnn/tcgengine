@@ -1,0 +1,8 @@
+name: Mission Briefing
+oracle_id: c3a68018-9eff-47e6-a612-182886d28fe3
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Surveil 2, then choose an instant or sorcery card in your graveyard. You may cast it this turn. If that spell would be put into your graveyard, exile it instead. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil

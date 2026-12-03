@@ -1,0 +1,9 @@
+name: Vivid Creek
+oracle_id: 2da7c49f-cc1e-45d9-9cbf-067e92b0daef
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped with two charge counters on it.
+  {T}: Add {U}.
+  {T}, Remove a charge counter from this land: Add one mana of any color.

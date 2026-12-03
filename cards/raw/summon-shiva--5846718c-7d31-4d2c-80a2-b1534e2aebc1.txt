@@ -1,0 +1,10 @@
+name: Summon: Shiva
+oracle_id: 5846718c-7d31-4d2c-80a2-b1534e2aebc1
+layout: saga
+mana_cost: {3}{U}{U}
+type_line: Enchantment Creature — Saga Elemental
+power/toughness: 4/5
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — Heavenly Strike — Tap target creature an opponent controls. Put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  III — Diamond Dust — Draw a card for each tapped creature your opponents control.

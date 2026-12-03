@@ -1,0 +1,6 @@
+name: Sothera, the Supervoid
+oracle_id: 760ede92-a826-4144-9de8-84ba9b8743d1
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If Sothera leaves the battlefield at the same time as one or more creatures you control die, its first ability will trigger for each of those creatures.
+- 2025-07-25 (wotc): Sothera’s last ability will check as your end step starts to see if any player controls no creatures. If no player does, the ability won’t trigger at all. You won’t be able to remove creatures from the battlefield during your end step in time to have the ability trigger. If every player controls a creature when the ability resolves, the ability won’t do anything. (The player or players who control no creatures when the ability resolves don’t have to be the same ones who controlled no creatures when it triggered.)

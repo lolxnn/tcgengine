@@ -1,0 +1,10 @@
+name: Wand of Orcus
+oracle_id: 9fd521d5-baa3-4054-a990-d23265863c71
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.
+  Whenever equipped creature deals combat damage to a player, create that many 2/2 black Zombie creature tokens.
+  Equip {3}
+keywords: Equip

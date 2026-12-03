@@ -1,0 +1,12 @@
+(card "Fade from History"
+  (oracle-id "533767ca-7208-4c88-b160-375479b68285")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; Each player who controls an artifact or enchantment creates a 2/2 green Bear creature token. Then destroy all artifacts and enchantments.
+  (spell
+    (together
+      (for-each p (players)
+        (if (exists (permanents (and (or artifact enchantment) (controlled-by p))))
+          (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2))
+            :under p))))
+    (destroy (permanents (or artifact enchantment)))))

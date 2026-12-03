@@ -1,0 +1,10 @@
+name: Restless Fortress
+oracle_id: 8b3726f1-20b8-42ec-8f9b-b361515c3f05
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {B}.
+  {2}{W}{B}: This land becomes a 1/4 white and black Nightmare creature until end of turn. It's still a land.
+  Whenever this land attacks, defending player loses 2 life and you gain 2 life.

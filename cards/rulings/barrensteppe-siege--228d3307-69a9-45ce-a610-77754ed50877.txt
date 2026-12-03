@@ -1,0 +1,6 @@
+name: Barrensteppe Siege
+oracle_id: 228d3307-69a9-45ce-a610-77754ed50877
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Barrensteppe Siege’s Mardu ability will check as the end step starts to see if a creature died under your control this turn. If none did, the ability won’t trigger at all.
+- 2025-04-04 (wotc): If you somehow control Barrensteppe Siege and no choice was made for it (perhaps because another permanent on the battlefield became a copy of it), it has neither of the two abilities.

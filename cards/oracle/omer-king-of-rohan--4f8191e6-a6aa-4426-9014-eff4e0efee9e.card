@@ -1,0 +1,20 @@
+(card "Éomer, King of Rohan"
+  (oracle-id "4f8191e6-a6aa-4426-9014-eff4e0efee9e")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 2 2)
+  ; Double strike
+  (keyword double-strike)
+  ; Éomer enters with a +1/+1 counter on it for each other Human you control.
+  (static
+    (replace (enters _ (is this))
+      (modify (with-counters +1/+1
+          (count (permanents (and (subtype human) (controlled-by you) other)))))))
+  ; When Éomer enters, target player becomes the monarch. Éomer deals damage equal to its power to any target.
+  (triggered (enters _ (is this))
+    (target p (players))
+    (target t any-target)
+    (become-monarch p)
+    (damage this (power this) t)))

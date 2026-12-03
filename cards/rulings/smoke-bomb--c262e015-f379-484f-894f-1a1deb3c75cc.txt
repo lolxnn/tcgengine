@@ -1,0 +1,5 @@
+name: Smoke Bomb
+oracle_id: c262e015-f379-484f-894f-1a1deb3c75cc
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): You don’t choose a target for Smoke Bomb’s last ability at the time it triggers. Rather, a second “reflexive” ability triggers when you sacrifice Smoke Bomb this way. You choose a target for that ability as it goes on the stack. Each player may respond to this triggered ability as normal.

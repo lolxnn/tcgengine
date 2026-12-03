@@ -1,0 +1,12 @@
+(card "Aphetto Alchemist"
+  (oracle-id "867aa0b7-b814-4d33-a677-f6368c8e93c0")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 2)
+  ; {T}: Untap target artifact or creature.
+  (activated (cost (tap))
+    (target t (permanents (or artifact creature)))
+    (untap t))
+  ; Morph {U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)
+  (keyword morph {U}))

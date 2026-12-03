@@ -1,0 +1,5 @@
+name: Norin the Wary
+oracle_id: b8b51a29-a2be-4b97-a73c-ea512d3d5622
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): Norin the Wary will be exiled if it attacks.

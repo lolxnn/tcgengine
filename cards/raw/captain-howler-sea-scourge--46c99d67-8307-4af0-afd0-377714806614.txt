@@ -1,0 +1,10 @@
+name: Captain Howler, Sea Scourge
+oracle_id: 46c99d67-8307-4af0-afd0-377714806614
+layout: normal
+mana_cost: {2}{U}{R}
+type_line: Legendary Creature — Shark Pirate
+power/toughness: 5/4
+oracle_text:
+  Ward—{2}, Pay 2 life.
+  Whenever you discard one or more cards, target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat damage to a player this turn, you draw a card.
+keywords: Ward

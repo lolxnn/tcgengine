@@ -1,0 +1,14 @@
+(card "Surgehacker Mech"
+  (oracle-id "bf9421d2-54e2-44d8-8b39-2e41192a6517")
+  (cost {4})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; Menace
+  (keyword menace)
+  ; When this Vehicle enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls.
+  (triggered (enters _ (is this))
+    (target t (permanents (and (or creature planeswalker) (controlled-by (opponents)))))
+    (damage this (* 2 (count (permanents (and (subtype vehicle) (controlled-by you))))) t))
+  ; Crew 4
+  (keyword crew 4))

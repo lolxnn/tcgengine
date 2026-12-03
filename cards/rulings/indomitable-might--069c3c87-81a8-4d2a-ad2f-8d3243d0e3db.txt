@@ -1,0 +1,6 @@
+name: Indomitable Might
+oracle_id: 069c3c87-81a8-4d2a-ad2f-8d3243d0e3db
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Assigning the creature's damage as though it weren't blocked is all or nothing. You can't use this effect to assign some of the creature's damage to a blocking creature and the rest to the defending player or planeswalker.
+- 2021-07-23 (wotc): Even if it assigns damage as though it were not blocked, it will still receive damage from creatures that are blocking it.

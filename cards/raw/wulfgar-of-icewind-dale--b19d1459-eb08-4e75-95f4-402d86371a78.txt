@@ -1,0 +1,10 @@
+name: Wulfgar of Icewind Dale
+oracle_id: b19d1459-eb08-4e75-95f4-402d86371a78
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Human Barbarian
+power/toughness: 4/4
+oracle_text:
+  Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  If a creature you control attacking causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+keywords: Melee

@@ -1,0 +1,22 @@
+(card "Azusa's Many Journeys"
+  (oracle-id "02c60b8b-f665-4279-a00f-ae03991df4a6")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; (Azusa's Many Journeys)
+  ; I — You may play an additional land this turn.
+  (chapter 1 (effect :end-of-turn (affect you (extra-land-drops 1))))
+  ; II — You gain 3 life.
+  (chapter 2 (gain-life you 3))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Likeness of the Seeker"
+    (types enchantment creature)
+    (subtypes human monk)
+    (colors green)
+    (pt 3 3)
+    ; (Likeness of the Seeker)
+    ; Whenever this creature becomes blocked, untap up to three lands you control.
+    (triggered (becomes-blocked _ (is this))
+      (choose c (permanents (and land (controlled-by you))) :by you :up-to 3)
+      (untap c))))

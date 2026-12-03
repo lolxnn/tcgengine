@@ -1,0 +1,15 @@
+(card "Torgal, A Fine Hound"
+  (oracle-id "9d6ab594-aea9-4f13-8802-f3794ee45425")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wolf)
+  (pt 2 2)
+  ; Whenever you cast your first Human creature spell each turn, that creature enters with an additional +1/+1 counter on it for each Dog and/or Wolf you control.
+  (triggered (casts s (and creature (subtype human)) :by you) :nth 1
+    (effect :forever
+      (replace (enters _ (is s))
+        (modify (with-counters +1/+1
+            (count (permanents (and (or (subtype dog) (subtype wolf)) (controlled-by you)))))))))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

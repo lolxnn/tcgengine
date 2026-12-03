@@ -1,0 +1,11 @@
+name: Path of Annihilation
+oracle_id: eca6ffeb-463c-40b0-90b4-7e09e5579c10
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A card with devoid is just colorless. It's not colorless and the colors of mana in its mana cost.
+- 2024-06-07 (wotc): Devoid doesn't affect the color identity of the card for the purposes of the Commander variant. For example, while Abstruse Appropriation is colorless because it has devoid, its color identity is still white and black, and it can't be included in a Commander deck where the commander's color identity doesn't include both white and black.
+- 2024-06-07 (wotc): Devoid works in all zones, not just on the battlefield.
+- 2024-06-07 (wotc): If a card loses devoid, it will still be colorless. This is because effects that change an object's color (like the one created by devoid) are considered before the object loses devoid.
+- 2024-06-07 (wotc): In the rare case where Path of Annihilation is an Eldrazi, it will grant itself the ability "{T}: Add one mana of any color."
+- 2024-06-07 (wotc): Other cards and abilities can give a card with devoid a color. If that happens, it's just the new color, not that color and colorless.
+- 2024-06-07 (wotc): Path of Annihilation's last ability resolves before the spell that causes it to trigger. The ability will resolve even if that spell is countered or otherwise leaves the stack.

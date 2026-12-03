@@ -1,0 +1,7 @@
+name: Glacierwood Siege
+oracle_id: 295a831c-490e-42ba-afc1-dab3524a4f0c
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Glacierwood Siege’s Sultai ability doesn’t allow you to activate abilities (such as cycling) of land cards in your graveyard.
+- 2025-04-04 (wotc): Glacierwood Siege’s Sultai ability doesn’t change the times when you can play those land cards. You can still play only one land per turn, and only during your main phase when you have priority and the stack is empty.
+- 2025-04-04 (wotc): If you somehow control Glacierwood Siege and no choice was made for it (perhaps because another permanent on the battlefield became a copy of it), it has neither of the two abilities.

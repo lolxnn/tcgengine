@@ -1,0 +1,10 @@
+name: Two-Headed Hellkite
+oracle_id: 27596982-f4ab-488f-a974-5b0404438504
+layout: normal
+mana_cost: {1}{W}{U}{B}{R}{G}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying, menace, haste
+  Whenever this creature attacks, draw two cards.
+keywords: Flying, Haste, Menace

@@ -1,0 +1,19 @@
+name: Cryptolith Fragment // Aurora of Emrakul
+oracle_id: 60c8a1d4-8d0a-4906-bcaf-d3a09d57c452
+layout: transform
+faces: 2
+face 1: Cryptolith Fragment
+  mana_cost: {3}
+  type_line: Artifact
+  oracle_text:
+    This artifact enters tapped.
+    {T}: Add one mana of any color. Each player loses 1 life.
+    At the beginning of your upkeep, if each player has 10 or less life, transform this artifact.
+face 2: Aurora of Emrakul
+  mana_cost: 
+  type_line: Creature — Eldrazi Reflection
+  power/toughness: 1/4
+  oracle_text:
+    Flying, deathtouch
+    Whenever this creature attacks, each opponent loses 3 life.
+keywords: Deathtouch, Flying, Transform
