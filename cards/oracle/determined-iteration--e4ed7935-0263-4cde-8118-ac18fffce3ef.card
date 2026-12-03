@@ -1,0 +1,9 @@
+(card "Determined Iteration"
+  (oracle-id "e4ed7935-0263-4cde-8118-ac18fffce3ef")
+  (cost {1}{R})
+  (types enchantment)
+  ; At the beginning of combat on your turn, populate. The token created this way gains haste. Sacrifice it at the beginning of the next end step. (To populate, create a token that's a copy of a creature token you control.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (populate-as t)
+    (effect :forever (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

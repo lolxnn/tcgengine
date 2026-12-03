@@ -1,0 +1,9 @@
+(card "Sundering Growth"
+  (oracle-id "a2a380d8-4df7-4357-862c-ed3fb795db6c")
+  (cost {G/W}{G/W})
+  (types instant)
+  ; Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)
+    (populate)))

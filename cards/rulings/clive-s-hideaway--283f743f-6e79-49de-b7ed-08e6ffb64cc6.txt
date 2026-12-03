@@ -1,0 +1,5 @@
+name: Clive's Hideaway
+oracle_id: 283f743f-6e79-49de-b7ed-08e6ffb64cc6
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Town is a land type with no special meaning. It doesn't grant the land any intrinsic abilities. Other cards may care about which lands are Towns.

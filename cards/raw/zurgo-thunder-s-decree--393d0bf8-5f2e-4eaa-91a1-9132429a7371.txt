@@ -1,0 +1,10 @@
+name: Zurgo, Thunder's Decree
+oracle_id: 393d0bf8-5f2e-4eaa-91a1-9132429a7371
+layout: normal
+mana_cost: {R}{W}{B}
+type_line: Legendary Creature — Orc Warrior
+power/toughness: 2/4
+oracle_text:
+  Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+  During your end step, Warrior tokens you control have "This token can't be sacrificed."
+keywords: Mobilize

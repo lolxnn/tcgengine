@@ -1,0 +1,11 @@
+name: Airbender Ascension
+oracle_id: c4d2fdf9-637d-4e97-ae33-45f2d27bf8cd
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If a token is exiled by airbend or Airbender Ascension's last ability, it will cease to exist and can't be cast or return to the battlefield.
+- 2025-10-02 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X.
+- 2025-10-02 (wotc): Lands exiled this way cannot be played from exile. (Lands that were animated by earthbend will be returned to the battlefield tapped when they're exiled.)
+- 2025-10-02 (wotc): Since you are using an alternative cost to cast a spell from exile this way, you can't pay any other alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.
+- 2025-10-02 (wotc): To airbend one or more permanents and/or spells means to exile each of those objects. For each card exiled this way, for as long as it's exiled, its owner may cast it from exile by paying {2} rather than paying its mana cost.
+- 2025-10-02 (wotc): Tokens exiled this way will cease to exist and cannot be cast.
+- 2025-10-02 (wotc): When the creature is exiled, Auras attached to the exiled creature will be put into their owners' graveyards. Any Equipment will become unattached and remain on the battlefield. Any counters on the exiled creature will cease to exist. When the card returns to the battlefield, it will be a new object with no connection to the card that was exiled.

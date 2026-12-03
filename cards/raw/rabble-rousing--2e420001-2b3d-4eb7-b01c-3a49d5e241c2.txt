@@ -1,0 +1,9 @@
+name: Rabble Rousing
+oracle_id: 2e420001-2b3d-4eb7-b01c-3a49d5e241c2
+layout: normal
+mana_cost: {4}{W}
+type_line: Enchantment
+oracle_text:
+  Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  Whenever you attack with one or more creatures, create that many 1/1 green and white Citizen creature tokens. Then if you control ten or more creatures, you may play the exiled card without paying its mana cost.
+keywords: Hideaway

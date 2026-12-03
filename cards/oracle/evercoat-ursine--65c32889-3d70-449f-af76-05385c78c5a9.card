@@ -1,0 +1,17 @@
+(card "Evercoat Ursine"
+  (oracle-id "65c32889-3d70-449f-af76-05385c78c5a9")
+  (cost {4}{G})
+  (types creature)
+  (subtypes elemental bear)
+  (pt 6 5)
+  ; Trample
+  (keyword trample)
+  ; Hideaway 3, hideaway 3 (When this creature enters, look at the top three cards of your library, exile one face down, then put the rest on the bottom in a random order. Then do it again.)
+  (keyword hideaway 3)
+  (keyword hideaway 3)
+  ; Whenever this creature deals combat damage to a player, if there are cards exiled with it, you may play one of them without paying its mana cost.
+  ; (Chosen and played as it resolves: ruling.)
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    :if (exists (linked))
+    (choose c (linked) :by you :up-to 1)
+    (for-each k (objects exile (is c)) (play-free k))))

@@ -1,0 +1,12 @@
+(card "Rabble Rousing"
+  (oracle-id "2e420001-2b3d-4eb7-b01c-3a49d5e241c2")
+  (cost {4}{W})
+  (types enchantment)
+  ; Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  (keyword hideaway 5)
+  ; Whenever you attack with one or more creatures, create that many 1/1 green and white Citizen creature tokens. Then if you control ten or more creatures, you may play the exiled card without paying its mana cost.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n)
+    (create-tokens n
+      (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1)))
+    (if (>= (count (permanents (and creature (controlled-by you)))) 10)
+      (for-each c (linked) (may :by you (play-free c))))))

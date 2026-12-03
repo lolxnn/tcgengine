@@ -1,0 +1,13 @@
+(card "Stadium Headliner"
+  (oracle-id "d8cfa20a-343e-4661-9f5a-a8265f6917a8")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)
+  (keyword mobilize 1)
+  ; {1}{R}, Sacrifice this creature: It deals damage equal to the number of creatures you control to target creature.
+  ; (Counted as it resolves: ruling.)
+  (activated (cost {1}{R} (sacrifice _ (permanents (is this))))
+    (target t (permanents creature))
+    (damage this (count (permanents (and creature (controlled-by you)))) t)))

@@ -1,0 +1,13 @@
+(card "Avatar's Wrath"
+  (oracle-id "e3431dae-969c-4896-9f9e-a80e7bec4bdf")
+  (cost {2}{W}{W})
+  (types sorcery)
+  ; Choose up to one target creature, then airbend all other creatures. (Exile them. While each one is exiled, its owner may cast it for {2} rather than its mana cost.)
+  ; Until your next turn, your opponents can't cast spells from anywhere other than their hands.
+  ; Exile Avatar's Wrath.
+  (spell
+    (target t (permanents creature) :up-to 1)
+    (airbend (permanents (and creature (not (is t)))))
+    (effect :until-your-next-turn
+      (affect (opponents) (cant-cast (not (and (in-zone hand) (owned-by (opponents)))))))
+    (exile this)))

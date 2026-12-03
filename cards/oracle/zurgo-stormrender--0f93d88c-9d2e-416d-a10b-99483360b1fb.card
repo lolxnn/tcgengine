@@ -1,0 +1,13 @@
+(card "Zurgo Stormrender"
+  (oracle-id "0f93d88c-9d2e-416d-a10b-99483360b1fb")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes orc warrior)
+  (pt 3 3)
+  ; Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)
+  (keyword mobilize 1)
+  ; Whenever a creature token you control leaves the battlefield, draw a card if it was attacking. Otherwise, each opponent loses 1 life.
+  ; (Whether it was attacking as it last existed, 603.10a.)
+  (triggered (moves x (and creature token (controlled-by you)) :from battlefield)
+    (if (was x attacking) (draw you 1) :else (together (for-each o (opponents) (lose-life o 1))))))

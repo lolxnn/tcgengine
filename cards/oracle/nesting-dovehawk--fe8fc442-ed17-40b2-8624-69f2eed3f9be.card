@@ -1,0 +1,12 @@
+(card "Nesting Dovehawk"
+  (oracle-id "fe8fc442-ed17-40b2-8624-69f2eed3f9be")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of combat on your turn, populate. (Create a token that's a copy of a creature token you control.)
+  (triggered (step-begins beginning-of-combat :of you) (populate))
+  ; Whenever a creature token you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters _ (and creature token (controlled-by you))) (put-counters this +1/+1 1)))

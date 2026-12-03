@@ -1,0 +1,10 @@
+name: Avenger of the Fallen
+oracle_id: 158d0272-a850-4399-8afa-d0caa143c3cb
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Warrior
+power/toughness: 2/4
+oracle_text:
+  Deathtouch
+  Mobilize X, where X is the number of creature cards in your graveyard. (Whenever this creature attacks, create X tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+keywords: Mobilize, Deathtouch

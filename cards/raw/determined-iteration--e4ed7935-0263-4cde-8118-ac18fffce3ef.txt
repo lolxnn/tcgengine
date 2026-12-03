@@ -1,0 +1,8 @@
+name: Determined Iteration
+oracle_id: e4ed7935-0263-4cde-8118-ac18fffce3ef
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of combat on your turn, populate. The token created this way gains haste. Sacrifice it at the beginning of the next end step. (To populate, create a token that's a copy of a creature token you control.)
+keywords: Populate

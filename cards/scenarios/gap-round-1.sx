@@ -1,0 +1,515 @@
+; Gap round 1 (phase 2): the cards that populate, mobilize, hideaway and airbend alone blocked. Written
+; from the Oracle text, the rulings and the CR (701.36, 702.181, 702.75, 701.65).
+
+; Populate (701.36)
+; Rootborn Defenses
+(test
+  "Rootborn Defenses: populate copies a Soldier, then every creature you control is indestructible"
+  (player A (hand "Raise the Alarm" "Rootborn Defenses")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (choice A "Soldier")
+  (action 1 precombat-main A cast "Rootborn Defenses" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Soldier" 3)
+  (assert has A "Soldier" "indestructible" yes)
+  (stop 1 beginning-of-combat))
+(test "Rootborn Defenses: with no creature token, populate creates nothing (701.36b)"
+  (player A (hand "Rootborn Defenses") (battlefield "Plains" "Plains" "Plains" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Rootborn Defenses" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A - 4)
+  (assert has A "Grizzly Bears" "indestructible" yes)
+  (stop 1 beginning-of-combat))
+; Sundering Growth
+(test "Sundering Growth: destroys the artifact, then copies a creature token"
+  (player A (hand "Raise the Alarm" "Sundering Growth")
+    (battlefield "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Sol Ring"))
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (choice A "Soldier")
+  (action 1 precombat-main A cast "Sundering Growth" ("Sol Ring"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Sol Ring" 1)
+  (assert permanents A "Soldier" 3)
+  (stop 1 beginning-of-combat))
+(test "Sundering Growth: another player's creature token isn't yours to populate, three players"
+  (player A (hand "Sundering Growth") (battlefield "Plains" "Plains"))
+  (player B (hand "Raise the Alarm") (battlefield "Plains" "Plains" "Sol Ring"))
+  (player C)
+  (action 1 precombat-main B cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Sundering Growth" ("Sol Ring"))
+  (action 1 precombat-main A wait)
+  (assert permanents B "Soldier" 2)
+  (assert permanents A "Soldier" 0)
+  (stop 1 beginning-of-combat))
+; Trostani, Selesnya's Voice
+(test "Trostani, Selesnya's Voice: life for each token's toughness, then {1}{G}{W}, {T} populates"
+  (player A (hand "Raise the Alarm")
+    (battlefield "Trostani, Selesnya's Voice" "Forest" "Forest" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (choice A "Soldier")
+  (action 1 precombat-main A activate "{1}{G}{W}, {T}: Populate" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Soldier" 3)
+  (assert life A 23)
+  (stop 1 beginning-of-combat))
+(test "Trostani, Selesnya's Voice: Trostani itself entering gains nothing (another creature)"
+  (player A (hand "Trostani, Selesnya's Voice") (battlefield "Forest" "Forest" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Trostani, Selesnya's Voice" ())
+  (action 1 precombat-main A wait)
+  (assert life A 20)
+  (stop 1 beginning-of-combat))
+; Nesting Dovehawk
+(test "Nesting Dovehawk: two tokens then a populated third each add a counter"
+  (player A (hand "Raise the Alarm") (battlefield "Nesting Dovehawk" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (choice A "Soldier")
+  (action 1 beginning-of-combat A wait)
+  (assert permanents A "Soldier" 3)
+  (assert counters "Nesting Dovehawk" "+1/+1" 3)
+  (stop 1 declare-attackers))
+; Determined Iteration
+(test "Determined Iteration: the populated token has haste and is sacrificed at the end step"
+  (player A (hand "Raise the Alarm") (battlefield "Determined Iteration" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (choice A "Soldier")
+  (action 1 declare-attackers A attack "Soldier")
+  (check 1 postcombat-main A (assert life B 19))
+  (check 1 postcombat-main A (assert permanents A "Soldier" 3))
+  (assert permanents A "Soldier" 2)
+  (stop 2 upkeep))
+; Druid's Deliverance
+(test "Druid's Deliverance: no combat damage to you, and a copy of your Soldier"
+  (player A (hand "Raise the Alarm" "Druid's Deliverance")
+    (battlefield "Plains" "Plains" "Forest" "Forest"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (action 2 declare-attackers B attack "Hill Giant")
+  (choice A "Soldier")
+  (action 2 declare-attackers A cast "Druid's Deliverance" ())
+  (assert life A 20)
+  (assert permanents A "Soldier" 3)
+  (stop 2 end))
+; Growing Ranks
+(test "Growing Ranks: at your upkeep, a copy of your Soldier"
+  (player A (hand "Raise the Alarm") (battlefield "Growing Ranks" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (choice A "Soldier")
+  (check 2 precombat-main B (assert permanents A "Soldier" 2))
+  (assert permanents A "Soldier" 3)
+  (stop 3 precombat-main))
+; Song of the Worldsoul
+(test
+  "Song of the Worldsoul: the trigger resolves before the spell: no token for Raise the Alarm, one for Memnite"
+  (player A (hand "Raise the Alarm" "Memnite")
+    (battlefield "Song of the Worldsoul" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Soldier" 2))
+  (choice A "Soldier")
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Soldier" 3)
+  (stop 1 beginning-of-combat))
+; Eyes in the Skies
+(test "Eyes in the Skies: the Bird just created may be the one copied"
+  (player A (hand "Eyes in the Skies") (battlefield "Plains" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Eyes in the Skies" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Bird" 2)
+  (assert has A "Bird" "flying" yes)
+  (stop 1 beginning-of-combat))
+
+; Mobilize (702.181)
+; Voice of Victory
+(test "Voice of Victory: two tapped and attacking Warriors hit, and are sacrificed at the end step"
+  (player A (battlefield "Voice of Victory"))
+  (player B)
+  (action 1 declare-attackers A attack "Voice of Victory")
+  (check 1 postcombat-main A (assert permanents A "Warrior" 2))
+  (check 1 postcombat-main A (assert tapped A "Warrior" yes))
+  (assert life B 17)
+  (assert permanents A "Warrior" 0)
+  (assert permanents A "Voice of Victory" 1)
+  (stop 2 upkeep))
+(test "Voice of Victory: each Warrior attacks the player its controller chooses, three players"
+  (player A (battlefield "Voice of Victory"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Voice of Victory" B)
+  (choice A (player C) (player B))
+  (assert life B 18)
+  (assert life C 19)
+  (stop 1 end))
+; Zurgo Stormrender
+(test
+  "Zurgo Stormrender: the Warrior sacrificed at the end step isn't attacking: each opponent loses 1 life"
+  (player A (battlefield "Zurgo Stormrender"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Zurgo Stormrender" B)
+  (choice A (player B))
+  (assert life B 15)
+  (assert life C 19)
+  (assert hand A - 1)
+  (stop 2 upkeep))
+(test "Zurgo Stormrender: a Warrior that dies while attacking draws a card"
+  (player A (hand "Shock") (battlefield "Zurgo Stormrender" "Mountain"))
+  (player B)
+  (action 1 declare-attackers A attack "Zurgo Stormrender")
+  (action 1 declare-blockers A cast "Shock" ("Warrior"))
+  (assert hand A - 1)
+  (assert life B 17)
+  (stop 1 end))
+; Infantry Shield
+(test "Infantry Shield: the equipped Hill Giant has menace and makes three Warriors"
+  (player A (battlefield "Infantry Shield" "Hill Giant" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "Equip" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert has A "Hill Giant" "menace" yes))
+  (action 1 declare-attackers A attack "Hill Giant")
+  (assert life B 14)
+  (stop 1 end))
+; Avenger of the Fallen
+(test "Avenger of the Fallen: X counts the creature cards in your graveyard, not the Shock"
+  (player A (battlefield "Avenger of the Fallen") (graveyard "Grizzly Bears" "Memnite" "Shock"))
+  (player B)
+  (action 1 declare-attackers A attack "Avenger of the Fallen")
+  (check 1 postcombat-main A (assert permanents A "Warrior" 2))
+  (assert life B 16)
+  (stop 1 end))
+; Bone-Cairn Butcher
+(test "Bone-Cairn Butcher: the attacking Warrior tokens have deathtouch; a blocking Hill Giant dies"
+  (player A (battlefield "Bone-Cairn Butcher"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 declare-attackers A attack "Bone-Cairn Butcher")
+  (action 1 declare-blockers B block "Hill Giant" "Warrior")
+  (check 1 combat-damage A (assert has A "Warrior" "deathtouch" yes))
+  (assert graveyard B "Hill Giant" 1)
+  (assert life B 15)
+  (stop 1 end))
+; Stadium Headliner
+(test
+  "Stadium Headliner: creatures counted as it resolves, after the sacrifice: 2 damage, the Hill Giant lives"
+  (player A (battlefield "Stadium Headliner" "Grizzly Bears" "Memnite" "Mountain" "Mountain"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "{1}{R}, Sacrifice" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (assert permanents B "Hill Giant" 1)
+  (assert damage B "Hill Giant" 2)
+  (assert graveyard A "Stadium Headliner" 1)
+  (stop 1 beginning-of-combat))
+; Nightblade Brigade
+(test "Nightblade Brigade: mobilize 1 with deathtouch on the Brigade only"
+  (player A (battlefield "Nightblade Brigade"))
+  (player B)
+  (action 1 declare-attackers A attack "Nightblade Brigade")
+  (check 1 combat-damage A (assert has A "Warrior" "deathtouch" no))
+  (assert life B 18)
+  (stop 1 end))
+
+; Hideaway (702.75)
+; Mosswort Bridge
+(test "Mosswort Bridge: hideaway 4, then the exiled card is played free with total power 10"
+  (player A (hand "Mosswort Bridge")
+    (battlefield "Colossal Dreadmaw" "Grizzly Bears" "Hill Giant" "Forest")
+    (library "Memnite" "Memnite" "Memnite" "Craw Wurm" "Grizzly Bears" "Forest" "Hill Giant"))
+  (player B)
+  (action 1 precombat-main A land "Mosswort Bridge")
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile A "Craw Wurm" 1))
+  (check 1 beginning-of-combat A (assert tapped A "Mosswort Bridge" yes))
+  (action 3 precombat-main A activate "{G}, {T}" ())
+  (choice A yes)
+  (action 3 precombat-main A wait)
+  (assert permanents A "Craw Wurm" 1)
+  (assert exile A "Craw Wurm" 0)
+  (stop 3 beginning-of-combat))
+(test "Mosswort Bridge: total power 9: the card stays exiled"
+  (player A (hand "Mosswort Bridge")
+    (battlefield "Colossal Dreadmaw" "Hill Giant" "Forest")
+    (library "Memnite" "Memnite" "Memnite" "Craw Wurm" "Grizzly Bears" "Forest" "Hill Giant"))
+  (player B)
+  (action 1 precombat-main A land "Mosswort Bridge")
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "{G}, {T}" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Craw Wurm" 0)
+  (assert exile A "Craw Wurm" 1)
+  (stop 3 beginning-of-combat))
+; Cemetery Tampering
+(test
+  "Cemetery Tampering: milling three makes twenty cards in the graveyard: the exiled Craw Wurm is played"
+  (player A (hand "Cemetery Tampering")
+    (battlefield "Swamp" "Swamp" "Swamp")
+    (graveyard "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite")
+    (library "Memnite" "Memnite" "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Cemetery Tampering" ())
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (choice A yes yes)
+  (assert graveyard A - 20)
+  (assert permanents A "Craw Wurm" 1)
+  (stop 3 draw))
+(test "Cemetery Tampering: without milling, 17 cards: the card stays exiled"
+  (player A (hand "Cemetery Tampering")
+    (battlefield "Swamp" "Swamp" "Swamp")
+    (graveyard "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite"
+      "Memnite")
+    (library "Memnite" "Memnite" "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Cemetery Tampering" ())
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (choice A no)
+  (assert graveyard A - 17)
+  (assert exile A "Craw Wurm" 1)
+  (stop 3 draw))
+; Rabble Rousing
+(test
+  "Rabble Rousing: attacking with two creatures makes two Citizens; fewer than ten creatures, nothing played"
+  (player A (hand "Rabble Rousing")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Grizzly Bears" "Memnite")
+    (library "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Rabble Rousing" ())
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-attackers A attack "Memnite")
+  (assert permanents A "Citizen" 2)
+  (assert exile A "Craw Wurm" 1)
+  (assert life B 17)
+  (stop 1 end))
+; Fight Rigging
+(test "Fight Rigging: the counter makes the Dreadmaw 7/7: the exiled Craw Wurm is played free"
+  (player A (hand "Fight Rigging")
+    (battlefield "Forest" "Forest" "Forest" "Colossal Dreadmaw")
+    (library "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Fight Rigging" ())
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (target A "Colossal Dreadmaw")
+  (choice A yes)
+  (action 1 beginning-of-combat A wait)
+  (assert pt A "Colossal Dreadmaw" 7 7)
+  (assert permanents A "Craw Wurm" 1)
+  (stop 1 declare-attackers))
+(test "Fight Rigging: the counter on a 2/2 leaves no creature with power 7: nothing played"
+  (player A (hand "Fight Rigging")
+    (battlefield "Forest" "Forest" "Forest" "Grizzly Bears")
+    (library "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Fight Rigging" ())
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (target A "Grizzly Bears")
+  (action 1 beginning-of-combat A wait)
+  (assert pt A "Grizzly Bears" 3 3)
+  (assert exile A "Craw Wurm" 1)
+  (stop 1 declare-attackers))
+; Clive's Hideaway
+(test "Clive's Hideaway: with four legendary creatures, the exiled card is played free"
+  (player A (hand "Clive's Hideaway")
+    (battlefield "Plains" "Plains" "Trostani, Selesnya's Voice" "Zurgo Stormrender" "Monk Gyatso"
+      "Appa, Steadfast Guardian")
+    (library "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A land "Clive's Hideaway")
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{2}, {T}" ())
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (assert permanents A "Craw Wurm" 1)
+  (stop 1 beginning-of-combat))
+(test "Clive's Hideaway: three legendary creatures: nothing played"
+  (player A (hand "Clive's Hideaway")
+    (battlefield "Plains" "Plains" "Trostani, Selesnya's Voice" "Zurgo Stormrender" "Monk Gyatso")
+    (library "Memnite" "Memnite" "Craw Wurm" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A land "Clive's Hideaway")
+  (choice A "Craw Wurm")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{2}, {T}" ())
+  (action 1 precombat-main A wait)
+  (assert exile A "Craw Wurm" 1)
+  (stop 1 beginning-of-combat))
+; Evercoat Ursine
+(test "Evercoat Ursine: two cards hidden away; combat damage plays one of them, the other stays"
+  (player A (hand "Evercoat Ursine")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Memnite" "Memnite" "Memnite" "Grizzly Bears" "Forest" "Forest" "Craw Wurm" "Forest"
+      "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Evercoat Ursine" ())
+  (choice A "Craw Wurm" "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert exile A - 2))
+  (action 3 declare-attackers A attack "Evercoat Ursine")
+  (choice A "Craw Wurm")
+  (assert permanents A "Craw Wurm" 1)
+  (assert exile A "Grizzly Bears" 1)
+  (assert life B 14)
+  (stop 3 end))
+; Watcher for Tomorrow
+(test "Watcher for Tomorrow: when it leaves, the exiled card goes to its owner's hand"
+  (player A (hand "Watcher for Tomorrow" "Shock")
+    (battlefield "Island" "Island" "Mountain")
+    (library "Memnite" "Memnite" "Grizzly Bears" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Watcher for Tomorrow" ())
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert tapped A "Watcher for Tomorrow" yes))
+  (action 1 precombat-main A cast "Shock" ("Watcher for Tomorrow"))
+  (action 1 precombat-main A wait)
+  (assert hand A "Grizzly Bears" 1)
+  (assert exile A - 0)
+  (stop 1 beginning-of-combat))
+
+; Airbend (701.65)
+; Airbending Lesson
+(test "Airbending Lesson: the opponent's Hill Giant is exiled; its owner casts it for {2}"
+  (player A (hand "Airbending Lesson") (battlefield "Plains" "Plains" "Plains"))
+  (player B (battlefield "Hill Giant" "Mountain" "Mountain"))
+  (action 1 precombat-main A cast "Airbending Lesson" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile B "Hill Giant" 1))
+  (check 1 precombat-main A (assert hand A - 1))
+  (action 2 precombat-main B cast "Hill Giant" ())
+  (action 2 precombat-main B wait)
+  (assert permanents B "Hill Giant" 1)
+  (assert tapped-count "Mountain" yes 2)
+  (stop 2 beginning-of-combat))
+; Airbender's Reversal
+(test "Airbender's Reversal: airbend your own Craw Wurm and cast it again for {2} the same turn"
+  (player A (hand "Airbender's Reversal")
+    (battlefield "Plains" "Plains" "Forest" "Forest" "Craw Wurm"))
+  (player B)
+  (choice A 2)
+  (action 1 precombat-main A cast "Airbender's Reversal" ("Craw Wurm"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile A "Craw Wurm" 1))
+  (action 1 precombat-main A cast "Craw Wurm" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Craw Wurm" 1)
+  (stop 1 beginning-of-combat))
+(test "Airbender's Reversal: destroy target attacking creature"
+  (player A (hand "Airbender's Reversal") (battlefield "Plains" "Plains"))
+  (player B (battlefield "Hill Giant"))
+  (choice A 1)
+  (action 2 declare-attackers B attack "Hill Giant")
+  (action 2 declare-attackers A cast "Airbender's Reversal" ("Hill Giant"))
+  (assert graveyard B "Hill Giant" 1)
+  (assert life A 20)
+  (stop 2 end))
+; Avatar's Wrath
+(test "Avatar's Wrath: the chosen creature stays, all others are airbended, the Wrath is exiled"
+  (player A (hand "Avatar's Wrath")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Grizzly Bears" "Memnite"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Avatar's Wrath" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert exile A "Memnite" 1)
+  (assert exile B "Hill Giant" 1)
+  (assert exile A "Avatar's Wrath" 1)
+  (assert graveyard A "Avatar's Wrath" 0)
+  (stop 1 beginning-of-combat))
+; Airbender Ascension
+(test "Airbender Ascension: airbends up to one target creature, and counts creatures entering"
+  (player A (hand "Airbender Ascension" "Memnite") (battlefield "Plains" "Plains"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Airbender Ascension" ())
+  (target A "Hill Giant")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (assert exile B "Hill Giant" 1)
+  (assert counters "Airbender Ascension" "quest" 1)
+  (stop 1 beginning-of-combat))
+; Appa, Steadfast Guardian
+(test "Appa, Steadfast Guardian: airbend the Bears, cast it from exile for {2}: an Ally token"
+  (player A (hand "Appa, Steadfast Guardian")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Appa, Steadfast Guardian" ())
+  (target A "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile A "Grizzly Bears" 1))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert permanents A "Ally" 1)
+  (stop 1 beginning-of-combat))
+; Monk Gyatso
+(test "Monk Gyatso: the Bears targeted by Shock is airbended; Shock does nothing"
+  (player A (battlefield "Monk Gyatso" "Grizzly Bears"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (choice A yes)
+  (action 1 precombat-main B cast "Shock" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert exile A "Grizzly Bears" 1)
+  (assert graveyard A "Grizzly Bears" 0)
+  (stop 1 beginning-of-combat))
+(test "Monk Gyatso: Monk Gyatso itself targeted: no trigger (another creature)"
+  (player A (battlefield "Monk Gyatso"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Shock" ("Monk Gyatso"))
+  (action 1 precombat-main A wait)
+  (assert damage A "Monk Gyatso" 2)
+  (assert exile A "Monk Gyatso" 0)
+  (stop 1 beginning-of-combat))
+; The Legend of Yangchen
+(test "The Legend of Yangchen: chapter I exiles the opponent's permanent with mana value 3 or more"
+  (player A (hand "The Legend of Yangchen")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (action 1 precombat-main A cast "The Legend of Yangchen" ())
+  (choice A "Hill Giant")
+  (choice B done)
+  (action 1 precombat-main A wait)
+  (assert exile B "Hill Giant" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 beginning-of-combat))

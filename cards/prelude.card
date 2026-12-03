@@ -1088,3 +1088,54 @@
     (delayed (step-begins end-of-combat)
       :once
       (sacrifice (permanents (and (is this) (controlled-by you)))))))
+
+; 701.36a Populate: "choose a creature token you control and create a token that's a copy of that creature
+; token." 701.36b: with no creature token, no token is created. `(populate-as NAME)` binds the token created
+; ("The token created this way gains haste").
+(defverb populate ()
+  (choose pop (permanents (and creature token (controlled-by you))) :by you)
+  (for-each t (permanents (is pop)) (create-token-copy t)))
+(defverb populate-as (name)
+  (choose pop (permanents (and creature token (controlled-by you))) :by you)
+  (as name (together (for-each t (permanents (is pop)) (create-token-copy t)))))
+
+; 702.181a Mobilize N: "Whenever this creature attacks, create N 1/1 red Warrior creature tokens. Those
+; tokens enter tapped and attacking. Sacrifice them at the beginning of the next end step." (A player
+; sacrifices only what they control, 701.21a.) "Mobilize X, where X is …" (a number the trigger computes
+; as it resolves) is the trigger written out: `(triggered (attacks _ (is this)) (mobilize X))`.
+(defverb mobilize (n)
+  (as mob
+    (create-tokens n (token "Warrior" (types creature) (subtypes warrior) (colors red) (pt 1 1))
+      :tapped :attacking))
+  (delayed (step-begins end) :once (sacrifice (permanents (and (is mob) (controlled-by you))))))
+(defkeyword mobilize ((n int)) (triggered (attacks _ (is this)) (mobilize n)))
+
+; 702.75a Hideaway N: "When this permanent enters, look at the top N cards of your library. Exile one of
+; them face down and put the rest on the bottom of your library in a random order. The exiled card gains
+; 'The player who controls the permanent that exiled this card may look at this card in the exile zone.'"
+; The exiled card is linked to the permanent's other abilities (607.2a): "the exiled card" is `(linked)`.
+; Looking: the controller looked at it as it was exiled, and a face-down card stays known to who knew it
+; (406.3). Recorded bound: a player who gains control of the permanent later isn't shown the card (only
+; what a view shows; no action depends on it). 702.75b: cards printed with "Hideaway" alone have Oracle
+; errata to "Hideaway 4" and "enters tapped" (written on the card).
+(defkeyword hideaway ((n int))
+  (triggered (enters _ (is this))
+    (let cs (top-of-library you n))
+    (look-at you cs)
+    (choose hid cs :by you :hidden)
+    (exile-linked hid :face-down)
+    (let rest (objects library (is cs)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))
+
+; 701.65a Airbend: "that player exiles those objects. For each card exiled this way, for as long as it
+; remains exiled, its owner may cast it by paying {2} rather than paying its mana cost." The permission is
+; the owner's: each card exiled gains it as a static ability of its own, so `you` in it is the card's owner
+; (a card outside the battlefield and the stack is its owner's, 108.4a); it ends when the card leaves exile
+; (400.7). 701.65b: "whenever a player airbends" is (acts p you :action airbend), when something was exiled.
+(defverb airbend (objs)
+  (as bent (exile objs))
+  (effect :forever
+    (affect bent
+      (add-ability (static :zone exile (affect this (may-cast :from exile :cost (cost {2})))))))
+  (if (exists bent) (keyword-action you airbend)))

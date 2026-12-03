@@ -1,0 +1,8 @@
+(card "Druid's Deliverance"
+  (oracle-id "fde7645a-5f02-4d5f-b38c-8390f325899e")
+  (cost {1}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt to you this turn. Populate. (Create a token that's a copy of a creature token you control.)
+  (spell
+    (effect :end-of-turn (prevent (dealt-damage :to-player (_ you) :combat)))
+    (populate)))

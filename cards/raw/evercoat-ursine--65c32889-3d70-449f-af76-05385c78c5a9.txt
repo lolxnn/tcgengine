@@ -1,0 +1,11 @@
+name: Evercoat Ursine
+oracle_id: 65c32889-3d70-449f-af76-05385c78c5a9
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elemental Bear
+power/toughness: 6/5
+oracle_text:
+  Trample
+  Hideaway 3, hideaway 3 (When this creature enters, look at the top three cards of your library, exile one face down, then put the rest on the bottom in a random order. Then do it again.)
+  Whenever this creature deals combat damage to a player, if there are cards exiled with it, you may play one of them without paying its mana cost.
+keywords: Trample, Hideaway

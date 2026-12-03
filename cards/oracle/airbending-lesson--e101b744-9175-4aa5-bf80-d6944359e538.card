@@ -1,0 +1,11 @@
+(card "Airbending Lesson"
+  (oracle-id "e101b744-9175-4aa5-bf80-d6944359e538")
+  (cost {2}{W})
+  (types instant)
+  (subtypes lesson)
+  ; Airbend target nonland permanent. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+  ; Draw a card.
+  (spell
+    (target t (permanents (not land)))
+    (airbend t)
+    (draw you 1)))

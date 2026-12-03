@@ -1,0 +1,10 @@
+(card "Monk Gyatso"
+  (oracle-id "ff92fa60-f0fe-496e-8155-d9d6f5af651b")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 3 3)
+  ; Whenever another creature you control becomes the target of a spell or ability, you may airbend that creature. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+  (triggered (becomes-target x (and creature other (in-zone battlefield) (controlled-by you)))
+    (may :by you (airbend x))))

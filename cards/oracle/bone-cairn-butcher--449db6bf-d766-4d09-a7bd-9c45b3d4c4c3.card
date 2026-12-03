@@ -1,0 +1,12 @@
+(card "Bone-Cairn Butcher"
+  (oracle-id "449db6bf-d766-4d09-a7bd-9c45b3d4c4c3")
+  (cost {1}{R}{W}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 4 4)
+  ; Mobilize 2 (Whenever this creature attacks, create two tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+  (keyword mobilize 2)
+  ; Attacking tokens you control have deathtouch.
+  (static
+    (affect (permanents (and token attacking (controlled-by you)))
+      (add-ability (keyword deathtouch)))))

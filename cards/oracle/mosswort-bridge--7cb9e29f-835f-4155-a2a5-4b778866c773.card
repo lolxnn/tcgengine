@@ -1,0 +1,14 @@
+(card "Mosswort Bridge"
+  (oracle-id "7cb9e29f-835f-4155-a2a5-4b778866c773")
+  (types land)
+  ; Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  (keyword hideaway 4)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.
+  ; (Checked as the ability resolves.)
+  (activated (cost {G} (tap))
+    (if (>= (sum-over k (permanents (and creature (controlled-by you))) (power k)) 10)
+      (for-each c (linked) (may :by you (play-free c))))))

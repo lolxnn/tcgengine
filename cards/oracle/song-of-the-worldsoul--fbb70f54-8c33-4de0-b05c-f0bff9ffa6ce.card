@@ -1,0 +1,6 @@
+(card "Song of the Worldsoul"
+  (oracle-id "fbb70f54-8c33-4de0-b05c-f0bff9ffa6ce")
+  (cost {4}{W}{W})
+  (types enchantment)
+  ; Whenever you cast a spell, populate. (Create a token that's a copy of a creature token you control.)
+  (triggered (casts _ any :by you) (populate)))

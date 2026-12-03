@@ -1,0 +1,10 @@
+name: Stadium Headliner
+oracle_id: d8cfa20a-343e-4661-9f5a-a8265f6917a8
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)
+  {1}{R}, Sacrifice this creature: It deals damage equal to the number of creatures you control to target creature.
+keywords: Mobilize

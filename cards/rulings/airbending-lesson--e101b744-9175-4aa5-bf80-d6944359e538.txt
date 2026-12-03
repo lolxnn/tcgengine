@@ -1,0 +1,9 @@
+name: Airbending Lesson
+oracle_id: e101b744-9175-4aa5-bf80-d6944359e538
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X.
+- 2025-10-02 (wotc): Lands exiled this way cannot be played from exile. (Lands that were animated by earthbend will be returned to the battlefield tapped when they're exiled.)
+- 2025-10-02 (wotc): Since you are using an alternative cost to cast a spell from exile this way, you can't pay any other alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.
+- 2025-10-02 (wotc): To airbend one or more permanents and/or spells means to exile each of those objects. For each card exiled this way, for as long as it's exiled, its owner may cast it from exile by paying {2} rather than paying its mana cost.
+- 2025-10-02 (wotc): Tokens exiled this way will cease to exist and cannot be cast.

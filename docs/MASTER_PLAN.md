@@ -30,7 +30,11 @@ applied to payments while resolving, 118.12); ≈12.9k tokens per card written (
 default (owner, where 110.2a says the effect's player): **done 2026-12-02**
 (`docs/reports/2026-12-02-bare-move-110-2a.md`): a bare move onto the battlefield compiles to `:under you`;
 `:under owner` (the owner's choice) is each object's own owner; 75 cards and persist/undying name the
-controller; XMage unchanged at 1,448; and the `(objects ZONE (is NAME))` audit |
+controller; XMage unchanged at 1,448; and the `(objects ZONE (is NAME))` audit. **Gap round 1 done
+2026-12-03** (prelude rows): `populate`/`populate-as` (701.36), `mobilize` (702.181), `hideaway`
+(702.75), `airbend` (701.65) in `cards/prelude.card`; one kernel fix (406.3a: a face-down exiled land
+is played, not cast); 30 cards written (`cards/scenarios/gap-round-1.sx`, 41 scenarios), 2 blocked by
+other rows; playable 9,856 → 9,886 |
 
 ## Starting a session on this plan
 

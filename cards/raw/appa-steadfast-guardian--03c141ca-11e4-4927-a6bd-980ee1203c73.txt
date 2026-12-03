@@ -1,0 +1,12 @@
+name: Appa, Steadfast Guardian
+oracle_id: 03c141ca-11e4-4927-a6bd-980ee1203c73
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Creature — Bison Ally
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Flying
+  When Appa enters, airbend any number of other target nonland permanents you control. (Exile them. While each one is exiled, its owner may cast it for {2} rather than its mana cost.)
+  Whenever you cast a spell from exile, create a 1/1 white Ally creature token.
+keywords: Flying, Airbend, Flash

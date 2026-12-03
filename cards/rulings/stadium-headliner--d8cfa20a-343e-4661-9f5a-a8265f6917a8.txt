@@ -1,0 +1,7 @@
+name: Stadium Headliner
+oracle_id: d8cfa20a-343e-4661-9f5a-a8265f6917a8
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Although the Warrior tokens enter as attacking creatures, they were never declared as attacking creatures. Abilities that trigger whenever a creature attacks won’t trigger when the tokens enter attacking.
+- 2025-04-04 (wotc): The number of creatures you control is counted at the time the activated ability resolves. This means that an opponent can respond by destroying your creatures to reduce the amount of damage dealt.
+- 2025-04-04 (wotc): You choose the player, planeswalker, or battle each Warrior token is attacking. They don’t all have to attack the same one, and they don’t have to attack the same player, planeswalker, or battle as the creature with mobilize.

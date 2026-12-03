@@ -20,9 +20,9 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 71 | 0 |
 | Modifications: what an `affect` or an effect changes | 80 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 41 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 45 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 94 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 96 | 0 |
 
 ## Card fields
 
@@ -2612,6 +2612,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 701.46a Adapt N: "If this permanent has no +1/+1 counters on it, put N +1/+1 counters on it."
 
+### `airbend`
+
+`(airbend OBJS)`
+
+701.65a Airbend: "that player exiles those objects. For each card exiled this way, for as long as it remains exiled, its owner may cast it by paying {2} rather than paying its mana cost." The permission is the owner's: each card exiled gains it as a static ability of its own, so `you` in it is the card's owner (a card outside the battlefield and the stack is its owner's, 108.4a); it ends when the card leaves exile (400.7). 701.65b: "whenever a player airbends" is (acts p you :action airbend), when something was exiled.
+
 ### `amass`
 
 `(amass P KIND N)`
@@ -2768,6 +2774,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
 
+### `mobilize`
+
+`(mobilize N)`
+
+702.181a Mobilize N: "Whenever this creature attacks, create N 1/1 red Warrior creature tokens. Those tokens enter tapped and attacking. Sacrifice them at the beginning of the next end step." (A player sacrifices only what they control, 701.21a.) "Mobilize X, where X is …" (a number the trigger computes as it resolves) is the trigger written out: `(triggered (attacks _ (is this)) (mobilize X))`.
+
 ### `monstrosity`
 
 `(monstrosity N)`
@@ -2779,6 +2791,18 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(paradigm)`
 
 702.192a Paradigm: two spell abilities, "If this is the first time a spell you control with this spell's name has resolved this game, at the beginning of each of your precombat main phases for the rest of the game, create a copy of this object in exile. You may cast the copy without paying its mana cost" and "Exile this spell." Write `(paradigm)` last in the `(spell …)`, with the keyword. "The first time" counts this resolution (608.2): one resolution so far. The copy is made even once the card has left exile (rulings).
+
+### `populate`
+
+`(populate)`
+
+701.36a Populate: "choose a creature token you control and create a token that's a copy of that creature token." 701.36b: with no creature token, no token is created. `(populate-as NAME)` binds the token created ("The token created this way gains haste").
+
+### `populate-as`
+
+`(populate-as NAME)`
+
+701.36a Populate: "choose a creature token you control and create a token that's a copy of that creature token." 701.36b: with no creature token, no token is created. `(populate-as NAME)` binds the token created ("The token created this way gains haste").
 
 ### `proliferate`
 
@@ -3136,6 +3160,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.11b: can't be the target of spells or abilities your opponents control.
 
+### `hideaway`
+
+`(keyword hideaway INT)`
+
+702.75a Hideaway N: "When this permanent enters, look at the top N cards of your library. Exile one of them face down and put the rest on the bottom of your library in a random order. The exiled card gains 'The player who controls the permanent that exiled this card may look at this card in the exile zone.'" The exiled card is linked to the permanent's other abilities (607.2a): "the exiled card" is `(linked)`. Looking: the controller looked at it as it was exiled, and a face-down card stays known to who knew it (406.3). Recorded bound: a player who gains control of the permanent later isn't shown the card (only what a view shows; no action depends on it). 702.75b: cards printed with "Hideaway" alone have Oracle errata to "Hideaway 4" and "enters tapped" (written on the card).
+
 ### `horsemanship`
 
 `(keyword horsemanship)`
@@ -3213,6 +3243,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword mentor)`
 
 702.134a Mentor: "Whenever this creature attacks, put a +1/+1 counter on target attacking creature with power less than this creature's power." Each instance triggers separately (702.134b).
+
+### `mobilize`
+
+`(keyword mobilize INT)`
+
+702.181a Mobilize N: "Whenever this creature attacks, create N 1/1 red Warrior creature tokens. Those tokens enter tapped and attacking. Sacrifice them at the beginning of the next end step." (A player sacrifices only what they control, 701.21a.) "Mobilize X, where X is …" (a number the trigger computes as it resolves) is the trigger written out: `(triggered (attacks _ (is this)) (mobilize X))`.
 
 ### `morph`
 

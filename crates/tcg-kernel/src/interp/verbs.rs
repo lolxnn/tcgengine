@@ -1036,7 +1036,13 @@ impl Game {
             // play left on your turn), anything else is cast now (601.2b).
             Verb::PlayFree(x, spell) => {
                 let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
-                let land = self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land));
+                // 406.3a: a card exiled face down (hideaway) has no characteristics there; it is turned
+                // face up as it's played, so whether it's a land is its card's (as for casting, 601.3e).
+                let hidden = self.state.object(card).filter(|o| o.face_down && o.zone != Zone::Battlefield);
+                let land = match hidden {
+                    Some(o) => self.db.def(o.card).has_type(tcg_ir::CardType::Land),
+                    None => self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land)),
+                };
                 if land && spell.is_none() {
                     let st = &self.state;
                     // 305.2, 305.4: only on your turn, and it uses a land play (extra ones count).

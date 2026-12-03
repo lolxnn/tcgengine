@@ -1,0 +1,12 @@
+(card "Nightblade Brigade"
+  (oracle-id "36d04190-7ce3-431a-b18e-3a1895ec6fc7")
+  (cost {2}{B})
+  (types creature)
+  (subtypes goblin soldier)
+  (pt 1 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)
+  (keyword mobilize 1)
+  ; When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (enters _ (is this)) (surveil you 1)))

@@ -1,0 +1,12 @@
+(card "Fight Rigging"
+  (oracle-id "117d89b2-b4c0-4421-a631-37810c0e0969")
+  (cost {2}{G})
+  (types enchantment)
+  ; Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  (keyword hideaway 5)
+  ; At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if you control a creature with power 7 or greater, you may play the exiled card without paying its mana cost.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)
+    (if (exists (permanents (and creature (controlled-by you) (power >= 7))))
+      (for-each c (linked) (may :by you (play-free c))))))

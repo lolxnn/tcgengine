@@ -1,0 +1,8 @@
+name: Sundering Growth
+oracle_id: a2a380d8-4df7-4357-862c-ed3fb795db6c
+layout: normal
+mana_cost: {G/W}{G/W}
+type_line: Instant
+oracle_text:
+  Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)
+keywords: Populate

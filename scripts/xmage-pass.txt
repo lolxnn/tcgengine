@@ -112,6 +112,9 @@ abilities/keywords/FlashbackTest.java::testSnapcasterMageWithFracturingGust
 abilities/keywords/FlashbackTest.java::testSnapcasterMageWithRepeal
 abilities/keywords/ForetellTest.java::testForetellKeyword
 abilities/keywords/ForetellTest.java::testForetoldCastSameTurnAsForetold
+abilities/keywords/HideawayTest.java::testBlinkWatcherForTomorrow
+abilities/keywords/HideawayTest.java::testCannotPlayLandIfNotOwnTurn
+abilities/keywords/HideawayTest.java::testWatcherForTomorrowLeft
 abilities/keywords/IncubateTest.java::test_Abilities_BackFaceOfIncubatorTokenMustNotHaveTransform
 abilities/keywords/InvestigateTest.java::testBriarbridgePatrol
 abilities/keywords/KickerTest.java::test_DontUse_Manual

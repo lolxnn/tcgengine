@@ -1,0 +1,10 @@
+name: Avatar's Wrath
+oracle_id: e3431dae-969c-4896-9f9e-a80e7bec4bdf
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Choose up to one target creature, then airbend all other creatures. (Exile them. While each one is exiled, its owner may cast it for {2} rather than its mana cost.)
+  Until your next turn, your opponents can't cast spells from anywhere other than their hands.
+  Exile Avatar's Wrath.
+keywords: Airbend

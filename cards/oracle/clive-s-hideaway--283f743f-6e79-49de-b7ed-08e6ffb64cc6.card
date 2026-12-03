@@ -1,0 +1,13 @@
+(card "Clive's Hideaway"
+  (oracle-id "283f743f-6e79-49de-b7ed-08e6ffb64cc6")
+  (types land)
+  (subtypes town)
+  ; Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  (keyword hideaway 4)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: You may play the exiled card without paying its mana cost if you control four or more legendary creatures.
+  ; (Checked as it resolves: ruling.)
+  (activated (cost {2} (tap))
+    (if (>= (count (permanents (and creature (supertype legendary) (controlled-by you)))) 4)
+      (for-each c (linked) (may :by you (play-free c))))))

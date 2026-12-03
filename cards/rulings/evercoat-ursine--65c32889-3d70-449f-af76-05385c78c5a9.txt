@@ -1,0 +1,10 @@
+name: Evercoat Ursine
+oracle_id: 65c32889-3d70-449f-af76-05385c78c5a9
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): "Hideaway N" means "When this permanent enters, look at the top N cards of your library. Exile one of them face down and put the rest on the bottom of your library in a random order. The exiled card gains ‘The player who controls the permanent that exiled this card may look at this card in the exile zone.'"
+- 2024-07-26 (wotc): Any player who has controlled a permanent with a hideaway ability since a card was exiled with it may look at that card.
+- 2024-07-26 (wotc): If a spell has {X} in its mana cost, you must choose 0 as the value of X when playing it without paying its mana cost.
+- 2024-07-26 (wotc): If one of the exiled cards is a land card, you may play it only if you have an available land play remaining this turn.
+- 2024-07-26 (wotc): If you cast a spell "without paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs. If the spell has any mandatory additional costs, those must be paid to cast the spell.
+- 2024-07-26 (wotc): You choose and play the card while Evercoat Ursine's last ability is resolving and still on the stack. You can't wait to play it later in the turn.

@@ -1,0 +1,15 @@
+(card "Airbender Ascension"
+  (oracle-id "c4d2fdf9-637d-4e97-ae33-45f2d27bf8cd")
+  (cost {1}{W})
+  (types enchantment)
+  ; When this enchantment enters, airbend up to one target creature.
+  (triggered (enters _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (airbend t))
+  ; Whenever a creature you control enters, put a quest counter on this enchantment.
+  (triggered (enters _ (and creature (controlled-by you))) (put-counters this quest 1))
+  ; At the beginning of your end step, if this enchantment has four or more quest counters on it, exile up to one target creature you control, then return it to the battlefield under its owner's control.
+  (triggered (step-begins end :of you) :if (>= (counters this quest) 4)
+    (target t (permanents (and creature (controlled-by you))) :up-to 1)
+    (as e (exile t))
+    (move e :to battlefield :under owner)))

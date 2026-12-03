@@ -1,0 +1,11 @@
+(card "Avenger of the Fallen"
+  (oracle-id "158d0272-a850-4399-8afa-d0caa143c3cb")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Mobilize X, where X is the number of creature cards in your graveyard. (Whenever this creature attacks, create X tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+  ; (X is counted once, as the ability resolves: ruling.)
+  (triggered (attacks _ (is this)) (mobilize (count (cards-in you graveyard creature)))))

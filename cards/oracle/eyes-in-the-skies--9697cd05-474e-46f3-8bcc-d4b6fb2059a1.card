@@ -1,0 +1,9 @@
+(card "Eyes in the Skies"
+  (oracle-id "9697cd05-474e-46f3-8bcc-d4b6fb2059a1")
+  (cost {3}{W})
+  (types instant)
+  ; Create a 1/1 white Bird creature token with flying, then populate. (Create a token that's a copy of a creature token you control.)
+  (spell
+    (create-tokens 1
+      (token "Bird" (types creature) (subtypes bird) (colors white) (pt 1 1) (keyword flying)))
+    (populate)))

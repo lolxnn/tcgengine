@@ -1,0 +1,15 @@
+(card "Infantry Shield"
+  (oracle-id "71c68002-1489-4858-a8fb-1f575641983e")
+  (cost {2}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has menace and mobilize X, where X is its power. (Whenever it attacks, create X tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step.)
+  ; (Mobilize X is the trigger written out: X, its power, is read as it resolves, 702.181a.)
+  (static
+    (affect (enchanted)
+      (add-ability (keyword menace))
+      (add-ability (triggered (attacks _ (is this)) (mobilize (power this))))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

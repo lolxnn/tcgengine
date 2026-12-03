@@ -1,0 +1,11 @@
+name: Mosswort Bridge
+oracle_id: 7cb9e29f-835f-4155-a2a5-4b778866c773
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  This land enters tapped.
+  {T}: Add {G}.
+  {G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.
+keywords: Hideaway

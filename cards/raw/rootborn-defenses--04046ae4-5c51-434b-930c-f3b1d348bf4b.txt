@@ -1,0 +1,8 @@
+name: Rootborn Defenses
+oracle_id: 04046ae4-5c51-434b-930c-f3b1d348bf4b
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Populate. Creatures you control gain indestructible until end of turn. (To populate, create a token that's a copy of a creature token you control.)
+keywords: Populate

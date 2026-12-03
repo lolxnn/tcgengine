@@ -1,0 +1,10 @@
+name: Zurgo Stormrender
+oracle_id: 0f93d88c-9d2e-416d-a10b-99483360b1fb
+layout: normal
+mana_cost: {R}{W}{B}
+type_line: Legendary Creature — Orc Warrior
+power/toughness: 3/3
+oracle_text:
+  Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)
+  Whenever a creature token you control leaves the battlefield, draw a card if it was attacking. Otherwise, each opponent loses 1 life.
+keywords: Mobilize

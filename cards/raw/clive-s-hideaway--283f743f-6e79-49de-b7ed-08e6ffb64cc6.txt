@@ -1,0 +1,10 @@
+name: Clive's Hideaway
+oracle_id: 283f743f-6e79-49de-b7ed-08e6ffb64cc6
+layout: normal
+mana_cost: 
+type_line: Land — Town
+oracle_text:
+  Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  {T}: Add {C}.
+  {2}, {T}: You may play the exiled card without paying its mana cost if you control four or more legendary creatures.
+keywords: Hideaway

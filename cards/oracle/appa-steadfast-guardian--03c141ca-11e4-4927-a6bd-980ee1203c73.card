@@ -1,0 +1,18 @@
+(card "Appa, Steadfast Guardian"
+  (oracle-id "03c141ca-11e4-4927-a6bd-980ee1203c73")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bison ally)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; When Appa enters, airbend any number of other target nonland permanents you control. (Exile them. While each one is exiled, its owner may cast it for {2} rather than its mana cost.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and (not land) other (controlled-by you))) :any-number)
+    (airbend t))
+  ; Whenever you cast a spell from exile, create a 1/1 white Ally creature token.
+  (triggered (casts _ any :by you :from exile)
+    (create-tokens 1 (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1)))))

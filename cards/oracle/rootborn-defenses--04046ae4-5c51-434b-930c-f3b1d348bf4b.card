@@ -1,0 +1,11 @@
+(card "Rootborn Defenses"
+  (oracle-id "04046ae4-5c51-434b-930c-f3b1d348bf4b")
+  (cost {2}{W})
+  (types instant)
+  ; Populate. Creatures you control gain indestructible until end of turn. (To populate, create a token that's a copy of a creature token you control.)
+  ; (The token created first is among the creatures affected, 611.2c.)
+  (spell
+    (populate)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword indestructible))))))
