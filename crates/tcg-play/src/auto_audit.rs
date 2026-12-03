@@ -539,6 +539,50 @@ fn a_cost_the_free_sources_cant_cover_is_given_up_at_once() {
     assert!(!castable(&d, "Test Big Green"));
 }
 
+/// A filter whose color is chosen as it resolves ("{2}, {T}: Choose a color. Add mana of that color
+/// equal to your devotion to it") is probed color by color, its own cost paid on the copy: it makes
+/// only the colors it has devotion to. Probed as "any color, any amount", it made every Hall's-condition
+/// bound pass and every owed color look made, and the plan proved {3}{R}{R} hopeless (or found the one
+/// way) position by position (2026-12-03, a session's turn 15: 1,976 positions, 3,580 answers of the
+/// engine, past `ANSWER_WORK`). Here: 474 positions, 1,055 answers with the old probe; 1 and 43 now.
+/// CR: 605.3a, 700.5, 601.2g
+#[test]
+fn a_filter_choosing_its_color_is_probed_by_color() {
+    let src = r#"
+(card "Test Shrine" (types land)
+  (activated (cost {2} (tap))
+    (choose-color c :by you)
+    (if (= c 1) (add-mana you (color-mana 1) :times (devotion you blue)))
+    (if (= c 3) (add-mana you (color-mana 3) :times (devotion you red)))))
+(card "Test Blue Devotee" (cost {U}) (types enchantment))
+(card "Test Priced Red" (types land) (activated (cost (tap) (pay-life 3)) (add-mana you {R})))
+(card "Test Red Five" (cost {3}{R}{R}) (types creature) (pt 5 5))"#;
+    let root = tcg_harness::repo_root();
+    let prelude = tcg_lang::load_prelude(&std::fs::read_to_string(root.join("cards/prelude.card")).unwrap()).unwrap();
+    let cards = tcg_lang::compile_source(src, &prelude).unwrap();
+    let mut mine = vec!["Test Shrine", "Test Blue Devotee", "Test Priced Red", "Mountain", "Wastes", "Wastes"];
+    mine.extend(["Plains"; 5]);
+    let d = scenario_with(
+        cards,
+        Spec { battlefield: mine, hand: vec!["Test Red Five"], ..Spec::default() },
+        Spec::default(),
+    );
+    let o = d.find(tcg_harness::P0, "Test Red Five", false);
+    let mut h = d.game.clone();
+    let id = h.pending().unwrap().id;
+    h.respond(id, Response::Cast(o)).unwrap();
+    assert!(h.paying().is_some(), "the payment is asked");
+    let work = tcg_kernel::stats::RESPOND.get();
+    assert!(
+        matches!(auto::plan_payment_within(&h, auto::PLAN_BUDGET), auto::Plan::None),
+        "one free {{R}} source: no plan without a price"
+    );
+    let work = tcg_kernel::stats::RESPOND.get() - work;
+    assert!(work <= 100, "given up within a small bound: {work} answers of the engine");
+    // The player can pay it (the priced land): it stays offered, and isn't auto-castable.
+    assert!(!castable(&d, "Test Red Five"));
+}
+
 #[derive(Debug)]
 enum End {
     /// Auto-castable: auto-pay's plan paid it.

@@ -745,13 +745,16 @@ fn probe(g: &Game, r: &Response) -> (Vec<usize>, Option<u32>, bool) {
     if h.respond(p.id, r.clone()).is_err() {
         return (Vec::new(), Some(0), false);
     }
-    let (made, amount, side) = probe_rest(g, h, g.payments().len(), g.paying_pool(p.decider), p.decider, source, 0);
+    let (made, amount, side) =
+        probe_rest(g, h, g.payments().len(), g.paying_pool(p.decider), p.decider, source, 0, None);
     (made, amount, side || creature)
 }
 
 /// `probe` from a copy where the ability was activated: its other questions answered (a cost that
 /// isn't mana with the first choice, a color of mana with the first, "choose a color" with each),
-/// then what it added measured against `pool` and the game compared with `before`.
+/// then what it added measured against `pool` and the game compared with `before`. `filter`: the
+/// filter's state when its own cost was already paid on this copy (a color's probe, below).
+#[allow(clippy::too_many_arguments)]
 fn probe_rest(
     before: &Game,
     mut h: Game,
@@ -760,6 +763,7 @@ fn probe_rest(
     who: PlayerId,
     source: Option<ObjectId>,
     depth: u8,
+    filter: Option<(bool, u32)>,
 ) -> (Vec<usize>, Option<u32>, bool) {
     let mut colors: Option<Vec<usize>> = None;
     // 605.3a: a filter, whose own cost asks for mana: whether that cost has a price (anything but {T}:
@@ -768,7 +772,7 @@ fn probe_rest(
     // other sources, to see what the filter adds. (Read as "any color, any amount", a "{1}, {T}: Add
     // {W}{U}" artifact made every Hall's-condition bound pass: 2,926 positions to find that {4}{G}{G}
     // had one {G} source auto-pay may use, 2026-12-02.)
-    let mut filter: Option<(bool, u32)> = None;
+    let mut filter = filter;
     let mut depth_seen = outer;
     let mut known: Vec<(usize, Produces)> = Vec::new();
     for _ in 0..40 {
@@ -817,9 +821,12 @@ fn probe_rest(
         // "Choose a color" as it resolves (Nyx Lotus, Nykthos): what it makes may depend on the color
         // (the devotion to it), so each is tried: the colors that make something, at the most any
         // makes. (Taken as the payment's own question, the probe stopped there and saw nothing:
-        // Nyx Lotus was never used.)
+        // Nyx Lotus was never used.) Also after a filter's own cost (605.3a: "{2}, {T}: Choose a color"),
+        // the filter's spend carried into each color's probe: read as "any color, any amount", it made
+        // every Hall's-condition bound pass and every owed color look made, and a {3}{R}{R} plan
+        // searched 1,976 positions (2026-12-03).
         if let DecisionKind::ChooseNumber { reason: Reason::ChooseColor, .. } = q.kind {
-            if depth > 1 || filter.is_some() {
+            if depth > 1 {
                 return ((0..6).collect(), None, filter.is_some_and(|(p, _)| p));
             }
             let mut legal = Vec::new();
@@ -831,7 +838,7 @@ fn probe_rest(
                 if k.respond(q.id, a).is_err() {
                     continue;
                 }
-                let (m, n, s) = probe_rest(before, k, outer, pool, who, source, depth + 1);
+                let (m, n, s) = probe_rest(before, k, outer, pool, who, source, depth + 1, filter);
                 for c in m {
                     if !made.contains(&c) {
                         made.push(c);
