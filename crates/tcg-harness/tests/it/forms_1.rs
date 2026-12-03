@@ -1102,6 +1102,64 @@ fn attack_tax_adds_up_per_creature_and_player() {
     assert_eq!((d.game.life(P1), d.game.life(P2)), (18, 18));
 }
 
+const COUNTED_TAX: &str = r#"(card "Test Bear" (cost {1}{G}) (types creature) (pt 2 2))
+(card "Test Grow" (cost {0}) (types sorcery)
+  (spell (target t (permanents creature)) (put-counters t +1/+1 2)))
+(card "Test Counted Tax" (cost {0}) (types enchantment)
+  (static (affect (permanents (and creature (counters any >= 1)))
+    (attack-tax you (cost (mana-x (counters it any)))))))"#;
+
+/// `attack-tax` of `(mana-x Q)`, Q read for the attacker (`it`): a creature with two counters
+/// attacking the tax's player costs {2}, paid with mana, nothing else.
+/// CR: 508.1h, 508.1i, 508.1j
+#[test]
+fn attack_tax_of_a_computed_amount_is_mana() {
+    let lands = ["Test Bear", "Forest", "Forest", "Forest"];
+    let mut d =
+        game(COUNTED_TAX, vec![side(&lands, &["Test Grow"]), side(&["Test Counted Tax"], &[]), Spec::default()]);
+    let b = named(&d, "Test Bear").unwrap();
+    cast(&mut d, P0, "Test Grow", &[obj(b)]);
+    to_attackers(&mut d);
+    d.answer(at(b, P1));
+    if declaring(&d) {
+        done(&mut d);
+    }
+    assert_eq!(d.game.paying(), Some((2, [0; 5])), "{{X}}: X is the attacker's two counters");
+    d.pay(vec![]);
+    let v = d.game.view(Audience::Omniscient);
+    let tapped = v.battlefield.iter().filter(|o| o.tapped && controlled(&d, P0, "Forest").contains(&o.id)).count();
+    assert_eq!(tapped, 2, "two of the three Forests");
+    end_combat(&mut d);
+    assert_eq!(d.game.life(P1), 16);
+}
+
+/// Unable to pay the tax, the creature can't attack the tax's player: the payment offers only to
+/// cancel (no part to answer), and the declaration is made again; it may attack another player.
+/// CR: 508.1, 508.1h, 508.1j, 118.3
+#[test]
+fn attack_tax_unpaid_attacks_another_player() {
+    let mut d = game(
+        COUNTED_TAX,
+        vec![side(&["Test Bear"], &["Test Grow"]), side(&["Test Counted Tax"], &[]), Spec::default()],
+    );
+    let b = named(&d, "Test Bear").unwrap();
+    cast(&mut d, P0, "Test Grow", &[obj(b)]);
+    to_attackers(&mut d);
+    d.answer(at(b, P1));
+    if declaring(&d) {
+        done(&mut d);
+    }
+    assert_eq!(legal(&d), vec![Response::Cancel], "no mana, and nothing else to pay");
+    d.answer(Response::Cancel);
+    assert!(declaring(&d), "the declaration is made again");
+    d.answer(at(b, P2));
+    if declaring(&d) {
+        done(&mut d);
+    }
+    end_combat(&mut d);
+    assert_eq!((d.game.life(P1), d.game.life(P2)), (20, 16));
+}
+
 /// `cant-attack :unless`: judged for each defending player, their planeswalkers included.
 /// CR: 508.1c
 #[test]
@@ -1594,6 +1652,48 @@ fn unpreventable_damage_keeps_the_shield() {
     d.pass_until(|g| g.turn_number() == 3 && g.step() == Some(Step::PrecombatMain) && at_priority(g));
     cast(&mut d, P0, "Test Grey", &[]);
     assert_eq!(damage_on(&d, "Test Holy"), 0, "the shield wasn't reduced");
+}
+
+const FAITH: &str = r#"(card "Test Wall" (cost {0}) (types creature) (pt 1 4))
+(card "Test Faith" (cost {0}) (types instant)
+  (spell (target t (permanents creature))
+    (effect (:next-time :this-turn)
+      (prevent (dealt-damage :to-object (_ (is t))) :amount 3 :then (put-counters t +1/+1 prevented)))))
+(card "Test Ward" (cost {0}) (types instant)
+  (spell (target t (permanents creature))
+    (effect (:next-time :this-turn) (prevent (dealt-damage :to-object (_ (is t))) :amount 3))))
+(card "Test Five" (cost {0}) (types instant) (spell (target t (permanents creature)) (damage this 5 t)))
+(card "Test One" (cost {0}) (types instant) (spell (target t (permanents creature)) (damage this 1 t)))"#;
+
+fn faith(season: bool, spells: &[&str]) -> (Driver, ObjectId) {
+    let bf: &[&str] = if season { &["Test Wall", "Doubling Season"] } else { &["Test Wall"] };
+    let mut d = game(FAITH, vec![side(bf, spells), Spec::default(), Spec::default()]);
+    let w = named(&d, "Test Wall").unwrap();
+    for s in spells {
+        cast(&mut d, P0, s, &[obj(w)]);
+    }
+    (d, w)
+}
+
+fn counters_on(d: &Driver, o: ObjectId) -> u32 {
+    let v = d.game.view(Audience::Omniscient);
+    v.battlefield.iter().find(|x| x.id == o).unwrap().counters.iter().map(|c| c.1).sum()
+}
+
+/// A shield of 3 for a target creature, with an additional effect: of 5 damage it prevents 3 and 2 are
+/// dealt, and a +1/+1 counter is put for each 1 prevented (doubled by Doubling Season); used up, it
+/// prevents nothing more. Without the additional effect, the same 3.
+/// CR: 615.1, 615.5, 615.7, 614.1
+#[test]
+fn shield_with_an_amount_and_an_additional_effect() {
+    let (d, w) = faith(false, &["Test Ward", "Test Five"]);
+    assert_eq!(damage_on(&d, "Test Wall"), 2, "3 of 5 prevented");
+    assert_eq!(counters_on(&d, w), 0);
+    let (d, w) = faith(false, &["Test Faith", "Test Five", "Test One"]);
+    assert_eq!((damage_on(&d, "Test Wall"), counters_on(&d, w)), (3, 3), "3 prevented, 3 counters; then 1 dealt");
+    let (d, w) = faith(true, &["Test Faith", "Test Five"]);
+    assert_eq!((damage_on(&d, "Test Wall"), counters_on(&d, w)), (2, 6), "the counters doubled");
+    assert_eq!(pt(&d, w), (7, 10));
 }
 
 const CAST: &str = r#"(card "Test Quick" (cost {0}) (types instant) (spell (gain-life you 1)))

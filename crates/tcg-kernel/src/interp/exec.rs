@@ -692,40 +692,11 @@ impl Game {
             unreachable!("pay statement")
         };
         let mut cost = cost.clone();
-        // Generic mana chosen during resolution ({X}): its amount is fixed now.
+        // Generic mana chosen during resolution ({X}) and a mana cost given by an expression (a
+        // keyword's cost parameter, 702.21a ward {N}): fixed now, from this program's bindings
+        // (the payment has none of its own).
         let env = f.env.clone();
-        let extra: u32 = cost
-            .parts
-            .iter()
-            .map(|p| match p {
-                tcg_ir::CostPart::GenericMana(e) => self.eval(f.ctx, &env, e).int().max(0) as u32,
-                _ => 0,
-            })
-            .sum();
-        cost.parts.retain(|p| !matches!(p, tcg_ir::CostPart::GenericMana(_)));
-        if extra > 0 {
-            let mut m = cost.mana.unwrap_or_default();
-            m.generic += extra;
-            cost.mana = Some(m);
-        }
-        // A mana cost given by an expression (a keyword's cost parameter, 702.21a ward {N}):
-        // fixed now, from this program's bindings (the payment has none of its own).
-        let mut given = tcg_ir::ManaCost::default();
-        let mut any = false;
-        cost.parts.retain(|p| match p {
-            tcg_ir::CostPart::Mana(e) => match self.eval(f.ctx, &env, e) {
-                Value::Mana(c) => {
-                    given.add(&c);
-                    any = true;
-                    false
-                }
-                _ => true,
-            },
-            _ => true,
-        });
-        if any {
-            cost.mana.get_or_insert_with(Default::default).add(&given);
-        }
+        self.fix_computed_mana(f.ctx, &env, &mut cost);
         // A whole cost given by an expression (a keyword's cost parameter, 702.21a ward—[cost]):
         // its parts, written from the payer's point of view (`you` is the player paying).
         let mut ctx = f.ctx;

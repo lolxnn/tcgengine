@@ -38,6 +38,56 @@ impl Game {
             .unwrap_or(0)
     }
 
+    /// 601.2f, 508.1h, 118.12: a cost's computed amounts are fixed as its total cost is
+    /// determined, read in the context of the effect that imposes them (`ctx`, `env`): generic
+    /// mana of a computed amount ({X} "where X is …") and a mana cost given by an expression join
+    /// the mana; a computed amount of life or energy becomes that number. A mana cost that can't
+    /// be read yet (it depends on another part of the same cost) stays a part, for `step_pay`.
+    pub(crate) fn fix_computed_mana(&self, ctx: Ctx, env: &[Value], cost: &mut Cost) {
+        let mut added = tcg_ir::ManaCost::default();
+        let mut any = false;
+        let amount = |g: &Self, e: &tcg_ir::Expr| g.eval(ctx, env, e).int().clamp(0, i64::from(u32::MAX)) as u32;
+        let mut parts = Vec::with_capacity(cost.parts.len());
+        for p in core::mem::take(&mut cost.parts) {
+            match p {
+                // (An amount of 0 adds no mana cost: {0} is no cost to pay.)
+                CostPart::GenericMana(e) => {
+                    let n = amount(self, &e);
+                    added.generic += n;
+                    any |= n > 0;
+                }
+                CostPart::Mana(e) => match self.eval(ctx, env, &e) {
+                    Value::Mana(c) => {
+                        added.add(&c);
+                        any = true;
+                    }
+                    _ => parts.push(CostPart::Mana(e)),
+                },
+                _ => parts.push(p),
+            }
+        }
+        cost.parts = parts;
+        if any {
+            cost.mana.get_or_insert_with(Default::default).add(&added);
+        }
+    }
+
+    /// 508.1h, 509.1d: an effect's cost whose amounts are read in that effect's own context,
+    /// locked in for a payment made in another one (the total cost to attack): `fix_computed_mana`,
+    /// and life and energy amounts become numbers.
+    pub(crate) fn lock_cost(&self, ctx: Ctx, env: &[Value], mut cost: Cost) -> Cost {
+        self.fix_computed_mana(ctx, env, &mut cost);
+        for p in cost.parts.iter_mut() {
+            let n = |e: &tcg_ir::Expr| self.eval(ctx, env, e).int().clamp(0, i64::from(u32::MAX));
+            match p {
+                CostPart::PayLifeExpr(e) => *p = CostPart::PayLife(n(e) as u32),
+                CostPart::PayEnergy(e) => *e = tcg_ir::Expr::Int(n(e)),
+                _ => {}
+            }
+        }
+        cost
+    }
+
     pub(super) fn finish_pay(&mut self, f: &PayFrame, paid: bool) -> Next {
         if f.own_scope {
             if paid {
@@ -286,8 +336,18 @@ impl Game {
     }
 
     pub(super) fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
-        // A pending mana part is added to the mana owed, not paid as a part.
-        if matches!(part, CostPart::Mana(_)) {
+        // A pending mana part is added to the mana owed, not paid as a part; the parts fixed
+        // before a payment begins (601.2b, 601.2f: computed generic mana, "exile X", a choice of
+        // costs, a whole cost given by an expression) aren't paid as parts either: offered, the
+        // answer would have no way to pay them.
+        if matches!(
+            part,
+            CostPart::Mana(_)
+                | CostPart::GenericMana(_)
+                | CostPart::ExileX { .. }
+                | CostPart::OneOf(_)
+                | CostPart::Given(_)
+        ) {
             return false;
         }
         // 107.4f, 119.4: paying a Phyrexian symbol as a part is paying 2 life (its mana is
@@ -326,7 +386,8 @@ impl Game {
         }
         // A mana cost that depends on what another part chose ("pay its mana cost"): added to
         // the mana owed once it can be read (the bindings are the spell's or ability's).
-        if f.parts.iter().any(|(_, p)| matches!(p, CostPart::Mana(_))) {
+        // (Computed generic mana still a part, read in the payment's own context, joins it too.)
+        if f.parts.iter().any(|(_, p)| matches!(p, CostPart::Mana(_) | CostPart::GenericMana(_))) {
             if let Some(o) = f.object
                 && let Some(d) = self.state.stack_data(o)
             {
@@ -337,6 +398,11 @@ impl Game {
             let mut added = tcg_ir::ManaCost::default();
             let mut any = false;
             f.parts.retain(|(_, p)| match p {
+                CostPart::GenericMana(e) => {
+                    added.generic += self.eval(ctx, &env, e).int().clamp(0, i64::from(u32::MAX)) as u32;
+                    any = true;
+                    false
+                }
                 CostPart::Mana(e) => match self.eval(ctx, &env, e) {
                     Value::Mana(c) => {
                         added.add(&c);
@@ -453,7 +519,11 @@ impl Game {
                         .collect(),
                     *count,
                 ),
-                _ => unreachable!("choosing for a non-choice part"),
+                // (`handle_pay` chooses only for the parts above.)
+                _ => {
+                    f.choosing = None;
+                    return Next::Keep(Frame::Pay(f));
+                }
             };
             let left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
             let remaining = count - chosen.len() as u32;
@@ -487,14 +557,19 @@ impl Game {
                 let player = f.player;
                 Next::Call(Frame::Pay(f), Frame::ManaAbility { player, source, ability, stage: 0 })
             }
-            // Ending a tap-power choice whose power is enough (702.122a "any number").
-            Response::Done if f.choosing.is_some() => {
-                let (i, chosen) = f.choosing.take().expect("choosing");
-                let Some(CostPart::TapPower { bind, .. }) = f.parts.iter().find(|(j, _)| *j == i).map(|p| p.1.clone())
-                else {
-                    unreachable!("Done while choosing")
-                };
-                self.finish_tap_power(f, i, bind, chosen)
+            // Ending a tap-power choice whose power is enough (702.122a "any number"). (Done
+            // during the mana abilities ends those, even while a part's choice is under way: a
+            // mana cost read from what that choice took.)
+            Response::Done if f.choosing.is_some() && !f.abilities_phase => {
+                let (i, chosen) = f.choosing.clone().expect("choosing");
+                match f.parts.iter().find(|(j, _)| *j == i).map(|p| p.1.clone()) {
+                    Some(CostPart::TapPower { bind, .. }) => {
+                        f.choosing = None;
+                        self.finish_tap_power(f, i, bind, chosen)
+                    }
+                    // (Not offered: the choice goes on.)
+                    _ => Next::Keep(Frame::Pay(f)),
+                }
             }
             Response::Done => {
                 f.abilities_phase = false;
@@ -693,10 +768,24 @@ impl Game {
                             propose(Cause::Cost, vec![Event::RemoveCounters { object, kind, amount: n }]),
                         )
                     }
-                    _ => {
+                    // The parts paid by choosing objects, one at a time.
+                    CostPart::Sacrifice { .. }
+                    | CostPart::Discard { .. }
+                    | CostPart::ExileFrom { .. }
+                    | CostPart::ReturnToHand { .. }
+                    | CostPart::TapUntapped { .. }
+                    | CostPart::TapPower { .. }
+                    | CostPart::RemoveFrom { .. } => {
                         f.choosing = Some((i, Vec::new()));
                         Next::Keep(Frame::Pay(f))
                     }
+                    // Not paid as a part (`part_payable` never offers it): nothing is paid, the
+                    // payment is asked for again.
+                    CostPart::Mana(_)
+                    | CostPart::GenericMana(_)
+                    | CostPart::ExileX { .. }
+                    | CostPart::OneOf(_)
+                    | CostPart::Given(_) => Next::Keep(Frame::Pay(f)),
                 }
             }
             // 118.3: the kind of the counter removed.
@@ -750,7 +839,8 @@ impl Game {
                     CostPart::Discard { bind, count, .. } => (bind, count, Zone::Graveyard, Cause::Discard),
                     CostPart::ExileFrom { bind, count, .. } => (bind, count, Zone::Exile, Cause::Exile),
                     CostPart::ReturnToHand { bind, count, .. } => (bind, count, Zone::Hand, Cause::Effect),
-                    _ => unreachable!(),
+                    // (`handle_pay` chooses only for the parts above: nothing is paid.)
+                    _ => return Next::Keep(Frame::Pay(f)),
                 };
                 if (chosen.len() as u32) < count {
                     f.choosing = Some((i, chosen));

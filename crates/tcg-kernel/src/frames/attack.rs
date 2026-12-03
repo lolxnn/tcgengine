@@ -48,7 +48,9 @@ impl Game {
         })
     }
 
-    /// 508.1h: the total cost to attack: each attacker's taxes for the player it attacks.
+    /// 508.1h: the total cost to attack: each attacker's taxes for the player it attacks, each
+    /// locked in as read by its own effect (`it` the attacker: "{X}, where X is the number of
+    /// counters on that creature"), since the payment is made in none of their contexts.
     pub(crate) fn attack_cost(&self, declared: &[(ObjectId, PlayerId)]) -> Option<tcg_ir::Cost> {
         let mut total = tcg_ir::Cost::default();
         let mut any = false;
@@ -59,6 +61,7 @@ impl Game {
                     continue;
                 }
                 any = true;
+                let cost = self.lock_cost(ctx, &env, cost);
                 if let Some(c) = cost.mana {
                     total.mana.get_or_insert_with(Default::default).add(&c);
                 }

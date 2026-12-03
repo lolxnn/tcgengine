@@ -167,7 +167,10 @@ const REVIEW_CARDS: &str = r#"
 (card "Test One" (cost {G}) (types artifact))
 (card "Test GS" (cost {G}{S}) (types artifact))
 (card "Test UU" (cost {U}{U}) (types artifact))
-(card "Test SS" (cost {1}{S}{S}) (types artifact))"#;
+(card "Test SS" (cost {1}{S}{S}) (types artifact))
+(card "Test Divide" (types land) (activated (cost {1} (tap)) (add-mana you {R}{W})))
+(card "Test Tribal" (types land) (activated (cost (tap)) (add-mana you {R} :only (and spell creature))))
+(card "Test R2" (cost {2}{R}) (types artifact))"#;
 
 fn review_scenario(mine: Vec<&'static str>, hand: Vec<&'static str>) -> tcg_harness::Driver {
     let root = tcg_harness::repo_root();
@@ -359,6 +362,37 @@ fn fixed_mixed_mana_is_its_units() {
             assert!(auto_paid(&d, "Test UU").1);
         }
     }
+}
+
+/// A filter ("{1}, {T}: Add {R}{W}") nets one mana: its {1} is paid from another source. With one
+/// Wastes the two make {R}{W}, and {2}{R} isn't offered; with a second Wastes it is, and auto-pay
+/// pays it. Mana that may pay only for creature spells (106.6), floating or from an untapped land,
+/// pays neither the spell nor the filter's {1} (an ability's cost, not a creature spell): with it
+/// and one Wastes, {2}{R} isn't offered either (it was: the auto-pay audit's Big Score, seed 0).
+/// CR: 106.6, 601.2g, 605.3a
+#[test]
+fn a_filter_nets_what_it_makes_less_its_cost() {
+    let offered = |d: &tcg_harness::Driver| {
+        let o = d.find(tcg_harness::P0, "Test R2", false);
+        let mut legal = Vec::new();
+        d.game.legal(&mut legal);
+        legal.contains(&Response::Cast(o))
+    };
+    let d = review_scenario(vec!["Test Divide", "Wastes"], vec!["Test R2"]);
+    assert!(!offered(&d), "one Wastes and the filter make two");
+    let d = review_scenario(vec!["Test Divide", "Wastes", "Wastes"], vec!["Test R2"]);
+    assert!(offered(&d), "two Wastes and the filter make three");
+    assert!(castable(&d, "Test R2"));
+    assert!(auto_paid(&d, "Test R2").1, "auto-paid: {:?}", auto_paid(&d, "Test R2"));
+    let mut d = review_scenario(vec!["Test Divide", "Wastes", "Test Tribal"], vec!["Test R2"]);
+    assert!(!offered(&d), "an untapped land whose mana pays only creature spells");
+    let tribal = d.find(tcg_harness::P0, "Test Tribal", true);
+    let mut legal = Vec::new();
+    d.game.legal(&mut legal);
+    let tap = legal.iter().find(|r| matches!(r, Response::ActivateMana { source, .. } if *source == tribal)).cloned();
+    let id = d.game.pending().unwrap().id;
+    d.game.respond(id, tap.expect("the land at priority")).unwrap();
+    assert!(!offered(&d), "its mana floating");
 }
 
 /// Paid by hand in the worst order, {G}{S} still completes: the Snow-Covered Forest's green spent

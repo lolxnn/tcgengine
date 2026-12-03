@@ -298,6 +298,31 @@ impl Game {
         }
     }
 
+    /// 106.6, 605.3a: the sources of `p`'s mana abilities whose own cost asks for mana (filters): what
+    /// a filter's cost is paid for is that source (the payment's subject, `step_mana_ability`).
+    pub(super) fn filter_sources(&self, p: PlayerId) -> Vec<ObjectId> {
+        let mut out: Vec<ObjectId> = self
+            .mana_abilities(p)
+            .into_iter()
+            .filter(|&(o, a)| self.mana_ability_cost(o, a).mana.is_some_and(|m| m.mana_value() > 0))
+            .map(|(o, _)| o)
+            .collect();
+        out.dedup();
+        out
+    }
+
+    /// 106.6: whether mana with this spending restriction (read from `this` and `you`, its source and
+    /// controller) may pay the cost of one of these filters.
+    pub(super) fn may_pay_a_filter(
+        &self,
+        filters: &[ObjectId],
+        this: ObjectId,
+        you: PlayerId,
+        only: &tcg_ir::Pred,
+    ) -> bool {
+        filters.iter().any(|&f| self.matches(Ctx { this, you, it: None }, &[], f, only))
+    }
+
     /// 106.7: the types of mana these permanents could produce, W U B R G C as bits (`colors`: without
     /// colorless): what their abilities would add if they resolved now, whatever they cost.
     pub(crate) fn could_produce(&self, of: &[ObjectId], colors: bool) -> u8 {
@@ -882,8 +907,16 @@ impl Game {
                 units.push(unit_mask(u));
             }
         }
-        // 106.6: mana (or a source of it) that can't pay for this, but could for a filter's cost.
-        let mut elsewhere = self.state.player(p).mana.iter().any(|u| u.only.is_some());
+        // 106.6: mana (or a source of it) that can't pay for this, but could for a filter's cost: its
+        // restriction admits one of the filters (mana for creature spells pays no land's {1}).
+        let filters = core::cell::OnceCell::new();
+        let filters = || filters.get_or_init(|| self.filter_sources(p)).as_slice();
+        let mut elsewhere = self
+            .state
+            .player(p)
+            .mana
+            .iter()
+            .any(|u| u.only.as_ref().is_some_and(|r| self.may_pay_a_filter(filters(), r.this, r.you, &r.only)));
         // A source's {T} abilities share one tap: they're one supply (the union of their
         // colors). An ability that also costs mana (a filter, "{1}, {T}: Add one mana of any
         // color") is an alternative use of the tap whose mana cost joins the demand.
@@ -919,7 +952,7 @@ impl Game {
                 && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &only)
             {
                 // (Its mana may still pay for a filter.)
-                elsewhere = true;
+                elsewhere |= self.may_pay_a_filter(filters(), o, p, &only);
                 continue;
             }
             // "Add {C} for each charge counter on it", of what its cost sacrifices: not known before
@@ -1094,8 +1127,16 @@ impl Game {
     ) -> Option<bool> {
         let plenty = m.mana_value().max(1);
         let mut tapped: Vec<Tapped> = Vec::new();
-        let mut only: Vec<u8> =
-            self.state.player(p).mana.iter().filter(|u| u.only.is_some()).map(|u| 1u8 << u.color).collect();
+        // 106.6: restricted mana counts toward a filter's cost only when its restriction admits one.
+        let filters = self.filter_sources(p);
+        let mut only: Vec<u8> = self
+            .state
+            .player(p)
+            .mana
+            .iter()
+            .filter(|u| u.only.as_ref().is_some_and(|r| self.may_pay_a_filter(&filters, r.this, r.you, &r.only)))
+            .map(|u| 1u8 << u.color)
+            .collect();
         for (o, a) in self.mana_abilities(p) {
             let (mask, n) = self.produces(o, a);
             if n == 0 && self.identity_only(o, a) {
@@ -1109,6 +1150,10 @@ impl Game {
             if let Some(r) = self.restricted_producer(o, a)
                 && !self.matches(Ctx { this: o, you: p, it: None }, &[], ctx.this, &r)
             {
+                // Mana that pays neither this nor any filter's cost: none of the supply.
+                if !self.may_pay_a_filter(&filters, o, p, &r) {
+                    continue;
+                }
                 // Another use of the source's tap when it taps (Eldrazi Temple's {C}{C} or its {C}).
                 if taps && cost.mana.is_none() {
                     let i = tap_slot(&mut tapped, o);
