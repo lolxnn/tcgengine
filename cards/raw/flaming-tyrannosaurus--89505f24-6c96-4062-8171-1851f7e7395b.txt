@@ -1,0 +1,11 @@
+name: Flaming Tyrannosaurus
+oracle_id: 89505f24-6c96-4062-8171-1851f7e7395b
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dinosaur
+power/toughness: 5/5
+oracle_text:
+  Menace
+  Paradox — Whenever you cast a spell from anywhere other than your hand, this creature deals 3 damage to any target. Then put a +1/+1 counter on this creature.
+  When this creature dies, it deals damage equal to its power to each opponent.
+keywords: Menace, Paradox

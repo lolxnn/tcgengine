@@ -1,0 +1,5 @@
+name: Ecological Appreciation
+oracle_id: 0635ab65-fc1a-4e43-9e11-3a1ad3093830
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): If you find and reveal three cards, two of them will still be shuffled into your library. If you find and reveal one or two cards, no creatures will be put onto the battlefield.

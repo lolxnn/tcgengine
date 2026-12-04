@@ -1,0 +1,22 @@
+(card "Kaya, Orzhov Usurper"
+  (oracle-id "7dd4a1a1-d5f4-4ac7-a9f6-34af411f070b")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kaya)
+  (loyalty 3)
+  ; +1: Exile up to two target cards from a single graveyard. You gain 2 life if at least one creature card was exiled this way.
+  (loyalty-ability +1
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (as e (exile ts))
+    (if (exists (objects exile (and (is e) creature))) (gain-life you 2)))
+  ; −1: Exile target nonland permanent with mana value 1 or less.
+  (loyalty-ability -1
+    (target t (permanents (and (not land) (mana-value <= 1))))
+    (exile t))
+  ; −5: Kaya deals damage to target player equal to the number of cards that player owns in exile and you gain that much life.
+  (loyalty-ability -5
+    (target p (players))
+    (let n (count (objects exile (owned-by p))))
+    (damage this n p)
+    (gain-life you n)))

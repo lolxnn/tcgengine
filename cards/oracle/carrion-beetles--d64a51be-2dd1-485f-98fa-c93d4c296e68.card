@@ -1,0 +1,10 @@
+(card "Carrion Beetles"
+  (oracle-id "d64a51be-2dd1-485f-98fa-c93d4c296e68")
+  (cost {B})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; {2}{B}, {T}: Exile up to three target cards from a single graveyard.
+  (activated (cost {2}{B} (tap))
+    (target ts (objects graveyard any) :up-to 3 :same (owner-of it))
+    (exile ts)))

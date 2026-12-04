@@ -1,0 +1,12 @@
+(card "Seasons Past"
+  (oracle-id "c46738a4-e0d4-41dc-a20d-4800f00cea62")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; Return any number of cards with different mana values from your graveyard to your hand. Put Seasons Past on the bottom of its owner's library.
+  (spell
+    (choose cs (cards-in you graveyard)
+      :by you
+      :up-to (count (cards-in you graveyard))
+      :distinct (mana-value it))
+    (move cs :to hand)
+    (move this :to library :position bottom)))

@@ -1,0 +1,14 @@
+(card "Bard, King of Dale"
+  (oracle-id "d05db2c1-a19a-4803-8e8a-fa2f9b798181")
+  (cost {4}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble archer)
+  (pt 3 5)
+  ; Reach, vigilance
+  (keyword reach)
+  (keyword vigilance)
+  ; If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.
+  (static (replace (draws p you :except-first-in-draw-step) (instead (draw p 2))))
+  ; If one or more tokens would be created under your control, twice that many of those tokens are created instead.
+  (static (replace (tokens-created you :amount n) (modify (amount (* 2 n))))))

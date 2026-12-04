@@ -1,0 +1,9 @@
+name: Rip, Spawn Hunter
+oracle_id: c027f369-e445-46a8-94ad-93396321295a
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Human Survivor
+power/toughness: 4/4
+oracle_text:
+  Survival — At the beginning of your second main phase, if Rip is tapped, reveal the top X cards of your library, where X is its power. Put any number of creature and/or Vehicle cards with different powers from among them into your hand. Put the rest on the bottom of your library in a random order.
+keywords: Survival

@@ -1,0 +1,14 @@
+(card "The Thirteenth Doctor"
+  (oracle-id "3778e06c-62c7-4b8f-90ff-b2fc2d2e213c")
+  (cost {1}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes time-lord doctor)
+  (pt 2 2)
+  ; Paradox — Whenever you cast a spell from anywhere other than your hand, put a +1/+1 counter on target creature.
+  (triggered (casts _ any :by you :from (not hand))
+    (target t (permanents creature))
+    (put-counters t +1/+1 1))
+  ; Team TARDIS — At the beginning of your end step, untap each creature you control with a counter on it.
+  (triggered (step-begins end :of you)
+    (untap (permanents (and creature (controlled-by you) (counters any >= 1))))))

@@ -55,7 +55,10 @@ per round. R1: 28 prelude keywords (`2f655730`); R2: expressions over recorded s
 2026-12-04** (`docs/reports/2026-12-04-batch-7.md`): the 432 cards R1 and R2 unlocked; 398 written, 34 blocked
 (17 new rows); 15 wrong found and fixed or blocked before commit (over the stop rule again: conversion batches
 pause for the owner's call); engine fix for casualty's cost (`af2826e4`). **The top 5,000 is 85.8% playable**
-(4,279 of 4,989, same measure) |
+(4,279 of 4,989, same measure). R3 (clusters D, H, K): `:distinct`/`:same`/`:different-names` on choices and
+targets, `cant-cast … :more-than N`, 205.4e in the kernel, batch triggers binding `:objects`/`:players`, zone
+sets on `:from`/`:to`, `:except-first-in-draw-step`; 99 cards, 10 rows retired; deferred items for the owner's
+sheet. **The top 5,000 is 86.6% playable** (4,319 of 4,989) |
 
 ## Starting a session on this plan
 

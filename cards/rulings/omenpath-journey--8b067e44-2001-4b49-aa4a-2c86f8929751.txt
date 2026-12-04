@@ -1,0 +1,6 @@
+name: Omenpath Journey
+oracle_id: 8b067e44-2001-4b49-aa4a-2c86f8929751
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): While in your library, a double-faced card has only the name of its front face. It’s not possible to reveal two of the same double-faced card this way.
+- 2024-04-12 (wotc): You may search your library for only one land card and exile it, if you like.

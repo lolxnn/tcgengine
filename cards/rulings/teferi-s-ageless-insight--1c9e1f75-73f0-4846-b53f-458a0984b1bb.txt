@@ -1,0 +1,7 @@
+name: Teferi's Ageless Insight
+oracle_id: 1c9e1f75-73f0-4846-b53f-458a0984b1bb
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Because Teferi's Ageless Insight is legendary, it's unlikely that one player will control two. However, if that happens, each card that player would draw after the first will result in four cards being drawn. If they control three, they draw eight cards, and so on.
+- 2020-06-23 (wotc): If a spell or ability causes you to put a card into your hand without specifically using the word "draw," it's not a card drawn.
+- 2020-06-23 (wotc): If two or more replacement effects would apply to a card-drawing event, the player drawing the card chooses the order in which to apply them.

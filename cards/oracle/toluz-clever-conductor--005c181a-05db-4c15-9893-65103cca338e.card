@@ -1,0 +1,14 @@
+(card "Toluz, Clever Conductor"
+  (oracle-id "005c181a-05db-4c15-9893-65103cca338e")
+  (cost {W/U}{U}{U/B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 1)
+  ; When Toluz enters, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)
+  (triggered (enters _ (is this)) (connive this 1))
+  ; Whenever you discard one or more cards, exile them from your graveyard.
+  (triggered (one-or-more (discarded _ (owned-by you)) :objects cs)
+    (exile-linked (cards-in you graveyard (is cs))))
+  ; When Toluz dies, put the cards exiled with it into their owner's hand.
+  (triggered (dies _ (is this)) (move (linked) :to hand)))

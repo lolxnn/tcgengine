@@ -1,0 +1,17 @@
+(card "Xyris, the Writhing Storm"
+  (oracle-id "8687948c-456b-495b-9b31-f818c65624b6")
+  (cost {2}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake leviathan)
+  (pt 3 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever an opponent draws a card except the first one they draw in each of their draw steps, create a 1/1 green Snake creature token.
+  (triggered (draws (opponents) :except-first-in-draw-step)
+    (create-tokens 1 (token "Snake" (types creature) (subtypes snake) (colors green) (pt 1 1))))
+  ; Whenever Xyris deals combat damage to a player, you and that player each draw that many cards.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
+    (together
+      (draw you n)
+      (draw p n))))

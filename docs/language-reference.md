@@ -222,7 +222,7 @@ A static ability (604.1): its rules hold while the object is in the zone the abi
 
 `(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
 
-A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched, `:total` their amounts together. A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched, `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of them"): "put them onto the battlefield", "for each opponent dealt damage" (those of the bound player or object with `:each-player`, `:each-object`). A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
 
 ## Rules of a static ability or an effect
 
@@ -318,9 +318,9 @@ Run the statement and bind its result to NAME. A verb or a `together`: the objec
 
 ### `choose`
 
-`(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])`
+`(choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:distinct EXPR] [:same EXPR] [:different-names] [:hidden] [:in-order])`
 
-The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`).
+The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order chosen matters, for cards put on a library (401.4). `:hidden`: the choice is made out of the other players' sight (a hand, a library); it is a hint for hosts, recorded and not read by the engine, since hidden information is the page's job (`docs/architectures/multiplayer.md`). `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`). Relations among the chosen objects, each judged as an object is chosen against those chosen before it (601.2c), for a choice of several: `:distinct EXPR`, EXPR read on each object as `it` differs for any two ("with different mana values" is `:distinct (mana-value it)`); `:same EXPR`, it is the same for all ("from a single graveyard" is `:same (owner-of it)`); `:different-names`, each has a name and no two have one in common (201.2b; a split card has two, 201.2a). With a relation, an exact count is as many as can be chosen; a search for cards related so states a quality (701.23b).
 
 ### `choose-card-name`
 
@@ -2066,9 +2066,9 @@ Objects: these creatures can't block (509.1b).
 
 ### `cant-cast`
 
-`(cant-cast [PRED])`
+`(cant-cast [PRED] [:more-than N])`
 
-Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted.
+Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted. `:more-than N`: "can't cast more than N [PRED] spells each turn": each of them can't once they have cast N spells matching PRED this turn, each judged as it was cast (608.2i); "each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells" is `(cant-cast (not artifact) :more-than 1)`.
 
 ### `cant-gain-life`
 
@@ -2482,9 +2482,9 @@ A creature matching PRED is declared as a blocker, bound as NAME: once each comb
 
 ### `casts`
 
-`(casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE] [:when COND])`
+`(casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE | (or ZONE…) | (not ZONE…)] [:when COND])`
 
-A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later; `:from`: only when it was cast from that zone (601.2a). Triggers only.
+A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later; `:from`: only when it was cast from that zone (601.2a), or one of a set: `(or ZONE…)` one of them, `(not ZONE…)` none of them, a hand in a set being the caster's own ("from anywhere other than your hand" is `(not hand)`: a card cast from another player's hand or from outside the game counts). Triggers only.
 
 ### `copies`
 
@@ -2542,9 +2542,9 @@ Written in a half of a Room: that half's door is unlocked, as the Room enters or
 
 ### `draws`
 
-`(draws [[NAME] PLAYERS] [:when COND])`
+`(draws [[NAME] PLAYERS] [:except-first-in-draw-step] [:when COND])`
 
-A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each draw that would happen (121.6).
+A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each draw that would happen (121.6). `:except-first-in-draw-step`: not the first card the player draws in their own draw step (504.1: that step's draw, or the first of an effect's if one came before it): "whenever an opponent draws a card except the first one they draw in each of their draw steps".
 
 ### `enters`
 
@@ -2584,9 +2584,9 @@ A player among PLAYERS (any player if left out) loses life: NAME is that player,
 
 ### `moves`
 
-`(moves NAME [PRED] [:from ZONE] [:to ZONE] [:resolves] [:when COND])`
+`(moves NAME [PRED] [:from ZONE | (or ZONE…)] [:to ZONE | (or ZONE…) | (not ZONE…)] [:resolves] [:when COND])`
 
-An object matching PRED changes zones (603.6), from and to the zones named (either left out: any zone); it is bound as NAME. Leaving the battlefield, NAME and PRED are the permanent as it last existed there (603.10a), and with no `:to` a permanent leaving the game with its owner matches too (603.6c); from any other zone they are the object it became in the new zone. `:resolves`: only a spell put there as the last step of its own resolution (608.2n). Under `replace`, NAME is the object that would move.
+An object matching PRED changes zones (603.6), from and to the zones named (either left out: any zone); it is bound as NAME. Leaving the battlefield, NAME and PRED are the permanent as it last existed there (603.10a), and with no `:to` a permanent leaving the game with its owner matches too (603.6c); from any other zone they are the object it became in the new zone. `:from (or ZONE…)`: from one of them ("from your library and/or your graveyard"), the battlefield not among them (603.10a: written alone). `:to (or ZONE…)`/`(not ZONE…)`: to one of them, or to none ("leave the battlefield without dying" is `:from battlefield :to (not graveyard)`, 700.4). `:resolves`: only a spell put there as the last step of its own resolution (608.2n). Under `replace`, NAME is the object that would move.
 
 ### `not-blocked`
 

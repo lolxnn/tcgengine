@@ -1,0 +1,22 @@
+(card "The Skullspore Nexus"
+  (oracle-id "ba26ff0a-e714-44f2-95cf-1a5a6088edf9")
+  (cost {6}{G}{G})
+  (supertypes legendary)
+  (types artifact)
+  ; This spell costs {X} less to cast, where X is the greatest power among creatures you control.
+  (static :zone stack
+    (cost-reduction (is this)
+      (max-over c (permanents (and creature (power > 0) (controlled-by you))) (power c))))
+  ; Whenever one or more nontoken creatures you control die, create a green Fungus Dinosaur creature token with base power and toughness each equal to the total power of those creatures.
+  ; (The creatures' power as they last existed on the battlefield: ruling.)
+  (triggered (one-or-more (dies _ (and creature (not token) (controlled-by you))) :objects cs)
+    (let n (sum-over d cs (power d)))
+    (create-tokens 1
+      (token "Fungus Dinosaur" (types creature) (subtypes fungus dinosaur) (colors green))
+      :pt (n n)))
+  ; {2}, {T}: Double target creature's power until end of turn.
+  ; (701.10b: +X/+0, X its power as the ability resolves.)
+  (activated (cost {2} (tap))
+    (target t (permanents creature))
+    (let p (power t))
+    (effect :end-of-turn (affect t (modify-pt p 0)))))

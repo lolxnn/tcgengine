@@ -1,0 +1,21 @@
+(card "Rinoa, Angel Wing"
+  (oracle-id "47b29cf9-8ef3-4b6a-a9a3-3ab822c5dea4")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rebel warlock)
+  (pt 2 4)
+  ; At the beginning of combat on your turn, creatures you control with flying get +1/+1 and gain vigilance until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (has flying)))
+        (modify-pt 1 1)
+        (add-ability (keyword vigilance)))))
+  ; Whenever one or more attacking creatures you control die, you may return one of them to the battlefield tapped under its owner's control with a flying counter on it. Do this only once each turn.
+  (triggered (one-or-more (dies _ (and creature attacking (controlled-by you))) :objects cs)
+    :do-once-each-turn
+    (may :by you
+      (choose c cs :by you)
+      (let card (new-object c))
+      (if (holds card (in-zone graveyard))
+        (move card :to battlefield :tapped :under (owner-of card) :with-counters flying 1)))))

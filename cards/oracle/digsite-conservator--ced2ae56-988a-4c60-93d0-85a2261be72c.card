@@ -1,0 +1,14 @@
+(card "Digsite Conservator"
+  (oracle-id "ced2ae56-988a-4c60-93d0-85a2261be72c")
+  (cost {2})
+  (types artifact creature)
+  (subtypes gnome)
+  (pt 2 1)
+  ; Sacrifice this creature: Exile up to four target cards from a single graveyard. Activate only as a sorcery.
+  (activated (cost (sacrifice _ (permanents (is this)))) :sorcery
+    (target ts (objects graveyard any) :up-to 4 :same (owner-of it))
+    (exile ts))
+  ; When this creature dies, you may pay {4}. If you do, discover 4. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+  (triggered (dies _ (is this))
+    (as paid (pay (cost {4}) :by you :optional))
+    (if paid (discover 4))))

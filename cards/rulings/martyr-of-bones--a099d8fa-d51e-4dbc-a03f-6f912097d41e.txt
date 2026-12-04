@@ -1,0 +1,7 @@
+name: Martyr of Bones
+oracle_id: a099d8fa-d51e-4dbc-a03f-6f912097d41e
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): A card that’s already revealed for another cost or because of an effect can be revealed to pay this cost.
+- 2006-07-15 (wotc): Each card that’s revealed to pay the cost remains revealed until the ability leaves the stack.
+- 2006-07-15 (wotc): If one of the cards that’s revealed to pay the cost leaves its owner’s hand before the ability resolves, it stops being revealed, but the value of X is not affected.

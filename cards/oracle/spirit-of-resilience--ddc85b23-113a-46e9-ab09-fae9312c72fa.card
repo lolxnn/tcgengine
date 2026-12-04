@@ -1,0 +1,12 @@
+(card "Spirit of Resilience"
+  (oracle-id "ddc85b23-113a-46e9-ab09-fae9312c72fa")
+  (cost {2}{R})
+  (types creature)
+  (subtypes spirit warrior)
+  (pt 2 2)
+  ; Whenever one or more cards leave your graveyard, put a +1/+1 counter on this creature, then you may have this creature become a copy of an artifact or creature card from among those cards until end of turn.
+  (triggered (one-or-more (moves _ (owned-by you) :from graveyard) :objects cs)
+    (put-counters this +1/+1 1)
+    (may :by you
+      (choose c (objects any (and (is cs) (or artifact creature))) :by you)
+      (effect :end-of-turn (affect this (copy-of c))))))

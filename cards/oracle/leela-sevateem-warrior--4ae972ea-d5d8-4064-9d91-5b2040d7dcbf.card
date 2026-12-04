@@ -1,0 +1,11 @@
+(card "Leela, Sevateem Warrior"
+  (oracle-id "4ae972ea-d5d8-4064-9d91-5b2040d7dcbf")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Whenever an opponent draws a card except the first one they draw in each of their draw steps, put a +1/+1 counter on Leela.
+  (triggered (draws (opponents) :except-first-in-draw-step) (put-counters this +1/+1 1))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

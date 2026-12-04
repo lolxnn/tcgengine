@@ -1,0 +1,10 @@
+name: Hullbreacher
+oracle_id: 2f533667-e29b-4bec-897a-e7a9eee08314
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Pirate
+power/toughness: 3/2
+oracle_text:
+  Flash
+  If an opponent would draw a card except the first one they draw in each of their draw steps, instead you create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure, Flash

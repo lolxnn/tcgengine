@@ -1,0 +1,6 @@
+name: Hullbreacher
+oracle_id: 2f533667-e29b-4bec-897a-e7a9eee08314
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If multiple replacement effects apply to the same card draw, the player drawing the card chooses the order in which to apply them.
+- 2020-11-10 (wotc): If you control multiple Hullbreachers while an opponent would draw a card except their first one in their draw step, you'll create only one Treasure.

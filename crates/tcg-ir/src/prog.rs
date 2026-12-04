@@ -818,6 +818,9 @@ pub enum Stmt {
         /// What the next statement does with the chosen objects ("discard two cards"), for the
         /// question's words; `None`: something else.
         purpose: Option<Purpose>,
+        /// 601.2c, 201.2b: relations every two of the chosen objects have ("with different names").
+        #[canon(added)]
+        among: Vec<Among>,
     },
     /// P chooses yes or no; the body runs on yes. Result: whether it ran.
     May {
@@ -1051,6 +1054,24 @@ pub struct Target {
     /// "Any number of target … with total mana value N or less": the targets' total stays at
     /// most N.
     pub total: Option<(TotalOf, Expr)>,
+    /// 601.2c, 201.2b: relations every two of the slot's targets have ("from a single graveyard",
+    /// "with different mana values"); rechecked on resolution (608.2b).
+    #[canon(added)]
+    pub among: Vec<Among>,
+}
+
+/// A relation among the objects of one choice or target slot, judged for every two of them as each
+/// is chosen (601.2c): one may be chosen only if it has it with each chosen before it.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
+pub enum Among {
+    /// The expression, read on each object (`it`), differs for any two ("with different mana
+    /// values", "with different powers").
+    Distinct(Expr),
+    /// The expression, read on each object (`it`), is the same for all ("from a single graveyard"
+    /// reads the owner; "with equal toughness").
+    Same(Expr),
+    /// 201.2b: "with different names": each has a name, and no two have a name in common.
+    DifferentNames,
 }
 
 /// What is done with objects chosen (the statement after a `choose`), for the question's words.
@@ -1097,6 +1118,9 @@ impl core::fmt::Debug for Target {
         }
         if let Some(w) = &self.whose {
             d.field("whose", w);
+        }
+        if !self.among.is_empty() {
+            d.field("among", &self.among);
         }
         d.finish()
     }
@@ -1443,6 +1467,12 @@ pub enum Mod {
     BlockRestriction(Pred),
     /// Players: can't cast spells matching.
     CantCast(Pred),
+    /// Players: can't cast more than `more_than` spells matching each turn (101.2, 601.3): not once
+    /// they have cast that many this turn, each judged as it was cast (608.2i).
+    CantCastMore {
+        pred: Pred,
+        more_than: u32,
+    },
     /// Objects or players: can't activate abilities (`non_mana`: mana abilities excepted).
     CantActivate {
         non_mana: bool,
@@ -1697,6 +1727,14 @@ pub struct TriggerOpts {
     /// `(one-or-more PATTERN :total N)`: N is bound to the amounts of the batch's matching events
     /// together (for `:each-player` and `:each-object`, those of the bound player or object).
     pub total: Option<Bind>,
+    /// `(one-or-more PATTERN :objects NAME)`: NAME is bound to the objects the pattern binds in the
+    /// batch's matching events, each once ("put them onto the battlefield", 603.2c).
+    #[canon(added)]
+    pub objects: Option<Bind>,
+    /// `(one-or-more PATTERN :players NAME)`: NAME is bound to the players the pattern binds in the
+    /// batch's matching events, each once ("for each opponent dealt damage", 603.2c).
+    #[canon(added)]
+    pub players: Option<Bind>,
 }
 
 // The derived text without `chapter` when it is unset, so `tcg ir` prints other cards as before (it
@@ -1728,6 +1766,12 @@ impl core::fmt::Debug for TriggerOpts {
         }
         if let Some(b) = &self.total {
             d.field("total", b);
+        }
+        if let Some(b) = &self.objects {
+            d.field("objects", b);
+        }
+        if let Some(b) = &self.players {
+            d.field("players", b);
         }
         d.finish()
     }
@@ -1772,6 +1816,9 @@ pub enum PatCause {
     /// "When the last [kind] counter is removed": the removal left none of that kind on the
     /// object (702.62a); on `counters-removed` patterns (`:last`).
     LastCounter,
+    /// 504.1: a draw that isn't the first card the player draws in their own draw step; on `draws`
+    /// patterns (`:except-first-in-draw-step`).
+    NotFirstInDrawStep,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.
@@ -1811,6 +1858,21 @@ pub struct EventPattern {
     /// never again (unlike a trigger's intervening "if", 603.4). Triggers only.
     #[canon(added)]
     pub when: Option<alloc::boxed::Box<Expr>>,
+    /// `:from (or Z…)`, `:from (not Z…)`: the zone it came from is one of these, or none of them
+    /// (`from` is then `None`). On `casts`, a hand is the caster's own (601.2a).
+    #[canon(added)]
+    pub from_set: Option<alloc::boxed::Box<ZoneSet>>,
+    /// `:to (or Z…)`, `:to (not Z…)` on a zone change: the zone it went to (`to` is then `None`).
+    /// "Leaves the battlefield without dying" is `:from battlefield :to (not graveyard)` (700.4).
+    #[canon(added)]
+    pub to_set: Option<alloc::boxed::Box<ZoneSet>>,
+}
+
+/// A set of zones an event pattern's `:from` or `:to` names.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
+pub enum ZoneSet {
+    AnyOf(Vec<ZoneName>),
+    NoneOf(Vec<ZoneName>),
 }
 
 impl EventPattern {
@@ -1836,6 +1898,8 @@ impl EventPattern {
             state: None,
             by: None,
             when: None,
+            from_set: None,
+            to_set: None,
         }
     }
 }

@@ -1,0 +1,9 @@
+name: Arashin Sunshield
+oracle_id: 1175d482-d8a2-467f-bc50-2f4b241966bb
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Warrior
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, exile up to two target cards from a single graveyard.
+  {W}, {T}: Tap target creature.

@@ -1,0 +1,9 @@
+(card "Eerie Ultimatum"
+  (oracle-id "5674f6ae-ed5d-441e-a534-b5dd415165fd")
+  (cost {W}{W}{B}{B}{B}{G}{G})
+  (types sorcery)
+  ; Return any number of permanent cards with different names from your graveyard to the battlefield.
+  (spell
+    (let ps (cards-in you graveyard (or creature artifact enchantment land planeswalker battle)))
+    (choose cs ps :by you :up-to (count ps) :different-names)
+    (move cs :to battlefield)))

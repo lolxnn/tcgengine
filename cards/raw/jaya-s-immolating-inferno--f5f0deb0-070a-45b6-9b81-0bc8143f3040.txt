@@ -1,0 +1,8 @@
+name: Jaya's Immolating Inferno
+oracle_id: f5f0deb0-070a-45b6-9b81-0bc8143f3040
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Legendary Sorcery
+oracle_text:
+  (You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)
+  Jaya's Immolating Inferno deals X damage to each of up to three targets.

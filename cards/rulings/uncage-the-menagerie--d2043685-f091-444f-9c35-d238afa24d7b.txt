@@ -1,0 +1,6 @@
+name: Uncage the Menagerie
+oracle_id: d2043685-f091-444f-9c35-d238afa24d7b
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): For cards in your library with {X} in their mana costs, X is considered to be 0.
+- 2017-07-14 (wotc): If you cast Uncage the Menagerie with X as 0, you’ll search your library and shuffle it, but you won’t be able to find any cards.

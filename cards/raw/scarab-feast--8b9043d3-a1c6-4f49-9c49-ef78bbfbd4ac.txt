@@ -1,0 +1,9 @@
+name: Scarab Feast
+oracle_id: 8b9043d3-a1c6-4f49-9c49-ef78bbfbd4ac
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Exile up to three target cards from a single graveyard.
+  Cycling {B} ({B}, Discard this card: Draw a card.)
+keywords: Cycling

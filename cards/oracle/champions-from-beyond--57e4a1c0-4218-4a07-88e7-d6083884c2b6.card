@@ -1,0 +1,15 @@
+(card "Champions from Beyond"
+  (oracle-id "57e4a1c0-4218-4a07-88e7-d6083884c2b6")
+  (cost {X}{W}{W})
+  (types enchantment)
+  ; When this enchantment enters, create X 1/1 colorless Hero creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens x (token "Hero" (types creature) (subtypes hero) (pt 1 1))))
+  ; Light Party — Whenever you attack with four or more creatures, scry 2, then draw a card.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (>= n 4)
+    (scry you 2)
+    (draw you 1))
+  ; Full Party — Whenever you attack with eight or more creatures, those creatures get +4/+4 until end of turn.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n :objects cs)
+    :if (>= n 8)
+    (effect :end-of-turn (affect cs (modify-pt 4 4)))))

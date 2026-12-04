@@ -1,0 +1,8 @@
+name: Rag Dealer
+oracle_id: 493acba2-92b0-43a4-9f4b-d49a91ca77f5
+layout: normal
+mana_cost: {B}
+type_line: Creature — Human Rogue
+power/toughness: 1/1
+oracle_text:
+  {2}{B}, {T}: Exile up to three target cards from a single graveyard.

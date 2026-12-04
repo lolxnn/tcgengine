@@ -1,0 +1,24 @@
+(card "Fblthp, Knows the Way"
+  (oracle-id "48b891b6-3175-4864-bb98-af131098c557")
+  (cost {X}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes homunculus scout)
+  (pt 0 2)
+  ; Domain — Fblthp's power is equal to the number of basic land types among lands you control.
+  ; (Each basic land type counts 1 if a land you control has it: max-over is 0 for none.)
+  (static
+    (affect this
+      (cda-pt (+ (+ (max-over _ (permanents (and land (subtype plains) (controlled-by you))) 1)
+            (max-over _ (permanents (and land (subtype island) (controlled-by you))) 1))
+          (+ (+ (max-over _ (permanents (and land (subtype swamp) (controlled-by you))) 1)
+              (max-over _ (permanents (and land (subtype mountain) (controlled-by you))) 1))
+            (max-over _ (permanents (and land (subtype forest) (controlled-by you))) 1)))
+        2)))
+  ; When Fblthp enters, search your library for up to X basic land cards with different names, reveal them, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (choose cs (cards-in (can-search you) library (and land (supertype basic)))
+      :by you :up-to x :different-names :hidden)
+    (reveal cs)
+    (move cs :to hand)
+    (shuffle you)))

@@ -205,10 +205,13 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
         //: A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go
         //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
-        //: [:each-player] [:each-object] [:count NAME] [:total NAME])`, "whenever one or more …": it triggers once for a batch of
+        //: [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of
         //: simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the
         //: pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched,
-        //: `:total` their amounts together. A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn".
+        //: `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in
+        //: the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of
+        //: them"): "put them onto the battlefield", "for each opponent dealt damage"
+        //: (those of the bound player or object with `:each-player`, `:each-object`). A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn".
         //: `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been
         //: accepted this turn; declining leaves it free to trigger again.
         //: `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an
@@ -221,17 +224,24 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
             let mut opts = TriggerOpts::default();
             let mut count_name = None;
             let mut total_name = None;
+            let mut objects_name = None;
+            let mut players_name = None;
             let inner = if pat.head() == Some("one-or-more") {
                 opts.per_batch = true;
-                const USAGE: &str = "(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME])";
+                const USAGE: &str = "(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])";
                 let l = list(pat, USAGE)?;
                 let mut j = 2;
                 while let Some(a) = l.get(j) {
                     match a.atom() {
                         Some(":each-player") => opts.each_player = true,
                         Some(":each-object") => opts.each_object = true,
-                        Some(o @ (":count" | ":total")) => {
-                            let to = if o == ":count" { &mut count_name } else { &mut total_name };
+                        Some(o @ (":count" | ":total" | ":objects" | ":players")) => {
+                            let to = match o {
+                                ":count" => &mut count_name,
+                                ":total" => &mut total_name,
+                                ":objects" => &mut objects_name,
+                                _ => &mut players_name,
+                            };
                             if to.is_some() {
                                 return err(a, format!("{o} given twice"));
                             }
@@ -275,6 +285,21 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
             }
             if let Some(n) = total_name {
                 opts.total = Some(cx.bind_name(n, Ty::Int, BindKind::Result, Blank::Refused)?);
+            }
+            // 603.2c: what the batch's matching events are about, each once.
+            if let Some(n) = objects_name {
+                // A damage pattern's objects are its sources (`:source (s PRED)`): "one or more
+                // creatures … deal combat damage …, sacrifice one of them".
+                if pattern.object.is_none() && pattern.source.is_none() {
+                    return err(pat, ":objects needs a pattern that binds an object or a source");
+                }
+                opts.objects = Some(cx.bind_name(n, Ty::Objects, BindKind::Live, Blank::Refused)?);
+            }
+            if let Some(n) = players_name {
+                if pattern.player.is_none() {
+                    return err(pat, ":players needs a pattern that binds a player");
+                }
+                opts.players = Some(cx.bind_name(n, Ty::Players, BindKind::Result, Blank::Refused)?);
             }
             let mut i = 1;
             while let Some(a) = rest.get(i).and_then(Sx::atom) {

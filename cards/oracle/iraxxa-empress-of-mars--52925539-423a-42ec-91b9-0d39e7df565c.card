@@ -1,0 +1,15 @@
+(card "Iraxxa, Empress of Mars"
+  (oracle-id "52925539-423a-42ec-91b9-0d39e7df565c")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes alien warrior)
+  (pt 5 4)
+  ; Trample
+  (keyword trample)
+  ; Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  (keyword battle-cry)
+  ; Paradox — Whenever you cast a spell from anywhere other than your hand, create a 2/2 red Alien Warrior creature token.
+  (triggered (casts _ any :by you :from (not hand))
+    (create-tokens 1
+      (token "Alien Warrior" (types creature) (subtypes alien warrior) (colors red) (pt 2 2)))))

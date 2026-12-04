@@ -1,0 +1,10 @@
+(card "Frontier Warmonger"
+  (oracle-id "9cb741ae-14d6-4a8d-bfad-703abfe3682c")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; Whenever one or more creatures attack one of your opponents or a planeswalker they control, those creatures gain menace until end of turn.
+  (triggered (one-or-more (attacks _ creature :defender (_ (opponents)) :or-planeswalkers)
+      :objects cs)
+    (effect :end-of-turn (affect cs (add-ability (keyword menace))))))

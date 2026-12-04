@@ -1,0 +1,10 @@
+(card "V.A.T.S."
+  (oracle-id "d077d54c-6f1b-4795-a241-6073b0dc1dc8")
+  (cost {2}{B}{B})
+  (types instant)
+  ; Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  (keyword split-second)
+  ; Choose any number of target creatures with equal toughness. Destroy the chosen creatures.
+  (spell
+    (target ts (permanents creature) :any-number :same (toughness it))
+    (destroy ts)))

@@ -97,11 +97,11 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (430 lines): IR v2 card definitions (`docs/architectures/ir-v2.md`).
   - types: `CardType`, `Supertype`, `ManaCost`, `CardDef`
   - fns: `parse`, `name`, `is_permanent`, `fmt`, `reduced_by`, `add`, `color_bits`, `mana_value`, `has_type`, `normalize`, `mana_costs`, `reduced_by_mana`, `type_names`
-- **`src/normal.rs`** (1207 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
+- **`src/normal.rs`** (1221 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
   - types: `Layer`, `Pass`, `Names`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
   - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `keywords_named`, `faces`, `renumber`, `walk`
-- **`src/prog.rs`** (1950 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
-  - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `Purpose`, `TotalOf`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
+- **`src/prog.rs`** (2014 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+  - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `Among`, `Purpose`, `TotalOf`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `ZoneSet`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
 - **`src/stable.rs`** (165 lines): The hashes of the per-card verification record (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md` §2, decided 2026-12-02).
   - fns: `hash64`, `keywords_named`, `card_hash`, `hex`, `empty`, `card`, `kw`, `pinned`, `keywords_followed`, `keywords_in_tokens`, `normal_form_hashed`
@@ -111,12 +111,12 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 - **`src/cast/abilities.rs`** (155 lines): Mana abilities (605.3b: they resolve immediately, no stack) and ignoring a static effect where allowed (116.2d).
   - fns: `step_mana_ability`, `ignorable`, `step_ignore`
-- **`src/cast/announce.rs`** (324 lines): Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
+- **`src/cast/announce.rs`** (325 lines): Starting to cast or activate (601.2a, 602.2): the frames, and the target slots of what is being cast, an Aura's from its enchant ability included (303.4a, 702.5d).
   - fns: `begin_cast`, `begin_activate`, `begin_trigger`, `begin_cast_paying`, `begin_cast_free`, `free_faces`, `castable_faces`, `judged_as`, `free_mode`, `frame_targets`, `frame_header`, `header`, `enchant_pred`, `card_additional_cost`, `enchant_players`, `targets_of`, `aura_targets`
-- **`src/cast/casting.rs`** (1089 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
+- **`src/cast/casting.rs`** (1103 lines): Casting and activating, step by step (601.2a–i, 602.2): modes, X, targets one slot at a time, divisions, and the answers to each of those questions.
   - fns: `modes_single`, `step_cast`, `target_whose`, `finish_slot`, `abandon_cast`, `handle_cast`, `optional_costs`, `chooses_opponent`, `gift_opponents`, `kicker_cost`, `multikicker`, `untapped_artifacts`, `kicked`, `times_kicked`, `once_permission`
-- **`src/cast/check.rs`** (1284 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
-  - fns: `spell_program`, `via_program`, `castable`, `castable_from_top`, `cast_check`, `begin_check`, `way_check`, `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `may_play_land`, `play_from`, `permissions`, `foretell_cost`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `target_priced`, `could_target_matching`, `payable_modes_priced`, `mode_mana`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_from`, `activation_forbidden`, `activatable`
+- **`src/cast/check.rs`** (1339 lines): Castability: what a player may do with priority (117.1a), and why not (601.3, 602.5): the checks, the ways and modes a card offers, and the total costs.
+  - fns: `spell_program`, `via_program`, `castable`, `castable_from_top`, `cast_check`, `begin_check`, `cast_forbidden`, `controls_legendary_hero`, `legendary_spell_blocked`, `casts_this_turn`, `way_check`, `targets_possible`, `some_mode_possible`, `mode_targets_possible`, `may_play_land`, `play_from`, `permissions`, `foretell_cost`, `plot_timing`, `mod_permissions`, `commander_identity`, `commander_tax`, `unlockable_doors`, `turnable_face_up`, `morph_cost`, `morph`, `face_up_cost`, `prepare_caster`, `cast_modes`, `payable_modes`, `target_priced`, `could_target_matching`, `payable_modes_priced`, `mode_mana`, `payable_modes_with`, `fix_cost`, `prospective_mana_cost`, `card_optional_costs`, `total_from`, `activation_forbidden`, `activatable`
 - **`src/cast/mana.rs`** (1588 lines): The mana math (106, 605, 601.2g): which sources a player has, what each makes, and whether a cost can be paid (three-valued: payable, unpayable, unknown), by Hall's condition.
   - types: `Tapped`, `Filter`
   - fns: `sources_matter`, `spend_only_from`, `mana_can_grow`, `mana_potential`, `mana_on_hand`, `colors_on_hand`, `symbols_in`, `mana_abilities`, `mana_ability_cost`, `restricted_producer`, `filter_sources`, `may_pay_a_filter`, `could_produce`, `types_of`, `types_added`, `identity_only`, `amount_reads_cost`, `only_adds_mana`, `adds_only_mana_nested`, `fixed_mana`, `mana_bound`, `mana_growth`, `exact_units`, `produces`, `wild_mana`, `wild_for`, `afford`, `afford_env`, `bound_pays`, `hall_with_filters`, `pays`, `hall`, `one_of_ways`, `removable_counters`, `colors_mask`, `tap_slot`, `mana_bound_of`, `mana_bound_in`
@@ -125,7 +125,7 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `rule`, `mode_applies`, `is_trigger`, `context`, `way_costs`, `owed`, `parts`, `env_of`, `source`, `new`, `hybrid_masks`, `plain_masks`, `unit_code`, `accepts`, `flexible_fit`, `source_from`, `m`, `same_kind`, `unit_from`, `is_mana_ability`, `library`, `adds`, `matching_not_greedy`, `snow`, `twobrid`
 - **`src/cast/pay.rs`** (964 lines): Paying a cost (601.2g–h, 118): activating mana abilities, spending mana, paying the other parts.
   - fns: `paying_pool`, `paying_colorless`, `fix_computed_mana`, `lock_cost`, `finish_pay`, `bind_paid`, `convokable`, `delvable`, `flexible_takes`, `mana_paid`, `spendable`, `source_still_needed`, `part_keeps_payment_possible`, `tap_power`, `finish_tap_power`, `remove_among`, `counter_kinds_on`, `remove_for_cost`, `part_payable`, `step_pay`, `handle_pay`, `legal_pay`
-- **`src/cast/resolve.rs`** (333 lines): Resolving a spell or ability (608).
+- **`src/cast/resolve.rs`** (354 lines): Resolving a spell or ability (608).
   - fns: `step_resolve`, `resolved`, `inherited_grants`
 - **`src/chars.rs`** (2062 lines): Characteristics and the projection (P5; v0.5 §5.4).
   - types: `AbilityRef`, `AbilityInst`, `Provenance`, `Chars`, `Subject`, `Legal`, `Projection`, `RuleKey`, `EventRule`, `Pass`, `Inst`, `Find`, `Partial`, `Hyp`
@@ -163,9 +163,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/interp/eval.rs`** (1443 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `times_resolved_this_turn`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `turn_matches`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/exec.rs`** (1153 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
-  - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
-- **`src/interp/mod.rs`** (504 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
+- **`src/interp/exec.rs`** (1215 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+  - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `choosable`, `among_ok`, `among_alone`, `name_or_last`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
+- **`src/interp/mod.rs`** (506 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
 - **`src/interp/verbs.rs`** (1345 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
@@ -176,7 +176,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (53 lines): The rules kernel (`docs/architectures/v0.5.md` §5).
 - **`src/protocol.rs`** (290 lines): The decision protocol (v0.5 §5.10): one pending decision at a time, a small closed set of kinds, atomic choices (combinatorial choices are sequences of small ones).
   - types: `TriggerOrigin`, `Reason`, `TargetChoice`, `ManaAbility`, `DeclareKind`, `DecisionKind`, `Pending`, `Response`, `Outcome`, `RulesError`, `Audience`
-- **`src/replace.rs`** (1504 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
+- **`src/replace.rs`** (1519 lines): The `Propose` frame: one batch of simultaneous events through the replacement step (v0.5 §5.3.2 step 1), then applied.
   - types: `Inherit`, `Replaced`, `Pend`, `Wait`, `ProposeFrame`, `Additional`
   - fns: `new`, `mixed`, `additional`, `enter_tapped`, `drop_companions`, `only_this`, `replaces_destruction`, `enters_as_copy`, `copies`, `drop_first`, `propose`, `impossible`, `life_cant_change`, `cant_pay_life`, `sac_forbidden`, `source_matches`, `step_propose`, `handle_propose`, `ask_may`, `replace_first`, `apply_shield`, `rule_applies`, `enters_attacking`, `join_attack`, `join_replaced`, `additional_effect`, `protected`, `forbidden`, `replacements`, `matching_replacements`, `pattern_env`, `pattern_env_in`, `affected`, `damage_results`
 - **`src/setup.rs`** (166 lines): Game setup and limits (v0.5 §5.12).
@@ -200,9 +200,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/subtypes.rs`** (222 lines): Subtype sets (205.3), generated from `docs/cr/cr.txt` (CR effective Nov 6, 2026) by the list in each rule; `subtype_sets_match_the_cr` (tcg-harness) checks them against the CR.
   - types: `SubtypeSet`
   - fns: `normalized`, `correlated`, `set_of`
-- **`src/triggers.rs`** (1770 lines): Triggered abilities (v0.5 §5.6; 603).
+- **`src/triggers.rs`** (1841 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `Listener`, `Before`, `Seen`
-  - fns: `did_once`, `looks_back`, `from_anywhere`, `looked_back_at`, `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `seen`, `history_kind`, `history_objects`, `paired_with`, `paired_with_by`, `cast_zone`, `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`, `before_batch`, `before_control_change`, `remember_history`, `match_triggers`, `trigger_times`, `put_by`, `chapter_crossed`, `chapters`, `once_ok`, `did_once_this_turn`, `trigger_matches`, `event_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`, `nth_of_turn`, `event_amount`, `every_triggerable_kind_can_match`
+  - fns: `zone_in_set`, `did_once`, `looks_back`, `from_anywhere`, `looked_back_at`, `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `seen`, `history_kind`, `history_objects`, `paired_with`, `paired_with_by`, `first_in_draw_step`, `cast_zone`, `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`, `before_batch`, `before_control_change`, `remember_history`, `match_triggers`, `trigger_times`, `put_by`, `chapter_crossed`, `chapters`, `once_ok`, `did_once_this_turn`, `trigger_matches`, `event_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`, `nth_of_turn`, `event_amount`, `every_triggerable_kind_can_match`
 - **`src/value.rs`** (163 lines): Runtime values of program bindings (ir-v2 §6.2).
   - types: `Value`
   - fns: `objects`, `players`, `int`, `truthy`, `canon`, `canon_target`
@@ -212,7 +212,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lang
 
-- **`src/compile/abilities.rs`** (993 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
+- **`src/compile/abilities.rs`** (1018 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - types: `PatternUse`
   - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `rule`, `cause_checked`, `pattern_used`
 - **`src/compile/exprs.rs`** (1170 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
@@ -220,14 +220,14 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/mod.rs`** (1151 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
-- **`src/compile/mods.rs`** (764 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/mods.rs`** (786 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
-- **`src/compile/patterns.rs`** (620 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
+- **`src/compile/patterns.rs`** (673 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (295 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (1249 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
-  - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
+- **`src/compile/programs.rs`** (1312 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+  - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`, `among_options`
 - **`src/compile/signature.rs`** (478 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`

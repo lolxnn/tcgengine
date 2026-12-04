@@ -4,11 +4,12 @@
     {
       "rule": "101.2",
       "status": "partial",
-      "reasoning": "'Can't cast' rules apply to every cast: from hand (cast_check) and during resolution (play-free; census r3).",
+      "reasoning": "'Can't cast' rules apply to every cast: from hand (cast_check) and during resolution (play-free; census r3). (cant-cast PRED :more-than N) (Mod::CantCastMore, Game::cast_forbidden): the player's own casts of PRED this turn, each as it was cast (608.2i), reach N. Scenario gap2-r3-forms (Deafening Silence).",
       "code": [
         "crates/tcg-kernel/src/frames/sba.rs",
         "crates/tcg-kernel/src/replace.rs",
-        "crates/tcg-kernel/src/interp/verbs.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/cast/check.rs"
       ],
       "design": [
         "docs/architectures/v0.5.md §5.3.2"
@@ -1125,9 +1126,11 @@
     },
     {
       "rule": "201.2b",
-      "reasoning": "Expr::NamesAmong: distinct non-empty names (face-down objects have none). Test: census_c1::names_among.",
+      "status": "implemented",
+      "reasoning": "Expr::NamesAmong: distinct non-empty names (face-down objects have none). Test: census_c1::names_among. Choices and target slots: :different-names (tcg_ir::Among::DifferentNames, Game::among_ok/among_alone): each chosen object has a name and none shares one with an object chosen before it (201.2a: a split card's two names). Scenario gap2-r3-forms (Gifts Ungiven).",
       "code": [
-        "crates/tcg-kernel/src/interp/eval.rs"
+        "crates/tcg-kernel/src/interp/eval.rs",
+        "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "text_hash": "9d37a5857783b096"
     },
@@ -1232,6 +1235,19 @@
         "crates/tcg-kernel/src/db.rs"
       ],
       "text_hash": "265cfbdf362b5c34"
+    },
+    {
+      "rule": "205.4e",
+      "status": "implemented",
+      "reasoning": "A kernel rule, not a card form (gap round 2, R3): way_check refuses a legendary instant or sorcery, judged as the spell it would become (601.3e), unless its caster controls a legendary creature or planeswalker (controls_legendary_hero); play-free's faces too (legendary_spell_blocked). Scenario gap2-r3-forms (Urza's Ruinous Blast).",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/announce.rs"
+      ],
+      "tags": [
+        "k3"
+      ],
+      "text_hash": "8a135607ebe74d77"
     },
     {
       "rule": "301.5",
@@ -1588,9 +1604,11 @@
     {
       "rule": "504.1",
       "status": "implemented",
-      "reasoning": "Draw step draw as a turn-based action.",
+      "reasoning": "Draw step draw as a turn-based action. (draws … :except-first-in-draw-step) (PatCause::NotFirstInDrawStep, Game::first_in_draw_step): not the first card the active player draws in their draw step, read from the step's log (a replaced draw drew nothing, so the next one is the first); a replacement sees a draw about to happen. Scenario gap2-r3-forms (Orcish Bowmasters).",
       "code": [
-        "crates/tcg-kernel/src/frames/turn.rs"
+        "crates/tcg-kernel/src/frames/turn.rs",
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "k1"
@@ -2003,7 +2021,7 @@
     {
       "rule": "601.2a",
       "status": "implemented",
-      "reasoning": "(casts S PRED :from ZONE): the zone the spell was cast from, read from the move that put it on the stack. :from/:to are rejected on patterns that don't read them.",
+      "reasoning": "(casts S PRED :from ZONE): the zone the spell was cast from, read from the move that put it on the stack. :from/:to are rejected on patterns that don't read them. Zone sets (gap round 2, R3): :from (or Z…) / (not Z…) on casts, a hand being the caster's own (a card cast from another player's hand is 'from anywhere other than your hand'); (or Z…) on moves, never with the battlefield (603.10a). Scenario gap2-r3-forms (Vega, the Watcher).",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
@@ -2034,13 +2052,14 @@
     {
       "rule": "601.2c",
       "status": "implemented",
-      "reasoning": "Castability judges a card's targets as the spell it would become (casting probe): protection from spells applies (Emrakul, the World Anew), and cast-from reads the zone it is in. Fixed 2026-11-23 (XMage).",
+      "reasoning": "Castability judges a card's targets as the spell it would become (casting probe): protection from spells applies (Emrakul, the World Anew), and cast-from reads the zone it is in. Fixed 2026-11-23 (XMage). Relations among a slot's targets and a choice's objects (gap round 2, R3): :distinct EXPR, :same EXPR, :different-names (tcg_ir::Among): a candidate is offered only if related so to each chosen before it; on resolution (608.2b) each target is judged against all the others, a gone one by last known information, so two that no longer relate are both illegal (rulings: Run Away Together 2022-06-10, V.A.T.S. 2024-03-08). Note: :one-each different-controllers keeps the owner's 2026-11-30 decision (only the one that changed is illegal), which the Run Away Together ruling contradicts.",
       "code": [
         "crates/tcg-kernel/src/cast/announce.rs",
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
-        "crates/tcg-lang/src/compile/programs.rs"
+        "crates/tcg-lang/src/compile/programs.rs",
+        "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "tags": [
         "k2",
@@ -2215,7 +2234,7 @@
     {
       "rule": "603.2c",
       "status": "implemented",
-      "reasoning": "(one-or-more PATTERN :count N): N is the number of the batch's events the pattern matched (per bound player with :each-player), usable in :if and the effect. Test: census_c1::batch_trigger_count.",
+      "reasoning": "(one-or-more PATTERN :count N): N is the number of the batch's events the pattern matched (per bound player with :each-player), usable in :if and the effect. Test: census_c1::batch_trigger_count. :objects NAME / :players NAME (gap round 2, R3): the objects (players) the pattern binds in the matching events, each once, in log order ('put them onto the battlefield', 'for each opponent dealt damage'). Scenario gap2-r3-forms (Hedge Shredder).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
@@ -3190,9 +3209,10 @@
     {
       "rule": "700.4",
       "status": "implemented",
-      "reasoning": "dies = put into a graveyard from the battlefield, any permanent; a card that says 'a creature dies' writes (dies x creature). Rest in Peace's exile isn't dying.",
+      "reasoning": "dies = put into a graveyard from the battlefield, any permanent; a card that says 'a creature dies' writes (dies x creature). Rest in Peace's exile isn't dying. 'Leaves the battlefield without dying' (gap round 2, R3): (moves x PRED :from battlefield :to (not graveyard)) (EventPattern::to_set, triggers::zone_in_set); a token that dies goes to the graveyard first, so it doesn't match. Scenario gap2-r3-forms (Dour Port-Mage).",
       "code": [
-        "crates/tcg-lang/src/compile/patterns.rs"
+        "crates/tcg-lang/src/compile/patterns.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
         "k4"
@@ -5253,9 +5273,10 @@
     {
       "rule": "708.2a",
       "status": "implemented",
-      "reasoning": "base_chars: a face-down object on the stack or battlefield is a colorless nameless 2/2 creature with no abilities, subtypes or mana cost (its copiable values; effects and copies apply on top, 708.10); in exile it has no characteristics (406.3a).",
+      "reasoning": "Entering face down (manifest, cloak) the object is a 2/2 with no subtypes: the 303.4f Aura procedure is skipped for a face-down object (replace.rs; found by the random games of gap round 2, R3: a manifested Aura card stayed in the library face down). Scenario gap2-r3-forms (Killer's Mask).",
       "code": [
-        "crates/tcg-kernel/src/chars.rs"
+        "crates/tcg-kernel/src/chars.rs",
+        "crates/tcg-kernel/src/replace.rs"
       ],
       "tags": [
         "face-down"

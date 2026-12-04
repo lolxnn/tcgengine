@@ -37,6 +37,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             "alone",
             "last",
             "effect",
+            "except-first-in-draw-step",
         ],
     );
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
@@ -73,13 +74,52 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             if !matches!(p.kind, EventKind::Move | EventKind::Cast) {
                 return err(z, ":from applies to zone changes and casts");
             }
-            p.from = Some(zone(z)?);
+            // A set of zones: `(or Z…)`, "from your library and/or your graveyard"; `(not Z…)`, "from
+            // anywhere other than your hand" (601.2a, 603.6).
+            match z.head() {
+                Some(h @ ("or" | "not")) => {
+                    let zs =
+                        list(z, "(or ZONE…) | (not ZONE…)")?[1..].iter().map(zone).collect::<Result<Vec<_>, _>>()?;
+                    if zs.is_empty() {
+                        return err(z, "(or ZONE…) | (not ZONE…)");
+                    }
+                    // Leaving the battlefield is read as it last existed (603.10a): one zone.
+                    if p.kind == EventKind::Move && (h == "not" || zs.contains(&tcg_ir::ZoneName::Battlefield)) {
+                        return err(
+                            z,
+                            "a set of zones on a zone change is `(or ZONE…)` without the battlefield (603.10a)",
+                        );
+                    }
+                    p.from_set = Some(Box::new(if h == "or" {
+                        tcg_ir::ZoneSet::AnyOf(zs)
+                    } else {
+                        tcg_ir::ZoneSet::NoneOf(zs)
+                    }));
+                }
+                _ => p.from = Some(zone(z)?),
+            }
         }
         if let Some(z) = named.get("to").copied().flatten() {
             if p.kind != EventKind::Move {
                 return err(z, ":to applies to zone changes");
             }
-            p.to = Some(zone(z)?);
+            // A set of zones: `(not graveyard)` after `:from battlefield`, "leaves the battlefield
+            // without dying" (700.4); `(or Z…)`. Never the battlefield itself (an entering is one zone).
+            match z.head() {
+                Some(h @ ("or" | "not")) => {
+                    let zs =
+                        list(z, "(or ZONE…) | (not ZONE…)")?[1..].iter().map(zone).collect::<Result<Vec<_>, _>>()?;
+                    if zs.is_empty() || zs.contains(&tcg_ir::ZoneName::Battlefield) {
+                        return err(z, "(or ZONE…) | (not ZONE…), without the battlefield");
+                    }
+                    p.to_set = Some(Box::new(if h == "or" {
+                        tcg_ir::ZoneSet::AnyOf(zs)
+                    } else {
+                        tcg_ir::ZoneSet::NoneOf(zs)
+                    }));
+                }
+                _ => p.to = Some(zone(z)?),
+            }
         }
         Ok(p)
     };
@@ -103,11 +143,19 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         }
     };
     let p = match head {
-        //: (draws [[NAME] PLAYERS])
+        //: (draws [[NAME] PLAYERS] [:except-first-in-draw-step])
         //: A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is
         //: an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each
-        //: draw that would happen (121.6).
-        "draws" => players_kind(EventKind::Draw, cx, false)?,
+        //: draw that would happen (121.6). `:except-first-in-draw-step`: not the first card the player draws in
+        //: their own draw step (504.1: that step's draw, or the first of an effect's if one came before it):
+        //: "whenever an opponent draws a card except the first one they draw in each of their draw steps".
+        "draws" => {
+            let mut p = players_kind(EventKind::Draw, cx, false)?;
+            if named.contains_key("except-first-in-draw-step") {
+                p.cause = Some(tcg_ir::PatCause::NotFirstInDrawStep);
+            }
+            p
+        }
         //: (performs NAME [PRED] :action ACTION)
         //: An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action`
         //: statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the
@@ -155,13 +203,15 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: For `forbid` only: the players among PLAYERS (every player if left out) can't win the game (104.2b,
         //: 101.2). No trigger matches it: a card with a trigger on it is refused.
         "wins-game" => players_kind(EventKind::WinGame, cx, false)?,
-        //: (moves NAME [PRED] [:from ZONE] [:to ZONE] [:resolves])
+        //: (moves NAME [PRED] [:from ZONE | (or ZONE…)] [:to ZONE | (or ZONE…) | (not ZONE…)] [:resolves])
         //: An object matching PRED changes zones (603.6), from and to the zones named (either left out: any
         //: zone); it is bound as NAME. Leaving the battlefield, NAME and PRED are the permanent as it last
         //: existed there (603.10a), and with no `:to` a permanent leaving the game with its owner matches too
-        //: (603.6c); from any other zone they are the object it became in the new zone. `:resolves`: only a
-        //: spell put there as the last step of its own resolution (608.2n). Under `replace`, NAME is the object
-        //: that would move.
+        //: (603.6c); from any other zone they are the object it became in the new zone. `:from (or ZONE…)`: from
+        //: one of them ("from your library and/or your graveyard"), the battlefield not among them (603.10a:
+        //: written alone). `:to (or ZONE…)`/`(not ZONE…)`: to one of them, or to none ("leave the battlefield
+        //: without dying" is `:from battlefield :to (not graveyard)`, 700.4). `:resolves`: only a spell put there as the last step of its own
+        //: resolution (608.2n). Under `replace`, NAME is the object that would move.
         "moves" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
             // 608.2n: (moves NAME PRED :from stack :resolves): put somewhere as it resolves.
@@ -493,10 +543,13 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         //: "Attacks and isn't blocked": as blockers are declared, no creature is declared as a blocker for the
         //: attacking creature NAME, matching PRED, so it becomes an unblocked creature (509.1h). Triggers only.
         "not-blocked" => object_kind(EventPattern::new(EventKind::AttackerUnblocked), cx)?,
-        //: (casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE])
+        //: (casts NAME [PRED] [:by PLAYERS] [:caster P] [:from ZONE | (or ZONE…) | (not ZONE…)])
         //: A spell matching PRED becomes cast, bound as NAME (601.2i). `:by`: only when the player casting it is
         //: among PLAYERS; `:caster`: binds that player as P, "that player", whoever controls the spell later;
-        //: `:from`: only when it was cast from that zone (601.2a). Triggers only.
+        //: `:from`: only when it was cast from that zone (601.2a), or one of a set: `(or ZONE…)` one of them,
+        //: `(not ZONE…)` none of them, a hand in a set being the caster's own ("from anywhere other than
+        //: your hand" is `(not hand)`: a card cast from another player's hand or from outside the game
+        //: counts). Triggers only.
         "casts" => {
             let mut p = object_kind(EventPattern::new(EventKind::Cast), cx)?;
             if let Some(by) = named.get("by").copied().flatten() {

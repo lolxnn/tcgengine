@@ -1,0 +1,10 @@
+name: Mizzix, Replica Rider
+oracle_id: 24a7e1d2-0bc9-40a9-a606-f0017bde3dab
+layout: normal
+mana_cost: {4}{R}
+type_line: Legendary Creature — Goblin Wizard
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Whenever you cast a spell from anywhere other than your hand, you may pay {1}{U/R}. If you do, copy that spell and you may choose new targets for the copy. If the copy is a permanent spell, it gains haste and "At the beginning of your end step, sacrifice this permanent." (A copy of a permanent spell becomes a token.)
+keywords: Flying

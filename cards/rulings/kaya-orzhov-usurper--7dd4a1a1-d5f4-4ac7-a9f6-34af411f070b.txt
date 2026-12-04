@@ -1,0 +1,7 @@
+name: Kaya, Orzhov Usurper
+oracle_id: 7dd4a1a1-d5f4-4ac7-a9f6-34af411f070b
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): If a permanent has {X} in its mana cost, X is considered to be 0.
+- 2019-01-25 (wotc): Kaya's last ability causes you to gain life equal to the number of cards the target player owns in exile, even if an effect causes her to deal more or less than that amount of damage to that player.
+- 2019-01-25 (wotc): Tokens that aren't a copy of something else don't have a mana cost. Anything without a mana cost normally has a mana value of 0.

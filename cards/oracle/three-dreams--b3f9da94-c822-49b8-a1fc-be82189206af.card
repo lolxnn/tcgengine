@@ -1,0 +1,11 @@
+(card "Three Dreams"
+  (oracle-id "b3f9da94-c822-49b8-a1fc-be82189206af")
+  (cost {4}{W})
+  (types sorcery)
+  ; Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library (subtype aura))
+      :by you :up-to 3 :different-names :hidden)
+    (reveal cs)
+    (move cs :to hand)
+    (shuffle you)))

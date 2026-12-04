@@ -1,0 +1,9 @@
+name: Waste Management
+oracle_id: 8d4e0866-d8f5-4eb6-a0fd-3fa9d4b9cf4a
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Kicker {3}{B} (You may pay an additional {3}{B} as you cast this spell.)
+  Exile up to two target cards from a single graveyard. If this spell was kicked, instead exile target player's graveyard. Create a 2/2 black Rogue creature token for each creature card exiled this way.
+keywords: Kicker

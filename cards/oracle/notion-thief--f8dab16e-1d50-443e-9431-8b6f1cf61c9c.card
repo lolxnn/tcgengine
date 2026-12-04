@@ -1,0 +1,10 @@
+(card "Notion Thief"
+  (oracle-id "f8dab16e-1d50-443e-9431-8b6f1cf61c9c")
+  (cost {2}{U}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; If an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.
+  (static (replace (draws (opponents) :except-first-in-draw-step) (instead (draw you 1)))))

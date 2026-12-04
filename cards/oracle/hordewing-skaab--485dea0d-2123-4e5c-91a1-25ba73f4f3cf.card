@@ -1,0 +1,22 @@
+(card "Hordewing Skaab"
+  (oracle-id "485dea0d-2123-4e5c-91a1-25ba73f4f3cf")
+  (cost {4}{U})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Other Zombies you control have flying.
+  (static
+    (affect (permanents (and (subtype zombie) other (controlled-by you)))
+      (add-ability (keyword flying))))
+  ; Whenever one or more Zombies you control deal combat damage to one or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. If you do, discard that many cards.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype zombie) (controlled-by you)))
+        :to-player (_ (opponents))
+        :combat)
+      :players ps)
+    (let n (count ps))
+    (may :by you
+      (draw you n)
+      (choose d (cards-in you hand) :by you :count n :hidden)
+      (discard d))))

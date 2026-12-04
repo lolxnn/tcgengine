@@ -1,0 +1,11 @@
+(card "Shared Summons"
+  (oracle-id "c2c9dbd0-2062-4ee1-b32e-8eeacd95589c")
+  (cost {3}{G}{G})
+  (types instant)
+  ; Search your library for up to two creature cards with different names, reveal them, put them into your hand, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library creature)
+      :by you :up-to 2 :different-names :hidden)
+    (reveal cs)
+    (move cs :to hand)
+    (shuffle you)))

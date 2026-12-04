@@ -1,0 +1,8 @@
+name: Carrion Beetles
+oracle_id: d64a51be-2dd1-485f-98fa-c93d4c296e68
+layout: normal
+mana_cost: {B}
+type_line: Creature — Insect
+power/toughness: 1/1
+oracle_text:
+  {2}{B}, {T}: Exile up to three target cards from a single graveyard.

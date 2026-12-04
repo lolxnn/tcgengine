@@ -1,0 +1,5 @@
+name: Rapid Decay
+oracle_id: 2c769dfc-79be-4fcb-840c-b72cafdd0a23
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You pick the cards during announcement. If any are not there on resolution, any others that are there are still affected.

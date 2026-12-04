@@ -1,0 +1,11 @@
+(card "Graham O'Brien"
+  (oracle-id "7986908d-8af2-465a-8597-26e92ca2f1c9")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pilot)
+  (pt 2 2)
+  ; Paradox — Whenever you cast a spell from anywhere other than your hand, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (casts _ any :by you :from (not hand)) (create-food 1))
+  ; Doctor's companion (You can have two commanders if the other is the Doctor.)
+  (keyword doctors-companion))

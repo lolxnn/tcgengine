@@ -1,0 +1,12 @@
+(card "Gravegouger"
+  (oracle-id "2677c0d9-1251-478e-b157-072859c593a9")
+  (cost {2}{B})
+  (types creature)
+  (subtypes nightmare horror)
+  (pt 2 2)
+  ; When this creature enters, exile up to two target cards from a single graveyard.
+  (triggered (enters _ (is this))
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (exile-linked ts))
+  ; When this creature leaves the battlefield, return the exiled cards to their owner's graveyard.
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to graveyard)))

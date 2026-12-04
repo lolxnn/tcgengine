@@ -1,0 +1,10 @@
+name: Fblthp, Knows the Way
+oracle_id: 48b891b6-3175-4864-bb98-af131098c557
+layout: normal
+mana_cost: {X}{G}{G}
+type_line: Legendary Creature — Homunculus Scout
+power/toughness: */2
+oracle_text:
+  Domain — Fblthp's power is equal to the number of basic land types among lands you control.
+  When Fblthp enters, search your library for up to X basic land cards with different names, reveal them, put them into your hand, then shuffle.
+keywords: Domain

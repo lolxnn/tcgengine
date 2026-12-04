@@ -1,0 +1,8 @@
+(card "Ethersworn Canonist"
+  (oracle-id "ec3471ad-b65c-4e35-a7d1-68da9555a9ec")
+  (cost {1}{W})
+  (types artifact creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Each player who has cast a nonartifact spell this turn can't cast additional nonartifact spells.
+  (static (affect (players) (cant-cast (not artifact) :more-than 1))))

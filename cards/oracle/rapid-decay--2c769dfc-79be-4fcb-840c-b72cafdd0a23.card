@@ -1,0 +1,10 @@
+(card "Rapid Decay"
+  (oracle-id "2c769dfc-79be-4fcb-840c-b72cafdd0a23")
+  (cost {1}{B})
+  (types instant)
+  ; Exile up to three target cards from a single graveyard.
+  (spell
+    (target ts (objects graveyard any) :up-to 3 :same (owner-of it))
+    (exile ts))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

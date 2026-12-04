@@ -1,0 +1,7 @@
+name: Gifts Ungiven
+oracle_id: 58aec411-167d-4709-8560-793eaaed62c5
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.

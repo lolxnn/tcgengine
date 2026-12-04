@@ -421,9 +421,31 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             l.get(1).ok_or_else(|| Error { message: "(block-restriction PRED)".into(), span: x.span() })?,
             cx,
         )?),
-        //: (cant-cast [PRED])
+        //: (cant-cast [PRED] [:more-than N])
         //: Players: they can't cast spells matching PRED (601.3, 101.2); any spell if PRED is omitted.
-        "cant-cast" => Mod::CantCast(pred_opt(l.get(1), cx)?),
+        //: `:more-than N`: "can't cast more than N [PRED] spells each turn": each of them can't once they have
+        //: cast N spells matching PRED this turn, each judged as it was cast (608.2i); "each player who has
+        //: cast a nonartifact spell this turn can't cast additional nonartifact spells" is
+        //: `(cant-cast (not artifact) :more-than 1)`.
+        "cant-cast" => {
+            let usage = "(cant-cast [PRED] [:more-than N])";
+            let (p, rest) = match l.get(1) {
+                Some(a) if a.atom().is_some_and(|s| s.starts_with(':')) => (None, &l[1..]),
+                p => (p, l.get(2..).unwrap_or(&[])),
+            };
+            let pred = pred_opt(p, cx)?;
+            match rest {
+                [] => Mod::CantCast(pred),
+                [k, n] if k.atom() == Some(":more-than") => {
+                    let more_than = n
+                        .atom()
+                        .and_then(|a| a.parse::<u32>().ok())
+                        .ok_or_else(|| Error { message: ":more-than takes a number".into(), span: n.span() })?;
+                    Mod::CantCastMore { pred, more_than }
+                }
+                _ => return err(x, usage),
+            }
+        }
         //: (cant-activate [:non-mana])
         //: Objects: their activated abilities can't be activated; players: they can't activate abilities
         //: (602.5). `:non-mana` leaves mana abilities out of the prohibition.

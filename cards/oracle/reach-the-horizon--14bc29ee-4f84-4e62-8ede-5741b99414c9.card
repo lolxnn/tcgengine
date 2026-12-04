@@ -1,0 +1,10 @@
+(card "Reach the Horizon"
+  (oracle-id "14bc29ee-4f84-4e62-8ede-5741b99414c9")
+  (cost {3}{G})
+  (types sorcery)
+  ; Search your library for up to two basic land cards and/or Town cards with different names, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library (or (and land (supertype basic)) (subtype town)))
+      :by you :up-to 2 :different-names :hidden)
+    (move cs :to battlefield :tapped)
+    (shuffle you)))

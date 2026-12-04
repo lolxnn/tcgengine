@@ -1,0 +1,10 @@
+(card "Scarab Feast"
+  (oracle-id "8b9043d3-a1c6-4f49-9c49-ef78bbfbd4ac")
+  (cost {B})
+  (types instant)
+  ; Exile up to three target cards from a single graveyard.
+  (spell
+    (target ts (objects graveyard any) :up-to 3 :same (owner-of it))
+    (exile ts))
+  ; Cycling {B} ({B}, Discard this card: Draw a card.)
+  (keyword cycling {B}))

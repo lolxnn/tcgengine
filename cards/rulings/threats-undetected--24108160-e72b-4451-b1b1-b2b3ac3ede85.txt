@@ -1,0 +1,5 @@
+name: Threats Undetected
+oracle_id: 24108160-e72b-4451-b1b1-b2b3ac3ede85
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): A creature card has different power from another if their powers are different numbers. For example, a 1/1 creature and a 2/1 creature have different powers.

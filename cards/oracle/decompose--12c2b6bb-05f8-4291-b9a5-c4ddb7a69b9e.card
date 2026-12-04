@@ -1,0 +1,8 @@
+(card "Decompose"
+  (oracle-id "12c2b6bb-05f8-4291-b9a5-c4ddb7a69b9e")
+  (cost {1}{B})
+  (types sorcery)
+  ; Exile up to three target cards from a single graveyard.
+  (spell
+    (target ts (objects graveyard any) :up-to 3 :same (owner-of it))
+    (exile ts)))

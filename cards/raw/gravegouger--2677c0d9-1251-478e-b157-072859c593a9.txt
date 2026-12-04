@@ -1,0 +1,9 @@
+name: Gravegouger
+oracle_id: 2677c0d9-1251-478e-b157-072859c593a9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Nightmare Horror
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, exile up to two target cards from a single graveyard.
+  When this creature leaves the battlefield, return the exiled cards to their owner's graveyard.

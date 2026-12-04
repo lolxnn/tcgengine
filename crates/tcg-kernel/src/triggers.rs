@@ -30,6 +30,15 @@ use crate::protocol::{DecisionKind, Reason};
 use crate::state::{Step, Zone};
 use crate::value::Value;
 
+/// A pattern's `:from`/`:to` set of zones (603.6): with none, every zone is in it.
+pub(crate) fn zone_in_set(set: Option<&tcg_ir::ZoneSet>, z: Zone) -> bool {
+    match set {
+        None => true,
+        Some(tcg_ir::ZoneSet::AnyOf(zs)) => zs.iter().any(|n| zone_of(*n) == z),
+        Some(tcg_ir::ZoneSet::NoneOf(zs)) => !zs.iter().any(|n| zone_of(*n) == z),
+    }
+}
+
 /// 603.2h: the keyword action recording that a triggered ability's "do this only once each turn"
 /// was done (`Stmt::DidOnce`).
 pub(crate) fn did_once(ability: u16) -> alloc::string::String {
@@ -311,6 +320,25 @@ impl Game {
 
     /// 601.2a: the zone a spell, or the spell this permanent was (400.7d), was cast from (the move that
     /// put it on the stack); `None` for a copy, which wasn't cast (707.10).
+    /// 504.1: whether a draw by `player` is the first card they draw in their own draw step: it is
+    /// their draw step, and no card they drew in it comes before `card` (`None`: a draw about to
+    /// happen, as a replacement sees it).
+    pub(crate) fn first_in_draw_step(&self, player: PlayerId, card: Option<ObjectId>) -> bool {
+        if self.state.active() != player || self.state.step() != Some(crate::state::Step::Draw) {
+            return false;
+        }
+        let log = self.state.log();
+        let start = log.iter().rposition(|e| matches!(e.env.event, Event::StepBegan { .. })).map_or(0, |i| i + 1);
+        log[start..]
+            .iter()
+            .filter(|e| !e.undone)
+            .find_map(|e| match e.env.event {
+                Event::Draw { player: q, card: Some(c) } if q == player => Some(Some(c) == card),
+                _ => None,
+            })
+            .unwrap_or(card.is_none())
+    }
+
     pub(crate) fn cast_zone(&self, id: ObjectId) -> Option<Zone> {
         // The log is searched backward: the permanent's arrival first, then its spell's.
         let mut spell = id;
@@ -685,17 +713,34 @@ impl Game {
                 }
                 // `:count N`: how many of the batch's events the pattern matches (those of the
                 // same bound player with :each-player), read by an intervening "if" and the effect.
-                if opts.count.is_some() || opts.total.is_some() {
+                if opts.count.is_some() || opts.total.is_some() || opts.objects.is_some() || opts.players.is_some() {
                     let bound = pattern.player.filter(|_| per_player).or(pattern.object.filter(|_| per_object));
                     let key = bound.and_then(|p| env.get(p.0 as usize).cloned());
+                    let mut objects: Vec<ObjectId> = Vec::new();
+                    let mut players: Vec<PlayerId> = Vec::new();
                     let matched: Vec<i64> = applied
                         .iter()
                         .filter_map(|(c2, e2)| {
                             let mut env2 = alloc::vec![Value::None; env.len()];
                             env2[..l.args.len()].clone_from_slice(&l.args);
-                            (self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
-                                && key.as_ref().is_none_or(|k| bound.and_then(|p| env2.get(p.0 as usize)) == Some(k)))
-                            .then(|| event_amount(e2))
+                            let hit = self.trigger_matches(pattern, ctx, &mut env2, *c2, e2, before.seen(pattern, e2))
+                                && key.as_ref().is_none_or(|k| bound.and_then(|p| env2.get(p.0 as usize)) == Some(k));
+                            // 603.2c: what the matching events are about, each once.
+                            if hit {
+                                let read = |b: Option<tcg_ir::Bind>| b.and_then(|b| env2.get(b.0 as usize));
+                                let of = pattern.object.or(pattern.source);
+                                for o in read(of).map(Value::objects).unwrap_or_default() {
+                                    if !objects.contains(&o) {
+                                        objects.push(o);
+                                    }
+                                }
+                                for p in read(pattern.player).map(Value::players).unwrap_or_default() {
+                                    if !players.contains(&p) {
+                                        players.push(p);
+                                    }
+                                }
+                            }
+                            hit.then(|| event_amount(e2))
                         })
                         .collect();
                     if let Some(slot) = opts.count.and_then(|b| env.get_mut(b.0 as usize)) {
@@ -703,6 +748,12 @@ impl Game {
                     }
                     if let Some(slot) = opts.total.and_then(|b| env.get_mut(b.0 as usize)) {
                         *slot = Value::Int(matched.iter().sum());
+                    }
+                    if let Some(slot) = opts.objects.and_then(|b| env.get_mut(b.0 as usize)) {
+                        *slot = Value::Objects(objects);
+                    }
+                    if let Some(slot) = opts.players.and_then(|b| env.get_mut(b.0 as usize)) {
+                        *slot = Value::Players(players);
                     }
                 }
                 // 506.5: "attacks alone": the only attacker of the declaration (one batch).
@@ -1107,9 +1158,10 @@ impl Game {
                 set(env, p.player, Value::Player(*player));
                 player_ok(env, *player)
             }
-            (EventKind::Draw, Event::Draw { player, card: Some(_) }) => {
+            (EventKind::Draw, Event::Draw { player, card: Some(c) }) => {
                 set(env, p.player, Value::Player(*player));
                 player_ok(env, *player)
+                    && (p.cause != Some(PatCause::NotFirstInDrawStep) || !self.first_in_draw_step(*player, Some(*c)))
             }
             // 603.10f: the players just before the event.
             (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
@@ -1208,7 +1260,22 @@ impl Game {
                 }
                 // 601.2a: the zone it was cast from (the move that put it on the stack).
                 let from_ok = p.from.is_none_or(|z| self.cast_zone(*spell) == Some(zone_of(z)));
+                // A set of zones, a hand in it being the caster's own ("from anywhere other than
+                // your hand": a card of another player's hand counts, 601.2a).
+                let set_ok = p.from_set.as_deref().is_none_or(|set| {
+                    let zone = self.cast_zone(*spell);
+                    let owner =
+                        self.state.object(*spell).map(|o| o.owner).or_else(|| self.state.lki(*spell).map(|l| l.owner));
+                    let from = |z: &tcg_ir::ZoneName| {
+                        zone == Some(zone_of(*z)) && (zone_of(*z) != Zone::Hand || owner.is_some() && owner == caster)
+                    };
+                    match set {
+                        tcg_ir::ZoneSet::AnyOf(zs) => zs.iter().any(from),
+                        tcg_ir::ZoneSet::NoneOf(zs) => !zs.iter().any(from),
+                    }
+                });
                 from_ok
+                    && set_ok
                     && caster.is_some_and(|c| player_ok(env, c))
                     && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *spell, q))
             }
@@ -1319,6 +1386,10 @@ impl Game {
             }
             (EventKind::Move, Event::Move { object, from, to, new: Some(new), .. }) => {
                 if p.from.is_some_and(|z| zone_of(z) != *from) || p.to.is_some_and(|z| zone_of(z) != *to) {
+                    return false;
+                }
+                // 603.6: from (to) one of a set of zones, or none of them; 700.4: "without dying".
+                if !zone_in_set(p.from_set.as_deref(), *from) || !zone_in_set(p.to_set.as_deref(), *to) {
                     return false;
                 }
                 match p.cause {

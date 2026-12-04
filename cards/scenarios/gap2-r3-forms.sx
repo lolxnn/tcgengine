@@ -1,0 +1,186 @@
+; Gap round 2, R3: relations among chosen objects (601.2c, 201.2b), "can't cast more than N spells
+; each turn" (101.2), the legendary sorcery rule (205.4e), what a batch contains (603.2c), zone sets
+; on :from (601.2a) and the first draw of a draw step (504.1).
+; Written from the Oracle text, the rulings and the rules.
+; Gifts Ungiven
+(test
+  "Gifts Ungiven: a second card with the same name isn't offered; one card found goes to the graveyard"
+  (player A (hand "Gifts Ungiven")
+    (battlefield "Island" "Island" "Island" "Island")
+    (library "Lightning Bolt" "Grizzly Bears" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Gifts Ungiven" (B))
+  (choice A "Grizzly Bears" "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert library A "Grizzly Bears" 1)
+  (assert hand A "Grizzly Bears" 0)
+  (stop 1 postcombat-main))
+(test
+  "Gifts Ungiven: four different cards, the opponent puts two into the graveyard, the rest go to hand"
+  (player A (hand "Gifts Ungiven")
+    (battlefield "Island" "Island" "Island" "Island")
+    (library "Forest" "Shock" "Lightning Bolt" "Grizzly Bears" "Raging Goblin"))
+  (player B)
+  (action 1 precombat-main A cast "Gifts Ungiven" (B))
+  (choice A "Grizzly Bears" "Lightning Bolt" "Shock" "Raging Goblin")
+  (choice B "Grizzly Bears" "Shock")
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert graveyard A "Shock" 1)
+  (assert hand A "Lightning Bolt" 1)
+  (assert hand A "Raging Goblin" 1)
+  (assert library A "Forest" 1)
+  (stop 1 postcombat-main))
+; Deafening Silence
+(test "Deafening Silence: after one noncreature spell, another can't be cast; a creature spell can"
+  (player A (hand "Lightning Bolt" "Shock" "Llanowar Elves")
+    (battlefield "Deafening Silence" "Mountain" "Mountain" "Forest"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Lightning Bolt" (B))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Shock" no)
+  (action 1 precombat-main A check "Cast Llanowar Elves" yes)
+  (action 1 end B check "Cast Lightning Bolt" yes)
+  (action 3 precombat-main A check "Cast Shock" yes)
+  (stop 3 postcombat-main))
+; Urza's Ruinous Blast
+(test
+  "Urza's Ruinous Blast: a legendary sorcery needs a legendary creature or planeswalker (205.4e)"
+  (player A (hand "Urza's Ruinous Blast")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Urza's Ruinous Blast" no)
+  (stop 1 postcombat-main))
+(test "Urza's Ruinous Blast: with a legendary creature it is cast and exiles what isn't legendary"
+  (player A (hand "Urza's Ruinous Blast")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Isamaru, Hound of Konda"))
+  (player B (battlefield "Grizzly Bears" "Forest"))
+  (action 1 precombat-main A cast "Urza's Ruinous Blast")
+  (action 1 precombat-main A wait)
+  (assert exile B "Grizzly Bears" 1)
+  (assert permanents A "Isamaru, Hound of Konda" 1)
+  (assert permanents B "Forest" 1)
+  (stop 1 postcombat-main))
+; Vega, the Watcher
+(test "Vega, the Watcher: a spell cast with flashback from the graveyard draws a card"
+  (player A (graveyard "Think Twice")
+    (battlefield "Vega, the Watcher" "Island" "Island" "Island")
+    (library "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "Flashback" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (stop 1 postcombat-main))
+(test "Vega, the Watcher: a spell cast from the hand draws nothing"
+  (player A (hand "Think Twice")
+    (battlefield "Vega, the Watcher" "Island" "Island")
+    (library "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Think Twice")
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (stop 1 postcombat-main))
+; Orcish Bowmasters
+(test
+  "Orcish Bowmasters: not the opponent's draw-step draw; each card of Divination deals 1 and amasses"
+  (player A (battlefield "Orcish Bowmasters"))
+  (player B (hand "Divination") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Divination")
+  (target A (player B))
+  (target A (player B))
+  (action 2 precombat-main B wait)
+  (assert life B 18)
+  (assert permanents A "Orc Army" 1)
+  (assert counters "Orc Army" "+1/+1" 2)
+  (stop 2 postcombat-main))
+; Dour Port-Mage
+(test "Dour Port-Mage: a creature returned to hand left without dying: draw a card"
+  (player A (hand "Unsummon")
+    (battlefield "Dour Port-Mage" "Grizzly Bears" "Island")
+    (library "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Unsummon" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (stop 1 postcombat-main))
+(test "Dour Port-Mage: a creature that dies draws nothing"
+  (player A (battlefield "Dour Port-Mage" "Grizzly Bears") (library "Forest" "Forest"))
+  (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
+  (action 1 precombat-main B cast "Doom Blade" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert hand A - 0)
+  (stop 1 postcombat-main))
+; Notion Thief
+(test
+  "Notion Thief: an opponent's two draws outside the draw step are skipped; its controller draws two"
+  (player A (battlefield "Notion Thief") (library "Forest" "Forest" "Forest"))
+  (player B (hand "Divination") (battlefield "Island" "Island" "Island"))
+  (action 2 precombat-main B cast "Divination")
+  (action 2 precombat-main B wait)
+  (assert hand A - 2)
+  (assert hand B - 1)
+  (stop 2 postcombat-main))
+; Chains of Mephistopheles
+(test
+  "Chains of Mephistopheles: each draw becomes discard then draw; its own draw isn't replaced again (614.5)"
+  (player A (battlefield "Chains of Mephistopheles"))
+  (player B (hand "Divination" "Shock")
+    (battlefield "Island" "Island" "Island")
+    (library "Forest" "Forest" "Forest" "Forest"))
+  (action 2 precombat-main B cast "Divination")
+  (choice B "Shock" "Forest")
+  (action 2 precombat-main B wait)
+  (assert hand B - 2)
+  (assert graveyard B "Shock" 1)
+  (assert graveyard B "Forest" 1)
+  (stop 2 postcombat-main))
+(test "Chains of Mephistopheles: with an empty hand the player mills a card and draws nothing"
+  (player A (battlefield "Chains of Mephistopheles"))
+  (player B (hand "Think Twice")
+    (battlefield "Island" "Island")
+    (library "Forest" "Forest" "Forest" "Forest"))
+  (action 1 precombat-main B cast "Think Twice")
+  (action 1 precombat-main A wait)
+  (assert hand B - 0)
+  (assert graveyard B "Forest" 1)
+  (stop 1 postcombat-main))
+; Descendants' Fury
+(test
+  "Descendants' Fury: the creature that dealt damage is sacrificed; a creature sharing its type is put onto the battlefield"
+  (player A (battlefield "Descendants' Fury" "Grizzly Bears")
+    (library "Grizzly Bears" "Raging Goblin"))
+  (player B)
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (choice A "Grizzly Bears")
+  (action 1 postcombat-main A wait)
+  (assert life B 18)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert library A "Raging Goblin" 1)
+  (stop 1 end))
+; Killer's Mask (found by the random games of this round: 708.2a)
+(test "Killer's Mask: an Aura card manifested enters as a face-down 2/2, not as an Aura"
+  (player A (hand "Killer's Mask")
+    (battlefield "Swamp" "Swamp" "Swamp")
+    (library "Forest" "Grizzly Bears" "Viscerid Armor"))
+  (player B)
+  (action 1 precombat-main A cast "Killer's Mask")
+  (choice A "Viscerid Armor")
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert library A "Viscerid Armor" 0)
+  (stop 1 postcombat-main))
+; Hedge Shredder
+(test "Hedge Shredder: the land cards milled together are put onto the battlefield, not the others"
+  (player A (hand "Thought Scour")
+    (battlefield "Hedge Shredder" "Island")
+    (library "Grizzly Bears" "Forest" "Raging Goblin" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Thought Scour" ((player A)))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Mountain" 1)
+  (assert graveyard A "Raging Goblin" 1)
+  (assert hand A "Forest" 1)
+  (stop 1 postcombat-main))

@@ -1,0 +1,11 @@
+(card "Poxwalkers"
+  (oracle-id "e4275202-4960-4cde-b941-27be8163ad6e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Curse of the Walking Pox — Whenever you cast a spell from anywhere other than your hand, return this card from your graveyard to the battlefield tapped.
+  (triggered (casts _ any :by you :from (not hand)) :zone graveyard
+    (move this :to battlefield :tapped)))

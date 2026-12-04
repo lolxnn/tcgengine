@@ -1,0 +1,5 @@
+name: Jötun Grunt
+oracle_id: 43fbfeec-bcaf-48b8-befe-b7346fec5a3a
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): When paying Jötun Grunt’s cumulative upkeep, you may choose a different graveyard for each age counter. For example, if it has three age counters on it, you may put four cards from your graveyard on the bottom of your library and two cards from your opponent’s graveyard on the bottom of their library. However, you can’t put five cards from your graveyard on the bottom of your library and one card from your opponent’s graveyard on the bottom of their library.

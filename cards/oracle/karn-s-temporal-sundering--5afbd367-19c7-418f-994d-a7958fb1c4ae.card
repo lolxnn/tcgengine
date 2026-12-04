@@ -1,0 +1,12 @@
+(card "Karn's Temporal Sundering"
+  (oracle-id "5afbd367-19c7-418f-994d-a7958fb1c4ae")
+  (cost {4}{U}{U})
+  (supertypes legendary)
+  (types sorcery)
+  ; Target player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering.
+  (spell
+    (target p (players))
+    (target t (permanents (not land)) :up-to 1)
+    (extra-turn p)
+    (move t :to hand)
+    (move this :to exile)))

@@ -1,0 +1,21 @@
+(card "Burning-Rune Demon"
+  (oracle-id "d551fae8-6b40-4118-b9db-29d2f5dff405")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes demon berserker)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may search your library for exactly two cards not named Burning-Rune Demon that have different names. If you do, reveal those cards. An opponent chooses one of them. Put the chosen card into your hand and the other into your graveyard, then shuffle.
+  ; (A search for cards with a stated quality may find fewer: 701.23b.)
+  (triggered (enters _ (is this))
+    (may :by you
+      (choose cs (cards-in (can-search you) library (not (name "Burning-Rune Demon")))
+        :by you :up-to 2 :different-names :hidden)
+      (reveal cs)
+      (choose-player o (opponents) :by you)
+      (choose k cs :by o)
+      (together
+        (move k :to hand)
+        (move (objects library (and (is cs) (not (is k)))) :to graveyard))
+      (shuffle you))))

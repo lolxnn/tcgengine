@@ -1,0 +1,14 @@
+(card "Gifts Ungiven"
+  (oracle-id "58aec411-167d-4709-8560-793eaaed62c5")
+  (cost {3}{U})
+  (types instant)
+  ; Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.
+  (spell
+    (target o (opponents))
+    (choose cs (cards-in (can-search you) library) :by you :up-to 4 :different-names :hidden)
+    (reveal cs)
+    (choose k cs :by o :count 2)
+    (together
+      (move k :to graveyard)
+      (move (objects library (and (is cs) (not (is k)))) :to hand))
+    (shuffle you)))

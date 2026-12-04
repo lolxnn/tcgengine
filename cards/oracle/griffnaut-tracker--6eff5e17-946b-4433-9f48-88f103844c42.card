@@ -1,0 +1,12 @@
+(card "Griffnaut Tracker"
+  (oracle-id "6eff5e17-946b-4433-9f48-88f103844c42")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human detective)
+  (pt 3 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, exile up to two target cards from a single graveyard.
+  (triggered (enters _ (is this))
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (exile ts)))

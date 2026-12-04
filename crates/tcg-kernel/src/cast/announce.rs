@@ -186,9 +186,8 @@ impl Game {
         faces.retain(|&face| {
             self.judged_as(ctx.you, card, face, || {
                 spell.is_none_or(|p| self.matches(ctx, env, card, p))
-                    && !mods.iter().any(
-                        |(m, mctx, menv)| matches!(m, Mod::CantCast(pred) if self.matches(*mctx, menv, card, pred)),
-                    )
+                    && !mods.iter().any(|(m, mctx, menv)| self.cast_forbidden(ctx.you, m, *mctx, menv, card))
+                    && !self.legendary_spell_blocked(ctx.you, card)
             })
         });
         faces
@@ -293,6 +292,7 @@ impl Game {
                 one_each: 0,
                 whose: None,
                 total: None,
+                among: Vec::new(),
             }],
             _ => self
                 .enchant_pred(card)
@@ -315,6 +315,7 @@ impl Game {
                         one_each: 0,
                         whose: None,
                         total: None,
+                        among: Vec::new(),
                     }]
                 })
                 .unwrap_or_default(),

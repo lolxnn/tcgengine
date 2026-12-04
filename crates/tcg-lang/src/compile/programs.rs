@@ -23,7 +23,7 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
         [_, n, s, ..] => (atom(n, "target name")?, s),
         _ => return err(f, "(target NAME SET …)"),
     };
-    let (pos_, named) = args(&l[3..], &["any-number"]);
+    let (pos_, named) = args(&l[3..], &["any-number", "different-names"]);
     if !pos_.is_empty() {
         return err(f, "(target NAME SET [:up-to N | :count N | :any-number] [:min N] [:divide Q])");
     }
@@ -116,9 +116,28 @@ pub(super) fn target_form(f: &Sx, cx: &mut Cx, earlier: &[Bind]) -> Result<Targe
     };
     let whose = (one_each != 0).then(|| cx.bind(&format!("{name}%whose"), Ty::Players, BindKind::Result));
     let total = total_option(&named, f, cx)?;
+    let among = among_options(&named, cx)?;
+    if !among.is_empty() && (many != Ty::Objects || (min == 1 && max == 1 && count.is_none())) {
+        return err(f, ":distinct, :same and :different-names relate the objects of a slot of several targets");
+    }
     // An unknown option was once silently dropped (`:if` on Unstable Footing's target).
     named.finish(f)?;
-    Ok(Target { bind, from, min, max, divide, evenly, shares, other_than, mode: None, count, one_each, whose, total })
+    Ok(Target {
+        bind,
+        from,
+        min,
+        max,
+        divide,
+        evenly,
+        shares,
+        other_than,
+        mode: None,
+        count,
+        one_each,
+        whose,
+        total,
+        among,
+    })
 }
 
 /// Header forms first (targets, additional costs), then the body.
@@ -483,7 +502,17 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     super::signature::check("verbs", x)?;
     let (pos, named) = args(
         &l[1..],
-        &["hidden", "optional", "tapped", "attacking", "transformed", "no-regenerate", "unpreventable", "face-down"],
+        &[
+            "hidden",
+            "optional",
+            "tapped",
+            "attacking",
+            "transformed",
+            "no-regenerate",
+            "unpreventable",
+            "face-down",
+            "different-names",
+        ],
     );
     // These parse their options by position and reject unknown ones themselves.
     if matches!(head, "effect" | "delayed" | "if" | "choose-one") {
@@ -593,7 +622,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let bind = cx.bind_name(name, ty, kind, Blank::Refused)?;
             Stmt::Let { bind, expr }
         }
-        //: (choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:hidden] [:in-order])
+        //: (choose NAME SET :by P [:count N | :up-to N] [:total-mana-value-at-most N | :total-power-at-most N] [:distinct EXPR] [:same EXPR] [:different-names] [:hidden] [:in-order])
         //: The player chooses N objects of SET (default one; `:up-to`: N or fewer), bound to NAME. Without
         //: `:up-to`, when SET has no more than N, all of them are chosen without asking (609.3), unless their
         //: order is chosen; with `:up-to` the player is always asked. `:in-order` (written last): the order
@@ -603,6 +632,13 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
         //: `:total-…-at-most N` (with `:up-to`): "any number of … with total mana value (power) N or less"; a
         //: negative power counts as it is (107.1b). Refused: a `:hidden` `:up-to` choice of a library's cards
         //: with no predicate (a search "for a card" must find one, 701.23d: `search-any`, `search-any-of`).
+        //: Relations among the chosen objects, each judged as an object is chosen against those chosen
+        //: before it (601.2c), for a choice of several: `:distinct EXPR`, EXPR read on each object as `it`
+        //: differs for any two ("with different mana values" is `:distinct (mana-value it)`); `:same EXPR`,
+        //: it is the same for all ("from a single graveyard" is `:same (owner-of it)`); `:different-names`,
+        //: each has a name and no two have one in common (201.2b; a split card has two, 201.2a). With a
+        //: relation, an exact count is as many as can be chosen; a search for cards related so states a
+        //: quality (701.23b).
         "choose" => {
             let [name, set] = pos[..] else { return err(x, "(choose NAME SET :by P [:count N | :up-to N] [:hidden])") };
             let (from, ty) = expr(set, cx)?;
@@ -626,9 +662,11 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             // 701.23d: a hidden choice of up to N cards of a library with no stated quality is a search
             // "simply for a quantity of cards", which must find that many (or as many as there are).
             // Up to N is never what such a search means: `search-any` (`search-any-of`) says it.
+            // ("Cards with different names" states a quality, 701.23b.)
             if named.contains_key("hidden")
                 && matches!(count, Count::UpTo(_))
                 && matches!(&from, Expr::Objects { zones, pred: Pred::Any, .. } if zones[..] == [ZoneName::Library])
+                && !["distinct", "same", "different-names"].iter().any(|k| named.contains_key(k))
             {
                 return err(
                     x,
@@ -638,6 +676,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 );
             }
             let total = total_option(&named, x, cx)?;
+            let among = among_options(&named, cx)?;
+            if !among.is_empty() && one {
+                return err(x, ":distinct, :same and :different-names relate several chosen objects");
+            }
             let bind =
                 cx.bind_name(name, if one { Ty::Object } else { Ty::Objects }, BindKind::Live, Blank::Refused)?;
             if named.contains_key("in-order") {
@@ -653,6 +695,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 onto: None,
                 total,
                 purpose: None,
+                among,
             }
         }
         //: (may :by P BODY…)
@@ -1245,4 +1288,24 @@ fn total_option(named: &Named, at: &Sx, cx: &mut Cx) -> Result<Option<(tcg_ir::T
     let (e, t) = expr(v, cx)?;
     expect(v, t, &[Ty::Int], "a number")?;
     Ok(Some((kind, e)))
+}
+
+/// `:distinct EXPR`, `:same EXPR`, `:different-names` on a choice or a target slot (601.2c, 201.2b):
+/// relations every two chosen objects have. EXPR is read on each object as `it`.
+fn among_options(named: &Named, cx: &mut Cx) -> Result<Vec<tcg_ir::Among>, Error> {
+    let mut out = Vec::new();
+    for (k, same) in [("distinct", false), ("same", true)] {
+        if let Some(v) = named.get(k).copied().flatten() {
+            let saved = cx.it.replace(Ty::Object);
+            let r = expr(v, cx);
+            cx.it = saved;
+            let (e, t) = r?;
+            expect(v, t, &[Ty::Int, Ty::Player, Ty::Bool], "a number, a player or yes/no read on each (`it`)")?;
+            out.push(if same { tcg_ir::Among::Same(e) } else { tcg_ir::Among::Distinct(e) });
+        }
+    }
+    if named.contains_key("different-names") {
+        out.push(tcg_ir::Among::DifferentNames);
+    }
+    Ok(out)
 }

@@ -1,0 +1,9 @@
+name: Ghostly Pilferer
+oracle_id: fe168bf1-f626-460c-890b-1ce758af01fc
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-06-23 (wotc): Ghostly Pilferer's first ability triggers during your untap step, but it's put onto the stack at the same time as abilities that trigger at the beginning of your upkeep step. Even though the ability triggered first, you may order it before or after other abilities you control that are put onto the stack at this time.
+- 2020-06-23 (wotc): Once Ghostly Pilferer has been blocked, activating its last ability doesn't cause it to become unblocked.
+- 2020-06-23 (wotc): Players can cast spells and activate abilities after the second triggered ability resolves but before the spell that caused it to trigger does.
+- 2020-06-23 (wotc): While resolving Ghostly Pilferer's first ability, you can't pay more than {2} to draw more than one card.

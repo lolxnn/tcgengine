@@ -1,0 +1,17 @@
+(card "Cease // Desist"
+  (oracle-id "ba4d644f-1931-4fc4-aed5-681a476a5a58")
+  (half "Cease"
+    (cost {1}{B/G})
+    (types instant)
+    ; Exile up to two target cards from a single graveyard. Target player gains 2 life and draws a card.
+    (spell
+      (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+      (target p (players))
+      (exile ts)
+      (gain-life p 2)
+      (draw p 1)))
+  (half "Desist"
+    (cost {4}{G/W}{G/W})
+    (types sorcery)
+    ; Destroy all artifacts and enchantments.
+    (spell (destroy (permanents (or artifact enchantment))))))

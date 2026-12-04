@@ -1,0 +1,7 @@
+name: Deathbellow War Cry
+oracle_id: 947835a2-a72f-44e2-a183-99dcb019d6ff
+layout: normal
+mana_cost: {5}{R}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to four Minotaur creature cards with different names, put them onto the battlefield, then shuffle.

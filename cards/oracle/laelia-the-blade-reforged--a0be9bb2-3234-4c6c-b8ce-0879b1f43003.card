@@ -1,0 +1,16 @@
+(card "Laelia, the Blade Reforged"
+  (oracle-id "a0be9bb2-3234-4c6c-b8ce-0879b1f43003")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit warrior)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Whenever Laelia attacks, exile the top card of your library. You may play that card this turn.
+  (triggered (attacks _ (is this))
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play))))
+  ; Whenever one or more cards are put into exile from your library and/or your graveyard, put a +1/+1 counter on Laelia.
+  (triggered (one-or-more (moves _ (owned-by you) :from (or library graveyard) :to exile))
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,22 @@
+(card "Mangara, the Diplomat"
+  (oracle-id "cbcb6d9a-6ae5-4bcd-8013-2b657553764a")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 4)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever an opponent attacks with creatures, if two or more of those creatures are attacking you and/or planeswalkers you control, draw a card.
+  ; (Only the active player attacks, 506.2: the creatures attacking you and your planeswalkers are
+  ; all that opponent's.)
+  (triggered (one-or-more (attacks _ (and creature (controlled-by (opponents)))
+        :defender (_ you)
+        :or-planeswalkers)
+      :count n)
+    :if (>= n 2)
+    (draw you 1))
+  ; Whenever an opponent casts their second spell each turn, draw a card.
+  (triggered (casts _ any :by (opponents)) :nth 2 (draw you 1))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

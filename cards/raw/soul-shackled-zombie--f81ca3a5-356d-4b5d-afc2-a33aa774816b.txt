@@ -1,0 +1,8 @@
+name: Soul-Shackled Zombie
+oracle_id: f81ca3a5-356d-4b5d-afc2-a33aa774816b
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, exile up to two target cards from a single graveyard. If at least one creature card was exiled this way, each opponent loses 2 life and you gain 2 life.

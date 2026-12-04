@@ -1,0 +1,14 @@
+(card "Hedge Shredder"
+  (oracle-id "f22665cd-4710-48df-83c1-3c9081097cb5")
+  (cost {2}{G}{G})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; Whenever this Vehicle attacks, you may mill two cards.
+  (triggered (attacks _ (is this)) (may :by you (mill you 2)))
+  ; Whenever one or more land cards are put into your graveyard from your library, put them onto the battlefield tapped.
+  (triggered (one-or-more (moves _ (and land (owned-by you)) :from library :to graveyard)
+      :objects cs)
+    (move cs :to battlefield :tapped))
+  ; Crew 1
+  (keyword crew 1))

@@ -1,0 +1,10 @@
+name: Orcish Bowmasters
+oracle_id: ea5103f5-27e0-4eb1-902c-7f34652d6bf3
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Orc Archer
+power/toughness: 1/1
+oracle_text:
+  Flash
+  When this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.
+keywords: Amass, Flash

@@ -1,0 +1,10 @@
+name: Poxwalkers
+oracle_id: e4275202-4960-4cde-b941-27be8163ad6e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie
+power/toughness: 3/1
+oracle_text:
+  Deathtouch
+  Curse of the Walking Pox — Whenever you cast a spell from anywhere other than your hand, return this card from your graveyard to the battlefield tapped.
+keywords: Curse of the Walking Pox, Deathtouch

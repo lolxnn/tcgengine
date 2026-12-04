@@ -1,0 +1,15 @@
+(card "Elemental Teachings"
+  (oracle-id "7255705c-b788-4bb1-824a-9262f4a0864e")
+  (cost {4}{G})
+  (types instant)
+  (subtypes lesson)
+  ; Search your library for up to four land cards with different names and reveal them. An opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest onto the battlefield tapped, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library land) :by you :up-to 4 :different-names :hidden)
+    (reveal cs)
+    (choose-player o (opponents) :by you)
+    (choose k cs :by o :count 2)
+    (together
+      (move k :to graveyard)
+      (move (objects library (and (is cs) (not (is k)))) :to battlefield :tapped))
+    (shuffle you)))

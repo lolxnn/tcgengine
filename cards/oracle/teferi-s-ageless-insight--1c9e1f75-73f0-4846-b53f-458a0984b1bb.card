@@ -1,0 +1,7 @@
+(card "Teferi's Ageless Insight"
+  (oracle-id "1c9e1f75-73f0-4846-b53f-458a0984b1bb")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types enchantment)
+  ; If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.
+  (static (replace (draws p you :except-first-in-draw-step) (instead (draw p 2)))))

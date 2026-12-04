@@ -1,0 +1,9 @@
+(card "Serene Remembrance"
+  (oracle-id "f980c8b4-4cd7-42d2-82d5-96e3275b2647")
+  (cost {G})
+  (types sorcery)
+  ; Shuffle Serene Remembrance and up to three target cards from a single graveyard into their owners' libraries.
+  (spell
+    (target ts (objects graveyard any) :up-to 3 :same (owner-of it))
+    (as m (together (move this :to library) (move ts :to library)))
+    (for-each p (players) (if (exists (cards-in p library (is m))) (shuffle p)))))

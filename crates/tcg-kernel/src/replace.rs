@@ -367,6 +367,9 @@ impl Game {
             if let Event::Move { object, to: Zone::Battlefield, controller, .. } = f.queue[0].event
                 && !f.queue[0].aura_asked
                 && let Some(o) = self.state.object(object).cloned()
+                // 708.2a: entering face down (manifested, cloaked) it is a 2/2 with no subtypes,
+                // never an Aura.
+                && !o.face_down
                 && let printed = self.face_card(object)
                 && let printed_aura = self.db.def(printed).subtypes.iter().any(|s| s == "aura")
                 // (A resolving Aura spell attaches to its target, 303.4f's exception. A spell that
@@ -1281,6 +1284,12 @@ impl Game {
                 set(&mut env, p.amount, Value::Int(i64::from(*amount)));
                 player_ok(&env, *player).then_some(env)
             }
+            // 504.1: "a card except the first one they draw in each of their draw steps".
+            (EventKind::Draw, Event::Draw { player, .. })
+                if p.cause == Some(PatCause::NotFirstInDrawStep) && self.first_in_draw_step(*player, None) =>
+            {
+                None
+            }
             (EventKind::Draw, Event::Draw { player, .. }) | (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
                 set(&mut env, p.player, Value::Player(*player));
                 player_ok(&env, *player).then_some(env)
@@ -1294,6 +1303,12 @@ impl Game {
             (EventKind::Move, Event::Move { object, to, .. }) => {
                 let from = self.state.object(*object)?.zone;
                 if p.from.is_some_and(|z| zone_of(z) != from) || p.to.is_some_and(|z| zone_of(z) != *to) {
+                    return None;
+                }
+                // 603.6: from (to) one of a set of zones, or none of them.
+                if !crate::triggers::zone_in_set(p.from_set.as_deref(), from)
+                    || !crate::triggers::zone_in_set(p.to_set.as_deref(), *to)
+                {
                     return None;
                 }
                 match p.cause {

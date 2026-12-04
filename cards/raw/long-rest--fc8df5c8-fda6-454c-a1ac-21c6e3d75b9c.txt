@@ -1,0 +1,7 @@
+name: Long Rest
+oracle_id: fc8df5c8-fda6-454c-a1ac-21c6e3d75b9c
+layout: normal
+mana_cost: {X}{G}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Return X target cards with different mana values from your graveyard to your hand. If eight or more cards were returned to your hand this way, your life total becomes equal to your starting life total. Exile Long Rest.

@@ -1,0 +1,9 @@
+(card "Begin the Invasion"
+  (oracle-id "4feca1da-dcc8-440c-8933-bab91782b015")
+  (cost {X}{W}{U}{B}{R}{G})
+  (types sorcery)
+  ; Search your library for up to X battle cards with different names, put them onto the battlefield, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library battle) :by you :up-to x :different-names :hidden)
+    (move cs :to battlefield)
+    (shuffle you)))

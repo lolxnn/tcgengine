@@ -1,0 +1,17 @@
+name: Feral Deathgorger // Dusk Sight
+oracle_id: 1722f814-2d4e-4d59-9b74-10ef8e89def9
+layout: adventure
+faces: 2
+face 1: Feral Deathgorger
+  mana_cost: {5}{B}
+  type_line: Creature — Dragon
+  power/toughness: 3/5
+  oracle_text:
+    Flying, deathtouch
+    When this creature enters, exile up to two target cards from a single graveyard.
+face 2: Dusk Sight
+  mana_cost: {1}{B}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Put a +1/+1 counter on up to one target creature. Draw a card. (Then shuffle this card into its owner's library.)
+keywords: Deathtouch, Flying

@@ -1,0 +1,7 @@
+(card "Urza's Ruinous Blast"
+  (oracle-id "978e0d87-3ff2-4a73-916c-ff0dc0ab2797")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types sorcery)
+  ; Exile all nonland permanents that aren't legendary.
+  (spell (exile (permanents (and (not land) (not (supertype legendary)))))))

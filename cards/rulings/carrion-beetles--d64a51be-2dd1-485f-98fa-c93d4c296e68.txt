@@ -1,0 +1,6 @@
+name: Carrion Beetles
+oracle_id: d64a51be-2dd1-485f-98fa-c93d4c296e68
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If any of the targets are not there on resolution, the others are still affected.
+- 2004-10-04 (wotc): You pick the 0, 1, 2, or 3 target cards on announcement.

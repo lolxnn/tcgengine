@@ -1,0 +1,14 @@
+(card "Sabotage Strategist"
+  (oracle-id "1b788680-28e3-4378-9607-bd42acb4fbad")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes vedalken ranger)
+  (pt 2 2)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Whenever one or more creatures attack you, those creatures get -1/-0 until end of turn.
+  (triggered (one-or-more (attacks _ creature :defender (_ you)) :objects cs)
+    (effect :end-of-turn (affect cs (modify-pt -1 0))))
+  ; Exhaust — {5}{U}{U}: Put three +1/+1 counters on this creature. (Activate each exhaust ability only once.)
+  (activated (cost {5}{U}{U}) :exhaust (put-counters this +1/+1 3)))

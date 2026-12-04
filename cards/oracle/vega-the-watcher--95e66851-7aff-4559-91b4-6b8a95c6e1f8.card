@@ -1,0 +1,11 @@
+(card "Vega, the Watcher"
+  (oracle-id "95e66851-7aff-4559-91b4-6b8a95c6e1f8")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird spirit)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a spell from anywhere other than your hand, draw a card.
+  (triggered (casts _ any :by you :from (not hand)) (draw you 1)))

@@ -1,0 +1,8 @@
+(card "Rats' Feast"
+  (oracle-id "327c5ca2-4eeb-49cb-84fb-f6a4b06b24bc")
+  (cost {X}{B})
+  (types sorcery)
+  ; Exile X target cards from a single graveyard.
+  (spell
+    (target ts (objects graveyard any) :count x :same (owner-of it))
+    (exile ts)))

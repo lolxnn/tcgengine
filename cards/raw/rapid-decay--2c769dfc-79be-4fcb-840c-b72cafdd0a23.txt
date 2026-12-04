@@ -1,0 +1,9 @@
+name: Rapid Decay
+oracle_id: 2c769dfc-79be-4fcb-840c-b72cafdd0a23
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  Exile up to three target cards from a single graveyard.
+  Cycling {2} ({2}, Discard this card: Draw a card.)
+keywords: Cycling

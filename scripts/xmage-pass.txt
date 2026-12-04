@@ -178,6 +178,7 @@ abilities/keywords/PrepareTest.java::prepareCopySurvivesStateBasedActions
 abilities/keywords/PrepareTest.java::prepareSpellCannotBeCastFromHand
 abilities/keywords/PrepareTest.java::prepareSpellIsIndependentOfPermanentOnceCast
 abilities/keywords/PrepareTest.java::preparedCopyCannotCastBaseCreature
+abilities/keywords/PrepareTest.java::preparedCopyCountsAsCastFromExile
 abilities/keywords/PrepareTest.java::sorceryPrepareSpellCannotBeCastAtInstantSpeed
 abilities/keywords/PrepareTest.java::test_Blink_OldPreparedCopyCeasesToExist
 abilities/keywords/PrepareTest.java::test_CastWithoutPayingManaCost_CantCastPrepareSpellFromCard
@@ -337,6 +338,9 @@ conditional/ConditionalContinuousEffectTest.java::testManorGargoyle
 conditional/JacesPhantasmTest.java::testNoBoost
 conditional/JacesPhantasmTest.java::testWithBoost
 conditional/JacesPhantasmTest.java::testWithBoost2
+conditional/LegendarySorceryTest.java::testCastNotSuccessful
+conditional/LegendarySorceryTest.java::testCastSuccessful
+conditional/LegendarySorceryTest.java::testCastSuccessfulFromExile
 conditional/ManaWasSpentToCastTest.java::testArtifactWillBeDestroyed
 conditional/ManaWasSpentToCastTest.java::testArtifactWillBeDestroyedAfterDeath
 conditional/ManaWasSpentToCastTest.java::testArtifactWontBeDestroyed
@@ -464,6 +468,7 @@ copy/FeldonOfTheThirdPathTest.java::testETB2Effect
 copy/FlameshadowConjuringTest.java::testWurmcoilEngine
 copy/KikiJikiMirrorBreakerTest.java::testTokenNotSacrificedIfNotControlled
 copy/MimicVatTest.java::TestClone
+copy/MimicVatTest.java::TestExileFails
 copy/MimicVatTest.java::TestPhyrexianMetamorph
 copy/MirrorworksTest.java::TestCopyWithoutLand
 copy/MirrorworksTest.java::TestCorrectCopy
@@ -764,6 +769,10 @@ single/c19/ChainerNightmareAdeptTest.java::testChainerOpponent
 single/c21/AlibouAncientWitnessTest.java::test_scry2
 single/c21/IncarnationTechniqueTest.java::testCreatureInGraveyard
 single/c21/IncarnationTechniqueTest.java::testCreatureMilled
+single/c21/LaeliaTheBladeReforgedTest.java::controllerExilesOpponentsCards
+single/c21/LaeliaTheBladeReforgedTest.java::controllerExilesOwnCards
+single/c21/LaeliaTheBladeReforgedTest.java::opponentExilesControllersCards
+single/c21/LaeliaTheBladeReforgedTest.java::opponentExilesOwnCards
 single/c21/LivingLoreTest.java::testLivingLoreNotSharingExile
 single/c21/LivingLoreTest.java::testZCC
 single/clb/BattleAngelsOfTyrTest.java::test_MoreLands_CreatesTreasure
@@ -779,6 +788,8 @@ single/clb/LaezelVlaakithsChampionTest.java::testExtraCounterOnMyStuff
 single/clb/LaezelVlaakithsChampionTest.java::testNoExtraCounterOnTheirStuff
 single/clb/LaezelVlaakithsChampionTest.java::testTheyPutCountersOnMyStuff
 single/clb/LaezelVlaakithsChampionTest.java::testTheyPutCountersOnTheirStuff
+single/clu/AmzuSwarmsHungerTest.java::testBasic
+single/clu/AmzuSwarmsHungerTest.java::test_GreatestManaValueAmongYourCardsOnly
 single/clu/SludgeTitanTest.java::testBoth_ChooseTwo
 single/clu/SludgeTitanTest.java::testBoth_ChooseTwo_DryadArbor
 single/clu/SludgeTitanTest.java::testCreatureOnly_ChooseOne
@@ -879,6 +890,7 @@ single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_1
 single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_2
 single/fin/SorceresssSchemesTest.java::test_auto_target_in_graveyard
 single/frc/JhoiraWeatherlightCorsairTest.java::test_Attack_RevealsUntilHistoricPermanent
+single/frc/JhoiraWeatherlightCorsairTest.java::test_ETB_RevealsUntilHistoricPermanent
 single/frc/JhoiraWeatherlightCorsairTest.java::test_EmptyLibrary
 single/frc/JhoiraWeatherlightCorsairTest.java::test_LegendaryLand_ManaValueZero
 single/frc/JhoiraWeatherlightCorsairTest.java::test_NoHistoricPermanentInLibrary
@@ -970,6 +982,8 @@ single/lci/StarvingRevenantTest.java::surveil_both_graveyard
 single/lci/StarvingRevenantTest.java::surveil_both_on_top
 single/lci/StarvingRevenantTest.java::surveil_one_on_top
 single/lci/TheMillenniumCalendarTest.java::test_untap_effect_not_triggering
+single/lci/TheSkullsporeNexusTest.java::test_activation
+single/lci/TheSkullsporeNexusTest.java::test_costreduction_opp_card
 single/lci/TriumphantChompTest.java::test_chomp_nodinosaur
 single/lea/BalanceTest.java::testBalance
 single/lea/CircleOfProtectionTest.java::test_DamageOnCreature_NoPrevent
@@ -1269,6 +1283,7 @@ single/otj/FortuneLoyalSteedTest.java::test_Saddling_FortuneDies
 single/otj/FreestriderCommandoTest.java::test_Blink
 single/otj/FreestriderCommandoTest.java::test_OmniscienceCast
 single/otj/FreestriderCommandoTest.java::test_RegularCast
+single/otj/KambalProfiteeringMayorTest.java::Test_KrenkosCommand
 single/otj/SatoruTheInfiltratorTest.java::test_Blink
 single/otj/SatoruTheInfiltratorTest.java::test_MultipleOtherEnter
 single/otj/SatoruTheInfiltratorTest.java::test_Omniscience_CastOther
@@ -1303,6 +1318,7 @@ single/roe/CastThroughTimeTest.java::testCastWithRebound
 single/roe/CastThroughTimeTest.java::testCastWithoutRebound
 single/roe/CastThroughTimeTest.java::testInAnotherZone
 single/rtr/KarlovOfTheGhostCouncilTest.java::test_GainLifeAddsCounters
+single/scg/DecreeOfPainTest.java::testDrawHappensAfterDestruction
 single/scg/FinalPunishmentTest.java::lifelossBecauseOfCombat
 single/scg/FinalPunishmentTest.java::lifelossBecauseOfDirectDamage
 single/scg/FinalPunishmentTest.java::nolifelossInNextTurn
@@ -1315,6 +1331,9 @@ single/shm/MemoryPlunderTest.java::test_Divination_No_Cast
 single/shm/RiverKelpieTest.java::test_PutOntoBattlefieldFromGraveyard
 single/snc/BallroomBrawlersTest.java::testBothLifelink
 single/snc/BallroomBrawlersTest.java::testSoloFirstStrike
+single/soc/SpiritOfResilienceTest.java::test_CardsLeaveGraveyard_BecomeCopy
+single/soc/SpiritOfResilienceTest.java::test_CardsLeaveGraveyard_CounterOnly
+single/soc/SpiritOfResilienceTest.java::test_OpponentCardsLeaveGraveyard_NoTrigger
 single/soi/AsylumVisitorTest.java::testCardsInOpponentsHand
 single/soi/AsylumVisitorTest.java::testCardsInOwnHand
 single/soi/AsylumVisitorTest.java::testNoCardsInOpponentsHand
@@ -1354,6 +1373,8 @@ single/spm/SPDrPilotedByPeniTest.java::testBasic
 single/sth/WallOfEssenceTest.java::test_NonCombat_NoTrigger
 single/sth/WallOfEssenceTest.java::test_Trigger
 single/stx/BalefulMasteryTest.java::test_BalefulMastery_AlternativeCost
+single/stx/ConspiracyTheoristTest.java::test_CastOnlyThisTurn
+single/stx/ConspiracyTheoristTest.java::test_ExileOneOfDiscardedAndCast
 single/stx/EmergentSequenceTest.java::test_PlayAfterLand
 single/stx/EmergentSequenceTest.java::test_PlayFirst
 single/stx/MageDuelTest.java::testCostReductionNotAlwaysOn

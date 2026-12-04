@@ -34,3 +34,4 @@ abilities/keywords/ProliferateTest.java::testValidTargets	runner: an unscripted 
 abilities/keywords/SpectacleTest.java::testWithoutSpectacleBasic	runner: a check "Cast X with spectacle" isn't mapped to the spectacle cost (only overload, Warp, Blitz, Dash, Impending are)
 single/acr/SigurdJarlOfRavensthorpeTest.java::testSigurd	runner: the ability text "Boast &mdash; {1}:" carries an HTML entity, so the activation isn't found; the two checks after it fail with it
 single/mh3/FangsOfKaloniaTest.java::test_DoubleReplacement2	runner: the scripted replacement order (Vorinclex first, 616.1) isn't mapped to the replacement decision, which takes the first (Hardened Scales): (4+1)/2 = 2, right for that order
+single/snc/UnlicensedHearseTest.java::testExileOneCardFromGraveyard	runner: the activation scripts one target for an "up to two" slot; the XMage dialect fills the second with the first legal card (Forest Bear), so two are exiled

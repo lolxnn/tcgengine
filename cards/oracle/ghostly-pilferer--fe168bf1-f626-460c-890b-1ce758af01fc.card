@@ -1,0 +1,15 @@
+(card "Ghostly Pilferer"
+  (oracle-id "fe168bf1-f626-460c-890b-1ce758af01fc")
+  (cost {1}{U})
+  (types creature)
+  (subtypes spirit rogue)
+  (pt 2 1)
+  ; Whenever this creature becomes untapped, you may pay {2}. If you do, draw a card.
+  (triggered (untaps _ (is this))
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid (draw you 1)))
+  ; Whenever an opponent casts a spell from anywhere other than their hand, draw a card.
+  (triggered (casts _ any :by (opponents) :from (not hand)) (draw you 1))
+  ; Discard a card: This creature can't be blocked this turn.
+  (activated (cost (discard _ (cards-in you hand)))
+    (effect :end-of-turn (affect this (unblockable)))))

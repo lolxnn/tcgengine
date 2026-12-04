@@ -1,0 +1,10 @@
+(card "Phyrexian Censor"
+  (oracle-id "4c77de57-29fd-45ba-b2c7-eef231c6b7c7")
+  (cost {2}{W})
+  (types creature)
+  (subtypes phyrexian wizard)
+  (pt 3 3)
+  ; Each player can't cast more than one non-Phyrexian spell each turn.
+  (static (affect (players) (cant-cast (not (subtype phyrexian)) :more-than 1)))
+  ; Non-Phyrexian creatures enter tapped.
+  (static (replace (enters _ (and creature (not (subtype phyrexian)))) (modify tapped))))

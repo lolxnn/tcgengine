@@ -444,6 +444,8 @@ impl Walk for Ability {
                 opts.cond.walk(p);
                 opts.count.walk(p);
                 opts.total.walk(p);
+                opts.objects.walk(p);
+                opts.players.walk(p);
                 program.walk(p);
             }
             Ability::Keyword(_, args) => args.walk(p),
@@ -485,7 +487,17 @@ impl Walk for Target {
         if let Some((_, e)) = &mut self.total {
             e.walk(p);
         }
+        self.among.walk(p);
         p.target(self);
+    }
+}
+
+impl Walk for Among {
+    fn walk<P: Pass>(&mut self, p: &mut P) {
+        match self {
+            Among::Distinct(e) | Among::Same(e) => e.walk(p),
+            Among::DifferentNames => {}
+        }
     }
 }
 
@@ -583,7 +595,7 @@ impl Walk for Stmt {
                 bind.walk(p);
                 stmt.walk(p);
             }
-            Stmt::Choose { bind, from, by, count, total, .. } => {
+            Stmt::Choose { bind, from, by, count, total, among, .. } => {
                 bind.walk(p);
                 from.walk(p);
                 by.walk(p);
@@ -591,6 +603,7 @@ impl Walk for Stmt {
                 if let Some((_, e)) = total {
                     e.walk(p);
                 }
+                among.walk(p);
             }
             Stmt::May { by, body } => {
                 by.walk(p);
@@ -767,6 +780,7 @@ impl Walk for Mod {
             | Mod::SpendManaAs { what: pred, .. }
             | Mod::BlockRestriction(pred)
             | Mod::CantCast(pred)
+            | Mod::CantCastMore { pred, .. }
             | Mod::PlayFromTop(pred)
             | Mod::CastFromTop(pred)
             | Mod::CanBlockOnly(pred)

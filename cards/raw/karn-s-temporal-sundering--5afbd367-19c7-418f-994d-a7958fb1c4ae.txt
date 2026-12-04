@@ -1,0 +1,8 @@
+name: Karn's Temporal Sundering
+oracle_id: 5afbd367-19c7-418f-994d-a7958fb1c4ae
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Legendary Sorcery
+oracle_text:
+  (You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)
+  Target player takes an extra turn after this one. Return up to one target nonland permanent to its owner's hand. Exile Karn's Temporal Sundering.

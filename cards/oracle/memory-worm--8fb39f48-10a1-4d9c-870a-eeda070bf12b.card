@@ -1,0 +1,14 @@
+(card "Memory Worm"
+  (oracle-id "8fb39f48-10a1-4d9c-870a-eeda070bf12b")
+  (cost {1}{R})
+  (types creature)
+  (subtypes alien worm)
+  (pt 1 1)
+  ; Paradox — Whenever you cast a spell from anywhere other than your hand, this creature deals 2 damage to target player. That player discards a card, then draws a card. Put a +1/+1 counter on this creature.
+  (triggered (casts _ any :by you :from (not hand))
+    (target p (players))
+    (damage this 2 p)
+    (choose d (cards-in p hand) :by p)
+    (discard d)
+    (draw p 1)
+    (put-counters this +1/+1 1)))

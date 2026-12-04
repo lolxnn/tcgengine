@@ -510,6 +510,20 @@ impl Game {
                         let sum: i64 = c.picked.iter().map(v).sum();
                         among.retain(|x| sum + v(x) <= cap);
                     }
+                    // 601.2c, 201.2b: targets related to each other ("with different names", "from a
+                    // single graveyard"): only one related so to each target chosen before it.
+                    if !t.among.is_empty() {
+                        let obj = |x: &TargetChoice| match x {
+                            TargetChoice::Object(o) => Some(*o),
+                            TargetChoice::Player(_) => None,
+                        };
+                        among.retain(|x| {
+                            obj(x).is_none_or(|o| {
+                                self.among_alone(&t.among, o)
+                                    && c.picked.iter().filter_map(obj).all(|p| self.among_ok(ctx, &env, &t.among, o, p))
+                            })
+                        });
+                    }
                     // "another target" (115.3): not what the named earlier slots chose.
                     if !t.other_than.is_empty() {
                         let env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();

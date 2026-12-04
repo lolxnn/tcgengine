@@ -1,0 +1,5 @@
+name: Night Soil
+oracle_id: 3165fe8f-52d7-40f7-bb14-8f4300a564e6
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): The two creature cards are exiled as a cost. No one can respond to this. If no graveyard has two creature cards in it, the cost can’t be paid.

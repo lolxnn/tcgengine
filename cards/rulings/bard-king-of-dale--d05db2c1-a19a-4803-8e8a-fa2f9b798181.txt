@@ -1,0 +1,13 @@
+name: Bard, King of Dale
+oracle_id: d05db2c1-a19a-4803-8e8a-fa2f9b798181
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Bard's last ability only applies to tokens that are created. Copies of permanent spells that resolve become tokens on the battlefield, but those tokens are not created and will not be doubled by Bard's ability.
+- 2026-06-29 (wotc): Because Bard, King of Dale is legendary, it's unlikely that one player will control two. However, if that happens, cards drawn by that player will be multiplied by four. Three Bards will multiply by eight, and so on.
+- 2026-06-29 (wotc): For Bard's last ability, all of the tokens enter the battlefield simultaneously. They'll be created with the same name, color, type and subtype, abilities, power, toughness, and so on.
+- 2026-06-29 (wotc): If an effect creates more than one kind of token, it'll create twice as many of each kind. For example, if you control Bilbo, Fellow Conspirator and Bard, King of Dale and you create a Food token, you'll create two Food tokens and two Treasure tokens (regardless of the order you chose to apply the replacement effects).
+- 2026-06-29 (wotc): If the effect creating the tokens instructs you to do something with those tokens at a later time, like exiling them at the end of combat, you'll do that for all the tokens.
+- 2026-06-29 (wotc): If the token you create has any "as [this permanent] enters" or "[this permanent] enters with" abilities, first determine how many tokens are being created, then apply those abilities individually for each one. For example, if a token with "You may have [this permanent] enter as a copy of any creature on the battlefield" would be created (such as an embalmed Vizier of Many Faces), the resulting two tokens can each copy a different creature.
+- 2026-06-29 (wotc): If two or more replacement effects would apply to a card-drawing event, the player drawing the card chooses the order in which to apply them.
+- 2026-06-29 (wotc): If you control Bard, King of Dale and create an Army token because you amass and didn't already control an Army, you will create two Army tokens. However, since you can only put the counters on one of the tokens, the other remains a 0/0 creature and will be put into its owner's graveyard the next time state-based actions are checked.
+- 2026-06-29 (wotc): Similarly, the effect of the last ability on multiple Bard, King of Dale is cumulative. If you control two, you'll create four times the number of tokens.

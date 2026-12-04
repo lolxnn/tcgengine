@@ -147,9 +147,11 @@ impl Game {
                 None
             }
             Stmt::As { bind, stmt } => self.exec(f, stmt, at, Some(bind.0)),
-            Stmt::Choose { bind, from, by, count, ordered, onto, total, purpose, .. } => {
+            Stmt::Choose { bind, from, by, count, ordered, onto, total, purpose, among, .. } => {
                 let total = total.as_ref().map(|(k, e)| (*k, self.eval(ctx, &env, e).int()));
-                let from = self.eval(ctx, &env, from).objects();
+                let mut from = self.eval(ctx, &env, from).objects();
+                // 201.2b: among objects "with different names", each has one.
+                from.retain(|&o| self.among_alone(among, o));
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
                 let (n, can_stop) = match count {
                     Count::Exactly(e) => (self.eval(ctx, &env, e).int().max(0) as u32, false),
@@ -157,8 +159,8 @@ impl Game {
                 };
                 let one = matches!(count, Count::Exactly(Expr::Int(1)));
                 // 609.3: if fewer objects than required exist, all of them are chosen (unless their
-                // order is being chosen).
-                if !can_stop && (from.len() as u32) <= n && !(*ordered && from.len() > 1) {
+                // order is being chosen, or they must be related: then as many as can be, 601.2c).
+                if !can_stop && (from.len() as u32) <= n && !(*ordered && from.len() > 1) && among.is_empty() {
                     f.env[bind.0 as usize] = if one {
                         from.first().map_or(Value::None, |&o| Value::Object(o))
                     } else {
@@ -182,6 +184,7 @@ impl Game {
                     order,
                     total,
                     purpose: *purpose,
+                    among: among.clone(),
                 });
                 Some(self.ask_wait(f))
             }
@@ -677,11 +680,12 @@ impl Game {
 
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
-            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, total, purpose, .. }) => {
-                let mut left: Vec<ObjectId> = from.into_iter().filter(|o| !chosen.contains(o)).collect();
+            Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, total, purpose, among, .. }) => {
+                let mut left = self.choosable(f, &from, &chosen, &among);
+                // Related objects (601.2c): once none can be added, the choice is done.
+                let mut can_stop = can_stop || (left.is_empty() && !among.is_empty());
                 // "With total … N or less": only what can still keep the total within N (counting
                 // the negative powers still to choose, 107.1b); done only while it is.
-                let mut can_stop = can_stop;
                 if let Some((kind, cap)) = total {
                     let v = |o: &ObjectId| self.total_value(kind, *o);
                     let sum: i64 = chosen.iter().map(v).sum();
@@ -893,6 +897,51 @@ impl Game {
         }
     }
 
+    /// The objects of a choice still to be chosen: not chosen yet, and related as the choice says to
+    /// each one chosen (601.2c).
+    fn choosable(
+        &self,
+        f: &ProgFrame,
+        from: &[ObjectId],
+        chosen: &[ObjectId],
+        among: &[tcg_ir::Among],
+    ) -> Vec<ObjectId> {
+        from.iter()
+            .copied()
+            .filter(|o| !chosen.contains(o))
+            .filter(|&o| chosen.iter().all(|&c| self.among_ok(f.ctx, &f.env, among, o, c)))
+            .collect()
+    }
+
+    /// 601.2c, 201.2b: whether two objects of one choice or target slot have every relation it
+    /// asks for, each read as it is or, if it has left its zone, as it last existed (608.2h; the
+    /// note on 601.2c cites the rulings). A pair one of which can't be read is not judged.
+    pub(crate) fn among_ok(&self, ctx: Ctx, env: &[Value], among: &[tcg_ir::Among], a: ObjectId, b: ObjectId) -> bool {
+        among.iter().all(|r| match r {
+            tcg_ir::Among::Distinct(e) | tcg_ir::Among::Same(e) => {
+                let key = |o: ObjectId| self.eval(Ctx { it: Some(o), ..ctx }, env, e);
+                let (x, y) = (key(a), key(b));
+                x == Value::None || y == Value::None || (x == y) == matches!(r, tcg_ir::Among::Same(_))
+            }
+            // 201.2b: "different names": no name in common (201.2a).
+            tcg_ir::Among::DifferentNames => match (self.name_or_last(a), self.name_or_last(b)) {
+                (Some(x), Some(y)) => !super::eval::names_of(&x).any(|n| super::eval::names_of(&y).any(|m| m == n)),
+                _ => true,
+            },
+        })
+    }
+
+    /// 201.2b: among objects "with different names", each has at least one name.
+    pub(crate) fn among_alone(&self, among: &[tcg_ir::Among], o: ObjectId) -> bool {
+        !among.contains(&tcg_ir::Among::DifferentNames)
+            || self.name_or_last(o).is_some_and(|n| super::eval::names_of(&n).next().is_some())
+    }
+
+    /// An object's name, or its last known one (608.2h).
+    fn name_or_last(&self, o: ObjectId) -> Option<alloc::string::String> {
+        self.chars(o).map(|c| c.name).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()))
+    }
+
     /// What an object adds to a total of chosen objects: its mana value or its power (107.1b: a
     /// negative power as it is; none counts 0).
     pub(crate) fn total_value(&self, kind: tcg_ir::TotalOf, o: ObjectId) -> i64 {
@@ -907,11 +956,23 @@ impl Game {
     pub(crate) fn handle_program(&mut self, mut f: Box<ProgFrame>, r: Response) -> Next {
         match (f.wait.take(), r) {
             (
-                Some(Wait::Choose { bind, from, mut chosen, remaining, can_stop, by, one, order, total, purpose }),
+                Some(Wait::Choose {
+                    bind,
+                    from,
+                    mut chosen,
+                    remaining,
+                    can_stop,
+                    by,
+                    one,
+                    order,
+                    total,
+                    purpose,
+                    among,
+                }),
                 Response::Object(o),
             ) => {
                 chosen.push(o);
-                let left = from.iter().filter(|x| !chosen.contains(x)).count();
+                let left = self.choosable(&f, &from, &chosen, &among).len();
                 if remaining > 1 && left > 0 {
                     f.wait = Some(Wait::Choose {
                         bind,
@@ -924,6 +985,7 @@ impl Game {
                         order,
                         total,
                         purpose,
+                        among,
                     });
                     return self.ask_wait(&mut f);
                 }

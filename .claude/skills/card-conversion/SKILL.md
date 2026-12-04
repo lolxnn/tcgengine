@@ -252,7 +252,14 @@ Damage divided among targets is one action: `(together (for-each t ts (damage th
 "Cast target instant card" judges the card: `(play-free t :as-spell any)`, so either half of a split card (709.3).
 "You may …. Do this only once each turn": `(triggered PATTERN :do-once-each-turn … (may …))`. Backup: `(backup N ABILITY…)`
 with the abilities printed below it. "Any number … with total mana value N or less": `:total-mana-value-at-most N` on
-`choose`/`target`. "Starting with you, each player": `(for-each p (players-from you) …)`. "You may cast a creature spell
+`choose`/`target`. Relations among the objects of one choice or one target slot (601.2c), each object read as
+`it`: "with different mana values" `:distinct (mana-value it)`, "from a single graveyard" `:same (owner-of it)`, "with
+equal toughness" `:same (toughness it)`, "with different names" `:different-names` (201.2b: a split card's two names
+count); a search with one is a `:hidden` `choose` over `(cards-in (can-search you) library …)` (Gifts Ungiven).
+Targets are rechecked against each other on resolution: two that no longer relate are both illegal.
+"Can't cast more than N … spells each turn": `(cant-cast PRED :more-than N)` in an `affect` on players. A legendary
+instant or sorcery needs only `(supertypes legendary)`: the kernel enforces 205.4e.
+"Starting with you, each player": `(for-each p (players-from you) …)`. "You may cast a creature spell
 from your graveyard this turn" (one spell): `(may-cast :from graveyard :once)`.
 **Improvise**, **sunburst**, **vanishing N**, **melee** are `(keyword …)`; **multikicker** is
 `(keyword multikicker {2})` with `(times-kicked)`; **converge** is `(colors-spent this)`. "Whenever/if
@@ -298,7 +305,13 @@ Patterns and their options:
 - **Steps:** `(step-begins upkeep)`, `(step-begins end :of you)`.
 - **Batches:** "Whenever you attack with three or more creatures" and "… attack, draw that many"
   bind the batch's count: `(triggered (one-or-more PATTERN :count n) :if (>= n 3) …)`, with
-  `:each-player` counting the bound player's events.
+  `:each-player` counting the bound player's events. "… put them onto the battlefield", "for each
+  opponent dealt damage" bind what the batch's events are about: `:objects cs` (the pattern's objects,
+  as they last existed for a `dies`: `(new-object x)` to follow one) and `:players ps`, each once.
+- **Zone sets:** "a spell from anywhere other than your hand" is `(casts _ any :by you :from (not hand))`
+  (the hand is the caster's own); "from your library and/or your graveyard" on `moves` is
+  `:from (or library graveyard)`. "Draws a card except the first one they draw in each of their draw
+  steps": `(draws PLAYERS :except-first-in-draw-step)`, in triggers and replacements.
 - **Other events:**
   - "When this is turned face up": `(turned-face-up _ (is this))`.
   - "Whenever you cycle a card" is `(cycles _ PRED)`; "cycle or discard" is

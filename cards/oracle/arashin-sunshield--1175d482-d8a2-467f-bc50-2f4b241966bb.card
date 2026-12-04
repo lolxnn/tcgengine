@@ -1,0 +1,14 @@
+(card "Arashin Sunshield"
+  (oracle-id "1175d482-d8a2-467f-bc50-2f4b241966bb")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 4)
+  ; When this creature enters, exile up to two target cards from a single graveyard.
+  (triggered (enters _ (is this))
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (exile ts))
+  ; {W}, {T}: Tap target creature.
+  (activated (cost {W} (tap))
+    (target t creature-permanent)
+    (tap t)))

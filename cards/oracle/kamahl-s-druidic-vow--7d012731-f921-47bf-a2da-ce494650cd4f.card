@@ -1,0 +1,19 @@
+(card "Kamahl's Druidic Vow"
+  (oracle-id "7d012731-f921-47bf-a2da-ce494650cd4f")
+  (cost {X}{G}{G})
+  (supertypes legendary)
+  (types sorcery)
+  ; Look at the top X cards of your library. You may put any number of land and/or legendary permanent cards with mana value X or less from among them onto the battlefield. Put the rest into your graveyard.
+  (spell
+    (let cs (top-of-library you x))
+    (look-at you cs)
+    (choose ps
+      (objects library
+        (and (is cs)
+          (or land
+            (and (supertype legendary) (or artifact battle creature enchantment land planeswalker)))
+          (mana-value <= x)))
+      :by you
+      :up-to (count cs))
+    (move ps :to battlefield)
+    (move (objects library (is cs)) :to graveyard)))

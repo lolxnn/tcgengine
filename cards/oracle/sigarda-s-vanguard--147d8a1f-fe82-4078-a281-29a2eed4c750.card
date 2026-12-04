@@ -1,0 +1,23 @@
+(card "Sigarda's Vanguard"
+  (oracle-id "147d8a1f-fe82-4078-a281-29a2eed4c750")
+  (cost {4}{W})
+  (types creature)
+  (subtypes angel)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike until end of turn.
+  (triggered (enters _ (is this))
+    (choose cs (permanents creature)
+      :by you
+      :up-to (count (permanents creature))
+      :distinct (power it))
+    (effect :end-of-turn (affect cs (add-ability (keyword double-strike)))))
+  (triggered (attacks _ (is this))
+    (choose cs (permanents creature)
+      :by you
+      :up-to (count (permanents creature))
+      :distinct (power it))
+    (effect :end-of-turn (affect cs (add-ability (keyword double-strike))))))

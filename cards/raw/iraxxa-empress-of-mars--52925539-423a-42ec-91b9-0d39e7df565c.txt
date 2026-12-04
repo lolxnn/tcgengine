@@ -1,0 +1,11 @@
+name: Iraxxa, Empress of Mars
+oracle_id: 52925539-423a-42ec-91b9-0d39e7df565c
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Legendary Creature — Alien Warrior
+power/toughness: 5/4
+oracle_text:
+  Trample
+  Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)
+  Paradox — Whenever you cast a spell from anywhere other than your hand, create a 2/2 red Alien Warrior creature token.
+keywords: Battle Cry, Trample, Paradox

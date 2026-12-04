@@ -1,0 +1,10 @@
+(card "Hullbreacher"
+  (oracle-id "2f533667-e29b-4bec-897a-e7a9eee08314")
+  (cost {2}{U})
+  (types creature)
+  (subtypes merfolk pirate)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; If an opponent would draw a card except the first one they draw in each of their draw steps, instead you create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (static (replace (draws (opponents) :except-first-in-draw-step) (instead (create-treasures 1)))))

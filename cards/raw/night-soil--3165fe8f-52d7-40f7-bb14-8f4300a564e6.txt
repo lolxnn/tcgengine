@@ -1,0 +1,7 @@
+name: Night Soil
+oracle_id: 3165fe8f-52d7-40f7-bb14-8f4300a564e6
+layout: normal
+mana_cost: {G}{G}
+type_line: Enchantment
+oracle_text:
+  {1}, Exile two creature cards from a single graveyard: Create a 1/1 green Saproling creature token.

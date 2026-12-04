@@ -1,0 +1,8 @@
+name: Seasons Past
+oracle_id: c46738a4-e0d4-41dc-a20d-4800f00cea62
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): A card with no mana cost, such as a land, has a mana value of 0.
+- 2016-04-08 (wotc): If a card in your graveyard has {X} in its mana cost, X is considered to be 0.
+- 2016-04-08 (wotc): The phrase "different mana values" compares the mana costs of cards in your graveyard to one another, not to Seasons Past. You may return a card with a mana value of 6.
+- 2016-04-08 (wotc): You choose which cards to return as Seasons Past resolves, not as you cast it.

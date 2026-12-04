@@ -1,0 +1,8 @@
+name: Alhammarret's Archive
+oracle_id: d5c4d36c-54b3-4149-906b-a57a670260fc
+layout: normal
+mana_cost: {5}
+type_line: Legendary Artifact
+oracle_text:
+  If you would gain life, you gain twice that much life instead.
+  If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.

@@ -1,0 +1,7 @@
+name: Decompose
+oracle_id: 12c2b6bb-05f8-4291-b9a5-c4ddb7a69b9e
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Exile up to three target cards from a single graveyard.

@@ -1,0 +1,19 @@
+(card "Mizzix, Replica Rider"
+  (oracle-id "24a7e1d2-0bc9-40a9-a606-f0017bde3dab")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin wizard)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a spell from anywhere other than your hand, you may pay {1}{U/R}. If you do, copy that spell and you may choose new targets for the copy. If the copy is a permanent spell, it gains haste and "At the beginning of your end step, sacrifice this permanent." (A copy of a permanent spell becomes a token.)
+  (triggered (casts s any :by you :from (not hand))
+    (as paid (pay (cost {1}{U/R}) :by you :optional))
+    (if paid
+      (as c (copy-spell s))
+      (choose-new-targets c)
+      (if (holds c (or artifact battle creature enchantment planeswalker))
+        (effect :forever
+          (affect c (add-ability (keyword haste))
+            (add-ability (triggered (step-begins end :of you) (sacrifice this)))))))))

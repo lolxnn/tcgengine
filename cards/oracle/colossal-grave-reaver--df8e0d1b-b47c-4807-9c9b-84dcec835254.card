@@ -1,0 +1,16 @@
+(card "Colossal Grave-Reaver"
+  (oracle-id "df8e0d1b-b47c-4807-9c9b-84dcec835254")
+  (cost {6}{B}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 7 6)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature enters or attacks, mill three cards.
+  (triggered (enters _ (is this)) (mill you 3))
+  (triggered (attacks _ (is this)) (mill you 3))
+  ; Whenever one or more creature cards are put into your graveyard from your library, put one of them onto the battlefield.
+  (triggered (one-or-more (moves _ (and creature (owned-by you)) :from library :to graveyard)
+      :objects cs)
+    (choose c (cards-in you graveyard (is cs)) :by you)
+    (move c :to battlefield)))

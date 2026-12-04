@@ -1,0 +1,7 @@
+name: Seasons Past
+oracle_id: c46738a4-e0d4-41dc-a20d-4800f00cea62
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Return any number of cards with different mana values from your graveyard to your hand. Put Seasons Past on the bottom of its owner's library.

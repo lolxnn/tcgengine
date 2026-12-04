@@ -1,0 +1,14 @@
+name: Cease // Desist
+oracle_id: ba4d644f-1931-4fc4-aed5-681a476a5a58
+layout: split
+faces: 2
+face 1: Cease
+  mana_cost: {1}{B/G}
+  type_line: Instant
+  oracle_text:
+    Exile up to two target cards from a single graveyard. Target player gains 2 life and draws a card.
+face 2: Desist
+  mana_cost: {4}{G/W}{G/W}
+  type_line: Sorcery
+  oracle_text:
+    Destroy all artifacts and enchantments.

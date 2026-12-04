@@ -1,0 +1,14 @@
+name: Push // Pull
+oracle_id: 7e050495-bed7-43b9-abce-866c61beb1da
+layout: split
+faces: 2
+face 1: Push
+  mana_cost: {1}{W/B}
+  type_line: Sorcery
+  oracle_text:
+    Destroy target tapped creature.
+face 2: Pull
+  mana_cost: {4}{B/R}{B/R}
+  type_line: Sorcery
+  oracle_text:
+    Put up to two target creature cards from a single graveyard onto the battlefield under your control. They gain haste until end of turn. Sacrifice them at the beginning of the next end step.

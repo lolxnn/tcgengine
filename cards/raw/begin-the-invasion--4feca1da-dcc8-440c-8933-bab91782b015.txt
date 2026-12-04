@@ -1,0 +1,7 @@
+name: Begin the Invasion
+oracle_id: 4feca1da-dcc8-440c-8933-bab91782b015
+layout: normal
+mana_cost: {X}{W}{U}{B}{R}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to X battle cards with different names, put them onto the battlefield, then shuffle.

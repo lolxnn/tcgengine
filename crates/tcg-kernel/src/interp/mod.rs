@@ -94,6 +94,8 @@ enum Wait {
         total: Option<(tcg_ir::TotalOf, i64)>,
         /// What is then done with them (the question's words).
         purpose: Option<tcg_ir::Purpose>,
+        /// 601.2c: relations every two of the chosen objects have.
+        among: Vec<tcg_ir::Among>,
     },
     May {
         at: Path,

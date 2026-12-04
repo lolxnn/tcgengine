@@ -1,0 +1,11 @@
+name: Sigarda's Vanguard
+oracle_id: 147d8a1f-fe82-4078-a281-29a2eed4c750
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Angel
+power/toughness: 3/3
+oracle_text:
+  Flash
+  Flying
+  Whenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike until end of turn.
+keywords: Flying, Flash

@@ -1,0 +1,8 @@
+name: Sigardian Zealot
+oracle_id: 30aecffc-bbbf-44d0-8002-0ee5982f27b9
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Cleric
+power/toughness: 3/3
+oracle_text:
+  At the beginning of combat on your turn, choose any number of creatures with different powers. Each of them gets +X/+X and gains vigilance until end of turn, where X is this creature's power.

@@ -1,0 +1,10 @@
+name: Griffnaut Tracker
+oracle_id: 6eff5e17-946b-4433-9f48-88f103844c42
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Detective
+power/toughness: 3/2
+oracle_text:
+  Flying
+  When this creature enters, exile up to two target cards from a single graveyard.
+keywords: Flying

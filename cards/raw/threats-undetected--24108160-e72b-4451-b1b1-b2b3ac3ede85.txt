@@ -1,0 +1,7 @@
+name: Threats Undetected
+oracle_id: 24108160-e72b-4451-b1b1-b2b3ac3ede85
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to four creature cards with different powers and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand.

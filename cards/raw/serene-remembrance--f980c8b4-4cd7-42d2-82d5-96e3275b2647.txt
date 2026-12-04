@@ -1,0 +1,7 @@
+name: Serene Remembrance
+oracle_id: f980c8b4-4cd7-42d2-82d5-96e3275b2647
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Shuffle Serene Remembrance and up to three target cards from a single graveyard into their owners' libraries.

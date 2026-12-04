@@ -1,0 +1,13 @@
+(card "Unlicensed Hearse"
+  (oracle-id "c640654c-487e-4a2c-aced-126ed835b78f")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  ; {T}: Exile up to two target cards from a single graveyard.
+  (activated (cost (tap))
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (exile-linked ts))
+  ; Unlicensed Hearse's power and toughness are each equal to the number of cards exiled with it.
+  (static (affect this (cda-pt (count (linked)) (count (linked)))))
+  ; Crew 2
+  (keyword crew 2))

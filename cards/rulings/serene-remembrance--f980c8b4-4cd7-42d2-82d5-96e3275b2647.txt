@@ -1,0 +1,7 @@
+name: Serene Remembrance
+oracle_id: f980c8b4-4cd7-42d2-82d5-96e3275b2647
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): If you choose at least one target for Serene Remembrance, and all of its targets are illegal when Serene Remembrance tries to resolve, it won’t resolve and none of its effects will happen. You won’t shuffle any library and Serene Remembrance will be put into its owner’s graveyard.
+- 2013-01-24 (wotc): If you give Serene Remembrance the flashback ability and cast it from your graveyard, it will be exiled instead of being shuffled into your library. Any other targets will still be shuffled into their owners’ library, however.
+- 2013-01-24 (wotc): You may choose zero targets when you cast Serene Remembrance. If you do, you’ll shuffle Serene Remembrance into its owner’s library when it resolves.

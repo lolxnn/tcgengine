@@ -1,0 +1,17 @@
+(card "Breeches, Brazen Plunderer"
+  (oracle-id "eb77f7dc-e9e4-44ef-8616-9f4e737e8ca5")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin pirate)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever one or more Pirates you control deal damage to your opponents, exile the top card of each of those opponents' libraries. You may play those cards this turn, and you may spend mana as though it were mana of any color to cast those spells.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype pirate) (controlled-by you)))
+        :to-player (_ (opponents)))
+      :players ps)
+    (as e (together (for-each q ps (exile (top-of-library q 1)))))
+    (effect :end-of-turn (affect e (may-play) (spend-mana-as any-color))))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

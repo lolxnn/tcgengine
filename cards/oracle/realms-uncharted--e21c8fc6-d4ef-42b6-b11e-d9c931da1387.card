@@ -1,0 +1,14 @@
+(card "Realms Uncharted"
+  (oracle-id "e21c8fc6-d4ef-42b6-b11e-d9c931da1387")
+  (cost {2}{G})
+  (types instant)
+  ; Search your library for up to four land cards with different names and reveal them. An opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library land) :by you :up-to 4 :different-names :hidden)
+    (reveal cs)
+    (choose-player o (opponents) :by you)
+    (choose k cs :by o :count 2)
+    (together
+      (move k :to graveyard)
+      (move (objects library (and (is cs) (not (is k)))) :to hand))
+    (shuffle you)))

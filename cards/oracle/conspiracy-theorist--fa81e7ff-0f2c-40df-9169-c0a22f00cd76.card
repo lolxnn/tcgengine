@@ -1,0 +1,16 @@
+(card "Conspiracy Theorist"
+  (oracle-id "fa81e7ff-0f2c-40df-9169-c0a22f00cd76")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; Whenever this creature attacks, you may pay {1} and discard a card. If you do, draw a card.
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost {1} (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1)))
+  ; Whenever you discard one or more nonland cards, you may exile one of them from your graveyard. If you do, you may cast it this turn.
+  (triggered (one-or-more (discarded _ (and (not land) (owned-by you))) :objects cs)
+    (may :by you
+      (choose c (cards-in you graveyard (is cs)) :by you)
+      (as e (exile c))
+      (effect :end-of-turn (affect e (may-cast :from exile))))))

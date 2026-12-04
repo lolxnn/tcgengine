@@ -1,0 +1,14 @@
+(card "Qutrub Forayer"
+  (oracle-id "500ccb61-83b0-4b1f-ada6-65850ed5a825")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 3 2)
+  ; When this creature enters, choose one —
+  ; • Destroy target creature that was dealt damage this turn.
+  ; • Exile up to two target cards from a single graveyard.
+  (triggered (enters _ (is this))
+    (choose-one (mode (target t (permanents (and creature damaged-this-turn))) (destroy t))
+      (mode
+        (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+        (exile ts)))))

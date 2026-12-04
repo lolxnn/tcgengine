@@ -1,0 +1,11 @@
+(card "Uncage the Menagerie"
+  (oracle-id "d2043685-f091-444f-9c35-d238afa24d7b")
+  (cost {X}{G}{G})
+  (types sorcery)
+  ; Search your library for up to X creature cards with different names that each have mana value X, reveal them, put them into your hand, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library (and creature (mana-value = x)))
+      :by you :up-to x :different-names :hidden)
+    (reveal cs)
+    (move cs :to hand)
+    (shuffle you)))

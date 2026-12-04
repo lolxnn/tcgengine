@@ -1,0 +1,5 @@
+name: Elemental Teachings
+oracle_id: 7255705c-b788-4bb1-824a-9262f4a0864e
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): You can choose to find fewer than four cards if you want. If you find one or two cards, your opponent must choose for them to be put into your graveyard.

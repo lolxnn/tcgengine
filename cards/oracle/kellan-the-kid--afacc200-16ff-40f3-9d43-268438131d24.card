@@ -1,0 +1,26 @@
+(card "Kellan, the Kid"
+  (oracle-id "afacc200-16ff-40f3-9d43-268438131d24")
+  (cost {G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human faerie rogue)
+  (pt 3 3)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Whenever you cast a spell from anywhere other than your hand, you may cast a permanent spell with equal or lesser mana value from your hand without paying its mana cost. If you don't, you may put a land card from your hand onto the battlefield.
+  (triggered (casts s any :by you :from (not hand))
+    (let n (mana-value s))
+    (choose c
+      (cards-in you hand
+        (as-spell (and (or artifact battle creature enchantment planeswalker) (mana-value <= n))))
+      :by you :up-to 1)
+    (as cast
+      (for-each o c
+        (as sp
+          (play-free o
+            :as-spell (and (or artifact battle creature enchantment planeswalker) (mana-value <= n))))
+        (yield sp)))
+    (if (not (exists cast))
+      (choose l (cards-in you hand land) :by you :up-to 1)
+      (move l :to battlefield))))

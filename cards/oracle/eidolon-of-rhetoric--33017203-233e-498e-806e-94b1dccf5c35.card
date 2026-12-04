@@ -1,0 +1,8 @@
+(card "Eidolon of Rhetoric"
+  (oracle-id "33017203-233e-498e-806e-94b1dccf5c35")
+  (cost {2}{W})
+  (types enchantment creature)
+  (subtypes spirit)
+  (pt 1 4)
+  ; Each player can't cast more than one spell each turn.
+  (static (affect (players) (cant-cast any :more-than 1))))

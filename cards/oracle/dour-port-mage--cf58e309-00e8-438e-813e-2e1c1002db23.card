@@ -1,0 +1,15 @@
+(card "Dour Port-Mage"
+  (oracle-id "cf58e309-00e8-438e-813e-2e1c1002db23")
+  (cost {1}{U})
+  (types creature)
+  (subtypes frog wizard)
+  (pt 1 3)
+  ; Whenever one or more other creatures you control leave the battlefield without dying, draw a card.
+  (triggered (one-or-more (moves _ (and creature other (controlled-by you))
+        :from battlefield
+        :to (not graveyard)))
+    (draw you 1))
+  ; {1}{U}, {T}: Return another target creature you control to its owner's hand.
+  (activated (cost {1}{U} (tap))
+    (target t (permanents (and creature other (controlled-by you))))
+    (move t :to hand)))

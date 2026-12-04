@@ -1,0 +1,10 @@
+(card "Sisterhood of Karn"
+  (oracle-id "b32484ee-c7d8-472d-818f-2c37783d028a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cleric)
+  (pt 0 0)
+  ; This creature enters with a +1/+1 counter on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 1))))
+  ; Paradox — Whenever you cast a spell from anywhere other than your hand, double the number of +1/+1 counters on this creature.
+  (triggered (casts _ any :by you :from (not hand)) (double-counters this +1/+1)))

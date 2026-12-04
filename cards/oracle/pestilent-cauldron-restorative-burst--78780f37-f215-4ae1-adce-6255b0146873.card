@@ -1,0 +1,32 @@
+(card "Pestilent Cauldron"
+  (oracle-id "78780f37-f215-4ae1-adce-6255b0146873")
+  (layout modal-dfc)
+  (cost {2}{B})
+  (types artifact)
+  ; {T}, Discard a card: Create a 1/1 black and green Pest creature token with "When this token dies, you gain 1 life."
+  (activated (cost (tap) (discard _ (cards-in you hand)))
+    (create-tokens 1
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
+        (triggered (dies _ (is this)) (gain-life you 1)))))
+  ; {1}, {T}: Each opponent mills cards equal to the amount of life you gained this turn.
+  (activated (cost {1} (tap))
+    (let n (life-gained-this-turn you))
+    (together (for-each o (opponents) (mill o n))))
+  ; {4}, {T}: Exile four target cards from a single graveyard. Draw a card.
+  (activated (cost {4} (tap))
+    (target ts (objects graveyard any) :count 4 :same (owner-of it))
+    (exile ts)
+    (draw you 1))
+  (back-face "Restorative Burst"
+    (cost {3}{G}{G})
+    (types sorcery)
+    ; Return up to two target creature, land, and/or planeswalker cards from your graveyard to your hand. Each player gains 4 life. Exile Restorative Burst.
+    (spell
+      (target ts (cards-in you graveyard (or creature land planeswalker)) :up-to 2)
+      (move ts :to hand)
+      (together (for-each p (players) (gain-life p 4)))
+      (exile this))))

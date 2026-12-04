@@ -1,0 +1,10 @@
+name: Ghostly Pilferer
+oracle_id: fe168bf1-f626-460c-890b-1ce758af01fc
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Spirit Rogue
+power/toughness: 2/1
+oracle_text:
+  Whenever this creature becomes untapped, you may pay {2}. If you do, draw a card.
+  Whenever an opponent casts a spell from anywhere other than their hand, draw a card.
+  Discard a card: This creature can't be blocked this turn.

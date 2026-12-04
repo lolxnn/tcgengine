@@ -1,0 +1,16 @@
+(card "Ebony Charm"
+  (oracle-id "2f3237fe-9e07-4aad-8bc8-7ef4b510dd36")
+  (cost {B})
+  (types instant)
+  ; Choose one —
+  ; • Target opponent loses 1 life and you gain 1 life.
+  ; • Exile up to three target cards from a single graveyard.
+  ; • Target creature gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)
+  (spell
+    (choose-one (mode (target p (opponents)) (lose-life p 1) (gain-life you 1))
+      (mode
+        (target ts (objects graveyard any) :up-to 3 :same (owner-of it))
+        (exile ts))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (add-ability (keyword fear))))))))

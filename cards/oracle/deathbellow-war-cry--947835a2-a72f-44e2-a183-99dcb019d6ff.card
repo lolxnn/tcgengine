@@ -1,0 +1,10 @@
+(card "Deathbellow War Cry"
+  (oracle-id "947835a2-a72f-44e2-a183-99dcb019d6ff")
+  (cost {5}{R}{R}{R})
+  (types sorcery)
+  ; Search your library for up to four Minotaur creature cards with different names, put them onto the battlefield, then shuffle.
+  (spell
+    (choose cs (cards-in (can-search you) library (and creature (subtype minotaur)))
+      :by you :up-to 4 :different-names :hidden)
+    (move cs :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,21 @@
+(card "Agadeem's Awakening"
+  (oracle-id "562d71b9-1646-474e-9293-55da6947a758")
+  (layout modal-dfc)
+  (cost {X}{B}{B}{B})
+  (types sorcery)
+  ; Return from your graveyard to the battlefield any number of target creature cards that each have a different mana value X or less.
+  (spell
+    (target ts (cards-in you graveyard (and creature (mana-value <= x)))
+      :any-number
+      :distinct (mana-value it))
+    (move ts :to battlefield))
+  (back-face "Agadeem, the Undercrypt"
+    (types land)
+    ; As this land enters, you may pay 3 life. If you don't, it enters tapped.
+    (static
+      (replace (enters _ (is this))
+        (as-enters
+          (as paid (pay (cost (pay-life 3)) :by you :optional))
+          (if (not paid) (enter-tapped)))))
+    ; {T}: Add {B}.
+    (activated (cost (tap)) (add-mana you {B}))))

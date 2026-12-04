@@ -1,0 +1,10 @@
+name: Kellan, the Kid
+oracle_id: afacc200-16ff-40f3-9d43-268438131d24
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Legendary Creature — Human Faerie Rogue
+power/toughness: 3/3
+oracle_text:
+  Flying, lifelink
+  Whenever you cast a spell from anywhere other than your hand, you may cast a permanent spell with equal or lesser mana value from your hand without paying its mana cost. If you don't, you may put a land card from your hand onto the battlefield.
+keywords: Flying, Lifelink

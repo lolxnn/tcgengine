@@ -1,0 +1,16 @@
+(card "Threats Undetected"
+  (oracle-id "24108160-e72b-4451-b1b1-b2b3ac3ede85")
+  (cost {2}{G})
+  (types sorcery)
+  ; Search your library for up to four creature cards with different powers and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand.
+  ; (The chosen cards never left the library: they stay, and the library is shuffled.)
+  (spell
+    (choose cs (cards-in (can-search you) library creature)
+      :by you :up-to 4
+      :distinct (power it)
+      :hidden)
+    (reveal cs)
+    (choose-player o (opponents) :by you)
+    (choose k cs :by o :count 2)
+    (move (objects library (and (is cs) (not (is k)))) :to hand)
+    (shuffle you)))

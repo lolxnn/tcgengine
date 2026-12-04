@@ -1,0 +1,7 @@
+name: Emergent Ultimatum
+oracle_id: 0eecdfb3-3b05-4051-a660-060ff6df80ef
+layout: normal
+mana_cost: {B}{B}{G}{G}{G}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to three monocolored cards with different names and exile them. An opponent chooses one of those cards. Shuffle that card into your library. You may cast the other cards without paying their mana costs. Exile Emergent Ultimatum.

@@ -173,10 +173,31 @@ impl Game {
                             _ => None,
                         });
                         let now: Vec<Option<PlayerId>> = v.iter().map(|x| self.target_whose(t.one_each, x)).collect();
+                        // 608.2b, 601.2c: targets related to each other are judged again, each against
+                        // all the others, one that is no longer legal read as it last existed (rulings
+                        // of 2022-06-10 and 2024-03-08, cited in the note on 601.2c: two that no
+                        // longer relate are both illegal).
+                        let objs: Vec<ObjectId> = v
+                            .iter()
+                            .filter_map(|x| match x {
+                                TargetChoice::Object(o) => Some(*o),
+                                TargetChoice::Player(_) => None,
+                            })
+                            .collect();
+                        let rctx = Ctx { this, you: controller, it: None };
+                        let related = |x: &TargetChoice| match x {
+                            TargetChoice::Object(o) => {
+                                t.among.is_empty()
+                                    || (self.among_alone(&t.among, *o)
+                                        && objs.iter().all(|p| p == o || self.among_ok(rctx, &env, &t.among, *o, *p)))
+                            }
+                            TargetChoice::Player(_) => true,
+                        };
                         v.iter()
                             .enumerate()
                             .filter(|&(i, x)| {
                                 candidates.contains(x)
+                                    && related(x)
                                     && was.as_ref().is_none_or(|was| {
                                         let changed = now[i] != Some(was[i]);
                                         if t.one_each == 3 {

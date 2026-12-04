@@ -1,0 +1,10 @@
+(card "Long Rest"
+  (oracle-id "fc8df5c8-fda6-454c-a1ac-21c6e3d75b9c")
+  (cost {X}{G}{G}{G})
+  (types sorcery)
+  ; Return X target cards with different mana values from your graveyard to your hand. If eight or more cards were returned to your hand this way, your life total becomes equal to your starting life total. Exile Long Rest.
+  (spell
+    (target ts (cards-in you graveyard) :count x :distinct (mana-value it))
+    (as r (move ts :to hand))
+    (if (>= (count r) 8) (set-life you (starting-life you)))
+    (exile this)))

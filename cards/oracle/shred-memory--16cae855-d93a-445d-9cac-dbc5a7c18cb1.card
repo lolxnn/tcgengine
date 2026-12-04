@@ -1,0 +1,10 @@
+(card "Shred Memory"
+  (oracle-id "16cae855-d93a-445d-9cac-dbc5a7c18cb1")
+  (cost {1}{B})
+  (types instant)
+  ; Exile up to four target cards from a single graveyard.
+  (spell
+    (target ts (objects graveyard any) :up-to 4 :same (owner-of it))
+    (exile ts))
+  ; Transmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{B}{B}))

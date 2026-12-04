@@ -1,0 +1,10 @@
+name: Ebony Charm
+oracle_id: 2f3237fe-9e07-4aad-8bc8-7ef4b510dd36
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target opponent loses 1 life and you gain 1 life.
+  • Exile up to three target cards from a single graveyard.
+  • Target creature gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)

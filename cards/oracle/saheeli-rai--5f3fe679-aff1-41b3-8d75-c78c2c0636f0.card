@@ -1,0 +1,23 @@
+(card "Saheeli Rai"
+  (oracle-id "5f3fe679-aff1-41b3-8d75-c78c2c0636f0")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes saheeli)
+  (loyalty 3)
+  ; +1: Scry 1. Saheeli Rai deals 1 damage to each opponent.
+  (loyalty-ability +1
+    (scry you 1)
+    (together (for-each o (opponents) (damage this 1 o))))
+  ; −2: Create a token that's a copy of target artifact or creature you control, except it's an artifact in addition to its other types. That token gains haste. Exile it at the beginning of the next end step.
+  (loyalty-ability -2
+    (target c (permanents (and (or artifact creature) (controlled-by you))))
+    (as t (create-token-copy c :except ((add-types artifact))))
+    (effect :forever (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (exile t)))
+  ; −7: Search your library for up to three artifact cards with different names, put them onto the battlefield, then shuffle.
+  (loyalty-ability -7
+    (choose cs (cards-in (can-search you) library artifact)
+      :by you :up-to 3 :different-names :hidden)
+    (move cs :to battlefield)
+    (shuffle you)))

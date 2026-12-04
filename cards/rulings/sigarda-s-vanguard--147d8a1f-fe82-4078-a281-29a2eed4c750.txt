@@ -1,0 +1,6 @@
+name: Sigarda's Vanguard
+oracle_id: 147d8a1f-fe82-4078-a281-29a2eed4c750
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): A set of creatures has different powers if every creature's power is a different value. For example, a 1/1 creature, a 2/1 creature, and a 3/1 creature all have different powers.
+- 2021-09-24 (wotc): No creatures are targeted by Sigarda's Vanguard's ability. The set of creatures is chosen as the ability resolves. You may choose a single creature as a valid set. If you do, that creature will gain double strike until end of turn.

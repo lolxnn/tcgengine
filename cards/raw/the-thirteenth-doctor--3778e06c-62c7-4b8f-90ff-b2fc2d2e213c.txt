@@ -1,0 +1,10 @@
+name: The Thirteenth Doctor
+oracle_id: 3778e06c-62c7-4b8f-90ff-b2fc2d2e213c
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Legendary Creature — Time Lord Doctor
+power/toughness: 2/2
+oracle_text:
+  Paradox — Whenever you cast a spell from anywhere other than your hand, put a +1/+1 counter on target creature.
+  Team TARDIS — At the beginning of your end step, untap each creature you control with a counter on it.
+keywords: Paradox, Team TARDIS

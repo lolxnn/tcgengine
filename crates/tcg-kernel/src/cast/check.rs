@@ -130,14 +130,60 @@ impl Game {
                 return Err(Unplayable::StackNotEmpty);
             }
         }
-        if self
-            .legal_mods_env(Subject::Player(p))
-            .iter()
-            .any(|(m, ctx, env)| matches!(m, Mod::CantCast(pred) if self.matches(*ctx, env, o, pred)))
-        {
+        if self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| self.cast_forbidden(p, m, *ctx, env, o)) {
             return Err(Unplayable::CantCast);
         }
         Ok(())
+    }
+
+    /// 101.2, 601.3: whether a rule on `p` forbids casting `o`: "can't cast [PRED] spells", or "can't
+    /// cast more than N [PRED] spells each turn" once `p` has cast N of them this turn, each judged as
+    /// it was cast (608.2i).
+    pub(crate) fn cast_forbidden(&self, p: PlayerId, m: &Mod, ctx: Ctx, env: &[Value], o: ObjectId) -> bool {
+        match m {
+            Mod::CantCast(pred) => self.matches(ctx, env, o, pred),
+            Mod::CantCastMore { pred, more_than } => {
+                self.matches(ctx, env, o, pred) && self.casts_this_turn(p, ctx, env, pred) >= *more_than as usize
+            }
+            _ => false,
+        }
+    }
+
+    /// 205.4e: whether `p` controls a legendary creature or a legendary planeswalker, which a
+    /// legendary instant or sorcery spell needs to be cast.
+    pub(crate) fn controls_legendary_hero(&self, p: PlayerId) -> bool {
+        self.state.battlefield().iter().any(|&x| {
+            self.chars(x).is_some_and(|ch| {
+                ch.controller == p
+                    && ch.supertypes.contains(&tcg_ir::Supertype::Legendary)
+                    && (ch.is(CardType::Creature) || ch.is(CardType::Planeswalker))
+            })
+        })
+    }
+
+    /// 205.4e: a legendary instant or sorcery spell `p` may not cast now (`o` as the spell it
+    /// would become, 601.3e).
+    pub(crate) fn legendary_spell_blocked(&self, p: PlayerId, o: ObjectId) -> bool {
+        self.chars(o).is_some_and(|c| {
+            (c.is(CardType::Instant) || c.is(CardType::Sorcery)) && c.supertypes.contains(&tcg_ir::Supertype::Legendary)
+        }) && !self.controls_legendary_hero(p)
+    }
+
+    /// How many spells matching `pred` `p` has cast this turn, each as it was cast (608.2i).
+    fn casts_this_turn(&self, p: PlayerId, ctx: Ctx, env: &[Value], pred: &tcg_ir::Pred) -> usize {
+        let log = self.state.log();
+        let start = log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+        // The caster is bound past the rule's own bindings, then compared.
+        let caster = env.len();
+        let mut pat = tcg_ir::EventPattern::new(tcg_ir::EventKind::Cast);
+        pat.object_pred = Some(pred.clone());
+        pat.player = Some(tcg_ir::Bind(caster as u16));
+        let mut env = env.to_vec();
+        env.push(Value::None);
+        self.turn_matches(&pat, ctx, &env, start, log.len())
+            .iter()
+            .filter(|(e, _)| e.get(caster) == Some(&Value::Player(p)))
+            .count()
     }
 
     /// `cast_check` for one way of casting `o`: normally, or (716.3a) as its Adventure.
@@ -179,7 +225,7 @@ impl Game {
             let mods = self.legal_mods_env(Subject::Player(p));
             probed(&|| mods.iter().any(|(m, ctx, env)| ok(m, *ctx, env)))
         };
-        let cant = judged(&|m, ctx, env| matches!(m, Mod::CantCast(pred) if self.matches(ctx, env, o, pred)));
+        let cant = judged(&|m, ctx, env| self.cast_forbidden(p, m, ctx, env, o));
         // 702.8a: flash lets a spell be cast any time an instant could be; 601.3b: so does an
         // effect letting the player cast it as though it had flash.
         let flash_for = judged(&|m, ctx, env| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, env, o, pred)));
@@ -193,6 +239,15 @@ impl Game {
         }
         // 101.2: "can't cast" rules on the player (split second).
         if cant {
+            return Err(Unplayable::CantCast);
+        }
+        // 205.4e: a legendary instant or sorcery spell only while its caster controls a legendary
+        // creature or a legendary planeswalker (judged as the spell it would become, 601.3e).
+        let legendary = |s: &[tcg_ir::Supertype]| s.contains(&tcg_ir::Supertype::Legendary);
+        if (is(CardType::Instant) || is(CardType::Sorcery))
+            && c.as_ref().map_or(legendary(&d.supertypes), |c| legendary(&c.supertypes))
+            && !self.controls_legendary_hero(p)
+        {
             return Err(Unplayable::CantCast);
         }
         let ctx = Ctx { this: o, you: p, it: None };

@@ -1,0 +1,10 @@
+(card "Famished Ghoul"
+  (oracle-id "22c74e4b-b1fe-4a35-acd8-fa4840af3c06")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 2)
+  ; {1}{B}, Sacrifice this creature: Exile up to two target cards from a single graveyard.
+  (activated (cost {1}{B} (sacrifice _ (permanents (is this))))
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (exile ts)))

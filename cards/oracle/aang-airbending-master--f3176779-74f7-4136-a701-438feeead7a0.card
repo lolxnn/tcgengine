@@ -1,0 +1,20 @@
+(card "Aang, Airbending Master"
+  (oracle-id "f3176779-74f7-4136-a701-438feeead7a0")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human avatar ally)
+  (pt 4 4)
+  ; When Aang enters, airbend another target creature.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other)))
+    (airbend t))
+  ; Whenever one or more creatures you control leave the battlefield without dying, you get an experience counter.
+  (triggered (one-or-more (moves _ (and creature (controlled-by you))
+        :from battlefield
+        :to (not graveyard)))
+    (put-counters you experience 1))
+  ; At the beginning of your upkeep, create a 1/1 white Ally creature token for each experience counter you have.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens (counters you experience)
+      (token "Ally" (types creature) (subtypes ally) (colors white) (pt 1 1)))))

@@ -1,0 +1,5 @@
+name: Long Rest
+oracle_id: fc8df5c8-fda6-454c-a1ac-21c6e3d75b9c
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Setting your life total to a specific value counts as gaining or losing life, as appropriate.

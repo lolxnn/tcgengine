@@ -1,0 +1,14 @@
+(card "Archon of Emeria"
+  (oracle-id "ceef2d5a-77ea-4e56-9806-fd1a2d5be400")
+  (cost {2}{W})
+  (types creature)
+  (subtypes archon)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Each player can't cast more than one spell each turn.
+  (static (affect (players) (cant-cast any :more-than 1)))
+  ; Nonbasic lands your opponents control enter tapped.
+  (static
+    (replace (enters _ (and land (not (supertype basic)) (controlled-by (opponents))))
+      (modify tapped))))

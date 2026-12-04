@@ -1,0 +1,5 @@
+name: Vega, the Watcher
+oracle_id: 95e66851-7aff-4559-91b4-6b8a95c6e1f8
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Vega’s ability will resolve before the spell that caused it to trigger. It will resolve even if that spell is countered.

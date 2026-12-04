@@ -1,0 +1,11 @@
+name: Unlicensed Hearse
+oracle_id: c640654c-487e-4a2c-aced-126ed835b78f
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Vehicle
+power/toughness: */*
+oracle_text:
+  {T}: Exile up to two target cards from a single graveyard.
+  Unlicensed Hearse's power and toughness are each equal to the number of cards exiled with it.
+  Crew 2
+keywords: Crew

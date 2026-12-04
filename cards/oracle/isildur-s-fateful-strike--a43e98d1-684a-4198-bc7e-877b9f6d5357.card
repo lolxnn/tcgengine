@@ -1,0 +1,14 @@
+(card "Isildur's Fateful Strike"
+  (oracle-id "a43e98d1-684a-4198-bc7e-877b9f6d5357")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types instant)
+  ; Destroy target creature. If its controller has more than four cards in hand, they exile cards from their hand equal to the difference.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (destroy t)
+    (let n (- (count (cards-in p hand)) 4))
+    (if (> n 0)
+      (choose cs (cards-in p hand) :by p :count n :hidden)
+      (exile cs))))

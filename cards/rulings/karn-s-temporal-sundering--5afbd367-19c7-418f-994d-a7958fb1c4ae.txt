@@ -1,0 +1,7 @@
+name: Karn's Temporal Sundering
+oracle_id: 5afbd367-19c7-418f-994d-a7958fb1c4ae
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If the target player or target nonland permanent is an illegal target as Karn’s Temporal Sundering resolves, the other target is affected as normal and Karn’s Temporal Sundering is exiled. If both targets are illegal, Karn’s Temporal Sundering doesn’t resolve and isn’t exiled.
+- 2018-04-27 (wotc): Other than the casting restriction, the legendary supertype on a sorcery carries no additional rules. You may cast any number of legendary sorceries in a turn, and your deck may contain any number of legendary cards (but no more than four of any with the same name).
+- 2018-04-27 (wotc): You can’t cast a legendary sorcery unless you control a legendary creature or a legendary planeswalker. Once you begin to cast a legendary sorcery, losing control of your legendary creatures and planeswalkers won’t affect that spell.

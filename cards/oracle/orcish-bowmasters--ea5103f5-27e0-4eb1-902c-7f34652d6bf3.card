@@ -1,0 +1,17 @@
+(card "Orcish Bowmasters"
+  (oracle-id "ea5103f5-27e0-4eb1-902c-7f34652d6bf3")
+  (cost {1}{B})
+  (types creature)
+  (subtypes orc archer)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this 1 t)
+    (amass you orc 1))
+  (triggered (draws (opponents) :except-first-in-draw-step)
+    (target t any-target)
+    (damage this 1 t)
+    (amass you orc 1)))

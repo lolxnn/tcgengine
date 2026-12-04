@@ -1,0 +1,9 @@
+(card "Alhammarret's Archive"
+  (oracle-id "d5c4d36c-54b3-4149-906b-a57a670260fc")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  ; If you would gain life, you gain twice that much life instead.
+  (static (replace (gains-life you :amount n) (modify (amount (* 2 n)))))
+  ; If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.
+  (static (replace (draws p you :except-first-in-draw-step) (instead (draw p 2)))))

@@ -1,0 +1,8 @@
+name: Famished Ghoul
+oracle_id: 22c74e4b-b1fe-4a35-acd8-fa4840af3c06
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie
+power/toughness: 3/2
+oracle_text:
+  {1}{B}, Sacrifice this creature: Exile up to two target cards from a single graveyard.

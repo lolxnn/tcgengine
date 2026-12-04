@@ -1,0 +1,14 @@
+(card "Sigardian Zealot"
+  (oracle-id "30aecffc-bbbf-44d0-8002-0ee5982f27b9")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 3)
+  ; At the beginning of combat on your turn, choose any number of creatures with different powers. Each of them gets +X/+X and gains vigilance until end of turn, where X is this creature's power.
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose cs (permanents creature)
+      :by you
+      :up-to (count (permanents creature))
+      :distinct (power it))
+    (let n (power this))
+    (effect :end-of-turn (affect cs (modify-pt n n) (add-ability (keyword vigilance))))))

@@ -1,0 +1,7 @@
+name: Ecological Appreciation
+oracle_id: 0635ab65-fc1a-4e43-9e11-3a1ad3093830
+layout: normal
+mana_cost: {X}{2}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield. Exile Ecological Appreciation.

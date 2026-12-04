@@ -1,0 +1,7 @@
+name: Pestilent Cauldron // Restorative Burst
+oracle_id: 78780f37-f215-4ae1-adce-6255b0146873
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Pestilent Cauldron’s second ability counts the total amount of life gained without considering any life you lost during that turn. For example, if you lost 2 life and gained 2 life earlier in the turn, your opponents will mill two cards.
+- 2021-04-16 (wotc): You may cast Restorative Burst with no targets. If you do, each player will gain 4 life and you’ll exile Restorative Burst. However, if you choose one or two target cards, and each of those cards is an illegal target as Restorative Burst tries to resolve (usually because something else moved them in response), Restorative Burst won’t resolve and none of its effects will happen. No one will gain life, and Restorative Burst won’t be exiled.
+- 2021-04-16 (wotc): You must be able to target four cards in a single graveyard in order to activate Pestilent Cauldron’s last ability.

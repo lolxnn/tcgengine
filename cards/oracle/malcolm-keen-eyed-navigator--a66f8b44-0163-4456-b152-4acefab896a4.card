@@ -1,0 +1,16 @@
+(card "Malcolm, Keen-Eyed Navigator"
+  (oracle-id "a66f8b44-0163-4456-b152-4acefab896a4")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes siren pirate)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Pirates you control deal damage to your opponents, you create a Treasure token for each opponent dealt damage. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype pirate) (controlled-by you)))
+        :to-player (_ (opponents)))
+      :players ps)
+    (create-treasures (count ps)))
+  ; Partner (You can have two commanders if both have partner.)
+  (keyword partner))

@@ -1,0 +1,15 @@
+(card "Kambal, Profiteering Mayor"
+  (oracle-id "619e0686-e88c-4238-8364-75395e733533")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 4)
+  ; Whenever one or more tokens your opponents control enter, for each of them, create a tapped token that's a copy of it. This ability triggers only once each turn.
+  (triggered (one-or-more (enters _ (and token (controlled-by (opponents)))) :objects ts)
+    :once-each-turn
+    (together (for-each t ts (create-token-copy t :tapped))))
+  ; Whenever one or more tokens you control enter, each opponent loses 1 life and you gain 1 life.
+  (triggered (one-or-more (enters _ (and token (controlled-by you))))
+    (together (for-each o (opponents) (lose-life o 1)))
+    (gain-life you 1)))

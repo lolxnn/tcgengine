@@ -1,0 +1,13 @@
+(card "Soul-Shackled Zombie"
+  (oracle-id "f81ca3a5-356d-4b5d-afc2-a33aa774816b")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 4 2)
+  ; When this creature enters, exile up to two target cards from a single graveyard. If at least one creature card was exiled this way, each opponent loses 2 life and you gain 2 life.
+  (triggered (enters _ (is this))
+    (target ts (objects graveyard any) :up-to 2 :same (owner-of it))
+    (as e (exile ts))
+    (if (exists (objects exile (and (is e) creature)))
+      (together (for-each o (opponents) (lose-life o 2)))
+      (gain-life you 2))))

@@ -1,0 +1,14 @@
+(card "Osgood, Operation Double"
+  (oracle-id "292aafef-8945-4827-90b2-1dd9764e517b")
+  (cost {2}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human alien shapeshifter)
+  (pt 2 2)
+  ; When you cast this spell, create a token that's a copy of it, except it isn't legendary.
+  (triggered (casts _ (is this)) :zone stack
+    (create-token-copy this :except ((remove-supertypes legendary))))
+  ; {T}: Add {C}. Spend this mana only to cast an artifact spell or activate an ability of an artifact.
+  (activated (cost (tap)) (add-mana you {C} :only artifact))
+  ; Paradox — Whenever you cast a spell from anywhere other than your hand, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (casts _ any :by you :from (not hand)) (investigate)))
