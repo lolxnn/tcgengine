@@ -200,7 +200,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/subtypes.rs`** (222 lines): Subtype sets (205.3), generated from `docs/cr/cr.txt` (CR effective Nov 6, 2026) by the list in each rule; `subtype_sets_match_the_cr` (tcg-harness) checks them against the CR.
   - types: `SubtypeSet`
   - fns: `normalized`, `correlated`, `set_of`
-- **`src/triggers.rs`** (1760 lines): Triggered abilities (v0.5 §5.6; 603).
+- **`src/triggers.rs`** (1770 lines): Triggered abilities (v0.5 §5.6; 603).
   - types: `Listener`, `Before`, `Seen`
   - fns: `did_once`, `looks_back`, `from_anywhere`, `looked_back_at`, `step_name`, `monarch_draw`, `monarch_steal`, `kernel_only`, `triggerable`, `seen`, `history_kind`, `history_objects`, `paired_with`, `paired_with_by`, `cast_zone`, `listeners`, `listeners_among`, `state_triggers`, `state_triggers_among`, `state_trigger_times`, `before_batch`, `before_control_change`, `remember_history`, `match_triggers`, `trigger_times`, `put_by`, `chapter_crossed`, `chapters`, `once_ok`, `did_once_this_turn`, `trigger_matches`, `event_matches`, `next_triggers`, `step_triggers`, `put_trigger`, `choose_trigger_event`, `drop_trigger`, `nth_of_turn`, `event_amount`, `every_triggerable_kind_can_match`
 - **`src/value.rs`** (163 lines): Runtime values of program bindings (ir-v2 §6.2).

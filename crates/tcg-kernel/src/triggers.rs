@@ -719,11 +719,21 @@ impl Game {
                 {
                     continue;
                 }
-                // 603.4: an intervening "if" must hold for it to trigger.
-                if let Some(c) = &opts.cond
-                    && !self.eval(ctx, &env, c).truthy()
-                {
-                    continue;
+                // 603.4: an intervening "if" must hold for it to trigger. 107.3m: an enters trigger's
+                // X is the X of the spell that became the permanent, before the ability is on the
+                // stack too (ravenous: "if X is 5 or more").
+                if let Some(c) = &opts.cond {
+                    let enters = pattern.kind == EventKind::Move && pattern.to == Some(tcg_ir::ZoneName::Battlefield);
+                    let x = enters.then(|| self.cast_x(ctx.this)).flatten();
+                    let saved = self.x_probe.get();
+                    if let Some(x) = x {
+                        self.x_probe.set(Some((ctx.this, x)));
+                    }
+                    let holds = self.eval(ctx, &env, c).truthy();
+                    self.x_probe.set(saved);
+                    if !holds {
+                        continue;
+                    }
                 }
                 // 603.2d (S1): suppression first, then additional times.
                 let rules = if old { &before.projection.events } else { &projection.events };
