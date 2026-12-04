@@ -1,0 +1,10 @@
+name: Sandskitter Outrider
+oracle_id: eae480fe-d9fe-4dbe-8b78-b65f398b0af3
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Goblin Soldier
+power/toughness: 2/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature enters, it endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)
+keywords: Menace, Endure

@@ -1,0 +1,10 @@
+name: Topiary Lecturer
+oracle_id: 5f5fe039-4be4-42ae-9fa4-4392328aa665
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Druid
+power/toughness: 1/2
+oracle_text:
+  Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  {T}: Add an amount of {G} equal to this creature's power.
+keywords: Increment

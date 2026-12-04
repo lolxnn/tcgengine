@@ -1,0 +1,8 @@
+name: Brazen Blademaster
+oracle_id: 43c92618-0aae-41f8-aa39-393e5d6b5ff7
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Orc Pirate
+power/toughness: 2/3
+oracle_text:
+  Whenever this creature attacks while you control two or more artifacts, it gets +2/+1 until end of turn.

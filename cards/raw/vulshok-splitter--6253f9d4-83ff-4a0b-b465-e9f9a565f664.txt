@@ -1,0 +1,10 @@
+name: Vulshok Splitter
+oracle_id: 6253f9d4-83ff-4a0b-b465-e9f9a565f664
+layout: normal
+mana_cost: {3}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Equipped creature gets +2/+0.
+  Equip {2}{R} ({2}{R}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: For Mirrodin!, Equip

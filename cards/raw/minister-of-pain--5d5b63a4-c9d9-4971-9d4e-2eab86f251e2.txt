@@ -1,0 +1,10 @@
+name: Minister of Pain
+oracle_id: 5d5b63a4-c9d9-4971-9d4e-2eab86f251e2
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Shaman
+power/toughness: 2/3
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, creatures your opponents control get -1/-1 until end of turn.
+keywords: Exploit

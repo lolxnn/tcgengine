@@ -1,0 +1,10 @@
+name: Arachne, Psionic Weaver
+oracle_id: 28d500ea-720f-4332-891e-404fb03acb5c
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): Card types other than creature include artifact, battle, enchantment, instant, kindred, planeswalker, and sorcery. Technically, you could also choose land, but lands are never cast, so doing so would have no effect. (The same is true for card types that don't appear in most games, like plane or scheme.)
+- 2025-09-19 (wotc): If any permanent has an ability that triggers when the permanent you return leaves the battlefield, that ability will be put on the stack after you finish casting the spell, and it will resolve before that spell.
+- 2025-09-19 (wotc): The creature you return must be tapped at the time you pay costs, but doesn't necessarily need to be tapped before you start casting the spell. For example, if you tap a creature with a mana ability to pay part of the spell's web-slinging cost, you could also return that creature to your hand to pay the cost.
+- 2025-09-19 (wotc): Web-slinging represents an alternative cost. If another effect allows you to play a card for a different alternative cost, including "without paying its mana cost," you can't also choose to pay its web-slinging cost. If any additional costs from other sources are applied, you must pay those.
+- 2025-09-19 (wotc): You can't choose a subtype, such as creature types like Spider or Hero, artifact types like Treasure or Food, or enchantment types like Aura.
+- 2025-09-19 (wotc): You must follow all normal timing rules when casting a spell with web-slinging. For creatures, that usually means you must cast it during a main phase of your turn while the stack is empty.

@@ -1,0 +1,16 @@
+(card "Ray Fillet, Wave Warrior"
+  (oracle-id "206913aa-4d73-4465-8311-8054a22c0743")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes fish mutant)
+  (pt 0 2)
+  ; Flying
+  (keyword flying)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve)
+  ; Whenever a creature you control with a counter on it deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you) (counters any >= 1)))
+      :to-player (_ (players))
+      :combat)
+    (draw you 1)))

@@ -1,0 +1,9 @@
+name: Rob the Archives
+oracle_id: df45a344-5937-4a3f-a80f-581ea456ea05
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell.)
+  Exile the top two cards of your library. You may play those cards this turn.
+keywords: Casualty

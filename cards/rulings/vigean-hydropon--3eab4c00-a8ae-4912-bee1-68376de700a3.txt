@@ -1,0 +1,5 @@
+name: Vigean Hydropon
+oracle_id: 3eab4c00-a8ae-4912-bee1-68376de700a3
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): Even though this creature can't attack, it doesn't have defender.

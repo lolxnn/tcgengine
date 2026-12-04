@@ -1,0 +1,11 @@
+name: Gryffwing Cavalry
+oracle_id: 8e5e6f1d-4945-4074-a33e-c0e8b6b24a47
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  Whenever this creature attacks, you may pay {1}{W}. If you do, target attacking creature without flying gains flying until end of turn.
+keywords: Flying, Training

@@ -1,0 +1,10 @@
+(card "Life from the Loam"
+  (oracle-id "ac8fba34-512c-4f24-999a-ab72f1ce4acb")
+  (cost {1}{G})
+  (types sorcery)
+  ; Return up to three target land cards from your graveyard to your hand.
+  (spell
+    (target ts (cards-in you graveyard land) :up-to 3)
+    (move ts :to hand))
+  ; Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)
+  (keyword dredge 3))

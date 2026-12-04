@@ -1,0 +1,11 @@
+name: Lonis, Genetics Expert
+oracle_id: 52d8e492-b7b7-4ad4-8f1f-5c50993e55e0
+layout: normal
+mana_cost: {1}{G/U}{G/U}
+type_line: Legendary Creature — Snake Elf Detective
+power/toughness: 1/2
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  Whenever one or more +1/+1 counters are put on Lonis, investigate that many times.
+  Whenever you sacrifice a Clue, put a +1/+1 counter on another target creature you control.
+keywords: Evolve, Investigate

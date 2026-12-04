@@ -1,0 +1,9 @@
+name: Illicit Shipment
+oracle_id: 81d62f0a-b2ba-4e87-9003-e5472bd1101f
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Casualty 3 (As you cast this spell, you may sacrifice a creature with power 3 or greater. When you do, copy this spell.)
+  Search your library for a card, put it into your hand, then shuffle.
+keywords: Casualty

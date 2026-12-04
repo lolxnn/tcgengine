@@ -1,0 +1,8 @@
+(card "Lake-town Lookout"
+  (oracle-id "cf765efe-884c-48e2-9edb-9d45cf2756dd")
+  (cost {W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; When this creature dies, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  (triggered (dies _ (is this)) (recruit you)))

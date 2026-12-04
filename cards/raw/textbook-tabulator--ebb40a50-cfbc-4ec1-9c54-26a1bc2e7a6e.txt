@@ -1,0 +1,10 @@
+name: Textbook Tabulator
+oracle_id: ebb40a50-cfbc-4ec1-9c54-26a1bc2e7a6e
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Frog Wizard
+power/toughness: 0/3
+oracle_text:
+  Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil, Increment

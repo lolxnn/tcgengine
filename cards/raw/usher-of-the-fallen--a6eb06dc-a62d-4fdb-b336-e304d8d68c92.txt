@@ -1,0 +1,9 @@
+name: Usher of the Fallen
+oracle_id: a6eb06dc-a62d-4fdb-b336-e304d8d68c92
+layout: normal
+mana_cost: {W}
+type_line: Creature — Spirit Warrior
+power/toughness: 2/1
+oracle_text:
+  Boast — {1}{W}: Create a 1/1 white Human Warrior creature token. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

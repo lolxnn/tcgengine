@@ -1,0 +1,5 @@
+name: Burning Sun Cavalry
+oracle_id: 9da7e8b5-887d-4174-b7aa-982fd052fcd1
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If you controlled a Dinosaur when you declared Burning Sun Cavalry as an attacker or blocker, it doesn't matter whether you still control one as its ability resolves. Burning Sun Cavalry will still get +1/+1 until end of turn.

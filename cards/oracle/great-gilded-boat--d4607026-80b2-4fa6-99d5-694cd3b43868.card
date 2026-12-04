@@ -1,0 +1,10 @@
+(card "Great Gilded Boat"
+  (oracle-id "d4607026-80b2-4fa6-99d5-694cd3b43868")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 4 4)
+  ; Whenever you attack, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  (triggered (one-or-more (attacks _ (controlled-by you))) (recruit you))
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2))

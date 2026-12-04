@@ -1,0 +1,13 @@
+(card "Spider-UK"
+  (oracle-id "ebf8d006-2997-431b-b4cb-9692741b45ca")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 3 4)
+  ; Web-slinging {2}{W} (You may cast this spell for {2}{W} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {2}{W})
+  ; At the beginning of your end step, if two or more creatures entered the battlefield under your control this turn, you draw a card and gain 2 life.
+  (triggered (step-begins end :of you) :if (>= (this-turn (enters _ creature :under (_ you))) 2)
+    (draw you 1)
+    (gain-life you 2)))

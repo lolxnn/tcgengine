@@ -1,0 +1,16 @@
+(card "Subterfuge"
+  (oracle-id "687cfdf7-8f35-464a-8d6e-9f2d769ed6b4")
+  (cost {4}{U})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 3 5)
+  ; When this creature enters, target creature gains flying and "Whenever this creature deals combat damage to a player, draw that many cards" until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword flying))
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat
+              :amount n)
+            (draw you n))))))
+  ; Encore {7}{U}{U} ({7}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {7}{U}{U}))

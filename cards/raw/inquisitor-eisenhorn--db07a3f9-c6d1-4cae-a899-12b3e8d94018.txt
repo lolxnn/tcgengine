@@ -1,0 +1,10 @@
+name: Inquisitor Eisenhorn
+oracle_id: db07a3f9-c6d1-4cae-a899-12b3e8d94018
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Human Inquisitor
+power/toughness: 2/3
+oracle_text:
+  You may reveal the first card you draw each turn as you draw it. Whenever you reveal an instant or sorcery card this way, create Cherubael, a legendary 4/4 black Demon creature token with flying.
+  Whenever Inquisitor Eisenhorn deals combat damage to a player, investigate that many times. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

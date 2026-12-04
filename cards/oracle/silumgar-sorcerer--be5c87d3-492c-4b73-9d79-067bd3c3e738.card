@@ -1,0 +1,16 @@
+(card "Silumgar Sorcerer"
+  (oracle-id "be5c87d3-492c-4b73-9d79-067bd3c3e738")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes human wizard sorcerer)
+  (pt 2 1)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, counter target creature spell.
+  (triggered (performs _ (is this) :action exploit)
+    (target t (spells creature))
+    (counter t)))

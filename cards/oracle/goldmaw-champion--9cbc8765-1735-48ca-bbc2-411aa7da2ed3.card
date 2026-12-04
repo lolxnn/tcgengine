@@ -1,0 +1,11 @@
+(card "Goldmaw Champion"
+  (oracle-id "9cbc8765-1735-48ca-bbc2-411aa7da2ed3")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dwarf warrior)
+  (pt 2 3)
+  ; Boast — {1}{W}: Tap target creature. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{W}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (target t creature-permanent)
+    (tap t)))

@@ -1,0 +1,19 @@
+(card "Sage's Nouliths"
+  (oracle-id "97248734-6e99-42a2-8f11-f3337b25f8ab")
+  (cost {1}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +1/+0, has "Whenever this creature attacks, untap target attacking creature," and is a Cleric in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 0)
+      (add-ability (triggered (attacks _ (is this))
+          (target t (permanents (and creature attacking)))
+          (untap t)))
+      (add-subtypes cleric)))
+  ; Hagneia — Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,12 @@
+(card "Sidisi's Faithful"
+  (oracle-id "45de1caf-46c2-4acc-8be2-08e1840a3b98")
+  (cost {U})
+  (types creature)
+  (subtypes snake wizard)
+  (pt 0 4)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, return target creature to its owner's hand.
+  (triggered (performs _ (is this) :action exploit)
+    (target t (permanents creature))
+    (move t :to hand)))

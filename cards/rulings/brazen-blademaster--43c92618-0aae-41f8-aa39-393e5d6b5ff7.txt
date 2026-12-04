@@ -1,0 +1,5 @@
+name: Brazen Blademaster
+oracle_id: 43c92618-0aae-41f8-aa39-393e5d6b5ff7
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If you controlled at least two artifacts when you declared Brazen Blademaster as an attacker, it doesn't matter how many you control as its ability resolves. Brazen Blademaster will still get +2/+1 until end of turn.

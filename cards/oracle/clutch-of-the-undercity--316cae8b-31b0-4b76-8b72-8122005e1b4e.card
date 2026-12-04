@@ -1,0 +1,12 @@
+(card "Clutch of the Undercity"
+  (oracle-id "316cae8b-31b0-4b76-8b72-8122005e1b4e")
+  (cost {1}{U}{U}{B})
+  (types instant)
+  ; Return target permanent to its owner's hand. Its controller loses 3 life.
+  (spell
+    (target t (permanents))
+    (let p (controller-of t))
+    (move t :to hand)
+    (lose-life p 3))
+  ; Transmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{B}))

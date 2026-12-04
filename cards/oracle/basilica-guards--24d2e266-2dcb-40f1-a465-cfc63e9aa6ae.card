@@ -1,0 +1,10 @@
+(card "Basilica Guards"
+  (oracle-id "24d2e266-2dcb-40f1-a465-cfc63e9aa6ae")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 4)
+  ; Defender
+  (keyword defender)
+  ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  (keyword extort))

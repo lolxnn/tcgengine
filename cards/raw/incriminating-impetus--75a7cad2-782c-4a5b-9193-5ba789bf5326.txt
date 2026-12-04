@@ -1,0 +1,10 @@
+name: Incriminating Impetus
+oracle_id: 75a7cad2-782c-4a5b-9193-5ba789bf5326
+layout: normal
+mana_cost: {2}{B/R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, suspect enchanted creature. (It has menace and can't block.)
+  Enchanted creature gets +2/+2 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+keywords: Goad, Suspect, Enchant

@@ -1,0 +1,11 @@
+name: Hexplate Wallbreaker
+oracle_id: f7f78825-10d6-441a-ae26-51b77cc271cd
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If the Rebel is destroyed, the Equipment stays on the battlefield. Similarly, you may pay its equip cost to move it from the Rebel token to another creature you control.
+- 2023-02-04 (wotc): If the ability causes two Rebel tokens to be created (due to an effect such as that of Mondrak, Glory Dominus), the Equipment becomes attached to only one of them.
+- 2023-02-04 (wotc): If you attack with multiple creatures equipped with Hexplate Wallbreakers in one combat phase (or one creature equipped with multiple Hexplate Wallbreakers), you'll have that many additional combat phases, but your attacking creatures are untapped only during the current combat phase.
+- 2023-02-04 (wotc): Once the equipped creature attacks and the triggered ability resolves, you get an additional combat phase even if the equipped creature doesn't survive the first combat phase.
+- 2023-02-04 (wotc): The Rebel enters the battlefield as a 2/2 creature, then the Equipment becomes attached to it. Abilities that trigger when a creature enters the battlefield see that a 2/2 creature entered the battlefield.
+- 2023-02-04 (wotc): There's no main phase between your combat phases, so you'll have no opportunity to cast spells or activate abilities that could only be activated any time you could cast a sorcery. For example, you won't be able to cast another creature or activate Hexplate Wallbreaker's equip ability between combats.
+- 2023-02-04 (wotc): Untapping an attacking creature doesn't remove it from combat.

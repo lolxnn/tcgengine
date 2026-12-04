@@ -1,0 +1,10 @@
+(card "Arcbound Lancer"
+  (oracle-id "fd6ffa00-170b-46d2-810a-f255de62b9d7")
+  (cost {7})
+  (types artifact creature)
+  (subtypes beast)
+  (pt 0 0)
+  ; First strike
+  (keyword first-strike)
+  ; Modular 4 (This creature enters with four +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 4))

@@ -1,0 +1,16 @@
+(card "Blitzball Stadium"
+  (oracle-id "a4b66fb3-16ea-4bf1-bce3-6df872e8883b")
+  (cost {X}{U})
+  (types artifact)
+  ; When this artifact enters, support X. (Put a +1/+1 counter on each of up to X target creatures.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other)) :up-to x)
+    (support t))
+  ; Go for the Goal! — {3}, {T}: Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, draw a card for each kind of counter on it" and it can't be blocked this turn.
+  (activated (cost {3} (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            (draw you (counter-kinds this))))
+        (unblockable)))))

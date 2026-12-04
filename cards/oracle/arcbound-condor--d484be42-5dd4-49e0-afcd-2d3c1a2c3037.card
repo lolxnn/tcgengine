@@ -1,0 +1,14 @@
+(card "Arcbound Condor"
+  (oracle-id "d484be42-5dd4-49e0-afcd-2d3c1a2c3037")
+  (cost {2}{B}{B})
+  (types artifact creature)
+  (subtypes bird)
+  (pt 0 0)
+  ; Flying
+  (keyword flying)
+  ; Modular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 3)
+  ; Whenever another artifact you control enters, target creature an opponent controls gets -1/-1 until end of turn.
+  (triggered (enters _ (and artifact other (controlled-by you)))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (modify-pt -1 -1)))))

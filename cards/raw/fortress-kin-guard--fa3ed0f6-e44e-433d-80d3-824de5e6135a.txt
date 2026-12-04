@@ -1,0 +1,9 @@
+name: Fortress Kin-Guard
+oracle_id: fa3ed0f6-e44e-433d-80d3-824de5e6135a
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dog Soldier
+power/toughness: 1/2
+oracle_text:
+  When this creature enters, it endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)
+keywords: Endure

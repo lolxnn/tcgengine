@@ -1,0 +1,8 @@
+name: Tithe Drinker
+oracle_id: 06b1fd96-a3ad-4ebd-9ea4-b3cfb4c9c43d
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): The amount of life you gain from extort is based on the total amount of life lost, not necessarily the number of opponents you have. For example, if your opponent's life total can't change (perhaps because that player controls Platinum Emperion), you won't gain any life.
+- 2024-01-12 (wotc): The extort ability doesn't target any player.
+- 2024-01-12 (wotc): The extort ability resolves before the spell that caused it to trigger. The ability resolves even if that spell is countered.
+- 2024-01-12 (wotc): You may pay {W/B} a maximum of one time for each extort triggered ability. You decide whether to pay when the ability resolves.

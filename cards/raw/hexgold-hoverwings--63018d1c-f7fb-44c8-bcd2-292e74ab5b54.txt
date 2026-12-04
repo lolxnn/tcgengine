@@ -1,0 +1,11 @@
+name: Hexgold Hoverwings
+oracle_id: 63018d1c-f7fb-44c8-bcd2-292e74ab5b54
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Equipped creature has flying.
+  Creatures you control that are equipped get +1/+0.
+  Equip {2}{W}
+keywords: For Mirrodin!, Equip

@@ -1,0 +1,10 @@
+name: Highspire Artisan
+oracle_id: fc8c54c4-a436-43cc-888b-f4ba3e751c16
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Artificer
+power/toughness: 0/3
+oracle_text:
+  Reach (This creature can block creatures with flying.)
+  Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+keywords: Reach, Fabricate

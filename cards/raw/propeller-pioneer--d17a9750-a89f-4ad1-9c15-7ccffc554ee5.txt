@@ -1,0 +1,10 @@
+name: Propeller Pioneer
+oracle_id: d17a9750-a89f-4ad1-9c15-7ccffc554ee5
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Artificer
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+keywords: Flying, Fabricate

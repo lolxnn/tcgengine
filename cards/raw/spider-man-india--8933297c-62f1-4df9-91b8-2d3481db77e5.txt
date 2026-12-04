@@ -1,0 +1,10 @@
+name: Spider-Man India
+oracle_id: 8933297c-62f1-4df9-91b8-2d3481db77e5
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 4/4
+oracle_text:
+  Web-slinging {1}{G}{W} (You may cast this spell for {1}{G}{W} if you also return a tapped creature you control to its owner's hand.)
+  Pavitr's Sevā — Whenever you cast a creature spell, put a +1/+1 counter on target creature you control. It gains flying until end of turn.
+keywords: Web-slinging, Pavitr's Sevā

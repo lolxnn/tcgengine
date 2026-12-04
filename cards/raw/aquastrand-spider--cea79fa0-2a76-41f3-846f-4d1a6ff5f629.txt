@@ -1,0 +1,10 @@
+name: Aquastrand Spider
+oracle_id: cea79fa0-2a76-41f3-846f-4d1a6ff5f629
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Spider Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {G}: Target creature with a +1/+1 counter on it gains reach until end of turn. (It can block creatures with flying.)
+keywords: Graft

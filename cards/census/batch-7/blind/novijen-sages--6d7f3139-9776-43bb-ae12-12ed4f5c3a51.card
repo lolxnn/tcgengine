@@ -1,0 +1,1 @@
+; BLOCKED: cost/remove-kind-counters-from-among ("{1}, Remove two +1/+1 counters from among creatures you control: Draw a card." needs remove-counters-from restricted to one kind, 118.3, 122.1)

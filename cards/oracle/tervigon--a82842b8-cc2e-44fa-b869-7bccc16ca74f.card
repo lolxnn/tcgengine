@@ -1,0 +1,13 @@
+(card "Tervigon"
+  (oracle-id "a82842b8-cc2e-44fa-b869-7bccc16ca74f")
+  (cost {X}{1}{G})
+  (types creature)
+  (subtypes tyranid)
+  (pt 0 0)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Trample
+  (keyword trample)
+  ; Spawn Termagants — Whenever this creature deals combat damage to a player, create that many 1/1 green Tyranid creature tokens.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (create-tokens n (token "Tyranid" (types creature) (subtypes tyranid) (colors green) (pt 1 1)))))

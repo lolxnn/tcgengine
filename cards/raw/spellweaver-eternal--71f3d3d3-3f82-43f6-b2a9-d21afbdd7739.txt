@@ -1,0 +1,10 @@
+name: Spellweaver Eternal
+oracle_id: 71f3d3d3-3f82-43f6-b2a9-d21afbdd7739
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Zombie Snake Wizard
+power/toughness: 2/1
+oracle_text:
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)
+keywords: Prowess, Afflict

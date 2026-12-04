@@ -1,0 +1,7 @@
+name: Arcbound Javelineer
+oracle_id: 48e3f6dd-68ab-420a-ad4d-fe7ee39486d3
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): If the target is illegal as the activated ability tries to resolve, perhaps because it was removed from combat, no damage will be dealt.
+- 2021-06-18 (wotc): If this creature gets enough -1/-1 counters put on it to cause it to go to the graveyard, modular will put a number of +1/+1 counters on the target artifact creature equal to the number of +1/+1 counters on this creature before it left the battlefield.
+- 2021-06-18 (wotc): If this creature gets enough -1/-1 counters put on it to cause it to go to the graveyard, modular will put a number of +1/+1 counters on the target artifact creature equal to the number of +1/+1 counters on this creature before it left the battlefield.

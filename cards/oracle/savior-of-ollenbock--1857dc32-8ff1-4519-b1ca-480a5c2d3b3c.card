@@ -1,0 +1,14 @@
+(card "Savior of Ollenbock"
+  (oracle-id "1857dc32-8ff1-4519-b1ca-480a5c2d3b3c")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training)
+  ; Whenever this creature trains, exile up to one other target creature from the battlefield or creature card from a graveyard.
+  (triggered (performs _ (is this) :action train)
+    (target t (union (permanents (and creature other)) (objects graveyard creature)) :up-to 1)
+    (exile-linked t))
+  ; When this creature leaves the battlefield, put the exiled cards onto the battlefield under their owners' control.
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

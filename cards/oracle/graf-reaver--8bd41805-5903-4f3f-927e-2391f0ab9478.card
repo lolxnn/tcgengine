@@ -1,0 +1,14 @@
+(card "Graf Reaver"
+  (oracle-id "8bd41805-5903-4f3f-927e-2391f0ab9478")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie warrior)
+  (pt 3 3)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, destroy target planeswalker.
+  (triggered (performs _ (is this) :action exploit)
+    (target t (permanents planeswalker))
+    (destroy t))
+  ; At the beginning of your upkeep, this creature deals 1 damage to you.
+  (triggered (step-begins upkeep :of you) (damage this 1 you)))

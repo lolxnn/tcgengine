@@ -1,0 +1,15 @@
+(card "Spawn of Mayhem"
+  (oracle-id "6a290adf-7b75-451e-bb79-9c13e10b38aa")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 4 4)
+  ; Spectacle {1}{B}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {1}{B}{B})
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; At the beginning of your upkeep, this creature deals 1 damage to each player. Then if you have 10 or less life, put a +1/+1 counter on this creature.
+  (triggered (step-begins upkeep :of you)
+    (together (for-each p (players) (damage this 1 p)))
+    (if (<= (life you) 10) (put-counters this +1/+1 1))))

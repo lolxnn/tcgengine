@@ -1,0 +1,23 @@
+(card "Preacher of the Schism"
+  (oracle-id "74947e47-c4ff-4f47-9845-befa7403cbde")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 2 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.
+  (triggered (attacks _ (is this)
+      :defender (p (players))
+      :when (not (some-player q (players) (> (life q) (life p)))))
+    (create-tokens 1
+      (token "Vampire"
+        (types creature)
+        (subtypes vampire)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink))))
+  ; Whenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.
+  (triggered (attacks _ (is this) :when (not (some-player q (opponents) (> (life q) (life you)))))
+    (draw you 1)
+    (lose-life you 1)))

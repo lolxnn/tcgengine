@@ -1,0 +1,6 @@
+name: Gryff Rider
+oracle_id: e1ca5c24-bbd8-4eed-bb2b-17163f90e72b
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A creature's training ability triggers only when both that creature and a creature with greater power are declared as attackers. Increasing a creature's power after attackers are declared won't cause a training ability to trigger.
+- 2021-11-19 (wotc): Once a creature's training ability has triggered, destroying the other attacking creature or reducing its power won't stop the creature with training from getting a +1/+1 counter.

@@ -1,0 +1,11 @@
+name: Angel of Invention
+oracle_id: 28c7f2b6-ba67-4ccf-9e1b-99c89a9d1f72
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Angel
+power/toughness: 2/1
+oracle_text:
+  Flying, vigilance, lifelink
+  Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)
+  Other creatures you control get +1/+1.
+keywords: Flying, Lifelink, Vigilance, Fabricate

@@ -1,0 +1,9 @@
+name: Unity of Purpose
+oracle_id: 9fbcae6e-5523-47a3-b0ff-ab7a8bb72822
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Support 2. (Put a +1/+1 counter on each of up to two target creatures.)
+  Untap each creature you control with a +1/+1 counter on it.
+keywords: Support

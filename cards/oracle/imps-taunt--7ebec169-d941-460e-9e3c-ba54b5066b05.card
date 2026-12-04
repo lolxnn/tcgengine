@@ -1,4 +1,4 @@
-(card "Imp's Taunt"
+(card "Imps' Taunt"
   (oracle-id "7ebec169-d941-460e-9e3c-ba54b5066b05")
   (cost {1}{B})
   (types instant)

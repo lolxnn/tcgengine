@@ -1,0 +1,11 @@
+name: Kitesail Skirmisher
+oracle_id: 462269c7-ca16-4aa7-bf52-f7fcda25a05b
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Pirate
+power/toughness: 3/1
+oracle_text:
+  Flying
+  Whenever this creature attacks, another target creature attacking the same player or planeswalker gains flying until end of turn.
+  Encore {4}{U} ({4}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Flying, Encore

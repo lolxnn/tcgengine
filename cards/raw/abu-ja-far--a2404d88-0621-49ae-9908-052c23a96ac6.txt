@@ -1,0 +1,8 @@
+name: Abu Ja'far
+oracle_id: a2404d88-0621-49ae-9908-052c23a96ac6
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human
+power/toughness: 0/1
+oracle_text:
+  When this creature dies, destroy all creatures blocking or blocked by it. They can't be regenerated.

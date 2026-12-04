@@ -1,0 +1,9 @@
+name: Gurmag Drowner
+oracle_id: 9839f80b-d28b-49c7-a31a-40c245af2edc
+source: Scryfall rulings API
+
+- 2015-02-25 (wotc): A creature with exploit “exploits a creature” when the controller of the exploit ability sacrifices a creature as that ability resolves.
+- 2015-02-25 (wotc): If the creature with exploit isn’t on the battlefield as the exploit ability resolves, you won’t get any bonus from the creature with exploit, even if you sacrifice a creature. Because the creature with exploit isn’t on the battlefield, its other triggered ability won’t trigger.
+- 2015-02-25 (wotc): You can sacrifice the creature with exploit if it’s still on the battlefield. This will cause its other ability to trigger.
+- 2015-02-25 (wotc): You can’t sacrifice more than one creature to any one exploit ability.
+- 2015-02-25 (wotc): You choose whether to sacrifice a creature and which creature to sacrifice as the exploit ability resolves.

@@ -1,0 +1,11 @@
+name: Arcus Acolyte
+oracle_id: 628f2deb-519e-4810-a7e5-e31316e9a4e0
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Human Cleric Archer
+power/toughness: 2/2
+oracle_text:
+  Reach, lifelink
+  Outlast {G/W} ({G/W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Each other creature you control without a +1/+1 counter on it has outlast {G/W}.
+keywords: Lifelink, Reach, Outlast

@@ -1,0 +1,9 @@
+name: Reasonable Doubt
+oracle_id: 020503f5-0915-4cd5-a617-1c7bde045e10
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {2}.
+  Suspect up to one target creature. (A suspected creature has menace and can't block.)
+keywords: Suspect

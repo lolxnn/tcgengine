@@ -1,0 +1,13 @@
+(card "Cuboid Colony"
+  (oracle-id "20f3388f-0931-4a09-bcda-96deb01e1787")
+  (cost {G}{U})
+  (types creature)
+  (subtypes insect)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  (keyword increment))

@@ -1,0 +1,5 @@
+name: Perplex
+oracle_id: 904f9e0c-cb7f-4611-8bf7-2e408e8ab237
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If the spell’s controller has no cards in their hand, that player can still choose to discard their hand and prevent the spell from being countered.

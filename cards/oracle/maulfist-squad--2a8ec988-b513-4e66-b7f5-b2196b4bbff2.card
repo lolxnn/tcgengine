@@ -1,0 +1,10 @@
+(card "Maulfist Squad"
+  (oracle-id "2a8ec988-b513-4e66-b7f5-b2196b4bbff2")
+  (cost {3}{B})
+  (types creature)
+  (subtypes human artificer)
+  (pt 3 1)
+  ; Menace
+  (keyword menace)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1))

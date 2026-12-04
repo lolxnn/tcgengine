@@ -1,0 +1,11 @@
+name: Drift of Phantasms
+oracle_id: 6ee51134-c4ad-4101-8ce2-23dde9359cd4
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Spirit
+power/toughness: 0/5
+oracle_text:
+  Defender (This creature can't attack.)
+  Flying
+  Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Flying, Defender, Transmute

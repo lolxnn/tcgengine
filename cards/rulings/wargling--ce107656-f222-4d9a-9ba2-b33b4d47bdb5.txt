@@ -1,0 +1,5 @@
+name: Wargling
+oracle_id: ce107656-f222-4d9a-9ba2-b33b4d47bdb5
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Wargling's triggered ability will check when it attacks to see if you control a creature with power 4 or greater. If you don't, the ability won't trigger at all. It will not check again when it resolves, so the ability will resolve even if you no longer control a creature with power 4 or greater.

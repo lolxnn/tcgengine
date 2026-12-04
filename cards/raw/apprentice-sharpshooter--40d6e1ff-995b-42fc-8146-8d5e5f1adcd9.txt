@@ -1,0 +1,10 @@
+name: Apprentice Sharpshooter
+oracle_id: 40d6e1ff-995b-42fc-8146-8d5e5f1adcd9
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Archer
+power/toughness: 1/4
+oracle_text:
+  Reach
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+keywords: Reach, Training

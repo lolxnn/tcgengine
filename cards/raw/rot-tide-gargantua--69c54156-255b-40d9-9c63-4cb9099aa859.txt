@@ -1,0 +1,10 @@
+name: Rot-Tide Gargantua
+oracle_id: 69c54156-255b-40d9-9c63-4cb9099aa859
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie Kraken
+power/toughness: 5/4
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, each opponent sacrifices a creature of their choice.
+keywords: Exploit

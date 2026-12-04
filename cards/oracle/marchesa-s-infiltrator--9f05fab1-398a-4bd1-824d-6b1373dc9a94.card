@@ -1,0 +1,10 @@
+(card "Marchesa's Infiltrator"
+  (oracle-id "9f05fab1-398a-4bd1-824d-6b1373dc9a94")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 1)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone)
+  ; Whenever this creature deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat) (draw you 1)))

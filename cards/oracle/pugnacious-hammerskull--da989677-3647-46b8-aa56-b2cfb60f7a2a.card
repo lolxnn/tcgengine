@@ -1,0 +1,10 @@
+(card "Pugnacious Hammerskull"
+  (oracle-id "da989677-3647-46b8-aa56-b2cfb60f7a2a")
+  (cost {2}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 6)
+  ; Whenever this creature attacks while you don't control another Dinosaur, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (attacks _ (is this)
+      :when (not (exists (permanents (and (subtype dinosaur) other (controlled-by you))))))
+    (put-counters this stun 1)))

@@ -1,0 +1,10 @@
+name: Maulfist Squad
+oracle_id: 2a8ec988-b513-4e66-b7f5-b2196b4bbff2
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Artificer
+power/toughness: 3/1
+oracle_text:
+  Menace
+  Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+keywords: Menace, Fabricate

@@ -1,0 +1,13 @@
+(card "Horizon Seeker"
+  (oracle-id "e0610ab1-88d3-4502-84b7-3a08d0170167")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; Boast — {1}{G}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{G}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

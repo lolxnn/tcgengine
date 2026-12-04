@@ -1,0 +1,13 @@
+(card "Vulshok Splitter"
+  (oracle-id "6253f9d4-83ff-4a0b-b465-e9f9a565f664")
+  (cost {3}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; Equip {2}{R} ({2}{R}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}{R}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,9 @@
+name: Lake-town Lookout
+oracle_id: cf765efe-884c-48e2-9edb-9d45cf2756dd
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Scout
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Recruit

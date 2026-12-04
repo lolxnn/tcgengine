@@ -1,0 +1,12 @@
+(card "Helium Squirter"
+  (oracle-id "a65ba9bd-1bc6-41c1-a2a4-04b97a5e9541")
+  (cost {4}{U})
+  (types creature)
+  (subtypes beast mutant)
+  (pt 0 0)
+  ; Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 3)
+  ; {1}: Target creature with a +1/+1 counter on it gains flying until end of turn.
+  (activated (cost {1})
+    (target t (permanents (and creature (counters +1/+1 >= 1))))
+    (effect :end-of-turn (affect t (add-ability (keyword flying))))))

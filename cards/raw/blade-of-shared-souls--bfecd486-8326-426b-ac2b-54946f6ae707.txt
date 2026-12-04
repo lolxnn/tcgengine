@@ -1,0 +1,10 @@
+name: Blade of Shared Souls
+oracle_id: bfecd486-8326-426b-ac2b-54946f6ae707
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Whenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, you may have that creature become a copy of another target creature you control.
+  Equip {2}
+keywords: For Mirrodin!, Equip

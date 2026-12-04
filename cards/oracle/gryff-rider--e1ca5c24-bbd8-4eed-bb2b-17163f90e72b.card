@@ -1,0 +1,10 @@
+(card "Gryff Rider"
+  (oracle-id "e1ca5c24-bbd8-4eed-bb2b-17163f90e72b")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training))

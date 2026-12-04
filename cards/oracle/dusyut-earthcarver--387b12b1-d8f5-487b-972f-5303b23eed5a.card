@@ -1,0 +1,10 @@
+(card "Dusyut Earthcarver"
+  (oracle-id "387b12b1-d8f5-487b-972f-5303b23eed5a")
+  (cost {5}{G})
+  (types creature)
+  (subtypes elephant druid)
+  (pt 4 4)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, it endures 3. (Put three +1/+1 counters on it or create a 3/3 white Spirit creature token.)
+  (triggered (enters _ (is this)) (endure this 3)))

@@ -1,0 +1,11 @@
+name: Coastline Marauders
+oracle_id: c93bef6e-b676-43df-9f0f-026aaff25604
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Pirate
+power/toughness: 0/3
+oracle_text:
+  Trample
+  Whenever this creature attacks, it gets +1/+0 until end of turn for each land defending player controls.
+  Encore {4}{R}{R} ({4}{R}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore, Trample

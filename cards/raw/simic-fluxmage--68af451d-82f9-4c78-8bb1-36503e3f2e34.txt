@@ -1,0 +1,10 @@
+name: Simic Fluxmage
+oracle_id: 68af451d-82f9-4c78-8bb1-36503e3f2e34
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 1/2
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  {1}{U}, {T}: Move a +1/+1 counter from this creature onto target creature.
+keywords: Evolve

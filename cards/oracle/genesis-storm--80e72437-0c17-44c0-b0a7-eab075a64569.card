@@ -1,0 +1,19 @@
+(card "Genesis Storm"
+  (oracle-id "80e72437-0c17-44c0-b0a7-eab075a64569")
+  (cost {4}{G}{G})
+  (types sorcery)
+  ; When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  (triggered (casts _ (is this)) :zone stack (for-each _ (commander-casts you) (copy-spell this)))
+  ; Reveal cards from the top of your library until you reveal a nonland permanent card. You may put that card onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield on the bottom of your library in a random order.
+  (spell
+    ; (A nonland permanent card: not an artifact land, 110.4a.)
+    (let cs
+      (library-until you (and (not land) (or artifact battle creature enchantment planeswalker))))
+    (reveal cs)
+    (may :by you
+      (move (objects library
+          (and (is cs) (not land) (or artifact battle creature enchantment planeswalker)))
+        :to battlefield))
+    (let rest (objects library (is cs)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

@@ -1,0 +1,10 @@
+name: Tyranid Prime
+oracle_id: 12a43da3-57aa-4394-8cce-e53ec7e3538e
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Tyranid
+power/toughness: 0/4
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  Synapse Creature — Other creatures you control have evolve.
+keywords: Evolve, Synapse Creature

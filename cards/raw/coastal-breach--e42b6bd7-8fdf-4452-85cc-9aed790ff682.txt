@@ -1,0 +1,9 @@
+name: Coastal Breach
+oracle_id: e42b6bd7-8fdf-4452-85cc-9aed790ff682
+layout: normal
+mana_cost: {6}{U}
+type_line: Sorcery
+oracle_text:
+  Undaunted (This spell costs {1} less to cast for each opponent.)
+  Return all nonland permanents to their owners' hands.
+keywords: Undaunted

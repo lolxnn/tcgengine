@@ -1,0 +1,11 @@
+name: Silumgar Scavenger
+oracle_id: ce068b46-9301-42fb-9db1-9c0da5275d89
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Zombie Bird
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  Whenever another creature you control dies, put a +1/+1 counter on this creature. It gains haste until end of turn if it exploited that creature.
+keywords: Flying, Exploit

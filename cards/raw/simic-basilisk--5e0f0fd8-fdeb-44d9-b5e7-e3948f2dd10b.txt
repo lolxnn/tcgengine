@@ -1,0 +1,10 @@
+name: Simic Basilisk
+oracle_id: 5e0f0fd8-fdeb-44d9-b5e7-e3948f2dd10b
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Basilisk Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {1}{G}: Until end of turn, target creature with a +1/+1 counter on it gains "Whenever this creature deals combat damage to a creature, destroy that creature at end of combat."
+keywords: Graft

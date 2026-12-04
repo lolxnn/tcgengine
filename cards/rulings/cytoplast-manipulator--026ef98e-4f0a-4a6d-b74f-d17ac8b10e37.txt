@@ -1,0 +1,6 @@
+name: Cytoplast Manipulator
+oracle_id: 026ef98e-4f0a-4a6d-b74f-d17ac8b10e37
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): If the ability is activated and Cytoplast Manipulator leaves the battlefield before it resolves, the ability does nothing. The target creature will remain under its current controller's control.
+- 2006-05-01 (wotc): The control change lasts as long as Cytoplast Manipulator is on the battlefield. It doesn't end if the creature loses all its +1/+1 counters, it stops being a creature, or if Cytoplast Manipulator becomes untapped.

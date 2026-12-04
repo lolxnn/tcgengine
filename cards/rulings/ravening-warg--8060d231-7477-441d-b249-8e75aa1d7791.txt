@@ -1,0 +1,5 @@
+name: Ravening Warg
+oracle_id: 8060d231-7477-441d-b249-8e75aa1d7791
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Ravening Warg's triggered ability will check when it attacks to see if you control a creature with power 4 or greater. If you don't, the ability won't trigger at all. It will not check again when it resolves, so the ability will resolve even if you no longer control a creature with power 4 or greater.

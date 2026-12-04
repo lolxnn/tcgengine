@@ -1,0 +1,10 @@
+(card "Spellweaver Eternal"
+  (oracle-id "71f3d3d3-3f82-43f6-b2a9-d21afbdd7739")
+  (cost {1}{U})
+  (types creature)
+  (subtypes zombie snake wizard)
+  (pt 2 1)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)
+  (keyword afflict 2))

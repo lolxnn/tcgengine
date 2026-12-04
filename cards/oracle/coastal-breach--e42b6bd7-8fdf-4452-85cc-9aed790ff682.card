@@ -1,0 +1,8 @@
+(card "Coastal Breach"
+  (oracle-id "e42b6bd7-8fdf-4452-85cc-9aed790ff682")
+  (cost {6}{U})
+  (types sorcery)
+  ; Undaunted (This spell costs {1} less to cast for each opponent.)
+  (keyword undaunted)
+  ; Return all nonland permanents to their owners' hands.
+  (spell (move (permanents (not land)) :to hand)))

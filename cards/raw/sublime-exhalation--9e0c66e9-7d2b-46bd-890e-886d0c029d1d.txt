@@ -1,0 +1,9 @@
+name: Sublime Exhalation
+oracle_id: 9e0c66e9-7d2b-46bd-890e-886d0c029d1d
+layout: normal
+mana_cost: {6}{W}
+type_line: Sorcery
+oracle_text:
+  Undaunted (This spell costs {1} less to cast for each opponent.)
+  Destroy all creatures.
+keywords: Undaunted

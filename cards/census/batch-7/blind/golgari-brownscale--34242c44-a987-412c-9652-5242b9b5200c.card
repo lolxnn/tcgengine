@@ -1,0 +1,11 @@
+(card "Golgari Brownscale"
+  (oracle-id "34242c44-a987-412c-9652-5242b9b5200c")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes lizard)
+  (pt 2 3)
+  ; When this card is put into your hand from your graveyard, you gain 2 life.
+  ; (For any reason, not only dredge: ruling. A card leaving a graveyard looks back: 603.10a.)
+  (triggered (moves _ (is this) :from graveyard :to hand) :zone graveyard (gain-life you 2))
+  ; Dredge 2
+  (keyword dredge 2))

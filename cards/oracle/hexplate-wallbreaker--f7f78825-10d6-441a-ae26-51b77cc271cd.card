@@ -1,0 +1,17 @@
+(card "Hexplate Wallbreaker"
+  (oracle-id "f7f78825-10d6-441a-ae26-51b77cc271cd")
+  (cost {3}{R}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature gets +2/+2.
+  (static (affect (enchanted) (modify-pt 2 2)))
+  ; Whenever equipped creature attacks, if it's the first combat phase of the turn, untap each attacking creature. After this phase, there is an additional combat phase.
+  (triggered (attacks _ (is (enchanted))) :if (= (this-turn (step-begins beginning-of-combat)) 1)
+    (untap (permanents (and creature attacking)))
+    (additional-phases combat))
+  ; Equip {3}{R}
+  (activated (cost {3}{R}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,7 @@
+name: Barbed Batterfist
+oracle_id: 93c2b91d-7d4e-483c-a11f-4a525f881503
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If the Rebel is destroyed, the Equipment stays on the battlefield. Similarly, you may pay its equip cost to move it from the Rebel token to another creature you control.
+- 2023-02-04 (wotc): If the ability causes two Rebel tokens to be created (due to an effect such as that of Mondrak, Glory Dominus), the Equipment becomes attached to only one of them.
+- 2023-02-04 (wotc): The Rebel enters the battlefield as a 2/2 creature, then the Equipment becomes attached to it. Abilities that trigger when a creature enters the battlefield see that a 2/2 creature entered the battlefield.

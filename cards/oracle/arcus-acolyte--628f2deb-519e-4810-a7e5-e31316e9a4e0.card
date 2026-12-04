@@ -1,0 +1,15 @@
+(card "Arcus Acolyte"
+  (oracle-id "628f2deb-519e-4810-a7e5-e31316e9a4e0")
+  (cost {G}{W})
+  (types creature)
+  (subtypes human cleric archer)
+  (pt 2 2)
+  ; Reach, lifelink
+  (keyword reach)
+  (keyword lifelink)
+  ; Outlast {G/W} ({G/W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {G/W})
+  ; Each other creature you control without a +1/+1 counter on it has outlast {G/W}.
+  (static
+    (affect (permanents (and creature other (controlled-by you) (counters +1/+1 = 0)))
+      (add-ability (keyword outlast {G/W})))))

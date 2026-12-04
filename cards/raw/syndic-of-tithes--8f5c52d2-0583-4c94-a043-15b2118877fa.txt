@@ -1,0 +1,9 @@
+name: Syndic of Tithes
+oracle_id: 8f5c52d2-0583-4c94-a043-15b2118877fa
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+keywords: Extort

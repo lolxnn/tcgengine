@@ -1,0 +1,10 @@
+(card "Battering Krasis"
+  (oracle-id "3d0c1301-4fa7-4245-a13f-f613188eb638")
+  (cost {2}{G})
+  (types creature)
+  (subtypes shark beast)
+  (pt 2 1)
+  ; Trample
+  (keyword trample)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve))

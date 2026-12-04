@@ -1,0 +1,12 @@
+(card "Arcbound Wanderer"
+  (oracle-id "03436524-197a-4941-a2a1-c7c4b71c4709")
+  (cost {6})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 0 0)
+  ; Modular—Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  ; (702.44c: modular whose number is set by sunburst — modular's dies trigger, and it enters with a +1/+1
+  ; counter per color spent, replacing as it enters from the stack like sunburst.)
+  (keyword modular 0)
+  (static :zone stack
+    (replace (enters _ (is this)) (modify (with-counters +1/+1 (colors-spent this))))))

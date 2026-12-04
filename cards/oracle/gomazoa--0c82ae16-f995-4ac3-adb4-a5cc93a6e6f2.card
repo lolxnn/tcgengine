@@ -1,0 +1,17 @@
+(card "Gomazoa"
+  (oracle-id "0c82ae16-f995-4ac3-adb4-a5cc93a6e6f2")
+  (cost {2}{U})
+  (types creature)
+  (subtypes jellyfish)
+  (pt 0 3)
+  ; Defender, flying
+  (keyword defender)
+  (keyword flying)
+  ; {T}: Put this creature and each creature it's blocking on top of their owners' libraries, then those players shuffle.
+  (activated (cost (tap))
+    (let ts (union (permanents (is this)) (permanents (blocked-by this))))
+    (move ts :to library :position top)
+    ; (Each of those players shuffles once, 701.24a, owners read as the creatures last were.)
+    (for-each p (players)
+      (as mine (for-each x ts (if (was x (owned-by p)) (yield x))))
+      (if (exists mine) (shuffle p)))))

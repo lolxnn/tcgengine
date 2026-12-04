@@ -1,0 +1,8 @@
+name: Kjeldoran Frostbeast
+oracle_id: 39050823-ccda-43c0-818d-d5db15d82b99
+layout: normal
+mana_cost: {3}{G}{W}
+type_line: Creature — Elemental Beast
+power/toughness: 2/4
+oracle_text:
+  At end of combat, destroy all creatures blocking or blocked by this creature.

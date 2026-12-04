@@ -1,0 +1,10 @@
+(card "Knight of Obligation"
+  (oracle-id "9051f778-7718-4e8d-88ff-ca2aee1b14e5")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  (keyword extort))

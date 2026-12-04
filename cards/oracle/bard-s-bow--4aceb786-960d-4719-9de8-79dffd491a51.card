@@ -1,0 +1,13 @@
+(card "Bard's Bow"
+  (oracle-id "4aceb786-960d-4719-9de8-79dffd491a51")
+  (cost {2}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +2/+2, has reach, and is a Bard in addition to its other types.
+  (static (affect (enchanted) (modify-pt 2 2) (add-ability (keyword reach)) (add-subtypes bard)))
+  ; Perseus's Bow — Equip {6} ({6}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {6}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

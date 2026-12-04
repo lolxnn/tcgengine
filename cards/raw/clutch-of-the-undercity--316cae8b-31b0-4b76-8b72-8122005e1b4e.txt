@@ -1,0 +1,9 @@
+name: Clutch of the Undercity
+oracle_id: 316cae8b-31b0-4b76-8b72-8122005e1b4e
+layout: normal
+mana_cost: {1}{U}{U}{B}
+type_line: Instant
+oracle_text:
+  Return target permanent to its owner's hand. Its controller loses 3 life.
+  Transmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

@@ -1,0 +1,14 @@
+(card "Piper Wright, Publick Reporter"
+  (oracle-id "1ff9598a-0dac-4437-9450-fc8134fa3740")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human detective)
+  (pt 1 2)
+  ; Whenever Piper Wright deals combat damage to a player, investigate that many times. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (for-each _ n (investigate)))
+  ; Whenever you sacrifice a Clue, put a +1/+1 counter on target creature you control.
+  (triggered (sacrificed _ (and (subtype clue) (controlled-by you)))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

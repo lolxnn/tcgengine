@@ -1,0 +1,10 @@
+name: Basilica Guards
+oracle_id: 24d2e266-2dcb-40f1-a465-cfc63e9aa6ae
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/4
+oracle_text:
+  Defender
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+keywords: Extort, Defender

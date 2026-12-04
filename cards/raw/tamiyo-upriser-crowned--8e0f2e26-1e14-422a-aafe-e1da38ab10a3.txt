@@ -1,0 +1,11 @@
+name: Tamiyo, Upriser Crowned
+oracle_id: 8e0f2e26-1e14-422a-aafe-e1da38ab10a3
+layout: normal
+mana_cost: {4}{R}{W}
+type_line: Legendary Creature — Moonfolk Warrior
+power/toughness: 3/5
+oracle_text:
+  Flying, double strike, haste
+  When Tamiyo enters, you become the monarch.
+  Whenever one or more creatures deal combat damage to you while you're the monarch, tap those creatures and put a stun counter on each of them.
+keywords: Flying, Haste, Double strike

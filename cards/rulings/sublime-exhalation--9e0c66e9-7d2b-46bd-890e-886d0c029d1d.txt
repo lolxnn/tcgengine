@@ -1,0 +1,6 @@
+name: Sublime Exhalation
+oracle_id: 9e0c66e9-7d2b-46bd-890e-886d0c029d1d
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): Causing an opponent to lose the game after you've announced that you're casting a spell with undaunted and determined its total cost won't cause you to have to pay more mana.
+- 2016-11-08 (wotc): Effects that reduce what you pay to cast a spell don't affect its mana value.

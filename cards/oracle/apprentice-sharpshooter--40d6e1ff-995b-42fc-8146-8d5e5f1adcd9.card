@@ -1,0 +1,10 @@
+(card "Apprentice Sharpshooter"
+  (oracle-id "40d6e1ff-995b-42fc-8146-8d5e5f1adcd9")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human archer)
+  (pt 1 4)
+  ; Reach
+  (keyword reach)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training))

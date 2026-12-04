@@ -1,0 +1,10 @@
+name: Fathom Mage
+oracle_id: 93d0e129-e3b5-4aff-9e50-f34771ed00ff
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  Whenever a +1/+1 counter is put on this creature, you may draw a card.
+keywords: Evolve

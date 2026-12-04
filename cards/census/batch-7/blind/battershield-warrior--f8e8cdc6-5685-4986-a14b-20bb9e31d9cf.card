@@ -1,0 +1,10 @@
+(card "Battershield Warrior"
+  (oracle-id "f8e8cdc6-5685-4986-a14b-20bb9e31d9cf")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Boast — {1}{W}: Creatures you control get +1/+1 until end of turn. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{W}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))))

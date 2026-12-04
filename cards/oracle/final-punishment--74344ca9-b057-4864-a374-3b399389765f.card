@@ -1,0 +1,8 @@
+(card "Final Punishment"
+  (oracle-id "74344ca9-b057-4864-a374-3b399389765f")
+  (cost {3}{B}{B})
+  (types sorcery)
+  ; Target player loses life equal to the damage already dealt to that player this turn.
+  (spell
+    (target t (players))
+    (lose-life t (this-turn (dealt-damage :to-player (_ t) :amount n) :total n))))

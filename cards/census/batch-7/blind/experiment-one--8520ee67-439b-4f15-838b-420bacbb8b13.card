@@ -1,0 +1,10 @@
+(card "Experiment One"
+  (oracle-id "8520ee67-439b-4f15-838b-420bacbb8b13")
+  (cost {G})
+  (types creature)
+  (subtypes human ooze)
+  (pt 1 1)
+  ; Evolve
+  (keyword evolve)
+  ; Remove two +1/+1 counters from this creature: Regenerate it.
+  (activated (cost (remove-counters +1/+1 2)) (regenerate this)))

@@ -1,0 +1,14 @@
+(card "Zimone, Mystery Unraveler"
+  (oracle-id "75bf0f27-9df1-4ab4-97a8-94bb3223bdf9")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 3)
+  ; Landfall — Whenever a land you control enters, manifest dread if this is the first time this ability has resolved this turn. Otherwise, you may turn a permanent you control face up. (To manifest dread, look at the top two cards of your library. Put one onto the battlefield face down as a 2/2 creature and the other into your graveyard.)
+  (triggered (enters _ (and land (controlled-by you)))
+    (if (= (times-resolved-this-turn) 1)
+      (manifest-dread)
+      :else (may :by you
+        (choose c (permanents (and (controlled-by you) face-down)) :by you)
+        (turn-face-up c)))))

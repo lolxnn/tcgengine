@@ -1,0 +1,14 @@
+(card "Paladin's Arms"
+  (oracle-id "22076484-e9d5-4f33-8cf3-b9b427436b05")
+  (cost {2}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +2/+1, has ward {1}, and is a Knight in addition to its other types.
+  (static
+    (affect (enchanted) (modify-pt 2 1) (add-ability (keyword ward {1})) (add-subtypes knight)))
+  ; Lightbringer and Hero's Shield — Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

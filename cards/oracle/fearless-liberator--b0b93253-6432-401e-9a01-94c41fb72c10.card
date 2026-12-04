@@ -1,0 +1,11 @@
+(card "Fearless Liberator"
+  (oracle-id "b0b93253-6432-401e-9a01-94c41fb72c10")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dwarf berserker)
+  (pt 2 1)
+  ; Boast — {2}{R}: Create a 2/1 red Dwarf Berserker creature token. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {2}{R}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (create-tokens 1
+      (token "Dwarf Berserker" (types creature) (subtypes dwarf berserker) (colors red) (pt 2 1)))))

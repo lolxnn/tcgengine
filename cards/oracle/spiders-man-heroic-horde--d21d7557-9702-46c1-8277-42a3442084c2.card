@@ -1,0 +1,14 @@
+(card "Spiders-Man, Heroic Horde"
+  (oracle-id "d21d7557-9702-46c1-8277-42a3442084c2")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider hero)
+  (pt 2 3)
+  ; Web-slinging {4}{G}{G} (You may cast this spell for {4}{G}{G} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {4}{G}{G})
+  ; When Spiders-Man enters, if they were cast using web-slinging, you gain 3 life and create two 2/1 green Spider creature tokens with reach.
+  (triggered (enters _ (is this)) :if (was this (cast-via web-slinging))
+    (gain-life you 3)
+    (create-tokens 2
+      (token "Spider" (types creature) (subtypes spider) (colors green) (pt 2 1) (keyword reach)))))

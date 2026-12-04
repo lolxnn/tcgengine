@@ -1,0 +1,10 @@
+name: Dark Knight's Greatsword
+oracle_id: eda09ed4-7509-4d1e-b169-2b7c1c87e936
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +3/+0 and is a Knight in addition to its other types.
+  Chaosbringer — Equip—Pay 3 life. Activate only once each turn.
+keywords: Chaosbringer, Job select, Equip

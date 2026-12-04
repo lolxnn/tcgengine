@@ -1,0 +1,10 @@
+(card "Trove Tracker"
+  (oracle-id "f27972da-ad2f-4df5-82d3-c909cce8cc91")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 2)
+  ; When this creature dies, draw a card.
+  (triggered (dies _ (is this)) (draw you 1))
+  ; Encore {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {5}{U}{U}))

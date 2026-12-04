@@ -1,0 +1,10 @@
+(card "Topiary Lecturer"
+  (oracle-id "5f5fe039-4be4-42ae-9fa4-4392328aa665")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  (keyword increment)
+  ; {T}: Add an amount of {G} equal to this creature's power.
+  (activated (cost (tap)) (add-mana you {G} :times (power this))))

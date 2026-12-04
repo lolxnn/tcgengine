@@ -1,0 +1,13 @@
+(card "Nissa's Judgment"
+  (oracle-id "14247820-5ecb-40bd-8dee-0625cc745ec2")
+  (cost {4}{G})
+  (types sorcery)
+  ; Support 2. (Put a +1/+1 counter on each of up to two target creatures.)
+  ; Choose up to one target creature an opponent controls. Each creature you control with a +1/+1 counter on it deals damage equal to its power to that creature.
+  (spell
+    (target ts (permanents creature) :up-to 2)
+    (target b (permanents (and creature (controlled-by (opponents)))) :up-to 1)
+    (support ts)
+    (together
+      (for-each c (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+        (for-each o b (damage c (power c) o))))))

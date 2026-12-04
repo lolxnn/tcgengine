@@ -1,0 +1,16 @@
+(card "Varragoth, Bloodsky Sire"
+  (oracle-id "68b41a04-8cb0-4edf-b488-a219494453ae")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon rogue)
+  (pt 2 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Boast — {1}{B}: Target player searches their library for a card, then shuffles and puts that card on top. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{B}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (target p (players))
+    (search-any c p 1)
+    (shuffle p)
+    (move c :to library :position top)))

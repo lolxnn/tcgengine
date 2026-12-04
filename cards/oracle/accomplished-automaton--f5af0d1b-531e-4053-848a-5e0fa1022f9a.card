@@ -1,0 +1,8 @@
+(card "Accomplished Automaton"
+  (oracle-id "f5af0d1b-531e-4053-848a-5e0fa1022f9a")
+  (cost {7})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 5 7)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1))

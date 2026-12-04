@@ -1,0 +1,5 @@
+name: Nighthowl Pursuer
+oracle_id: 89aa97d0-1aef-4ed8-b29c-7943bb3d0e60
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Nighthowl Pursuer's triggered ability will check when it attacks to see if you control a creature with power 4 or greater. If you don't, the ability won't trigger at all. It will not check again when it resolves, so the ability will resolve even if you no longer control a creature with power 4 or greater.

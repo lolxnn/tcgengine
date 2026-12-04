@@ -1,0 +1,10 @@
+name: Wildfire Eternal
+oracle_id: 195736a9-d8b0-4c74-abe9-0289aa83c67d
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Zombie Jackal Cleric
+power/toughness: 1/4
+oracle_text:
+  Afflict 4 (Whenever this creature becomes blocked, defending player loses 4 life.)
+  Whenever this creature attacks and isn't blocked, you may cast an instant or sorcery spell from your hand without paying its mana cost.
+keywords: Afflict

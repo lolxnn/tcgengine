@@ -1,0 +1,12 @@
+(card "Sporeback Troll"
+  (oracle-id "339bddf5-a8fb-46d3-877e-b0441ca8a597")
+  (cost {3}{G})
+  (types creature)
+  (subtypes troll mutant)
+  (pt 0 0)
+  ; Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 2)
+  ; {1}{G}: Regenerate target creature with a +1/+1 counter on it.
+  (activated (cost {1}{G})
+    (target t (permanents (and creature (counters +1/+1 >= 1))))
+    (regenerate t)))

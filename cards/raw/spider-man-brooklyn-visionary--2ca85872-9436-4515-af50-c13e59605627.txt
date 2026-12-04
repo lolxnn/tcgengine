@@ -1,0 +1,10 @@
+name: Spider-Man, Brooklyn Visionary
+oracle_id: 2ca85872-9436-4515-af50-c13e59605627
+layout: normal
+mana_cost: {4}{G}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 4/3
+oracle_text:
+  Web-slinging {2}{G} (You may cast this spell for {2}{G} if you also return a tapped creature you control to its owner's hand.)
+  When Spider-Man enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+keywords: Web-slinging

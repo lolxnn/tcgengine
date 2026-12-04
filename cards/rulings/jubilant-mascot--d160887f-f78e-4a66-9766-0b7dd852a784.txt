@@ -1,0 +1,9 @@
+name: Jubilant Mascot
+oracle_id: d160887f-f78e-4a66-9766-0b7dd852a784
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): If a spell with support has other abilities that target creatures, those abilities and the support ability can target the same creature.
+- 2018-06-08 (wotc): If some, but not all, targets for a spell become illegal, the remaining targets are affected as appropriate. If all of a spell's targets become illegal, that spell doesn't resolve.
+- 2018-06-08 (wotc): Support can target a creature another player controls.
+- 2018-06-08 (wotc): You can't put more than one +1/+1 counter on any one target using the support action.
+- 2018-06-08 (wotc): You choose the target creatures to support when Jubilant Mascot's triggered ability is put onto the stack, but you don't choose whether to pay {3}{W} until the ability resolves.

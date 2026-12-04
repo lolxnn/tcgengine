@@ -1,0 +1,18 @@
+(card "Thief's Knife"
+  (oracle-id "4bf589ed-58f8-40ad-bcee-50cb99da02ca")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +1/+1, has "Whenever this creature deals combat damage to a player, draw a card," and is a Rogue in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+          (draw you 1)))
+      (add-subtypes rogue)))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

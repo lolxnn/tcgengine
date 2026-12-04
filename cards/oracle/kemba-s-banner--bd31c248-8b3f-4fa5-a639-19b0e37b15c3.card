@@ -1,0 +1,16 @@
+(card "Kemba's Banner"
+  (oracle-id "bd31c248-8b3f-4fa5-a639-19b0e37b15c3")
+  (cost {3}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature gets +1/+1 for each creature you control.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and creature (controlled-by you))))
+        (count (permanents (and creature (controlled-by you)))))))
+  ; Equip {2}{W}
+  (activated (cost {2}{W}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,12 @@
+name: Grozoth
+oracle_id: 8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5
+layout: normal
+mana_cost: {6}{U}{U}{U}
+type_line: Creature — Leviathan
+power/toughness: 9/9
+oracle_text:
+  Defender (This creature can't attack.)
+  When this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.
+  {4}: This creature loses defender until end of turn.
+  Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Defender, Transmute

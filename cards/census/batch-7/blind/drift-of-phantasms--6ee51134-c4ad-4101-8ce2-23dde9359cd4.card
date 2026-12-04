@@ -1,0 +1,12 @@
+(card "Drift of Phantasms"
+  (oracle-id "6ee51134-c4ad-4101-8ce2-23dde9359cd4")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 0 5)
+  ; Defender
+  (keyword defender)
+  ; Flying
+  (keyword flying)
+  ; Transmute {1}{U}{U}
+  (keyword transmute {1}{U}{U}))

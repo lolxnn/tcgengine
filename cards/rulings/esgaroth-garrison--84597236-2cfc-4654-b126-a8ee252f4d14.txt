@@ -1,0 +1,6 @@
+name: Esgaroth Garrison
+oracle_id: 84597236-2cfc-4654-b126-a8ee252f4d14
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Once a spell or ability that causes you to recruit begins to resolve, no player may take any other actions until it's done. Any responses made to the spell or ability must be made before you draw, discard, and potentially create a token.
+- 2026-06-29 (wotc): The ability that defines Esgaroth Garrison's power works in all zones, not just the battlefield. As long as Esgaroth Garrison is on the battlefield (and still a creature), that ability will count Esgaroth Garrison itself.

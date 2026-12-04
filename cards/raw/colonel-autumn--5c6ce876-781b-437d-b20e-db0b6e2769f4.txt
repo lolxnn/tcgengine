@@ -1,0 +1,12 @@
+name: Colonel Autumn
+oracle_id: 5c6ce876-781b-437d-b20e-db0b6e2769f4
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/3
+oracle_text:
+  Lifelink
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  Other legendary creatures you control have exploit.
+  Whenever a creature you control exploits a creature, put a +1/+1 counter on each creature you control.
+keywords: Lifelink, Exploit

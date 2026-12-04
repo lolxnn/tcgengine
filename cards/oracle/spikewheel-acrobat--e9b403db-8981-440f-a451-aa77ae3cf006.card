@@ -1,0 +1,8 @@
+(card "Spikewheel Acrobat"
+  (oracle-id "e9b403db-8981-440f-a451-aa77ae3cf006")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 5 2)
+  ; Spectacle {2}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {2}{R}))

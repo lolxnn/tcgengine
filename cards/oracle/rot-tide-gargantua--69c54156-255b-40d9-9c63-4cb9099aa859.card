@@ -1,0 +1,14 @@
+(card "Rot-Tide Gargantua"
+  (oracle-id "69c54156-255b-40d9-9c63-4cb9099aa859")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes zombie kraken)
+  (pt 5 4)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, each opponent sacrifices a creature of their choice.
+  (triggered (performs _ (is this) :action exploit)
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))))

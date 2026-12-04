@@ -1,0 +1,11 @@
+(card "Draugr Recruiter"
+  (oracle-id "f854ea0d-aae3-4b6a-9767-6ac1788f2190")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie cleric)
+  (pt 3 3)
+  ; Boast — {3}{B}: Return target creature card from your graveyard to your hand. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {3}{B}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (target t (cards-in you graveyard creature))
+    (move t :to hand)))

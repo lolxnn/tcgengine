@@ -1,0 +1,11 @@
+name: Loathsome Curator
+oracle_id: 8a20707f-9764-4236-9aa9-858a2419f012
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Gorgon Wizard
+power/toughness: 5/4
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  Menace
+  When this creature exploits a creature, destroy target creature you don't control with mana value 3 or less.
+keywords: Menace, Exploit

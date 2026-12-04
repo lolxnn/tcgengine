@@ -1,0 +1,11 @@
+name: Fell Stinger
+oracle_id: 18dd694f-e239-4603-85fd-b34b028ff6a4
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Scorpion
+power/toughness: 3/2
+oracle_text:
+  Deathtouch
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, target player draws two cards and loses 2 life.
+keywords: Exploit, Deathtouch

@@ -1,0 +1,10 @@
+name: Varragoth, Bloodsky Sire
+oracle_id: 68b41a04-8cb0-4edf-b488-a219494453ae
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Demon Rogue
+power/toughness: 2/3
+oracle_text:
+  Deathtouch
+  Boast — {1}{B}: Target player searches their library for a card, then shuffles and puts that card on top. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast, Deathtouch

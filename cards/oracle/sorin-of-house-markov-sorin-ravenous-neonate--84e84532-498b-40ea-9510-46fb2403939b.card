@@ -1,0 +1,36 @@
+(card "Sorin of House Markov"
+  (oracle-id "84e84532-498b-40ea-9510-46fb2403939b")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 1 4)
+  ; Lifelink
+  (keyword lifelink)
+  ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  (keyword extort)
+  ; At the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under his owner's control.
+  (triggered (step-begins postcombat-main :of you) :if (>= (life-gained-this-turn you) 3)
+    (as e (exile this))
+    (move e :to battlefield :transformed :under (owner-of this)))
+  (back-face "Sorin, Ravenous Neonate"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes sorin)
+    (colors black white)
+    (loyalty 3)
+    ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+    (keyword extort)
+    ; +2: Create a Food token.
+    (loyalty-ability +2 (create-food 1))
+    ; −1: Sorin deals damage equal to the amount of life you gained this turn to any target.
+    (loyalty-ability -1
+      (target t any-target)
+      (damage this (life-gained-this-turn you) t))
+    ; −6: Gain control of target creature. It becomes a Vampire in addition to its other types. Put a lifelink counter on it if you control a white permanent other than that creature or Sorin.
+    (loyalty-ability -6
+      (target t (permanents creature))
+      (effect :forever (affect t (control you)))
+      (effect :forever (affect t (add-subtypes vampire)))
+      (if (exists (permanents (and (color white) (controlled-by you) (not (is t)) (not (is this)))))
+        (put-counters t lifelink 1)))))

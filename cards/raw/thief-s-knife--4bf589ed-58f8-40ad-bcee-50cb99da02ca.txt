@@ -1,0 +1,10 @@
+name: Thief's Knife
+oracle_id: 4bf589ed-58f8-40ad-bcee-50cb99da02ca
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +1/+1, has "Whenever this creature deals combat damage to a player, draw a card," and is a Rogue in addition to its other types.
+  Equip {4}
+keywords: Job select, Equip

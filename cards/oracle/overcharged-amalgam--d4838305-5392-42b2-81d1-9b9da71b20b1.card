@@ -1,0 +1,16 @@
+(card "Overcharged Amalgam"
+  (oracle-id "d4838305-5392-42b2-81d1-9b9da71b20b1")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 3 3)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, counter target spell, activated ability, or triggered ability.
+  (triggered (performs _ (is this) :action exploit)
+    (target s (union (spells) (abilities)))
+    (counter s)))

@@ -1,0 +1,13 @@
+(card "A Little Chat"
+  (oracle-id "1167fe30-32b8-4381-8067-a05cd345977b")
+  (cost {1}{U})
+  (types instant)
+  ; Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell.)
+  (keyword casualty 1)
+  ; Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.
+  (spell
+    (let cs (top-of-library you 2))
+    (look-at you cs)
+    (choose kept cs :by you :count 1 :hidden)
+    (move kept :to hand)
+    (move (objects library (and (is cs) (not (is kept)))) :to library :position bottom)))

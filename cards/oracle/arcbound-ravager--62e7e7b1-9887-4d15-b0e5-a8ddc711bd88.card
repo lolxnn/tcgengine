@@ -1,0 +1,11 @@
+(card "Arcbound Ravager"
+  (oracle-id "62e7e7b1-9887-4d15-b0e5-a8ddc711bd88")
+  (cost {2})
+  (types artifact creature)
+  (subtypes beast)
+  (pt 0 0)
+  ; Sacrifice an artifact: Put a +1/+1 counter on this creature.
+  (activated (cost (sacrifice _ (permanents (and artifact (controlled-by you)))))
+    (put-counters this +1/+1 1))
+  ; Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 1))

@@ -1,0 +1,11 @@
+name: Soulblade Renewer
+oracle_id: 7ccc2740-e659-452d-95e8-5dee958322fa
+source: Scryfall rulings API
+
+- 2018-06-08 (wotc): "Partner with [name]" represents two abilities. The first is a triggered ability: "When this permanent enters the battlefield, target player may search their library for a card named [name], reveal it, put it into their hand, then shuffle their library."
+- 2018-06-08 (wotc): A nonlegendary creature can't be your commander, even if it has a "partner with" ability.
+- 2018-06-08 (wotc): If a spell with support has other abilities that target creatures, those abilities and the support ability can target the same creature.
+- 2018-06-08 (wotc): If some, but not all, targets for a spell become illegal, the remaining targets are affected as appropriate. If all of a spell's targets become illegal, that spell doesn't resolve.
+- 2018-06-08 (wotc): Note that the target player searches their library (which may be affected by effects such as that of Stranglehold) and that the card they find is revealed, even though these words aren't included in the ability's reminder text.
+- 2018-06-08 (wotc): Support can target a creature another player controls.
+- 2018-06-08 (wotc): You can't put more than one +1/+1 counter on any one target using the support action.

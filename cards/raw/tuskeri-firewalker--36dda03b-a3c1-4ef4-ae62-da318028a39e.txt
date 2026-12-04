@@ -1,0 +1,9 @@
+name: Tuskeri Firewalker
+oracle_id: 36dda03b-a3c1-4ef4-ae62-da318028a39e
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Berserker
+power/toughness: 3/2
+oracle_text:
+  Boast — {1}: Exile the top card of your library. You may play that card this turn. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

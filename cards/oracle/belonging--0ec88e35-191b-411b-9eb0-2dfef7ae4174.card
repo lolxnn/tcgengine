@@ -1,0 +1,12 @@
+(card "Belonging"
+  (oracle-id "0ec88e35-191b-411b-9eb0-2dfef7ae4174")
+  (cost {5}{W})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 6 6)
+  ; When this creature enters, create three 1/1 colorless Shapeshifter creature tokens with changeling. (They're every creature type.)
+  (triggered (enters _ (is this))
+    (create-tokens 3
+      (token "Shapeshifter" (types creature) (subtypes shapeshifter) (pt 1 1) (keyword changeling))))
+  ; Encore {6}{W}{W} ({6}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {6}{W}{W}))

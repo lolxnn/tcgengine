@@ -1,0 +1,11 @@
+name: Absolving Lammasu
+oracle_id: dbedd45e-f76c-4be7-ad89-ff57bed6626f
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Lammasu
+power/toughness: 4/3
+oracle_text:
+  Flying
+  When this creature enters, all suspected creatures are no longer suspected.
+  When this creature dies, you gain 3 life and suspect up to one target creature an opponent controls. (A suspected creature has menace and can't block.)
+keywords: Flying, Suspect

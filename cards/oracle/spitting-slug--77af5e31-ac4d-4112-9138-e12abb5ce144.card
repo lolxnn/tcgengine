@@ -1,0 +1,23 @@
+(card "Spitting Slug"
+  (oracle-id "77af5e31-ac4d-4112-9138-e12abb5ce144")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes slug)
+  (pt 2 4)
+  ; Whenever this creature blocks or becomes blocked, you may pay {1}{G}. If you do, this creature gains first strike until end of turn. Otherwise, each creature blocking or blocked by this creature gains first strike until end of turn.
+  (triggered (blocks _ (is this))
+    (as paid (pay (cost {1}{G}) :by you :optional))
+    (if paid
+      (effect :end-of-turn (affect this (add-ability (keyword first-strike))))
+      :else (effect :end-of-turn
+        (affect (permanents (and creature
+              (or (blocking (permanents (is this))) (blocked-by (permanents (is this))))))
+          (add-ability (keyword first-strike))))))
+  (triggered (becomes-blocked _ (is this))
+    (as paid (pay (cost {1}{G}) :by you :optional))
+    (if paid
+      (effect :end-of-turn (affect this (add-ability (keyword first-strike))))
+      :else (effect :end-of-turn
+        (affect (permanents (and creature
+              (or (blocking (permanents (is this))) (blocked-by (permanents (is this))))))
+          (add-ability (keyword first-strike)))))))

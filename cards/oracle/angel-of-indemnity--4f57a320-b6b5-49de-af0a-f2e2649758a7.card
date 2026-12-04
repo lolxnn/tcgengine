@@ -1,0 +1,17 @@
+(card "Angel of Indemnity"
+  (oracle-id "4f57a320-b6b5-49de-af0a-f2e2649758a7")
+  (cost {5}{W})
+  (types creature)
+  (subtypes angel warrior)
+  (pt 5 5)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; When this creature enters, return target permanent card with mana value 4 or less from your graveyard to the battlefield.
+  (triggered (enters _ (is this))
+    (target t
+      (cards-in you graveyard
+        (and (or artifact creature enchantment land planeswalker battle) (mana-value <= 4))))
+    (move t :to battlefield))
+  ; Encore {6}{W}{W} ({6}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {6}{W}{W}))

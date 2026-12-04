@@ -1,0 +1,5 @@
+name: The Chief Warg
+oracle_id: 5ebe8de1-aa3d-410d-b43d-1685259c7a97
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): The Chief Warg's triggered ability will check when you attack to see if you control a creature with power 4 or greater. If you don't, the ability won't trigger at all. It will not check again when it resolves, so the trigger will resolve even if you no longer control a creature with power 4 or greater.

@@ -1,0 +1,13 @@
+(card "Sylvok Battle-Chair"
+  (oracle-id "2f6c21a1-d618-497c-bfde-c0f2e1014d99")
+  (cost {4}{G}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature gets +4/+4 and has trample.
+  (static (affect (enchanted) (modify-pt 4 4) (add-ability (keyword trample))))
+  ; Equip {5}{G}{G}
+  (activated (cost {5}{G}{G}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

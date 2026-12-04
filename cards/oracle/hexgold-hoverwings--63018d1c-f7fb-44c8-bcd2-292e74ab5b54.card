@@ -1,0 +1,15 @@
+(card "Hexgold Hoverwings"
+  (oracle-id "63018d1c-f7fb-44c8-bcd2-292e74ab5b54")
+  (cost {3}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature has flying.
+  (static (affect (enchanted) (add-ability (keyword flying))))
+  ; Creatures you control that are equipped get +1/+0.
+  (static (affect (permanents (and creature (controlled-by you) equipped)) (modify-pt 1 0)))
+  ; Equip {2}{W}
+  (activated (cost {2}{W}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

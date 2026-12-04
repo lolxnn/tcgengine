@@ -1,0 +1,14 @@
+(card "Hexgold Halberd"
+  (oracle-id "c43b176a-9001-4fe4-bd9b-809880134067")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; During your turn, equipped creature has first strike and trample.
+  (static :if (your-turn)
+    (affect (enchanted) (add-ability (keyword first-strike)) (add-ability (keyword trample))))
+  ; Equip {2}{R}
+  (activated (cost {2}{R}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

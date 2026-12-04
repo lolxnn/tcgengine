@@ -1,0 +1,9 @@
+(card "Kjeldoran Frostbeast"
+  (oracle-id "39050823-ccda-43c0-818d-d5db15d82b99")
+  (cost {3}{G}{W})
+  (types creature)
+  (subtypes elemental beast)
+  (pt 2 4)
+  ; At end of combat, destroy all creatures blocking or blocked by this creature.
+  (triggered (step-begins end-of-combat)
+    (destroy (permanents (and creature (or (blocking this) (blocked-by this)))))))

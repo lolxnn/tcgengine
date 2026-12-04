@@ -1,0 +1,18 @@
+(card "Overclocked Electromancer"
+  (oracle-id "8e576de0-0846-4665-a07c-83fe483ac196")
+  (cost {2}{R})
+  (types creature)
+  (subtypes lizard wizard)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on this creature.
+  (triggered (step-begins beginning-of-combat :of you)
+    (as paid (pay (cost (pay-energy 3)) :by you :optional))
+    (if paid (put-counters this +1/+1 1)))
+  ; Whenever this creature attacks, double its power until end of turn.
+  (triggered (attacks _ (is this))
+    (let n (power this))
+    (effect :end-of-turn (affect this (modify-pt n 0))))
+  ; Whenever this creature deals combat damage to a creature, if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage.
+  (triggered (dealt-damage :source (_ (is this)) :to-object (c creature) :combat)
+    :if (> (excess-damage c) 0)
+    (put-counters you energy (excess-damage c))))

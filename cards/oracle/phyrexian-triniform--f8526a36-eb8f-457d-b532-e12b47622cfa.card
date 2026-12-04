@@ -1,0 +1,12 @@
+(card "Phyrexian Triniform"
+  (oracle-id "f8526a36-eb8f-457d-b532-e12b47622cfa")
+  (cost {9})
+  (types artifact creature)
+  (subtypes phyrexian golem)
+  (pt 9 9)
+  ; When this creature dies, create three 3/3 colorless Phyrexian Golem artifact creature tokens.
+  (triggered (dies _ (is this))
+    (create-tokens 3
+      (token "Phyrexian Golem" (types artifact creature) (subtypes phyrexian golem) (pt 3 3))))
+  ; Encore {12} ({12}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {12}))

@@ -1,0 +1,12 @@
+name: Jenny Flint
+oracle_id: d57adf99-972a-43fe-9ba2-2b01e673252f
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Detective
+power/toughness: 2/2
+oracle_text:
+  Partner with Madame Vastra
+  First strike
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  Whenever you sacrifice a Clue or Food, put a +1/+1 counter on another target creature you control.
+keywords: Partner with, Training, First strike, Partner

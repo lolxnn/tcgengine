@@ -1,0 +1,16 @@
+(card "Snow Fortress"
+  (oracle-id "7709ed84-ed71-4dd2-b002-b257418dd79e")
+  (cost {5})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; {1}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; {1}: This creature gets +0/+1 until end of turn.
+  (activated (cost {1}) (effect :end-of-turn (affect this (modify-pt 0 1))))
+  ; {3}: This creature deals 1 damage to target creature without flying that's attacking you.
+  (activated (cost {3})
+    (target t (permanents (and creature (not (has flying)) (attacking you))))
+    (damage this 1 t)))

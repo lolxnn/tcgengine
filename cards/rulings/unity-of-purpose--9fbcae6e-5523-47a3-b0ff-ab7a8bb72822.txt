@@ -1,0 +1,7 @@
+name: Unity of Purpose
+oracle_id: 9fbcae6e-5523-47a3-b0ff-ab7a8bb72822
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): If a spell with support has other abilities that target creatures, those abilities and the support ability can target the same creature.
+- 2016-01-22 (wotc): Support can target a creature you don’t control.
+- 2016-01-22 (wotc): You can’t put more than one +1/+1 counter on any one target using the support action.

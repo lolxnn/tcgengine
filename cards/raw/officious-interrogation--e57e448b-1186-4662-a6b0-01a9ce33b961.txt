@@ -1,0 +1,9 @@
+name: Officious Interrogation
+oracle_id: e57e448b-1186-4662-a6b0-01a9ce33b961
+layout: normal
+mana_cost: {W}{U}
+type_line: Instant
+oracle_text:
+  This spell costs {W}{U} more to cast for each target beyond the first.
+  Choose any number of target players. Investigate X times, where X is the total number of creatures those players control.
+keywords: Investigate

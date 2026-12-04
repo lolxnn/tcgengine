@@ -1,0 +1,11 @@
+name: Scarlet Spider, Ben Reilly
+oracle_id: 13ab2f3f-f65e-42b5-b743-39b30a4c4751
+layout: normal
+mana_cost: {1}{R}{G}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 4/3
+oracle_text:
+  Web-slinging {R}{G} (You may cast this spell for {R}{G} if you also return a tapped creature you control to its owner's hand.)
+  Trample
+  Sensational Save — If Scarlet Spider was cast using web-slinging, he enters with X +1/+1 counters on him, where X is the mana value of the returned creature.
+keywords: Trample, Web-slinging, Sensational Save

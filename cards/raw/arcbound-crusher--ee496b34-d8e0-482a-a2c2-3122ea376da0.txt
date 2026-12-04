@@ -1,0 +1,11 @@
+name: Arcbound Crusher
+oracle_id: ee496b34-d8e0-482a-a2c2-3122ea376da0
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 0/0
+oracle_text:
+  Trample
+  Whenever another artifact enters, put a +1/+1 counter on this creature.
+  Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+keywords: Modular, Trample

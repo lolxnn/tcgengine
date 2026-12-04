@@ -1,0 +1,13 @@
+(card "Captured by Lagacs"
+  (oracle-id "db1a29f9-1608-4502-a366-89048c2e9bda")
+  (cost {1}{G}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature can't attack or block.
+  (static (affect (enchanted) (cant-attack) (cant-block)))
+  ; When this Aura enters, support 2. (Put a +1/+1 counter on each of up to two target creatures.)
+  (triggered (enters _ (is this))
+    (target t (permanents creature) :up-to 2)
+    (support t)))

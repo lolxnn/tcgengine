@@ -1,0 +1,9 @@
+name: Enraged Revolutionary
+oracle_id: f4b8e856-17a9-44db-bce6-312a6bd2af32
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Human Warrior
+power/toughness: 2/1
+oracle_text:
+  Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+keywords: Dethrone

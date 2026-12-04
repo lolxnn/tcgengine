@@ -1,0 +1,8 @@
+name: Spiders-Man, Heroic Horde
+oracle_id: d21d7557-9702-46c1-8277-42a3442084c2
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): If any permanent has an ability that triggers when the permanent you return leaves the battlefield, that ability will be put on the stack after you finish casting the spell, and it will resolve before that spell.
+- 2025-09-19 (wotc): The creature you return must be tapped at the time you pay costs, but doesn't necessarily need to be tapped before you start casting the spell. For example, if you tap a creature with a mana ability to pay part of the spell's web-slinging cost, you could also return that creature to your hand to pay the cost.
+- 2025-09-19 (wotc): Web-slinging represents an alternative cost. If another effect allows you to play a card for a different alternative cost, including "without paying its mana cost," you can't also choose to pay its web-slinging cost. If any additional costs from other sources are applied, you must pay those.
+- 2025-09-19 (wotc): You must follow all normal timing rules when casting a spell with web-slinging. For creatures, that usually means you must cast it during a main phase of your turn while the stack is empty.

@@ -1,0 +1,15 @@
+(card "Corrosive Ooze"
+  (oracle-id "416cca4a-b1b2-49d5-9cac-ec347056bdb0")
+  (cost {1}{G})
+  (types creature)
+  (subtypes ooze)
+  (pt 2 2)
+  ; Whenever this creature blocks or becomes blocked by an equipped creature, destroy all Equipment attached to that creature at end of combat.
+  (triggered (blocks _ (is this) :attacker (a (and creature equipped)))
+    (delayed (step-begins end-of-combat)
+      :once
+      (destroy (permanents (and (subtype equipment) (attached-to a))))))
+  (triggered (blocked-by _ (is this) :blocker (b (and creature equipped)))
+    (delayed (step-begins end-of-combat)
+      :once
+      (destroy (permanents (and (subtype equipment) (attached-to b)))))))

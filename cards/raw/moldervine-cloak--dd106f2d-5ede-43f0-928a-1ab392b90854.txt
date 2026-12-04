@@ -1,0 +1,10 @@
+name: Moldervine Cloak
+oracle_id: dd106f2d-5ede-43f0-928a-1ab392b90854
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +3/+3.
+  Dredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)
+keywords: Dredge, Enchant, Mill

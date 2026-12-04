@@ -1,0 +1,10 @@
+name: Surging Might
+oracle_id: 04647861-0023-432b-9b24-77264f11e470
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +2/+2.
+  Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)
+keywords: Enchant, Ripple

@@ -1,0 +1,17 @@
+(card "Thunderclap Drake"
+  (oracle-id "88d0a394-79e2-42ac-9a37-1a7b78231941")
+  (cost {1}{U})
+  (types creature)
+  (subtypes drake)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
+  ; {2}{U}, Sacrifice this creature: When you next cast an instant or sorcery spell this turn, copy it for each time you've cast your commander from the command zone this game. You may choose new targets for the copies.
+  (activated (cost {2}{U} (sacrifice _ (permanents (is this))))
+    (delayed (casts s (or instant sorcery) :by you)
+      :once :this-turn
+      (for-each _ (commander-casts you)
+        (as c (copy-spell s))
+        (choose-new-targets c)))))

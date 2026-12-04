@@ -1,0 +1,17 @@
+(card "White Mage's Staff"
+  (oracle-id "af1acf07-39e2-441e-a1e0-1db535535e2e")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +1/+1, has "Whenever this creature attacks, you gain 1 life," and is a Cleric in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (attacks _ (is this)) (gain-life you 1)))
+      (add-subtypes cleric)))
+  ; Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

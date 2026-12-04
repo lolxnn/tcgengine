@@ -1,0 +1,10 @@
+name: Warrior's Sword
+oracle_id: a339961e-3555-467f-a4f8-c5eaac7e7ed1
+layout: normal
+mana_cost: {3}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +3/+2 and is a Warrior in addition to its other types.
+  Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Job select, Equip

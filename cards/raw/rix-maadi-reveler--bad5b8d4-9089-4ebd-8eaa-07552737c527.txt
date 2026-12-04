@@ -1,0 +1,10 @@
+name: Rix Maadi Reveler
+oracle_id: bad5b8d4-9089-4ebd-8eaa-07552737c527
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  Spectacle {2}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  When this creature enters, discard a card, then draw a card. If this creature's spectacle cost was paid, instead discard your hand, then draw three cards.
+keywords: Spectacle

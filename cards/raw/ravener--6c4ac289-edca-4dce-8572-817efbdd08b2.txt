@@ -1,0 +1,11 @@
+name: Ravener
+oracle_id: 6c4ac289-edca-4dce-8572-817efbdd08b2
+layout: normal
+mana_cost: {X}{G}{U}
+type_line: Creature — Tyranid
+power/toughness: 0/0
+oracle_text:
+  Flash
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  When this creature enters, target creature attacks target opponent this turn if able.
+keywords: Ravenous, Flash

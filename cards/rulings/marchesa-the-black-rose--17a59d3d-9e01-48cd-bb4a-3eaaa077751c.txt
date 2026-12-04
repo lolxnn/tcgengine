@@ -1,0 +1,11 @@
+name: Marchesa, the Black Rose
+oracle_id: 17a59d3d-9e01-48cd-bb4a-3eaaa077751c
+source: Scryfall rulings API
+
+- 2014-05-29 (wotc): If Marchesa has a +1/+1 counter on it when it dies, it will return to the battlefield under your control because of its own ability.
+- 2014-05-29 (wotc): If a creature has multiple instances of dethrone, each triggers separately.
+- 2014-05-29 (wotc): If the creature card leaves the graveyard before the delayed triggered ability resolves, that card won't return to the battlefield, even if it's back in the graveyard when the delayed triggered ability resolves.
+- 2014-05-29 (wotc): In a Two-Headed Giant game, dethrone will trigger if the creature attacks either player on the team with the most life or tied for the most life.
+- 2014-05-29 (wotc): Once dethrone triggers, it doesn't matter what happens to the players' life totals before the ability resolves. You'll put a +1/+1 counter on the creature even if the defending player doesn't have the most life as the ability resolves.
+- 2014-05-29 (wotc): The +1/+1 counter is put on the creature before blockers are declared.
+- 2023-07-28 (wotc): Dethrone doesn't trigger if the creature attacks a planeswalker, even if its controller has the most life. The same is true if the creature attacks a battle, even if its protector has the most life.

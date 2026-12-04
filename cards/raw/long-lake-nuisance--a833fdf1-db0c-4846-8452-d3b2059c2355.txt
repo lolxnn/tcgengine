@@ -1,0 +1,10 @@
+name: Long Lake Nuisance
+oracle_id: a833fdf1-db0c-4846-8452-d3b2059c2355
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Bird
+power/toughness: 3/1
+oracle_text:
+  Flying
+  When this creature enters, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Flying, Recruit

@@ -1,0 +1,10 @@
+(card "Sound the Trumpets"
+  (oracle-id "dbcf2a79-b455-43ac-9cf0-9e63708800f4")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Counter target spell. If that spell's mana value was 2 or less, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  (spell
+    (target t (spells any))
+    (let n (mana-value t))
+    (counter t)
+    (if (<= n 2) (recruit you))))

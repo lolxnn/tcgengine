@@ -1,0 +1,8 @@
+name: Greater Werewolf
+oracle_id: 02847b0d-03a1-4e30-902e-60bdf6952c58
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Werewolf
+power/toughness: 2/4
+oracle_text:
+  At end of combat, put a -0/-2 counter on each creature blocking or blocked by this creature.

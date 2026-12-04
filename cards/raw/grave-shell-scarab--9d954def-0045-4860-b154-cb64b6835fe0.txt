@@ -1,0 +1,10 @@
+name: Grave-Shell Scarab
+oracle_id: 9d954def-0045-4860-b154-cb64b6835fe0
+layout: normal
+mana_cost: {2}{B}{G}{G}
+type_line: Creature — Insect
+power/toughness: 4/4
+oracle_text:
+  {1}, Sacrifice this creature: Draw a card.
+  Dredge 1 (If you would draw a card, you may mill a card instead. If you do, return this card from your graveyard to your hand.)
+keywords: Dredge, Mill

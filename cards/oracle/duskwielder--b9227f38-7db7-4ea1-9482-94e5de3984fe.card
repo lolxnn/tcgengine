@@ -1,0 +1,12 @@
+(card "Duskwielder"
+  (oracle-id "b9227f38-7db7-4ea1-9482-94e5de3984fe")
+  (cost {B})
+  (types creature)
+  (subtypes elf berserker)
+  (pt 1 2)
+  ; Boast — {1}: Target opponent loses 1 life and you gain 1 life. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (target t (opponents))
+    (lose-life t 1)
+    (gain-life you 1)))

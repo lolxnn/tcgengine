@@ -1,0 +1,10 @@
+name: Soul of Eternity
+oracle_id: 4d211447-9f18-4d23-8f19-cdf6ad3c68ba
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Avatar
+power/toughness: */*
+oracle_text:
+  Soul of Eternity's power and toughness are each equal to your life total.
+  Encore {7}{W}{W} ({7}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

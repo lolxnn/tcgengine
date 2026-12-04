@@ -1,0 +1,13 @@
+(card "Moon-Boy, Dino Rider"
+  (oracle-id "bb7638ce-3802-4198-89d2-6f5b647bd8fb")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes ape human)
+  (pt 2 2)
+  ; Dinosaur spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype dinosaur) (controlled-by you)) 1))
+  ; Whenever Moon-Boy attacks while you control a Dinosaur, Moon-Boy gets +1/+1 until end of turn.
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and (subtype dinosaur) (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))

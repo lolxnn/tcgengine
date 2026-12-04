@@ -1,0 +1,10 @@
+name: Arni Brokenbrow
+oracle_id: 3dce6c6c-599f-4e35-ae15-728c5e78dee1
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Berserker
+power/toughness: 3/3
+oracle_text:
+  Haste
+  Boast — {1}: You may have Arni's base power become 1 plus the greatest power among other creatures you control until end of turn. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast, Haste

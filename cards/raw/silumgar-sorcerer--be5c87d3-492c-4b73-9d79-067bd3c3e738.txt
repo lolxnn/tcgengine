@@ -1,0 +1,12 @@
+name: Silumgar Sorcerer
+oracle_id: be5c87d3-492c-4b73-9d79-067bd3c3e738
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Wizard Sorcerer
+power/toughness: 2/1
+oracle_text:
+  Flash (You may cast this spell any time you could cast an instant.)
+  Flying
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, counter target creature spell.
+keywords: Flying, Flash, Exploit

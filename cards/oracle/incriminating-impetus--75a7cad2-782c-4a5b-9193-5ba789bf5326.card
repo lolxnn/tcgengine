@@ -1,0 +1,11 @@
+(card "Incriminating Impetus"
+  (oracle-id "75a7cad2-782c-4a5b-9193-5ba789bf5326")
+  (cost {2}{B/R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, suspect enchanted creature. (It has menace and can't block.)
+  (triggered (enters _ (is this)) (suspect (enchanted)))
+  ; Enchanted creature gets +2/+2 and is goaded. (It attacks each combat if able and attacks a player other than you if able.)
+  (static (affect (enchanted) (modify-pt 2 2) (goaded you))))

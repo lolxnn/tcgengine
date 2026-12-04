@@ -1,0 +1,15 @@
+(card "Dread Wight"
+  (oracle-id "f9078d79-3250-44e8-aba1-ab52e0ba4425")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 4)
+  ; At end of combat, put a paralyzation counter on each creature blocking or blocked by this creature and tap those creatures. Each of those creatures doesn't untap during its controller's untap step for as long as it has a paralyzation counter on it. Each of those creatures gains "{4}: Remove a paralyzation counter from this creature."
+  (triggered (step-begins end-of-combat)
+    (let cs (permanents (and creature (or (blocking this) (blocked-by this)))))
+    (put-counters cs paralyzation 1)
+    (tap cs)
+    (for-each c cs
+      (effect (:while (> (counters c paralyzation) 0)) (forbid (untaps _ (is c) :untap-step)))
+      (effect :forever
+        (affect c (add-ability (activated (cost {4}) (remove-counters this paralyzation 1))))))))

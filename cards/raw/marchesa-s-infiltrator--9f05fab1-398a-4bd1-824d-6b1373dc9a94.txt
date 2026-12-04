@@ -1,0 +1,10 @@
+name: Marchesa's Infiltrator
+oracle_id: 9f05fab1-398a-4bd1-824d-6b1373dc9a94
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Rogue
+power/toughness: 1/1
+oracle_text:
+  Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  Whenever this creature deals combat damage to a player, draw a card.
+keywords: Dethrone

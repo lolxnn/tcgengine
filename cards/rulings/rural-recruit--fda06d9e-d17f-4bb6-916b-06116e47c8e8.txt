@@ -1,0 +1,6 @@
+name: Rural Recruit
+oracle_id: fda06d9e-d17f-4bb6-916b-06116e47c8e8
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A creature's training ability triggers only when both that creature and a creature with greater power are declared as attackers. Increasing a creature's power after attackers are declared won't cause a training ability to trigger.
+- 2021-11-19 (wotc): Once a creature's training ability has triggered, destroying the other attacking creature or reducing its power won't stop the creature with training from getting a +1/+1 counter.

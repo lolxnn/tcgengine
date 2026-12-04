@@ -1,0 +1,10 @@
+(card "Propeller Pioneer"
+  (oracle-id "d17a9750-a89f-4ad1-9c15-7ccffc554ee5")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1))

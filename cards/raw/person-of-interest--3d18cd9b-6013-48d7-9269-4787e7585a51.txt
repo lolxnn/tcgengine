@@ -1,0 +1,9 @@
+name: Person of Interest
+oracle_id: 3d18cd9b-6013-48d7-9269-4787e7585a51
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, suspect it. Create a 2/2 white and blue Detective creature token. (A suspected creature has menace and can't block.)
+keywords: Suspect

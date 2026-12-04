@@ -1,0 +1,11 @@
+name: Dragoon's Lance
+oracle_id: a66c35fc-d5db-4cfd-9b85-d70b001d83d3
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +1/+0 and is a Knight in addition to its other types.
+  During your turn, equipped creature has flying.
+  Gae Bolg — Equip {4}
+keywords: Gae Bolg, Job select, Equip

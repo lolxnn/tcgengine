@@ -1,0 +1,10 @@
+name: Steadfast Armasaur
+oracle_id: dc0bd3a3-f34e-4d81-b9e8-b172b005d671
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dinosaur
+power/toughness: 2/3
+oracle_text:
+  Vigilance
+  {1}{W}, {T}: This creature deals damage equal to its toughness to target creature blocking or blocked by it.
+keywords: Vigilance

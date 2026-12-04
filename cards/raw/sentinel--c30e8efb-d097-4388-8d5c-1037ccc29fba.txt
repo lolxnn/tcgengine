@@ -1,0 +1,8 @@
+name: Sentinel
+oracle_id: c30e8efb-d097-4388-8d5c-1037ccc29fba
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Shapeshifter
+power/toughness: 1/1
+oracle_text:
+  {0}: This creature's base toughness becomes equal to 1 plus the power of target creature blocking or blocked by this creature. (This effect lasts indefinitely.)

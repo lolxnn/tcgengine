@@ -1,0 +1,679 @@
+; Census batch 7, scenarios 1. Written from the Oracle text, the rulings and the CR only.
+
+(test "Halvar, God of Battle: an enchanted creature has double strike, the unenchanted one does not"
+  (player A (hand "Holy Strength")
+    (battlefield "Halvar, God of Battle" "Grizzly Bears" "Memnite" "Plains"))
+  (player B)
+  (choice A no)
+  (action 1 precombat-main A cast "Holy Strength" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-attackers A attack "Memnite" B)
+  (assert life B 13)
+  (stop 1 end))
+
+(test
+  "Halvar, God of Battle: at the beginning of combat I may move an Aura to another creature of mine"
+  (player A (hand "Holy Strength")
+    (battlefield "Halvar, God of Battle" "Grizzly Bears" "Memnite" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Holy Strength" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (target A "Holy Strength")
+  (target A "Memnite")
+  (action 1 declare-attackers A attack "Memnite" B)
+  (assert pt A "Memnite" 2 3)
+  (assert pt A "Grizzly Bears" 2 2)
+  (assert life B 16)
+  (stop 1 end))
+
+(test
+  "Halvar, God of Battle // Sword of the Realms: the equipped creature dies and returns to its owner's hand"
+  (player A (hand "Sword of the Realms")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Plains"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Sword of the Realms" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 end A (assert pt A "Grizzly Bears" 4 2))
+  (action 2 precombat-main B cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 2 precombat-main B wait)
+  (assert hand A "Grizzly Bears" 1)
+  (assert graveyard A "Grizzly Bears" 0)
+  (stop 2 end))
+
+(test "Blitzball Stadium: X is 2, support 2 puts a counter on each of two chosen creatures"
+  (player A (hand "Blitzball Stadium")
+    (battlefield "Island" "Island" "Island" "Grizzly Bears" "Memnite" "Serra Angel"))
+  (player B)
+  (choice A 2)
+  (target A "Grizzly Bears" "Memnite")
+  (action 1 precombat-main A cast "Blitzball Stadium" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Grizzly Bears" "+1/+1" 1)
+  (assert counters "Memnite" "+1/+1" 1)
+  (assert counters "Serra Angel" "+1/+1" 0)
+  (stop 1 end))
+
+(test "Blitzball Stadium: X is 0, support 0 puts no counters"
+  (player A (hand "Blitzball Stadium") (battlefield "Island" "Grizzly Bears"))
+  (player B)
+  (choice A 0)
+  (action 1 precombat-main A cast "Blitzball Stadium" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Grizzly Bears" "+1/+1" 0)
+  (assert permanents A "Blitzball Stadium" 1)
+  (stop 1 end))
+
+(test
+  "Reaper's Scythe: job select makes a Hero wearing it, and a soul counter for each player who lost life this turn"
+  (player A (hand "Reaper's Scythe" "Sign in Blood" "Sign in Blood")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Reaper's Scythe" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Sign in Blood" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Sign in Blood" ((player A)))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hero" 1)
+  (check 2 upkeep B (assert counters "Reaper's Scythe" "soul" 2))
+  (check 2 upkeep B (assert pt A "Hero" 3 3))
+  (stop 2 upkeep))
+
+(test "Reaper's Scythe: a turn in which nobody lost life adds no soul counter"
+  (player A (hand "Reaper's Scythe") (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Reaper's Scythe" ())
+  (action 1 precombat-main A wait)
+  (check 2 upkeep B (assert counters "Reaper's Scythe" "soul" 0))
+  (assert pt A "Hero" 1 1)
+  (stop 2 upkeep))
+
+(test
+  "Eumidian Wastewaker: attacking, only the defending player of three also discards, and each land discarded draws me a card"
+  (player A (hand "Forest")
+    (battlefield "Eumidian Wastewaker")
+    (library "Island" "Island" "Island" "Island"))
+  (player B (hand "Mountain"))
+  (player C (hand "Swamp"))
+  (action 1 declare-attackers A attack "Eumidian Wastewaker" B)
+  (assert graveyard A "Forest" 1)
+  (assert graveyard B "Mountain" 1)
+  (assert hand C "Swamp" 1)
+  (assert hand A "Island" 3)
+  (stop 1 end))
+
+(test "Eumidian Wastewaker: a nonland discard draws nothing"
+  (player A (hand "Memnite")
+    (battlefield "Eumidian Wastewaker")
+    (library "Island" "Island" "Island"))
+  (player B (hand "Mountain"))
+  (action 1 declare-attackers A attack "Eumidian Wastewaker" B)
+  (assert graveyard A "Memnite" 1)
+  (assert hand A "Island" 1)
+  (stop 1 end))
+
+(test
+  "Divergent Transformations: undaunted in three players, two creatures of two players are each replaced by a creature from their library"
+  (player A (hand "Divergent Transformations")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears") (library "Goblin Piker" "Island" "Forest"))
+  (player C (battlefield "Serra Angel") (library "Memnite" "Swamp"))
+  (action 1 precombat-main A cast "Divergent Transformations" ("Grizzly Bears" "Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert exile B "Grizzly Bears" 1)
+  (assert exile C "Serra Angel" 1)
+  (assert permanents B "Goblin Piker" 1)
+  (assert permanents C "Memnite" 1)
+  (assert library B "Island" 1)
+  (assert library B "Forest" 1)
+  (stop 1 end))
+
+(test "Divergent Transformations: one player's two creatures are replaced one after the other"
+  (player A (hand "Divergent Transformations")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears" "Grizzly Bears")
+    (library "Memnite" "Goblin Piker" "Island"))
+  (player C)
+  (action 1 precombat-main A cast "Divergent Transformations" ("Grizzly Bears" "Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert exile B "Grizzly Bears" 2)
+  (assert permanents B "Goblin Piker" 1)
+  (assert permanents B "Memnite" 1)
+  (assert library B "Island" 1)
+  (stop 1 end))
+
+(test "Divergent Transformations: with one opponent it costs 6, so five lands cannot cast it"
+  (player A (hand "Divergent Transformations")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Grizzly Bears"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A check "Cast Divergent Transformations" no)
+  (stop 1 end))
+
+(test "Arcbound Tracker: the second spell I cast in a turn puts a counter on it, the first does not"
+  (player A (hand "Arcbound Tracker" "Shock" "Shock")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Arcbound Tracker" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert counters "Arcbound Tracker" "+1/+1" 4)
+  (stop 1 end))
+
+(test
+  "Arcbound Hybrid: modular, dying puts its counters (as last known) on a target artifact creature"
+  (player A (hand "Arcbound Hybrid")
+    (battlefield "Ornithopter" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Arcbound Hybrid" ())
+  (action 1 precombat-main A wait)
+  (check 1 end A (assert pt A "Arcbound Hybrid" 2 2))
+  (target A "Ornithopter")
+  (action 2 precombat-main B cast "Lightning Bolt" ("Arcbound Hybrid"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Arcbound Hybrid" 1)
+  (assert counters "Ornithopter" "+1/+1" 2)
+  (stop 2 end))
+
+(test "Arcbound Hybrid: modular is a may, and a nonartifact creature is no target"
+  (player A (hand "Arcbound Hybrid")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Arcbound Hybrid" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Lightning Bolt" ("Arcbound Hybrid"))
+  (action 2 precombat-main B wait)
+  (assert counters "Grizzly Bears" "+1/+1" 0)
+  (assert graveyard A "Arcbound Hybrid" 1)
+  (stop 2 end))
+
+(test
+  "Arcbound Overseer: at my upkeep each creature of mine with modular, itself included, gets a counter"
+  (player A (hand "Arcbound Overseer")
+    (battlefield "Ornithopter" "Island" "Island" "Island" "Island" "Island" "Island" "Island"
+      "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Arcbound Overseer" ())
+  (action 1 precombat-main A wait)
+  (check 1 end A (assert counters "Arcbound Overseer" "+1/+1" 6))
+  (check 3 precombat-main A (assert counters "Arcbound Overseer" "+1/+1" 7))
+  (check 3 precombat-main A (assert counters "Ornithopter" "+1/+1" 0))
+  (stop 3 end))
+
+(test
+  "Genesis Storm: with my commander cast once it is copied once, so two nonland permanents are put onto the battlefield"
+  (player A (commander "Grizzly Bears")
+    (hand "Genesis Storm")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Memnite" "Serra Angel" "Forest" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Genesis Storm" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert permanents A "Memnite" 1)
+  (assert library A "Island" 1)
+  (assert library A "Forest" 1)
+  (stop 1 end))
+
+(test "Genesis Storm: with my commander never cast there is no copy"
+  (player A (commander "Grizzly Bears")
+    (hand "Genesis Storm")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Memnite" "Serra Angel" "Forest" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Genesis Storm" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert permanents A "Memnite" 0)
+  (assert library A "Memnite" 1)
+  (stop 1 end))
+
+(test "Brainspoil: destroys an unenchanted creature"
+  (player A (hand "Brainspoil") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Brainspoil" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Brainspoil: an enchanted creature is not a legal target"
+  (player A (hand "Brainspoil" "Pacifism")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Pacifism" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Brainspoil" no)
+  (stop 1 end))
+
+(test "Brainspoil: transmute finds a card with the same mana value, 5"
+  (player A (hand "Brainspoil")
+    (battlefield "Swamp" "Swamp" "Swamp")
+    (library "Serra Angel" "Grizzly Bears" "Island" "Hill Giant"))
+  (player B)
+  (choice A "Serra Angel")
+  (action 1 precombat-main A activate "Transmute" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Serra Angel" 1)
+  (assert graveyard A "Brainspoil" 1)
+  (stop 1 end))
+
+(test
+  "Thanos, the Mad Titan: power-up the turn he enters costs his mana cost less; choose odd, zero is even and survives"
+  (player A (hand "Thanos, the Mad Titan")
+    (battlefield "Mountain" "Plains" "Swamp" "Wastes" "Island" "Forest"))
+  (player B (battlefield "Memnite" "Grizzly Bears" "Serra Angel" "Savannah Lions"))
+  (choice A odd)
+  (action 1 precombat-main A cast "Thanos, the Mad Titan" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{C}" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Thanos, the Mad Titan" "+1/+1" 2)
+  (assert graveyard B "Serra Angel" 1)
+  (assert graveyard B "Savannah Lions" 1)
+  (assert permanents B "Memnite" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test
+  "Thanos, the Mad Titan: choose even, Memnite (mana value 0) is destroyed, Thanos himself is not"
+  (player A (hand "Thanos, the Mad Titan")
+    (battlefield "Mountain" "Plains" "Swamp" "Wastes" "Island" "Forest" "Memnite"))
+  (player B (battlefield "Grizzly Bears" "Serra Angel"))
+  (choice A even)
+  (action 1 precombat-main A cast "Thanos, the Mad Titan" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{C}" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Memnite" 1)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents B "Serra Angel" 1)
+  (assert permanents A "Thanos, the Mad Titan" 1)
+  (stop 1 end))
+
+(test "Amber Gristle O'Maul: attacking two players, I discard my hand and draw two"
+  (player A (battlefield "Amber Gristle O'Maul" "Memnite")
+    (hand "Forest" "Forest" "Forest")
+    (library "Island" "Island" "Island" "Island"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Amber Gristle O'Maul" B)
+  (action 1 declare-attackers A attack "Memnite" C)
+  (assert hand A "Island" 2)
+  (assert hand A "Forest" 0)
+  (stop 1 end))
+
+(test "Amber Gristle O'Maul: declining the discard keeps my hand and draws nothing"
+  (player A (battlefield "Amber Gristle O'Maul")
+    (hand "Forest" "Forest")
+    (library "Island" "Island" "Island"))
+  (player B)
+  (choice A no)
+  (action 1 declare-attackers A attack "Amber Gristle O'Maul" B)
+  (assert hand A "Forest" 2)
+  (assert hand A "Island" 0)
+  (stop 1 end))
+
+(test
+  "Hatut Zeraze Strike Force: with my commander cast once, the copy is a second Hatut and both destroy an artifact"
+  (player A (commander "Grizzly Bears")
+    (hand "Hatut Zeraze Strike Force")
+    (battlefield "Forest" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Ornithopter" "Memnite"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (target A "Ornithopter")
+  (target A "Memnite")
+  (action 1 precombat-main A cast "Hatut Zeraze Strike Force" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hatut Zeraze Strike Force" 2)
+  (assert graveyard B "Ornithopter" 1)
+  (assert graveyard B "Memnite" 1)
+  (stop 1 end))
+
+(test "Hatut Zeraze Strike Force: unscripted, destroying is up to one and chooses none"
+  (player A (hand "Hatut Zeraze Strike Force") (battlefield "Plains" "Plains" "Plains" "Plains"))
+  (player B (battlefield "Ornithopter"))
+  (action 1 precombat-main A cast "Hatut Zeraze Strike Force" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Hatut Zeraze Strike Force" 1)
+  (assert permanents B "Ornithopter" 1)
+  (stop 1 end))
+
+(test
+  "Gomazoa: tapped while blocking, it and the creature it blocks go on top of their owners' libraries, no damage is dealt"
+  (player A (battlefield "Gomazoa"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (action 2 declare-blockers A block "Gomazoa" "Grizzly Bears")
+  (action 2 declare-blockers A activate "{T}" ())
+  (action 2 declare-blockers A wait)
+  (assert library B "Grizzly Bears" 1)
+  (assert library A "Gomazoa" 1)
+  (assert permanents B "Grizzly Bears" 0)
+  (assert permanents A "Gomazoa" 0)
+  (stop 2 end))
+
+(test "Gomazoa: not blocking anything, only it goes to the top of its owner's library"
+  (player A (battlefield "Gomazoa"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A wait)
+  (assert library A "Gomazoa" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Tester of the Tangential: a 1-mana spell does not trigger increment, a 2-mana one does"
+  (player A (hand "Lightning Bolt") (battlefield "Tester of the Tangential" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert counters "Tester of the Tangential" "+1/+1" 0)
+  (stop 1 end))
+
+(test "Tester of the Tangential: a 2-mana spell does trigger increment"
+  (player A (hand "Grizzly Bears") (battlefield "Tester of the Tangential" "Forest" "Forest"))
+  (player B)
+  (choice A no)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Tester of the Tangential" "+1/+1" 1)
+  (stop 1 end))
+
+(test
+  "Tester of the Tangential: at the beginning of combat I pay X and move that many counters onto another creature"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Tester of the Tangential" "Memnite" "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (choice A 1)
+  (target A "Memnite")
+  (action 1 declare-attackers A wait)
+  (assert counters "Tester of the Tangential" "+1/+1" 0)
+  (assert counters "Memnite" "+1/+1" 1)
+  (stop 1 end))
+
+(test
+  "Vortex Elemental: blocked by a creature, paying {U} puts both on top of their owners' libraries"
+  (player A (battlefield "Vortex Elemental" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Vortex Elemental" B)
+  (action 1 declare-blockers B block "Grizzly Bears" "Vortex Elemental")
+  (action 1 declare-blockers A activate "{U}:" ())
+  (action 1 declare-blockers A wait)
+  (assert library A "Vortex Elemental" 1)
+  (assert library B "Grizzly Bears" 1)
+  (assert graveyard A "Vortex Elemental" 0)
+  (stop 1 end))
+
+(test "Vortex Elemental: two blockers both go to their owner's library"
+  (player A (battlefield "Vortex Elemental" "Island"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (action 1 declare-attackers A attack "Vortex Elemental" B)
+  (action 1 declare-blockers B block "Grizzly Bears" "Vortex Elemental")
+  (action 1 declare-blockers B block "Memnite" "Vortex Elemental")
+  (action 1 declare-blockers A activate "{U}:" ())
+  (action 1 declare-blockers A wait)
+  (assert library B "Grizzly Bears" 1)
+  (assert library B "Memnite" 1)
+  (stop 1 end))
+
+(test "Vortex Elemental: the targeted creature must block it, and the other creature need not"
+  (player A (battlefield "Vortex Elemental" "Island" "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Grizzly Bears" "Serra Angel"))
+  (action 1 precombat-main A activate "{3}{U}{U}" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Vortex Elemental" B)
+  (assert graveyard A "Vortex Elemental" 1)
+  (assert life A 20)
+  (stop 1 end))
+
+(test "The Wretched: surviving, it gains control of the creature that blocked it"
+  (player A (battlefield "The Wretched"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 declare-attackers A attack "The Wretched" B)
+  (action 1 declare-blockers B block "Serra Angel" "The Wretched")
+  (assert permanents A "Serra Angel" 1)
+  (assert permanents B "Serra Angel" 0)
+  (stop 1 end))
+
+(test "The Wretched: destroyed in combat it never triggers, the blockers stay with their controller"
+  (player A (battlefield "The Wretched"))
+  (player B (battlefield "Serra Angel" "Serra Angel"))
+  (action 1 declare-attackers A attack "The Wretched" B)
+  (action 1 declare-blockers B block "Serra Angel" "The Wretched")
+  (action 1 declare-blockers B block "Serra Angel" "The Wretched")
+  (assert graveyard A "The Wretched" 1)
+  (assert permanents B "Serra Angel" 2)
+  (stop 1 end))
+
+(test
+  "Angel of Indemnity: its enters ability returns a permanent card of mana value 4 or less, not a bigger one"
+  (player A (hand "Angel of Indemnity")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Memnite" "Serra Angel"))
+  (player B)
+  (target A "Memnite")
+  (action 1 precombat-main A cast "Angel of Indemnity" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Memnite" 1)
+  (assert graveyard A "Serra Angel" 1)
+  (stop 1 end))
+
+(test
+  "Angel of Indemnity: encore makes a hasty token copy for each of two opponents, each attacking its own opponent, gone at end"
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Angel of Indemnity"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A activate "Encore" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert permanents A "Angel of Indemnity" 2))
+  (assert exile A "Angel of Indemnity" 1)
+  (action 1 declare-attackers A attack "Angel of Indemnity" B)
+  (action 1 declare-attackers A attack "Angel of Indemnity" C)
+  (assert life B 15)
+  (assert life C 15)
+  (assert life A 30)
+  (check 2 upkeep A (assert permanents A "Angel of Indemnity" 0))
+  (stop 2 upkeep))
+
+(test
+  "Belonging: its enters ability makes three changelings, and each encore token makes three more"
+  (player A (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (graveyard "Belonging"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A activate "Encore" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Shapeshifter" 6)
+  (stop 1 end))
+
+(test
+  "Arcbound Shikari: entering, it puts a counter on each other artifact creature, not on itself beyond modular"
+  (player A (hand "Arcbound Shikari") (battlefield "Ornithopter" "Mountain" "Plains" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Arcbound Shikari" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Ornithopter" "+1/+1" 1)
+  (assert counters "Arcbound Shikari" "+1/+1" 2)
+  (stop 1 end))
+
+(test "Arcbound Slith: combat damage to a player gives it a counter"
+  (player A (hand "Arcbound Slith") (battlefield "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Arcbound Slith" ())
+  (action 1 precombat-main A wait)
+  (action 3 declare-attackers A attack "Arcbound Slith" B)
+  (assert counters "Arcbound Slith" "+1/+1" 2)
+  (assert life B 19)
+  (stop 3 end))
+
+(test "Arcbound Wanderer: modular sunburst, four colors of mana spent make four counters"
+  (player A (hand "Arcbound Wanderer")
+    (battlefield "Mountain" "Mountain" "Plains" "Island" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Arcbound Wanderer" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Arcbound Wanderer" "+1/+1" 4)
+  (assert pt A "Arcbound Wanderer" 4 4)
+  (stop 1 end))
+
+(test "Arcbound Whelp: each {R} gives +1/+0 until end of turn"
+  (player A (hand "Arcbound Whelp")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Arcbound Whelp" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{R}:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{R}:" ())
+  (action 1 precombat-main A wait)
+  (check 1 end A (assert pt A "Arcbound Whelp" 4 2))
+  (check 2 precombat-main A (assert pt A "Arcbound Whelp" 2 2))
+  (stop 2 end))
+
+(test
+  "Astrologian's Planisphere: a noncreature spell and the third card drawn each turn give the Hero a counter, a creature spell does not"
+  (player A (hand "Astrologian's Planisphere" "Brainstorm" "Memnite")
+    (battlefield "Island" "Island" "Island")
+    (library "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Astrologian's Planisphere" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Brainstorm" ())
+  (action 1 precombat-main A wait)
+  (assert counters "Hero" "+1/+1" 2)
+  (stop 1 end))
+
+(test "Bard's Bow: job select makes a Hero wearing it, a 3/3 with reach"
+  (player A (hand "Bard's Bow") (battlefield "Forest" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Bard's Bow" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Hero" 3 3)
+  (stop 1 end))
+
+(test "Battershield Warrior: boast after attacking gives all my creatures +1/+1, not the opponent's"
+  (player A (battlefield "Battershield Warrior" "Memnite" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 declare-attackers A attack "Battershield Warrior" B)
+  (action 1 declare-attackers A attack "Memnite" B)
+  (action 1 declare-attackers A activate "{1}{W}" ())
+  (action 1 declare-attackers A wait)
+  (assert life B 15)
+  (assert pt B "Grizzly Bears" 2 2)
+  (stop 1 end))
+
+(test "Blade Juggler: entering deals 1 damage to me and draws a card"
+  (player A (hand "Blade Juggler")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp")
+    (library "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Blade Juggler" ())
+  (action 1 precombat-main A wait)
+  (assert life A 19)
+  (assert hand A "Island" 1)
+  (stop 1 end))
+
+(test "Blade Juggler: spectacle is only castable after an opponent lost life this turn"
+  (player A (hand "Blade Juggler" "Lightning Bolt")
+    (battlefield "Swamp" "Swamp" "Swamp" "Mountain")
+    (library "Island"))
+  (player B)
+  (action 1 precombat-main A check "Cast Blade Juggler" no)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Blade Juggler" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Blade Juggler" 1)
+  (assert life A 19)
+  (stop 1 end))
+
+(test
+  "Captured by Lagacs: the enchanted creature can't attack, and support 2 puts a counter on each of two creatures"
+  (player A (hand "Captured by Lagacs")
+    (battlefield "Forest" "Plains" "Plains" "Memnite" "Serra Angel"))
+  (player B (battlefield "Grizzly Bears"))
+  (target A "Memnite")
+  (target A "Serra Angel")
+  (action 1 precombat-main A cast "Captured by Lagacs" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert counters "Memnite" "+1/+1" 1)
+  (assert counters "Serra Angel" "+1/+1" 1)
+  (action 2 declare-attackers B cant-attack "Grizzly Bears")
+  (stop 2 end))
+
+(test
+  "Cayth, Famed Mechanist: another nontoken creature of mine entering has fabricate 1, so a counter or a Servo"
+  (player A (hand "Grizzly Bears") (battlefield "Cayth, Famed Mechanist" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Grizzly Bears" 3 3)
+  (assert permanents A "Servo" 0)
+  (stop 1 end))
+
+(test "Cayth, Famed Mechanist: populate copies a creature token"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Cayth, Famed Mechanist" "Forest" "Forest" "Island" "Island"))
+  (player B)
+  (choice A no)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{2}, {T}" ())
+  (choice A 1)
+  (action 1 precombat-main A wait)
+  (assert permanents A "Servo" 2)
+  (stop 1 end))
+
+(test "City on Fire: damage from a source I control is tripled, convoke pays for it"
+  (player A (hand "City on Fire" "Shock")
+    (battlefield "Mountain" "Mountain" "Mountain" "Memnite" "Memnite" "Memnite" "Memnite" "Memnite"))
+  (player B)
+  (action 1 precombat-main A cast "City on Fire" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "City on Fire" 1)
+  (assert tapped A "Memnite" yes)
+  (stop 1 end))
+
+(test "City on Fire: Shock for 2 deals 6, but an opponent's damage is not tripled"
+  (player A (battlefield "City on Fire" "Mountain") (hand "Shock"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Shock" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 14)
+  (action 2 precombat-main B cast "Shock" ((player A)))
+  (action 2 precombat-main B wait)
+  (assert life A 18)
+  (stop 2 end))
+
+(test
+  "Coastal Breach: undaunted, three players make it cost 5; every nonland permanent returns to its owner's hand"
+  (player A (hand "Coastal Breach")
+    (battlefield "Island" "Island" "Island" "Island" "Island" "Memnite"))
+  (player B (battlefield "Grizzly Bears" "Forest"))
+  (player C)
+  (action 1 precombat-main A cast "Coastal Breach" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Memnite" 1)
+  (assert hand B "Grizzly Bears" 1)
+  (assert permanents B "Forest" 1)
+  (assert permanents A "Island" 5)
+  (stop 1 end))
+
+(test "Coastal Breach: with one opponent it costs 6, so five lands cannot cast it"
+  (player A (hand "Coastal Breach") (battlefield "Island" "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A check "Cast Coastal Breach" no)
+  (stop 1 end))

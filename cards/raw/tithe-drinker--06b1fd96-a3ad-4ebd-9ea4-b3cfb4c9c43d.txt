@@ -1,0 +1,10 @@
+name: Tithe Drinker
+oracle_id: 06b1fd96-a3ad-4ebd-9ea4-b3cfb4c9c43d
+layout: normal
+mana_cost: {W}{B}
+type_line: Creature — Vampire
+power/toughness: 2/1
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+keywords: Lifelink, Extort

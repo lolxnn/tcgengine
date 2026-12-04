@@ -1,0 +1,17 @@
+(card "Red Mage's Rapier"
+  (oracle-id "35ad9e15-3e00-4bd2-96cf-36a6ef49059f")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature has "Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn" and is a Wizard in addition to its other types.
+  (static
+    (affect (enchanted)
+      (add-ability (triggered (casts _ (not creature) :by you)
+          (effect :end-of-turn (affect this (modify-pt 2 0)))))
+      (add-subtypes wizard)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

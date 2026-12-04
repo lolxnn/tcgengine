@@ -1,0 +1,17 @@
+(card "Jenny Flint"
+  (oracle-id "d57adf99-972a-43fe-9ba2-2b01e673252f")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human detective)
+  (pt 2 2)
+  ; Partner with Madame Vastra
+  (keyword partner-with (name "Madame Vastra"))
+  ; First strike
+  (keyword first-strike)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training)
+  ; Whenever you sacrifice a Clue or Food, put a +1/+1 counter on another target creature you control.
+  (triggered (sacrificed _ (and (or (subtype clue) (subtype food)) (controlled-by you)))
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t +1/+1 1)))

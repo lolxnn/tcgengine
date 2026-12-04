@@ -1,0 +1,23 @@
+name: Sorin of House Markov // Sorin, Ravenous Neonate
+oracle_id: 84e84532-498b-40ea-9510-46fb2403939b
+layout: transform
+faces: 2
+face 1: Sorin of House Markov
+  mana_cost: {1}{B}
+  type_line: Legendary Creature — Human Noble
+  power/toughness: 1/4
+  oracle_text:
+    Lifelink
+    Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+    At the beginning of each of your postcombat main phases, if you gained 3 or more life this turn, exile Sorin, then return him to the battlefield transformed under his owner's control.
+face 2: Sorin, Ravenous Neonate
+  mana_cost: 
+  type_line: Legendary Planeswalker — Sorin
+  loyalty: 3
+  color_indicator: BW
+  oracle_text:
+    Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+    +2: Create a Food token.
+    −1: Sorin deals damage equal to the amount of life you gained this turn to any target.
+    −6: Gain control of target creature. It becomes a Vampire in addition to its other types. Put a lifelink counter on it if you control a white permanent other than that creature or Sorin.
+keywords: Lifelink, Extort, Transform, Food

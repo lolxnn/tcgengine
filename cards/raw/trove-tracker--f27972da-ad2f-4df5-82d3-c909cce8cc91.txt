@@ -1,0 +1,10 @@
+name: Trove Tracker
+oracle_id: f27972da-ad2f-4df5-82d3-c909cce8cc91
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Pirate
+power/toughness: 2/2
+oracle_text:
+  When this creature dies, draw a card.
+  Encore {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

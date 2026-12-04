@@ -1,0 +1,10 @@
+(card "Crocanura"
+  (oracle-id "2071f278-77ba-46f8-85a0-ccd761199f29")
+  (cost {2}{G})
+  (types creature)
+  (subtypes crocodile frog)
+  (pt 1 3)
+  ; Reach (This creature can block creatures with flying.)
+  (keyword reach)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve))

@@ -1,0 +1,8 @@
+(card "Glint-Sleeve Artisan"
+  (oracle-id "b5f35577-3d94-4835-bfca-3090cb0c63ff")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dwarf artificer)
+  (pt 2 2)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1))

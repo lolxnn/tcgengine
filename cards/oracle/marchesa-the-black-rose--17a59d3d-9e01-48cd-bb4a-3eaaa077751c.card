@@ -1,0 +1,16 @@
+(card "Marchesa, the Black Rose"
+  (oracle-id "17a59d3d-9e01-48cd-bb4a-3eaaa077751c")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 3)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone)
+  ; Other creatures you control have dethrone.
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword dethrone))))
+  ; Whenever a creature you control with a +1/+1 counter on it dies, return that card to the battlefield under your control at the beginning of the next end step.
+  (triggered (dies d (and creature (controlled-by you) (counters +1/+1 >= 1)))
+    (let c (new-object d))
+    (delayed (step-begins end) :once (move c :to battlefield))))

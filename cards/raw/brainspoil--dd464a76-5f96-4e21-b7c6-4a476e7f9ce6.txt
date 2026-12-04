@@ -1,0 +1,9 @@
+name: Brainspoil
+oracle_id: dd464a76-5f96-4e21-b7c6-4a476e7f9ce6
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Destroy target creature that isn't enchanted. It can't be regenerated.
+  Transmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

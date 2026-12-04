@@ -1,0 +1,13 @@
+name: City on Fire
+oracle_id: 41eec4e8-92d3-4f98-9346-3a3e3cc602ce
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If an effect such as that of Chandra's Pyrohelix asks you to divide damage among targets, you must divide the unmodified damage before tripling it.
+- 2023-04-14 (wotc): If you control two Cities on Fire, damage dealt by sources you control will be multiplied by 9. If you control three, it will be multiplied by 27, and so on.
+- 2023-04-14 (wotc): While you control City on Fire, if a creature you control with trample would deal combat damage to a blocking creature, you must assign its unmodified damage. For example, a 3/3 creature with trample blocked by a 2/2 creature can have 1 damage assigned to the defending player. It will then deal 6 damage to the blocking creature (2 tripled) and 3 to the defending player (1 tripled).
+- 2024-01-12 (wotc): Because convoke isn't an alternative cost, it can be used in conjunction with alternative costs.
+- 2024-01-12 (wotc): If a creature you control has a mana ability with {T} in the cost, activating that ability while casting a spell with convoke will result in the creature being tapped before you pay the spell's costs. You won't be able to tap it again for convoke. Similarly, if you sacrifice a creature to activate a mana ability while casting a spell with convoke, that creature won't be on the battlefield when you pay the spell's costs, so you won't be able to tap it for convoke.
+- 2024-01-12 (wotc): Tapping a multicolored creature using convoke will pay for {1} or one mana of your choice of any of that creature's colors.
+- 2024-01-12 (wotc): Tapping an untapped creature that's attacking or blocking to convoke a spell won't cause that creature to stop attacking or blocking.
+- 2024-01-12 (wotc): When calculating a spell's total cost, include any alternative costs, additional costs, or anything else that increases or reduces the cost to cast the spell. Convoke applies after the total cost is calculated. Convoke doesn't change a spell's mana cost or mana value.
+- 2024-01-12 (wotc): You can tap any untapped creature you control to convoke a spell, even one you haven't controlled continuously since the beginning of your most recent turn.

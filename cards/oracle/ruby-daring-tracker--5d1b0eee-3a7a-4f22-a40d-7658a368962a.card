@@ -1,0 +1,15 @@
+(card "Ruby, Daring Tracker"
+  (oracle-id "5d1b0eee-3a7a-4f22-a40d-7658a368962a")
+  (cost {R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human scout)
+  (pt 1 2)
+  ; Haste (This creature can attack and {T} as soon as it comes under your control.)
+  (keyword haste)
+  ; Whenever Ruby attacks while you control a creature with power 4 or greater, Ruby gets +2/+2 until end of turn.
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and creature (controlled-by you) (power >= 4)))))
+    (effect :end-of-turn (affect this (modify-pt 2 2))))
+  ; {T}: Add {R} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of R G))))

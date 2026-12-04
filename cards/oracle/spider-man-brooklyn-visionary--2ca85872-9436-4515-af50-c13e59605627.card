@@ -1,0 +1,14 @@
+(card "Spider-Man, Brooklyn Visionary"
+  (oracle-id "2ca85872-9436-4515-af50-c13e59605627")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 4 3)
+  ; Web-slinging {2}{G} (You may cast this spell for {2}{G} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {2}{G})
+  ; When Spider-Man enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (search c you library (and land (supertype basic)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

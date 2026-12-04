@@ -1,0 +1,16 @@
+(card "Tromell, Seymour's Butler"
+  (oracle-id "f088817a-570d-4480-bc59-f2ad6675a71b")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf advisor)
+  (pt 2 3)
+  ; Each other nontoken creature you control enters with an additional +1/+1 counter on it.
+  (static
+    (replace (enters _ (and creature other (not token) (controlled-by you)))
+      (modify (with-counters +1/+1 1))))
+  ; {1}, {T}: Proliferate X times, where X is the number of nontoken creatures you control that entered this turn. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (activated (cost {1} (tap))
+    (for-each _
+      (count (permanents (and creature (not token) (controlled-by you) (arrived-this-turn))))
+      (proliferate you))))

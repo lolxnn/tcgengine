@@ -1,0 +1,16 @@
+name: James, Wandering Dad // Follow Him
+oracle_id: 8c90b558-de07-4689-9427-da68d823c2e8
+layout: adventure
+faces: 2
+face 1: James, Wandering Dad
+  mana_cost: {2}{U}
+  type_line: Legendary Creature — Human Scientist
+  power/toughness: 2/4
+  oracle_text:
+    {T}: Add {C}{C}. Spend this mana only to activate abilities.
+face 2: Follow Him
+  mana_cost: {X}{U}{U}
+  type_line: Instant — Adventure
+  oracle_text:
+    Investigate X times. (Then exile this card. You may cast the creature later from exile.)
+keywords: Investigate

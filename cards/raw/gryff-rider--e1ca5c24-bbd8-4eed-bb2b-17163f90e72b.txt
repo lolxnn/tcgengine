@@ -1,0 +1,10 @@
+name: Gryff Rider
+oracle_id: e1ca5c24-bbd8-4eed-bb2b-17163f90e72b
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+keywords: Flying, Training

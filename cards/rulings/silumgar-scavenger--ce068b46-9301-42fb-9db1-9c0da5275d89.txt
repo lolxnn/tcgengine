@@ -1,0 +1,8 @@
+name: Silumgar Scavenger
+oracle_id: ce068b46-9301-42fb-9db1-9c0da5275d89
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): A creature with exploit “exploited that creature” if the controller of the creature's exploit ability sacrificed a creature as the exploit ability resolved.
+- 2020-08-07 (wotc): If Silumgar Scavenger is dealt lethal damage at the same time as another creature you control, it won't receive a counter from its last ability in time to save it.
+- 2020-08-07 (wotc): You can't sacrifice more than one creature to any one exploit ability.
+- 2020-08-07 (wotc): You choose whether to sacrifice a creature and which creature to sacrifice as the exploit ability resolves. A creature can exploit itself.

@@ -1,0 +1,10 @@
+name: Golgari Brownscale
+oracle_id: 34242c44-a987-412c-9652-5242b9b5200c
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Lizard
+power/toughness: 2/3
+oracle_text:
+  When this card is put into your hand from your graveyard, you gain 2 life.
+  Dredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)
+keywords: Dredge, Mill

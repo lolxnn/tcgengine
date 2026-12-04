@@ -1,0 +1,12 @@
+(card "Dimir House Guard"
+  (oracle-id "35c027cd-f754-4e41-9242-8a9d0481171c")
+  (cost {3}{B})
+  (types creature)
+  (subtypes skeleton)
+  (pt 2 3)
+  ; Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  (keyword fear)
+  ; Sacrifice a creature: Regenerate this creature.
+  (activated (cost (sacrifice _ (permanents (and creature (controlled-by you))))) (regenerate this))
+  ; Transmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{B}{B}))

@@ -1,0 +1,8 @@
+(card "Simic Initiate"
+  (oracle-id "c7c37369-47f8-4027-a016-a2055307dd24")
+  (cost {G})
+  (types creature)
+  (subtypes human mutant)
+  (pt 0 0)
+  ; Graft 1 (This creature enters with a +1/+1 counter on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 1))

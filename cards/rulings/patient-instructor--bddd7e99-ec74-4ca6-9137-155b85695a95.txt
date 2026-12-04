@@ -1,0 +1,5 @@
+name: Patient Instructor
+oracle_id: bddd7e99-ec74-4ca6-9137-155b85695a95
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Once a spell or ability that causes you to recruit begins to resolve, no player may take any other actions until it's done. Any responses made to the spell or ability must be made before you draw, discard, and potentially create a token.

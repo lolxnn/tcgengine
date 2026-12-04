@@ -1,0 +1,9 @@
+(card "Tolaria West"
+  (oracle-id "46eefc72-2d9e-4389-8ae1-26d9ee472b5c")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with mana value 0, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{U}))

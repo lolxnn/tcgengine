@@ -1,0 +1,12 @@
+(card "Hackrobat"
+  (oracle-id "65ce903f-8c3e-4283-9b6e-ee9b3176f059")
+  (cost {1}{B}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 3)
+  ; Spectacle {B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {B}{R})
+  ; {B}: This creature gains deathtouch until end of turn.
+  (activated (cost {B}) (effect :end-of-turn (affect this (add-ability (keyword deathtouch)))))
+  ; {R}: This creature gets +2/-2 until end of turn.
+  (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 2 -2)))))

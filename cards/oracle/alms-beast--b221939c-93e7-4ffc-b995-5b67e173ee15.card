@@ -1,0 +1,10 @@
+(card "Alms Beast"
+  (oracle-id "b221939c-93e7-4ffc-b995-5b67e173ee15")
+  (cost {2}{W}{B})
+  (types creature)
+  (subtypes beast)
+  (pt 6 6)
+  ; Creatures blocking or blocked by this creature have lifelink.
+  (static
+    (affect (permanents (and creature (or (blocking this) (blocked-by this))))
+      (add-ability (keyword lifelink)))))

@@ -1,0 +1,16 @@
+(card "Rix Maadi Reveler"
+  (oracle-id "bad5b8d4-9089-4ebd-8eaa-07552737c527")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; Spectacle {2}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {2}{B}{R})
+  ; When this creature enters, discard a card, then draw a card. If this creature's spectacle cost was paid, instead discard your hand, then draw three cards.
+  (triggered (enters _ (is this))
+    (if (was this (cast-via spectacle))
+      (discard (cards-in you hand))
+      (draw you 3)
+      :else (choose d (cards-in you hand) :by you)
+      (discard d)
+      (draw you 1))))

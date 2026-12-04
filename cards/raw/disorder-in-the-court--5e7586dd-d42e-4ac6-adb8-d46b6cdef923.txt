@@ -1,0 +1,8 @@
+name: Disorder in the Court
+oracle_id: 5e7586dd-d42e-4ac6-adb8-d46b6cdef923
+layout: normal
+mana_cost: {X}{W}{U}
+type_line: Instant
+oracle_text:
+  Exile X target creatures, then investigate X times. Return the exiled cards to the battlefield tapped under their owners' control at the beginning of the next end step. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+keywords: Investigate

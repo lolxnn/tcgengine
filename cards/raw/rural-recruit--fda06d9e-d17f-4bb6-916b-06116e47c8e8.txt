@@ -1,0 +1,10 @@
+name: Rural Recruit
+oracle_id: fda06d9e-d17f-4bb6-916b-06116e47c8e8
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Human Peasant
+power/toughness: 1/1
+oracle_text:
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  When this creature enters, create a 3/1 green Boar creature token.
+keywords: Training

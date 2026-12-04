@@ -1,0 +1,10 @@
+name: Kingpin's Pet
+oracle_id: 1c4561d1-377c-4a6a-b7a2-8ce81efa39c6
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Creature — Thrull
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+keywords: Flying, Extort

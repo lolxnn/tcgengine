@@ -1,0 +1,11 @@
+(card "Dagger of the Worthy"
+  (oracle-id "459d7385-11b9-4f81-a6c1-0a77d163a0e5")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0 and has afflict 1. (Whenever it becomes blocked, defending player loses 1 life.)
+  (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword afflict 1))))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

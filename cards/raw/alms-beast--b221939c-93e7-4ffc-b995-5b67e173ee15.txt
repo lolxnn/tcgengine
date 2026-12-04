@@ -1,0 +1,8 @@
+name: Alms Beast
+oracle_id: b221939c-93e7-4ffc-b995-5b67e173ee15
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Creature — Beast
+power/toughness: 6/6
+oracle_text:
+  Creatures blocking or blocked by this creature have lifelink.

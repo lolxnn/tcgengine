@@ -1,0 +1,10 @@
+name: Herald of Anafenza
+oracle_id: 889d1056-4d3d-42f0-96f2-16529a4a94e3
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Outlast {2}{W} ({2}{W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Whenever you activate this creature's outlast ability, create a 1/1 white Warrior creature token.
+keywords: Outlast

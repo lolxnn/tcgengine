@@ -1,0 +1,8 @@
+name: Seasoned Warrenguard
+oracle_id: 5bf1dbb6-ed65-4968-8edd-b98e9bd19d4d
+layout: normal
+mana_cost: {W}
+type_line: Creature — Rabbit Warrior
+power/toughness: 1/2
+oracle_text:
+  Whenever this creature attacks while you control a token, this creature gets +2/+0 until end of turn.

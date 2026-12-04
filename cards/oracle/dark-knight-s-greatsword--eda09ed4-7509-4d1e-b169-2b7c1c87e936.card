@@ -1,0 +1,13 @@
+(card "Dark Knight's Greatsword"
+  (oracle-id "eda09ed4-7509-4d1e-b169-2b7c1c87e936")
+  (cost {2}{B})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +3/+0 and is a Knight in addition to its other types.
+  (static (affect (enchanted) (modify-pt 3 0) (add-subtypes knight)))
+  ; Chaosbringer — Equip—Pay 3 life. Activate only once each turn.
+  (activated (cost (pay-life 3)) :sorcery :once-each-turn
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

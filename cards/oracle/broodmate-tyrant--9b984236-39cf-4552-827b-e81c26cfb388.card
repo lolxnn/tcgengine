@@ -1,0 +1,14 @@
+(card "Broodmate Tyrant"
+  (oracle-id "9b984236-39cf-4552-827b-e81c26cfb388")
+  (cost {4}{B}{R}{G})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create a 5/5 red Dragon creature token with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 5 5) (keyword flying))))
+  ; Encore {5}{B}{R}{G}
+  (keyword encore {5}{B}{R}{G}))

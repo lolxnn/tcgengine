@@ -1,0 +1,10 @@
+name: Pollywog Prodigy
+oracle_id: 99a3cea9-f4ab-4da3-a085-c09dc93fc8cb
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Frog Wizard
+power/toughness: 1/3
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  Whenever an opponent casts a noncreature spell with mana value less than this creature's power, draw a card.
+keywords: Evolve

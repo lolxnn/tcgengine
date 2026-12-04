@@ -1,0 +1,10 @@
+name: Sylvok Battle-Chair
+oracle_id: 2f6c21a1-d618-497c-bfde-c0f2e1014d99
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Equipped creature gets +4/+4 and has trample.
+  Equip {5}{G}{G}
+keywords: For Mirrodin!, Equip

@@ -1,0 +1,12 @@
+(card "Stitched Assistant"
+  (oracle-id "eedbc164-032c-420f-ac59-bd2675ff1b69")
+  (cost {2}{U})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 2)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, scry 1, then draw a card. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)
+  (triggered (performs _ (is this) :action exploit)
+    (scry you 1)
+    (draw you 1)))

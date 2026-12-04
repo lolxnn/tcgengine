@@ -1,0 +1,19 @@
+(card "Picnic Ruiner"
+  (oracle-id "334fba11-e500-40fd-a142-41ff553642b5")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 2 2)
+  ; Whenever this creature attacks while you control a creature with power 4 or greater, this creature gains double strike until end of turn.
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and creature (controlled-by you) (power >= 4)))))
+    (effect :end-of-turn (affect this (add-ability (keyword double-strike)))))
+  ; Stolen Goodies {3}{G} — Sorcery — Adventure
+  (adventure "Stolen Goodies"
+    (cost {3}{G})
+    (types sorcery)
+    (subtypes adventure)
+    ; Distribute three +1/+1 counters among any number of target creatures you control.
+    (spell
+      (target ts (permanents (and creature (controlled-by you))) :any-number :divide 3)
+      (together (for-each t ts (put-counters t +1/+1 (share ts t)))))))

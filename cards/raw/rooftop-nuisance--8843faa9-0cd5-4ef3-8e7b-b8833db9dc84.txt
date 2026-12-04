@@ -1,0 +1,10 @@
+name: Rooftop Nuisance
+oracle_id: 8843faa9-0cd5-4ef3-8e7b-b8833db9dc84
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  Tap target creature. It doesn't untap during its controller's next untap step.
+  Draw a card.
+keywords: Casualty

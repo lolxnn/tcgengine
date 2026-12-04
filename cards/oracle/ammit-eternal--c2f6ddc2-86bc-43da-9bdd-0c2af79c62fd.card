@@ -1,0 +1,13 @@
+(card "Ammit Eternal"
+  (oracle-id "c2f6ddc2-86bc-43da-9bdd-0c2af79c62fd")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie crocodile demon)
+  (pt 5 5)
+  ; Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)
+  (keyword afflict 3)
+  ; Whenever an opponent casts a spell, put a -1/-1 counter on this creature.
+  (triggered (casts _ any :by (opponents)) (put-counters this -1/-1 1))
+  ; Whenever this creature deals combat damage to a player, remove all -1/-1 counters from it.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (remove-counters this -1/-1 (counters this -1/-1))))

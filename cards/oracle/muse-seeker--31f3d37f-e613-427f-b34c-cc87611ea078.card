@@ -1,4 +1,4 @@
-(card "Muse-Seeker"
+(card "Muse Seeker"
   (oracle-id "31f3d37f-e613-427f-b34c-cc87611ea078")
   (cost {1}{U})
   (types creature)

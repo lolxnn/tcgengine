@@ -1,0 +1,9 @@
+name: Krumar Initiate
+oracle_id: 65a7fb13-77b9-44ea-9e0e-34daef82eb69
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  {X}{B}, {T}, Pay X life: This creature endures X. Activate only as a sorcery. (Put X +1/+1 counters on it or create an X/X white Spirit creature token.)
+keywords: Endure

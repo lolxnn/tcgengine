@@ -1,0 +1,9 @@
+(card "Spider-Man, Web-Slinger"
+  (oracle-id "505231d8-714f-4c5b-a635-d1662bd18a78")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 3 3)
+  ; Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {W}))

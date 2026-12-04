@@ -1,0 +1,10 @@
+name: Lamentation
+oracle_id: 88e43e62-8bce-41b3-ac2d-47043fcc7077
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Elemental Incarnation
+power/toughness: 5/4
+oracle_text:
+  When this creature enters, destroy target creature an opponent controls. You gain 3 life.
+  Encore {6}{B}{B} ({6}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

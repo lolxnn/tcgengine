@@ -1,0 +1,12 @@
+(card "Envoy of the Ancestors"
+  (oracle-id "678ef5e4-800d-4d3a-8761-2abaad70e0c9")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 3)
+  ; Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {W})
+  ; Modified creatures you control have lifelink. (Equipment, Auras you control, and counters are modifications.)
+  (static
+    (affect (permanents (and creature modified (controlled-by you)))
+      (add-ability (keyword lifelink)))))

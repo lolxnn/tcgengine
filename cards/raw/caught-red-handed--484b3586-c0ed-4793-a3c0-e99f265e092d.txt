@@ -1,0 +1,9 @@
+name: Caught Red-Handed
+oracle_id: 484b3586-c0ed-4793-a3c0-e99f265e092d
+layout: normal
+mana_cost: {4}{R}
+type_line: Instant
+oracle_text:
+  This spell can't be countered. (This includes by the ward ability.)
+  Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Suspect it. (It has menace and can't block.)
+keywords: Suspect

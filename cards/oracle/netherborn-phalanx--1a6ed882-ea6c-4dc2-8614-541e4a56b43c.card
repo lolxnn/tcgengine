@@ -1,0 +1,12 @@
+(card "Netherborn Phalanx"
+  (oracle-id "1a6ed882-ea6c-4dc2-8614-541e4a56b43c")
+  (cost {5}{B})
+  (types creature)
+  (subtypes horror)
+  (pt 2 4)
+  ; When this creature enters, each opponent loses 1 life for each creature they control.
+  (triggered (enters _ (is this))
+    (together
+      (for-each p (opponents) (lose-life p (count (permanents (and creature (controlled-by p))))))))
+  ; Transmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{B}{B}))

@@ -1,0 +1,10 @@
+name: Broodlord
+oracle_id: e3a73311-25f7-4bd7-af1d-ab7b83ad01f2
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): A creature with ravenous gets its counters as it enters the battlefield. It doesn't enter the battlefield first and then get its counters. Any triggered ability that looks for a creature with a certain power or toughness entering the battlefield will see the counters when it checks to see if it should trigger.
+- 2022-10-07 (wotc): If a permanent spell with ravenous is copied, the copy will have the same value for X, and the token permanent that the spell becomes as it enters the battlefield will enter with X counters.
+- 2022-10-07 (wotc): If another permanent enters the battlefield as a copy of a creature with Ravenous, it will not enter with any counters from the ravenous ability.
+- 2022-10-07 (wotc): If some of the creatures are illegal targets as Broodlord's triggered ability tries to resolve, the original distribution of counters still applies and the counters that would have been put on the illegal targets are lost. They won't be put instead on a legal target.
+- 2022-10-07 (wotc): The triggered ability that checks to see if X is 5 or greater refers to the value of X that was chosen as the spell was cast, which may be different from the number of counters it entered with if there are replacement effects involved. This is also true for any other ability that it has which refers to X and triggers when it enters the battlefield.
+- 2022-10-07 (wotc): You choose how many targets Broodlord's triggered ability has and how the counters are distributed as you put the ability onto the stack. Each target must receive at least one counter.

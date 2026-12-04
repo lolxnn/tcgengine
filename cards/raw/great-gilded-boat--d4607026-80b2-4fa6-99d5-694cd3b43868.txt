@@ -1,0 +1,10 @@
+name: Great Gilded Boat
+oracle_id: d4607026-80b2-4fa6-99d5-694cd3b43868
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Vehicle
+power/toughness: 4/4
+oracle_text:
+  Whenever you attack, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Recruit

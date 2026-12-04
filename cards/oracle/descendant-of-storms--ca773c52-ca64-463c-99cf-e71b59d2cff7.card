@@ -1,0 +1,10 @@
+(card "Descendant of Storms"
+  (oracle-id "ca773c52-ca64-463c-99cf-e71b59d2cff7")
+  (cost {W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; Whenever this creature attacks, you may pay {1}{W}. If you do, it endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost {1}{W}) :by you :optional))
+    (if paid (endure this 1))))

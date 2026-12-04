@@ -1,0 +1,10 @@
+name: Dusyut Earthcarver
+oracle_id: 387b12b1-d8f5-487b-972f-5303b23eed5a
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Elephant Druid
+power/toughness: 4/4
+oracle_text:
+  Reach
+  When this creature enters, it endures 3. (Put three +1/+1 counters on it or create a 3/3 white Spirit creature token.)
+keywords: Reach, Endure

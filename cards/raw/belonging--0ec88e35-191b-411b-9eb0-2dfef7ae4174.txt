@@ -1,0 +1,10 @@
+name: Belonging
+oracle_id: 0ec88e35-191b-411b-9eb0-2dfef7ae4174
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Elemental Incarnation
+power/toughness: 6/6
+oracle_text:
+  When this creature enters, create three 1/1 colorless Shapeshifter creature tokens with changeling. (They're every creature type.)
+  Encore {6}{W}{W} ({6}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

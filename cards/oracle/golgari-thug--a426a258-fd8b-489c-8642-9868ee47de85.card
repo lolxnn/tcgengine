@@ -1,0 +1,12 @@
+(card "Golgari Thug"
+  (oracle-id "a426a258-fd8b-489c-8642-9868ee47de85")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 1 1)
+  ; When this creature dies, put target creature card from your graveyard on top of your library.
+  (triggered (dies _ (is this))
+    (target t (cards-in you graveyard creature))
+    (move t :to library :position top))
+  ; Dredge 4 (If you would draw a card, you may mill four cards instead. If you do, return this card from your graveyard to your hand.)
+  (keyword dredge 4))

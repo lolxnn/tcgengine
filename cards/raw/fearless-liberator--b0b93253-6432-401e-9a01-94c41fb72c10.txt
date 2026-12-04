@@ -1,0 +1,9 @@
+name: Fearless Liberator
+oracle_id: b0b93253-6432-401e-9a01-94c41fb72c10
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dwarf Berserker
+power/toughness: 2/1
+oracle_text:
+  Boast — {2}{R}: Create a 2/1 red Dwarf Berserker creature token. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

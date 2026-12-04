@@ -1,0 +1,10 @@
+(card "Fire Juggler"
+  (oracle-id "dd1b4235-f053-4c46-8993-ae8d7860a0f3")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin shaman)
+  (pt 2 2)
+  ; Whenever this creature becomes blocked, clash with an opponent. If you win, this creature deals 4 damage to each creature blocking it. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)
+  (triggered (becomes-blocked _ (is this))
+    (clash w you)
+    (if w (together (for-each c (permanents (and creature (blocking this))) (damage this 4 c))))))

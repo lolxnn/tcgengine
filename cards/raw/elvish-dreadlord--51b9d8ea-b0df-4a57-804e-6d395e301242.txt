@@ -1,0 +1,11 @@
+name: Elvish Dreadlord
+oracle_id: 51b9d8ea-b0df-4a57-804e-6d395e301242
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie Elf
+power/toughness: 3/3
+oracle_text:
+  Deathtouch
+  When this creature dies, non-Elf creatures get -3/-3 until end of turn.
+  Encore {5}{B}{B} ({5}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore, Deathtouch

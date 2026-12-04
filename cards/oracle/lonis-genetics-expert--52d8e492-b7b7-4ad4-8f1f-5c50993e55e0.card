@@ -1,0 +1,15 @@
+(card "Lonis, Genetics Expert"
+  (oracle-id "52d8e492-b7b7-4ad4-8f1f-5c50993e55e0")
+  (cost {1}{G/U}{G/U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes snake elf detective)
+  (pt 1 2)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve)
+  ; Whenever one or more +1/+1 counters are put on Lonis, investigate that many times.
+  (triggered (counters-put _ (is this) :kind +1/+1 :amount n) (for-each _ n (investigate)))
+  ; Whenever you sacrifice a Clue, put a +1/+1 counter on another target creature you control.
+  (triggered (sacrificed _ (and (subtype clue) (controlled-by you)))
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t +1/+1 1)))

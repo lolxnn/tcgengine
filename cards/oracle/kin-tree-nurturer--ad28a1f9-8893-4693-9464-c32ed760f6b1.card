@@ -1,0 +1,10 @@
+(card "Kin-Tree Nurturer"
+  (oracle-id "ad28a1f9-8893-4693-9464-c32ed760f6b1")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human druid)
+  (pt 2 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; When this creature enters, it endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)
+  (triggered (enters _ (is this)) (endure this 1)))

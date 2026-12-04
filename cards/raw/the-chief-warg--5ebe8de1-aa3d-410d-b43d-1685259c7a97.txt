@@ -1,0 +1,10 @@
+name: The Chief Warg
+oracle_id: 5ebe8de1-aa3d-410d-b43d-1685259c7a97
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Wolf
+power/toughness: 3/3
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Ferocious — Whenever you attack while you control a creature with power 4 or greater, you draw a card and lose 1 life.
+keywords: Ferocious, Menace

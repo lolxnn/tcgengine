@@ -1,0 +1,9 @@
+name: Skewer the Critics
+oracle_id: c43b616e-ef87-4c12-810b-a1a3260168fa
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  Skewer the Critics deals 3 damage to any target.
+keywords: Spectacle

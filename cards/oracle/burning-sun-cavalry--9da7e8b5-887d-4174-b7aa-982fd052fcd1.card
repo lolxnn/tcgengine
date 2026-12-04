@@ -1,0 +1,13 @@
+(card "Burning Sun Cavalry"
+  (oracle-id "9da7e8b5-887d-4174-b7aa-982fd052fcd1")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Whenever this creature attacks or blocks while you control a Dinosaur, this creature gets +1/+1 until end of turn.
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and (subtype dinosaur) (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt 1 1))))
+  (triggered (blocks _ (is this)
+      :when (exists (permanents (and (subtype dinosaur) (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))

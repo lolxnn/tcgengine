@@ -1,0 +1,15 @@
+(card "The Necrobloom"
+  (oracle-id "b981af39-4ee6-4fbc-9a89-618dcad9dfbf")
+  (cost {1}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes plant)
+  (pt 2 7)
+  ; Landfall — Whenever a land you control enters, create a 0/1 green Plant creature token. If you control seven or more lands with different names, create a 2/2 black Zombie creature token instead.
+  (triggered (enters _ (and land (controlled-by you)))
+    (if (>= (names-among (permanents (and land (controlled-by you)))) 7)
+      (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))
+      :else (create-tokens 1
+        (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 1)))))
+  ; Land cards in your graveyard have dredge 2. (You may return a land card from your graveyard to your hand and mill two cards instead of drawing a card.)
+  (static (affect (cards-in you graveyard land) (add-ability (keyword dredge 2)))))

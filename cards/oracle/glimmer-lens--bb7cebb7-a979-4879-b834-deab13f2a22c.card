@@ -1,0 +1,15 @@
+(card "Glimmer Lens"
+  (oracle-id "bb7cebb7-a979-4879-b834-deab13f2a22c")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Whenever equipped creature and at least one other creature attack, draw a card.
+  (triggered (attacks x (is (enchanted))
+      :when (exists (permanents (and creature attacking (not (is x))))))
+    (draw you 1))
+  ; Equip {1}{W}
+  (activated (cost {1}{W}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

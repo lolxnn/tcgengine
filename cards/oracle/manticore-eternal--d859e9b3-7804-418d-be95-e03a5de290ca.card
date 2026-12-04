@@ -1,0 +1,10 @@
+(card "Manticore Eternal"
+  (oracle-id "d859e9b3-7804-418d-be95-e03a5de290ca")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes zombie manticore)
+  (pt 5 4)
+  ; Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)
+  (keyword afflict 3)
+  ; This creature attacks each combat if able.
+  (static (affect this (must-attack))))

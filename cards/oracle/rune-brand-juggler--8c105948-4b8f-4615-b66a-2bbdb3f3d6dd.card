@@ -1,0 +1,15 @@
+(card "Rune-Brand Juggler"
+  (oracle-id "8c105948-4b8f-4615-b66a-2bbdb3f3d6dd")
+  (cost {B}{R})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 2)
+  ; When this creature enters, suspect up to one target creature you control. (A suspected creature has menace and can't block.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))) :up-to 1)
+    (for-each u t (suspect u)))
+  ; {3}{B}{R}, Sacrifice a suspected creature: Target creature gets -5/-5 until end of turn.
+  (activated (cost {3}{B}{R}
+      (sacrifice _ (permanents (and creature (designated suspected) (controlled-by you)))))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -5 -5)))))

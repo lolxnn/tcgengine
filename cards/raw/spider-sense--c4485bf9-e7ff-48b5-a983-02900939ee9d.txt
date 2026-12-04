@@ -1,0 +1,9 @@
+name: Spider-Sense
+oracle_id: c4485bf9-e7ff-48b5-a983-02900939ee9d
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Web-slinging {U} (You may cast this spell for {U} if you also return a tapped creature you control to its owner's hand.)
+  Counter target instant spell, sorcery spell, or triggered ability.
+keywords: Web-slinging

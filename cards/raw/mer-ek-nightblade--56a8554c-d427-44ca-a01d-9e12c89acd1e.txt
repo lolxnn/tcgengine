@@ -1,0 +1,10 @@
+name: Mer-Ek Nightblade
+oracle_id: 56a8554c-d427-44ca-a01d-9e12c89acd1e
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Orc Assassin
+power/toughness: 2/3
+oracle_text:
+  Outlast {B} ({B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Each creature you control with a +1/+1 counter on it has deathtouch.
+keywords: Outlast

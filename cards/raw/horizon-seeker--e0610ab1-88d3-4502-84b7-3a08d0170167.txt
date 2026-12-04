@@ -1,0 +1,9 @@
+name: Horizon Seeker
+oracle_id: e0610ab1-88d3-4502-84b7-3a08d0170167
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  Boast — {1}{G}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

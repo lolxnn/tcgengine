@@ -1,0 +1,9 @@
+name: Surging Aether
+oracle_id: 060b1a76-22a4-48a5-a353-4d0501367956
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)
+  Return target permanent to its owner's hand.
+keywords: Ripple

@@ -1,0 +1,17 @@
+(card "Astrologian's Planisphere"
+  (oracle-id "4dcd0583-cee0-46a6-ba43-93bca5eb0428")
+  (cost {1}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature is a Wizard in addition to its other types and has "Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature."
+  (static
+    (affect (enchanted)
+      (add-subtypes wizard)
+      (add-ability (triggered (casts _ (not creature) :by you) (put-counters this +1/+1 1)))
+      (add-ability (triggered (draws you) :nth 3 (put-counters this +1/+1 1)))))
+  ; Diana — Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

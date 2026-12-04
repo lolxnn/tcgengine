@@ -1,0 +1,10 @@
+(card "Cut of the Profits"
+  (oracle-id "8ce63f60-0211-46c7-8fb6-c5484ebfa029")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Casualty 3 (As you cast this spell, you may sacrifice a creature with power 3 or greater. When you do, copy this spell.)
+  (keyword casualty 3)
+  ; You draw X cards and you lose X life.
+  (spell
+    (draw you x)
+    (lose-life you x)))

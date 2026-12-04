@@ -1,0 +1,19 @@
+(card "Propagator Drone"
+  (oracle-id "9485db26-7e03-4a66-beeb-627a3bc6f367")
+  (cost {1}{G})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 2)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Creature tokens you control have evolve. (They have "Whenever a creature you control enters, if it has greater power or toughness than this token, put a +1/+1 counter on this token." They see this creature enter.)
+  (static
+    (affect (permanents (and creature token (controlled-by you))) (add-ability (keyword evolve))))
+  ; {3}{G}: Create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."
+  (activated (cost {3}{G})
+    (create-tokens 1
+      (token "Eldrazi Spawn"
+        (types creature)
+        (subtypes eldrazi spawn)
+        (pt 0 1)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {C}))))))

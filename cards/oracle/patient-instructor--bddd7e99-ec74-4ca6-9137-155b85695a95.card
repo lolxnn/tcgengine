@@ -1,0 +1,10 @@
+(card "Patient Instructor"
+  (oracle-id "bddd7e99-ec74-4ca6-9137-155b85695a95")
+  (cost {2}{W/U})
+  (types creature)
+  (subtypes human citizen)
+  (pt 2 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  (triggered (enters _ (is this)) (recruit you)))

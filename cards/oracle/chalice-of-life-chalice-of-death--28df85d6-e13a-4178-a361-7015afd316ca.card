@@ -1,0 +1,14 @@
+(card "Chalice of Life"
+  (oracle-id "28df85d6-e13a-4178-a361-7015afd316ca")
+  (cost {3})
+  (types artifact)
+  ; {T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform this artifact.
+  (activated (cost (tap))
+    (gain-life you 1)
+    (if (>= (life you) (+ (starting-life you) 10)) (transform this)))
+  (back-face "Chalice of Death"
+    (types artifact)
+    ; {T}: Target player loses 5 life.
+    (activated (cost (tap))
+      (target p (players))
+      (lose-life p 5))))

@@ -1,0 +1,12 @@
+(card "Plaxcaster Frogling"
+  (oracle-id "8c1ea1a5-5966-4d14-8361-ffc6a8d1bd79")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes frog mutant)
+  (pt 0 0)
+  ; Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 3)
+  ; {2}: Target creature with a +1/+1 counter on it gains shroud until end of turn. (It can't be the target of spells or abilities.)
+  (activated (cost {2})
+    (target t (permanents (and creature (counters +1/+1 >= 1))))
+    (effect :end-of-turn (affect t (add-ability (keyword shroud))))))

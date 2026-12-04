@@ -1,0 +1,8 @@
+(card "Enraged Revolutionary"
+  (oracle-id "f4b8e856-17a9-44db-bce6-312a6bd2af32")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 1)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone))

@@ -1,0 +1,9 @@
+name: Cut of the Profits
+oracle_id: 8ce63f60-0211-46c7-8fb6-c5484ebfa029
+layout: normal
+mana_cost: {X}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Casualty 3 (As you cast this spell, you may sacrifice a creature with power 3 or greater. When you do, copy this spell.)
+  You draw X cards and you lose X life.
+keywords: Casualty

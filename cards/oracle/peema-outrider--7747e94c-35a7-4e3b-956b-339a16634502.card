@@ -1,0 +1,10 @@
+(card "Peema Outrider"
+  (oracle-id "7747e94c-35a7-4e3b-956b-339a16634502")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes elf artificer)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1))

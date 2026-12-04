@@ -1,0 +1,10 @@
+(card "Skewer the Critics"
+  (oracle-id "c43b616e-ef87-4c12-810b-a1a3260168fa")
+  (cost {2}{R})
+  (types sorcery)
+  ; Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {R})
+  ; Skewer the Critics deals 3 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 3 t)))

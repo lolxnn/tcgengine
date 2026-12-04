@@ -1,0 +1,10 @@
+(card "Empyrial Storm"
+  (oracle-id "0af5f9f4-04d6-4701-be1f-65d4a0940737")
+  (cost {4}{W}{W})
+  (types sorcery)
+  ; When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  (triggered (casts _ (is this)) :zone stack (for-each _ (commander-casts you) (copy-spell this)))
+  ; Create a 4/4 white Angel creature token with flying.
+  (spell
+    (create-tokens 1
+      (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying)))))

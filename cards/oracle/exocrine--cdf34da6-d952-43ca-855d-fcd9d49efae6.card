@@ -1,0 +1,13 @@
+(card "Exocrine"
+  (oracle-id "cdf34da6-d952-43ca-855d-fcd9d49efae6")
+  (cost {X}{2}{R})
+  (types creature)
+  (subtypes tyranid)
+  (pt 2 2)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Bio-plasmic Barrage — When this creature enters, it deals X damage to each player and each other creature.
+  (triggered (enters _ (is this))
+    (together
+      (for-each c (permanents (and creature other)) (damage this x c))
+      (for-each p (players) (damage this x p)))))

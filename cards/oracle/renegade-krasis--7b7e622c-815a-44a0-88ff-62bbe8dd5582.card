@@ -1,0 +1,13 @@
+(card "Renegade Krasis"
+  (oracle-id "7b7e622c-815a-44a0-88ff-62bbe8dd5582")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes beast mutant)
+  (pt 3 2)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve)
+  ; Whenever this creature evolves, put a +1/+1 counter on each other creature you control with a +1/+1 counter on it.
+  (triggered (performs _ (is this) :action evolve)
+    (put-counters (permanents (and creature other (controlled-by you) (counters +1/+1 >= 1)))
+      +1/+1
+      1)))

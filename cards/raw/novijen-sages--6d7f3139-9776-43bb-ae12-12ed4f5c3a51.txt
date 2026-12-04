@@ -1,0 +1,10 @@
+name: Novijen Sages
+oracle_id: 6d7f3139-9776-43bb-ae12-12ed4f5c3a51
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Human Advisor Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 4 (This creature enters with four +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {1}, Remove two +1/+1 counters from among creatures you control: Draw a card.
+keywords: Graft

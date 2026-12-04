@@ -1,0 +1,9 @@
+name: Seeds of Renewal
+oracle_id: 48d63b86-8ddd-4306-960f-98490d1d80b9
+layout: normal
+mana_cost: {6}{G}
+type_line: Sorcery
+oracle_text:
+  Undaunted (This spell costs {1} less to cast for each opponent.)
+  Return up to two target cards from your graveyard to your hand. Exile Seeds of Renewal.
+keywords: Undaunted

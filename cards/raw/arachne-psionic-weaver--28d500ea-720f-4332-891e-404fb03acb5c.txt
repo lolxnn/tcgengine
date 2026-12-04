@@ -1,0 +1,11 @@
+name: Arachne, Psionic Weaver
+oracle_id: 28d500ea-720f-4332-891e-404fb03acb5c
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 3/3
+oracle_text:
+  Web-slinging {W} (You may cast this spell for {W} if you also return a tapped creature you control to its owner's hand.)
+  As Arachne enters, look at an opponent's hand, then choose a card type other than creature.
+  Spells of the chosen type cost {1} more to cast.
+keywords: Web-slinging

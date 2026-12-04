@@ -1,0 +1,11 @@
+name: Broodmate Tyrant
+oracle_id: 9b984236-39cf-4552-827b-e81c26cfb388
+layout: normal
+mana_cost: {4}{B}{R}{G}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters, create a 5/5 red Dragon creature token with flying.
+  Encore {5}{B}{R}{G}
+keywords: Flying, Encore

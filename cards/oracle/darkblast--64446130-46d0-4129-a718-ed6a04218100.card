@@ -1,0 +1,10 @@
+(card "Darkblast"
+  (oracle-id "64446130-46d0-4129-a718-ed6a04218100")
+  (cost {B})
+  (types instant)
+  ; Target creature gets -1/-1 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -1 -1))))
+  ; Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)
+  (keyword dredge 3))

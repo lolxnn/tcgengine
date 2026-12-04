@@ -1,0 +1,14 @@
+(card "Vulturous Aven"
+  (oracle-id "83c0c648-f000-470d-bcc3-9ec81257d0cd")
+  (cost {3}{B})
+  (types creature)
+  (subtypes bird shaman)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, you draw two cards and you lose 2 life.
+  (triggered (performs _ (is this) :action exploit)
+    (draw you 2)
+    (lose-life you 2)))

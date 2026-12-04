@@ -1,0 +1,13 @@
+(card "Sentinel"
+  (oracle-id "c30e8efb-d097-4388-8d5c-1037ccc29fba")
+  (cost {4})
+  (types artifact creature)
+  (subtypes shapeshifter)
+  (pt 1 1)
+  ; {0}: This creature's base toughness becomes equal to 1 plus the power of target creature blocking or blocked by this creature. (This effect lasts indefinitely.)
+  (activated (cost {0})
+    (target t
+      (permanents (and creature
+          (or (blocking (permanents (is this))) (blocked-by (permanents (is this)))))))
+    (let n (+ 1 (power t)))
+    (effect :forever (affect this (set-base-toughness n)))))

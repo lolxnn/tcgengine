@@ -1,0 +1,10 @@
+(card "Dizzy Spell"
+  (oracle-id "7de04284-dcaa-4b63-a734-fcfe2698f83c")
+  (cost {U})
+  (types instant)
+  ; Target creature gets -3/-0 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt -3 0))))
+  ; Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{U}))

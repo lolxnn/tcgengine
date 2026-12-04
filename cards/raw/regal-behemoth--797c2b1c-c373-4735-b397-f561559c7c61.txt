@@ -1,0 +1,11 @@
+name: Regal Behemoth
+oracle_id: 797c2b1c-c373-4735-b397-f561559c7c61
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 5/5
+oracle_text:
+  Trample
+  When this creature enters, you become the monarch.
+  Whenever you tap a land for mana while you're the monarch, add an additional one mana of any color.
+keywords: Trample

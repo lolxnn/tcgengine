@@ -1,0 +1,10 @@
+(card "Arcbound Mouser"
+  (oracle-id "5e59199c-facc-46b4-9681-988de0cfaba2")
+  (cost {W})
+  (types artifact creature)
+  (subtypes cat)
+  (pt 0 0)
+  ; Lifelink
+  (keyword lifelink)
+  ; Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 1))

@@ -1,0 +1,9 @@
+name: Life Insurance
+oracle_id: 50779f73-c538-4364-aca4-4ab069a00814
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Enchantment
+oracle_text:
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  Whenever a nontoken creature dies, you lose 1 life and create a Treasure token.
+keywords: Extort, Treasure

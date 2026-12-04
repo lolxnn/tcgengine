@@ -1,0 +1,11 @@
+(card "Dinosaur Egg"
+  (oracle-id "ac4d5a97-6177-4eac-b0f2-cf10531ad879")
+  (cost {1}{G})
+  (types creature)
+  (subtypes dinosaur egg)
+  (pt 0 3)
+  ; Evolve
+  (keyword evolve)
+  ; When this creature dies, you may discover X, where X is its toughness.
+  ; (Its toughness as it last existed on the battlefield, 608.2h.)
+  (triggered (dies x (is this)) (may :by you (discover (toughness x)))))

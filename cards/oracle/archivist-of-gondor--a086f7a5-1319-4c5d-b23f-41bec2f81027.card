@@ -1,0 +1,13 @@
+(card "Archivist of Gondor"
+  (oracle-id "a086f7a5-1319-4c5d-b23f-41bec2f81027")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; When your commander deals combat damage to a player, if there is no monarch, you become the monarch.
+  (triggered (dealt-damage :source (_ (and commander (owned-by you))) :to-player (_ (players))
+      :combat)
+    :if (not (some-player q (players) (is-monarch q)))
+    (become-monarch you))
+  ; At the beginning of the monarch's end step, that player draws a card.
+  (triggered (step-begins end :when (is-monarch (active-player))) (draw (active-player) 1)))

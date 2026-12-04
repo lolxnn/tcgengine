@@ -1,0 +1,14 @@
+(card "Skull Storm"
+  (oracle-id "6f34d70e-7a3a-43f7-b2c9-f89519804d3c")
+  (cost {7}{B}{B})
+  (types sorcery)
+  ; When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  (triggered (casts _ (is this)) :zone stack (for-each _ (commander-casts you) (copy-spell this)))
+  ; Each opponent sacrifices a creature of their choice. Each opponent who can't loses half their life, rounded up.
+  (spell
+    (together
+      (for-each o (opponents)
+        (if (exists (permanents (and creature (controlled-by o))))
+          (choose c (permanents (and creature (controlled-by o))) :by o)
+          (sacrifice c)
+          :else (lose-life o (/ (+ (life o) 1) 2)))))))

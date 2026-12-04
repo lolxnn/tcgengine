@@ -1,0 +1,9 @@
+name: Dizzy Spell
+oracle_id: 7de04284-dcaa-4b63-a734-fcfe2698f83c
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Target creature gets -3/-0 until end of turn.
+  Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

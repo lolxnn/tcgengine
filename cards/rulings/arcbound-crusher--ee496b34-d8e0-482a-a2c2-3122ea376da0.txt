@@ -1,0 +1,5 @@
+name: Arcbound Crusher
+oracle_id: ee496b34-d8e0-482a-a2c2-3122ea376da0
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): If this creature gets enough -1/-1 counters put on it to cause its toughness to be 0 or less (or the damage marked on it to be lethal), modular will put a number of +1/+1 counters on the target artifact creature equal to the number of +1/+1 counters on this creature before it left the battlefield.

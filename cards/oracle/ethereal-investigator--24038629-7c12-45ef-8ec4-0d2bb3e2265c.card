@@ -1,0 +1,14 @@
+(card "Ethereal Investigator"
+  (oracle-id "24038629-7c12-45ef-8ec4-0d2bb3e2265c")
+  (cost {3}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, investigate X times, where X is the number of opponents you have. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (enters _ (is this)) (for-each _ (count (opponents)) (investigate)))
+  ; Whenever you draw your second card each turn, create a 1/1 white Spirit creature token with flying.
+  (triggered (draws you) :nth 2
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying)))))

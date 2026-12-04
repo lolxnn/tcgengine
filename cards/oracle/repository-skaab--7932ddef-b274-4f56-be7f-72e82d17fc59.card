@@ -1,0 +1,12 @@
+(card "Repository Skaab"
+  (oracle-id "7932ddef-b274-4f56-be7f-72e82d17fc59")
+  (cost {3}{U})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 3)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, return target instant or sorcery card from your graveyard to your hand.
+  (triggered (performs _ (is this) :action exploit)
+    (target t (cards-in you graveyard (or instant sorcery)))
+    (move t :to hand)))

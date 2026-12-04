@@ -1,0 +1,11 @@
+(card "Seeds of Renewal"
+  (oracle-id "48d63b86-8ddd-4306-960f-98490d1d80b9")
+  (cost {6}{G})
+  (types sorcery)
+  ; Undaunted (This spell costs {1} less to cast for each opponent.)
+  (keyword undaunted)
+  ; Return up to two target cards from your graveyard to your hand. Exile Seeds of Renewal.
+  (spell
+    (target cs (cards-in you graveyard) :up-to 2)
+    (move cs :to hand)
+    (exile this)))

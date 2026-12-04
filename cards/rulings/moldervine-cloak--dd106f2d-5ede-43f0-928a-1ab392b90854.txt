@@ -1,0 +1,10 @@
+name: Moldervine Cloak
+oracle_id: dd106f2d-5ede-43f0-928a-1ab392b90854
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): Dredge can replace any card draw, not only the one during your draw step.
+- 2024-01-12 (wotc): If an effect puts a card into your hand without specifically using the word "draw," you're not drawing a card. Dredge can't replace this event.
+- 2024-01-12 (wotc): If you're drawing multiple cards, each draw is performed one at a time. For example, if you're instructed to draw two cards and you replace the first draw with a dredge ability, another card with a dredge ability (including one that was milled by the first dredge ability) may be used to replace the second draw.
+- 2024-01-12 (wotc): Once you've announced that you're applying a card's dredge ability to replace a draw, players can't take any actions until you've put that card into your hand and milled cards.
+- 2024-01-12 (wotc): One card draw can't be replaced by multiple dredge abilities.
+- 2024-01-12 (wotc): You can't attempt to use a dredge ability if you don't have enough cards in your library.

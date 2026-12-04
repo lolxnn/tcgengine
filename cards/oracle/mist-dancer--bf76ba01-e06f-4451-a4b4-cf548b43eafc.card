@@ -1,0 +1,15 @@
+(card "Mist Dancer"
+  (oracle-id "bf76ba01-e06f-4451-a4b4-cf548b43eafc")
+  (cost {4}{U})
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Other Merfolk you control get +1/+0 and have flying.
+  (static
+    (affect (permanents (and (subtype merfolk) other (controlled-by you)))
+      (modify-pt 1 0)
+      (add-ability (keyword flying))))
+  ; Encore {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {5}{U}{U}))

@@ -1,0 +1,12 @@
+(card "Power Depot"
+  (oracle-id "64687880-03f9-4f38-985b-1027c797e33f")
+  (types artifact land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast artifact spells or activate abilities of artifacts.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and artifact (or spell (in-zone battlefield)))))
+  ; Modular 1
+  (keyword modular 1))

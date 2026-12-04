@@ -1,0 +1,9 @@
+name: Make Disappear
+oracle_id: 5f12f665-f083-48ae-b61a-541051c996ec
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  Counter target spell unless its controller pays {2}.
+keywords: Casualty

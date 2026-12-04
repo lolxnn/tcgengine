@@ -1,0 +1,11 @@
+name: Arcbound Tracker
+oracle_id: ff86f385-dc3e-4bfe-83e7-9229afab4aa9
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact Creature — Dog
+power/toughness: 0/0
+oracle_text:
+  Menace
+  Modular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  Whenever you cast a spell other than your first spell each turn, put a +1/+1 counter on this creature.
+keywords: Modular, Menace

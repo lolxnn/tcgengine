@@ -1,0 +1,5 @@
+name: Pugnacious Hammerskull
+oracle_id: da989677-3647-46b8-aa56-b2cfb60f7a2a
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If you didn't control another Dinosaur when you declared Pugnacious Hammerskull as an attacker, it doesn't matter whether or not you control one as its ability resolves. You'll still put a stun counter on Pugnacious Hammerskull.

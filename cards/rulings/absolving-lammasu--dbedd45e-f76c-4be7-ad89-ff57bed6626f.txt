@@ -1,0 +1,10 @@
+name: Absolving Lammasu
+oracle_id: dbedd45e-f76c-4be7-ad89-ff57bed6626f
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Being suspected isn't a copiable value. If a permanent becomes a copy of a suspected creature, it won't be suspected.
+- 2024-02-02 (wotc): If a creature is already suspected, suspecting it again won't have any effect.
+- 2024-02-02 (wotc): If a suspected creature loses all abilities, it will lose menace and "This creature can't block", but it won't stop being suspected.
+- 2024-02-02 (wotc): There's no limit to the number of creatures that can be suspected simultaneously. Suspecting a new creature doesn't cause other creatures to stop being suspected.
+- 2024-02-02 (wotc): When an effect suspects a creature, it becomes suspected. It gains menace and "This creature can't block" for as long as it's suspected. It stays suspected until it leaves the battlefield or another effect causes it to no longer be suspected.
+- 2024-02-02 (wotc): You don't have to choose a target for Absolving Lammasu's last ability. However, if you do, and that permanent is an illegal target at the time the ability tries to resolve, it won't resolve and none of its effects will happen. You won't gain life.

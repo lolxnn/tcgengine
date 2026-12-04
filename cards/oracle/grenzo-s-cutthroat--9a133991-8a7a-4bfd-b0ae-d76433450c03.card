@@ -1,0 +1,10 @@
+(card "Grenzo's Cutthroat"
+  (oracle-id "9a133991-8a7a-4bfd-b0ae-d76433450c03")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin rogue)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone))

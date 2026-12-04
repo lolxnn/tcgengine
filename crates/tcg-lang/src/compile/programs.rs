@@ -495,6 +495,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
     if head == "move-counters" {
         let usage = "(move-counters FROM TO [N] [:kind K | :kind-number I])";
         let (Some(f0), Some(t0)) = (pos.first(), pos.get(1)) else { return err(x, usage) };
+        if pos.len() > 3 {
+            return err(x, usage);
+        }
         let (from, ft) = expr(f0, cx)?;
         expect(f0, ft, &[Ty::Object], "an object")?;
         let (to, tt) = expr(t0, cx)?;
@@ -508,7 +511,10 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             None => None,
         };
         let kind = match named.get("kind").copied().flatten() {
-            Some(k) => Some(atom(k, "a counter kind")?.to_string()),
+            Some(k) => match atom(k, "a counter kind")? {
+                a if a.starts_with(':') => return err(x, usage),
+                a => Some(a.to_string()),
+            },
             None => None,
         };
         let number = match named.get("kind-number").copied().flatten() {

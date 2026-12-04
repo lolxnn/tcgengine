@@ -1,0 +1,14 @@
+(card "Tyrant Guard"
+  (oracle-id "560e6fd6-c061-44ba-b5c5-814d6a14e469")
+  (cost {X}{2}{G})
+  (types creature)
+  (subtypes tyranid)
+  (pt 3 3)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Shieldwall — Sacrifice this creature: Creatures you control with counters on them gain hexproof and indestructible until end of turn.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you) (counters any >= 1)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

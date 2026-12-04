@@ -1,0 +1,10 @@
+name: Rakshasa Gravecaller
+oracle_id: 1b57e9f8-68af-4f83-9062-6d715857dcef
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Demon
+power/toughness: 3/6
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, create two 2/2 black Zombie creature tokens.
+keywords: Exploit

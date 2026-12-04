@@ -1,0 +1,9 @@
+name: Body Count
+oracle_id: 9041338d-b660-4fc2-922f-cdf9d1a25993
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  Spectacle {B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  Draw a card for each creature that died under your control this turn.
+keywords: Spectacle

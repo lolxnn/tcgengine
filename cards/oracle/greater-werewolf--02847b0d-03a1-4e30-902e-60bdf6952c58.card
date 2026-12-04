@@ -1,0 +1,9 @@
+(card "Greater Werewolf"
+  (oracle-id "02847b0d-03a1-4e30-902e-60bdf6952c58")
+  (cost {4}{B})
+  (types creature)
+  (subtypes werewolf)
+  (pt 2 4)
+  ; At end of combat, put a -0/-2 counter on each creature blocking or blocked by this creature.
+  (triggered (step-begins end-of-combat)
+    (put-counters (permanents (and creature (or (blocking this) (blocked-by this)))) -0/-2 1)))

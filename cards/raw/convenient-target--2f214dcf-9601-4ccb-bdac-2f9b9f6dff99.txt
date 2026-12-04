@@ -1,0 +1,11 @@
+name: Convenient Target
+oracle_id: 2f214dcf-9601-4ccb-bdac-2f9b9f6dff99
+layout: normal
+mana_cost: {R}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  When this Aura enters, suspect enchanted creature. (It has menace and can't block.)
+  Enchanted creature gets +1/+1.
+  {2}{R}: Return this card from your graveyard to your hand.
+keywords: Suspect, Enchant

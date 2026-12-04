@@ -1,0 +1,10 @@
+(card "Join the Maestros"
+  (oracle-id "849a7ae8-2b4e-4fa5-9607-2bfc961fee40")
+  (cost {4}{B})
+  (types sorcery)
+  ; Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell.)
+  (keyword casualty 2)
+  ; Create a 4/3 black Ogre Warrior creature token.
+  (spell
+    (create-tokens 1
+      (token "Ogre Warrior" (types creature) (subtypes ogre warrior) (colors black) (pt 4 3)))))

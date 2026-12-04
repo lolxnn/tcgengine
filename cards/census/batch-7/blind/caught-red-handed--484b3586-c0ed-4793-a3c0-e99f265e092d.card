@@ -1,0 +1,12 @@
+(card "Caught Red-Handed"
+  (oracle-id "484b3586-c0ed-4793-a3c0-e99f265e092d")
+  (cost {4}{R})
+  (types instant)
+  ; This spell can't be countered. (This includes by the ward ability.)
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Suspect it. (It has menace and can't block.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t)
+    (suspect t)))

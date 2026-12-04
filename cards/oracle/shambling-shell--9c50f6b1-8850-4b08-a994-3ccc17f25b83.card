@@ -1,0 +1,12 @@
+(card "Shambling Shell"
+  (oracle-id "9c50f6b1-8850-4b08-a994-3ccc17f25b83")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes plant zombie)
+  (pt 3 1)
+  ; Sacrifice this creature: Put a +1/+1 counter on target creature.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target t (permanents creature))
+    (put-counters t +1/+1 1))
+  ; Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)
+  (keyword dredge 3))

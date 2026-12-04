@@ -1,0 +1,12 @@
+(card "Hormagaunt Horde"
+  (oracle-id "cc965557-f69e-4689-8791-d3618e4ffbfa")
+  (cost {X}{G})
+  (types creature)
+  (subtypes tyranid)
+  (pt 1 1)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Endless Swarm — Whenever a land you control enters, you may pay {2}{G}. If you do, return this card from your graveyard to your hand.
+  (triggered (enters _ (and land (controlled-by you))) :zone graveyard
+    (as paid (pay (cost {2}{G}) :by you :optional))
+    (if paid (move this :to hand))))

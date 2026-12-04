@@ -1,0 +1,10 @@
+name: Vigean Graftmage
+oracle_id: 4c209165-a159-4cd7-8e99-1e533d3a22a6
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Vedalken Wizard Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {1}{U}: Untap target creature with a +1/+1 counter on it.
+keywords: Graft

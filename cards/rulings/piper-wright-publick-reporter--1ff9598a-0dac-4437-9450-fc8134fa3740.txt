@@ -1,0 +1,6 @@
+name: Piper Wright, Publick Reporter
+oracle_id: 1ff9598a-0dac-4437-9450-fc8134fa3740
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): If an effect refers to a Clue, it means any Clue artifact, not just a Clue artifact token. For example, if you sacrifice a nontoken Clue artifact, such as Candy Trail from the Wilds of Eldraine set, Piper Wright's last ability will trigger.
+- 2024-03-08 (wotc): Piper Wright's last ability triggers whenever you sacrifice a Clue for any reason, not just to activate a Clue's activated ability.

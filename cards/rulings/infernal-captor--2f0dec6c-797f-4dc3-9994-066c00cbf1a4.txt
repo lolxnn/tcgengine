@@ -1,0 +1,10 @@
+name: Infernal Captor
+oracle_id: 2f0dec6c-797f-4dc3-9994-066c00cbf1a4
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A creature with exploit "exploits a creature" when the controller of the exploit ability sacrifices a creature as that ability resolves.
+- 2024-06-07 (wotc): If the creature with exploit isn't on the battlefield as the exploit ability resolves, you won't get any bonus from the creature with exploit, even if you sacrifice a creature. Because the creature with exploit isn't on the battlefield, its other triggered ability won't trigger.
+- 2024-06-07 (wotc): You can sacrifice the creature with exploit if it's still on the battlefield. This will cause its other ability to trigger.
+- 2024-06-07 (wotc): You can target an artifact or creature you already control (including Infernal Captor) with Infernal Captor's last ability just to untap that permanent and give it haste.
+- 2024-06-07 (wotc): You can't sacrifice more than one creature to any one exploit ability.
+- 2024-06-07 (wotc): You choose whether to sacrifice a creature and which creature to sacrifice as the exploit ability resolves.

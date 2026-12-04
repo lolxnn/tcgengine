@@ -1,0 +1,10 @@
+(card "Elegant Edgecrafters"
+  (oracle-id "eeb3d282-97df-4df2-8bea-9432e21b6d62")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes elf artificer)
+  (pt 3 4)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)
+  (keyword fabricate 2))

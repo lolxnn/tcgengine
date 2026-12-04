@@ -1,0 +1,9 @@
+name: Audacious Swap
+oracle_id: 40b0b93d-4075-42d6-bcd8-b2f9910cc7d2
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  The owner of target nonenchantment permanent shuffles it into their library, then exiles the top card of their library. If it's a land card, they put it onto the battlefield. Otherwise, they may cast it without paying its mana cost.
+keywords: Casualty

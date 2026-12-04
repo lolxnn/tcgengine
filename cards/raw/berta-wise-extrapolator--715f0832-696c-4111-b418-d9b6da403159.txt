@@ -1,0 +1,11 @@
+name: Berta, Wise Extrapolator
+oracle_id: 715f0832-696c-4111-b418-d9b6da403159
+layout: normal
+mana_cost: {2}{G}{U}
+type_line: Legendary Creature — Frog Druid
+power/toughness: 1/4
+oracle_text:
+  Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  Whenever one or more +1/+1 counters are put on Berta, add one mana of any color.
+  {X}, {T}: Create a 0/0 green and blue Fractal creature token and put X +1/+1 counters on it.
+keywords: Increment

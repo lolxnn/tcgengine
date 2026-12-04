@@ -1,0 +1,11 @@
+name: Sigurd, Jarl of Ravensthorpe
+oracle_id: eedd74c4-42d1-41ba-9051-dc518e45ebbb
+layout: normal
+mana_cost: {R}{G}{W}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/3
+oracle_text:
+  Vigilance, trample, lifelink
+  Boast — {1}: Put a lore counter on target Saga you control or remove one from it. (Activate only if this creature attacked this turn and only once each turn.)
+  Whenever you put a lore counter on a Saga you control, put a +1/+1 counter on up to one other target creature.
+keywords: Lifelink, Vigilance, Boast, Trample

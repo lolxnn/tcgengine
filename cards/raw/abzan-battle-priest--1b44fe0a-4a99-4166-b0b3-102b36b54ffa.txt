@@ -1,0 +1,10 @@
+name: Abzan Battle Priest
+oracle_id: 1b44fe0a-4a99-4166-b0b3-102b36b54ffa
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Cleric
+power/toughness: 3/2
+oracle_text:
+  Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Each creature you control with a +1/+1 counter on it has lifelink.
+keywords: Outlast

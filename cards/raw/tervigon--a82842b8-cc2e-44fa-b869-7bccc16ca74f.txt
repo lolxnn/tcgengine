@@ -1,0 +1,11 @@
+name: Tervigon
+oracle_id: a82842b8-cc2e-44fa-b869-7bccc16ca74f
+layout: normal
+mana_cost: {X}{1}{G}
+type_line: Creature — Tyranid
+power/toughness: 0/0
+oracle_text:
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  Trample
+  Spawn Termagants — Whenever this creature deals combat damage to a player, create that many 1/1 green Tyranid creature tokens.
+keywords: Spawn Termagants, Ravenous, Trample

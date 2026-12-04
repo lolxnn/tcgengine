@@ -1,0 +1,12 @@
+(card "Abzan Falconer"
+  (oracle-id "8b972819-507a-40a9-ab1f-1a674ea56083")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {W})
+  ; Each creature you control with a +1/+1 counter on it has flying.
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword flying)))))

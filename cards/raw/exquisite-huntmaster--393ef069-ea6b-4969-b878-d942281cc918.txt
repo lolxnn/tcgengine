@@ -1,0 +1,10 @@
+name: Exquisite Huntmaster
+oracle_id: 393ef069-ea6b-4969-b878-d942281cc918
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Elf Warrior
+power/toughness: 4/2
+oracle_text:
+  When this creature dies, create a 1/1 green Elf Warrior creature token.
+  Encore {4}{B} ({4}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

@@ -1,0 +1,13 @@
+(card "Rhino's Rampage"
+  (oracle-id "0a744206-04c4-46cb-b64d-cf192c9324df")
+  (cost {R/G})
+  (types sorcery)
+  ; Target creature you control gets +1/+0 until end of turn. It fights target creature an opponent controls. When excess damage is dealt to the creature an opponent controls this way, destroy up to one target noncreature artifact with mana value 3 or less.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect a (modify-pt 1 0)))
+    (fight a b)
+    (if (> (excess-damage b) 0)
+      (reflexive (target t (permanents (and artifact (not creature) (mana-value <= 3))) :up-to 1)
+        (for-each u t (destroy u))))))

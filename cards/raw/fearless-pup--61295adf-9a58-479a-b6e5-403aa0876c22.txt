@@ -1,0 +1,10 @@
+name: Fearless Pup
+oracle_id: 61295adf-9a58-479a-b6e5-403aa0876c22
+layout: normal
+mana_cost: {R}
+type_line: Creature — Wolf
+power/toughness: 1/1
+oracle_text:
+  First strike
+  Boast — {2}{R}: This creature gets +2/+0 until end of turn. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: First strike, Boast

@@ -1,0 +1,10 @@
+name: Vigean Hydropon
+oracle_id: 3eab4c00-a8ae-4912-bee1-68376de700a3
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Plant Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 5 (This creature enters with five +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  This creature can't attack or block.
+keywords: Graft

@@ -1,0 +1,10 @@
+name: Plaxcaster Frogling
+oracle_id: 8c1ea1a5-5966-4d14-8361-ffc6a8d1bd79
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Frog Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {2}: Target creature with a +1/+1 counter on it gains shroud until end of turn. (It can't be the target of spells or abilities.)
+keywords: Graft

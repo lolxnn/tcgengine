@@ -1,0 +1,12 @@
+(card "Enduring Sliver"
+  (oracle-id "f9726123-f87b-41bb-9b6f-6d2fbcf0eae2")
+  (cost {1}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Outlast {2} ({2}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {2})
+  ; Other Sliver creatures you control have outlast {2}.
+  (static
+    (affect (permanents (and creature (subtype sliver) other (controlled-by you)))
+      (add-ability (keyword outlast {2})))))

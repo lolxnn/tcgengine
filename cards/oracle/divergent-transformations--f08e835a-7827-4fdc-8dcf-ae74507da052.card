@@ -1,0 +1,20 @@
+(card "Divergent Transformations"
+  (oracle-id "f08e835a-7827-4fdc-8dcf-ae74507da052")
+  (cost {6}{R})
+  (types instant)
+  ; Undaunted (This spell costs {1} less to cast for each opponent.)
+  (keyword undaunted)
+  ; Exile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library.
+  ; (Rulings: the players who controlled them follow the process in turn order from the active
+  ; player, 101.4; "its controller" is the creature's as it last existed, 608.2h, not the exiled
+  ; card's; a target that was illegal isn't exiled or replaced.)
+  (spell
+    (target ts (permanents creature) :count 2)
+    (exile ts)
+    (for-each p (players)
+      (for-each x ts
+        (if (and (exists (new-object x)) (was x (controlled-by p)))
+          (let cs (library-until p creature))
+          (reveal cs)
+          (move (objects library (and (is cs) creature)) :to battlefield :under p)
+          (shuffle p))))))

@@ -1,0 +1,7 @@
+name: Relief Captain
+oracle_id: 97e088a3-65eb-42f5-85b8-6aeb770a3f56
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): If a spell with support has other abilities that target creatures, those abilities and the support ability can target the same creature.
+- 2016-01-22 (wotc): Support can target a creature you don't control.
+- 2016-01-22 (wotc): You can't put more than one +1/+1 counter on any one target using the support action.

@@ -1,0 +1,8 @@
+(card "Krumar Initiate"
+  (oracle-id "65a7fb13-77b9-44ea-9e0e-34daef82eb69")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; {X}{B}, {T}, Pay X life: This creature endures X. Activate only as a sorcery. (Put X +1/+1 counters on it or create an X/X white Spirit creature token.)
+  (activated (cost {X}{B} (tap) (pay-life x)) :sorcery (endure this x)))

@@ -1,0 +1,10 @@
+name: Neheb, the Eternal
+oracle_id: b0d3fd57-1420-4dd1-8410-9d659655287f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Zombie Minotaur Warrior
+power/toughness: 4/6
+oracle_text:
+  Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)
+  At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this turn.
+keywords: Afflict

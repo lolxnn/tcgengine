@@ -1,0 +1,21 @@
+(card "Reaper's Scythe"
+  (oracle-id "b0f7c2a9-914a-48c1-871c-6f72946d61d8")
+  (cost {2}{B})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select
+  (keyword job-select)
+  ; At the beginning of your end step, put a soul counter on this Equipment for each player who lost life this turn.
+  (triggered (step-begins end :of you)
+    (put-counters this soul
+      (sum-over q (players)
+        (count (when (> (life-lost-this-turn q) 0) (except (players) (except (players) q)))))))
+  ; Equipped creature gets +1/+1 for each soul counter on this Equipment and is an Assassin in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt (counters this soul) (counters this soul))
+      (add-subtypes assassin)))
+  ; Death Sickle — Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

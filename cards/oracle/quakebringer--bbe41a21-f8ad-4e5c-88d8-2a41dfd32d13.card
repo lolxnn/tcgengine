@@ -1,0 +1,16 @@
+(card "Quakebringer"
+  (oracle-id "bbe41a21-f8ad-4e5c-88d8-2a41dfd32d13")
+  (cost {3}{R}{R})
+  (types creature)
+  (subtypes giant berserker)
+  (pt 5 4)
+  ; Your opponents can't gain life.
+  (static (affect (opponents) (cant-gain-life)))
+  ; At the beginning of your upkeep, Quakebringer deals 2 damage to each opponent. This ability triggers only if Quakebringer is on the battlefield or if Quakebringer is in your graveyard and you control a Giant.
+  (triggered (step-begins upkeep :of you) (together (for-each p (opponents) (damage this 2 p))))
+  (triggered (step-begins upkeep :of you
+      :when (exists (permanents (and (subtype giant) (controlled-by you)))))
+    :zone graveyard
+    (together (for-each p (opponents) (damage this 2 p))))
+  ; Foretell {2}{R}{R}
+  (keyword foretell (cost {2}{R}{R})))

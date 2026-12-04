@@ -1,0 +1,14 @@
+(card "Steadfast Armasaur"
+  (oracle-id "dc0bd3a3-f34e-4d81-b9e8-b172b005d671")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 2 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; {1}{W}, {T}: This creature deals damage equal to its toughness to target creature blocking or blocked by it.
+  (activated (cost {1}{W} (tap))
+    (target t
+      (permanents (and creature
+          (or (blocking (permanents (is this))) (blocked-by (permanents (is this)))))))
+    (damage this (toughness this) t)))

@@ -1,0 +1,13 @@
+(card "Kangee's Lieutenant"
+  (oracle-id "5a040363-dba5-49d2-9756-e14af61cf818")
+  (cost {2}{W})
+  (types creature)
+  (subtypes bird soldier)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature attacks, attacking creatures with flying get +1/+1 until end of turn.
+  (triggered (attacks _ (is this))
+    (effect :end-of-turn (affect (permanents (and creature attacking (has flying))) (modify-pt 1 1))))
+  ; Encore {5}{W} ({5}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {5}{W}))

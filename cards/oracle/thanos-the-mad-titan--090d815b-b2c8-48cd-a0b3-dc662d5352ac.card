@@ -1,0 +1,17 @@
+(card "Thanos, the Mad Titan"
+  (oracle-id "090d815b-b2c8-48cd-a0b3-dc662d5352ac")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes eternal villain)
+  (pt 4 4)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; Power-up — {C}{W}{U}{B}{R}{G}: Put two +1/+1 counters on Thanos. Choose odd or even. Destroy each other creature with mana value of the chosen quality. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn. Zero is even.)
+  (activated (cost {C}{W}{U}{B}{R}{G}) :power-up
+    (put-counters this +1/+1 2)
+    (choose-number q :by you :options ("odd" "even"))
+    (if (= q 0)
+      (destroy (permanents (and creature other (mana-value odd))))
+      :else (destroy (permanents (and creature other (mana-value even)))))))

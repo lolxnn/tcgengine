@@ -1,0 +1,10 @@
+name: Netherborn Phalanx
+oracle_id: 1a6ed882-ea6c-4dc2-8614-541e4a56b43c
+layout: normal
+mana_cost: {5}{B}
+type_line: Creature — Horror
+power/toughness: 2/4
+oracle_text:
+  When this creature enters, each opponent loses 1 life for each creature they control.
+  Transmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

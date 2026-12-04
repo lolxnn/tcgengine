@@ -1,0 +1,10 @@
+name: Dinosaur Egg
+oracle_id: ac4d5a97-6177-4eac-b0f2-cf10531ad879
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Dinosaur Egg
+power/toughness: 0/3
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  When this creature dies, you may discover X, where X is its toughness.
+keywords: Evolve, Discover

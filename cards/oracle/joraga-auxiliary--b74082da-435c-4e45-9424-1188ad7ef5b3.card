@@ -1,0 +1,10 @@
+(card "Joraga Auxiliary"
+  (oracle-id "b74082da-435c-4e45-9424-1188ad7ef5b3")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes elf soldier ally)
+  (pt 2 3)
+  ; {4}{G}{W}: Support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+  (activated (cost {4}{G}{W})
+    (target t (permanents (and creature other)) :up-to 2)
+    (support t)))

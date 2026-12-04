@@ -1,0 +1,14 @@
+(card "Grisly Sigil"
+  (oracle-id "b9d9d118-a073-4e73-90fe-026462d1d895")
+  (cost {B})
+  (types sorcery)
+  ; Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  (keyword casualty 1)
+  ; Choose target creature or planeswalker. If it was dealt noncombat damage this turn, Grisly Sigil deals 3 damage to it and you gain 3 life. Otherwise, Grisly Sigil deals 1 damage to it and you gain 1 life.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (if (> (this-turn (dealt-damage :to-object (_ (is t)) :noncombat)) 0)
+      (damage this 3 t)
+      (gain-life you 3)
+      :else (damage this 1 t)
+      (gain-life you 1))))

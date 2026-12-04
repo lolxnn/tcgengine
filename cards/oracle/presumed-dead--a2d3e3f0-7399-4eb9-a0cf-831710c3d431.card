@@ -1,0 +1,12 @@
+(card "Presumed Dead"
+  (oracle-id "a2d3e3f0-7399-4eb9-a0cf-831710c3d431")
+  (cost {1}{B})
+  (types instant)
+  ; Until end of turn, target creature gets +2/+0 and gains "When this creature dies, return it to the battlefield under its owner's control and suspect it." (A suspected creature has menace and can't block.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t (modify-pt 2 0)
+        (add-ability (triggered (dies x (is this))
+            (as r (move (new-object x) :to battlefield :under (owner-of x)))
+            (suspect r)))))))

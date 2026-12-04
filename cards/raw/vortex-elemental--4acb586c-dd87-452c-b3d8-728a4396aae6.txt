@@ -1,0 +1,9 @@
+name: Vortex Elemental
+oracle_id: 4acb586c-dd87-452c-b3d8-728a4396aae6
+layout: normal
+mana_cost: {U}
+type_line: Creature — Elemental
+power/toughness: 0/1
+oracle_text:
+  {U}: Put this creature and each creature blocking or blocked by it on top of their owners' libraries, then those players shuffle.
+  {3}{U}{U}: Target creature blocks this creature this turn if able.

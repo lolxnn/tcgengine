@@ -1,0 +1,11 @@
+name: Vulturous Aven
+oracle_id: 83c0c648-f000-470d-bcc3-9ec81257d0cd
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Bird Shaman
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, you draw two cards and you lose 2 life.
+keywords: Flying, Exploit

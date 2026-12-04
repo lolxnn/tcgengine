@@ -1,0 +1,30 @@
+(card "Ojer Axonil, Deepest Might"
+  (oracle-id "d3b7b541-6f05-46c1-8031-c848c4bd4635")
+  (cost {2}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 4 4)
+  ; Trample
+  (keyword trample)
+  ; If a red source you control would deal an amount of noncombat damage less than Ojer Axonil's power to an opponent, that source deals damage equal to Ojer Axonil's power instead.
+  (static
+    (replace (dealt-damage :source (_ (and (color red) (controlled-by you)))
+        :to-player (_ (opponents))
+        :noncombat :amount n)
+      :if (< n (power this))
+      (modify (amount (power this)))))
+  ; When Ojer Axonil dies, return it to the battlefield tapped and transformed under its owner's control.
+  (triggered (dies x (is this))
+    (move (new-object x) :to battlefield :tapped :transformed :under (owner-of x)))
+  (back-face "Temple of Power"
+    (types land)
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))
+    ; {2}{R}, {T}: Transform this land. Activate only if red sources you controlled dealt 4 or more noncombat damage this turn and only as a sorcery.
+    (activated (cost {2}{R} (tap)) :sorcery
+      :if (>= (this-turn (dealt-damage :source (_ (and (color red) (controlled-by you))) :noncombat
+            :amount n)
+          :total n)
+        4)
+      (transform this))))

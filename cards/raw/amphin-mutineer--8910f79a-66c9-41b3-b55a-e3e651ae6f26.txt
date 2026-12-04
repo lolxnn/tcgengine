@@ -1,0 +1,10 @@
+name: Amphin Mutineer
+oracle_id: 8910f79a-66c9-41b3-b55a-e3e651ae6f26
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Salamander Pirate
+power/toughness: 3/3
+oracle_text:
+  When this creature enters, exile up to one target non-Salamander creature. That creature's controller creates a 4/3 blue Salamander Warrior creature token.
+  Encore {4}{U}{U} ({4}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

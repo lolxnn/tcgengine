@@ -1,0 +1,13 @@
+name: Jeska, Thrice Reborn
+oracle_id: b1fbfcf3-6921-4417-a58e-0f5e5d34a105
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Planeswalker — Jeska
+loyalty: 0
+oracle_text:
+  Jeska enters with a loyalty counter on her for each time you've cast a commander from the command zone this game.
+  0: Choose target creature. Until your next turn, if that creature would deal combat damage to one of your opponents, it deals triple that damage to that player instead.
+  −X: Jeska deals X damage to each of up to three targets.
+  Jeska, Thrice Reborn can be your commander.
+  Partner
+keywords: Triple, Partner

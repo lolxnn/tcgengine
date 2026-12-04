@@ -1,0 +1,12 @@
+(card "Kinsbaile Courier"
+  (oracle-id "92c0346d-c375-4851-9806-5d3b9b83425f")
+  (cost {2}{W})
+  (types creature)
+  (subtypes kithkin soldier)
+  (pt 2 1)
+  ; When this creature enters, put a +1/+1 counter on target creature.
+  (triggered (enters _ (is this))
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  ; Encore {2}{W} ({2}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {2}{W}))

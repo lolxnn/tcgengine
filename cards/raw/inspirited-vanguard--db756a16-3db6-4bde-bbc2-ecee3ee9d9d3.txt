@@ -1,0 +1,9 @@
+name: Inspirited Vanguard
+oracle_id: db756a16-3db6-4bde-bbc2-ecee3ee9d9d3
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature enters or attacks, it endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)
+keywords: Endure

@@ -1,0 +1,9 @@
+name: Joraga Auxiliary
+oracle_id: b74082da-435c-4e45-9424-1188ad7ef5b3
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Elf Soldier Ally
+power/toughness: 2/3
+oracle_text:
+  {4}{G}{W}: Support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+keywords: Support

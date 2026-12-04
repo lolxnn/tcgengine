@@ -1,0 +1,9 @@
+name: Hagi Mob
+oracle_id: c19aaf86-b098-4e7d-af50-9e02ae3cda55
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Troll Berserker
+power/toughness: 5/4
+oracle_text:
+  Boast — {1}{R}: This creature deals 1 damage to any target. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

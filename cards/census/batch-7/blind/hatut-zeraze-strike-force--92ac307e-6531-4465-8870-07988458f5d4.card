@@ -1,0 +1,13 @@
+(card "Hatut Zeraze Strike Force"
+  (oracle-id "92ac307e-6531-4465-8870-07988458f5d4")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human spy warrior)
+  (pt 2 2)
+  ; When you cast this spell, copy it for each time you've cast your commander from the command zone this game.
+  ; (A copy of a permanent spell becomes a token, 707.10, 111.1.)
+  (triggered (casts s (is this)) :zone stack (for-each _ (commander-casts you) (copy-spell s)))
+  ; When this creature enters, destroy up to one target artifact or enchantment.
+  (triggered (enters _ (is this))
+    (target t (permanents (or artifact enchantment)) :up-to 1)
+    (destroy t)))

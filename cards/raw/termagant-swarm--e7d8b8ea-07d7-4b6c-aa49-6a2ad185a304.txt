@@ -1,0 +1,10 @@
+name: Termagant Swarm
+oracle_id: e7d8b8ea-07d7-4b6c-aa49-6a2ad185a304
+layout: normal
+mana_cost: {X}{G}
+type_line: Creature — Tyranid
+power/toughness: 0/0
+oracle_text:
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  Death Frenzy — When this creature dies, create a number of 1/1 green Tyranid creature tokens equal to this creature's power.
+keywords: Death Frenzy, Ravenous

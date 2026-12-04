@@ -1,0 +1,10 @@
+name: Ravening Warg
+oracle_id: 8060d231-7477-441d-b249-8e75aa1d7791
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Wolf
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Ferocious — Whenever this creature attacks while you control a creature with power 4 or greater, you gain 2 life.
+keywords: Ferocious, Deathtouch

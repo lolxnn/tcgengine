@@ -1,0 +1,11 @@
+(card "Merciless Eternal"
+  (oracle-id "55c419e9-43f2-4d2d-8c13-057a48d47b53")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie cleric)
+  (pt 2 2)
+  ; Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)
+  (keyword afflict 2)
+  ; {2}{B}, Discard a card: This creature gets +2/+2 until end of turn.
+  (activated (cost {2}{B} (discard _ (cards-in you hand)))
+    (effect :end-of-turn (affect this (modify-pt 2 2)))))

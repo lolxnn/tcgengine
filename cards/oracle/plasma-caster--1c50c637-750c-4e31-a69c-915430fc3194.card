@@ -1,0 +1,18 @@
+(card "Plasma Caster"
+  (oracle-id "1c50c637-750c-4e31-a69c-915430fc3194")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; Whenever equipped creature attacks, you get {E}{E} (two energy counters).
+  (triggered (attacks _ (is (enchanted))) (put-counters you energy 2))
+  ; Pay {E}{E}: Choose target creature that's blocking equipped creature. Flip a coin. If you win the flip, exile the chosen creature. Otherwise, this Equipment deals 1 damage to it.
+  (activated (cost (pay-energy 2))
+    (target t (permanents (and creature (blocking (enchanted)))))
+    (as won (flip-coin you))
+    (if won (exile t) :else (damage this 1 t)))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

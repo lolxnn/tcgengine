@@ -1,0 +1,5 @@
+name: Ruby, Daring Tracker
+oracle_id: 5d1b0eee-3a7a-4f22-a40d-7658a368962a
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): If you controlled a creature with power 4 or greater when you declared Ruby as an attacker, it doesn't matter whether you still control one as her triggered ability resolves. Ruby will still get +2/+2 until end of turn.

@@ -1,0 +1,13 @@
+(card "Arcbound Tracker"
+  (oracle-id "ff86f385-dc3e-4bfe-83e7-9229afab4aa9")
+  (cost {2}{R})
+  (types artifact creature)
+  (subtypes dog)
+  (pt 0 0)
+  ; Menace
+  (keyword menace)
+  ; Modular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 2)
+  ; Whenever you cast a spell other than your first spell each turn, put a +1/+1 counter on this creature.
+  (triggered (casts s any :by you :when (> (this-turn (casts _ (not (is s)) :by you)) 0))
+    (put-counters this +1/+1 1)))

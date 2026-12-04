@@ -1,0 +1,16 @@
+(card "Scourge of the Throne"
+  (oracle-id "06496a05-7f1a-402c-9594-304cd82bfefd")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone)
+  ; Whenever this creature attacks for the first time each turn, if it's attacking the player with the most life or tied for most life, untap all attacking creatures. After this phase, there is an additional combat phase.
+  (triggered (attacks x (is this)) :nth 1
+    :if (some-player p (players)
+      (and (>= (life p) (max-over q (players) (life q))) (holds x (attacking p))))
+    (untap (permanents (and creature attacking)))
+    (additional-phases combat)))

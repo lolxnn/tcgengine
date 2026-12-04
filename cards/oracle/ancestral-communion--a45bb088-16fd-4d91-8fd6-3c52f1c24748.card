@@ -1,0 +1,14 @@
+(card "Ancestral Communion"
+  (oracle-id "a45bb088-16fd-4d91-8fd6-3c52f1c24748")
+  (cost {1}{G})
+  (types sorcery)
+  ; When you cast this spell while you control your commander, copy this spell. You may choose a new target for the copy.
+  (triggered (casts s (is this)
+      :when (exists (permanents (and commander (owned-by you) (controlled-by you)))))
+    :zone stack
+    (as c (copy-spell s))
+    (choose-new-targets c))
+  ; Return target permanent card from your graveyard to your hand.
+  (spell
+    (target t (cards-in you graveyard (or artifact battle creature enchantment land planeswalker)))
+    (move t :to hand)))

@@ -1,0 +1,7 @@
+name: Propeller Pioneer
+oracle_id: d17a9750-a89f-4ad1-9c15-7ccffc554ee5
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): Fabricate doesn't cause the creature with the ability to enter the battlefield with +1/+1 counters already on it. For example, Weaponcraft Enthusiast will enter the battlefield as a 0/1 creature, then its fabricate ability goes on the stack. Players may take actions (such as casting instants) while the ability is waiting to resolve.
+- 2016-09-20 (wotc): If you can't put +1/+1 counters on the creature for any reason as fabricate resolves (for instance, if it's no longer on the battlefield), you just create Servo tokens.
+- 2016-09-20 (wotc): You choose whether to put +1/+1 counters on the creature or create Servo tokens as the fabricate ability is resolving. No player may take actions between the time you choose and the time that counters are added or tokens are created.

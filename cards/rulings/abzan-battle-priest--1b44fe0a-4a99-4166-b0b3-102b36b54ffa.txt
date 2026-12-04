@@ -1,0 +1,6 @@
+name: Abzan Battle Priest
+oracle_id: 1b44fe0a-4a99-4166-b0b3-102b36b54ffa
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Several creatures with outlast also grant an ability to creatures you control with +1/+1 counters on them, including themselves. These counters could come from an outlast ability, but any +1/+1 counter on the creature will count.
+- 2014-09-20 (wotc): The cost to activate a creature's outlast ability includes the tap symbol ({T}). A creature's outlast ability can't be activated unless that creature has been under your control continuously since the beginning of your turn.

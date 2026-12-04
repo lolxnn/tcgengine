@@ -1,0 +1,12 @@
+(card "Parish-Blade Trainee"
+  (oracle-id "e1733392-1402-458b-bbc7-673d733c731c")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 2)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training)
+  ; When this creature dies, put its counters on target creature you control.
+  (triggered (dies x (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters-of x t)))

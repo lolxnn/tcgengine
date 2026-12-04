@@ -1,0 +1,10 @@
+name: Peema Outrider
+oracle_id: 7747e94c-35a7-4e3b-956b-339a16634502
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Elf Artificer
+power/toughness: 3/3
+oracle_text:
+  Trample
+  Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+keywords: Trample, Fabricate

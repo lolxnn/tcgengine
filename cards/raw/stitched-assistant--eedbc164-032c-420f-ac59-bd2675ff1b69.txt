@@ -1,0 +1,10 @@
+name: Stitched Assistant
+oracle_id: eedbc164-032c-420f-ac59-bd2675ff1b69
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Zombie
+power/toughness: 3/2
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, scry 1, then draw a card. (To scry 1, look at the top card of your library, then you may put that card on the bottom.)
+keywords: Exploit, Scry

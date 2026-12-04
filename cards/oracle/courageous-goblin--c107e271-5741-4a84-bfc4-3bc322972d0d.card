@@ -1,0 +1,10 @@
+(card "Courageous Goblin"
+  (oracle-id "c107e271-5741-4a84-bfc4-3bc322972d0d")
+  (cost {1}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 2 2)
+  ; Whenever this creature attacks while you control a creature with power 4 or greater, this creature gets +1/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and creature (controlled-by you) (power >= 4)))))
+    (effect :end-of-turn (affect this (modify-pt 1 0) (add-ability (keyword menace))))))

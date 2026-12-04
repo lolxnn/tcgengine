@@ -1,0 +1,19 @@
+(card "Grozoth"
+  (oracle-id "8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5")
+  (cost {6}{U}{U}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 9 9)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; When this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (mana-value = 9) (count (cards-in you library (mana-value = 9))))
+      (reveal c)
+      (move c :to hand)
+      (shuffle you)))
+  ; {4}: This creature loses defender until end of turn.
+  (activated (cost {4}) (effect :end-of-turn (affect this (lose-ability defender))))
+  ; Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{U}))

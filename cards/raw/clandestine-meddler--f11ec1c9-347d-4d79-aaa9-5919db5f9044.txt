@@ -1,0 +1,10 @@
+name: Clandestine Meddler
+oracle_id: f11ec1c9-347d-4d79-aaa9-5919db5f9044
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire Rogue
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, suspect up to one other target creature you control. (A suspected creature has menace and can't block.)
+  Whenever one or more suspected creatures you control attack, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil, Suspect

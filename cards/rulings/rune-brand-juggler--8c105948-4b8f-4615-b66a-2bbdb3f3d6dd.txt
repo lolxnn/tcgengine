@@ -1,0 +1,10 @@
+name: Rune-Brand Juggler
+oracle_id: 8c105948-4b8f-4615-b66a-2bbdb3f3d6dd
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Being suspected isn't a copiable value. If a permanent becomes a copy of a suspected creature, it won't be suspected.
+- 2024-02-02 (wotc): If Rune-Brand Juggler is suspected, you can sacrifice it to pay for its own last ability.
+- 2024-02-02 (wotc): If a creature is already suspected, suspecting it again won't have any effect.
+- 2024-02-02 (wotc): If a suspected creature loses all abilities, it will lose menace and "This creature can't block", but it won't stop being suspected.
+- 2024-02-02 (wotc): There's no limit to the number of creatures that can be suspected simultaneously. Suspecting a new creature doesn't cause other creatures to stop being suspected.
+- 2024-02-02 (wotc): When an effect suspects a creature, it becomes suspected. It gains menace and "This creature can't block" for as long as it's suspected. It stays suspected until it leaves the battlefield or another effect causes it to no longer be suspected.

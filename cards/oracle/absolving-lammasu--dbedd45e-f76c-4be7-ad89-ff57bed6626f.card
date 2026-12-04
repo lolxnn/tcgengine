@@ -1,0 +1,16 @@
+(card "Absolving Lammasu"
+  (oracle-id "dbedd45e-f76c-4be7-ad89-ff57bed6626f")
+  (cost {4}{W})
+  (types creature)
+  (subtypes lammasu)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, all suspected creatures are no longer suspected.
+  (triggered (enters _ (is this))
+    (undesignate (permanents (and creature (designated suspected))) suspected))
+  ; When this creature dies, you gain 3 life and suspect up to one target creature an opponent controls. (A suspected creature has menace and can't block.)
+  (triggered (dies _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))) :up-to 1)
+    (gain-life you 3)
+    (for-each x t (suspect x))))

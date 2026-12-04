@@ -1,0 +1,11 @@
+(card "Hagi Mob"
+  (oracle-id "c19aaf86-b098-4e7d-af50-9e02ae3cda55")
+  (cost {4}{R})
+  (types creature)
+  (subtypes troll berserker)
+  (pt 5 4)
+  ; Boast — {1}{R}: This creature deals 1 damage to any target. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{R}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (target t any-target)
+    (damage this 1 t)))

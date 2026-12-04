@@ -1,0 +1,10 @@
+name: Nighthowl Pursuer
+oracle_id: 89aa97d0-1aef-4ed8-b29c-7943bb3d0e60
+layout: normal
+mana_cost: {B}
+type_line: Creature — Wolf
+power/toughness: 1/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Ferocious — Whenever this creature attacks while you control a creature with power 4 or greater, this creature gets +2/+2 until end of turn.
+keywords: Ferocious, Menace

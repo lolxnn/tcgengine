@@ -1,0 +1,10 @@
+name: Briarblade Adept
+oracle_id: 6680a5f7-3ac1-4550-a29a-9553ad7ae465
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Elf Assassin
+power/toughness: 3/4
+oracle_text:
+  Whenever this creature attacks, target creature an opponent controls gets -1/-1 until end of turn.
+  Encore {3}{B} ({3}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

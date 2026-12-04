@@ -1,0 +1,10 @@
+name: Grenzo's Cutthroat
+oracle_id: 9a133991-8a7a-4bfd-b0ae-d76433450c03
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Rogue
+power/toughness: 1/1
+oracle_text:
+  First strike
+  Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+keywords: Dethrone, First strike

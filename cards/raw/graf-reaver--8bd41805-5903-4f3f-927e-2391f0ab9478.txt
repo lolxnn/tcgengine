@@ -1,0 +1,11 @@
+name: Graf Reaver
+oracle_id: 8bd41805-5903-4f3f-927e-2391f0ab9478
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Zombie Warrior
+power/toughness: 3/3
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, destroy target planeswalker.
+  At the beginning of your upkeep, this creature deals 1 damage to you.
+keywords: Exploit

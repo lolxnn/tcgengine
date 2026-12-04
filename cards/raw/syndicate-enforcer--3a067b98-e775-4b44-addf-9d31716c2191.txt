@@ -1,0 +1,9 @@
+name: Syndicate Enforcer
+oracle_id: 3a067b98-e775-4b44-addf-9d31716c2191
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+keywords: Extort

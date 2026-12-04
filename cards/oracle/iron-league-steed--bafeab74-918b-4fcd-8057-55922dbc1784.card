@@ -1,0 +1,10 @@
+(card "Iron League Steed"
+  (oracle-id "bafeab74-918b-4fcd-8057-55922dbc1784")
+  (cost {4})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1))

@@ -1,0 +1,11 @@
+(card "Rafter Demon"
+  (oracle-id "2e7a03ac-44bb-45f1-b209-85fc3b6e90d3")
+  (cost {2}{B}{R})
+  (types creature)
+  (subtypes demon)
+  (pt 4 2)
+  ; Spectacle {3}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {3}{B}{R})
+  ; When this creature enters, if its spectacle cost was paid, each opponent discards a card.
+  (triggered (enters _ (is this)) :if (was this (cast-via spectacle))
+    (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d)))))

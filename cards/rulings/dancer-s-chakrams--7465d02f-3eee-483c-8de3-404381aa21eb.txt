@@ -1,0 +1,9 @@
+name: Dancer's Chakrams
+oracle_id: 7465d02f-3eee-483c-8de3-404381aa21eb
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If the Hero token is destroyed, the Equipment stays on the battlefield.
+- 2025-06-06 (wotc): If the job select ability causes two Hero tokens to be created (due to an effect such as that of Doubling Season), the Equipment becomes attached to only one of them.
+- 2025-06-06 (wotc): The Hero token enters as a 1/1 creature, then the Equipment becomes attached to it. Abilities that trigger when a creature enters the battlefield see that a 1/1 creature entered the battlefield.
+- 2025-06-06 (wotc): The last ability granted by Dancer's Chakrams to the equipped creature applies whether or not Dancer's Chakrams is attached to a commander.
+- 2025-06-06 (wotc): You may pay the Equipment's equip cost as normal to move it from the Hero token to another creature you control.

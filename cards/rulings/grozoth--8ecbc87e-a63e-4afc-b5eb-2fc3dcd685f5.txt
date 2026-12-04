@@ -1,0 +1,5 @@
+name: Grozoth
+oracle_id: 8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): The search ability lets you find cards whose mana values are each equal to exactly 9, such as other Grozoths.

@@ -1,0 +1,9 @@
+name: Celebrate the Mountain-king
+oracle_id: d51136fa-3c13-48a5-83fd-51fe00010a4b
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, for each opponent, exile up to one target nonland permanent that player controls until this enchantment leaves the battlefield.
+  When this enchantment enters, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Recruit

@@ -1,0 +1,11 @@
+(card "Usher of the Fallen"
+  (oracle-id "a6eb06dc-a62d-4fdb-b336-e304d8d68c92")
+  (cost {W})
+  (types creature)
+  (subtypes spirit warrior)
+  (pt 2 1)
+  ; Boast — {1}{W}: Create a 1/1 white Human Warrior creature token. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{W}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (create-tokens 1
+      (token "Human Warrior" (types creature) (subtypes human warrior) (colors white) (pt 1 1)))))

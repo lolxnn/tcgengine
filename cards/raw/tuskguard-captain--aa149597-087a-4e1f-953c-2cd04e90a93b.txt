@@ -1,0 +1,10 @@
+name: Tuskguard Captain
+oracle_id: aa149597-087a-4e1f-953c-2cd04e90a93b
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Human Warrior
+power/toughness: 2/3
+oracle_text:
+  Outlast {G} ({G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Each creature you control with a +1/+1 counter on it has trample.
+keywords: Outlast

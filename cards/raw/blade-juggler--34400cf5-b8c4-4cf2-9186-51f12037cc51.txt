@@ -1,0 +1,10 @@
+name: Blade Juggler
+oracle_id: 34400cf5-b8c4-4cf2-9186-51f12037cc51
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Human Rogue
+power/toughness: 3/2
+oracle_text:
+  Spectacle {2}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  When this creature enters, it deals 1 damage to you and you draw a card.
+keywords: Spectacle

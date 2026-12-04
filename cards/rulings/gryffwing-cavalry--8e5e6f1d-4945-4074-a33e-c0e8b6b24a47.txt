@@ -1,0 +1,7 @@
+name: Gryffwing Cavalry
+oracle_id: 8e5e6f1d-4945-4074-a33e-c0e8b6b24a47
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A creature's training ability triggers only when both that creature and a creature with greater power are declared as attackers. Increasing a creature's power after attackers are declared won't cause a training ability to trigger.
+- 2021-11-19 (wotc): Once a creature's training ability has triggered, destroying the other attacking creature or reducing its power won't stop the creature with training from getting a +1/+1 counter.
+- 2021-11-19 (wotc): You must choose a target for Gryffwing Cavalry's last ability before you choose whether or not to pay the cost. If there is no legal target, you won't have the opportunity to pay the cost.

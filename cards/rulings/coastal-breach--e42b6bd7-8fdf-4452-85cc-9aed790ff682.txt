@@ -1,0 +1,6 @@
+name: Coastal Breach
+oracle_id: e42b6bd7-8fdf-4452-85cc-9aed790ff682
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): Causing an opponent to lose the game after you’ve announced that you’re casting a spell with undaunted and determined its total cost won’t cause you to have to pay more mana.
+- 2016-11-08 (wotc): Effects that reduce what you pay to cast a spell don’t affect its mana value.

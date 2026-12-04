@@ -1,0 +1,10 @@
+name: Cloaked Cadet
+oracle_id: 08a40717-c272-42e6-adb1-0148614b1202
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Ranger
+power/toughness: 2/4
+oracle_text:
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  Whenever one or more +1/+1 counters are put on one or more Humans you control, draw a card. This ability triggers only once each turn.
+keywords: Training

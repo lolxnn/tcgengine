@@ -1,0 +1,10 @@
+name: Arcbound Javelineer
+oracle_id: 48e3f6dd-68ab-420a-ad4d-fe7ee39486d3
+layout: normal
+mana_cost: {W}
+type_line: Artifact Creature — Soldier
+power/toughness: 0/1
+oracle_text:
+  {T}, Remove X +1/+1 counters from this creature: It deals X damage to target attacking or blocking creature.
+  Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+keywords: Modular

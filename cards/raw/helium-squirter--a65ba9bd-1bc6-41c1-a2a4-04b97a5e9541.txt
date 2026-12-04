@@ -1,0 +1,10 @@
+name: Helium Squirter
+oracle_id: a65ba9bd-1bc6-41c1-a2a4-04b97a5e9541
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Beast Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {1}: Target creature with a +1/+1 counter on it gains flying until end of turn.
+keywords: Graft

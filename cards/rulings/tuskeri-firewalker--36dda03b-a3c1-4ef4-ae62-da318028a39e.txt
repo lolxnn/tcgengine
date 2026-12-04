@@ -1,0 +1,12 @@
+name: Tuskeri Firewalker
+oracle_id: 36dda03b-a3c1-4ef4-ae62-da318028a39e
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): A boast ability can be activated at any point after the creature with that ability has been declared as an attacker. This can be before blockers are declared, after blockers are declared but before combat damage is dealt, during combat after combat damage is dealt, during the postcombat main phase, during the end step, or, in some unusual cases, during the cleanup step.
+- 2021-02-05 (wotc): If a creature with a boast ability is put onto the battlefield attacking, it was never declared as an attacker. Its boast ability can't be activated that turn.
+- 2021-02-05 (wotc): If an effect adds additional combat phases to a turn and a creature with a boast ability attacks more than once during that turn, its boast ability can still be activated only once.
+- 2021-02-05 (wotc): If it's not your turn and you gain control of a creature with a boast ability after that creature attacked, you can activate that creature's boast ability if it hasn't been activated yet that turn.
+- 2021-02-05 (wotc): If you don't play the card by the end of the turn, it will remain exiled. Boasting again on a future turn won't let you play that card.
+- 2021-02-05 (wotc): Playing a card this way follows the normal rules for playing the card. You must pay its costs, and you must follow all applicable timing rules. For example, if the card is a sorcery card, you can cast it only during your main phase while the stack is empty.
+- 2021-02-05 (wotc): The card you exile with the boast ability is exiled face up.
+- 2021-02-05 (wotc): Under normal circumstances, you can play a land this way only if you haven't played a land yet that turn.

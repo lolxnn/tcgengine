@@ -1,0 +1,8 @@
+name: Kingpin's Pet
+oracle_id: 1c4561d1-377c-4a6a-b7a2-8ce81efa39c6
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): The amount of life you gain from extort is based on the total amount of life lost, not necessarily the number of opponents you have. For example, if your opponent's life total can't change (perhaps because that player controls Platinum Emperion), you won't gain any life.
+- 2024-01-12 (wotc): The extort ability doesn't target any player.
+- 2024-01-12 (wotc): The extort ability resolves before the spell that caused it to trigger. The ability resolves even if that spell is countered.
+- 2024-01-12 (wotc): You may pay {W/B} a maximum of one time for each extort triggered ability. You decide whether to pay when the ability resolves.

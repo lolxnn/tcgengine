@@ -1,0 +1,15 @@
+(card "Fell Stinger"
+  (oracle-id "18dd694f-e239-4603-85fd-b34b028ff6a4")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie scorpion)
+  (pt 3 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Exploit
+  (keyword exploit)
+  ; When this creature exploits a creature, target player draws two cards and loses 2 life.
+  (triggered (performs _ (is this) :action exploit)
+    (target p (players))
+    (draw p 2)
+    (lose-life p 2)))

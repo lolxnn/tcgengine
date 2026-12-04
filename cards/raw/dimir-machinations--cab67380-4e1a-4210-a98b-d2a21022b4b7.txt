@@ -1,0 +1,9 @@
+name: Dimir Machinations
+oracle_id: cab67380-4e1a-4210-a98b-d2a21022b4b7
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Look at the top three cards of target player's library. Exile any number of those cards, then put the rest back in any order.
+  Transmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

@@ -1,0 +1,10 @@
+(card "The Wretched"
+  (oracle-id "27af77e5-6680-43d3-9202-40be9b5d14a0")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 2 5)
+  ; At end of combat, gain control of all creatures blocking this creature for as long as you control this creature.
+  (triggered (step-begins end-of-combat)
+    (effect (:while (holds this (controlled-by you)))
+      (affect (permanents (and creature (blocking this))) (control you)))))

@@ -1,0 +1,10 @@
+(card "Knight of Dusk"
+  (oracle-id "cd1ca3c8-1f03-4c03-a93a-0419ac205c18")
+  (cost {1}{B}{B})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; {B}{B}: Destroy target creature blocking this creature.
+  (activated (cost {B}{B})
+    (target t (permanents (and creature (blocking this))))
+    (destroy t)))

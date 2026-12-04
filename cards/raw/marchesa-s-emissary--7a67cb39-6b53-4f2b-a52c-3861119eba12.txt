@@ -1,0 +1,10 @@
+name: Marchesa's Emissary
+oracle_id: 7a67cb39-6b53-4f2b-a52c-3861119eba12
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Human Rogue
+power/toughness: 2/2
+oracle_text:
+  Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+  Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+keywords: Hexproof, Dethrone

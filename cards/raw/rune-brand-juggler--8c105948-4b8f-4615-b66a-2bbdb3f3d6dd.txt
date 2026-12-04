@@ -1,0 +1,10 @@
+name: Rune-Brand Juggler
+oracle_id: 8c105948-4b8f-4615-b66a-2bbdb3f3d6dd
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Human Shaman
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, suspect up to one target creature you control. (A suspected creature has menace and can't block.)
+  {3}{B}{R}, Sacrifice a suspected creature: Target creature gets -5/-5 until end of turn.
+keywords: Suspect

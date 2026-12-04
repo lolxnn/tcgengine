@@ -1,0 +1,11 @@
+name: Mist Dancer
+oracle_id: bf76ba01-e06f-4451-a4b4-cf548b43eafc
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Merfolk Wizard
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Other Merfolk you control get +1/+0 and have flying.
+  Encore {5}{U}{U} ({5}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Flying, Encore

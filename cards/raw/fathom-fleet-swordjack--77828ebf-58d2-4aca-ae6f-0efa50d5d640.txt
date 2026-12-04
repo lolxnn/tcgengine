@@ -1,0 +1,10 @@
+name: Fathom Fleet Swordjack
+oracle_id: 77828ebf-58d2-4aca-ae6f-0efa50d5d640
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Orc Pirate
+power/toughness: 4/3
+oracle_text:
+  Whenever this creature attacks, it deals damage to the player or planeswalker it's attacking equal to the number of artifacts you control.
+  Encore {5}{R} ({5}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

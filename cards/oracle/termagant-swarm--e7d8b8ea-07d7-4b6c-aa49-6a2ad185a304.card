@@ -1,0 +1,12 @@
+(card "Termagant Swarm"
+  (oracle-id "e7d8b8ea-07d7-4b6c-aa49-6a2ad185a304")
+  (cost {X}{G})
+  (types creature)
+  (subtypes tyranid)
+  (pt 0 0)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Death Frenzy — When this creature dies, create a number of 1/1 green Tyranid creature tokens equal to this creature's power.
+  (triggered (dies d (is this))
+    (create-tokens (power d)
+      (token "Tyranid" (types creature) (subtypes tyranid) (colors green) (pt 1 1)))))

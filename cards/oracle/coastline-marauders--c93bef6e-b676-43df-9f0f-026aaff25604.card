@@ -1,0 +1,14 @@
+(card "Coastline Marauders"
+  (oracle-id "c93bef6e-b676-43df-9f0f-026aaff25604")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human pirate)
+  (pt 0 3)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature attacks, it gets +1/+0 until end of turn for each land defending player controls.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and land (controlled-by (defending-player))))))
+    (effect :end-of-turn (affect this (modify-pt n 0))))
+  ; Encore {4}{R}{R} ({4}{R}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {4}{R}{R}))

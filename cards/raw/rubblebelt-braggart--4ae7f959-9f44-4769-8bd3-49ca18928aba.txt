@@ -1,0 +1,9 @@
+name: Rubblebelt Braggart
+oracle_id: 4ae7f959-9f44-4769-8bd3-49ca18928aba
+layout: normal
+mana_cost: {4}{R}
+type_line: Creature — Lizard Warrior
+power/toughness: 5/5
+oracle_text:
+  Whenever this creature attacks, if it's not suspected, you may suspect it. (A suspected creature has menace and can't block.)
+keywords: Suspect

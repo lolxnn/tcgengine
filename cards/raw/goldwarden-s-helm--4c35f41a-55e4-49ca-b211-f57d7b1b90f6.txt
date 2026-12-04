@@ -1,0 +1,10 @@
+name: Goldwarden's Helm
+oracle_id: 4c35f41a-55e4-49ca-b211-f57d7b1b90f6
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Equipped creature gets +0/+1.
+  Equip {1}{W} ({1}{W}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: For Mirrodin!, Equip

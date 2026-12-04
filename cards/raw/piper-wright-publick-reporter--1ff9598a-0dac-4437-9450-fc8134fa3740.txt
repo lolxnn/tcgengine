@@ -1,0 +1,10 @@
+name: Piper Wright, Publick Reporter
+oracle_id: 1ff9598a-0dac-4437-9450-fc8134fa3740
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Detective
+power/toughness: 1/2
+oracle_text:
+  Whenever Piper Wright deals combat damage to a player, investigate that many times. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Whenever you sacrifice a Clue, put a +1/+1 counter on target creature you control.
+keywords: Investigate

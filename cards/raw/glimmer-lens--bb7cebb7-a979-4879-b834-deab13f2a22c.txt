@@ -1,0 +1,10 @@
+name: Glimmer Lens
+oracle_id: bb7cebb7-a979-4879-b834-deab13f2a22c
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Whenever equipped creature and at least one other creature attack, draw a card.
+  Equip {1}{W}
+keywords: For Mirrodin!, Equip

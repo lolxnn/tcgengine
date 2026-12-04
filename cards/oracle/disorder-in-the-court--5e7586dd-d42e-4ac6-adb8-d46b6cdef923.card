@@ -1,0 +1,10 @@
+(card "Disorder in the Court"
+  (oracle-id "5e7586dd-d42e-4ac6-adb8-d46b6cdef923")
+  (cost {X}{W}{U})
+  (types instant)
+  ; Exile X target creatures, then investigate X times. Return the exiled cards to the battlefield tapped under their owners' control at the beginning of the next end step. (To investigate, create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (spell
+    (target ts (permanents creature) :count x)
+    (as e (exile ts))
+    (for-each _ x (investigate))
+    (delayed (step-begins end) :once (move e :to battlefield :tapped :under owner))))

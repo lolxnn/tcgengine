@@ -1,0 +1,6 @@
+name: Market Gnome
+oracle_id: 12fa17b2-158e-4d53-897f-81111f912b00
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Market Gnome's last ability will go onto the stack above the craft ability that caused it to trigger. This means you'll gain 1 life and draw a card before the transformed card returns to the battlefield.
+- 2023-11-10 (wotc): Most of the time, Market Gnome's last ability will trigger because it was exiled as one of the components used in the craft ability. However, in some uncommon cases, the ability will also trigger if Market Gnome is exiled while you're activating mana abilities as part of paying for that craft ability.

@@ -1,0 +1,5 @@
+name: Seasoned Warrenguard
+oracle_id: 5bf1dbb6-ed65-4968-8edd-b98e9bd19d4d
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If you controlled at least one token when you declared Seasoned Warrenguard as an attacker, it doesn’t matter whether or not you control any tokens as its ability resolves. Seasoned Warrenguard will still get +2/+0 until end of turn.

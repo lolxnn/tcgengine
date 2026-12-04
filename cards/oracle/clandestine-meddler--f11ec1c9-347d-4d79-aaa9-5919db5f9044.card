@@ -1,0 +1,13 @@
+(card "Clandestine Meddler"
+  (oracle-id "f11ec1c9-347d-4d79-aaa9-5919db5f9044")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire rogue)
+  (pt 3 2)
+  ; When this creature enters, suspect up to one other target creature you control. (A suspected creature has menace and can't block.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other (controlled-by you))) :up-to 1)
+    (suspect t))
+  ; Whenever one or more suspected creatures you control attack, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (one-or-more (attacks _ (and creature (designated suspected) (controlled-by you))))
+    (surveil you 1)))

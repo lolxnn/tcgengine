@@ -1,0 +1,12 @@
+(card "Longshot Squad"
+  (oracle-id "c153e202-1d93-4044-b457-b8ebd5b36ec3")
+  (cost {3}{G})
+  (types creature)
+  (subtypes dog archer)
+  (pt 3 3)
+  ; Outlast {1}{G} ({1}{G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {1}{G})
+  ; Each creature you control with a +1/+1 counter on it has reach. (A creature with reach can block creatures with flying.)
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword reach)))))

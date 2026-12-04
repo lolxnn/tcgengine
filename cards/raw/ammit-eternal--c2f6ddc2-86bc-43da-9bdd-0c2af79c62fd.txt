@@ -1,0 +1,11 @@
+name: Ammit Eternal
+oracle_id: c2f6ddc2-86bc-43da-9bdd-0c2af79c62fd
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Crocodile Demon
+power/toughness: 5/5
+oracle_text:
+  Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)
+  Whenever an opponent casts a spell, put a -1/-1 counter on this creature.
+  Whenever this creature deals combat damage to a player, remove all -1/-1 counters from it.
+keywords: Afflict

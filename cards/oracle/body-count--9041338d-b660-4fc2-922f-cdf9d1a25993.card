@@ -1,0 +1,8 @@
+(card "Body Count"
+  (oracle-id "9041338d-b660-4fc2-922f-cdf9d1a25993")
+  (cost {2}{B})
+  (types instant)
+  ; Spectacle {B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {B})
+  ; Draw a card for each creature that died under your control this turn.
+  (spell (draw you (this-turn (dies _ (and creature (controlled-by you)))))))

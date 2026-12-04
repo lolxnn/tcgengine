@@ -1,0 +1,10 @@
+name: Cloudfin Raptor
+oracle_id: cb0e1afa-fd9e-4bf9-bcb1-6e8110d6e2ff
+layout: normal
+mana_cost: {U}
+type_line: Creature — Bird Mutant
+power/toughness: 0/1
+oracle_text:
+  Flying
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+keywords: Flying, Evolve

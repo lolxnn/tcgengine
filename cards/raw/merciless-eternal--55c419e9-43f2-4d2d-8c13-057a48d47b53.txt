@@ -1,0 +1,10 @@
+name: Merciless Eternal
+oracle_id: 55c419e9-43f2-4d2d-8c13-057a48d47b53
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Cleric
+power/toughness: 2/2
+oracle_text:
+  Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)
+  {2}{B}, Discard a card: This creature gets +2/+2 until end of turn.
+keywords: Afflict

@@ -1,0 +1,13 @@
+(card "Regal Behemoth"
+  (oracle-id "797c2b1c-c373-4735-b397-f561559c7c61")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; Whenever you tap a land for mana while you're the monarch, add an additional one mana of any color.
+  (triggered (becomes-tapped _ land :for-mana :by (_ you) :when (is-monarch you))
+    (add-mana you (one-of W U B R G))))

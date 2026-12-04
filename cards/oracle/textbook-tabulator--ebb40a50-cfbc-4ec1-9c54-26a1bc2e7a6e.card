@@ -1,0 +1,10 @@
+(card "Textbook Tabulator"
+  (oracle-id "ebb40a50-cfbc-4ec1-9c54-26a1bc2e7a6e")
+  (cost {2}{U})
+  (types creature)
+  (subtypes frog wizard)
+  (pt 0 3)
+  ; Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  (keyword increment)
+  ; When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (triggered (enters _ (is this)) (surveil you 2)))

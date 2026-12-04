@@ -1,0 +1,11 @@
+(card "Reasonable Doubt"
+  (oracle-id "020503f5-0915-4cd5-a617-1c7bde045e10")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {2}.
+  ; Suspect up to one target creature. (A suspected creature has menace and can't block.)
+  (spell
+    (target t (spells))
+    (target c creature-permanent :up-to 1)
+    (unless-pays (controller-of t) (cost {2}) (counter t))
+    (suspect c)))

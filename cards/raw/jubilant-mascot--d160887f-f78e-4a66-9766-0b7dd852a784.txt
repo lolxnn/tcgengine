@@ -1,0 +1,9 @@
+name: Jubilant Mascot
+oracle_id: d160887f-f78e-4a66-9766-0b7dd852a784
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Homunculus
+power/toughness: 1/1
+oracle_text:
+  At the beginning of combat on your turn, you may pay {3}{W}. If you do, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+keywords: Support

@@ -1,0 +1,13 @@
+(card "Goldwarden's Helm"
+  (oracle-id "4c35f41a-55e4-49ca-b211-f57d7b1b90f6")
+  (cost {2}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature gets +0/+1.
+  (static (affect (enchanted) (modify-pt 0 1)))
+  ; Equip {1}{W} ({1}{W}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}{W}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

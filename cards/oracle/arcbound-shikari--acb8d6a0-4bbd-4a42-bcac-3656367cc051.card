@@ -1,0 +1,13 @@
+(card "Arcbound Shikari"
+  (oracle-id "acb8d6a0-4bbd-4a42-bcac-3656367cc051")
+  (cost {1}{R}{W})
+  (types artifact creature)
+  (subtypes cat soldier)
+  (pt 0 0)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, put a +1/+1 counter on each other artifact creature you control.
+  (triggered (enters _ (is this))
+    (put-counters (permanents (and artifact creature other (controlled-by you))) +1/+1 1))
+  ; Modular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 2))

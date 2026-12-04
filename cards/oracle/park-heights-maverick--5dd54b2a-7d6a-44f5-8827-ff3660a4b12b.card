@@ -1,0 +1,14 @@
+(card "Park Heights Maverick"
+  (oracle-id "5dd54b2a-7d6a-44f5-8827-ff3660a4b12b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone)
+  ; This creature can't be blocked by creatures with power 2 or less.
+  (static (affect this (block-restriction (not (power <= 2)))))
+  ; Whenever this creature deals combat damage to a player or dies, proliferate.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (proliferate you))
+  (triggered (dies _ (is this)) (proliferate you)))

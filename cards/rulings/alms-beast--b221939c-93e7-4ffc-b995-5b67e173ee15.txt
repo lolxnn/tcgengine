@@ -1,0 +1,5 @@
+name: Alms Beast
+oracle_id: b221939c-93e7-4ffc-b995-5b67e173ee15
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Multiple instances of lifelink on the same creature are redundant. If a creature that had lifelink already is blocking or blocked by Alms Beast, the controller of that creature won't gain extra life.

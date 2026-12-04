@@ -1,0 +1,11 @@
+(card "Emberwilde Captain"
+  (oracle-id "4f4ec0fa-fcaf-4dc2-9c67-ee7881f5f77d")
+  (cost {3}{R})
+  (types creature)
+  (subtypes djinn pirate)
+  (pt 4 2)
+  ; When this creature enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; Whenever an opponent attacks you while you're the monarch, this creature deals damage to that player equal to the number of cards in their hand.
+  (triggered (one-or-more (attacks _ creature :defender (_ you) :when (is-monarch you)))
+    (damage this (count (cards-in (active-player) hand)) (active-player))))

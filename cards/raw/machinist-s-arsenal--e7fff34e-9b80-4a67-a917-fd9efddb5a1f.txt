@@ -1,0 +1,10 @@
+name: Machinist's Arsenal
+oracle_id: e7fff34e-9b80-4a67-a917-fd9efddb5a1f
+layout: normal
+mana_cost: {4}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +2/+2 for each artifact you control and is an Artificer in addition to its other types.
+  Machina — Equip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Machina, Job select, Equip

@@ -1,0 +1,12 @@
+(card "Marchesa's Smuggler"
+  (oracle-id "c3e11b61-896e-4a6b-9b33-286313d4a5e2")
+  (cost {U}{R})
+  (types creature)
+  (subtypes human rogue)
+  (pt 1 1)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone)
+  ; {1}{U}{R}: Target creature you control gains haste until end of turn and can't be blocked this turn.
+  (activated (cost {1}{U}{R})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword haste)) (unblockable)))))

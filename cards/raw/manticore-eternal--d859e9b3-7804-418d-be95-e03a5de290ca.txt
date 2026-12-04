@@ -1,0 +1,10 @@
+name: Manticore Eternal
+oracle_id: d859e9b3-7804-418d-be95-e03a5de290ca
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Creature — Zombie Manticore
+power/toughness: 5/4
+oracle_text:
+  Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)
+  This creature attacks each combat if able.
+keywords: Afflict

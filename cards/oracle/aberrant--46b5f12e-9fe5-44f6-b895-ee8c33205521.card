@@ -1,0 +1,14 @@
+(card "Aberrant"
+  (oracle-id "46b5f12e-9fe5-44f6-b895-ee8c33205521")
+  (cost {X}{1}{G})
+  (types creature)
+  (subtypes tyranid mutant)
+  (pt 0 0)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Trample
+  (keyword trample)
+  ; Heavy Power Hammer — Whenever this creature deals combat damage to a player, destroy target artifact or enchantment that player controls.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (target t (permanents (and (or artifact enchantment) (controlled-by p))))
+    (destroy t)))

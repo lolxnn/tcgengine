@@ -1,0 +1,12 @@
+(card "Fearless Pup"
+  (oracle-id "61295adf-9a58-479a-b6e5-403aa0876c22")
+  (cost {R})
+  (types creature)
+  (subtypes wolf)
+  (pt 1 1)
+  ; First strike
+  (keyword first-strike)
+  ; Boast — {2}{R}: This creature gets +2/+0 until end of turn. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {2}{R}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (effect :end-of-turn (affect this (modify-pt 2 0)))))

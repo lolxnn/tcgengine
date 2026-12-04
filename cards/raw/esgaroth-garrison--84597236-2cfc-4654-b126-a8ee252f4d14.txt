@@ -1,0 +1,10 @@
+name: Esgaroth Garrison
+oracle_id: 84597236-2cfc-4654-b126-a8ee252f4d14
+layout: normal
+mana_cost: {4}{W}
+type_line: Creature — Human Soldier
+power/toughness: */5
+oracle_text:
+  Esgaroth Garrison's power is equal to the number of creatures you control.
+  When this creature enters, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Recruit

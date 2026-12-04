@@ -1,0 +1,10 @@
+name: Spiders-Man, Heroic Horde
+oracle_id: d21d7557-9702-46c1-8277-42a3442084c2
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Spider Hero
+power/toughness: 2/3
+oracle_text:
+  Web-slinging {4}{G}{G} (You may cast this spell for {4}{G}{G} if you also return a tapped creature you control to its owner's hand.)
+  When Spiders-Man enters, if they were cast using web-slinging, you gain 3 life and create two 2/1 green Spider creature tokens with reach.
+keywords: Web-slinging

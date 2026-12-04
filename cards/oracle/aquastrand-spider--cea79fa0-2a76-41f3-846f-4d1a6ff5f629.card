@@ -1,0 +1,12 @@
+(card "Aquastrand Spider"
+  (oracle-id "cea79fa0-2a76-41f3-846f-4d1a6ff5f629")
+  (cost {1}{G})
+  (types creature)
+  (subtypes spider mutant)
+  (pt 0 0)
+  ; Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 2)
+  ; {G}: Target creature with a +1/+1 counter on it gains reach until end of turn. (It can block creatures with flying.)
+  (activated (cost {G})
+    (target t (permanents (and creature (counters +1/+1 >= 1))))
+    (effect :end-of-turn (affect t (add-ability (keyword reach))))))

@@ -1,0 +1,10 @@
+name: Repository Skaab
+oracle_id: 7932ddef-b274-4f56-be7f-72e82d17fc59
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Zombie
+power/toughness: 3/3
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, return target instant or sorcery card from your graveyard to your hand.
+keywords: Exploit

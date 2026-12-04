@@ -1,0 +1,10 @@
+(card "Xander's Pact"
+  (oracle-id "3df11e5c-19aa-441c-a889-6b40eb3fdabf")
+  (cost {4}{B}{B})
+  (types sorcery)
+  ; Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell.)
+  (keyword casualty 2)
+  ; Each opponent exiles the top card of their library. You may cast spells from among those cards this turn. If you cast a spell this way, pay life equal to that spell's mana value rather than pay its mana cost.
+  (spell
+    (as e (together (for-each p (opponents) (exile (top-of-library p 1)))))
+    (effect :end-of-turn (affect e (may-cast :from exile :cost (cost (pay-life (mana-value it))))))))

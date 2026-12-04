@@ -1,0 +1,10 @@
+name: Gluttonous Slug
+oracle_id: 68fbc13c-00b3-49bb-b343-4f2f1e8f5a7c
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Slug Horror
+power/toughness: 0/3
+oracle_text:
+  Menace
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+keywords: Evolve, Menace

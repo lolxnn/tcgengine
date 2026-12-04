@@ -1,0 +1,10 @@
+name: Kemba's Banner
+oracle_id: bd31c248-8b3f-4fa5-a639-19b0e37b15c3
+layout: normal
+mana_cost: {3}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Equipped creature gets +1/+1 for each creature you control.
+  Equip {2}{W}
+keywords: For Mirrodin!, Equip

@@ -1,0 +1,8 @@
+name: Sound the Trumpets
+oracle_id: dbcf2a79-b455-43ac-9cf0-9e63708800f4
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. If that spell's mana value was 2 or less, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Recruit

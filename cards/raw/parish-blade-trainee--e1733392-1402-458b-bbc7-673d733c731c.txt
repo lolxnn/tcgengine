@@ -1,0 +1,10 @@
+name: Parish-Blade Trainee
+oracle_id: e1733392-1402-458b-bbc7-673d733c731c
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Soldier
+power/toughness: 1/2
+oracle_text:
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  When this creature dies, put its counters on target creature you control.
+keywords: Training

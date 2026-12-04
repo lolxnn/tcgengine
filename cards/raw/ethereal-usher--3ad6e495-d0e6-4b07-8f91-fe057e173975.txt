@@ -1,0 +1,10 @@
+name: Ethereal Usher
+oracle_id: 3ad6e495-d0e6-4b07-8f91-fe057e173975
+layout: normal
+mana_cost: {5}{U}
+type_line: Creature — Spirit
+power/toughness: 2/3
+oracle_text:
+  {U}, {T}: Target creature can't be blocked this turn.
+  Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

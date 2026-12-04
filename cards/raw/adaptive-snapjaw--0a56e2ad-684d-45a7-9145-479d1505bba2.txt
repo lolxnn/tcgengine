@@ -1,0 +1,9 @@
+name: Adaptive Snapjaw
+oracle_id: 0a56e2ad-684d-45a7-9145-479d1505bba2
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Lizard Beast
+power/toughness: 6/2
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+keywords: Evolve

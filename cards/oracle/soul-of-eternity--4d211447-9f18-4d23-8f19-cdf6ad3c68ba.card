@@ -1,0 +1,10 @@
+(card "Soul of Eternity"
+  (oracle-id "4d211447-9f18-4d23-8f19-cdf6ad3c68ba")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes avatar)
+  (pt 0 0)
+  ; Soul of Eternity's power and toughness are each equal to your life total.
+  (static :zone any (affect this (cda-pt (life you) (life you))))
+  ; Encore {7}{W}{W} ({7}{W}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {7}{W}{W}))

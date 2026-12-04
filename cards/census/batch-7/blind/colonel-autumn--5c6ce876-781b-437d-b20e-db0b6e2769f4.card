@@ -1,0 +1,18 @@
+(card "Colonel Autumn"
+  (oracle-id "5c6ce876-781b-437d-b20e-db0b6e2769f4")
+  (cost {1}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; Other legendary creatures you control have exploit.
+  (static
+    (affect (permanents (and creature (supertype legendary) other (controlled-by you)))
+      (add-ability (keyword exploit))))
+  ; Whenever a creature you control exploits a creature, put a +1/+1 counter on each creature you control.
+  (triggered (performs _ (and creature (controlled-by you)) :action exploit)
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 1)))

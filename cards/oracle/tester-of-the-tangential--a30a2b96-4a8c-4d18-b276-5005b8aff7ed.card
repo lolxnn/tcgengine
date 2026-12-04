@@ -1,0 +1,14 @@
+(card "Tester of the Tangential"
+  (oracle-id "a30a2b96-4a8c-4d18-b276-5005b8aff7ed")
+  (cost {1}{U})
+  (types creature)
+  (subtypes djinn wizard)
+  (pt 1 1)
+  ; Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  (keyword increment)
+  ; At the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.
+  (triggered (step-begins beginning-of-combat :of you)
+    (choose-number n :by you :max (mana-potential you))
+    (as paid (pay (cost (mana-x n)) :by you :optional))
+    (if paid
+      (reflexive (target t (permanents (and creature other))) (move-counters this t n :kind +1/+1)))))

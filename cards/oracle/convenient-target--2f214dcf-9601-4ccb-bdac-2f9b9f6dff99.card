@@ -1,0 +1,13 @@
+(card "Convenient Target"
+  (oracle-id "2f214dcf-9601-4ccb-bdac-2f9b9f6dff99")
+  (cost {R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, suspect enchanted creature. (It has menace and can't block.)
+  (triggered (enters _ (is this)) (suspect (enchanted)))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; {2}{R}: Return this card from your graveyard to your hand.
+  (activated (cost {2}{R}) :zone graveyard (move this :to hand)))

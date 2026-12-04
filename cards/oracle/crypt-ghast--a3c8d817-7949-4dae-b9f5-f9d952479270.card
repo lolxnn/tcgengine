@@ -1,0 +1,10 @@
+(card "Crypt Ghast"
+  (oracle-id "a3c8d817-7949-4dae-b9f5-f9d952479270")
+  (cost {3}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  (keyword extort)
+  ; Whenever you tap a Swamp for mana, add an additional {B}.
+  (triggered (becomes-tapped _ (subtype swamp) :for-mana :by (_ you)) (add-mana you {B})))

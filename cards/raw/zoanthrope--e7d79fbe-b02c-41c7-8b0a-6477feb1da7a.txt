@@ -1,0 +1,11 @@
+name: Zoanthrope
+oracle_id: e7d79fbe-b02c-41c7-8b0a-6477feb1da7a
+layout: normal
+mana_cost: {X}{U}{R}
+type_line: Creature — Tyranid
+power/toughness: 0/0
+oracle_text:
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  Flying, ward {2}
+  Warp Blast — When this creature enters, it deals X damage to any target.
+keywords: Flying, Warp Blast, Ravenous, Ward

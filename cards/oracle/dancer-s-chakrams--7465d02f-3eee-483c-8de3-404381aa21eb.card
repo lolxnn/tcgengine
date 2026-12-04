@@ -1,0 +1,21 @@
+(card "Dancer's Chakrams"
+  (oracle-id "7465d02f-3eee-483c-8de3-404381aa21eb")
+  (cost {3}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +2/+2, has lifelink and "Other commanders you control get +2/+2 and have lifelink," and is a Performer in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (keyword lifelink))
+      (add-ability (static
+          (affect (permanents (and commander other (controlled-by you)))
+            (modify-pt 2 2)
+            (add-ability (keyword lifelink)))))
+      (add-subtypes performer)))
+  ; Krishna — Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

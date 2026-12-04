@@ -1,0 +1,11 @@
+(card "Pontiff of Blight"
+  (oracle-id "f5a95092-fb71-4b55-bc54-782bd1c603e1")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes zombie cleric)
+  (pt 2 7)
+  ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  (keyword extort)
+  ; Other creatures you control have extort. (If a creature has multiple instances of extort, each triggers separately.)
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword extort)))))

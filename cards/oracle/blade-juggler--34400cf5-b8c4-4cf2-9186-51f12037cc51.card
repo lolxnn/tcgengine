@@ -1,0 +1,12 @@
+(card "Blade Juggler"
+  (oracle-id "34400cf5-b8c4-4cf2-9186-51f12037cc51")
+  (cost {4}{B})
+  (types creature)
+  (subtypes human rogue)
+  (pt 3 2)
+  ; Spectacle {2}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {2}{B})
+  ; When this creature enters, it deals 1 damage to you and you draw a card.
+  (triggered (enters _ (is this))
+    (damage this 1 you)
+    (draw you 1)))

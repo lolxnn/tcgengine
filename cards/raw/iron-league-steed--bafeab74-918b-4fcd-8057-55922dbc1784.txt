@@ -1,0 +1,10 @@
+name: Iron League Steed
+oracle_id: bafeab74-918b-4fcd-8057-55922dbc1784
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Construct
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+keywords: Haste, Fabricate

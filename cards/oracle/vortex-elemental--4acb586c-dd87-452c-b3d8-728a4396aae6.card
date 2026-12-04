@@ -1,0 +1,16 @@
+(card "Vortex Elemental"
+  (oracle-id "4acb586c-dd87-452c-b3d8-728a4396aae6")
+  (cost {U})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 1)
+  ; {U}: Put this creature and each creature blocking or blocked by it on top of their owners' libraries, then those players shuffle.
+  (activated (cost {U})
+    (let s (permanents (and creature (or (is this) (blocking this) (blocked-by this)))))
+    (move s :to library :position top)
+    (for-each q (players)
+      (if (> (sum-over c s (count (when (was c (owned-by q)) (players-from q)))) 0) (shuffle q))))
+  ; {3}{U}{U}: Target creature blocks this creature this turn if able.
+  (activated (cost {3}{U}{U})
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-block this)))))

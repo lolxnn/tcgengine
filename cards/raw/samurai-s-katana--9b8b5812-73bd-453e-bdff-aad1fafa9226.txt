@@ -1,0 +1,10 @@
+name: Samurai's Katana
+oracle_id: 9b8b5812-73bd-453e-bdff-aad1fafa9226
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +2/+2, has trample and haste, and is a Samurai in addition to its other types.
+  Murasame — Equip {5}
+keywords: Murasame, Job select, Equip

@@ -1,0 +1,7 @@
+name: Cloaked Cadet
+oracle_id: 08a40717-c272-42e6-adb1-0148614b1202
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): A creature's training ability triggers only when both that creature and a creature with greater power are declared as attackers. Increasing a creature's power after attackers are declared won't cause a training ability to trigger.
+- 2021-11-19 (wotc): Once a creature's training ability has triggered, destroying the other attacking creature or reducing its power won't stop the creature with training from getting a +1/+1 counter.
+- 2021-11-19 (wotc): You draw only one card no matter how many counters are placed or how many Humans they are placed on.

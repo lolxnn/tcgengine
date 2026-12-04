@@ -1,0 +1,14 @@
+(card "Diver Skaab"
+  (oracle-id "3047ad53-1fbd-4b01-bf75-a3e633c863fe")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes zombie)
+  (pt 3 5)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, target creature's owner puts it on their choice of the top or bottom of their library.
+  (triggered (performs _ (is this) :action exploit)
+    (target t (permanents creature))
+    (choose-number k :by (owner-of t)
+      :options ("on top of their library" "on the bottom of their library"))
+    (if (= k 0) (move t :to library) :else (move t :to library :position bottom))))

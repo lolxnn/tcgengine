@@ -1,0 +1,5 @@
+name: Courageous Goblin
+oracle_id: c107e271-5741-4a84-bfc4-3bc322972d0d
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If you controlled a creature with power 4 or greater when you declared Courageous Goblin as an attacker, it doesn't matter whether you still control one as its ability resolves. Courageous Goblin will still get +1/+0 and gain menace until end of turn.

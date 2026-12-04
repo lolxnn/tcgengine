@@ -1,0 +1,17 @@
+(card "Cytoplast Root-Kin"
+  (oracle-id "c9ed4397-e7b7-469c-94e3-8fc70d88664f")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes elemental mutant)
+  (pt 0 0)
+  ; Graft 4 (This creature enters with four +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 4)
+  ; When this creature enters, put a +1/+1 counter on each other creature you control with a +1/+1 counter on it.
+  (triggered (enters _ (is this))
+    (put-counters (permanents (and creature (controlled-by you) other (counters +1/+1 >= 1)))
+      +1/+1
+      1))
+  ; {2}: Move a +1/+1 counter from target creature you control onto this creature.
+  (activated (cost {2})
+    (target t (permanents (and creature (controlled-by you))))
+    (move-counters t this 1 :kind +1/+1)))

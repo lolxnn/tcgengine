@@ -1,0 +1,8 @@
+(card "Arcbound Prototype"
+  (oracle-id "ac1003b4-1f7c-4801-9dd3-5cb7d9881af8")
+  (cost {1}{W})
+  (types artifact creature)
+  (subtypes assembly-worker)
+  (pt 0 0)
+  ; Modular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 2))

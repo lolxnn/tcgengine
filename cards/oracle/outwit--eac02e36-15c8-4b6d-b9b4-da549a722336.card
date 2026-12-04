@@ -1,0 +1,8 @@
+(card "Outwit"
+  (oracle-id "eac02e36-15c8-4b6d-b9b4-da549a722336")
+  (cost {U})
+  (types instant)
+  ; Counter target spell that targets a player.
+  (spell
+    (target t (spells (targets-player (players))))
+    (counter t)))

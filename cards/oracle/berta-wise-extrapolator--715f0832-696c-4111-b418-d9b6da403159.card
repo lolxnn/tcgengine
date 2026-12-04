@@ -1,0 +1,17 @@
+(card "Berta, Wise Extrapolator"
+  (oracle-id "715f0832-696c-4111-b418-d9b6da403159")
+  (cost {2}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes frog druid)
+  (pt 1 4)
+  ; Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  (keyword increment)
+  ; Whenever one or more +1/+1 counters are put on Berta, add one mana of any color.
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1)) (add-mana you (one-of W U B R G)))
+  ; {X}, {T}: Create a 0/0 green and blue Fractal creature token and put X +1/+1 counters on it.
+  (activated (cost {X} (tap))
+    (as f
+      (create-tokens 1
+        (token "Fractal" (types creature) (subtypes fractal) (colors green blue) (pt 0 0))))
+    (put-counters f +1/+1 x)))

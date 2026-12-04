@@ -1,0 +1,10 @@
+name: Impulsivity
+oracle_id: 02b6900b-219f-4832-8f93-6ef27ee76c0c
+layout: normal
+mana_cost: {6}{R}
+type_line: Creature — Elemental Incarnation
+power/toughness: 7/5
+oracle_text:
+  When this creature enters, you may cast target instant or sorcery card from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.
+  Encore {7}{R}{R} ({7}{R}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

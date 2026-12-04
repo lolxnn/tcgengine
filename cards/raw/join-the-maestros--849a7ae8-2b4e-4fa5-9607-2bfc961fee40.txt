@@ -1,0 +1,9 @@
+name: Join the Maestros
+oracle_id: 849a7ae8-2b4e-4fa5-9607-2bfc961fee40
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell.)
+  Create a 4/3 black Ogre Warrior creature token.
+keywords: Casualty

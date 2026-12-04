@@ -1,0 +1,13 @@
+(card "Barbed Batterfist"
+  (oracle-id "93c2b91d-7d4e-483c-a11f-4a525f881503")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Equipped creature gets +1/-1.
+  (static (affect (enchanted) (modify-pt 1 -1)))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,7 @@
+name: Expedition Raptor
+oracle_id: 0a44da1d-7914-4592-a00f-7e40e0d07f91
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): If a spell with support has other abilities that target creatures, those abilities and the support ability can target the same creature.
+- 2016-01-22 (wotc): Support can target a creature you don't control.
+- 2016-01-22 (wotc): You can't put more than one +1/+1 counter on any one target using the support action.

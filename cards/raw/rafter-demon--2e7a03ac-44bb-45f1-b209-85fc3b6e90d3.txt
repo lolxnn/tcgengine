@@ -1,0 +1,10 @@
+name: Rafter Demon
+oracle_id: 2e7a03ac-44bb-45f1-b209-85fc3b6e90d3
+layout: normal
+mana_cost: {2}{B}{R}
+type_line: Creature — Demon
+power/toughness: 4/2
+oracle_text:
+  Spectacle {3}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  When this creature enters, if its spectacle cost was paid, each opponent discards a card.
+keywords: Spectacle

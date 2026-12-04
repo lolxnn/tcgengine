@@ -1,0 +1,10 @@
+name: Knight of Obligation
+oracle_id: 9051f778-7718-4e8d-88ff-ca2aee1b14e5
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+keywords: Extort, Vigilance

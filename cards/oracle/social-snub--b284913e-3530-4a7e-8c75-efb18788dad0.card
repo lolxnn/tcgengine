@@ -1,0 +1,16 @@
+(card "Social Snub"
+  (oracle-id "b284913e-3530-4a7e-8c75-efb18788dad0")
+  (cost {1}{W}{B})
+  (types sorcery)
+  ; When you cast this spell while you control a creature, you may copy this spell.
+  (triggered (casts _ (is this) :when (exists (permanents (and creature (controlled-by you)))))
+    :zone stack
+    (may :by you (copy-spell this)))
+  ; Each player sacrifices a creature of their choice. Each opponent loses 1 life and you gain 1 life.
+  (spell
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p)
+        (sacrifice c)))
+    (together (for-each o (opponents) (lose-life o 1)))
+    (gain-life you 1)))

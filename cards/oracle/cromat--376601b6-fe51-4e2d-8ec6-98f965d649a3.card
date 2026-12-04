@@ -1,0 +1,19 @@
+(card "Cromat"
+  (oracle-id "376601b6-fe51-4e2d-8ec6-98f965d649a3")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes illusion)
+  (pt 5 5)
+  ; {W}{B}: Destroy target creature blocking or blocked by Cromat.
+  (activated (cost {W}{B})
+    (target t (permanents (and creature (or (blocking this) (blocked-by this)))))
+    (destroy t))
+  ; {U}{R}: Cromat gains flying until end of turn.
+  (activated (cost {U}{R}) (effect :end-of-turn (affect this (add-ability (keyword flying)))))
+  ; {B}{G}: Regenerate Cromat.
+  (activated (cost {B}{G}) (regenerate this))
+  ; {R}{W}: Cromat gets +1/+1 until end of turn.
+  (activated (cost {R}{W}) (effect :end-of-turn (affect this (modify-pt 1 1))))
+  ; {G}{U}: Put Cromat on top of its owner's library.
+  (activated (cost {G}{U}) (move this :to library)))

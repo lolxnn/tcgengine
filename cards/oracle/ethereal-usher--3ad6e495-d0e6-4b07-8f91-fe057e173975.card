@@ -1,0 +1,12 @@
+(card "Ethereal Usher"
+  (oracle-id "3ad6e495-d0e6-4b07-8f91-fe057e173975")
+  (cost {5}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 3)
+  ; {U}, {T}: Target creature can't be blocked this turn.
+  (activated (cost {U} (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (unblockable))))
+  ; Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{U}))

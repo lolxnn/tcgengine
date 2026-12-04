@@ -1,0 +1,21 @@
+(card "Sigurd, Jarl of Ravensthorpe"
+  (oracle-id "eedd74c4-42d1-41ba-9051-dc518e45ebbb")
+  (cost {R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 3)
+  ; Vigilance, trample, lifelink
+  (keyword vigilance)
+  (keyword trample)
+  (keyword lifelink)
+  ; Boast — {1}: Put a lore counter on target Saga you control or remove one from it. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (target t (permanents (and (subtype saga) (controlled-by you))))
+    (choose-number n :by you :options ("put a lore counter on it" "remove a lore counter from it"))
+    (if (= n 0) (put-counters t lore 1) :else (remove-counters t lore 1)))
+  ; Whenever you put a lore counter on a Saga you control, put a +1/+1 counter on up to one other target creature.
+  (triggered (counters-put _ (and (subtype saga) (controlled-by you)) :by you :kind lore)
+    (target t (permanents (and creature other)) :up-to 1)
+    (put-counters t +1/+1 1)))

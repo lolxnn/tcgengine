@@ -1,0 +1,10 @@
+name: Sage's Nouliths
+oracle_id: 97248734-6e99-42a2-8f11-f3337b25f8ab
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +1/+0, has "Whenever this creature attacks, untap target attacking creature," and is a Cleric in addition to its other types.
+  Hagneia — Equip {3}
+keywords: Hagneia, Job select, Equip

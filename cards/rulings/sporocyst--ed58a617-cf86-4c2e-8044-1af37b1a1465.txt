@@ -1,0 +1,8 @@
+name: Sporocyst
+oracle_id: ed58a617-cf86-4c2e-8044-1af37b1a1465
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): A creature with ravenous gets its counters as it enters the battlefield. It doesn't enter the battlefield first and then get its counters. Any triggered ability that looks for a creature with a certain power or toughness entering the battlefield will see the counters when it checks to see if it should trigger.
+- 2022-10-07 (wotc): If a permanent spell with ravenous is copied, the copy will have the same value for X, and the token permanent that the spell becomes as it enters the battlefield will enter with X counters.
+- 2022-10-07 (wotc): If another permanent enters the battlefield as a copy of a creature with Ravenous, it will not enter with any counters from the ravenous ability.
+- 2022-10-07 (wotc): The triggered ability that checks to see if X is 5 or greater refers to the value of X that was chosen as the spell was cast, which may be different from the number of counters it entered with if there are replacement effects involved. This is also true for any other ability that it has which refers to X and triggers when it enters the battlefield.

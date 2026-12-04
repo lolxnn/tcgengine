@@ -1,0 +1,8 @@
+(card "Weaponcraft Enthusiast"
+  (oracle-id "7c27136a-bf9d-4f42-9c37-abe347fad1bb")
+  (cost {2}{B})
+  (types creature)
+  (subtypes aetherborn artificer)
+  (pt 0 1)
+  ; Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)
+  (keyword fabricate 2))

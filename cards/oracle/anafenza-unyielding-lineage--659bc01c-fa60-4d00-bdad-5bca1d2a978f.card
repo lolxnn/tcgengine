@@ -1,0 +1,13 @@
+(card "Anafenza, Unyielding Lineage"
+  (oracle-id "659bc01c-fa60-4d00-bdad-5bca1d2a978f")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit soldier)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever another nontoken creature you control dies, Anafenza endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)
+  (triggered (dies _ (and creature other (not token) (controlled-by you))) (endure this 2)))

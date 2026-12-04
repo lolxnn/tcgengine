@@ -1,0 +1,15 @@
+(card "Impulsivity"
+  (oracle-id "02b6900b-219f-4832-8f93-6ef27ee76c0c")
+  (cost {6}{R})
+  (types creature)
+  (subtypes elemental incarnation)
+  (pt 7 5)
+  ; When this creature enters, you may cast target instant or sorcery card from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.
+  (triggered (enters _ (is this))
+    (target t (cards-in (players) graveyard (or instant sorcery)))
+    (may :by you
+      (together
+        (as s (play-free t :as-spell any))
+        (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile)))))))
+  ; Encore {7}{R}{R} ({7}{R}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {7}{R}{R}))

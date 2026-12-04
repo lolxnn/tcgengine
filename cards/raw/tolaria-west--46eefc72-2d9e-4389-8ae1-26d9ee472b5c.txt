@@ -1,0 +1,10 @@
+name: Tolaria West
+oracle_id: 46eefc72-2d9e-4389-8ae1-26d9ee472b5c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}.
+  Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with mana value 0, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+keywords: Transmute

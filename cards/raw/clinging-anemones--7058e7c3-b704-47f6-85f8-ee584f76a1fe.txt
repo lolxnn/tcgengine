@@ -1,0 +1,10 @@
+name: Clinging Anemones
+oracle_id: 7058e7c3-b704-47f6-85f8-ee584f76a1fe
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Jellyfish
+power/toughness: 1/4
+oracle_text:
+  Defender
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+keywords: Evolve, Defender

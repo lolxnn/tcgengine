@@ -1,0 +1,10 @@
+(card "Light 'Em Up"
+  (oracle-id "c6932bcf-d66b-42c1-8ca4-6a4573e0f6bf")
+  (cost {1}{R})
+  (types sorcery)
+  ; Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  (keyword casualty 2)
+  ; Light 'Em Up deals 2 damage to target creature or planeswalker.
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (damage this 2 t)))

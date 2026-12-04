@@ -1,0 +1,12 @@
+(card "Neheb, the Eternal"
+  (oracle-id "b0d3fd57-1420-4dd1-8410-9d659655287f")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie minotaur warrior)
+  (pt 4 6)
+  ; Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)
+  (keyword afflict 3)
+  ; At the beginning of each of your postcombat main phases, add {R} for each 1 life your opponents have lost this turn.
+  (triggered (step-begins postcombat-main :of you)
+    (add-mana you {R} :times (life-lost-this-turn (opponents)))))

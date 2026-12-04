@@ -1,0 +1,10 @@
+name: Cytoplast Manipulator
+oracle_id: 026ef98e-4f0a-4a6d-b74f-d17ac8b10e37
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Creature — Human Wizard Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {U}, {T}: Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield.
+keywords: Graft

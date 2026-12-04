@@ -1,0 +1,19 @@
+(card "Cecily, Haunted Mage"
+  (oracle-id "a726c27d-2955-4d41-b8a6-fca654c020a2")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 5)
+  ; Your maximum hand size is eleven.
+  (static (affect you (max-hand-size 11)))
+  ; Whenever Cecily, Haunted Mage attacks, you draw a card and you lose 1 life. Then if you have eleven or more cards in your hand, you may cast an instant or sorcery spell from your hand without paying its mana cost.
+  (triggered (attacks _ (is this))
+    (draw you 1)
+    (lose-life you 1)
+    (if (>= (count (cards-in you hand)) 11)
+      (may :by you
+        (choose c (cards-in you hand (as-spell (or instant sorcery))) :by you)
+        (play-free c :as-spell (or instant sorcery)))))
+  ; Partner—Friends forever (You can have two commanders if both have this ability.)
+  (keyword partner-friends-forever))

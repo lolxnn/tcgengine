@@ -48,7 +48,14 @@ the stop rule holds; 3 wrong found and fixed or blocked; engine fix 704.5b in it
 batch 6 to finish the top 5,000, then gap round 2. **Batch 6 done 2026-12-03**
 (`docs/reports/2026-12-03-batch-6.md`): ranks 4,765–4,999; 132 written, 8 blocked; 8 wrong found and fixed
 before commit (over the stop rule by the batch measure): conversion pauses for gap round 2, as decided. **The
-top 5,000 is 83.8% playable** (4,179 of 4,989; `rank_status` over `scripts/corpus.py` and `cards/gaps.tsv`) |
+top 5,000 is 83.8% playable** (4,179 of 4,989; `rank_status` over `scripts/corpus.py` and `cards/gaps.tsv`).
+**Gap round 2 (owner, 2026-12-04)**: gaps grouped by shared primitive, top 5,000 first, each primitive designed
+against the whole corpus; convention-following forms decided by the agent, real choices to the owner on one sheet
+per round. R1: 28 prelude keywords (`2f655730`); R2: expressions over recorded state (`84152224`). **Batch 7 done
+2026-12-04** (`docs/reports/2026-12-04-batch-7.md`): the 432 cards R1 and R2 unlocked; 398 written, 34 blocked
+(17 new rows); 15 wrong found and fixed or blocked before commit (over the stop rule again: conversion batches
+pause for the owner's call); engine fix for casualty's cost (`af2826e4`). **The top 5,000 is 85.8% playable**
+(4,279 of 4,989, same measure) |
 
 ## Starting a session on this plan
 

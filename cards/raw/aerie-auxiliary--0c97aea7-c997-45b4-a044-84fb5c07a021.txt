@@ -1,0 +1,10 @@
+name: Aerie Auxiliary
+oracle_id: 0c97aea7-c997-45b4-a044-84fb5c07a021
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 3/3
+oracle_text:
+  Flying
+  When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+keywords: Flying, Support

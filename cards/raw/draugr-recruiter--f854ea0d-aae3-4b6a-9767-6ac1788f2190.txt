@@ -1,0 +1,9 @@
+name: Draugr Recruiter
+oracle_id: f854ea0d-aae3-4b6a-9767-6ac1788f2190
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Cleric
+power/toughness: 3/3
+oracle_text:
+  Boast — {3}{B}: Return target creature card from your graveyard to your hand. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

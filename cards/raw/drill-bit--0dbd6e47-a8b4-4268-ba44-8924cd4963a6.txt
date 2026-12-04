@@ -1,0 +1,9 @@
+name: Drill Bit
+oracle_id: 0dbd6e47-a8b4-4268-ba44-8924cd4963a6
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Spectacle {B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  Target player reveals their hand. You choose a nonland card from it. That player discards that card.
+keywords: Spectacle

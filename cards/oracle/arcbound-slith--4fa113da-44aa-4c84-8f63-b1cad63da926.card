@@ -1,0 +1,11 @@
+(card "Arcbound Slith"
+  (oracle-id "4fa113da-44aa-4c84-8f63-b1cad63da926")
+  (cost {2})
+  (types artifact creature)
+  (subtypes slith)
+  (pt 0 0)
+  ; Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (put-counters this +1/+1 1))
+  ; Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 1))

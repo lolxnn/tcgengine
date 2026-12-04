@@ -1,0 +1,19 @@
+(card "Nazahn, Revered Bladesmith"
+  (oracle-id "a3a6c024-43de-4f5c-a1d6-c48a0c96a43b")
+  (cost {4}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat artificer)
+  (pt 5 4)
+  ; When Nazahn enters, search your library for an Equipment card and reveal it. If you reveal a card named Hammer of Nazahn this way, put it onto the battlefield. Otherwise, put that card into your hand. Then shuffle.
+  (triggered (enters _ (is this))
+    (search c you library (subtype equipment) 1)
+    (reveal c)
+    (if (exists (cards-in you library (and (is c) (name "Hammer of Nazahn"))))
+      (move c :to battlefield)
+      :else (move c :to hand))
+    (shuffle you))
+  ; Whenever an equipped creature you control attacks, you may tap target creature defending player controls.
+  (triggered (attacks x (and creature equipped (controlled-by you)))
+    (target t (permanents (and creature (controlled-by (defending-player x)))))
+    (may :by you (tap t))))

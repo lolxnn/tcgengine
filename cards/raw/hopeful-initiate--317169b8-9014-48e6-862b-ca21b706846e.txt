@@ -1,0 +1,10 @@
+name: Hopeful Initiate
+oracle_id: 317169b8-9014-48e6-862b-ca21b706846e
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Warlock
+power/toughness: 1/2
+oracle_text:
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  {2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.
+keywords: Training

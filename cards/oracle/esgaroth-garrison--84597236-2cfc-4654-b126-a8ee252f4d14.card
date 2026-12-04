@@ -1,0 +1,10 @@
+(card "Esgaroth Garrison"
+  (oracle-id "84597236-2cfc-4654-b126-a8ee252f4d14")
+  (cost {4}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 0 5)
+  ; Esgaroth Garrison's power is equal to the number of creatures you control.
+  (static (affect this (cda-pt (count (permanents (and creature (controlled-by you)))) 5)))
+  ; When this creature enters, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  (triggered (enters _ (is this)) (recruit you)))

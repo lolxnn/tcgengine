@@ -1,0 +1,14 @@
+(card "The Chief Warg"
+  (oracle-id "5ebe8de1-aa3d-410d-b43d-1685259c7a97")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes wolf)
+  (pt 3 3)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Ferocious — Whenever you attack while you control a creature with power 4 or greater, you draw a card and lose 1 life.
+  (triggered (one-or-more (attacks _ (controlled-by you)
+        :when (exists (permanents (and creature (controlled-by you) (power >= 4))))))
+    (draw you 1)
+    (lose-life you 1)))

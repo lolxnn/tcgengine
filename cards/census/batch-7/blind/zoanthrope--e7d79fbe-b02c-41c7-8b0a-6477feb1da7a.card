@@ -1,0 +1,15 @@
+(card "Zoanthrope"
+  (oracle-id "e7d79fbe-b02c-41c7-8b0a-6477feb1da7a")
+  (cost {X}{U}{R})
+  (types creature)
+  (subtypes tyranid)
+  (pt 0 0)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; Warp Blast — When this creature enters, it deals X damage to any target.
+  (triggered (enters _ (is this))
+    (target t any-target)
+    (damage this x t)))

@@ -1,0 +1,12 @@
+(card "The Mountain-king's Return"
+  (oracle-id "32ad5b3e-92c0-45be-b2e4-6f1794552f36")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  (chapter 1 (recruit you))
+  ; II — Return target creature card with mana value 3 or less from your graveyard to the battlefield.
+  (chapter 2 (target c (cards-in you graveyard (and creature (mana-value <= 3))))
+    (move c :to battlefield))
+  ; III — Put a +1/+1 counter on up to one target creature.
+  (chapter 3 (target t creature-permanent :up-to 1) (for-each u t (put-counters u +1/+1 1))))

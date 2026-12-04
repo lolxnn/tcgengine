@@ -1,0 +1,19 @@
+(card "Summoner's Grimoire"
+  (oracle-id "d4453b3e-733e-4038-81da-135a6a03079c")
+  (cost {3}{G})
+  (types artifact)
+  (subtypes book equipment)
+  ; Job select
+  (keyword job-select)
+  ; Equipped creature is a Shaman in addition to its other types and has "Whenever this creature attacks, you may put a creature card from your hand onto the battlefield. If that card is an enchantment card, it enters tapped and attacking."
+  (static
+    (affect (enchanted)
+      (add-subtypes shaman)
+      (add-ability (triggered (attacks _ (is this))
+          (choose c (cards-in you hand creature) :by you :up-to 1)
+          (move (objects hand (and (is c) enchantment)) :to battlefield :tapped :attacking)
+          (move (objects hand (and (is c) (not enchantment))) :to battlefield)))))
+  ; Abraxas — Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

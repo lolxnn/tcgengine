@@ -1,0 +1,10 @@
+name: Bard's Bow
+oracle_id: 4aceb786-960d-4719-9de8-79dffd491a51
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +2/+2, has reach, and is a Bard in addition to its other types.
+  Perseus's Bow — Equip {6} ({6}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Job select, Equip

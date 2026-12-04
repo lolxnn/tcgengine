@@ -1,0 +1,12 @@
+(card "Silumgar Butcher"
+  (oracle-id "77216efa-4f34-4534-9df3-918f0b888ce1")
+  (cost {4}{B})
+  (types creature)
+  (subtypes zombie djinn)
+  (pt 3 3)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, target creature gets -3/-3 until end of turn.
+  (triggered (performs _ (is this) :action exploit)
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt -3 -3)))))

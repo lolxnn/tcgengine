@@ -1,0 +1,11 @@
+(card "Dig Up the Body"
+  (oracle-id "144e3d90-8ed8-4c21-941d-fc59cec042a2")
+  (cost {2}{B})
+  (types instant)
+  ; Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell.)
+  (keyword casualty 1)
+  ; Mill two cards, then you may return a creature card from your graveyard to your hand. (To mill a card, put the top card of your library into your graveyard.)
+  (spell
+    (mill you 2)
+    (choose c (cards-in you graveyard creature) :by you :up-to 1)
+    (move c :to hand)))

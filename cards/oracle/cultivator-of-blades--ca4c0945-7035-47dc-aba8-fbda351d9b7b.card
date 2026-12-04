@@ -1,0 +1,14 @@
+(card "Cultivator of Blades"
+  (oracle-id "ca4c0945-7035-47dc-aba8-fbda351d9b7b")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes elf artificer)
+  (pt 1 1)
+  ; Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)
+  (keyword fabricate 2)
+  ; Whenever this creature attacks, you may have other attacking creatures get +X/+X until end of turn, where X is this creature's power.
+  (triggered (attacks _ (is this))
+    (may :by you
+      (let n (power this))
+      (if (> n 0)
+        (effect :end-of-turn (affect (permanents (and creature attacking other)) (modify-pt n n)))))))

@@ -1,0 +1,10 @@
+name: Monk's Fist
+oracle_id: 1b524149-340e-4f94-9520-6a5258fabb00
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature gets +1/+0 and is a Monk in addition to its other types.
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Job select, Equip

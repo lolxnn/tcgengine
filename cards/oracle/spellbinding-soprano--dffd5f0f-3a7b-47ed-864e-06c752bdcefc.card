@@ -1,0 +1,11 @@
+(card "Spellbinding Soprano"
+  (oracle-id "dffd5f0f-3a7b-47ed-864e-06c752bdcefc")
+  (cost {1}{R})
+  (types creature)
+  (subtypes human bard)
+  (pt 2 2)
+  ; Whenever this creature attacks, instant and sorcery spells you cast this turn cost {1} less to cast.
+  (triggered (attacks _ (is this))
+    (effect :end-of-turn (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1)))
+  ; Encore {3}{R} ({3}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {3}{R}))

@@ -1,0 +1,12 @@
+(card "Cytospawn Shambler"
+  (oracle-id "514c6831-63ac-4fc0-8950-526813591710")
+  (cost {6}{G})
+  (types creature)
+  (subtypes elemental mutant)
+  (pt 0 0)
+  ; Graft 6 (This creature enters with six +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 6)
+  ; {G}: Target creature with a +1/+1 counter on it gains trample until end of turn.
+  (activated (cost {G})
+    (target t (permanents (and creature (counters +1/+1 >= 1))))
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))))

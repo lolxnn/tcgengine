@@ -1,0 +1,10 @@
+(card "Stone Haven Outfitter"
+  (oracle-id "8e646a6b-77ba-4f7d-8ee9-b0b084453f77")
+  (cost {1}{W})
+  (types creature)
+  (subtypes kor artificer ally)
+  (pt 2 2)
+  ; Equipped creatures you control get +1/+1.
+  (static (affect (permanents (and creature equipped (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever an equipped creature you control dies, draw a card.
+  (triggered (dies _ (and creature equipped (controlled-by you))) (draw you 1)))

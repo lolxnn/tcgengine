@@ -1,0 +1,5 @@
+name: Arcbound Condor
+oracle_id: d484be42-5dd4-49e0-afcd-2d3c1a2c3037
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): If this creature gets enough -1/-1 counters put on it to cause it to go to the graveyard, modular will put a number of +1/+1 counters on the target artifact creature equal to the number of +1/+1 counters on this creature before it left the battlefield.

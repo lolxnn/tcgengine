@@ -1,0 +1,10 @@
+(card "Brazen Blademaster"
+  (oracle-id "43c92618-0aae-41f8-aa39-393e5d6b5ff7")
+  (cost {2}{R})
+  (types creature)
+  (subtypes orc pirate)
+  (pt 2 3)
+  ; Whenever this creature attacks while you control two or more artifacts, it gets +2/+1 until end of turn.
+  (triggered (attacks _ (is this)
+      :when (>= (count (permanents (and artifact (controlled-by you)))) 2))
+    (effect :end-of-turn (affect this (modify-pt 2 1)))))

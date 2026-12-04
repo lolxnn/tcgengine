@@ -1,0 +1,10 @@
+name: Sinkhole Surveyor
+oracle_id: 83a47724-b8d1-4884-9442-b62aa1510dc3
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Bird Scout
+power/toughness: 1/3
+oracle_text:
+  Flying
+  Whenever this creature attacks, you lose 1 life and this creature endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit creature token.)
+keywords: Endure, Flying

@@ -1,0 +1,12 @@
+(card "Mer-Ek Nightblade"
+  (oracle-id "56a8554c-d427-44ca-a01d-9e12c89acd1e")
+  (cost {3}{B})
+  (types creature)
+  (subtypes orc assassin)
+  (pt 2 3)
+  ; Outlast {B} ({B}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {B})
+  ; Each creature you control with a +1/+1 counter on it has deathtouch.
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword deathtouch)))))

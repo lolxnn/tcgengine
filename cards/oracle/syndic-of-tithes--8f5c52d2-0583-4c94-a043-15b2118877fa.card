@@ -1,0 +1,8 @@
+(card "Syndic of Tithes"
+  (oracle-id "8f5c52d2-0583-4c94-a043-15b2118877fa")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  (keyword extort))

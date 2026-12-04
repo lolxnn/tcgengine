@@ -1,0 +1,10 @@
+name: Renegade Krasis
+oracle_id: 7b7e622c-815a-44a0-88ff-62bbe8dd5582
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Creature — Beast Mutant
+power/toughness: 3/2
+oracle_text:
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  Whenever this creature evolves, put a +1/+1 counter on each other creature you control with a +1/+1 counter on it.
+keywords: Evolve

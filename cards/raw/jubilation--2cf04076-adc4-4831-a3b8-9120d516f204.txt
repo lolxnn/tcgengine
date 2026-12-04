@@ -1,0 +1,10 @@
+name: Jubilation
+oracle_id: 2cf04076-adc4-4831-a3b8-9120d516f204
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Elemental Incarnation
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, creatures you control get +2/+2 and gain trample until end of turn.
+  Encore {7}{G}{G} ({7}{G}{G}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

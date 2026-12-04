@@ -1,0 +1,13 @@
+(card "Warrior's Sword"
+  (oracle-id "a339961e-3555-467f-a4f8-c5eaac7e7ed1")
+  (cost {3}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +3/+2 and is a Warrior in addition to its other types.
+  (static (affect (enchanted) (modify-pt 3 2) (add-subtypes warrior)))
+  ; Equip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {5}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

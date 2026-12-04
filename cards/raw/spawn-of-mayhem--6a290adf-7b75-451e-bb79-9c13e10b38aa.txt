@@ -1,0 +1,11 @@
+name: Spawn of Mayhem
+oracle_id: 6a290adf-7b75-451e-bb79-9c13e10b38aa
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Demon
+power/toughness: 4/4
+oracle_text:
+  Spectacle {1}{B}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  Flying, trample
+  At the beginning of your upkeep, this creature deals 1 damage to each player. Then if you have 10 or less life, put a +1/+1 counter on this creature.
+keywords: Flying, Spectacle, Trample

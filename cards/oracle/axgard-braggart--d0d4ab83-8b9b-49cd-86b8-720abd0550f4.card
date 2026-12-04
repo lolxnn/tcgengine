@@ -1,0 +1,11 @@
+(card "Axgard Braggart"
+  (oracle-id "d0d4ab83-8b9b-49cd-86b8-720abd0550f4")
+  (cost {3}{W})
+  (types creature)
+  (subtypes dwarf warrior)
+  (pt 3 3)
+  ; Boast — {1}{W}: Untap this creature. Put a +1/+1 counter on it. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}{W}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (untap this)
+    (put-counters this +1/+1 1)))

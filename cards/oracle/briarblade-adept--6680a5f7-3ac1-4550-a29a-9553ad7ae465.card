@@ -1,0 +1,12 @@
+(card "Briarblade Adept"
+  (oracle-id "6680a5f7-3ac1-4550-a29a-9553ad7ae465")
+  (cost {4}{B})
+  (types creature)
+  (subtypes elf assassin)
+  (pt 3 4)
+  ; Whenever this creature attacks, target creature an opponent controls gets -1/-1 until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (modify-pt -1 -1))))
+  ; Encore {3}{B} ({3}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {3}{B}))

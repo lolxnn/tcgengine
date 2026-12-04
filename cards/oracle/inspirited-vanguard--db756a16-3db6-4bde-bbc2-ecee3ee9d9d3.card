@@ -1,0 +1,9 @@
+(card "Inspirited Vanguard"
+  (oracle-id "db756a16-3db6-4bde-bbc2-ecee3ee9d9d3")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; Whenever this creature enters or attacks, it endures 2. (Put two +1/+1 counters on it or create a 2/2 white Spirit creature token.)
+  (triggered (enters _ (is this)) (endure this 2))
+  (triggered (attacks _ (is this)) (endure this 2)))

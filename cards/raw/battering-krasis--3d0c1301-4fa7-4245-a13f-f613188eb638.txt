@@ -1,0 +1,10 @@
+name: Battering Krasis
+oracle_id: 3d0c1301-4fa7-4245-a13f-f613188eb638
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Shark Beast
+power/toughness: 2/1
+oracle_text:
+  Trample
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+keywords: Evolve, Trample

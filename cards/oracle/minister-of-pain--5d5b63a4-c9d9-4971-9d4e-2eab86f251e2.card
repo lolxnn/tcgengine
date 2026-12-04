@@ -1,0 +1,12 @@
+(card "Minister of Pain"
+  (oracle-id "5d5b63a4-c9d9-4971-9d4e-2eab86f251e2")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human shaman)
+  (pt 2 3)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, creatures your opponents control get -1/-1 until end of turn.
+  (triggered (performs _ (is this) :action exploit)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by (opponents)))) (modify-pt -1 -1)))))

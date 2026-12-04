@@ -1,0 +1,9 @@
+name: Shoulder to Shoulder
+oracle_id: 4ffa7cc8-4774-430d-b898-5bd26366e124
+layout: normal
+mana_cost: {2}{W}
+type_line: Sorcery
+oracle_text:
+  Support 2. (Put a +1/+1 counter on each of up to two target creatures.)
+  Draw a card.
+keywords: Support

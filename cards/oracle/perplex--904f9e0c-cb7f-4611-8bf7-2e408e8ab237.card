@@ -1,0 +1,12 @@
+(card "Perplex"
+  (oracle-id "904f9e0c-cb7f-4611-8bf7-2e408e8ab237")
+  (cost {1}{U}{B})
+  (types instant)
+  ; Counter target spell unless its controller discards their hand.
+  (spell
+    (target s (spells))
+    (let p (controller-of s))
+    (as did (may :by p (discard (cards-in p hand))))
+    (if (not did) (counter s)))
+  ; Transmute {1}{U}{B} ({1}{U}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{B}))

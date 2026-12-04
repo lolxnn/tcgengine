@@ -1,0 +1,5 @@
+name: The Mountain-king's Return
+oracle_id: 32ad5b3e-92c0-45be-b2e4-6f1794552f36
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Once a spell or ability that causes you to recruit begins to resolve, no player may take any other actions until it's done. Any responses made to the spell or ability must be made before you draw, discard, and potentially create a token.

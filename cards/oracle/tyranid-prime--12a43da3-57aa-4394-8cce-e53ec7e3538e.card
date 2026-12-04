@@ -1,0 +1,11 @@
+(card "Tyranid Prime"
+  (oracle-id "12a43da3-57aa-4394-8cce-e53ec7e3538e")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes tyranid)
+  (pt 0 4)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve)
+  ; Synapse Creature — Other creatures you control have evolve.
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword evolve)))))

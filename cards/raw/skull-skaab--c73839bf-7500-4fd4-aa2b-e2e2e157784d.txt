@@ -1,0 +1,10 @@
+name: Skull Skaab
+oracle_id: c73839bf-7500-4fd4-aa2b-e2e2e157784d
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  Whenever a creature you control exploits a nontoken creature, create a 2/2 black Zombie creature token.
+keywords: Exploit

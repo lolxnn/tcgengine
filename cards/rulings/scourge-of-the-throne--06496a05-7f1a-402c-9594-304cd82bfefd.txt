@@ -1,0 +1,9 @@
+name: Scourge of the Throne
+oracle_id: 06496a05-7f1a-402c-9594-304cd82bfefd
+source: Scryfall rulings API
+
+- 2014-05-29 (wotc): In a Two-Headed Giant game, dethrone will trigger if the creature attacks either player on the team with the most life or tied for the most life.
+- 2014-05-29 (wotc): Once dethrone triggers, it doesn't matter what happens to the players' life totals before the ability resolves. You'll put a +1/+1 counter on the creature even if the defending player doesn't have the most life as the ability resolves.
+- 2014-05-29 (wotc): Scourge of the Throne's ability has an intervening "if" clause. It must be attacking the player with the most life or tied with the most life both when it's declared as an attacker and as it starts to resolve for it to have any effect. If, at either time, the player isn't the one with the most life or tied for the most life, the ability will have no effect. Notably, this is different than how dethrone works. (Dethrone checks only once to see if the ability triggers.)
+- 2014-05-29 (wotc): The +1/+1 counter is put on the creature before blockers are declared.
+- 2023-07-28 (wotc): Dethrone doesn't trigger if the creature attacks a planeswalker, even if its controller has the most life. The same is true if the creature attacks a battle, even if its protector has the most life.

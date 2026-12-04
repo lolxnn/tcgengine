@@ -1,0 +1,9 @@
+(card "City on Fire"
+  (oracle-id "41eec4e8-92d3-4f98-9346-3a3e3cc602ce")
+  (cost {5}{R}{R}{R})
+  (types enchantment)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; If a source you control would deal damage to a permanent or player, it deals triple that damage instead.
+  (static
+    (replace (dealt-damage :source (_ (controlled-by you)) :amount n) (modify (amount (* 3 n))))))

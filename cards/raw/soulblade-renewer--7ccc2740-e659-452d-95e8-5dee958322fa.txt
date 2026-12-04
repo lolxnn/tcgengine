@@ -1,0 +1,10 @@
+name: Soulblade Renewer
+oracle_id: 7ccc2740-e659-452d-95e8-5dee958322fa
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  Partner with Soulblade Corrupter (When this creature enters, target player may put Soulblade Corrupter into their hand from their library, then shuffle.)
+  When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+keywords: Support, Partner with, Partner

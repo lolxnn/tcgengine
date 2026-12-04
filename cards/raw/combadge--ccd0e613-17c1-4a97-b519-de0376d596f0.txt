@@ -1,0 +1,10 @@
+name: Combadge
+oracle_id: ccd0e613-17c1-4a97-b519-de0376d596f0
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Communicator Equipment
+oracle_text:
+  When you cast this spell, copy it. (The copy becomes a token.)
+  Equipped creature has "Whenever this creature attacks while you control another creature with a Communicator attached to it, this creature can't be blocked this turn."
+  Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

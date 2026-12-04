@@ -1,0 +1,10 @@
+name: Broodlord
+oracle_id: e3a73311-25f7-4bd7-af1d-ab7b83ad01f2
+layout: normal
+mana_cost: {X}{3}{G}
+type_line: Creature — Tyranid
+power/toughness: 3/3
+oracle_text:
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  Brood Telepathy — When this creature enters, distribute X +1/+1 counters among any number of other target creatures you control.
+keywords: Ravenous, Brood Telepathy

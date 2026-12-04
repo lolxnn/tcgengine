@@ -1,0 +1,10 @@
+name: Marchesa's Smuggler
+oracle_id: c3e11b61-896e-4a6b-9b33-286313d4a5e2
+layout: normal
+mana_cost: {U}{R}
+type_line: Creature — Human Rogue
+power/toughness: 1/1
+oracle_text:
+  Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  {1}{U}{R}: Target creature you control gains haste until end of turn and can't be blocked this turn.
+keywords: Dethrone

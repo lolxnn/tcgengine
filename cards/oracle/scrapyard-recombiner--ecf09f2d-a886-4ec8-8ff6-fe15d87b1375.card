@@ -1,0 +1,14 @@
+(card "Scrapyard Recombiner"
+  (oracle-id "ecf09f2d-a886-4ec8-8ff6-fe15d87b1375")
+  (cost {3})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 0)
+  ; Modular 2 (This creature enters with two +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 2)
+  ; {T}, Sacrifice an artifact: Search your library for a Construct card, reveal it, put it into your hand, then shuffle.
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you)))))
+    (search c you library (subtype construct) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

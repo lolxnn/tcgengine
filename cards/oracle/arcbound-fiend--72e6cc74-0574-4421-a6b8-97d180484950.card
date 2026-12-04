@@ -1,0 +1,14 @@
+(card "Arcbound Fiend"
+  (oracle-id "72e6cc74-0574-4421-a6b8-97d180484950")
+  (cost {6})
+  (types artifact creature)
+  (subtypes horror)
+  (pt 0 0)
+  ; Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)
+  (keyword fear)
+  ; At the beginning of your upkeep, you may move a +1/+1 counter from target creature onto this creature.
+  (triggered (step-begins upkeep :of you)
+    (target t creature-permanent)
+    (may :by you (move-counters t this 1 :kind +1/+1)))
+  ; Modular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 3))

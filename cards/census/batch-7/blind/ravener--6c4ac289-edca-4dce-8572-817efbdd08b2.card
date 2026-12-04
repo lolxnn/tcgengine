@@ -1,0 +1,15 @@
+(card "Ravener"
+  (oracle-id "6c4ac289-edca-4dce-8572-817efbdd08b2")
+  (cost {X}{G}{U})
+  (types creature)
+  (subtypes tyranid)
+  (pt 0 0)
+  ; Flash
+  (keyword flash)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; When this creature enters, target creature attacks target opponent this turn if able.
+  (triggered (enters _ (is this))
+    (target t creature-permanent)
+    (target p (opponents))
+    (effect :end-of-turn (affect t (must-attack p)))))

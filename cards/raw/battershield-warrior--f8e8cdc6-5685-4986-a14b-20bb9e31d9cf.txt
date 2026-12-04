@@ -1,0 +1,9 @@
+name: Battershield Warrior
+oracle_id: f8e8cdc6-5685-4986-a14b-20bb9e31d9cf
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Boast — {1}{W}: Creatures you control get +1/+1 until end of turn. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

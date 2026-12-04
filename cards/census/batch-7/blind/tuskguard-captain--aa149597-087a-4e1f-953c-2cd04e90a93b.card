@@ -1,0 +1,12 @@
+(card "Tuskguard Captain"
+  (oracle-id "aa149597-087a-4e1f-953c-2cd04e90a93b")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 3)
+  ; Outlast {G} ({G}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  (keyword outlast {G})
+  ; Each creature you control with a +1/+1 counter on it has trample.
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (keyword trample)))))

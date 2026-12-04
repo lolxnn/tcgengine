@@ -1,0 +1,33 @@
+(card "Halvar, God of Battle"
+  (oracle-id "acfc3e07-757f-4ccf-a65e-bee07ce87f40")
+  (layout modal-dfc)
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 4 4)
+  ; Creatures you control that are enchanted or equipped have double strike.
+  ; (The Aura or Equipment needn't be yours: ruling.)
+  (static
+    (affect (permanents (and creature (controlled-by you) (or enchanted equipped)))
+      (add-ability (keyword double-strike))))
+  ; At the beginning of each combat, you may attach target Aura or Equipment attached to a creature you control to target creature you control.
+  (triggered (step-begins beginning-of-combat)
+    (target a
+      (permanents (and (or (subtype aura) (subtype equipment))
+          (attached-to (permanents (and creature (controlled-by you)))))))
+    (target c (permanents (and creature (controlled-by you))))
+    (may :by you (attach a c)))
+  (back-face "Sword of the Realms"
+    (cost {1}{W})
+    (supertypes legendary)
+    (types artifact)
+    (subtypes equipment)
+    ; Equipped creature gets +2/+0 and has vigilance.
+    (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword vigilance))))
+    ; Whenever equipped creature dies, return it to its owner's hand.
+    (triggered (dies d (and creature (is (enchanted)))) (move (new-object d) :to hand))
+    ; Equip {1}{W}
+    (activated (cost {1}{W}) :sorcery
+      (target t (permanents (and creature (controlled-by you))))
+      (attach this t))))

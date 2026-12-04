@@ -1,0 +1,10 @@
+name: Elusive Krasis
+oracle_id: b876101b-7b18-48d7-9c8c-aaa6b1b5c199
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Creature — Fish Mutant
+power/toughness: 0/4
+oracle_text:
+  This creature can't be blocked.
+  Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+keywords: Evolve

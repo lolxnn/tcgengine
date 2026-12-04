@@ -1,0 +1,8 @@
+name: Dread Wight
+oracle_id: f9078d79-3250-44e8-aba1-ab52e0ba4425
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 3/4
+oracle_text:
+  At end of combat, put a paralyzation counter on each creature blocking or blocked by this creature and tap those creatures. Each of those creatures doesn't untap during its controller's untap step for as long as it has a paralyzation counter on it. Each of those creatures gains "{4}: Remove a paralyzation counter from this creature."

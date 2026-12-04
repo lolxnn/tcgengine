@@ -1,0 +1,22 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 84152224+, kernel 84152224, lang 529d054b9e1b6e59
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+amber-gristle-o-maul--d1435f7b-a694-4c7f-a0f2-34c4c646e04b	2026-12-04	84152224+	84152224	529d054b9e1b6e59	30f8580fc0ebafc7	gate	pass	-	-	-	-	-
+arcbound-overseer--d57eb294-9707-4f93-82ad-b22d5f68c6c9	2026-12-04	84152224+	84152224	529d054b9e1b6e59	6ebe4fa49a327101	gate	pass	-	-	-	-	-
+arcbound-tracker--ff86f385-dc3e-4bfe-83e7-9229afab4aa9	2026-12-04	84152224+	84152224	529d054b9e1b6e59	24000181508c6b4e	gate	pass	-	-	-	-	-
+arcbound-wanderer--03436524-197a-4941-a2a1-c7c4b71c4709	2026-12-04	84152224+	84152224	529d054b9e1b6e59	0451809d2f4a4266	gate	pass	-	-	-	-	-
+blitzball-stadium--a4b66fb3-16ea-4bf1-bce3-6df872e8883b	2026-12-04	84152224+	84152224	529d054b9e1b6e59	b89512ca5a0ef32f	gate	pass	-	-	-	-	-
+brainspoil--dd464a76-5f96-4e21-b7c6-4a476e7f9ce6	2026-12-04	84152224+	84152224	529d054b9e1b6e59	e92199225d7d2aec	gate	pass	-	-	-	-	-
+divergent-transformations--f08e835a-7827-4fdc-8dcf-ae74507da052	2026-12-04	84152224+	84152224	529d054b9e1b6e59	85e11377f54016c9	gate	pass	-	-	-	-	-
+eumidian-wastewaker--72a570a2-0a22-4680-ac88-a1724faf17de	2026-12-04	84152224+	84152224	529d054b9e1b6e59	b8560249592525b7	gate	pass	-	-	-	-	-
+genesis-storm--80e72437-0c17-44c0-b0a7-eab075a64569	2026-12-04	84152224+	84152224	529d054b9e1b6e59	ad202c2e0b787560	gate	pass	-	-	-	-	-
+gomazoa--0c82ae16-f995-4ac3-adb4-a5cc93a6e6f2	2026-12-04	84152224+	84152224	529d054b9e1b6e59	7017c332e9ae2384	gate	pass	-	-	-	-	-
+halvar-god-of-battle-sword-of-the-realms--acfc3e07-757f-4ccf-a65e-bee07ce87f40	2026-12-04	84152224+	84152224	529d054b9e1b6e59	43c8735383d09668	gate	pass	-	-	-	-	-
+hatut-zeraze-strike-force--92ac307e-6531-4465-8870-07988458f5d4	2026-12-04	84152224+	84152224	529d054b9e1b6e59	c156f8ed021b74d3	gate	pass	-	-	-	-	-
+imps-taunt--7ebec169-d941-460e-9e3c-ba54b5066b05	2026-12-04	84152224+	84152224	529d054b9e1b6e59	8fe2ed4d68f8dce3	gate	pass	-	-	-	-	-
+muse-seeker--31f3d37f-e613-427f-b34c-cc87611ea078	2026-12-04	84152224+	84152224	529d054b9e1b6e59	2fd4e918a0fe13a2	gate	pass	-	-	-	-	-
+reaper-s-scythe--b0f7c2a9-914a-48c1-871c-6f72946d61d8	2026-12-04	84152224+	84152224	529d054b9e1b6e59	e4d7d5c3f868e44c	gate	pass	-	-	-	-	-
+tester-of-the-tangential--a30a2b96-4a8c-4d18-b276-5005b8aff7ed	2026-12-04	84152224+	84152224	529d054b9e1b6e59	a2a047c1d23aab62	gate	pass	-	-	-	-	-
+thanos-the-mad-titan--090d815b-b2c8-48cd-a0b3-dc662d5352ac	2026-12-04	84152224+	84152224	529d054b9e1b6e59	13ef5f9eae9381a2	gate	pass	-	-	-	-	-
+the-wretched--27af77e5-6680-43d3-9202-40be9b5d14a0	2026-12-04	84152224+	84152224	529d054b9e1b6e59	be6e7dce8f3d9612	gate	pass	-	-	-	-	-
+vortex-elemental--4acb586c-dd87-452c-b3d8-728a4396aae6	2026-12-04	84152224+	84152224	529d054b9e1b6e59	1133bcd1c2bc453c	gate	pass	-	-	-	-	-

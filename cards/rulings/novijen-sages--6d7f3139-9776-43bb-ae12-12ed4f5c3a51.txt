@@ -1,0 +1,5 @@
+name: Novijen Sages
+oracle_id: 6d7f3139-9776-43bb-ae12-12ed4f5c3a51
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): To activate the activated ability, either remove two +1/+1 counters from a single creature you control or remove one +1/+1 counter from each of two different creatures you control.

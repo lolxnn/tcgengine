@@ -1,0 +1,8 @@
+(card "Visionary Augmenter"
+  (oracle-id "1782bfd7-7d8f-4ed2-9d45-ba9adb41e996")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes dwarf artificer)
+  (pt 2 1)
+  ; Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)
+  (keyword fabricate 2))

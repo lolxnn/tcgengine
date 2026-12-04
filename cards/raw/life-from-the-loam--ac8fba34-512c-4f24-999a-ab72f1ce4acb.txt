@@ -1,0 +1,9 @@
+name: Life from the Loam
+oracle_id: ac8fba34-512c-4f24-999a-ab72f1ce4acb
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Return up to three target land cards from your graveyard to your hand.
+  Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)
+keywords: Dredge, Mill

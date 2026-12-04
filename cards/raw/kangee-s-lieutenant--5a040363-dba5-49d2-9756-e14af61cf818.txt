@@ -1,0 +1,11 @@
+name: Kangee's Lieutenant
+oracle_id: 5a040363-dba5-49d2-9756-e14af61cf818
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Bird Soldier
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Whenever this creature attacks, attacking creatures with flying get +1/+1 until end of turn.
+  Encore {5}{W} ({5}{W}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Flying, Encore

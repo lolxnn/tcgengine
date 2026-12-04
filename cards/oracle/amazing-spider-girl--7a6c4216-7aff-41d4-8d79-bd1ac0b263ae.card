@@ -1,0 +1,12 @@
+(card "Amazing Spider-Girl"
+  (oracle-id "7a6c4216-7aff-41d4-8d79-bd1ac0b263ae")
+  (cost {3}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 5 4)
+  ; Web-slinging {2}{W} (You may cast this spell for {2}{W} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {2}{W})
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance))

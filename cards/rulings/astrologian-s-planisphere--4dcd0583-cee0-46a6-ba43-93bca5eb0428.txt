@@ -1,0 +1,9 @@
+name: Astrologian's Planisphere
+oracle_id: 4dcd0583-cee0-46a6-ba43-93bca5eb0428
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Astrologian's Planisphere doesn't need to have been attached to a creature you control when the first or second card is drawn for the granted ability to trigger. As long as a creature you control has the granted ability when you draw your third card in a turn, that ability will trigger.
+- 2025-06-06 (wotc): If the Hero token is destroyed, the Equipment stays on the battlefield.
+- 2025-06-06 (wotc): If the job select ability causes two Hero tokens to be created (due to an effect such as that of Doubling Season), the Equipment becomes attached to only one of them.
+- 2025-06-06 (wotc): The Hero token enters as a 1/1 creature, then the Equipment becomes attached to it. Abilities that trigger when a creature enters the battlefield see that a 1/1 creature entered the battlefield.
+- 2025-06-06 (wotc): You may pay the Equipment's equip cost as normal to move it from the Hero token to another creature you control.

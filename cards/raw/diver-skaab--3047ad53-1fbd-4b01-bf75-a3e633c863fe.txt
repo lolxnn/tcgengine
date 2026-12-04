@@ -1,0 +1,10 @@
+name: Diver Skaab
+oracle_id: 3047ad53-1fbd-4b01-bf75-a3e633c863fe
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Zombie
+power/toughness: 3/5
+oracle_text:
+  Exploit (When this creature enters, you may sacrifice a creature.)
+  When this creature exploits a creature, target creature's owner puts it on their choice of the top or bottom of their library.
+keywords: Exploit

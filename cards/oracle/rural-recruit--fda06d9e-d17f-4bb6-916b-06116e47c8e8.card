@@ -1,0 +1,11 @@
+(card "Rural Recruit"
+  (oracle-id "fda06d9e-d17f-4bb6-916b-06116e47c8e8")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human peasant)
+  (pt 1 1)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training)
+  ; When this creature enters, create a 3/1 green Boar creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Boar" (types creature) (subtypes boar) (colors green) (pt 3 1)))))

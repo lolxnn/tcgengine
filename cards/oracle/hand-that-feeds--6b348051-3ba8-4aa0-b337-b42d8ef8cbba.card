@@ -1,0 +1,9 @@
+(card "Hand That Feeds"
+  (oracle-id "6b348051-3ba8-4aa0-b337-b42d8ef8cbba")
+  (cost {1}{R})
+  (types creature)
+  (subtypes mutant)
+  (pt 2 2)
+  ; Delirium — Whenever this creature attacks while there are four or more card types among cards in your graveyard, it gets +2/+0 and gains menace until end of turn. (It can't be blocked except by two or more creatures.)
+  (triggered (attacks _ (is this) :when (>= (card-types-among (cards-in you graveyard)) 4))
+    (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword menace))))))

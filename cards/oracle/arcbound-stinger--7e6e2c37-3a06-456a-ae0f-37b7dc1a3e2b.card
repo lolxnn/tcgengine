@@ -1,0 +1,10 @@
+(card "Arcbound Stinger"
+  (oracle-id "7e6e2c37-3a06-456a-ae0f-37b7dc1a3e2b")
+  (cost {2})
+  (types artifact creature)
+  (subtypes insect)
+  (pt 0 0)
+  ; Flying
+  (keyword flying)
+  ; Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 1))

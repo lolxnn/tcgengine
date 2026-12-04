@@ -1,0 +1,11 @@
+(card "Tuskeri Firewalker"
+  (oracle-id "36dda03b-a3c1-4ef4-ae62-da318028a39e")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 3 2)
+  ; Boast — {1}: Exile the top card of your library. You may play that card this turn. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))))

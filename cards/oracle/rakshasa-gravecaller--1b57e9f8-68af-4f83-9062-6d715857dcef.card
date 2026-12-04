@@ -1,0 +1,11 @@
+(card "Rakshasa Gravecaller"
+  (oracle-id "1b57e9f8-68af-4f83-9062-6d715857dcef")
+  (cost {4}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 3 6)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When this creature exploits a creature, create two 2/2 black Zombie creature tokens.
+  (triggered (performs _ (is this) :action exploit)
+    (create-tokens 2 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

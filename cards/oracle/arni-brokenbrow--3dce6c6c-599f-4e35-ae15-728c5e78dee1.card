@@ -1,0 +1,15 @@
+(card "Arni Brokenbrow"
+  (oracle-id "3dce6c6c-599f-4e35-ae15-728c5e78dee1")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human berserker)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; Boast — {1}: You may have Arni's base power become 1 plus the greatest power among other creatures you control until end of turn. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost {1}) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0)
+    (may :by you
+      (let n (+ 1 (max-over c (permanents (and creature other (controlled-by you))) (power c))))
+      (effect :end-of-turn (affect this (set-base-power n))))))

@@ -1,0 +1,11 @@
+name: Preacher of the Schism
+oracle_id: 74947e47-c4ff-4f47-9845-befa7403cbde
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire Cleric
+power/toughness: 2/4
+oracle_text:
+  Deathtouch
+  Whenever this creature attacks the player with the most life or tied for most life, create a 1/1 white Vampire creature token with lifelink.
+  Whenever this creature attacks while you have the most life or are tied for most life, you draw a card and you lose 1 life.
+keywords: Deathtouch

@@ -1,0 +1,10 @@
+name: Tester of the Tangential
+oracle_id: a30a2b96-4a8c-4d18-b276-5005b8aff7ed
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Djinn Wizard
+power/toughness: 1/1
+oracle_text:
+  Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  At the beginning of combat on your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another target creature.
+keywords: Increment

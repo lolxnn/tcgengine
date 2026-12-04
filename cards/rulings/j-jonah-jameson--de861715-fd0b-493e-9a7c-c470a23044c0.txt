@@ -1,0 +1,9 @@
+name: J. Jonah Jameson
+oracle_id: de861715-fd0b-493e-9a7c-c470a23044c0
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): Being suspected isn't a copiable value. If a permanent becomes a copy of a suspected creature, it won't be suspected.
+- 2025-09-19 (wotc): If a creature is already suspected, suspecting it again won't have any effect.
+- 2025-09-19 (wotc): If a suspected creature loses all abilities, it will lose menace and "This creature can't block," but it won't stop being suspected.
+- 2025-09-19 (wotc): Though JJJ suspects only one creature when he enters, there is generally no limit to the number of creatures that can be suspected. Suspecting a new creature doesn't cause other creatures to stop being suspected.
+- 2025-09-19 (wotc): When an effect suspects a creature, it becomes suspected. It gains menace and "This creature can't block" for as long as it's suspected. It stays suspected until it leaves the battlefield or another effect causes it to no longer be suspected.

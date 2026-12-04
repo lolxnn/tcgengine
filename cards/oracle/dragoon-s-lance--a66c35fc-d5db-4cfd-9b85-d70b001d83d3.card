@@ -1,0 +1,15 @@
+(card "Dragoon's Lance"
+  (oracle-id "a66c35fc-d5db-4cfd-9b85-d70b001d83d3")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +1/+0 and is a Knight in addition to its other types.
+  (static (affect (enchanted) (modify-pt 1 0) (add-subtypes knight)))
+  ; During your turn, equipped creature has flying.
+  (static :if (your-turn) (affect (enchanted) (add-ability (keyword flying))))
+  ; Gae Bolg — Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

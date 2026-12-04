@@ -1,0 +1,11 @@
+name: Reaper's Scythe
+oracle_id: b0f7c2a9-914a-48c1-871c-6f72946d61d8
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select
+  At the beginning of your end step, put a soul counter on this Equipment for each player who lost life this turn.
+  Equipped creature gets +1/+1 for each soul counter on this Equipment and is an Assassin in addition to its other types.
+  Death Sickle — Equip {2}
+keywords: Death Sickle, Job select, Equip

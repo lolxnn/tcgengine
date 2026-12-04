@@ -1,0 +1,11 @@
+name: The Mountain-king's Return
+oracle_id: 32ad5b3e-92c0-45be-b2e4-6f1794552f36
+layout: saga
+mana_cost: {2}{W}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+  II — Return target creature card with mana value 3 or less from your graveyard to the battlefield.
+  III — Put a +1/+1 counter on up to one target creature.
+keywords: Recruit

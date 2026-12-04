@@ -1,0 +1,9 @@
+name: Regal Behemoth
+oracle_id: 797c2b1c-c373-4735-b397-f561559c7c61
+source: Scryfall rulings API
+
+- 2016-08-23 (wotc): Abilities that trigger whenever you "become the monarch" trigger only if you aren't already the monarch. For example, if you are already the monarch as Custodi Lich enters the battlefield, its last ability won't trigger.
+- 2016-08-23 (wotc): Being the monarch carries two inherent triggered abilities. "At the beginning of the monarch's end step, that player draws a card" and "Whenever a creature deals combat damage to the monarch, its controller becomes the monarch."
+- 2016-08-23 (wotc): If the triggered ability that causes the monarch to draw a card goes on the stack, and a different player becomes the monarch before that ability resolves, the first player will still draw the card.
+- 2016-08-23 (wotc): Regal Behemoth's last ability is a triggered mana ability. It doesn't use the stack and can't be responded to.
+- 2016-08-23 (wotc): The game starts with no monarch. Once an effect makes one player the monarch, the game will have exactly one monarch from that point forward.

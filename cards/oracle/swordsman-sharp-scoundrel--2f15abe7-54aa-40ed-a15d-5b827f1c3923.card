@@ -1,0 +1,14 @@
+(card "Swordsman, Sharp Scoundrel"
+  (oracle-id "2f15abe7-54aa-40ed-a15d-5b827f1c3923")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human hero villain)
+  (pt 2 2)
+  ; Whenever another Villain you control enters, attach up to one target Equipment you control to target creature you control.
+  (triggered (enters _ (and (subtype villain) other (controlled-by you)))
+    (target e (permanents (and (subtype equipment) (controlled-by you))) :up-to 1)
+    (target c (permanents (and creature (controlled-by you))))
+    (for-each q e (attach q c)))
+  ; Whenever an equipped creature you control attacks, it connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)
+  (triggered (attacks x (and creature equipped (controlled-by you))) (connive x 1)))

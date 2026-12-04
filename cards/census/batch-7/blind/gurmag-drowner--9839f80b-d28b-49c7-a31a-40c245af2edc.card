@@ -1,0 +1,16 @@
+(card "Gurmag Drowner"
+  (oracle-id "9839f80b-d28b-49c7-a31a-40c245af2edc")
+  (cost {3}{U})
+  (types creature)
+  (subtypes snake wizard)
+  (pt 2 4)
+  ; Exploit
+  (keyword exploit)
+  ; When this creature exploits a creature, look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard.
+  (triggered (performs _ (is this) :action exploit)
+    (let top (top-of-library you 4))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (top-of-library you 3))
+    (move rest :to graveyard)))

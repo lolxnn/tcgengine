@@ -1,0 +1,9 @@
+name: Press into Service
+oracle_id: a729a684-9171-4ca9-83ad-1d199afad7bb
+layout: normal
+mana_cost: {4}{R}
+type_line: Sorcery
+oracle_text:
+  Support 2. (Put a +1/+1 counter on each of up to two target creatures.)
+  Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+keywords: Support

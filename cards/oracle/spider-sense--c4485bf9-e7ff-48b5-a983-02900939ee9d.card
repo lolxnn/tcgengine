@@ -1,0 +1,10 @@
+(card "Spider-Sense"
+  (oracle-id "c4485bf9-e7ff-48b5-a983-02900939ee9d")
+  (cost {1}{U})
+  (types instant)
+  ; Web-slinging {U} (You may cast this spell for {U} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {U})
+  ; Counter target instant spell, sorcery spell, or triggered ability.
+  (spell
+    (target s (union (spells (or instant sorcery)) (abilities triggered)))
+    (counter s)))

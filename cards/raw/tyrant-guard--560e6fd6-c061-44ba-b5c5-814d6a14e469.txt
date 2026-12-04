@@ -1,0 +1,10 @@
+name: Tyrant Guard
+oracle_id: 560e6fd6-c061-44ba-b5c5-814d6a14e469
+layout: normal
+mana_cost: {X}{2}{G}
+type_line: Creature — Tyranid
+power/toughness: 3/3
+oracle_text:
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  Shieldwall — Sacrifice this creature: Creatures you control with counters on them gain hexproof and indestructible until end of turn.
+keywords: Ravenous, Shieldwall

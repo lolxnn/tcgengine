@@ -1,0 +1,15 @@
+(card "Gryffwing Cavalry"
+  (oracle-id "8e5e6f1d-4945-4074-a33e-c0e8b6b24a47")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training)
+  ; Whenever this creature attacks, you may pay {1}{W}. If you do, target attacking creature without flying gains flying until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature attacking (not (has flying)))))
+    (as paid (pay (cost {1}{W}) :by you :optional))
+    (if paid (effect :end-of-turn (affect t (add-ability (keyword flying)))))))

@@ -1,0 +1,10 @@
+name: Cytospawn Shambler
+oracle_id: 514c6831-63ac-4fc0-8950-526813591710
+layout: normal
+mana_cost: {6}{G}
+type_line: Creature — Elemental Mutant
+power/toughness: 0/0
+oracle_text:
+  Graft 6 (This creature enters with six +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  {G}: Target creature with a +1/+1 counter on it gains trample until end of turn.
+keywords: Graft

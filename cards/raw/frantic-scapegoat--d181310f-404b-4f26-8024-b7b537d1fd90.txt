@@ -1,0 +1,11 @@
+name: Frantic Scapegoat
+oracle_id: d181310f-404b-4f26-8024-b7b537d1fd90
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goat
+power/toughness: 1/1
+oracle_text:
+  Haste
+  When this creature enters, suspect it. (It has menace and can't block.)
+  Whenever one or more other creatures you control enter, if this creature is suspected, you may suspect one of the other creatures. If you do, this creature is no longer suspected.
+keywords: Suspect, Haste

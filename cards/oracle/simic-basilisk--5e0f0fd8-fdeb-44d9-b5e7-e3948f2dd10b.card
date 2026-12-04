@@ -1,0 +1,15 @@
+(card "Simic Basilisk"
+  (oracle-id "5e0f0fd8-fdeb-44d9-b5e7-e3948f2dd10b")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes basilisk mutant)
+  (pt 0 0)
+  ; Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)
+  (keyword graft 3)
+  ; {1}{G}: Until end of turn, target creature with a +1/+1 counter on it gains "Whenever this creature deals combat damage to a creature, destroy that creature at end of combat."
+  (activated (cost {1}{G})
+    (target t (permanents (and creature (counters +1/+1 >= 1))))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-object (o creature) :combat)
+            (delayed (step-begins end-of-combat) :once (destroy o))))))))

@@ -1,0 +1,9 @@
+name: Axgard Braggart
+oracle_id: d0d4ab83-8b9b-49cd-86b8-720abd0550f4
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Dwarf Warrior
+power/toughness: 3/3
+oracle_text:
+  Boast — {1}{W}: Untap this creature. Put a +1/+1 counter on it. (Activate only if this creature attacked this turn and only once each turn.)
+keywords: Boast

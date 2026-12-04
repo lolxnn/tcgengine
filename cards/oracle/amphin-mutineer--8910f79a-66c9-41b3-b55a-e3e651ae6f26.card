@@ -1,0 +1,21 @@
+(card "Amphin Mutineer"
+  (oracle-id "8910f79a-66c9-41b3-b55a-e3e651ae6f26")
+  (cost {3}{U})
+  (types creature)
+  (subtypes salamander pirate)
+  (pt 3 3)
+  ; When this creature enters, exile up to one target non-Salamander creature. That creature's controller creates a 4/3 blue Salamander Warrior creature token.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and creature (not (subtype salamander)))) :up-to 1)
+    (for-each t ts
+      (let p (controller-of t))
+      (exile t)
+      (create-tokens 1
+        (token "Salamander Warrior"
+          (types creature)
+          (subtypes salamander warrior)
+          (colors blue)
+          (pt 4 3))
+        :under p)))
+  ; Encore {4}{U}{U} ({4}{U}{U}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {4}{U}{U}))

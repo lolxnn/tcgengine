@@ -1,0 +1,10 @@
+name: Patient Instructor
+oracle_id: bddd7e99-ec74-4ca6-9137-155b85695a95
+layout: normal
+mana_cost: {2}{W/U}
+type_line: Creature — Human Citizen
+power/toughness: 2/2
+oracle_text:
+  Vigilance
+  When this creature enters, recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Vigilance, Recruit

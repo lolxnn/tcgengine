@@ -1,0 +1,11 @@
+name: Nelly Borca, Impulsive Accuser
+oracle_id: 7ef5b2b6-86da-4e4a-9456-dcbb878936c4
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Human Detective
+power/toughness: 2/4
+oracle_text:
+  Vigilance
+  Whenever Nelly Borca attacks, suspect target creature. Then goad all suspected creatures. (A suspected creature has menace and can't block.)
+  Whenever one or more creatures an opponent controls deal combat damage to one or more of your opponents, you and the controller of those creatures each draw a card.
+keywords: Goad, Vigilance, Suspect

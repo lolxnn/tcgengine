@@ -1,0 +1,10 @@
+name: Astrologian's Planisphere
+oracle_id: 4dcd0583-cee0-46a6-ba43-93bca5eb0428
+layout: normal
+mana_cost: {1}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  Equipped creature is a Wizard in addition to its other types and has "Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature."
+  Diana — Equip {2}
+keywords: Job select, Diana, Equip

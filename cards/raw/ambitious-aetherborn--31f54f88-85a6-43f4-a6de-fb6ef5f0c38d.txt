@@ -1,0 +1,9 @@
+name: Ambitious Aetherborn
+oracle_id: 31f54f88-85a6-43f4-a6de-fb6ef5f0c38d
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Aetherborn Artificer
+power/toughness: 4/3
+oracle_text:
+  Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+keywords: Fabricate

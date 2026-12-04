@@ -1,0 +1,9 @@
+name: Emberwilde Captain
+oracle_id: 4f4ec0fa-fcaf-4dc2-9c67-ee7881f5f77d
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Djinn Pirate
+power/toughness: 4/2
+oracle_text:
+  When this creature enters, you become the monarch.
+  Whenever an opponent attacks you while you're the monarch, this creature deals damage to that player equal to the number of cards in their hand.

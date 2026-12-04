@@ -1,0 +1,30 @@
+(card "Eumidian Wastewaker"
+  (oracle-id "72a570a2-0a22-4680-ac88-a1724faf17de")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes insect cleric)
+  (pt 4 4)
+  ; Whenever this creature attacks, you and defending player each discard a card or sacrifice a permanent. You draw a card for each land card put into a graveyard this way.
+  ; (Ruling: you choose, then defending player chooses (101.4); a player who can't discard must
+  ; sacrifice. Then the discards and sacrifices happen at once; only land cards that went to a
+  ; graveyard count: not a land token, not a card that is a land only on the battlefield.)
+  (triggered (attacks x (is this))
+    (let dp (defending-player x))
+    (as chosen
+      (for-each p (except (players) (except (opponents) dp))
+        (if (exists (cards-in p hand))
+          (choose s (permanents (controlled-by p)) :by p :up-to 1)
+          (yield s)
+          (if (not (exists s))
+            (choose d (cards-in p hand) :by p :hidden)
+            (yield d))
+          :else (choose s (permanents (controlled-by p)) :by p)
+          (yield s))))
+    (together
+      (sacrifice (permanents (is chosen)))
+      (discard (objects hand (is chosen))))
+    (as lands
+      (for-each c chosen (if (holds (new-object c) (and land (in-zone graveyard))) (yield c))))
+    (draw you (count lands)))
+  ; Encore {6}{B}{B} ({6}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+  (keyword encore {6}{B}{B}))

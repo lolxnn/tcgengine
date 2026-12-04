@@ -1,0 +1,12 @@
+(card "Ravening Warg"
+  (oracle-id "8060d231-7477-441d-b249-8e75aa1d7791")
+  (cost {1}{B})
+  (types creature)
+  (subtypes wolf)
+  (pt 2 2)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Ferocious — Whenever this creature attacks while you control a creature with power 4 or greater, you gain 2 life.
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and creature (controlled-by you) (power >= 4)))))
+    (gain-life you 2)))

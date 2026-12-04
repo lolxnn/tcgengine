@@ -1,0 +1,12 @@
+(card "Arcbound Crusher"
+  (oracle-id "ee496b34-d8e0-482a-a2c2-3122ea376da0")
+  (cost {4})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 0 0)
+  ; Trample
+  (keyword trample)
+  ; Whenever another artifact enters, put a +1/+1 counter on this creature.
+  (triggered (enters _ (and artifact other)) (put-counters this +1/+1 1))
+  ; Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 1))

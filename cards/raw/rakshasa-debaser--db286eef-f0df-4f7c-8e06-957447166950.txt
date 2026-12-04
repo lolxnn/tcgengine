@@ -1,0 +1,10 @@
+name: Rakshasa Debaser
+oracle_id: db286eef-f0df-4f7c-8e06-957447166950
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Whenever this creature attacks, put target creature card from defending player's graveyard onto the battlefield under your control.
+  Encore {6}{B}{B} ({6}{B}{B}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Encore

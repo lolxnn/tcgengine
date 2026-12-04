@@ -1,0 +1,8 @@
+name: Pugnacious Hammerskull
+oracle_id: da989677-3647-46b8-aa56-b2cfb60f7a2a
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Whenever this creature attacks while you don't control another Dinosaur, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)

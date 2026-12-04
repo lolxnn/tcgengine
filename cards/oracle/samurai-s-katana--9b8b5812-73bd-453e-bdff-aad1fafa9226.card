@@ -1,0 +1,18 @@
+(card "Samurai's Katana"
+  (oracle-id "9b8b5812-73bd-453e-bdff-aad1fafa9226")
+  (cost {2}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +2/+2, has trample and haste, and is a Samurai in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (keyword trample))
+      (add-ability (keyword haste))
+      (add-subtypes samurai)))
+  ; Murasame — Equip {5}
+  (activated (cost {5}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

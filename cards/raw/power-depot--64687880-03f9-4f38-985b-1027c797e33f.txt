@@ -1,0 +1,11 @@
+name: Power Depot
+oracle_id: 64687880-03f9-4f38-985b-1027c797e33f
+layout: normal
+mana_cost: 
+type_line: Artifact Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast artifact spells or activate abilities of artifacts.
+  Modular 1
+keywords: Modular

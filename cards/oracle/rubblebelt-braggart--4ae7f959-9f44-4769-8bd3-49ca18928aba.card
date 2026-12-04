@@ -1,0 +1,9 @@
+(card "Rubblebelt Braggart"
+  (oracle-id "4ae7f959-9f44-4769-8bd3-49ca18928aba")
+  (cost {4}{R})
+  (types creature)
+  (subtypes lizard warrior)
+  (pt 5 5)
+  ; Whenever this creature attacks, if it's not suspected, you may suspect it. (A suspected creature has menace and can't block.)
+  (triggered (attacks _ (is this)) :if (holds this (not (designated suspected)))
+    (may :by you (suspect this))))
