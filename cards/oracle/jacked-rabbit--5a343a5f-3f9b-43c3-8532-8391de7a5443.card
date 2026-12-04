@@ -1,0 +1,12 @@
+(card "Jacked Rabbit"
+  (oracle-id "5a343a5f-3f9b-43c3-8532-8391de7a5443")
+  (cost {X}{1}{W})
+  (types creature)
+  (subtypes rabbit warrior)
+  (pt 1 2)
+  ; Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  (keyword ravenous)
+  ; Whenever this creature attacks, create a number of 1/1 white Rabbit creature tokens equal to this creature's power.
+  (triggered (attacks _ (is this))
+    (create-tokens (power this)
+      (token "Rabbit" (types creature) (subtypes rabbit) (colors white) (pt 1 1)))))

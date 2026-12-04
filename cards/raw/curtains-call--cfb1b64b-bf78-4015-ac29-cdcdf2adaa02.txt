@@ -1,0 +1,9 @@
+name: Curtains' Call
+oracle_id: cfb1b64b-bf78-4015-ac29-cdcdf2adaa02
+layout: normal
+mana_cost: {5}{B}
+type_line: Instant
+oracle_text:
+  Undaunted (This spell costs {1} less to cast for each opponent.)
+  Destroy two target creatures.
+keywords: Undaunted

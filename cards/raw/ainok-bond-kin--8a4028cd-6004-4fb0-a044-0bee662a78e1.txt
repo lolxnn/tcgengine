@@ -1,0 +1,10 @@
+name: Ainok Bond-Kin
+oracle_id: 8a4028cd-6004-4fb0-a044-0bee662a78e1
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dog Soldier
+power/toughness: 2/1
+oracle_text:
+  Outlast {1}{W} ({1}{W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)
+  Each creature you control with a +1/+1 counter on it has first strike.
+keywords: Outlast

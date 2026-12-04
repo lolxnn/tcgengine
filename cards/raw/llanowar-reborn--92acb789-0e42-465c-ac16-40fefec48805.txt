@@ -1,0 +1,10 @@
+name: Llanowar Reborn
+oracle_id: 92acb789-0e42-465c-ac16-40fefec48805
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G}.
+  Graft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)
+keywords: Graft

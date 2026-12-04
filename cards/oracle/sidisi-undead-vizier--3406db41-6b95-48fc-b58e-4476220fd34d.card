@@ -1,0 +1,17 @@
+(card "Sidisi, Undead Vizier"
+  (oracle-id "3406db41-6b95-48fc-b58e-4476220fd34d")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie snake)
+  (pt 4 6)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; When Sidisi exploits a creature, you may search your library for a card, put it into your hand, then shuffle.
+  (triggered (performs _ (is this) :action exploit)
+    (may :by you
+      (search-any c you 1)
+      (move c :to hand)
+      (shuffle you))))

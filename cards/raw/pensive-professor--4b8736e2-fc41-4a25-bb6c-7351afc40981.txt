@@ -1,0 +1,10 @@
+name: Pensive Professor
+oracle_id: 4b8736e2-fc41-4a25-bb6c-7351afc40981
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Human Wizard
+power/toughness: 0/2
+oracle_text:
+  Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this creature's power or toughness, put a +1/+1 counter on this creature.)
+  Whenever one or more +1/+1 counters are put on this creature, draw a card.
+keywords: Increment

@@ -231,7 +231,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/signature.rs`** (478 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
-- **`src/compile/signatures.rs`** (577 lines)
+- **`src/compile/signatures.rs`** (604 lines)
 - **`src/compile/verbs.rs`** (766 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
@@ -245,7 +245,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 
 ### tcg-lsp
 
-- **`src/forms.rs`** (576 lines)
+- **`src/forms.rs`** (603 lines)
 - **`src/lib.rs`** (749 lines): A language server for the card language (toolchain step 4, `docs/archive/ROADMAP-to-2026-12-01.md`): `.card` cards and the prelude, `.sx` scenarios.
   - types: `Loc`, `Sentence`, `Index`, `Server`, `Form`, `Named`
   - fns: `position`, `offset`, `range`, `range_json`, `words`, `without_reminder`, `path_of`, `uri_of`, `loc_json`, `at_cursor`, `forms_named`, `named`, `new`, `root`, `set_root`, `fresh_prelude`, `index`, `text`, `diagnostics`, `hover`, `definition`, `references`, `completion`, `document_symbols`, `workspace_symbols`, `handle`

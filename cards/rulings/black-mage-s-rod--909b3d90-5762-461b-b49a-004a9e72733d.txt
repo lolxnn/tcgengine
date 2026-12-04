@@ -1,0 +1,9 @@
+name: Black Mage's Rod
+oracle_id: 909b3d90-5762-461b-b49a-004a9e72733d
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If the Hero token is destroyed, the Equipment stays on the battlefield.
+- 2025-06-06 (wotc): If the job select ability causes two Hero tokens to be created (due to an effect such as that of Doubling Season), the Equipment becomes attached to only one of them.
+- 2025-06-06 (wotc): The Hero token enters as a 1/1 creature, then the Equipment becomes attached to it. Abilities that trigger when a creature enters the battlefield see that a 1/1 creature entered the battlefield.
+- 2025-06-06 (wotc): The granted ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack.
+- 2025-06-06 (wotc): You may pay the Equipment's equip cost as normal to move it from the Hero token to another creature you control.

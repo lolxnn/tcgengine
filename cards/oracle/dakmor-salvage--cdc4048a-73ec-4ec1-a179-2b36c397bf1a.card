@@ -1,0 +1,9 @@
+(card "Dakmor Salvage"
+  (oracle-id "cdc4048a-73ec-4ec1-a179-2b36c397bf1a")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; Dredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)
+  (keyword dredge 2))

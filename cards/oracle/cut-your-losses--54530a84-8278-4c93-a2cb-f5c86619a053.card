@@ -1,0 +1,10 @@
+(card "Cut Your Losses"
+  (oracle-id "54530a84-8278-4c93-a2cb-f5c86619a053")
+  (cost {4}{U}{U})
+  (types sorcery)
+  ; Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  (keyword casualty 2)
+  ; Target player mills half their library, rounded down.
+  (spell
+    (target p (players))
+    (mill p (/ (count (cards-in p library)) 2))))

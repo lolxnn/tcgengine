@@ -1,0 +1,18 @@
+(card "Torens, Fist of the Angels"
+  (oracle-id "2cb96408-9195-4e41-ad9a-f8c74fbad083")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  (keyword training)
+  ; Whenever you cast a creature spell, create a 1/1 green and white Human Soldier creature token with training.
+  (triggered (casts _ creature :by you)
+    (create-tokens 1
+      (token "Human Soldier"
+        (types creature)
+        (subtypes human soldier)
+        (colors green white)
+        (pt 1 1)
+        (keyword training)))))

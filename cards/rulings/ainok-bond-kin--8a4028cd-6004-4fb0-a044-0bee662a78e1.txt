@@ -1,0 +1,6 @@
+name: Ainok Bond-Kin
+oracle_id: 8a4028cd-6004-4fb0-a044-0bee662a78e1
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): Several creatures with outlast also grant an ability to creatures you control with +1/+1 counters on them, including themselves. These counters could come from an outlast ability, but any +1/+1 counter on the creature will count.
+- 2014-09-20 (wotc): The cost to activate a creature's outlast ability includes the tap symbol ({T}). A creature's outlast ability can't be activated unless that creature has been under your control continuously since the beginning of your turn.

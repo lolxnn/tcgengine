@@ -1,0 +1,10 @@
+name: Treasonous Ogre
+oracle_id: 826d4279-1576-4898-a1c2-26fd547fb0d0
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Ogre Shaman
+power/toughness: 2/3
+oracle_text:
+  Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  Pay 3 life: Add {R}.
+keywords: Dethrone

@@ -1,0 +1,9 @@
+name: The Queen of Dale
+oracle_id: a2ec1dd0-86c7-423d-b562-ed95b79bf8f7
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 2/1
+oracle_text:
+  Whenever an opponent casts their first noncreature spell each turn, you recruit. (Draw a card, then discard a card. If you discarded a nonland card, create a 1/1 white Human Soldier creature token.)
+keywords: Recruit

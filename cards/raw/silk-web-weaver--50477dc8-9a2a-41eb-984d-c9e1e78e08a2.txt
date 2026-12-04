@@ -1,0 +1,11 @@
+name: Silk, Web Weaver
+oracle_id: 50477dc8-9a2a-41eb-984d-c9e1e78e08a2
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 3/5
+oracle_text:
+  Web-slinging {1}{G}{W} (You may cast this spell for {1}{G}{W} if you also return a tapped creature you control to its owner's hand.)
+  Whenever you cast a creature spell, create a 1/1 green and white Human Citizen creature token.
+  {3}{G}{W}: Creatures you control get +2/+2 and gain vigilance until end of turn.
+keywords: Web-slinging

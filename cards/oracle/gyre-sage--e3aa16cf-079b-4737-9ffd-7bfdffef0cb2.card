@@ -1,0 +1,10 @@
+(card "Gyre Sage"
+  (oracle-id "e3aa16cf-079b-4737-9ffd-7bfdffef0cb2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 2)
+  ; Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)
+  (keyword evolve)
+  ; {T}: Add {G} for each +1/+1 counter on this creature.
+  (activated (cost (tap)) (add-mana you {G} :times (counters this +1/+1))))

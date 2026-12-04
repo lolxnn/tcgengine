@@ -1,0 +1,9 @@
+name: Surging Flame
+oracle_id: 3c51b991-f6fa-44d2-81a3-0894939f3c22
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)
+  Surging Flame deals 2 damage to any target.
+keywords: Ripple

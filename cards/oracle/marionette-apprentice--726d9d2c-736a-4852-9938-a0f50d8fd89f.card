@@ -1,0 +1,12 @@
+(card "Marionette Apprentice"
+  (oracle-id "726d9d2c-736a-4852-9938-a0f50d8fd89f")
+  (cost {1}{B})
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 2)
+  ; Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)
+  (keyword fabricate 1)
+  ; Whenever another creature or artifact you control is put into a graveyard from the battlefield, each opponent loses 1 life.
+  (triggered (moves _ (and (or creature artifact) other (controlled-by you))
+      :from battlefield :to graveyard)
+    (together (for-each p (opponents) (lose-life p 1)))))

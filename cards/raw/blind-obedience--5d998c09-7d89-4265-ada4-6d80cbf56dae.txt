@@ -1,0 +1,9 @@
+name: Blind Obedience
+oracle_id: 5d998c09-7d89-4265-ada4-6d80cbf56dae
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  Artifacts and creatures your opponents control enter tapped.
+keywords: Extort

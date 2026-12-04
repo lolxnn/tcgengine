@@ -1,0 +1,18 @@
+(card "Black Mage's Rod"
+  (oracle-id "909b3d90-5762-461b-b49a-004a9e72733d")
+  (cost {1}{B})
+  (types artifact)
+  (subtypes equipment)
+  ; Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)
+  (keyword job-select)
+  ; Equipped creature gets +1/+0, has "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent," and is a Wizard in addition to its other types.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 0)
+      (add-ability (triggered (casts _ (not creature) :by you)
+          (together (for-each p (opponents) (damage this 1 p)))))
+      (add-subtypes wizard)))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

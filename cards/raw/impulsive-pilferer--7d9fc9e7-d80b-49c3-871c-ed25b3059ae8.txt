@@ -1,0 +1,10 @@
+name: Impulsive Pilferer
+oracle_id: 7d9fc9e7-d80b-49c3-871c-ed25b3059ae8
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Pirate
+power/toughness: 1/1
+oracle_text:
+  When this creature dies, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  Encore {3}{R} ({3}{R}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)
+keywords: Treasure, Encore

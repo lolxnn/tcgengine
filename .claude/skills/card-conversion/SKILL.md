@@ -532,6 +532,18 @@ the exiled card.
 For every other keyword: `python3 -I scripts/lang-ref.py --family prelude-keywords` (each keyword the
 prelude defines, with its shape and rule), or `hover` on its name in a card.
 
+Keywords that are partly written on the card (gap round 2):
+
+| Oracle | Written |
+|---|---|
+| Support N | the target in the ability header, then the verb: `(triggered (enters _ (is this)) (target t (permanents (and creature other)) :up-to 2) (support t))` |
+| Boast — COST: EFFECT | `(keyword boast)` (a marker), then the ability itself: `(activated (cost …) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0) …)` |
+| endure N / recruit / suspect it | verbs: `(endure x N)` (x the creature that endures), `(recruit you)`, `(suspect this)` |
+| "When this creature exploits a creature" | `(triggered (performs _ (is this) :action exploit) …)`; "trains" `:action train`, "evolves" `:action evolve` |
+| "deals triple that damage" | `(static (replace (dealt-damage :source (_ (controlled-by you)) :amount n) (modify amount (* 3 n))))` |
+| "Whenever … while COND" (checked only as the event happens) | `:when COND` on the event pattern, not `:if` (603.4 rechecks it) |
+| "populate/proliferate/investigate X times" | `(for-each _ X …)`: a number repeats the body |
+
 ## 12. Granting abilities
 
 See `docs/architectures/granting-abilities.md`.

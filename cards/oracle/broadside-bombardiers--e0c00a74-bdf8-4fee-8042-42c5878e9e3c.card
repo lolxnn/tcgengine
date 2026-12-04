@@ -1,0 +1,16 @@
+(card "Broadside Bombardiers"
+  (oracle-id "e0c00a74-bdf8-4fee-8042-42c5878e9e3c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin pirate)
+  (pt 2 2)
+  ; Menace, haste
+  (keyword menace)
+  (keyword haste)
+  ; Boast — Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target. (Activate only if this creature attacked this turn and only once each turn.)
+  (keyword boast)
+  (activated (cost (sacrifice s (permanents (and (or creature artifact) other (controlled-by you)))))
+    :once-each-turn
+    :if (> (this-turn (attacks _ (is this))) 0)
+    (target t any-target)
+    (damage this (+ 2 (mana-value s)) t)))

@@ -1,0 +1,6 @@
+name: The Queen of Dale
+oracle_id: a2ec1dd0-86c7-423d-b562-ed95b79bf8f7
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): If a noncreature spell was already cast by an opponent the turn The Queen of Dale enters, that opponent already cast their first noncreature spell this turn, and The Queen of Dale's ability won't trigger for that opponent that turn.
+- 2026-06-29 (wotc): Once a spell or ability that causes you to recruit begins to resolve, no player may take any other actions until it's done. Any responses made to the spell or ability must be made before you draw, discard, and potentially create a token.

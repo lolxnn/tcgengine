@@ -1,0 +1,10 @@
+name: Jacked Rabbit
+oracle_id: 5a343a5f-3f9b-43c3-8532-8391de7a5443
+layout: normal
+mana_cost: {X}{1}{W}
+type_line: Creature — Rabbit Warrior
+power/toughness: 1/2
+oracle_text:
+  Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)
+  Whenever this creature attacks, create a number of 1/1 white Rabbit creature tokens equal to this creature's power.
+keywords: Ravenous

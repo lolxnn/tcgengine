@@ -1,0 +1,10 @@
+(card "Curtains' Call"
+  (oracle-id "cfb1b64b-bf78-4015-ac29-cdcdf2adaa02")
+  (cost {5}{B})
+  (types instant)
+  ; Undaunted (This spell costs {1} less to cast for each opponent.)
+  (keyword undaunted)
+  ; Destroy two target creatures.
+  (spell
+    (target t creature-permanent :count 2)
+    (destroy t)))

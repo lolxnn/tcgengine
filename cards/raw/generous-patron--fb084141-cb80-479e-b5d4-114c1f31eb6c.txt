@@ -1,0 +1,10 @@
+name: Generous Patron
+oracle_id: fb084141-cb80-479e-b5d4-114c1f31eb6c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Elf Advisor
+power/toughness: 1/4
+oracle_text:
+  When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+  Whenever you put one or more counters on a creature you don't control, draw a card.
+keywords: Support

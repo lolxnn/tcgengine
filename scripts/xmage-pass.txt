@@ -94,6 +94,7 @@ abilities/keywords/DashTest.java::testWarbringerCostReduction
 abilities/keywords/DeathtouchTest.java::simpleDeathtouchDuringCombat
 abilities/keywords/DecayedTest.java::decayedPermanent
 abilities/keywords/DiscardTest.java::testRestInPeaceAndCycle
+abilities/keywords/DredgeTest.java::testDredgeWithSidisiBroodTyrant
 abilities/keywords/EarthbendTest.java::testEarthbendTDFC
 abilities/keywords/EarthbendTest.java::testMultipleEarthbend
 abilities/keywords/EntwineTest.java::test_CastEntwine_FreeFromHand
@@ -132,6 +133,7 @@ abilities/keywords/KickerWithFlashbackTest.java::test_SimpleKicker
 abilities/keywords/LandfallTest.java::testGroundswellWithoutLandfall
 abilities/keywords/LandfallTest.java::testNormalUse
 abilities/keywords/MetalcraftTest.java::testMetalcraftFromBlinkmoth
+abilities/keywords/ModularTest.java::testMinusCounters
 abilities/keywords/MorphTest.java::testCastMorphCreatureWithoutMorph
 abilities/keywords/MorphTest.java::testReflectorMageBouncesMorphCreatureReplayAsFaceup
 abilities/keywords/MorphTest.java::testRuleModifyingEffectsFromManifestedCardWontBeAppliedAbilities
@@ -1001,6 +1003,7 @@ single/m21/ElderGargarothTest.java::createToken
 single/m21/ElderGargarothTest.java::drawCard
 single/m21/ElderGargarothTest.java::gainLife
 single/m21/EliminateTest.java::destroyCreature
+single/m21/FieryEmancipationTest.java::directDamage
 single/m21/FinishingBlowTest.java::destroyCreature
 single/m21/ForgottenSentinelTest.java::etbTapped
 single/m21/FrostBreathTest.java::tapTwoCreatures
@@ -1049,6 +1052,7 @@ single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_NoMana
 single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_NoPay
 single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_Pay
 single/mh3/ItThatHeraldsTheEndTest.java::test_Simple
+single/mh3/MarionetteApprenticeTest.java::test_Trigger
 single/mh3/OcelotPrideTest.java::test_No_Trigger
 single/mh3/OcelotPrideTest.java::test_Trigger_CitysBlessing
 single/mh3/OcelotPrideTest.java::test_Trigger_NoCitysBlessing

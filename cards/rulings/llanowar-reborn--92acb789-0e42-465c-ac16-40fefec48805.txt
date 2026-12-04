@@ -1,0 +1,5 @@
+name: Llanowar Reborn
+oracle_id: 92acb789-0e42-465c-ac16-40fefec48805
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): The +1/+1 counter won't affect Llanowar Reborn in any way unless another effect turns it into a creature.

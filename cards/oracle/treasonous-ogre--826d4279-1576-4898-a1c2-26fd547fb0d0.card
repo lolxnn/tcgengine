@@ -1,0 +1,10 @@
+(card "Treasonous Ogre"
+  (oracle-id "826d4279-1576-4898-a1c2-26fd547fb0d0")
+  (cost {3}{R})
+  (types creature)
+  (subtypes ogre shaman)
+  (pt 2 3)
+  ; Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)
+  (keyword dethrone)
+  ; Pay 3 life: Add {R}.
+  (activated (cost (pay-life 3)) (add-mana you {R})))

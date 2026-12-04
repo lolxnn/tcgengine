@@ -1,0 +1,10 @@
+(card "Frontline Devastator"
+  (oracle-id "5ace15b8-f853-4c44-b9c7-d307367b612c")
+  (cost {3}{R})
+  (types creature)
+  (subtypes zombie minotaur warrior)
+  (pt 3 3)
+  ; Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)
+  (keyword afflict 2)
+  ; {1}{R}: This creature gets +1/+0 until end of turn.
+  (activated (cost {1}{R}) (effect :end-of-turn (affect this (modify-pt 1 0)))))

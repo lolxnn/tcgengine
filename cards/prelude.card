@@ -1150,3 +1150,258 @@
     (affect bent
       (add-ability (static :zone exile (affect this (may-cast :from exile :cost (cost {2})))))))
   (if (exists bent) (keyword-action you airbend)))
+
+; 702.52a Dredge N: a static ability that functions only while the card is in a graveyard: "As long as you have
+; at least N cards in your library, if you would draw a card, you may instead mill N cards and return this card
+; from your graveyard to your hand." 702.52b: with fewer than N cards, it can't be used.
+(defkeyword dredge ((n int))
+  (static :zone graveyard
+    (replace (draws you)
+      :if (>= (count (cards-in you library)) n)
+      :may you
+      (instead
+        (mill you n)
+        (move this :to hand)))))
+
+; 702.141a Encore [cost]: "[Cost], Exile this card from your graveyard: For each opponent, create a token that's a
+; copy of this card that attacks that opponent this turn if able. The tokens gain haste. Sacrifice them at the
+; beginning of the next end step. Activate only as a sorcery." (The card is copied as it last existed in the
+; graveyard, 707.2; a player sacrifices only what they control, 701.21a.) The tokens are created at once (101.4),
+; then each is given its opponent: the designation `encore-assigned` marks the ones already given.
+(defkeyword encore ((c mana))
+  (activated (cost (mana c) (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    :sorcery
+    (as made (together (for-each _ (count (opponents)) (create-token-copy this))))
+    (for-each o (opponents)
+      (choose t (permanents (and (is made) (not (designated encore-assigned)))) :by you)
+      (designate t encore-assigned)
+      (effect :end-of-turn (affect t (must-attack o))))
+    (effect :forever (affect made (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is made) (controlled-by you)))))))
+
+; 702.100a Evolve: "Whenever a creature you control enters, if that creature's power is greater than this
+; creature's power and/or that creature's toughness is greater than this creature's toughness, put a +1/+1
+; counter on this creature." 702.100c: a noncreature permanent has no power to compare. 702.100b: "whenever this
+; evolves" is (performs x (is this) :action evolve), when the counter is put on it. 702.100d: each instance
+; triggers separately.
+(defkeyword evolve ()
+  (triggered (enters x (and creature (controlled-by you)))
+    :if (and (holds this creature)
+      (or (> (power x) (power this)) (> (toughness x) (toughness this))))
+    (put-counters this +1/+1 1)
+    (keyword-action you evolve this)))
+
+; 702.123a Fabricate N: "When this permanent enters, you may put N +1/+1 counters on it. If you don't, create N
+; 1/1 colorless Servo artifact creature tokens." Gone from the battlefield, it can't get the counters: the Servos
+; (rulings, Kaladesh). 702.123b: each instance triggers separately.
+(defkeyword fabricate ((n int))
+  (triggered (enters _ (is this))
+    (if (holds this (in-zone battlefield))
+      (as grew (may :by you (put-counters this +1/+1 n)))
+      (if (not grew)
+        (create-tokens n (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))
+      :else (create-tokens n (token "Servo" (types artifact creature) (subtypes servo) (pt 1 1))))))
+
+; 702.130a Afflict N: "Whenever this creature becomes blocked, defending player loses N life." 702.130b: each
+; instance triggers separately.
+(defkeyword afflict ((n int))
+  (triggered (becomes-blocked _ (is this)) (lose-life (defending-player this) n)))
+
+; 702.105a Dethrone: "Whenever this creature attacks the player with the most life or tied for most life, put a
+; +1/+1 counter on this creature." A player attacked, not a planeswalker; the life totals as it attacks.
+(defkeyword dethrone ()
+  (triggered (attacks _ (is this)
+      :defender (p (players))
+      :when (>= (life p) (max-over q (players) (life q))))
+    (put-counters this +1/+1 1)))
+
+; 702.101a Extort: "Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you
+; gain life equal to the total life lost this way." 702.101b: each instance triggers separately.
+(defkeyword extort ()
+  (triggered (casts _ any :by you)
+    (as paid (pay (cost {W/B}) :by you :optional))
+    (if paid
+      (let before (sum-over p (opponents) (life p)))
+      (together (for-each p (opponents) (lose-life p 1)))
+      (gain-life you (- before (sum-over p (opponents) (life p)))))))
+
+; 702.182a Job select: "When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this
+; Equipment to it."
+(defkeyword job-select ()
+  (triggered (enters _ (is this))
+    (as h (create-tokens 1 (token "Hero" (types creature) (subtypes hero) (pt 1 1))))
+    (for-each t h (attach this t))))
+
+; 702.163a For Mirrodin!: "When this Equipment enters, create a 2/2 red Rebel creature token, then attach this
+; Equipment to it." (Written `for-mirrodin`.)
+(defkeyword for-mirrodin ()
+  (triggered (enters _ (is this))
+    (as r (create-tokens 1 (token "Rebel" (types creature) (subtypes rebel) (colors red) (pt 2 2))))
+    (for-each t r (attach this t))))
+
+; 702.107a Outlast [cost]: "[Cost], {T}: Put a +1/+1 counter on this creature. Activate only as a sorcery."
+(defkeyword outlast ((c mana))
+  (activated (cost (mana c) (tap)) :sorcery (put-counters this +1/+1 1)))
+
+; 702.53a Transmute [cost]: "[Cost], Discard this card: Search your library for a card with the same mana value as
+; the discarded card, reveal that card, and put it into your hand. Then shuffle your library. Activate only as a
+; sorcery." Functions only from the hand (702.53b).
+(defkeyword transmute ((c mana))
+  (activated (cost (mana c) (discard d (cards-in you hand (is this)))) :zone hand :sorcery
+    (let mv (mana-value d))
+    (search f you library (mana-value = mv) 1)
+    (reveal f)
+    (move f :to hand)
+    (shuffle you)))
+
+; 701.41a Support N: on a permanent, "Put a +1/+1 counter on each of up to N other target creatures"; on an
+; instant or sorcery, "… up to N target creatures". The targets are the card's (as earthbend's): on a permanent
+; (target t (permanents (and creature other)) :up-to N) then (support t); on a spell, without `other`.
+(defverb support (ts) (put-counters ts +1/+1 1))
+
+; 702.142a Boast: "Boast — [Cost]: [Effect]" means "[Cost]: [Effect]. Activate only if this creature attacked this
+; turn and only once each turn." The keyword marks the card; the ability is written on it:
+; (activated (cost …) :once-each-turn :if (> (this-turn (attacks _ (is this))) 0) …). Recorded bound (702.142b):
+; effects that refer to boast abilities ("whenever you boast") can't find them.
+(defkeyword boast ())
+
+; 702.153a Casualty N: "As an additional cost to cast this spell, you may sacrifice a creature with power N or
+; greater," and "When you cast this spell, if a casualty cost was paid for it, copy it. If the spell has any
+; targets, you may choose new targets for the copy." (702.153b, several instances paid separately, isn't modeled:
+; one is asked.)
+(defkeyword casualty ((n int))
+  (static :zone stack
+    (affect this
+      (optional-cost (cost (sacrifice _ (permanents (and creature (power >= n) (controlled-by you)))))
+        :as casualty)))
+  (triggered (casts s (and (is this) (cast-via casualty))) :zone stack
+    (as k (copy-spell s))
+    (choose-new-targets k)))
+
+; 701.63a Endure N: the permanent's controller creates an N/N white Spirit creature token unless they put N +1/+1
+; counters on that permanent (one that has left can't get them: the token). 701.63b: endure 0 does nothing.
+; "It endures X": (endure x X).
+(defverb endure (o n)
+  (let en n)
+  (let ep (controller-of o))
+  (if (> en 0)
+    (if (holds o (in-zone battlefield))
+      (as grew (may :by ep (put-counters o +1/+1 en)))
+      (if (not grew)
+        (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors white))
+          :under ep
+          :pt (en en)))
+      :else (create-tokens 1 (token "Spirit" (types creature) (subtypes spirit) (colors white))
+        :under ep
+        :pt (en en)))))
+
+; 702.110a Exploit: "When this creature enters, you may sacrifice a creature." 702.110b: it "exploits a creature"
+; when its controller sacrifices one as the ability resolves (itself included): "when this creature exploits a
+; creature" is (performs x (is this) :action exploit). One that left the battlefield before the ability resolved
+; doesn't exploit, even if a creature is sacrificed (the exploit rulings of 2015-02-25).
+(defkeyword exploit ()
+  (triggered (enters _ (is this))
+    (let here (holds this (in-zone battlefield)))
+    (may :by you
+      (choose s (permanents (and creature (controlled-by you))) :by you)
+      ; The creature "exploits" as the sacrifice happens, so with itself as the one sacrificed it still
+      ; does (ruling): the action is recorded while it is still on the battlefield.
+      (if (and here (exists s)) (keyword-action you exploit this))
+      (sacrifice s))))
+
+; 702.58a Graft N: "This permanent enters with N +1/+1 counters on it" and "Whenever another creature enters, if
+; this permanent has a +1/+1 counter on it, you may move a +1/+1 counter from this permanent onto that creature."
+; 702.58b: each instance works separately.
+(defkeyword graft ((n int))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 n))))
+  (triggered (enters x (and creature other)) :if (> (counters this +1/+1) 0)
+    (may :by you (move-counters this x 1 :kind +1/+1))))
+
+; 702.191a Increment: "Whenever you cast a spell, if this permanent is a creature and the amount of mana spent to
+; cast that spell is greater than this creature's power or this creature's toughness, put a +1/+1 counter on this
+; creature." 702.191b: each instance triggers separately.
+(defkeyword increment ()
+  (triggered (casts s any :by you)
+    :if (and (holds this creature)
+      (or (> (mana-spent s) (power this)) (> (mana-spent s) (toughness this))))
+    (put-counters this +1/+1 1)))
+
+; 702.43a Modular N: "This permanent enters with N +1/+1 counters on it" and "When this permanent is put into a
+; graveyard from the battlefield, you may put a +1/+1 counter on target artifact creature for each +1/+1 counter
+; on this permanent" (as it last existed). 702.43b: each instance works separately.
+(defkeyword modular ((n int))
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 n))))
+  (triggered (moves x (is this) :from battlefield :to graveyard)
+    (target t (permanents (and artifact creature)))
+    (may :by you (put-counters t +1/+1 (counters x +1/+1)))))
+
+; 702.156a Ravenous (on cards with {X} in their mana cost): "This permanent enters with X +1/+1 counters on it" and
+; "When this permanent enters, if X is 5 or more, draw a card." X is the spell's (107.3m: 0 if it wasn't cast).
+(defkeyword ravenous ()
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 x))))
+  (triggered (enters _ (is this)) :if (>= x 5) (draw you 1)))
+
+; 701.70a Recruit: "Draw a card, then discard a card. If you discarded a nonland card this way, create a 1/1 white
+; Human Soldier creature token." "You recruit": (recruit you).
+(defverb recruit (p)
+  (draw p 1)
+  (choose rd (cards-in p hand) :by p)
+  (as rdd (discard rd))
+  (if (exists (objects any (and (is rdd) (not land))))
+    (create-tokens 1
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))
+      :under p)))
+
+; 702.60a Ripple N: "When you cast this spell, you may reveal the top N cards of your library, or, if there are
+; fewer than N cards in your library, you may reveal all the cards in your library. If you reveal cards from your
+; library this way, you may cast any of those cards with the same name as this spell without paying their mana
+; costs, then put all revealed cards not cast this way on the bottom of your library in any order." 702.60b: each
+; instance triggers separately.
+(defkeyword ripple ((n int))
+  (triggered (casts s (is this)) :zone stack
+    (may :by you
+      (let cs (top-of-library you n))
+      (reveal cs)
+      (choose c (objects library (and (is cs) (same-name-as s))) :by you :up-to n)
+      (for-each o c (play-free o))
+      (let rest (objects library (is cs)))
+      (choose order rest :by you :count (count rest) :in-order)
+      (move order :to library :position bottom))))
+
+; 702.137a Spectacle [cost]: "You may pay [cost] rather than pay this spell's mana cost if an opponent lost life
+; this turn" (an alternative cost, 601.2b, 601.2f-h).
+(defkeyword spectacle ((c mana))
+  (static :zone any :if (> (life-lost-this-turn (opponents)) 0)
+    (affect (players) (alternative-cost (is this) (cost (mana c)) :as spectacle))))
+
+; 701.60a-d Suspect: the creature becomes suspected (a designation, not an ability nor copiable: 701.60b) until it
+; leaves the battlefield or an effect ends it, `(undesignate X suspected)`; 701.60c: while suspected it has menace
+; and "This creature can't block"; 701.60d: a suspected permanent can't become suspected again. "Suspected" is the
+; predicate (designated suspected).
+(defverb suspect (o)
+  (for-each sp (permanents (and (is o) (not (designated suspected))))
+    (designate sp suspected)
+    (effect (:while (holds sp (designated suspected)))
+      (affect sp (add-ability (keyword menace)) (cant-block)))))
+
+; 702.149a Training: "Whenever this creature and at least one other creature with power greater than this
+; creature's power attack, put a +1/+1 counter on this creature." 702.149c: "when this creature trains" is
+; (performs x (is this) :action train), when the counter is put on it. 702.149b: each instance triggers.
+(defkeyword training ()
+  (triggered (attacks _ (is this)
+      :when (exists (permanents (and creature attacking other (power > (power this))))))
+    (put-counters this +1/+1 1)
+    (keyword-action you train this)))
+
+; 702.125a Undaunted: "This spell costs {1} less to cast for each opponent you have", functioning on the stack.
+; 702.125b: players who have left the game aren't opponents; 702.125c: each instance applies.
+(defkeyword undaunted () (static :zone stack (cost-reduction (is this) (count (opponents)))))
+
+; 702.188a Web-slinging [cost]: "You may cast this spell by paying [cost] and returning a tapped creature you
+; control to its owner's hand rather than paying its mana cost" (an alternative cost, 601.2b, 601.2f-h).
+(defkeyword web-slinging ((c mana))
+  (static :zone any
+    (affect (players)
+      (alternative-cost (is this)
+        (cost (mana c) (return-to-hand _ (permanents (and creature tapped (controlled-by you)))))
+        :as web-slinging))))

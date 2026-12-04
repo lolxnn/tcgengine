@@ -1,0 +1,9 @@
+(card "Llanowar Reborn"
+  (oracle-id "92acb789-0e42-465c-ac16-40fefec48805")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Graft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)
+  (keyword graft 1))

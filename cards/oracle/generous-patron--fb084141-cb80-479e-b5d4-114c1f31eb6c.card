@@ -1,0 +1,14 @@
+(card "Generous Patron"
+  (oracle-id "fb084141-cb80-479e-b5d4-114c1f31eb6c")
+  (cost {2}{G})
+  (types creature)
+  (subtypes elf advisor)
+  (pt 1 4)
+  ; When this creature enters, support 2. (Put a +1/+1 counter on each of up to two other target creatures.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other)) :up-to 2)
+    (support t))
+  ; Whenever you put one or more counters on a creature you don't control, draw a card.
+  (triggered (one-or-more (counters-put _ (and creature (not (controlled-by you))) :by you)
+      :each-object)
+    (draw you 1)))

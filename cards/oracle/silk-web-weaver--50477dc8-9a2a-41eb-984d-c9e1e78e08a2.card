@@ -1,0 +1,23 @@
+(card "Silk, Web Weaver"
+  (oracle-id "50477dc8-9a2a-41eb-984d-c9e1e78e08a2")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 3 5)
+  ; Web-slinging {1}{G}{W} (You may cast this spell for {1}{G}{W} if you also return a tapped creature you control to its owner's hand.)
+  (keyword web-slinging {1}{G}{W})
+  ; Whenever you cast a creature spell, create a 1/1 green and white Human Citizen creature token.
+  (triggered (casts _ creature :by you)
+    (create-tokens 1
+      (token "Human Citizen"
+        (types creature)
+        (subtypes human citizen)
+        (colors green white)
+        (pt 1 1))))
+  ; {3}{G}{W}: Creatures you control get +2/+2 and gain vigilance until end of turn.
+  (activated (cost {3}{G}{W})
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 2 2)
+        (add-ability (keyword vigilance))))))

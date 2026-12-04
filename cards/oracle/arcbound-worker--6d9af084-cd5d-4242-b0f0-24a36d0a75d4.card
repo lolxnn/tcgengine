@@ -1,0 +1,8 @@
+(card "Arcbound Worker"
+  (oracle-id "6d9af084-cd5d-4242-b0f0-24a36d0a75d4")
+  (cost {1})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 0)
+  ; Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 1))

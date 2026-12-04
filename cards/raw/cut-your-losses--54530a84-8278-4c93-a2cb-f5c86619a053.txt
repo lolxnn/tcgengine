@@ -1,0 +1,9 @@
+name: Cut Your Losses
+oracle_id: 54530a84-8278-4c93-a2cb-f5c86619a053
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell and you may choose a new target for the copy.)
+  Target player mills half their library, rounded down.
+keywords: Casualty, Mill

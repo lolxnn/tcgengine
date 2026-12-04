@@ -1,0 +1,11 @@
+(card "Warden of the Grove"
+  (oracle-id "13bf8103-3db3-4ee6-a6bb-441aabfd9e41")
+  (cost {2}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 2 2)
+  ; At the beginning of your end step, put a +1/+1 counter on this creature.
+  (triggered (step-begins end :of you) (put-counters this +1/+1 1))
+  ; Whenever another nontoken creature you control enters, it endures X, where X is the number of counters on this creature. (Put X +1/+1 counters on the creature that entered or create an X/X white Spirit creature token.)
+  (triggered (enters x (and creature (not token) other (controlled-by you)))
+    (endure x (counters this any))))

@@ -1,0 +1,7 @@
+name: Curtains' Call
+oracle_id: cfb1b64b-bf78-4015-ac29-cdcdf2adaa02
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): Causing an opponent to lose the game after you've announced that you're casting a spell with undaunted and determined its total cost won't cause you to have to pay more mana.
+- 2016-11-08 (wotc): Effects that reduce what you pay to cast a spell don't affect its mana value.
+- 2016-11-08 (wotc): You can't cast Curtains' Call without two creatures to target. If one becomes an illegal target after you've cast Curtains' Call, the other will still be destroyed.

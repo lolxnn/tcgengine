@@ -1,0 +1,12 @@
+name: Barbed Servitor
+oracle_id: e3d82066-d8b9-47bf-8821-1370c506970b
+layout: normal
+mana_cost: {3}{B}
+type_line: Artifact Creature — Construct
+power/toughness: 1/1
+oracle_text:
+  Indestructible
+  When this creature enters, suspect it. (It has menace and can't block.)
+  Whenever this creature deals combat damage to a player, you draw a card and you lose 1 life.
+  Whenever this creature is dealt damage, target opponent loses that much life.
+keywords: Indestructible, Suspect

@@ -1,0 +1,8 @@
+(card "Arcbound Bruiser"
+  (oracle-id "51577a8b-28d6-4f9e-8d3f-6a1380270fab")
+  (cost {5})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 0 0)
+  ; Modular 3 (This creature enters with three +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.)
+  (keyword modular 3))

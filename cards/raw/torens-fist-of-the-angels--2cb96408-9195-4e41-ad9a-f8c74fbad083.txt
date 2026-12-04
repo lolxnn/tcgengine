@@ -1,0 +1,10 @@
+name: Torens, Fist of the Angels
+oracle_id: 2cb96408-9195-4e41-ad9a-f8c74fbad083
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)
+  Whenever you cast a creature spell, create a 1/1 green and white Human Soldier creature token with training.
+keywords: Training

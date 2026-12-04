@@ -1,0 +1,18 @@
+(card "Barbed Servitor"
+  (oracle-id "e3d82066-d8b9-47bf-8821-1370c506970b")
+  (cost {3}{B})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 1 1)
+  ; Indestructible
+  (keyword indestructible)
+  ; When this creature enters, suspect it. (It has menace and can't block.)
+  (triggered (enters _ (is this)) (suspect this))
+  ; Whenever this creature deals combat damage to a player, you draw a card and you lose 1 life.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (draw you 1)
+    (lose-life you 1))
+  ; Whenever this creature is dealt damage, target opponent loses that much life.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))) :total n)
+    (target o (opponents))
+    (lose-life o n)))

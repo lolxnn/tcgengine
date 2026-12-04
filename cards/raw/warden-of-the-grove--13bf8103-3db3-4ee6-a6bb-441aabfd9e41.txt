@@ -1,0 +1,10 @@
+name: Warden of the Grove
+oracle_id: 13bf8103-3db3-4ee6-a6bb-441aabfd9e41
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Hydra
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your end step, put a +1/+1 counter on this creature.
+  Whenever another nontoken creature you control enters, it endures X, where X is the number of counters on this creature. (Put X +1/+1 counters on the creature that entered or create an X/X white Spirit creature token.)
+keywords: Endure

@@ -1,0 +1,8 @@
+name: Fiery Emancipation
+oracle_id: 52159875-354c-47f9-bb1c-cd65395fcc68
+layout: normal
+mana_cost: {3}{R}{R}{R}
+type_line: Enchantment
+oracle_text:
+  If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead.
+keywords: Triple

@@ -1,0 +1,10 @@
+name: Dragonwing Glider
+oracle_id: 4cd4c6da-a84e-4cba-893b-799a7cb5c411
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  Equipped creature gets +2/+2 and has flying and haste.
+  Equip {3}{R}{R}
+keywords: For Mirrodin!, Equip

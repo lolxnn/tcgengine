@@ -1,0 +1,10 @@
+(card "Light Up the Stage"
+  (oracle-id "8d286376-f386-43ab-a9bd-8478fb9e2497")
+  (cost {2}{R})
+  (types sorcery)
+  ; Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  (keyword spectacle {R})
+  ; Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+  (spell
+    (as e (exile (top-of-library you 2)))
+    (effect :until-end-of-your-next-turn (affect e (may-play)))))

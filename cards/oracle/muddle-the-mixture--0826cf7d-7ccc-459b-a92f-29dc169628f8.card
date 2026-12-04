@@ -1,0 +1,10 @@
+(card "Muddle the Mixture"
+  (oracle-id "0826cf7d-7ccc-459b-a92f-29dc169628f8")
+  (cost {U}{U})
+  (types instant)
+  ; Counter target instant or sorcery spell.
+  (spell
+    (target s (spells (or instant sorcery)))
+    (counter s))
+  ; Transmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)
+  (keyword transmute {1}{U}{U}))

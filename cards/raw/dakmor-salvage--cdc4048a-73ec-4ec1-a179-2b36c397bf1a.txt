@@ -1,0 +1,10 @@
+name: Dakmor Salvage
+oracle_id: cdc4048a-73ec-4ec1-a179-2b36c397bf1a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B}.
+  Dredge 2 (If you would draw a card, you may mill two cards instead. If you do, return this card from your graveyard to your hand.)
+keywords: Dredge, Mill

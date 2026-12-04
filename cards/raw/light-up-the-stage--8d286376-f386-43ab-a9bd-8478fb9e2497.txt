@@ -1,0 +1,9 @@
+name: Light Up the Stage
+oracle_id: 8d286376-f386-43ab-a9bd-8478fb9e2497
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)
+  Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+keywords: Spectacle
