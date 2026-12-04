@@ -11,4 +11,4 @@
   ; {1}, {T}, Exert this creature: Untap two target lands.
   (activated (cost {1} (tap) (exert))
     (target t (permanents land) :count 2)
-    (for-each u t (untap u))))
+    (untap t)))

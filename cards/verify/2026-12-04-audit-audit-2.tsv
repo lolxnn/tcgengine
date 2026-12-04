@@ -1,0 +1,4 @@
+# audit rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 360e6619, kernel bcea792a, lang ebb07379625af06f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+hercules-olympian-hero--ee3dfdb2-07ef-4ce2-9806-0a5b7f19aa67	2026-12-04	360e6619	bcea792a	ebb07379625af06f	be0f6af0e22cb781	audit	wrong	value	-	audit-2	cards/scenarios/audit-2-1.sx	dealt damage for the first time each turn was per source (:source), not once with the total (603.2c)

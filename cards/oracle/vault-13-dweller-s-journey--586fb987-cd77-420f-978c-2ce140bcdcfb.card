@@ -14,4 +14,8 @@
   ; III — Return two cards exiled with this Saga to the battlefield under their owners' control and put the rest on the bottom of their owners' libraries.
   (chapter 3 (choose two (linked) :by you :count 2)
     (move two :to battlefield :under owner)
-    (move (objects exile (and (is (linked)) (not (is two)))) :to library :position bottom)))
+    ; (Each owner chooses the order of their cards put on the bottom: 401.4, ruling.)
+    (for-each p (players)
+      (let mine (objects exile (and (is (linked)) (not (is two)) (owned-by p))))
+      (choose order mine :by p :count (count mine) :in-order)
+      (move order :to library :position bottom))))

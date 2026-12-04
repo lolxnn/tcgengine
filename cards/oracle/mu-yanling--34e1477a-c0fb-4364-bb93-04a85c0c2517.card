@@ -13,5 +13,5 @@
   (loyalty-ability -3 (draw you 2))
   ; -10: Tap all creatures your opponents control. You take an extra turn after this one.
   (loyalty-ability -10
-    (for-each c (permanents (and creature (controlled-by (opponents)))) (tap c))
+    (tap (permanents (and creature (controlled-by (opponents)))))
     (extra-turn you)))

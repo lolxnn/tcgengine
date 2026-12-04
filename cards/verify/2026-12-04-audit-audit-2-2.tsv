@@ -1,0 +1,7 @@
+# audit rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 360e6619, kernel bcea792a, lang ebb07379625af06f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+thundermare--58fa33fd-02a4-4ec9-9226-82594cfec363	2026-12-04	360e6619	bcea792a	ebb07379625af06f	60a37d69cf082fdd	audit	wrong	sequence	-	audit-2	cards/scenarios/audit-2-1.sx	tap all: tapped one at a time, not as one event (701.26a, 603.2c)
+timbermare--8e25e4f5-5676-480f-a52b-43ebb6f31537	2026-12-04	360e6619	bcea792a	ebb07379625af06f	f6ab125b9837f3ea	audit	wrong	sequence	-	audit-2	cards/scenarios/audit-2-1.sx	tap all: tapped one at a time, not as one event (701.26a, 603.2c)
+shrieking-mogg--088a63d4-22d2-4061-8aef-2aa3fc348639	2026-12-04	360e6619	bcea792a	ebb07379625af06f	353d2117ccbb29ef	audit	wrong	sequence	-	audit-2	cards/scenarios/audit-2-1.sx	tap all: tapped one at a time, not as one event (701.26a, 603.2c)
+mu-yanling--34e1477a-c0fb-4364-bb93-04a85c0c2517	2026-12-04	360e6619	bcea792a	ebb07379625af06f	57c9f8a4573dab88	audit	wrong	sequence	-	audit-2	cards/scenarios/audit-2-1.sx	tap all: tapped one at a time, not as one event (701.26a, 603.2c)

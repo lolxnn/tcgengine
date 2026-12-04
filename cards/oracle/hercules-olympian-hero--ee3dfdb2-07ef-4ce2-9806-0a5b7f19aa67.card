@@ -10,5 +10,6 @@
     (put-counters this +1/+1 1)
     (effect :end-of-turn (affect this (add-ability (keyword indestructible)))))
   ; Whenever Hercules is dealt damage for the first time each turn, put that many +1/+1 counters on him.
-  (triggered (dealt-damage :source (_ any) :to-object (_ (is this)) :amount n) :nth 1
+  ; (Damage from several sources at once is one time, its amount the total: 603.2c.)
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))) :total n) :nth 1
     (put-counters this +1/+1 n)))

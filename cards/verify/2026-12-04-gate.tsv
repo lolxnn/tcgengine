@@ -1,0 +1,11 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 360e6619+, kernel bcea792a, lang ebb07379625af06f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+hercules-olympian-hero--ee3dfdb2-07ef-4ce2-9806-0a5b7f19aa67	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	9f6212a4f926f30c	gate	pass	-	-	-	-	-
+hope-tender--6f377da9-7d7b-4407-8846-75a12b4dd72d	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	6ecc3f4120625411	gate	pass	-	-	-	-	-
+mu-yanling--34e1477a-c0fb-4364-bb93-04a85c0c2517	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	7173e99cd4e01cff	gate	pass	-	-	-	-	-
+scrambleverse--35fe3c61-8eaa-465d-ac34-63efda72fef2	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	859aa823331f9c05	gate	pass	-	-	-	-	-
+shrieking-mogg--088a63d4-22d2-4061-8aef-2aa3fc348639	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	a0b8716edea8209d	gate	pass	-	-	-	-	-
+thundermare--58fa33fd-02a4-4ec9-9226-82594cfec363	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	b1f83e813f59bc93	gate	pass	-	-	-	-	-
+timbermare--8e25e4f5-5676-480f-a52b-43ebb6f31537	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	604f66856c4b5305	gate	pass	-	-	-	-	-
+vault-13-dweller-s-journey--586fb987-cd77-420f-978c-2ce140bcdcfb	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	42aa059324aa7bce	gate	pass	-	-	-	-	-

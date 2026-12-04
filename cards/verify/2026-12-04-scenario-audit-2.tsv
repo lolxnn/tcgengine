@@ -1,0 +1,9 @@
+# scenario rows: results or hashes that changed (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 360e6619+, kernel bcea792a, lang ebb07379625af06f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+hercules-olympian-hero--ee3dfdb2-07ef-4ce2-9806-0a5b7f19aa67	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	9f6212a4f926f30c	scenario	pass	-	-	audit-2	cards/scenarios/audit-2-1.sx::Hercules, Olympian Hero: dealt damage by two blockers at once is one first time, with the total	-
+shrieking-mogg--088a63d4-22d2-4061-8aef-2aa3fc348639	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	a0b8716edea8209d	scenario	pass	-	-	audit-2	cards/scenarios/audit-2-1.sx::Shrieking Mogg: all other creatures become tapped at once, one batch	-
+thundermare--58fa33fd-02a4-4ec9-9226-82594cfec363	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	b1f83e813f59bc93	scenario	pass	-	-	audit-2	cards/scenarios/audit-2-1.sx::Thundermare: all other creatures become tapped at once, one batch	-
+timbermare--8e25e4f5-5676-480f-a52b-43ebb6f31537	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	604f66856c4b5305	scenario	pass	-	-	audit-2	cards/scenarios/audit-2-1.sx::Timbermare: all other creatures become tapped at once, one batch	-
+hope-tender--6f377da9-7d7b-4407-8846-75a12b4dd72d	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	6ecc3f4120625411	scenario	pass	-	-	audit-2	cards/scenarios/audit-2-1.sx::Hope Tender: exerted, it untaps two target lands	-
+scrambleverse--35fe3c61-8eaa-465d-ac34-63efda72fef2	2026-12-04	360e6619+	bcea792a	ebb07379625af06f	859aa823331f9c05	scenario	pass	-	-	audit-2	cards/scenarios/audit-2-1.sx::Scrambleverse: the nonland permanents are untapped, the lands are not	-

@@ -1,0 +1,94 @@
+; Class audit 2 (2026-12-04): the cards fixed, each exercising the fixed behaviour. Written from the
+; Oracle text, the rulings and the CR.
+; Hercules, Olympian Hero
+(test
+  "Hercules, Olympian Hero: dealt damage by two blockers at once is one first time, with the total"
+  (player A (battlefield "Hercules, Olympian Hero"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (action 1 declare-attackers A attack "Hercules, Olympian Hero" B)
+  (action 1 declare-blockers B block "Grizzly Bears" "Hercules, Olympian Hero")
+  (action 1 declare-blockers B block "Memnite" "Hercules, Olympian Hero")
+  (assert counters "Hercules, Olympian Hero" "+1/+1" 4)
+  (assert pt A "Hercules, Olympian Hero" 7 7)
+  (stop 1 end))
+; Shrieking Mogg
+(test "Shrieking Mogg: all other creatures become tapped at once, one batch"
+  (player A (hand "Shrieking Mogg") (battlefield "Mountain" "Mountain"))
+  (player B (battlefield "Deeproot Pilgrimage" "Merfolk Looter" "Merfolk Looter" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Shrieking Mogg" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Merfolk Looter" yes 2)
+  (assert tapped-count "Grizzly Bears" yes 1)
+  (assert tapped-count "Shrieking Mogg" yes 0)
+  (assert permanents B "Merfolk" 1)
+  (stop 1 postcombat-main))
+; Thundermare
+(test "Thundermare: all other creatures become tapped at once, one batch"
+  (player A (hand "Thundermare")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Memnite"))
+  (player B (battlefield "Deeproot Pilgrimage" "Merfolk Looter" "Merfolk Looter"))
+  (action 1 precombat-main A cast "Thundermare" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Merfolk Looter" yes 2)
+  (assert tapped-count "Memnite" yes 1)
+  (assert tapped-count "Thundermare" yes 0)
+  (assert permanents B "Merfolk" 1)
+  (stop 1 postcombat-main))
+; Timbermare
+(test "Timbermare: all other creatures become tapped at once, one batch"
+  (player A (hand "Timbermare") (battlefield "Forest" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Deeproot Pilgrimage" "Merfolk Looter" "Merfolk Looter"))
+  (action 1 precombat-main A cast "Timbermare" ())
+  (action 1 precombat-main A wait)
+  (assert tapped-count "Merfolk Looter" yes 2)
+  (assert tapped-count "Timbermare" yes 0)
+  (assert permanents B "Merfolk" 1)
+  (stop 1 postcombat-main))
+; Hope Tender
+(test "Hope Tender: exerted, it untaps two target lands"
+  (player A (battlefield "Hope Tender" "Swamp"))
+  (player B (hand "Grizzly Bears") (battlefield "Forest" "Plains"))
+  (action 2 precombat-main B cast "Grizzly Bears" ())
+  (action 2 precombat-main B wait)
+  (action 2 postcombat-main A activate "{1}, {T}, Exert" ("Forest" "Plains"))
+  (action 2 postcombat-main A wait)
+  (assert tapped-count "Forest" yes 0)
+  (assert tapped-count "Plains" yes 0)
+  (assert tapped-count "Swamp" yes 1)
+  (assert tapped-count "Hope Tender" yes 1)
+  (stop 2 end))
+; Scrambleverse
+(test "Scrambleverse: the nonland permanents are untapped, the lands are not"
+  (player A (hand "Scrambleverse")
+    (battlefield "Grizzly Bears" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"))
+  (player B (battlefield "Memnite"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 postcombat-main A cast "Scrambleverse" ())
+  (action 1 postcombat-main A wait)
+  (assert tapped-count "Grizzly Bears" yes 0)
+  (assert tapped-count "Mountain" yes 8)
+  (assert life B 18)
+  (stop 1 end))
+; Vault 13: Dweller's Journey
+(test
+  "Vault 13: Dweller's Journey: III returns two exiled cards and puts the rest on the bottom of their owners' libraries, four players"
+  (player A (hand "Vault 13: Dweller's Journey")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Memnite"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C (battlefield "Ornithopter"))
+  (player D (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Vault 13: Dweller's Journey" ())
+  (target A "Memnite" "Grizzly Bears" "Ornithopter" "Serra Angel")
+  (choice A "Grizzly Bears" "Ornithopter")
+  (action 1 precombat-main A wait)
+  (check 2 upkeep B (assert exile A "Memnite" 1)
+    (assert exile D "Serra Angel" 1)
+    (assert permanents B "Grizzly Bears" 0))
+  (assert permanents B "Grizzly Bears" 1)
+  (assert permanents C "Ornithopter" 1)
+  (assert library-at A -1 "Memnite")
+  (assert library-at D -1 "Serra Angel")
+  (assert exile A "Memnite" 0)
+  (stop 9 end))

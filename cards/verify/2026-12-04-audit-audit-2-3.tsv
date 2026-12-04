@@ -1,0 +1,5 @@
+# audit rows written by `tcg verify record` (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 360e6619, kernel bcea792a, lang ebb07379625af06f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+hope-tender--6f377da9-7d7b-4407-8846-75a12b4dd72d	2026-12-04	360e6619	bcea792a	ebb07379625af06f	688211bdcdef693d	audit	wrong	sequence	-	audit-2	cards/scenarios/audit-2-1.sx	untap two/those: untapped one at a time, not as one event (701.26b, 603.2c)
+scrambleverse--35fe3c61-8eaa-465d-ac34-63efda72fef2	2026-12-04	360e6619	bcea792a	ebb07379625af06f	0c932743ef9661b8	audit	wrong	sequence	-	audit-2	cards/scenarios/audit-2-1.sx	untap two/those: untapped one at a time, not as one event (701.26b, 603.2c)

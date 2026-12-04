@@ -9,4 +9,4 @@
   ; Echo {5}{G}
   (keyword echo (cost {5}{G}))
   ; When this creature enters, tap all other creatures.
-  (triggered (enters _ (is this)) (for-each c (permanents (and creature other)) (tap c))))
+  (triggered (enters _ (is this)) (tap (permanents (and creature other)))))
