@@ -1,0 +1,18 @@
+(card "Unwilling Vessel"
+  (oracle-id "d2593334-ce0b-43e1-97ad-b00950bfae2b")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 2)
+  ; Vigilance
+  (keyword vigilance)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature.
+  (triggered (enters _ (and enchantment (controlled-by you))) (put-counters this possession 1))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (put-counters this possession 1))
+  ; When this creature dies, create an X/X blue Spirit creature token with flying, where X is the number of counters on this creature.
+  (triggered (dies _ (is this))
+    (let x (counters this any))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors blue) (keyword flying))
+      :pt (x x))))

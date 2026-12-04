@@ -1,0 +1,35 @@
+(card "Casal, Lurkwood Pathfinder"
+  (oracle-id "b7bdb688-f8ee-4d22-a679-37a2ecd390a1")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes tiefling druid)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; When Casal enters, search your library for a Forest card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    (search c you library (subtype forest) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Whenever Casal attacks, you may pay {1}{G}. If you do, transform her.
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost {1}{G}) :by you :optional))
+    (if paid (transform this)))
+  (back-face "Casal, Pathbreaker Owlbear"
+    (supertypes legendary)
+    (types creature)
+    (subtypes bird bear)
+    (colors green)
+    (pt 6 6)
+    ; Vigilance, trample
+    (keyword vigilance)
+    (keyword trample)
+    ; When this creature transforms into Casal, Pathbreaker Owlbear, other legendary creatures you control get +2/+2 and gain trample until end of turn.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (effect :end-of-turn
+        (affect (permanents (and creature (supertype legendary) other (controlled-by you)))
+          (modify-pt 2 2)
+          (add-ability (keyword trample)))))
+    ; At the beginning of your upkeep, transform Casal.
+    (triggered (step-begins upkeep :of you) (transform this))))

@@ -1,0 +1,11 @@
+name: Ghostly Dancers
+oracle_id: c53d958a-f660-4d2e-87cd-87702f973b3a
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Spirit
+power/toughness: 2/5
+oracle_text:
+  Flying
+  When this creature enters, return an enchantment card from your graveyard to your hand or unlock a locked door of a Room you control.
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 3/1 white Spirit creature token with flying.
+keywords: Flying, Eerie

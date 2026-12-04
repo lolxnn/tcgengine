@@ -1,0 +1,33 @@
+(card "Huntmaster of the Fells"
+  (oracle-id "582328cd-660d-47a4-bb23-e91e80b9a907")
+  (cost {2}{R}{G})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 2 2)
+  ; Whenever this creature enters or transforms into Huntmaster of the Fells, create a 2/2 green Wolf creature token and you gain 2 life.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))
+    (gain-life you 2))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))
+    (gain-life you 2))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Ravager of the Fells"
+    (types creature)
+    (subtypes werewolf)
+    (colors green red)
+    (pt 4 4)
+    ; Trample
+    (keyword trample)
+    ; Whenever this creature transforms into Ravager of the Fells, it deals 2 damage to target opponent or planeswalker and 2 damage to up to one target creature that player or that planeswalker's controller controls.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t (players-or (permanents planeswalker) (opponents)))
+      (target c (permanents (and creature (controlled-by (controller-of t)))) :up-to 1)
+      (together
+        (damage this 2 t)
+        (for-each x c (damage this 2 x))))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

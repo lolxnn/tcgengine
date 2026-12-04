@@ -1,0 +1,9 @@
+name: Scrabbling Skullcrab
+oracle_id: 1448489c-dfb8-43aa-ae3d-ed832381c1d9
+layout: normal
+mana_cost: {U}
+type_line: Creature — Crab Skeleton
+power/toughness: 0/3
+oracle_text:
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, target player mills two cards. (They put the top two cards of their library into their graveyard.)
+keywords: Mill, Eerie

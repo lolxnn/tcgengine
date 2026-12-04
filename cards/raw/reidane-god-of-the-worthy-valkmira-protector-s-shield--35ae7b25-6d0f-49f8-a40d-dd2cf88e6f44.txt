@@ -1,0 +1,19 @@
+name: Reidane, God of the Worthy // Valkmira, Protector's Shield
+oracle_id: 35ae7b25-6d0f-49f8-a40d-dd2cf88e6f44
+layout: modal_dfc
+faces: 2
+face 1: Reidane, God of the Worthy
+  mana_cost: {2}{W}
+  type_line: Legendary Creature — God
+  power/toughness: 2/3
+  oracle_text:
+    Flying, vigilance
+    Snow lands your opponents control enter tapped.
+    Noncreature spells your opponents cast with mana value 4 or greater cost {2} more to cast.
+face 2: Valkmira, Protector's Shield
+  mana_cost: {3}{W}
+  type_line: Legendary Artifact
+  oracle_text:
+    If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage.
+    Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.
+keywords: Flying, Vigilance

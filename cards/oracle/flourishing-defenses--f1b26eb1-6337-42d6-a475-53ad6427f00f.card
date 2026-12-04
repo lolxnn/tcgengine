@@ -1,0 +1,9 @@
+(card "Flourishing Defenses"
+  (oracle-id "f1b26eb1-6337-42d6-a475-53ad6427f00f")
+  (cost {4}{G})
+  (types enchantment)
+  ; Whenever a -1/-1 counter is put on a creature, you may create a 1/1 green Elf Warrior creature token.
+  (triggered (counters-put _ creature :kind -1/-1 :each-counter)
+    (may :by you
+      (create-tokens 1
+        (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1))))))

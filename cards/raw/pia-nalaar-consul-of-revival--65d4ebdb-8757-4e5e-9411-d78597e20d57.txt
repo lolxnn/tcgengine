@@ -1,0 +1,9 @@
+name: Pia Nalaar, Consul of Revival
+oracle_id: 65d4ebdb-8757-4e5e-9411-d78597e20d57
+layout: normal
+mana_cost: {R}{W}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/3
+oracle_text:
+  Thopters you control have haste.
+  Whenever you play a land from exile or cast a spell from exile, create a 1/1 colorless Thopter artifact creature token with flying.

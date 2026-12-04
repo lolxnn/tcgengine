@@ -776,8 +776,9 @@ pub enum Verb {
     UnlockDoor(Expr, u8),
     /// 701.22d, 701.25d: the player performed this keyword action (raised by the prelude's
     /// definitions of the action, for "whenever you scry"-style triggers).
-    /// The player, the action, and the object that performed it (connive), if any.
-    KeywordAction(Expr, alloc::string::String, Option<Expr>),
+    /// The player, the action, the object that performed it (connive), if any, and the other
+    /// object the action involved (the creature an exploit sacrificed, 702.110b), if any.
+    KeywordAction(Expr, alloc::string::String, Option<Expr>, #[canon(added)] Option<Expr>),
 }
 
 /// How many objects a choice takes.
@@ -1866,6 +1867,14 @@ pub struct EventPattern {
     /// "Leaves the battlefield without dying" is `:from battlefield :to (not graveyard)` (700.4).
     #[canon(added)]
     pub to_set: Option<alloc::boxed::Box<ZoneSet>>,
+    /// `KeywordAction`: `:action (or A B …)`, the actions after the first (`action`), any of which
+    /// matches ("whenever you scry or surveil").
+    #[canon(added)]
+    pub or_actions: Vec<alloc::string::String>,
+    /// `PutCounters` (`:each-counter`): the event counts once for each counter put (603.2c:
+    /// "whenever a +1/+1 counter is put on"), a trigger triggering that many times.
+    #[canon(added)]
+    pub each_counter: bool,
 }
 
 /// A set of zones an event pattern's `:from` or `:to` names.
@@ -1900,6 +1909,8 @@ impl EventPattern {
             when: None,
             from_set: None,
             to_set: None,
+            or_actions: Vec::new(),
+            each_counter: false,
         }
     }
 }

@@ -1,0 +1,7 @@
+name: Hidden Stag
+oracle_id: 70c32155-dc07-45cb-bceb-e19d3ebc915d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Does not trigger on lands put onto the battlefield by a spell or ability.
+- 2004-10-04 (wotc): When it turns into a creature, it is no longer an enchantment.
+- 2008-08-01 (wotc): A noncreature permanent that turns into a creature can attack, and its {T} abilities can be activated, only if its controller has continuously controlled that permanent since the beginning of their most recent turn. It doesn't matter how long the permanent has been a creature.

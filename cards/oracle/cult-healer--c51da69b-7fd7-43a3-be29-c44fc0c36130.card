@@ -1,0 +1,11 @@
+(card "Cult Healer"
+  (oracle-id "c51da69b-7fd7-43a3-be29-c44fc0c36130")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human doctor)
+  (pt 3 3)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature gains lifelink until end of turn.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (effect :end-of-turn (affect this (add-ability (keyword lifelink)))))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (effect :end-of-turn (affect this (add-ability (keyword lifelink))))))

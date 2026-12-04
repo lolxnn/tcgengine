@@ -1,0 +1,6 @@
+name: Erratic Apparition
+oracle_id: 23d5d43c-ec78-42dd-a53e-a1ee91c94b1d
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): An ability that triggers "whenever you fully unlock a Room" triggers when a door becomes unlocked and the other door of that Room is already unlocked, or when both doors of that Room become unlocked simultaneously.
+- 2024-09-20 (wotc): If a permanent with an eerie ability enters at the same time as one or more enchantments, its ability will trigger for each of those enchantments.

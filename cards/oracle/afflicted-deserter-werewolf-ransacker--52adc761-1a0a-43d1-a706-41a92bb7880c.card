@@ -1,0 +1,23 @@
+(card "Afflicted Deserter"
+  (oracle-id "52adc761-1a0a-43d1-a706-41a92bb7880c")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human werewolf)
+  (pt 3 2)
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Werewolf Ransacker"
+    (types creature)
+    (subtypes werewolf)
+    (colors red)
+    (pt 5 4)
+    ; Whenever this creature transforms into Werewolf Ransacker, you may destroy target artifact. If that artifact is put into a graveyard this way, this creature deals 3 damage to that artifact's controller.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t (permanents artifact))
+      (may :by you
+        (as d (destroy t))
+        (if (exists (objects graveyard (is d))) (damage this 3 (controller-of t)))))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

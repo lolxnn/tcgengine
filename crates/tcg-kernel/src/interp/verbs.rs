@@ -248,9 +248,21 @@ impl Game {
                                 }
                             })
                     })
-                    .map(|o| match self.state.stack_data(o).and_then(|d| d.ability) {
-                        Some(_) => Event::AbilityRemoved { object: o },
-                        None => mv(o, to.map_or(Zone::Graveyard, zone_of), Place::Top, false, None),
+                    .flat_map(|o| {
+                        let gone = match self.state.stack_data(o).and_then(|d| d.ability) {
+                            Some(_) => Event::AbilityRemoved { object: o },
+                            None => mv(o, to.map_or(Zone::Graveyard, zone_of), Place::Top, false, None),
+                        };
+                        // 701.6a: "whenever a spell or ability you control counters a spell": the
+                        // countered one, read as it last existed, and the controller of the one that
+                        // countered it (`performs … :action counter`).
+                        let action = Event::KeywordAction {
+                            player: ctx.you,
+                            action: "counter".into(),
+                            object: Some(o),
+                            with: None,
+                        };
+                        [gone, action]
                     })
                     .collect(),
                 Capture::Moved,
@@ -664,17 +676,29 @@ impl Game {
                         // 709.5b: a permanent copying a Room has its halves too.
                         let card = self.chars(object).map_or(self.state.object(object)?.card, |c| c.card);
                         let (l, r) = self.db.halves_of(card)?;
-                        Some(Event::Unlock { object, half: *half, door: if *half == 0 { l } else { r } })
+                        let unlock = Event::Unlock { object, half: *half, door: if *half == 0 { l } else { r } };
+                        // 709.5i: it gets its other unlocked designation: its controller fully unlocks it.
+                        let full = (self.state.unlocked(object) | (1 << half) == 0b11).then(|| Event::KeywordAction {
+                            player: self.controller(object),
+                            action: "fully-unlock".into(),
+                            object: Some(object),
+                            with: None,
+                        });
+                        Some(core::iter::once(unlock).chain(full))
                     })
+                    .flatten()
                     .collect(),
                 Capture::Moved,
             ),
-            Verb::KeywordAction(p, action, o) => {
+            Verb::KeywordAction(p, action, o, w) => {
                 let object = o.as_ref().and_then(|o| ev(self, o).objects().first().copied());
+                let with = w.as_ref().and_then(|w| ev(self, w).objects().first().copied());
                 (
                     Cause::Effect,
                     player(self, p)
-                        .map(|player| alloc::vec![Event::KeywordAction { player, action: action.clone(), object }])
+                        .map(|player| {
+                            alloc::vec![Event::KeywordAction { player, action: action.clone(), object, with }]
+                        })
                         .unwrap_or_default(),
                     Capture::Moved,
                 )

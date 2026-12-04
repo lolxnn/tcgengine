@@ -1,0 +1,18 @@
+name: Avacynian Missionaries // Lunarch Inquisitors
+oracle_id: 5b356a01-900c-4fe5-93bd-45629528c484
+layout: transform
+faces: 2
+face 1: Avacynian Missionaries
+  mana_cost: {3}{W}
+  type_line: Creature — Human Cleric
+  power/toughness: 3/3
+  oracle_text:
+    At the beginning of your end step, if this creature is equipped, transform it.
+face 2: Lunarch Inquisitors
+  mana_cost: 
+  type_line: Creature — Human Cleric
+  power/toughness: 4/4
+  color_indicator: W
+  oracle_text:
+    When this creature transforms into Lunarch Inquisitors, you may exile another target creature until this creature leaves the battlefield.
+keywords: Transform

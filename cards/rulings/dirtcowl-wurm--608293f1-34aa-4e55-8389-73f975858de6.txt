@@ -1,0 +1,5 @@
+name: Dirtcowl Wurm
+oracle_id: 608293f1-34aa-4e55-8389-73f975858de6
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): A spell or ability that tells a player to “put a land onto the battlefield” does not count as playing a land.

@@ -1,0 +1,12 @@
+(card "Forsaken Miner"
+  (oracle-id "d37e0127-6f68-438e-8b9e-a71bb3c34733")
+  (cost {B})
+  (types creature)
+  (subtypes skeleton rogue)
+  (pt 2 2)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Whenever you commit a crime, you may pay {B}. If you do, return this card from your graveyard to the battlefield. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+  (triggered (acts you :action commit-crime) :zone graveyard
+    (as paid (pay (cost {B}) :by you :optional))
+    (if paid (move this :to battlefield))))

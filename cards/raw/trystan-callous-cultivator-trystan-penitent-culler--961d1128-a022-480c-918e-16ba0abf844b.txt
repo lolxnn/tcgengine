@@ -1,0 +1,22 @@
+name: Trystan, Callous Cultivator // Trystan, Penitent Culler
+oracle_id: 961d1128-a022-480c-918e-16ba0abf844b
+layout: transform
+faces: 2
+face 1: Trystan, Callous Cultivator
+  mana_cost: {2}{G}
+  type_line: Legendary Creature — Elf Druid
+  power/toughness: 3/4
+  oracle_text:
+    Deathtouch
+    Whenever this creature enters or transforms into Trystan, Callous Cultivator, mill three cards. Then if there is an Elf card in your graveyard, you gain 2 life.
+    At the beginning of your first main phase, you may pay {B}. If you do, transform Trystan.
+face 2: Trystan, Penitent Culler
+  mana_cost: 
+  type_line: Legendary Creature — Elf Warlock
+  power/toughness: 3/4
+  color_indicator: B
+  oracle_text:
+    Deathtouch
+    Whenever this creature transforms into Trystan, Penitent Culler, mill three cards, then you may exile an Elf card from your graveyard. If you do, each opponent loses 2 life.
+    At the beginning of your first main phase, you may pay {G}. If you do, transform Trystan.
+keywords: Transform, Mill, Deathtouch

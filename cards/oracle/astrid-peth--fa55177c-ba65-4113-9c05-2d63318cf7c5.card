@@ -1,0 +1,13 @@
+(card "Astrid Peth"
+  (oracle-id "fa55177c-ba65-4113-9c05-2d63318cf7c5")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human)
+  (pt 2 2)
+  ; Whenever Astrid Peth enters or attacks, create a Food token.
+  (triggered (enters _ (is this)) (create-food 1))
+  (triggered (attacks _ (is this)) (create-food 1))
+  ; Brand-new Sky — Whenever you sacrifice a Clue or Food, Astrid Peth explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+  (triggered (sacrificed _ (and (or (subtype clue) (subtype food)) (controlled-by you)))
+    (explore this)))

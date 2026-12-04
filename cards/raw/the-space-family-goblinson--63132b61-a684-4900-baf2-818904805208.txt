@@ -1,0 +1,9 @@
+name: The Space Family Goblinson
+oracle_id: 63132b61-a684-4900-baf2-818904805208
+layout: normal
+mana_cost: {2}{R}{G}
+type_line: Legendary Creature — Goblin Guest
+power/toughness: 1/1
+oracle_text:
+  The Space Family Goblinson has trample as long as you've rolled three or more dice this turn.
+  Whenever you roll a die, put a +1/+1 counter on The Space Family Goblinson.

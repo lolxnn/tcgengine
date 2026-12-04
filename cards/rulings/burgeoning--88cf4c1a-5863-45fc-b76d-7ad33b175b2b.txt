@@ -1,0 +1,5 @@
+name: Burgeoning
+oracle_id: 88cf4c1a-5863-45fc-b76d-7ad33b175b2b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Playing a land will trigger it, but putting a land onto the battlefield as part of an effect will not.

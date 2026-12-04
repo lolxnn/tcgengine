@@ -1,0 +1,15 @@
+(card "Silumgar Scavenger"
+  (oracle-id "ce068b46-9301-42fb-9db1-9c0da5275d89")
+  (cost {4}{B})
+  (types creature)
+  (subtypes zombie bird)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; Whenever another creature you control dies, put a +1/+1 counter on this creature. It gains haste until end of turn if it exploited that creature.
+  (triggered (dies d (and creature other (controlled-by you)))
+    (put-counters this +1/+1 1)
+    (if (> (this-turn (performs _ (is this) :action exploit :with (_ (is d)))) 0)
+      (effect :end-of-turn (affect this (add-ability (keyword haste)))))))

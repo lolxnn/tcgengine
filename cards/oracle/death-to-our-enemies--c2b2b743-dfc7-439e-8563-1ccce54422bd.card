@@ -1,0 +1,23 @@
+(card "Death to Our Enemies"
+  (oracle-id "c2b2b743-dfc7-439e-8563-1ccce54422bd")
+  (cost {2}{R})
+  (types enchantment)
+  (subtypes plan)
+  ; Whenever you cast a noncreature spell, create a tapped Treasure token and put a plan counter on this enchantment.
+  (triggered (casts _ (not creature) :by you)
+    (create-tokens 1
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)
+    (put-counters this plan 1))
+  ; When the fourth plan counter is put on this enchantment, sacrifice it. When you do, it deals 7 damage divided as you choose among one or two targets.
+  (triggered (counters-put _ (is this)
+      :kind plan :amount n
+      :when (and (>= (counters this plan) 4) (< (- (counters this plan) n) 4)))
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive (target ts any-target :up-to 2 :min 1 :divide 7)
+        (together (for-each t ts (damage this (share ts t) t)))))))

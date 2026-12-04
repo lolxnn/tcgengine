@@ -1,0 +1,21 @@
+(card "Doom Reigns Supreme"
+  (oracle-id "f398a742-22c1-4da9-9d49-fdce2eb93d01")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes plan)
+  ; Whenever a Villain you control enters, each opponent loses 1 life and you gain 1 life. Put a plan counter on this enchantment.
+  (triggered (enters _ (and (subtype villain) (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)
+    (put-counters this plan 1))
+  ; When the fifth plan counter is put on this enchantment, sacrifice it. When you do, target opponent exiles the top five cards of their library. You may cast up to two spells from among the exiled cards without paying their mana costs.
+  (triggered (counters-put _ (is this)
+      :kind plan :amount n
+      :when (and (>= (counters this plan) 5) (< (- (counters this plan) n) 5)))
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive (target o (opponents))
+        (as e (exile (top-of-library o 5)))
+        (for-each _ 2
+          (choose c (objects exile (and (is e) (as-spell any))) :by you :up-to 1)
+          (for-each x c (play-free x :as-spell any)))))))

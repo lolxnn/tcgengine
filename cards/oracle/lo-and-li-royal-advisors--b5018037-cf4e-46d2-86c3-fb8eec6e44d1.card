@@ -1,0 +1,16 @@
+(card "Lo and Li, Royal Advisors"
+  (oracle-id "b5018037-cf4e-46d2-86c3-fb8eec6e44d1")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 3 3)
+  ; Whenever an opponent discards a card or mills one or more cards, put a +1/+1 counter on each Advisor you control.
+  (triggered (discarded _ (owned-by (opponents)))
+    (for-each a (permanents (and (subtype advisor) (controlled-by you))) (put-counters a +1/+1 1)))
+  (triggered (one-or-more (performs _ any :action mill :by (opponents)) :each-player)
+    (for-each a (permanents (and (subtype advisor) (controlled-by you))) (put-counters a +1/+1 1)))
+  ; {2}{U/B}: Target player mills four cards. (They put the top four cards of their library into their graveyard.)
+  (activated (cost {2}{U/B})
+    (target p (players))
+    (mill p 4)))

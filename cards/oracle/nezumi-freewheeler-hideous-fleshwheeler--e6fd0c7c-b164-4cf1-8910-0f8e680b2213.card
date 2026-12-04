@@ -1,0 +1,25 @@
+(card "Nezumi Freewheeler"
+  (oracle-id "e6fd0c7c-b164-4cf1-8910-0f8e680b2213")
+  (cost {3}{B})
+  (types creature)
+  (subtypes rat samurai)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, each player mills three cards.
+  (triggered (enters _ (is this)) (together (for-each p (players) (mill p 3))))
+  ; {5}{W/P}: Transform this creature. Activate only as a sorcery.
+  (activated (cost {5}{W/P}) :sorcery (transform this))
+  (back-face "Hideous Fleshwheeler"
+    (types creature)
+    (subtypes phyrexian rat)
+    (colors black white)
+    (pt 4 5)
+    ; Menace
+    (keyword menace)
+    ; When this creature transforms into Hideous Fleshwheeler, put target permanent card with mana value 2 or less from a graveyard onto the battlefield under your control.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t
+        (objects graveyard
+          (and (or artifact battle creature enchantment land planeswalker) (mana-value <= 2))))
+      (move t :to battlefield :under you))))

@@ -594,6 +594,8 @@ pub enum Event {
         /// The permanent that performed it, for an action an object performs (connive,
         /// 701.50f), as it last existed.
         object: Option<ObjectId>,
+        /// The other object the action involved (the creature an exploit sacrificed, 702.110b).
+        with: Option<ObjectId>,
     },
     /// 702.170a: the exiled card becomes plotted.
     Plot {

@@ -1,0 +1,9 @@
+name: Optimistic Scavenger
+oracle_id: 0180c67b-c5c8-4a67-9562-d51f9e7ffff5
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Scout
+power/toughness: 1/1
+oracle_text:
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a +1/+1 counter on target creature.
+keywords: Eerie

@@ -1,0 +1,14 @@
+(card "Unsettled Mariner"
+  (oracle-id "7e4d1ce3-92f0-4acc-962b-8073d41d3673")
+  (cost {W}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 2 2)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.
+  ; (Once for you and once for each permanent it targets, however many times: rulings.)
+  (triggered (becomes-target _ (controlled-by you)
+      :player (_ you)
+      :by (s (controlled-by (opponents))))
+    (unless-pays (controller-of s) (cost {1}) (counter s))))

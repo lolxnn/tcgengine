@@ -1,0 +1,6 @@
+name: Fear of Infinity
+oracle_id: 018327d1-a3ba-4912-9c88-f0f0c54a1750
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): An ability that triggers "whenever you fully unlock a Room" triggers when a door becomes unlocked and the other door of that Room is already unlocked, or when both doors of that Room become unlocked simultaneously.
+- 2024-09-20 (wotc): If a permanent with an eerie ability enters at the same time as one or more enchantments, its ability will trigger for each of those enchantments.

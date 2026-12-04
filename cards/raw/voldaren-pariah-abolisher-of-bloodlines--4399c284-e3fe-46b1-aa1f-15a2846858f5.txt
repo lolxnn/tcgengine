@@ -1,0 +1,20 @@
+name: Voldaren Pariah // Abolisher of Bloodlines
+oracle_id: 4399c284-e3fe-46b1-aa1f-15a2846858f5
+layout: transform
+faces: 2
+face 1: Voldaren Pariah
+  mana_cost: {3}{B}{B}
+  type_line: Creature — Vampire Horror
+  power/toughness: 3/3
+  oracle_text:
+    Flying
+    Sacrifice three other creatures: Transform this creature.
+    Madness {B}{B}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)
+face 2: Abolisher of Bloodlines
+  mana_cost: 
+  type_line: Creature — Eldrazi Vampire
+  power/toughness: 6/5
+  oracle_text:
+    Flying
+    When this creature transforms into Abolisher of Bloodlines, target opponent sacrifices three creatures of their choice.
+keywords: Flying, Transform, Madness

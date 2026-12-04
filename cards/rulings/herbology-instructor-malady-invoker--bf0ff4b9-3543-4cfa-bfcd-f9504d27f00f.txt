@@ -1,0 +1,5 @@
+name: Herbology Instructor // Malady Invoker
+oracle_id: bf0ff4b9-3543-4cfa-bfcd-f9504d27f00f
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Use Malady Invoker’s power as its ability resolves to determine the value of X. If Malady Invoker is no longer on the battlefield at that time, use its power when it was last on the battlefield.

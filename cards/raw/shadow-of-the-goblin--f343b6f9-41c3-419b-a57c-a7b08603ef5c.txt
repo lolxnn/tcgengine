@@ -1,0 +1,9 @@
+name: Shadow of the Goblin
+oracle_id: f343b6f9-41c3-419b-a57c-a7b08603ef5c
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  Unreliable Visions — At the beginning of your first main phase, discard a card. If you do, draw a card.
+  Undying Vengeance — Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent.
+keywords: Unreliable Visions, Undying Vengeance

@@ -1,0 +1,16 @@
+(card "Cemetery Protector"
+  (oracle-id "34c8fffd-1b23-4f40-ad29-1f0acb519e7e")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, exile a card from a graveyard.
+  (triggered (enters _ (is this))
+    (choose c (cards-in (players) graveyard) :by you)
+    (exile-linked c))
+  ; Whenever you play a land or cast a spell, if it shares a card type with the exiled card, create a 1/1 white Human creature token.
+  (triggered (performs c any :action play :by you)
+    :if (exists (objects any (and (is c) (shares-type-with (linked)))))
+    (create-tokens 1 (token "Human" (types creature) (subtypes human) (colors white) (pt 1 1)))))

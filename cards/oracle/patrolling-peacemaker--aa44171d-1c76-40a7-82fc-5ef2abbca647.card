@@ -1,0 +1,10 @@
+(card "Patrolling Peacemaker"
+  (oracle-id "aa44171d-1c76-40a7-82fc-5ef2abbca647")
+  (cost {2}{W})
+  (types artifact creature)
+  (subtypes robot soldier)
+  (pt 0 0)
+  ; This creature enters with two +1/+1 counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 2))))
+  ; Whenever an opponent commits a crime, proliferate. (They commit a crime if they target an opponent, anything an opponent controls, and/or cards in an opponent's graveyard. To proliferate, you choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (acts (opponents) :action commit-crime) (proliferate you)))

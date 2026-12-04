@@ -339,7 +339,13 @@
     (keyword-action p proliferate)))
 
 ; 701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
-(defverb mill (p n) (move (top-of-library p n) :to graveyard))
+; Each card milled is the keyword action `mill` of that player, the card where it went (701.17c), all
+; at once: "whenever a player mills a nonland card" is (performs x nonland :action mill), "whenever
+; one or more cards are milled" (one-or-more (performs x any :action mill)).
+(defverb mill (p n)
+  (together
+    (move (top-of-library p n) :to graveyard)
+    (for-each mc (top-of-library p n) (keyword-action p mill mc))))
 
 ; 701.17c "An effect that refers to a milled card can find that card in the zone it moved to from
 ; the library, as long as that zone is a public zone": `(milled-cards M PRED)`, the cards of M (bound by
@@ -459,12 +465,17 @@
 
 ; 701.14a-b Fight: each creature deals damage equal to its power to the other (not combat
 ; damage); if either isn't a creature on the battlefield any more, neither deals damage.
+; "Whenever one or more creatures you control fight" is (one-or-more (performs x (and creature
+; (controlled-by you)) :action fight)): each creature that fights performs it, `:with` the other.
 (defverb fight (a b)
   (if (and (holds a (and creature (in-zone battlefield)))
       (holds b (and creature (in-zone battlefield))))
     (together
       (damage a (power a) b)
-      (damage b (power b) a))))
+      (damage b (power b) a))
+    (together
+      (keyword-action (controller-of a) fight a :with b)
+      (keyword-action (controller-of b) fight b :with a))))
 
 ;; Predefined tokens (111.10), created N at a time.
 ; 111.10a Treasure: a colorless Treasure artifact token with "{T}, Sacrifice this token: Add one
@@ -638,6 +649,9 @@
 ; 701.44a Explore: the permanent's controller reveals the top card of their library; a land card
 ; goes to their hand, otherwise the permanent gets a +1/+1 counter and they may put the card into
 ; their graveyard. With an empty library nothing is revealed, which isn't a land: the counter.
+; 701.44b: it has explored once this is done, even if some of it was impossible: "whenever a creature
+; you control explores" is (performs x (and creature (controlled-by you)) :action explore), "explores a
+; land card" `:with (c land)`, the revealed card as it last existed (none: an empty library).
 (defverb explore (o)
   (let ep (controller-of o))
   (let top (top-of-library ep 1))
@@ -647,7 +661,8 @@
     (if (holds card land)
       (move card :to hand)
       :else (put-counters o +1/+1 1)
-      (may :by ep (move card :to graveyard)))))
+      (may :by ep (move card :to graveyard))))
+  (if (= (count top) 0) (keyword-action ep explore o) :else (keyword-action ep explore o :with top)))
 
 ; 701.47a Amass [subtype] N: if you don't control an Army creature, create a 0/0 black [subtype]
 ; Army creature token; choose an Army creature you control, put N +1/+1 counters on it, and it
@@ -1298,7 +1313,8 @@
 ; 702.110a Exploit: "When this creature enters, you may sacrifice a creature." 702.110b: it "exploits a creature"
 ; when its controller sacrifices one as the ability resolves (itself included): "when this creature exploits a
 ; creature" is (performs x (is this) :action exploit). One that left the battlefield before the ability resolved
-; doesn't exploit, even if a creature is sacrificed (the exploit rulings of 2015-02-25).
+; doesn't exploit, even if a creature is sacrificed (the exploit rulings of 2015-02-25). The creature exploited
+; is `:with (y PRED)`, as it last existed ("the exploited creature's toughness" is (toughness y)).
 (defkeyword exploit ()
   (triggered (enters _ (is this))
     (let here (holds this (in-zone battlefield)))
@@ -1306,7 +1322,7 @@
       (choose s (permanents (and creature (controlled-by you))) :by you)
       ; The creature "exploits" as the sacrifice happens, so with itself as the one sacrificed it still
       ; does (ruling): the action is recorded while it is still on the battlefield.
-      (if (and here (exists s)) (keyword-action you exploit this))
+      (if (and here (exists s)) (keyword-action you exploit this :with s))
       (sacrifice s))))
 
 ; 702.58a Graft N: "This permanent enters with N +1/+1 counters on it" and "Whenever another creature enters, if

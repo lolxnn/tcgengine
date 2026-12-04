@@ -1,0 +1,12 @@
+(card "Shadow of the Goblin"
+  (oracle-id "f343b6f9-41c3-419b-a57c-a7b08603ef5c")
+  (cost {1}{R})
+  (types enchantment)
+  ; Unreliable Visions — At the beginning of your first main phase, discard a card. If you do, draw a card.
+  (triggered (step-begins precombat-main :of you)
+    (choose c (cards-in you hand) :by you)
+    (as d (discard c))
+    (if (exists d) (draw you 1)))
+  ; Undying Vengeance — Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent.
+  (triggered (performs _ any :action play :by you :from (not hand))
+    (together (for-each o (opponents) (damage this 1 o)))))

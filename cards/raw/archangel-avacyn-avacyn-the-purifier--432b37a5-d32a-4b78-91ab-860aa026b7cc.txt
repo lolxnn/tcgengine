@@ -1,0 +1,22 @@
+name: Archangel Avacyn // Avacyn, the Purifier
+oracle_id: 432b37a5-d32a-4b78-91ab-860aa026b7cc
+layout: transform
+faces: 2
+face 1: Archangel Avacyn
+  mana_cost: {3}{W}{W}
+  type_line: Legendary Creature — Angel
+  power/toughness: 4/4
+  oracle_text:
+    Flash
+    Flying, vigilance
+    When Archangel Avacyn enters, creatures you control gain indestructible until end of turn.
+    When a non-Angel creature you control dies, transform Archangel Avacyn at the beginning of the next upkeep.
+face 2: Avacyn, the Purifier
+  mana_cost: 
+  type_line: Legendary Creature — Angel
+  power/toughness: 6/5
+  color_indicator: R
+  oracle_text:
+    Flying
+    When this creature transforms into Avacyn, the Purifier, it deals 3 damage to each other creature and each opponent.
+keywords: Flying, Vigilance, Transform, Flash

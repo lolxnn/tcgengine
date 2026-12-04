@@ -610,15 +610,25 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 None => None,
             },
         ),
-        //: (keyword-action P NAME [OBJECT])
+        //: (keyword-action P NAME [OBJECT] [:with OTHER])
         //: Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d);
-        //: with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f).
+        //: with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f);
+        //: `:with`, the other object the action involved (the creature an exploit sacrificed, 702.110b),
+        //: read by the `:with` of `performs` and `acts`.
         "keyword-action" => {
             let n = pos
                 .get(1)
                 .ok_or_else(|| Error { message: "(keyword-action P NAME [OBJECT])".into(), span: x.span() })?;
             let o = if pos.len() > 2 { Some(typed(2, &[Ty::Object], cx)?) } else { None };
-            Verb::KeywordAction(typed(0, &[Ty::Player], cx)?, atom(n, "an action")?.to_string(), o)
+            let with = match named.get("with").copied().flatten() {
+                Some(w) => {
+                    let (e, t) = expr(w, cx)?;
+                    expect(w, t, &[Ty::Object, Ty::Objects], "the other object")?;
+                    Some(e)
+                }
+                None => None,
+            };
+            Verb::KeywordAction(typed(0, &[Ty::Player], cx)?, atom(n, "an action")?.to_string(), o, with)
         }
         //: (pair A B)
         //: Pair two creatures (soulbond, 702.95a): A and B are one object each.

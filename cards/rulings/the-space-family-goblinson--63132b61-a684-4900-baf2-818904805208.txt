@@ -1,0 +1,6 @@
+name: The Space Family Goblinson
+oracle_id: 63132b61-a684-4900-baf2-818904805208
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If you roll more than one die at a time, however, that does count as multiple die rolls.
+- 2022-10-07 (wotc): Remember that if a die is rerolled, that counts only as a single roll. The original roll doesn’t count. Similarly, any die roll that’s ignored doesn’t count.

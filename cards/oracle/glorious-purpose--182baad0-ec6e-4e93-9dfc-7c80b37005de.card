@@ -1,0 +1,26 @@
+(card "Glorious Purpose"
+  (oracle-id "182baad0-ec6e-4e93-9dfc-7c80b37005de")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes plan)
+  ; Whenever a creature you control connives, put a +1/+1 counter on that creature and a plan counter on this enchantment.
+  (triggered (performs c (and creature (controlled-by you)) :action connive)
+    (put-counters c +1/+1 1)
+    (put-counters this plan 1))
+  ; When the sixth plan counter is put on this enchantment, sacrifice it. If you do, exile the top four cards of your library. You may cast any number of spells from among them without paying their mana costs. Put the rest into your hand.
+  ; (The spells are cast one at a time during the resolution, each among the cards still in exile: four cards give at most four casts.)
+  (triggered (counters-put _ (is this)
+      :kind plan :amount n
+      :when (and (>= (counters this plan) 6) (< (- (counters this plan) n) 6)))
+    (as s (sacrifice this))
+    (if (exists s)
+      (as e (exile (top-of-library you 4)))
+      (choose c1 (objects exile (and (is e) (as-spell any))) :by you :up-to 1)
+      (for-each o c1 (play-free o :as-spell any))
+      (choose c2 (objects exile (and (is e) (as-spell any))) :by you :up-to 1)
+      (for-each o c2 (play-free o :as-spell any))
+      (choose c3 (objects exile (and (is e) (as-spell any))) :by you :up-to 1)
+      (for-each o c3 (play-free o :as-spell any))
+      (choose c4 (objects exile (and (is e) (as-spell any))) :by you :up-to 1)
+      (for-each o c4 (play-free o :as-spell any))
+      (move (objects exile (is e)) :to hand))))

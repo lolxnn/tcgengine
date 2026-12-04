@@ -1,0 +1,14 @@
+(card "Dormant Gomazoa"
+  (oracle-id "bc5a7015-c13b-4d92-8afe-50b7956c14dd")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes jellyfish)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; This creature enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps _ (is this) :untap-step)))
+  ; Whenever you become the target of a spell, you may untap this creature.
+  (triggered (becomes-target :player (_ you) :by (_ spell)) (may :by you (untap this))))

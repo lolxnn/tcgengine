@@ -1,0 +1,14 @@
+(card "Nicanzil, Current Conductor"
+  (oracle-id "4cb86fb6-3e06-4c67-aee0-d5952178f664")
+  (cost {G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk scout)
+  (pt 2 3)
+  ; Whenever a creature you control explores a land card, you may put a land card from your hand onto the battlefield tapped.
+  (triggered (performs _ (and creature (controlled-by you)) :action explore :with (_ land))
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield :tapped))
+  ; Whenever a creature you control explores a nonland card, put a +1/+1 counter on Nicanzil.
+  (triggered (performs _ (and creature (controlled-by you)) :action explore :with (_ (not land)))
+    (put-counters this +1/+1 1)))

@@ -1,0 +1,11 @@
+name: Unwilling Vessel
+oracle_id: d2593334-ce0b-43e1-97ad-b00950bfae2b
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 3/2
+oracle_text:
+  Vigilance
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature.
+  When this creature dies, create an X/X blue Spirit creature token with flying, where X is the number of counters on this creature.
+keywords: Vigilance, Eerie

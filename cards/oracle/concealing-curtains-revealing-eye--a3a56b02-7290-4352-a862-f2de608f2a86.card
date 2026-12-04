@@ -1,0 +1,26 @@
+(card "Concealing Curtains"
+  (oracle-id "a3a56b02-7290-4352-a862-f2de608f2a86")
+  (cost {B})
+  (types creature)
+  (subtypes wall)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; {2}{B}: Transform this creature. Activate only as a sorcery.
+  (activated (cost {2}{B}) :sorcery (transform this))
+  (back-face "Revealing Eye"
+    (types creature)
+    (subtypes eye horror)
+    (colors black)
+    (pt 3 4)
+    ; Menace
+    (keyword menace)
+    ; When this creature transforms into Revealing Eye, target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card, then draws a card.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target p (opponents))
+      (reveal (cards-in p hand))
+      (may :by you
+        (choose c (cards-in p hand (not land)) :by you)
+        (if (exists c)
+          (discard c)
+          (draw p 1))))))

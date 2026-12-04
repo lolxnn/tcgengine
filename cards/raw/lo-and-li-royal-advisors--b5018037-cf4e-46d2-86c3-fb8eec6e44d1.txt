@@ -1,0 +1,10 @@
+name: Lo and Li, Royal Advisors
+oracle_id: b5018037-cf4e-46d2-86c3-fb8eec6e44d1
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 3/3
+oracle_text:
+  Whenever an opponent discards a card or mills one or more cards, put a +1/+1 counter on each Advisor you control.
+  {2}{U/B}: Target player mills four cards. (They put the top four cards of their library into their graveyard.)
+keywords: Mill

@@ -707,12 +707,17 @@ impl Game {
                     CostPart::Mill(n) => {
                         f.parts.retain(|(j, _)| *j != i);
                         let lib = self.state.player(f.player).library.clone();
-                        let events = lib
-                            .iter()
-                            .rev()
-                            .take(n as usize)
-                            .map(|&o| crate::frames::move_to(o, Zone::Graveyard, Position::Top))
-                            .collect();
+                        let top: Vec<ObjectId> = lib.iter().rev().take(n as usize).copied().collect();
+                        let mut events: Vec<Event> =
+                            top.iter().map(|&o| crate::frames::move_to(o, Zone::Graveyard, Position::Top)).collect();
+                        // Each card milled is the keyword action `mill` (as the prelude's `mill` raises it),
+                        // naming the card it was: matched as the card it became in this batch.
+                        events.extend(top.iter().map(|&o| Event::KeywordAction {
+                            player: f.player,
+                            action: "mill".into(),
+                            object: Some(o),
+                            with: None,
+                        }));
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
                     }
                     // 107.4f: a Phyrexian symbol paid with 2 life.

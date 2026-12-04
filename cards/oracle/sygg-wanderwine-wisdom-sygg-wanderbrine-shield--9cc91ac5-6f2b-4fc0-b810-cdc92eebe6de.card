@@ -1,0 +1,51 @@
+(card "Sygg, Wanderwine Wisdom"
+  (oracle-id "9cc91ac5-6f2b-4fc0-b810-cdc92eebe6de")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk wizard)
+  (pt 2 2)
+  ; Sygg can't be blocked.
+  (static (affect this (unblockable)))
+  ; Whenever this creature enters or transforms into Sygg, Wanderwine Wisdom, target creature gains "Whenever this creature deals combat damage to a player or planeswalker, draw a card" until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
+              :to-object (_ planeswalker)
+              :combat)
+            (draw you 1))))))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players))
+              :to-object (_ planeswalker)
+              :combat)
+            (draw you 1))))))
+  ; At the beginning of your first main phase, you may pay {W}. If you do, transform Sygg.
+  (triggered (step-begins precombat-main :of you)
+    (as paid (pay (cost {W}) :by you :optional))
+    (if paid (transform this)))
+  (back-face "Sygg, Wanderbrine Shield"
+    (supertypes legendary)
+    (types creature)
+    (subtypes merfolk rogue)
+    (colors white)
+    (pt 2 2)
+    ; Sygg can't be blocked.
+    (static (affect this (unblockable)))
+    ; Whenever this creature transforms into Sygg, Wanderbrine Shield, target creature you control gains protection from each color until your next turn.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t (permanents (and creature (controlled-by you))))
+      (effect :until-your-next-turn
+        (affect t (protection (color white))
+          (protection (color blue))
+          (protection (color black))
+          (protection (color red))
+          (protection (color green)))))
+    ; At the beginning of your first main phase, you may pay {U}. If you do, transform Sygg.
+    (triggered (step-begins precombat-main :of you)
+      (as paid (pay (cost {U}) :by you :optional))
+      (if paid (transform this)))))

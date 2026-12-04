@@ -1,0 +1,9 @@
+name: Vexing Puzzlebox
+oracle_id: 7267ab16-2157-4b86-93ea-ca2c0fee064a
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the result.
+  {T}: Add one mana of any color. Roll a d20.
+  {T}, Remove 100 charge counters from this artifact: Search your library for an artifact card, put that card onto the battlefield, then shuffle.

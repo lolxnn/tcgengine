@@ -138,7 +138,7 @@ impl Game {
                 id: None,
                 copied: None,
             },
-            Event::KeywordAction { player, action: "exert".into(), object: Some(object) },
+            Event::KeywordAction { player, action: "exert".into(), object: Some(object), with: None },
         ]
     }
 

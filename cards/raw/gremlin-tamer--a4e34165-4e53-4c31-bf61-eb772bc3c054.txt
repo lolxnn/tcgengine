@@ -1,0 +1,9 @@
+name: Gremlin Tamer
+oracle_id: a4e34165-4e53-4c31-bf61-eb772bc3c054
+layout: normal
+mana_cost: {W}{U}
+type_line: Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 1/1 red Gremlin creature token.
+keywords: Eerie

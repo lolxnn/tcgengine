@@ -1,0 +1,9 @@
+name: Flubs, the Fool
+oracle_id: 29356966-652d-4456-84c8-7aeab5fc8d05
+layout: normal
+mana_cost: {G}{U}{R}
+type_line: Legendary Creature — Frog Scout
+power/toughness: 0/5
+oracle_text:
+  You may play an additional land on each of your turns.
+  Whenever you play a land or cast a spell, draw a card if you have no cards in hand. Otherwise, discard a card.

@@ -1,0 +1,22 @@
+name: Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear
+oracle_id: b7bdb688-f8ee-4d22-a679-37a2ecd390a1
+layout: transform
+faces: 2
+face 1: Casal, Lurkwood Pathfinder
+  mana_cost: {3}{G}
+  type_line: Legendary Creature — Tiefling Druid
+  power/toughness: 3/3
+  oracle_text:
+    Vigilance
+    When Casal enters, search your library for a Forest card, put it onto the battlefield tapped, then shuffle.
+    Whenever Casal attacks, you may pay {1}{G}. If you do, transform her.
+face 2: Casal, Pathbreaker Owlbear
+  mana_cost: 
+  type_line: Legendary Creature — Bird Bear
+  power/toughness: 6/6
+  color_indicator: G
+  oracle_text:
+    Vigilance, trample
+    When this creature transforms into Casal, Pathbreaker Owlbear, other legendary creatures you control get +2/+2 and gain trample until end of turn.
+    At the beginning of your upkeep, transform Casal.
+keywords: Vigilance, Transform, Trample

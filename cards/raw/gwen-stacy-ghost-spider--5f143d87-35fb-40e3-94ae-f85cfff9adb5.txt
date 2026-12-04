@@ -1,0 +1,20 @@
+name: Gwen Stacy // Ghost-Spider
+oracle_id: 5f143d87-35fb-40e3-94ae-f85cfff9adb5
+layout: modal_dfc
+faces: 2
+face 1: Gwen Stacy
+  mana_cost: {1}{R}
+  type_line: Legendary Creature — Human Performer Hero
+  power/toughness: 2/1
+  oracle_text:
+    When Gwen Stacy enters, exile the top card of your library. You may play that card for as long as you control this creature.
+    {2}{U}{R}{W}: Transform Gwen Stacy. Activate only as a sorcery.
+face 2: Ghost-Spider
+  mana_cost: {2}{U}{R}{W}
+  type_line: Legendary Creature — Spider Human Hero
+  power/toughness: 4/4
+  oracle_text:
+    Flying, vigilance, haste
+    Whenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider.
+    Remove two counters from Ghost-Spider: Exile the top card of your library. You may play that card this turn.
+keywords: Flying, Vigilance, Transform, Haste

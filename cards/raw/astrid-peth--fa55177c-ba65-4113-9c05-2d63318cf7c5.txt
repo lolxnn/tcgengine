@@ -1,0 +1,10 @@
+name: Astrid Peth
+oracle_id: fa55177c-ba65-4113-9c05-2d63318cf7c5
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human
+power/toughness: 2/2
+oracle_text:
+  Whenever Astrid Peth enters or attacks, create a Food token.
+  Brand-new Sky — Whenever you sacrifice a Clue or Food, Astrid Peth explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Brand-new Sky, Food, Explore

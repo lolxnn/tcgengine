@@ -1,0 +1,8 @@
+(card "Dirtcowl Wurm"
+  (oracle-id "608293f1-34aa-4e55-8389-73f975858de6")
+  (cost {4}{G})
+  (types creature)
+  (subtypes wurm)
+  (pt 3 4)
+  ; Whenever an opponent plays a land, put a +1/+1 counter on this creature.
+  (triggered (performs _ land :action play :by (opponents)) (put-counters this +1/+1 1)))

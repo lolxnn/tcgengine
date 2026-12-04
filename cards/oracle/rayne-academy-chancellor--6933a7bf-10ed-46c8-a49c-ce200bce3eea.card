@@ -1,0 +1,14 @@
+(card "Rayne, Academy Chancellor"
+  (oracle-id "6933a7bf-10ed-46c8-a49c-ce200bce3eea")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card. You may draw an additional card if Rayne is enchanted.
+  ; (Rayne's enchanted state is read on resolution, ruling.)
+  (triggered (becomes-target _ (controlled-by you)
+      :player (_ you)
+      :by (_ (controlled-by (opponents))))
+    (may :by you (draw you 1))
+    (if (exists (permanents (and (subtype aura) (attached-to this)))) (may :by you (draw you 1)))))

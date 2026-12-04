@@ -1,0 +1,11 @@
+name: The Wise Mothman
+oracle_id: 7656f93b-336f-49cb-b8fe-c2b5c014258f
+layout: normal
+mana_cost: {1}{B}{G}{U}
+type_line: Legendary Creature — Insect Mutant
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Whenever The Wise Mothman enters or attacks, each player gets a rad counter.
+  Whenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.
+keywords: Flying

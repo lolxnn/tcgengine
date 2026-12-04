@@ -1,6 +1,7 @@
 # XMage tests failing for a known reason we haven't fixed yet: our bug (engine or runner),
 # with the reason. TEST<TAB>REASON. scripts/xmage-ratchet.py allows these failures and lists
 # them; fix them and delete the line. (A test XMage gets wrong goes in xmage-disputed.txt.)
+single/msh/RobotDominationTest.java::test_ThirdCounter_SourceRemovedInResponse_TokensAnyway	runner: a cast `on-stack` a triggered ability named by its text ("When the third plan counter …") waits for any triggered ability, so Disenchant is cast in response to the first plan-counter trigger, before the third counter
 copy/PhantasmalImageTest.java::testCopiedSteelHellkite	runner: the scripted "X=0" isn't applied to the activation's X
 abilities/keywords/SoulbondKeywordTest.java::testAngelsTombAndAnother	runner: the trigger-order choice "Soulbond" is ignored
 continuous/AngelsTombTest.java::testUnsummonToAnimatedArtifact	runner: a noncreature's P/T is None where XMage asserts 0/0

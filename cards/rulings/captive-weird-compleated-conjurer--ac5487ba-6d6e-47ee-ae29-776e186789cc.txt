@@ -1,0 +1,8 @@
+name: Captive Weird // Compleated Conjurer
+oracle_id: ac5487ba-6d6e-47ee-ae29-776e186789cc
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If you don’t play the card, it will remain exiled.
+- 2023-04-14 (wotc): Playing the card exiled with Compleated Conjurer follows the normal rules for playing that card. You must pay its costs, and you must follow all applicable timing rules. For example, if the card is a creature card, you can cast that card by paying its mana cost only during your main phase while the stack is empty.
+- 2023-04-14 (wotc): Unless an effect allows you to play additional lands that turn, you can play a land card exiled with Compleated Conjurer only if you haven’t played a land yet that turn.
+- 2023-04-14 (wotc): You may play the card exiled with Compleated Conjurer even if Compleated Conjurer leaves the battlefield or you lose control of it.

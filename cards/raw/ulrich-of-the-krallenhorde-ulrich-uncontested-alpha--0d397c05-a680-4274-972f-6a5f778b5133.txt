@@ -1,0 +1,20 @@
+name: Ulrich of the Krallenhorde // Ulrich, Uncontested Alpha
+oracle_id: 0d397c05-a680-4274-972f-6a5f778b5133
+layout: transform
+faces: 2
+face 1: Ulrich of the Krallenhorde
+  mana_cost: {3}{R}{G}
+  type_line: Legendary Creature — Human Werewolf
+  power/toughness: 4/4
+  oracle_text:
+    Whenever this creature enters or transforms into Ulrich of the Krallenhorde, target creature gets +4/+4 until end of turn.
+    At the beginning of each upkeep, if no spells were cast last turn, transform Ulrich of the Krallenhorde.
+face 2: Ulrich, Uncontested Alpha
+  mana_cost: 
+  type_line: Legendary Creature — Werewolf
+  power/toughness: 6/6
+  color_indicator: GR
+  oracle_text:
+    Whenever this creature transforms into Ulrich, Uncontested Alpha, you may have it fight target non-Werewolf creature you don't control.
+    At the beginning of each upkeep, if a player cast two or more spells last turn, transform Ulrich.
+keywords: Transform, Fight

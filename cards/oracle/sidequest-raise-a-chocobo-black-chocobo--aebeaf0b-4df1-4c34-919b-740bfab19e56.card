@@ -1,0 +1,32 @@
+(card "Sidequest: Raise a Chocobo"
+  (oracle-id "aebeaf0b-4df1-4c34-919b-740bfab19e56")
+  (cost {1}{G})
+  (types enchantment)
+  ; When this enchantment enters, create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Bird"
+        (types creature)
+        (subtypes bird)
+        (colors green)
+        (pt 2 2)
+        (triggered (enters _ (and land (controlled-by you)))
+          (effect :end-of-turn (affect this (modify-pt 1 0)))))))
+  ; At the beginning of your first main phase, if you control four or more Birds, transform this enchantment.
+  (triggered (step-begins precombat-main :of you)
+    :if (>= (count (permanents (and (subtype bird) (controlled-by you)))) 4)
+    (transform this))
+  (back-face "Black Chocobo"
+    (types creature)
+    (subtypes bird)
+    (colors green)
+    (pt 2 2)
+    ; When this permanent transforms into Black Chocobo, search your library for a land card, put it onto the battlefield tapped, then shuffle.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (search c you library land 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))
+    ; Landfall — Whenever a land you control enters, Birds you control get +1/+0 until end of turn.
+    (triggered (enters _ (and land (controlled-by you)))
+      (effect :end-of-turn
+        (affect (permanents (and (subtype bird) (controlled-by you))) (modify-pt 1 0))))))

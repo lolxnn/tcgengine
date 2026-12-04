@@ -1,0 +1,9 @@
+name: Claim the Kingdom
+oracle_id: 3cd15225-e9b6-4998-b545-76536c72e948
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment — Plan
+oracle_text:
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control and a plan counter on this enchantment.
+  When the fourth plan counter is put on this enchantment, sacrifice it. When you do, put an indestructible counter on target creature you control.
+keywords: Landfall

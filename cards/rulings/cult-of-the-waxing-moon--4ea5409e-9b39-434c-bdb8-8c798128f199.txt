@@ -1,0 +1,6 @@
+name: Cult of the Waxing Moon
+oracle_id: 4ea5409e-9b39-434c-bdb8-8c798128f199
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): A non-Human creature that’s put onto the battlefield transformed, such as Skin Shedder, will not cause Cult of the Waxing Moon’s ability to trigger.
+- 2016-04-08 (wotc): A permanent transforms into a non-Human creature if it transforms and is a creature without the creature type Human after transforming, regardless of whether it was a Human creature (or a creature at all) before it transformed. For example, Westvale Abbey and Thraben Gargoyle will both cause Cult of the Waxing Moon’s ability to trigger when they transform.

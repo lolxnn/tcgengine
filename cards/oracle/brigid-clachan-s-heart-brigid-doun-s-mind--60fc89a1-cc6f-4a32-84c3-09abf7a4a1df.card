@@ -1,0 +1,32 @@
+(card "Brigid, Clachan's Heart"
+  (oracle-id "60fc89a1-cc6f-4a32-84c3-09abf7a4a1df")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kithkin warrior)
+  (pt 3 2)
+  ; Whenever this creature enters or transforms into Brigid, Clachan's Heart, create a 1/1 green and white Kithkin creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Kithkin" (types creature) (subtypes kithkin) (colors green white) (pt 1 1))))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (create-tokens 1
+      (token "Kithkin" (types creature) (subtypes kithkin) (colors green white) (pt 1 1))))
+  ; At the beginning of your first main phase, you may pay {G}. If you do, transform Brigid.
+  (triggered (step-begins precombat-main :of you)
+    (as paid (pay (cost {G}) :by you :optional))
+    (if paid (transform this)))
+  (back-face "Brigid, Doun's Mind"
+    (supertypes legendary)
+    (types creature)
+    (subtypes kithkin soldier)
+    (colors green)
+    (pt 3 2)
+    ; {T}: Add X {G} or X {W}, where X is the number of other creatures you control.
+    (activated (cost (tap))
+      (add-mana you (one-of G W)
+        :times (count (permanents (and creature other (controlled-by you))))))
+    ; At the beginning of your first main phase, you may pay {W}. If you do, transform Brigid.
+    (triggered (step-begins precombat-main :of you)
+      (as paid (pay (cost {W}) :by you :optional))
+      (if paid (transform this)))))

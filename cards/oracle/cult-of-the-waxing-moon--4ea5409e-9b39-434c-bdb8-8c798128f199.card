@@ -1,0 +1,9 @@
+(card "Cult of the Waxing Moon"
+  (oracle-id "4ea5409e-9b39-434c-bdb8-8c798128f199")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 5 4)
+  ; Whenever a permanent you control transforms into a non-Human creature, create a 2/2 green Wolf creature token.
+  (triggered (performs _ (and creature (not (subtype human)) (controlled-by you)) :action transform)
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))))

@@ -1,0 +1,12 @@
+(card "Renegade Reaper"
+  (oracle-id "d72489b5-a213-4bd8-a519-8caeb1acea5f")
+  (cost {2}{B})
+  (types creature)
+  (subtypes angel berserker)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, mill four cards. If at least one Angel card is milled this way, you gain 4 life. (To mill a card, put the top card of your library into your graveyard.)
+  (triggered (enters _ (is this))
+    (as m (mill you 4))
+    (if (exists (milled-cards m (subtype angel))) (gain-life you 4))))

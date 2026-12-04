@@ -1,0 +1,11 @@
+name: Mirelurk Queen
+oracle_id: 116ef9ea-d199-49b8-89c7-d61dd92711f5
+layout: normal
+mana_cost: {4}{U}
+type_line: Creature — Crab Mutant
+power/toughness: 4/4
+oracle_text:
+  Vigilance
+  When this creature enters, target player gets two rad counters.
+  Whenever one or more nonland cards are milled, draw a card, then put a +1/+1 counter on this creature. This ability triggers only once each turn.
+keywords: Vigilance

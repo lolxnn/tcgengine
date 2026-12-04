@@ -1,0 +1,20 @@
+name: Thing in the Ice // Awoken Horror
+oracle_id: f2c10591-4c0c-4286-af91-e8d8d10a4c9d
+layout: transform
+faces: 2
+face 1: Thing in the Ice
+  mana_cost: {1}{U}
+  type_line: Creature — Horror
+  power/toughness: 0/4
+  oracle_text:
+    Defender
+    This creature enters with four ice counters on it.
+    Whenever you cast an instant or sorcery spell, remove an ice counter from this creature. Then if it has no ice counters on it, transform it.
+face 2: Awoken Horror
+  mana_cost: 
+  type_line: Creature — Kraken Horror
+  power/toughness: 7/8
+  color_indicator: U
+  oracle_text:
+    When this creature transforms into Awoken Horror, return all non-Horror creatures to their owners' hands.
+keywords: Transform, Defender

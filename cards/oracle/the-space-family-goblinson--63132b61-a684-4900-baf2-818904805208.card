@@ -1,0 +1,12 @@
+(card "The Space Family Goblinson"
+  (oracle-id "63132b61-a684-4900-baf2-818904805208")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin guest)
+  (pt 1 1)
+  ; The Space Family Goblinson has trample as long as you've rolled three or more dice this turn.
+  (static :if (>= (this-turn (acts you :action roll-die)) 3)
+    (affect this (add-ability (keyword trample))))
+  ; Whenever you roll a die, put a +1/+1 counter on The Space Family Goblinson.
+  (triggered (acts you :action roll-die) (put-counters this +1/+1 1)))

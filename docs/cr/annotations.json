@@ -479,14 +479,15 @@
     {
       "rule": "115.1",
       "status": "partial",
-      "reasoning": "(could-target SPELL): an object that is a legal candidate for one of the spell's targets; (targets-only PRED): exactly one target, an object matching.",
+      "reasoning": "(could-target SPELL): an object that is a legal candidate for one of the spell's targets; (targets-only PRED): exactly one target, an object matching. Gap round 2 R4: (becomes-target … :player (P PLAYERS)) matches a player becoming a target too, once per player per spell or ability. Scenario gap2-r4-actions (Unsettled Mariner).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs",
         "crates/tcg-kernel/src/interp"
       ],
       "tags": [
         "k4",
-        "k7"
+        "k7",
+        "events"
       ],
       "text_hash": "6f1ecd9c03cee520"
     },
@@ -1341,10 +1342,11 @@
     {
       "rule": "305.1",
       "status": "implemented",
-      "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face).",
+      "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face). Gap round 2 R4: a land play (the Move with Cause::PlayLand) and a cast (Event::Cast) are matched as KeywordAction play (glossary 'Play'), :from the zone it came from: (performs _ land :action play :by you). Scenario gap2-r4-actions (Horn of Greed, Burgeoning, The Endstone).",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
-        "crates/tcg-kernel/src/state/apply.rs"
+        "crates/tcg-kernel/src/state/apply.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
         "k7"
@@ -2234,7 +2236,7 @@
     {
       "rule": "603.2c",
       "status": "implemented",
-      "reasoning": "(one-or-more PATTERN :count N): N is the number of the batch's events the pattern matched (per bound player with :each-player), usable in :if and the effect. Test: census_c1::batch_trigger_count. :objects NAME / :players NAME (gap round 2, R3): the objects (players) the pattern binds in the matching events, each once, in log order ('put them onto the battlefield', 'for each opponent dealt damage'). Scenario gap2-r3-forms (Hedge Shredder).",
+      "reasoning": "(one-or-more PATTERN :count N): N is the number of the batch's events the pattern matched (per bound player with :each-player), usable in :if and the effect. Test: census_c1::batch_trigger_count. :objects NAME / :players NAME (gap round 2, R3): the objects (players) the pattern binds in the matching events, each once, in log order ('put them onto the battlefield', 'for each opponent dealt damage'). Scenario gap2-r3-forms (Hedge Shredder). Gap round 2 R4: (counters-put … :each-counter) multiplies a trigger by the event's amount (once per counter, 122.6: entering with counters too); (tokens-created P :token (T PRED)) matches each token's Move from staging (once per token, 111.1). Scenarios gap2-r4-actions (Fathom Mage, Rosie Cotton).",
       "code": [
         "crates/tcg-kernel/src/triggers.rs"
       ],
@@ -3248,6 +3250,33 @@
       "text_hash": "156e017875752c86"
     },
     {
+      "rule": "700.13",
+      "status": "implemented",
+      "reasoning": "casting.rs is_crime: as a spell is cast, an ability activated or a triggered ability put on the stack (the last stage of 601.2/602.2/603.3d), Event::KeywordAction commit-crime (the player, the spell or ability) when any first-chosen target is another player, a permanent/spell/ability another player controls, or a card in another player's graveyard; once per spell or ability (Patrolling Peacemaker ruling). (acts P :action commit-crime). Scenario gap2-r4-actions (Magda, Patrolling Peacemaker).",
+      "code": [
+        "crates/tcg-kernel/src/cast/casting.rs",
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-lang/src/compile/patterns.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "4a9e96729153e16b"
+    },
+    {
+      "rule": "701.3a",
+      "status": "implemented",
+      "reasoning": "Event::Attach is matched as KeywordAction attach of the attaching object's controller, :with the permanent it became attached to (action_event; a player isn't a permanent).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-lang/src/compile/patterns.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "de2526fa8ce674ce"
+    },
+    {
       "rule": "701.3b",
       "status": "implemented",
       "reasoning": "attachment_legal: Equipment only to creatures, Auras per their enchant ability, never to a permanent with protection from it; an illegal attach doesn't happen. Attaching to the same host, or something that can't be attached, does nothing.",
@@ -3284,12 +3313,14 @@
     {
       "rule": "701.6a",
       "status": "implemented",
-      "reasoning": "Countered spells go to their owner's graveyard.",
+      "reasoning": "Countered spells go to their owner's graveyard. Gap round 2 R4: Verb::Counter also raises KeywordAction counter (the countered object; the player is the controller of the spell or ability that countered it), (performs _ spell :action counter :by you). Scenario gap2-r4-actions (Baral).",
       "code": [
-        "crates/tcg-kernel/src/interp/verbs.rs"
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
-        "k2"
+        "k2",
+        "events"
       ],
       "text_hash": "c942c55e3d18af3d"
     },
@@ -3381,9 +3412,10 @@
     {
       "rule": "701.14a",
       "status": "implemented",
-      "reasoning": "A prelude verb (fight) composed from existing statements; no kernel verb (docs/corpus/effects.md).",
+      "reasoning": "A prelude verb (fight) composed from existing statements; no kernel verb (docs/corpus/effects.md). Gap round 2 R4: after the damage, each creature that fought raises KeywordAction fight :with the other ('whenever one or more creatures you control fight').",
       "code": [
-        "cards/prelude.card"
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
         "k7"
@@ -3413,13 +3445,15 @@
     {
       "rule": "701.17a",
       "status": "implemented",
-      "reasoning": "Mill is a prelude verb; as a cost, (mill N) is a cost component payable only with N cards (118.3).",
+      "reasoning": "Mill is a prelude verb; as a cost, (mill N) is a cost component payable only with N cards (118.3). Gap round 2 R4: the prelude's mill raises, in the same batch as the move, KeywordAction mill (the player, each card) and the cost CostPart::Mill does the same (pay.rs); matched as the card it became (triggers.rs follows a same-batch move). (one-or-more (performs _ creature :action mill) :each-player). Scenario gap2-r4-actions (Zellix).",
       "code": [
         "cards/prelude.card",
-        "crates/tcg-kernel/src/cast/pay.rs"
+        "crates/tcg-kernel/src/cast/pay.rs",
+        "crates/tcg-kernel/src/triggers.rs"
       ],
       "tags": [
-        "k7"
+        "k7",
+        "events"
       ],
       "text_hash": "06f36262f33cccc1"
     },
@@ -3561,6 +3595,19 @@
       "text_hash": "c1fff4f356dfb2fb"
     },
     {
+      "rule": "701.27f",
+      "status": "implemented",
+      "reasoning": "Event::Transform of a permanent on the battlefield (not a modal DFC turned over as it is played, 712.11) is matched as KeywordAction transform at match time (triggers.rs action_event), read as the face it turned to: 'transforms into X' is (performs _ (and (is this) transformed) :action transform). Convert (701.28) uses the same event. Scenario gap2-r4-actions (Archangel Avacyn).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs",
+        "crates/tcg-lang/src/compile/patterns.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "dd1852dffb0583fa"
+    },
+    {
       "rule": "701.27g",
       "status": "implemented",
       "reasoning": "Verb::Transform: an ability of the permanent transforms it only if transformed_at < since. since = the stack object's timestamp + 1 for an ability (reflexive triggers included), and for a delayed trigger its creation, DelayedTrigger::created (the next timestamp then, none taken), carried by AbilityTriggered, PendingTrigger, AbilityOnStack and StackData (encoded only when set). Before 2026-12-01 delayed and reflexive triggers were exempt: Aang, at the Crossroads flipped back when two creatures left in one turn (its ruling). Test k9_pieces_2::a_delayed_trigger_transforms_once.",
@@ -3652,6 +3699,19 @@
         "cards/prelude.card"
       ],
       "text_hash": "a03f5923bb6cda88"
+    },
+    {
+      "rule": "701.44b",
+      "status": "implemented",
+      "reasoning": "The prelude's explore raises KeywordAction explore after the whole action, :with the revealed card (none for an empty library), followed to where it went (400.7j). Scenario gap2-r4-actions (Path of Discovery).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "756ad02f16c94c13"
     },
     {
       "rule": "701.46",
@@ -4589,6 +4649,19 @@
       "text_hash": "c6562291ae7ff5c7"
     },
     {
+      "rule": "702.110b",
+      "status": "implemented",
+      "reasoning": "The prelude's exploit raises KeywordAction exploit :with the sacrificed creature, read as it last existed ('the exploited creature's toughness'). Scenario gap2-r4-actions (Skull Skaab).",
+      "code": [
+        "cards/prelude.card",
+        "crates/tcg-lang/src/compile/patterns.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "8d23551a5b4aab85"
+    },
+    {
       "rule": "702.111b",
       "status": "implemented",
       "reasoning": "Menace: a prelude keyword granting min-blockers 2.",
@@ -5137,6 +5210,18 @@
       "text_hash": "d446a26e4b30c3dd"
     },
     {
+      "rule": "705.2",
+      "status": "implemented",
+      "reasoning": "Event::CoinFlip{won} is matched as KeywordAction win-flip / lose-flip of the player who flipped (action_event): (acts you :action win-flip). Tavern Scoundrel.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "f48e25f8a991ebff"
+    },
+    {
       "rule": "706.1",
       "status": "implemented",
       "reasoning": "(roll-die P N): Event::DieRoll, its result filled from the game's seeded RNG when applied (1..=N); (as r (roll-die …)) binds the number; logged.",
@@ -5147,6 +5232,18 @@
         "k9"
       ],
       "text_hash": "985da8ee1022af3f"
+    },
+    {
+      "rule": "706.2",
+      "status": "implemented",
+      "reasoning": "Event::DieRoll with a result is matched as KeywordAction roll-die of the roller, one per die, :amount the result (action_event); 'one or more dice' is (one-or-more (acts you :action roll-die)). Scenario gap2-r4-actions (Brazen Dwarf).",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "a71b5aa57b5b7e28"
     },
     {
       "rule": "707.2",
@@ -5428,6 +5525,19 @@
         "crates/tcg-kernel/src/chars.rs"
       ],
       "text_hash": "614b03ca051aca69"
+    },
+    {
+      "rule": "709.5i",
+      "status": "implemented",
+      "reasoning": "Verb::UnlockDoor raises KeywordAction fully-unlock (the Room, its controller) when the unlock leaves both halves unlocked; (performs _ (subtype room) :action fully-unlock :by you). Scenario gap2-r4-actions (Entity Tracker).",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-lang/src/compile/patterns.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "00e6076a09f4c664"
     },
     {
       "rule": "712.3",

@@ -1,0 +1,11 @@
+(card "Balemurk Leech"
+  (oracle-id "a511772c-3739-469d-a5a2-5827b7ce9b5c")
+  (cost {1}{B})
+  (types creature)
+  (subtypes leech)
+  (pt 2 2)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, each opponent loses 1 life.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1))))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (together (for-each p (opponents) (lose-life p 1)))))

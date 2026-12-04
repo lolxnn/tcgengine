@@ -1,0 +1,22 @@
+name: Sygg, Wanderwine Wisdom // Sygg, Wanderbrine Shield
+oracle_id: 9cc91ac5-6f2b-4fc0-b810-cdc92eebe6de
+layout: transform
+faces: 2
+face 1: Sygg, Wanderwine Wisdom
+  mana_cost: {1}{U}
+  type_line: Legendary Creature — Merfolk Wizard
+  power/toughness: 2/2
+  oracle_text:
+    Sygg can't be blocked.
+    Whenever this creature enters or transforms into Sygg, Wanderwine Wisdom, target creature gains "Whenever this creature deals combat damage to a player or planeswalker, draw a card" until end of turn.
+    At the beginning of your first main phase, you may pay {W}. If you do, transform Sygg.
+face 2: Sygg, Wanderbrine Shield
+  mana_cost: 
+  type_line: Legendary Creature — Merfolk Rogue
+  power/toughness: 2/2
+  color_indicator: W
+  oracle_text:
+    Sygg can't be blocked.
+    Whenever this creature transforms into Sygg, Wanderbrine Shield, target creature you control gains protection from each color until your next turn.
+    At the beginning of your first main phase, you may pay {U}. If you do, transform Sygg.
+keywords: Transform

@@ -1,0 +1,9 @@
+(card "The Endstone"
+  (oracle-id "57ee0730-3ac5-4f17-ac82-bd4a6673c2bb")
+  (cost {7})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever you play a land or cast a spell, draw a card.
+  (triggered (performs _ any :action play :by you) (draw you 1))
+  ; At the beginning of your end step, your life total becomes half your starting life total, rounded up.
+  (triggered (step-begins end :of you) (set-life you (/ (+ (starting-life you) 1) 2))))

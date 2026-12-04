@@ -58,7 +58,18 @@ pause for the owner's call); engine fix for casualty's cost (`af2826e4`). **The 
 (4,279 of 4,989, same measure). R3 (clusters D, H, K): `:distinct`/`:same`/`:different-names` on choices and
 targets, `cant-cast … :more-than N`, 205.4e in the kernel, batch triggers binding `:objects`/`:players`, zone
 sets on `:from`/`:to`, `:except-first-in-draw-step`; 99 cards, 10 rows retired; deferred items for the owner's
-sheet. **The top 5,000 is 86.6% playable** (4,319 of 4,989) |
+sheet. **The top 5,000 is 86.6% playable** (4,319 of 4,989). **Owner, 2026-12-04** (the agent's
+recommendations, accepted): conversion batches resume with the pipeline as is (Opus review of every doubted card,
+blind check, judge, scenarios); a tripped stop rule means pause and report, not stop; relation constraints
+(`:distinct`/`:same`) follow the rulings (both targets illegal), `:one-each` keeps the earlier decision; R3's
+deferred forms: `them` for the affected player in `cant-cast`, `:share EXPR` for "share a creature type",
+`:distinct` on this-turn counts, `:distinct-targets` on modes; goaded is plain state; base power after 7b is a
+stored field. R4 (cluster G): every keyword and special action raises an event matched by `performs`/`acts`
+(`:action` play, transform, attach, fully-unlock, counter, commit-crime, roll-die, win-flip/lose-flip,
+become-monarch, mill, explore, fight, exploit; `:by`, `:actor`, `:with`, `:amount`, `:from`), `counters-put
+:each-counter`, `tokens-created :token`, `becomes-target :player`; 109 cards, 18 rows retired; deferred for the
+owner: library-searched (recommended: a kernel `search` statement), expend N (recommended: `:action expend-N`).
+**The top 5,000 is 87.1% playable** (4,345 of 4,989) |
 
 ## Starting a session on this plan
 

@@ -1,0 +1,8 @@
+(card "Pangosaur"
+  (oracle-id "0b350f23-9150-40c7-8ac7-86adfdb8ba52")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 6 6)
+  ; Whenever a player plays a land, return this creature to its owner's hand.
+  (triggered (performs _ land :action play) (move this :to hand)))

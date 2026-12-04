@@ -1,0 +1,17 @@
+(card "Shang-Chi and the Ten Rings"
+  (oracle-id "5063703b-ddb3-4680-8b16-4cd342dc7d0c")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior hero)
+  (pt 2 2)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever you draw a card, put a +1/+1 counter on Shang-Chi.
+  (triggered (draws you) (put-counters this +1/+1 1))
+  ; When the tenth +1/+1 counter is put on Shang-Chi, you draw five cards and gain 5 life.
+  (triggered (counters-put _ (is this)
+      :kind +1/+1 :amount n
+      :when (and (>= (counters this +1/+1) 10) (< (- (counters this +1/+1) n) 10)))
+    (draw you 5)
+    (gain-life you 5)))

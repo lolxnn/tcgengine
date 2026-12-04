@@ -1,0 +1,9 @@
+name: Villainous Syndication
+oracle_id: 4777fa96-12a5-42d5-840f-ddd85f4a4b68
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Plan
+oracle_text:
+  Tap an untapped Villain you control: Mill a card. Put a plan counter on this enchantment. Activate only as a sorcery. (To mill a card, put the top card of your library into your graveyard.)
+  When the fourth plan counter is put on this enchantment, sacrifice it. When you do, return target creature card from your graveyard to the battlefield.
+keywords: Mill

@@ -1,0 +1,20 @@
+name: Ashling, Rekindled // Ashling, Rimebound
+oracle_id: 31fc5d8b-94bc-4688-8a84-f15800e717a8
+layout: transform
+faces: 2
+face 1: Ashling, Rekindled
+  mana_cost: {1}{R}
+  type_line: Legendary Creature — Elemental Sorcerer
+  power/toughness: 1/3
+  oracle_text:
+    Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.
+    At the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.
+face 2: Ashling, Rimebound
+  mana_cost: 
+  type_line: Legendary Creature — Elemental Wizard
+  power/toughness: 1/3
+  color_indicator: U
+  oracle_text:
+    Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.
+    At the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.
+keywords: Transform

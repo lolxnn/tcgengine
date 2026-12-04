@@ -1,0 +1,9 @@
+name: Cult Healer
+oracle_id: c51da69b-7fd7-43a3-be29-c44fc0c36130
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Doctor
+power/toughness: 3/3
+oracle_text:
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature gains lifelink until end of turn.
+keywords: Eerie

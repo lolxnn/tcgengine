@@ -785,8 +785,20 @@ impl Game {
                     return self.abandon_cast();
                 }
                 self.state.commit_scope();
+                // 700.13: casting a spell, activating an ability or putting a triggered ability on the
+                // stack that targets an opponent or what is theirs commits a crime (once, however many
+                // such targets: the rulings of the crime cards).
+                let crime = c.object.filter(|&o| self.is_crime(c.player, o)).map(|o| Event::KeywordAction {
+                    player: c.player,
+                    action: "commit-crime".into(),
+                    object: Some(o),
+                    with: None,
+                });
                 if c.trigger.is_some() {
-                    return Next::Pop;
+                    return match crime {
+                        Some(e) => Next::Then(propose(Cause::Procedure, vec![e])),
+                        None => Next::Pop,
+                    };
                 }
                 let object = c.object.expect("on the stack");
                 // 116: a special action's effect happens now, without the stack (or a trigger
@@ -803,6 +815,7 @@ impl Game {
                     Event::Cast { spell: object }
                 };
                 let mut events = vec![e];
+                events.extend(crime);
                 // 702.193a: a power-up ability is remembered as activated, by this object (how many
                 // times: Wonder Man's "an additional time").
                 if let Some(i) = c.ability
@@ -831,6 +844,21 @@ impl Game {
                 Next::Then(propose(Cause::Cast, events))
             }
         }
+    }
+
+    /// 700.13: whether the spell or ability `object`, controlled by `player`, targets an opponent (every
+    /// other player), a permanent, spell or ability an opponent controls, or a card in an opponent's
+    /// graveyard. Only its targets as first chosen count (the ruling: changing them later doesn't).
+    fn is_crime(&self, player: PlayerId, object: ObjectId) -> bool {
+        let Some(d) = self.state.stack_data(object) else { return false };
+        d.targets.iter().flatten().any(|t| match t {
+            TargetChoice::Player(p) => *p != player,
+            TargetChoice::Object(o) => match self.state.object(*o) {
+                Some(x) if x.zone == Zone::Graveyard => x.owner != player,
+                Some(x) if matches!(x.zone, Zone::Battlefield | Zone::Stack) => self.controller(*o) != player,
+                _ => false,
+            },
+        })
     }
 
     /// 601.2c, 608.2b: the player a target of a `:one-each` slot belongs to: its owner (2), else its

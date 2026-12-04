@@ -1,0 +1,11 @@
+name: Fear of Sleep Paralysis
+oracle_id: a3a1f149-febe-4ff6-9e34-8b82ef21c2ee
+layout: normal
+mana_cost: {5}{U}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Eerie — Whenever this creature or another enchantment you control enters and whenever you fully unlock a Room, tap up to one target creature and put a stun counter on it.
+  Stun counters can't be removed from permanents your opponents control. (They won't untap if they have stun counters.)
+keywords: Flying, Eerie

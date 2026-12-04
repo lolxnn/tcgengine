@@ -1,0 +1,20 @@
+name: Concealing Curtains // Revealing Eye
+oracle_id: a3a56b02-7290-4352-a862-f2de608f2a86
+layout: transform
+faces: 2
+face 1: Concealing Curtains
+  mana_cost: {B}
+  type_line: Creature — Wall
+  power/toughness: 0/4
+  oracle_text:
+    Defender
+    {2}{B}: Transform this creature. Activate only as a sorcery.
+face 2: Revealing Eye
+  mana_cost: 
+  type_line: Creature — Eye Horror
+  power/toughness: 3/4
+  color_indicator: B
+  oracle_text:
+    Menace
+    When this creature transforms into Revealing Eye, target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card, then draws a card.
+keywords: Transform, Menace, Defender

@@ -1,0 +1,9 @@
+name: Balemurk Leech
+oracle_id: a511772c-3739-469d-a5a2-5827b7ce9b5c
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Leech
+power/toughness: 2/2
+oracle_text:
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, each opponent loses 1 life.
+keywords: Eerie

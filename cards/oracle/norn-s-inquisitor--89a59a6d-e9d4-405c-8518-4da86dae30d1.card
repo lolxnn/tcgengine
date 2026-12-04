@@ -1,0 +1,11 @@
+(card "Norn's Inquisitor"
+  (oracle-id "89a59a6d-e9d4-405c-8518-4da86dae30d1")
+  (cost {1}{W})
+  (types creature)
+  (subtypes phyrexian knight)
+  (pt 1 1)
+  ; When this creature enters, incubate 2. (Create an Incubator token with two +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+  (triggered (enters _ (is this)) (incubate you 2))
+  ; Whenever a permanent you control transforms into a Phyrexian, put a +1/+1 counter on it.
+  (triggered (performs x (and (subtype phyrexian) (controlled-by you)) :action transform)
+    (put-counters x +1/+1 1)))

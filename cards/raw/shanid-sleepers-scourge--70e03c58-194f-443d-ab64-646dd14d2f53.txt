@@ -1,0 +1,11 @@
+name: Shanid, Sleepers' Scourge
+oracle_id: 70e03c58-194f-443d-ab64-646dd14d2f53
+layout: normal
+mana_cost: {1}{R}{W}{B}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/4
+oracle_text:
+  Menace
+  Other legendary creatures you control have menace.
+  Whenever you play a legendary land or cast a legendary spell, you draw a card and you lose 1 life.
+keywords: Menace

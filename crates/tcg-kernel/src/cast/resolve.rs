@@ -271,6 +271,7 @@ impl Game {
                 player: controller,
                 action: super::ABILITY_RESOLVED.into(),
                 object: Some(object),
+                with: None,
             };
             return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
         }
@@ -297,7 +298,7 @@ impl Game {
 /// 608.2, 608.3: the record that a spell resolved: a keyword action "resolve" by its controller,
 /// on the spell (`(performs x PRED :action resolve)`).
 fn resolved(controller: PlayerId, spell: ObjectId) -> Event {
-    Event::KeywordAction { player: controller, action: "resolve".into(), object: Some(spell) }
+    Event::KeywordAction { player: controller, action: "resolve".into(), object: Some(spell), with: None }
 }
 
 impl Game {

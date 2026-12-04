@@ -1,0 +1,19 @@
+(card "Vrondiss, Rage of Ancients"
+  (oracle-id "2160c837-342b-409f-a1db-0ec5ac023ccf")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon barbarian)
+  (pt 5 4)
+  ; Enrage — Whenever Vrondiss is dealt damage, you may create a 5/4 red and green Dragon Spirit creature token with "When this token deals damage, sacrifice it."
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
+    (may :by you
+      (create-tokens 1
+        (token "Dragon Spirit"
+          (types creature)
+          (subtypes dragon spirit)
+          (colors red green)
+          (pt 5 4)
+          (triggered (dealt-damage :source (_ (is this))) (sacrifice this))))))
+  ; Whenever you roll one or more dice, you may have Vrondiss deal 1 damage to itself.
+  (triggered (one-or-more (acts you :action roll-die)) (may :by you (damage this 1 this))))

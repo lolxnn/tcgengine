@@ -1,0 +1,19 @@
+(card "Avacynian Missionaries"
+  (oracle-id "5b356a01-900c-4fe5-93bd-45629528c484")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 3)
+  ; At the beginning of your end step, if this creature is equipped, transform it.
+  (triggered (step-begins end :of you)
+    :if (exists (permanents (and (subtype equipment) (attached-to this))))
+    (transform this))
+  (back-face "Lunarch Inquisitors"
+    (types creature)
+    (subtypes human cleric)
+    (colors white)
+    (pt 4 4)
+    ; When this creature transforms into Lunarch Inquisitors, you may exile another target creature until this creature leaves the battlefield.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t (permanents (and creature other)))
+      (may :by you (exile-until t)))))

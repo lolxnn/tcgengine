@@ -1,0 +1,9 @@
+name: Dormant Gomazoa
+oracle_id: bc5a7015-c13b-4d92-8afe-50b7956c14dd
+source: Scryfall rulings API
+
+- 2010-06-15 (wotc): A spell can target you only if it specifically says the word "target." One that says "You draw two cards," for example, doesn't target you.
+- 2010-06-15 (wotc): Dormant Gomazoa's last ability triggers when you become the target of any spell, including one you control. It doesn't matter who else or what else the spell targets.
+- 2010-06-15 (wotc): Dormant Gomazoa's last ability won't trigger when you become the target of an ability.
+- 2010-06-15 (wotc): If you become the target of a spell, Dormant Gomazoa's last ability triggers and is put on the stack on top of that spell. Dormant Gomazoa's last ability will resolve (allowing you to untap it) first.
+- 2010-06-15 (wotc): You become the target of a spell when a spell is cast targeting you, when a spell has one of its targets changed to you due to a spell or ability like Deflection, when a spell that's targeting you is copied and that target isn't changed, or when a spell is copied and one of its targets is changed to you.

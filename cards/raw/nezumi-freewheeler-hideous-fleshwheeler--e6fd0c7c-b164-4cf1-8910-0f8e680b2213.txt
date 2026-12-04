@@ -1,0 +1,21 @@
+name: Nezumi Freewheeler // Hideous Fleshwheeler
+oracle_id: e6fd0c7c-b164-4cf1-8910-0f8e680b2213
+layout: transform
+faces: 2
+face 1: Nezumi Freewheeler
+  mana_cost: {3}{B}
+  type_line: Creature — Rat Samurai
+  power/toughness: 3/3
+  oracle_text:
+    Menace
+    When this creature enters, each player mills three cards. (To mill three cards, a player puts the top three cards of their library into their graveyard.)
+    {5}{W/P}: Transform this creature. Activate only as a sorcery. ({W/P} can be paid with either {W} or 2 life.)
+face 2: Hideous Fleshwheeler
+  mana_cost: 
+  type_line: Creature — Phyrexian Rat
+  power/toughness: 4/5
+  color_indicator: BW
+  oracle_text:
+    Menace (This creature can't be blocked except by two or more creatures.)
+    When this creature transforms into Hideous Fleshwheeler, put target permanent card with mana value 2 or less from a graveyard onto the battlefield under your control.
+keywords: Transform, Menace, Mill

@@ -1,0 +1,37 @@
+(card "Ashling, Rekindled"
+  (oracle-id "31fc5d8b-94bc-4688-8a84-f15800e717a8")
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental sorcerer)
+  (pt 1 3)
+  ; Whenever this creature enters or transforms into Ashling, Rekindled, you may discard a card. If you do, draw a card.
+  (triggered (enters _ (is this))
+    (may :by you
+      (choose c (cards-in you hand) :by you)
+      (as d (discard c))
+      (if (exists d) (draw you 1))))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (may :by you
+      (choose c (cards-in you hand) :by you)
+      (as d (discard c))
+      (if (exists d) (draw you 1))))
+  ; At the beginning of your first main phase, you may pay {U}. If you do, transform Ashling.
+  (triggered (step-begins precombat-main :of you)
+    (as paid (pay (cost {U}) :by you :optional))
+    (if paid (transform this)))
+  (back-face "Ashling, Rimebound"
+    (supertypes legendary)
+    (types creature)
+    (subtypes elemental wizard)
+    (colors blue)
+    (pt 1 3)
+    ; Whenever this creature transforms into Ashling, Rimebound and at the beginning of your first main phase, add two mana of any one color. Spend this mana only to cast spells with mana value 4 or greater.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (add-mana you (one-of W U B R G) :times 2 :only (and spell (mana-value >= 4))))
+    (triggered (step-begins precombat-main :of you)
+      (add-mana you (one-of W U B R G) :times 2 :only (and spell (mana-value >= 4))))
+    ; At the beginning of your first main phase, you may pay {R}. If you do, transform Ashling.
+    (triggered (step-begins precombat-main :of you)
+      (as paid (pay (cost {R}) :by you :optional))
+      (if paid (transform this)))))

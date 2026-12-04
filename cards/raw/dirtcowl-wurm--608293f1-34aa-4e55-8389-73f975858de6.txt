@@ -1,0 +1,8 @@
+name: Dirtcowl Wurm
+oracle_id: 608293f1-34aa-4e55-8389-73f975858de6
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Wurm
+power/toughness: 3/4
+oracle_text:
+  Whenever an opponent plays a land, put a +1/+1 counter on this creature.

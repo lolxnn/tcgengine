@@ -1,0 +1,6 @@
+name: Lurking Chupacabra
+oracle_id: 178e73f9-fc6e-4425-870e-45f96644010a
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If a resolving spell or ability instructs a specific creature to explore but that creature has left the battlefield, the creature still explores. Effects that trigger when a creature you control explores, such as that of Lurking Chupacabra, trigger if appropriate.
+- 2017-09-29 (wotc): You don’t choose a target for Lurking Chupacabra’s ability until after your creature has finished exploring.

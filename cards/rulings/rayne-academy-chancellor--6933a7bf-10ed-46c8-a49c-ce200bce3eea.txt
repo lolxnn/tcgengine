@@ -1,0 +1,7 @@
+name: Rayne, Academy Chancellor
+oracle_id: 6933a7bf-10ed-46c8-a49c-ce200bce3eea
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If a spell or ability targets multiple permanents you control or targets you and one or more of your permanents, this triggers once for each such target.
+- 2004-10-04 (wotc): The "if" in the card text does not have a special meaning. You check if this card is enchanted when the ability resolves and draw 1 or 2 cards.
+- 2005-08-01 (wotc): When casting an Aura on this card, the triggered ability will resolve before the Aura enters.

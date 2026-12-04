@@ -1,0 +1,17 @@
+(card "Shanid, Sleepers' Scourge"
+  (oracle-id "70e03c58-194f-443d-ab64-646dd14d2f53")
+  (cost {1}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 4)
+  ; Menace
+  (keyword menace)
+  ; Other legendary creatures you control have menace.
+  (static
+    (affect (permanents (and creature (supertype legendary) other (controlled-by you)))
+      (add-ability (keyword menace))))
+  ; Whenever you play a legendary land or cast a legendary spell, you draw a card and you lose 1 life.
+  (triggered (performs _ (supertype legendary) :action play :by you)
+    (draw you 1)
+    (lose-life you 1)))

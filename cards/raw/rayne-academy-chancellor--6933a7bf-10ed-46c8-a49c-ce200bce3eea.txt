@@ -1,0 +1,8 @@
+name: Rayne, Academy Chancellor
+oracle_id: 6933a7bf-10ed-46c8-a49c-ce200bce3eea
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card. You may draw an additional card if Rayne is enchanted.

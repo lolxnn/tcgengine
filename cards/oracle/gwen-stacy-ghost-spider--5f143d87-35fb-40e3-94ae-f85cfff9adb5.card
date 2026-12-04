@@ -1,0 +1,30 @@
+(card "Gwen Stacy"
+  (oracle-id "5f143d87-35fb-40e3-94ae-f85cfff9adb5")
+  (layout modal-dfc)
+  (cost {1}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human performer hero)
+  (pt 2 1)
+  ; When Gwen Stacy enters, exile the top card of your library. You may play that card for as long as you control this creature.
+  (triggered (enters _ (is this))
+    (as e (exile (top-of-library you 1)))
+    (effect (:while (holds this (controlled-by you))) (affect e (may-play))))
+  ; {2}{U}{R}{W}: Transform Gwen Stacy. Activate only as a sorcery.
+  (activated (cost {2}{U}{R}{W}) :sorcery (transform this))
+  (back-face "Ghost-Spider"
+    (cost {2}{U}{R}{W})
+    (supertypes legendary)
+    (types creature)
+    (subtypes spider human hero)
+    (pt 4 4)
+    ; Flying, vigilance, haste
+    (keyword flying)
+    (keyword vigilance)
+    (keyword haste)
+    ; Whenever you play a land from exile or cast a spell from exile, put a +1/+1 counter on Ghost-Spider.
+    (triggered (performs _ any :action play :by you :from exile) (put-counters this +1/+1 1))
+    ; Remove two counters from Ghost-Spider: Exile the top card of your library. You may play that card this turn.
+    (activated (cost (remove-counters-from (permanents (is this)) 2))
+      (as e (exile (top-of-library you 1)))
+      (effect :end-of-turn (affect e (may-play))))))

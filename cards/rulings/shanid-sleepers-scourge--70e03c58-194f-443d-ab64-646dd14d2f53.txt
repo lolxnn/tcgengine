@@ -1,0 +1,6 @@
+name: Shanid, Sleepers' Scourge
+oracle_id: 70e03c58-194f-443d-ab64-646dd14d2f53
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): A legendary land entering the battlefield without being played does not cause Shanid’s last ability to trigger.
+- 2022-09-09 (wotc): If casting a legendary spell causes Shanid’s last ability to trigger, that ability goes on the stack above the spell that caused it to trigger and resolves first. It resolves even if that spell is countered or otherwise left the stack.

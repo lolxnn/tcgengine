@@ -1,0 +1,8 @@
+(card "River of Tears"
+  (oracle-id "8a83d284-75a0-4901-b7d9-c4b7586ee327")
+  (types land)
+  ; {T}: Add {U}. If you played a land this turn, add {B} instead.
+  (activated (cost (tap))
+    (if (> (this-turn (performs _ land :action play :by you)) 0)
+      (add-mana you {B})
+      :else (add-mana you {U}))))

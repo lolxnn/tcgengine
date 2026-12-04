@@ -1,0 +1,14 @@
+(card "Glowcap Lantern"
+  (oracle-id "2034d41b-5e77-49a6-884e-d3a6017f84d0")
+  (cost {G})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has "You may look at the top card of your library any time" and "Whenever this creature attacks, it explores." (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on that creature, then put the card back or put it into your graveyard.)
+  (static
+    (affect (enchanted)
+      (add-ability (static (affect you (look-at-top))))
+      (add-ability (triggered (attacks _ (is this)) (explore this)))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

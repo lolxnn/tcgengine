@@ -1,0 +1,24 @@
+(card "Voldaren Pariah"
+  (oracle-id "4399c284-e3fe-46b1-aa1f-15a2846858f5")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes vampire horror)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Sacrifice three other creatures: Transform this creature.
+  (activated (cost (sacrifice _ (permanents (and creature other (controlled-by you))) :count 3))
+    (transform this))
+  ; Madness {B}{B}{B}
+  (keyword madness {B}{B}{B})
+  (back-face "Abolisher of Bloodlines"
+    (types creature)
+    (subtypes eldrazi vampire)
+    (pt 6 5)
+    ; Flying
+    (keyword flying)
+    ; When this creature transforms into Abolisher of Bloodlines, target opponent sacrifices three creatures of their choice.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target p (opponents))
+      (choose cs (permanents (and creature (controlled-by p))) :by p :count 3)
+      (sacrifice cs))))

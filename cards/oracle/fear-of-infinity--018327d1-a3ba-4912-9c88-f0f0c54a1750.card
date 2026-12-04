@@ -1,0 +1,16 @@
+(card "Fear of Infinity"
+  (oracle-id "018327d1-a3ba-4912-9c88-f0f0c54a1750")
+  (cost {1}{U}{B})
+  (types enchantment creature)
+  (subtypes nightmare)
+  (pt 2 2)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, you may return this card from your graveyard to your hand.
+  (triggered (enters _ (and enchantment (controlled-by you))) :zone graveyard
+    (may :by you (move this :to hand)))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you) :zone graveyard
+    (may :by you (move this :to hand))))

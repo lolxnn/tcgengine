@@ -249,6 +249,7 @@ impl Game {
                     player: ctx.you,
                     action: crate::triggers::did_once(ability),
                     object: Some(source),
+                    with: None,
                 };
                 if let Some(buf) = f.together.last_mut() {
                     buf.push((Cause::Effect, e));

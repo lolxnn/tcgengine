@@ -1,0 +1,10 @@
+name: Skullsnap Nuisance
+oracle_id: 99348e1d-e95e-4911-aae0-8fd1a7345a82
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Insect Skeleton
+power/toughness: 1/4
+oracle_text:
+  Flying
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Flying, Surveil, Eerie

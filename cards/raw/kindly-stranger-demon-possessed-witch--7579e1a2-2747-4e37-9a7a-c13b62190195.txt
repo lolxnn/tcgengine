@@ -1,0 +1,18 @@
+name: Kindly Stranger // Demon-Possessed Witch
+oracle_id: 7579e1a2-2747-4e37-9a7a-c13b62190195
+layout: transform
+faces: 2
+face 1: Kindly Stranger
+  mana_cost: {2}{B}
+  type_line: Creature — Human
+  power/toughness: 2/3
+  oracle_text:
+    Delirium — {2}{B}: Transform this creature. Activate only if there are four or more card types among cards in your graveyard.
+face 2: Demon-Possessed Witch
+  mana_cost: 
+  type_line: Creature — Human Shaman
+  power/toughness: 4/3
+  color_indicator: B
+  oracle_text:
+    When this creature transforms into Demon-Possessed Witch, you may destroy target creature.
+keywords: Delirium, Transform

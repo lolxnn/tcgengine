@@ -1,0 +1,11 @@
+name: Fear of Infinity
+oracle_id: 018327d1-a3ba-4912-9c88-f0f0c54a1750
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Enchantment Creature — Nightmare
+power/toughness: 2/2
+oracle_text:
+  Flying, lifelink
+  This creature can't block.
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, you may return this card from your graveyard to your hand.
+keywords: Flying, Lifelink, Eerie

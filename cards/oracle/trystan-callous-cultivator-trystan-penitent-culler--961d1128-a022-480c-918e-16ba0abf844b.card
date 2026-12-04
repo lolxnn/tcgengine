@@ -1,0 +1,39 @@
+(card "Trystan, Callous Cultivator"
+  (oracle-id "961d1128-a022-480c-918e-16ba0abf844b")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature enters or transforms into Trystan, Callous Cultivator, mill three cards. Then if there is an Elf card in your graveyard, you gain 2 life.
+  (triggered (enters _ (is this))
+    (mill you 3)
+    (if (exists (cards-in you graveyard (subtype elf))) (gain-life you 2)))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (mill you 3)
+    (if (exists (cards-in you graveyard (subtype elf))) (gain-life you 2)))
+  ; At the beginning of your first main phase, you may pay {B}. If you do, transform Trystan.
+  (triggered (step-begins precombat-main :of you)
+    (as paid (pay (cost {B}) :by you :optional))
+    (if paid (transform this)))
+  (back-face "Trystan, Penitent Culler"
+    (supertypes legendary)
+    (types creature)
+    (subtypes elf warlock)
+    (colors black)
+    (pt 3 4)
+    ; Deathtouch
+    (keyword deathtouch)
+    ; Whenever this creature transforms into Trystan, Penitent Culler, mill three cards, then you may exile an Elf card from your graveyard. If you do, each opponent loses 2 life.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (mill you 3)
+      (may :by you
+        (choose c (cards-in you graveyard (subtype elf)) :by you)
+        (as e (exile c))
+        (if (exists e) (together (for-each o (opponents) (lose-life o 2))))))
+    ; At the beginning of your first main phase, you may pay {G}. If you do, transform Trystan.
+    (triggered (step-begins precombat-main :of you)
+      (as paid (pay (cost {G}) :by you :optional))
+      (if paid (transform this)))))

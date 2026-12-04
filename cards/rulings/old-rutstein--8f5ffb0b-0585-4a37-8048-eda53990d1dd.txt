@@ -1,0 +1,8 @@
+name: Old Rutstein
+oracle_id: 8f5ffb0b-0585-4a37-8048-eda53990d1dd
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If you mill Dryad Arbor, a card that's both a creature and a land, you get both a Treasure token and a 1/1 green Insect token.
+- 2025-01-24 (wotc): If an effect refers to a Blood token, it means any artifact token with the subtype Blood, even if it has gained other subtypes.
+- 2025-01-24 (wotc): Some triggered abilities trigger "whenever you sacrifice a Blood token." These abilities trigger regardless of why you sacrificed that Blood token.
+- 2025-01-24 (wotc): You can't sacrifice a Blood token to pay multiple costs.

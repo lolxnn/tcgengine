@@ -1,0 +1,10 @@
+name: Kindly Stranger // Demon-Possessed Witch
+oracle_id: 7579e1a2-2747-4e37-9a7a-c13b62190195
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Activating Kindly Stranger's ability twice won't cause it to transform back into Kindly Stranger once it has already transformed into Demon-Possessed Witch.
+- 2016-04-08 (wotc): Because you consider only the characteristics of a double-faced card's front face while it's not on the battlefield, the types of its back face won't be counted for delirium.
+- 2016-04-08 (wotc): In some rare cases, you can have a token or a copy of a spell in your graveyard at the moment that an object's delirium ability counts the card types among cards in your graveyard, before that token or copy ceases to exist. Because tokens and copies of spells are not cards, even if they are copies of cards, their types will never be counted.
+- 2016-04-08 (wotc): Some delirium abilities are activated abilities of permanents. To activate such an ability, there must be four or more card types among cards in your graveyard. The number of card types is not rechecked as the ability resolves.
+- 2016-04-08 (wotc): The card types in Magic are artifact, battle, creature, enchantment, instant, kindred, land, planeswalker, and sorcery. Supertypes (such as legendary and basic) and subtypes (such as Human and Equipment) are not counted.
+- 2016-04-08 (wotc): The number of card types matters, not the number of cards. For example, Wicker Witch (an artifact creature) along with Catalog (an instant) and Chaplain's Blessing (a sorcery) will enable delirium.

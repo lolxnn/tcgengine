@@ -1,0 +1,19 @@
+name: Havengul Laboratory // Havengul Mystery
+oracle_id: e71ac446-02a4-4468-8d29-f28b21617665
+layout: transform
+faces: 2
+face 1: Havengul Laboratory
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    {T}: Add {C}.
+    {4}, {T}: Investigate. (Create a colorless Clue artifact token with "{2}, Sacrifice this artifact: Draw a card.")
+    At the beginning of your end step, if you sacrificed three or more Clues this turn, transform Havengul Laboratory.
+face 2: Havengul Mystery
+  mana_cost: 
+  type_line: Legendary Land
+  oracle_text:
+    When this land transforms into Havengul Mystery, return target creature card from your graveyard to the battlefield.
+    When the creature put onto the battlefield with Havengul Mystery leaves the battlefield, transform Havengul Mystery.
+    {T}, Pay 1 life: Add {B}.
+keywords: Investigate, Transform

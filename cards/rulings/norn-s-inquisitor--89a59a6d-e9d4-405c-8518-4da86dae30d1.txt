@@ -1,0 +1,6 @@
+name: Norn's Inquisitor
+oracle_id: 89a59a6d-e9d4-405c-8518-4da86dae30d1
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): Only transforming double-faced permanents (including transforming double-faced cards and Incubator tokens) can transform. A face-up permanent turning face down doesn't count as transforming, nor does a face-down permanent turning face up.
+- 2023-04-14 (wotc): The last ability of Norn's Inquisitor will trigger if a permanent you control transforms in either direction, going from front face up to back face up or vice versa, as long as it's a Phyrexian after doing so.

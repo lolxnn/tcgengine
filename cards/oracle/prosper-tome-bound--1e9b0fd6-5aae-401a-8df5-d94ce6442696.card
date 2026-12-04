@@ -1,0 +1,16 @@
+(card "Prosper, Tome-Bound"
+  (oracle-id "1e9b0fd6-5aae-401a-8df5-d94ce6442696")
+  (cost {2}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes tiefling warlock)
+  (pt 1 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Mystic Arcanum — At the beginning of your end step, exile the top card of your library. Until the end of your next turn, you may play that card.
+  (triggered (step-begins end :of you)
+    (as e (exile (top-of-library you 1)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; Pact Boon — Whenever you play a card from exile, create a Treasure token.
+  ; (Any card played from exile, not only those exiled by Mystic Arcanum: ruling.)
+  (triggered (performs _ any :action play :by you :from exile) (create-treasures 1)))

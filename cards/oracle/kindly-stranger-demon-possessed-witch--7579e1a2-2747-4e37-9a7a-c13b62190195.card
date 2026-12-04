@@ -1,0 +1,17 @@
+(card "Kindly Stranger"
+  (oracle-id "7579e1a2-2747-4e37-9a7a-c13b62190195")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human)
+  (pt 2 3)
+  ; Delirium — {2}{B}: Transform this creature. Activate only if there are four or more card types among cards in your graveyard.
+  (activated (cost {2}{B}) :if (>= (card-types-among (cards-in you graveyard)) 4) (transform this))
+  (back-face "Demon-Possessed Witch"
+    (types creature)
+    (subtypes human shaman)
+    (colors black)
+    (pt 4 3)
+    ; When this creature transforms into Demon-Possessed Witch, you may destroy target creature.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t (permanents creature))
+      (may :by you (destroy t)))))

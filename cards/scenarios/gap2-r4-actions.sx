@@ -1,0 +1,235 @@
+; Gap round 2, R4: events for keyword and special actions. Playing a land or a spell (glossary
+; "Play", 305.1, 601.2i), committing a crime (700.13), milling (701.17a), exploring (701.44b), a
+; counter put on an object counted per counter (122.6, 603.2c), a trigger per token created (111.1).
+; Written from the Oracle text, the rulings and the rules.
+; Horn of Greed
+(test "Horn of Greed: a land played draws its player a card"
+  (player A (hand "Forest") (battlefield "Horn of Greed"))
+  (player B)
+  (action 1 precombat-main A land "Forest")
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (assert permanents A "Forest" 1)
+  (stop 1 postcombat-main))
+(test "Horn of Greed: a spell cast is not a land played"
+  (player A (hand "Llanowar Elves") (battlefield "Horn of Greed" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Llanowar Elves")
+  (action 1 precombat-main A wait)
+  (assert hand A - 0)
+  (stop 1 postcombat-main))
+; Burgeoning
+(test "Burgeoning: an opponent's land play lets you put a land from your hand onto the battlefield"
+  (player A (hand "Forest") (battlefield "Burgeoning"))
+  (player B (hand "Mountain"))
+  (action 2 precombat-main B land "Mountain")
+  (choice A "Forest")
+  (action 2 precombat-main B wait)
+  (assert permanents A "Forest" 1)
+  (stop 2 postcombat-main))
+(test "Burgeoning: your own land play doesn't trigger it"
+  (player A (hand "Forest" "Plains") (battlefield "Burgeoning"))
+  (player B)
+  (action 1 precombat-main A land "Forest")
+  (action 1 precombat-main A wait)
+  (assert permanents A "Plains" 0)
+  (assert hand A "Plains" 1)
+  (stop 1 postcombat-main))
+; The Endstone
+(test "The Endstone: a land played and a spell cast each draw a card"
+  (player A (hand "Mountain" "Lightning Bolt") (battlefield "The Endstone"))
+  (player B)
+  (action 1 precombat-main A land "Mountain")
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" (B))
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (assert life B 17)
+  (stop 1 postcombat-main))
+; Shadow of the Goblin
+(test
+  "Shadow of the Goblin: a spell cast from the graveyard deals 1 damage to each opponent; one from hand doesn't"
+  (player A (hand "Shock")
+    (graveyard "Think Twice")
+    (battlefield "Shadow of the Goblin" "Island" "Island" "Island" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Shock" (B))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Think Twice")
+  (action 1 precombat-main A wait)
+  ; Shock's 2, then 1 for Think Twice only.
+  (assert life B 17)
+  (stop 1 postcombat-main))
+; Zellix, Sanity Flayer
+(test "Zellix: a player milling creature cards makes one Horror"
+  (player A (battlefield "Zellix, Sanity Flayer" "Island"))
+  (player B (library "Grizzly Bears" "Grizzly Bears" "Forest"))
+  (action 1 precombat-main A activate "{1}, {T}" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 2)
+  (assert permanents A "Horror" 1)
+  (stop 1 postcombat-main))
+(test "Zellix: milling no creature card makes no Horror"
+  (player A (battlefield "Zellix, Sanity Flayer" "Island"))
+  (player B)
+  (action 1 precombat-main A activate "{1}, {T}" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Mountain" 3)
+  (assert permanents A "Horror" 0)
+  (stop 1 postcombat-main))
+; Magda, the Hoardmaster
+(test "Magda: targeting an opponent is a crime, a tapped Treasure, once each turn"
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Magda, the Hoardmaster" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" (B))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" (B))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Treasure" 1)
+  (assert tapped A "Treasure" yes)
+  (stop 1 postcombat-main))
+(test "Magda: targeting your own creature is no crime"
+  (player A (hand "Lightning Bolt")
+    (battlefield "Magda, the Hoardmaster" "Mountain" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Treasure" 0)
+  (stop 1 postcombat-main))
+(test "Magda: targeting a creature an opponent controls is a crime"
+  (player A (hand "Lightning Bolt") (battlefield "Magda, the Hoardmaster" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Treasure" 1)
+  (stop 1 postcombat-main))
+(test
+  "Magda: a triggered ability targeting an opponent's creature is a crime as it is put on the stack"
+  (player A (hand "Flametongue Kavu")
+    (battlefield "Magda, the Hoardmaster" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Flametongue Kavu")
+  (target A "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents A "Treasure" 1)
+  (stop 1 postcombat-main))
+; Patrolling Peacemaker
+(test "Patrolling Peacemaker: an opponent's crime proliferates"
+  (player A (battlefield "Patrolling Peacemaker"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" (A))
+  (choice A "Patrolling Peacemaker")
+  (action 2 precombat-main B wait)
+  (assert counters "Patrolling Peacemaker" "+1/+1" 3)
+  (assert life A 17)
+  (stop 2 postcombat-main))
+; Fathom Mage
+(test "Fathom Mage: a +1/+1 counter put on it draws a card"
+  (player A (hand "Grizzly Bears") (battlefield "Fathom Mage" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears")
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (assert counters "Fathom Mage" "+1/+1" 1)
+  (assert hand A - 1)
+  (stop 1 postcombat-main))
+; Path of Discovery
+(test "Path of Discovery: a creature entering explores; a land revealed goes to hand"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Path of Discovery" "Forest" "Forest")
+    (library "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (assert hand A "Forest" 1)
+  (assert pt A "Grizzly Bears" 2 2)
+  (stop 1 postcombat-main))
+; Baral, Chief of Compliance
+(test "Baral: countering a spell lets you draw, then discard"
+  (player A (hand "Counterspell" "Plains")
+    (battlefield "Baral, Chief of Compliance" "Island" "Island")
+    (library "Forest"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" (A))
+  (action 2 precombat-main A cast "Counterspell" ("Lightning Bolt") (on-stack "Lightning Bolt"))
+  (choice A yes)
+  (choice A "Plains")
+  (action 2 precombat-main B wait)
+  (assert life A 20)
+  (assert hand A "Forest" 1)
+  (assert graveyard A "Plains" 1)
+  (stop 2 postcombat-main))
+; Unsettled Mariner
+(test "Unsettled Mariner: an opponent's spell targeting you is countered unless they pay {1}"
+  (player A (battlefield "Unsettled Mariner"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" (A))
+  (action 2 precombat-main B wait)
+  (assert life A 20)
+  (assert graveyard B "Lightning Bolt" 1)
+  (stop 2 postcombat-main))
+(test "Unsettled Mariner: your own spell targeting it doesn't trigger it"
+  (player A (hand "Giant Growth") (battlefield "Unsettled Mariner" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Giant Growth" ("Unsettled Mariner"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Unsettled Mariner" 5 5)
+  (stop 1 postcombat-main))
+; Brazen Dwarf
+(test "Brazen Dwarf: rolling a die deals 1 damage to each opponent"
+  (player A (battlefield "Brazen Dwarf" "Component Pouch"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A activate "{T}: Roll a d20" ())
+  (action 1 precombat-main A wait)
+  (assert life B 19)
+  (assert life C 19)
+  (stop 1 postcombat-main))
+; Skull Skaab
+(test "Skull Skaab: exploiting a nontoken creature makes a Zombie"
+  (player A (hand "Skull Skaab") (battlefield "Grizzly Bears" "Island" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Skull Skaab")
+  (choice A yes)
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert permanents A "Zombie" 1)
+  (stop 1 postcombat-main))
+; Archangel Avacyn
+(test
+  "Archangel Avacyn: transforms at the next upkeep and its back face deals 3 to each other creature and each opponent"
+  (player A (battlefield "Archangel Avacyn" "Grizzly Bears"))
+  (player B (hand "Murder") (battlefield "Swamp" "Swamp" "Swamp" "Hill Giant"))
+  (action 1 precombat-main B cast "Murder" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (assert graveyard B "Hill Giant" 1)
+  (assert permanents A "Avacyn, the Purifier" 1)
+  (stop 2 precombat-main))
+; Entity Tracker
+(test
+  "Entity Tracker: a Room entering draws; unlocking its second door fully unlocks it and draws again"
+  (player A (hand "Bottomless Pool // Locker Room")
+    (battlefield "Entity Tracker" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Bottomless Pool" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{4}{U}: Unlock the right half." ())
+  (action 1 precombat-main A wait)
+  ; Bottomless Pool's "up to one target creature" is left unchosen; the Room entering and its full
+  ; unlock (709.5i) each draw one.
+  (assert hand A - 2)
+  (stop 1 postcombat-main))
+; Rosie Cotton of South Lane
+(test "Rosie Cotton: creating the Food puts a counter on another creature you control"
+  (player A (hand "Rosie Cotton of South Lane")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Rosie Cotton of South Lane")
+  (action 1 precombat-main A wait)
+  (assert permanents A "Food" 1)
+  (assert counters "Grizzly Bears" "+1/+1" 1)
+  (stop 1 postcombat-main))

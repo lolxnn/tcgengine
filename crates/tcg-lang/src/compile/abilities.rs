@@ -275,7 +275,10 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                         | K::CreateTokens
                         | K::AddMana
                 );
-                if !player_event || pattern.object.is_some() {
+                // A keyword action binds its object and still has its player (the one who milled): it is
+                // keyed on the player all the same.
+                let object_of_player = pattern.kind == K::KeywordAction;
+                if !player_event || (pattern.object.is_some() && !object_of_player) {
                     return err(pat, ":each-player needs a pattern about a player (one that binds a player)");
                 }
                 pattern.player = Some(cx.bind("%each-player", Ty::Player, BindKind::Result));

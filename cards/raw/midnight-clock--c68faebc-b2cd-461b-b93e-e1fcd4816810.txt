@@ -1,0 +1,10 @@
+name: Midnight Clock
+oracle_id: c68faebc-b2cd-461b-b93e-e1fcd4816810
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact
+oracle_text:
+  {T}: Add {U}.
+  {2}{U}: Put an hour counter on this artifact.
+  At the beginning of each upkeep, put an hour counter on this artifact.
+  When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact.

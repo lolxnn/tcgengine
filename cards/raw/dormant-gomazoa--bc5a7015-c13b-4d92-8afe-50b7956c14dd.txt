@@ -1,0 +1,12 @@
+name: Dormant Gomazoa
+oracle_id: bc5a7015-c13b-4d92-8afe-50b7956c14dd
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Jellyfish
+power/toughness: 5/5
+oracle_text:
+  Flying
+  This creature enters tapped.
+  This creature doesn't untap during your untap step.
+  Whenever you become the target of a spell, you may untap this creature.
+keywords: Flying

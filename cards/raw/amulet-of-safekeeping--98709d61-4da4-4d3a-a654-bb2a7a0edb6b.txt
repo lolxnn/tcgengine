@@ -1,0 +1,8 @@
+name: Amulet of Safekeeping
+oracle_id: 98709d61-4da4-4d3a-a654-bb2a7a0edb6b
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.
+  Creature tokens get -1/-0.

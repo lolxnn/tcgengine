@@ -1,0 +1,15 @@
+(card "Flubs, the Fool"
+  (oracle-id "29356966-652d-4456-84c8-7aeab5fc8d05")
+  (cost {G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes frog scout)
+  (pt 0 5)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Whenever you play a land or cast a spell, draw a card if you have no cards in hand. Otherwise, discard a card.
+  (triggered (performs _ any :action play :by you)
+    (if (= (count (cards-in you hand)) 0)
+      (draw you 1)
+      :else (choose c (cards-in you hand) :by you)
+      (discard c))))

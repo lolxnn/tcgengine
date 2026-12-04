@@ -1,0 +1,10 @@
+name: Amalia Benavides Aguirre
+oracle_id: 85eefda9-4aab-467d-a08c-be026cb8ff42
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Vampire Scout
+power/toughness: 2/2
+oracle_text:
+  Ward—Pay 3 life.
+  Whenever you gain life, Amalia Benavides Aguirre explores. Then destroy all other creatures if its power is exactly 20. (To have this creature explore, reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
+keywords: Explore, Ward

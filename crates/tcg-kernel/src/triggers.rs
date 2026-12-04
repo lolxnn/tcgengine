@@ -45,6 +45,18 @@ pub(crate) fn did_once(ability: u16) -> alloc::string::String {
     alloc::format!("did-once-{ability}")
 }
 
+/// An event read as a keyword or special action (`performs`, `acts`): its name, the player who
+/// performed it, the object that did (or the card played), the other object involved, its number,
+/// and (`play`) the zone the card came from with whether that zone is the player's own.
+struct ActionEvent<'a> {
+    action: &'a str,
+    player: PlayerId,
+    object: Option<ObjectId>,
+    with: Option<ObjectId>,
+    amount: Option<i64>,
+    from: Option<(Zone, bool)>,
+}
+
 /// A triggered ability that listens: its source, the card and index of the ability, its controller.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub(crate) struct Listener {
@@ -789,6 +801,13 @@ impl Game {
                 // 603.2d (S1): suppression first, then additional times.
                 let rules = if old { &before.projection.events } else { &projection.events };
                 let mut times = self.trigger_times(rules, Some(l.source), pattern, (*cause, e), &before, old);
+                // 603.2c, 122.6: "whenever a +1/+1 counter is put on …" triggers once for each counter
+                // (the cards' rulings), `:each-counter`.
+                if pattern.each_counter
+                    && let Event::PutCounters { amount, .. } = e
+                {
+                    times *= *amount;
+                }
                 if times == 0 {
                     continue;
                 }
@@ -1093,6 +1112,87 @@ impl Game {
         })
     }
 
+    /// The keyword or special action an event is, for `performs` and `acts` patterns: the events
+    /// the prelude and the kernel raise as `KeywordAction`, and those the kernel already raises for
+    /// an action of their own (`last` reads an object as it last existed).
+    fn action_event<'a>(
+        &self,
+        e: &'a Event,
+        cause: Cause,
+        last: &dyn Fn(ObjectId) -> Option<Chars>,
+    ) -> Option<ActionEvent<'a>> {
+        let controller = |o: ObjectId| last(o).map(|c| c.controller);
+        let owner = |o: ObjectId| self.state.object(o).map(|x| x.owner).or_else(|| self.state.lki(o).map(|l| l.owner));
+        let plain = |action: &'a str, player: PlayerId, object: Option<ObjectId>| ActionEvent {
+            action,
+            player,
+            object,
+            with: None,
+            amount: None,
+            from: None,
+        };
+        Some(match e {
+            Event::KeywordAction { player, action, object, with } => {
+                // An object that moved in the same batch (a card milled to pay a cost) is the one it became.
+                let object = object.map(|o| {
+                    if self.state.object(o).is_some() || self.state.lki(o).is_some() {
+                        o
+                    } else {
+                        self.state.follow(o, Why::SameBatch(Batch::Of(e))).unwrap_or(o)
+                    }
+                });
+                // 400.7j: the other object, moved by the action itself (the card an explore revealed, put
+                // into a hand or a graveyard), is found where it went.
+                let with = with.map(|w| {
+                    if self.state.object(w).is_some() || self.state.lki(w).is_some() {
+                        w
+                    } else {
+                        self.state.follow(w, Why::NewObjectForm).unwrap_or(w)
+                    }
+                });
+                ActionEvent { with, ..plain(action.as_str(), *player, object) }
+            }
+            // Glossary "Play": to play a card is to play it as a land (305.1, 116.2a: the land, under
+            // its controller's control) or to cast it as a spell (601.2i: the spell, its caster's).
+            Event::Move { new: Some(n), from, to: Zone::Battlefield, .. } if cause == Cause::PlayLand => {
+                let player = controller(*n)?;
+                ActionEvent { from: Some((*from, owner(*n) == Some(player))), ..plain("play", player, Some(*n)) }
+            }
+            Event::Cast { spell } => {
+                let player = controller(*spell)?;
+                let from = self.cast_zone(*spell).map(|z| (z, owner(*spell) == Some(player)));
+                ActionEvent { from, ..plain("play", player, Some(*spell)) }
+            }
+            // 701.27f: a permanent transforms (not a modal double-faced card turned over as it is
+            // played or cast, 712.11, which isn't on the battlefield).
+            Event::Transform { object } if cause != Cause::PlayLand => {
+                let on = match self.state.object(*object) {
+                    Some(x) => x.zone == Zone::Battlefield,
+                    None => self.state.lki(*object).is_some_and(|l| l.zone == Zone::Battlefield),
+                };
+                if !on {
+                    return None;
+                }
+                plain("transform", controller(*object)?, Some(*object))
+            }
+            // 701.3a: attached to a permanent (not to a player, 303.4).
+            Event::Attach { object, to, .. } => {
+                ActionEvent { with: Some(*to), ..plain("attach", controller(*object)?, Some(*object)) }
+            }
+            // 702.143a: the card is foretold by its owner.
+            Event::Foretell { object } => plain("foretell", owner(*object)?, Some(*object)),
+            // 706.2: one die, its result.
+            Event::DieRoll { player, result: Some(r), .. } => {
+                ActionEvent { amount: Some(i64::from(*r)), ..plain("roll-die", *player, None) }
+            }
+            // 705.2: only the player who flipped wins or loses the flip.
+            Event::CoinFlip { player, won: Some(w) } => plain(if *w { "win-flip" } else { "lose-flip" }, *player, None),
+            // 726.3
+            Event::BecameMonarch { player } => plain("become-monarch", *player, None),
+            _ => return None,
+        })
+    }
+
     /// Match a pattern against an applied event, binding its names into `env`; then its `:when`
     /// condition, judged now, as the event happens (603.2), with those names bound.
     pub(crate) fn trigger_matches(
@@ -1142,21 +1242,54 @@ impl Game {
         let last = |o: ObjectId| pre(o).or_else(|| self.chars_or_lki(o));
         let now = |o: ObjectId| if history { pre(o) } else { self.chars(o) };
         match (p.kind, e) {
-            (EventKind::KeywordAction, Event::KeywordAction { player, action, object }) => {
-                if p.action.as_ref().is_some_and(|a| a != action) {
+            (EventKind::KeywordAction, e) => {
+                let Some(a) = self.action_event(e, cause, &last) else { return false };
+                if p.action.as_deref().is_some_and(|x| x != a.action && !p.or_actions.iter().any(|o| o == a.action)) {
                     return false;
+                }
+                // `:from` (`play`): the zone the card was played from (601.2a, 305.1); a hand in a set
+                // is the player's own, as on `casts`.
+                if p.from.is_some() || p.from_set.is_some() {
+                    let Some((zone, own)) = a.from else { return false };
+                    if p.from.is_some_and(|z| zone_of(z) != zone) {
+                        return false;
+                    }
+                    let in_set = |z: &tcg_ir::ZoneName| zone == zone_of(*z) && (zone != Zone::Hand || own);
+                    let set_ok = match p.from_set.as_deref() {
+                        None => true,
+                        Some(tcg_ir::ZoneSet::AnyOf(zs)) => zs.iter().any(in_set),
+                        Some(tcg_ir::ZoneSet::NoneOf(zs)) => !zs.iter().any(in_set),
+                    };
+                    if !set_ok {
+                        return false;
+                    }
                 }
                 // 701.50b, 701.50f: an object's action ("a creature you control connives") is
                 // judged by the object as it last existed, also if it has left the battlefield.
-                if p.object.is_some() {
-                    let Some(o) = *object else { return false };
-                    set(env, p.object, Value::Object(o));
-                    let lki =
-                        |x: ObjectId| before.get(&x).filter(|_| history).cloned().or_else(|| self.chars_or_lki(x));
-                    return p.object_pred.as_ref().is_none_or(|q| self.matches_in(&lki, ctx, env, o, q));
+                let lki = |x: ObjectId| before.get(&x).filter(|_| history).cloned().or_else(|| self.chars_or_lki(x));
+                set(env, p.player, Value::Player(a.player));
+                if !player_ok(env, a.player) {
+                    return false;
                 }
-                set(env, p.player, Value::Player(*player));
-                player_ok(env, *player)
+                if p.object.is_some() {
+                    let Some(o) = a.object else { return false };
+                    set(env, p.object, Value::Object(o));
+                    if !p.object_pred.as_ref().is_none_or(|q| self.matches_in(&lki, ctx, env, o, q)) {
+                        return false;
+                    }
+                }
+                if p.source.is_some() {
+                    let Some(w) = a.with else { return false };
+                    set(env, p.source, Value::Object(w));
+                    if !p.source_pred.as_ref().is_none_or(|q| self.matches_in(&lki, ctx, env, w, q)) {
+                        return false;
+                    }
+                }
+                if p.amount.is_some() {
+                    let Some(n) = a.amount else { return false };
+                    set(env, p.amount, Value::Int(n));
+                }
+                true
             }
             (EventKind::Draw, Event::Draw { player, card: Some(c) }) => {
                 set(env, p.player, Value::Player(*player));
@@ -1191,10 +1324,32 @@ impl Game {
                 }) {
                     return false;
                 }
+                // (`(becomes-target :player …)` with no object name: only a player.)
+                if p.object.is_none() && p.players.is_some() {
+                    return false;
+                }
                 set(env, p.object, Value::Object(*o));
                 set(env, p.source, Value::Object(*by));
                 p.object_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *o, q))
                     && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *by, q))
+            }
+            // 115.1: a player becomes a target (`:player`), once however many of the spell's or
+            // ability's targets it is (115.3), as for an object.
+            (
+                EventKind::BecomesTarget,
+                Event::BecameTarget { object: by, slot, target: crate::protocol::TargetChoice::Player(pl) },
+            ) if p.players.is_some() => {
+                if self.state.stack_data(*by).is_some_and(|d| {
+                    d.targets
+                        .iter()
+                        .enumerate()
+                        .any(|(i, t)| i < usize::from(*slot) && *t == Some(crate::protocol::TargetChoice::Player(*pl)))
+                }) {
+                    return false;
+                }
+                set(env, p.player, Value::Player(*pl));
+                set(env, p.source, Value::Object(*by));
+                player_ok(env, *pl) && p.source_pred.as_ref().is_none_or(|q| self.matches_in(&now, ctx, env, *by, q))
             }
             (EventKind::Tap, Event::Tap { object }) => {
                 if p.cause == Some(PatCause::TapForMana) && cause != Cause::TapForMana {
@@ -1463,10 +1618,18 @@ impl Game {
                 }
             }
             // 111.1: tokens created under a player's control ("whenever you create one or more tokens").
-            (EventKind::CreateTokens, Event::CreateTokens { controller, count, .. }) => {
+            (EventKind::CreateTokens, Event::CreateTokens { controller, count, .. }) if p.object.is_none() => {
                 set(env, p.player, Value::Player(*controller));
                 set(env, p.amount, Value::Int(i64::from(*count)));
                 player_ok(env, *controller)
+            }
+            // `:token`: each token created, as it enters by its move from staging (111.1, 603.2c: "whenever
+            // you create a token" triggers once for each: the cards' rulings).
+            (EventKind::CreateTokens, Event::Move { from: Zone::Staging, new: Some(n), .. }) if p.object.is_some() => {
+                let Some(c) = pre(*n).map(|c| c.controller) else { return false };
+                set(env, p.player, Value::Player(c));
+                set(env, p.object, Value::Object(*n));
+                player_ok(env, c) && p.object_pred.as_ref().is_none_or(|q| self.matches_in(&pre, ctx, env, *n, q))
             }
             // 122.1: counters removed from an object, in any zone (time counters in exile);
             // `:last`: none of that kind is left (matched once the batch is applied).
@@ -1783,7 +1946,9 @@ mod tests {
                 EventKind::Untap => Event::Untap { object: o },
                 EventKind::DoorUnlocked => Event::Unlock { object: o, half: 0, door: crate::db::CardId(0) },
                 EventKind::Plotted => Event::Plot { object: o },
-                EventKind::KeywordAction => Event::KeywordAction { player: p, action: "scry".into(), object: None },
+                EventKind::KeywordAction => {
+                    Event::KeywordAction { player: p, action: "scry".into(), object: None, with: None }
+                }
                 EventKind::TurnedFaceUp => Event::TurnFace {
                     object: o,
                     down: false,

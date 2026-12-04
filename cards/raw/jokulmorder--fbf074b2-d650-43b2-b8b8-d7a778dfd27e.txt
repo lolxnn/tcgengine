@@ -1,0 +1,13 @@
+name: Jokulmorder
+oracle_id: fbf074b2-d650-43b2-b8b8-d7a778dfd27e
+layout: normal
+mana_cost: {4}{U}{U}{U}
+type_line: Creature — Leviathan
+power/toughness: 12/12
+oracle_text:
+  Trample
+  This creature enters tapped.
+  When this creature enters, sacrifice it unless you sacrifice five lands.
+  This creature doesn't untap during your untap step.
+  Whenever you play an Island, you may untap this creature.
+keywords: Trample

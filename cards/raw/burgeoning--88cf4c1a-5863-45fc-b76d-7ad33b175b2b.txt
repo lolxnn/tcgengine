@@ -1,0 +1,7 @@
+name: Burgeoning
+oracle_id: 88cf4c1a-5863-45fc-b76d-7ad33b175b2b
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.

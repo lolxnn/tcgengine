@@ -1,0 +1,10 @@
+name: Ulrich of the Krallenhorde // Ulrich, Uncontested Alpha
+oracle_id: 0d397c05-a680-4274-972f-6a5f778b5133
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): If Ulrich is no longer on the battlefield as Ulrich, Uncontested Alpha's first ability resolves, the targeted creature won't deal or be dealt damage.
+- 2016-07-13 (wotc): If the targeted creature is an illegal target when Ulrich, Uncontested Alpha's first ability tries to resolve, the ability doesn't resolve.
+- 2016-07-13 (wotc): The abilities that transform a Werewolf back and forth look at the entire previous turn, even if the Werewolf with that ability wasn't on the battlefield for some or all of that turn.
+- 2016-07-13 (wotc): To trigger the Werewolf's back face's transform ability, a single player must have cast two or more spells during the previous turn. If multiple players each cast just one spell during the previous turn, the ability won't trigger.
+- 2016-07-13 (wotc): Ulrich, Uncontested Alpha's last ability only triggers if a single player has cast two or more spells during the previous turn. If multiple players each cast just one spell during the previous turn, the ability won't trigger.
+- 2016-07-13 (wotc): You choose the target of the Ulrich, Uncontested Alpha's first ability as it goes on the stack, but you choose whether or not to fight as that ability resolves.

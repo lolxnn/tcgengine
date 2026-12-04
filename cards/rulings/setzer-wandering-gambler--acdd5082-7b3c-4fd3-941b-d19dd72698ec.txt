@@ -1,0 +1,5 @@
+name: Setzer, Wandering Gambler
+oracle_id: acdd5082-7b3c-4fd3-941b-d19dd72698ec
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Some effects that instruct a player to flip a coin care only about whether the coin comes up heads or tails. These effects don't normally cause any player to win or lose that coin flip.

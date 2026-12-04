@@ -1,0 +1,7 @@
+name: Thing in the Ice // Awoken Horror
+oracle_id: f2c10591-4c0c-4286-af91-e8d8d10a4c9d
+source: Scryfall rulings API
+
+- 2025-01-24 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered or otherwise leaves the stack without resolving.
+- 2025-01-24 (wotc): Removing all ice counters from Thing in the Ice some other way will not cause it to transform. You’ll need to cast an instant or sorcery spell and cause its last ability to trigger.
+- 2025-01-24 (wotc): When Thing in the Ice’s triggered ability transforms it, Awoken Horror’s ability will trigger and resolve before the spell that caused Thing in the Ice’s last ability to trigger.

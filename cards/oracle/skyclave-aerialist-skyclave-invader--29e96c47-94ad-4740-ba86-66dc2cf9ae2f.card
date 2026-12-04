@@ -1,0 +1,23 @@
+(card "Skyclave Aerialist"
+  (oracle-id "29e96c47-94ad-4740-ba86-66dc2cf9ae2f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes merfolk scout)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; {4}{G/P}: Transform this creature. Activate only as a sorcery.
+  (activated (cost {4}{G/P}) :sorcery (transform this))
+  (back-face "Skyclave Invader"
+    (types creature)
+    (subtypes phyrexian merfolk scout)
+    (colors green blue)
+    (pt 2 4)
+    ; Flying
+    (keyword flying)
+    ; When this creature transforms into Skyclave Invader, look at the top card of your library. If it's a land card, you may put it onto the battlefield. If you don't put the card onto the battlefield, put it into your hand.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (let top (top-of-library you 1))
+      (look-at you top)
+      (choose c (objects library (and (is top) land)) :by you :up-to 1)
+      (if (> (count c) 0) (move c :to battlefield) :else (move top :to hand)))))

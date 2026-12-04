@@ -1,0 +1,9 @@
+name: Fear of Sleep Paralysis
+oracle_id: a3a1f149-febe-4ff6-9e34-8b82ef21c2ee
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): An ability that triggers "whenever you fully unlock a Room" triggers when a door becomes unlocked and the other door of that Room is already unlocked, or when both doors of that Room become unlocked simultaneously.
+- 2024-09-20 (wotc): If a permanent with an eerie ability enters at the same time as one or more enchantments, its ability will trigger for each of those enchantments.
+- 2024-09-20 (wotc): If an ability tries to move a stun counter from a permanent an opponent controls to another permanent while you control Fear of Sleep Paralysis, that counter won't move. No stun counters will be removed from or put onto anything.
+- 2024-09-20 (wotc): While you control Fear of Sleep Paralysis, if a permanent an opponent controls with a stun counter would untap, it doesn't untap and the stun counter isn't removed.
+- 2024-09-20 (wotc): While you control Fear of Sleep Paralysis, opponents can't use tapped permanents with stun counters on them to pay costs that include untapping a permanent. This includes costs that use the {Q} (untap) symbol.

@@ -1,0 +1,8 @@
+name: Path of Discovery
+oracle_id: 52714c3c-6821-44dd-88ba-813554df9914
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, it explores. (Reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on the creature, then put the card back or put it into your graveyard.)
+keywords: Explore

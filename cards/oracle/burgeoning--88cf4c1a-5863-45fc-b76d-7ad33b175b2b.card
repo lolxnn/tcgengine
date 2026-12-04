@@ -1,0 +1,8 @@
+(card "Burgeoning"
+  (oracle-id "88cf4c1a-5863-45fc-b76d-7ad33b175b2b")
+  (cost {G})
+  (types enchantment)
+  ; Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.
+  (triggered (performs _ land :action play :by (opponents))
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield)))

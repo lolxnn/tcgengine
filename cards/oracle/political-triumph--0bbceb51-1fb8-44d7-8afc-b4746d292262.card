@@ -1,0 +1,16 @@
+(card "Political Triumph"
+  (oracle-id "0bbceb51-1fb8-44d7-8afc-b4746d292262")
+  (cost {W})
+  (types enchantment)
+  (subtypes plan)
+  ; Whenever a creature you control enters, scry 1 and put a plan counter on this enchantment.
+  (triggered (enters _ (and creature (controlled-by you)))
+    (scry you 1)
+    (put-counters this plan 1))
+  ; When the fourth plan counter is put on this enchantment, sacrifice it, draw a card, and put a +1/+1 counter on each creature you control.
+  (triggered (counters-put _ (is this)
+      :kind plan :amount n
+      :when (and (>= (counters this plan) 4) (< (- (counters this plan) n) 4)))
+    (sacrifice this)
+    (draw you 1)
+    (for-each c (permanents (and creature (controlled-by you))) (put-counters c +1/+1 1))))

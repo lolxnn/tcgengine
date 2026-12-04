@@ -1,0 +1,6 @@
+name: Skullsnap Nuisance
+oracle_id: 99348e1d-e95e-4911-aae0-8fd1a7345a82
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): An ability that triggers "whenever you fully unlock a Room" triggers when a door becomes unlocked and the other door of that Room is already unlocked, or when both doors of that Room become unlocked simultaneously.
+- 2024-09-20 (wotc): If a permanent with an eerie ability enters at the same time as one or more enchantments, its ability will trigger for each of those enchantments.

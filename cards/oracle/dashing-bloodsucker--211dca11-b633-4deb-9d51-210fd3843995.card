@@ -1,0 +1,11 @@
+(card "Dashing Bloodsucker"
+  (oracle-id "211dca11-b633-4deb-9d51-210fd3843995")
+  (cost {3}{B})
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 2 5)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature gets +2/+0 and gains lifelink until end of turn.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword lifelink)))))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (effect :end-of-turn (affect this (modify-pt 2 0) (add-ability (keyword lifelink))))))

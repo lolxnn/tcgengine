@@ -1,0 +1,11 @@
+(card "Gremlin Tamer"
+  (oracle-id "a4e34165-4e53-4c31-bf61-eb772bc3c054")
+  (cost {W}{U})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, create a 1/1 red Gremlin creature token.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (create-tokens 1 (token "Gremlin" (types creature) (subtypes gremlin) (colors red) (pt 1 1))))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (create-tokens 1 (token "Gremlin" (types creature) (subtypes gremlin) (colors red) (pt 1 1)))))

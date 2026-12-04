@@ -1,0 +1,18 @@
+(card "Claim the Kingdom"
+  (oracle-id "3cd15225-e9b6-4998-b545-76536c72e948")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes plan)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you control and a plan counter on this enchantment.
+  (triggered (enters _ (and land (controlled-by you)))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)
+    (put-counters this plan 1))
+  ; When the fourth plan counter is put on this enchantment, sacrifice it. When you do, put an indestructible counter on target creature you control.
+  (triggered (counters-put _ (is this)
+      :kind plan :amount n
+      :when (and (>= (counters this plan) 4) (< (- (counters this plan) n) 4)))
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (put-counters t indestructible 1)))))

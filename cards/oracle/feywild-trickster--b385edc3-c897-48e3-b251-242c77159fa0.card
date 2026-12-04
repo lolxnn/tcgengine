@@ -1,0 +1,15 @@
+(card "Feywild Trickster"
+  (oracle-id "b385edc3-c897-48e3-b251-242c77159fa0")
+  (cost {2}{U})
+  (types creature)
+  (subtypes gnome warlock)
+  (pt 2 2)
+  ; Whenever you roll one or more dice, create a 1/1 blue Faerie Dragon creature token with flying.
+  (triggered (one-or-more (acts you :action roll-die))
+    (create-tokens 1
+      (token "Faerie Dragon"
+        (types creature)
+        (subtypes faerie dragon)
+        (colors blue)
+        (pt 1 1)
+        (keyword flying)))))

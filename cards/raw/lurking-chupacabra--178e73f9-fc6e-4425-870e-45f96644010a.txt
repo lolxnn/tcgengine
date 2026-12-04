@@ -1,0 +1,9 @@
+name: Lurking Chupacabra
+oracle_id: 178e73f9-fc6e-4425-870e-45f96644010a
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Beast Horror
+power/toughness: 2/3
+oracle_text:
+  Whenever a creature you control explores, target creature an opponent controls gets -2/-2 until end of turn.
+keywords: Explore

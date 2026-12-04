@@ -1,0 +1,5 @@
+name: Horn of Greed
+oracle_id: b8181d53-1954-4f46-8670-8696440208e8
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Playing a land will trigger it, but putting a land onto the battlefield as part of an effect will not.

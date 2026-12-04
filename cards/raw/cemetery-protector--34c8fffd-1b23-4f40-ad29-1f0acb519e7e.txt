@@ -1,0 +1,11 @@
+name: Cemetery Protector
+oracle_id: 34c8fffd-1b23-4f40-ad29-1f0acb519e7e
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/4
+oracle_text:
+  Flash
+  When this creature enters, exile a card from a graveyard.
+  Whenever you play a land or cast a spell, if it shares a card type with the exiled card, create a 1/1 white Human creature token.
+keywords: Flash

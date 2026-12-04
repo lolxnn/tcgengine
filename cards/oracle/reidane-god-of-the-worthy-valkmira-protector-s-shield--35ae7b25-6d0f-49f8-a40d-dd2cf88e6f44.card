@@ -1,0 +1,31 @@
+(card "Reidane, God of the Worthy"
+  (oracle-id "35ae7b25-6d0f-49f8-a40d-dd2cf88e6f44")
+  (layout modal-dfc)
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 2 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Snow lands your opponents control enter tapped.
+  (static
+    (replace (enters _ (and land (supertype snow) (controlled-by (opponents)))) (modify tapped)))
+  ; Noncreature spells your opponents cast with mana value 4 or greater cost {2} more to cast.
+  (static
+    (cost-increase (and spell (not creature) (mana-value >= 4) (controlled-by (opponents))) 2))
+  (back-face "Valkmira, Protector's Shield"
+    (cost {3}{W})
+    (supertypes legendary)
+    (types artifact)
+    ; If a source an opponent controls would deal damage to you or a permanent you control, prevent 1 of that damage.
+    (static
+      (prevent (dealt-damage :source (_ (controlled-by (opponents))) :to-player (_ you)
+          :to-object (_ (controlled-by you)))
+        :amount 1))
+    ; Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.
+    (triggered (becomes-target _ (and other (controlled-by you))
+        :player (_ you)
+        :by (s (controlled-by (opponents))))
+      (unless-pays (controller-of s) (cost {1}) (counter s)))))

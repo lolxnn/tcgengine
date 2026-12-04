@@ -1,0 +1,10 @@
+name: Erratic Apparition
+oracle_id: 23d5d43c-ec78-42dd-a53e-a1ee91c94b1d
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Spirit
+power/toughness: 1/3
+oracle_text:
+  Flying, vigilance
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature gets +1/+1 until end of turn.
+keywords: Flying, Vigilance, Eerie

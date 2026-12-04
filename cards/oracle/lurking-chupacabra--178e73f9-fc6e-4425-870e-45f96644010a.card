@@ -1,0 +1,10 @@
+(card "Lurking Chupacabra"
+  (oracle-id "178e73f9-fc6e-4425-870e-45f96644010a")
+  (cost {3}{B})
+  (types creature)
+  (subtypes beast horror)
+  (pt 2 3)
+  ; Whenever a creature you control explores, target creature an opponent controls gets -2/-2 until end of turn.
+  (triggered (performs _ (and creature (controlled-by you)) :action explore)
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (effect :end-of-turn (affect t (modify-pt -2 -2)))))

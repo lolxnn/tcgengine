@@ -1,0 +1,15 @@
+(card "Baral, Chief of Compliance"
+  (oracle-id "baf80db7-2ca8-4bfc-b5b6-25ed51878dd7")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 3)
+  ; Instant and sorcery spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or instant sorcery) (controlled-by you)) 1))
+  ; Whenever a spell or ability you control counters a spell, you may draw a card. If you do, discard a card.
+  (triggered (performs _ spell :action counter :by you)
+    (as d (may :by you (draw you 1)))
+    (if d
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

@@ -1,0 +1,19 @@
+(card "Rewrite History"
+  (oracle-id "f91c860e-3feb-4a5a-b7ef-4e7d38d61c75")
+  (cost {2}{U})
+  (types enchantment)
+  (subtypes plan)
+  ; Whenever one or more creatures you control become tapped, draw a card, then discard a card and put a plan counter on this enchantment.
+  (triggered (one-or-more (becomes-tapped _ (and creature (controlled-by you))))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c)
+    (put-counters this plan 1))
+  ; When the fourth plan counter is put on this enchantment, sacrifice it. When you do, return up to two target instant and/or sorcery cards from your graveyard to your hand.
+  (triggered (counters-put _ (is this)
+      :kind plan :amount n
+      :when (and (>= (counters this plan) 4) (< (- (counters this plan) n) 4)))
+    (as s (sacrifice this))
+    (if (exists s)
+      (reflexive (target t (cards-in you graveyard (or instant sorcery)) :up-to 2)
+        (move t :to hand)))))

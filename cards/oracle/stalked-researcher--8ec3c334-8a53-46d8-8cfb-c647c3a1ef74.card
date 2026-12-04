@@ -1,0 +1,13 @@
+(card "Stalked Researcher"
+  (oracle-id "8ec3c334-8a53-46d8-8cfb-c647c3a1ef74")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 3)
+  ; Defender
+  (keyword defender)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature can attack this turn as though it didn't have defender.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (effect :end-of-turn (affect this (attacks-despite-defender))))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (effect :end-of-turn (affect this (attacks-despite-defender)))))

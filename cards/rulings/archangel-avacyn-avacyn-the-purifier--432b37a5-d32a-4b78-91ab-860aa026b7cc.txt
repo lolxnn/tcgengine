@@ -1,0 +1,6 @@
+name: Archangel Avacyn // Avacyn, the Purifier
+oracle_id: 432b37a5-d32a-4b78-91ab-860aa026b7cc
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Archangel Avacyn's delayed triggered ability triggers at the beginning of the next upkeep regardless of whose turn it is.
+- 2016-04-08 (wotc): Archangel Avacyn's delayed triggered ability won't cause it to transform back into Archangel Avacyn if it has already transformed into Avacyn, the Purifier, perhaps because several creatures died in one turn.

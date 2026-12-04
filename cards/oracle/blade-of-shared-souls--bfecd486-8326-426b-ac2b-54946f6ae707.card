@@ -1,0 +1,15 @@
+(card "Blade of Shared Souls"
+  (oracle-id "bfecd486-8326-426b-ac2b-54946f6ae707")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)
+  (keyword for-mirrodin)
+  ; Whenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, you may have that creature become a copy of another target creature you control.
+  (triggered (performs _ (is this) :action attach :with (c creature))
+    (target t (permanents (and creature (controlled-by you) (not (is c)))))
+    (may :by you (effect (:while (holds this (attached-to c))) (affect c (copy-of t)))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

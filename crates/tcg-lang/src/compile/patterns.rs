@@ -38,6 +38,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             "last",
             "effect",
             "except-first-in-draw-step",
+            "each-counter",
         ],
     );
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
@@ -70,7 +71,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         p.object = Some(cx.bind_name(name, Ty::Object, BindKind::Live, Blank::Allowed)?);
         // Zones are read for zone changes, and :from for a cast (the zone it was cast from);
         // anywhere else they'd be silently ignored, so they're rejected.
-        if let Some(z) = named.get("from").copied().flatten() {
+        // (`performs` reads its own `:from`, for the zone a card was played from.)
+        if let Some(z) = named.get("from").copied().flatten().filter(|_| p.kind != EventKind::KeywordAction) {
             if !matches!(p.kind, EventKind::Move | EventKind::Cast) {
                 return err(z, ":from applies to zone changes and casts");
             }
@@ -142,6 +144,38 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
         }
     };
+    // `:action ACTION` or `:action (or ACTION…)` on `performs` and `acts`.
+    let action_names = |p: &mut EventPattern, a: Option<&Sx>, x: &Sx, shape: &str| -> Result<(), Error> {
+        let a = a.ok_or_else(|| Error { message: shape.into(), span: x.span() })?;
+        let mut names = match a.head() {
+            Some("or") => list(a, "(or ACTION…)")?[1..]
+                .iter()
+                .map(|n| atom(n, "an action").map(str::to_string))
+                .collect::<Result<Vec<_>, _>>()?,
+            _ => vec![atom(a, "an action")?.to_string()],
+        };
+        if names.is_empty() {
+            return err(a, "(or ACTION…) names at least one action");
+        }
+        // An option where the action's name should be (`:action :by …`) is a mistake, not a name.
+        if names.iter().any(|n| n.starts_with(':')) {
+            return err(a, "an action's name, not an option");
+        }
+        p.action = Some(names.remove(0));
+        p.or_actions = names;
+        Ok(())
+    };
+    // `:with (Y PRED)` and `:amount N` on `performs` and `acts`.
+    let action_with_amount = |p: &mut EventPattern, cx: &mut Cx| -> Result<(), Error> {
+        if let Some((n, f)) = named_pair("with", cx)? {
+            p.source_pred = Some(pred(f, cx)?);
+            p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
+        }
+        if let Some(a) = named.get("amount").copied().flatten() {
+            p.amount = Some(cx.bind_name(a, Ty::Int, BindKind::Result, Blank::Refused)?);
+        }
+        Ok(())
+    };
     let p = match head {
         //: (draws [[NAME] PLAYERS] [:except-first-in-draw-step])
         //: A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is
@@ -156,34 +190,92 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (performs NAME [PRED] :action ACTION)
+        //: (performs NAME [PRED] :action ACTION [:by PLAYERS] [:actor P] [:with (Y PRED)] [:amount N]
+        //:   [:from ZONE | (or ZONE…) | (not ZONE…)])
         //: An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action`
         //: statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the
         //: object. Triggers only. `:action resolve`: a spell resolves (608.2, after 608.2b's check; 608.3),
         //: performed by the spell, its controller the player: "the first time a spell you control with this
         //: name has resolved this game" is `(= (this-game (performs x (and (same-name-as this)
-        //: (controlled-by you)) :action resolve)) 1)` as it resolves.
+        //: (controlled-by you)) :action resolve)) 1)` as it resolves. `(or ACTION…)`: any of them. `:by`:
+        //: only when the action's player (who scried, played, countered) is among PLAYERS; `:actor` binds that
+        //: player as P ("whenever a player plays a land, that player draws a card"). `:with`: the
+        //: other object the action involved matches PRED, bound as Y, as it last existed: the creature an
+        //: exploit sacrificed (702.110b), the creature an Aura or Equipment became attached to (701.3a), the
+        //: card an explore revealed (701.44a), the creature a creature fought (701.14a). `:amount`: the
+        //: action's number (a die's result). `:from` (`play` only): the zone the card was played from.
+        //: Actions the kernel raises (each where it does the action; the object, then its player):
+        //: - `play` (glossary "Play"): a land is played (305.1, 116.2a; the land, its controller) or a spell
+        //:   is cast (601.2i; the spell, its caster): "whenever you play a land" is `(performs x land
+        //:   :action play :by you)`, "whenever you play a land or cast a spell" `(performs x any :action
+        //:   play :by you)`;
+        //: - `transform`: a permanent transforms, read as the face it turned to (701.27f: "transforms into
+        //:   [a back face]" is `(and (is this) transformed)`);
+        //: - `attach`: an Aura, Equipment or Fortification becomes attached to a permanent (701.3a), `:with`
+        //:   that permanent;
+        //: - `fully-unlock`: the second door of a Room is unlocked (709.5i; the Room, its controller);
+        //: - `counter`: a spell or ability is countered (701.6a; the countered one, the controller of the
+        //:   spell or ability that countered it);
+        //: - `mill` (701.17a, one per card milled; the card where it went), `explore` (701.44b, `:with`
+        //:   the revealed card), `fight` (701.14a, each creature, `:with` the other), `exploit`,
+        //:   `foretell` (702.143a; the card, its owner), raised by the prelude's definitions.
         "performs" => {
+            if pos.len() > 2 {
+                return err(x, "(performs NAME [PRED] :action ACTION …)");
+            }
             let mut p = object_kind(EventPattern::new(EventKind::KeywordAction), cx)?;
-            let a = named
-                .get("action")
-                .copied()
-                .flatten()
-                .ok_or_else(|| Error { message: "(performs NAME PRED :action ACTION)".into(), span: x.span() })?;
-            p.action = Some(atom(a, "an action")?.to_string());
+            action_names(&mut p, named.get("action").copied().flatten(), x, "(performs NAME PRED :action ACTION)")?;
+            if let Some(by) = named.get("by").copied().flatten() {
+                let (e, t) = expr(by, cx)?;
+                expect(by, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+            }
+            if let Some(n) = named.get("actor").copied().flatten() {
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Refused)?);
+            }
+            if let Some(z) = named.get("from").copied().flatten() {
+                if p.action.as_deref() != Some("play") || !p.or_actions.is_empty() {
+                    return err(
+                        z,
+                        "(performs … :from ZONE) reads the zone a card was played from: `:action play` only",
+                    );
+                }
+                match z.head() {
+                    Some(h @ ("or" | "not")) => {
+                        let zs = list(z, "(or ZONE…) | (not ZONE…)")?[1..]
+                            .iter()
+                            .map(zone)
+                            .collect::<Result<Vec<_>, _>>()?;
+                        if zs.is_empty() {
+                            return err(z, "(or ZONE…) | (not ZONE…)");
+                        }
+                        p.from_set = Some(Box::new(if h == "or" {
+                            tcg_ir::ZoneSet::AnyOf(zs)
+                        } else {
+                            tcg_ir::ZoneSet::NoneOf(zs)
+                        }));
+                    }
+                    _ => p.from = Some(zone(z)?),
+                }
+            }
+            action_with_amount(&mut p, cx)?;
             p
         }
-        //: (acts [[NAME] PLAYERS] :action ACTION)
+        //: (acts [[NAME] PLAYERS] :action ACTION [:with (Y PRED)] [:amount N])
         //: A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a
         //: `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only.
+        //: `(or ACTION…)`: any of them ("whenever you scry or surveil"). `:with` and `:amount` as on
+        //: `performs`. Besides those `performs` lists (their player), the kernel raises for players:
+        //: - `roll-die`: a die is rolled (706.1, one event per die), `:amount` its result (706.2);
+        //: - `win-flip`, `lose-flip`: the player who flipped a coin wins or loses the flip (705.2);
+        //: - `become-monarch`: the player becomes the monarch (726.3);
+        //: - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on
+        //:   the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a
+        //:   card in an opponent's graveyard (700.13: once for each spell or ability).
         "acts" => {
             let mut p = players_kind(EventKind::KeywordAction, cx, false)?;
-            let a = named
-                .get("action")
-                .copied()
-                .flatten()
-                .ok_or_else(|| Error { message: "(acts NAME PLAYERS :action ACTION)".into(), span: x.span() })?;
-            p.action = Some(atom(a, "an action")?.to_string());
+            action_names(&mut p, named.get("action").copied().flatten(), x, "(acts NAME PLAYERS :action ACTION)")?;
+            action_with_amount(&mut p, cx)?;
             p
         }
         //: (gains-life [[NAME] PLAYERS] [:amount N])
@@ -359,12 +451,15 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N])
+        //: (counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N] [:each-counter])
         //: Counters are put on an object matching PRED, the counters a permanent enters with included (122.6):
         //: NAME is the object, N the number put on it in that one event. Under `replace`, an object entering is
         //: matched as the permanent it will be: "a permanent" is `(in-zone battlefield)` (614.12). `:kind`: only counters of that kind. `:by`: only
         //: put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's
         //: controller for damage (120.3), the controller of a permanent that enters with them (122.6a).
+        //: `:each-counter`: a trigger triggers once for each counter put ("whenever a +1/+1 counter is put on
+        //: this creature": two put at once, or entering with two, trigger it twice; 603.2c, 122.6), not once
+        //: for the event ("one or more counters"). Triggers only.
         "counters-put" => {
             let mut p = object_kind(EventPattern::new(EventKind::PutCounters), cx)?;
             if let Some(b) = named.get("by").copied().flatten() {
@@ -376,6 +471,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             if let Some(a) = named.get("amount").copied().flatten() {
                 p.amount = Some(cx.bind_name(a, Ty::Int, BindKind::Result, Blank::Refused)?);
             }
+            p.each_counter = named.contains_key("each-counter");
             p
         }
         //: (counters-removed NAME [PRED] [:kind KIND] [:amount N] [:last])
@@ -410,10 +506,23 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             p.counter = named.get("kind").copied().flatten().and_then(Sx::atom).map(str::to_string);
             p
         }
-        //: (tokens-created [[NAME] PLAYERS] [:amount N])
+        //: (tokens-created [[NAME] PLAYERS] [:amount N] [:token (T PRED)])
         //: Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out):
-        //: NAME is that player, N the number of tokens of that one event.
-        "tokens-created" => players_kind(EventKind::CreateTokens, cx, true)?,
+        //: NAME is that player, N the number of tokens of that one event. `:token`: one event for each token
+        //: created, the token bound as T and matching PRED as it enters (111.1, 603.2c: "whenever you create
+        //: a token" triggers once for each token; "a Blood token" is `(_ (subtype blood))`); with it, `:amount`
+        //: is refused. Triggers only.
+        "tokens-created" => {
+            let mut p = players_kind(EventKind::CreateTokens, cx, true)?;
+            if let Some((n, f)) = named_pair("token", cx)? {
+                if p.amount.is_some() {
+                    return err(x, "(tokens-created … :token (T PRED)) is one event per token: no :amount");
+                }
+                p.object_pred = Some(pred(f, cx)?);
+                p.object = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
+            }
+            p
+        }
         //: (becomes-tapped NAME [PRED] [:for-mana] [:by (P PLAYERS)])
         //: A permanent matching PRED on the battlefield becomes tapped, bound as NAME; entering tapped doesn't
         //: count (603.2e). `:for-mana`: only when tapped to pay the cost of one of its mana abilities (106.12).
@@ -479,12 +588,26 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (becomes-target NAME [PRED] [:by (S PRED)])
+        //: (becomes-target [NAME [PRED]] [:player (P PLAYERS)] [:by (S PRED)])
         //: An object matching PRED becomes a target of a spell or ability (115.1), when its targets are chosen
         //: or changed: NAME is the object, and `:by` requires that spell or ability to match and binds it as S.
-        //: A player becoming a target doesn't match. Triggers only.
+        //: `:player`: a player among PLAYERS becoming a target matches too, bound as P; with no NAME, only a
+        //: player does ("whenever you become the target of a spell" is `(becomes-target :player (_ you) :by
+        //: (_ spell))`; "whenever you or a permanent you control becomes the target …" `(becomes-target _
+        //: (controlled-by you) :player (_ you) :by (s …))`). Without `:player` a player never matches.
+        //: Triggers only.
         "becomes-target" => {
-            let mut p = object_kind(EventPattern::new(EventKind::BecomesTarget), cx)?;
+            let mut p = if pos.is_empty() && named.contains_key("player") {
+                EventPattern::new(EventKind::BecomesTarget)
+            } else {
+                object_kind(EventPattern::new(EventKind::BecomesTarget), cx)?
+            };
+            if let Some((n, f)) = named_pair("player", cx)? {
+                let (e, t) = expr(f, cx)?;
+                expect(f, t, &[Ty::Player, Ty::Players], "players")?;
+                p.players = Some(e);
+                p.player = Some(cx.bind_name(n, Ty::Player, BindKind::Result, Blank::Allowed)?);
+            }
             if let Some((n, f)) = named_pair("by", cx)? {
                 p.source_pred = Some(pred(f, cx)?);
                 p.source = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);

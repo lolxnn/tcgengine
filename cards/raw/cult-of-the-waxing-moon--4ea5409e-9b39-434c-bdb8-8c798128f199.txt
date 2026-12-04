@@ -1,0 +1,8 @@
+name: Cult of the Waxing Moon
+oracle_id: 4ea5409e-9b39-434c-bdb8-8c798128f199
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Shaman
+power/toughness: 5/4
+oracle_text:
+  Whenever a permanent you control transforms into a non-Human creature, create a 2/2 green Wolf creature token.

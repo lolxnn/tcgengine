@@ -1,0 +1,16 @@
+(card "Zellix, Sanity Flayer"
+  (oracle-id "4dde484a-8d5b-4eb6-ab4a-e30cc370431c")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes horror)
+  (pt 2 3)
+  ; Hive Mind — Whenever a player mills one or more creature cards, you create a 1/1 black Horror creature token.
+  (triggered (one-or-more (performs _ creature :action mill) :each-player)
+    (create-tokens 1 (token "Horror" (types creature) (subtypes horror) (colors black) (pt 1 1))))
+  ; {1}, {T}: Target player mills three cards.
+  (activated (cost {1} (tap))
+    (target p (players))
+    (mill p 3))
+  ; Choose a Background (You can have a Background as a second commander.)
+  (keyword choose-a-background))

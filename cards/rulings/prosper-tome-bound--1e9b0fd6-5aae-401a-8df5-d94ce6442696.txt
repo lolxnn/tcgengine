@@ -1,0 +1,6 @@
+name: Prosper, Tome-Bound
+oracle_id: 1e9b0fd6-5aae-401a-8df5-d94ce6442696
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): The Pact Boon ability triggers whenever you play any cards from exile, not just those exiled with the Mystic Arcanum ability.
+- 2021-07-23 (wotc): You must still pay all costs and follow all timing rules for cards played with the Mystic Arcanum ability.

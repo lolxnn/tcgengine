@@ -1,0 +1,8 @@
+name: Feywild Trickster
+oracle_id: b385edc3-c897-48e3-b251-242c77159fa0
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Gnome Warlock
+power/toughness: 2/2
+oracle_text:
+  Whenever you roll one or more dice, create a 1/1 blue Faerie Dragon creature token with flying.

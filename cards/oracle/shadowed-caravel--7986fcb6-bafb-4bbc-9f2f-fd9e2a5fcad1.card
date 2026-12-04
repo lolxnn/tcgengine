@@ -1,0 +1,11 @@
+(card "Shadowed Caravel"
+  (oracle-id "7986fcb6-bafb-4bbc-9f2f-fd9e2a5fcad1")
+  (cost {2})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 2 2)
+  ; Whenever a creature you control explores, put a +1/+1 counter on this Vehicle.
+  (triggered (performs _ (and creature (controlled-by you)) :action explore)
+    (put-counters this +1/+1 1))
+  ; Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
+  (keyword crew 2))

@@ -1,0 +1,11 @@
+(card "Skull Skaab"
+  (oracle-id "c73839bf-7500-4fd4-aa2b-e2e2e157784d")
+  (cost {U}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 2 2)
+  ; Exploit (When this creature enters, you may sacrifice a creature.)
+  (keyword exploit)
+  ; Whenever a creature you control exploits a nontoken creature, create a 2/2 black Zombie creature token.
+  (triggered (performs _ (and creature (controlled-by you)) :action exploit :with (_ (not token)))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))

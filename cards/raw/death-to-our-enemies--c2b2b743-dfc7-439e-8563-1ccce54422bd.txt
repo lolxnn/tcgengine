@@ -1,0 +1,9 @@
+name: Death to Our Enemies
+oracle_id: c2b2b743-dfc7-439e-8563-1ccce54422bd
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment — Plan
+oracle_text:
+  Whenever you cast a noncreature spell, create a tapped Treasure token and put a plan counter on this enchantment.
+  When the fourth plan counter is put on this enchantment, sacrifice it. When you do, it deals 7 damage divided as you choose among one or two targets.
+keywords: Treasure

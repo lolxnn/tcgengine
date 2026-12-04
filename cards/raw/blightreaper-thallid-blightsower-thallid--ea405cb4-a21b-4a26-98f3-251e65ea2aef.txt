@@ -1,0 +1,18 @@
+name: Blightreaper Thallid // Blightsower Thallid
+oracle_id: ea405cb4-a21b-4a26-98f3-251e65ea2aef
+layout: transform
+faces: 2
+face 1: Blightreaper Thallid
+  mana_cost: {1}{B}
+  type_line: Creature — Fungus
+  power/toughness: 2/2
+  oracle_text:
+    {3}{G/P}: Transform this creature. Activate only as a sorcery. ({G/P} can be paid with either {G} or 2 life.)
+face 2: Blightsower Thallid
+  mana_cost: 
+  type_line: Creature — Phyrexian Fungus
+  power/toughness: 3/3
+  color_indicator: BG
+  oracle_text:
+    When this creature transforms into Blightsower Thallid or dies, create a 1/1 green Phyrexian Saproling creature token.
+keywords: Transform

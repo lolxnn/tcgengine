@@ -1,0 +1,7 @@
+name: Unwilling Vessel
+oracle_id: d2593334-ce0b-43e1-97ad-b00950bfae2b
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): An ability that triggers "whenever you fully unlock a Room" triggers when a door becomes unlocked and the other door of that Room is already unlocked, or when both doors of that Room become unlocked simultaneously.
+- 2024-09-20 (wotc): If a permanent with an eerie ability enters at the same time as one or more enchantments, its ability will trigger for each of those enchantments.
+- 2024-09-20 (wotc): In the unusual case where Unwilling Vessel has +1/+1 counters on it and then receives an amount of -1/-1 counters that causes it to die, use the total number of counters that were on Unwilling Vessel when it died, including all of the +1/+1 and -1/-1 counters, to determine the value of X.

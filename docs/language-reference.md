@@ -634,9 +634,9 @@ The player gets the city's blessing for the rest of the game (702.131a).
 
 ### `keyword-action`
 
-`(keyword-action P NAME [OBJECT])`
+`(keyword-action P NAME [OBJECT] [:with OTHER])`
 
-Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d); with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f).
+Records that the player performed that keyword action, for "whenever you scry" triggers (701.22d); with OBJECT, that the object performed it ("whenever a creature you control connives", 701.50f); `:with`, the other object the action involved (the creature an exploit sacrificed, 702.110b), read by the `:with` of `performs` and `acts`.
 
 ### `look-at`
 
@@ -2428,9 +2428,9 @@ An ability is activated, bound as NAME, the ability on the stack (602.2b, 601.2i
 
 ### `acts`
 
-`(acts [[NAME] PLAYERS] :action ACTION [:when COND])`
+`(acts [[NAME] PLAYERS] :action ACTION [:with (Y PRED)] [:amount N] [:when COND])`
 
-A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only.
+A player among PLAYERS finishes the keyword action ACTION (`scry`, `surveil`: the name a `keyword-action` statement raises); NAME is that player (701.22d, 701.25d). Triggers only. `(or ACTION…)`: any of them ("whenever you scry or surveil"). `:with` and `:amount` as on `performs`. Besides those `performs` lists (their player), the kernel raises for players: - `roll-die`: a die is rolled (706.1, one event per die), `:amount` its result (706.2); - `win-flip`, `lose-flip`: the player who flipped a coin wins or loses the flip (705.2); - `become-monarch`: the player becomes the monarch (726.3); - `commit-crime`: the player casts a spell, activates an ability or puts a triggered ability on the stack that targets an opponent, a permanent, spell or ability an opponent controls, or a card in an opponent's graveyard (700.13: once for each spell or ability).
 
 ### `adds-mana`
 
@@ -2464,9 +2464,9 @@ A permanent matching PRED on the battlefield becomes tapped, bound as NAME; ente
 
 ### `becomes-target`
 
-`(becomes-target NAME [PRED] [:by (S PRED)] [:when COND])`
+`(becomes-target [NAME [PRED]] [:player (P PLAYERS)] [:by (S PRED)] [:when COND])`
 
-An object matching PRED becomes a target of a spell or ability (115.1), when its targets are chosen or changed: NAME is the object, and `:by` requires that spell or ability to match and binds it as S. A player becoming a target doesn't match. Triggers only.
+An object matching PRED becomes a target of a spell or ability (115.1), when its targets are chosen or changed: NAME is the object, and `:by` requires that spell or ability to match and binds it as S. `:player`: a player among PLAYERS becoming a target matches too, bound as P; with no NAME, only a player does ("whenever you become the target of a spell" is `(becomes-target :player (_ you) :by (_ spell))`; "whenever you or a permanent you control becomes the target …" `(becomes-target _ (controlled-by you) :player (_ you) :by (s …))`). Without `:player` a player never matches. Triggers only.
 
 ### `blocked-by`
 
@@ -2494,9 +2494,9 @@ A copy of a spell matching PRED is put on the stack, bound as NAME, the copy (70
 
 ### `counters-put`
 
-`(counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N] [:when COND])`
+`(counters-put NAME [PRED] [:by PLAYERS] [:kind KIND] [:amount N] [:each-counter] [:when COND])`
 
-Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. Under `replace`, an object entering is matched as the permanent it will be: "a permanent" is `(in-zone battlefield)` (614.12). `:kind`: only counters of that kind. `:by`: only put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's controller for damage (120.3), the controller of a permanent that enters with them (122.6a).
+Counters are put on an object matching PRED, the counters a permanent enters with included (122.6): NAME is the object, N the number put on it in that one event. Under `replace`, an object entering is matched as the permanent it will be: "a permanent" is `(in-zone battlefield)` (614.12). `:kind`: only counters of that kind. `:by`: only put by a player among PLAYERS ("if you would put …"): an effect's or cost's player, the source's controller for damage (120.3), the controller of a permanent that enters with them (122.6a). `:each-counter`: a trigger triggers once for each counter put ("whenever a +1/+1 counter is put on this creature": two put at once, or entering with two, trigger it twice; 603.2c, 122.6), not once for the event ("one or more counters"). Triggers only.
 
 ### `counters-removed`
 
@@ -2596,9 +2596,9 @@ An object matching PRED changes zones (603.6), from and to the zones named (eith
 
 ### `performs`
 
-`(performs NAME [PRED] :action ACTION [:when COND])`
+`(performs NAME [PRED] :action ACTION [:by PLAYERS] [:actor P] [:with (Y PRED)] [:amount N] [:from ZONE | (or ZONE…) | (not ZONE…)] [:when COND])`
 
-An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action` statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the object. Triggers only. `:action resolve`: a spell resolves (608.2, after 608.2b's check; 608.3), performed by the spell, its controller the player: "the first time a spell you control with this name has resolved this game" is `(= (this-game (performs x (and (same-name-as this) (controlled-by you)) :action resolve)) 1)` as it resolves.
+An object matching PRED performs the keyword action ACTION (`connive`: the name a `keyword-action` statement raises with that object), judged as it last existed (701.50b, 701.50f); NAME is the object. Triggers only. `:action resolve`: a spell resolves (608.2, after 608.2b's check; 608.3), performed by the spell, its controller the player: "the first time a spell you control with this name has resolved this game" is `(= (this-game (performs x (and (same-name-as this) (controlled-by you)) :action resolve)) 1)` as it resolves. `(or ACTION…)`: any of them. `:by`: only when the action's player (who scried, played, countered) is among PLAYERS; `:actor` binds that player as P ("whenever a player plays a land, that player draws a card"). `:with`: the other object the action involved matches PRED, bound as Y, as it last existed: the creature an exploit sacrificed (702.110b), the creature an Aura or Equipment became attached to (701.3a), the card an explore revealed (701.44a), the creature a creature fought (701.14a). `:amount`: the action's number (a die's result). `:from` (`play` only): the zone the card was played from. Actions the kernel raises (each where it does the action; the object, then its player): - `play` (glossary "Play"): a land is played (305.1, 116.2a; the land, its controller) or a spell is cast (601.2i; the spell, its caster): "whenever you play a land" is `(performs x land :action play :by you)`, "whenever you play a land or cast a spell" `(performs x any :action play :by you)`; - `transform`: a permanent transforms, read as the face it turned to (701.27f: "transforms into [a back face]" is `(and (is this) transformed)`); - `attach`: an Aura, Equipment or Fortification becomes attached to a permanent (701.3a), `:with` that permanent; - `fully-unlock`: the second door of a Room is unlocked (709.5i; the Room, its controller); - `counter`: a spell or ability is countered (701.6a; the countered one, the controller of the spell or ability that countered it); - `mill` (701.17a, one per card milled; the card where it went), `explore` (701.44b, `:with` the revealed card), `fight` (701.14a, each creature, `:with` the other), `exploit`, `foretell` (702.143a; the card, its owner), raised by the prelude's definitions.
 
 ### `player-counters-put`
 
@@ -2626,9 +2626,9 @@ The step or phase STEP begins ("at the beginning of", 603.2b; see Step names). `
 
 ### `tokens-created`
 
-`(tokens-created [[NAME] PLAYERS] [:amount N] [:when COND])`
+`(tokens-created [[NAME] PLAYERS] [:amount N] [:token (T PRED)] [:when COND])`
 
-Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out): NAME is that player, N the number of tokens of that one event.
+Tokens are created (701.7a) under the control of a player among PLAYERS (any player if left out): NAME is that player, N the number of tokens of that one event. `:token`: one event for each token created, the token bound as T and matching PRED as it enters (111.1, 603.2c: "whenever you create a token" triggers once for each token; "a Blood token" is `(_ (subtype blood))`); with it, `:amount` is refused. Triggers only.
 
 ### `turned-face-up`
 
@@ -2788,13 +2788,13 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 `(explore O)`
 
-701.44a Explore: the permanent's controller reveals the top card of their library; a land card goes to their hand, otherwise the permanent gets a +1/+1 counter and they may put the card into their graveyard. With an empty library nothing is revealed, which isn't a land: the counter.
+701.44a Explore: the permanent's controller reveals the top card of their library; a land card goes to their hand, otherwise the permanent gets a +1/+1 counter and they may put the card into their graveyard. With an empty library nothing is revealed, which isn't a land: the counter. 701.44b: it has explored once this is done, even if some of it was impossible: "whenever a creature you control explores" is (performs x (and creature (controlled-by you)) :action explore), "explores a land card" `:with (c land)`, the revealed card as it last existed (none: an empty library).
 
 ### `fight`
 
 `(fight A B)`
 
-701.14a-b Fight: each creature deals damage equal to its power to the other (not combat damage); if either isn't a creature on the battlefield any more, neither deals damage.
+701.14a-b Fight: each creature deals damage equal to its power to the other (not combat damage); if either isn't a creature on the battlefield any more, neither deals damage. "Whenever one or more creatures you control fight" is (one-or-more (performs x (and creature (controlled-by you)) :action fight)): each creature that fights performs it, `:with` the other.
 
 ### `goad`
 
@@ -2830,7 +2830,7 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 `(mill P N)`
 
-701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
+701.17a Mill: a player puts that many cards from the top of their library into their graveyard. Each card milled is the keyword action `mill` of that player, the card where it went (701.17c), all at once: "whenever a player mills a nonland card" is (performs x nonland :action mill), "whenever one or more cards are milled" (one-or-more (performs x any :action mill)).
 
 ### `mobilize`
 
@@ -3240,7 +3240,7 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 `(keyword exploit)`
 
-702.110a Exploit: "When this creature enters, you may sacrifice a creature." 702.110b: it "exploits a creature" when its controller sacrifices one as the ability resolves (itself included): "when this creature exploits a creature" is (performs x (is this) :action exploit). One that left the battlefield before the ability resolved doesn't exploit, even if a creature is sacrificed (the exploit rulings of 2015-02-25).
+702.110a Exploit: "When this creature enters, you may sacrifice a creature." 702.110b: it "exploits a creature" when its controller sacrifices one as the ability resolves (itself included): "when this creature exploits a creature" is (performs x (is this) :action exploit). One that left the battlefield before the ability resolved doesn't exploit, even if a creature is sacrificed (the exploit rulings of 2015-02-25). The creature exploited is `:with (y PRED)`, as it last existed ("the exploited creature's toughness" is (toughness y)).
 
 ### `extort`
 

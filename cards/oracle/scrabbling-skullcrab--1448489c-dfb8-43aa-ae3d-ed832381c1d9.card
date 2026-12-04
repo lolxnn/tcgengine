@@ -1,0 +1,13 @@
+(card "Scrabbling Skullcrab"
+  (oracle-id "1448489c-dfb8-43aa-ae3d-ed832381c1d9")
+  (cost {U})
+  (types creature)
+  (subtypes crab skeleton)
+  (pt 0 3)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, target player mills two cards.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (target p (players))
+    (mill p 2))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (target p (players))
+    (mill p 2)))

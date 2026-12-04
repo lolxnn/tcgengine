@@ -1,0 +1,6 @@
+name: Wildgrowth Walker
+oracle_id: d80562c2-cf90-43a4-9721-28da40fdfeed
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If Wildgrowth Walker leaves the battlefield while its triggered ability is on the stack, you won’t put a +1/+1 counter on anything but you will gain 3 life.
+- 2017-09-29 (wotc): If a creature leaves the battlefield before an effect instructs it to explore, it still explores. Effects that trigger when a creature you control explores, such as that of Wildgrowth Walker, trigger if appropriate.

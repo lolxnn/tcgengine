@@ -1,0 +1,9 @@
+(card "Amulet of Safekeeping"
+  (oracle-id "98709d61-4da4-4d3a-a654-bb2a7a0edb6b")
+  (cost {2})
+  (types artifact)
+  ; Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.
+  (triggered (becomes-target :player (_ you) :by (s (controlled-by (opponents))))
+    (unless-pays (controller-of s) (cost {1}) (counter s)))
+  ; Creature tokens get -1/-0.
+  (static (affect (permanents (and creature token)) (modify-pt -1 0))))

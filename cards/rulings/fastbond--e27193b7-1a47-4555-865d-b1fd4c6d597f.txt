@@ -1,0 +1,6 @@
+name: Fastbond
+oracle_id: e27193b7-1a47-4555-865d-b1fd4c6d597f
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You do not take damage when you "put a land onto the battlefield" through the effect of a spell or ability.
+- 2004-10-04 (wotc): You take damage when you play a land using the "play a land" action. Such an action can be your regular "play a land", one enabled by Fastbond, or ones enabled through other effects.

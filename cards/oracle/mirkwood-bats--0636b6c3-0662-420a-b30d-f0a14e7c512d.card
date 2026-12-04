@@ -1,0 +1,14 @@
+(card "Mirkwood Bats"
+  (oracle-id "0636b6c3-0662-420a-b30d-f0a14e7c512d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes bat)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever you create or sacrifice a token, each opponent loses 1 life.
+  ; (One trigger for each token created or sacrificed: no event is both.)
+  (triggered (tokens-created you :token (_ any))
+    (together (for-each o (opponents) (lose-life o 1))))
+  (triggered (sacrificed _ (and token (controlled-by you)))
+    (together (for-each o (opponents) (lose-life o 1)))))

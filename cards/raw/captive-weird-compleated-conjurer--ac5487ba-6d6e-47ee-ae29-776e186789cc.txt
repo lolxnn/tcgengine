@@ -1,0 +1,19 @@
+name: Captive Weird // Compleated Conjurer
+oracle_id: ac5487ba-6d6e-47ee-ae29-776e186789cc
+layout: transform
+faces: 2
+face 1: Captive Weird
+  mana_cost: {U}
+  type_line: Creature — Weird
+  power/toughness: 1/3
+  oracle_text:
+    Defender
+    {3}{R/P}: Transform this creature. Activate only as a sorcery. ({R/P} can be paid with either {R} or 2 life.)
+face 2: Compleated Conjurer
+  mana_cost: 
+  type_line: Creature — Phyrexian Weird
+  power/toughness: 3/3
+  color_indicator: RU
+  oracle_text:
+    When this creature transforms into Compleated Conjurer, exile the top card of your library. Until the end of your next turn, you may play that card.
+keywords: Transform, Defender

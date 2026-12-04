@@ -1,0 +1,10 @@
+name: Stalked Researcher
+oracle_id: 8ec3c334-8a53-46d8-8cfb-c647c3a1ef74
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Wizard
+power/toughness: 3/3
+oracle_text:
+  Defender
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature can attack this turn as though it didn't have defender.
+keywords: Defender, Eerie

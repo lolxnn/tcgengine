@@ -1,0 +1,10 @@
+(card "Hidden Stag"
+  (oracle-id "70c32155-dc07-45cb-bceb-e19d3ebc915d")
+  (cost {1}{G})
+  (types enchantment)
+  ; Whenever an opponent plays a land, if this permanent is an enchantment, it becomes a 3/2 Elk Beast creature.
+  (triggered (performs _ land :action play :by (opponents)) :if (holds this enchantment)
+    (effect :forever (affect this (set-types creature) (set-subtypes elk beast) (set-base-pt 3 2))))
+  ; Whenever you play a land, if this permanent is a creature, it becomes an enchantment.
+  (triggered (performs _ land :action play :by you) :if (holds this creature)
+    (effect :forever (affect this (set-types enchantment)))))

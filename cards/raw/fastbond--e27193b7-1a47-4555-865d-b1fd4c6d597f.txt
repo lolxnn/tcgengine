@@ -1,0 +1,8 @@
+name: Fastbond
+oracle_id: e27193b7-1a47-4555-865d-b1fd4c6d597f
+layout: normal
+mana_cost: {G}
+type_line: Enchantment
+oracle_text:
+  You may play any number of lands on each of your turns.
+  Whenever you play a land, if it wasn't the first land you played this turn, this enchantment deals 1 damage to you.

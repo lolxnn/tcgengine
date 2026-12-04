@@ -1,0 +1,8 @@
+name: Liliana, Untouched by Death
+oracle_id: 4f66489c-5a19-40ad-9126-461fa8231f1b
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): Casting a Zombie card from your graveyard once Liliana’s third ability has resolved follows the normal rules for casting that card. You must pay its costs, and you must follow all applicable timing rules.
+- 2018-07-13 (wotc): In a Two-Headed Giant game, Liliana’s first ability causes the opposing team to lose 4 life and you gain 2 life.
+- 2018-07-13 (wotc): Once Liliana’s third ability has resolved, any Zombie cards in your graveyard may be cast this turn, including Zombie cards that enter your graveyard later in the turn.
+- 2018-07-13 (wotc): The value of X is determined only as Liliana’s second ability resolves. If the number of Zombies you control changes later, the target creature’s power and toughness won’t change.

@@ -1,0 +1,10 @@
+(card "Wildgrowth Walker"
+  (oracle-id "d80562c2-cf90-43a4-9721-28da40fdfeed")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 1 3)
+  ; Whenever a creature you control explores, put a +1/+1 counter on this creature and you gain 3 life.
+  (triggered (performs _ (and creature (controlled-by you)) :action explore)
+    (put-counters this +1/+1 1)
+    (gain-life you 3)))

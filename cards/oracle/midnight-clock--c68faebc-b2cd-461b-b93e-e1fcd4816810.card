@@ -1,0 +1,19 @@
+(card "Midnight Clock"
+  (oracle-id "c68faebc-b2cd-461b-b93e-e1fcd4816810")
+  (cost {2}{U})
+  (types artifact)
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {2}{U}: Put an hour counter on this artifact.
+  (activated (cost {2}{U}) (put-counters this hour 1))
+  ; At the beginning of each upkeep, put an hour counter on this artifact.
+  (triggered (step-begins upkeep) (put-counters this hour 1))
+  ; When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact.
+  ; (It had fewer than twelve before those counters and has twelve or more after: ruling.)
+  (triggered (counters-put _ (is this)
+      :kind hour :amount n
+      :when (and (>= (counters this hour) 12) (< (- (counters this hour) n) 12)))
+    (move (union (cards-in you hand) (cards-in you graveyard)) :to library)
+    (shuffle you)
+    (draw you 7)
+    (exile this)))

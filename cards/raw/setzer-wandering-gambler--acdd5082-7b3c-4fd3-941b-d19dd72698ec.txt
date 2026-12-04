@@ -1,0 +1,11 @@
+name: Setzer, Wandering Gambler
+oracle_id: acdd5082-7b3c-4fd3-941b-d19dd72698ec
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Human Rogue Pilot
+power/toughness: 2/2
+oracle_text:
+  When Setzer enters, create The Blackjack, a legendary 3/3 colorless Vehicle artifact token with flying and crew 2.
+  Whenever a Vehicle you control deals combat damage to a player, flip a coin.
+  Whenever you win a coin flip, create two tapped Treasure tokens.
+keywords: Treasure

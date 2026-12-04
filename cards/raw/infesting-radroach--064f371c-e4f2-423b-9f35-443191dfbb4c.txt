@@ -1,0 +1,12 @@
+name: Infesting Radroach
+oracle_id: 064f371c-e4f2-423b-9f35-443191dfbb4c
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Insect Mutant
+power/toughness: 2/2
+oracle_text:
+  Flying
+  This creature can't block.
+  Whenever this creature deals combat damage to a player, they get that many rad counters.
+  Whenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.
+keywords: Flying, Mill

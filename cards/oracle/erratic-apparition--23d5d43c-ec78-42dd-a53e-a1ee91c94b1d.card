@@ -1,0 +1,14 @@
+(card "Erratic Apparition"
+  (oracle-id "23d5d43c-ec78-42dd-a53e-a1ee91c94b1d")
+  (cost {2}{U})
+  (types creature)
+  (subtypes spirit)
+  (pt 1 3)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, this creature gets +1/+1 until end of turn.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 1 1))))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (effect :end-of-turn (affect this (modify-pt 1 1)))))

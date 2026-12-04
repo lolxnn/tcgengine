@@ -1,0 +1,13 @@
+(card "Optimistic Scavenger"
+  (oracle-id "0180c67b-c5c8-4a67-9562-d51f9e7ffff5")
+  (cost {W})
+  (types creature)
+  (subtypes human scout)
+  (pt 1 1)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, put a +1/+1 counter on target creature.
+  (triggered (enters _ (and enchantment (controlled-by you)))
+    (target t (permanents creature))
+    (put-counters t +1/+1 1))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you)
+    (target t (permanents creature))
+    (put-counters t +1/+1 1)))

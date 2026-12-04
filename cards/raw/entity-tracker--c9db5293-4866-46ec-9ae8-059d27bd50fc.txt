@@ -1,0 +1,10 @@
+name: Entity Tracker
+oracle_id: c9db5293-4866-46ec-9ae8-059d27bd50fc
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Scout
+power/toughness: 2/3
+oracle_text:
+  Flash
+  Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, draw a card.
+keywords: Flash, Eerie

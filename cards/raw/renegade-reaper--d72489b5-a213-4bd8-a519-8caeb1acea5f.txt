@@ -1,0 +1,10 @@
+name: Renegade Reaper
+oracle_id: d72489b5-a213-4bd8-a519-8caeb1acea5f
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Angel Berserker
+power/toughness: 2/3
+oracle_text:
+  Flying
+  When this creature enters, mill four cards. If at least one Angel card is milled this way, you gain 4 life. (To mill a card, put the top card of your library into your graveyard.)
+keywords: Flying, Mill

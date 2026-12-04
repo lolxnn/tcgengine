@@ -1,0 +1,12 @@
+(card "Entity Tracker"
+  (oracle-id "c9db5293-4866-46ec-9ae8-059d27bd50fc")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 3)
+  ; Flash
+  (keyword flash)
+  ; Eerie — Whenever an enchantment you control enters and whenever you fully unlock a Room, draw a card.
+  ; (Two trigger events, one ability each: a Room entering with both doors unlocked is only the first.)
+  (triggered (enters _ (and enchantment (controlled-by you))) (draw you 1))
+  (triggered (performs _ (subtype room) :action fully-unlock :by you) (draw you 1)))

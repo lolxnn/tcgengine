@@ -1,0 +1,11 @@
+name: Glowing One
+oracle_id: b30eae2a-bc1c-45a3-93ae-e1c30d26797c
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Zombie Mutant
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  Whenever this creature deals combat damage to a player, they get four rad counters.
+  Whenever a player mills a nonland card, you gain 1 life.
+keywords: Mill, Deathtouch

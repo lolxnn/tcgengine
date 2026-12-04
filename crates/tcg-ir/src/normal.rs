@@ -1013,9 +1013,10 @@ impl Walk for Verb {
                 e.walk(p);
                 v.walk(p);
             }
-            Verb::KeywordAction(e, _, by) => {
+            Verb::KeywordAction(e, _, by, with) => {
                 e.walk(p);
                 by.walk(p);
+                with.walk(p);
             }
             Verb::EndTurn | Verb::AddPhases(_) | Verb::EnterTapped => {}
         }

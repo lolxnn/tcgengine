@@ -1,0 +1,20 @@
+(card "Urianger Augurelt"
+  (oracle-id "7ca584e7-4621-4b4e-a381-a0051acbf66a")
+  (cost {W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf advisor)
+  (pt 1 3)
+  ; Whenever you play a land from exile or cast a spell from exile, you gain 2 life.
+  (triggered (performs _ any :action play :by you :from exile) (gain-life you 2))
+  ; Draw Arcanum — {T}: Look at the top card of your library. You may exile it face down.
+  (activated (cost (tap))
+    (look-at you (top-of-library you 1))
+    (may :by you (exile-linked (top-of-library you 1) :face-down)))
+  ; Play Arcanum — {T}: Until end of turn, you may play cards exiled with Urianger Augurelt. Spells you cast this way cost {2} less to cast.
+  (activated (cost (tap))
+    ; (The cards are face down, with no characteristics (406.3a): the permissions cover every one, and
+    ; playing or casting judges the card itself.)
+    (effect :end-of-turn (affect (linked) (may-play :lands))
+      (affect (linked) (may-cast :from exile :as arcanum)))
+    (effect :end-of-turn (cost-reduction (and spell (controlled-by you) (cast-via arcanum)) 2))))

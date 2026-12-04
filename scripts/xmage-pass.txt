@@ -117,6 +117,7 @@ abilities/keywords/ExaltedTest.java::test_OwnAndGainAbilities
 abilities/keywords/ExaltedTest.java::test_StackedAbilityCounters
 abilities/keywords/ExploitTest.java::testNormalUse
 abilities/keywords/ExploitTest.java::testSacrificeCreatureWithExploit
+abilities/keywords/ExploreTest.java::exploreEmptyLibrary
 abilities/keywords/FadingTest.java::testFadesAway
 abilities/keywords/FightTest.java::testCounterFight
 abilities/keywords/FightTest.java::testFightTwoTargets
@@ -239,6 +240,10 @@ abilities/keywords/SurvivalTest.java::testRegularAttack
 abilities/keywords/SurvivalTest.java::testRegularNoAttack
 abilities/keywords/SuspendTest.java::test_Single_AncestralVisionCantBeCastDirectly
 abilities/keywords/TransformTest.java::NissaVastwoodSeerTest
+abilities/keywords/TransformTest.java::testCopyTransformedThingInTheIce
+abilities/keywords/TransformTest.java::testHuntmasterTransformed
+abilities/keywords/TransformTest.java::testMoonmistHuntmasterDressdown
+abilities/keywords/TransformTest.java::testTransformArchangelAvacyn
 abilities/keywords/TransformTest.java::testTransformCopy
 abilities/keywords/TransmuteTest.java::searchSimpleOneManaCmcSpell
 abilities/keywords/UndyingTest.java::testReplacementEffectPreventsReturnOfUndying
@@ -473,6 +478,7 @@ copy/MimicVatTest.java::TestPhyrexianMetamorph
 copy/MirrorworksTest.java::TestCopyWithoutLand
 copy/MirrorworksTest.java::TestCorrectCopy
 copy/PhantasmalImageTest.java::testCopiedFlyingWorks
+copy/PhantasmalImageTest.java::testCopyAlreadyTransformed
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility
 copy/PhantasmalImageTest.java::testCopyAsEntersBattlefieldAbility2
 copy/PhantasmalImageTest.java::testCopyBecomesTargetTriggeredAbility
@@ -514,6 +520,7 @@ cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithMana
 cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithoutMana
 cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithoutManaAndCost
 cost/kicker/GatekeeperOfMalakirTest.java::testCard
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Battlefield_MustHaveAbilitiesFromOneSideOnly
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ETB_OnlyActualSideCardCanRaiseTriggers
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAndReturnToBattlefield_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAsSecondSideAndReturnAsMainSide
@@ -573,12 +580,15 @@ filters/MassAppealTest.java::testNoDraw
 filters/WhipflareTest.java::testDealDamage
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptain
 flip/ReplayBeforeFlippedCardsTest.java::testHanweirMilitiaCaptainReturned
+mana/AddManaOfAnyTypeProducedTest.java::testRiverOfTears
 mana/EldraziTempleTest.java::TestUseOfUnconditionalMana
 mana/ForbiddenOrchardTest.java::testSpiritCreation
 mana/HybridManaTest.java::testCastReaperKingMonoHybrid
 mana/ManaFlareTest.java::testIsland
 mana/ManaFlareTest.java::testWateryGrave
 mana/ReflectingPoolTest.java::testTriggeredManaAbility
+mana/RiverOfTearsTest.java::testBlackAfterPlayed
+mana/RiverOfTearsTest.java::testBlueInSecondTurn
 mana/RosheenMeandererManaXTest.java::test_SimpleDragon
 mana/RosheenMeandererManaXTest.java::test_SimpleKicker
 mana/SpendManaAsThoughItWereManaOfAnyColorTest.java::testDaxosOfMeletis
@@ -690,6 +700,12 @@ rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_SourceSacrificedA
 single/_40k/LuciusTheEternalTest.java::testLuciusDelayedOnDieTrigger
 single/_40k/LuciusTheEternalTest.java::testLuciusDelayedOnReturnTrigger
 single/_40k/LuciusTheEternalTest.java::testLuciusNeverReturn
+single/acr/AppleOfEdenIsuRelicTest.java::testActivateOnlyAsSorcery
+single/acr/AppleOfEdenIsuRelicTest.java::testCardsDrawnLaterAreNotExiled
+single/acr/AppleOfEdenIsuRelicTest.java::testExileHandAndPlayCards
+single/acr/AppleOfEdenIsuRelicTest.java::testLandPlayFollowsNormalRules
+single/acr/AppleOfEdenIsuRelicTest.java::testOpponentWithEmptyHand
+single/acr/AppleOfEdenIsuRelicTest.java::testUnplayedCardsReturnAtEndStep
 single/acr/ScreamingNemesisTest.java::test_Trigger_Permanent_NoPreventGainLife
 single/acr/ScreamingNemesisTest.java::test_Trigger_PreventGainLife
 single/acr/SenuKeenEyedProtectorTest.java::test_NoTrigger_FromGraveyard
@@ -823,6 +839,10 @@ single/dka/HinterlandScourgeTest.java::testCard2
 single/dka/HollowhengeSpiritTest.java::testCard
 single/dka/HollowhengeSpiritTest.java::testCard1
 single/dka/HollowhengeSpiritTest.java::testCard2
+single/dka/HuntmasterOfTheFellsTest.java::test_CantTransformOnSecondTurn
+single/dka/HuntmasterOfTheFellsTest.java::test_TransformOneTime
+single/dka/HuntmasterOfTheFellsTest.java::test_TransformTwoTimes
+single/dka/HuntmasterOfTheFellsTest.java::test_TransformTwoTimesWithCreatureDamage
 single/dka/IncreasingCardsTest.java::testIncreasingDevotion
 single/dka/IncreasingCardsTest.java::testIncreasingVengeance
 single/dka/SeanceTest.java::testCard
@@ -834,8 +854,12 @@ single/dka/SorinLordOfInnistradTest.java::testCard
 single/dka/SuddenDisappearanceTest.java::testCard
 single/dka/SuddenDisappearanceTest.java::testCard1
 single/dka/UnhallowedCatharTest.java::testCard
+single/dka/WerewolfRansackerTest.java::testCard
+single/dka/WerewolfRansackerTest.java::testCard1
+single/dka/WerewolfRansackerTest.java::testCard2
 single/dka/ZombieApocalypseTest.java::testCard
 single/dmc/ActivatedSleeperTest.java::test_CopyIsPhyrexian
+single/dmc/ShanidSleepersScourgeTest.java::testShanidSleepersScourgeNoTrigger
 single/dmu/BriarHydraTest.java::test_Domain_2
 single/dmu/BriarHydraTest.java::test_NoDomain
 single/dmu/DanithaBenaliasHopeTest.java::testAuraFromGraveyard
@@ -1206,6 +1230,11 @@ single/msc/FlyingDroneTest.java::test_NonFlyingCreatureDoesNotReduce
 single/msc/FlyingDroneTest.java::test_ReducedAfterAnotherFlyingCreatureEntered
 single/msc/FlyingDroneTest.java::test_SelfEnteringDoesNotReduce
 single/msc/FlyingDroneTest.java::test_SelfEnteringDoesNotReduce_NoMana
+single/msc/GloriousPurposeTest.java::test_Connive_CreatureLeftBattlefield_StillTriggers
+single/msc/GloriousPurposeTest.java::test_Connive_LandDiscarded
+single/msc/GloriousPurposeTest.java::test_Connive_NoLongerCreature_NoTrigger
+single/msc/GloriousPurposeTest.java::test_Connive_NonlandDiscarded
+single/msc/GloriousPurposeTest.java::test_Connive_OpponentsCreature_NoTrigger
 single/msc/HERBIELovableRobotTest.java::test_NoncreatureSpell_Surveil
 single/msc/HeartShapedHerbTest.java::testDoesNotPreventDamageFromOwnSource
 single/msc/HeartShapedHerbTest.java::testPreventsOneDamageFromOpponentSource
@@ -1240,6 +1269,10 @@ single/msc/UltronUnlimitedTest.java::test_Attack_ConnivesAndPayForRobot
 single/msc/VoraciousBroodTest.java::test_CreatureCardsMilled_ThatManyCounters
 single/msc/VoraciousBroodTest.java::test_OpponentCreatureCardsMilled_NoTrigger
 single/msh/MjolnirHammerOfThorTest.java::testDoubleDamageOnlyFromEquippedCreature
+single/msh/PoliticalTriumphTest.java::test_CreatureEnters_ScryAndCounter
+single/msh/RobotDominationTest.java::test_NoncreatureOrOpponentCreatureCard_NoTrigger
+single/msh/RobotDominationTest.java::test_SeveralCreatureCardsAtOnce_OneTrigger
+single/msh/RobotDominationTest.java::test_ThirdCounter_SacrificeAndTokens
 single/nem/ParallaxWaveTest.java::testFirstAndSecondExileHandlingOfItself
 single/nem/ParallaxWaveTest.java::testFirstExileHandlingOfItself
 single/nph/ArmWithAetherTest.java::testNoncombatDamage
@@ -1343,6 +1376,7 @@ single/soi/GameTrailTest.java::test_NotReveal
 single/soi/GameTrailTest.java::test_Reveal
 single/soi/GameTrailTest.java::test_RevealAfterCultivate
 single/soi/GameTrailTest.java::test_RevealWithoutCards
+single/soi/KindlyStrangerTest.java::transformDestroyCreature
 single/soi/NightSideCMCTest.java::insectileAbberationRepealXis1Test
 single/soi/PrizedAmalgamTest.java::testOpponentReturnsCreatureFromGrave
 single/soi/PrizedAmalgamTest.java::testReanimation
@@ -1350,6 +1384,7 @@ single/soi/SageOfAncientLoreTest.java::testBackFacePowerToughness
 single/soi/SageOfAncientLoreTest.java::testFrontFacePowerToughness
 single/soi/TheGitrogMonsterTest.java::hasLandsSacrificeLand
 single/soi/TheGitrogMonsterTest.java::noLandsSacrificeGitrog
+single/soi/ThingInTheIceTest.java::testClueTokens
 single/soi/TirelessTrackerTest.java::landfallUnderOwnControlTriggers
 single/som/ContagionEngineTest.java::testCountersArePut
 single/som/NimDeathmantleTest.java::test_Basic
@@ -1590,6 +1625,7 @@ triggers/dies/ShowstopperTest.java::test_OneTrigger
 triggers/dies/SidisiBroodTyrantTest.java::testDiesTriggeredAbility
 triggers/dies/SidisiBroodTyrantTest.java::testDiesTriggeredAbilityNormal
 triggers/dies/SidisiBroodTyrantTest.java::testWithAnafenza
+triggers/dies/SilumgarScavengerTest.java::test_BoostOnDies
 triggers/dies/StoneHavenOutfitterTest.java::testEquipped
 triggers/dies/StoneHavenOutfitterTest.java::testEquippedDied
 triggers/dies/TidehollowScullerTest.java::test_CastOneCardFromHandWillBeExiled

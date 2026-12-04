@@ -1,0 +1,28 @@
+(card "Blightreaper Thallid"
+  (oracle-id "ea405cb4-a21b-4a26-98f3-251e65ea2aef")
+  (cost {1}{B})
+  (types creature)
+  (subtypes fungus)
+  (pt 2 2)
+  ; {3}{G/P}: Transform this creature. Activate only as a sorcery.
+  (activated (cost {3}{G/P}) :sorcery (transform this))
+  (back-face "Blightsower Thallid"
+    (types creature)
+    (subtypes phyrexian fungus)
+    (colors black green)
+    (pt 3 3)
+    ; When this creature transforms into Blightsower Thallid or dies, create a 1/1 green Phyrexian Saproling creature token.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (create-tokens 1
+        (token "Phyrexian Saproling"
+          (types creature)
+          (subtypes phyrexian saproling)
+          (colors green)
+          (pt 1 1))))
+    (triggered (dies _ (is this))
+      (create-tokens 1
+        (token "Phyrexian Saproling"
+          (types creature)
+          (subtypes phyrexian saproling)
+          (colors green)
+          (pt 1 1))))))

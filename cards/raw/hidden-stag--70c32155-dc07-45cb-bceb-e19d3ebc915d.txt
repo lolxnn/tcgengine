@@ -1,0 +1,8 @@
+name: Hidden Stag
+oracle_id: 70c32155-dc07-45cb-bceb-e19d3ebc915d
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent plays a land, if this permanent is an enchantment, it becomes a 3/2 Elk Beast creature.
+  Whenever you play a land, if this permanent is a creature, it becomes an enchantment.

@@ -1,0 +1,30 @@
+(card "Ulrich of the Krallenhorde"
+  (oracle-id "0d397c05-a680-4274-972f-6a5f778b5133")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human werewolf)
+  (pt 4 4)
+  ; Whenever this creature enters or transforms into Ulrich of the Krallenhorde, target creature gets +4/+4 until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4))))
+  (triggered (performs _ (and (is this) (not transformed)) :action transform)
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 4 4))))
+  ; At the beginning of each upkeep, if no spells were cast last turn, transform Ulrich of the Krallenhorde.
+  (triggered (step-begins upkeep) :if (= (last-turn (casts _ any)) 0) (transform this))
+  (back-face "Ulrich, Uncontested Alpha"
+    (supertypes legendary)
+    (types creature)
+    (subtypes werewolf)
+    (colors green red)
+    (pt 6 6)
+    ; Whenever this creature transforms into Ulrich, Uncontested Alpha, you may have it fight target non-Werewolf creature you don't control.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (target t (permanents (and creature (not (subtype werewolf)) (controlled-by (opponents)))))
+      (may :by you (fight this t)))
+    ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform Ulrich.
+    (triggered (step-begins upkeep)
+      :if (some-player q (players) (>= (last-turn (casts _ any :by q)) 2))
+      (transform this))))

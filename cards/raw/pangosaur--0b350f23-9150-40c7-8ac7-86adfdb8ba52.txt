@@ -1,0 +1,8 @@
+name: Pangosaur
+oracle_id: 0b350f23-9150-40c7-8ac7-86adfdb8ba52
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Dinosaur
+power/toughness: 6/6
+oracle_text:
+  Whenever a player plays a land, return this creature to its owner's hand.

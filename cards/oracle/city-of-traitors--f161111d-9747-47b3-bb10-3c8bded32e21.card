@@ -1,0 +1,7 @@
+(card "City of Traitors"
+  (oracle-id "f161111d-9747-47b3-bb10-3c8bded32e21")
+  (types land)
+  ; When you play another land, sacrifice this land.
+  (triggered (performs _ (and land other) :action play :by you) (sacrifice this))
+  ; {T}: Add {C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C})))

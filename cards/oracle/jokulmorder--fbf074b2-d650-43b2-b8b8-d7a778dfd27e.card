@@ -1,0 +1,18 @@
+(card "Jokulmorder"
+  (oracle-id "fbf074b2-d650-43b2-b8b8-d7a778dfd27e")
+  (cost {4}{U}{U}{U})
+  (types creature)
+  (subtypes leviathan)
+  (pt 12 12)
+  ; Trample
+  (keyword trample)
+  ; This creature enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this creature enters, sacrifice it unless you sacrifice five lands.
+  (triggered (enters _ (is this))
+    (unless-pays you (cost (sacrifice _ (permanents (and land (controlled-by you))) :count 5))
+      (sacrifice this)))
+  ; This creature doesn't untap during your untap step.
+  (static (forbid (untaps _ (is this) :untap-step)))
+  ; Whenever you play an Island, you may untap this creature.
+  (triggered (performs _ (subtype island) :action play :by you) (may :by you (untap this))))

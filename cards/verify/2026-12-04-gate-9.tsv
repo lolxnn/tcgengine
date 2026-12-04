@@ -1,0 +1,5 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-04 at 8d04eb48+, kernel 8d04eb48, lang 11223caf5a6b024f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+parnesse-the-subtle-brush--c6040e8d-dac3-4bed-8d1d-d7d44aa10c86	2026-12-04	8d04eb48+	8d04eb48	11223caf5a6b024f	7e0e9e10d4f61366	gate	pass	-	-	-	-	-
+urianger-augurelt--7ca584e7-4621-4b4e-a381-a0051acbf66a	2026-12-04	8d04eb48+	8d04eb48	11223caf5a6b024f	dad893c11058f18a	gate	pass	-	-	-	-	-

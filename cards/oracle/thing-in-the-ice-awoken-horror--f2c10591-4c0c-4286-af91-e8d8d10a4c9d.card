@@ -1,0 +1,22 @@
+(card "Thing in the Ice"
+  (oracle-id "f2c10591-4c0c-4286-af91-e8d8d10a4c9d")
+  (cost {1}{U})
+  (types creature)
+  (subtypes horror)
+  (pt 0 4)
+  ; Defender
+  (keyword defender)
+  ; This creature enters with four ice counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters ice 4))))
+  ; Whenever you cast an instant or sorcery spell, remove an ice counter from this creature. Then if it has no ice counters on it, transform it.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (remove-counters this ice 1)
+    (if (= (counters this ice) 0) (transform this)))
+  (back-face "Awoken Horror"
+    (types creature)
+    (subtypes kraken horror)
+    (colors blue)
+    (pt 7 8)
+    ; When this creature transforms into Awoken Horror, return all non-Horror creatures to their owners' hands.
+    (triggered (performs _ (and (is this) transformed) :action transform)
+      (move (permanents (and creature (not (subtype horror)))) :to hand))))
