@@ -279,7 +279,9 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: The objects this object exiled with its linked ability, "the exiled cards" (607.2a). Yields objects.
         "linked" => (Expr::Linked, Ty::Objects),
         //: (some-player NAME PLAYERS COND)
-        //: Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no.
+        //: Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of
+        //: the set who has left the game counts when COND reads turn history ("if an opponent lost life this
+        //: turn", 800.4i), never for what they are now.
         //: (max-over NAME SET EXPR)
         //: The greatest value of EXPR over a set of players or objects, each bound to NAME in turn; 0 for an
         //: empty set. Yields a number.

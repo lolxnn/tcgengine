@@ -100,7 +100,7 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/normal.rs`** (1196 lines): The normal form of the IR (master plan, step 3; `docs/reports/2026-12-01-step-3-order-free.md`, "Approved"): two cards whose normal forms are equal mean the same, for …
   - types: `Layer`, `Pass`, `Names`, `Erase`, `Sort`, `Collect`, `Apply`, `Walk`
   - fns: `card`, `ability`, `norm_card`, `scope`, `layer`, `commutes`, `erased`, `sort_list`, `before`, `flip`, `norm_mods`, `bind`, `binds`, `pred`, `expr`, `mods`, `modif`, `target`, `cost_part`, `mana`, `keywords_named`, `faces`, `renumber`, `walk`
-- **`src/prog.rs`** (1920 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
+- **`src/prog.rs`** (1924 lines): IR v2 programs (`ir-v2.md` §5–§7, §10): the K2 subset.
   - types: `Bind`, `BindKind`, `ZoneName`, `Cmp`, `Pred`, `Expr`, `Place`, `MoveCause`, `ManaSpec`, `Verb`, `Count`, `Stmt`, `CostPart`, `Cost`, `Target`, `Purpose`, `TotalOf`, `ValueDomain`, `Header`, `Program`, `ActivationOpts`, `Ability`, `AbilityKind`, `ColorIndex`, `Mod`, `EventKind`, `PhaseName`, `StepName`, `TriggerOpts`, `TriggerAction`, `PatCause`, `EventPattern`, `Change`, `ReplaceAction`, `Rule`, `StaticOpts`, `Duration`
   - fns: `unbound`, `binds_of`, `fmt`, `unhidden`, `new`
 - **`src/stable.rs`** (165 lines): The hashes of the per-card verification record (master plan step 4; `docs/reports/2026-12-02-step-4-record-proposal.md` §2, decided 2026-12-02).
@@ -154,21 +154,21 @@ concern with `scripts/split-module.py` (a checked pure move).
   - fns: `hand`, `opponents`, `step_start`, `step_opening_hand`, `counted_mulligans`, `step_mulligan`
 - **`src/frames/turn.rs`** (361 lines): Turns and steps (500–514): the turn order, each step's turn-based actions, priority, and the cleanup step (514).
   - fns: `step_turns`, `step_turn`, `step_step`, `step_cleanup`
-- **`src/game.rs`** (858 lines): The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2).
+- **`src/game.rs`** (862 lines): The public game API (v0.5 §5.10, §6, B.8): sans-I/O, host-driven (P2).
   - types: `Command`, `Replay`, `ReplayError`, `DecisionContext`, `Game`, `CommanderInfo`
   - fns: `setup`, `new`, `run`, `push`, `pending`, `outcome`, `legal`, `respond`, `commands_len`, `concede`, `db`, `players`, `monarch`, `turn_number`, `active_player`, `step`, `life`, `battlefield_len`, `stack_len`, `stack_top`, `library`, `pool`, `mana_units`, `paying`, `payments`, `paying_hybrid`, `way_costs`, `decision_context`, `battlefield`, `card_count`, `events`, `debug_frames`, `log`, `unplayable`, `viewer`, `state_hash`, `full_hash`, `replay`, `from_replay`, `state_mut`, `is_background`, `commanders`, `commander_deck`, `enters_with_counters`, `rollback_restores_the_rules_state`
 - **`src/ids.rs`** (59 lines): Identifiers.
   - types: `ObjectId`, `PlayerId`, `DecisionId`, `EventId`, `BatchId`, `PlayerSet`
   - fns: `only`, `all`, `with`, `contains`, `canon`
-- **`src/interp/eval.rs`** (1346 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
+- **`src/interp/eval.rs`** (1361 lines): Evaluating expressions and predicates (ir-v2 §7): values, object sets, counts, characteristics (projected, or last known information, 608.2h), and whether an object matches a …
   - types: `Departed`
   - fns: `eval`, `eval_in`, `attachment_legal`, `counters_on`, `player_counters`, `enters_trigger`, `cast_x`, `stack_data_or_lki`, `power_or_lki`, `controller_or_lki`, `matches`, `matches_in`, `count_turn_matches`, `turn_matches`, `with_departed`, `players_now`, `drop`, `names_of`
-- **`src/interp/exec.rs`** (1110 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
-  - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `ask_wait`, `start_pay`, `capture`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
-- **`src/interp/mod.rs`** (484 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
+- **`src/interp/exec.rs`** (1151 lines): Running a program (ir-v2 §6): statements one at a time, the questions they ask (choices, payments, new targets 115.7), and the answers; what an action did is captured for …
+  - fns: `step_program`, `exec`, `ask_attacked`, `token_attacks`, `library_order`, `ask_wait`, `start_pay`, `capture`, `total_value`, `handle_program`, `retarget_events`, `spell_targets`, `ask_new_target`, `grant_args_now`
+- **`src/interp/mod.rs`** (504 lines): The program interpreter (v0.5 §5.7.4): IR v2 run directly, with an explicit continuation (a work stack of blocks, loops and `together` buffers) and an environment of bindings.
   - types: `ProgKey`, `Ctx`, `Path`, `Work`, `Wait`, `Capture`, `Acted`, `Prog`, `ProgFrame`
   - fns: `of`, `add`, `new`, `rule`, `with_inherit`, `propose`, `propose_mixed`, `replaced`, `joined`, `prog_of`, `program_of`, `block_at`, `child`, `unwrap_as`, `cmp`, `zone_of`, `target_candidates`, `count_kind`, `def_matches`, `constant`
-- **`src/interp/verbs.rs`** (1337 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
+- **`src/interp/verbs.rs`** (1345 lines): The verbs (701 keyword actions and the rest): what each does, as events proposed to the replacement and prevention rules (614, 615) before they happen.
   - fns: `verb`, `tapped_for`
 - **`src/invariants.rs`** (419 lines): Runtime invariants (master plan, step 6; `docs/reports/2026-12-02-step-6-invariants.md`).
   - types: `Violation`, `Why`, `Batch`
@@ -215,24 +215,24 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/compile/abilities.rs`** (992 lines): Abilities (ir-v2 §5) and static rules (ir-v2 §8): a card's abilities, their parameters, and the rules a static ability makes.
   - types: `PatternUse`
   - fns: `ability_with`, `ability_params`, `ability_captures`, `ability_body`, `rule`, `cause_checked`, `pattern_used`
-- **`src/compile/exprs.rs`** (1117 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
+- **`src/compile/exprs.rs`** (1119 lines): Expressions and predicates (ir-v2 §7): values, object sets, comparisons, selectors.
   - fns: `zoned`, `has_pred`, `expr`, `selector_call`, `cmp`, `pred_opt`, `pred`, `step_named`, `source_pred`, `ok`
-- **`src/compile/mod.rs`** (1147 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
+- **`src/compile/mod.rs`** (1151 lines): Forms → IR v2 (ir-v2 §4–§10, K2 subset), with prelude expansion and static checks (§13): types, binding scope, totality (no recursive prelude definitions).
   - types: `Error`, `Macro`, `Prelude`, `KeywordForm`, `Ty`, `Cx`, `Blank`, `Named`
   - fns: `body_after`, `option_takes_value`, `shape_options`, `err`, `keyword_arg`, `counter_kind_supported`, `new`, `bind`, `bind_name`, `lookup`, `mark_read`, `was_read`, `unread`, `scoped`, `enter`, `list`, `atom`, `get`, `contains_key`, `mark`, `all_read`, `finish`, `args`, `desugar_chapters`, `desugar_levels`, `desugar_backup`, `compile_card`, `mentions_x`, `x_is_set`, `unset`, `compile_card_inner`
-- **`src/compile/mods.rs`** (743 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
+- **`src/compile/mods.rs`** (746 lines): Modifications (ir-v2 §8): what a continuous effect does to the objects it affects, and colors.
   - fns: `colors`, `modification`
 - **`src/compile/patterns.rs`** (620 lines): Event patterns (ir-v2 §9): what a triggered ability, a replacement or a count of events looks for.
   - fns: `head_is`, `pattern`
 - **`src/compile/prelude.rs`** (295 lines): The prelude (ir-v2 §12): macros (defverb, defselector, defkeyword), their expansion with hygiene, and the checks on them (no cycles, known parameters).
   - fns: `parse`, `keywords`, `version`, `is_keyword`, `keyword_params`, `check_acyclic`, `unmentioned`, `mentions`, `expand`, `binders`, `subst`
-- **`src/compile/programs.rs`** (1239 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
+- **`src/compile/programs.rs`** (1243 lines): Programs (ir-v2 §6) and costs (ir-v2 §10): blocks, statements, targets, and the forms that nest them.
   - fns: `mana`, `program`, `target_form`, `program_in`, `constant_cost`, `cost`, `block`, `nested`, `expect`, `pays`, `stmt`, `named_expr`, `zone`, `total_option`
 - **`src/compile/signature.rs`** (478 lines): Forms checked against their documented shape (toolchain step 1, `docs/archive/ROADMAP-to-2026-12-01.md`).
   - types: `Takes`, `Signature`, `Tok`, `Node`
   - fns: `tokens`, `seq`, `count`, `parse`, `binds_name`, `table`, `canon`, `nearest`, `dist`, `shape`, `has`, `check`, `check_against`, `shapes_parse`, `binders_are_derived`, `every_signature_parses`
 - **`src/compile/signatures.rs`** (577 lines)
-- **`src/compile/verbs.rs`** (749 lines): The verbs (ir-v2 §6): each verb form and its options.
+- **`src/compile/verbs.rs`** (766 lines): The verbs (ir-v2 §6): each verb form and its options.
   - fns: `attacks_opt`, `as_spell_opt`, `verb`
 - **`src/format.rs`** (329 lines): The card language's formatter (toolchain step 5, `docs/archive/ROADMAP-to-2026-12-01.md`): one canonical layout for `.card`, `.sx` and the prelude, so that diffs show changes …
   - types: `Printer`

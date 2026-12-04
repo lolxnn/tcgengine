@@ -1479,9 +1479,9 @@
     {
       "rule": "401.4",
       "status": "implemented",
-      "reasoning": "\"In any order\": choose :in-order keeps the player's choice of order even when every object must be chosen (Ponder, scry, surveil).",
+      "reasoning": "\"In any order\": choose :in-order keeps the player's choice of order even when every object must be chosen (Ponder, scry, surveil). A move with :position top|bottom of two or more cards to one library, not from an ordered (or random) choice, asks the owner the order (Verb::Move order, library_order; owners in APNAP order); a move with no :position (cards then shuffled) doesn't.",
       "code": [
-        "crates/tcg-kernel/src/interp"
+        "crates/tcg-kernel/src/interp/exec.rs"
       ],
       "tags": [
         "k7"
@@ -5976,7 +5976,7 @@
     {
       "rule": "800.4i",
       "status": "partial",
-      "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. While turn history is read (this-turn, last-turn, life-lost-this-turn, dealt-damage-this-turn), players and opponents include those who left (with_departed). Not yet: the 'last turn' limit, and some-player ranging over players around a history condition.",
+      "reasoning": "A player who left keeps their player record (life, counters) as last known information, and the log keeps what they did. While turn history is read (this-turn, last-turn, life-lost-this-turn, dealt-damage-this-turn), players and opponents include those who left (with_departed). some-player ranges over them too, a condition holding for one who left only if it read turn history (Bloodchief Ascension; Theater of Horrors' ruling 2019-01-25). Not yet: the 'last turn' limit; sum-over and max-over over players around history.",
       "code": [
         "crates/tcg-kernel/src/interp/eval.rs"
       ],

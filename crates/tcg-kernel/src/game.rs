@@ -104,6 +104,9 @@ pub struct Game {
     pub(crate) casting_probe: core::cell::Cell<Option<ObjectId>>,
     /// 800.4i: turn history is being read: players who left the game count. Not part of the state.
     pub(crate) departed: core::cell::Cell<bool>,
+    /// 800.4i: an expression read turn history (set by those that do; `some-player` asks it of a
+    /// condition about a player who left). Not part of the state.
+    pub(crate) history_read: core::cell::Cell<bool>,
     /// The way the probed card would be cast, when it changes its characteristics (719.3b: a
     /// prototype's mana cost, color, power and toughness), and who would cast (and control) it.
     pub(crate) probe_face: core::cell::Cell<Option<(crate::cast::CastFace, PlayerId)>>,
@@ -232,6 +235,7 @@ impl Game {
             hypothetical: core::cell::Cell::new(None),
             casting_probe: core::cell::Cell::new(None),
             departed: core::cell::Cell::new(false),
+            history_read: core::cell::Cell::new(false),
             probe_face: core::cell::Cell::new(None),
             probe_down: core::cell::Cell::new(None),
             optional_probe: RefCell::new(None),

@@ -4,6 +4,7 @@ mod afford_bound;
 mod audit_paths;
 mod census_c1;
 mod commander;
+mod engine_2;
 mod forms_1;
 mod forms_2;
 mod forms_3;

@@ -87,6 +87,16 @@ fn errors_are_reported() {
         one("(card \"T\" (types instant) (spell (target t (players)) (counter t)))").unwrap_err().contains("expected")
     );
     assert!(one("(card \"T\" (types instant) (frobnicate))").unwrap_err().contains("unknown card field"));
+    // `lose-ability` takes a keyword: anything else would remove nothing (613.1f).
+    let lose = |k: &str| {
+        one(&format!(
+            "(card \"T\" (cost {{1}}) (types enchantment) (static (affect (permanents creature) (lose-ability {k}))))"
+        ))
+    };
+    assert!(lose("flying").is_ok());
+    assert!(lose("defender").is_ok());
+    assert!(lose("fliyng").unwrap_err().contains("not a keyword"));
+    assert!(lose("(keyword flying)").is_err());
     let rec = load_prelude("(defverb a () (b)) (defverb b () (a))").unwrap_err();
     assert!(rec.message.contains("recursive"));
     assert!(read("(card").is_err());

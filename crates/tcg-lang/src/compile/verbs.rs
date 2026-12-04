@@ -54,7 +54,11 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too
         //: (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library,
         //: `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the
-        //: top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and
+        //: top"): no other card moves (400.5). With `:position top|bottom`, two or more cards going to one library
+        //: are arranged by its owner (401.4), unless OBJECTS is the name of an ordered choice (`choose …
+        //: :in-order`, `choose-random`), whose order they keep; without `:position` (the cards of a library about
+        //: to be shuffled, or of an ordered choice) nobody is asked. `:position` is only for a library, and
+        //: `:tapped`, `:under` and
         //: `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an
         //: exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
         "move" => {
@@ -146,8 +150,20 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => None,
             };
+            let objs = objs(0, cx)?;
+            // 401.4: cards put at the top or bottom of a library together are arranged by their owner,
+            // unless their order was chosen already (an ordered choice, or a random one). A move with
+            // no `:position` is one into a library that is then shuffled (or of an ordered choice).
+            let chosen = match &objs {
+                Expr::Var(b) => cx.ordered.contains(b),
+                _ => false,
+            };
+            let order = to == ZoneName::Library
+                && named.contains_key("position")
+                && matches!(place, Place::Top | Place::Bottom)
+                && !chosen;
             Verb::Move {
-                objs: objs(0, cx)?,
+                objs,
                 to,
                 place,
                 tapped: named.contains_key("tapped") || attacking,
@@ -164,6 +180,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                     }
                     named.contains_key("face-down")
                 },
+                order,
             }
         }
         //: (destroy OBJECTS [:no-regenerate])

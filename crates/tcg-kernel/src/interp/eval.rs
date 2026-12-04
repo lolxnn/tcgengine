@@ -249,14 +249,28 @@ impl Game {
                     .map(|l| l.1)
                     .collect(),
             ),
-            Expr::SomePlayer { bind, over, cond } => Value::Bool(ev(over).players().into_iter().any(|p| {
-                let mut e = env.to_vec();
-                if e.len() <= bind.0 as usize {
-                    e.resize(bind.0 as usize + 1, Value::None);
-                }
-                e[bind.0 as usize] = Value::Player(p);
-                self.eval_in(cv, ctx, &e, cond).truthy()
-            })),
+            // 800.4i: a player who has left the game is among them too, for what they did this turn
+            // ("if an opponent lost life this turn", as the rulings on such cards say): the
+            // condition holds for them only if it read turn history, never for what they are now.
+            Expr::SomePlayer { bind, over, cond } => {
+                let now = ev(over).players();
+                let all = {
+                    let _departed = self.with_departed();
+                    ev(over).players()
+                };
+                Value::Bool(all.into_iter().any(|p| {
+                    let mut e = env.to_vec();
+                    if e.len() <= bind.0 as usize {
+                        e.resize(bind.0 as usize + 1, Value::None);
+                    }
+                    e[bind.0 as usize] = Value::Player(p);
+                    let read = self.history_read.replace(false);
+                    let holds = self.eval_in(cv, ctx, &e, cond).truthy();
+                    let history = self.history_read.get();
+                    self.history_read.set(read || history);
+                    holds && (now.contains(&p) || history)
+                }))
+            }
             Expr::MaxOver { bind, over, value } | Expr::SumOver { bind, over, value } => {
                 let o = ev(over);
                 let items: Vec<Value> = o
@@ -1309,6 +1323,7 @@ impl Game {
     /// 800.4i: while turn history is asked ("if an opponent lost life this turn"), `players` and
     /// `opponents` include those who have left the game: what they did is found.
     pub(crate) fn with_departed(&self) -> Departed<'_> {
+        self.history_read.set(true);
         Departed(&self.departed, self.departed.replace(true))
     }
 

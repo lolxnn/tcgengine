@@ -118,6 +118,9 @@ enum Wait {
     /// 508.4: what the creatures put onto the battlefield attacking attack (the statement runs
     /// again once every one is chosen).
     Attacking,
+    /// 401.4: the next card of the cards the current statement puts on top or bottom of a library
+    /// (the statement runs again once each owner has arranged theirs).
+    Ordering,
     /// `choose-number`
     Number {
         bind: u16,
@@ -245,6 +248,9 @@ pub(crate) struct ProgFrame {
     /// 508.4: what each creature the current statement puts onto the battlefield attacking
     /// attacks, as its controller chose.
     attacked: Vec<crate::protocol::TargetChoice>,
+    /// 401.4: the cards the current statement puts on top or bottom of a library, in the order their
+    /// owners chose so far.
+    ordered: Vec<ObjectId>,
 }
 
 impl ProgFrame {
@@ -263,6 +269,7 @@ impl ProgFrame {
             mana_cause: None,
             entering: None,
             attacked: Vec::new(),
+            ordered: Vec::new(),
         }
     }
 
@@ -418,13 +425,26 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
         false => g.matches(mctx, menv, ctx.this, p),
         true => g.matches_in(&|o| g.chars_or_lki(o), mctx, menv, ctx.this, p),
     };
+    // "Can't be the target of spells or abilities [a player] controls" (101.2): the controller is
+    // the spell's or the ability's (113.8: who activated it, or controlled its source when it
+    // triggered), which may no longer control the source; the source's other characteristics are
+    // read as they are, or as it last existed (113.7a).
+    let targeter = |mctx: Ctx, menv: &[Value], p: &Pred| {
+        let cv = |o: ObjectId| {
+            let mut c = if gone { g.chars_or_lki(o) } else { g.chars(o) }?;
+            if o == ctx.this {
+                c.controller = ctx.you;
+            }
+            Some(c)
+        };
+        g.matches_in(&cv, mctx, menv, ctx.this, p)
+    };
     out.retain(|t| match t {
         TargetChoice::Object(o) => {
             g.legal_mods_env(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx, menv)| match m {
                 tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
-                tcg_ir::Mod::Protection(p) | tcg_ir::Mod::CantBeTargetedBy(p) => {
-                    source.is_none() || !matches(*mctx, menv, p)
-                }
+                tcg_ir::Mod::Protection(p) => source.is_none() || !matches(*mctx, menv, p),
+                tcg_ir::Mod::CantBeTargetedBy(p) => source.is_none() || !targeter(*mctx, menv, p),
                 _ => true,
             })
         }
@@ -437,7 +457,7 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
             !g.protected(*p)
                 // 101.2: "can't be the target of …" on a player.
                 && g.legal_mods_env(crate::chars::Subject::Player(*p)).iter().all(|(m, mctx, menv)| match m {
-                    tcg_ir::Mod::CantBeTargetedBy(q) => source.is_none() || !matches(*mctx, menv, q),
+                    tcg_ir::Mod::CantBeTargetedBy(q) => source.is_none() || !targeter(*mctx, menv, q),
                     _ => true,
                 })
                 && (*p == ctx.you

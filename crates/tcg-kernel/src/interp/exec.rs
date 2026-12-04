@@ -636,6 +636,43 @@ impl Game {
         Ok(attacks)
     }
 
+    /// 401.4: the cards put on the top or bottom of a library together, in the order they are put
+    /// there (each after the previous one: the last ends outermost). The owner of two or more of them
+    /// arranges them, one card at a time, owners in APNAP order (101.4); `Err` is the next question,
+    /// after which the statement runs again (its block's cursor steps back).
+    pub(super) fn library_order(
+        &self,
+        f: &mut Box<ProgFrame>,
+        objs: Vec<ObjectId>,
+        bottom: bool,
+    ) -> Result<Vec<ObjectId>, alloc::boxed::Box<Next>> {
+        let owner = |o: &ObjectId| self.state.object(*o).map(|x| x.owner);
+        for p in self.state.turn_order_from(self.state.active()) {
+            let left: Vec<ObjectId> =
+                objs.iter().copied().filter(|o| owner(o) == Some(p) && !f.ordered.contains(o)).collect();
+            // The last card of a library's group goes where the others leave it.
+            if left.len() >= 2 {
+                if let Some(Work::Block { next, .. }) = f.work.last_mut() {
+                    *next -= 1;
+                }
+                f.wait = Some(Wait::Ordering);
+                let remaining = left.len() as u32;
+                let kind = DecisionKind::ChooseObject {
+                    reason: Reason::Order { bottom: Some(bottom) },
+                    from: left,
+                    remaining,
+                    can_stop: false,
+                };
+                return Err(alloc::boxed::Box::new(Next::Ask(Frame::Program(f.clone()), p, kind)));
+            }
+        }
+        let mut out: Vec<ObjectId> = core::mem::take(&mut f.ordered);
+        out.retain(|o| objs.contains(o));
+        let rest: Vec<ObjectId> = objs.into_iter().filter(|o| !out.contains(o)).collect();
+        out.extend(rest);
+        Ok(out)
+    }
+
     pub(super) fn ask_wait(&self, f: &mut Box<ProgFrame>) -> Next {
         match f.wait.clone() {
             Some(Wait::Choose { from, chosen, remaining, can_stop, by, order, total, purpose, .. }) => {
@@ -928,6 +965,10 @@ impl Game {
             }
             (Some(Wait::Attacking), Response::Target(t)) => {
                 f.attacked.push(t);
+                Next::Keep(Frame::Program(f))
+            }
+            (Some(Wait::Ordering), Response::Object(o)) => {
+                f.ordered.push(o);
                 Next::Keep(Frame::Program(f))
             }
             (Some(Wait::Player { bind }), Response::Player(p)) => {

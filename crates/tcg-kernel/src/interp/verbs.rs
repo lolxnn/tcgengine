@@ -74,6 +74,7 @@ impl Game {
                 attached_to,
                 with_counters,
                 face_down,
+                order,
             } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
@@ -92,6 +93,13 @@ impl Game {
                 // current zone (it used to enter front face up; found checking the citation).
                 if *transformed && to == Zone::Battlefield {
                     objs.retain(|&o| self.state.object(o).is_some_and(|x| self.db.def(x.card).back.is_some()));
+                }
+                // 401.4: the owner arranges two or more cards put on the top or bottom of their library.
+                if *order && to == Zone::Library && matches!(place, Place::Top | Place::Bottom) {
+                    objs = match self.library_order(f, objs, *place == Place::Bottom) {
+                        Ok(o) => o,
+                        Err(next) => return Some(*next),
+                    };
                 }
                 // 508.4: "onto the battlefield attacking": each attacks what its controller
                 // chooses, joining combat after it moves (JoinCombat finds it by its old id).

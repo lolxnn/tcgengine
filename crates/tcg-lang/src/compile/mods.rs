@@ -261,14 +261,16 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             }
         }
         //: (lose-ability KEYWORD)
-        //: Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f).
-        "lose-ability" => Mod::LoseAbility(
-            atom(
-                l.get(1).ok_or_else(|| Error { message: "(lose-ability KEYWORD)".into(), span: x.span() })?,
-                "keyword",
-            )?
-            .into(),
-        ),
+        //: Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f). KEYWORD is a keyword's
+        //: name (a prelude keyword or an intrinsic one); anything else is refused, since it would remove nothing.
+        "lose-ability" => {
+            let [_, k] = l else { return err(x, "(lose-ability KEYWORD)") };
+            let name = atom(k, "keyword")?;
+            if !cx.prelude.is_keyword(name) {
+                return err(k, format!("(lose-ability KEYWORD): `{name}` is not a keyword"));
+            }
+            Mod::LoseAbility(name.into())
+        }
         //: (lose-all-abilities)
         //: Objects: they lose all abilities they have so far in layer 6 (613.1f); one granted by a later effect
         //: stays.
@@ -472,8 +474,9 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: a source, matching PRED (101.2).
         //: (cant-be-targeted-by PRED)
         //: Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2);
-        //: `(cant-be-targeted-by any)` is shroud (702.18a). On players too: they can't be the target of such a
-        //: spell or ability (`cant-be-countered-by` is for spells only).
+        //: `(cant-be-targeted-by any)` is shroud (702.18a). `controlled-by` in PRED reads the controller of the
+        //: spell or ability (113.8), not of its source ("spells or abilities your opponents control"). On players
+        //: too: they can't be the target of such a spell or ability (`cant-be-countered-by` is for spells only).
         "cant-be-countered-by" | "cant-be-targeted-by" => {
             let p = pred(l.get(1).ok_or_else(|| Error { message: format!("({head} PRED)"), span: x.span() })?, cx)?;
             if head == "cant-be-countered-by" { Mod::CantBeCounteredBy(p) } else { Mod::CantBeTargetedBy(p) }

@@ -217,6 +217,9 @@ struct Cx<'p> {
     reads: Vec<std::cell::Cell<bool>>,
     /// The names the source wrote where a form binds one, for `unread`.
     written: Vec<(Bind, Span, String)>,
+    /// Bindings whose objects are in an order already chosen (`choose … :in-order`, `choose-random`):
+    /// a `move` of them onto a library keeps it (401.4).
+    ordered: Vec<Bind>,
 }
 
 /// Where a form binds a name: whether `_` may stand for it. `Allowed` where the form can't be written
@@ -335,6 +338,7 @@ impl<'p> Cx<'p> {
             mode_targets: Vec::new(),
             reads: Vec::new(),
             written: Vec::new(),
+            ordered: Vec::new(),
         }
     }
     /// A binding the compiler makes (a parameter, a mode, a share): not checked by `unread`.

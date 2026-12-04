@@ -1,0 +1,31 @@
+; Engine fixes (2026-12-04): each scenario failed before its fix. Written from the Oracle text, the
+; rulings and the rules.
+; Vines of Vastwood: "can't be the target of spells or abilities your opponents control" reads the
+; controller of the ability (113.8: who activated it), not of its source: a source stolen while its
+; ability is on the stack doesn't make the target illegal (608.2b).
+(test
+  "Vines of Vastwood: an ability you activated stays yours when its source is stolen; the target stays legal"
+  (player A (hand "Vines of Vastwood") (battlefield "Forest" "Prodigal Sorcerer" "Llanowar Elves"))
+  (player B (hand "Grab the Reins") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (action 1 precombat-main A cast "Vines of Vastwood" ("Llanowar Elves"))
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (action 1 beginning-of-combat A activate "{T}:" ("Llanowar Elves"))
+  (action 1 beginning-of-combat B cast "Grab the Reins"
+    ("Prodigal Sorcerer")
+    (on-stack "Prodigal Sorcerer"))
+  (choice B 1)
+  (action 1 beginning-of-combat A wait)
+  (assert permanents B "Prodigal Sorcerer" 1)
+  (assert graveyard A "Llanowar Elves" 1)
+  (stop 1 postcombat-main))
+(test "Vines of Vastwood: an opponent's ability can't target the creature"
+  (player A (hand "Vines of Vastwood") (battlefield "Forest" "Llanowar Elves"))
+  (player B (battlefield "Prodigal Sorcerer"))
+  (action 1 precombat-main A cast "Vines of Vastwood" ("Llanowar Elves"))
+  (choice A no)
+  (action 1 precombat-main A wait)
+  (action 1 end B activate "{T}:" ("Llanowar Elves"))
+  (assert permanents A "Llanowar Elves" 1)
+  (assert tapped B "Prodigal Sorcerer" no)
+  (stop 1 cleanup))

@@ -516,6 +516,10 @@ pub enum Verb {
         /// 406.3: into exile face down, in the same event (known to those who knew the card:
         /// foretell, 702.143a).
         face_down: bool,
+        /// 401.4: onto the top or bottom of a library, in an order not chosen yet: the owner of
+        /// two or more of these cards arranges them (each library's owner, theirs).
+        #[canon(added)]
+        order: bool,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {

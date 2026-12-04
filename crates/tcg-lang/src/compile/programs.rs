@@ -634,6 +634,9 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             let total = total_option(&named, x, cx)?;
             let bind =
                 cx.bind_name(name, if one { Ty::Object } else { Ty::Objects }, BindKind::Live, Blank::Refused)?;
+            if named.contains_key("in-order") {
+                cx.ordered.push(bind);
+            }
             Stmt::Choose {
                 bind,
                 from,
@@ -1025,6 +1028,7 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
                 None => Expr::Int(1),
             };
             let bind = cx.bind_name(name, Ty::Objects, BindKind::Moved, Blank::Refused)?;
+            cx.ordered.push(bind);
             Stmt::ChooseRandom { bind, from, count }
         }
         //: (cascade-actions PLAYER EXILED)

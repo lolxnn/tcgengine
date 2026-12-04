@@ -666,7 +666,7 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 `(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile])`
 
-Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its own owner's control ("under its owner's control", "under their owners' control", also "each player puts their own cards"), one object or a set, all at once; tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its own owner's control ("under its owner's control", "under their owners' control", also "each player puts their own cards"), one object or a set, all at once; tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). With `:position top|bottom`, two or more cards going to one library are arranged by its owner (401.4), unless OBJECTS is the name of an ordered choice (`choose … :in-order`, `choose-random`), whose order they keep; without `:position` (the cards of a library about to be shuffled, or of an ordered choice) nobody is asked. `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
 
 ### `pair`
 
@@ -1352,7 +1352,7 @@ The part of a divided amount announced for the target T, one of the divided targ
 
 `(some-player NAME PLAYERS COND)`
 
-Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no.
+Whether COND holds for some player of the set, each bound to NAME in turn. Yields yes/no. A player of the set who has left the game counts when COND reads turn history ("if an opponent lost life this turn", 800.4i), never for what they are now.
 
 ### `spells`
 
@@ -2020,7 +2020,7 @@ Objects: they can't be regenerated: a regeneration shield isn't applied to their
 
 `(cant-be-targeted-by PRED)`
 
-Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). On players too: they can't be the target of such a spell or ability (`cant-be-countered-by` is for spells only).
+Objects: they can't be the target of a spell, or of an ability of a source, matching PRED (101.2); `(cant-be-targeted-by any)` is shroud (702.18a). `controlled-by` in PRED reads the controller of the spell or ability (113.8), not of its source ("spells or abilities your opponents control"). On players too: they can't be the target of such a spell or ability (`cant-be-countered-by` is for spells only).
 
 ### `cant-block`
 
@@ -2164,7 +2164,7 @@ Players: they may look at the top card of their library any time (401.5).
 
 `(lose-ability KEYWORD)`
 
-Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f).
+Objects: they lose that keyword ability, every instance of it. Layer 6 (613.1f). KEYWORD is a keyword's name (a prelude keyword or an intrinsic one); anything else is refused, since it would remove nothing.
 
 ### `lose-all-abilities`
 
