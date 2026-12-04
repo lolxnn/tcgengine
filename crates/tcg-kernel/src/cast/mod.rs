@@ -222,6 +222,10 @@ pub(crate) struct PayFrame {
     pub(crate) spell_or_ability: bool,
     /// The bindings the cost reads (the spell's or ability's, its arguments included).
     pub(crate) env: Vec<Value>,
+    /// 601.2b, 601.2h: parts read with other bindings than `env`, by index: an optional
+    /// additional cost's parts read their keyword instance's arguments ("casualty N": a creature
+    /// with power N or greater, 702.153a), not the spell's.
+    pub(crate) part_env: Vec<(u32, Vec<Value>)>,
     /// 400.7j: cards a cost just moved to a public zone (discarded, exiled): rebound to the
     /// objects they became, which the effects can find. (A sacrifice keeps the permanent as it
     /// was: its last known information, 608.2h.)
@@ -273,6 +277,11 @@ impl PayFrame {
         &self.parts
     }
 
+    /// The bindings part `i` is read with (`part_env`, else `env`).
+    pub(crate) fn env_of(&self, i: u32) -> &[Value] {
+        self.part_env.iter().find(|(j, _)| *j == i).map_or(&self.env[..], |(_, e)| &e[..])
+    }
+
     /// What the cost is for: the spell being cast or the source of the ability being activated
     /// (a mana ability's cost has no stack object), else the object paying during resolution.
     pub fn source(&self) -> Option<ObjectId> {
@@ -310,6 +319,7 @@ impl PayFrame {
             for_mana: false,
             spell_or_ability: false,
             env: Vec::new(),
+            part_env: Vec::new(),
             rebind: None,
             bound: Vec::new(),
             convoke: false,

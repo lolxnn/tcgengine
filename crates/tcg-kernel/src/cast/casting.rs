@@ -217,11 +217,11 @@ impl Game {
                         && self
                             .optional_costs(object)
                             .get(usize::from(c.opt_asked))
-                            .is_some_and(|(label, _)| label == "entwine")
+                            .is_some_and(|(label, _, _)| label == "entwine")
                     {
                         c.opt_asked += 1;
                     }
-                    if let Some((label, _)) = self.optional_costs(object).into_iter().nth(usize::from(c.opt_asked)) {
+                    if let Some((label, _, _)) = self.optional_costs(object).into_iter().nth(usize::from(c.opt_asked)) {
                         c.opt_asked += 1;
                         c.opt_pending = Some(label.clone());
                         let player = c.player;
@@ -587,6 +587,8 @@ impl Game {
                 let object = c.object.expect("on the stack");
                 let mut activation = false;
                 let mut power_up = false;
+                // The optional costs' parts with their keyword instances' bindings.
+                let mut scoped: Vec<(CostPart, Vec<Value>)> = Vec::new();
                 let cost = match c.ability {
                     None => {
                         let mut cost = self
@@ -606,12 +608,14 @@ impl Game {
                         }
                         // 601.2f: the optional additional costs paid (buyback).
                         let paid = self.state.stack_data(object).map(|d| d.optional.clone()).unwrap_or_default();
-                        for (label, oc) in self.optional_costs(object) {
+                        for (label, oc, env) in self.optional_costs(object) {
                             if paid.contains(&label) {
                                 if let Some(om) = &oc.mana {
                                     added.add(om);
                                 }
-                                cost.parts.extend(tcg_ir::unbound(&oc.parts));
+                                let parts = tcg_ir::unbound(&oc.parts);
+                                scoped.extend(parts.iter().map(|p| (p.clone(), env.clone())));
+                                cost.parts.extend(parts);
                             }
                         }
                         // 601.2f: extra generic from the choices made (Fireball).
@@ -744,6 +748,19 @@ impl Game {
                 pay.spell_or_ability = c.ability.is_none() || activation;
                 pay.wild = c.wild.max(self.wild_mana(c.player, Some(ctx.this)));
                 pay.env = self.state.stack_data(object).map(|d| d.env.clone()).unwrap_or_default();
+                // Each optional cost's part is read with its keyword's bindings: the frame's first
+                // part equal to it not yet given some (the cost changes above don't rewrite parts
+                // that choose objects).
+                for (part, env) in scoped {
+                    let at = pay
+                        .parts
+                        .iter()
+                        .find(|(i, p)| *p == part && !pay.part_env.iter().any(|(j, _)| j == i))
+                        .map(|(i, _)| *i);
+                    if let Some(i) = at {
+                        pay.part_env.push((i, env));
+                    }
+                }
                 c.stage = 4;
                 self.last_pay = None;
                 Next::Call(Frame::Cast(c), Frame::Pay(Box::new(pay)))
@@ -956,15 +973,17 @@ impl Game {
 
 impl Game {
     /// 601.2b: the optional additional costs of a spell (`optional-cost`), by name, fixed with
-    /// their bindings (a keyword's cost parameter).
-    pub(crate) fn optional_costs(&self, spell: ObjectId) -> Vec<(alloc::string::String, Cost)> {
-        let mut out: Vec<(alloc::string::String, Cost)> = Vec::new();
+    /// their bindings (a keyword's cost parameter), and those bindings: its other parts are read
+    /// with them when paid (`PayFrame::part_env`).
+    pub(crate) fn optional_costs(&self, spell: ObjectId) -> Vec<(alloc::string::String, Cost, Vec<Value>)> {
+        let mut out: Vec<(alloc::string::String, Cost, Vec<Value>)> = Vec::new();
         for (m, ctx, env) in self.legal_mods_env(crate::chars::Subject::Object(spell)) {
             if let tcg_ir::Mod::OptionalCost { cost, label, .. } = m
                 && ctx.this == spell
-                && !out.iter().any(|(l, _)| *l == label)
+                && !out.iter().any(|(l, _, _)| *l == label)
             {
-                out.push((label, self.fix_cost(ctx, &env, cost)));
+                let fixed = self.fix_cost(ctx, &env, cost);
+                out.push((label, fixed, env));
             }
         }
         out

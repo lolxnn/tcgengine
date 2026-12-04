@@ -247,7 +247,7 @@ impl Game {
     /// 601.2h (no partial payments, unpayable costs can't be paid): a part that could move the
     /// source (sacrifice, exile, discard) is offered while another part still needs the source
     /// only if it can be paid without the source ("{T}, Sacrifice this land": tap first).
-    fn part_keeps_payment_possible(&self, f: &PayFrame, part: &CostPart) -> bool {
+    fn part_keeps_payment_possible(&self, f: &PayFrame, i: u32, part: &CostPart) -> bool {
         let (CostPart::Sacrifice { from, count, .. }
         | CostPart::Discard { from, count, .. }
         | CostPart::ExileFrom { from, count, .. }
@@ -260,7 +260,7 @@ impl Game {
         }
         let sacrifice = matches!(part, CostPart::Sacrifice { .. });
         let others = self
-            .eval(f.ctx, &f.env, from)
+            .eval(f.ctx, f.env_of(i), from)
             .objects()
             .into_iter()
             .filter(|&o| o != f.ctx.this && !(sacrifice && self.sac_forbidden(f.player, o, f.spell_or_ability)))
@@ -273,18 +273,19 @@ impl Game {
     fn tap_power(
         &self,
         f: &PayFrame,
+        i: u32,
         from: &tcg_ir::Expr,
         power: &tcg_ir::Expr,
         chosen: &[ObjectId],
     ) -> (Vec<ObjectId>, bool) {
         let left = self
-            .eval(f.ctx, &f.env, from)
+            .eval(f.ctx, f.env_of(i), from)
             .objects()
             .into_iter()
             .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped) && !chosen.contains(&o))
             .collect();
         let total: i64 = chosen.iter().map(|&o| i64::from(self.chars(o).and_then(|c| c.power).unwrap_or(0))).sum();
-        (left, total >= self.eval(f.ctx, &f.env, power).int())
+        (left, total >= self.eval(f.ctx, f.env_of(i), power).int())
     }
 
     /// Tap what a tap-power part chose: the part is paid.
@@ -302,12 +303,13 @@ impl Game {
     fn remove_among(
         &self,
         f: &PayFrame,
+        i: u32,
         from: &tcg_ir::Expr,
         left: u32,
         one: bool,
         chosen: &[ObjectId],
     ) -> Vec<ObjectId> {
-        self.eval(f.ctx, &f.env, from)
+        self.eval(f.ctx, f.env_of(i), from)
             .objects()
             .into_iter()
             .filter(|&o| {
@@ -335,7 +337,7 @@ impl Game {
         Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::RemoveCounters { object, kind, amount: 1 }]))
     }
 
-    pub(super) fn part_payable(&self, f: &PayFrame, part: &CostPart) -> bool {
+    pub(super) fn part_payable(&self, f: &PayFrame, i: u32, part: &CostPart) -> bool {
         // A pending mana part is added to the mana owed, not paid as a part; the parts fixed
         // before a payment begins (601.2b, 601.2f: computed generic mana, "exile X", a choice of
         // costs, a whole cost given by an expression) aren't paid as parts either: offered, the
@@ -357,7 +359,7 @@ impl Game {
             return self.state.player(f.player).life >= 2 && !self.cant_pay_life(f.player, f.spell_or_ability);
         }
         let cost = Cost { mana: None, parts: vec![part.clone()] };
-        self.afford_env(f.player, f.ctx, &f.env, &cost, Some(f.ctx.this), f.spell_or_ability) != Afford::Unpayable
+        self.afford_env(f.player, f.ctx, f.env_of(i), &cost, Some(f.ctx.this), f.spell_or_ability) != Afford::Unpayable
     }
 
     pub(crate) fn step_pay(&mut self, mut f: Box<PayFrame>) -> Next {
@@ -459,14 +461,14 @@ impl Game {
             let (i, chosen) = (*i, chosen.clone());
             // 118.3: one counter at a time; which permanent, then which kind.
             if let CostPart::RemoveFrom { from, n, one } = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
-                let n = self.eval(f.ctx, &f.env, n).int().max(0) as u32;
+                let n = self.eval(f.ctx, f.env_of(i), n).int().max(0) as u32;
                 let left = n.saturating_sub(chosen.len() as u32);
                 if left == 0 {
                     f.parts.retain(|(j, _)| *j != i);
                     f.choosing = None;
                     return Next::Keep(Frame::Pay(f));
                 }
-                let among = self.remove_among(&f, from, left, *one, &chosen);
+                let among = self.remove_among(&f, i, from, left, *one, &chosen);
                 let one = *one;
                 return Next::Ask(
                     Frame::Pay(f),
@@ -481,7 +483,7 @@ impl Game {
             }
             // 702.122a: one creature at a time; once their power is enough, the player may stop.
             if let CostPart::TapPower { from, power, bind } = &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
-                let (left, enough) = self.tap_power(&f, from, power, &chosen);
+                let (left, enough) = self.tap_power(&f, i, from, power, &chosen);
                 if enough && left.is_empty() {
                     let bind = *bind;
                     f.choosing = None;
@@ -501,7 +503,7 @@ impl Game {
             let (from, count) = match &f.parts.iter().find(|(j, _)| *j == i).expect("part").1 {
                 // 118.3: what a rule forbids sacrificing for costs isn't offered.
                 CostPart::Sacrifice { from, count, .. } => (
-                    self.eval(f.ctx, &f.env, from)
+                    self.eval(f.ctx, f.env_of(i), from)
                         .objects()
                         .into_iter()
                         .filter(|&o| !self.sac_forbidden(f.player, o, f.spell_or_ability))
@@ -510,9 +512,9 @@ impl Game {
                 ),
                 CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. }
-                | CostPart::ReturnToHand { from, count, .. } => (self.eval(f.ctx, &f.env, from).objects(), *count),
+                | CostPart::ReturnToHand { from, count, .. } => (self.eval(f.ctx, f.env_of(i), from).objects(), *count),
                 CostPart::TapUntapped { from, count, .. } => (
-                    self.eval(f.ctx, &f.env, from)
+                    self.eval(f.ctx, f.env_of(i), from)
                         .objects()
                         .into_iter()
                         .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
@@ -538,7 +540,7 @@ impl Game {
         }
         let can_spend =
             !self.spendable(&f).is_empty() || !self.convokable(&f).is_empty() || !self.delvable(&f).is_empty();
-        let can_part = f.parts.iter().any(|(_, p)| self.part_payable(&f, p));
+        let can_part = f.parts.iter().any(|(i, p)| self.part_payable(&f, *i, p));
         if !can_spend && !can_part && !f.cancellable {
             return self.finish_pay(&f, false);
         }
@@ -726,7 +728,7 @@ impl Game {
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, vec![Event::LifeLoss { player, amount: n }]))
                     }
                     CostPart::PayLifeExpr(e) => {
-                        let amount = self.eval(f.ctx, &f.env, &e).int().clamp(0, i64::from(u32::MAX)) as u32;
+                        let amount = self.eval(f.ctx, f.env_of(i), &e).int().clamp(0, i64::from(u32::MAX)) as u32;
                         f.parts.retain(|(j, _)| *j != i);
                         let player = f.player;
                         let events = if amount > 0 { vec![Event::LifeLoss { player, amount }] } else { Vec::new() };
@@ -734,7 +736,7 @@ impl Game {
                     }
                     // 107.14: paying {E} removes energy counters from the payer.
                     CostPart::PayEnergy(e) => {
-                        let amount = self.eval(f.ctx, &f.env, &e).int().clamp(0, i64::from(u32::MAX)) as u32;
+                        let amount = self.eval(f.ctx, f.env_of(i), &e).int().clamp(0, i64::from(u32::MAX)) as u32;
                         f.parts.retain(|(j, _)| *j != i);
                         let player = f.player;
                         let kind = alloc::string::String::from("energy");
@@ -907,7 +909,7 @@ impl Game {
         } else if let Some((i, chosen)) = &f.choosing
             && let CostPart::TapPower { from, power, .. } = &f.parts.iter().find(|(j, _)| j == i).expect("part").1
         {
-            let (left, enough) = self.tap_power(f, from, power, chosen);
+            let (left, enough) = self.tap_power(f, *i, from, power, chosen);
             out.extend(left.into_iter().map(Response::Object));
             if enough {
                 out.push(Response::Done);
@@ -915,22 +917,23 @@ impl Game {
         } else if let Some((i, chosen)) = &f.choosing
             && let CostPart::RemoveFrom { from, n, one } = &f.parts.iter().find(|(j, _)| j == i).expect("part").1
         {
-            let left = (self.eval(f.ctx, &f.env, n).int().max(0) as u32).saturating_sub(chosen.len() as u32);
-            out.extend(self.remove_among(f, from, left, *one, chosen).into_iter().map(Response::Object));
+            let left = (self.eval(f.ctx, f.env_of(*i), n).int().max(0) as u32).saturating_sub(chosen.len() as u32);
+            out.extend(self.remove_among(f, *i, from, left, *one, chosen).into_iter().map(Response::Object));
         } else if let Some((i, chosen)) = &f.choosing {
             let waiting = self.source_still_needed(f);
+            let env = f.env_of(*i);
             let from = match &f.parts.iter().find(|(j, _)| j == i).expect("part").1 {
                 CostPart::Sacrifice { from, .. } => self
-                    .eval(f.ctx, &f.env, from)
+                    .eval(f.ctx, env, from)
                     .objects()
                     .into_iter()
                     .filter(|&o| !self.sac_forbidden(f.player, o, f.spell_or_ability))
                     .collect(),
                 CostPart::Discard { from, .. }
                 | CostPart::ExileFrom { from, .. }
-                | CostPart::ReturnToHand { from, .. } => self.eval(f.ctx, &f.env, from).objects(),
+                | CostPart::ReturnToHand { from, .. } => self.eval(f.ctx, env, from).objects(),
                 CostPart::TapUntapped { from, .. } => self
-                    .eval(f.ctx, &f.env, from)
+                    .eval(f.ctx, env, from)
                     .objects()
                     .into_iter()
                     .filter(|&o| self.state.object(o).is_some_and(|x| !x.tapped))
@@ -949,7 +952,7 @@ impl Game {
             out.extend(
                 f.parts
                     .iter()
-                    .filter(|(_, p)| self.part_payable(f, p) && self.part_keeps_payment_possible(f, p))
+                    .filter(|(i, p)| self.part_payable(f, *i, p) && self.part_keeps_payment_possible(f, *i, p))
                     .map(|(i, _)| Response::PayPart(*i)),
             );
         }
