@@ -614,7 +614,9 @@ impl Game {
     /// its morph, megamorph or disguise cost (702.37e, 702.168d), else, manifested or cloaked, a
     /// creature card's mana cost (701.40b, 701.58b; an instant or sorcery can't, 701.40g).
     /// Recorded bound (701.40c): a manifested card with morph is turned up its morph way only.
-    pub(crate) fn face_up_cost(&self, o: ObjectId) -> Option<(Cost, bool)> {
+    /// Public for hosts and the scenario runner (`None`: not a face-down permanent, or one that
+    /// can't be turned face up).
+    pub fn face_up_cost(&self, o: ObjectId) -> Option<(Cost, bool)> {
         let x = self.state.object(o).filter(|x| x.face_down && x.zone == Zone::Battlefield)?;
         if let Some((c, mega, _)) = self.morph(x.card) {
             return Some((c, mega));

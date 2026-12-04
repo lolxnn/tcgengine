@@ -39,10 +39,10 @@ fn card_scenarios_pass() {
 /// The forms of master plan step 8a fail when what they state is wrong (their passing cases are in
 /// `cards/scenarios/runner-forms.sx`): each scenario here fails with exactly one reason, containing
 /// the words given.
-/// CR: 101.4, 104.2a, 104.4a, 122.1f, 401.4, 508.1c
+/// CR: 101.4, 104.2a, 104.4a, 122.1f, 401.4, 508.1c, 726.2, 903.6, 903.10a, 701.40g
 #[test]
 fn runner_forms_fail_when_wrong() {
-    let cases: [(&str, &str); 9] = [
+    let cases: [(&str, &str); 13] = [
         // The wrong decider: A chose the opponent, not B.
         (
             r#"(test "Slithermuse: wrong decider"
@@ -144,6 +144,50 @@ fn runner_forms_fail_when_wrong() {
               (action 1 declare-attackers A cant-attack "Sea Serpent" B)
               (stop 1 end))"#,
             "Sea Serpent could attack Player",
+        ),
+        // The runner's second forms (`runner-2-forms.sx`): the wrong monarch (726.2).
+        (
+            r#"(test "Queen Marchesa: wrong monarch"
+              (player A (hand "Queen Marchesa") (battlefield "Mountain" "Plains" "Swamp" "Swamp"))
+              (player B)
+              (action 1 precombat-main A cast "Queen Marchesa" ())
+              (action 1 precombat-main A wait)
+              (assert monarch B)
+              (stop 1 end))"#,
+            "the monarch: A, expected B",
+        ),
+        // The commander isn't in the command zone once cast (903.6).
+        (
+            r#"(test "Melira: wrong zone"
+              (player A (commander "Melira, Sylvok Outcast") (battlefield "Forest" "Forest"))
+              (player B)
+              (action 1 precombat-main A cast "Melira, Sylvok Outcast" ())
+              (action 1 precombat-main A wait)
+              (assert command A "Melira, Sylvok Outcast" 1)
+              (stop 1 end))"#,
+            "command zone of A",
+        ),
+        // The wrong commander damage (903.10a): a commander that didn't attack dealt none.
+        (
+            r#"(test "Melira: wrong commander damage"
+              (player A (commander "Melira, Sylvok Outcast") (battlefield "Forest" "Forest"))
+              (player B)
+              (action 1 precombat-main A cast "Melira, Sylvok Outcast" ())
+              (assert commander-damage B "Melira, Sylvok Outcast" 2)
+              (stop 1 end))"#,
+            "combat damage from commander Melira, Sylvok Outcast to B: 0, expected 2",
+        ),
+        // 701.40g: a manifested instant can't be turned face up.
+        (
+            r#"(test "Formless Nurturing: an instant can't be turned face up"
+              (player A (hand "Formless Nurturing") (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+                (library "Shock"))
+              (player B)
+              (action 1 precombat-main A cast "Formless Nurturing" ())
+              (action 1 precombat-main A wait)
+              (action 1 precombat-main A turn-face-up "Shock")
+              (stop 1 end))"#,
+            "couldn't turn Shock face up",
         ),
     ];
     let db = tcg_harness::db();

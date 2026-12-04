@@ -58,6 +58,10 @@ enum Act {
         text: String,
         targets: Vec<Tgt>,
     },
+    /// `turn-face-up "Card"`: turn the face-down permanent that is this card face up, paying its
+    /// morph, megamorph or disguise cost, or a manifested creature card's mana cost (116.2b
+    /// special action; 702.37e, 702.168d, 701.40b).
+    TurnFaceUp(String),
     Attack {
         card: String,
         defender: Defender,
@@ -182,6 +186,12 @@ enum Assert {
     Stack(usize),
     /// The mana value of each permanent with that name.
     ManaValue(String, u32),
+    /// 726: who is the monarch (`None`: nobody).
+    Monarch(Option<PlayerId>),
+    /// How many cards of that name (or any, `-`) the player owns in the command zone (408, 903.6).
+    Command(PlayerId, Option<String>, usize),
+    /// 903.10a: the combat damage the commander of that name has dealt to the player over the game.
+    CommanderDamage(PlayerId, String, u32),
 }
 
 fn items(x: &Sx) -> &[Sx] {
@@ -324,6 +334,25 @@ fn land_named(g: &Game, r: &Response, n: &str) -> bool {
         }
         _ => false,
     }
+}
+
+/// Whether a response turns face up the face-down permanent that is the card named `n` (a
+/// face-down permanent has no name, 708.2: it is named by its card, as the scripts are omniscient).
+fn face_up_named(g: &Game, r: &Response, n: &str) -> bool {
+    let Response::TurnFaceUp(o) = r else { return false };
+    let v = g.view(Audience::Omniscient);
+    let card = v.battlefield.iter().find(|x| x.id == *o).and_then(|x| x.card);
+    card.and_then(|c| g.db().get(c)).is_some_and(|d| d.name == n || d.name.split(" // ").any(|f| f == n))
+}
+
+/// Whether a response is XMage's "{2}{W}{W}: Turn this face-down permanent face up.": turning
+/// face up a face-down permanent whose cost to turn it is the one before the colon (116.2b).
+fn face_up_text(g: &Game, r: &Response, text: &str) -> bool {
+    let Response::TurnFaceUp(o) = r else { return false };
+    let Some((cost, effect)) = text.split_once(':') else { return false };
+    norm(effect).starts_with("turnthisface-downpermanentfaceup")
+        && g.face_up_cost(*o)
+            .is_some_and(|(c, _)| norm(&cost_text(&c)) == norm(cost) || same_cost(&cost_text(&c), cost))
 }
 
 /// Whether the object is an adventurer card whose Adventure is named `n` (716).
@@ -709,6 +738,8 @@ fn run_logged(
     let mut targets: Vec<VecDeque<Tgt>> = vec![VecDeque::new(); players];
     let mut asserts: Vec<Assert> = Vec::new();
     let mut stop = (2u32, Step::Untap);
+    // A player has a commander: the Commander variant (903), its decks not checked (903.5).
+    let mut commander = false;
     let id = |n: &str| -> Result<tcg_kernel::CardId, Outcome> {
         match db.find(n) {
             Some(c) if db.support(c).is_some_and(|s| s.is_ok()) => Ok(c),
@@ -759,6 +790,12 @@ fn run_logged(
                         "graveyard" => s.graveyard = cards,
                         "exile" => s.exile = cards,
                         "library" => library = cards,
+                        // 903.3, 903.6: this player's commander (two: partners), in the command
+                        // zone; the game is then a Commander game (903.7: 40 life).
+                        "commander" => {
+                            s.commanders = cards;
+                            commander = true;
+                        }
                         "no-library" => filler = false,
                         _ => return Outcome::Unsupported(format!("zone {zone}")),
                     }
@@ -788,6 +825,8 @@ fn run_logged(
                     "cast" => {
                         if let Err(o) = id(arg(5)
                             .trim_end_matches(" using Prototype")
+                            .trim_end_matches(" using Morph")
+                            .trim_end_matches(" using Disguise")
                             .trim_end_matches(" using bestow")
                             .trim_end_matches(" with overload")
                             .trim_end_matches(" with Warp")
@@ -802,6 +841,7 @@ fn run_logged(
                         Act::Cast { card: arg(5), targets: ts, on_stack }
                     }
                     "land" => Act::Land(arg(5)),
+                    "turn-face-up" => Act::TurnFaceUp(arg(5)),
                     // XMage casts some spells through an "activate" step ("Cast Abolish"): a cast.
                     "activate" if arg(5).starts_with("Cast ") => {
                         let card = arg(5)["Cast ".len()..].to_string();
@@ -926,7 +966,14 @@ fn run_logged(
         players: sides,
         seed: 1,
         limits: Limits::default(),
-        options: Options { scenario: true, ..Options::default() },
+        options: Options {
+            scenario: true,
+            commander: commander.then_some(tcg_kernel::CommanderOptions {
+                check_decks: false,
+                ..tcg_kernel::CommanderOptions::default()
+            }),
+            ..Options::default()
+        },
     };
     let mut g = match Game::new(db.clone(), setup) {
         Ok(g) => g,
@@ -956,6 +1003,8 @@ fn run_logged(
     let mut guessed = false;
     // The face a scripted cast asked for ("Treats to Share" is Curious Pair's Adventure).
     let mut face_want: Option<tcg_kernel::CastFace> = None;
+    // A scripted cast face down ("… using Morph").
+    let mut down_want = false;
     // Whose choices the runner put "Cast with alternative cost" in front of (a cast "with Warp").
     let mut alt_pushed: Option<PlayerId> = None;
     // TCG_XMAGE_TRACE=1: every decision and the answer given.
@@ -1103,9 +1152,16 @@ fn run_logged(
                             a.done = true;
                             // "Blitz Automaton using Prototype": cast prototyped (719.3).
                             // "Boon Satyr using bestow": cast bestowed (702.103a).
+                            // "Exalted Angel using Morph", "… using Disguise": cast face down for {3}
+                            // (702.37c, 702.168b).
+                            down_want = false;
                             let (card, way) = match card.split_once(" using ") {
                                 Some((c, "Prototype")) => (c, tcg_kernel::CastFace::Prototype),
                                 Some((c, "bestow")) => (c, tcg_kernel::CastFace::Bestow),
+                                Some((c, "Morph" | "Disguise")) => {
+                                    down_want = true;
+                                    (c, tcg_kernel::CastFace::Front)
+                                }
                                 _ => (card.as_str(), tcg_kernel::CastFace::Front),
                             };
                             // "Vandalblast with overload", "Starwinder with Warp", "Riveteers Decoy with Blitz": for its
@@ -1218,6 +1274,7 @@ fn run_logged(
                                             .any(|x| x.id == *o)
                                     }
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
+                                    Response::TurnFaceUp(_) => face_up_text(&g, r, text),
                                     Response::Activate { card, ability, .. } => {
                                         ability_matches(db, *card, *ability, text)
                                     }
@@ -1252,6 +1309,8 @@ fn run_logged(
                                     }
                                     // 709.5e: XMage's "{U}: Unlock the left half." is the special action.
                                     Response::UnlockDoor { half, .. } => unlock_text(text) == Some(*half),
+                                    // 116.2b: "{2}{W}{W}: Turn this face-down permanent face up." too.
+                                    Response::TurnFaceUp(_) => face_up_text(&g, r, text),
                                     Response::Activate { card, ability, .. } => {
                                         ability_matches(db, *card, *ability, text)
                                     }
@@ -1288,6 +1347,16 @@ fn run_logged(
                                 Some(r) => r,
                                 None => {
                                     fails.push(format!("couldn't play {card}"));
+                                    continue;
+                                }
+                            }
+                        }
+                        Act::TurnFaceUp(card) => {
+                            a.done = true;
+                            match legal.iter().find(|r| face_up_named(&g, r, card)).cloned() {
+                                Some(r) => r,
+                                None => {
+                                    fails.push(format!("couldn't turn {card} face up (turn {turn} {st:?})"));
                                     continue;
                                 }
                             }
@@ -1411,6 +1480,7 @@ fn run_logged(
                     w => w,
                 };
                 let skip = matches!(want, Some(Tgt::Skip));
+                let scripted = want.is_some();
                 let hit = want.and_then(|t| {
                     legal
                         .iter()
@@ -1422,8 +1492,10 @@ fn run_logged(
                         .cloned()
                 });
                 // Unscripted, XMage's test player picks a sensible target: the opponent, or one of
-                // the opponent's objects, before its own. A scripted skip chooses none.
-                if skip && legal.contains(&Response::Done) {
+                // the opponent's objects, before its own. A scripted skip chooses none, and so does
+                // an unscripted optional target in a scenario ("up to one", 601.2c), as an
+                // unscripted optional choice of objects stops there (a pick is stated, never guessed).
+                if (skip || (!scripted && dialect == Dialect::Scenario)) && legal.contains(&Response::Done) {
                     Response::Done
                 } else {
                     if hit.is_none() && legal.iter().filter(|r| matches!(r, Response::Target(_))).count() > 1 {
@@ -1742,8 +1814,12 @@ fn run_logged(
                 }
                 let i = match (g.decision_context(), face_want) {
                     _ if return_number.is_some() => return_number.map(|n| n as usize),
-                    (Some(tcg_kernel::DecisionContext::Cast { faces, .. }), Some(f)) => {
-                        faces.iter().position(|x| *x == f)
+                    (Some(tcg_kernel::DecisionContext::Cast { face_down, .. }), _) if down_want => {
+                        face_down.iter().position(|d| *d)
+                    }
+                    (Some(tcg_kernel::DecisionContext::Cast { face_down, faces, .. }), Some(f)) => {
+                        // Not face down unless scripted so: the face's own way.
+                        faces.iter().zip(&face_down).position(|(x, d)| *x == f && !d)
                     }
                     _ => None,
                 };
@@ -2056,6 +2132,23 @@ fn parse_assert(l: &[Sx]) -> Option<Assert> {
             _ => None,
         },
         "mv" => l.get(2).and_then(text).zip(l.get(3).and_then(num)).map(|(c, n)| Assert::ManaValue(c, n)),
+        // `(assert monarch B)`, `(assert monarch none)`.
+        "monarch" if l.len() == 3 => match l.get(2) {
+            Some(Sx::Atom(a, _)) if a == "none" => Some(Assert::Monarch(None)),
+            x => x.and_then(who).map(|p| Assert::Monarch(Some(p))),
+        },
+        // `(assert command A "Name" 1)`, `(assert command A - 0)`.
+        "command" => l
+            .get(2)
+            .and_then(who)
+            .zip(l.get(4).and_then(num::<usize>))
+            .filter(|_| l.len() == 5)
+            .map(|(p, n)| Assert::Command(p, l.get(3).and_then(name_opt), n)),
+        // `(assert commander-damage B "Name" 21)`.
+        "commander-damage" => match (l.get(2).and_then(who), l.get(3).and_then(text), l.get(4).and_then(num)) {
+            (Some(p), Some(c), Some(n)) if l.len() == 5 => Some(Assert::CommanderDamage(p, c, n)),
+            _ => None,
+        },
         "stack" => l.get(2).and_then(num).map(Assert::Stack),
         _ => None,
     }
@@ -2250,6 +2343,40 @@ fn eval_assert(g: &Game, log: &[Asked], a: &Assert) -> Result<(), String> {
             (!found.is_empty() && found.iter().all(|m| m == n))
                 .then_some(())
                 .ok_or(format!("{c} mana value {found:?}, expected {n}"))
+        }
+        Assert::Monarch(want) => (g.monarch() == *want).then_some(()).ok_or(format!(
+            "the monarch: {}, expected {}",
+            g.monarch().map_or("none".into(), |p| player_name(p).to_string()),
+            want.map_or("none".into(), |p| player_name(p).to_string())
+        )),
+        Assert::Command(p, c, n) => {
+            let k =
+                v.command.iter().filter(|o| o.controller == *p && c.as_ref().is_none_or(|c| name_is(o.id, c))).count();
+            (k == *n).then_some(()).ok_or(format!("command zone of {} {c:?}: {k}, expected {n}", player_name(*p)))
+        }
+        Assert::CommanderDamage(p, c, n) => {
+            // A commander is its card (903.3): found by its key in whatever zone it is now.
+            let zones = v
+                .players
+                .iter()
+                .flat_map(|x| x.hand.iter().chain(&x.graveyard))
+                .chain(&v.battlefield)
+                .chain(&v.stack)
+                .chain(&v.exile)
+                .chain(&v.command);
+            let named: Vec<u32> = zones
+                .filter(|o| o.card.and_then(|k| g.db().get(k)).is_some_and(|d| d.name == *c))
+                .map(|o| o.key)
+                .collect();
+            let m: u32 = g
+                .commanders()
+                .iter()
+                .filter(|x| named.contains(&x.key))
+                .flat_map(|x| x.damage.iter().filter(|(q, _)| q == p).map(|(_, k)| *k))
+                .sum();
+            (m == *n)
+                .then_some(())
+                .ok_or(format!("combat damage from commander {c} to {}: {m}, expected {n}", player_name(*p)))
         }
         Assert::Stack(n) => {
             let k = g.stack_len();

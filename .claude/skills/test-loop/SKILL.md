@@ -102,8 +102,12 @@ independently of us. They are a strong outside check, **not the specification**.
   `(choice P (player C))`, `(choice P (planeswalker "X"))`; `(assert asked B sacrifice [N])`,
   `(assert asked-order sacrifice A B C)`, `(assert player-counters B poison 3)`,
   `(assert won A)`/`lost B`/`draw`, `(assert library A "Forest" 2)`,
-  `(assert library-at A 1 "Swamp")`; `cant-attack "Card" C`. `cards/scenarios/README.md` says
-  what each means; `cards/scenarios/runner-forms.sx` has one case of each.
+  `(assert library-at A 1 "Swamp")`; `cant-attack "Card" C`; a Commander game
+  `(player A (commander "Name"))`, `(assert command A "Name" 1)`,
+  `(assert commander-damage B "Name" 21)`; `(assert monarch B)`/`none`; `turn-face-up "Card"`,
+  `cast "Card using Morph"`. An unscripted "up to one" target is left unchosen there.
+  `cards/scenarios/README.md` says what each means; `cards/scenarios/runner-forms.sx` and
+  `runner-2-forms.sx` have one case of each.
 - **The ratchet.** `scripts/xmage-ratchet.py` fails the gate when a test in
   `scripts/xmage-pass.txt` no longer passes, or when a test fails or errors without being
   listed. Ambiguous and disputed tests don't fail it. New passes are added to the list

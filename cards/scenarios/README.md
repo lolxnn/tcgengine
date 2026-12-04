@@ -30,6 +30,14 @@ The format is that of the translated XMage tests (`target/xmage/tests.sx`, for e
   `cant-attack "Card" C` (or `(planeswalker "Name")`) fails only if it is offered against that
   defender (508.1c).
 - An action scheduled after `stop` fails the test: it would never happen, so it tests nothing.
+- **Commander** (903): `(player A (commander "Name") …)` puts the card (two: partners) in A's command
+  zone and makes the game a Commander game: 40 life, casting from the command zone with tax,
+  commander damage (decks aren't checked). `cast "Name"` casts it from there.
+- Other actions: `turn-face-up "Card"` turns the face-down permanent that is that card face up
+  (116.2b; XMage's `activate "{2}{W}{W}: Turn this face-down permanent face up."` works too);
+  `cast "Card using Morph"` (or `using Disguise`) casts it face down; `check "Cast Card" no` fails
+  if the card could be cast then (`yes`: if it couldn't); `activate "{1}, {T}, Sacrifice"` picks the
+  ability with that cost (or start of it) among several.
 
 Answers (`choice`) are queued per player and spent in the order asked; `tcg xmage --show` prints a
 failing scenario's decisions (`asked: turn step player label -> answer`) and every answer never used.
@@ -43,8 +51,10 @@ failing scenario's decisions (`asked: turn step player label -> answer`) and eve
     (choice A yes)                       ; a "may"; unscripted, the answer is yes
 
 - **State every pick.** An optional choice of objects nobody scripted stops (`Done`): a search finds
-  nothing, a "you may cast" casts nothing. Cards put on top of a library in any order (401.4) keep
-  their order unless scripted. (The translated XMage tests keep XMage's defaults: the first object.)
+  nothing, a "you may cast" casts nothing, an "up to one" target is left unchosen (script it with
+  the cast's targets or `(target A "Name")`). Cards put on top of a library in any order (401.4) keep
+  their order unless scripted. (The translated XMage tests keep XMage's defaults: the first object,
+  and a target picked for them.)
 - A scripted name that isn't offered is not spent: to show that a card can't be chosen, script only
   that name and assert that nothing was found (the "… isn't offered" scenarios).
 
@@ -59,8 +69,12 @@ two is one):
     (assert won A) (assert lost B) (assert draw)   ; 104.2a, 104.3, 104.4a; 800.4a
     (assert library A "Forest" 2)         ; how many of a card in the library
     (assert library-at A 1 "Swamp")       ; the card at a position: 1 the top, -1 the bottom
+    (assert monarch B) (assert monarch none)   ; who is the monarch (726)
+    (assert command A "Name" 1)           ; cards A owns in the command zone ("-": any)
+    (assert commander-damage B "Name" 21) ; combat damage that commander dealt B this game (903.10a)
 
-All of them also work inside `(check …)`. `runner-forms.sx` has one case of each.
+All of them also work inside `(check …)`. `runner-forms.sx` and `runner-2-forms.sx` have one case
+of each.
 
 - The name starts with the card's name. Each scenario tests one sentence of the text, or a ruling.
 - Prefer cases where a plausible wrong card would differ: "up to", "another", "you may", whose

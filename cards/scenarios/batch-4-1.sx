@@ -632,6 +632,7 @@
   (action 1 precombat-main A wait)
   (action 1 precombat-main A cast "Shock" ("Grizzly Bears"))
   (action 1 precombat-main A wait)
+  (target A "Memnite")
   (assert life B 19)
   (assert life C 19)
   (assert life A 21)

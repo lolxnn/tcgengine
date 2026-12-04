@@ -605,6 +605,7 @@
   (action 1 precombat-main A activate "Crew 6" ())
   (action 1 precombat-main A wait)
   (action 1 declare-attackers A attack "Salvation Engine")
+  (target A "Ornithopter")
   (assert permanents A "Ornithopter" 1)
   (assert graveyard A "Ornithopter" 0)
   (stop 1 end))

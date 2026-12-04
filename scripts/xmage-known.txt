@@ -29,3 +29,4 @@ abilities/keywords/PrototypeTest.java::testChainer	engine: a graveyard permissio
 single/iko/KinnanBonderProdigyTest.java::testSacrificedToken	runner: the Treasure's activation is scripted while Strike It Rich is still on the stack (XMage resolves it first); the case itself passes in testSacrificedPermanent and cards/scenarios/mana-produced.sx
 mana/AddManaOfAnyTypeProducedTest.java::testGemstoneCavern	runner: scenarios start without the opening-hand procedure (103.6): Gemstone Caverns isn't put onto the battlefield
 mana/AddManaOfAnyTypeProducedTest.java::testCastWithGemstoneCavern	runner: scenarios start without the opening-hand procedure (103.6): Gemstone Caverns isn't put onto the battlefield
+cost/modification/CostModificationTest.java::ReduceCostToCastZoeticCavern	engine: a land card with morph (Zoetic Cavern) isn't offered to be cast face down; 702.37c and 708.4 judge that cast by the 2/2 face-down creature card's characteristics, so 305.9 doesn't stop it

@@ -1,0 +1,150 @@
+; The scenario runner's second set of forms, one passing case each: a Commander game (a player's
+; `(commander …)`, `(assert command …)`, `(assert commander-damage …)`), turning a face-down
+; permanent face up (`turn-face-up`, and XMage's "…: Turn this face-down permanent face up."),
+; `(assert monarch …)`, a cast that isn't legal (`check "Cast …" no`), `activate` by cost among
+; several abilities, and an unscripted "up to one" target, which chooses none.
+
+; 903.6, 903.7: a player with a commander makes it a Commander game.
+(test
+  "Melira, Sylvok Outcast: a Commander game starts at 40 life, the commander in the command zone (903.6, 903.7)"
+  (player A (commander "Melira, Sylvok Outcast"))
+  (player B)
+  (assert life A 40)
+  (assert life B 40)
+  (assert command A "Melira, Sylvok Outcast" 1)
+  (assert command B - 0)
+  (stop 1 precombat-main))
+
+; 903.8: {2} more for each earlier cast from the command zone; 903.9a: back there after it dies.
+(test "Melira, Sylvok Outcast: cast again from the command zone with {2} of tax (903.8, 903.9a)"
+  (player A (commander "Melira, Sylvok Outcast")
+    (hand "Lightning Bolt")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Melira, Sylvok Outcast" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Melira, Sylvok Outcast"))
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert command A "Melira, Sylvok Outcast" 1))
+  (action 1 precombat-main A check "Cast Melira, Sylvok Outcast" yes)
+  (action 1 precombat-main A cast "Melira, Sylvok Outcast" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Melira, Sylvok Outcast" 1)
+  (assert tapped-count "Forest" yes 6)
+  (stop 1 end))
+(test "Melira, Sylvok Outcast: with the tax unpaid it can't be cast again (903.8)"
+  (player A (commander "Melira, Sylvok Outcast")
+    (hand "Lightning Bolt")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Melira, Sylvok Outcast" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Melira, Sylvok Outcast"))
+  (choice A yes)
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A check "Cast Melira, Sylvok Outcast" no)
+  (assert command A "Melira, Sylvok Outcast" 1)
+  (stop 1 end))
+
+; 903.10a, 704.6c: 21 combat damage from one commander; B still has 16 life.
+(test
+  "Ghalta, Primal Hunger: 24 combat damage from a commander over two combats loses the game (903.10a)"
+  (player A (commander "Ghalta, Primal Hunger")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"
+      "Forest"
+      "Forest"
+      "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Ghalta, Primal Hunger" ())
+  (action 3 declare-attackers A attack "Ghalta, Primal Hunger")
+  (check 3 postcombat-main A (assert commander-damage B "Ghalta, Primal Hunger" 12))
+  (action 5 declare-attackers A attack "Ghalta, Primal Hunger")
+  (assert commander-damage B "Ghalta, Primal Hunger" 24)
+  (assert life B 16)
+  (assert lost B)
+  (assert won A)
+  (stop 5 end))
+
+; 116.2b, 701.40b: a manifested creature card turned face up for its mana cost.
+(test "Formless Nurturing: the manifested creature card turned face up for its mana cost (701.40b)"
+  (player A (hand "Formless Nurturing")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Runeclaw Bear"))
+  (player B)
+  (action 1 precombat-main A cast "Formless Nurturing" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Runeclaw Bear" 0))
+  (action 1 precombat-main A turn-face-up "Runeclaw Bear")
+  (assert pt A "Runeclaw Bear" 3 3)
+  (assert tapped-count "Forest" yes 6)
+  (stop 1 end))
+; 702.37e: XMage's text for the special action, a morph cost.
+(test "Formless Nurturing: a manifested card with morph turned face up for its morph cost (702.37e)"
+  (player A (hand "Formless Nurturing")
+    (battlefield "Forest" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains")
+    (library "Exalted Angel"))
+  (player B)
+  (action 1 precombat-main A cast "Formless Nurturing" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "{2}{W}{W}: Turn this face-down permanent face up." ())
+  (assert pt A "Exalted Angel" 5 6)
+  (assert has A "Exalted Angel" "flying" yes)
+  (assert tapped-count "Plains" yes 7)
+  (stop 1 end))
+
+; 702.37c: cast face down for {3} though its mana cost could be paid; turned up for {2}{W}{W}.
+(test "Exalted Angel: cast using morph, then turned face up for its morph cost (702.37c, 702.37e)"
+  (player A (hand "Exalted Angel")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Exalted Angel using Morph" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert tapped-count "Plains" yes 3))
+  (check 1 precombat-main A (assert permanents A "Exalted Angel" 0))
+  (action 1 precombat-main A turn-face-up "Exalted Angel")
+  (assert pt A "Exalted Angel" 4 5)
+  (assert tapped-count "Plains" yes 7)
+  (stop 1 end))
+
+; 726.2, 726.3: who is the monarch.
+(test
+  "Queen Marchesa: its controller becomes the monarch; combat damage to them takes it, three players"
+  (player A (hand "Queen Marchesa") (battlefield "Mountain" "Plains" "Swamp" "Swamp"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C)
+  (check 1 precombat-main A (assert monarch none))
+  (action 1 precombat-main A cast "Queen Marchesa" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert monarch A))
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (assert monarch B)
+  (assert life A 18)
+  (stop 2 end))
+
+; An activated ability named by its cost, beside a mana ability.
+(test "Mind Stone: the ability named by its cost is the one activated, two players"
+  (player A (battlefield "Mind Stone" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "{1}, {T}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (assert graveyard A "Mind Stone" 1)
+  (stop 1 end))
+
+; An unscripted "up to one" target chooses none (601.2c), as an unscripted optional choice does.
+(test "Impractical Joke: up to one target, unscripted: no target, the creature lives, two players"
+  (player A (hand "Impractical Joke") (battlefield "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Impractical Joke" ())
+  (action 1 precombat-main A wait)
+  (assert permanents B "Grizzly Bears" 1)
+  (assert graveyard A "Impractical Joke" 1)
+  (stop 1 end))
+(test "Impractical Joke: up to one target, scripted: 3 damage to it, two players"
+  (player A (hand "Impractical Joke") (battlefield "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Impractical Joke" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))

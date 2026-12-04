@@ -133,6 +133,8 @@ abilities/keywords/LandfallTest.java::testGroundswellWithoutLandfall
 abilities/keywords/LandfallTest.java::testNormalUse
 abilities/keywords/MetalcraftTest.java::testMetalcraftFromBlinkmoth
 abilities/keywords/MorphTest.java::testCastMorphCreatureWithoutMorph
+abilities/keywords/MorphTest.java::testReflectorMageBouncesMorphCreatureReplayAsFaceup
+abilities/keywords/MorphTest.java::testRuleModifyingEffectsFromManifestedCardWontBeAppliedAbilities
 abilities/keywords/MorphTest.java::test_LandWithMorph_PlayLand
 abilities/keywords/OverloadTest.java::test_OverloadTargetPlayer
 abilities/keywords/ParleyTest.java::testNothingHappens
@@ -523,6 +525,7 @@ enchantments/SagesReverieTest.java::testNoCardDrawIfTargetIllegal
 enchantments/SpreadingSeasTest.java::testSpreadingRemovesOtherAbilities
 enchantments/SpreadingSeasTest.java::testSpreadingSeasWithUrzaLand
 enchantments/SpreadingSeasTest.java::testUtopiaSprawlWithSpreadingSeas
+facedown/GrimHaruspexTest.java::testMorphed
 filters/IvoryGuardiansTest.java::testOneGuardian
 filters/IvoryGuardiansTest.java::testOneGuardianAndRedPermanent
 filters/IvoryGuardiansTest.java::testOneGuardianAndRedToken
@@ -1094,6 +1097,10 @@ single/mkc/FeatherRadiantArbiterTest.java::test_SpellTargetsAnotherObject_NoTrig
 single/mkc/FeatherRadiantArbiterTest.java::test_SpellWithoutTargets_NoTrigger
 single/mkc/UnshakableTailTest.java::test_CreatureCardsFromHand_NoTrigger
 single/mkc/UnshakableTailTest.java::test_CreatureCardsMilled_OneTrigger
+single/mkm/CovetedFalconTest.java::test_GiveControl
+single/mkm/CovetedFalconTest.java::test_TargetChangesControllerInResponse
+single/mkm/CovetedFalconTest.java::test_TargetLeavesAndReturnsUnderOpponentsControlInResponse
+single/mkm/CovetedFalconTest.java::test_TargetLeavesAndReturnsUnderYourControlInResponse
 single/mkm/VojaJawsOfTheConclaveTest.java::test_2_Elves
 single/mkm/VojaJawsOfTheConclaveTest.java::test_NoElves
 single/mmq/LastBreathTest.java::testControllerGains
@@ -1125,6 +1132,7 @@ single/msc/FlyingDroneTest.java::test_SelfEnteringDoesNotReduce_NoMana
 single/msc/HERBIELovableRobotTest.java::test_NoncreatureSpell_Surveil
 single/msc/HeartShapedHerbTest.java::testDoesNotPreventDamageFromOwnSource
 single/msc/HeartShapedHerbTest.java::testPreventsOneDamageFromOpponentSource
+single/msc/HeartShapedHerbTest.java::testSacrificeCreatureReturnsItWithCountersAndMonarch
 single/msc/HerculesOlympianHeroTest.java::test_Attacks_PutsCounterAndGainsIndestructible
 single/msc/HerculesOlympianHeroTest.java::test_Attacks_SurvivesLethalDamage
 single/msc/HerculesOlympianHeroTest.java::test_DealtDamage_DiesBeforeTheCounters

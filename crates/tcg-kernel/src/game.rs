@@ -62,6 +62,8 @@ pub enum DecisionContext<'a> {
         faces: Vec<crate::cast::CastFace>,
         /// Each way's name, when it has one (118.9: "blitz", "dash", "evoke", …).
         labels: Vec<Option<&'a str>>,
+        /// Whether each way casts it face down (702.37c morph, 702.168b disguise: for {3}).
+        face_down: Vec<bool>,
     },
     /// A cost being paid: its non-mana components still to pay (`Response::PayPart(index)`),
     /// and what it's for (the spell, or the source of the ability).

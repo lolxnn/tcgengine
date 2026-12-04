@@ -181,6 +181,7 @@ impl CastFrame {
             ways: self.modes.iter().map(|m| (m.alt.as_ref(), m.exile)).collect(),
             faces: self.modes.iter().map(|m| m.face).collect(),
             labels: self.modes.iter().map(|m| m.label.as_deref()).collect(),
+            face_down: self.modes.iter().map(|m| m.face_down).collect(),
         }
     }
 

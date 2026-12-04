@@ -18,7 +18,7 @@ two-player test classes (CardTestPlayerBase) and writes one form per test method
     (target A "Name")
     (stop TURN STEP)
     (assert life B 17) (assert permanents A "Card" 1) (assert graveyard A "Card" 1)
-    (assert hand A 2) (assert exile "Card" 1) (assert pt A "Card" 3 3)
+    (assert hand A 2) (assert exile "Card" 1) (assert pt A "Card" 3 3) (assert monarch A)
     (unsupported "why"))
 
 A method using anything else is written with its `(unsupported …)` reasons, so the runner can
@@ -48,7 +48,7 @@ ZONES = {'HAND': 'hand', 'BATTLEFIELD': 'battlefield', 'GRAVEYARD': 'graveyard',
 
 CHECKS = {'checkPermanentCount', 'checkExileCount', 'checkGraveyardCount', 'checkHandCardCount',
           'checkHandCount', 'checkPT', 'checkLife', 'checkStackSize', 'checkPermanentCounters',
-          'checkAbility'}
+          'checkAbility', 'checkMonarch'}
 
 
 def q(s):
@@ -187,6 +187,15 @@ def translate(method, body, consts):
         return ' '.join('(skip)' if t[0] == 'skip' else f'(player {t[1]})' if t[0] == 'player' else q(t[1]) for t in ts)
 
     for st in statements(body):
+        # Who is the monarch (726): Assert.assertTrue(…, currentGame.getMonarchId().equals(playerA.getId()))
+        # or Assert.assertEquals(…, playerA.getId(), currentGame.getMonarchId()).
+        mon = (re.fullmatch(r'Assert\.assertTrue\(\s*(?:"[^"]*"\s*,\s*)?currentGame\.getMonarchId\(\)'
+                            r'\.equals\(\s*player([AB])\.getId\(\)\s*\)\s*\)', st, re.S)
+               or re.fullmatch(r'Assert\.assertEquals\(\s*(?:"[^"]*"\s*,\s*)?player([AB])\.getId\(\)\s*,'
+                               r'\s*currentGame\.getMonarchId\(\)\s*\)', st, re.S))
+        if mon:
+            forms.append(f'(assert monarch {mon.group(1)})')
+            continue
         m = re.fullmatch(r'(\w+)\s*\((.*)\)', st, re.S)
         if not m:
             why.append('statement: ' + st[:60])
@@ -410,6 +419,8 @@ def translate(method, body, consts):
                     body = f'(assert pt {who} {q(string(a[0]))} {number(a[1])} {number(a[2])})'
                 elif fn == 'checkLife':
                     body = f'(assert life {who} {number(a[0])})'
+                elif fn == 'checkMonarch':
+                    body = f'(assert monarch {"none" if a[0].strip() == "null" else player(a[0])})'
                 elif fn == 'checkStackSize':
                     body = f'(assert stack {number(a[0])})'
                 elif fn == 'checkPermanentCounters':
