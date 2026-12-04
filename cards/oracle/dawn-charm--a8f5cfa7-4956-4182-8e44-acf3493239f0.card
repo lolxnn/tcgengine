@@ -1,0 +1,16 @@
+(card "Dawn Charm"
+  (oracle-id "a8f5cfa7-4956-4182-8e44-acf3493239f0")
+  (cost {1}{W})
+  (types instant)
+  ; Choose one —
+  ; • Prevent all combat damage that would be dealt this turn.
+  ; • Regenerate target creature.
+  ; • Counter target spell that targets you.
+  (spell
+    (choose-one (mode (effect :end-of-turn (prevent (dealt-damage :combat))))
+      (mode
+        (target t (permanents creature))
+        (regenerate t))
+      (mode
+        (target s (spells (targets-player you)))
+        (counter s)))))

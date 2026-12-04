@@ -1,0 +1,20 @@
+(card "Angel of Destiny"
+  (oracle-id "02f46271-c90d-4318-9004-74e7bee64a89")
+  (cost {3}{W}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 2 6)
+  ; Flying, double strike
+  (keyword flying)
+  (keyword double-strike)
+  ; Whenever a creature you control deals combat damage to a player, you and that player each gain that much life.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (p (players))
+      :amount n :combat)
+    (together
+      (gain-life you n)
+      (gain-life p n)))
+  ; At the beginning of your end step, if you have at least 15 life more than your starting life total, each player this creature attacked this turn loses the game.
+  (triggered (step-begins end :of you) :if (>= (life you) (+ (starting-life you) 15))
+    (together
+      (for-each p (players)
+        (if (> (this-turn (attacks _ (is this) :defender (_ p))) 0) (lose-game p))))))

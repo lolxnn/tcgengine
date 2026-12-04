@@ -1,0 +1,15 @@
+(card "Hell to Pay"
+  (oracle-id "7dc7d90d-5979-4c4a-9183-392e0e0b878a")
+  (cost {X}{R})
+  (types sorcery)
+  ; Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.
+  (spell
+    (target t (permanents creature))
+    (damage this x t)
+    (create-tokens (excess-damage t)
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

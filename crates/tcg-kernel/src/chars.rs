@@ -1131,7 +1131,7 @@ impl Game {
         layer >= Layer::PtCda
             && inst.mods.iter().filter(|m| layer_of(m) == Some(layer)).any(|m| match m {
                 Mod::CdaPt(a, b) | Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) => reads_pt(a) || reads_pt(b),
-                Mod::SetBaseToughness(t) => reads_pt(t),
+                Mod::SetBaseToughness(t) | Mod::SetBasePower(t) => reads_pt(t),
                 _ => false,
             })
     }
@@ -1148,6 +1148,7 @@ impl Game {
                 match m {
                     Mod::CdaPt(a, b) | Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) => out.push((num(a), num(b))),
                     Mod::SetBaseToughness(t) => out.push((0, num(t))),
+                    Mod::SetBasePower(t) => out.push((num(t), 0)),
                     _ => {}
                 }
             }
@@ -1258,6 +1259,7 @@ impl Game {
                         }
                         Mod::SetBasePt(a, b) | Mod::ModifyPt(a, b) | Mod::CdaPt(a, b) => (None, None, num(a), num(b)),
                         Mod::SetBaseToughness(t) => (None, None, 0, num(t)),
+                        Mod::SetBasePower(t) => (None, None, num(t), 0),
                         // 614.12a: no type chosen (a copy that never entered): no type.
                         Mod::AddSubtypeValue(e) => match self.eval_in(&view, ctx, &inst.env, e) {
                             crate::value::Value::Int(n) => (None, None, n as i32, 0),
@@ -1556,6 +1558,8 @@ impl Game {
                     }
                     Mod::SwitchPt => (c.power, c.toughness) = (c.toughness, c.power),
                     Mod::SetBaseToughness(_) => c.toughness = Some(pt_b),
+                    // 208.4a, 613.4b: base power only.
+                    Mod::SetBasePower(_) => c.power = Some(pt_a),
                     _ => {}
                 }
             }

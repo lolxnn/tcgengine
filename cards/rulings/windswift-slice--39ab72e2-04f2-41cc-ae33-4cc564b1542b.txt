@@ -1,0 +1,6 @@
+name: Windswift Slice
+oracle_id: 39ab72e2-04f2-41cc-ae33-4cc564b1542b
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Even 1 damage dealt to a creature from a source with deathtouch is considered lethal damage, so any amount greater than that will cause excess damage to be dealt, even if the total amount of damage isn't greater than the creature's toughness. Note that a source of damage having deathtouch has no effect on damage dealt to planeswalkers.
+- 2023-06-16 (wotc): Excess damage has been dealt to a creature if the damage dealt to it is greater than lethal damage. Usually, this means damage greater than its toughness, although damage already marked on the creature is taken into account.

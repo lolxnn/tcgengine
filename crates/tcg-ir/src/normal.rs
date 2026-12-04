@@ -135,7 +135,7 @@ impl Mod {
             | Mod::GrantOwn(_)
             | Mod::Grant { .. }
             | Mod::AbilitiesOf { .. } => Layer::Ability,
-            Mod::SetBasePt(..) | Mod::SetBaseToughness(_) => Layer::PtSet,
+            Mod::SetBasePt(..) | Mod::SetBaseToughness(_) | Mod::SetBasePower(_) => Layer::PtSet,
             Mod::ModifyPt(..) => Layer::PtModify,
             Mod::SwitchPt => Layer::PtSwitch,
             _ => return None,
@@ -742,6 +742,8 @@ impl Walk for Mod {
             Mod::Control(e)
             | Mod::AddSubtypeValue(e)
             | Mod::SetBaseToughness(e)
+            | Mod::SetBasePower(e)
+            | Mod::MaxHandSize(e, _)
             | Mod::BlockAdditional(e)
             | Mod::Toxic(e)
             | Mod::Goaded(e)
@@ -1028,6 +1030,10 @@ impl Walk for Pred {
             | Pred::SharesCreatureTypeWith(e)
             | Pred::CouldTarget(e)
             | Pred::Counters(_, _, e)
+            | Pred::AttackingPlayers(e)
+            | Pred::BlockingAny(e)
+            | Pred::BlockedBy(e)
+            | Pred::TargetsPlayer(e)
             | Pred::Param(e) => e.walk(p),
             Pred::Targets(q) | Pred::TargetsOnly(q) | Pred::Not(q) | Pred::AsSpell(q) => q.walk(p),
             Pred::And(v) | Pred::Or(v) => v.walk(p),
@@ -1065,6 +1071,9 @@ impl Walk for Pred {
             | Pred::Modified
             | Pred::Attacking
             | Pred::Blocking
+            | Pred::Equipped
+            | Pred::ManaValueEven(_)
+            | Pred::XInManaCost
             | Pred::Commander
             | Pred::ArrivedThisTurn { .. } => {}
         }
@@ -1118,6 +1127,7 @@ impl Walk for Expr {
             | Expr::UnlockedDoors(e)
             | Expr::CastBefore(e)
             | Expr::ExcessDamage(e)
+            | Expr::StartingLife(e)
             | Expr::NewObject(e) => e.walk(p),
             Expr::TopOfLibrary(a, b)
             | Expr::LifeCanBecome(a, b)
@@ -1180,6 +1190,7 @@ impl Walk for Expr {
             | Expr::ActivePlayer
             | Expr::YourTurn
             | Expr::TimesKicked
+            | Expr::TimesResolvedThisTurn
             | Expr::Kicked
             | Expr::Mana(_)
             | Expr::During(_)

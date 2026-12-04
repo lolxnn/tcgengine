@@ -1,0 +1,14 @@
+(card "Righteous Valkyrie"
+  (oracle-id "891d2690-7144-4f87-b6ef-96f2469780a9")
+  (cost {2}{W})
+  (types creature)
+  (subtypes angel cleric)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever another Angel or Cleric you control enters, you gain life equal to that creature's toughness.
+  (triggered (enters c (and (or (subtype angel) (subtype cleric)) other (controlled-by you)))
+    (gain-life you (toughness c)))
+  ; As long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.
+  (static :if (>= (life you) (+ (starting-life you) 7))
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 2 2))))

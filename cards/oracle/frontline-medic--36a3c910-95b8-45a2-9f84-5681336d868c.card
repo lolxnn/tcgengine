@@ -1,0 +1,15 @@
+(card "Frontline Medic"
+  (oracle-id "36a3c910-95b8-45a2-9f84-5681336d868c")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 3)
+  ; Battalion — Whenever this creature and at least two other creatures attack, creatures you control gain indestructible until end of turn.
+  (triggered (attacks _ (is this) :when (>= (count (permanents (and creature attacking other))) 2))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (add-ability (keyword indestructible)))))
+  ; Sacrifice this creature: Counter target spell with {X} in its mana cost unless its controller pays {3}.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target s (spells x-in-mana-cost))
+    (unless-pays (controller-of s) (cost {3}) (counter s))))

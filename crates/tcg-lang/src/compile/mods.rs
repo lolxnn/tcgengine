@@ -289,6 +289,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Objects: their base toughness becomes T, the power unchanged: the toughness side of an exchange with
         //: another number (701.12g). Layer 7b (613.4b).
         "set-base-toughness" => Mod::SetBaseToughness(num(1, cx)?),
+        //: (set-base-power P)
+        //: Objects: their base power becomes P, the toughness unchanged ("this creature's base power becomes
+        //: …", 208.4a). Layer 7b (613.4b).
+        "set-base-power" => Mod::SetBasePower(num(1, cx)?),
         //: (cant-attack [:defender | :unless NAME CONDITION])
         //: Objects: these creatures can't attack (508.1c). `:defender` is the restriction of defender (702.3b),
         //: which `attacks-despite-defender` lifts. `:unless` forbids attacking a player, or a planeswalker they
@@ -427,6 +431,20 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (no-max-hand-size)
         //: Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        //: (max-hand-size N [:change])
+        //: Players: their maximum hand size is N, which they discard down to in their cleanup step (402.2,
+        //: 514.1); `:change`: it changes by N instead ("is reduced by seven" is `-7`). Several apply in
+        //: timestamp order (613.11), starting from seven; `no-max-hand-size` overrides them all.
+        "max-hand-size" => {
+            let (n, change) = match l {
+                [_, n] => (n, false),
+                [_, n, c] if c.atom() == Some(":change") => (n, true),
+                _ => return err(x, "(max-hand-size N [:change])"),
+            };
+            let (e, t) = expr(n, cx)?;
+            expect(n, t, &[Ty::Int], "a number")?;
+            Mod::MaxHandSize(e, change)
+        }
         //: (ascends)
         //: Players: any time they control ten or more permanents, they get the city's blessing (702.131b).
         "ascends" => Mod::Ascends,

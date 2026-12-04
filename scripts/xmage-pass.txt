@@ -267,6 +267,7 @@ abilities/oneshot/damage/PsionicBlastTest.java::testDamageInPlayer
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromAbility
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromAttackWontTrigger
 abilities/oneshot/damage/SatyrFiredancerTest.java::testDamageFromInstantToPlayer
+abilities/oneshot/damage/TinderWallTest.java::testDamageFromInstantToPlayer
 abilities/oneshot/destroy/DestroyTheEvidanceTest.java::testLandIsDestroyed
 abilities/oneshot/destroy/DestroyTheEvidanceTest.java::testLandIsExiled
 abilities/oneshot/destroy/DestroyTheEvidanceTest.java::testLandIsIndestructible
@@ -640,6 +641,7 @@ rules/AttachmentTest.java::testAuraMoveFromGraveyardWithNoAttachableObject
 rules/AttachmentTest.java::testAuraMoveFromHandWithNoAttachableObject
 rules/AttachmentTest.java::testCastAuraIllegalTarget
 rules/CantBeTargetTest.java::testVinesofVastwood
+rules/CantCastTest.java::testVoidWinnowerUnevenSpellWithX
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityCantTriggerSameTurn
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityFizzlesSameTurn
 rules/DoThisOnlyOnceEachTurnTest.java::testAbilityRefusedThenTriggers
@@ -988,6 +990,7 @@ single/m21/CancelTest.java::counterTargetSpell
 single/m21/CaptureSphereTest.java::testDontUntap
 single/m21/CarrionGrubTest.java::boostPower
 single/m21/CarrionGrubTest.java::etbTrigger
+single/m21/ChandrasIncineratorTest.java::testCostReduction
 single/m21/ChandrasMagmuttTest.java::pingPlayer
 single/m21/ChandrasPyrelingTest.java::boostAndGetDoubleStrike
 single/m21/ChromeReplicatorTest.java::controlTwoSameLands

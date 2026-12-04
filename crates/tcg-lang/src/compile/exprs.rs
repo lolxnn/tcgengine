@@ -339,6 +339,17 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
         //: How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a
         //: number.
         "times-kicked" => (Expr::TimesKicked, Ty::Int),
+        //: (times-resolved-this-turn)
+        //: In a resolving ability: how many times this ability of this object has resolved this turn, this
+        //: resolution included (608.2): "if this is the second time this ability has resolved this turn" is
+        //: `(= (times-resolved-this-turn) 2)`. An ability that didn't resolve (countered, its targets illegal,
+        //: 608.2b; its intervening "if" false, 603.4) isn't counted, and the object a permanent becomes after a
+        //: zone change counts from none (400.7). Yields a number.
+        "times-resolved-this-turn" => (Expr::TimesResolvedThisTurn, Ty::Int),
+        //: (starting-life PLAYER)
+        //: The player's starting life total (103.4): 20, or the variant's (40 in Commander, 103.4c). Yields a
+        //: number.
+        "starting-life" => (Expr::StartingLife(b(one(cx, &[Ty::Player])?)), Ty::Int),
         //: (colors-spent OBJECT)
         //: The number of colors of mana spent to cast the spell, or the spell the permanent was (105.1, 400.7d):
         //: converge and sunburst (702.44a). Yields a number.
@@ -836,12 +847,22 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
             //: (commander)
             //: Atom: a commander, in any zone: the designation stays with the card (903.3).
             "commander" => Pred::Commander,
-            //: (attacking)
-            //: Atom: an attacking creature (508.1k).
+            //: (attacking [PLAYERS])
+            //: An attacking creature (508.1k). `(attacking PLAYERS)`: one attacking one of those players, not a
+            //: planeswalker or battle they control ("each creature that's attacking one of your opponents",
+            //: 508.1b); one removed from combat attacks nothing (506.4).
             "attacking" => Pred::Attacking,
-            //: (blocking)
-            //: Atom: a blocking creature (509.1g).
+            //: (blocking [OBJECTS])
+            //: A blocking creature (509.1g). `(blocking OBJECTS)`: one blocking one of those creatures ("the
+            //: creature it's blocking" is `(permanents (blocked-by this))`).
             "blocking" => Pred::Blocking,
+            //: (equipped)
+            //: Atom: an equipped permanent: an Equipment is attached to it (301.5a). An Aura doesn't count.
+            "equipped" => Pred::Equipped,
+            //: (x-in-mana-cost)
+            //: Atom: an object with {X} in its mana cost (107.3, 202.1); a spell's X chosen as cast doesn't change
+            //: that.
+            "x-in-mana-cost" => Pred::XInManaCost,
             //: (creature)
             //: Atom: an object with the card type creature (205.2a).
             //: (land)
@@ -926,9 +947,18 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: An object whose power compares so to N (OP: `<` `<=` `=` `>=` `>`); never one without a power (208.1).
         //: (toughness OP N)
         //: An object whose toughness compares so to N; never one without a toughness (208.1).
-        //: (mana-value OP N)
-        //: An object whose mana value compares so to N (202.3).
+        //: (mana-value OP N | even | odd)
+        //: An object whose mana value compares so to N (202.3); `even` or `odd`: whose mana value is even (zero
+        //: is) or odd.
         "power" | "toughness" | "mana-value" => {
+            // 202.3: "an even mana value" (zero is even), "an odd mana value".
+            if head == "mana-value" && l.len() == 2 {
+                return Ok(match atom(arg(1)?, "even or odd")? {
+                    "even" => Pred::ManaValueEven(true),
+                    "odd" => Pred::ManaValueEven(false),
+                    _ => return err(x, "(mana-value OP N | even | odd)"),
+                });
+            }
             let op = cmp(atom(arg(1)?, "comparison")?);
             let (e, t) = expr(arg(2)?, cx)?;
             expect(arg(2)?, t, &[Ty::Int], "a number")?;
@@ -937,6 +967,19 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
                 "toughness" => Pred::Toughness(op, b(e)),
                 _ => Pred::ManaValue(op, b(e)),
             }
+        }
+        "attacking" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Player, Ty::Players], "players")?;
+            Pred::AttackingPlayers(b(e))
+        }
+        //: (blocked-by OBJECTS)
+        //: A creature blocked by one of those creatures (509.1g-h): "blocking or blocked by a Goblin" is `(or
+        //: (blocking G) (blocked-by G))`.
+        "blocking" | "blocked-by" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Object, Ty::Objects, Ty::Target, Ty::Targets], "objects")?;
+            if head == "blocking" { Pred::BlockingAny(b(e)) } else { Pred::BlockedBy(b(e)) }
         }
         //: (and PRED…)
         //: An object matching every predicate.
@@ -993,6 +1036,14 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         //: A spell or ability with a target that is an object matching the predicate, as that object is now
         //: (115.9b); a spell or ability that has left the stack, by its targets then (608.2h).
         "targets" => Pred::Targets(Box::new(pred(arg(1)?, cx)?)),
+        //: (targets-player PLAYERS)
+        //: A spell or ability with a target that is one of those players, still in the game (115.9b): "target
+        //: spell that targets you"; one that has left the stack, by its targets then (608.2h).
+        "targets-player" => {
+            let (e, t) = expr(arg(1)?, cx)?;
+            expect(arg(1)?, t, &[Ty::Player, Ty::Players], "players")?;
+            Pred::TargetsPlayer(b(e))
+        }
         //: (targets-only PRED)
         //: A spell or ability whose targets are one single object, however many times it targets it, and that
         //: object matches the predicate (115.9c); one that has left the stack, by its targets then (608.2h).

@@ -291,10 +291,17 @@ impl Game {
             0 => {
                 let hand = self.hand(active);
                 // 402.2: unless an effect says the player has no maximum hand size.
-                let unlimited =
-                    self.legal_mods(Subject::Player(self.state.active())).iter().any(|(m, _)| *m == Mod::NoMaxHandSize);
-                if hand.len() > MAX_HAND && !unlimited {
-                    let remaining = (hand.len() - MAX_HAND) as u32;
+                let mods = self.legal_mods_env(Subject::Player(self.state.active()));
+                let unlimited = mods.iter().any(|(m, ..)| *m == Mod::NoMaxHandSize);
+                // 402.2, 613.11: effects that set or change it, in timestamp order.
+                let max = mods.iter().fold(MAX_HAND as i64, |n, (m, ctx, env)| match m {
+                    Mod::MaxHandSize(e, false) => self.eval(*ctx, env, e).int(),
+                    Mod::MaxHandSize(e, true) => n + self.eval(*ctx, env, e).int(),
+                    _ => n,
+                });
+                let max = max.max(0) as usize;
+                if hand.len() > max && !unlimited {
+                    let remaining = (hand.len() - max) as u32;
                     let kind = DecisionKind::ChooseObject {
                         reason: Reason::DiscardToHandSize,
                         from: hand,

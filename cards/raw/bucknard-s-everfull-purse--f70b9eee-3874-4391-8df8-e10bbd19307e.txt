@@ -1,0 +1,8 @@
+name: Bucknard's Everfull Purse
+oracle_id: f70b9eee-3874-4391-8df8-e10bbd19307e
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {1}, {T}: Roll a d4 and create a number of Treasure tokens equal to the result. The player to your right gains control of this artifact.
+keywords: Treasure

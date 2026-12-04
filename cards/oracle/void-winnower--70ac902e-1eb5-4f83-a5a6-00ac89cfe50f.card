@@ -1,0 +1,11 @@
+(card "Void Winnower"
+  (oracle-id "70ac902e-1eb5-4f83-a5a6-00ac89cfe50f")
+  (cost {9})
+  (types creature)
+  (subtypes eldrazi)
+  (pt 11 9)
+  ; Your opponents can't cast spells with even mana values. (Zero is even.)
+  (static (affect (opponents) (cant-cast (mana-value even))))
+  ; Your opponents can't block with creatures with even mana values.
+  (static
+    (affect (permanents (and creature (mana-value even) (controlled-by (opponents)))) (cant-block))))

@@ -1,0 +1,18 @@
+(card "Omnath, Locus of Creation"
+  (oracle-id "cd133d30-51ff-4114-a7d7-029345f0f0d7")
+  (cost {R}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 4 4)
+  ; When Omnath enters, draw a card.
+  (triggered (enters _ (is this)) (draw you 1))
+  ; Landfall — Whenever a land you control enters, you gain 4 life if this is the first time this ability has resolved this turn. If it's the second time, add {R}{G}{W}{U}. If it's the third time, Omnath deals 4 damage to each opponent and each planeswalker you don't control.
+  (triggered (enters _ (and land (controlled-by you)))
+    (let n (times-resolved-this-turn))
+    (if (= n 1) (gain-life you 4))
+    (if (= n 2) (add-mana you {R}{G}{W}{U}))
+    (if (= n 3)
+      (together
+        (for-each p (opponents) (damage this 4 p))
+        (for-each w (permanents (and planeswalker (not (controlled-by you)))) (damage this 4 w))))))

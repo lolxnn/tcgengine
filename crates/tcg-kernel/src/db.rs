@@ -476,6 +476,12 @@ impl CardDb {
         self.looks_back.contains("Resolve")
     }
 
+    /// 608.2: whether an ability's resolution is recorded (`cast::ABILITY_RESOLVED`): only when
+    /// some card asks how many times its ability has resolved this turn.
+    pub(crate) fn ability_resolution_recorded(&self) -> bool {
+        self.looks_back.contains("ResolveAbility")
+    }
+
     /// 205.3m: the creature types of the database's creature cards, sorted (the domain of
     /// "choose a creature type").
     pub fn creature_types(&self) -> Vec<String> {
@@ -1146,6 +1152,9 @@ fn kinds_looked_back_at(abilities: &[tcg_ir::Ability], out: &mut alloc::collecti
     // (`resolution_recorded`), as an event only games with such a card have.
     if text.contains("action: Some(\"resolve\")") {
         out.insert(String::from("Resolve"));
+    }
+    if text.contains("TimesResolvedThisTurn") {
+        out.insert(String::from("ResolveAbility"));
     }
     for head in [
         "ThisTurn(EventPattern { kind: ",

@@ -1,0 +1,6 @@
+name: Hell to Pay
+oracle_id: 7dc7d90d-5979-4c4a-9183-392e0e0b878a
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Excess damage has been dealt to a creature if the damage dealt to it is greater than lethal damage. Usually, this means damage greater than its toughness, although damage already marked on the creature is taken into account.
+- 2024-04-12 (wotc): In some unusual cases, Hell to Pay may have deathtouch. Even 1 damage dealt to a creature from a source with deathtouch is considered lethal damage, so any amount greater than that will cause excess damage to be dealt, even if the total amount of damage isn’t greater than the creature’s toughness.

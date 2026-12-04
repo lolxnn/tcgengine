@@ -1,0 +1,17 @@
+(card "Ms. Bumbleflower"
+  (oracle-id "25636214-c6ea-4655-a5e8-98e735da5b05")
+  (cost {1}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rabbit citizen)
+  (pt 1 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever you cast a spell, target opponent draws a card. Put a +1/+1 counter on target creature. It gains flying until end of turn. If this is the second time this ability has resolved this turn, you draw two cards.
+  (triggered (casts _ any :by you)
+    (target o (opponents))
+    (target t (permanents creature))
+    (draw o 1)
+    (put-counters t +1/+1 1)
+    (effect :end-of-turn (affect t (add-ability (keyword flying))))
+    (if (= (times-resolved-this-turn) 2) (draw you 2))))

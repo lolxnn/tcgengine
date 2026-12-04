@@ -47,6 +47,12 @@ impl Game {
                 Value::Int(usize::try_from(i).ok().and_then(|i| kinds.get(i)).map_or(0, |k| i64::from(k.1)))
             }
             Expr::TimesKicked => Value::Int(self.times_kicked(ctx.this) as i64),
+            Expr::TimesResolvedThisTurn => Value::Int(self.times_resolved_this_turn(ctx.this) as i64),
+            // 103.4, 103.4c: the variant's starting life, else 20 (the setup's life totals).
+            Expr::StartingLife(p) => match ev(p) {
+                Value::Player(_) => Value::Int(self.setup().options.commander.map_or(20, |c| c.starting_life)),
+                _ => Value::None,
+            },
             Expr::ColorsSpent(x) => {
                 let s = ev(x).objects().first().map(|&o| self.state.mana_spent(o)).unwrap_or_default();
                 Value::Int(s[..5].iter().filter(|n| **n > 0).count() as i64)
@@ -846,6 +852,41 @@ impl Game {
         self.state.stack_data(spell).map(|d| d.x).or_else(|| self.state.lki(spell)?.spell.as_ref().map(|s| s.1.x))
     }
 
+    /// 608.2: how many times the ability of `this` now resolving has resolved this turn, this
+    /// resolution included: the resolutions recorded this turn (`ability_resolved`) of an ability
+    /// put on the stack from the same source, card and ability. 0 outside its resolution.
+    fn times_resolved_this_turn(&self, this: ObjectId) -> usize {
+        let resolving = self.frames.iter().rev().find_map(|f| match f {
+            crate::frames::Frame::Resolve { object, .. }
+                if self.state.stack_data(*object).is_some_and(|d| d.ability.is_some_and(|(s, _)| s == this)) =>
+            {
+                Some(*object)
+            }
+            _ => None,
+        });
+        let Some(now) = resolving else { return 0 };
+        let log = self.state.log();
+        // The ability a stack object was, from the latest event that put it on the stack before `at`.
+        let ability_of = |o: ObjectId, at: usize| {
+            log[..at].iter().rev().filter(|e| !e.undone).find_map(|e| match &e.env.event {
+                Event::AbilityOnStack { source, card, ability, object: Some(x), .. } if *x == o => {
+                    Some((*source, *card, *ability))
+                }
+                _ => None,
+            })
+        };
+        let Some(me) = ability_of(now, log.len()) else { return 0 };
+        let start = log.iter().rposition(|e| matches!(e.env.event, Event::TurnBegan { .. })).map_or(0, |i| i + 1);
+        (start..log.len())
+            .filter(|&i| {
+                let e = &log[i];
+                !e.undone
+                    && matches!(&e.env.event, Event::KeywordAction { action, object: Some(o), .. }
+                        if action == crate::cast::ABILITY_RESOLVED && ability_of(*o, i) == Some(me))
+            })
+            .count()
+    }
+
     /// A spell or ability's decisions on the stack, or, once it left, as it last existed there (608.2h).
     fn stack_data_or_lki(&self, id: ObjectId) -> Option<&crate::state::StackData> {
         self.state.stack_data(id).or_else(|| {
@@ -1146,6 +1187,47 @@ impl Game {
             }
             Pred::Attacking => self.state.combat().is_some_and(|k| k.attackers.iter().any(|a| a.0 == id)),
             Pred::Blocking => self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.0 == id)),
+            // 508.1b, 506.4: attacking one of these players, not a planeswalker or battle.
+            Pred::AttackingPlayers(ps) => self.state.combat().is_some_and(|k| {
+                !k.at_planeswalker.iter().any(|x| x.0 == id)
+                    && k.attackers.iter().find(|a| a.0 == id).is_some_and(|a| ev(ps).players().contains(&a.1))
+            }),
+            // 509.1g: (blocker, attacker) pairs.
+            Pred::BlockingAny(xs) => {
+                let xs = ev(xs).objects();
+                self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.0 == id && xs.contains(&b.1)))
+            }
+            Pred::BlockedBy(xs) => {
+                let xs = ev(xs).objects();
+                self.state.combat().is_some_and(|k| k.blocks.iter().any(|b| b.1 == id && xs.contains(&b.0)))
+            }
+            // 301.5a: an Equipment attached to it (608.2h: to one that left, what was attached then).
+            Pred::Equipped => {
+                let equipment = |a: ObjectId| last(a).is_some_and(|ac| ac.subtypes.iter().any(|s| s == "equipment"));
+                match self.state.object(id) {
+                    Some(x) if x.zone == Zone::Battlefield => self
+                        .state
+                        .battlefield()
+                        .iter()
+                        .any(|&a| self.state.object(a).is_some_and(|y| y.attached == Some(id)) && equipment(a)),
+                    Some(_) => false,
+                    None => self.state.lki(id).is_some_and(|l| l.attachments.iter().any(|&a| equipment(a))),
+                }
+            }
+            // 115.9b: a target player still in the game.
+            Pred::TargetsPlayer(ps) => {
+                let ps = ev(ps).players();
+                self.stack_data_or_lki(id).is_some_and(|d| {
+                    d.targets.iter().flatten().any(|t| {
+                        matches!(t, crate::protocol::TargetChoice::Player(p)
+                            if ps.contains(p) && self.state.player(*p).lost.is_none())
+                    })
+                })
+            }
+            // 202.3: zero is even.
+            Pred::ManaValueEven(even) => (c.mana_value % 2 == 0) == *even,
+            // 107.3, 202.1
+            Pred::XInManaCost => c.mana_cost.is_some_and(|m| m.x > 0),
             Pred::ColorIs(v) => match ev(v) {
                 Value::Int(i @ 0..=4) => c.colors & (1 << i) != 0,
                 _ => false,

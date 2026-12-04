@@ -1,0 +1,11 @@
+(card "Leyline of Hope"
+  (oracle-id "c7ee79c3-a273-45b4-b3a4-548d9b2b883c")
+  (cost {2}{W}{W})
+  (types enchantment)
+  ; If this card is in your opening hand, you may begin the game with it on the battlefield.
+  (opening-hand (move this :to battlefield))
+  ; If you would gain life, you gain that much life plus 1 instead.
+  (static (replace (gains-life you :amount n) (modify (amount (+ n 1)))))
+  ; As long as you have at least 7 life more than your starting life total, creatures you control get +2/+2.
+  (static :if (>= (life you) (+ (starting-life you) 7))
+    (affect (permanents (and creature (controlled-by you))) (modify-pt 2 2))))

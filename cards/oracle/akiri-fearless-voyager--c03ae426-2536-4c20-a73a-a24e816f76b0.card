@@ -1,0 +1,22 @@
+(card "Akiri, Fearless Voyager"
+  (oracle-id "c03ae426-2536-4c20-a73a-a24e816f76b0")
+  (cost {1}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kor warrior)
+  (pt 3 3)
+  ; Whenever you attack a player with one or more equipped creatures, draw a card.
+  (triggered (one-or-more (attacks _ (and creature equipped (controlled-by you))
+        :defender (_ (players))))
+    (draw you 1))
+  ; {W}: You may unattach an Equipment from a creature you control. If you do, tap that creature and it gains indestructible until end of turn.
+  (activated (cost {W})
+    (choose e
+      (permanents (and (subtype equipment)
+          (attached-to (permanents (and creature (controlled-by you))))))
+      :by you :up-to 1)
+    (for-each c (permanents (and creature (controlled-by you)))
+      (if (exists (permanents (and (is e) (attached-to c))))
+        (unattach e)
+        (tap c)
+        (effect :end-of-turn (affect c (add-ability (keyword indestructible))))))))

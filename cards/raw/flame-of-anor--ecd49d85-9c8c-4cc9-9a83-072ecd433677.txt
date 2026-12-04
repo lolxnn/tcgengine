@@ -1,0 +1,10 @@
+name: Flame of Anor
+oracle_id: ecd49d85-9c8c-4cc9-9a83-072ecd433677
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Instant
+oracle_text:
+  Choose one. If you control a Wizard as you cast this spell, you may choose two instead.
+  • Target player draws two cards.
+  • Destroy target artifact.
+  • Flame of Anor deals 5 damage to target creature.

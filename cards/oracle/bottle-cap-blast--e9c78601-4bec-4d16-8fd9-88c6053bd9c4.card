@@ -1,0 +1,18 @@
+(card "Bottle-Cap Blast"
+  (oracle-id "e9c78601-4bec-4d16-8fd9-88c6053bd9c4")
+  (cost {4}{R})
+  (types instant)
+  ; Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+  (keyword improvise)
+  ; Bottle-Cap Blast deals 5 damage to any target. If excess damage was dealt to a permanent this way, create that many tapped Treasure tokens. (They're artifacts with "{T}, Sacrifice this token: Add one mana of any color.")
+  ; (Damage to a player is never excess: 120.10.)
+  (spell
+    (target t any-target)
+    (damage this 5 t)
+    (create-tokens (excess-damage t)
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

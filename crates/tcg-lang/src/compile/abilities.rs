@@ -459,6 +459,7 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
                             | Mod::AbilitiesOf { .. }
                             | Mod::SetBasePt(..)
                             | Mod::SetBaseToughness(_)
+                            | Mod::SetBasePower(_)
                             | Mod::ModifyPt(..)
                             | Mod::SwitchPt
                     )

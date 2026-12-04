@@ -1,0 +1,12 @@
+(card "Reyav, Master Smith"
+  (oracle-id "d1fc2549-40d5-41c8-b3ab-07ea13e9381d")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf artificer)
+  (pt 2 2)
+  ; Whenever a creature you control that's enchanted or equipped attacks, that creature gains double strike until end of turn.
+  (triggered (attacks c (and creature (controlled-by you))
+      :when (or (exists (permanents (and (subtype aura) (attached-to c))))
+        (exists (permanents (and (subtype equipment) (attached-to c))))))
+    (effect :end-of-turn (affect c (add-ability (keyword double-strike))))))

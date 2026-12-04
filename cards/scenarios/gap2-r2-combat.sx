@@ -1,0 +1,71 @@
+; Gap round 2, R2: predicates over combat and attachments: `(attacking PLAYERS)` (506.4, 508.1),
+; `(blocking OBJECTS)` and `(blocked-by OBJECTS)` (509.1), `equipped` (301.5a). Written from the Oracle
+; text, the rulings and the rules.
+; Tinder Wall
+(test "Tinder Wall: sacrificed while blocking, it deals 2 damage to the creature it's blocking"
+  (player A (battlefield "Grizzly Bears"))
+  (player B (battlefield "Tinder Wall" "Mountain"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-blockers B block "Tinder Wall" "Grizzly Bears")
+  (action 1 declare-blockers B activate "{R}, Sacrifice" ("Grizzly Bears"))
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert graveyard B "Tinder Wall" 1)
+  (stop 1 end))
+; Sting, the Glinting Dagger
+(test
+  "Sting, the Glinting Dagger: blocked by a Goblin, the equipped creature has first strike and survives"
+  (player A (battlefield "Grizzly Bears" "Sting, the Glinting Dagger" "Wastes" "Wastes"))
+  (player B (battlefield "Boggart Brute"))
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-blockers B block "Boggart Brute" "Grizzly Bears")
+  (assert graveyard B "Boggart Brute" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 end))
+(test
+  "Sting, the Glinting Dagger: blocked by a creature that is not a Goblin or Orc, no first strike"
+  (player A (battlefield "Grizzly Bears" "Sting, the Glinting Dagger" "Wastes" "Wastes"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (assert graveyard B "Hill Giant" 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 end))
+; Lulu, Stern Guardian
+(test
+  "Lulu, Stern Guardian: the stun counter goes on a creature attacking Lulu's controller, not another player"
+  (player A (battlefield "Grizzly Bears" "Raging Goblin"))
+  (player B (battlefield "Lulu, Stern Guardian"))
+  (player C)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-attackers A attack "Raging Goblin" C)
+  (assert counters "Grizzly Bears" "stun" 1)
+  (assert counters "Raging Goblin" "stun" 0)
+  (stop 1 end))
+; Oviya, Automech Artisan
+(test
+  "Oviya, Automech Artisan: a creature attacking an opponent has trample: 1 damage through a 1/1 blocker"
+  (player A (battlefield "Oviya, Automech Artisan" "Grizzly Bears"))
+  (player B (battlefield "Raging Goblin"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-blockers B block "Raging Goblin" "Grizzly Bears")
+  (assert life B 19)
+  (assert graveyard B "Raging Goblin" 1)
+  (stop 1 end))
+; Akiri, Fearless Voyager
+(test
+  "Akiri, Fearless Voyager: one card for the player attacked with an equipped creature, none for the other"
+  (player A
+    (battlefield "Akiri, Fearless Voyager" "Grizzly Bears" "Raging Goblin"
+      "Sting, the Glinting Dagger"
+      "Wastes"
+      "Wastes"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (action 1 declare-attackers A attack "Raging Goblin" C)
+  ; one card from the first draw step (no player skips it with three players: 103.8c), one from Akiri
+  (assert hand A - 2)
+  (stop 1 end))

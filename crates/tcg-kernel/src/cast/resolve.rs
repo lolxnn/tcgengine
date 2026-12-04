@@ -243,6 +243,16 @@ impl Game {
                 propose(Cause::Resolve, vec![resolved(controller, object)]),
             );
         }
+        // 608.2: an ability's resolution, likewise, for "the Nth time this ability has resolved
+        // this turn" (`times_resolved_this_turn`).
+        if stage == 0 && is_ability && self.db.ability_resolution_recorded() {
+            let e = Event::KeywordAction {
+                player: controller,
+                action: super::ABILITY_RESOLVED.into(),
+                object: Some(object),
+            };
+            return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
+        }
         let mut pf = match &data.program {
             Some(p) => ProgFrame::rule(crate::interp::Prog::Rule(p.clone()), ctx, env),
             None => ProgFrame::new(key, ctx, env),

@@ -1,0 +1,13 @@
+(card "Jin-Gitaxias, Core Augur"
+  (oracle-id "eb23aed0-c450-4e57-96f2-2866dceca004")
+  (cost {8}{U}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes phyrexian praetor)
+  (pt 5 4)
+  ; Flash
+  (keyword flash)
+  ; At the beginning of your end step, draw seven cards.
+  (triggered (step-begins end :of you) (draw you 7))
+  ; Each opponent's maximum hand size is reduced by seven.
+  (static (affect (opponents) (max-hand-size -7 :change))))

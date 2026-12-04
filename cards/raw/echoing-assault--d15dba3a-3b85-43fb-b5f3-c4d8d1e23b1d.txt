@@ -1,0 +1,8 @@
+name: Echoing Assault
+oracle_id: d15dba3a-3b85-43fb-b5f3-c4d8d1e23b1d
+layout: normal
+mana_cost: {4}{R}
+type_line: Enchantment
+oracle_text:
+  Creature tokens you control have menace.
+  Whenever you attack a player, choose target nontoken creature that's attacking that player. Create a token that's a copy of that creature, except it's 1/1. The token enters tapped and attacking that player. Sacrifice it at the beginning of the next end step.

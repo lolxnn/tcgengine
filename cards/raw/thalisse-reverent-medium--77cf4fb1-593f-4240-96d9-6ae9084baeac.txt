@@ -1,0 +1,8 @@
+name: Thalisse, Reverent Medium
+oracle_id: 77cf4fb1-593f-4240-96d9-6ae9084baeac
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 3/4
+oracle_text:
+  At the beginning of each end step, create X 1/1 white Spirit creature tokens with flying, where X is the number of tokens you created this turn.

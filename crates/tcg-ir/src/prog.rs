@@ -193,6 +193,22 @@ pub enum Pred {
     /// 508.1k, 509.1g: attacking / blocking.
     Attacking,
     Blocking,
+    /// 508.1b, 506.4: an attacking creature whose attack target is one of these players (not a
+    /// planeswalker or battle).
+    AttackingPlayers(Box<Expr>),
+    /// 509.1g: a creature blocking one of these objects.
+    BlockingAny(Box<Expr>),
+    /// 509.1g-h: a creature blocked by one of these objects.
+    BlockedBy(Box<Expr>),
+    /// 301.5a: an Equipment is attached to it.
+    Equipped,
+    /// 115.9b: a spell or ability with a chosen target that is one of these players, still in
+    /// the game.
+    TargetsPlayer(Box<Expr>),
+    /// 202.3: an object whose mana value is even (`true`) or odd (zero is even).
+    ManaValueEven(bool),
+    /// 107.3, 202.1: an object with {X} in its mana cost.
+    XInManaCost,
     /// Has a number of counters of a kind (122).
     Counters(alloc::string::String, Cmp, Box<Expr>),
     And(Vec<Pred>),
@@ -301,6 +317,11 @@ pub enum Expr {
     HasCityBlessing(Box<Expr>),
     /// 702.33c-d: how many times `this` spell, or the spell `this` permanent was, was kicked.
     TimesKicked,
+    /// 608.2: how many times the resolving ability has resolved this turn, this resolution
+    /// included (the ability of this object: a new object's ability counts from none, 400.7).
+    TimesResolvedThisTurn,
+    /// 103.4: the player's starting life total.
+    StartingLife(Box<Expr>),
     /// 122.1: how many counters of the object's kind number `.1` there are (the kinds in alphabetical order).
     CountersOfKind(Box<Expr>, Box<Expr>),
     /// 702.44a, 105.2: the number of colors of mana spent to cast the spell, or the spell the permanent was.
@@ -1358,6 +1379,8 @@ pub enum Mod {
     SwitchPt,
     /// Layer 7b: sets base toughness only (701.12g: an exchange with a life total).
     SetBaseToughness(Expr),
+    /// Layer 7b: sets base power only (208.4, 613.4b).
+    SetBasePower(Expr),
     /// Legality (ir-v2 §8.4), read by procedures, not layered.
     CantAttack,
     /// 702.3b: defender ("can't attack"), which an effect may let it ignore.
@@ -1490,6 +1513,9 @@ pub enum Mod {
     },
     /// Players (402.2)
     NoMaxHandSize,
+    /// Players (402.2, 613.11): the maximum hand size becomes N (`false`), or changes by N
+    /// (`true`); applied in timestamp order.
+    MaxHandSize(Expr, bool),
     /// 702.131b: players: they get the city's blessing any time they control ten or more permanents.
     Ascends,
     /// 401.5: players: they may look at the top card of their library any time.

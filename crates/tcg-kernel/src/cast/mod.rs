@@ -422,6 +422,10 @@ mod mana;
 mod pay;
 mod resolve;
 
+/// 608.2: the keyword action that records an ability's resolution (on its stack object), when a
+/// card reads it (`CardDb::ability_resolution_recorded`, `Expr::TimesResolvedThisTurn`).
+pub(crate) const ABILITY_RESOLVED: &str = "resolve-ability";
+
 /// 106.3, 109.2: whether mana from this source may be spent where only mana "produced by
 /// [description]" may: the source was a permanent matching the description when it produced
 /// the mana (types, supertypes, subtypes; and, or, not).

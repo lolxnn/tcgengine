@@ -1,0 +1,5 @@
+name: Flame of Anor
+oracle_id: ecd49d85-9c8c-4cc9-9a83-072ecd433677
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Once you cast Flame of Anor and choose two modes, it doesn't matter what happens to the Wizard you control in response. Flame of Anor will still have two modes chosen.

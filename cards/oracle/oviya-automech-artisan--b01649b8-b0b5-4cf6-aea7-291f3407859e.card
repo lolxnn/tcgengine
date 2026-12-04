@@ -1,0 +1,15 @@
+(card "Oviya, Automech Artisan"
+  (oracle-id "b01649b8-b0b5-4cf6-aea7-291f3407859e")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 1 2)
+  ; Each creature that's attacking one of your opponents has trample.
+  (static
+    (affect (permanents (and creature (attacking (opponents)))) (add-ability (keyword trample))))
+  ; {G}, {T}: You may put a creature or Vehicle card from your hand onto the battlefield. If you put an artifact onto the battlefield this way, put two +1/+1 counters on it.
+  (activated (cost {G} (tap))
+    (choose c (cards-in you hand (or creature (subtype vehicle))) :by you :up-to 1)
+    (as m (move c :to battlefield))
+    (for-each a (permanents (and (is m) artifact)) (put-counters a +1/+1 2))))

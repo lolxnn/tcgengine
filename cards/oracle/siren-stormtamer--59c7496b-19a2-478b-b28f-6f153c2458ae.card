@@ -1,0 +1,16 @@
+(card "Siren Stormtamer"
+  (oracle-id "59c7496b-19a2-478b-b28f-6f153c2458ae")
+  (cost {U})
+  (types creature)
+  (subtypes siren pirate wizard)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; {U}, Sacrifice this creature: Counter target spell or ability that targets you or a creature you control.
+  (activated (cost {U} (sacrifice _ (permanents (is this))))
+    (target s
+      (union (spells (or (targets-player you)
+            (targets (and creature (in-zone battlefield) (controlled-by you)))))
+        (abilities (or (targets-player you)
+            (targets (and creature (in-zone battlefield) (controlled-by you)))))))
+    (counter s)))

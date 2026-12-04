@@ -1,0 +1,14 @@
+(card "Spinerock Knoll"
+  (oracle-id "690c7f8e-fea2-4920-afa7-02ff120701a1")
+  (types land)
+  ; Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)
+  (keyword hideaway 4)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {R}.
+  (activated (cost (tap)) (add-mana you {R}))
+  ; {R}, {T}: You may play the exiled card without paying its mana cost if an opponent was dealt 7 or more damage this turn.
+  (activated (cost {R} (tap))
+    (if (some-player q (opponents)
+        (>= (this-turn (dealt-damage :to-player (_ q) :amount n) :total n) 7))
+      (for-each c (linked) (may :by you (play-free c))))))

@@ -1,0 +1,17 @@
+(card "Nissa, Resurgent Animist"
+  (oracle-id "c1fc5923-c3cd-448a-98d1-c154661c2812")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf scout)
+  (pt 3 3)
+  ; Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.
+  (triggered (enters _ (and land (controlled-by you)))
+    (add-mana you (one-of W U B R G))
+    (if (= (times-resolved-this-turn) 2)
+      (let cs (library-until you (or (subtype elf) (subtype elemental))))
+      (reveal cs)
+      (move (objects library (and (is cs) (or (subtype elf) (subtype elemental)))) :to hand)
+      (let rest (objects library (and (is cs) (not (or (subtype elf) (subtype elemental))))))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom))))

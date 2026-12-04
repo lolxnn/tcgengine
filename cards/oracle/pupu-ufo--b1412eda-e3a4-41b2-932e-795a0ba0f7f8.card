@@ -1,0 +1,16 @@
+(card "PuPu UFO"
+  (oracle-id "b1412eda-e3a4-41b2-932e-795a0ba0f7f8")
+  (cost {2})
+  (types artifact creature)
+  (subtypes construct alien)
+  (pt 0 4)
+  ; Flying
+  (keyword flying)
+  ; {T}: You may put a land card from your hand onto the battlefield.
+  (activated (cost (tap))
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield))
+  ; {3}: Until end of turn, this creature's base power becomes equal to the number of Towns you control.
+  (activated (cost {3})
+    (effect :end-of-turn
+      (affect this (set-base-power (count (permanents (and (subtype town) (controlled-by you)))))))))

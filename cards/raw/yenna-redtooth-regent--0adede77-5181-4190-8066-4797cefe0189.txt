@@ -1,0 +1,9 @@
+name: Yenna, Redtooth Regent
+oracle_id: 0adede77-5181-4190-8066-4797cefe0189
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 4/4
+oracle_text:
+  {2}, {T}: Choose target enchantment you control that doesn't have the same name as another permanent you control. Create a token that's a copy of it, except it isn't legendary. If the token is an Aura, untap Yenna, then scry 2. Activate only as a sorcery.
+keywords: Scry

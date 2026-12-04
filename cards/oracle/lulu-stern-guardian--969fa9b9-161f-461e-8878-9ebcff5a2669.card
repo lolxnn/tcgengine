@@ -1,0 +1,13 @@
+(card "Lulu, Stern Guardian"
+  (oracle-id "969fa9b9-161f-461e-8878-9ebcff5a2669")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 3)
+  ; Whenever an opponent attacks you, choose target creature attacking you. Put a stun counter on that creature.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by (opponents))) :defender (_ you)))
+    (target t (permanents (and creature (attacking you))))
+    (put-counters t stun 1))
+  ; {3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (activated (cost {3}{U}) (proliferate you)))

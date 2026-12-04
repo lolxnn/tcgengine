@@ -1,0 +1,11 @@
+(card "Tannuk, Memorial Ensign"
+  (oracle-id "76cb1912-3791-44b8-b594-b92dab21bafc")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kavu pilot)
+  (pt 2 4)
+  ; Landfall — Whenever a land you control enters, Tannuk deals 1 damage to each opponent. If this is the second time this ability has resolved this turn, draw a card.
+  (triggered (enters _ (and land (controlled-by you)))
+    (together (for-each p (opponents) (damage this 1 p)))
+    (if (= (times-resolved-this-turn) 2) (draw you 1))))

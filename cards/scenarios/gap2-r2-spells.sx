@@ -1,0 +1,45 @@
+; Gap round 2, R2: `(mana-value even|odd)` (202.3), and `(targets-player PLAYERS)` (115.1).
+; Written from the Oracle text, the rulings and the rules.
+; Desecrate Reality
+(test
+  "Desecrate Reality: exiles an even permanent; with seven colorless mana it returns an odd permanent card"
+  (player A (hand "Desecrate Reality")
+    (graveyard "Raging Goblin")
+    (battlefield "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Desecrate Reality" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert exile B "Grizzly Bears" 1)
+  (assert permanents A "Raging Goblin" 1)
+  (stop 1 postcombat-main))
+; Hell to Pay
+(test "Hell to Pay: 5 damage to a 2/2 is 3 excess: three tapped Treasures"
+  (player A (hand "Hell to Pay")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Hell to Pay" ("Grizzly Bears"))
+  (choice A 5)
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents A "Treasure" 3)
+  (stop 1 postcombat-main))
+; Bottle-Cap Blast
+(test "Bottle-Cap Blast: damage to a player is never excess: no Treasure"
+  (player A (hand "Bottle-Cap Blast")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Bottle-Cap Blast" (B))
+  (action 1 precombat-main A wait)
+  (assert life B 15)
+  (assert permanents A "Treasure" 0)
+  (stop 1 postcombat-main))
+; Siren Stormtamer
+(test "Siren Stormtamer: counters a spell that targets its controller"
+  (player A (hand "Lightning Bolt") (battlefield "Mountain"))
+  (player B (battlefield "Siren Stormtamer" "Island"))
+  (action 1 precombat-main A cast "Lightning Bolt" (B))
+  (action 1 precombat-main B activate "{U}, Sacrifice" ("Lightning Bolt"))
+  (action 1 precombat-main A wait)
+  (assert life B 20)
+  (assert graveyard A "Lightning Bolt" 1)
+  (stop 1 postcombat-main))

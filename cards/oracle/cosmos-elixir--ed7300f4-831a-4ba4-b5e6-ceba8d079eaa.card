@@ -1,0 +1,7 @@
+(card "Cosmos Elixir"
+  (oracle-id "ed7300f4-831a-4ba4-b5e6-ceba8d079eaa")
+  (cost {4})
+  (types artifact)
+  ; At the beginning of your end step, draw a card if your life total is greater than your starting life total. Otherwise, you gain 2 life.
+  (triggered (step-begins end :of you)
+    (if (> (life you) (starting-life you)) (draw you 1) :else (gain-life you 2))))

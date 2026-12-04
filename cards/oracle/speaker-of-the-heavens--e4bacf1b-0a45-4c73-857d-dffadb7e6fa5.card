@@ -1,0 +1,13 @@
+(card "Speaker of the Heavens"
+  (oracle-id "e4bacf1b-0a45-4c73-857d-dffadb7e6fa5")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 1)
+  ; Vigilance, lifelink (Attacking doesn't cause this creature to tap. Damage dealt by this creature also causes you to gain that much life.)
+  (keyword vigilance)
+  (keyword lifelink)
+  ; {T}: Create a 4/4 white Angel creature token with flying. Activate only if you have at least 7 life more than your starting life total and only as a sorcery.
+  (activated (cost (tap)) :sorcery :if (>= (life you) (+ (starting-life you) 7))
+    (create-tokens 1
+      (token "Angel" (types creature) (subtypes angel) (colors white) (pt 4 4) (keyword flying)))))

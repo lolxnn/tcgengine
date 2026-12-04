@@ -350,6 +350,8 @@ impl Game {
                                     tcg_ir::Mod::ModifyPt(a, b) => tcg_ir::Mod::ModifyPt(lock(a), lock(b)),
                                     tcg_ir::Mod::SetBasePt(a, b) => tcg_ir::Mod::SetBasePt(lock(a), lock(b)),
                                     tcg_ir::Mod::SetBaseToughness(t) => tcg_ir::Mod::SetBaseToughness(lock(t)),
+                                    tcg_ir::Mod::SetBasePower(t) => tcg_ir::Mod::SetBasePower(lock(t)),
+                                    tcg_ir::Mod::MaxHandSize(n, c) => tcg_ir::Mod::MaxHandSize(lock(n), *c),
                                     tcg_ir::Mod::CopyEntersWith(k, n, p) => {
                                         tcg_ir::Mod::CopyEntersWith(k.clone(), lock(n), p.clone())
                                     }

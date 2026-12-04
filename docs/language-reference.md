@@ -16,9 +16,9 @@ workflow of converting a card, are in the card-conversion skill.
 | Statements: targets, choices, control flow | 24 | 0 |
 | Verbs: statements that change the game | 62 | 0 |
 | Cost parts | 16 | 0 |
-| Expressions | 87 | 0 |
-| Predicates | 71 | 0 |
-| Modifications: what an `affect` or an effect changes | 80 | 0 |
+| Expressions | 89 | 0 |
+| Predicates | 75 | 0 |
+| Modifications: what an `affect` or an effect changes | 82 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
 | Prelude verbs: statements defined in cards/prelude.card | 50 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
@@ -1360,6 +1360,12 @@ Whether COND holds for some player of the set, each bound to NAME in turn. Yield
 
 The spells on the stack (112.1) matching the predicate, topmost first; abilities on the stack are `(abilities)`. Yields objects.
 
+### `starting-life`
+
+`(starting-life PLAYER)`
+
+The player's starting life total (103.4): 20, or the variant's (40 in Commander, 103.4c). Yields a number.
+
 ### `sum-over`
 
 `(sum-over NAME SET EXPR)`
@@ -1389,6 +1395,12 @@ The number of this turn's events matching the event pattern, written as a trigge
 `(times-kicked)`
 
 How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a number.
+
+### `times-resolved-this-turn`
+
+`(times-resolved-this-turn)`
+
+In a resolving ability: how many times this ability of this object has resolved this turn, this resolution included (608.2): "if this is the second time this ability has resolved this turn" is `(= (times-resolved-this-turn) 2)`. An ability that didn't resolve (countered, its targets illegal, 608.2b; its intervening "if" false, 603.4) isn't counted, and the object a permanent becomes after a zone change counts from none (400.7). Yields a number.
 
 ### `top-of-library`
 
@@ -1492,9 +1504,9 @@ An Aura, Equipment or Fortification attached to the object, to any of the set, o
 
 ### `attacking`
 
-`(attacking)`
+`(attacking [PLAYERS])`
 
-Atom: an attacking creature (508.1k).
+An attacking creature (508.1k). `(attacking PLAYERS)`: one attacking one of those players, not a planeswalker or battle they control ("each creature that's attacking one of your opponents", 508.1b); one removed from combat attacks nothing (506.4).
 
 ### `battle`
 
@@ -1502,11 +1514,17 @@ Atom: an attacking creature (508.1k).
 
 Atom: an object with the card type battle (205.2a).
 
+### `blocked-by`
+
+`(blocked-by OBJECTS)`
+
+A creature blocked by one of those creatures (509.1g-h): "blocking or blocked by a Goblin" is `(or
+
 ### `blocking`
 
-`(blocking)`
+`(blocking [OBJECTS])`
 
-Atom: a blocking creature (509.1g).
+A blocking creature (509.1g). `(blocking OBJECTS)`: one blocking one of those creatures ("the creature it's blocking" is `(permanents (blocked-by this))`).
 
 ### `came-under-control-since-last-upkeep`
 
@@ -1610,6 +1628,12 @@ Atom: an enchanted permanent: an Aura is attached to it (303.4b). An Equipment d
 
 Atom: an object with the card type enchantment (205.2a).
 
+### `equipped`
+
+`(equipped)`
+
+Atom: an equipped permanent: an Equipment is attached to it (301.5a). An Aura doesn't count.
+
 ### `face-down`
 
 `(face-down)`
@@ -1660,9 +1684,9 @@ Its mana cost is exactly MANA (202.1a), not only its mana value; what has no man
 
 ### `mana-value`
 
-`(mana-value OP N)`
+`(mana-value OP N | even | odd)`
 
-An object whose mana value compares so to N (202.3).
+An object whose mana value compares so to N (202.3); `even` or `odd`: whose mana value is even (zero is) or odd.
 
 ### `modified`
 
@@ -1832,6 +1856,12 @@ A spell or ability with a target that is an object matching the predicate, as th
 
 A spell or ability whose targets are one single object, however many times it targets it, and that object matches the predicate (115.9c); one that has left the stack, by its targets then (608.2h).
 
+### `targets-player`
+
+`(targets-player PLAYERS)`
+
+A spell or ability with a target that is one of those players, still in the game (115.9b): "target spell that targets you"; one that has left the stack, by its targets then (608.2h).
+
 ### `token`
 
 `(token)`
@@ -1879,6 +1909,12 @@ Atom: an untapped permanent (110.5).
 `(warped)`
 
 Atom: a warped card in exile (702.185b).
+
+### `x-in-mana-cost`
+
+`(x-in-mana-cost)`
+
+Atom: an object with {X} in its mana cost (107.3, 202.1); a spell's X chosen as cast doesn't change that.
 
 ## Modifications: what an `affect` or an effect changes
 
@@ -2178,6 +2214,12 @@ Objects: they lose all abilities they have so far in layer 6 (613.1f); one grant
 
 Objects: all creatures able to block one of these attackers do so (a blocking requirement on each, 509.1c).
 
+### `max-hand-size`
+
+`(max-hand-size N [:change])`
+
+Players: their maximum hand size is N, which they discard down to in their cleanup step (402.2, 514.1); `:change`: it changes by N instead ("is reduced by seven" is `-7`). Several apply in timestamp order (613.11), starting from seven; `no-max-hand-size` overrides them all.
+
 ### `may-cast`
 
 `(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])`
@@ -2297,6 +2339,12 @@ Players: if they would take the keyword action, they take it N times instead, N 
 `(reveal-top)`
 
 Players: they play with the top card of their library revealed (401.5).
+
+### `set-base-power`
+
+`(set-base-power P)`
+
+Objects: their base power becomes P, the toughness unchanged ("this creature's base power becomes …", 208.4a). Layer 7b (613.4b).
 
 ### `set-base-pt`
 

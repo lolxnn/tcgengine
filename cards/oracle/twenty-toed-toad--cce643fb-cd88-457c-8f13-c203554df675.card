@@ -1,0 +1,15 @@
+(card "Twenty-Toed Toad"
+  (oracle-id "cce643fb-cd88-457c-8f13-c203554df675")
+  (cost {3}{U})
+  (types creature)
+  (subtypes frog wizard)
+  (pt 3 3)
+  ; Your maximum hand size is twenty.
+  (static (affect you (max-hand-size 20)))
+  ; Whenever you attack with two or more creatures, put a +1/+1 counter on this creature and draw a card.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (>= n 2)
+    (put-counters this +1/+1 1)
+    (draw you 1))
+  ; Whenever this creature attacks, you win the game if there are twenty or more counters on it or you have twenty or more cards in hand.
+  (triggered (attacks _ (is this))
+    (if (or (>= (counters this any) 20) (>= (count (cards-in you hand)) 20)) (win-game you))))

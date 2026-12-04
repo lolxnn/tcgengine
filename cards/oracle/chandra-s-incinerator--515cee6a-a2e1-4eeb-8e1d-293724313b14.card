@@ -1,0 +1,17 @@
+(card "Chandra's Incinerator"
+  (oracle-id "515cee6a-a2e1-4eeb-8e1d-293724313b14")
+  (cost {5}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 6 6)
+  ; This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your opponents this turn.
+  (static :zone stack
+    (cost-reduction (is this)
+      (this-turn (dealt-damage :to-player (_ (opponents)) :amount n :noncombat) :total n)))
+  ; Trample
+  (keyword trample)
+  ; Whenever a source you control deals noncombat damage to an opponent, this creature deals that much damage to target creature or planeswalker that player controls.
+  (triggered (dealt-damage :source (_ (controlled-by you)) :to-player (p (opponents)) :amount n
+      :noncombat)
+    (target t (permanents (and (or creature planeswalker) (controlled-by p))))
+    (damage this n t)))

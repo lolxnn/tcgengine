@@ -1,0 +1,36 @@
+; Gap round 2, R2: the maximum hand size (402.2, 514.1), `(max-hand-size N [:change])`, and a base power
+; alone (613.4b), `(set-base-power P)`. Written from the Oracle text and the rules.
+; Jin-Gitaxias, Core Augur
+(test
+  "Jin-Gitaxias, Core Augur: the opponent's maximum hand size is 7 - 7 = 0: they discard their whole hand"
+  (player A (battlefield "Jin-Gitaxias, Core Augur"))
+  (player B (hand "Forest" "Forest" "Forest"))
+  (assert hand B - 0)
+  (stop 3 upkeep))
+; The Ten Rings
+(test "The Ten Rings: 10 cards are kept at cleanup, where 7 would be the usual most"
+  (player A (battlefield "The Ten Rings"))
+  (player B)
+  (assert hand A - 10)
+  (stop 2 upkeep))
+; PuPu UFO
+(test
+  "PuPu UFO: with two Towns its base power becomes 2, its toughness stays 4, the anthem still applies"
+  (player A
+    (battlefield "PuPu UFO" "Wastes" "Wastes" "Wastes" "Crossroads Village" "Clive's Hideaway"
+      "Glorious Anthem"))
+  (player B)
+  (check 1 precombat-main A (assert pt A "PuPu UFO" 1 5))
+  (action 1 precombat-main A activate "{3}" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "PuPu UFO" 3 5)
+  (stop 1 postcombat-main))
+(test "PuPu UFO: the base power lasts until end of turn"
+  (player A
+    (battlefield "PuPu UFO" "Wastes" "Wastes" "Wastes" "Crossroads Village" "Clive's Hideaway"))
+  (player B)
+  (action 1 precombat-main A activate "{3}" ())
+  (action 1 precombat-main A wait)
+  (check 1 end A (assert pt A "PuPu UFO" 2 4))
+  (assert pt A "PuPu UFO" 0 4)
+  (stop 2 upkeep))

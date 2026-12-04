@@ -1,0 +1,9 @@
+(card "Rumor Gatherer"
+  (oracle-id "3ceca713-38de-4428-a4f1-2146f6e98393")
+  (cost {1}{W}{W})
+  (types creature)
+  (subtypes elf wizard)
+  (pt 2 1)
+  ; Alliance — Whenever another creature you control enters, scry 1. If this is the second time this ability has resolved this turn, draw a card instead.
+  (triggered (enters _ (and creature other (controlled-by you)))
+    (if (= (times-resolved-this-turn) 2) (draw you 1) :else (scry you 1))))

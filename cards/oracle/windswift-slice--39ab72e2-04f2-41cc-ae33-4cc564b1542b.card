@@ -1,0 +1,11 @@
+(card "Windswift Slice"
+  (oracle-id "39ab72e2-04f2-41cc-ae33-4cc564b1542b")
+  (cost {2}{G})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to target creature you don't control. Create a number of 1/1 green Elf Warrior creature tokens equal to the amount of excess damage dealt this way.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))))
+    (damage a (power a) b)
+    (create-tokens (excess-damage b)
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))

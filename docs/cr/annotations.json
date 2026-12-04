@@ -59,9 +59,10 @@
     {
       "rule": "103.4",
       "status": "implemented",
-      "reasoning": "Starting life 20.",
+      "reasoning": "Starting life 20, or the Commander variant's starting_life (103.4c); (starting-life P) reads the same setup option, no stored state.",
       "code": [
-        "crates/tcg-kernel/src/state/access.rs"
+        "crates/tcg-kernel/src/state/access.rs",
+        "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "tags": [
         "k1"
@@ -1491,7 +1492,7 @@
     {
       "rule": "402.2",
       "status": "implemented",
-      "reasoning": "No maximum hand size is a player mod read by cleanup.",
+      "reasoning": "No maximum hand size and (max-hand-size N [:change]) are player mods read by cleanup in timestamp order (set or change); no-max-hand-size overrides; the result is at least 0 (514.1).",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-kernel/src/frames/turn.rs"

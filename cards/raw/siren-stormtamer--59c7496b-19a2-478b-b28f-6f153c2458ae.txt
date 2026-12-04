@@ -1,0 +1,10 @@
+name: Siren Stormtamer
+oracle_id: 59c7496b-19a2-478b-b28f-6f153c2458ae
+layout: normal
+mana_cost: {U}
+type_line: Creature — Siren Pirate Wizard
+power/toughness: 1/1
+oracle_text:
+  Flying
+  {U}, Sacrifice this creature: Counter target spell or ability that targets you or a creature you control.
+keywords: Flying

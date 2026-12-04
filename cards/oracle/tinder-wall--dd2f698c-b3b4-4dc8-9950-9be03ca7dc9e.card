@@ -1,0 +1,14 @@
+(card "Tinder Wall"
+  (oracle-id "dd2f698c-b3b4-4dc8-9950-9be03ca7dc9e")
+  (cost {G})
+  (types creature)
+  (subtypes plant wall)
+  (pt 0 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Sacrifice this creature: Add {R}{R}.
+  (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you {R}{R}))
+  ; {R}, Sacrifice this creature: It deals 2 damage to target creature it's blocking.
+  (activated (cost {R} (sacrifice _ (permanents (is this))))
+    (target t (permanents (and creature (blocked-by this))))
+    (damage this 2 t)))

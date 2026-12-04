@@ -1,0 +1,19 @@
+(card "Sting, the Glinting Dagger"
+  (oracle-id "973c49a1-8425-40b9-8bdc-2c2434222314")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 and has haste.
+  (static (affect (enchanted) (modify-pt 1 1) (add-ability (keyword haste))))
+  ; At the beginning of each combat, untap equipped creature.
+  (triggered (step-begins beginning-of-combat) (untap (enchanted)))
+  ; Equipped creature has first strike as long as it's blocking or blocked by a Goblin or Orc.
+  (static
+    :if (exists (permanents (and creature (or (subtype goblin) (subtype orc))
+          (or (blocking (enchanted)) (blocked-by (enchanted))))))
+    (affect (enchanted) (add-ability (keyword first-strike))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

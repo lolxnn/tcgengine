@@ -1,0 +1,9 @@
+(card "Shadow of Mortality"
+  (oracle-id "45378874-aa51-4bb6-a161-be336c164778")
+  (cost {13}{B}{B})
+  (types creature)
+  (subtypes avatar)
+  (pt 7 7)
+  ; If your life total is less than your starting life total, this spell costs {X} less to cast, where X is the difference.
+  (static :zone stack :if (< (life you) (starting-life you))
+    (cost-reduction (is this) (- (starting-life you) (life you)))))

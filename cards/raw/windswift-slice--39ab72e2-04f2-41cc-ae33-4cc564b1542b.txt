@@ -1,0 +1,7 @@
+name: Windswift Slice
+oracle_id: 39ab72e2-04f2-41cc-ae33-4cc564b1542b
+layout: normal
+mana_cost: {2}{G}
+type_line: Instant
+oracle_text:
+  Target creature you control deals damage equal to its power to target creature you don't control. Create a number of 1/1 green Elf Warrior creature tokens equal to the amount of excess damage dealt this way.

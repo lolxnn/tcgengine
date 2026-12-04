@@ -1,0 +1,13 @@
+(card "Rose Room Treasurer"
+  (oracle-id "d73f02e0-53fa-4437-ab3a-89a9a1db27c5")
+  (cost {3}{R})
+  (types creature)
+  (subtypes ogre warrior)
+  (pt 4 3)
+  ; Alliance — Whenever another creature you control enters, create a Treasure token if this is the first or second time this ability has resolved this turn. Otherwise, you may pay {X}. When you do, this creature deals X damage to any target.
+  (triggered (enters _ (and creature other (controlled-by you)))
+    (if (<= (times-resolved-this-turn) 2)
+      (create-treasures 1)
+      :else (choose-number n :by you :max (mana-potential you))
+      (as paid (pay (cost (mana-x n)) :by you :optional))
+      (if paid (reflexive (target t any-target) (damage this n t))))))

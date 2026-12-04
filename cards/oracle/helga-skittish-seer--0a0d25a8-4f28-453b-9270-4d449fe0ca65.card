@@ -1,0 +1,17 @@
+(card "Helga, Skittish Seer"
+  (oracle-id "0a0d25a8-4f28-453b-9270-4d449fe0ca65")
+  (cost {G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes frog druid)
+  (pt 1 3)
+  ; Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga.
+  (triggered (casts _ (and creature (mana-value >= 4)) :by you)
+    (draw you 1)
+    (gain-life you 1)
+    (put-counters this +1/+1 1))
+  ; {T}: Add X mana of any one color, where X is Helga's power. Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G)
+      :times (power this)
+      :only (and creature spell (or (mana-value >= 4) x-in-mana-cost)))))

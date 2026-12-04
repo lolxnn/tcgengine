@@ -1,0 +1,58 @@
+; Gap round 2, R2: "the Nth time this ability has resolved this turn" (608.2), `(times-resolved-this-turn)`.
+; Written from the Oracle text, the rulings and the rules: this resolution counts; another ability of the
+; same permanent doesn't; beyond the last listed time the ability does nothing (Belladonna Took's ruling).
+; Rumor Gatherer
+(test "Rumor Gatherer: the first creature scries, the second draws instead, the third scries again"
+  (player A (hand "Llanowar Elves" "Llanowar Elves" "Raging Goblin")
+    (battlefield "Forest" "Forest" "Mountain" "Rumor Gatherer"))
+  (player B)
+  (action 1 precombat-main A cast "Llanowar Elves" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A cast "Llanowar Elves" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A cast "Raging Goblin" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (stop 1 postcombat-main))
+; Belladonna Took
+(test
+  "Belladonna Took: four tokens: 1 life, a card, a counter on each creature, then nothing (ruling)"
+  (player A (hand "Raise the Alarm" "Raise the Alarm")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Belladonna Took"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life A 21))
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (assert life A 21)
+  (assert hand A - 1)
+  (assert counters "Belladonna Took" "+1/+1" 1)
+  (assert pt A "Belladonna Took" 3 3)
+  (stop 1 postcombat-main))
+; Omnath, Locus of Creation
+(test
+  "Omnath, Locus of Creation: its enters ability resolving isn't its landfall ability: the first land gains 4"
+  (player A (hand "Omnath, Locus of Creation" "Forest")
+    (battlefield "Mountain" "Forest" "Plains" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Omnath, Locus of Creation" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A - 2))
+  (action 1 precombat-main A land "Forest")
+  (action 1 precombat-main A wait)
+  (assert life A 24)
+  (stop 1 postcombat-main))
+(test "Omnath, Locus of Creation: a new turn counts from the first time again"
+  (player A (hand "Forest" "Forest") (battlefield "Omnath, Locus of Creation"))
+  (player B)
+  (action 1 precombat-main A land "Forest")
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert life A 24))
+  (action 3 precombat-main A land "Forest")
+  (action 3 precombat-main A wait)
+  (assert life A 28)
+  (stop 3 postcombat-main))
