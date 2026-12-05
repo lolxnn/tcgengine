@@ -332,3 +332,25 @@
   (assert permanents A "Hovermyr" 1)
   (assert graveyard A "Golden Egg" 1)
   (stop 1 postcombat-main))
+
+(test
+  "Squandered Resources: the sacrificed Forest, as it last existed, could produce G (106.7, 608.2h)"
+  (player A (hand "Llanowar Elves") (battlefield "Forest" "Squandered Resources"))
+  (player B)
+  (action 1 precombat-main A activate "Sacrifice a land" ())
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Llanowar Elves" ())
+  (assert permanents A "Llanowar Elves" 1)
+  (assert graveyard A "Forest" 1)
+  (stop 1 end))
+
+(test "Squandered Resources: a sacrificed Tropical Island gives U, one of its two types"
+  (player A (hand "Flying Men") (battlefield "Tropical Island" "Squandered Resources"))
+  (player B)
+  (action 1 precombat-main A activate "Sacrifice a land" ())
+  (choice A "Tropical Island")
+  (choice A "Blue")
+  (action 1 precombat-main A cast "Flying Men" ())
+  (assert permanents A "Flying Men" 1)
+  (assert graveyard A "Tropical Island" 1)
+  (stop 1 end))

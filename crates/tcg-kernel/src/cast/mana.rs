@@ -344,10 +344,23 @@ impl Game {
     }
 
     fn types_of(&self, o: ObjectId, found: &mut BTreeMap<ObjectId, u8>) -> u8 {
-        let Some(c) = self.chars(o) else { return 0 };
+        // 608.2h: a permanent that left the battlefield (sacrificed to pay for the ability asking) is
+        // judged as it last existed there.
+        let on_battlefield = self.state.object(o).is_some_and(|x| x.zone == crate::state::Zone::Battlefield);
+        let c = match self.state.lki(o) {
+            Some(l) if !on_battlefield => l.chars.clone(),
+            _ => match self.chars(o) {
+                Some(c) => c,
+                None => return 0,
+            },
+        };
         let ctx = Ctx { this: o, you: c.controller, it: None };
         let mut mask = c.intrinsic_mana();
-        for (card, i) in self.card_abilities(o) {
+        let abilities = c.abilities.iter().filter_map(|a| match &a.def {
+            crate::chars::AbilityRef::Card { card, index } => Some((*card, *index)),
+            crate::chars::AbilityRef::Keyword(_) => None,
+        });
+        for (card, i) in abilities {
             if let Ability::Activated { program, .. } = self.db.def(card).abilities[i as usize].unhidden() {
                 mask |= self.types_added(ctx, &program.body, found);
             }

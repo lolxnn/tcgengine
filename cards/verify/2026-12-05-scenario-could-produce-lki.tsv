@@ -1,0 +1,9 @@
+# scenario rows: results or hashes that changed (tcg verify, cards/verify/README.md)
+# 2026-12-05 at 16e9b25f+, kernel ec1c85e3, lang 11223caf5a6b024f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+kinnan-bonder-prodigy--8d11aa49-d4cd-48b1-aa0f-8548fa733416	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	e5f72b5166bf28e2	scenario	pass	-	0	could-produce-lki	cards/scenarios/mana-produced.sx::Kinnan, Bonder Prodigy: Llanowar Elves tapped for G adds another G (GG for Garruk's Companion)	-
+kinnan-bonder-prodigy--8d11aa49-d4cd-48b1-aa0f-8548fa733416	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	e5f72b5166bf28e2	scenario	pass	-	0	could-produce-lki	cards/scenarios/mana-produced.sx::Kinnan, Bonder Prodigy: two Mind Stones make CCCC for Inversion Behemoth	-
+kinnan-bonder-prodigy--8d11aa49-d4cd-48b1-aa0f-8548fa733416	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	e5f72b5166bf28e2	scenario	pass	-	0	could-produce-lki	cards/scenarios/mana-produced.sx::Kinnan, Bonder Prodigy: a land tapped for mana adds nothing	-
+kinnan-bonder-prodigy--8d11aa49-d4cd-48b1-aa0f-8548fa733416	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	e5f72b5166bf28e2	scenario	pass	-	0	could-produce-lki	cards/scenarios/mana-produced.sx::Kinnan, Bonder Prodigy: Golden Egg sacrificed as it's tapped for R still gives another R (Hovermyr)	-
+squandered-resources--620d0572-6d22-43e2-83a9-000e605c8a2b	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	20b78828a13615d6	scenario	pass	-	0	could-produce-lki	cards/scenarios/mana-produced.sx::Squandered Resources: the sacrificed Forest, as it last existed, could produce G (106.7, 608.2h)	-
+squandered-resources--620d0572-6d22-43e2-83a9-000e605c8a2b	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	20b78828a13615d6	scenario	pass	-	0	could-produce-lki	cards/scenarios/mana-produced.sx::Squandered Resources: a sacrificed Tropical Island gives U, one of its two types	-
