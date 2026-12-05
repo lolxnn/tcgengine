@@ -365,6 +365,25 @@ impl Game {
     /// 601.2c: whether choosing mode `m` (a number, or a bitmask with `modes_any`) leaves every
     /// target slot of the chosen modes a candidate. Choosing one that doesn't is legal, but the
     /// cast is then undone (734); the legal moves offer only the ones that can finish.
+    /// 601.2b-c, 602.2b: whether announcing `x` leaves every target slot that needs one a
+    /// candidate ("counter target spell with mana value X"). Announcing an X that doesn't is legal,
+    /// but the cast is then undone (734); like modes, the legal moves offer only the X values that
+    /// can finish (all of them if none can, as the rules allow).
+    pub(crate) fn x_targets_possible(&self, c: &super::CastFrame, x: u32) -> bool {
+        let slots: Vec<tcg_ir::Target> = match &c.rule {
+            Some(p) => p.header.targets.clone(),
+            None => self.targets_of(c.key),
+        }
+        .into_iter()
+        .filter(|t| t.mode.is_none())
+        .collect();
+        let ctx = Ctx { this: c.object.unwrap_or(c.from), you: c.player, it: None };
+        let saved = self.x_probe.replace(Some((ctx.this, x)));
+        let ok = self.targets_possible(ctx, &[], &slots);
+        self.x_probe.set(saved);
+        ok
+    }
+
     pub(crate) fn mode_targets_possible(&self, c: &super::CastFrame, m: u32) -> bool {
         let Some(h) = self.frame_header(c) else { return true };
         let all = match &c.rule {

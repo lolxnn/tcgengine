@@ -596,6 +596,10 @@ impl Game {
                 let ok: Vec<u32> = (*min..=*max).filter(|&m| self.mode_targets_possible(c, m)).collect();
                 out.extend(if ok.is_empty() { (*min..=*max).collect() } else { ok }.into_iter().map(Response::Number));
             }
+            DecisionKind::ChooseNumber { reason: Reason::ChooseX, min, max } if let Frame::Cast(c) = frame => {
+                let ok: Vec<u32> = (*min..=*max).filter(|&x| self.x_targets_possible(c, x)).collect();
+                out.extend(if ok.is_empty() { (*min..=*max).collect() } else { ok }.into_iter().map(Response::Number));
+            }
             DecisionKind::ChooseNumber { min, max, .. } => out.extend((*min..=*max).map(Response::Number)),
             DecisionKind::Priority => {
                 out.push(Response::Pass);
