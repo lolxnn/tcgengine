@@ -4,9 +4,6 @@
   (types enchantment)
   ; At the beginning of each end step, draw a card for each opponent who drew two or more cards this turn, then create a Treasure token for each opponent who had two or more lands enter the battlefield under their control this turn.
   (triggered (step-begins end)
-    (draw you
-      (sum-over p (opponents)
-        (count (when (>= (this-turn (draws p)) 2) (except (players) (except (players) p))))))
+    (draw you (sum-over p (opponents) (count (when (>= (this-turn (draws p)) 2) p))))
     (create-treasures (sum-over p (opponents)
-        (count (when (>= (this-turn (enters _ land :under (_ p))) 2)
-            (except (players) (except (players) p))))))))
+        (count (when (>= (this-turn (enters _ land :under (_ p))) 2) p))))))

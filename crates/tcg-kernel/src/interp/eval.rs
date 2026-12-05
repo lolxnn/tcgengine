@@ -277,21 +277,34 @@ impl Game {
                     holds && (now.contains(&p) || history)
                 }))
             }
+            // 800.4i: over players, as `SomePlayer`: one who has left the game counts too, but only
+            // for a value that read turn history ("for each opponent who lost life this turn").
             Expr::MaxOver { bind, over, value } | Expr::SumOver { bind, over, value } => {
                 let o = ev(over);
-                let items: Vec<Value> = o
-                    .players()
-                    .into_iter()
-                    .map(Value::Player)
-                    .chain(o.objects().into_iter().map(Value::Object))
+                let now = o.players();
+                let departed: Vec<PlayerId> = if !o.objects().is_empty() {
+                    Vec::new()
+                } else {
+                    let _departed = self.with_departed();
+                    ev(over).players().into_iter().filter(|p| !now.contains(p)).collect()
+                };
+                let items: Vec<(Value, bool)> = now
+                    .iter()
+                    .map(|&p| (Value::Player(p), false))
+                    .chain(departed.into_iter().map(|p| (Value::Player(p), true)))
+                    .chain(o.objects().into_iter().map(|x| (Value::Object(x), false)))
                     .collect();
-                let vals = items.into_iter().map(|v| {
+                let vals = items.into_iter().filter_map(|(v, gone)| {
                     let mut e = env.to_vec();
                     if e.len() <= bind.0 as usize {
                         e.resize(bind.0 as usize + 1, Value::None);
                     }
                     e[bind.0 as usize] = v;
-                    self.eval_in(cv, ctx, &e, value).int()
+                    let read = self.history_read.replace(false);
+                    let n = self.eval_in(cv, ctx, &e, value).int();
+                    let history = self.history_read.get();
+                    self.history_read.set(read || history);
+                    (!gone || history).then_some(n)
                 });
                 Value::Int(if matches!(e, Expr::SumOver { .. }) { vals.sum() } else { vals.max().unwrap_or(0) })
             }

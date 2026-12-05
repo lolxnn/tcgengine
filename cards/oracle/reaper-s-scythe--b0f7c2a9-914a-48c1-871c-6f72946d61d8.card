@@ -7,9 +7,7 @@
   (keyword job-select)
   ; At the beginning of your end step, put a soul counter on this Equipment for each player who lost life this turn.
   (triggered (step-begins end :of you)
-    (put-counters this soul
-      (sum-over q (players)
-        (count (when (> (life-lost-this-turn q) 0) (except (players) (except (players) q)))))))
+    (put-counters this soul (sum-over q (players) (count (when (> (life-lost-this-turn q) 0) q)))))
   ; Equipped creature gets +1/+1 for each soul counter on this Equipment and is an Assassin in addition to its other types.
   (static
     (affect (enchanted)

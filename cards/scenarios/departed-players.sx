@@ -1,0 +1,26 @@
+; 800.4i: an effect that counts players by what they did this turn still finds a player who has left
+; the game; one that reads what a player is now doesn't.
+
+(test
+  "Reaper's Scythe: an opponent who lost life, then left the game, still counts at the end step (800.4i)"
+  (player A (hand "Lightning Bolt" "Vision Skeins")
+    (battlefield "Reaper's Scythe" "Mountain" "Island" "Island"))
+  (player B (no-library))
+  (player C)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Vision Skeins" ())
+  (action 1 precombat-main A wait)
+  (assert lost B)
+  (assert counters "Reaper's Scythe" "soul" 1)
+  (stop 2 upkeep))
+
+(test "Reaper's Scythe: a player who left without losing life this turn doesn't count"
+  (player A (hand "Vision Skeins") (battlefield "Reaper's Scythe" "Island" "Island"))
+  (player B (no-library))
+  (player C)
+  (action 1 precombat-main A cast "Vision Skeins" ())
+  (action 1 precombat-main A wait)
+  (assert lost B)
+  (assert counters "Reaper's Scythe" "soul" 0)
+  (stop 2 upkeep))

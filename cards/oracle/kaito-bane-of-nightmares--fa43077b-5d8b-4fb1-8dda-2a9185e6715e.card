@@ -21,9 +21,7 @@
   ; 0: Surveil 2. Then draw a card for each opponent who lost life this turn.
   (loyalty-ability 0
     (surveil you 2)
-    (draw you
-      (sum-over q (opponents)
-        (count (when (> (life-lost-this-turn q) 0) (except (players) (except (players) q)))))))
+    (draw you (sum-over q (opponents) (count (when (> (life-lost-this-turn q) 0) q)))))
   ; −2: Tap target creature. Put two stun counters on it.
   (loyalty-ability -2
     (target t creature-permanent)

@@ -579,8 +579,11 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             (Expr::BottomOfLibrary(b(p), b(n)), Ty::Objects)
         }
         //: (count SET)
-        //: The number of objects, players or targets in the set. Yields a number.
-        "count" => (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets])?)), Ty::Int),
+        //: The number of objects, players or targets in the set; a single player or object is a set of one
+        //: (`(count (when COND q))`: 1 if COND holds for q, else 0). Yields a number.
+        "count" => {
+            (Expr::Count(b(one(cx, &[Ty::Objects, Ty::Players, Ty::Targets, Ty::Player, Ty::Object])?)), Ty::Int)
+        }
         //: (power OBJECT)
         //: The object's power (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a
         //: number.

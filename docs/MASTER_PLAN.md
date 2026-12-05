@@ -73,9 +73,13 @@ owner: library-searched (recommended: a kernel `search` statement), expend N (re
 5,000; any card no gap blocks is free and goes in a batch, whatever its rank. **Batch 8 done 2026-12-05**
 (`docs/reports/2026-12-05-batch-8.md`): 404 gap-free cards to rank 5,610 plus R3's batch-binds cards; 353
 written, 51 blocked (23 new rows); 13 wrong found and fixed or blocked before commit, two of them old classes
-fixed corpus-wide (star P/T fields, now checked by `tcg check`; "attacking you"); over the stop rule again:
-conversion batches pause for the owner's call; two kernel bugs for their own commits (`could_produce` without
-last known information; `sum-over` players dropping departed ones). **The top 5,000 is 87.2% playable** (4,351
+fixed corpus-wide (star P/T fields, now checked by `tcg check`; "attacking you"); over the old stop rule
+(3.7 per 100), none escaped. **Owner, 2026-12-05:** batches resume, each after the gap round that unlocks its
+cards; the stop rule is split into escape rate (stops) and first-pass rate (a signal; below, "Two measures");
+next: a sweep of the corpus for idioms that compile but miss the rules. The two kernel bugs are fixed in their own
+commits: `could_produce` reads last known information (`4e9067ed`; Squandered Resources written); `sum-over` and
+`max-over` over players keep departed ones for turn history like `some-player` (800.4i), and `count` takes a
+single player, so 13 cards drop the `(except (players) (except (players) q))` workaround. **The top 5,000 is 87.2% playable** (4,351
 of 4,989) |
 
 ## Starting a session on this plan
@@ -288,10 +292,22 @@ tool calls per card, wall time and blind error rate; it is kept if the stop rule
 - every result goes into the verification record;
 - every new gap gets a row with its cost class.
 
-**Stop rule:** if the blind check or scenarios in one batch find more than
-max(2 × baseline rate × batch size, 3) wrong cards, stop converting. Classify the errors and propose a
+**Stop rule** (superseded 2026-12-05, kept as a record): if the blind check or scenarios in one batch find more
+than max(2 × baseline rate × batch size, 3) wrong cards, stop converting. Classify the errors and propose a
 compile-time or load-time check that would refuse the class (not the cards). While waiting for the owner,
 phase 1 steps may continue, but no new conversion. A new class of error gets a check, not more review.
+
+**Two measures** (the owner, 2026-12-05: "mistakes are happy incidents"):
+
+- **Escape rate, the stop:** a card found wrong *after* its batch's commit (a later review, an XMage test, a
+  scenario, a blind sample of committed cards). More than max(2 × baseline rate × cards committed, 3) since the
+  last report stops conversion, as the old rule did.
+- **First-pass rate, a signal:** wrong cards the pipeline catches before commit (review, blind check, judge,
+  scenarios). Over 3 per 100 doesn't pause anything: each class found gets a lint, a `tcg check` rule, a
+  compile-time refusal or a skill lesson, and a sweep of the committed corpus for the same shape.
+
+Conversion batches follow the gap rounds: a round closes a cluster, then a batch converts the cards it unlocked
+with any other gap-free cards (any rank), through the full pipeline.
 
 **Checkpoint B** (after the first 5 batches, then every ~1,000 cards), five to ten lines plus tables, no
 narrative:

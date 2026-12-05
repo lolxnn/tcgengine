@@ -25,6 +25,4 @@
   (class-level 3 (cost {3}{B})
     ; At the beginning of your draw step, draw an additional card for each opponent who has one or fewer cards in hand.
     (triggered (step-begins draw :of you)
-      (draw you
-        (sum-over p (opponents)
-          (count (when (<= (count (cards-in p hand)) 1) (except (players) (except (players) p)))))))))
+      (draw you (sum-over p (opponents) (count (when (<= (count (cards-in p hand)) 1) p)))))))

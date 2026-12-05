@@ -11,8 +11,7 @@
   (triggered (step-begins postcombat-main :of you)
     (let x
       (sum-over p (opponents)
-        (count (when (>= (this-turn (dealt-damage :to-player (_ p) :combat)) 1)
-            (except (players) (except (players) p))))))
+        (count (when (>= (this-turn (dealt-damage :to-player (_ p) :combat)) 1) p))))
     (as paid (pay (cost (pay-life x)) :by you :optional))
     (if paid (draw you x)))
   ; Partner (You can have two commanders if both have partner.)

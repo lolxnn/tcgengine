@@ -1040,7 +1040,7 @@ The opponent chosen as the optional cost NAME (`:opponent`) was paid for the spe
 
 `(count SET)`
 
-The number of objects, players or targets in the set. Yields a number.
+The number of objects, players or targets in the set; a single player or object is a set of one (`(count (when COND q))`: 1 if COND holds for q, else 0). Yields a number.
 
 ### `counter-kinds`
 

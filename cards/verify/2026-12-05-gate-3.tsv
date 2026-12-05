@@ -1,0 +1,18 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-05 at 4e9067ed+, kernel 4e9067ed, lang 11223caf5a6b024f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+amber-gristle-o-maul--d1435f7b-a694-4c7f-a0f2-34c4c646e04b	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	7f640f64d80949cb	gate	pass	-	-	-	-	-
+bandit-s-talent--bcbe879a-4609-4493-bd7d-47c26d27e83c	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	b3fd1e6f7c9ea288	gate	pass	-	-	-	-	-
+consuming-tide--24cd8f54-c1d4-4040-93bf-a7b9b719ac30	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	d3add12a69b18da1	gate	pass	-	-	-	-	-
+cut-a-deal--8b5cffd5-5db3-4151-9275-d91387554412	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	707b11ceb27577cc	gate	pass	-	-	-	-	-
+divine-resilience--4f6e2e47-34df-4bf3-a546-e06b42840167	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	ee443df5e10a97fc	gate	pass	-	-	-	-	-
+galadriel-s-dismissal--e46d0b57-5eec-4ab6-b9a7-a5c5cc01cc34	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	581162aeaf5344f7	gate	pass	-	-	-	-	-
+into-the-flood-maw--8cb36a67-9206-4665-a03f-64f52ba559c4	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	222b15302978b43e	gate	pass	-	-	-	-	-
+kaito-bane-of-nightmares--fa43077b-5d8b-4fb1-8dda-2a9185e6715e	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	9f964cc90501aae0	gate	pass	-	-	-	-	-
+long-river-s-pull--f1993767-1d07-49c8-b8dc-04ec9840a999	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	f65ce79800052d7d	gate	pass	-	-	-	-	-
+peerless-recycling--938c03fc-8adf-4c7a-8ae1-eca8401f7a83	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	bedd1769dedae168	gate	pass	-	-	-	-	-
+reaper-s-scythe--b0f7c2a9-914a-48c1-871c-6f72946d61d8	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	d0d233ce74c18243	gate	pass	-	-	-	-	-
+sazacap-s-brew--ac7d1986-8388-4e4c-973e-d90382b12acf	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	6cac51f0ce1f80ea	gate	pass	-	-	-	-	-
+smuggler-s-share--17b29350-4f37-4552-8192-4856b15345f9	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	5b6a4e224c0b7a76	gate	pass	-	-	-	-	-
+tymna-the-weaver--d15642e4-e61c-4d29-af48-de837991245e	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	e1a4b33900a95784	gate	pass	-	-	-	-	-
+wear-down--27905301-333e-4cdd-90cf-188159fcf8e9	2026-12-05	4e9067ed+	4e9067ed	11223caf5a6b024f	72e08f9b782df749	gate	pass	-	-	-	-	-

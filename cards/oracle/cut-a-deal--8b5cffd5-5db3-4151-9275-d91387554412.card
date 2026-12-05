@@ -6,6 +6,4 @@
   (spell
     (as ds (for-each p (opponents) (as d (draw p 1)) (yield d)))
     (draw you
-      (sum-over p (opponents)
-        (count (when (exists (objects any (and (is ds) (owned-by p))))
-            (except (players) (except (players) p))))))))
+      (sum-over p (opponents) (count (when (exists (objects any (and (is ds) (owned-by p)))) p))))))

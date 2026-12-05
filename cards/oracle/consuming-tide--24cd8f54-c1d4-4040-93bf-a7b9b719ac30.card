@@ -11,5 +11,4 @@
     (move (permanents (and (not land) (not (is kept)))) :to hand)
     (draw you
       (sum-over q (opponents)
-        (count (when (> (count (cards-in q hand)) (count (cards-in you hand)))
-            (except (players) (except (players) q))))))))
+        (count (when (> (count (cards-in q hand)) (count (cards-in you hand))) q))))))

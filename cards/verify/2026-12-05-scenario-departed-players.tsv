@@ -1,0 +1,5 @@
+# scenario rows: results or hashes that changed (tcg verify, cards/verify/README.md)
+# 2026-12-05 at 16e9b25f+, kernel ec1c85e3, lang 11223caf5a6b024f
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+reaper-s-scythe--b0f7c2a9-914a-48c1-871c-6f72946d61d8	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	d0d233ce74c18243	scenario	pass	-	0	departed-players	cards/scenarios/departed-players.sx::Reaper's Scythe: an opponent who lost life, then left the game, still counts at the end step (800.4i)	-
+reaper-s-scythe--b0f7c2a9-914a-48c1-871c-6f72946d61d8	2026-12-05	16e9b25f+	ec1c85e3	11223caf5a6b024f	d0d233ce74c18243	scenario	pass	-	0	departed-players	cards/scenarios/departed-players.sx::Reaper's Scythe: a player who left without losing life this turn doesn't count	-

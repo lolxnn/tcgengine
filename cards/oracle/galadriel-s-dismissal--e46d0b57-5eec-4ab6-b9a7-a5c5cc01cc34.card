@@ -8,7 +8,6 @@
   ; (Kicked or not is announced before the targets are chosen, 601.2b-c: exactly one creature if it
   ; isn't kicked, exactly one player if it is; the other slot takes none.)
   (spell
-    (target t (permanents creature)
-      :count (count (when (not (kicked)) (except (players) (except (players) you)))))
-    (target p (players) :count (count (when (kicked) (except (players) (except (players) you)))))
+    (target t (permanents creature) :count (count (when (not (kicked)) you)))
+    (target p (players) :count (count (when (kicked) you)))
     (if (kicked) (phase-out (permanents (and creature (controlled-by p)))) :else (phase-out t))))

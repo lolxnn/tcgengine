@@ -12,8 +12,6 @@
     (may :by you
       (discard (cards-in you hand))
       (draw you
-        (sum-over p (players)
-          (count (when (exists (permanents (and creature (attacking p))))
-              (except (players) (except (players) p))))))))
+        (sum-over p (players) (count (when (exists (permanents (and creature (attacking p)))) p))))))
   ; Choose a Background (You can have a Background as a second commander.)
   (keyword choose-a-background))
