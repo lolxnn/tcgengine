@@ -12,7 +12,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
-  import { zoomable } from '../lib/zoom';
+  import CardImage from '#lib/kit/CardImage.svelte';
   import { selection } from '../lib/select.svelte';
   import type { Frame, Option, PickCard, State } from '../lib/types';
 
@@ -221,8 +221,9 @@
   }
 </script>
 
+<!-- A card (kit/CardImage: its image or its face drawn, with its preview), or a label where there's none. -->
 {#snippet face(c: PickCard | null, label: string)}
-  {#if c?.img}<img src={c.img} alt={c.name} draggable="false" />{:else}<span class="noimg"><b>{c?.name ?? label}</b><br />{c?.types ?? ''}</span>{/if}
+  <CardImage id={c?.id} img={c?.img} name={c?.name ?? label} types={c?.types} text={c?.text} preview={!!c} />
 {/snippet}
 
 {#snippet head()}
@@ -286,7 +287,6 @@
                 class:sel={at >= 0}
                 class:full={at < 0 && count > 1 && seq.length >= count}
                 onclick={() => toggle(t.id)}
-                use:zoomable={t.card}
                 title={t.label}
               >
                 {@render face(t.card, t.label)}
@@ -301,7 +301,7 @@
                 {@const t = tiles.find((x) => x.id === id)}
                 <div class="slot">
                   <span class="pos">{slot(frame, i, seq.length)}</span>
-                  <div class="mini" use:zoomable={t?.card ?? null}>{@render face(t?.card ?? null, t?.label ?? '')}</div>
+                  <div class="mini">{@render face(t?.card ?? null, t?.label ?? '')}</div>
                   <div class="arrows">
                     <button onclick={() => selection.move(i, -1)} disabled={i === 0} aria-label={m.choice_earlier()}>◀</button>
                     <button onclick={() => selection.move(i, 1)} disabled={i === seq.length - 1} aria-label={m.choice_later()}>▶</button>
@@ -312,7 +312,7 @@
           {/if}
         {:else if frame.kind === 'modes'}
           <div class="modes">
-            {#if frame.img}<img class="spell" src={frame.img} alt={frame.name} use:zoomable={{ id: frame.name, name: frame.name, img: frame.img, text: '' }} />{/if}
+            {#if frame.img}<div class="spell"><CardImage img={frame.img} name={frame.name} /></div>{/if}
             <div class="mlist">
               {#each frame.modes as mode, i (i)}
                 {#if frame.any}
@@ -333,7 +333,7 @@
             {#each items as it (it.card.id)}
               {@const off = frame.kind === 'counters' && frame.one && takenFrom.size > 0 && !takenFrom.has(it.card.id)}
               <div class="crow" class:off>
-                <div class="mini" use:zoomable={it.card}>{@render face(it.card, it.card.name)}</div>
+                <div class="mini">{@render face(it.card, it.card.name)}</div>
                 <div class="kinds">
                   <b>{it.card.name}</b>
                   {#each it.kinds as [k, have] (k)}
@@ -356,7 +356,7 @@
               {@const t = itemOf(n)}
               <div class="trig">
                 <span class="pos">{i === 0 ? m.choice_resolves_first() : i === tseq.length - 1 ? m.choice_resolves_last() : `${i + 1}`}</span>
-                <div class="mini small" role="img" use:zoomable={t?.card ?? null}>
+                <div class="mini small">
                   {@render face(t?.card ?? null, '')}
                 </div>
                 <div class="ttext"><b>{t?.card.name}</b><br /><SymbolText text={t?.text ?? ''} /></div>
@@ -371,7 +371,7 @@
           {#if frame.cards.length}
             <div class="about">
               {#each frame.cards as c (c.id)}
-                <div class="mini" role="img" use:zoomable={c}>{@render face(c, c.name)}</div>
+                <div class="mini">{@render face(c, c.name)}</div>
               {/each}
             </div>
           {/if}
@@ -496,11 +496,6 @@
   .tile.full {
     opacity: 0.45;
   }
-  .tile img {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
   .mark {
     position: absolute;
     top: 6px;
@@ -513,12 +508,6 @@
     height: 28px;
     display: grid;
     place-items: center;
-  }
-  .noimg {
-    display: block;
-    padding: 8px;
-    font-size: 12px;
-    text-align: left;
   }
   .lane {
     display: flex;
@@ -554,11 +543,6 @@
     border-radius: 6px;
     overflow: hidden;
     flex: none;
-  }
-  .mini img,
-  .spell {
-    width: 100%;
-    display: block;
   }
   .mini.small {
     width: 52px;

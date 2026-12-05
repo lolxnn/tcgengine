@@ -204,16 +204,42 @@ a room you're in; the headline coverage numbers with a link to `/coverage`.
 
 ### 4.2 Decks (`/decks`, `/decks/[id]`)
 
-The library: your decks as tiles (name, format, commander or colors, card count, legal or what's wrong:
-the deck's stored check, 5.1, so the tiles need neither the catalogue nor the checker), the presets below them (read-only; "Copy" makes one yours), search, sort by updated or name. "New deck"
-creates one in its click handler and opens it. Import: paste a list or drop a file; it becomes a new deck
-and opens in the editor. Export: one deck as its text list; the whole library (decks and games) as one file,
-with its import, because "clear site data" empties IndexedDB and per-deck exports aren't a backup.
+**As built (2026-12-05).** The library (`routes/decks`) is a list, one row per deck (`DeckRow`): the art
+that stands for it (its commander's, else its first creature's), its name and commanders, format and
+colors, size, when it was edited, and a ⋯ menu (Open, Duplicate, Copy the list, Delete); the whole row
+opens it. One grid for all rows (subgrid), so the columns line up; on a phone the facts go under the name.
+Above it: search (a deck's name or a card in it), sort (last edited, name), **Import** and **New deck**.
+Import is a shortcut: a dialog takes a list (the name second, optional) and the new deck opens in the
+editor. The presets are listed below, read-only, with Copy.
 
-The editor is today's deck builder as a page, rebuilt from the kit: the gallery of the playable pool
-(search and filters), the list with counts, the curve and colors, basic lands, the commander chosen among
-the cards that can be one (903.3), the deck's text list in a side tab for those who prefer typing it,
-random decks. It saves as you edit (undo within the session, no versions).
+The editor (`routes/decks/[id]`, `components/decks/DeckEditor.svelte`) is a page that scrolls as one:
+- **Header:** the deck's art, its name edited in place, its format, the first problem found (or "No
+  problems found"), its size, "Saved". The **Import / Export** menu: Edit as text (the list in a dialog,
+  for those who prefer typing it), Copy the list, Download as text, Duplicate, Remove every card, Delete;
+  a preset's: Make a copy, Copy the list, Download.
+- **The add bar** (sticky): a search that shows only what matches, never the whole pool (whole name first,
+  then names starting with the words typed; "4x bolt" adds four), filtered to the commanders' colors for
+  the main deck (903.5c); **Main / Sideboard** says where a card goes. Then the view: **Stacks** (the
+  default; a column per group, the cards overlapping to their title bars, Endstep's look), **Grid**, or
+  **List** (rows with −/+, flowing into as many columns as fit); grouped by **mana value** (the default:
+  lands, 0 … 4, 5+), **type**, **color** or **none**; a card-size slider. Kept per browser. Under 640 px
+  Stacks shows as Grid.
+- **The counts line:** creatures, spells, lands, the colored symbols; "Fill with basics" fills to 60 (100)
+  in proportion to them.
+- **The commanders** above the deck, in their slots. An empty slot offers the cards of the deck that can
+  be one (903.3); a second slot appears only beside a commander with a partner ability, offering the
+  cards that pair with it (702.124h–m: partner, the same partner—[text], partner with the other's name,
+  choose a Background, Doctor's companion; `deckview.canPair`).
+- **A card:** hover for its preview (a long press on a touch screen); on a mouse, − and + over it and a
+  right click takes one out; a click (a tap) opens its sheet: the card large, −/count/+, To sideboard (or
+  main deck), Commander, Remove. Copies show as a count at its title bar. Limits: 4 (1 with a commander),
+  basics any number; exceptions are the engine's check.
+- **The sideboard** comes last, apart. It saves as you edit (half a second after the last change, and on
+  leaving).
+
+The problems shown (`deckview.deckProblems`): the size (100 with a commander, 60 or more without),
+cards not playable here, cards outside the commanders' colors, commanders that can't be together. The
+engine's own check runs when a game starts. The piece still to come is the checker below.
 
 **The deck checker** is a second, small wasm, `tcg_deck.wasm`, built from the engine's own deck rules: it
 parses a list, checks it for its format and makes random decks. One implementation of those rules, used
@@ -272,6 +298,7 @@ interface Deck {
   format: 'constructed' | 'commander';
   commanders: string[];  // card names, also counted in `cards` (a rule kept in lib/store/ only)
   cards: [name: string, count: number][];
+  sideboard?: [name: string, count: number][];  // (2026-12-05) absent when empty; not sent to the engine
   created: number;
   updated: number;
   deleted?: number;      // a soft delete: only { id, updated, deleted } is kept, so a sync can't bring it back
@@ -282,7 +309,9 @@ interface Deck {
 ```
 
 The text list stays the format for import, export and the engine (`Commander: Name`, a `Commander`
-heading, `4 Shock` lines), read and written by the checker. Presets are decks in the code, never stored;
+heading, `4 Shock` or `4x Shock` lines), read and written by the checker. A `Sideboard` heading starts
+the sideboard (blank lines don't end it; another heading does), as does an `SB: 4 Shock` line; export
+writes it last, under its heading. The engine gets the main deck and commanders only (`textOf`). Presets are decks in the code, never stored;
 the user's are in IndexedDB.
 
 ### 5.2 Games
@@ -449,7 +478,13 @@ popovers, dialogs, toasts) and motion (durations and easings, all scaled by the 
 
 Built in phase 2 (2026-11-26): the tokens, Button, IconButton, Checkbox (with its toggle form), Select,
 TextInput (with its search form), NumberInput, TextArea, Field, Dialog, Panel, Toast; in phase 3: Page,
-ListRow, EmptyState. The others come with the screens that need them. With the table (§6.3,
+ListRow, EmptyState. The others come with the screens that need them. With the decks (2026-12-05):
+**CardImage**, the only place a card is drawn (the board's `Card.svelte`, the choices, the sheets, the
+previews and the deck screens all use it): the image, or the face drawn (name, type line, rules text with
+symbols, sized by the card) where there's none or it fails; children laid over it; and its own large
+preview (`kit/preview.ts`: the app provides `lib/zoom`'s once, in the root layout, which also mounts
+`CardPreview`, so a card previews on any page; `preview={false}` where something else does). CardStack,
+SegmentedControl, Menu (popover, anchored), SearchBox (a combobox whose results float under the field). With the table (§6.3,
 2026-11-26): ManaSymbol, ManaCost and ManaPool (the SVGs in `static/icons/mana`; a symbol without a
 file, {C} or {E}, is drawn as its letters), Icon, Avatar, ZoneButton, Splitter. The palette is neutral
 grays with one blue accent (what you can do now), yellow for a choice, red for a target or an attack.

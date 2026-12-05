@@ -4,7 +4,7 @@
   // with it; a card with a single choice is chosen by clicking it.
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import { game } from '../lib/game.svelte';
-  import { zoomable } from '../lib/zoom';
+  import CardImage from '#lib/kit/CardImage.svelte';
   import type { Option, PickCard } from '../lib/types';
 
   let { cards, options }: { cards: PickCard[]; options: Option[] } = $props();
@@ -20,9 +20,8 @@
   {#each cards as c (c.id)}
     {@const opts = byCard.get(c.id) ?? []}
     <div class="pc">
-      <button class="img" class:one={opts.length === 1} onclick={() => pick(c)} use:zoomable={c}
-        title={opts.length === 1 ? opts[0].label : c.name}>
-        {#if c.img}<img src={c.img} alt={c.name} draggable="false" />{:else}<span class="noimg"><b>{c.name}</b><br />{c.types}</span>{/if}
+      <button class="img" class:one={opts.length === 1} onclick={() => pick(c)} title={opts.length === 1 ? opts[0].label : c.name}>
+        <CardImage id={c.id} img={c.img} name={c.name} types={c.types} text={c.text} />
       </button>
       {#if opts.length > 1}
         {#each opts as o (o.i)}<button class="act" onclick={() => game.respond(o.i)}><SymbolText text={o.label} /></button>{/each}
@@ -64,17 +63,6 @@
   .img.one:hover {
     transform: translateY(-2px);
     box-shadow: 0 0 0 2px var(--pick);
-  }
-  .img img {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .noimg {
-    display: block;
-    padding: 6px;
-    font-size: 11px;
-    text-align: left;
   }
   .act {
     font-size: 11px;

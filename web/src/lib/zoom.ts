@@ -3,6 +3,7 @@
 // down (a long press), leaning toward the finger as it moves over the card, until the finger lifts.
 // A tap is still a tap (the card sheet, or the action): the press becomes a preview only if the
 // finger stays put for HOLD ms, and then the tap that would follow is swallowed.
+// The kit's cards get it by themselves (kit/preview.ts; the root layout provides it).
 import { ui } from './ui.svelte';
 
 export interface ZoomCard {
@@ -13,7 +14,7 @@ export interface ZoomCard {
   text: string;
 }
 
-/** The preview's width (Overlays.svelte's `.zoom`: 18rem) and its margin, for the fallback. */
+/** The preview's width (CardPreview.svelte's `.zoom`: 18rem) and its margin, for the fallback. */
 const PREVIEW = 18 * 16 + 2 * 8;
 /** How long a finger rests on a card before it shows (ms), and how far it may drift meanwhile (px). */
 const HOLD = 380;
@@ -34,7 +35,7 @@ function side(el: HTMLElement): { left: boolean; top: number; x?: number } {
 
 /** What the side preview is anchored to (web.md §6.4): the dialog the card is in, so the preview
  * sits beside the dialog rather than over it, else the card itself. CSS places it and flips it to
- * the side with room (Overlays.svelte); `side()` is the fallback where anchor positioning isn't. */
+ * the side with room (CardPreview.svelte); `side()` is the fallback where anchor positioning isn't. */
 let anchored: HTMLElement | null = null;
 function anchor(el: HTMLElement | null): void {
   anchored?.style.removeProperty('anchor-name');

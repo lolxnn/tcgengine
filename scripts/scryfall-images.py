@@ -6,6 +6,9 @@ Writes cards/images.tsv: oracle_id <TAB> name <TAB> image URL (image_uris.normal
 https://cards.scryfall.io/normal/front/b/3/<scryfall id>.jpg?<timestamp>). Rows already there are
 kept (an imported set's cards show that set's printing). Card data and images (c) Wizards of the
 Coast, served by Scryfall (https://scryfall.com).
+
+--check: write nothing and read no bulk file; list the cards with no row and exit 1 if there are any
+(the gate runs it: a card without one shows as a drawn face in the simulator).
 """
 import glob, os, re, sys
 
@@ -34,6 +37,13 @@ for f in sorted(glob.glob(os.path.join(root, 'cards/oracle/*.card'))):
     n = re.search(r'^\(card "((?:[^"\\]|\\.)*)"', t, re.M)
     if m and n and m.group(1) not in rows:
         wanted.setdefault(m.group(1), n.group(1))
+
+if '--check' in sys.argv[1:]:
+    for oid, name in sorted(wanted.items(), key=lambda r: r[1]):
+        print(f'no image: {name} ({oid})')
+    if wanted:
+        print(f'{len(wanted)} cards without an image in cards/images.tsv: run scripts/scryfall-images.py', file=sys.stderr)
+    sys.exit(1 if wanted else 0)
 
 for c in scryfall_bulk.records('oracle_cards'):
     oid = c.get('oracle_id') or (c.get('card_faces') or [{}])[0].get('oracle_id')

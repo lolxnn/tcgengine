@@ -11,11 +11,11 @@
   import type { Obj, Pending, Player, State } from '../../../lib/types';
 
   const IMG = (id: string) => `https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`;
-  // Lands have no image here: the card's drawn face (names only), as a card without one shows.
+  // Their images (cards/images.tsv), as the game shows them. (A card without one is drawn: kit/CardImage.)
   const LANDS: [string, string][] = [
-    ['Forest', ''],
-    ['Mountain', ''],
-    ['Island', ''],
+    ['Forest', 'f6302ae7-0947-4a8d-ace4-5e6741aea9ba'],
+    ['Mountain', '65d51676-2399-4db9-8c31-c8063be7b94a'],
+    ['Island', 'b29cf026-521f-4345-a885-da27f7981759'],
   ];
   const CREATURES: [string, string, number, number][] = [
     ['Colossal Dreadmaw', 'bee08d2f-e875-473c-adc6-8dc286792ab5', 6, 6],
@@ -65,8 +65,8 @@
   const players: Player[] = [];
   for (let s = 0; s < seats; s++) {
     for (let i = 0; i < lands; i++) {
-      const [name] = LANDS[(s + i) % LANDS.length];
-      battlefield.push(obj(s, name, '', 'Basic Land', undefined, i % 3 === 0));
+      const [name, id] = LANDS[(s + i) % LANDS.length];
+      battlefield.push(obj(s, name, IMG(id), 'Basic Land', undefined, i % 3 === 0));
     }
     for (let i = 0; i < perms; i++) {
       const [name, id, p, t] = CREATURES[(s * 3 + i) % CREATURES.length];

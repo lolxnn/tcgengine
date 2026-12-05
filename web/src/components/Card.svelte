@@ -1,14 +1,14 @@
 <script lang="ts">
-  // One card: its image (or text), status badges, and the glow of what can be done with it.
+  // One card on the board: its picture (kit/CardImage: the image, or its face drawn), status badges
+  // over it, and the glow of what can be done with it.
+  import CardImage from '#lib/kit/CardImage.svelte';
   import Icon from '#lib/kit/Icon.svelte';
-  import SymbolText from '#lib/kit/SymbolText.svelte';
   import { declare } from '../lib/declare.svelte';
   import { selection, tableChoice } from '../lib/select.svelte';
   import { dropOptions, press } from '../lib/drag';
   import { game } from '../lib/game.svelte';
   import { settings, reducedMotion } from '../lib/settings.svelte';
   import { ui } from '../lib/ui.svelte';
-  import { zoomable } from '../lib/zoom';
   import type { Obj } from '../lib/types';
 
   let {
@@ -137,7 +137,6 @@
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div
     class={cls}
-    use:zoomable={o}
     data-id={o.id}
     data-key={o.key}
     role="button"
@@ -148,17 +147,9 @@
     onmouseleave={leave}
     oncontextmenu={inspect}
   >
-    {#if o.img}
-      <img bind:this={img} draggable="false" loading="lazy" src={o.img} alt={o.name} />
-    {:else}
-      <!-- No art (a token Scryfall has no single picture of): its face, drawn, its name where the
-           art would be. Everything in it is sized by the card (readable at any size). -->
-      <div class="face">
-        <span class="art"><b class="fn">{o.name}</b></span>
-        <span class="ft">{o.token ? 'Token' : ''} {o.types}</span>
-        {#if o.text}<span class="fx"><SymbolText text={o.text} /></span>{/if}
-      </div>
-    {/if}
+    <!-- Its picture (kit): the image, or its face drawn when there's none; its preview, by its id
+         (what the game knows of this object shows with it). -->
+    <CardImage id={o.id} img={o.img} name={o.name} types={o.types} text={o.text} token={o.token} bind:imgEl={img} />
     {#if counters.length}
       <span class="ctrs">
         {#each counters as [k, n] (k)}
@@ -324,59 +315,6 @@
     font-weight: 700;
     line-height: 1.45;
     pointer-events: none;
-  }
-  /* A container: its text is sized by the card's width (cqi), whatever the card's size on the
-     table; too small to read, the type line and rules text go and the name stays. */
-  .face {
-    container-type: inline-size;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 4%;
-    padding: 6%;
-    border-radius: 4.8% / 3.45%;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-2);
-    color: var(--text);
-    overflow: hidden;
-  }
-  .art {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    place-items: center;
-    padding: 4%;
-    border-radius: 3px;
-    background: var(--surface-0);
-    text-align: center;
-  }
-  .fn {
-    font-size: max(9px, 15cqi);
-    font-weight: 700;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-  }
-  .ft,
-  .fx {
-    font-size: max(8px, 8.5cqi);
-  }
-  @container (inline-size < 5rem) {
-    .ft,
-    .fx {
-      display: none;
-    }
-  }
-  .ft {
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .fx {
-    line-height: 1.25;
-    max-height: 30%;
-    overflow: hidden;
   }
   .lbl {
     position: absolute;

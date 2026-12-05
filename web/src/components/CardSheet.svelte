@@ -8,7 +8,7 @@
   import { cardInfo, findObj } from '../lib/cardinfo';
   import { game } from '../lib/game.svelte';
   import { ui } from '../lib/ui.svelte';
-  import { zoomable } from '../lib/zoom';
+  import CardImage from '#lib/kit/CardImage.svelte';
 
   const o = $derived(game.state && ui.sheetCard ? findObj(game.state, ui.sheetCard) : undefined);
   const opts = $derived(ui.sheetCard ? (game.byObj[ui.sheetCard] ?? []) : []);
@@ -29,8 +29,8 @@
   <Dialog title={ui.sheetCards.title} size="s" onclose={close}>
     <div class="grid">
       {#each ui.sheetCards.cards as c (c.key)}
-        <button class="thumb" use:zoomable={c} onclick={() => { const list = ui.sheetCards; ui.sheetCard = c.id; ui.sheetCards = list; }}>
-          {#if c.img}<img src={c.img} alt={c.name} loading="lazy" />{:else}<span>{c.name}</span>{/if}
+        <button class="thumb" onclick={() => { const list = ui.sheetCards; ui.sheetCard = c.id; ui.sheetCards = list; }}>
+          <CardImage id={c.id} img={c.img} name={c.name ?? ''} types={c.types} text={c.text} token={c.token} />
         </button>
       {:else}
         <p class="hint">{m.sheet_empty()}</p>
@@ -40,7 +40,7 @@
 {:else if o}
   <Dialog title={o.name ?? m.sheet_hidden_card()} size="s" onclose={close}>
     <div class="card-up">
-      {#if o.img}<img src={o.img} alt={o.name} />{:else}<pre><SymbolText text={o.text} /></pre>{/if}
+      <div class="up"><CardImage img={o.img} name={o.name ?? m.sheet_hidden_card()} types={o.types} text={o.text} token={o.token} preview={false} /></div>
     </div>
     {#if info.length}
       <div class="info">
@@ -65,15 +65,9 @@
     display: flex;
     justify-content: center;
   }
-  .card-up img {
-    width: min(300px, 76vw);
-    max-height: 42dvh;
-    object-fit: contain;
-    border-radius: 12px;
-  }
-  .card-up pre {
-    white-space: pre-wrap;
-    font: 13px/1.4 system-ui, sans-serif;
+  /* As wide as fits both 300px and 42% of the window's height (the card's proportions). */
+  .up {
+    inline-size: min(300px, 76vw, calc(42dvh * 63 / 88));
   }
   .info {
     display: flex;
@@ -135,11 +129,6 @@
     border: none;
     background: none;
     aspect-ratio: 63 / 88;
-  }
-  .thumb img {
-    width: 100%;
-    height: 100%;
-    border-radius: 7px;
   }
   .back {
     margin-top: 10px;

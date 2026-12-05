@@ -1,498 +1,537 @@
 <script lang="ts">
-  // The deck editor (docs/architectures/web.md §4.2): the playable pool as a gallery (search,
-  // colors, type, mana value, sort), the deck beside it as a list by type with its curve and colors,
-  // or as its text list for typing; basic lands filled in proportion; the commander chosen among its
-  // cards that can be one (903.3). It edits `deck` in place and calls `onchange`; the page saves.
-  // A narrow editor (its own width: a container) shows the gallery and the deck as tabs.
+  // The deck editor (docs/architectures/web.md §4.2): the deck is the screen. Cards come in through
+  // the add bar ("4 Lightning Bolt": only what's searched shows, never the whole pool), into the main
+  // deck or the sideboard; the commanders sit above the rest. The deck shows as stacks, a grid or a
+  // list, grouped by mana value, type or color, at the card size chosen. A card opens its sheet (its
+  // count, sideboard, commander); on a mouse, its quick buttons show over it, and a right click takes
+  // one out. It edits `deck` in place and calls `onchange`; the page saves.
+  import CardImage from '#lib/kit/CardImage.svelte';
+  import CardStack from '#lib/kit/CardStack.svelte';
   import Button from '#lib/kit/Button.svelte';
+  import Dialog from '#lib/kit/Dialog.svelte';
   import ManaCost from '#lib/kit/ManaCost.svelte';
   import ManaSymbol from '#lib/kit/ManaSymbol.svelte';
+  import Menu from '#lib/kit/Menu.svelte';
+  import SearchBox from '#lib/kit/SearchBox.svelte';
+  import SegmentedControl from '#lib/kit/SegmentedControl.svelte';
   import Select from '#lib/kit/Select.svelte';
-  import TextArea from '#lib/kit/TextArea.svelte';
-  import TextInput from '#lib/kit/TextInput.svelte';
-  import { deckSize } from '../../lib/decks.svelte';
+  import { BASICS, BASIC_NAMES, canPair, deckStats, groupCards, parseAdd, partnerAbilities, poolIndex, searchPool, type Entry, type GroupBy } from '../../lib/deckview';
   import { game } from '../../lib/game.svelte';
-  import { cardsOf, textOf } from '../../lib/store/library.svelte';
   import type { Deck } from '../../lib/store/types';
+  import { preview } from '#lib/kit/preview.ts';
   import { ui } from '../../lib/ui.svelte';
-  import { zoomable } from '../../lib/zoom';
   import type { PoolCard } from '../../lib/types';
 
   let { deck = $bindable(), readonly = false, onchange }: { deck: Deck; readonly?: boolean; onchange?: () => void } = $props();
 
-  const BASICS: Record<string, string> = { W: 'Plains', U: 'Island', B: 'Swamp', R: 'Mountain', G: 'Forest' };
-  const BASIC_NAMES = new Set(Object.values(BASICS));
-  const TYPES = ['Creature', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Planeswalker', 'Battle', 'Land'];
+  type Board = 'main' | 'side';
+  type Layout = 'stacks' | 'grid' | 'list';
 
+  // The view is the player's, kept across decks and visits.
+  const saved = (k: string, d: string) => (typeof localStorage !== 'undefined' && localStorage.getItem(`deck-view-${k}`)) || d;
+  let layout = $state<Layout>(saved('layout', 'stacks') as Layout);
+  let group = $state<GroupBy>(saved('group', 'mv') as GroupBy);
+  let cardW = $state(Number(saved('size', '9')));
+  $effect(() => {
+    try {
+      localStorage.setItem('deck-view-layout', layout);
+      localStorage.setItem('deck-view-group', group);
+      localStorage.setItem('deck-view-size', String(cardW));
+    } catch {
+      // Private mode: the view isn't kept.
+    }
+  });
+
+  let to = $state<Board>('main');
   let query = $state('');
-  let colors = $state<Set<string>>(new Set());
-  let type = $state('');
-  let mvMax = $state(16);
-  let sort = $state<'mv' | 'name' | 'color'>('mv');
-  let limit = $state(120);
-  /** A narrow editor: one pane at a time. */
-  let tab = $state<'cards' | 'deck'>('cards');
-  /** The deck as a list by type, or as its text. */
-  let view = $state<'list' | 'text'>('list');
-  let text = $state('');
+  /** The editor's width: stacks need room, a narrow one shows the grid instead. */
+  let width = $state(1000);
+  const narrow = $derived(width < 640);
+  const shown = $derived<Layout>(layout === 'stacks' && narrow ? 'grid' : layout);
 
-  const cards = $derived(new Map(deck.cards));
-  const leaders = $derived(deck.commanders.filter((c) => cards.get(c)));
-  const size = $derived(leaders.length ? 100 : 60);
-  const byName = $derived(new Map(game.pool.map((c) => [c.name, c])));
+  const byName = $derived(poolIndex(game.pool));
+  const main = $derived(new Map(deck.cards));
+  const side = $derived(new Map(deck.sideboard ?? []));
+  const leaders = $derived(deck.commanders.filter((c) => main.get(c)));
   const identity = $derived(leaders.length ? new Set(leaders.flatMap((c) => [...(byName.get(c)?.identity ?? '')])) : null);
+  // The commanders show in their slots, not again in the groups.
+  const rest = $derived<[string, number][]>(deck.cards.map(([n, k]): [string, number] => [n, leaders.includes(n) ? k - 1 : k]));
+  const groups = $derived(groupCards(rest, byName, group));
+  const sideEntries = $derived(groupCards(deck.sideboard ?? [], byName, 'none')[0]?.entries ?? []);
+  const stats = $derived(deckStats(deck.cards, byName));
+  const total = $derived(deck.cards.reduce((a, [, n]) => a + n, 0));
+  const sideTotal = $derived((deck.sideboard ?? []).reduce((a, [, n]) => a + n, 0));
+  // The empty slot: with no commander, any card of the deck that can be one (903.3); with one, the
+  // second slot only if its partner ability allows one, offering the cards that pair with it (702.124).
+  const first = $derived(leaders.length === 1 ? byName.get(leaders[0]) : undefined);
+  const pairable = $derived(!!first && partnerAbilities(first).length > 0);
+  const inDeck = $derived(deck.cards.map(([n]) => byName.get(n)).filter((c): c is PoolCard => !!c && !leaders.includes(c.name)));
+  const eligible = $derived(leaders.length === 0 ? inDeck.filter((c) => c.commander) : first ? inDeck.filter((c) => canPair(first, c)) : []);
+  /** It can be made a commander: by itself, or beside the one there is. */
+  const leadable = (c: PoolCard | undefined) => !!c && (c.commander || (!!first && canPair(first, c)));
 
-  const pool = $derived.by(() => {
-    const q = query.trim().toLowerCase();
-    const list = game.pool.filter((c) => {
-      if (q && !`${c.name} ${c.types} ${c.subtypes} ${c.text}`.toLowerCase().includes(q)) return false;
-      if (colors.size && ![...(c.colors || 'C')].some((x) => colors.has(x))) return false;
-      if (type && !c.types.includes(type)) return false;
-      if (c.mv > mvMax) return false;
-      // 903.5c: within the commanders' color identity.
-      if (identity !== null && [...c.identity].some((x) => !identity.has(x))) return false;
-      return true;
-    });
-    const order = 'WUBRG';
-    const key = (c: PoolCard) =>
-      sort === 'name' ? c.name : sort === 'color' ? `${c.colors.length ? order.indexOf(c.colors[0]) : 9}${c.mv}${c.name}` : `${String(c.mv).padStart(2, '0')}${c.name}`;
-    return list.sort((a, b) => Number(a.land) - Number(b.land) || key(a).localeCompare(key(b)));
-  });
+  const add = $derived(parseAdd(query));
+  // Outside the commanders' colors, a card can't go in the main deck (903.5c); the sideboard takes any.
+  const found = $derived(
+    searchPool(game.pool, add.q, 60)
+      .filter((c) => to === 'side' || identity === null || [...c.identity].every((x) => identity.has(x)))
+      .slice(0, 40),
+  );
 
-  const total = $derived(deckSize(cards));
-  const entries = $derived(deck.cards.filter(([, n]) => n > 0));
-  const groups = $derived.by(() => {
-    const g: Record<string, [string, number][]> = {};
-    for (const [n, k] of entries) {
-      const c = byName.get(n);
-      const t = c ? (TYPES.find((x) => c.types.includes(x)) ?? 'Other') : BASIC_NAMES.has(n) ? 'Land' : 'Unknown';
-      (g[t] ||= []).push([n, k]);
-    }
-    return TYPES.concat(['Other', 'Unknown'])
-      .filter((t) => g[t])
-      .map((t) => ({ t, list: g[t].sort((a, b) => (byName.get(a[0])?.mv ?? 0) - (byName.get(b[0])?.mv ?? 0) || a[0].localeCompare(b[0])), n: g[t].reduce((a, [, k]) => a + k, 0) }));
-  });
-  const curve = $derived.by(() => {
-    const c = Array(8).fill(0) as number[];
-    for (const [n, k] of entries) {
-      const card = byName.get(n);
-      if (card && !card.land) c[Math.min(7, card.mv)] += k;
-    }
-    return c;
-  });
-  const colorCount = $derived.by(() => {
-    const out: Record<string, number> = { W: 0, U: 0, B: 0, R: 0, G: 0 };
-    for (const [n, k] of entries) {
-      const card = byName.get(n);
-      if (card && !card.land) for (const x of card.cost.matchAll(/\{([WUBRG])\}/g)) out[x[1]] += k;
-    }
-    return out;
-  });
-  const lands = $derived(entries.reduce((a, [n, k]) => a + ((byName.get(n)?.land ?? BASIC_NAMES.has(n)) ? k : 0), 0));
-  const unknown = $derived(game.pool.length ? entries.filter(([n]) => !byName.has(n) && !BASIC_NAMES.has(n)).map(([n]) => n) : []);
+  const limitOf = (n: string) => (BASIC_NAMES.has(n) ? 99 : leaders.length ? 1 : 4);
 
-  function setCards(m: Map<string, number>, commanders = deck.commanders) {
-    deck.cards = [...m].filter(([, n]) => n > 0);
-    deck.commanders = commanders.filter((c) => m.get(c));
+  function setBoard(b: Board, m: Map<string, number>) {
+    const list = [...m].filter(([, n]) => n > 0);
+    if (b === 'main') {
+      deck.cards = list;
+      deck.commanders = deck.commanders.filter((c) => m.get(c));
+      deck.format = deck.commanders.length ? 'commander' : 'constructed';
+    } else if (list.length) deck.sideboard = list;
+    else delete deck.sideboard;
+    onchange?.();
+  }
+  function change(name: string, d: number, b: Board = 'main') {
+    if (readonly) return;
+    const m = new Map(b === 'main' ? main : side);
+    const now = m.get(name) ?? 0;
+    // A commander stays in the deck while it's the commander.
+    const floor = b === 'main' && leaders.includes(name) ? 1 : 0;
+    m.set(name, Math.max(floor, Math.min(b === 'main' ? limitOf(name) : 99, now + d)));
+    setBoard(b, m);
+  }
+  function move(name: string, from: Board) {
+    if (readonly) return;
+    change(name, -1, from);
+    change(name, 1, from === 'main' ? 'side' : 'main');
+  }
+  function removeAll(name: string, b: Board) {
+    if (readonly) return;
+    if (b === 'main' && leaders.includes(name)) lead(name);
+    const m = new Map(b === 'main' ? new Map(deck.cards) : side);
+    m.delete(name);
+    setBoard(b, m);
+  }
+  // 903.3: one commander, or two whose partner abilities allow it (702.124): a card that pairs with
+  // the commander joins it; any other takes its place.
+  function lead(name: string) {
+    if (readonly) return;
+    const c = byName.get(name);
+    deck.commanders = leaders.includes(name) ? leaders.filter((x) => x !== name) : first && c && canPair(first, c) ? [first.name, name] : [name];
+    if (!main.get(name)) deck.cards = [...deck.cards, [name, 1]];
     deck.format = deck.commanders.length ? 'commander' : 'constructed';
     onchange?.();
   }
-  function add(n: string, d = 1) {
-    if (readonly) return;
-    const m = new Map(cards);
-    const max = BASIC_NAMES.has(n) ? 99 : leaders.length ? 1 : 4;
-    m.set(n, Math.max(0, Math.min(max, (m.get(n) ?? 0) + d)));
-    setCards(m);
+  function picked(c: PoolCard) {
+    change(c.name, add.n, to);
+    query = '';
   }
-  // ♛ makes a card the commander (of a deck of 100), or a second one (partners), or takes it back.
-  function lead(n: string) {
-    if (readonly) return;
-    setCards(cards, leaders.includes(n) ? leaders.filter((c) => c !== n) : [...leaders, n].slice(-2));
-  }
-  // Fill to 60 (Commander: 100) with basic lands in proportion to the colored mana symbols.
+  // Fill to 60 (Commander: 100) with basic lands, in proportion to the colored mana symbols.
   function fillBasics() {
-    const m = new Map(cards);
+    const m = new Map(main);
     for (const b of BASIC_NAMES) m.delete(b);
-    const missing = size - deckSize(m);
-    if (missing <= 0) return setCards(m);
-    const sum = Object.values(colorCount).reduce((a, b) => a + b, 0);
+    const missing = (leaders.length ? 100 : 60) - [...m.values()].reduce((a, b) => a + b, 0);
+    const sum = Object.values(stats.pips).reduce((a, b) => a + b, 0);
+    if (missing <= 0) return setBoard('main', m);
     if (!sum) return game.showError('No colored mana symbols: add some spells first.');
-    const shares = Object.entries(colorCount)
+    const shares = Object.entries(stats.pips)
       .filter(([, v]) => v > 0)
       .map(([c, v]) => ({ c, n: Math.floor((v / sum) * missing), r: (v / sum) * missing }));
     let left = missing - shares.reduce((a, s) => a + s.n, 0);
     for (const s of [...shares].sort((a, b) => b.r - b.n - (a.r - a.n))) if (left-- > 0) s.n++;
     for (const s of shares) if (s.n) m.set(BASICS[s.c], s.n);
-    setCards(m);
+    setBoard('main', m);
   }
-  function toggleColor(c: string) {
-    const s = new Set(colors);
-    s.has(c) ? s.delete(c) : s.add(c);
-    colors = s;
-  }
-  // The text view: the list as text; typed changes apply when it loses focus.
-  function showText() {
-    text = textOf(deck);
-    view = 'text';
-  }
-  function applyText() {
-    if (readonly || text === textOf(deck)) return;
-    const parsed = cardsOf(text);
-    deck.cards = parsed.cards;
-    deck.commanders = parsed.commanders;
-    deck.format = parsed.format;
-    onchange?.();
-  }
+
+  /** The card whose sheet is open. */
+  let sheet = $state<{ name: string; board: Board } | null>(null);
+  const sheetCard = $derived(sheet ? byName.get(sheet.name) : undefined);
+  const sheetCount = $derived(sheet ? ((sheet.board === 'main' ? main : side).get(sheet.name) ?? 0) : 0);
+  $effect(() => {
+    if (sheet && !sheetCount) sheet = null;
+  });
+
+  const zc = (e: Pick<Entry, 'name' | 'card'>) => (e.card ? { id: e.name, name: e.name, img: e.card.img, text: e.card.text } : null);
+  const fine = $derived(!ui.touch && !ui.compact);
 </script>
 
-<div class="editor" class:readonly>
-  {#if !readonly}
-    <div class="filters">
-      <div class="q"><TextInput search placeholder="Search names, types, rules text…" aria-label="Search the card pool" bind:value={query} /></div>
-      <div class="colors" role="group" aria-label="Colors">
-        {#each ['W', 'U', 'B', 'R', 'G', 'C'] as c (c)}
-          <button type="button" class="pip" class:on={colors.has(c)} aria-pressed={colors.has(c)} onclick={() => toggleColor(c)} title={c === 'C' ? 'Colorless' : c}><ManaSymbol sym={c} size="1.125rem" /></button>
-        {/each}
-      </div>
-      <Select bind:value={type} aria-label="Type" options={[['', 'All types'], ...TYPES.map((t): [string, string] => [t, t])]} />
-      <Select bind:value={sort} aria-label="Sort" options={[['mv', 'By mana value'], ['color', 'By color'], ['name', 'By name']]} />
-      <label class="mv">MV ≤ <input type="number" min="0" max="16" bind:value={mvMax} /></label>
-    </div>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" aria-selected={tab === 'cards'} class:on={tab === 'cards'} onclick={() => (tab = 'cards')}>Cards · {pool.length}</button>
-      <button type="button" role="tab" aria-selected={tab === 'deck'} class:on={tab === 'deck'} onclick={() => (tab = 'deck')}>Deck · {total}</button>
-    </div>
-  {/if}
-
-  <div class="body" data-tab={tab}>
-    {#if !readonly}
-      <div class="gallery">
-        <p class="hint">{pool.length} cards · {ui.touch || ui.compact ? 'tap to add; remove in the deck' : 'click to add, right-click to remove'}</p>
-        <div class="grid">
-          {#each pool.slice(0, limit) as c (c.name)}
-            {@const n = cards.get(c.name) ?? 0}
-            <button
-              type="button"
-              class="pc"
-              class:in={n > 0}
-              use:zoomable={{ id: c.name, name: c.name, img: c.img, text: c.text }}
-              onclick={() => add(c.name)}
-              oncontextmenu={(e) => {
-                e.preventDefault();
-                add(c.name, -1);
-              }}
-              aria-label="{c.name}{n ? `, ${n} in the deck` : ''}"
-            >
-              {#if c.img}<img loading="lazy" src={c.img} alt="" />{:else}<span class="noimg"><b>{c.name}</b><br />{c.types}</span>{/if}
-              {#if n}<span class="qty">{n}</span>{/if}
-            </button>
-          {/each}
-        </div>
-        {#if pool.length > limit}<div class="more"><Button onclick={() => (limit += 120)}>Show more · {pool.length - limit} left</Button></div>{/if}
+{#snippet card(e: Entry, b: Board)}
+  <div class="slot" class:fine>
+    <button
+      type="button"
+      class="hit"
+      aria-label="{e.name}, {e.count}{b === 'side' ? ' in the sideboard' : ''}"
+      onclick={() => (sheet = { name: e.name, board: b })}
+      oncontextmenu={(ev) => {
+        if (!fine || readonly) return;
+        ev.preventDefault();
+        change(e.name, -1, b);
+      }}
+    >
+      <CardImage img={e.card?.img} name={e.name} types={e.card?.types} text={e.card?.text}>
+        {#if e.count > 1}<span class="count" aria-hidden="true">{e.count}</span>{/if}
+      </CardImage>
+    </button>
+    {#if fine && !readonly}
+      <div class="quick">
+        <button type="button" aria-label="One less {e.name}" onclick={() => change(e.name, -1, b)}>−</button>
+        <button type="button" aria-label="One more {e.name}" onclick={() => change(e.name, 1, b)}>+</button>
       </div>
     {/if}
-
-    <aside class="deck">
-      <div class="stats">
-        <span class="big" class:ok={total === size} class:warn={total !== size}>{total}</span>
-        <span class="hint">/ {size}{leaders.length ? ` · ♛ ${leaders.join(' & ')}` : ''} · {lands} lands</span>
-        <span class="grow"></span>
-        {#each Object.entries(colorCount).filter(([, v]) => v) as [c, v] (c)}<ManaSymbol sym={c} /><span class="hint">{v}</span>{/each}
-      </div>
-      <div class="curve" title="Mana curve (spells)">
-        {#each curve as v, i (i)}
-          <div class="bar"><div class="fill" style:block-size="{(v / Math.max(1, ...curve)) * 100}%"></div><span>{v || ''}</span><small>{i === 7 ? '7+' : i}</small></div>
-        {/each}
-      </div>
-      {#if unknown.length}<p class="bad">Not in the pool: {unknown.join(', ')}</p>{/if}
-      <div class="views" role="tablist">
-        <button type="button" role="tab" aria-selected={view === 'list'} class:on={view === 'list'} onclick={() => (view = 'list')}>List</button>
-        <button type="button" role="tab" aria-selected={view === 'text'} class:on={view === 'text'} onclick={showText}>Text</button>
-      </div>
-      {#if view === 'text'}
-        <div class="text"><TextArea mono readonly={readonly} aria-label="The deck as text" bind:value={text} onblur={applyText} /></div>
-      {:else}
-        <div class="list">
-          {#each groups as g (g.t)}
-            <div class="gh">{g.t} <span class="hint">{g.n}</span></div>
-            {#each g.list as [n, k] (n)}
-              {@const c = byName.get(n)}
-              <div class="line">
-                {#if !readonly}<button type="button" class="pm" aria-label="One less {n}" onclick={() => add(n, -1)}>−</button>{/if}
-                <b class="k">{k}</b>
-                {#if !readonly}<button type="button" class="pm" aria-label="One more {n}" onclick={() => add(n, 1)}>+</button>{/if}
-                {#if !readonly && (c?.commander || leaders.includes(n))}
-                  <button type="button" class="pm crown" class:on={leaders.includes(n)} aria-pressed={leaders.includes(n)} onclick={() => lead(n)} title={leaders.includes(n) ? 'Not the commander' : 'Make it the commander'}>♛</button>
-                {:else if leaders.includes(n)}<span class="crown on">♛</span>{/if}
-                <span class="nm" class:bad={game.pool.length > 0 && !c && !BASIC_NAMES.has(n)} use:zoomable={c ? { id: c.name, name: c.name, img: c.img, text: c.text } : null}>{n}</span>
-                <span class="cost"><ManaCost cost={c?.cost ?? ''} /></span>
-              </div>
-            {/each}
-          {:else}
-            <p class="hint">Empty: add cards from the pool.</p>
-          {/each}
-        </div>
-      {/if}
-      {#if !readonly}
-        <div class="actions">
-          <Button size="s" onclick={fillBasics} title="Fill to {size} with basic lands, in proportion to the colored mana symbols">Fill with basics</Button>
-          <Button size="s" variant="quiet" onclick={() => setCards(new Map(), [])}>Clear</Button>
-        </div>
-      {/if}
-    </aside>
   </div>
+{/snippet}
+
+{#snippet line(e: Entry, b: Board)}
+  <div class="line">
+    {#if !readonly}<button type="button" class="pm" aria-label="One less {e.name}" onclick={() => change(e.name, -1, b)}>−</button>{/if}
+    <b class="k">{e.count}</b>
+    {#if !readonly}<button type="button" class="pm" aria-label="One more {e.name}" onclick={() => change(e.name, 1, b)}>+</button>{/if}
+    <button type="button" class="nm" class:bad={!e.card && !BASIC_NAMES.has(e.name)} onclick={() => (sheet = { name: e.name, board: b })} {@attach preview(zc(e))}>{e.name}</button>
+    <span class="cost"><ManaCost cost={e.card?.cost ?? ''} /></span>
+  </div>
+{/snippet}
+
+{#snippet section(label: string, count: number, entries: Entry[], b: Board)}
+  <section class="group">
+    <h3>{label} <span>{count}</span></h3>
+    {#if shown === 'stacks'}
+      <CardStack>{#each entries as e (e.name)}{@render card(e, b)}{/each}</CardStack>
+    {:else if shown === 'grid'}
+      <div class="grid">{#each entries as e (e.name)}{@render card(e, b)}{/each}</div>
+    {:else}
+      <div class="rows">{#each entries as e (e.name)}{@render line(e, b)}{/each}</div>
+    {/if}
+  </section>
+{/snippet}
+
+<div class="editor" bind:clientWidth={width} style:--card-w="{cardW}rem">
+  <div class="bar">
+    {#if !readonly}
+      <div class="add">
+        <SearchBox
+          bind:value={query}
+          items={found}
+          key={(c) => c.name}
+          onpick={picked}
+          label="Add a card"
+          placeholder={game.pool.length ? 'Add a card, e.g. 4 Lightning Bolt' : 'Loading the cards…'}
+          empty={game.pool.length ? 'No playable card by that name' : ''}
+        >
+          {#snippet row(c: PoolCard)}
+            {@const n = (to === 'main' ? main : side).get(c.name) ?? 0}
+            <div class="hitrow" {@attach preview({ id: c.name, name: c.name, img: c.img, text: c.text })}>
+              <span class="thumb"><CardImage img={c.img} name={c.name} preview={false} /></span>
+              <span class="what"><b>{add.n > 1 ? `${add.n} × ` : ''}{c.name}</b><small>{c.types}{c.subtypes ? ` — ${c.subtypes}` : ''}</small></span>
+              {#if n}<span class="have">{n} in</span>{/if}
+              <ManaCost cost={c.cost} />
+            </div>
+          {/snippet}
+        </SearchBox>
+      </div>
+      <SegmentedControl label="Add to" bind:value={to} options={[['main', 'Main'], ['side', 'Sideboard']]} />
+    {/if}
+    <span class="grow"></span>
+    <SegmentedControl label="Layout" size="s" bind:value={layout} options={[['stacks', 'Stacks'], ['grid', 'Grid'], ['list', 'List']]} />
+    <Select aria-label="Group by" bind:value={group} options={[['mv', 'By mana value'], ['type', 'By type'], ['color', 'By color'], ['none', 'No groups']]} />
+    {#if shown !== 'list'}<input class="size" type="range" min="5" max="12" step="0.5" aria-label="Card size" bind:value={cardW} />{/if}
+  </div>
+
+  <div class="stats">
+    <span><b>{stats.creatures}</b> creatures</span>
+    <span><b>{stats.spells}</b> spells</span>
+    <span><b>{stats.lands}</b> lands</span>
+    {#each Object.entries(stats.pips).filter(([, v]) => v) as [c, v] (c)}<span class="pip"><ManaSymbol sym={c} size="1rem" /><b>{v}</b></span>{/each}
+    <span class="grow"></span>
+    {#if !readonly}<Button size="s" variant="quiet" onclick={fillBasics} title="Fill to {leaders.length ? 100 : 60} with basic lands, in proportion to the colored mana symbols">Fill with basics</Button>{/if}
+  </div>
+
+  <div class="body">
+    <div class="leaders">
+      {#each leaders as c (c)}
+        {@const pc = byName.get(c)}
+        <div class="leader">
+          {@render card({ name: c, count: 1, card: pc }, 'main')}
+          <span class="role">Commander</span>
+        </div>
+      {/each}
+      {#if !readonly && (leaders.length === 0 || pairable)}
+        <div class="empty-slot">
+          <span class="role">{leaders.length ? 'Partner' : 'No commander'}</span>
+          {#if eligible.length}
+            <Menu label={leaders.length ? 'Add a partner' : 'Choose'} align="start" items={eligible.map((c) => ({ label: c.name, onselect: () => lead(c.name) }))} />
+          {:else}
+            <small>{leaders.length ? 'None in the deck pairs with it: add one' : 'A legendary creature from the deck: add one'}</small>
+          {/if}
+        </div>
+      {/if}
+    </div>
+
+    <div class="cards" class:columns={shown === 'stacks'} class:flow={shown === 'list'}>
+      {#each groups as g (g.key)}
+        {@render section(g.label, g.count, g.entries, 'main')}
+      {:else}
+        <p class="hint">{readonly ? 'No cards.' : 'Empty: search above to add cards.'}</p>
+      {/each}
+      {#if sideEntries.length || to === 'side'}
+        <div class="sideboard">
+          {@render section('Sideboard', sideTotal, sideEntries, 'side')}
+        </div>
+      {/if}
+    </div>
+  </div>
+  <p class="sr" aria-live="polite">{total} cards</p>
 </div>
 
+{#if sheet}
+  {@const s = sheet}
+  <Dialog title={s.name} size="s" onclose={() => (sheet = null)}>
+    <div class="sheet">
+      <div class="big"><CardImage img={sheetCard?.img} name={s.name} types={sheetCard?.types} text={sheetCard?.text} preview={false} /></div>
+      <div class="acts">
+        <p class="where">{s.board === 'main' ? (leaders.includes(s.name) ? 'Commander' : 'Main deck') : 'Sideboard'}</p>
+        {#if !readonly}
+          <div class="count">
+            <Button onclick={() => change(s.name, -1, s.board)} aria-label="One less">−</Button>
+            <b>{sheetCount}</b>
+            <Button onclick={() => change(s.name, 1, s.board)} aria-label="One more">+</Button>
+          </div>
+          {#if !(s.board === 'main' && leaders.includes(s.name))}
+            <Button wide onclick={() => (move(s.name, s.board), (sheet = null))}>{s.board === 'main' ? 'To sideboard' : 'To main deck'}</Button>
+          {/if}
+          {#if s.board === 'main' && (leadable(sheetCard) || leaders.includes(s.name))}
+            <Button wide onclick={() => lead(s.name)}>{leaders.includes(s.name) ? 'Not commander' : 'Commander'}</Button>
+          {/if}
+          <Button wide variant="danger" onclick={() => (removeAll(s.name, s.board), (sheet = null))}>Remove{sheetCount > 1 ? ` all ${sheetCount}` : ''}</Button>
+        {:else}
+          <p><b>{sheetCount}</b> in the deck</p>
+        {/if}
+      </div>
+    </div>
+  </Dialog>
+{/if}
+
 <style>
-  /* It fills what its page gives it; a container (`editor`): narrow, one pane at a time. */
+  /* The editor fills its page's width; the page scrolls. Cards are --card-w wide (the size slider). */
   .editor {
-    container: editor / inline-size;
-    block-size: 100%;
-    min-block-size: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--sp-2);
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-2);
-  }
-  .q {
-    flex: 1 1 16rem;
+    gap: var(--sp-3);
     min-inline-size: 0;
   }
-  .colors {
+  .bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
     display: flex;
-    gap: 2px;
-  }
-  .pip {
-    display: grid;
-    place-items: center;
-    block-size: var(--control-h);
-    aspect-ratio: 1;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: var(--radius-s);
-    background: none;
-    opacity: 0.45;
-    cursor: pointer;
-  }
-  .pip.on {
-    opacity: 1;
-    border-color: var(--pick);
-  }
-  .mv {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-1);
-    color: var(--text-muted);
-    font-size: var(--fs-s);
-  }
-  .mv input {
-    inline-size: 4ch;
-    min-block-size: var(--control-h);
-  }
-  .tabs,
-  .views {
-    display: flex;
-    gap: var(--sp-1);
-  }
-  .tabs {
-    display: none;
-  }
-  .tabs button,
-  .views button {
-    flex: 1;
-    min-block-size: var(--control-h-s);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-s);
-    background: var(--control);
-    color: var(--text-muted);
-    font: inherit;
-    cursor: pointer;
-  }
-  .tabs button.on,
-  .views button.on {
-    color: var(--text);
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-  }
-  .body {
-    flex: 1;
-    min-block-size: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
-    gap: var(--sp-3);
-  }
-  .readonly .body {
-    grid-template-columns: minmax(0, 36rem);
-    justify-content: center;
-  }
-  /* A narrow editor: the gallery or the deck, by its tabs. */
-  @container editor (inline-size < 44rem) {
-    .tabs {
-      display: flex;
-    }
-    .body {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .body[data-tab='cards'] .deck,
-    .body[data-tab='deck'] .gallery {
-      display: none;
-    }
-    .readonly .body .deck {
-      display: flex;
-    }
-  }
-  .gallery {
-    overflow: auto;
-    min-block-size: 0;
-  }
-  .hint {
-    margin: 0 0 var(--sp-2);
-    color: var(--text-muted);
-    font-size: var(--fs-s);
-  }
-  /* As many cards across as fit at a readable size. */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
-    gap: var(--sp-2);
-  }
-  .pc {
-    position: relative;
-    padding: 0;
-    border: 2px solid transparent;
-    border-radius: var(--radius-m);
-    background: none;
-    aspect-ratio: var(--card-ratio);
-    overflow: hidden;
-    cursor: pointer;
-    transition: translate var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .pc:hover {
-    translate: 0 -3px;
-  }
-  .pc.in {
-    border-color: var(--pick);
-  }
-  .pc img,
-  .noimg {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-  .noimg {
-    padding: var(--sp-1);
-    background: var(--surface-2);
-    font-size: var(--fs-xs);
-    text-align: start;
-    overflow: hidden;
-  }
-  .qty {
-    position: absolute;
-    inset-block-start: var(--sp-1);
-    inset-inline-end: var(--sp-1);
-    display: grid;
-    place-items: center;
-    inline-size: 1.4rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--pick);
-    color: var(--surface-0);
-    font-weight: 900;
-  }
-  .more {
-    display: grid;
-    justify-content: center;
-    margin-block: var(--sp-3);
-  }
-  .deck {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-    min-block-size: 0;
-    padding: var(--sp-3);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-m);
-    background: var(--surface-1);
-  }
-  .stats {
-    display: flex;
-    align-items: baseline;
     flex-wrap: wrap;
-    gap: var(--sp-1);
+    align-items: center;
+    gap: var(--sp-2) var(--sp-3);
+    padding-block: var(--sp-2);
+    background: var(--surface-0);
   }
-  .big {
-    font-size: var(--fs-2xl);
-    font-weight: 900;
-  }
-  .big.ok {
-    color: var(--ok);
-  }
-  .big.warn {
-    color: var(--pick);
+  .add {
+    flex: 1 1 20rem;
+    max-inline-size: 30rem;
+    min-inline-size: 0;
   }
   .grow {
     flex: 1;
   }
-  .curve {
-    display: flex;
-    align-items: flex-end;
-    gap: var(--sp-1);
-    block-size: 4rem;
+  .size {
+    inline-size: 7rem;
+    accent-color: var(--accent);
   }
-  .bar {
-    position: relative;
-    flex: 1;
-    block-size: 100%;
+  .hitrow {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
     align-items: center;
-    font-size: var(--fs-xs);
+    gap: var(--sp-2);
+    padding: var(--sp-1);
   }
-  .fill {
-    inline-size: 100%;
-    min-block-size: 1px;
-    border-radius: 3px 3px 0 0;
-    background: var(--accent);
-    transition: block-size var(--dur) var(--ease);
+  .thumb {
+    flex: none;
+    inline-size: 2.25rem;
   }
-  .bar span {
-    position: absolute;
-    inset-block-start: 0;
+  .what {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
   }
-  .bar small {
+  .what :is(b, small) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .what small,
+  .have {
     color: var(--text-muted);
-  }
-  .bad {
-    margin: 0;
-    color: var(--danger);
     font-size: var(--fs-s);
   }
-  .list {
-    flex: 1;
-    min-block-size: 0;
-    overflow: auto;
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-1) var(--sp-3);
+    color: var(--text-muted);
   }
-  .text {
-    flex: 1;
-    min-block-size: 0;
+  .stats b {
+    color: var(--text);
+  }
+  .pip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .leaders {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-4);
+    margin-block-end: var(--sp-4);
+  }
+  .leader,
+  .empty-slot {
     display: grid;
+    justify-items: center;
+    gap: var(--sp-1);
+    /* A size larger than the deck's cards, but on a phone a third of its width at most, so the deck
+       starts on the first screen. */
+    inline-size: min(calc(var(--card-w) * 1.2), 30vw);
   }
-  .text :global(textarea) {
-    block-size: 100%;
-    min-block-size: 12lh;
-    resize: none;
+  .empty-slot {
+    align-content: center;
+    aspect-ratio: var(--card-ratio);
+    padding: var(--sp-2);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-m);
+    text-align: center;
   }
-  .gh {
-    margin: var(--sp-2) 0 var(--sp-1);
+  .empty-slot small {
+    color: var(--text-muted);
+  }
+  .role {
     color: var(--text-muted);
     font-size: var(--fs-xs);
     font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* Stacks: one column per group, side by side, wrapping onto more rows where they don't fit; the
+     sideboard last, set apart. List: the groups flow down columns about a row's reading width wide,
+     as many as fit (one on a phone), never splitting a group. Grid: the groups one under the other. */
+  .cards {
+    display: grid;
+    gap: var(--sp-5);
+  }
+  .cards.flow {
+    display: block;
+    columns: 20rem;
+    column-gap: var(--sp-5);
+  }
+  .flow > :global(*) {
+    break-inside: avoid;
+    margin-block-end: var(--sp-5);
+  }
+  .cards.columns {
+    grid-template-columns: repeat(auto-fit, var(--card-w));
+    justify-content: center;
+    align-items: start;
+    gap: var(--sp-5) var(--sp-4);
+  }
+  .columns .sideboard {
+    padding-inline-start: var(--sp-4);
+    border-inline-start: 1px solid var(--line);
+    inline-size: calc(var(--card-w) + var(--sp-4));
+  }
+  .sideboard {
+    min-inline-size: 0;
+  }
+  .group {
+    min-inline-size: 0;
+  }
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    margin: 0 0 var(--sp-2);
+    padding-block-end: var(--sp-1);
+    border-block-end: 1px solid var(--line);
+    font-size: var(--fs-m);
+  }
+  h3 span {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--card-w), 30%), 1fr));
+    gap: var(--sp-2);
+  }
+  .slot {
+    position: relative;
+  }
+  .hit {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 4.75% / 3.4%;
+    background: none;
+    cursor: pointer;
+  }
+  .hit:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* Copies: beside the title bar, half off the card's left edge, so the name and the cost stay
+     readable, in a stack too (where only the title bar shows). */
+  .count {
+    position: absolute;
+    inset-block-start: 2.2%;
+    inset-inline-start: -0.55rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding-inline: 4px;
+    border-radius: 999px;
+    background: var(--surface-0);
+    border: 1px solid var(--pick);
+    color: var(--pick);
+    font-weight: 800;
+    font-size: var(--fs-s);
+    font-variant-numeric: tabular-nums;
+  }
+  /* On a mouse: − and + over the bottom of the card under the pointer. */
+  .quick {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 6%;
+    display: flex;
+    justify-content: center;
+    gap: var(--sp-1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .slot:is(:hover, :focus-within) .quick {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .quick button {
+    min-inline-size: 2rem;
+    block-size: 2rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface-0);
+    color: var(--text);
+    font-size: var(--fs-l);
+    cursor: pointer;
+  }
+  .quick button:hover {
+    background: var(--control-hover);
+  }
+  .rows {
+    display: grid;
   }
   .line {
     display: flex;
@@ -512,28 +551,24 @@
     color: var(--text);
     cursor: pointer;
   }
-  .pm:hover {
-    background: var(--control-hover);
-  }
   .k {
     min-inline-size: 2ch;
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
-  .crown {
-    opacity: 0.4;
-  }
-  .crown.on {
-    opacity: 1;
-    color: var(--pick);
-    border-color: var(--pick);
-  }
   .nm {
     flex: 1;
     min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: start;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    cursor: pointer;
   }
   .nm.bad {
     color: var(--danger);
@@ -542,9 +577,40 @@
   .cost {
     white-space: nowrap;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
+  .hint {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
+    gap: var(--sp-3);
+    align-items: start;
+  }
+  .acts {
+    display: grid;
     gap: var(--sp-2);
+    inline-size: 100%;
+  }
+  .where {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .count {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .count b {
+    min-inline-size: 3ch;
+    text-align: center;
+    font-size: var(--fs-xl);
+  }
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 </style>

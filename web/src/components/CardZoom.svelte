@@ -3,6 +3,7 @@
   // effect of simeydotme's hover-tilt). The zoomed copy takes no pointer events: where the cursor is
   // over the card's own place on the board decides what's zoomed and how it leans, so the copy can't
   // keep itself open or hide its neighbors from the cursor.
+  import CardImage from '#lib/kit/CardImage.svelte';
   import SymbolText from '#lib/kit/SymbolText.svelte';
   import { untrack } from 'svelte';
   import { Spring } from 'svelte/motion';
@@ -153,7 +154,7 @@
       style:--sx="{lean.y * 1.4}px"
       style:--sy="{18 - lean.x * 1.2}px"
     >
-      {#if shown.img}<img src={shown.img} alt={shown.name} />{:else}<div class="text"><b>{shown.name}</b><pre><SymbolText text={shown.text} /></pre></div>{/if}
+      <CardImage img={shown.img} name={shown.name ?? ''} text={shown.text} preview={false} />
       {#if motion}<div class="glare"></div>{/if}
     </div>
     {#if info.length}
@@ -175,24 +176,6 @@
     border-radius: 4.6% / 3.3%;
     will-change: transform;
     filter: drop-shadow(var(--sx) var(--sy) 18px rgba(0, 0, 0, 0.65));
-  }
-  img,
-  .text {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    display: block;
-  }
-  .text {
-    box-sizing: border-box;
-    padding: 14px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    overflow: hidden;
-  }
-  .text pre {
-    white-space: pre-wrap;
-    font: 13px/1.4 system-ui, sans-serif;
   }
   /* No holographic sheen: flat (the card leans, its art stays as printed). */
   .glare {

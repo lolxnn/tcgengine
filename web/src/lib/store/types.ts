@@ -54,6 +54,8 @@ export interface Deck {
   /** Card names, also counted in `cards` (903.5b). */
   commanders: string[];
   cards: [name: string, count: number][];
+  /** Cards beside the deck, not played with it (absent: none). */
+  sideboard?: [name: string, count: number][];
   created: number;
   updated: number;
   /** A soft delete: only the id and dates are kept, so a sync can't bring it back. */

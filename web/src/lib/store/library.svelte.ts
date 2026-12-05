@@ -1,18 +1,28 @@
 // The deck library (docs/architectures/web.md §4.2, §5.1): the player's decks in the browser's
 // database, the presets beside them (in the code, read-only: "Copy" makes one the player's). A deck
 // is edited at /decks/[id] and saved as it changes; a game's setup picks from here.
-import { commandersOf, deckSize, formatDeck, parseDeck } from '../decks.svelte';
+import { commandersOf, deckSize, formatDeck, parseDeck, sideboardOf } from '../decks.svelte';
 import { PRESETS } from '../presets';
 import { db } from './db';
 import type { Deck } from './types';
 
-/** The deck's text list (the engine's, import's and export's format). */
+/** The deck a game is played with, as its text list (the engine's format): no sideboard. */
 export const textOf = (d: Pick<Deck, 'cards' | 'commanders'>): string => formatDeck(new Map(d.cards), d.commanders);
 
+/** The whole list, its sideboard too: what export and import read and write. */
+export const listOf = (d: Pick<Deck, 'cards' | 'commanders' | 'sideboard'>): string =>
+  formatDeck(new Map(d.cards), d.commanders, new Map(d.sideboard ?? []));
+
 /** A deck's cards from a text list. */
-export function cardsOf(text: string): Pick<Deck, 'cards' | 'commanders' | 'format'> {
+export function cardsOf(text: string): Pick<Deck, 'cards' | 'commanders' | 'format' | 'sideboard'> {
   const commanders = commandersOf(text);
-  return { cards: [...parseDeck(text)], commanders, format: commanders.length ? 'commander' : 'constructed' };
+  const side = [...sideboardOf(text)];
+  return {
+    cards: [...parseDeck(text)],
+    commanders,
+    format: commanders.length ? 'commander' : 'constructed',
+    ...(side.length ? { sideboard: side } : {}),
+  };
 }
 
 export const sizeOf = (d: Pick<Deck, 'cards'>): number => deckSize(new Map(d.cards));
@@ -64,7 +74,7 @@ class Library {
 
   /** A copy of any deck (a preset becomes the player's own). */
   async copy(d: Deck): Promise<Deck> {
-    return this.create(isPreset(d.id) ? d.name : `${d.name} (copy)`, textOf(d), isPreset(d.id) ? d.name : d.from);
+    return this.create(isPreset(d.id) ? d.name : `${d.name} (copy)`, listOf(d), isPreset(d.id) ? d.name : d.from);
   }
 
   /** Saves the player's deck as it is now (presets are never saved). */

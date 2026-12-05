@@ -117,6 +117,8 @@ case "${1:-quick}" in
     step "code map up to date" 30 python3 -I scripts/code-map.py --check
     step "language reference up to date" 30 python3 -I scripts/lang-ref.py --check
     step "card lint" 30 python3 -I scripts/card-lint.py
+    # Every card has its image (cards/images.tsv), or the simulator draws its face instead.
+    step "card images" 30 python3 -I scripts/scryfall-images.py --check
     step fmt 60 cargo fmt --all
     # The cards, the prelude and the scenarios in the card language's canonical layout (tcg fmt).
     step "card layout" 300 cargo run -q --release -p tcg-cli -- fmt --check cards

@@ -23,6 +23,11 @@
   import Splitter from '#lib/kit/Splitter.svelte';
   import ZoneButton from '#lib/kit/ZoneButton.svelte';
   import { toast } from '#lib/kit/toast.svelte.ts';
+  import CardImage from '#lib/kit/CardImage.svelte';
+  import CardStack from '#lib/kit/CardStack.svelte';
+  import Menu from '#lib/kit/Menu.svelte';
+  import SearchBox from '#lib/kit/SearchBox.svelte';
+  import SegmentedControl from '#lib/kit/SegmentedControl.svelte';
 
   const COLORS = [
     ['Surfaces', ['--surface-0', '--surface-1', '--surface-2', '--surface-sunken', '--control', '--control-hover']],
@@ -51,6 +56,10 @@
   let paneTop = $state(120);
   let paneLeft = $state(260);
   let lastKey = $state('');
+  let seg = $state<'stacks' | 'grid' | 'list'>('stacks');
+  let fruit = $state('');
+  const FRUITS = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Grape', 'Lemon', 'Mango', 'Orange', 'Peach', 'Pear'];
+  const IMG = (id: string) => `https://cards.scryfall.io/normal/front/${id[0]}/${id[1]}/${id}.jpg`;
 
   // The page's own layer: shows which key reached it (none while a dialog is open).
   useKeys({
@@ -166,6 +175,44 @@
       <span><SymbolText text={'Tap Forest for {G}'} /></span>
       <Button size="s"><SymbolText text={'{2}{U}, {T}: Draw a card.'} /></Button>
       <span><SymbolText text={'{T}: Add {C}{C}. {Q}: Untap. Pay {W/P} or 2 life.'} /></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>CardImage, CardStack</h2>
+    <p class="muted">A card: its image; a drawn face where there's none (or it fails to load), readable at any width; children laid over it. Hover or hold one for the preview.</p>
+    <div class="row cards-demo">
+      {#each [9, 6, 4] as w (w)}
+        <div style:inline-size="{w}rem"><CardImage name="Lightning Bolt" img={IMG('7673784e-db4b-43a1-8d55-1bb9fc1e284f')} text={'Lightning Bolt deals 3 damage to any target.'} /></div>
+      {/each}
+      {#each [9, 4] as w (w)}
+        <div style:inline-size="{w}rem"><CardImage name="Goblin" types="Creature — Goblin" text={'Haste\n{T}: Add {R}.'} token /></div>
+      {/each}
+      <div style:inline-size="9rem"><CardImage name="A broken image" img="https://cards.scryfall.io/none.jpg" types="Instant" text={'Draw a card.'} /></div>
+      <div style:inline-size="9rem"><CardImage name="Lightning Bolt" img={IMG('7673784e-db4b-43a1-8d55-1bb9fc1e284f')}><span class="over">×4</span></CardImage></div>
+    </div>
+    <h3>CardStack (the title bars showing; the hovered card lifts its neighbors off)</h3>
+    <div style:inline-size="9rem">
+      <CardStack>
+        {#each ['4f616706-ec97-4923-bb1e-11a69fbaa1f8', '7673784e-db4b-43a1-8d55-1bb9fc1e284f', 'fc817e07-c1f3-469f-9cf7-0945dea7400f'] as id (id)}
+          <CardImage name="Card {id.slice(0, 4)}" img={IMG(id)} />
+        {/each}
+      </CardStack>
+    </div>
+  </section>
+
+  <section>
+    <h2>SegmentedControl, Menu, SearchBox</h2>
+    <div class="row">
+      <SegmentedControl label="Layout" bind:value={seg} options={[['stacks', 'Stacks'], ['grid', 'Grid'], ['list', 'List']]} />
+      <SegmentedControl label="Layout, small" size="s" bind:value={seg} options={[['stacks', 'Stacks'], ['grid', 'Grid'], ['list', 'List']]} />
+      <Menu label="Import / Export" items={[{ label: 'Copy the list', onselect: () => toast.show('Copied') }, { label: 'Disabled', onselect: () => {}, disabled: true }, 'separator', { label: 'Delete', onselect: () => toast.show('Deleted'), danger: true }]} />
+      <Menu label="Actions" icon items={[{ label: 'Open', onselect: () => {} }, { label: 'Duplicate', onselect: () => {} }]} />
+    </div>
+    <div style:max-inline-size="24rem">
+      <SearchBox label="Fruit" placeholder="Search a fruit" bind:value={fruit} items={FRUITS.filter((f) => fruit && f.toLowerCase().includes(fruit.toLowerCase()))} key={(f) => f} onpick={(f) => toast.show(f)} empty="No fruit">
+        {#snippet row(f, active)}<span class:muted={!active}>{f}</span>{/snippet}
+      </SearchBox>
     </div>
   </section>
 
@@ -315,6 +362,18 @@
     align-items: center;
     gap: var(--sp-2);
     margin: var(--sp-2) 0;
+  }
+  .cards-demo {
+    align-items: flex-start;
+  }
+  .over {
+    position: absolute;
+    inset-block-start: 4%;
+    inset-inline-end: 4%;
+    padding: 0 6px;
+    border-radius: var(--radius-s);
+    background: var(--surface-0);
+    font-weight: 700;
   }
   .narrow {
     max-width: 280px;
