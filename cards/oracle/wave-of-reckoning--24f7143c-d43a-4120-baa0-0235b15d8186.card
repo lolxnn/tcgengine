@@ -1,0 +1,6 @@
+(card "Wave of Reckoning"
+  (oracle-id "24f7143c-d43a-4120-baa0-0235b15d8186")
+  (cost {4}{W})
+  (types sorcery)
+  ; Each creature deals damage to itself equal to its power.
+  (spell (together (for-each c (permanents creature) (damage c (power c) c)))))

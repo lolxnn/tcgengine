@@ -1,0 +1,17 @@
+(card "Shadow, Mysterious Assassin"
+  (oracle-id "13ca49a2-8a78-4be4-976a-b684086864bb")
+  (cost {2}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 3 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Throw — Whenever Shadow deals combat damage to a player, you may sacrifice another nonland permanent. If you do, draw two cards and each opponent loses life equal to the mana value of the sacrificed permanent.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as paid
+      (pay (cost (sacrifice s (permanents (and other (not land) (controlled-by you)))))
+        :by you :optional))
+    (if paid
+      (draw you 2)
+      (together (for-each o (opponents) (lose-life o (mana-value s)))))))

@@ -1,0 +1,7 @@
+name: Izoni, Thousand-Eyed
+oracle_id: 5a210b32-6e1f-4578-bd8b-4e481b761159
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): Because tokens aren't cards, they never count for undergrowth abilities.
+- 2018-10-05 (wotc): Creature cards with other types, such as artifact creature cards, count for undergrowth abilities.
+- 2018-10-05 (wotc): You can activate Izoni's last ability while its undergrowth ability is on the stack. This will increase the number of Insect tokens you'll create.

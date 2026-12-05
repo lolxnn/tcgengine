@@ -1,0 +1,8 @@
+name: Squee, Dubious Monarch
+oracle_id: 124a5dd7-c4f8-479c-9eb0-669aca01d045
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If Squee is countered or dies after being cast from your graveyard, it returns to the graveyard. It may be cast this way again later.
+- 2022-09-09 (wotc): Once you begin casting a spell from your graveyard, it immediately moves to the stack. Players can't take any other actions until you've finished casting the spell.
+- 2022-09-09 (wotc): Squee's controller chooses which player or planeswalker the Goblin token is attacking. It doesn't need to be the same player or planeswalker that Squee is attacking.
+- 2022-09-09 (wotc): The casting permission granted by Squee's last ability doesn't change when you may cast it from your graveyard.

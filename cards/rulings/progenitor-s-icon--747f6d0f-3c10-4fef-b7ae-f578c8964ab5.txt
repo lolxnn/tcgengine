@@ -1,0 +1,5 @@
+name: Progenitor's Icon
+oracle_id: 747f6d0f-3c10-4fef-b7ae-f578c8964ab5
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If Progenitor's Icon is somehow on the battlefield without a chosen type, its last ability won't do anything.

@@ -1,0 +1,21 @@
+name: The Kami War // O-Kagachi Made Manifest
+oracle_id: 4d23b22b-31a5-4eec-b894-2dd5a7138c5a
+layout: transform
+faces: 2
+face 1: The Kami War
+  mana_cost: {1}{W}{U}{B}{R}{G}
+  type_line: Enchantment — Saga
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter.)
+    I — Exile target nonland permanent an opponent controls.
+    II — Return up to one other target nonland permanent to its owner's hand. Then each opponent discards a card.
+    III — Exile this Saga, then return it to the battlefield transformed under your control.
+face 2: O-Kagachi Made Manifest
+  mana_cost: 
+  type_line: Enchantment Creature — Dragon Spirit
+  power/toughness: 6/6
+  oracle_text:
+    O-Kagachi Made Manifest is all colors.
+    Flying, trample
+    Whenever this creature attacks, defending player chooses a nonland card in your graveyard. Return that card to your hand. This creature gets +X/+0 until end of turn, where X is the mana value of that card.
+keywords: Flying, Transform, Trample

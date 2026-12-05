@@ -1,0 +1,9 @@
+name: Glass-Cast Heart
+oracle_id: 3edd6272-20fa-4c3a-bf34-2f253cc8ac9e
+layout: normal
+mana_cost: {2}{B}
+type_line: Artifact
+oracle_text:
+  Whenever one or more Vampires you control attack, create a Blood token. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")
+  {B}, {T}, Pay 1 life: Create a 1/1 white and black Vampire creature token with lifelink.
+  {B}{B}, {T}, Sacrifice this artifact and thirteen Blood tokens: Each opponent loses 13 life and you gain 13 life.

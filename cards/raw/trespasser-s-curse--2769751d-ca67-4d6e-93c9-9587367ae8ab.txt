@@ -1,0 +1,9 @@
+name: Trespasser's Curse
+oracle_id: 2769751d-ca67-4d6e-93c9-9587367ae8ab
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Whenever a creature enchanted player controls enters, that player loses 1 life and you gain 1 life.
+keywords: Enchant

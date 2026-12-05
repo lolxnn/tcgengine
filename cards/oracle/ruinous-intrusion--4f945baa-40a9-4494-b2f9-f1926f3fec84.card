@@ -1,0 +1,11 @@
+(card "Ruinous Intrusion"
+  (oracle-id "4f945baa-40a9-4494-b2f9-f1926f3fec84")
+  (cost {3}{G})
+  (types instant)
+  ; Exile target artifact or enchantment. Put X +1/+1 counters on target creature you control, where X is the mana value of the permanent exiled this way.
+  (spell
+    (target a (permanents (or artifact enchantment)))
+    (target c (permanents (and creature (controlled-by you))))
+    (let n (mana-value a))
+    (as e (exile a))
+    (if (exists e) (put-counters c +1/+1 n))))

@@ -1,0 +1,13 @@
+(card "Cache Grab"
+  (oracle-id "06ccec61-27d2-4079-80b5-29ebd3a980ee")
+  (cost {1}{G})
+  (types instant)
+  ; Mill four cards. You may put a permanent card from among the cards milled this way into your hand. If you control a Squirrel or returned a Squirrel card to your hand this way, create a Food token. (To mill four cards, put the top four cards of your library into your graveyard. A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (spell
+    (as m (mill you 4))
+    (choose c (milled-cards m (or artifact battle creature enchantment land planeswalker))
+      :by you :up-to 1)
+    (let squirrel (exists (milled-cards m (and (is c) (subtype squirrel)))))
+    (move c :to hand)
+    (if (or squirrel (exists (permanents (and (subtype squirrel) (controlled-by you)))))
+      (create-food 1))))

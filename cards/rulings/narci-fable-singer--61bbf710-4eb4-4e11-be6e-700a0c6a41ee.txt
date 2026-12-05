@@ -1,0 +1,5 @@
+name: Narci, Fable Singer
+oracle_id: 61bbf710-4eb4-4e11-be6e-700a0c6a41ee
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): The final chapter ability of a Saga is the ability with the greatest chapter number among chapter abilities that Saga has.

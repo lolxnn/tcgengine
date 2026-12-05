@@ -1,0 +1,7 @@
+name: Oblation
+oracle_id: 860e744d-899c-43c7-84bb-d52c69d2f45a
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  The owner of target nonland permanent shuffles it into their library, then draws two cards.

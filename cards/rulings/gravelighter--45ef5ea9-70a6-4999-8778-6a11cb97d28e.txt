@@ -1,0 +1,5 @@
+name: Gravelighter
+oracle_id: 45ef5ea9-70a6-4999-8778-6a11cb97d28e
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): The word “otherwise” in Gravelighter's triggered ability refers to whether or not a creature died this turn, not whether or not a card was drawn.

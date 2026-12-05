@@ -1,0 +1,5 @@
+name: Go-Shintai of Life's Origin
+oracle_id: 6dbcd542-ddb0-434e-b8ee-3e31e1a8b051
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If a token copy of Go-Shintai of Life's Origin enters the battlefield, it will cause its own triggered ability to trigger.

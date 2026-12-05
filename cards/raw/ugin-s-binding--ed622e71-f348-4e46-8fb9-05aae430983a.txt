@@ -1,0 +1,10 @@
+name: Ugin's Binding
+oracle_id: ed622e71-f348-4e46-8fb9-05aae430983a
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Devoid (This card has no color.)
+  Return target nonland permanent you don't control to its owner's hand.
+  Whenever you cast a colorless spell with mana value 7 or greater, you may exile this card from your graveyard. When you do, return each nonland permanent you don't control to its owner's hand.
+keywords: Devoid

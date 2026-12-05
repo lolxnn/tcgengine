@@ -1,0 +1,11 @@
+name: Kulrath Knight
+oracle_id: f3d1b2e9-6ede-416d-937b-2063ea278d2f
+layout: normal
+mana_cost: {3}{B/R}{B/R}
+type_line: Creature — Elemental Knight
+power/toughness: 3/3
+oracle_text:
+  Flying
+  Wither (This deals damage to creatures in the form of -1/-1 counters.)
+  Creatures your opponents control with counters on them can't attack or block.
+keywords: Flying, Wither

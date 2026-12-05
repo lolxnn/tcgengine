@@ -1,0 +1,10 @@
+(card "Snarling Gorehound"
+  (oracle-id "d2b1c5eb-06f0-4ec4-9446-791faac099a7")
+  (cost {B})
+  (types creature)
+  (subtypes dog)
+  (pt 1 1)
+  ; Menace
+  (keyword menace)
+  ; Whenever another creature you control with power 2 or less enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (triggered (enters _ (and creature other (controlled-by you) (power <= 2))) (surveil you 1)))

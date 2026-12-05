@@ -1,0 +1,23 @@
+(card "Don Andres, the Renegade"
+  (oracle-id "060ef981-db05-436b-b1c1-f55071375344")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire pirate)
+  (pt 4 3)
+  ; Each creature you control but don't own gets +2/+2, has menace and deathtouch, and is a Pirate in addition to its other types.
+  (static
+    (affect (permanents (and creature (controlled-by you) (not (owned-by you))))
+      (modify-pt 2 2)
+      (add-ability (keyword menace))
+      (add-ability (keyword deathtouch))
+      (add-subtypes pirate)))
+  ; Whenever you cast a noncreature spell you don't own, create two tapped Treasure tokens.
+  (triggered (casts _ (and (not creature) (not (owned-by you))) :by you)
+    (create-tokens 2
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

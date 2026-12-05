@@ -3,6 +3,7 @@
   (cost {2}{U})
   (types artifact creature)
   (subtypes vedalken wizard)
+  (pt 0 0)
   ; Master of Etherium's power and toughness are each equal to the number of artifacts you control.
   (static
     (affect this

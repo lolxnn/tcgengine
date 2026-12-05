@@ -1,0 +1,8 @@
+name: Sanctum of All
+oracle_id: 63f60dfc-2bc4-411f-ae53-504156fe0102
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  At the beginning of your upkeep, you may search your library and/or graveyard for a Shrine card and put it onto the battlefield. If you search your library this way, shuffle.
+  If a triggered ability of another Shrine you control triggers while you control six or more Shrines, that ability triggers an additional time.

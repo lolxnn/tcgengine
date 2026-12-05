@@ -1,0 +1,11 @@
+name: Relentless Dead
+oracle_id: 7404c078-228b-4296-bf1f-62f57bf832d9
+layout: normal
+mana_cost: {B}{B}
+type_line: Creature — Zombie
+power/toughness: 2/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature dies, you may pay {B}. If you do, return it to its owner's hand.
+  When this creature dies, you may pay {X}. If you do, return another target Zombie creature card with mana value X from your graveyard to the battlefield.
+keywords: Menace

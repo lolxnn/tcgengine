@@ -1,0 +1,5 @@
+name: Valley Mightcaller
+oracle_id: 16e9c452-6288-4da8-813d-2eb6b7a538c3
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If Valley Mightcaller enters at the same time as one or more other Frogs, Rabbits, Raccoons, or Squirrels you control, its second ability will trigger for each of them.

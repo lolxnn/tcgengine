@@ -1,0 +1,17 @@
+(card "Obsessive Pursuit"
+  (oracle-id "7e7abb44-47b0-4d80-b8a1-36f0c1032aa3")
+  (cost {1}{B})
+  (types enchantment)
+  ; When this enchantment enters and at the beginning of your upkeep, you lose 1 life and create a Clue token. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (triggered (enters _ (is this))
+    (lose-life you 1)
+    (create-clues 1))
+  (triggered (step-begins upkeep :of you)
+    (lose-life you 1)
+    (create-clues 1))
+  ; Whenever you attack, put X +1/+1 counters on target attacking creature, where X is the number of permanents you've sacrificed this turn. If X is three or more, that creature gains lifelink until end of turn.
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (target t (permanents (and creature attacking)))
+    (let x (this-turn (sacrificed _ (controlled-by you))))
+    (put-counters t +1/+1 x)
+    (if (>= x 3) (effect :end-of-turn (affect t (add-ability (keyword lifelink)))))))

@@ -1,0 +1,10 @@
+name: Calix, Destiny's Hand
+oracle_id: d9f01177-2237-475e-ad91-114bfae077ce
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Planeswalker — Calix
+loyalty: 4
+oracle_text:
+  +1: Look at the top four cards of your library. You may reveal an enchantment card from among them and put that card into your hand. Put the rest on the bottom of your library in a random order.
+  −3: Exile target creature or enchantment you don't control until target enchantment you control leaves the battlefield.
+  −7: Return all enchantment cards from your graveyard to the battlefield.

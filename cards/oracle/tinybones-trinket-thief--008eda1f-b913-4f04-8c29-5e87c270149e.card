@@ -1,0 +1,14 @@
+(card "Tinybones, Trinket Thief"
+  (oracle-id "008eda1f-b913-4f04-8c29-5e87c270149e")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes skeleton rogue)
+  (pt 1 2)
+  ; At the beginning of each end step, if an opponent discarded a card this turn, you draw a card and you lose 1 life.
+  (triggered (step-begins end) :if (> (this-turn (discarded _ (owned-by (opponents)))) 0)
+    (draw you 1)
+    (lose-life you 1))
+  ; {4}{B}{B}: Each opponent with no cards in hand loses 10 life.
+  (activated (cost {4}{B}{B})
+    (together (for-each o (opponents) (if (= (count (cards-in o hand)) 0) (lose-life o 10))))))

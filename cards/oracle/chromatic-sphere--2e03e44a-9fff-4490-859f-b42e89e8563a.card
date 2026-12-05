@@ -1,0 +1,8 @@
+(card "Chromatic Sphere"
+  (oracle-id "2e03e44a-9fff-4490-859f-b42e89e8563a")
+  (cost {1})
+  (types artifact)
+  ; {1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a card. (Activate only as an instant.)
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    (add-mana you (one-of W U B R G))
+    (draw you 1)))

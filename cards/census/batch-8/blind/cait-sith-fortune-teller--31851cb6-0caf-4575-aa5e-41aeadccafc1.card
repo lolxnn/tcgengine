@@ -1,0 +1,17 @@
+(card "Cait Sith, Fortune Teller"
+  (oracle-id "31851cb6-0caf-4575-aa5e-41aeadccafc1")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes cat moogle)
+  (pt 3 3)
+  ; Lucky Slots — At the beginning of combat on your turn, scry 1, then exile the top card of your library. You may play that card this turn. When you exile a card this way, target creature you control gets +X/+0 until end of turn, where X is that card's mana value.
+  ; (X is computed once, as the reflexive ability resolves, ruling.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (scry you 1)
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))
+    (if (> (count e) 0)
+      (reflexive (target t (permanents (and creature (controlled-by you))))
+        (let n (sum-over c e (mana-value c)))
+        (effect :end-of-turn (affect t (modify-pt n 0)))))))

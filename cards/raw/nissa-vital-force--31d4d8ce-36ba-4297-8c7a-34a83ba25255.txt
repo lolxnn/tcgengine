@@ -1,0 +1,10 @@
+name: Nissa, Vital Force
+oracle_id: 31d4d8ce-36ba-4297-8c7a-34a83ba25255
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Planeswalker — Nissa
+loyalty: 5
+oracle_text:
+  +1: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.
+  −3: Return target permanent card from your graveyard to your hand.
+  −6: You get an emblem with "Whenever a land you control enters, you may draw a card."

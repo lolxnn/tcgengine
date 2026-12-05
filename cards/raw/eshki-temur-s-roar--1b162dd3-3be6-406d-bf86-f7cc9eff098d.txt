@@ -1,0 +1,8 @@
+name: Eshki, Temur's Roar
+oracle_id: 1b162dd3-3be6-406d-bf86-f7cc9eff098d
+layout: normal
+mana_cost: {G}{U}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 2/2
+oracle_text:
+  Whenever you cast a creature spell, put a +1/+1 counter on Eshki. If that spell's power is 4 or greater, draw a card. If that spell's power is 6 or greater, Eshki deals damage equal to Eshki's power to each opponent.

@@ -1,0 +1,16 @@
+(card "Bant Charm"
+  (oracle-id "324889d6-c857-41ed-bb60-408809fc9964")
+  (cost {G}{W}{U})
+  (types instant)
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Put target creature on the bottom of its owner's library.
+  ; • Counter target instant spell.
+  (spell
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target t creature-permanent)
+        (move t :to library :position bottom))
+      (mode
+        (target s (spells instant))
+        (counter s)))))

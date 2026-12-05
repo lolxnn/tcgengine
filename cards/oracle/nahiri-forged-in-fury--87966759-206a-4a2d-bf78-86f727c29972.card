@@ -1,0 +1,14 @@
+(card "Nahiri, Forged in Fury"
+  (oracle-id "87966759-206a-4a2d-bf78-86f727c29972")
+  (cost {4}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kor artificer)
+  (pt 5 4)
+  ; Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)
+  (keyword affinity (subtype equipment))
+  ; Whenever an equipped creature you control attacks, exile the top card of your library. You may play that card this turn. You may cast Equipment spells this way without paying their mana costs.
+  (triggered (attacks _ (and creature equipped (controlled-by you)))
+    (as e (exile (top-of-library you 1)))
+    (effect :end-of-turn (affect e (may-play)))
+    (effect :end-of-turn (affect (objects exile (and (is e) (subtype equipment))) (may-play :free)))))

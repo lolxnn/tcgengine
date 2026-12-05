@@ -1,0 +1,10 @@
+(card "Combat Tutorial"
+  (oracle-id "2a483d95-ff99-40b4-9071-6e78585090d5")
+  (cost {2}{U})
+  (types sorcery)
+  ; Target player draws two cards. Put a +1/+1 counter on up to one target creature you control.
+  (spell
+    (target p (players))
+    (target c (permanents (and creature (controlled-by you))) :up-to 1)
+    (draw p 2)
+    (put-counters c +1/+1 1)))

@@ -1,0 +1,19 @@
+(card "Dowsing Device"
+  (oracle-id "2f4374f6-c695-4a5d-a6d6-0e41eaa587ca")
+  (cost {1}{R})
+  (types artifact)
+  ; Whenever this artifact or another artifact you control enters, up to one target creature you control gets +1/+0 and gains haste until end of turn. Then transform this artifact if you control four or more artifacts.
+  (triggered (enters _ (and artifact (controlled-by you)))
+    (target t (permanents (and creature (controlled-by you))) :up-to 1)
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword haste))))
+    (if (>= (count (permanents (and artifact (controlled-by you)))) 4) (transform this)))
+  (back-face "Geode Grotto"
+    (types land)
+    (subtypes cave)
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))
+    ; {2}{R}, {T}: Until end of turn, target creature gains haste and gets +X/+0, where X is the number of artifacts you control. Activate only as a sorcery.
+    (activated (cost {2}{R} (tap)) :sorcery
+      (target t creature-permanent)
+      (let n (count (permanents (and artifact (controlled-by you)))))
+      (effect :end-of-turn (affect t (add-ability (keyword haste)) (modify-pt n 0))))))

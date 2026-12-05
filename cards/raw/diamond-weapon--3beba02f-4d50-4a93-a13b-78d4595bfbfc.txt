@@ -1,0 +1,11 @@
+name: Diamond Weapon
+oracle_id: 3beba02f-4d50-4a93-a13b-78d4595bfbfc
+layout: normal
+mana_cost: {7}{G}{G}
+type_line: Legendary Artifact Creature — Elemental
+power/toughness: 8/8
+oracle_text:
+  This spell costs {1} less to cast for each permanent card in your graveyard.
+  Reach
+  Immune — Prevent all combat damage that would be dealt to Diamond Weapon.
+keywords: Reach, Immune

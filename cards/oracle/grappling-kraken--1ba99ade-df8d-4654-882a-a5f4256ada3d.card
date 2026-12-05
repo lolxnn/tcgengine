@@ -1,0 +1,11 @@
+(card "Grappling Kraken"
+  (oracle-id "1ba99ade-df8d-4654-882a-a5f4256ada3d")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes kraken)
+  (pt 5 6)
+  ; Landfall — Whenever a land you control enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters _ (and land (controlled-by you)))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (tap t)
+    (put-counters t stun 1)))

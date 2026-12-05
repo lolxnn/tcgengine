@@ -1,0 +1,8 @@
+name: Pyrokinesis
+oracle_id: d001febc-d511-4e65-a631-91dc9415056b
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Instant
+oracle_text:
+  You may exile a red card from your hand rather than pay this spell's mana cost.
+  Pyrokinesis deals 4 damage divided as you choose among any number of target creatures.

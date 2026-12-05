@@ -1,0 +1,6 @@
+name: Astor, Bearer of Blades
+oracle_id: 196962f0-6aff-4198-9e0c-eaf42aeaf147
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Once either the equip {1} or crew 1 ability is activated, causing Astor, Bearer of Blades to leave the battlefield won't stop the ability from resolving.
+- 2022-09-09 (wotc): You may still activate any other equip or crew abilities that permanent has if you wish.

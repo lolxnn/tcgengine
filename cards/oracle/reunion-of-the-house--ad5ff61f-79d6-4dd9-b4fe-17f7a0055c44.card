@@ -1,0 +1,9 @@
+(card "Reunion of the House"
+  (oracle-id "ad5ff61f-79d6-4dd9-b4fe-17f7a0055c44")
+  (cost {5}{W}{W})
+  (types sorcery)
+  ; Return any number of target creature cards with total power 10 or less from your graveyard to the battlefield. Exile Reunion of the House.
+  (spell
+    (target t (cards-in you graveyard creature) :any-number :total-power-at-most 10)
+    (move t :to battlefield)
+    (exile this)))

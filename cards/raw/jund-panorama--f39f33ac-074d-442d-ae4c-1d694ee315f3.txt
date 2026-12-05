@@ -1,0 +1,8 @@
+name: Jund Panorama
+oracle_id: f39f33ac-074d-442d-ae4c-1d694ee315f3
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Search your library for a basic Swamp, Mountain, or Forest card, put it onto the battlefield tapped, then shuffle.

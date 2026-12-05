@@ -1,0 +1,18 @@
+(card "Ramirez DePietro, Pillager"
+  (oracle-id "a3b8690e-ac47-444f-924e-ab2a12a85431")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pirate)
+  (pt 4 3)
+  ; When Ramirez DePietro enters, you lose 2 life and create two Treasure tokens.
+  (triggered (enters _ (is this))
+    (lose-life you 2)
+    (create-treasures 2))
+  ; Whenever one or more Pirates you control deal combat damage to a player, exile the top card of that player's library. You may cast that card for as long as it remains exiled.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype pirate) (controlled-by you)))
+        :to-player (p (players))
+        :combat)
+      :each-player)
+    (as e (exile (top-of-library p 1)))
+    (effect :forever (affect e (may-cast :from exile)))))

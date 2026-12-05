@@ -1,0 +1,16 @@
+(card "The Unbeatable Squirrel Girl"
+  (oracle-id "80312910-5d53-44f1-9982-e46dc7532abb")
+  (cost {1}{G}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes squirrel human hero)
+  (pt 4 4)
+  ; Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token.
+  (triggered (enters _ (is this))
+    (create-tokens 1 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
+  (triggered (attacks _ (is this))
+    (create-tokens 1 (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1))))
+  ; I LOVE Squirrels! — {1}{G}{G}{G}: Create X 1/1 green Squirrel creature tokens, where X is the number of Squirrels you control.
+  (activated (cost {1}{G}{G}{G})
+    (create-tokens (count (permanents (and (subtype squirrel) (controlled-by you))))
+      (token "Squirrel" (types creature) (subtypes squirrel) (colors green) (pt 1 1)))))

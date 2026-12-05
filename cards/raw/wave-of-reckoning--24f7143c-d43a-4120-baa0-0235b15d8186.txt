@@ -1,0 +1,7 @@
+name: Wave of Reckoning
+oracle_id: 24f7143c-d43a-4120-baa0-0235b15d8186
+layout: normal
+mana_cost: {4}{W}
+type_line: Sorcery
+oracle_text:
+  Each creature deals damage to itself equal to its power.

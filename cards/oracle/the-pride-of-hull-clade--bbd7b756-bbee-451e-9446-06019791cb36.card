@@ -1,0 +1,21 @@
+(card "The Pride of Hull Clade"
+  (oracle-id "bbd7b756-bbee-451e-9446-06019791cb36")
+  (cost {10}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes crocodile elk turtle)
+  (pt 2 15)
+  ; This spell costs {X} less to cast, where X is the total toughness of creatures you control.
+  (static :zone stack
+    (cost-reduction (is this)
+      (sum-over c (permanents (and creature (controlled-by you))) (toughness c))))
+  ; Defender
+  (keyword defender)
+  ; {2}{U}{U}: Until end of turn, target creature you control gets +1/+0, gains "Whenever this creature deals combat damage to a player, draw cards equal to its toughness," and can attack as though it didn't have defender.
+  (activated (cost {2}{U}{U})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (modify-pt 1 0)
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            (draw you (toughness this))))
+        (attacks-despite-defender)))))

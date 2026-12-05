@@ -1,0 +1,11 @@
+(card "Oblation"
+  (oracle-id "860e744d-899c-43c7-84bb-d52c69d2f45a")
+  (cost {2}{W})
+  (types instant)
+  ; The owner of target nonland permanent shuffles it into their library, then draws two cards.
+  (spell
+    (target t (permanents (not land)))
+    (let o (owner-of t))
+    (move t :to library)
+    (shuffle o)
+    (draw o 2)))

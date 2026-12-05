@@ -1,0 +1,5 @@
+name: Valkyrie's Call
+oracle_id: 27400927-9aba-4fb3-90c4-490d01969e60
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Valkyrie's Call goes to the graveyard at the same time as one or more nontoken, non-Angel creatures you control die, its ability triggers once for each of those creatures.

@@ -1,0 +1,18 @@
+(card "Ragost, Deft Gastronaut"
+  (oracle-id "76f5445a-5193-4794-8593-b44f961334b6")
+  (cost {R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes lobster citizen)
+  (pt 2 2)
+  ; Artifacts you control are Foods in addition to their other types and have "{2}, {T}, Sacrifice this artifact: You gain 3 life."
+  (static
+    (affect (permanents (and artifact (controlled-by you)))
+      (add-subtypes food)
+      (add-ability (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+          (gain-life you 3)))))
+  ; {1}, {T}, Sacrifice a Food: Ragost deals 3 damage to each opponent.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
+    (together (for-each p (opponents) (damage this 3 p))))
+  ; At the beginning of each end step, if you gained life this turn, untap Ragost.
+  (triggered (step-begins end) :if (> (life-gained-this-turn you) 0) (untap this)))

@@ -1,0 +1,7 @@
+name: Gaze of Granite
+oracle_id: 103d9ad0-d655-4bd5-a899-e9f8869e333d
+layout: normal
+mana_cost: {X}{B}{B}{G}
+type_line: Sorcery
+oracle_text:
+  Destroy each nonland permanent with mana value X or less.

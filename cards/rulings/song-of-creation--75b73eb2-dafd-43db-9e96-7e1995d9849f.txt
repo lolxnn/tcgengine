@@ -1,0 +1,8 @@
+name: Song of Creation
+oracle_id: 75b73eb2-dafd-43db-9e96-7e1995d9849f
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-04-17 (wotc): Players can cast spells and activate abilities after the first triggered ability resolves but before the spell that caused it to trigger does.
+- 2020-04-17 (wotc): Song of Creation’s first ability is cumulative if you control more than one. It’s also cumulative with other effects that let you play additional lands, such as the one from Dryad of the Ilysian Grove.
+- 2020-04-17 (wotc): Song of Creation’s second ability doesn’t trigger when you cast it because it’s not on the battlefield yet.

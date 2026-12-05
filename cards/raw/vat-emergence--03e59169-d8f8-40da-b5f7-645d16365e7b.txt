@@ -1,0 +1,8 @@
+name: Vat Emergence
+oracle_id: 03e59169-d8f8-40da-b5f7-645d16365e7b
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Put target creature card from a graveyard onto the battlefield under your control. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+keywords: Proliferate

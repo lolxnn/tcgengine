@@ -3,6 +3,7 @@
   (cost {3}{U})
   (types creature)
   (subtypes avatar)
+  (pt 0 0)
   ; As this creature enters, exile an instant or sorcery card from your graveyard.
   (static
     (replace (enters _ (is this))

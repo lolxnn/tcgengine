@@ -3,6 +3,7 @@
   (cost {3}{W}{W})
   (types creature)
   (subtypes human monk)
+  (pt 0 0)
   ; Vigilance
   (keyword vigilance)
   ; Geist-Honored Monk's power and toughness are each equal to the number of creatures you control.

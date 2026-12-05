@@ -1,0 +1,12 @@
+(card "Rot Hulk"
+  (oracle-id "36117e99-a2bc-46f9-8e17-bd2e2a9c31f4")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes zombie)
+  (pt 5 5)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.
+  (triggered (enters _ (is this))
+    (target ts (cards-in you graveyard (subtype zombie)) :up-to (count (opponents)))
+    (move ts :to battlefield)))

@@ -1,0 +1,5 @@
+name: White Lotus Hideout
+oracle_id: 2cdbfda3-98fc-4108-b551-c7049168924e
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): A "Lesson or Shrine spell" is any spell with the subtype Lesson or Shrine. Mana produced by the second ability can't be spent to pay the costs of abilities of Shrines you control.

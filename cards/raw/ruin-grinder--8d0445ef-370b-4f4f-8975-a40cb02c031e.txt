@@ -1,0 +1,11 @@
+name: Ruin Grinder
+oracle_id: 8d0445ef-370b-4f4f-8975-a40cb02c031e
+layout: normal
+mana_cost: {5}{R}
+type_line: Artifact Creature — Construct
+power/toughness: 7/4
+oracle_text:
+  Menace
+  When this creature dies, each player may discard their hand and draw seven cards.
+  Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+keywords: Mountaincycling, Landcycling, Menace, Typecycling, Cycling

@@ -1,0 +1,10 @@
+name: Necron Deathmark
+oracle_id: 45866598-4ee4-46b6-ade2-ffcdbe98e58f
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Artifact Creature — Necron
+power/toughness: 5/3
+oracle_text:
+  Flash
+  Synaptic Disintegrator — When this creature enters, destroy up to one target creature and target player mills three cards.
+keywords: Synaptic Disintegrator, Flash, Mill

@@ -1,0 +1,7 @@
+name: Rile
+oracle_id: 0c4e0e46-77f1-4ff6-afbc-1a67feceedfb
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): If Rile targets a creature with 1 toughness, that creature won't be destroyed until after you've drawn a card. Its abilities may affect that draw or trigger on that draw if appropriate.
+- 2017-09-29 (wotc): If the damage that would be dealt by Rile is prevented, the creature still gains trample until end of turn.
+- 2017-09-29 (wotc): If the target creature is an illegal target by the time Rile resolves, the entire spell doesn't resolve. You won't draw a card.

@@ -1,0 +1,10 @@
+(card "Grasslands"
+  (oracle-id "e80bd454-8bc5-4921-90cf-6ad28a27a88b")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (search c you library (or (subtype forest) (subtype plains)) 1)
+    (move c :to battlefield)
+    (shuffle you)))

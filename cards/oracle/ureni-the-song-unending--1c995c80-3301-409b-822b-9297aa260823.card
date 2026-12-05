@@ -1,0 +1,16 @@
+(card "Ureni, the Song Unending"
+  (oracle-id "1c995c80-3301-409b-822b-9297aa260823")
+  (cost {5}{G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit dragon)
+  (pt 10 10)
+  ; Flying, protection from white and from black
+  (keyword flying)
+  (static (affect this (protection (color white)) (protection (color black))))
+  ; When Ureni enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.
+  (triggered (enters _ (is this))
+    (target ts (permanents (and (or creature planeswalker) (controlled-by (opponents))))
+      :any-number
+      :divide (count (permanents (and land (controlled-by you)))))
+    (together (for-each t ts (damage this (share ts t) t)))))

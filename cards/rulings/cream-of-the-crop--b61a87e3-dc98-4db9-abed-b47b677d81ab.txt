@@ -1,0 +1,7 @@
+name: Cream of the Crop
+oracle_id: b61a87e3-dc98-4db9-abed-b47b677d81ab
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If the creature has 0 power, this ability has no effect.
+- 2008-04-01 (wotc): If the creature has 1 power, this ability lets you look at the top card of your library, then you'll have to leave it there.
+- 2008-04-01 (wotc): The creature's power is checked as this ability resolves. If the creature has left the battlefield, use its last known information.

@@ -1,0 +1,6 @@
+name: Lake of the Dead
+oracle_id: bdf476e5-1d57-4b17-b45b-d52fd75aadeb
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The tap and sacrifice counts as tapping the land for mana.
+- 2004-10-04 (wotc): You have to sacrifice a swamp before this card is put onto the battlefield. And you have to do this no matter how it is put onto the battlefield.

@@ -1,0 +1,6 @@
+name: Relentless Dead
+oracle_id: 7404c078-228b-4296-bf1f-62f57bf832d9
+source: Scryfall rulings API
+
+- 2016-04-08 (wotc): Relentless Dead’s last two abilities trigger at the same time and can be put on the stack in either order. The ability put on the stack first will be the last to resolve.
+- 2016-04-08 (wotc): You decide whether to pay for each triggered ability as it resolves. If you do, the rest of that ability’s effect happens before any player may take actions.

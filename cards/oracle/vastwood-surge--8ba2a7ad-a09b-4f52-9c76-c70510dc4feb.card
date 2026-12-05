@@ -1,0 +1,12 @@
+(card "Vastwood Surge"
+  (oracle-id "8ba2a7ad-a09b-4f52-9c76-c70510dc4feb")
+  (cost {3}{G})
+  (types sorcery)
+  ; Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  (keyword kicker {4})
+  ; Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If this spell was kicked, put two +1/+1 counters on each creature you control.
+  (spell
+    (search c you library (and land (supertype basic)) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)
+    (if (kicked) (put-counters (permanents (and creature (controlled-by you))) +1/+1 2))))

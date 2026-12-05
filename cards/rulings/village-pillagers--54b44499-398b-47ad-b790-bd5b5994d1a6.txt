@@ -1,0 +1,5 @@
+name: Village Pillagers
+oracle_id: 54b44499-398b-47ad-b790-bd5b5994d1a6
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Wither applies to any damage dealt to creatures by Village Pillagers. This includes combat damage as well as anything that causes it to deal noncombat damage, such as the effect of its second ability.

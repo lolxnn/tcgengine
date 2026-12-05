@@ -1,0 +1,12 @@
+(card "Remorseful Cleric"
+  (oracle-id "c40bc9f6-2b72-4ae1-b912-50075af59628")
+  (cost {1}{W})
+  (types creature)
+  (subtypes spirit cleric)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Sacrifice this creature: Exile target player's graveyard.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target p (players))
+    (exile (cards-in p graveyard))))

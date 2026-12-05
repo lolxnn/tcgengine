@@ -1,0 +1,10 @@
+name: Brass Knuckles
+oracle_id: 5a8630a8-804e-4789-b9a3-96d9ede5e188
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  When you cast this spell, copy it. (The copy becomes a token.)
+  Equipped creature has double strike as long as two or more Equipment are attached to it.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

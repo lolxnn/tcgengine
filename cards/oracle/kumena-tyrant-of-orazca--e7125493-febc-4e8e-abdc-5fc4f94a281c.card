@@ -1,0 +1,18 @@
+(card "Kumena, Tyrant of Orazca"
+  (oracle-id "e7125493-febc-4e8e-abdc-5fc4f94a281c")
+  (cost {1}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes merfolk shaman)
+  (pt 2 4)
+  ; Tap another untapped Merfolk you control: Kumena can't be blocked this turn.
+  (activated (cost (tap-untapped _ (permanents (and (subtype merfolk) other (controlled-by you)))))
+    (effect :end-of-turn (affect this (unblockable))))
+  ; Tap three untapped Merfolk you control: Draw a card.
+  (activated (cost (tap-untapped _ (permanents (and (subtype merfolk) (controlled-by you)))
+        :count 3))
+    (draw you 1))
+  ; Tap five untapped Merfolk you control: Put a +1/+1 counter on each Merfolk you control.
+  (activated (cost (tap-untapped _ (permanents (and (subtype merfolk) (controlled-by you)))
+        :count 5))
+    (put-counters (permanents (and (subtype merfolk) (controlled-by you))) +1/+1 1)))

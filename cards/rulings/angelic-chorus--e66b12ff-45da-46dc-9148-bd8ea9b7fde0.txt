@@ -1,0 +1,6 @@
+name: Angelic Chorus
+oracle_id: e66b12ff-45da-46dc-9148-bd8ea9b7fde0
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Angelic Chorus does not trigger when creatures phase in or change controllers.
+- 2004-10-04 (wotc): This does not trigger on a permanent being turned into a creature. That is just a permanent changing type, not something entering.

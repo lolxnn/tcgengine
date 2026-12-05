@@ -1,0 +1,7 @@
+name: Goblin Negotiation
+oracle_id: 79824266-bffa-476c-bdd3-976e9d789a42
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Goblin Negotiation deals X damage to target creature. Create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage dealt to that creature this way.

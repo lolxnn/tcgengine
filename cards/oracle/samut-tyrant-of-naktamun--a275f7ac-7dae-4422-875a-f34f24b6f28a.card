@@ -1,0 +1,11 @@
+(card "Samut, Tyrant of Naktamun"
+  (oracle-id "a275f7ac-7dae-4422-875a-f34f24b6f28a")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  (static
+    (affect (spells (and (or instant sorcery) (controlled-by you)))
+      (add-ability (keyword split-second)))))

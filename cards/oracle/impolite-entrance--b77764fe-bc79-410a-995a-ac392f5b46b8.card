@@ -1,0 +1,10 @@
+(card "Impolite Entrance"
+  (oracle-id "b77764fe-bc79-410a-995a-ac392f5b46b8")
+  (cost {R})
+  (types sorcery)
+  ; Target creature gains trample and haste until end of turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (add-ability (keyword trample)) (add-ability (keyword haste))))
+    (draw you 1)))

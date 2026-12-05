@@ -3,6 +3,7 @@
   (cost {3}{U}{B})
   (types creature)
   (subtypes horror)
+  (pt 0 0)
   ; Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.
   (static
     (affect this

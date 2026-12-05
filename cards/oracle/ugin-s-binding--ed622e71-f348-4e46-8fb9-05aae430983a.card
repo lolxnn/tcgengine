@@ -1,0 +1,14 @@
+(card "Ugin's Binding"
+  (oracle-id "ed622e71-f348-4e46-8fb9-05aae430983a")
+  (cost {2}{U})
+  (types instant)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Return target nonland permanent you don't control to its owner's hand.
+  (spell
+    (target t (permanents (and (not land) (not (controlled-by you)))))
+    (move t :to hand))
+  ; Whenever you cast a colorless spell with mana value 7 or greater, you may exile this card from your graveyard. When you do, return each nonland permanent you don't control to its owner's hand.
+  (triggered (casts _ (and colorless (mana-value >= 7)) :by you) :zone graveyard
+    (as paid (pay (cost (exile-from _ (cards-in you graveyard (is this)))) :by you :optional))
+    (if paid (reflexive (move (permanents (and (not land) (not (controlled-by you)))) :to hand)))))

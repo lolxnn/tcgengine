@@ -1,0 +1,19 @@
+(card "Imotekh the Stormlord"
+  (oracle-id "425fea06-76ec-4cd9-bd3b-750504fd7fd2")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes necron)
+  (pt 3 3)
+  ; Phaeron — Whenever one or more artifact cards leave your graveyard, create two 2/2 black Necron Warrior artifact creature tokens.
+  (triggered (one-or-more (moves _ (and artifact (owned-by you)) :from graveyard))
+    (create-tokens 2
+      (token "Necron Warrior"
+        (types artifact creature)
+        (subtypes necron warrior)
+        (colors black)
+        (pt 2 2))))
+  ; Grand Strategist — At the beginning of combat on your turn, another target artifact creature you control gets +2/+2 and gains menace until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and artifact creature other (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 2 2) (add-ability (keyword menace))))))

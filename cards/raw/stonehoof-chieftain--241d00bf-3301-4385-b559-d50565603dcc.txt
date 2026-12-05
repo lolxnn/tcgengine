@@ -1,0 +1,10 @@
+name: Stonehoof Chieftain
+oracle_id: 241d00bf-3301-4385-b559-d50565603dcc
+layout: normal
+mana_cost: {7}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 8/8
+oracle_text:
+  Trample, indestructible
+  Whenever another creature you control attacks, it gains trample and indestructible until end of turn.
+keywords: Indestructible, Trample

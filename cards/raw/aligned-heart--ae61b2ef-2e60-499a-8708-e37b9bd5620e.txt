@@ -1,0 +1,8 @@
+name: Aligned Heart
+oracle_id: ae61b2ef-2e60-499a-8708-e37b9bd5620e
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  Flurry — Whenever you cast your second spell each turn, put a rally counter on this enchantment. Then create a 1/1 white Monk creature token with prowess for each rally counter on it. (Whenever you cast a noncreature spell, the token gets +1/+1 until end of turn.)
+keywords: Flurry

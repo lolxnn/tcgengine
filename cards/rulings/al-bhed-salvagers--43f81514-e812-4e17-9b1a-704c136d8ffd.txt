@@ -1,0 +1,6 @@
+name: Al Bhed Salvagers
+oracle_id: 43f81514-e812-4e17-9b1a-704c136d8ffd
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If Al Bhed Salvagers dies at the same time as one or more other creatures and/or artifacts you control, its ability will trigger once for each of those permanents, including itself.
+- 2025-06-06 (wotc): The term "dies" isn't exclusive to creatures. Al Bhed Salvagers's ability will trigger when an artifact is put into a graveyard from the battlefield, even if that artifact wasn't a creature.

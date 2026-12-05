@@ -1,0 +1,14 @@
+(card "Staggering Insight"
+  (oracle-id "09071f5f-c9cb-43a9-b41d-faf6caf3beff")
+  (cost {W}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1 and has lifelink and "Whenever this creature deals combat damage to a player, draw a card."
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (keyword lifelink))
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+          (draw you 1))))))

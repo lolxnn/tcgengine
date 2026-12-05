@@ -1,0 +1,8 @@
+name: Sinew Sliver
+oracle_id: ffff90c3-63c4-4dee-a21d-6b2b113f4f80
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Sliver creatures get +1/+1.

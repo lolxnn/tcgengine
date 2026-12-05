@@ -1,0 +1,8 @@
+(card "Wellwisher"
+  (oracle-id "c3b1b7bd-cff8-4275-b6d3-868f4e4b2cc0")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf)
+  (pt 1 1)
+  ; {T}: You gain 1 life for each Elf on the battlefield.
+  (activated (cost (tap)) (gain-life you (count (permanents (subtype elf))))))

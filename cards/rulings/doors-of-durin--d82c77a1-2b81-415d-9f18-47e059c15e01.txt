@@ -1,0 +1,5 @@
+name: Doors of Durin
+oracle_id: d82c77a1-2b81-415d-9f18-47e059c15e01
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the creature put onto the battlefield this way is a Dwarf and/or Elf, Doors of Durin will see it when checking whether you control a Dwarf or Elf.

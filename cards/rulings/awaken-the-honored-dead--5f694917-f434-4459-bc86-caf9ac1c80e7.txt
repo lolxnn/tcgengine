@@ -1,0 +1,5 @@
+name: Awaken the Honored Dead
+oracle_id: 5f694917-f434-4459-bc86-caf9ac1c80e7
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): You don’t choose a target for Awaken the Honored Dead’s final chapter ability at the time it triggers. Rather, a second “reflexive” ability triggers when you discard a card this way. You choose a target for that ability as it goes on the stack. You may choose the card you just discarded as the target or a card that was already in your graveyard. Each player may respond to this triggered ability as normal.

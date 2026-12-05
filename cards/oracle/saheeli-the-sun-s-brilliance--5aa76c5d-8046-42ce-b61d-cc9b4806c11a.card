@@ -1,0 +1,13 @@
+(card "Saheeli, the Sun's Brilliance"
+  (oracle-id "5aa76c5d-8046-42ce-b61d-cc9b4806c11a")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human artificer)
+  (pt 2 2)
+  ; {U}{R}, {T}: Create a token that's a copy of another target creature or artifact you control, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.
+  (activated (cost {U}{R} (tap))
+    (target c (permanents (and (or creature artifact) other (controlled-by you))))
+    (as t (create-token-copy c :except ((add-types artifact))))
+    (effect :forever (affect t (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is t) (controlled-by you)))))))

@@ -1,0 +1,26 @@
+(card "Archangel Elspeth"
+  (oracle-id "0b2481d6-97a0-4f92-b7e5-3451863fd7fb")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes elspeth)
+  (loyalty 4)
+  ; +1: Create a 1/1 white Soldier creature token with lifelink.
+  (loyalty-ability +1
+    (create-tokens 1
+      (token "Soldier"
+        (types creature)
+        (subtypes soldier)
+        (colors white)
+        (pt 1 1)
+        (keyword lifelink))))
+  ; −2: Put two +1/+1 counters on target creature. It becomes an Angel in addition to its other types and gains flying.
+  (loyalty-ability -2
+    (target t creature-permanent)
+    (put-counters t +1/+1 2)
+    (effect :forever (affect t (add-subtypes angel) (add-ability (keyword flying)))))
+  ; −6: Return all nonland permanent cards with mana value 3 or less from your graveyard to the battlefield.
+  (loyalty-ability -6
+    (move (cards-in you graveyard
+        (and (or artifact creature enchantment planeswalker battle) (mana-value <= 3)))
+      :to battlefield)))

@@ -1,0 +1,12 @@
+name: Quintorius Kand
+oracle_id: 91babc5f-ebeb-4894-8c35-b0f60249cb80
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Legendary Planeswalker — Quintorius
+loyalty: 4
+oracle_text:
+  Whenever you cast a spell from exile, Quintorius Kand deals 2 damage to each opponent and you gain 2 life.
+  +1: Create a 3/2 red and white Spirit creature token.
+  −3: Discover 4.
+  −6: Exile any number of target cards from your graveyard. Add {R} for each card exiled this way. You may play those cards this turn.
+keywords: Discover

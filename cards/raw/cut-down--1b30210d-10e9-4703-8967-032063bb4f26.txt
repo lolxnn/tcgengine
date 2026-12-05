@@ -1,0 +1,7 @@
+name: Cut Down
+oracle_id: 1b30210d-10e9-4703-8967-032063bb4f26
+layout: normal
+mana_cost: {B}
+type_line: Instant
+oracle_text:
+  Destroy target creature with total power and toughness 5 or less.

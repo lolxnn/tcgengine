@@ -1,0 +1,16 @@
+(card "Stella Lee, Wild Card"
+  (oracle-id "8d0da2f9-0e05-4a94-8d42-fd57d06b09ba")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human rogue)
+  (pt 2 4)
+  ; Whenever you cast your second spell each turn, exile the top card of your library. Until the end of your next turn, you may play that card.
+  (triggered (casts _ any :by you) :nth 2
+    (as e (exile (top-of-library you 1)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy. Activate only if you've cast three or more spells this turn.
+  (activated (cost (tap)) :if (>= (this-turn (casts _ any :by you)) 3)
+    (target t (spells (and (or instant sorcery) (controlled-by you))))
+    (as c (copy-spell t))
+    (choose-new-targets c)))

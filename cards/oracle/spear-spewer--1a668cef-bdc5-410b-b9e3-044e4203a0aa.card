@@ -1,0 +1,10 @@
+(card "Spear Spewer"
+  (oracle-id "1a668cef-bdc5-410b-b9e3-044e4203a0aa")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 0 2)
+  ; Defender
+  (keyword defender)
+  ; {T}: This creature deals 1 damage to each player.
+  (activated (cost (tap)) (together (for-each p (players) (damage this 1 p)))))

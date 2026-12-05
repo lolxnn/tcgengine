@@ -1,0 +1,8 @@
+name: Hedron Detonator
+oracle_id: 9221b29b-9351-4f70-9af4-8b9a33b43138
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If you don’t play the card, it will remain exiled.
+- 2023-04-14 (wotc): Playing the card exiled with Hedron Detonator follows the normal rules for playing that card. You must pay its costs, and you must follow all applicable timing rules. For example, if the card is a creature card, you can cast that card by paying its mana cost only during your main phase while the stack is empty.
+- 2023-04-14 (wotc): Unless an effect allows you to play additional lands that turn, you can play a land card exiled with Hedron Detonator only if you haven’t played a land yet that turn.
+- 2023-04-14 (wotc): You may play the card exiled with Hedron Detonator even if Hedron Detonator leaves the battlefield or you lose control of it.

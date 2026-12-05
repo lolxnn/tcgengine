@@ -1,0 +1,10 @@
+name: Spider-Woman, Stunning Savior
+oracle_id: be2b9c6d-4ecb-49ec-b276-4aa93c5dfc00
+layout: normal
+mana_cost: {1}{W/U}
+type_line: Legendary Creature — Spider Human Hero
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Venom Blast — Artifacts and creatures your opponents control enter tapped.
+keywords: Flying, Venom Blast

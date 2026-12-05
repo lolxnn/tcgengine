@@ -1,0 +1,7 @@
+name: Soul of Windgrace
+oracle_id: 2d73a3bd-f052-4f48-9a72-12db03e27249
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If Soul of Windgrace enters the battlefield attacking, its first ability triggers only once that combat.
+- 2022-09-09 (wotc): You choose the land card as the triggered ability resolves. Once the ability has begun to resolve, no player may take actions until it finishes resolving. Notably, they can't respond to the land you choose by removing it from your graveyard.
+- 2022-09-09 (wotc): You may activate Soul of Windgrace's last ability even if it's already tapped. It will still gain indestructible.

@@ -1,0 +1,8 @@
+name: The Infamous Cruelclaw
+oracle_id: e229d55c-9513-437d-bd67-015ac46aaa18
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X.
+- 2024-07-26 (wotc): If you choose not to cast the exiled card, it remains in exile.
+- 2024-07-26 (wotc): Since you are using an alternative cost to cast the spell, you can’t pay any other alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.
+- 2024-07-26 (wotc): You cast the exiled card while the ability is resolving and still on the stack. You can’t wait to cast it later in the turn. Timing restrictions based on the card’s type are ignored.

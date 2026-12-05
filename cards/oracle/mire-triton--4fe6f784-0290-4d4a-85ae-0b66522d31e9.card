@@ -1,0 +1,12 @@
+(card "Mire Triton"
+  (oracle-id "4fe6f784-0290-4d4a-85ae-0b66522d31e9")
+  (cost {1}{B})
+  (types creature)
+  (subtypes zombie merfolk)
+  (pt 2 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When this creature enters, mill two cards and you gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)
+  (triggered (enters _ (is this))
+    (mill you 2)
+    (gain-life you 2)))

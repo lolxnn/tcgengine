@@ -1,0 +1,11 @@
+(card "Pile On"
+  (oracle-id "361b0d7f-1e43-45c5-92c2-92baacaf326f")
+  (cost {3}{B})
+  (types instant)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; Destroy target creature or planeswalker. Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+  (spell
+    (target t (permanents (or creature planeswalker)))
+    (destroy t)
+    (surveil you 2)))

@@ -1,0 +1,7 @@
+name: Zurzoth, Chaos Rider
+oracle_id: a7da9ec5-f82f-4a6d-9737-06a1556e2dd6
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Devils you control that attack a planeswalker won't cause any player to draw or discard a card.
+- 2020-06-23 (wotc): If a spell or ability causes a player to put a card into their hand without specifically using the word "draw," it's not a card drawn.
+- 2020-06-23 (wotc): If your life total is brought to 0 or less at the same time that a Devil token is dealt lethal damage, you lose the game before its ability goes on the stack.

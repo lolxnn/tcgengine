@@ -1,0 +1,8 @@
+name: Hibernation Sliver
+oracle_id: edb8a6d6-9e25-4048-a842-e854eece42c2
+layout: normal
+mana_cost: {U}{B}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  All Slivers have "Pay 2 life: Return this permanent to its owner's hand."

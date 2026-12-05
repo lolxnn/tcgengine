@@ -1,0 +1,8 @@
+name: Wellwisher
+oracle_id: c3b1b7bd-cff8-4275-b6d3-868f4e4b2cc0
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf
+power/toughness: 1/1
+oracle_text:
+  {T}: You gain 1 life for each Elf on the battlefield.

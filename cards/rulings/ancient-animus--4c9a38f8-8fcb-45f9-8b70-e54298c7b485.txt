@@ -1,0 +1,8 @@
+name: Ancient Animus
+oracle_id: 4c9a38f8-8fcb-45f9-8b70-e54298c7b485
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If either target is an illegal target as Ancient Animus tries to resolve, neither creature will deal or be dealt damage.
+- 2020-11-10 (wotc): If the creature you control is an illegal target as Ancient Animus tries to resolve, you won't put a +1/+1 counter on it. If that creature is a legal target but the creature you don't control isn't, you'll still put the counter on the creature you control if it's legendary.
+- 2020-11-10 (wotc): The creature you control doesn't have to be legendary. It simply won't receive a +1/+1 counter before it fights if it isn't legendary.
+- 2020-11-10 (wotc): You can't cast Ancient Animus unless you choose both a creature you control and a creature you don't control as targets.

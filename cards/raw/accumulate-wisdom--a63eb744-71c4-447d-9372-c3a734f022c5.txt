@@ -1,0 +1,7 @@
+name: Accumulate Wisdom
+oracle_id: a63eb744-71c4-447d-9372-c3a734f022c5
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant — Lesson
+oracle_text:
+  Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. Put each of those cards into your hand instead if there are three or more Lesson cards in your graveyard.

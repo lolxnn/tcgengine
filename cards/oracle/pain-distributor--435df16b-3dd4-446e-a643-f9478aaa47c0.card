@@ -1,0 +1,20 @@
+(card "Pain Distributor"
+  (oracle-id "435df16b-3dd4-446e-a643-f9478aaa47c0")
+  (cost {2}{R})
+  (types creature)
+  (subtypes devil citizen)
+  (pt 2 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever a player casts their first spell each turn, they create a Treasure token.
+  (triggered (casts _ any :by (players) :caster q) :nth 1
+    (create-tokens 1
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :under q))
+  ; Whenever an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 damage to that player.
+  (triggered (moves x (and artifact (controlled-by (opponents))) :from battlefield :to graveyard)
+    (damage this 1 (controller-of x))))

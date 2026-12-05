@@ -1,0 +1,8 @@
+name: Hindering Light
+oracle_id: 945ac15c-780b-44a9-8a8e-011cf1c30876
+layout: normal
+mana_cost: {W}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell that targets you or a permanent you control.
+  Draw a card.

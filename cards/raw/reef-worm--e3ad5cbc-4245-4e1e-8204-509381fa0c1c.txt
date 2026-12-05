@@ -1,0 +1,8 @@
+name: Reef Worm
+oracle_id: e3ad5cbc-4245-4e1e-8204-509381fa0c1c
+layout: normal
+mana_cost: {3}{U}
+type_line: Creature — Worm
+power/toughness: 0/1
+oracle_text:
+  When this creature dies, create a 3/3 blue Fish creature token with "When this token dies, create a 6/6 blue Whale creature token with 'When this token dies, create a 9/9 blue Kraken creature token.'"

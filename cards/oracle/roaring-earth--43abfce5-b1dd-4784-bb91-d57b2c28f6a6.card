@@ -1,0 +1,18 @@
+(card "Roaring Earth"
+  (oracle-id "43abfce5-b1dd-4784-bb91-d57b2c28f6a6")
+  (cost {1}{G})
+  (types enchantment)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature or Vehicle you control.
+  (triggered (enters _ (and land (controlled-by you)))
+    (target t (permanents (and (or creature (subtype vehicle)) (controlled-by you))))
+    (put-counters t +1/+1 1))
+  ; Channel — {X}{G}{G}, Discard this card: Put X +1/+1 counters on target land you control. It becomes a 0/0 green Spirit creature with haste. It's still a land.
+  (activated (cost {X}{G}{G} (discard _ (cards-in you hand (is this)))) :zone hand
+    (target t (permanents (and land (controlled-by you))))
+    (put-counters t +1/+1 x)
+    (effect :forever
+      (affect t (add-types creature)
+        (add-subtypes spirit)
+        (set-colors green)
+        (set-base-pt 0 0)
+        (add-ability (keyword haste))))))

@@ -1,0 +1,10 @@
+(card "Wisdom of Ages"
+  (oracle-id "d9722ec3-aa5e-4c69-8ff0-cef1b1839fa4")
+  (cost {4}{U}{U}{U})
+  (types sorcery)
+  ; Return all instant and sorcery cards from your graveyard to your hand. You have no maximum hand size for the rest of the game.
+  ; Exile Wisdom of Ages.
+  (spell
+    (move (cards-in you graveyard (or instant sorcery)) :to hand)
+    (effect :forever (affect you (no-max-hand-size)))
+    (exile this)))

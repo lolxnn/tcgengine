@@ -1,0 +1,5 @@
+name: Lofty Denial
+oracle_id: d799a2c4-628a-45da-b9ca-0337c46e3e14
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): If you control more than one creature with flying, Lofty Denial still requires only {4}.

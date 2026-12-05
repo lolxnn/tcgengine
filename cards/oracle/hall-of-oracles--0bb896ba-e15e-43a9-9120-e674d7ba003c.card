@@ -1,0 +1,11 @@
+(card "Hall of Oracles"
+  (oracle-id "0bb896ba-e15e-43a9-9120-e674d7ba003c")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; {T}: Put a +1/+1 counter on target creature. Activate only as a sorcery and only if you've cast an instant or sorcery spell this turn.
+  (activated (cost (tap)) :sorcery :if (>= (this-turn (casts _ (or instant sorcery) :by you)) 1)
+    (target t creature-permanent)
+    (put-counters t +1/+1 1)))

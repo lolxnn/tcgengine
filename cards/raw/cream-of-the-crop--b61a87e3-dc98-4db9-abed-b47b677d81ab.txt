@@ -1,0 +1,7 @@
+name: Cream of the Crop
+oracle_id: b61a87e3-dc98-4db9-abed-b47b677d81ab
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, you may look at the top X cards of your library, where X is that creature's power. If you do, put one of those cards on top of your library and the rest on the bottom of your library in any order.

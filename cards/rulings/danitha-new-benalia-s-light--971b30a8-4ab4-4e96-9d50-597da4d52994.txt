@@ -1,0 +1,10 @@
+name: Danitha, New Benalia's Light
+oracle_id: 971b30a8-4ab4-4e96-9d50-597da4d52994
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): If an Aura or Equipment card is put into your graveyard during your main phase and the stack is empty, you have a chance to cast it before any player may attempt to remove that card from your graveyard.
+- 2023-05-12 (wotc): If you cast a spell from your graveyard using another permission, Danitha's effect doesn't apply. You can cast another Aura or Equipment spell from your graveyard.
+- 2023-05-12 (wotc): If you cast one Aura or Equipment spell from your graveyard and then have a new Danitha come under your control in the same turn, you may cast another Aura or Equipment spell from your graveyard that turn.
+- 2023-05-12 (wotc): Once you begin to cast the spell, losing control of Danitha won't affect the spell.
+- 2023-05-12 (wotc): You must follow the normal timing permissions and restrictions of the spell you cast from your graveyard.
+- 2023-05-12 (wotc): You must pay the costs to cast that spell. If it has an alternative cost, you may cast it for that cost instead.

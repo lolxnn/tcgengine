@@ -1,0 +1,12 @@
+(card "Stalking Vengeance"
+  (oracle-id "5f4ff27f-ebc1-4a86-8b0b-eeea470a25fb")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes avatar)
+  (pt 5 5)
+  ; Haste
+  (keyword haste)
+  ; Whenever another creature you control dies, it deals damage equal to its power to target player or planeswalker.
+  (triggered (dies x (and creature other (controlled-by you)))
+    (target t (players-or (permanents planeswalker)))
+    (damage x (power x) t)))

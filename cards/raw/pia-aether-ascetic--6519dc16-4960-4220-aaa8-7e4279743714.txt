@@ -1,0 +1,8 @@
+name: Pia, Aether Ascetic
+oracle_id: 6519dc16-4960-4220-aaa8-7e4279743714
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Creature — Human Druid
+power/toughness: 2/2
+oracle_text:
+  When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle.

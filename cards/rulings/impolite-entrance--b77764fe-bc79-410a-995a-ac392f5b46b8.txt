@@ -1,0 +1,5 @@
+name: Impolite Entrance
+oracle_id: b77764fe-bc79-410a-995a-ac392f5b46b8
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): If the target creature is an illegal target as Impolite Entrance tries to resolve, it won't resolve and none of its effects will happen. You won't draw a card.

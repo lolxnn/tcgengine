@@ -1,0 +1,10 @@
+name: Rhet-Tomb Mystic
+oracle_id: e445825a-e70e-4796-99be-4a7c4080b8cc
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Zombie Bird Wizard
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Each creature card in your hand has cycling {1}{U}. ({1}{U}, Discard that card: Draw a card.)
+keywords: Flying

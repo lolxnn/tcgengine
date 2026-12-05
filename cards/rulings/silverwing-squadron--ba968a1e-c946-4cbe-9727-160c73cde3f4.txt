@@ -1,0 +1,7 @@
+name: Silverwing Squadron
+oracle_id: ba968a1e-c946-4cbe-9727-160c73cde3f4
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): As long as Silverwing Squadron is on the battlefield, its ability will count itself, so it'll be at least 1/1.
+- 2019-10-04 (wotc): In a multiplayer game, opponents who have left the game aren't counted by Silverwing Squadron's triggered ability.
+- 2019-10-04 (wotc): The ability that defines Silverwing Squadron's power and toughness works in all zones, not just the battlefield.

@@ -1,0 +1,19 @@
+(card "Prosperous Bandit"
+  (oracle-id "2a14670b-2ab6-4e1d-9b33-610a87bdb7ce")
+  (cost {2}{R})
+  (types creature)
+  (subtypes raccoon rogue)
+  (pt 2 2)
+  ; Offspring {1} (You may pay an additional {1} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  (keyword offspring {1})
+  ; First strike
+  (keyword first-strike)
+  ; Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (create-tokens n
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

@@ -1,0 +1,13 @@
+(card "Splinter Twin"
+  (oracle-id "2df3187b-4b91-4de9-9b26-d48a30700cec")
+  (cost {2}{R}{R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature has "{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step."
+  (static
+    (affect (enchanted)
+      (add-ability (activated (cost (tap))
+          (as c (create-token-copy this :except ((add-ability (keyword haste)))))
+          (delayed (step-begins end) :once (exile (permanents (is c)))))))))

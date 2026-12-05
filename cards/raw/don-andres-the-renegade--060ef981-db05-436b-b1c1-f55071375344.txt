@@ -1,0 +1,10 @@
+name: Don Andres, the Renegade
+oracle_id: 060ef981-db05-436b-b1c1-f55071375344
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Vampire Pirate
+power/toughness: 4/3
+oracle_text:
+  Each creature you control but don't own gets +2/+2, has menace and deathtouch, and is a Pirate in addition to its other types.
+  Whenever you cast a noncreature spell you don't own, create two tapped Treasure tokens.
+keywords: Treasure

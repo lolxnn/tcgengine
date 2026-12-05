@@ -1,0 +1,5 @@
+name: Moria Marauder
+oracle_id: 9f0027e3-815b-4965-9ef4-3c4814c62cf3
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): You must follow all normal timing rules for a card you play using Moria Marauder's last ability and, if it's a spell, you must pay its costs to cast it.

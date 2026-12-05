@@ -1,0 +1,15 @@
+(card "Go-Shintai of Shared Purpose"
+  (oracle-id "4cab6ea8-4a80-4b34-b758-7f2aa4d540e4")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes shrine)
+  (pt 1 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; At the beginning of your end step, you may pay {1}. If you do, create a 1/1 colorless Spirit creature token for each Shrine you control.
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (create-tokens (count (permanents (and (subtype shrine) (controlled-by you))))
+        (token "Spirit" (types creature) (subtypes spirit) (pt 1 1))))))

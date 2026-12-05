@@ -1,0 +1,16 @@
+(card "Sweet-Gum Recluse"
+  (oracle-id "8ea10a5a-b698-4f7d-a9c8-520f8d835f34")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 0 3)
+  ; Flash
+  (keyword flash)
+  ; Cascade
+  (keyword cascade)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, put three +1/+1 counters on each of any number of target creatures that entered this turn.
+  (triggered (enters _ (is this))
+    (target cs (permanents (and creature (arrived-this-turn))) :any-number)
+    (put-counters cs +1/+1 3)))

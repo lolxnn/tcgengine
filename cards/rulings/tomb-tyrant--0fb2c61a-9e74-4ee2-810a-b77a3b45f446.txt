@@ -1,0 +1,6 @@
+name: Tomb Tyrant
+oracle_id: 0fb2c61a-9e74-4ee2-810a-b77a3b45f446
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If the creature you sacrifice to pay the cost is a Zombie card, it will be among the cards that may be chosen.
+- 2021-09-24 (wotc): You need at least three Zombie creature cards in your graveyard before you begin to activate Tomb Tyrant's activated ability. You can't begin to activate it with two and plan to sacrifice a Zombie for the third.

@@ -1,0 +1,7 @@
+(card "Fervent Charge"
+  (oracle-id "6226db2b-d1a8-4c41-b802-67d3f65d2ca3")
+  (cost {1}{R}{W}{B})
+  (types enchantment)
+  ; Whenever a creature you control attacks, it gets +2/+2 until end of turn.
+  (triggered (attacks x (and creature (controlled-by you)))
+    (effect :end-of-turn (affect x (modify-pt 2 2)))))

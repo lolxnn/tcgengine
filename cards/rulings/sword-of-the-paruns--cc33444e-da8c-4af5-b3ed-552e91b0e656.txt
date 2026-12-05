@@ -1,0 +1,5 @@
+name: Sword of the Paruns
+oracle_id: cc33444e-da8c-4af5-b3ed-552e91b0e656
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): If equipped creature becomes tapped, untapped creatures you control will immediately lose the +0/+2 bonus. This may cause nonlethal damage already dealt to them that turn to become lethal. The Paruns would want you to be careful.

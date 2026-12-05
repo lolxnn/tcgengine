@@ -1,0 +1,10 @@
+(card "Worthy Cost"
+  (oracle-id "0f8ebf11-b5ec-4f21-8c49-90d569b5a4c5")
+  (cost {B})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Exile target creature or planeswalker.
+  (spell
+    (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you))))))
+    (target t (permanents (or creature planeswalker)))
+    (exile t)))

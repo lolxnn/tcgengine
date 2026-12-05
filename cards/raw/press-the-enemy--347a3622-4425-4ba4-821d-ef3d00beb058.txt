@@ -1,0 +1,7 @@
+name: Press the Enemy
+oracle_id: 347a3622-4425-4ba4-821d-ef3d00beb058
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Instant
+oracle_text:
+  Return target spell or nonland permanent an opponent controls to its owner's hand. You may cast an instant or sorcery spell with equal or lesser mana value from your hand without paying its mana cost.

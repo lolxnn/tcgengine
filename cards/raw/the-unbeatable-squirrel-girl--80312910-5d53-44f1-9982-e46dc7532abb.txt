@@ -1,0 +1,10 @@
+name: The Unbeatable Squirrel Girl
+oracle_id: 80312910-5d53-44f1-9982-e46dc7532abb
+layout: normal
+mana_cost: {1}{G}{G}{G}
+type_line: Legendary Creature — Squirrel Human Hero
+power/toughness: 4/4
+oracle_text:
+  Do You Like Squirrels? — Whenever The Unbeatable Squirrel Girl enters or attacks, create a 1/1 green Squirrel creature token.
+  I LOVE Squirrels! — {1}{G}{G}{G}: Create X 1/1 green Squirrel creature tokens, where X is the number of Squirrels you control.
+keywords: I LOVE Squirrels!

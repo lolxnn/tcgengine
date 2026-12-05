@@ -1,0 +1,13 @@
+(card "Anowon, the Ruin Sage"
+  (oracle-id "0c201f79-9eca-48c8-88ba-a20fa6918a07")
+  (cost {3}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire shaman)
+  (pt 4 3)
+  ; At the beginning of your upkeep, each player sacrifices a non-Vampire creature of their choice.
+  (triggered (step-begins upkeep :of you)
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (not (subtype vampire)) (controlled-by p))) :by p)
+        (sacrifice c)))))

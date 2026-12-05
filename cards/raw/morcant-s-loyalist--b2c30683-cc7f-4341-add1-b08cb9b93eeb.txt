@@ -1,0 +1,9 @@
+name: Morcant's Loyalist
+oracle_id: b2c30683-cc7f-4341-add1-b08cb9b93eeb
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 3/2
+oracle_text:
+  Other Elves you control get +1/+1.
+  When this creature dies, return another target Elf card from your graveyard to your hand.

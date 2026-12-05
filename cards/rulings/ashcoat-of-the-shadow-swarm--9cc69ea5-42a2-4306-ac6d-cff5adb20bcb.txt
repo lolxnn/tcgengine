@@ -1,0 +1,6 @@
+name: Ashcoat of the Shadow Swarm
+oracle_id: 9cc69ea5-42a2-4306-ac6d-cff5adb20bcb
+source: Scryfall rulings API
+
+- 2022-12-02 (wotc): The value of X is locked in as the first ability resolves. The bonus it grants won't change after that point, even if the number of Rats you control does.
+- 2022-12-02 (wotc): You choose which Rat creature cards to return to your hand as the last ability resolves. You may choose Rat creature cards milled with this ability.

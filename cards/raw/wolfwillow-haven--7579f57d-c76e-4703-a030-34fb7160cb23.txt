@@ -1,0 +1,10 @@
+name: Wolfwillow Haven
+oracle_id: 7579f57d-c76e-4703-a030-34fb7160cb23
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Whenever enchanted land is tapped for mana, its controller adds an additional {G}.
+  {4}{G}, Sacrifice this Aura: Create a 2/2 green Wolf creature token. Activate only during your turn.
+keywords: Enchant

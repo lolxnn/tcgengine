@@ -1,0 +1,10 @@
+name: Battle Cry Goblin
+oracle_id: e74c4001-d958-4d2b-b57d-c3601f01580c
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin
+power/toughness: 2/2
+oracle_text:
+  {1}{R}: Goblins you control get +1/+0 and gain haste until end of turn.
+  Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, create a 1/1 red Goblin creature token that's tapped and attacking.
+keywords: Pack tactics

@@ -1,0 +1,9 @@
+name: Omnath, Locus of All
+oracle_id: 26445dc7-8363-4205-aee8-1cafeb4ba4c0
+layout: normal
+mana_cost: {W}{U}{B/P}{R}{G}
+type_line: Legendary Creature — Phyrexian Elemental
+power/toughness: 4/4
+oracle_text:
+  If you would lose unspent mana, that mana becomes black instead.
+  At the beginning of your first main phase, look at the top card of your library. You may reveal that card if it has three or more colored mana symbols in its mana cost. If you do, add three mana in any combination of its colors and put it into your hand. If you don't reveal it, put it into your hand.

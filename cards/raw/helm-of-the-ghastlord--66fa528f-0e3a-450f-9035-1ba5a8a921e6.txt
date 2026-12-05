@@ -1,0 +1,10 @@
+name: Helm of the Ghastlord
+oracle_id: 66fa528f-0e3a-450f-9035-1ba5a8a921e6
+layout: normal
+mana_cost: {3}{U/B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  As long as enchanted creature is blue, it gets +1/+1 and has "Whenever this creature deals damage to an opponent, draw a card."
+  As long as enchanted creature is black, it gets +1/+1 and has "Whenever this creature deals damage to an opponent, that player discards a card."
+keywords: Enchant

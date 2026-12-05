@@ -1,0 +1,5 @@
+name: The Wandering Emperor
+oracle_id: 0c7f18d5-36cb-4bc6-a358-443b97666215
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): You may still only activate one of The Wandering Emperor's loyalty abilities on the turn she entered the battlefield.

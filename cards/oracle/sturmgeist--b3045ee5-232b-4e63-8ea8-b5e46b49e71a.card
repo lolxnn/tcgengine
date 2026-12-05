@@ -3,6 +3,7 @@
   (cost {3}{U}{U})
   (types creature)
   (subtypes spirit)
+  (pt 0 0)
   ; Flying
   (keyword flying)
   ; Sturmgeist's power and toughness are each equal to the number of cards in your hand.

@@ -1,0 +1,9 @@
+(card "Dust Bowl"
+  (oracle-id "d3df7128-31dd-4d71-90be-87e2e9ff51b4")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}, Sacrifice a land: Destroy target nonbasic land.
+  (activated (cost {3} (tap) (sacrifice _ (permanents (and land (controlled-by you)))))
+    (target t (permanents (and land (not (supertype basic)))))
+    (destroy t)))

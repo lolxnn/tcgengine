@@ -1,0 +1,10 @@
+(card "Time of Need"
+  (oracle-id "4f2adfd0-c8ab-4bcc-ae55-cb0e798aec7f")
+  (cost {1}{G})
+  (types sorcery)
+  ; Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.
+  (spell
+    (search c you library (and creature (supertype legendary)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

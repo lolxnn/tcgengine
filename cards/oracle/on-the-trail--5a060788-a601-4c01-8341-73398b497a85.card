@@ -1,0 +1,8 @@
+(card "On the Trail"
+  (oracle-id "5a060788-a601-4c01-8341-73398b497a85")
+  (cost {1}{G})
+  (types enchantment)
+  ; Whenever you draw your second card each turn, you may put a land card from your hand onto the battlefield tapped.
+  (triggered (draws you) :nth 2
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield :tapped)))

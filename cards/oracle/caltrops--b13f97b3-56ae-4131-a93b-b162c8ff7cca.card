@@ -1,0 +1,6 @@
+(card "Caltrops"
+  (oracle-id "b13f97b3-56ae-4131-a93b-b162c8ff7cca")
+  (cost {3})
+  (types artifact)
+  ; Whenever a creature attacks, this artifact deals 1 damage to it.
+  (triggered (attacks x creature) (damage this 1 x)))

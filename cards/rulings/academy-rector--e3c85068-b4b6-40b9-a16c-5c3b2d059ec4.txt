@@ -1,0 +1,6 @@
+name: Academy Rector
+oracle_id: e3c85068-b4b6-40b9-a16c-5c3b2d059ec4
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You do not have to find an enchantment card if you do not want to, even if you have one in your library.
+- 2005-08-01 (wotc): An enchantment card is any Enchantment card, including Auras.

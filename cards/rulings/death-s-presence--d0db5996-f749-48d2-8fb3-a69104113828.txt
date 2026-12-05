@@ -1,0 +1,5 @@
+name: Death's Presence
+oracle_id: d0db5996-f749-48d2-8fb3-a69104113828
+source: Scryfall rulings API
+
+- 2012-10-01 (wotc): X is the power of that creature as it last existed on the battlefield.

@@ -1,0 +1,5 @@
+name: Sultai Charm
+oracle_id: 46ed38d1-e642-4cea-99ed-a9c17fd982b1
+source: Scryfall rulings API
+
+- 2014-09-20 (wotc): A monocolored creature is exactly one color. Colorless creatures aren't monocolored.

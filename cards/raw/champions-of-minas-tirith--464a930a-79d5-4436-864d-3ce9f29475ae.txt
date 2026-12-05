@@ -1,0 +1,9 @@
+name: Champions of Minas Tirith
+oracle_id: 464a930a-79d5-4436-864d-3ce9f29475ae
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Human Soldier
+power/toughness: 4/6
+oracle_text:
+  When this creature enters, you become the monarch.
+  At the beginning of combat on each opponent's turn, if you're the monarch, that opponent may pay {X}, where X is the number of cards in their hand. If they don't, they can't attack you this combat.

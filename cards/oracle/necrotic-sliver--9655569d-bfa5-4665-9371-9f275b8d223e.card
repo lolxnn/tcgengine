@@ -1,0 +1,12 @@
+(card "Necrotic Sliver"
+  (oracle-id "9655569d-bfa5-4665-9371-9f275b8d223e")
+  (cost {1}{W}{B})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; All Slivers have "{3}, Sacrifice this permanent: Destroy target permanent."
+  (static
+    (affect (permanents (subtype sliver))
+      (add-ability (activated (cost {3} (sacrifice _ (permanents (is this))))
+          (target t (permanents))
+          (destroy t))))))

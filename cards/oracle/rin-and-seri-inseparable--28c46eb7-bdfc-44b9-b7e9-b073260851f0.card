@@ -1,0 +1,18 @@
+(card "Rin and Seri, Inseparable"
+  (oracle-id "28c46eb7-bdfc-44b9-b7e9-b073260851f0")
+  (cost {1}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dog cat)
+  (pt 4 4)
+  ; Whenever you cast a Dog spell, create a 1/1 green Cat creature token.
+  (triggered (casts _ (subtype dog) :by you)
+    (create-tokens 1 (token "Cat" (types creature) (subtypes cat) (colors green) (pt 1 1))))
+  ; Whenever you cast a Cat spell, create a 1/1 white Dog creature token.
+  (triggered (casts _ (subtype cat) :by you)
+    (create-tokens 1 (token "Dog" (types creature) (subtypes dog) (colors white) (pt 1 1))))
+  ; {R}{G}{W}, {T}: Rin and Seri deals damage to any target equal to the number of Dogs you control. You gain life equal to the number of Cats you control.
+  (activated (cost {R}{G}{W} (tap))
+    (target t any-target)
+    (damage this (count (permanents (and (subtype dog) (controlled-by you)))) t)
+    (gain-life you (count (permanents (and (subtype cat) (controlled-by you)))))))

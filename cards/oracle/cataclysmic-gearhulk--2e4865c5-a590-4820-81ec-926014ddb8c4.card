@@ -1,0 +1,18 @@
+(card "Cataclysmic Gearhulk"
+  (oracle-id "2e4865c5-a590-4820-81ec-926014ddb8c4")
+  (cost {3}{W}{W})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 4 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; When this creature enters, each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.
+  (triggered (enters _ (is this))
+    (as kept
+      (for-each q (players)
+        (choose a (permanents (and (not land) artifact (controlled-by q))) :by q)
+        (choose c (permanents (and (not land) creature (controlled-by q))) :by q)
+        (choose e (permanents (and (not land) enchantment (controlled-by q))) :by q)
+        (choose w (permanents (and (not land) planeswalker (controlled-by q))) :by q)
+        (yield (permanents (or (is a) (is c) (is e) (is w))))))
+    (sacrifice (permanents (and (not land) (not (is kept)))))))

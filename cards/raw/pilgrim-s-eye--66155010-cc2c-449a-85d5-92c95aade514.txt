@@ -1,0 +1,10 @@
+name: Pilgrim's Eye
+oracle_id: 66155010-cc2c-449a-85d5-92c95aade514
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Thopter
+power/toughness: 1/1
+oracle_text:
+  Flying
+  When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+keywords: Flying

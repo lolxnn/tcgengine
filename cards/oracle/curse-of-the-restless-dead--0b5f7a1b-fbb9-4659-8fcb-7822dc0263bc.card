@@ -1,0 +1,11 @@
+(card "Curse of the Restless Dead"
+  (oracle-id "0b5f7a1b-fbb9-4659-8fcb-7822dc0263bc")
+  (cost {2}{B})
+  (types enchantment)
+  (subtypes aura curse)
+  ; Enchant player
+  (enchant player)
+  ; Whenever a land enchanted player controls enters, you create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)
+  (triggered (enters _ (and land (controlled-by (enchanted-player))))
+    (create-tokens 1
+      (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2) (keyword decayed)))))

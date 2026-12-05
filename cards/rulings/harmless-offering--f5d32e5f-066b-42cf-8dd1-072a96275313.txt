@@ -1,0 +1,5 @@
+name: Harmless Offering
+oracle_id: f5d32e5f-066b-42cf-8dd1-072a96275313
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): Your opponent can't refuse your generous donation.

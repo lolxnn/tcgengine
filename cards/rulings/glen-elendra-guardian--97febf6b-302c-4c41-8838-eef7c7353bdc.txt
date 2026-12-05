@@ -1,0 +1,5 @@
+name: Glen Elendra Guardian
+oracle_id: 97febf6b-302c-4c41-8838-eef7c7353bdc
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): If the target noncreature spell is an illegal target as Glen Elendra Guardian's last ability tries to resolve (probably because that spell already left the stack due to another effect), it won't resolve and none of its effects will happen. No player will draw a card.

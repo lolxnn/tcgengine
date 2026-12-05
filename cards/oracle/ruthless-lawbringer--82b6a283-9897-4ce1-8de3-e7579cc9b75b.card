@@ -1,0 +1,12 @@
+(card "Ruthless Lawbringer"
+  (oracle-id "82b6a283-9897-4ce1-8de3-e7579cc9b75b")
+  (cost {1}{W}{B})
+  (types creature)
+  (subtypes vampire assassin)
+  (pt 3 2)
+  ; When this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.
+  (triggered (enters _ (is this))
+    (as paid
+      (pay (cost (sacrifice _ (permanents (and creature other (controlled-by you)))))
+        :by you :optional))
+    (if paid (reflexive (target t (permanents (not land))) (destroy t)))))

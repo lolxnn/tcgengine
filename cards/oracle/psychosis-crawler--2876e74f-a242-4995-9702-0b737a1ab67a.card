@@ -3,6 +3,7 @@
   (cost {5})
   (types artifact creature)
   (subtypes phyrexian horror)
+  (pt 0 0)
   ; Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.
   ; Whenever you draw a card, each opponent loses 1 life.
   (static (affect this (cda-pt (count (cards-in you hand)) (count (cards-in you hand)))))

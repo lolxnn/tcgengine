@@ -1,0 +1,6 @@
+name: Shadow, Mysterious Assassin
+oracle_id: 13ca49a2-8a78-4be4-976a-b684086864bb
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If a permanent has {X} in its mana cost, X is 0 for the purpose of determining its mana value.
+- 2025-06-06 (wotc): Use the mana value of the sacrificed permanent as it last existed on the battlefield to determine how much life each opponent loses.

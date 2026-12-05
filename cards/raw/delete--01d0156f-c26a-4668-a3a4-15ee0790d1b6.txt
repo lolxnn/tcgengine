@@ -1,0 +1,7 @@
+name: Delete
+oracle_id: 01d0156f-c26a-4668-a3a4-15ee0790d1b6
+layout: normal
+mana_cost: {X}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Delete deals X damage to each nonartifact creature and each player.

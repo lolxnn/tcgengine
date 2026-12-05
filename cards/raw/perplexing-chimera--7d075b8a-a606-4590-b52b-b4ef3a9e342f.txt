@@ -1,0 +1,8 @@
+name: Perplexing Chimera
+oracle_id: 7d075b8a-a606-4590-b52b-b4ef3a9e342f
+layout: normal
+mana_cost: {4}{U}
+type_line: Enchantment Creature — Chimera
+power/toughness: 3/3
+oracle_text:
+  Whenever an opponent casts a spell, you may exchange control of this creature and that spell. If you do, you may choose new targets for the spell. (If the spell becomes a permanent, you control that permanent.)

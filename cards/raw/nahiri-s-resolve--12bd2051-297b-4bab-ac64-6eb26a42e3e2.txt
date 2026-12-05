@@ -1,0 +1,8 @@
+name: Nahiri's Resolve
+oracle_id: 12bd2051-297b-4bab-ac64-6eb26a42e3e2
+layout: normal
+mana_cost: {3}{R}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +1/+0 and have haste.
+  At the beginning of your end step, exile any number of nontoken artifacts and/or creatures you control. Return those cards to the battlefield under their owner's control at the beginning of your next upkeep.

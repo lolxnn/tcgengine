@@ -1,0 +1,13 @@
+(card "Beregond of the Guard"
+  (oracle-id "8ea50101-8392-471e-8523-b12045a7b95b")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 3)
+  ; Whenever Beregond or another Human you control enters, creatures you control get +1/+1 and gain vigilance until end of turn.
+  (triggered (enters _ (or (is this) (and (subtype human) other (controlled-by you))))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you)))
+        (modify-pt 1 1)
+        (add-ability (keyword vigilance))))))

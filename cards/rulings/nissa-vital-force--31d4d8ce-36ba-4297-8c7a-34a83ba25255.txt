@@ -1,0 +1,7 @@
+name: Nissa, Vital Force
+oracle_id: 31d4d8ce-36ba-4297-8c7a-34a83ba25255
+source: Scryfall rulings API
+
+- 2016-09-20 (wotc): A permanent card is an artifact, creature, enchantment, land, or planeswalker card.
+- 2016-09-20 (wotc): After resolving Nissa's first ability, the target land still has any abilities it had before it became a creature and any other types it had.
+- 2016-09-20 (wotc): You can activate Nissa's first ability targeting a land that's already untapped.

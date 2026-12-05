@@ -1,0 +1,8 @@
+name: Beregond of the Guard
+oracle_id: 8ea50101-8392-471e-8523-b12045a7b95b
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/3
+oracle_text:
+  Whenever Beregond or another Human you control enters, creatures you control get +1/+1 and gain vigilance until end of turn.

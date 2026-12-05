@@ -1,0 +1,11 @@
+(card "Leyline of Resonance"
+  (oracle-id "f69574dd-097f-4908-9cab-344b0eb39c62")
+  (cost {2}{R}{R})
+  (types enchantment)
+  ; If this card is in your opening hand, you may begin the game with it on the battlefield.
+  (opening-hand (move this :to battlefield))
+  ; Whenever you cast an instant or sorcery spell that targets only a single creature you control, copy that spell. You may choose new targets for the copy.
+  (triggered (casts s (and (or instant sorcery) (targets-only (and creature (controlled-by you))))
+      :by you)
+    (as c (copy-spell s))
+    (choose-new-targets c)))

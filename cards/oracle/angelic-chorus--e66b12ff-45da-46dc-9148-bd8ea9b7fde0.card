@@ -1,0 +1,6 @@
+(card "Angelic Chorus"
+  (oracle-id "e66b12ff-45da-46dc-9148-bd8ea9b7fde0")
+  (cost {3}{W}{W})
+  (types enchantment)
+  ; Whenever a creature you control enters, you gain life equal to its toughness.
+  (triggered (enters x (and creature (controlled-by you))) (gain-life you (toughness x))))

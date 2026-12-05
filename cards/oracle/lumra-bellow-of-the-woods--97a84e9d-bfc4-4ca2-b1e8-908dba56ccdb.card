@@ -4,6 +4,7 @@
   (supertypes legendary)
   (types creature)
   (subtypes elemental bear)
+  (pt 0 0)
   ; Reach, vigilance
   (keyword reach)
   (keyword vigilance)

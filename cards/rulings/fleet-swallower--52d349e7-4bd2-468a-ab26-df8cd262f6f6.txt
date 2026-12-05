@@ -1,0 +1,6 @@
+name: Fleet Swallower
+oracle_id: 52d349e7-4bd2-468a-ab26-df8cd262f6f6
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Fleet Swallower’s triggered ability can target any player, not just the player it’s attacking.
+- 2017-09-29 (wotc): If two Fleet Swallowers attack, each trigger determines the top half of that player’s library separately. For example, if the target player has fifteen cards in their library, that player puts the top eight cards into the graveyard, then puts the top four cards into the graveyard.

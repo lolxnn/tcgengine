@@ -1,0 +1,643 @@
+; Census batch 8, scenarios 2. Written from the Oracle text, the rulings and the CR only.
+
+(test "Terra, Magical Adept: mills five and puts only one of two milled enchantments into hand"
+  (player A (hand "Terra, Magical Adept")
+    (battlefield "Mountain" "Forest" "Forest")
+    (library "Island" "Forest" "Pacifism" "Glorious Anthem" "Forest" "Island"))
+  (player B)
+  (choice A "Pacifism")
+  (action 1 precombat-main A cast "Terra, Magical Adept" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Pacifism" 1)
+  (assert hand A "Glorious Anthem" 0)
+  (assert graveyard A "Glorious Anthem" 1)
+  (assert graveyard A "Pacifism" 0)
+  (assert graveyard A - 4)
+  (stop 1 end))
+
+(test "Terra, Magical Adept: with no enchantment milled, nothing goes to hand"
+  (player A (hand "Terra, Magical Adept")
+    (battlefield "Mountain" "Forest" "Forest")
+    (library "Island" "Forest" "Island" "Forest" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Terra, Magical Adept" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 0)
+  (assert graveyard A - 5)
+  (stop 1 end))
+
+(test
+  "Terra, Magical Adept: Trance makes Esper Terra, chapter I copies an enchantment which is sacrificed at the end step"
+  (player A
+    (battlefield "Terra, Magical Adept" "Glorious Anthem" "Mountain" "Mountain" "Mountain"
+      "Mountain"
+      "Mountain"
+      "Forest"))
+  (player B)
+  (target A "Glorious Anthem")
+  (action 1 precombat-main A activate "{4}{R}{G}" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert permanents A "Glorious Anthem" 2))
+  (check 1 postcombat-main A (assert pt A "Esper Terra" 8 8))
+  (check 2 upkeep B (assert permanents A "Glorious Anthem" 1))
+  (stop 2 upkeep))
+
+(test "Ugin's Binding: returns a nonland permanent I don't control to its owner's hand"
+  (player A (hand "Ugin's Binding") (battlefield "Island" "Island" "Island" "Grizzly Bears"))
+  (player B (battlefield "Hill Giant" "Mountain"))
+  (action 1 precombat-main A cast "Ugin's Binding" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (assert hand B "Hill Giant" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test
+  "Ugin's Binding: casting a colorless spell of mana value 7 exiles it from the graveyard and bounces every nonland permanent I don't control"
+  (player A (hand "Myr Battlesphere")
+    (graveyard "Ugin's Binding")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Grizzly Bears"))
+  (player B (battlefield "Hill Giant" "Serra Angel" "Mountain"))
+  (player C (battlefield "Memnite" "Island"))
+  (choice A yes)
+  (action 1 precombat-main A cast "Myr Battlesphere" ())
+  (action 1 precombat-main A wait)
+  (assert exile A "Ugin's Binding" 1)
+  (assert hand B "Hill Giant" 1)
+  (assert hand B "Serra Angel" 1)
+  (assert hand C "Memnite" 1)
+  (assert permanents B "Mountain" 1)
+  (assert permanents C "Island" 1)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert permanents A "Myr Battlesphere" 1)
+  (stop 1 end))
+
+(test "Ugin's Binding: a colorless spell of mana value 6 does not trigger it"
+  (player A (hand "Wurmcoil Engine")
+    (graveyard "Ugin's Binding")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A cast "Wurmcoil Engine" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Ugin's Binding" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 end))
+
+(test "Ugin's Binding: declining the may leaves it in the graveyard"
+  (player A (hand "Myr Battlesphere")
+    (graveyard "Ugin's Binding")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Hill Giant"))
+  (choice A no)
+  (action 1 precombat-main A cast "Myr Battlesphere" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Ugin's Binding" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 end))
+
+(test
+  "Zurzoth, Chaos Rider: only an opponent's first draw of a turn that is not their own makes one Devil"
+  (player A (battlefield "Zurzoth, Chaos Rider"))
+  (player B (hand "Think Twice" "Think Twice") (battlefield "Island" "Island" "Island" "Island"))
+  (action 1 precombat-main B cast "Think Twice" ())
+  (action 1 precombat-main B wait)
+  (action 1 precombat-main B cast "Think Twice" ())
+  (action 1 precombat-main B wait)
+  (assert permanents A "Devil" 1)
+  (stop 1 end))
+
+(test "Zurzoth, Chaos Rider: each opponent's first draw makes a Devil"
+  (player A (battlefield "Zurzoth, Chaos Rider"))
+  (player B (hand "Think Twice") (battlefield "Island" "Island"))
+  (player C (hand "Think Twice") (battlefield "Island" "Island"))
+  (action 1 precombat-main B cast "Think Twice" ())
+  (action 1 precombat-main B wait)
+  (action 1 precombat-main C cast "Think Twice" ())
+  (action 1 precombat-main C wait)
+  (assert permanents A "Devil" 2)
+  (stop 1 end))
+
+(test "Zurzoth, Chaos Rider: an opponent's draw on their own turn makes no Devil"
+  (player A (battlefield "Zurzoth, Chaos Rider"))
+  (player B)
+  (check 2 precombat-main B (assert permanents A "Devil" 0))
+  (stop 2 precombat-main))
+
+(test "Zurzoth, Chaos Rider: my own draw on an opponent's turn makes no Devil"
+  (player A (hand "Think Twice") (battlefield "Zurzoth, Chaos Rider" "Island" "Island"))
+  (player B)
+  (action 2 precombat-main A cast "Think Twice" ())
+  (action 2 precombat-main A wait)
+  (assert permanents A "Devil" 0)
+  (stop 2 end))
+
+(test
+  "Zurzoth, Chaos Rider: Devils attacking a player make me and only that player draw then discard"
+  (player A (battlefield "Zurzoth, Chaos Rider"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Zurzoth, Chaos Rider" B)
+  (assert graveyard A - 1)
+  (assert graveyard B - 1)
+  (assert graveyard C - 0)
+  (stop 1 end))
+
+(test
+  "Ashcoat of the Shadow Swarm: attacking pumps other Rats by the number of Rats, itself included"
+  (player A (battlefield "Ashcoat of the Shadow Swarm" "Bog Rats" "Bog Rats" "Grizzly Bears"))
+  (player B)
+  (action 1 declare-attackers A attack "Ashcoat of the Shadow Swarm" B)
+  (assert pt A "Bog Rats" 4 4)
+  (assert pt A "Grizzly Bears" 2 2)
+  (assert pt A "Ashcoat of the Shadow Swarm" 3 4)
+  (stop 1 end))
+
+(test
+  "Ashcoat of the Shadow Swarm: end step mill four, then return up to two Rats, including milled ones, from three"
+  (player A (battlefield "Ashcoat of the Shadow Swarm")
+    (graveyard "Bog Rats")
+    (library "Island" "Burglar Rat" "Island" "Bog Rats" "Forest"))
+  (player B)
+  (choice A yes)
+  (choice A "Bog Rats" "Burglar Rat")
+  (check 2 upkeep B (assert hand A "Bog Rats" 1))
+  (check 2 upkeep B (assert hand A "Burglar Rat" 1))
+  (check 2 upkeep B (assert hand A - 2))
+  (check 2 upkeep B (assert graveyard A "Bog Rats" 1))
+  (stop 2 upkeep))
+
+(test "Ashcoat of the Shadow Swarm: declining the mill returns nothing"
+  (player A (battlefield "Ashcoat of the Shadow Swarm") (graveyard "Bog Rats"))
+  (player B)
+  (choice A no)
+  (check 1 end A (assert graveyard A "Bog Rats" 1))
+  (check 1 end A (assert hand A "Bog Rats" 0))
+  (stop 1 end))
+
+(test
+  "Back to Basics: a nonbasic land stays tapped through its controller's untap step, a basic land untaps"
+  (player A (hand "Grizzly Bears" "Grizzly Bears")
+    (battlefield "Back to Basics" "Hidden Lair" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A check "Cast Grizzly Bears" no)
+  (stop 3 precombat-main))
+
+(test
+  "Back to Basics: the nonbasic lands of every player are affected, and the first untap is normal"
+  (player A (battlefield "Back to Basics" "Forest"))
+  (player B (hand "Grizzly Bears") (battlefield "Hidden Lair" "Forest"))
+  (action 2 precombat-main B cast "Grizzly Bears" ())
+  (action 2 precombat-main B wait)
+  (action 4 precombat-main B check "Cast Grizzly Bears" no)
+  (stop 4 precombat-main))
+
+(test "Bant Charm: mode two puts the target creature on the bottom of its owner's library"
+  (player A (hand "Bant Charm") (battlefield "Forest" "Plains" "Island"))
+  (player B (battlefield "Grizzly Bears") (library "Island") (no-library))
+  (choice A 2)
+  (action 1 precombat-main A cast "Bant Charm" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert permanents B "Grizzly Bears" 0)
+  (assert library-at B -1 "Grizzly Bears")
+  (assert graveyard B - 0)
+  (stop 1 end))
+
+(test "Bant Charm: mode one destroys an artifact"
+  (player A (hand "Bant Charm") (battlefield "Forest" "Plains" "Island"))
+  (player B (battlefield "Memnite" "Grizzly Bears"))
+  (choice A 1)
+  (action 1 precombat-main A cast "Bant Charm" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Memnite" 1)
+  (assert permanents B "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Bant Charm: mode three counters an instant spell"
+  (player A (hand "Bant Charm") (battlefield "Forest" "Plains" "Island"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (choice A 3)
+  (action 1 precombat-main B cast "Lightning Bolt" ((player A)))
+  (action 1 precombat-main A cast "Bant Charm" ("Lightning Bolt") (on-stack "Lightning Bolt"))
+  (action 1 precombat-main A wait)
+  (assert life A 20)
+  (assert graveyard B "Lightning Bolt" 1)
+  (stop 1 end))
+
+(test "Bant Panorama: sacrifices to fetch a basic Island onto the battlefield tapped"
+  (player A (battlefield "Bant Panorama" "Mountain") (library "Island" "Swamp"))
+  (player B)
+  (choice A "Island")
+  (action 1 precombat-main A activate "{1}, {T}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Bant Panorama" 0)
+  (assert permanents A "Island" 1)
+  (assert tapped - "Island" yes)
+  (stop 1 end))
+
+(test "Bant Panorama: a Swamp is not offered, so nothing is found"
+  (player A (battlefield "Bant Panorama" "Mountain") (library "Swamp"))
+  (player B)
+  (choice A "Swamp")
+  (action 1 precombat-main A activate "{1}, {T}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Swamp" 0)
+  (assert permanents A "Bant Panorama" 0)
+  (assert library A "Swamp" 1)
+  (stop 1 end))
+
+(test "Celestial Colonnade: enters tapped"
+  (player A (hand "Celestial Colonnade"))
+  (player B)
+  (action 1 precombat-main A land "Celestial Colonnade")
+  (assert tapped - "Celestial Colonnade" yes)
+  (stop 1 end))
+
+(test "Celestial Colonnade: animated, it is a 4/4 flier with vigilance that attacks without tapping"
+  (player A (battlefield "Celestial Colonnade" "Plains" "Plains" "Plains" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A activate "{3}{W}{U}" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Celestial Colonnade" B)
+  (assert life B 16)
+  (assert tapped - "Celestial Colonnade" no)
+  (stop 1 end))
+
+(test "Contraband Livestock: exiles the creature and its controller, not the caster, gets one token"
+  (player A (hand "Contraband Livestock") (battlefield "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Contraband Livestock" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert exile B "Grizzly Bears" 1)
+  (assert permanents B "Grizzly Bears" 0)
+  (assert permanents B - 1)
+  (assert permanents A - 2)
+  (stop 1 end))
+
+(test "Crypt Sliver: an opponent's Sliver can regenerate itself in response to damage"
+  (player A (hand "Lightning Bolt") (battlefield "Crypt Sliver" "Mountain"))
+  (player B (battlefield "Metallic Sliver"))
+  (action 1 precombat-main A cast "Lightning Bolt" ("Metallic Sliver"))
+  (action 1 precombat-main B activate "{T}" ("Metallic Sliver") (on-stack "Lightning Bolt"))
+  (action 1 precombat-main A wait)
+  (assert permanents B "Metallic Sliver" 1)
+  (stop 1 end))
+
+(test "Crypt Sliver: a non-Sliver gets no ability"
+  (player A (hand "Lightning Bolt") (battlefield "Crypt Sliver" "Grizzly Bears" "Mountain"))
+  (player B)
+  (action 1 precombat-main A check "Activate {T}" no)
+  (stop 1 precombat-main))
+
+(test
+  "Delete: X damage to each nonartifact creature and each player, the artifact creature survives"
+  (player A (hand "Delete") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears" "Memnite" "Serra Angel"))
+  (player C (battlefield "Hill Giant"))
+  (choice A 2)
+  (action 1 precombat-main A cast "Delete" ())
+  (action 1 precombat-main A wait)
+  (assert life A 18)
+  (assert life B 18)
+  (assert life C 18)
+  (assert graveyard B "Grizzly Bears" 1)
+  (assert permanents B "Memnite" 1)
+  (assert permanents B "Serra Angel" 1)
+  (assert pt B "Serra Angel" 4 4)
+  (assert permanents C "Hill Giant" 1)
+  (stop 1 end))
+
+(test
+  "Doomsday: five chosen cards from library and graveyard go on top, the rest is exiled, half my life lost"
+  (player A (hand "Doomsday")
+    (graveyard "Lightning Bolt")
+    (library "Swamp" "Plains" "Opt" "Brainstorm" "Island" "Forest")
+    (no-library)
+    (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (choice A "Lightning Bolt" "Opt" "Brainstorm" "Island" "Forest")
+  (action 1 precombat-main A cast "Doomsday" ())
+  (action 1 precombat-main A wait)
+  (assert life A 10)
+  (assert library A "Lightning Bolt" 1)
+  (assert library A "Opt" 1)
+  (assert library A "Brainstorm" 1)
+  (assert library A "Island" 1)
+  (assert library A "Forest" 1)
+  (assert library A "Swamp" 0)
+  (assert library A "Plains" 0)
+  (assert exile A "Swamp" 1)
+  (assert exile A "Plains" 1)
+  (stop 1 end))
+
+(test "Doomsday: fewer than five cards combined all end up in the library"
+  (player A (hand "Doomsday")
+    (graveyard "Lightning Bolt")
+    (library "Island" "Forest")
+    (no-library)
+    (battlefield "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Doomsday" ())
+  (action 1 precombat-main A wait)
+  (assert library A "Lightning Bolt" 1)
+  (assert library A "Island" 1)
+  (assert library A "Forest" 1)
+  (assert life A 10)
+  (assert exile A - 0)
+  (stop 1 end))
+
+(test "Doors of Durin: a creature revealed is put onto the battlefield tapped and attacking"
+  (player A (battlefield "Doors of Durin" "Grizzly Bears") (library "Forest" "Hill Giant"))
+  (player B)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (assert tapped - "Hill Giant" yes)
+  (assert life B 15)
+  (stop 1 end))
+
+(test "Doors of Durin: a noncreature card revealed stays on top of the library"
+  (player A (battlefield "Doors of Durin" "Grizzly Bears") (library "Hill Giant" "Forest"))
+  (player B)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (assert permanents A "Hill Giant" 0)
+  (assert library-at A 1 "Forest")
+  (assert life B 18)
+  (stop 1 end))
+
+(test "Ghoulish Procession: two nontoken creatures dying at once make one Zombie"
+  (player A (hand "Pyroclasm")
+    (battlefield "Ghoulish Procession" "Grizzly Bears" "Grizzly Bears" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Pyroclasm" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Zombie" 1)
+  (assert graveyard A "Grizzly Bears" 2)
+  (stop 1 end))
+
+(test
+  "Ghoulish Procession: a second death in the same turn makes no second Zombie, a creature of an opponent counts"
+  (player A (hand "Pyroclasm" "Lightning Bolt")
+    (battlefield "Ghoulish Procession" "Hill Giant" "Mountain" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 1 precombat-main A cast "Pyroclasm" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Zombie" 1)
+  (assert graveyard A "Hill Giant" 1)
+  (stop 1 end))
+
+(test "Ghoulish Procession: a token dying does not trigger it"
+  (player A (hand "Pyroclasm") (battlefield "Ghoulish Procession" "Mountain" "Mountain"))
+  (player B (battlefield "Memnite"))
+  (action 1 precombat-main A cast "Pyroclasm" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Zombie" 1)
+  (assert graveyard B "Memnite" 1)
+  (stop 1 end))
+
+(test "Griffin Aerie: three life gained in several pieces makes a Griffin at my end step"
+  (player A (hand "Memnite" "Ornithopter" "Phyrexian Walker")
+    (battlefield "Griffin Aerie" "Soul Warden"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Ornithopter" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Phyrexian Walker" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert permanents A "Griffin" 0))
+  (check 2 upkeep B (assert permanents A "Griffin" 1))
+  (stop 2 upkeep))
+
+(test "Griffin Aerie: two life gained is not enough"
+  (player A (hand "Memnite" "Ornithopter") (battlefield "Griffin Aerie" "Soul Warden"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Ornithopter" ())
+  (action 1 precombat-main A wait)
+  (assert life A 22)
+  (assert permanents A "Griffin" 0)
+  (stop 1 end))
+
+(test "Griffin Aerie: an opponent's end step does not count, life gained on my turn does not carry"
+  (player A (hand "Memnite" "Ornithopter" "Phyrexian Walker")
+    (battlefield "Griffin Aerie" "Soul Warden"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Ornithopter" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Phyrexian Walker" ())
+  (action 1 precombat-main A wait)
+  (check 2 end B (assert permanents A "Griffin" 1))
+  (stop 2 end))
+
+(test "Hex Magic: exiles my hand, draws that many, and I may cast the exiled cards on my next turn"
+  (player A (hand "Hex Magic" "Grizzly Bears" "Forest")
+    (battlefield "Mountain" "Mountain" "Mountain" "Forest" "Forest")
+    (library "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Hex Magic" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert exile A "Grizzly Bears" 1))
+  (check 1 postcombat-main A (assert exile A "Forest" 1))
+  (check 1 postcombat-main A (assert hand A "Island" 2))
+  (action 3 precombat-main A cast "Grizzly Bears" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 3 end))
+
+(test "Hex Magic: the cards can't be played after the end of my next turn"
+  (player A (hand "Hex Magic" "Grizzly Bears")
+    (battlefield "Mountain" "Mountain" "Mountain" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Hex Magic" ())
+  (action 1 precombat-main A wait)
+  (action 5 precombat-main A check "Cast Grizzly Bears" no)
+  (stop 5 precombat-main))
+
+(test "Hex Magic: an exiled land can be played this turn"
+  (player A (hand "Hex Magic" "Forest") (battlefield "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Hex Magic" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A land "Forest")
+  (assert permanents A "Forest" 1)
+  (stop 1 end))
+
+(test "Hidden Lair: with no basic land and not entered this turn it can't make colored mana"
+  (player A (hand "Opt") (battlefield "Hidden Lair"))
+  (player B)
+  (action 1 precombat-main A check "Cast Opt" no)
+  (stop 1 precombat-main))
+
+(test "Hidden Lair: the turn it enters it makes colored mana even with no basic land"
+  (player A (hand "Opt" "Hidden Lair"))
+  (player B)
+  (action 1 precombat-main A land "Hidden Lair")
+  (action 1 precombat-main A check "Cast Opt" yes)
+  (stop 1 precombat-main))
+
+(test "Hidden Lair: any basic land I control enables it"
+  (player A (hand "Opt") (battlefield "Hidden Lair" "Plains"))
+  (player B)
+  (action 1 precombat-main A check "Cast Opt" yes)
+  (stop 1 precombat-main))
+
+(test "Hidden Lair: a nonbasic land does not enable it"
+  (player A (hand "Opt") (battlefield "Hidden Lair" "Bant Panorama"))
+  (player B)
+  (action 1 precombat-main A check "Cast Opt" no)
+  (stop 1 precombat-main))
+
+(test
+  "Hoard Hauler: crewed, its combat damage makes a Treasure for each artifact the damaged player controls"
+  (player A (battlefield "Hoard Hauler" "Hill Giant"))
+  (player B (battlefield "Memnite" "Sol Ring" "Grizzly Bears"))
+  (action 1 precombat-main A activate "Crew 3" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Hoard Hauler" B)
+  (assert permanents A "Treasure" 2)
+  (assert life B 15)
+  (stop 1 end))
+
+(test "Hoard Hauler: no artifacts, no Treasures"
+  (player A (battlefield "Hoard Hauler" "Hill Giant"))
+  (player B (battlefield "Grizzly Bears" "Forest"))
+  (action 1 precombat-main A activate "Crew 3" ("Hill Giant"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Hoard Hauler" B)
+  (assert permanents A "Treasure" 0)
+  (stop 1 end))
+
+(test "Howling Moon: an opponent's second spell in a turn makes one Wolf"
+  (player A (battlefield "Howling Moon"))
+  (player B (hand "Lightning Bolt" "Lightning Bolt") (battlefield "Mountain" "Mountain"))
+  (action 1 precombat-main B cast "Lightning Bolt" ((player A)))
+  (action 1 precombat-main B wait)
+  (check 1 precombat-main B (assert permanents A "Wolf" 0))
+  (action 1 precombat-main B cast "Lightning Bolt" ((player A)))
+  (action 1 precombat-main B wait)
+  (assert permanents A "Wolf" 1)
+  (stop 1 end))
+
+(test "Howling Moon: one spell from each of two opponents is no one's second"
+  (player A (battlefield "Howling Moon"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (player C (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main B cast "Lightning Bolt" ((player A)))
+  (action 1 precombat-main B wait)
+  (action 1 precombat-main C cast "Lightning Bolt" ((player A)))
+  (action 1 precombat-main C wait)
+  (assert permanents A "Wolf" 0)
+  (stop 1 end))
+
+(test "Howling Moon: my own second spell makes no Wolf"
+  (player A (hand "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Howling Moon" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Wolf" 0)
+  (stop 1 end))
+
+(test "Howling Moon: at the beginning of combat my Wolf gets +2/+2"
+  (player A (battlefield "Howling Moon" "Kessig Wolf" "Grizzly Bears"))
+  (player B)
+  (target A "Kessig Wolf")
+  (action 1 declare-attackers A attack "Kessig Wolf" B)
+  (assert pt A "Kessig Wolf" 5 3)
+  (assert pt A "Grizzly Bears" 2 2)
+  (assert life B 15)
+  (stop 1 end))
+
+(test
+  "Ironwill Forger: with my commander on the battlefield an attacking creature gets myriad and copies attack the other opponent"
+  (player A (commander "Isamaru, Hound of Konda")
+    (hand)
+    (battlefield "Ironwill Forger" "Grizzly Bears" "Plains"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Isamaru, Hound of Konda" ())
+  (action 1 precombat-main A wait)
+  (target A "Grizzly Bears")
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (assert life B 38)
+  (assert life C 38)
+  (stop 1 end))
+
+(test "Ironwill Forger: without my commander on the battlefield no creature gains myriad"
+  (player A (commander "Isamaru, Hound of Konda")
+    (battlefield "Ironwill Forger" "Grizzly Bears" "Plains"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (assert life B 38)
+  (assert life C 40)
+  (stop 1 end))
+
+(test
+  "Izoni, Thousand-Eyed: an Insect for each creature card in my graveyard, artifact creatures included, noncreatures not"
+  (player A (hand "Izoni, Thousand-Eyed")
+    (graveyard "Grizzly Bears" "Memnite" "Lightning Bolt")
+    (battlefield "Swamp" "Swamp" "Forest" "Forest" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Izoni, Thousand-Eyed" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Insect" 2)
+  (stop 1 end))
+
+(test "Izoni, Thousand-Eyed: with an empty graveyard no Insects"
+  (player A (hand "Izoni, Thousand-Eyed")
+    (battlefield "Swamp" "Swamp" "Forest" "Forest" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Izoni, Thousand-Eyed" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Insect" 0)
+  (stop 1 end))
+
+(test "Izoni, Thousand-Eyed: sacrificing another creature gains 1 life and draws a card"
+  (player A (battlefield "Izoni, Thousand-Eyed" "Grizzly Bears" "Swamp" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "{B}{G}, Sacrifice" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert life A 21)
+  (assert hand A - 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Mary Read and Anne Bonny: looting away an Island makes a tapped Treasure"
+  (player A (hand "Island") (battlefield "Mary Read and Anne Bonny") (library "Forest"))
+  (player B)
+  (choice A "Island")
+  (action 1 precombat-main A activate "{T}:" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Treasure" 1)
+  (assert tapped - "Treasure" yes)
+  (assert hand A "Forest" 1)
+  (stop 1 end))
+
+(test "Mary Read and Anne Bonny: discarding a Vehicle makes one Treasure, a Forest none"
+  (player A (hand "Smuggler's Copter" "Forest")
+    (battlefield "Mary Read and Anne Bonny")
+    (library "Island"))
+  (player B)
+  (choice A "Smuggler's Copter")
+  (action 1 precombat-main A activate "{T}:" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Treasure" 1)
+  (stop 1 end))
+
+(test "Mary Read and Anne Bonny: discarding a Forest makes no Treasure"
+  (player A (hand "Forest") (battlefield "Mary Read and Anne Bonny") (library "Island"))
+  (player B)
+  (choice A "Forest")
+  (action 1 precombat-main A activate "{T}:" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Treasure" 0)
+  (assert graveyard A "Forest" 1)
+  (stop 1 end))

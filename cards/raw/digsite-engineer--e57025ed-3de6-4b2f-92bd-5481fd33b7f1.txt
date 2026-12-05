@@ -1,0 +1,8 @@
+name: Digsite Engineer
+oracle_id: e57025ed-3de6-4b2f-92bd-5481fd33b7f1
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Dwarf Artificer
+power/toughness: 3/3
+oracle_text:
+  Whenever you cast an artifact spell, you may pay {2}. If you do, create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."

@@ -1,0 +1,7 @@
+name: On the Trail
+oracle_id: 5a060788-a601-4c01-8341-73398b497a85
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you draw your second card each turn, you may put a land card from your hand onto the battlefield tapped.

@@ -1,0 +1,18 @@
+(card "Sab-Sunen, Luxa Embodied"
+  (oracle-id "07e15387-f346-4fa0-b556-d1c52d4acc07")
+  (cost {3}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes god)
+  (pt 6 6)
+  ; Reach, trample, indestructible
+  (keyword reach)
+  (keyword trample)
+  (keyword indestructible)
+  ; Sab-Sunen can't attack or block unless it has an even number of counters on it. (Zero is even.)
+  (static :if (= (- (counters this any) (* 2 (/ (counters this any) 2))) 1)
+    (affect this (cant-attack) (cant-block)))
+  ; At the beginning of your first main phase, put a +1/+1 counter on Sab-Sunen. Then if it has an odd number of counters on it, draw two cards.
+  (triggered (step-begins precombat-main :of you)
+    (put-counters this +1/+1 1)
+    (if (= (- (counters this any) (* 2 (/ (counters this any) 2))) 1) (draw you 2))))

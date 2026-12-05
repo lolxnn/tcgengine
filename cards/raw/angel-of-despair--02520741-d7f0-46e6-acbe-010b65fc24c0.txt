@@ -1,0 +1,10 @@
+name: Angel of Despair
+oracle_id: 02520741-d7f0-46e6-acbe-010b65fc24c0
+layout: normal
+mana_cost: {3}{W}{W}{B}{B}
+type_line: Creature — Angel
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters, destroy target permanent.
+keywords: Flying

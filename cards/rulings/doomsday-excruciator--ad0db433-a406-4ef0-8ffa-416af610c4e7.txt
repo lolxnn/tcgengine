@@ -1,0 +1,5 @@
+name: Doomsday Excruciator
+oracle_id: ad0db433-a406-4ef0-8ffa-416af610c4e7
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): A player with six or fewer cards remaining in their library when Doomsday Excruciator's second ability resolves won't exile any cards.

@@ -1,0 +1,10 @@
+(card "Goblin Negotiation"
+  (oracle-id "79824266-bffa-476c-bdd3-976e9d789a42")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; Goblin Negotiation deals X damage to target creature. Create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage dealt to that creature this way.
+  (spell
+    (target t (permanents creature))
+    (damage this x t)
+    (create-tokens (excess-damage t)
+      (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1)))))

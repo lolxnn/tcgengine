@@ -1,0 +1,5 @@
+name: Tomb Fortress
+oracle_id: 986f510c-e2ec-423e-a443-51a169939558
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): The creature card that you return to the battlefield doesn't have to be one of the cards you milled. It can be a card that was already in your graveyard before you milled.

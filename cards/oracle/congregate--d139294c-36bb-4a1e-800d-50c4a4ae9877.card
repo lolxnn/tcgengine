@@ -1,0 +1,8 @@
+(card "Congregate"
+  (oracle-id "d139294c-36bb-4a1e-800d-50c4a4ae9877")
+  (cost {3}{W})
+  (types instant)
+  ; Target player gains 2 life for each creature on the battlefield.
+  (spell
+    (target p (players))
+    (gain-life p (* 2 (count (permanents creature))))))

@@ -1,0 +1,6 @@
+name: True Ancestry
+oracle_id: 26c2dd96-07e7-4294-9431-96d5aeff3761
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): Clue tokens are artifact tokens with "{2}, Sacrifice this token: Draw a card."
+- 2025-10-02 (wotc): Creating a Clue token this way isn't the same thing as investigating. Notably, an ability that triggers whenever you investigate won't trigger because of creating a Clue token this way.

@@ -1,0 +1,7 @@
+name: Telepathy
+oracle_id: d2e647ac-717f-46e6-baa8-6a793e7bdc32
+layout: normal
+mana_cost: {U}
+type_line: Enchantment
+oracle_text:
+  Your opponents play with their hands revealed.

@@ -1,0 +1,9 @@
+name: Raiders' Wake
+oracle_id: d5fd3060-358c-4a5b-aee9-1afcf6c506ba
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent discards a card, that player loses 2 life.
+  Raid — At the beginning of your end step, if you attacked this turn, target opponent discards a card.
+keywords: Raid

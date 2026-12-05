@@ -1,0 +1,9 @@
+name: Traverse the Ulvenwald
+oracle_id: c9dd2bf5-32e0-47f7-9a49-501c262d745b
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  Delirium — If there are four or more card types among cards in your graveyard, instead search your library for a creature or land card, reveal it, put it into your hand, then shuffle.
+keywords: Delirium

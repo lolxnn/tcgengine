@@ -1,0 +1,11 @@
+name: Nicol Bolas, God-Pharaoh
+oracle_id: cb33e07b-9599-4979-991f-df0c43ddac31
+layout: normal
+mana_cost: {4}{U}{B}{R}
+type_line: Legendary Planeswalker — Bolas
+loyalty: 7
+oracle_text:
+  +2: Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.
+  +1: Each opponent exiles two cards from their hand.
+  −4: Nicol Bolas deals 7 damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.
+  −12: Exile each nonland permanent your opponents control.

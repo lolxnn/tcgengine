@@ -1,0 +1,17 @@
+(card "Arwen, Mortal Queen"
+  (oracle-id "9519a4ea-c4a0-4127-b06a-aac9ffaf7a32")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf noble)
+  (pt 2 2)
+  ; Arwen enters with an indestructible counter on her.
+  (static (replace (enters _ (is this)) (modify (with-counters indestructible 1))))
+  ; {1}, Remove an indestructible counter from Arwen: Another target creature gains indestructible until end of turn. Put a +1/+1 counter and a lifelink counter on that creature and a +1/+1 counter and a lifelink counter on Arwen.
+  (activated (cost {1} (remove-counters indestructible 1))
+    (target t (permanents (and creature other)))
+    (effect :end-of-turn (affect t (add-ability (keyword indestructible))))
+    (put-counters t +1/+1 1)
+    (put-counters t lifelink 1)
+    (put-counters this +1/+1 1)
+    (put-counters this lifelink 1)))

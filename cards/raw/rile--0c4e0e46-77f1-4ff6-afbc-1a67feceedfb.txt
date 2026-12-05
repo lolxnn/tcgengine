@@ -1,0 +1,8 @@
+name: Rile
+oracle_id: 0c4e0e46-77f1-4ff6-afbc-1a67feceedfb
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Rile deals 1 damage to target creature you control. That creature gains trample until end of turn.
+  Draw a card.

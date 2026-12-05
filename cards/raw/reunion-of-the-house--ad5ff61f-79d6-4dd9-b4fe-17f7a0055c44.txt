@@ -1,0 +1,7 @@
+name: Reunion of the House
+oracle_id: ad5ff61f-79d6-4dd9-b4fe-17f7a0055c44
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Return any number of target creature cards with total power 10 or less from your graveyard to the battlefield. Exile Reunion of the House.

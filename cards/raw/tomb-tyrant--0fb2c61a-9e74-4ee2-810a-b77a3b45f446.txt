@@ -1,0 +1,9 @@
+name: Tomb Tyrant
+oracle_id: 0fb2c61a-9e74-4ee2-810a-b77a3b45f446
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Noble
+power/toughness: 3/3
+oracle_text:
+  Other Zombies you control get +1/+1.
+  {2}{B}, {T}, Sacrifice a creature: Return a Zombie creature card at random from your graveyard to the battlefield. Activate only during your turn and only if there are at least three Zombie creature cards in your graveyard.

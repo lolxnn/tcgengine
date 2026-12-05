@@ -1,0 +1,10 @@
+name: Necrogen Communion
+oracle_id: ff58459a-0015-4012-86c0-580da4e02676
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature you control
+  Enchanted creature has toxic 2. (Players dealt combat damage by it also get two poison counters.)
+  When enchanted creature dies, return that card to the battlefield under your control.
+keywords: Enchant

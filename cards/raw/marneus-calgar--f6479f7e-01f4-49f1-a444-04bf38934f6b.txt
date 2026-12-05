@@ -1,0 +1,11 @@
+name: Marneus Calgar
+oracle_id: f6479f7e-01f4-49f1-a444-04bf38934f6b
+layout: normal
+mana_cost: {2}{W}{U}{B}
+type_line: Legendary Creature — Astartes Warrior
+power/toughness: 3/5
+oracle_text:
+  Double strike
+  Master Tactician — Whenever one or more tokens you control enter, draw a card.
+  Chapter Master — {6}: Create two 2/2 white Astartes Warrior creature tokens with vigilance.
+keywords: Double strike, Master Tactician, Chapter Master

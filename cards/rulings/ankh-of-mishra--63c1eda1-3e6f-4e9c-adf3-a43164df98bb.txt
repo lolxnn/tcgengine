@@ -1,0 +1,6 @@
+name: Ankh of Mishra
+oracle_id: 63c1eda1-3e6f-4e9c-adf3-a43164df98bb
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It determines the land's controller at the time the ability resolves. If the land leaves the battlefield before the ability resolves, the land's last controller before it left is used.
+- 2004-10-04 (wotc): This triggers on any land entering. This includes playing a land or putting a land onto the battlefield using a spell or ability.

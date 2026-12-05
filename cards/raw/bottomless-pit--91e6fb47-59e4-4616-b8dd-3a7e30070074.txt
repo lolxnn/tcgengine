@@ -1,0 +1,7 @@
+name: Bottomless Pit
+oracle_id: 91e6fb47-59e4-4616-b8dd-3a7e30070074
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's upkeep, that player discards a card at random.

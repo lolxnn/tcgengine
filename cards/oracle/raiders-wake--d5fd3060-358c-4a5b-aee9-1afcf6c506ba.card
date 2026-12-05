@@ -1,0 +1,11 @@
+(card "Raiders' Wake"
+  (oracle-id "d5fd3060-358c-4a5b-aee9-1afcf6c506ba")
+  (cost {3}{B})
+  (types enchantment)
+  ; Whenever an opponent discards a card, that player loses 2 life.
+  (triggered (discarded d (owned-by (opponents))) (lose-life (owner-of d) 2))
+  ; Raid — At the beginning of your end step, if you attacked this turn, target opponent discards a card.
+  (triggered (step-begins end :of you) :if (> (this-turn (attacks _ (controlled-by you))) 0)
+    (target p (opponents))
+    (choose d (cards-in p hand) :by p)
+    (discard d)))

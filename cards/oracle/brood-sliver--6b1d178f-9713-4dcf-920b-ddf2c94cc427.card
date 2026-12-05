@@ -1,0 +1,11 @@
+(card "Brood Sliver"
+  (oracle-id "6b1d178f-9713-4dcf-920b-ddf2c94cc427")
+  (cost {4}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 3 3)
+  ; Whenever a Sliver deals combat damage to a player, its controller may create a 1/1 colorless Sliver creature token.
+  (triggered (dealt-damage :source (s (subtype sliver)) :to-player (_ (players)) :combat)
+    (may :by (controller-of s)
+      (create-tokens 1 (token "Sliver" (types creature) (subtypes sliver) (pt 1 1))
+        :under (controller-of s)))))

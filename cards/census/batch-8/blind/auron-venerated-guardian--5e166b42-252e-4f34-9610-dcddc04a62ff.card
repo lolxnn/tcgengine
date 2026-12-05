@@ -1,0 +1,16 @@
+(card "Auron, Venerated Guardian"
+  (oracle-id "5e166b42-252e-4f34-9610-dcddc04a62ff")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human spirit samurai)
+  (pt 2 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; Shooting Star — Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.
+  (triggered (attacks _ (is this))
+    (as g (put-counters this +1/+1 1))
+    (if (> (count g) 0)
+      (reflexive (target t
+          (permanents (and creature (controlled-by (defending-player)) (power < (power this)))))
+        (exile-until t)))))

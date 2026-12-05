@@ -1,0 +1,8 @@
+name: Cache Grab
+oracle_id: 06ccec61-27d2-4079-80b5-29ebd3a980ee
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Mill four cards. You may put a permanent card from among the cards milled this way into your hand. If you control a Squirrel or returned a Squirrel card to your hand this way, create a Food token. (To mill four cards, put the top four cards of your library into your graveyard. A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food, Mill

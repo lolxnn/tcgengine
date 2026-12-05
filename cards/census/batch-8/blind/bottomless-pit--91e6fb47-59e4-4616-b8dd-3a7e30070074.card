@@ -1,0 +1,9 @@
+(card "Bottomless Pit"
+  (oracle-id "91e6fb47-59e4-4616-b8dd-3a7e30070074")
+  (cost {1}{B}{B})
+  (types enchantment)
+  ; At the beginning of each player's upkeep, that player discards a card at random.
+  (triggered (step-begins upkeep)
+    (let p (active-player))
+    (choose-random d (cards-in p hand))
+    (discard d)))

@@ -1,0 +1,14 @@
+(card "Ring of Valkas"
+  (oracle-id "412f57e8-76af-4636-bab0-e0940300ee2e")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has haste. (It can attack and {T} no matter when it came under your control.)
+  (static (affect (enchanted) (add-ability (keyword haste))))
+  ; At the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's red.
+  (triggered (step-begins upkeep :of you)
+    (put-counters (permanents (and (is (enchanted)) (color red))) +1/+1 1))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

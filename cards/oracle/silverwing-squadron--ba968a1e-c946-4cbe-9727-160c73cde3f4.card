@@ -1,0 +1,23 @@
+(card "Silverwing Squadron"
+  (oracle-id "ba968a1e-c946-4cbe-9727-160c73cde3f4")
+  (cost {5}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 0 0)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Silverwing Squadron's power and toughness are each equal to the number of creatures you control.
+  (static
+    (affect this
+      (cda-pt (count (permanents (and creature (controlled-by you))))
+        (count (permanents (and creature (controlled-by you)))))))
+  ; Whenever this creature attacks, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of opponents you have.
+  (triggered (attacks _ (is this))
+    (create-tokens (count (opponents))
+      (token "Knight"
+        (types creature)
+        (subtypes knight)
+        (colors white)
+        (pt 2 2)
+        (keyword vigilance)))))

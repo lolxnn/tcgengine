@@ -1,0 +1,11 @@
+name: Gruff Triplets
+oracle_id: 32de1b70-f993-4423-b0ef-0762c2b4d1b1
+layout: normal
+mana_cost: {3}{G}{G}{G}
+type_line: Creature — Satyr Warrior
+power/toughness: 3/3
+oracle_text:
+  Trample
+  When this creature enters, if it isn't a token, create two tokens that are copies of it.
+  When this creature dies, put a number of +1/+1 counters equal to its power on each creature you control named Gruff Triplets.
+keywords: Trample

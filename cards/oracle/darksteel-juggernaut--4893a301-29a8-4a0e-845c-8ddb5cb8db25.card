@@ -3,6 +3,7 @@
   (cost {5})
   (types artifact creature)
   (subtypes juggernaut)
+  (pt 0 0)
   ; Indestructible
   (keyword indestructible)
   ; Darksteel Juggernaut's power and toughness are each equal to the number of artifacts you control.

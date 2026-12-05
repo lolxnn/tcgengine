@@ -3,6 +3,7 @@
   (cost {3}{U}{U})
   (types creature)
   (subtypes illusion)
+  (pt 0 0)
   ; As this creature enters, turn all other nontoken creatures face down. (They're 2/2 creatures.)
   ; (Before it enters, 614.12a: a creature entering with it isn't on the battlefield yet and stays
   ; face up: ruling.)

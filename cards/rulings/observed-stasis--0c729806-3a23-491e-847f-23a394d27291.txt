@@ -1,0 +1,5 @@
+name: Observed Stasis
+oracle_id: 0c729806-3a23-491e-847f-23a394d27291
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Removing the enchanted creature from combat doesn't cause it to untap.

@@ -1,0 +1,5 @@
+name: Lessons from Life
+oracle_id: 51df0203-578d-47e1-a9f7-a13445f597d7
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Lessons from Life's effect doesn't count as playing a land. It can put a land card onto the battlefield even if you've already played your land for the turn.

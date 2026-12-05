@@ -1,0 +1,14 @@
+(card "Brass Knuckles"
+  (oracle-id "5a8630a8-804e-4789-b9a3-96d9ede5e188")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; When you cast this spell, copy it. (The copy becomes a token.)
+  (triggered (casts s (is this)) :zone stack (copy-spell s))
+  ; Equipped creature has double strike as long as two or more Equipment are attached to it.
+  (static :if (>= (count (permanents (and (subtype equipment) (attached-to (enchanted))))) 2)
+    (affect (enchanted) (add-ability (keyword double-strike))))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

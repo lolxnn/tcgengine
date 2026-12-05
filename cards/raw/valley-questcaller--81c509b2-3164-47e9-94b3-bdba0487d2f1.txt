@@ -1,0 +1,10 @@
+name: Valley Questcaller
+oracle_id: 81c509b2-3164-47e9-94b3-bdba0487d2f1
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Rabbit Warrior
+power/toughness: 2/3
+oracle_text:
+  Whenever one or more other Rabbits, Bats, Birds, and/or Mice you control enter, scry 1.
+  Other Rabbits, Bats, Birds, and Mice you control get +1/+1.
+keywords: Scry

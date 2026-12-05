@@ -1,0 +1,8 @@
+name: Ruthless Lawbringer
+oracle_id: 82b6a283-9897-4ce1-8de3-e7579cc9b75b
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Creature — Vampire Assassin
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.

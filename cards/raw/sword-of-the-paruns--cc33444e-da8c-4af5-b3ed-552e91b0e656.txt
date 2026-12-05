@@ -1,0 +1,11 @@
+name: Sword of the Paruns
+oracle_id: cc33444e-da8c-4af5-b3ed-552e91b0e656
+layout: normal
+mana_cost: {4}
+type_line: Artifact — Equipment
+oracle_text:
+  As long as equipped creature is tapped, tapped creatures you control get +2/+0.
+  As long as equipped creature is untapped, untapped creatures you control get +0/+2.
+  {3}: You may tap or untap equipped creature.
+  Equip {3}
+keywords: Equip

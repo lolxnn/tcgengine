@@ -1,0 +1,11 @@
+name: Vampire Socialite
+oracle_id: 91a45e96-2a93-4c48-b472-11904d2b856d
+layout: normal
+mana_cost: {B}{R}
+type_line: Creature — Vampire Noble
+power/toughness: 2/2
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  When this creature enters, if an opponent lost life this turn, put a +1/+1 counter on each other Vampire you control.
+  As long as an opponent lost life this turn, each other Vampire you control enters with an additional +1/+1 counter on it.
+keywords: Menace

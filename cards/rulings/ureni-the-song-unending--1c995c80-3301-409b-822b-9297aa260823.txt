@@ -1,0 +1,5 @@
+name: Ureni, the Song Unending
+oracle_id: 1c995c80-3301-409b-822b-9297aa260823
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): You cannot choose more than X targets for Ureni’s triggered ability. You choose how the damage is divided immediately after choosing those targets. The value of X won’t change even if the number of lands you control changes after that point. That division of damage also won’t change, even if damage can’t be dealt to one or more of those targets as the ability resolves (usually because they’ve left the battlefield).

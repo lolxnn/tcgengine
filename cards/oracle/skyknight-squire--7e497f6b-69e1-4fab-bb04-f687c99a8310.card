@@ -1,0 +1,11 @@
+(card "Skyknight Squire"
+  (oracle-id "7e497f6b-69e1-4fab-bb04-f687c99a8310")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat scout)
+  (pt 1 1)
+  ; Whenever another creature you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters _ (and creature other (controlled-by you))) (put-counters this +1/+1 1))
+  ; As long as this creature has three or more +1/+1 counters on it, it has flying and is a Knight in addition to its other types.
+  (static :if (>= (counters this +1/+1) 3)
+    (affect this (add-ability (keyword flying)) (add-subtypes knight))))

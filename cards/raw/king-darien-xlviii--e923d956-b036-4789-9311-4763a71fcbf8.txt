@@ -1,0 +1,10 @@
+name: King Darien XLVIII
+oracle_id: e923d956-b036-4789-9311-4763a71fcbf8
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/3
+oracle_text:
+  Other creatures you control get +1/+1.
+  {3}{G}{W}: Put a +1/+1 counter on King Darien and create a 1/1 white Soldier creature token.
+  Sacrifice King Darien: Creature tokens you control gain hexproof and indestructible until end of turn.

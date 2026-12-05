@@ -1,0 +1,26 @@
+(card "Anikthea, Hand of Erebos"
+  (oracle-id "991fd651-0cba-41ee-855a-d01a1a7c8f60")
+  (cost {2}{W}{B}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes demigod)
+  (pt 4 4)
+  ; Menace
+  (keyword menace)
+  ; Other enchantment creatures you control have menace.
+  (static
+    (affect (permanents (and enchantment creature other (controlled-by you)))
+      (add-ability (keyword menace))))
+  ; Whenever Anikthea enters or attacks, exile up to one target non-Aura enchantment card from your graveyard. Create a token that's a copy of that card, except it's a 3/3 black Zombie creature in addition to its other types.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard (and enchantment (not (subtype aura)))) :up-to 1)
+    (as e (exile t))
+    (if (exists e)
+      (create-token-copy e
+        :except ((set-base-pt 3 3) (set-colors black) (add-types creature) (add-subtypes zombie)))))
+  (triggered (attacks _ (is this))
+    (target t (cards-in you graveyard (and enchantment (not (subtype aura)))) :up-to 1)
+    (as e (exile t))
+    (if (exists e)
+      (create-token-copy e
+        :except ((set-base-pt 3 3) (set-colors black) (add-types creature) (add-subtypes zombie))))))

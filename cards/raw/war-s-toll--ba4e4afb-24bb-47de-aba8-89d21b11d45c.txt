@@ -1,0 +1,8 @@
+name: War's Toll
+oracle_id: ba4e4afb-24bb-47de-aba8-89d21b11d45c
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  Whenever an opponent taps a land for mana, tap all lands that player controls.
+  If a creature an opponent controls attacks, all creatures that opponent controls attack if able.

@@ -1,0 +1,15 @@
+(card "Nahiri's Resolve"
+  (oracle-id "12bd2051-297b-4bab-ac64-6eb26a42e3e2")
+  (cost {3}{R}{W})
+  (types enchantment)
+  ; Creatures you control get +1/+0 and have haste.
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (modify-pt 1 0)
+      (add-ability (keyword haste))))
+  ; At the beginning of your end step, exile any number of nontoken artifacts and/or creatures you control. Return those cards to the battlefield under their owner's control at the beginning of your next upkeep.
+  (triggered (step-begins end :of you)
+    (let pool (permanents (and (or artifact creature) (not token) (controlled-by you))))
+    (choose cs pool :by you :up-to (count pool))
+    (as e (exile cs))
+    (delayed (step-begins upkeep :of you) :once (move e :to battlefield :under owner))))

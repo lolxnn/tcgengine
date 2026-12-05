@@ -1,0 +1,13 @@
+(card "Joint Exploration"
+  (oracle-id "9eba1789-6e58-4d78-8a0d-b54a8be76ec5")
+  (cost {1}{U})
+  (types instant)
+  ; Kicker {G} (You may pay an additional {G} as you cast this spell.)
+  (keyword kicker {G})
+  ; Scry 2, then draw a card. If this spell was kicked, you may put a land card from your hand onto the battlefield.
+  (spell
+    (scry you 2)
+    (draw you 1)
+    (if (kicked)
+      (choose l (cards-in you hand land) :by you :up-to 1)
+      (move l :to battlefield))))

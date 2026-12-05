@@ -1,0 +1,9 @@
+name: Vastwood Surge
+oracle_id: 8ba2a7ad-a09b-4f52-9c76-c70510dc4feb
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Kicker {4} (You may pay an additional {4} as you cast this spell.)
+  Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. If this spell was kicked, put two +1/+1 counters on each creature you control.
+keywords: Kicker

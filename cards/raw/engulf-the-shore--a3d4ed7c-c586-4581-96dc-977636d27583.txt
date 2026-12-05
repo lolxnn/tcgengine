@@ -1,0 +1,7 @@
+name: Engulf the Shore
+oracle_id: a3d4ed7c-c586-4581-96dc-977636d27583
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Return to their owners' hands all creatures with toughness less than or equal to the number of Islands you control.

@@ -1,0 +1,7 @@
+name: Griffin Aerie
+oracle_id: 7cab62dc-a256-4da8-a3ea-b3903ec37077
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Griffin Aerie's ability looks at how much life you've gained in the turn, even if it wasn't on the battlefield when you gained life. It doesn't care if you also lost life, even if you lost more life than you gained.
+- 2020-06-23 (wotc): If you haven't gained 3 life by the time your end step begins, Griffin Aerie's ability won't trigger at all.
+- 2020-06-23 (wotc): You create just one Griffin token, no matter how much life you've gained past 3 life.

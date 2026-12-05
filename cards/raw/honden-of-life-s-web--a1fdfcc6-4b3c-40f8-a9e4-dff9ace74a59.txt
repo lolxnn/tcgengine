@@ -1,0 +1,7 @@
+name: Honden of Life's Web
+oracle_id: a1fdfcc6-4b3c-40f8-a9e4-dff9ace74a59
+layout: normal
+mana_cost: {4}{G}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  At the beginning of your upkeep, create a 1/1 colorless Spirit creature token for each Shrine you control.

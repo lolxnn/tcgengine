@@ -1,0 +1,6 @@
+name: Agility Bobblehead
+oracle_id: 83a3897c-c245-4fad-b253-3f8bbe6445fb
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Activating Agility Bobblehead’s last ability targeting a creature that has already been blocked by a creature without haste won’t cause that creature to become unblocked.
+- 2024-03-08 (wotc): You choose how many targets Agility Bobblehead’s last ability has as you activate the ability. Once you do, it doesn’t matter what happens to any Bobbleheads you control.

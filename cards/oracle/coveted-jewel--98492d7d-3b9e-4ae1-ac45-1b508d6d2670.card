@@ -1,0 +1,17 @@
+(card "Coveted Jewel"
+  (oracle-id "98492d7d-3b9e-4ae1-ac45-1b508d6d2670")
+  (cost {6})
+  (types artifact)
+  ; When this artifact enters, draw three cards.
+  (triggered (enters _ (is this)) (draw you 3))
+  ; {T}: Add three mana of any one color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :times 3))
+  ; Whenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards and gains control of this artifact. Untap it.
+  ; (Only the active player's creatures attack, 508.1a, and a change of control removes one from
+  ; combat, 506.4: "that player" is the active player. Attacking a planeswalker you control
+  ; doesn't count: `(attacking you)`.)
+  (triggered (one-or-more (not-blocked _ (and creature (controlled-by (opponents)) (attacking you))))
+    (let p (active-player))
+    (draw p 3)
+    (effect :forever (affect this (control p)))
+    (untap this)))

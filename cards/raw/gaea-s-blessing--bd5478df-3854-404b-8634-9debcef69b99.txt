@@ -1,0 +1,9 @@
+name: Gaea's Blessing
+oracle_id: bd5478df-3854-404b-8634-9debcef69b99
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Target player shuffles up to three target cards from their graveyard into their library.
+  Draw a card.
+  When this card is put into your graveyard from your library, shuffle your graveyard into your library.

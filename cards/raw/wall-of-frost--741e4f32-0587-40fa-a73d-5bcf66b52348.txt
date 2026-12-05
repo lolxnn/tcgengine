@@ -1,0 +1,10 @@
+name: Wall of Frost
+oracle_id: 741e4f32-0587-40fa-a73d-5bcf66b52348
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Creature — Wall
+power/toughness: 0/7
+oracle_text:
+  Defender
+  Whenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.
+keywords: Defender

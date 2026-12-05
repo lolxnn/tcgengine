@@ -1,0 +1,9 @@
+(card "Underworld Connections"
+  (oracle-id "39c10798-9dfc-47a2-9da3-b4038509aebe")
+  (cost {1}{B}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Enchanted land has "{T}, Pay 1 life: Draw a card."
+  (static (affect (enchanted) (add-ability (activated (cost (tap) (pay-life 1)) (draw you 1))))))

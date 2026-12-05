@@ -1,0 +1,14 @@
+(card "Necron Deathmark"
+  (oracle-id "45866598-4ee4-46b6-ade2-ffcdbe98e58f")
+  (cost {3}{B}{B})
+  (types artifact creature)
+  (subtypes necron)
+  (pt 5 3)
+  ; Flash
+  (keyword flash)
+  ; Synaptic Disintegrator — When this creature enters, destroy up to one target creature and target player mills three cards.
+  (triggered (enters _ (is this))
+    (target t creature-permanent :up-to 1)
+    (target p (players))
+    (destroy t)
+    (mill p 3)))

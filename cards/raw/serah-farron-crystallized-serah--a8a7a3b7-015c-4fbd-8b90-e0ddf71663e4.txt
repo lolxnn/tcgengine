@@ -1,0 +1,19 @@
+name: Serah Farron // Crystallized Serah
+oracle_id: a8a7a3b7-015c-4fbd-8b90-e0ddf71663e4
+layout: transform
+faces: 2
+face 1: Serah Farron
+  mana_cost: {1}{G}{W}
+  type_line: Legendary Creature — Human Citizen
+  power/toughness: 2/2
+  oracle_text:
+    The first legendary creature spell you cast each turn costs {2} less to cast.
+    At the beginning of combat on your turn, if you control two or more other legendary creatures, you may transform Serah Farron.
+face 2: Crystallized Serah
+  mana_cost: 
+  type_line: Legendary Artifact
+  color_indicator: GW
+  oracle_text:
+    The first legendary creature spell you cast each turn costs {2} less to cast.
+    Legendary creatures you control get +2/+2.
+keywords: Transform

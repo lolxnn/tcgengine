@@ -1,0 +1,8 @@
+name: Sylvan Awakening
+oracle_id: 66b46257-b64c-4672-bf47-12bf0bcd6f8f
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Until your next turn, all lands you control become 2/2 Elemental creatures with reach, indestructible, and haste. They're still lands.
+keywords: Indestructible

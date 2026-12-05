@@ -13,9 +13,6 @@
   ; An attacker attacks you when its defending player is you and its attack target isn't a
   ; permanent: the sum counts those.)
   (triggered (one-or-more (attacks _ creature))
-    :if (= (sum-over a (permanents (and creature attacking))
-        (* (- 1 (count (except you (defending-player a))))
-          (- 1 (count (permanents (is (attack-target a)))))))
-      0)
+    :if (= (count (permanents (and creature (attacking you)))) 0)
     (choose c (permanents (and creature attacking)) :by (active-player))
     (effect :end-of-turn (affect c (modify-pt 2 0)))))

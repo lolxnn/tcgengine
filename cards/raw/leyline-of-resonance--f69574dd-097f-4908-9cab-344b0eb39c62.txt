@@ -1,0 +1,8 @@
+name: Leyline of Resonance
+oracle_id: f69574dd-097f-4908-9cab-344b0eb39c62
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Enchantment
+oracle_text:
+  If this card is in your opening hand, you may begin the game with it on the battlefield.
+  Whenever you cast an instant or sorcery spell that targets only a single creature you control, copy that spell. You may choose new targets for the copy.

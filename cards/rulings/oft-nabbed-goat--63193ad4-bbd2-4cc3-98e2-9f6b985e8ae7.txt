@@ -1,0 +1,5 @@
+name: Oft-Nabbed Goat
+oracle_id: 63193ad4-bbd2-4cc3-98e2-9f6b985e8ae7
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Only the opponents of Oft-Nabbed Goat's controller can activate its first ability. For the purposes of the first ability, it doesn't matter who owns Oft-Nabbed Goat.

@@ -1,0 +1,11 @@
+name: Silverwing Squadron
+oracle_id: ba968a1e-c946-4cbe-9727-160c73cde3f4
+layout: normal
+mana_cost: {5}{W}
+type_line: Creature — Human Knight
+power/toughness: */*
+oracle_text:
+  Flying, vigilance
+  Silverwing Squadron's power and toughness are each equal to the number of creatures you control.
+  Whenever this creature attacks, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of opponents you have.
+keywords: Flying, Vigilance

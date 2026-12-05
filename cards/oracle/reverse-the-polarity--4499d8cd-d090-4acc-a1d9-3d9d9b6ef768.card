@@ -1,0 +1,12 @@
+(card "Reverse the Polarity"
+  (oracle-id "4499d8cd-d090-4acc-a1d9-3d9d9b6ef768")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Choose one —
+  ; • Counter all other spells.
+  ; • Switch each creature's power and toughness until end of turn.
+  ; • Creatures can't be blocked this turn.
+  (spell
+    (choose-one (mode (together (for-each s (spells (not (is this))) (counter s))))
+      (mode (effect :end-of-turn (affect (permanents creature) (switch-pt))))
+      (mode (effect :end-of-turn (affect (permanents creature) (unblockable)))))))

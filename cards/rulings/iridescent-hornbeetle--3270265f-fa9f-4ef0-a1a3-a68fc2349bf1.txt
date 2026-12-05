@@ -1,0 +1,7 @@
+name: Iridescent Hornbeetle
+oracle_id: 3270265f-fa9f-4ef0-a1a3-a68fc2349bf1
+source: Scryfall rulings API
+
+- 2020-09-25 (wotc): If Iridescent Hornbeetle leaves the battlefield before your end step, its ability won’t trigger at all. You won’t create any tokens.
+- 2020-09-25 (wotc): If a creature enters the battlefield under your control with +1/+1 counters on it, Iridescent Hornbeetle’s ability counts those counters.
+- 2020-09-25 (wotc): Iridescent Hornbeetle’s ability counts the number of +1/+1 counters you’ve put on your creatures, even if that happened before Iridescent Hornbeetle was on the battlefield, and even if those creatures are no longer on the battlefield or under your control (and, in some rare cases, even if those creatures aren’t creatures anymore).

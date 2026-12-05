@@ -1,0 +1,10 @@
+name: Spider-Ham, Peter Porker
+oracle_id: 00b50215-e832-417f-9c80-2bc3050b6ebb
+layout: normal
+mana_cost: {1}{G}
+type_line: Legendary Creature — Spider Boar Hero
+power/toughness: 2/2
+oracle_text:
+  When Spider-Ham enters, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  Animal May-Ham — Other Spiders, Boars, Bats, Bears, Birds, Cats, Dogs, Frogs, Jackals, Lizards, Mice, Otters, Rabbits, Raccoons, Rats, Squirrels, Turtles, and Wolves you control get +1/+1.
+keywords: Food, Animal May-Ham

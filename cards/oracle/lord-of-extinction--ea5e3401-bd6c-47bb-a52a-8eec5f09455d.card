@@ -3,6 +3,7 @@
   (cost {3}{B}{G})
   (types creature)
   (subtypes elemental)
+  (pt 0 0)
   ; Lord of Extinction's power and toughness are each equal to the number of cards in all graveyards.
   (static
     (affect this

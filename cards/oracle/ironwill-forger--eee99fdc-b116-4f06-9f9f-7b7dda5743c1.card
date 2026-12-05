@@ -1,0 +1,11 @@
+(card "Ironwill Forger"
+  (oracle-id "eee99fdc-b116-4f06-9f9f-7b7dda5743c1")
+  (cost {3}{W})
+  (types creature)
+  (subtypes orc artificer)
+  (pt 3 3)
+  ; Lieutenant — At the beginning of combat on your turn, if you control your commander, target nonlegendary creature you control gains myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (> (count (permanents (and commander (owned-by you) (controlled-by you)))) 0)
+    (target t (permanents (and creature (not (supertype legendary)) (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword myriad))))))

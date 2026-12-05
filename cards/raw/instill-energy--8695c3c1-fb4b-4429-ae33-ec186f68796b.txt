@@ -1,0 +1,10 @@
+name: Instill Energy
+oracle_id: 8695c3c1-fb4b-4429-ae33-ec186f68796b
+layout: normal
+mana_cost: {G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature can attack as though it had haste.
+  {0}: Untap enchanted creature. Activate only during your turn and only once each turn.
+keywords: Enchant

@@ -1,0 +1,6 @@
+name: Macabre Waltz
+oracle_id: cf75dbd8-b65a-48d9-b96b-4afb43f336d1
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If you have no other cards in hand, you'll have to discard one of the creature cards you return to your hand.
+- 2018-07-13 (wotc): You may cast Macabre Waltz targeting one or zero creature cards. You'll still discard a card, even if you target no creature cards.

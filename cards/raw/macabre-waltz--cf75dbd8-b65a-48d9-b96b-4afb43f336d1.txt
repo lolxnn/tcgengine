@@ -1,0 +1,7 @@
+name: Macabre Waltz
+oracle_id: cf75dbd8-b65a-48d9-b96b-4afb43f336d1
+layout: normal
+mana_cost: {1}{B}
+type_line: Sorcery
+oracle_text:
+  Return up to two target creature cards from your graveyard to your hand, then discard a card.

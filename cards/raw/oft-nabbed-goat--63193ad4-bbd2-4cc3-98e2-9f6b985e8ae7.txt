@@ -1,0 +1,9 @@
+name: Oft-Nabbed Goat
+oracle_id: 63193ad4-bbd2-4cc3-98e2-9f6b985e8ae7
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Goat
+power/toughness: 0/5
+oracle_text:
+  {1}: Draw a card. Gain control of this creature and put a -1/-1 counter on it. Only your opponents may activate this ability and only as a sorcery.
+  When this creature dies, if it had one or more -1/-1 counters on it, its owner draws that many cards and each other player loses that much life.

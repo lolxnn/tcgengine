@@ -1,0 +1,15 @@
+(card "Phenax, God of Deception"
+  (oracle-id "046ccc8a-ec0d-4dc5-b41d-5e8a6d86812a")
+  (cost {3}{U}{B})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes god)
+  (pt 4 7)
+  ; Indestructible
+  (keyword indestructible)
+  ; As long as your devotion to blue and black is less than seven, Phenax isn't a creature.
+  (static :if (< (devotion you blue black) 7) (affect this (remove-types creature)))
+  ; Creatures you control have "{T}: Target player mills X cards, where X is this creature's toughness."
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (activated (cost (tap)) (target p (players)) (mill p (toughness this)))))))

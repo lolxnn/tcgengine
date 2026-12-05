@@ -1,0 +1,23 @@
+(card "Nelly Borca, Impulsive Accuser"
+  (oracle-id "7ef5b2b6-86da-4e4a-9456-dcbb878936c4")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human detective)
+  (pt 2 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever Nelly Borca attacks, suspect target creature. Then goad all suspected creatures. (A suspected creature has menace and can't block.)
+  (triggered (attacks _ (is this))
+    (target t (permanents creature))
+    (suspect t)
+    (goad (permanents (and creature (designated suspected)))))
+  ; Whenever one or more creatures an opponent controls deal combat damage to one or more of your opponents, you and the controller of those creatures each draw a card.
+  ; Only attacking creatures deal combat damage to players (510.1b-d), and they are the active
+  ; player's (508.1a, 506.4): "the controller of those creatures" is the active player.
+  (triggered (one-or-more (dealt-damage :source (_ (and creature (controlled-by (opponents))))
+        :to-player (_ (opponents))
+        :combat))
+    (together
+      (draw you 1)
+      (draw (active-player) 1))))

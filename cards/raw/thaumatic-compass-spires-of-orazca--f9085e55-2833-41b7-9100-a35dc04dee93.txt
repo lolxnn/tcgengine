@@ -1,0 +1,18 @@
+name: Thaumatic Compass // Spires of Orazca
+oracle_id: f9085e55-2833-41b7-9100-a35dc04dee93
+layout: transform
+faces: 2
+face 1: Thaumatic Compass
+  mana_cost: {2}
+  type_line: Artifact
+  oracle_text:
+    {3}, {T}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+    At the beginning of your end step, if you control seven or more lands, transform this artifact.
+face 2: Spires of Orazca
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    (Transforms from Thaumatic Compass.)
+    {T}: Add {C}.
+    {T}: Untap target attacking creature an opponent controls and remove it from combat.
+keywords: Transform

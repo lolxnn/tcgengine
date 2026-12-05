@@ -1,0 +1,6 @@
+name: Defiler of Faith
+oracle_id: 88ac2d09-7993-4bce-8aae-b2683c5c25a5
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Some players may make the mental shortcut that the Defilers effectively turn one of the colored mana symbols in the spell’s cost into a Phyrexian colored mana symbol. Despite the similarity in function, this ability does not cause the spells to have Phyrexian mana symbols in their costs. Sorry, Rage Extractor!
+- 2022-09-09 (wotc): You may only pay the additional cost once per permanent spell.

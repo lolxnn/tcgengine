@@ -1,0 +1,15 @@
+(card "Phylath, World Sculptor"
+  (oracle-id "3d79cbe2-cf1b-4313-ab47-0118fcdbfc6c")
+  (cost {4}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; When Phylath enters, create a 0/1 green Plant creature token for each basic land you control.
+  (triggered (enters _ (is this))
+    (create-tokens (count (permanents (and land (supertype basic) (controlled-by you))))
+      (token "Plant" (types creature) (subtypes plant) (colors green) (pt 0 1))))
+  ; Landfall — Whenever a land you control enters, put four +1/+1 counters on target Plant you control.
+  (triggered (enters _ (and land (controlled-by you)))
+    (target t (permanents (and (subtype plant) (controlled-by you))))
+    (put-counters t +1/+1 4)))

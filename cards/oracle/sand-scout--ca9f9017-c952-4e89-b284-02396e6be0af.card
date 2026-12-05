@@ -1,0 +1,23 @@
+(card "Sand Scout"
+  (oracle-id "ca9f9017-c952-4e89-b284-02396e6be0af")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human scout)
+  (pt 2 2)
+  ; When this creature enters, if an opponent controls more lands than you, search your library for a Desert card, put it onto the battlefield tapped, then shuffle.
+  (triggered (enters _ (is this))
+    :if (some-player q (opponents)
+      (> (count (permanents (and land (controlled-by q))))
+        (count (permanents (and land (controlled-by you))))))
+    (search c you library (subtype desert) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Whenever one or more land cards are put into your graveyard from anywhere, create a 1/1 red, green, and white Sand Warrior creature token. This ability triggers only once each turn.
+  (triggered (one-or-more (moves _ (and land (not token) (owned-by you)) :to graveyard))
+    :once-each-turn
+    (create-tokens 1
+      (token "Sand Warrior"
+        (types creature)
+        (subtypes sand warrior)
+        (colors red green white)
+        (pt 1 1)))))

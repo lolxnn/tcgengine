@@ -1,0 +1,11 @@
+name: Pain Distributor
+oracle_id: 435df16b-3dd4-446e-a643-f9478aaa47c0
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Devil Citizen
+power/toughness: 2/3
+oracle_text:
+  Menace
+  Whenever a player casts their first spell each turn, they create a Treasure token.
+  Whenever an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 damage to that player.
+keywords: Treasure, Menace

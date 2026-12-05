@@ -1,0 +1,17 @@
+(card "Betor, Ancestor's Voice"
+  (oracle-id "990b5e12-6e04-4832-9d64-87278f12cbda")
+  (cost {2}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit dragon)
+  (pt 3 5)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; At the beginning of your end step, put a number of +1/+1 counters on up to one other target creature you control equal to the amount of life you gained this turn. Return up to one target creature card with mana value less than or equal to the amount of life you lost this turn from your graveyard to the battlefield.
+  (triggered (step-begins end :of you)
+    (target t (permanents (and creature other (controlled-by you))) :up-to 1)
+    (target u (cards-in you graveyard (and creature (mana-value <= (life-lost-this-turn you))))
+      :up-to 1)
+    (put-counters t +1/+1 (life-gained-this-turn you))
+    (move u :to battlefield)))

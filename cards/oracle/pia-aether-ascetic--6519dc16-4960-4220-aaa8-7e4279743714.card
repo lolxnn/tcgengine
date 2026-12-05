@@ -1,0 +1,15 @@
+(card "Pia, Aether Ascetic"
+  (oracle-id "6519dc16-4960-4220-aaa8-7e4279743714")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human druid)
+  (pt 2 2)
+  ; When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid
+      (search c you library enchantment 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

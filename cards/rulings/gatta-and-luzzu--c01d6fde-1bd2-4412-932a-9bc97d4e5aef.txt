@@ -1,0 +1,5 @@
+name: Gatta and Luzzu
+oracle_id: c01d6fde-1bd2-4412-932a-9bc97d4e5aef
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If damage that can't be prevented is dealt to the target creature after Gatta and Luzzu's last ability resolves, you still put that many +1/+1 counters on it.

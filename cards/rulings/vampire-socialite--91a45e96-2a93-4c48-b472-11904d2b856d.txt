@@ -1,0 +1,5 @@
+name: Vampire Socialite
+oracle_id: 91a45e96-2a93-4c48-b472-11904d2b856d
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Vampire Socialite's last two abilities care whether an opponent lost life this turn, not how their life total changed. For example, an opponent who gained 2 life and lost 1 life in the same turn still lost life.

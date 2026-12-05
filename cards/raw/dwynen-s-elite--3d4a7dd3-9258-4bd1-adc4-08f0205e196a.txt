@@ -1,0 +1,8 @@
+name: Dwynen's Elite
+oracle_id: 3d4a7dd3-9258-4bd1-adc4-08f0205e196a
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, if you control another Elf, create a 1/1 green Elf Warrior creature token.

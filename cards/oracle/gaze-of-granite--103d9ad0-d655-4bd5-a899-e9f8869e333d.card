@@ -1,0 +1,6 @@
+(card "Gaze of Granite"
+  (oracle-id "103d9ad0-d655-4bd5-a899-e9f8869e333d")
+  (cost {X}{B}{B}{G})
+  (types sorcery)
+  ; Destroy each nonland permanent with mana value X or less.
+  (spell (destroy (permanents (and (not land) (mana-value <= x))))))

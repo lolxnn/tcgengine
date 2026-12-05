@@ -1,0 +1,10 @@
+name: Sorin, Vengeful Bloodlord
+oracle_id: cffb615c-2de0-4c65-9d0b-08a649ba0695
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Legendary Planeswalker — Sorin
+loyalty: 4
+oracle_text:
+  During your turn, creatures and planeswalkers you control have lifelink.
+  +2: Sorin deals 1 damage to target player or planeswalker.
+  −X: Return target creature card with mana value X from your graveyard to the battlefield. That creature is a Vampire in addition to its other types.

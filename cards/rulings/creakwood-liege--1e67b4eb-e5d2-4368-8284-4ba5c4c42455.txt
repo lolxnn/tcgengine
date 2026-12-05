@@ -1,0 +1,6 @@
+name: Creakwood Liege
+oracle_id: 1e67b4eb-e5d2-4368-8284-4ba5c4c42455
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): Since the token is black and green, it will get +2/+2 from Creakwood Liege as long as the Liege is on the battlefield.
+- 2008-08-01 (wotc): The abilities are separate and cumulative. If another creature you control is both of the listed colors, it will get a total of +2/+2.

@@ -4,6 +4,7 @@
   (supertypes legendary)
   (types enchantment creature)
   (subtypes demigod)
+  (pt 0 3)
   ; Renata's power is equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)
   (static (affect this (cda-pt (devotion you green) 3)))
   ; Each other creature you control enters with an additional +1/+1 counter on it.

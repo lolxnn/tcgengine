@@ -1,0 +1,6 @@
+(card "Ankh of Mishra"
+  (oracle-id "63c1eda1-3e6f-4e9c-adf3-a43164df98bb")
+  (cost {2})
+  (types artifact)
+  ; Whenever a land enters, this artifact deals 2 damage to that land's controller.
+  (triggered (enters x land) (damage this 2 (controller-of x))))

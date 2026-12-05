@@ -1,0 +1,31 @@
+(card "Zurzoth, Chaos Rider"
+  (oracle-id "a7da9ec5-f82f-4a6d-9737-06a1556e2dd6")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes devil)
+  (pt 2 3)
+  ; Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
+  (triggered (draws (except (opponents) (active-player))) :nth 1
+    (create-tokens 1
+      (token "Devil"
+        (types creature)
+        (subtypes devil)
+        (colors red)
+        (pt 1 1)
+        (triggered (dies _ (is this))
+          (target t any-target)
+          (damage this 1 t)))))
+  ; Whenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.
+  (triggered (one-or-more (attacks _ (and (subtype devil) (controlled-by you))
+        :defender (_ (players)))
+      :players ps)
+    (together
+      (draw you 1)
+      (for-each p ps (draw p 1)))
+    (together
+      (choose-random d (cards-in you hand))
+      (discard d)
+      (for-each q ps
+        (choose-random e (cards-in q hand))
+        (discard e)))))

@@ -1,0 +1,11 @@
+name: Doomsday Excruciator
+oracle_id: ad0db433-a406-4ef0-8ffa-416af610c4e7
+layout: normal
+mana_cost: {B}{B}{B}{B}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, if it was cast, each player exiles all but the bottom six cards of their library face down.
+  At the beginning of your upkeep, draw a card.
+keywords: Flying

@@ -1,0 +1,19 @@
+(card "Tamiyo, Upriser Crowned"
+  (oracle-id "8e0f2e26-1e14-422a-aafe-e1da38ab10a3")
+  (cost {4}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes moonfolk warrior)
+  (pt 3 5)
+  ; Flying, double strike, haste
+  (keyword flying)
+  (keyword double-strike)
+  (keyword haste)
+  ; When Tamiyo enters, you become the monarch.
+  (triggered (enters _ (is this)) (become-monarch you))
+  ; Whenever one or more creatures deal combat damage to you while you're the monarch, tap those creatures and put a stun counter on each of them.
+  (triggered (one-or-more (dealt-damage :source (_ creature) :to-player (_ you) :combat
+        :when (is-monarch you))
+      :objects cs)
+    (tap cs)
+    (put-counters cs stun 1)))

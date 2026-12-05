@@ -1,0 +1,23 @@
+(card "God-Eternal Rhonas"
+  (oracle-id "fc4f2cdb-966c-4576-8b37-b3d138f5710e")
+  (cost {3}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie god)
+  (pt 5 5)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; When God-Eternal Rhonas enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.
+  (triggered (enters _ (is this))
+    (let cs (permanents (and creature other (controlled-by you))))
+    (for-each c cs
+      (let n (power c))
+      (effect :end-of-turn (affect c (modify-pt n 0))))
+    (effect :end-of-turn (affect cs (add-ability (keyword vigilance)))))
+  ; When God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+  (triggered (dies x (is this))
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard)) (may :by you (move card :to library :position 3))))
+  (triggered (moves x (is this) :from battlefield :to exile)
+    (let card (new-object x))
+    (if (holds card (in-zone exile)) (may :by you (move card :to library :position 3)))))

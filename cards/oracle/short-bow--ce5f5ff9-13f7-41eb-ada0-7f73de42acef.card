@@ -1,0 +1,15 @@
+(card "Short Bow"
+  (oracle-id "ce5f5ff9-13f7-41eb-ada0-7f73de42acef")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 and has reach and vigilance.
+  (static
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (keyword reach))
+      (add-ability (keyword vigilance))))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

@@ -1,0 +1,11 @@
+name: Aurora Phoenix
+oracle_id: a98cc4d0-a322-4142-aee0-83f39b137616
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Creature — Phoenix
+power/toughness: 5/3
+oracle_text:
+  Flying
+  Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  Whenever you cast a spell with cascade, return this card from your graveyard to your hand.
+keywords: Cascade, Flying

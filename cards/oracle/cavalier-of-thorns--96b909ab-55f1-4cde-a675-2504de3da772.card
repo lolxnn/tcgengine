@@ -1,0 +1,21 @@
+(card "Cavalier of Thorns"
+  (oracle-id "96b909ab-55f1-4cde-a675-2504de3da772")
+  (cost {2}{G}{G}{G})
+  (types creature)
+  (subtypes elemental knight)
+  (pt 5 6)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, reveal the top five cards of your library. Put a land card from among them onto the battlefield and the rest into your graveyard.
+  (triggered (enters _ (is this))
+    (let cs (top-of-library you 5))
+    (reveal cs)
+    (choose l (objects library (and (is cs) land)) :by you)
+    (move l :to battlefield)
+    (move (objects library (is cs)) :to graveyard))
+  ; When this creature dies, you may exile it. If you do, put another target card from your graveyard on top of your library.
+  (triggered (dies x (is this))
+    (target t (cards-in you graveyard (and other (not (is (new-object x))))))
+    (may :by you
+      (as m (exile (new-object x)))
+      (if (exists m) (move t :to library :position top)))))

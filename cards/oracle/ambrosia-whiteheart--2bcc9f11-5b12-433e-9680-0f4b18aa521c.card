@@ -1,0 +1,16 @@
+(card "Ambrosia Whiteheart"
+  (oracle-id "2bcc9f11-5b12-433e-9680-0f4b18aa521c")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird)
+  (pt 2 2)
+  ; Flash
+  (keyword flash)
+  ; When Ambrosia Whiteheart enters, you may return another permanent you control to its owner's hand.
+  (triggered (enters _ (is this))
+    (choose r (permanents (and other (controlled-by you))) :by you :up-to 1)
+    (move r :to hand))
+  ; Landfall — Whenever a land you control enters, Ambrosia Whiteheart gets +1/+0 until end of turn.
+  (triggered (enters _ (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 1 0)))))

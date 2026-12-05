@@ -1,0 +1,11 @@
+(card "Howling Moon"
+  (oracle-id "a814d4c7-2ec0-4278-8704-23b39dcead4e")
+  (cost {2}{G})
+  (types enchantment)
+  ; At the beginning of combat on your turn, target Wolf or Werewolf you control gets +2/+2 until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and (or (subtype wolf) (subtype werewolf)) (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 2 2))))
+  ; Whenever an opponent casts their second spell each turn, create a 2/2 green Wolf creature token.
+  (triggered (casts _ any :by (opponents)) :nth 2
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))))

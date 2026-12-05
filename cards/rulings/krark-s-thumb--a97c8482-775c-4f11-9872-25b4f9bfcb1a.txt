@@ -1,0 +1,6 @@
+name: Krark's Thumb
+oracle_id: a97c8482-775c-4f11-9872-25b4f9bfcb1a
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If you and your opponent both flip at the same time, you can see your opponent's result before choosing which result to keep.
+- 2019-01-25 (wotc): If an effect tells you to flip more than one coin at once, this replaces each individual coin flip. For example, if an effect tells you to flip two coins, you don't flip four coins and ignore any two; you flip two coins, flip two coins, and then ignore one flip from each pair of flips. You will know the results of all simultaneous flips before choosing which to ignore.

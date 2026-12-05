@@ -1,0 +1,7 @@
+name: Restless Bivouac
+oracle_id: b3c7b46f-c9ab-40ca-b50b-a4e0d0bd9be8
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Counters on Restless Bivouac remain on it when it stops being a creature. If it becomes a creature later, they'll apply to it.
+- 2023-09-01 (wotc): If this becomes a creature because of an effect other than its own ability, its last ability will still trigger whenever it attacks.
+- 2023-09-01 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.

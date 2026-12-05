@@ -1,0 +1,11 @@
+name: Prosperous Bandit
+oracle_id: 2a14670b-2ab6-4e1d-9b33-610a87bdb7ce
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Raccoon Rogue
+power/toughness: 2/2
+oracle_text:
+  Offspring {1} (You may pay an additional {1} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)
+  First strike
+  Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens.
+keywords: Offspring, First strike, Treasure

@@ -1,0 +1,16 @@
+name: Cruel Somnophage // Can't Wake Up
+oracle_id: 997bdec5-f67b-4822-a3ba-c636e2685e8a
+layout: adventure
+faces: 2
+face 1: Cruel Somnophage
+  mana_cost: {1}{B}
+  type_line: Creature — Nightmare
+  power/toughness: */*
+  oracle_text:
+    Cruel Somnophage's power and toughness are each equal to the number of creature cards in all graveyards.
+face 2: Can't Wake Up
+  mana_cost: {1}{U}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Target player mills four cards. (Then exile this card. You may cast the creature later from exile.)
+keywords: Mill

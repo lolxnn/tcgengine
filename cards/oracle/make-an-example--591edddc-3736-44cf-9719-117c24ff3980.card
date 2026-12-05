@@ -1,0 +1,20 @@
+(card "Make an Example"
+  (oracle-id "591edddc-3736-44cf-9719-117c24ff3980")
+  (cost {3}{B})
+  (types sorcery)
+  ; Each opponent separates the creatures they control into two piles. For each opponent, you choose one of their piles. Each opponent sacrifices the creatures in their chosen pile. (Piles can be empty.)
+  ; (Every opponent separates first, then you choose for each (608.2c, 101.4): the first piles are
+  ; gathered before any choice of yours.)
+  (spell
+    (as firsts
+      (for-each q (opponents)
+        (choose pile (permanents (and creature (controlled-by q)))
+          :by q
+          :up-to (count (permanents (and creature (controlled-by q)))))
+        (yield pile)))
+    (together
+      (for-each q (opponents)
+        (as first (may :by you))
+        (if first
+          (sacrifice (permanents (and creature (controlled-by q) (is firsts))))
+          :else (sacrifice (permanents (and creature (controlled-by q) (not (is firsts))))))))))

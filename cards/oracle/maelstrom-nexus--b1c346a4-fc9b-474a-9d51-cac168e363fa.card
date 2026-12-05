@@ -1,0 +1,7 @@
+(card "Maelstrom Nexus"
+  (oracle-id "b1c346a4-fc9b-474a-9d51-cac168e363fa")
+  (cost {W}{U}{B}{R}{G})
+  (types enchantment)
+  ; The first spell you cast each turn has cascade. (When you cast your first spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (static :if (<= (this-turn (casts _ any :by you)) 1)
+    (affect (spells (controlled-by you)) (add-ability (keyword cascade)))))

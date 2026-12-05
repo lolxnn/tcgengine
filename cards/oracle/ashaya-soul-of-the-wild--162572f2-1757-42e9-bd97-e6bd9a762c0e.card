@@ -4,6 +4,7 @@
   (supertypes legendary)
   (types creature)
   (subtypes elemental)
+  (pt 0 0)
   ; Ashaya's power and toughness are each equal to the number of lands you control.
   (static
     (affect this

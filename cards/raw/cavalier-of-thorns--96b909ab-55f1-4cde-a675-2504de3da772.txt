@@ -1,0 +1,11 @@
+name: Cavalier of Thorns
+oracle_id: 96b909ab-55f1-4cde-a675-2504de3da772
+layout: normal
+mana_cost: {2}{G}{G}{G}
+type_line: Creature — Elemental Knight
+power/toughness: 5/6
+oracle_text:
+  Reach
+  When this creature enters, reveal the top five cards of your library. Put a land card from among them onto the battlefield and the rest into your graveyard.
+  When this creature dies, you may exile it. If you do, put another target card from your graveyard on top of your library.
+keywords: Reach

@@ -1,0 +1,9 @@
+name: Doran, Besieged by Time
+oracle_id: dd35a377-0865-4b25-bd0f-aaead29a9f0e
+layout: normal
+mana_cost: {1}{W}{B}{G}
+type_line: Legendary Creature — Treefolk Druid
+power/toughness: 0/5
+oracle_text:
+  Each creature spell you cast with toughness greater than its power costs {1} less to cast.
+  Whenever a creature you control attacks or blocks, it gets +X/+X until end of turn, where X is the difference between its power and toughness.

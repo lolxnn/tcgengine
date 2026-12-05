@@ -1,0 +1,12 @@
+(card "Sanctum of Calm Waters"
+  (oracle-id "1cd1e3a8-e09d-4b61-8244-92b317132d6a")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your first main phase, you may draw X cards, where X is the number of Shrines you control. If you do, discard a card.
+  (triggered (step-begins precombat-main :of you)
+    (as did (may :by you (draw you (count (permanents (and (subtype shrine) (controlled-by you)))))))
+    (if did
+      (choose c (cards-in you hand) :by you)
+      (discard c))))

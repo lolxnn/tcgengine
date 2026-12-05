@@ -1,0 +1,5 @@
+name: Electric Revelation
+oracle_id: c92af0f4-e5f1-4731-a781-b2ca360867a7
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): If you cast Electric Revelation using flashback, you must still pay its additional cost of discarding a card.

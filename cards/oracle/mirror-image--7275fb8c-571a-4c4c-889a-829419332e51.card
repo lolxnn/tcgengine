@@ -1,0 +1,13 @@
+(card "Mirror Image"
+  (oracle-id "7275fb8c-571a-4c4c-889a-829419332e51")
+  (cost {2}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of a creature you control.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (and creature (controlled-by you))) :by you)
+          (effect :forever (affect this (copy-of c))))))))

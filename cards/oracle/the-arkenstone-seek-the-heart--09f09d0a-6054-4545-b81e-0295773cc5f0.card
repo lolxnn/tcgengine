@@ -1,0 +1,19 @@
+(card "The Arkenstone"
+  (oracle-id "09f09d0a-6054-4545-b81e-0295773cc5f0")
+  (cost {5})
+  (supertypes legendary)
+  (types artifact)
+  ; Creatures you control get +1/+1.
+  (static (affect (permanents (and creature (controlled-by you))) (modify-pt 1 1)))
+  ; At the beginning of your end step, draw a card.
+  (triggered (step-begins end :of you) (draw you 1))
+  (adventure "Seek the Heart"
+    (cost {2}{W})
+    (types sorcery)
+    (subtypes adventure)
+    ; Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. (Then exile this card. You may cast the artifact later from exile.)
+    (spell
+      (search c you library (and creature (supertype legendary)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

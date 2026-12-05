@@ -1,0 +1,11 @@
+name: Squee, Dubious Monarch
+oracle_id: 124a5dd7-c4f8-479c-9eb0-669aca01d045
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Goblin Noble
+power/toughness: 2/2
+oracle_text:
+  Haste
+  Whenever Squee attacks, create a 1/1 red Goblin creature token that's tapped and attacking.
+  You may cast this card from your graveyard by paying {3}{R} and exiling four other cards from your graveyard rather than paying its mana cost.
+keywords: Haste

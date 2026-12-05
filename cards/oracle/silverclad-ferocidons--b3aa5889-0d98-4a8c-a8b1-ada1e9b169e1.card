@@ -1,0 +1,12 @@
+(card "Silverclad Ferocidons"
+  (oracle-id "b3aa5889-0d98-4a8c-a8b1-ada1e9b169e1")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 8 5)
+  ; Enrage — Whenever this creature is dealt damage, each opponent sacrifices a permanent of their choice.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))))
+    (together
+      (for-each o (opponents)
+        (choose v (permanents (controlled-by o)) :by o)
+        (sacrifice v)))))

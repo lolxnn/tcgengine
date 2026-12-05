@@ -1,0 +1,15 @@
+(card "Giant Ankheg"
+  (oracle-id "ca905672-50c2-4e19-9d08-2d3f8e3debfd")
+  (cost {6}{G}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 8 8)
+  ; Trample
+  (keyword trample)
+  ; Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (keyword ward {2})
+  ; Other creatures you control have trample and ward {2}.
+  (static
+    (affect (permanents (and creature other (controlled-by you)))
+      (add-ability (keyword trample))
+      (add-ability (keyword ward {2})))))

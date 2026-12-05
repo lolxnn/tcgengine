@@ -1,0 +1,7 @@
+name: Brood Sliver
+oracle_id: 6b1d178f-9713-4dcf-920b-ddf2c94cc427
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This card’s controller controls the triggered ability, but the controller of the Sliver that deals damage to a player decides whether or not to put the token onto the battlefield under their control.
+- 2013-07-01 (wotc): Abilities that Slivers grant, as well as power/toughness boosts, are cumulative. However, for some abilities, like flying, having more than one instance of the ability doesn’t provide any additional benefit.
+- 2013-07-01 (wotc): If the creature type of a Sliver changes so it’s no longer a Sliver, it will no longer be affected by its own ability. Its ability will continue to affect other Sliver creatures.

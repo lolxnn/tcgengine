@@ -1,0 +1,10 @@
+name: Rot Hulk
+oracle_id: 36117e99-a2bc-46f9-8e17-bd2e2a9c31f4
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Zombie
+power/toughness: 5/5
+oracle_text:
+  Menace
+  When this creature enters, return up to X target Zombie cards from your graveyard to the battlefield, where X is the number of opponents you have.
+keywords: Menace

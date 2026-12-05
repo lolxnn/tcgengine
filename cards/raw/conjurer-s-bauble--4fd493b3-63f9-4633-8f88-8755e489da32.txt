@@ -1,0 +1,7 @@
+name: Conjurer's Bauble
+oracle_id: 4fd493b3-63f9-4633-8f88-8755e489da32
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {T}, Sacrifice this artifact: Put up to one target card from your graveyard on the bottom of your library. Draw a card.

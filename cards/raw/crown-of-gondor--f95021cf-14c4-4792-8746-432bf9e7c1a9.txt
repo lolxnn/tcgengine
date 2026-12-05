@@ -1,0 +1,10 @@
+name: Crown of Gondor
+oracle_id: f95021cf-14c4-4792-8746-432bf9e7c1a9
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each creature you control.
+  When a legendary creature you control enters, if there is no monarch, you become the monarch.
+  Equip {4}. This ability costs {3} less to activate if you're the monarch.
+keywords: Equip

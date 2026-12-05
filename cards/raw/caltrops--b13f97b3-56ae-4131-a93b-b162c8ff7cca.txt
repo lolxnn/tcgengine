@@ -1,0 +1,7 @@
+name: Caltrops
+oracle_id: b13f97b3-56ae-4131-a93b-b162c8ff7cca
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever a creature attacks, this artifact deals 1 damage to it.

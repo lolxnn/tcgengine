@@ -1,0 +1,15 @@
+(card "Utopia Mycon"
+  (oracle-id "492dafd8-0393-4151-845c-d9ca10bda03e")
+  (cost {G})
+  (types creature)
+  (subtypes fungus)
+  (pt 0 2)
+  ; At the beginning of your upkeep, put a spore counter on this creature.
+  (triggered (step-begins upkeep :of you) (put-counters this spore 1))
+  ; Remove three spore counters from this creature: Create a 1/1 green Saproling creature token.
+  (activated (cost (remove-counters spore 3))
+    (create-tokens 1
+      (token "Saproling" (types creature) (subtypes saproling) (colors green) (pt 1 1))))
+  ; Sacrifice a Saproling: Add one mana of any color.
+  (activated (cost (sacrifice _ (permanents (and (subtype saproling) (controlled-by you)))))
+    (add-mana you (one-of W U B R G))))

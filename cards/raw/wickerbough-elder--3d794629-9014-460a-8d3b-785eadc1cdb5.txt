@@ -1,0 +1,9 @@
+name: Wickerbough Elder
+oracle_id: 3d794629-9014-460a-8d3b-785eadc1cdb5
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Treefolk Shaman
+power/toughness: 4/4
+oracle_text:
+  This creature enters with a -1/-1 counter on it.
+  {G}, Remove a -1/-1 counter from this creature: Destroy target artifact or enchantment.

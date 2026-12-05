@@ -1,0 +1,10 @@
+name: Imotekh the Stormlord
+oracle_id: 425fea06-76ec-4cd9-bd3b-750504fd7fd2
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Artifact Creature — Necron
+power/toughness: 3/3
+oracle_text:
+  Phaeron — Whenever one or more artifact cards leave your graveyard, create two 2/2 black Necron Warrior artifact creature tokens.
+  Grand Strategist — At the beginning of combat on your turn, another target artifact creature you control gets +2/+2 and gains menace until end of turn.
+keywords: Phaeron, Grand Strategist

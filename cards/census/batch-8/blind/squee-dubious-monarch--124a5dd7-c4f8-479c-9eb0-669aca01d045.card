@@ -1,0 +1,18 @@
+(card "Squee, Dubious Monarch"
+  (oracle-id "124a5dd7-c4f8-479c-9eb0-669aca01d045")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin noble)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Whenever Squee attacks, create a 1/1 red Goblin creature token that's tapped and attacking.
+  (triggered (attacks _ (is this))
+    (create-tokens 1 (token "Goblin" (types creature) (subtypes goblin) (colors red) (pt 1 1))
+      :tapped :attacking))
+  ; You may cast this card from your graveyard by paying {3}{R} and exiling four other cards from your graveyard rather than paying its mana cost.
+  (static :zone graveyard
+    (affect this
+      (may-cast :from graveyard
+        :cost (cost {3}{R} (exile-from _ (cards-in you graveyard (not (is this))) :count 4))))))

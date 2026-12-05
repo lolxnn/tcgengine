@@ -1,0 +1,5 @@
+name: Tend the Pests
+oracle_id: 9ffce1d5-e29c-4dab-8b97-6b32655785d4
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Copies of Tend the Pests will use the power of the creature sacrificed for the original spell to determine the number of Pests each copy creates. Because the copies aren't cast, you won't sacrifice additional creatures for them.

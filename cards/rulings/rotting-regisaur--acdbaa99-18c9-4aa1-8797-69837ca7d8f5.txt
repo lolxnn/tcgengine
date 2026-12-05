@@ -1,0 +1,6 @@
+name: Rotting Regisaur
+oracle_id: acdbaa99-18c9-4aa1-8797-69837ca7d8f5
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Because the upkeep step is before the draw step, you discard for Rotting Regisaur’s triggered ability before you draw a card for your turn.
+- 2019-07-12 (wotc): If you have no cards in hand when Rotting Regisaur’s triggered ability resolves, you simply don’t discard any cards. There’s no penalty for being unable to do so.

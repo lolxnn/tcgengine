@@ -1,0 +1,13 @@
+(card "Gift of Estates"
+  (oracle-id "1bd70be6-752c-4ecb-a3e8-2bacec4b94fc")
+  (cost {1}{W})
+  (types sorcery)
+  ; If an opponent controls more lands than you, search your library for up to three Plains cards, reveal them, put them into your hand, then shuffle.
+  (spell
+    (if (some-player q (opponents)
+        (> (count (permanents (and land (controlled-by q))))
+          (count (permanents (and land (controlled-by you))))))
+      (search c you library (subtype plains) 3)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

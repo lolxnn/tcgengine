@@ -1,0 +1,16 @@
+name: Horn of Valhalla // Ysgard's Call
+oracle_id: d02179a0-a6b7-49ef-a73e-cf11cabb896f
+layout: adventure
+faces: 2
+face 1: Horn of Valhalla
+  mana_cost: {1}{W}
+  type_line: Artifact — Equipment
+  oracle_text:
+    Equipped creature gets +1/+1 for each creature you control.
+    Equip {3}
+face 2: Ysgard's Call
+  mana_cost: {X}{W}{W}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Create X 1/1 white Soldier creature tokens. (Then exile this card. You may cast the artifact later from exile.)
+keywords: Equip

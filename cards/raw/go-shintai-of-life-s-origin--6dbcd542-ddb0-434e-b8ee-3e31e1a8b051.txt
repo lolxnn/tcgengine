@@ -1,0 +1,9 @@
+name: Go-Shintai of Life's Origin
+oracle_id: 6dbcd542-ddb0-434e-b8ee-3e31e1a8b051
+layout: normal
+mana_cost: {3}{G}
+type_line: Legendary Enchantment Creature — Shrine
+power/toughness: 3/4
+oracle_text:
+  {W}{U}{B}{R}{G}, {T}: Return target enchantment card from your graveyard to the battlefield.
+  Whenever Go-Shintai of Life's Origin or another nontoken Shrine you control enters, create a 1/1 colorless Shrine enchantment creature token.

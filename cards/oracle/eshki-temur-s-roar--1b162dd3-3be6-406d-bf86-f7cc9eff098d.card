@@ -1,0 +1,12 @@
+(card "Eshki, Temur's Roar"
+  (oracle-id "1b162dd3-3be6-406d-bf86-f7cc9eff098d")
+  (cost {G}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 2)
+  ; Whenever you cast a creature spell, put a +1/+1 counter on Eshki. If that spell's power is 4 or greater, draw a card. If that spell's power is 6 or greater, Eshki deals damage equal to Eshki's power to each opponent.
+  (triggered (casts s creature :by you)
+    (put-counters this +1/+1 1)
+    (if (>= (power s) 4) (draw you 1))
+    (if (>= (power s) 6) (together (for-each q (opponents) (damage this (power this) q))))))

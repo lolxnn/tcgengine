@@ -1,0 +1,12 @@
+(card "Bant Panorama"
+  (oracle-id "0a1d817d-dce8-4e83-a380-909f7c9eee46")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Search your library for a basic Forest, Plains, or Island card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    (search c you library
+      (and (supertype basic) (or (subtype forest) (subtype plains) (subtype island)))
+      1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

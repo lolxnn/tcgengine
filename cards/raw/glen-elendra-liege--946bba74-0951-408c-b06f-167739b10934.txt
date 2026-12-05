@@ -1,0 +1,11 @@
+name: Glen Elendra Liege
+oracle_id: 946bba74-0951-408c-b06f-167739b10934
+layout: normal
+mana_cost: {1}{U/B}{U/B}{U/B}
+type_line: Creature — Faerie Knight
+power/toughness: 2/3
+oracle_text:
+  Flying
+  Other blue creatures you control get +1/+1.
+  Other black creatures you control get +1/+1.
+keywords: Flying

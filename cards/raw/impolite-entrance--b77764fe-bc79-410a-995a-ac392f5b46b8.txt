@@ -1,0 +1,8 @@
+name: Impolite Entrance
+oracle_id: b77764fe-bc79-410a-995a-ac392f5b46b8
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Target creature gains trample and haste until end of turn.
+  Draw a card.

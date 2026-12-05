@@ -1,0 +1,5 @@
+name: Spear Spewer
+oracle_id: 1a668cef-bdc5-410b-b9e3-044e4203a0aa
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): In a Two-Headed Giant game, Spear Spewer's ability causes each team to lose 2 life.

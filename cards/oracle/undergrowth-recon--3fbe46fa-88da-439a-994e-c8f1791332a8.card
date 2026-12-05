@@ -1,0 +1,8 @@
+(card "Undergrowth Recon"
+  (oracle-id "3fbe46fa-88da-439a-994e-c8f1791332a8")
+  (cost {1}{G}{G})
+  (types enchantment)
+  ; At the beginning of your upkeep, return target land card from your graveyard to the battlefield tapped.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in you graveyard land))
+    (move t :to battlefield :tapped)))

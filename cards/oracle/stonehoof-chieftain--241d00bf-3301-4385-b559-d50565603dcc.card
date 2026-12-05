@@ -1,0 +1,13 @@
+(card "Stonehoof Chieftain"
+  (oracle-id "241d00bf-3301-4385-b559-d50565603dcc")
+  (cost {7}{G})
+  (types creature)
+  (subtypes centaur warrior)
+  (pt 8 8)
+  ; Trample, indestructible
+  (keyword trample)
+  (keyword indestructible)
+  ; Whenever another creature you control attacks, it gains trample and indestructible until end of turn.
+  (triggered (attacks a (and creature other (controlled-by you)))
+    (effect :end-of-turn
+      (affect a (add-ability (keyword trample)) (add-ability (keyword indestructible))))))

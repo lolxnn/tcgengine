@@ -1,0 +1,5 @@
+name: Aerial Surveyor
+oracle_id: 92c9b2fd-95d6-4937-aee2-67b4bb8ca29d
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Aerial Surveyor's triggered ability has an intervening "if" clause. That means (1) the ability won't trigger at all unless the defending player controls more lands than you, and (2) the ability will do nothing if you control at least as many lands as the defending player by the time it resolves.

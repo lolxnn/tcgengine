@@ -1,0 +1,24 @@
+(card "Thaumatic Compass"
+  (oracle-id "f9085e55-2833-41b7-9100-a35dc04dee93")
+  (cost {2})
+  (types artifact)
+  ; {3}, {T}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  (activated (cost {3} (tap))
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; At the beginning of your end step, if you control seven or more lands, transform this artifact.
+  (triggered (step-begins end :of you)
+    :if (>= (count (permanents (and land (controlled-by you)))) 7)
+    (transform this))
+  (back-face "Spires of Orazca"
+    (types land)
+    ; (Transforms from Thaumatic Compass.)
+    ; {T}: Add {C}.
+    (activated (cost (tap)) (add-mana you {C}))
+    ; {T}: Untap target attacking creature an opponent controls and remove it from combat.
+    (activated (cost (tap))
+      (target t (permanents (and creature attacking (controlled-by (opponents)))))
+      (untap t)
+      (remove-from-combat t))))

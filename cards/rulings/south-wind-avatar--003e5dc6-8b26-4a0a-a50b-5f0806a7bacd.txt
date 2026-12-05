@@ -1,0 +1,9 @@
+name: South Wind Avatar
+oracle_id: 003e5dc6-8b26-4a0a-a50b-5f0806a7bacd
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): Each creature with lifelink dealing combat damage causes a separate life-gaining event. For example, if two creatures you control with lifelink deal combat damage at the same time, South Wind Avatar's last ability will trigger twice. However, if a single creature you control with lifelink deals combat damage to multiple creatures, players, planeswalkers, and/or battles at the same time (perhaps because it has trample or was blocked by more than one creature), the ability will trigger only once.
+- 2026-01-27 (wotc): If you gain an amount of life "for each" of something or "equal to the number" of something, that life is gained as one event and South Wind Avatar's last ability will trigger only once.
+- 2026-01-27 (wotc): In a Two-Headed Giant game, life gained by your teammate won't cause South Wind Avatar's last ability to trigger, even though it caused your team's life total to increase.
+- 2026-01-27 (wotc): South Wind Avatar's last ability triggers just once for each life-gaining event, whether it's 1 life from Illegitimate Business or 3 life from Guac & Marshmallow Pizza.
+- 2026-01-27 (wotc): Use the creature's toughness as it last existed on the battlefield to determine how much life you gain with South Wind Avatar's second ability.

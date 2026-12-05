@@ -1,0 +1,13 @@
+(card "Transit Mage"
+  (oracle-id "991efbf1-299d-4892-aeab-8ff9827f7168")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; When this creature enters, you may search your library for an artifact card with mana value 4 or 5, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and artifact (or (mana-value = 4) (mana-value = 5))) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

@@ -1,0 +1,9 @@
+(card "Flamebraider"
+  (oracle-id "c552bd73-ce75-40fd-9d80-9e90b6f45274")
+  (cost {1}{R})
+  (types creature)
+  (subtypes elemental bard)
+  (pt 2 2)
+  ; {T}: Add two mana in any combination of colors. Spend this mana only to cast Elemental spells or activate abilities of Elemental sources.
+  (activated (cost (tap))
+    (for-each _ 2 (add-mana you (one-of W U B R G) :only (subtype elemental)))))

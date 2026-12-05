@@ -1,0 +1,10 @@
+(card "Ancient Animus"
+  (oracle-id "4c9a38f8-8fcb-45f9-8b70-e54298c7b485")
+  (cost {1}{G})
+  (types instant)
+  ; Put a +1/+1 counter on target creature you control if it's legendary. Then it fights target creature an opponent controls. (Each deals damage equal to its power to the other.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (target u (permanents (and creature (controlled-by (opponents)))))
+    (if (holds t (supertype legendary)) (put-counters t +1/+1 1))
+    (fight t u)))

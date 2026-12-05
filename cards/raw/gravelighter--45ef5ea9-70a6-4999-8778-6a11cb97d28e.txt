@@ -1,0 +1,10 @@
+name: Gravelighter
+oracle_id: 45ef5ea9-70a6-4999-8778-6a11cb97d28e
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Flying
+  When this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices a creature of their choice.
+keywords: Flying

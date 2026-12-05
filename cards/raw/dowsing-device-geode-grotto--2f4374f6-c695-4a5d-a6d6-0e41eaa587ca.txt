@@ -1,0 +1,17 @@
+name: Dowsing Device // Geode Grotto
+oracle_id: 2f4374f6-c695-4a5d-a6d6-0e41eaa587ca
+layout: transform
+faces: 2
+face 1: Dowsing Device
+  mana_cost: {1}{R}
+  type_line: Artifact
+  oracle_text:
+    Whenever this artifact or another artifact you control enters, up to one target creature you control gets +1/+0 and gains haste until end of turn. Then transform this artifact if you control four or more artifacts.
+face 2: Geode Grotto
+  mana_cost: 
+  type_line: Land — Cave
+  oracle_text:
+    (Transforms from Dowsing Device.)
+    {T}: Add {R}.
+    {2}{R}, {T}: Until end of turn, target creature gains haste and gets +X/+0, where X is the number of artifacts you control. Activate only as a sorcery.
+keywords: Transform

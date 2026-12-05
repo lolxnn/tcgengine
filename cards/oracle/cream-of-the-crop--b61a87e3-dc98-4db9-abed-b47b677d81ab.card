@@ -1,0 +1,14 @@
+(card "Cream of the Crop"
+  (oracle-id "b61a87e3-dc98-4db9-abed-b47b677d81ab")
+  (cost {1}{G})
+  (types enchantment)
+  ; Whenever a creature you control enters, you may look at the top X cards of your library, where X is that creature's power. If you do, put one of those cards on top of your library and the rest on the bottom of your library in any order.
+  (triggered (enters c (and creature (controlled-by you)))
+    (may :by you
+      (let top (top-of-library you (power c)))
+      (look-at you top)
+      (choose k top :by you :hidden)
+      (let rest (objects library (and (is top) (not (is k)))))
+      (choose order rest :by you :count (count rest) :hidden :in-order)
+      (move order :to library :position bottom)
+      (move k :to library :position top))))

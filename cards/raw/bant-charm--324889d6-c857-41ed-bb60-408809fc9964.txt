@@ -1,0 +1,10 @@
+name: Bant Charm
+oracle_id: 324889d6-c857-41ed-bb60-408809fc9964
+layout: normal
+mana_cost: {G}{W}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Destroy target artifact.
+  • Put target creature on the bottom of its owner's library.
+  • Counter target instant spell.

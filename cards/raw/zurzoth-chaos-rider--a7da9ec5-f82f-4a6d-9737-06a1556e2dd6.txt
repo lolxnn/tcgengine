@@ -1,0 +1,9 @@
+name: Zurzoth, Chaos Rider
+oracle_id: a7da9ec5-f82f-4a6d-9737-06a1556e2dd6
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Devil
+power/toughness: 2/3
+oracle_text:
+  Whenever an opponent draws their first card each turn, if it's not their turn, you create a 1/1 red Devil creature token with "When this token dies, it deals 1 damage to any target."
+  Whenever one or more Devils you control attack one or more players, you and those players each draw a card, then discard a card at random.

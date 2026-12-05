@@ -1,0 +1,10 @@
+name: Robe of the Archmagi
+oracle_id: 570de99a-7c65-4052-bc4b-cfb8caef40b3
+layout: normal
+mana_cost: {2}{U}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature deals combat damage to a player, you draw that many cards.
+  Equip {4}
+  Equip Shaman, Warlock, or Wizard {1}
+keywords: Equip

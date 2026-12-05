@@ -1,0 +1,11 @@
+name: Karn, Living Legacy
+oracle_id: 09ab1278-811f-4b97-bd34-7493d6e081e9
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Although all the cards in the Dominaria United set that create Powerstone tokens create a tapped Powerstone token, entering the battlefield tapped isn’t part of the token’s definition. Notably, if you create a token that is a copy of a Powerstone token, the token copy won’t enter the battlefield tapped.
+- 2022-09-09 (wotc): For Karn’s second loyalty ability, you don’t choose how much mana to pay until the ability resolves. Once the ability begins to resolve and you have paid, no player may respond until you have finished all the steps of that ability.
+- 2022-09-09 (wotc): If you don’t pay any mana, you won’t look at any cards or put any into your hand.
+- 2022-09-09 (wotc): If you look at one or more cards this way, you must put a card into your hand. You can’t choose not to put one into your hand.
+- 2022-09-09 (wotc): Karn’s emblem has an activated ability that allows you to tap untapped artifacts to pay its cost. Notably, you may tap artifact creatures that entered the battlefield this turn to pay this cost, even if they don’t have haste.
+- 2022-09-09 (wotc): Powerstone tokens are a new kind of predefined token. Each one has the artifact subtype “Powerstone” and the ability “{T}: Add {C}. This mana can’t be spent to cast a nonartifact spell.”
+- 2022-09-09 (wotc): You can use the {C} added by a Powerstone token on anything that isn’t a nonartifact spell. This includes paying costs to activate abilities of both artifact and nonartifact permanents, paying ward costs, and so on.

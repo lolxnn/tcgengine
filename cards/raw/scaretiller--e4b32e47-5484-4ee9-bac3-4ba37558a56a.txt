@@ -1,0 +1,10 @@
+name: Scaretiller
+oracle_id: e4b32e47-5484-4ee9-bac3-4ba37558a56a
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Scarecrow
+power/toughness: 1/4
+oracle_text:
+  Whenever this creature becomes tapped, choose one —
+  • You may put a land card from your hand onto the battlefield tapped.
+  • Return target land card from your graveyard to the battlefield tapped.

@@ -1,0 +1,11 @@
+name: Rith, Liberated Primeval
+oracle_id: f89de40f-52d3-44b1-8faa-6ddaa32880d0
+layout: normal
+mana_cost: {2}{R}{G}{W}
+type_line: Legendary Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying, ward {2}
+  Other Dragons you control have ward {2}.
+  At the beginning of your end step, if a creature or planeswalker an opponent controlled was dealt excess damage this turn, create a 4/4 red Dragon creature token with flying.
+keywords: Flying, Ward

@@ -1,0 +1,5 @@
+name: Battle Cry Goblin
+oracle_id: e74c4001-d958-4d2b-b57d-c3601f01580c
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Battle Cry Goblin's activated ability will affect only Goblins you control as it resolves. If you activate it before attacking and then create a Goblin with its triggered ability during combat, the Goblin you create will not get +1/+0.

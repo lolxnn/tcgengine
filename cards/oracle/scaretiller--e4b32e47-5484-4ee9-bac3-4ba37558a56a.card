@@ -1,0 +1,16 @@
+(card "Scaretiller"
+  (oracle-id "e4b32e47-5484-4ee9-bac3-4ba37558a56a")
+  (cost {4})
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 1 4)
+  ; Whenever this creature becomes tapped, choose one —
+  ; • You may put a land card from your hand onto the battlefield tapped.
+  ; • Return target land card from your graveyard to the battlefield tapped.
+  (triggered (becomes-tapped _ (is this))
+    (choose-one (mode
+        (choose c (cards-in you hand land) :by you :up-to 1)
+        (move c :to battlefield :tapped))
+      (mode
+        (target t (cards-in you graveyard land))
+        (move t :to battlefield :tapped)))))

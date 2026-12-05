@@ -1,0 +1,5 @@
+name: Prize Pig
+oracle_id: 14f55fc9-ec19-4b4a-b3de-d75898c19edf
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If there are three or more ribbon counters on Prize Pig after you put ribbon counters on it, all of the counters will be removed. It does not matter whether or not Prize Pig is already untapped.

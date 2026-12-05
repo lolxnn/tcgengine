@@ -1,0 +1,27 @@
+(card "Olivia, Opulent Outlaw"
+  (oracle-id "4e5e0b22-ee5a-4c19-be95-2f9bd50641bc")
+  (cost {1}{R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire assassin)
+  (pt 3 3)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Whenever one or more outlaws you control deal combat damage to a player, create a Treasure token. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)
+  (triggered (one-or-more (dealt-damage
+        :source (_ (and (or (subtype assassin)
+              (subtype mercenary)
+              (subtype pirate)
+              (subtype rogue)
+              (subtype warlock))
+            (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (create-treasures 1))
+  ; {3}, Sacrifice two Treasures: Put two +1/+1 counters on each creature you control. Activate only as a sorcery.
+  (activated (cost {3}
+      (sacrifice _ (permanents (and (subtype treasure) (controlled-by you))) :count 2))
+    :sorcery
+    (put-counters (permanents (and creature (controlled-by you))) +1/+1 2)))

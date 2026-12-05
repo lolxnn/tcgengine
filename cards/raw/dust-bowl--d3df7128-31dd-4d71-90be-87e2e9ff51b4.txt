@@ -1,0 +1,8 @@
+name: Dust Bowl
+oracle_id: d3df7128-31dd-4d71-90be-87e2e9ff51b4
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {3}, {T}, Sacrifice a land: Destroy target nonbasic land.

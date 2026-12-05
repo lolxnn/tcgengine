@@ -1,0 +1,19 @@
+(card "Xolatoyac, the Smiling Flood"
+  (oracle-id "2c0fc559-857f-4239-97fa-379ced3dfc1f")
+  (cost {4}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes salamander serpent)
+  (pt 6 6)
+  ; Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it.
+  (triggered (enters _ (is this))
+    (target t (permanents land))
+    (put-counters t flood 1)
+    (effect (:while (holds t (counters flood >= 1))) (affect t (add-subtypes island))))
+  (triggered (attacks _ (is this))
+    (target t (permanents land))
+    (put-counters t flood 1)
+    (effect (:while (holds t (counters flood >= 1))) (affect t (add-subtypes island))))
+  ; At the beginning of your end step, untap each permanent you control with a counter on it.
+  (triggered (step-begins end :of you)
+    (untap (permanents (and (controlled-by you) (counters any >= 1))))))

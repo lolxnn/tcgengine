@@ -3,6 +3,7 @@
   (cost {4}{B}{B}{B})
   (types creature)
   (subtypes zombie)
+  (pt 0 0)
   ; Trample
   ; As this creature enters, exile any number of creature cards from your graveyard.
   ; Sutured Ghoul's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness.

@@ -1,0 +1,10 @@
+name: Moria Marauder
+oracle_id: 9f0027e3-815b-4965-9ef4-3c4814c62cf3
+layout: normal
+mana_cost: {R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 1/1
+oracle_text:
+  Double strike
+  Whenever a Goblin or Orc you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.
+keywords: Double strike

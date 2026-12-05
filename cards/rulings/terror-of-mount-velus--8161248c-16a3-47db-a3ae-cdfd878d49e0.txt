@@ -1,0 +1,6 @@
+name: Terror of Mount Velus
+oracle_id: 8161248c-16a3-47db-a3ae-cdfd878d49e0
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Multiple instances of double strike on the same creature are redundant.
+- 2020-01-24 (wotc): The triggered ability affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn won't gain double strike.

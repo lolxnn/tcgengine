@@ -1,0 +1,9 @@
+(card "Into the Story"
+  (oracle-id "f290c2e4-ab52-44d4-bdeb-31aeb835b18d")
+  (cost {5}{U}{U})
+  (types instant)
+  ; This spell costs {3} less to cast if an opponent has seven or more cards in their graveyard.
+  (static :zone stack :if (some-player q (opponents) (>= (count (cards-in q graveyard)) 7))
+    (cost-reduction (is this) 3))
+  ; Draw four cards.
+  (spell (draw you 4)))

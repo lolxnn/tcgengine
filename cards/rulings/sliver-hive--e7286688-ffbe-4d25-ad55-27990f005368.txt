@@ -1,0 +1,5 @@
+name: Sliver Hive
+oracle_id: e7286688-ffbe-4d25-ad55-27990f005368
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Whether you control a Sliver is checked only when you activate the last ability, not as that ability resolves. If you control no Slivers at the time the ability resolves, you’ll still get a Sliver token.

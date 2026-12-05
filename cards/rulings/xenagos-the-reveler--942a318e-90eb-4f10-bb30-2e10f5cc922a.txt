@@ -1,0 +1,6 @@
+name: Xenagos, the Reveler
+oracle_id: 942a318e-90eb-4f10-bb30-2e10f5cc922a
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Creature cards with bestow put onto the battlefield with the third ability will be creatures on the battlefield, not Auras.
+- 2013-09-15 (wotc): Xenagos's first ability isn't a mana ability. It uses the stack and can be responded to. Count the number of creatures you control as the ability resolves to determine how much mana to add. You choose how much of that mana is red and how much is green at that time.

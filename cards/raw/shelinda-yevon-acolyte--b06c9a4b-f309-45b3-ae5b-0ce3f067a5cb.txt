@@ -1,0 +1,10 @@
+name: Shelinda, Yevon Acolyte
+oracle_id: b06c9a4b-f309-45b3-ae5b-0ce3f067a5cb
+layout: normal
+mana_cost: {G}{W}
+type_line: Legendary Creature — Human Cleric
+power/toughness: 2/2
+oracle_text:
+  Lifelink
+  Whenever another creature you control enters, put a +1/+1 counter on that creature if its power is less than Shelinda's power. Otherwise, put a +1/+1 counter on Shelinda.
+keywords: Lifelink

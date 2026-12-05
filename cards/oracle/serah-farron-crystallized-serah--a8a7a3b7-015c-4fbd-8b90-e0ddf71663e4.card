@@ -1,0 +1,24 @@
+(card "Serah Farron"
+  (oracle-id "a8a7a3b7-015c-4fbd-8b90-e0ddf71663e4")
+  (cost {1}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human citizen)
+  (pt 2 2)
+  ; The first legendary creature spell you cast each turn costs {2} less to cast.
+  (static :if (= (this-turn (casts _ (and creature (supertype legendary)) :by you)) 0)
+    (cost-reduction (and creature (supertype legendary) (controlled-by you)) 2))
+  ; At the beginning of combat on your turn, if you control two or more other legendary creatures, you may transform Serah Farron.
+  (triggered (step-begins beginning-of-combat :of you)
+    :if (>= (count (permanents (and creature (supertype legendary) other (controlled-by you)))) 2)
+    (may :by you (transform this)))
+  (back-face "Crystallized Serah"
+    (supertypes legendary)
+    (types artifact)
+    (colors green white)
+    ; The first legendary creature spell you cast each turn costs {2} less to cast.
+    (static :if (= (this-turn (casts _ (and creature (supertype legendary)) :by you)) 0)
+      (cost-reduction (and creature (supertype legendary) (controlled-by you)) 2))
+    ; Legendary creatures you control get +2/+2.
+    (static
+      (affect (permanents (and creature (supertype legendary) (controlled-by you))) (modify-pt 2 2)))))

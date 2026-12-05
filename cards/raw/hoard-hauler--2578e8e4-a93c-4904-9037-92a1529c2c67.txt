@@ -1,0 +1,11 @@
+name: Hoard Hauler
+oracle_id: 2578e8e4-a93c-4904-9037-92a1529c2c67
+layout: normal
+mana_cost: {3}{R}
+type_line: Artifact — Vehicle
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Whenever this Vehicle deals combat damage to a player, create a Treasure token for each artifact they control.
+  Crew 3
+keywords: Treasure, Crew, Trample

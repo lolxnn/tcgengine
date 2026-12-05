@@ -3,6 +3,7 @@
   (cost {4}{G})
   (types creature)
   (subtypes human shaman werewolf)
+  (pt 0 0)
   ; Sage of Ancient Lore's power and toughness are each equal to the number of cards in your hand.
   (static (affect this (cda-pt (count (cards-in you hand)) (count (cards-in you hand)))))
   ; When this creature enters, draw a card.

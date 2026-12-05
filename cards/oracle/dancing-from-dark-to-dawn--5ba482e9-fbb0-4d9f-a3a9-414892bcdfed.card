@@ -1,0 +1,11 @@
+(card "Dancing from Dark to Dawn"
+  (oracle-id "5ba482e9-fbb0-4d9f-a3a9-414892bcdfed")
+  (cost {3}{G}{G})
+  (types enchantment)
+  ; Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.
+  (triggered (casts s creature :by you)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 (mana-value s)))
+  ; Landfall — Whenever a land you control enters, create a 2/2 green Bear creature token.
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1 (token "Bear" (types creature) (subtypes bear) (colors green) (pt 2 2)))))

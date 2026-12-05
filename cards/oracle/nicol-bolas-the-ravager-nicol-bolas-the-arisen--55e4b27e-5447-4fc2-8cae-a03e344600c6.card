@@ -1,0 +1,36 @@
+(card "Nicol Bolas, the Ravager"
+  (oracle-id "55e4b27e-5447-4fc2-8cae-a03e344600c6")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; When Nicol Bolas enters, each opponent discards a card.
+  (triggered (enters _ (is this))
+    (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d))))
+  ; {4}{U}{B}{R}: Exile Nicol Bolas, then return him to the battlefield transformed under his owner's control. Activate only as a sorcery.
+  (activated (cost {4}{U}{B}{R}) :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed :under owner))
+  (back-face "Nicol Bolas, the Arisen"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes bolas)
+    (colors blue black red)
+    (loyalty 7)
+    ; +2: Draw two cards.
+    (loyalty-ability +2 (draw you 2))
+    ; −3: Nicol Bolas deals 10 damage to target creature or planeswalker.
+    (loyalty-ability -3
+      (target t (permanents (or creature planeswalker)))
+      (damage this 10 t))
+    ; −4: Put target creature or planeswalker card from a graveyard onto the battlefield under your control.
+    (loyalty-ability -4
+      (target t (cards-in (players) graveyard (or creature planeswalker)))
+      (move t :to battlefield :under you))
+    ; −12: Exile all but the bottom card of target player's library.
+    (loyalty-ability -12
+      (target p (players))
+      (exile (cards-in p library (not (is (bottom-of-library p 1))))))))

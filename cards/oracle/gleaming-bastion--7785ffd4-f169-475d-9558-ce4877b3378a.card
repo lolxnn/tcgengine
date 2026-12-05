@@ -1,0 +1,10 @@
+(card "Gleaming Bastion"
+  (oracle-id "7785ffd4-f169-475d-9558-ce4877b3378a")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {W} or {U}. Activate only if this land entered this turn or if you control a basic land.
+  (activated (cost (tap))
+    :if (or (holds this (arrived-this-turn))
+      (exists (permanents (and land (supertype basic) (controlled-by you)))))
+    (add-mana you (one-of W U))))

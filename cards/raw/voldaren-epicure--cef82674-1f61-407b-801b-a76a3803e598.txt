@@ -1,0 +1,8 @@
+name: Voldaren Epicure
+oracle_id: cef82674-1f61-407b-801b-a76a3803e598
+layout: normal
+mana_cost: {R}
+type_line: Creature — Vampire
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, it deals 1 damage to each opponent. Create a Blood token. (It's an artifact with "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.")

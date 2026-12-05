@@ -1,0 +1,10 @@
+(card "Hibernation Sliver"
+  (oracle-id "edb8a6d6-9e25-4048-a842-e854eece42c2")
+  (cost {U}{B})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; All Slivers have "Pay 2 life: Return this permanent to its owner's hand."
+  (static
+    (affect (permanents (subtype sliver))
+      (add-ability (activated (cost (pay-life 2)) (move this :to hand))))))

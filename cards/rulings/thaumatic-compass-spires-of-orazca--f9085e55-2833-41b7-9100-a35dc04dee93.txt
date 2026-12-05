@@ -1,0 +1,6 @@
+name: Thaumatic Compass // Spires of Orazca
+oracle_id: f9085e55-2833-41b7-9100-a35dc04dee93
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Removing a creature from combat doesn't change the fact that it attacked, even though it's no longer an attacking creature. Notably, raid abilities will still be satisfied if every attacking creature is removed from combat.
+- 2018-01-19 (wotc): There are many important moments in the story, but the most crucial—called "story spotlights"—are shown on cards. These cards have the Planeswalker symbol in their text box; this symbol has no effect on gameplay. You can read more about these events in the official Magic fiction at http://www.mtgstory.com.

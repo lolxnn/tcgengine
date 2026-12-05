@@ -1,0 +1,8 @@
+name: Wisdom of Ages
+oracle_id: d9722ec3-aa5e-4c69-8ff0-cef1b1839fa4
+layout: normal
+mana_cost: {4}{U}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return all instant and sorcery cards from your graveyard to your hand. You have no maximum hand size for the rest of the game.
+  Exile Wisdom of Ages.

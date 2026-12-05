@@ -1,0 +1,20 @@
+(card "Cruel Somnophage"
+  (oracle-id "997bdec5-f67b-4822-a3ba-c636e2685e8a")
+  (cost {1}{B})
+  (types creature)
+  (subtypes nightmare)
+  (pt 0 0)
+  ; Cruel Somnophage's power and toughness are each equal to the number of creature cards in all graveyards.
+  (static
+    (affect this
+      (cda-pt (count (cards-in (players) graveyard creature))
+        (count (cards-in (players) graveyard creature)))))
+  ; Can't Wake Up {1}{U} — Sorcery — Adventure
+  (adventure "Can't Wake Up"
+    (cost {1}{U})
+    (types sorcery)
+    (subtypes adventure)
+    ; Target player mills four cards. (Then exile this card. You may cast the creature later from exile.)
+    (spell
+      (target p (players))
+      (mill p 4))))

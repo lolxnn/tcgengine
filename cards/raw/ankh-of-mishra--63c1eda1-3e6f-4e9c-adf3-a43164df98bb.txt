@@ -1,0 +1,7 @@
+name: Ankh of Mishra
+oracle_id: 63c1eda1-3e6f-4e9c-adf3-a43164df98bb
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Whenever a land enters, this artifact deals 2 damage to that land's controller.

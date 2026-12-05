@@ -1,0 +1,8 @@
+name: Obsessive Pursuit
+oracle_id: 7e7abb44-47b0-4d80-b8a1-36f0c1032aa3
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters and at the beginning of your upkeep, you lose 1 life and create a Clue token. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  Whenever you attack, put X +1/+1 counters on target attacking creature, where X is the number of permanents you've sacrificed this turn. If X is three or more, that creature gains lifelink until end of turn.

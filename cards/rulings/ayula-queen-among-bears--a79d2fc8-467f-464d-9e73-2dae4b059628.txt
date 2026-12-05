@@ -1,0 +1,6 @@
+name: Ayula, Queen Among Bears
+oracle_id: a79d2fc8-467f-464d-9e73-2dae4b059628
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): Either of Ayula's modes can target any Bear you control, not just the Bear that entered the battlefield. Ayula can even be the target of its own ability.
+- 2019-06-14 (wotc): For Ayula's second mode, if either target isn't a creature or is otherwise an illegal target as the ability resolves, no creature will deal or be dealt damage.

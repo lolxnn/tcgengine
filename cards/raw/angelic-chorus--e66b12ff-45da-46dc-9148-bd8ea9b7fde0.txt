@@ -1,0 +1,7 @@
+name: Angelic Chorus
+oracle_id: e66b12ff-45da-46dc-9148-bd8ea9b7fde0
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Whenever a creature you control enters, you gain life equal to its toughness.

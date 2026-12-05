@@ -1,0 +1,10 @@
+name: Cataclysmic Gearhulk
+oracle_id: 2e4865c5-a590-4820-81ec-926014ddb8c4
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Artifact Creature — Construct
+power/toughness: 4/5
+oracle_text:
+  Vigilance
+  When this creature enters, each player chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.
+keywords: Vigilance

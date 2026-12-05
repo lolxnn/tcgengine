@@ -1,0 +1,6 @@
+name: Brass Knuckles
+oracle_id: 5a8630a8-804e-4789-b9a3-96d9ede5e188
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): A copy of a permanent spell enters the battlefield as a token. This is not the same as an effect that creates a token, and any effect that refers to creating a token does not apply to copies of permanent spells.
+- 2022-04-29 (wotc): Multiple instances of double strike do not increase the number of strikes. That creature still only gets to deal combat damage twice.

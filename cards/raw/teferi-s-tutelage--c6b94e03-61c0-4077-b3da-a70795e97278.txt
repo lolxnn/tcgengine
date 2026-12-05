@@ -1,0 +1,9 @@
+name: Teferi's Tutelage
+oracle_id: c6b94e03-61c0-4077-b3da-a70795e97278
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, draw a card, then discard a card.
+  Whenever you draw a card, target opponent mills two cards. (They put the top two cards of their library into their graveyard.)
+keywords: Mill

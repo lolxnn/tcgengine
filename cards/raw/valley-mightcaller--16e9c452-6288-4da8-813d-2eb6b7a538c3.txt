@@ -1,0 +1,10 @@
+name: Valley Mightcaller
+oracle_id: 16e9c452-6288-4da8-813d-2eb6b7a538c3
+layout: normal
+mana_cost: {G}
+type_line: Creature — Frog Warrior
+power/toughness: 1/1
+oracle_text:
+  Trample
+  Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.
+keywords: Trample

@@ -1,0 +1,11 @@
+name: Minthara, Merciless Soul
+oracle_id: fad0c174-4c4a-4662-bd1f-224886e826e1
+layout: normal
+mana_cost: {2}{W}{B}
+type_line: Legendary Creature — Elf Cleric
+power/toughness: 2/2
+oracle_text:
+  Minthara has ward {X}, where X is the number of experience counters you have.
+  At the beginning of your end step, if a permanent you controlled left the battlefield this turn, you get an experience counter.
+  Creatures you control get +1/+0 for each experience counter you have.
+keywords: Ward

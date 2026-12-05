@@ -1,0 +1,12 @@
+(card "Morcant's Loyalist"
+  (oracle-id "b2c30683-cc7f-4341-add1-b08cb9b93eeb")
+  (cost {1}{B}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 3 2)
+  ; Other Elves you control get +1/+1.
+  (static (affect (permanents (and (subtype elf) other (controlled-by you))) (modify-pt 1 1)))
+  ; When this creature dies, return another target Elf card from your graveyard to your hand.
+  (triggered (dies x (is this))
+    (target t (cards-in you graveyard (and (subtype elf) other (not (is (new-object x))))))
+    (move t :to hand)))

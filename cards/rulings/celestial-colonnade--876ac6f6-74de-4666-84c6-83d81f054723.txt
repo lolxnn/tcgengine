@@ -1,0 +1,8 @@
+name: Celestial Colonnade
+oracle_id: 876ac6f6-74de-4666-84c6-83d81f054723
+source: Scryfall rulings API
+
+- 2010-03-01 (wotc): A land that becomes a creature may be affected by "summoning sickness." You can't attack with it or use any of its {T} abilities (including its mana abilities) unless it began your most recent turn on the battlefield under your control. Note that summoning sickness cares about when that permanent came under your control, not when it became a creature.
+- 2010-03-01 (wotc): When a land becomes a creature, that doesn't count as having a creature enter. The permanent was already on the battlefield; it only changed its types. Abilities that trigger whenever a creature enters won't trigger.
+- 2018-12-07 (wotc): If Celestial Colonnade can't attack unless you pay a cost that includes a mana payment, you may attack with it and tap it to pay for that cost. It will still attack in this case.
+- 2018-12-07 (wotc): Once Celestial Colonnade has attacked, tapping it for mana won't remove it from combat.

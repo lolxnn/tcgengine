@@ -1,0 +1,10 @@
+name: Danitha, New Benalia's Light
+oracle_id: 971b30a8-4ab4-4e96-9d50-597da4d52994
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/2
+oracle_text:
+  Vigilance, trample, lifelink
+  Once during each of your turns, you may cast an Aura or Equipment spell from your graveyard.
+keywords: Lifelink, Vigilance, Trample

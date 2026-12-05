@@ -1,0 +1,11 @@
+(card "Spectrum Sentinel"
+  (oracle-id "7c13d0ad-1235-41f7-8f9a-f39d7c544b74")
+  (cost {1})
+  (types artifact creature)
+  (subtypes soldier)
+  (pt 1 2)
+  ; Protection from multicolored (This creature can't be blocked, targeted, dealt damage, enchanted, or equipped by anything multicolored.)
+  (static (affect this (protection multicolored)))
+  ; Whenever a nonbasic land an opponent controls enters, you gain 1 life.
+  (triggered (enters _ (and land (not (supertype basic)) (controlled-by (opponents))))
+    (gain-life you 1)))

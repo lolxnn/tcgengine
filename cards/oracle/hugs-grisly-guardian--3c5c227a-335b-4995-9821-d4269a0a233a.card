@@ -1,0 +1,15 @@
+(card "Hugs, Grisly Guardian"
+  (oracle-id "3c5c227a-335b-4995-9821-d4269a0a233a")
+  (cost {X}{R}{R}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes badger warrior)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; When Hugs enters, exile the top X cards of your library. Until the end of your next turn, you may play those cards.
+  (triggered (enters _ (is this))
+    (as e (exile (top-of-library you x)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1))))

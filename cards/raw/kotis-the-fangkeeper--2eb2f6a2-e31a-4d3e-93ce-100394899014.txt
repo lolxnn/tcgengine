@@ -1,0 +1,10 @@
+name: Kotis, the Fangkeeper
+oracle_id: 2eb2f6a2-e31a-4d3e-93ce-100394899014
+layout: normal
+mana_cost: {1}{B}{G}{U}
+type_line: Legendary Creature — Zombie Warrior
+power/toughness: 2/1
+oracle_text:
+  Indestructible
+  Whenever Kotis deals combat damage to a player, exile the top X cards of their library, where X is the amount of damage dealt. You may cast any number of spells with mana value X or less from among them without paying their mana costs.
+keywords: Indestructible

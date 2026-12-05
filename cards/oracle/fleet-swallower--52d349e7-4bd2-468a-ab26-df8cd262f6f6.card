@@ -1,0 +1,10 @@
+(card "Fleet Swallower"
+  (oracle-id "52d349e7-4bd2-468a-ab26-df8cd262f6f6")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes fish)
+  (pt 6 6)
+  ; Whenever this creature attacks, target player mills half their library, rounded up.
+  (triggered (attacks _ (is this))
+    (target p (players))
+    (mill p (/ (+ (count (cards-in p library)) 1) 2))))

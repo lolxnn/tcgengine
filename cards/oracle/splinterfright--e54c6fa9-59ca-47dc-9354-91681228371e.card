@@ -3,6 +3,7 @@
   (cost {2}{G})
   (types creature)
   (subtypes elemental)
+  (pt 0 0)
   ; Trample
   (keyword trample)
   ; Splinterfright's power and toughness are each equal to the number of creature cards in your graveyard.

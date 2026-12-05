@@ -1,0 +1,8 @@
+name: Roiling Dragonstorm
+oracle_id: 6badc583-fabb-4d63-b70c-e7380acafc23
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, draw two cards, then discard a card.
+  When a Dragon you control enters, return this enchantment to its owner's hand.

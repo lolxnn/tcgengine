@@ -1,0 +1,8 @@
+(card "Boompile"
+  (oracle-id "85b8902f-2515-4ded-b28a-a83334f089f1")
+  (cost {4})
+  (types artifact)
+  ; {T}: Flip a coin. If you win the flip, destroy all nonland permanents.
+  (activated (cost (tap))
+    (as won (flip-coin you))
+    (if won (destroy (permanents (not land))))))

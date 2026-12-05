@@ -1,0 +1,393 @@
+; Census batch 8, scenarios 1. Written from the Oracle text, the rulings and the CR only.
+
+(test
+  "Acrobatic Maneuver: the creature returns as a new object, its enter trigger runs again, then I draw"
+  (player A (hand "Acrobatic Maneuver") (battlefield "Elvish Visionary" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Acrobatic Maneuver" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Elvish Visionary" 1)
+  (assert hand A - 2)
+  (stop 1 end))
+
+(test
+  "Cavalier of Thorns: a land from the top five enters, the other four are put into the graveyard"
+  (player A (hand "Cavalier of Thorns")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Swamp" "Serra Angel" "Memnite" "Grizzly Bears" "Island" "Forest"))
+  (player B)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Cavalier of Thorns" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Forest" 6)
+  (assert permanents A "Island" 0)
+  (assert graveyard A "Island" 1)
+  (assert graveyard A "Memnite" 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert graveyard A "Serra Angel" 1)
+  (assert library A "Swamp" 1)
+  (stop 1 end))
+
+(test "Cavalier of Thorns: when it dies I may exile it to put another card from my graveyard on top"
+  (player A (battlefield "Cavalier of Thorns") (graveyard "Grizzly Bears"))
+  (player B (hand "Doom Blade") (battlefield "Swamp" "Swamp"))
+  (target A "Grizzly Bears")
+  (action 2 precombat-main B cast "Doom Blade" ("Cavalier of Thorns"))
+  (action 2 precombat-main B wait)
+  (assert exile A "Cavalier of Thorns" 1)
+  (assert graveyard A "Cavalier of Thorns" 0)
+  (assert graveyard A "Grizzly Bears" 0)
+  (assert library-at A 1 "Grizzly Bears")
+  (stop 2 end))
+
+(test "Coveted Jewel: an unblocked attacker's controller draws three and takes the Jewel, untapped"
+  (player A (battlefield "Coveted Jewel"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (assert permanents B "Coveted Jewel" 1)
+  (assert permanents A "Coveted Jewel" 0)
+  (assert hand B - 4)
+  (stop 2 end))
+
+(test "Coveted Jewel: when the only attacker is blocked, nothing triggers"
+  (player A (battlefield "Coveted Jewel" "Memnite"))
+  (player B (battlefield "Grizzly Bears"))
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (action 2 declare-blockers A block "Memnite" "Grizzly Bears")
+  (assert permanents A "Coveted Jewel" 1)
+  (assert hand B - 1)
+  (stop 2 end))
+
+(test
+  "Echoing Assault: a 1/1 copy enters attacking, its enter trigger runs, and it is sacrificed at the end step"
+  (player A (battlefield "Echoing Assault" "Elvish Visionary"))
+  (player B)
+  (target A "Elvish Visionary")
+  (action 1 declare-attackers A attack "Elvish Visionary" B)
+  (assert life B 18)
+  (assert hand A - 1)
+  (check 1 end A (assert permanents A "Elvish Visionary" 2))
+  (check 2 upkeep B (assert permanents A "Elvish Visionary" 1))
+  (stop 2 upkeep))
+
+(test
+  "Fiendlash: when the equipped creature is dealt damage and survives, it deals damage equal to its power"
+  (player A (battlefield "Fiendlash" "Serra Angel" "Mountain" "Mountain" "Mountain" "Mountain")
+    (hand "Shock"))
+  (player B)
+  (action 1 precombat-main A activate "Equip" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (target A (player B))
+  (action 1 precombat-main A cast "Shock" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert life B 14)
+  (stop 1 end))
+
+(test "Fiendlash: if the equipped creature dies from the damage, last known power is used"
+  (player A (battlefield "Fiendlash" "Grizzly Bears" "Mountain" "Mountain" "Mountain"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (target A (player B))
+  (action 2 precombat-main B cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert life B 16)
+  (stop 2 end))
+
+(test "Gatta and Luzzu: damage to the chosen creature is prevented and becomes +1/+1 counters"
+  (player A (hand "Gatta and Luzzu" "Lightning Bolt")
+    (battlefield "Grizzly Bears" "Plains" "Plains" "Plains" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Gatta and Luzzu" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (assert counters "Grizzly Bears" "+1/+1" 3)
+  (assert pt A "Grizzly Bears" 5 5)
+  (stop 1 end))
+
+(test "Gatta and Luzzu: the protection lasts only this turn"
+  (player A (hand "Gatta and Luzzu") (battlefield "Grizzly Bears" "Plains" "Plains" "Plains"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Gatta and Luzzu" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 2 end))
+
+(test "Jaheira's Respite: X is the number of creatures attacking me, and combat damage is prevented"
+  (player A (hand "Jaheira's Respite")
+    (battlefield "Forest" "Forest" "Forest" "Forest" "Forest")
+    (library "Forest" "Forest" "Forest" "Forest"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (action 2 declare-attackers B attack "Memnite" A)
+  (action 2 declare-attackers A cast "Jaheira's Respite" ())
+  (choice A "Forest" "Forest")
+  (action 2 declare-attackers A wait)
+  (assert permanents A "Forest" 7)
+  (assert tapped-count "Forest" yes 7)
+  (assert life A 20)
+  (stop 2 end))
+
+(test "Judith, Carnage Connoisseur: the spell gains deathtouch and lifelink"
+  (player A (hand "Lightning Bolt") (battlefield "Judith, Carnage Connoisseur" "Mountain"))
+  (player B (battlefield "Serra Angel"))
+  (choice A 1)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Serra Angel" 1)
+  (assert life A 23)
+  (stop 1 end))
+
+(test
+  "Judith, Carnage Connoisseur: the Imp deals 2 damage to each opponent when it dies, three players"
+  (player A (hand "Lightning Bolt" "Shock")
+    (battlefield "Judith, Carnage Connoisseur" "Mountain" "Mountain"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C)
+  (choice A 2 1)
+  (action 1 precombat-main A cast "Lightning Bolt" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Shock" ("Imp"))
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (assert life C 18)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test
+  "Kaito, Bane of Nightmares: the 0 draws a card for each opponent who lost life this turn, three players"
+  (player A (hand "Lightning Bolt") (battlefield "Kaito, Bane of Nightmares" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "0" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 2)
+  (stop 1 end))
+
+(test "Kaito, Bane of Nightmares: on my turn he is a 3/4 creature with hexproof"
+  (player A (battlefield "Kaito, Bane of Nightmares"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (check 1 precombat-main A (assert pt A "Kaito, Bane of Nightmares" 3 4))
+  (action 2 precombat-main B cast "Lightning Bolt" ("Kaito, Bane of Nightmares"))
+  (action 2 precombat-main B wait)
+  (assert counters "Kaito, Bane of Nightmares" "loyalty" 1)
+  (stop 2 end))
+
+(test
+  "Life of the Party: each opponent gets a goaded token, and it must attack a player other than me, three players"
+  (player A (hand "Life of the Party") (battlefield "Mountain" "Mountain" "Mountain" "Mountain"))
+  (player B)
+  (player C)
+  (action 1 precombat-main A cast "Life of the Party" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Life of the Party" 1)
+  (assert permanents B "Life of the Party" 1)
+  (assert permanents C "Life of the Party" 1)
+  (check 2 end B (assert life C 19))
+  (assert life A 20)
+  (stop 2 end))
+
+(test "Maelstrom Nexus: only the first spell each turn cascades"
+  (player A (hand "Grizzly Bears" "Memnite")
+    (battlefield "Maelstrom Nexus" "Forest" "Forest")
+    (library "Lightning Bolt" "Shock" "Island"))
+  (player B)
+  (choice A "Shock")
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert life B 18)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (assert library A "Lightning Bolt" 1)
+  (assert library-at A -1 "Island")
+  (stop 1 end))
+
+(test "Make an Example: each opponent's chosen pile is sacrificed, three players"
+  (player A (hand "Make an Example") (battlefield "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (player C (battlefield "Serra Angel"))
+  (choice B "Grizzly Bears" done)
+  (choice C "Serra Angel")
+  (choice A yes no)
+  (action 1 precombat-main A cast "Make an Example" ())
+  (action 1 precombat-main A wait)
+  (assert permanents B "Grizzly Bears" 0)
+  (assert permanents B "Memnite" 1)
+  (assert permanents C "Serra Angel" 1)
+  (stop 1 end))
+
+(test
+  "Nelly Borca, Impulsive Accuser: a creature of an opponent hitting another opponent of mine draws for both of us, three players"
+  (player A (battlefield "Nelly Borca, Impulsive Accuser"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C)
+  (action 2 declare-attackers B attack "Grizzly Bears" C)
+  (assert life C 18)
+  (assert hand A - 2)
+  (assert hand B - 2)
+  (stop 2 end))
+
+(test "Nelly Borca, Impulsive Accuser: damage dealt to me does not draw"
+  (player A (battlefield "Nelly Borca, Impulsive Accuser"))
+  (player B (battlefield "Grizzly Bears"))
+  (player C)
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (assert life A 18)
+  (assert hand A - 1)
+  (assert hand B - 1)
+  (stop 2 end))
+
+(test "Oriq Loremage: finding an instant puts a +1/+1 counter on it"
+  (player A (battlefield "Oriq Loremage") (library "Lightning Bolt" "Island"))
+  (player B)
+  (choice A "Lightning Bolt")
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Lightning Bolt" 1)
+  (assert pt A "Oriq Loremage" 4 4)
+  (stop 1 end))
+
+(test "Oriq Loremage: finding a creature puts no counter"
+  (player A (battlefield "Oriq Loremage") (library "Lightning Bolt" "Grizzly Bears"))
+  (player B)
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A activate "{T}" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert pt A "Oriq Loremage" 3 3)
+  (stop 1 end))
+
+(test "Rampant Frogantua: it gets +10/+10 for each player who has lost, three players"
+  (player A (battlefield "Rampant Frogantua"))
+  (player B (no-library))
+  (player C)
+  (check 1 precombat-main A (assert pt A "Rampant Frogantua" 3 3))
+  (check 2 precombat-main C (assert pt A "Rampant Frogantua" 13 13))
+  (stop 2 end))
+
+(test
+  "Rampant Frogantua: it mills that many and I put lands from among them onto the battlefield tapped"
+  (player A (battlefield "Rampant Frogantua") (library "Memnite" "Forest" "Island" "Grizzly Bears"))
+  (player B)
+  (choice A yes)
+  (choice A "Forest" "Island")
+  (action 1 declare-attackers A attack "Rampant Frogantua" B)
+  (assert life B 17)
+  (assert permanents A "Forest" 1)
+  (assert permanents A "Island" 1)
+  (assert tapped-count "Forest" yes 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Relentless Dead: paying B returns it to my hand"
+  (player A (battlefield "Relentless Dead" "Swamp"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (action 2 precombat-main B cast "Lightning Bolt" ("Relentless Dead"))
+  (choice A yes)
+  (action 2 precombat-main B wait)
+  (assert hand A "Relentless Dead" 1)
+  (assert graveyard A "Relentless Dead" 0)
+  (stop 2 end))
+
+(test "Relentless Dead: paying X returns another Zombie with that mana value to the battlefield"
+  (player A (battlefield "Relentless Dead" "Swamp" "Swamp" "Swamp")
+    (graveyard "Walking Corpse" "Gravecrawler"))
+  (player B (hand "Lightning Bolt") (battlefield "Mountain"))
+  (choice A yes yes)
+  (target A "Walking Corpse")
+  (action 2 precombat-main B cast "Lightning Bolt" ("Relentless Dead"))
+  (action 2 precombat-main B wait)
+  (assert permanents A "Walking Corpse" 1)
+  (assert graveyard A "Gravecrawler" 1)
+  (assert hand A "Relentless Dead" 1)
+  (stop 2 end))
+
+(test "Samut, Tyrant of Naktamun: nobody can respond to my instant"
+  (player A (hand "Lightning Bolt") (battlefield "Samut, Tyrant of Naktamun" "Mountain"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main B check "Cast Shock" no)
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (stop 1 end))
+
+(test "Samut, Tyrant of Naktamun: my creature spell has no split second"
+  (player A (hand "Grizzly Bears") (battlefield "Samut, Tyrant of Naktamun" "Forest" "Forest"))
+  (player B (hand "Shock") (battlefield "Mountain"))
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main B check "Cast Shock" yes)
+  (action 1 precombat-main A wait)
+  (stop 1 end))
+
+(test "Silverwing Squadron: attacking makes one Knight per opponent, three players"
+  (player A (battlefield "Silverwing Squadron"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Silverwing Squadron" B)
+  (assert permanents A "Knight" 2)
+  (assert pt A "Silverwing Squadron" 3 3)
+  (assert life B 17)
+  (stop 1 end))
+
+(test "Silverwing Squadron: with one opponent one Knight is made, and it counts itself"
+  (player A (battlefield "Silverwing Squadron"))
+  (player B)
+  (check 1 precombat-main A (assert pt A "Silverwing Squadron" 1 1))
+  (action 1 declare-attackers A attack "Silverwing Squadron" B)
+  (assert permanents A "Knight" 1)
+  (assert pt A "Silverwing Squadron" 2 2)
+  (assert life B 18)
+  (stop 1 end))
+
+(test
+  "Squee, Dubious Monarch: the token attacks the player I choose, not necessarily the one Squee attacks, three players"
+  (player A (battlefield "Squee, Dubious Monarch"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Squee, Dubious Monarch" B)
+  (choice A (player C))
+  (assert life B 18)
+  (assert life C 19)
+  (stop 1 end))
+
+(test "Squee, Dubious Monarch: cast from the graveyard for {3}{R} and four other cards exiled"
+  (player A (battlefield "Mountain" "Mountain" "Mountain" "Mountain")
+    (graveyard "Squee, Dubious Monarch" "Memnite" "Memnite" "Memnite" "Memnite" "Ornithopter"))
+  (player B)
+  (action 1 precombat-main A cast "Squee, Dubious Monarch" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Squee, Dubious Monarch" 1)
+  (assert graveyard A - 1)
+  (assert exile A - 4)
+  (stop 1 end))
+
+(test "Sword of Hours: attacking puts a +1/+1 counter on the equipped creature"
+  (player A (battlefield "Sword of Hours" "Grizzly Bears" "Mountain" "Mountain"))
+  (player B)
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (check 1 declare-blockers A (assert counters "Grizzly Bears" "+1/+1" 1))
+  (stop 1 declare-blockers))
+
+(test "Tamiyo, Upriser Crowned: I become the monarch; creatures that hit me are tapped and stunned"
+  (player A (hand "Tamiyo, Upriser Crowned")
+    (battlefield "Mountain" "Mountain" "Mountain" "Mountain" "Plains" "Plains"))
+  (player B (battlefield "Grizzly Bears" "Memnite"))
+  (action 1 precombat-main A cast "Tamiyo, Upriser Crowned" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert monarch A))
+  (action 2 declare-attackers B attack "Grizzly Bears" A)
+  (action 2 declare-attackers B attack "Memnite" A)
+  (assert counters "Grizzly Bears" "stun" 1)
+  (assert counters "Memnite" "stun" 1)
+  (assert tapped-count "Grizzly Bears" yes 1)
+  (assert monarch B)
+  (stop 2 end))

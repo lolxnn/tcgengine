@@ -1,0 +1,8 @@
+name: Oriq Loremage
+oracle_id: 7d1dbe80-9ad0-41ad-8ba6-e1094f596eaf
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Human Warlock
+power/toughness: 3/3
+oracle_text:
+  {T}: Search your library for a card, put it into your graveyard, then shuffle. If it's an instant or sorcery card, put a +1/+1 counter on this creature.

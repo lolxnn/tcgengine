@@ -1,0 +1,5 @@
+name: Magmaquake
+oracle_id: a52037df-0be1-4c99-b9eb-b033157af203
+source: Scryfall rulings API
+
+- 2012-07-01 (wotc): Magmaquake doesn't target any creature or planeswalker. For example, it will deal damage to a creature without flying that has hexproof.

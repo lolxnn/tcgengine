@@ -1,0 +1,11 @@
+name: Vashta Nerada
+oracle_id: 9ae26054-caf4-47a3-b4bb-3dc14a634740
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Alien Horror
+power/toughness: 1/1
+oracle_text:
+  Indestructible
+  Shadow (This creature can block or be blocked by only creatures with shadow.)
+  Morbid — At the beginning of each end step, if a creature died this turn, put a +1/+1 counter on this creature.
+keywords: Shadow, Indestructible, Morbid

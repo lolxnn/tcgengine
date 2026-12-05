@@ -1,0 +1,14 @@
+(card "The Infamous Cruelclaw"
+  (oracle-id "e229d55c-9513-437d-bd67-015ac46aaa18")
+  (cost {1}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes weasel mercenary)
+  (pt 3 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever The Infamous Cruelclaw deals combat damage to a player, exile cards from the top of your library until you exile a nonland card. You may cast that card by discarding a card rather than paying its mana cost.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as ex (exile (library-until you (not land))))
+    (for-each c (objects exile (and (is ex) (not land)))
+      (may :by you (cast-paying c (cost (discard _ (cards-in you hand))))))))

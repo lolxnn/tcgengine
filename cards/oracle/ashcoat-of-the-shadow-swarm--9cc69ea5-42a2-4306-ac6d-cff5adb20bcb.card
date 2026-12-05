@@ -1,0 +1,22 @@
+(card "Ashcoat of the Shadow Swarm"
+  (oracle-id "9cc69ea5-42a2-4306-ac6d-cff5adb20bcb")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes rat warlock)
+  (pt 3 4)
+  ; Whenever Ashcoat attacks or blocks, other Rats you control get +X/+X until end of turn, where X is the number of Rats you control.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and (subtype rat) (controlled-by you)))))
+    (effect :end-of-turn
+      (affect (permanents (and (subtype rat) other (controlled-by you))) (modify-pt n n))))
+  (triggered (blocks _ (is this))
+    (let n (count (permanents (and (subtype rat) (controlled-by you)))))
+    (effect :end-of-turn
+      (affect (permanents (and (subtype rat) other (controlled-by you))) (modify-pt n n))))
+  ; At the beginning of your end step, you may mill four cards. If you do, return up to two Rat creature cards from your graveyard to your hand. (To mill a card, put the top card of your library into your graveyard.)
+  (triggered (step-begins end :of you)
+    (may :by you
+      (mill you 4)
+      (choose c (cards-in you graveyard (and creature (subtype rat))) :by you :up-to 2)
+      (move c :to hand))))

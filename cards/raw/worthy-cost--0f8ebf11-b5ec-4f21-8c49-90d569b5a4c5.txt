@@ -1,0 +1,8 @@
+name: Worthy Cost
+oracle_id: 0f8ebf11-b5ec-4f21-8c49-90d569b5a4c5
+layout: normal
+mana_cost: {B}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Exile target creature or planeswalker.

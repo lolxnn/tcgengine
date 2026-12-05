@@ -1,0 +1,9 @@
+(card "Magmaquake"
+  (oracle-id "a52037df-0be1-4c99-b9eb-b033157af203")
+  (cost {X}{R}{R})
+  (types instant)
+  ; Magmaquake deals X damage to each creature without flying and each planeswalker.
+  (spell
+    (together
+      (for-each c (union (permanents (and creature (not (has flying)))) (permanents planeswalker))
+        (damage this x c)))))

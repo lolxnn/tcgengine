@@ -1,0 +1,6 @@
+name: Skyknight Squire
+oracle_id: 7e497f6b-69e1-4fab-bb04-f687c99a8310
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): If Skyknight Squire enters at the same time as one or more other creatures you control, its first ability will trigger for each of those other creatures.
+- 2024-11-08 (wotc): Once Skyknight Squire has been blocked, putting enough +1/+1 counters on it to give it flying won't cause it to become unblocked.

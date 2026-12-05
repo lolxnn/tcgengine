@@ -1,0 +1,6 @@
+name: Alela, Artful Provocateur
+oracle_id: 936ae5dc-9838-47f3-ba1f-66523a7f5b76
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): A spell that's both an artifact and an enchantment spell causes Alela's last ability to trigger only once.
+- 2019-10-04 (wotc): Alela's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.

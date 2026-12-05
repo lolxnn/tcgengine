@@ -1,0 +1,18 @@
+(card "Doors of Durin"
+  (oracle-id "d82c77a1-2b81-415d-9f18-47e059c15e01")
+  (cost {3}{R}{G})
+  (supertypes legendary)
+  (types artifact)
+  ; Whenever you attack, scry 2, then you may reveal the top card of your library. If a creature card is revealed this way, put it onto the battlefield tapped and attacking. Until your next turn, it gains trample if you control a Dwarf and hexproof if you control an Elf.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))))
+    (scry you 2)
+    (may :by you
+      (let top (top-of-library you 1))
+      (reveal top)
+      (for-each c top
+        (if (holds c creature)
+          (as m (move c :to battlefield :tapped :attacking))
+          (if (exists (permanents (and (subtype dwarf) (controlled-by you))))
+            (effect :until-your-next-turn (affect m (add-ability (keyword trample)))))
+          (if (exists (permanents (and (subtype elf) (controlled-by you))))
+            (effect :until-your-next-turn (affect m (add-ability (keyword hexproof))))))))))

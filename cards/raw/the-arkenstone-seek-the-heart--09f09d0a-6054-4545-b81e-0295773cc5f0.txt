@@ -1,0 +1,15 @@
+name: The Arkenstone // Seek the Heart
+oracle_id: 09f09d0a-6054-4545-b81e-0295773cc5f0
+layout: adventure
+faces: 2
+face 1: The Arkenstone
+  mana_cost: {5}
+  type_line: Legendary Artifact
+  oracle_text:
+    Creatures you control get +1/+1.
+    At the beginning of your end step, draw a card.
+face 2: Seek the Heart
+  mana_cost: {2}{W}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. (Then exile this card. You may cast the artifact later from exile.)

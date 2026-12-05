@@ -1,0 +1,11 @@
+name: South Wind Avatar
+oracle_id: 003e5dc6-8b26-4a0a-a50b-5f0806a7bacd
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Snake Spirit Avatar
+power/toughness: 3/4
+oracle_text:
+  Deathtouch
+  Whenever another creature you control dies, you gain life equal to its toughness.
+  Whenever you gain life, each opponent loses 1 life.
+keywords: Deathtouch

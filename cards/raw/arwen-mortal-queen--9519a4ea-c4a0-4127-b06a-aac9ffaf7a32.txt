@@ -1,0 +1,9 @@
+name: Arwen, Mortal Queen
+oracle_id: 9519a4ea-c4a0-4127-b06a-aac9ffaf7a32
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Legendary Creature — Elf Noble
+power/toughness: 2/2
+oracle_text:
+  Arwen enters with an indestructible counter on her.
+  {1}, Remove an indestructible counter from Arwen: Another target creature gains indestructible until end of turn. Put a +1/+1 counter and a lifelink counter on that creature and a +1/+1 counter and a lifelink counter on Arwen.

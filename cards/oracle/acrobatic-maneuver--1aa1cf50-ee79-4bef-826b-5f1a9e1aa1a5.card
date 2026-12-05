@@ -1,0 +1,11 @@
+(card "Acrobatic Maneuver"
+  (oracle-id "1aa1cf50-ee79-4bef-826b-5f1a9e1aa1a5")
+  (cost {2}{W})
+  (types instant)
+  ; Exile target creature you control, then return that card to the battlefield under its owner's control.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (as e (exile t))
+    (move e :to battlefield :under owner)
+    (draw you 1)))

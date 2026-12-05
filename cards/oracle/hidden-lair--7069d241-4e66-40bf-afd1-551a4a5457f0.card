@@ -1,0 +1,10 @@
+(card "Hidden Lair"
+  (oracle-id "7069d241-4e66-40bf-afd1-551a4a5457f0")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {U} or {B}. Activate only if this land entered this turn or if you control a basic land.
+  (activated (cost (tap))
+    :if (or (holds this (arrived-this-turn))
+      (exists (permanents (and land (supertype basic) (controlled-by you)))))
+    (add-mana you (one-of U B))))

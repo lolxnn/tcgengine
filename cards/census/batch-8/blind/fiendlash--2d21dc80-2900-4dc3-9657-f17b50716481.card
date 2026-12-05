@@ -1,0 +1,16 @@
+(card "Fiendlash"
+  (oracle-id "2d21dc80-2900-4dc3-9657-f17b50716481")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +2/+0 and has reach.
+  (static (affect (enchanted) (modify-pt 2 0) (add-ability (keyword reach))))
+  ; Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.
+  ; (Once for each batch of simultaneous damage; its power as the ability resolves, or as it last existed, ruling.)
+  (triggered (one-or-more (dealt-damage :to-object (x (is (enchanted)))))
+    (target t (players-or (permanents planeswalker)))
+    (damage x (power x) t))
+  ; Equip {2}{R}
+  (activated (cost {2}{R}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

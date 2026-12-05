@@ -1,0 +1,9 @@
+name: Sliver Hive
+oracle_id: e7286688-ffbe-4d25-ad55-27990f005368
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a Sliver spell.
+  {5}, {T}: Create a 1/1 colorless Sliver creature token. Activate only if you control a Sliver.

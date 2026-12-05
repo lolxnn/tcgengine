@@ -1,0 +1,7 @@
+name: Dazzling Sphinx
+oracle_id: 00e8b4c9-3a79-4864-a730-c0081d397c5b
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Dazzling Sphinx's triggered ability lets you cast the exiled card during the resolution of the ability. It doesn't allow you to wait and cast the card later.
+- 2021-04-16 (wotc): If the exiled instant or sorcery card has an {X} in its mana cost, you must choose 0 as the value of {X}.
+- 2021-04-16 (wotc): You may choose not to cast the instant or sorcery card that you exiled. In that case, it will be put on the bottom of the library with the rest of the exiled cards.

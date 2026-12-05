@@ -1,0 +1,10 @@
+name: Fiendlash
+oracle_id: 2d21dc80-2900-4dc3-9657-f17b50716481
+layout: normal
+mana_cost: {1}{R}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +2/+0 and has reach.
+  Whenever equipped creature is dealt damage, it deals damage equal to its power to target player or planeswalker.
+  Equip {2}{R}
+keywords: Equip

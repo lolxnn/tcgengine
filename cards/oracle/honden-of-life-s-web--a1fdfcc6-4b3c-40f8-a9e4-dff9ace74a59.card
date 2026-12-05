@@ -1,0 +1,10 @@
+(card "Honden of Life's Web"
+  (oracle-id "a1fdfcc6-4b3c-40f8-a9e4-dff9ace74a59")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your upkeep, create a 1/1 colorless Spirit creature token for each Shrine you control.
+  (triggered (step-begins upkeep :of you)
+    (create-tokens (count (permanents (and (subtype shrine) (controlled-by you))))
+      (token "Spirit" (types creature) (subtypes spirit) (pt 1 1)))))

@@ -1,0 +1,8 @@
+name: Academy Rector
+oracle_id: e3c85068-b4b6-40b9-a16c-5c3b2d059ec4
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Cleric
+power/toughness: 1/2
+oracle_text:
+  When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto the battlefield, then shuffle.

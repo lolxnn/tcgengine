@@ -1,0 +1,16 @@
+(card "Sanctum of All"
+  (oracle-id "63f60dfc-2bc4-411f-ae53-504156fe0102")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your upkeep, you may search your library and/or graveyard for a Shrine card and put it onto the battlefield. If you search your library this way, shuffle.
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (search-library-graveyard c searched you (subtype shrine))
+      (move c :to battlefield)
+      (if searched (shuffle you))))
+  ; If a triggered ability of another Shrine you control triggers while you control six or more Shrines, that ability triggers an additional time.
+  (static :if (>= (count (permanents (and (subtype shrine) (controlled-by you)))) 6)
+    (trigger-mod any :of (permanents (and (subtype shrine) other (controlled-by you)))
+      (additional 1))))

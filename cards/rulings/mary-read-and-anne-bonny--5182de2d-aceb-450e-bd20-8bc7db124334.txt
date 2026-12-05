@@ -1,0 +1,5 @@
+name: Mary Read and Anne Bonny
+oracle_id: 5182de2d-aceb-450e-bd20-8bc7db124334
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If you discard a card with one or more of the types  listed in Mary Read and Anne Bonny’s last ability, the ability will still trigger only once for that discarded card.

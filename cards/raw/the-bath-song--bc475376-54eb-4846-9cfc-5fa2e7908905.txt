@@ -1,0 +1,9 @@
+name: The Bath Song
+oracle_id: bc475376-54eb-4846-9cfc-5fa2e7908905
+layout: saga
+mana_cost: {3}{U}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I, II — Draw two cards, then discard a card.
+  III — Shuffle any number of target cards from your graveyard into your library. Add {U}{U}.

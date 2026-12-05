@@ -1,0 +1,10 @@
+name: Gollum, Obsessed Stalker
+oracle_id: 95d59a06-5144-4da3-8a9c-846b087975b9
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Halfling Horror
+power/toughness: 1/1
+oracle_text:
+  Skulk (This creature can't be blocked by creatures with greater power.)
+  At the beginning of your end step, each opponent dealt combat damage this game by a creature named Gollum, Obsessed Stalker loses life equal to the amount of life you gained this turn.
+keywords: Skulk

@@ -1,0 +1,6 @@
+name: Boompile
+oracle_id: 85b8902f-2515-4ded-b28a-a83334f089f1
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): If you win the flip, Boompile is destroyed along with all the other nonland permanents.
+- 2016-11-08 (wotc): You flip a coin as Boompile’s ability resolves. No player may take actions between seeing the result of the flip and all nonland permanents being destroyed.

@@ -1,0 +1,11 @@
+name: God-Eternal Rhonas
+oracle_id: fc4f2cdb-966c-4576-8b37-b3d138f5710e
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Legendary Creature — Zombie God
+power/toughness: 5/5
+oracle_text:
+  Deathtouch
+  When God-Eternal Rhonas enters, double the power of each other creature you control until end of turn. Those creatures gain vigilance until end of turn.
+  When God-Eternal Rhonas dies or is put into exile from the battlefield, you may put it into its owner's library third from the top.
+keywords: Double, Deathtouch

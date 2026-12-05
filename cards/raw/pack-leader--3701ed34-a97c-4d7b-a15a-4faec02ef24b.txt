@@ -1,0 +1,9 @@
+name: Pack Leader
+oracle_id: 3701ed34-a97c-4d7b-a15a-4faec02ef24b
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Dog
+power/toughness: 2/2
+oracle_text:
+  Other Dogs you control get +1/+1.
+  Whenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control.

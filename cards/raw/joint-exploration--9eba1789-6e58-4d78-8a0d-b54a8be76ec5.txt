@@ -1,0 +1,9 @@
+name: Joint Exploration
+oracle_id: 9eba1789-6e58-4d78-8a0d-b54a8be76ec5
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Kicker {G} (You may pay an additional {G} as you cast this spell.)
+  Scry 2, then draw a card. If this spell was kicked, you may put a land card from your hand onto the battlefield.
+keywords: Kicker, Scry

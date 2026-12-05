@@ -1,0 +1,5 @@
+name: Congregate
+oracle_id: d139294c-36bb-4a1e-800d-50c4a4ae9877
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Count the number of creatures as Congregate resolves to determine how much life is gained.

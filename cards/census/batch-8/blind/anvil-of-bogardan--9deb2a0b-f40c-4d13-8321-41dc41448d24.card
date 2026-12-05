@@ -1,0 +1,12 @@
+(card "Anvil of Bogardan"
+  (oracle-id "9deb2a0b-f40c-4d13-8321-41dc41448d24")
+  (cost {2})
+  (types artifact)
+  ; Players have no maximum hand size.
+  (static (affect (players) (no-max-hand-size)))
+  ; At the beginning of each player's draw step, that player draws an additional card, then discards a card.
+  (triggered (step-begins draw)
+    (let p (active-player))
+    (draw p 1)
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

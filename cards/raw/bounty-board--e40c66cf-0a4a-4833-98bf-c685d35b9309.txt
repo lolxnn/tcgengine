@@ -1,0 +1,9 @@
+name: Bounty Board
+oracle_id: e40c66cf-0a4a-4833-98bf-c685d35b9309
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add one mana of any color.
+  {1}, {T}: Put a bounty counter on target creature. Activate only as a sorcery.
+  Whenever a creature with a bounty counter on it dies, each of its controller's opponents draws a card and gains 2 life.

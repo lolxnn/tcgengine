@@ -1,0 +1,8 @@
+name: Zoyowa's Justice
+oracle_id: 17e11f0c-4ac7-4060-9e0b-27cd5c151e50
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  The owner of target artifact or creature with mana value 1 or greater shuffles it into their library. Then that player discovers X, where X is its mana value. (They exile cards from the top of their library until they exile a nonland card with that mana value or less. They cast it without paying its mana cost or put it into their hand. They put the rest on the bottom in a random order.)
+keywords: Discover

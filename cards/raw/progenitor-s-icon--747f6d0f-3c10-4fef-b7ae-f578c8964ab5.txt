@@ -1,0 +1,9 @@
+name: Progenitor's Icon
+oracle_id: 747f6d0f-3c10-4fef-b7ae-f578c8964ab5
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  {T}: Add one mana of any color.
+  {T}: The next spell of the chosen type you cast this turn can be cast as though it had flash.

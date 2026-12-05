@@ -1,0 +1,10 @@
+name: Ramirez DePietro, Pillager
+oracle_id: a3b8690e-ac47-444f-924e-ab2a12a85431
+layout: normal
+mana_cost: {2}{U}{B}
+type_line: Legendary Creature — Human Pirate
+power/toughness: 4/3
+oracle_text:
+  When Ramirez DePietro enters, you lose 2 life and create two Treasure tokens.
+  Whenever one or more Pirates you control deal combat damage to a player, exile the top card of that player's library. You may cast that card for as long as it remains exiled.
+keywords: Treasure

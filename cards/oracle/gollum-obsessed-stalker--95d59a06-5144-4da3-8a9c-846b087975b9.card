@@ -1,0 +1,19 @@
+(card "Gollum, Obsessed Stalker"
+  (oracle-id "95d59a06-5144-4da3-8a9c-846b087975b9")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling horror)
+  (pt 1 1)
+  ; Skulk (This creature can't be blocked by creatures with greater power.)
+  (keyword skulk)
+  ; At the beginning of your end step, each opponent dealt combat damage this game by a creature named Gollum, Obsessed Stalker loses life equal to the amount of life you gained this turn.
+  (triggered (step-begins end :of you)
+    (let n (life-gained-this-turn you))
+    (together
+      (for-each o (opponents)
+        (if (> (this-game (dealt-damage :source (_ (and creature (name "Gollum, Obsessed Stalker")))
+                :to-player (_ o)
+                :combat))
+            0)
+          (lose-life o n))))))

@@ -1,0 +1,23 @@
+name: Nicol Bolas, the Ravager // Nicol Bolas, the Arisen
+oracle_id: 55e4b27e-5447-4fc2-8cae-a03e344600c6
+layout: transform
+faces: 2
+face 1: Nicol Bolas, the Ravager
+  mana_cost: {1}{U}{B}{R}
+  type_line: Legendary Creature — Elder Dragon
+  power/toughness: 4/4
+  oracle_text:
+    Flying
+    When Nicol Bolas enters, each opponent discards a card.
+    {4}{U}{B}{R}: Exile Nicol Bolas, then return him to the battlefield transformed under his owner's control. Activate only as a sorcery.
+face 2: Nicol Bolas, the Arisen
+  mana_cost: 
+  type_line: Legendary Planeswalker — Bolas
+  loyalty: 7
+  color_indicator: BRU
+  oracle_text:
+    +2: Draw two cards.
+    −3: Nicol Bolas deals 10 damage to target creature or planeswalker.
+    −4: Put target creature or planeswalker card from a graveyard onto the battlefield under your control.
+    −12: Exile all but the bottom card of target player's library.
+keywords: Flying, Transform

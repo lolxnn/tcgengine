@@ -1,0 +1,12 @@
+(card "Jaheira's Respite"
+  (oracle-id "1c19b04d-b307-4f70-b89e-af306374b9db")
+  (cost {4}{G})
+  (types instant)
+  ; Search your library for up to X basic land cards, where X is the number of creatures attacking you, put those cards onto the battlefield tapped, then shuffle.
+  ; Prevent all combat damage that would be dealt this turn.
+  (spell
+    (let n (count (permanents (and creature (attacking you)))))
+    (search c you library (and land (supertype basic)) n)
+    (move c :to battlefield :tapped)
+    (shuffle you)
+    (effect :end-of-turn (prevent (dealt-damage :combat)))))

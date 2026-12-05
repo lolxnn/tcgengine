@@ -1,0 +1,13 @@
+(card "Teferi's Tutelage"
+  (oracle-id "c6b94e03-61c0-4077-b3da-a70795e97278")
+  (cost {2}{U})
+  (types enchantment)
+  ; When this enchantment enters, draw a card, then discard a card.
+  (triggered (enters _ (is this))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Whenever you draw a card, target opponent mills two cards. (They put the top two cards of their library into their graveyard.)
+  (triggered (draws you)
+    (target o (opponents))
+    (mill o 2)))

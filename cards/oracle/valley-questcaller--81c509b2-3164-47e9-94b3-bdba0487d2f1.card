@@ -1,0 +1,18 @@
+(card "Valley Questcaller"
+  (oracle-id "81c509b2-3164-47e9-94b3-bdba0487d2f1")
+  (cost {1}{W})
+  (types creature)
+  (subtypes rabbit warrior)
+  (pt 2 3)
+  ; Whenever one or more other Rabbits, Bats, Birds, and/or Mice you control enter, scry 1.
+  (triggered (one-or-more (enters _
+        (and (or (subtype rabbit) (subtype bat) (subtype bird) (subtype mouse))
+          other
+          (controlled-by you))))
+    (scry you 1))
+  ; Other Rabbits, Bats, Birds, and Mice you control get +1/+1.
+  (static
+    (affect (permanents (and (or (subtype rabbit) (subtype bat) (subtype bird) (subtype mouse))
+          other
+          (controlled-by you)))
+      (modify-pt 1 1))))

@@ -1,0 +1,18 @@
+(card "Gaea's Blessing"
+  (oracle-id "bd5478df-3854-404b-8634-9debcef69b99")
+  (cost {1}{G})
+  (types sorcery)
+  ; Target player shuffles up to three target cards from their graveyard into their library.
+  ; Draw a card.
+  ; (With no legal target cards, the player still shuffles: ruling 2018-04-27.)
+  (spell
+    (target p (players))
+    (target ts (cards-in p graveyard) :up-to 3)
+    (if (exists p)
+      (move ts :to library)
+      (shuffle p))
+    (draw you 1))
+  ; When this card is put into your graveyard from your library, shuffle your graveyard into your library.
+  (triggered (moves _ (is this) :from library :to graveyard) :zone graveyard
+    (move (cards-in you graveyard) :to library)
+    (shuffle you)))

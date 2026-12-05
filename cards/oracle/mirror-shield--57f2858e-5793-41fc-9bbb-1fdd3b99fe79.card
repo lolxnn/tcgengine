@@ -1,0 +1,18 @@
+(card "Mirror Shield"
+  (oracle-id "57f2858e-5793-41fc-9bbb-1fdd3b99fe79")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +0/+2 and has hexproof and "Whenever a creature with deathtouch blocks or becomes blocked by this creature, destroy that creature."
+  (static
+    (affect (enchanted)
+      (modify-pt 0 2)
+      (add-ability (keyword hexproof))
+      (add-ability (triggered (blocks _ (is this) :attacker (a (and creature (has deathtouch))))
+          (destroy a)))
+      (add-ability (triggered (blocked-by _ (is this) :blocker (b (and creature (has deathtouch))))
+          (destroy b)))))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

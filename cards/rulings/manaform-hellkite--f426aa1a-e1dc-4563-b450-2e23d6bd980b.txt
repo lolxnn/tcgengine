@@ -1,0 +1,5 @@
+name: Manaform Hellkite
+oracle_id: f426aa1a-e1dc-4563-b450-2e23d6bd980b
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): Manaform Hellkite's triggered ability looks at the mana that was actually spent to cast the spell, which may be different than the mana cost of that spell. For example, if you cast a noncreature spell without paying its mana cost, this ability creates a 0/0 Dragon Illusion token. In most cases, such a creature would immediately be put into your graveyard.

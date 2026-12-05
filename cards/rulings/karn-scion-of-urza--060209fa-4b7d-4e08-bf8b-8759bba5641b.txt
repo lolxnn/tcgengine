@@ -1,0 +1,6 @@
+name: Karn, Scion of Urza
+oracle_id: 060209fa-4b7d-4e08-bf8b-8759bba5641b
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): A token created by Karn's last ability will count itself, so it'll be at least 1/1.
+- 2018-04-27 (wotc): Karn is colorless but not an artifact. The Construct tokens created by Karn's last ability don't count Karn.

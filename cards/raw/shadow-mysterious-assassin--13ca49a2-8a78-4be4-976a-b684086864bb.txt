@@ -1,0 +1,10 @@
+name: Shadow, Mysterious Assassin
+oracle_id: 13ca49a2-8a78-4be4-976a-b684086864bb
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 3/3
+oracle_text:
+  Deathtouch
+  Throw — Whenever Shadow deals combat damage to a player, you may sacrifice another nonland permanent. If you do, draw two cards and each opponent loses life equal to the mana value of the sacrificed permanent.
+keywords: Deathtouch

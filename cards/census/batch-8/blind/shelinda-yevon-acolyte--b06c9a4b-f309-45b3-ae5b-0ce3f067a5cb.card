@@ -1,0 +1,12 @@
+(card "Shelinda, Yevon Acolyte"
+  (oracle-id "b06c9a4b-f309-45b3-ae5b-0ce3f067a5cb")
+  (cost {G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever another creature you control enters, put a +1/+1 counter on that creature if its power is less than Shelinda's power. Otherwise, put a +1/+1 counter on Shelinda.
+  (triggered (enters x (and creature other (controlled-by you)))
+    (if (< (power x) (power this)) (put-counters x +1/+1 1) :else (put-counters this +1/+1 1))))

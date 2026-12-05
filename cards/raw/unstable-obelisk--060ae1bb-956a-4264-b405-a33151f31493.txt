@@ -1,0 +1,8 @@
+name: Unstable Obelisk
+oracle_id: 060ae1bb-956a-4264-b405-a33151f31493
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  {T}: Add {C}.
+  {7}, {T}, Sacrifice this artifact: Destroy target permanent.

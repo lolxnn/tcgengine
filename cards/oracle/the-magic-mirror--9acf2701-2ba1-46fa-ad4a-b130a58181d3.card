@@ -1,0 +1,14 @@
+(card "The Magic Mirror"
+  (oracle-id "9acf2701-2ba1-46fa-ad4a-b130a58181d3")
+  (cost {6}{U}{U}{U})
+  (supertypes legendary)
+  (types artifact)
+  ; This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+  (static :zone stack
+    (cost-reduction (is this) (count (cards-in you graveyard (or instant sorcery)))))
+  ; You have no maximum hand size.
+  (static (affect you (no-max-hand-size)))
+  ; At the beginning of your upkeep, put a knowledge counter on The Magic Mirror, then draw a card for each knowledge counter on The Magic Mirror.
+  (triggered (step-begins upkeep :of you)
+    (put-counters this knowledge 1)
+    (draw you (counters this knowledge))))

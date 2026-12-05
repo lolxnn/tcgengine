@@ -1,0 +1,11 @@
+(card "Roiling Dragonstorm"
+  (oracle-id "6badc583-fabb-4d63-b70c-e7380acafc23")
+  (cost {1}{U})
+  (types enchantment)
+  ; When this enchantment enters, draw two cards, then discard a card.
+  (triggered (enters _ (is this))
+    (draw you 2)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; When a Dragon you control enters, return this enchantment to its owner's hand.
+  (triggered (enters _ (and (subtype dragon) (controlled-by you))) (move this :to hand)))

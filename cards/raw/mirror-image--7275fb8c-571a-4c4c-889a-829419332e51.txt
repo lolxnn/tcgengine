@@ -1,0 +1,8 @@
+name: Mirror Image
+oracle_id: 7275fb8c-571a-4c4c-889a-829419332e51
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Shapeshifter
+power/toughness: 0/0
+oracle_text:
+  You may have this creature enter as a copy of a creature you control.

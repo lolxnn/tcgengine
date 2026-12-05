@@ -1,0 +1,8 @@
+(card "Griffin Aerie"
+  (oracle-id "7cab62dc-a256-4da8-a3ea-b3903ec37077")
+  (cost {1}{W})
+  (types enchantment)
+  ; At the beginning of your end step, if you gained 3 or more life this turn, create a 2/2 white Griffin creature token with flying.
+  (triggered (step-begins end :of you) :if (>= (life-gained-this-turn you) 3)
+    (create-tokens 1
+      (token "Griffin" (types creature) (subtypes griffin) (colors white) (pt 2 2) (keyword flying)))))

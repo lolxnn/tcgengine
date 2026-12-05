@@ -1,0 +1,8 @@
+name: Howling Moon
+oracle_id: a814d4c7-2ec0-4278-8704-23b39dcead4e
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of combat on your turn, target Wolf or Werewolf you control gets +2/+2 until end of turn.
+  Whenever an opponent casts their second spell each turn, create a 2/2 green Wolf creature token.

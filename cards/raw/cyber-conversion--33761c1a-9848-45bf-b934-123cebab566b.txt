@@ -1,0 +1,7 @@
+name: Cyber Conversion
+oracle_id: 33761c1a-9848-45bf-b934-123cebab566b
+layout: normal
+mana_cost: {U}{U}
+type_line: Instant
+oracle_text:
+  Turn target creature face down. It's a 2/2 Cyberman artifact creature.

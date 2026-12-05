@@ -1,0 +1,14 @@
+(card "Faramir, Steward of Gondor"
+  (oracle-id "466af6da-52e8-4ac5-b659-7492e3594ff8")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 2 2)
+  ; Whenever a legendary creature you control with mana value 4 or greater enters, you become the monarch.
+  (triggered (enters _ (and creature (supertype legendary) (controlled-by you) (mana-value >= 4)))
+    (become-monarch you))
+  ; At the beginning of your end step, if you're the monarch, create two 1/1 white Human Soldier creature tokens.
+  (triggered (step-begins end :of you) :if (is-monarch you)
+    (create-tokens 2
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1)))))

@@ -1,0 +1,10 @@
+name: Chef's Kiss
+oracle_id: 3d177c04-9aa3-44b8-bbe4-df5de23a4ce6
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Chef's Kiss can target any spell that targets a single permanent or player, including a spell you control.
+- 2021-06-18 (wotc): If a spell has multiple instances of the word “target,” but all of them target the same permanent or player, it is a legal target for Chef's Kiss. In that case, a new target will be reselected at random for each instance of the word target in its rules text. The same is true for the copy.
+- 2021-06-18 (wotc): If there are any legal targets that are not you or permanents you control, you must reselect the targets at random.
+- 2021-06-18 (wotc): If there are no legal targets that could be selected, the targets remain unchanged. Note that this may not mean that those targets are illegal as the spell resolves. For example, if an opponent in a two-player game has hexproof and casts Lava Spike targeting you, Chef's Kiss will not be able to change the target. However, this doesn't make you an illegal target, and both the original spell and the copy will still target you and deal 3 damage to you.
+- 2021-06-18 (wotc): Neither copying a spell nor reselecting its targets counts as casting a spell.
+- 2021-06-18 (wotc): Note that Chef's Kiss may make some or all of the targets of a spell illegal. For example, any spell an opponent cast that targets a “creature you control” will be unable to find a new legal target, and its target will remain unchanged. In that case, that part of the spell will do nothing. If that was the spell's only target, that spell will be removed from the stack when it tries to resolve.

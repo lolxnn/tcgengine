@@ -1,0 +1,6 @@
+(card "Fecundity"
+  (oracle-id "ffa64ac6-fe55-48b8-b015-849982cd7ad8")
+  (cost {2}{G})
+  (types enchantment)
+  ; Whenever a creature dies, that creature's controller may draw a card.
+  (triggered (dies x creature) (may :by (controller-of x) (draw (controller-of x) 1))))

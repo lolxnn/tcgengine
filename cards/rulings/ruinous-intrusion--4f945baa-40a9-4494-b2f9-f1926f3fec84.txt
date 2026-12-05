@@ -1,0 +1,5 @@
+name: Ruinous Intrusion
+oracle_id: 4f945baa-40a9-4494-b2f9-f1926f3fec84
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Use the permanent's characteristics as it last existed on the battlefield to determine the value of X.

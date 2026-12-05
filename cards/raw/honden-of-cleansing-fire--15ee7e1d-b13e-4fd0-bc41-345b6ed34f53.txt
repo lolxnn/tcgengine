@@ -1,0 +1,7 @@
+name: Honden of Cleansing Fire
+oracle_id: 15ee7e1d-b13e-4fd0-bc41-345b6ed34f53
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  At the beginning of your upkeep, you gain 2 life for each Shrine you control.

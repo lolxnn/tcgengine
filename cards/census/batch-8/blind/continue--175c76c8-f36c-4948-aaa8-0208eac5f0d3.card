@@ -1,0 +1,9 @@
+(card "Continue?"
+  (oracle-id "175c76c8-f36c-4948-aaa8-0208eac5f0d3")
+  (cost {1}{W})
+  (types instant)
+  ; Choose up to four target creature cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield.
+  (spell
+    (target t (cards-in you graveyard (and creature (arrived-this-turn :from battlefield)))
+      :up-to 4)
+    (move t :to battlefield)))

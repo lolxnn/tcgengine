@@ -1,0 +1,17 @@
+(card "Aerial Surveyor"
+  (oracle-id "92c9b2fd-95d6-4937-aee2-67b4bb8ca29d")
+  (cost {2}{W})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 3 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever this Vehicle attacks, if defending player controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.
+  (triggered (attacks _ (is this))
+    :if (> (count (permanents (and land (controlled-by (defending-player)))))
+      (count (permanents (and land (controlled-by you)))))
+    (search c you library (and (supertype basic) (subtype plains)) 1)
+    (move c :to battlefield :tapped)
+    (shuffle you))
+  ; Crew 2
+  (keyword crew 2))

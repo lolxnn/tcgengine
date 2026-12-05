@@ -8,8 +8,4 @@
   ; Whenever you attack, each opponent loses life equal to the number of creatures attacking them.
   (triggered (one-or-more (attacks _ (controlled-by you)))
     (together
-      (for-each p (opponents)
-        (lose-life p
-          (sum-over a (permanents (and creature attacking))
-            (* (- 1 (count (except p (defending-player a))))
-              (- 1 (count (permanents (is (attack-target a))))))))))))
+      (for-each p (opponents) (lose-life p (count (permanents (and creature (attacking p)))))))))

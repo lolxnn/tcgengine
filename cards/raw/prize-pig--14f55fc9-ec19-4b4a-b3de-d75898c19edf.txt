@@ -1,0 +1,9 @@
+name: Prize Pig
+oracle_id: 14f55fc9-ec19-4b4a-b3de-d75898c19edf
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Boar
+power/toughness: 0/3
+oracle_text:
+  Whenever you gain life, put that many ribbon counters on this creature. Then if there are three or more ribbon counters on this creature, remove those counters and untap it.
+  {T}: Add one mana of any color.

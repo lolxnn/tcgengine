@@ -1,0 +1,14 @@
+(card "Arvad the Cursed"
+  (oracle-id "d561dcff-0a19-46ac-9dee-f374c840d532")
+  (cost {3}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire knight)
+  (pt 3 3)
+  ; Deathtouch, lifelink
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; Other legendary creatures you control get +2/+2.
+  (static
+    (affect (permanents (and creature (supertype legendary) other (controlled-by you)))
+      (modify-pt 2 2))))

@@ -1,0 +1,9 @@
+name: Sand Scout
+oracle_id: ca9f9017-c952-4e89-b284-02396e6be0af
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Human Scout
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, if an opponent controls more lands than you, search your library for a Desert card, put it onto the battlefield tapped, then shuffle.
+  Whenever one or more land cards are put into your graveyard from anywhere, create a 1/1 red, green, and white Sand Warrior creature token. This ability triggers only once each turn.

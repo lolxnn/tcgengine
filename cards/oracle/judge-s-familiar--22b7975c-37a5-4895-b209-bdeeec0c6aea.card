@@ -1,0 +1,12 @@
+(card "Judge's Familiar"
+  (oracle-id "22b7975c-37a5-4895-b209-bdeeec0c6aea")
+  (cost {W/U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target s (spells (or instant sorcery)))
+    (unless-pays (controller-of s) (cost {1}) (counter s))))

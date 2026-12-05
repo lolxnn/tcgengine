@@ -1,0 +1,9 @@
+(card "Vat Emergence"
+  (oracle-id "03e59169-d8f8-40da-b5f7-645d16365e7b")
+  (cost {4}{B})
+  (types sorcery)
+  ; Put target creature card from a graveyard onto the battlefield under your control. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (spell
+    (target t (cards-in (players) graveyard creature))
+    (move t :to battlefield :under you)
+    (proliferate you)))

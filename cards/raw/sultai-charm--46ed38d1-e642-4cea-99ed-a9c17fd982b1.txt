@@ -1,0 +1,10 @@
+name: Sultai Charm
+oracle_id: 46ed38d1-e642-4cea-99ed-a9c17fd982b1
+layout: normal
+mana_cost: {B}{G}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Destroy target monocolored creature.
+  • Destroy target artifact or enchantment.
+  • Draw two cards, then discard a card.

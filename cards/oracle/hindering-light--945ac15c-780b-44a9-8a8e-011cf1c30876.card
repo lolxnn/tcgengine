@@ -1,0 +1,11 @@
+(card "Hindering Light"
+  (oracle-id "945ac15c-780b-44a9-8a8e-011cf1c30876")
+  (cost {W}{U})
+  (types instant)
+  ; Counter target spell that targets you or a permanent you control.
+  ; Draw a card.
+  (spell
+    (target t
+      (spells (or (targets-player you) (targets (and (in-zone battlefield) (controlled-by you))))))
+    (counter t)
+    (draw you 1)))

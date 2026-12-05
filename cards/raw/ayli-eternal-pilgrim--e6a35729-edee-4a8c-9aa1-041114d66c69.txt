@@ -1,0 +1,11 @@
+name: Ayli, Eternal Pilgrim
+oracle_id: e6a35729-edee-4a8c-9aa1-041114d66c69
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Kor Cleric
+power/toughness: 2/3
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  {1}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness.
+  {1}{W}{B}, Sacrifice another creature: Exile target nonland permanent. Activate only if you have at least 10 life more than your starting life total.
+keywords: Deathtouch

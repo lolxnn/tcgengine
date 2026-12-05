@@ -1,0 +1,10 @@
+(card "Valkyrie's Call"
+  (oracle-id "27400927-9aba-4fb3-90c4-490d01969e60")
+  (cost {3}{W}{W})
+  (types enchantment)
+  ; Whenever a nontoken, non-Angel creature you control dies, return that card to the battlefield under its owner's control with a +1/+1 counter on it. It has flying and is an Angel in addition to its other types.
+  (triggered (dies d (and creature (not token) (not (subtype angel)) (controlled-by you)))
+    (let c (new-object d))
+    (if (holds c (in-zone graveyard))
+      (as r (move c :to battlefield :under (owner-of c) :with-counters +1/+1 1))
+      (effect :forever (affect r (add-subtypes angel) (add-ability (keyword flying)))))))

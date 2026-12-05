@@ -1,0 +1,14 @@
+(card "Terror of Mount Velus"
+  (oracle-id "8161248c-16a3-47db-a3ae-cdfd878d49e0")
+  (cost {5}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Double strike (This creature deals both first-strike and regular combat damage.)
+  (keyword double-strike)
+  ; When this creature enters, creatures you control gain double strike until end of turn.
+  (triggered (enters _ (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by you))) (add-ability (keyword double-strike))))))

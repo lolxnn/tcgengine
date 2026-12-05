@@ -1,0 +1,11 @@
+name: Awaken the Honored Dead
+oracle_id: 5f694917-f434-4459-bc86-caf9ac1c80e7
+layout: saga
+mana_cost: {B}{G}{U}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — Destroy target nonland permanent.
+  II — Mill three cards.
+  III — You may discard a card. When you do, return target creature or land card from your graveyard to your hand.
+keywords: Mill

@@ -1,0 +1,15 @@
+(card "Kotis, the Fangkeeper"
+  (oracle-id "2eb2f6a2-e31a-4d3e-93ce-100394899014")
+  (cost {1}{B}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie warrior)
+  (pt 2 1)
+  ; Indestructible
+  (keyword indestructible)
+  ; Whenever Kotis deals combat damage to a player, exile the top X cards of their library, where X is the amount of damage dealt. You may cast any number of spells with mana value X or less from among them without paying their mana costs.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
+    (as e (exile (top-of-library p n)))
+    (for-each _ (objects exile (and (is e) (as-spell (mana-value <= n))))
+      (choose c (objects exile (and (is e) (as-spell (mana-value <= n)))) :by you :up-to 1)
+      (for-each k c (play-free k :as-spell (mana-value <= n))))))

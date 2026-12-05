@@ -1,0 +1,10 @@
+(card "Artificer's Assistant"
+  (oracle-id "6191a7eb-04b5-47e6-a31f-43f9aa91d4d7")
+  (cost {U})
+  (types creature)
+  (subtypes bird)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a historic spell, scry 1. (Artifacts, legendaries, and Sagas are historic. To scry 1, look at the top card of your library, then you may put that card on the bottom.)
+  (triggered (casts _ (or artifact (supertype legendary) (subtype saga)) :by you) (scry you 1)))

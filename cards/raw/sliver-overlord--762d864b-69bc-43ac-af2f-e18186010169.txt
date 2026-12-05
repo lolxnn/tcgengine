@@ -1,0 +1,9 @@
+name: Sliver Overlord
+oracle_id: 762d864b-69bc-43ac-af2f-e18186010169
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — Sliver Mutant
+power/toughness: 7/7
+oracle_text:
+  {3}: Search your library for a Sliver card, reveal that card, put it into your hand, then shuffle.
+  {3}: Gain control of target Sliver. (This effect lasts indefinitely.)

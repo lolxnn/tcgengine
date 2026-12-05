@@ -1,0 +1,6 @@
+name: Kumena, Tyrant of Orazca
+oracle_id: e7125493-febc-4e8e-abdc-5fc4f94a281c
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Activating Kumena's first ability after it has become blocked won't cause it to become unblocked.
+- 2018-01-19 (wotc): To activate Kumena's abilities, you may tap any untapped Merfolk you control, including one you haven't controlled continuously since the beginning of your most recent turn. (Note that tapping the creature doesn't use {T} [the tap symbol].) For Kumena's second and third abilities, this includes Kumena itself.

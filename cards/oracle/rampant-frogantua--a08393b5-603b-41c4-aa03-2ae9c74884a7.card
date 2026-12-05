@@ -1,0 +1,19 @@
+(card "Rampant Frogantua"
+  (oracle-id "a08393b5-603b-41c4-aa03-2ae9c74884a7")
+  (cost {2}{G})
+  (types creature)
+  (subtypes frog)
+  (pt 3 3)
+  ; Trample
+  (keyword trample)
+  ; This creature gets +10/+10 for each player who has lost the game.
+  ; Every loss counts, a concession included (104.3a), also before this entered (the rulings).
+  (static (affect this (modify-pt (* 10 (this-game (loses-game))) (* 10 (this-game (loses-game))))))
+  ; Whenever this creature deals combat damage to a player, you may mill that many cards. Put any number of land cards from among them onto the battlefield tapped.
+  ; With fewer cards in the library, you can't choose to mill that many (the rulings).
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (if (>= (count (cards-in you library)) n)
+      (may :by you
+        (as m (mill you n))
+        (choose c (milled-cards m land) :by you :up-to (count (milled-cards m land)))
+        (move c :to battlefield :tapped)))))

@@ -1,0 +1,12 @@
+(card "True Ancestry"
+  (oracle-id "26c2dd96-07e7-4294-9431-96d5aeff3761")
+  (cost {1}{G})
+  (types sorcery)
+  (subtypes lesson)
+  ; Return up to one target permanent card from your graveyard to your hand.
+  ; Create a Clue token. (It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+  (spell
+    (target t (cards-in you graveyard (or creature artifact enchantment land planeswalker battle))
+      :up-to 1)
+    (move t :to hand)
+    (create-clues 1)))

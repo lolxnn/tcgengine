@@ -4,6 +4,7 @@
   (supertypes legendary)
   (types creature)
   (subtypes elemental sorcerer)
+  (pt 0 0)
   ; Protection from planeswalkers and from Wizards
   (static (affect this (protection planeswalker) (protection (subtype wizard))))
   ; Greensleeves's power and toughness are each equal to the number of lands you control.

@@ -1,0 +1,9 @@
+(card "Delete"
+  (oracle-id "01d0156f-c26a-4668-a3a4-15ee0790d1b6")
+  (cost {X}{R}{R})
+  (types sorcery)
+  ; Delete deals X damage to each nonartifact creature and each player.
+  (spell
+    (together
+      (for-each c (permanents (and creature (not artifact))) (damage this x c))
+      (for-each p (players) (damage this x p)))))

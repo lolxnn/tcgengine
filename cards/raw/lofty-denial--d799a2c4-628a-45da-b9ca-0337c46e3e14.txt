@@ -1,0 +1,7 @@
+name: Lofty Denial
+oracle_id: d799a2c4-628a-45da-b9ca-0337c46e3e14
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell unless its controller pays {1}. If you control a creature with flying, counter that spell unless its controller pays {4} instead.

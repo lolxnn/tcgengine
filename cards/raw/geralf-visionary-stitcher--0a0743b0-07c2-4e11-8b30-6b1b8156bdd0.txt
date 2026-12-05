@@ -1,0 +1,9 @@
+name: Geralf, Visionary Stitcher
+oracle_id: 0a0743b0-07c2-4e11-8b30-6b1b8156bdd0
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 1/4
+oracle_text:
+  Zombies you control have flying.
+  {U}, {T}, Sacrifice another nontoken creature: Create an X/X blue Zombie creature token, where X is the sacrificed creature's toughness.

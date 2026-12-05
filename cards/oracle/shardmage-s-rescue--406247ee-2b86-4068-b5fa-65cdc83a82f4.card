@@ -1,0 +1,14 @@
+(card "Shardmage's Rescue"
+  (oracle-id "406247ee-2b86-4068-b5fa-65cdc83a82f4")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; As long as this Aura entered this turn, enchanted creature has hexproof.
+  (static :if (>= (this-turn (enters _ (is this))) 1)
+    (affect (enchanted) (add-ability (keyword hexproof))))
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1))))

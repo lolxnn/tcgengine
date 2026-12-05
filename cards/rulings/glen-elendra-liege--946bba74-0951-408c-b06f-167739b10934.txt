@@ -1,0 +1,5 @@
+name: Glen Elendra Liege
+oracle_id: 946bba74-0951-408c-b06f-167739b10934
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): The abilities are separate and cumulative. If another creature you control is both of the listed colors, it will get a total of +2/+2.

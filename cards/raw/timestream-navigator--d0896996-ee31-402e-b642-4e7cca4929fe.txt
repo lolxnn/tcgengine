@@ -1,0 +1,10 @@
+name: Timestream Navigator
+oracle_id: d0896996-ee31-402e-b642-4e7cca4929fe
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Human Pirate Wizard
+power/toughness: 1/1
+oracle_text:
+  Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  {2}{U}{U}, {T}, Put this creature on the bottom of its owner's library: Take an extra turn after this one. Activate only if you have the city's blessing.
+keywords: Ascend

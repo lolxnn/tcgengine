@@ -1,0 +1,12 @@
+(card "Planetary Annihilation"
+  (oracle-id "1d45f248-5b83-4377-a3ba-4eae48e63ca1")
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Each player chooses six lands they control, then sacrifices the rest. Planetary Annihilation deals 6 damage to each creature.
+  (spell
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (and land (controlled-by q))) :by q :count 6)
+        (yield k)))
+    (sacrifice (permanents (and land (not (is kept)))))
+    (together (for-each c (permanents creature) (damage this 6 c)))))

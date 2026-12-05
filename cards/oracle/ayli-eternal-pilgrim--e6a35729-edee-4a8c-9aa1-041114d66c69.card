@@ -1,0 +1,17 @@
+(card "Ayli, Eternal Pilgrim"
+  (oracle-id "e6a35729-edee-4a8c-9aa1-041114d66c69")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes kor cleric)
+  (pt 2 3)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch)
+  ; {1}, Sacrifice another creature: You gain life equal to the sacrificed creature's toughness.
+  (activated (cost {1} (sacrifice c (permanents (and creature other (controlled-by you)))))
+    (gain-life you (toughness c)))
+  ; {1}{W}{B}, Sacrifice another creature: Exile target nonland permanent. Activate only if you have at least 10 life more than your starting life total.
+  (activated (cost {1}{W}{B} (sacrifice _ (permanents (and creature other (controlled-by you)))))
+    :if (>= (life you) (+ (starting-life you) 10))
+    (target t (permanents (not land)))
+    (exile t)))

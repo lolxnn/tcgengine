@@ -1,0 +1,9 @@
+name: Staggering Insight
+oracle_id: 09071f5f-c9cb-43a9-b41d-faf6caf3beff
+layout: normal
+mana_cost: {W}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +1/+1 and has lifelink and "Whenever this creature deals combat damage to a player, draw a card."
+keywords: Enchant

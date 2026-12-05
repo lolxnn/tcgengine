@@ -1,0 +1,6 @@
+name: Hindering Light
+oracle_id: 945ac15c-780b-44a9-8a8e-011cf1c30876
+source: Scryfall rulings API
+
+- 2008-10-01 (wotc): Hindering Light can target a spell that has multiple targets, as long as at least one of those targets is you or a permanent you control.
+- 2008-10-01 (wotc): You may choose to target a spell that “can’t be countered.” If you do, the first part of Hindering Light’s effect won’t do anything, but you’ll still get to draw a card.

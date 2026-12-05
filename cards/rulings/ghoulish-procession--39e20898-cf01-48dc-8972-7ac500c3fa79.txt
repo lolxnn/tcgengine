@@ -1,0 +1,8 @@
+name: Ghoulish Procession
+oracle_id: 39e20898-cf01-48dc-8972-7ac500c3fa79
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): Decayed does not create any attacking requirements. You may choose not to attack with a creature that has decayed.
+- 2021-09-24 (wotc): Decayed does not grant haste. Creatures with decayed that enter the battlefield during your turn may not attack until your next turn.
+- 2021-09-24 (wotc): Decayed represents a static ability and a triggered ability. "Decayed" means "This creature can't block" and "When this creature attacks, sacrifice it at end of combat."
+- 2021-09-24 (wotc): Once a creature with decayed attacks, it will be sacrificed at end of combat, even if it no longer has decayed at that time.

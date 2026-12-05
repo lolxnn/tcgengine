@@ -1,0 +1,12 @@
+(card "Turtle Lair"
+  (oracle-id "eb002bbc-08df-4bf0-bea3-46494ad261b6")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Ninja or Turtle spell.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell (or (subtype ninja) (subtype turtle)))))
+  ; {3}, {T}: Target Ninja or Turtle can't be blocked this turn.
+  (activated (cost {3} (tap))
+    (target t (permanents (or (subtype ninja) (subtype turtle))))
+    (effect :end-of-turn (affect t (unblockable)))))

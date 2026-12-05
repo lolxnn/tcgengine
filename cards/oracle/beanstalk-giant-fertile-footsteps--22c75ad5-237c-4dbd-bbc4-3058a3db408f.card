@@ -3,6 +3,7 @@
   (cost {6}{G})
   (types creature)
   (subtypes giant)
+  (pt 0 0)
   ; Beanstalk Giant's power and toughness are each equal to the number of lands you control.
   (static
     (affect this

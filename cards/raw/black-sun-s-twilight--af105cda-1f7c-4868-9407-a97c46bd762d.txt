@@ -1,0 +1,7 @@
+name: Black Sun's Twilight
+oracle_id: af105cda-1f7c-4868-9407-a97c46bd762d
+layout: normal
+mana_cost: {X}{B}
+type_line: Instant
+oracle_text:
+  Up to one target creature gets -X/-X until end of turn. If X is 5 or more, return a creature card with mana value X or less from your graveyard to the battlefield tapped.

@@ -1,0 +1,18 @@
+(card "Robe of the Archmagi"
+  (oracle-id "570de99a-7c65-4052-bc4b-cfb8caef40b3")
+  (cost {2}{U})
+  (types artifact)
+  (subtypes equipment)
+  ; Whenever equipped creature deals combat damage to a player, you draw that many cards.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
+    (draw you n))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t))
+  ; Equip Shaman, Warlock, or Wizard {1}
+  (activated (cost {1}) :sorcery
+    (target t
+      (permanents (and creature (or (subtype shaman) (subtype warlock) (subtype wizard))
+          (controlled-by you))))
+    (attach this t)))

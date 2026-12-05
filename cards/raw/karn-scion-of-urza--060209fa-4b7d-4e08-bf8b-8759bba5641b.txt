@@ -1,0 +1,10 @@
+name: Karn, Scion of Urza
+oracle_id: 060209fa-4b7d-4e08-bf8b-8759bba5641b
+layout: normal
+mana_cost: {4}
+type_line: Legendary Planeswalker — Karn
+loyalty: 5
+oracle_text:
+  +1: Reveal the top two cards of your library. An opponent chooses one of them. Put that card into your hand and exile the other with a silver counter on it.
+  −1: Put a card you own with a silver counter on it from exile into your hand.
+  −2: Create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."

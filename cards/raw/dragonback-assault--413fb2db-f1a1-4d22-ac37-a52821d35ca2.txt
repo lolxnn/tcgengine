@@ -1,0 +1,9 @@
+name: Dragonback Assault
+oracle_id: 413fb2db-f1a1-4d22-ac37-a52821d35ca2
+layout: normal
+mana_cost: {3}{G}{U}{R}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, it deals 3 damage to each creature and each planeswalker.
+  Landfall — Whenever a land you control enters, create a 4/4 red Dragon creature token with flying.
+keywords: Landfall

@@ -1,0 +1,6 @@
+name: Oona, Queen of the Fae
+oracle_id: 6052822d-47a2-4d69-a32d-40cdd600d7a9
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): The tokens enter under your control.
+- 2008-05-01 (wotc): You target the opponent when you activate Oona's ability. You don't choose the color until the ability resolves.

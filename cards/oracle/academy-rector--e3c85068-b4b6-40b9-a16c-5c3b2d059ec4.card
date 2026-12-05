@@ -1,0 +1,14 @@
+(card "Academy Rector"
+  (oracle-id "e3c85068-b4b6-40b9-a16c-5c3b2d059ec4")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 1 2)
+  ; When this creature dies, you may exile it. If you do, search your library for an enchantment card, put that card onto the battlefield, then shuffle.
+  (triggered (dies x (is this))
+    (may :by you
+      (as e (exile (new-object x)))
+      (if (exists e)
+        (search c you library enchantment 1)
+        (move c :to battlefield)
+        (shuffle you)))))

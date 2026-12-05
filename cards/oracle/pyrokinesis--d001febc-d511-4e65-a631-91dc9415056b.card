@@ -1,0 +1,13 @@
+(card "Pyrokinesis"
+  (oracle-id "d001febc-d511-4e65-a631-91dc9415056b")
+  (cost {4}{R}{R})
+  (types instant)
+  ; You may exile a red card from your hand rather than pay this spell's mana cost.
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (exile-from _ (cards-in you hand (and (color red) (not (is this)))))))))
+  ; Pyrokinesis deals 4 damage divided as you choose among any number of target creatures.
+  (spell
+    (target ts creature-permanent :any-number :divide 4)
+    (together (for-each t ts (damage this (share ts t) t)))))

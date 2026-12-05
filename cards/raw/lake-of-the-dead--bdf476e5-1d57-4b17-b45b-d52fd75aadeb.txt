@@ -1,0 +1,9 @@
+name: Lake of the Dead
+oracle_id: bdf476e5-1d57-4b17-b45b-d52fd75aadeb
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  If this land would enter, sacrifice a Swamp instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+  {T}: Add {B}.
+  {T}, Sacrifice a Swamp: Add {B}{B}{B}{B}.

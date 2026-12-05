@@ -1,0 +1,8 @@
+name: Silverclad Ferocidons
+oracle_id: b3aa5889-0d98-4a8c-a8b1-ada1e9b169e1
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If creatures an opponent controls are dealt lethal damage at the same time that Silverclad Ferocidons is dealt damage, those creatures will be destroyed before that player chooses a permanent to sacrifice.
+- 2018-01-19 (wotc): If lethal damage is dealt to a creature with an enrage ability, that ability triggers. The creature with that enrage ability leaves the battlefield before that ability resolves, so it won't be affected by the resolving ability.
+- 2018-01-19 (wotc): If multiple sources deal damage to a creature with an enrage ability at the same time, most likely because multiple creatures blocked that creature, the enrage ability triggers only once.
+- 2018-01-19 (wotc): When Silverclad Ferocidons's triggered ability resolves, first the player whose turn it is (if that player is an opponent) chooses which permanent they will sacrifice, then each other opponent in turn order does the same, then all chosen permanents are sacrificed at the same time. Players will know choices made by earlier players when making their choices.

@@ -1,0 +1,9 @@
+name: Hall of Oracles
+oracle_id: 0bb896ba-e15e-43a9-9120-e674d7ba003c
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+  {T}: Put a +1/+1 counter on target creature. Activate only as a sorcery and only if you've cast an instant or sorcery spell this turn.

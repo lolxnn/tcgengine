@@ -1,0 +1,12 @@
+(card "Tomb Fortress"
+  (oracle-id "986f510c-e2ec-423e-a443-51a169939558")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {2}{B}{B}{B}, {T}, Exile this land: Mill four cards, then return a creature card from your graveyard to the battlefield. Activate only as a sorcery.
+  (activated (cost {2}{B}{B}{B} (tap) (exile-from _ (permanents (is this)))) :sorcery
+    (mill you 4)
+    (choose c (cards-in you graveyard creature) :by you)
+    (move c :to battlefield)))

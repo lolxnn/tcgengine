@@ -1,0 +1,17 @@
+(card "Sliver Overlord"
+  (oracle-id "762d864b-69bc-43ac-af2f-e18186010169")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes sliver mutant)
+  (pt 7 7)
+  ; {3}: Search your library for a Sliver card, reveal that card, put it into your hand, then shuffle.
+  (activated (cost {3})
+    (search c you library (subtype sliver) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; {3}: Gain control of target Sliver. (This effect lasts indefinitely.)
+  (activated (cost {3})
+    (target t (permanents (subtype sliver)))
+    (effect :forever (affect t (control you)))))

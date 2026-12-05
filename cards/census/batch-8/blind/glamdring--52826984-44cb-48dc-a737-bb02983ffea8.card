@@ -1,0 +1,20 @@
+(card "Glamdring"
+  (oracle-id "52826984-44cb-48dc-a737-bb02983ffea8")
+  (cost {2})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has first strike and gets +1/+0 for each instant and sorcery card in your graveyard.
+  (static
+    (affect (enchanted)
+      (add-ability (keyword first-strike))
+      (modify-pt (count (cards-in you graveyard (or instant sorcery))) 0)))
+  ; Whenever equipped creature deals combat damage to a player, you may cast an instant or sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost.
+  (triggered (dealt-damage :source (_ (is (enchanted))) :to-player (_ (players)) :combat :amount n)
+    (choose c (objects hand (and (owned-by you) (or instant sorcery) (as-spell (mana-value <= n))))
+      :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (mana-value <= n))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

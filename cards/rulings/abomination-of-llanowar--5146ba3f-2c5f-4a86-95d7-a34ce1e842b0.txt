@@ -1,0 +1,6 @@
+name: Abomination of Llanowar
+oracle_id: 5146ba3f-2c5f-4a86-95d7-a34ce1e842b0
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): As long as Abomination of Llanowar is on the battlefield (and still an Elf) or in your graveyard, its ability will count itself.
+- 2020-11-10 (wotc): The ability that defines Abomination of Llanowar's power and toughness applies in all zones, not just the battlefield.

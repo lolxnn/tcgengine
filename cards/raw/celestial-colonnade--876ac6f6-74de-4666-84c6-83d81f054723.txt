@@ -1,0 +1,9 @@
+name: Celestial Colonnade
+oracle_id: 876ac6f6-74de-4666-84c6-83d81f054723
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {U}.
+  {3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.

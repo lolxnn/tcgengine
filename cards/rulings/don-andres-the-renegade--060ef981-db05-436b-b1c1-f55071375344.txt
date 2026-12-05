@@ -1,0 +1,6 @@
+name: Don Andres, the Renegade
+oracle_id: 060ef981-db05-436b-b1c1-f55071375344
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): The owner of a copy of a spell is the player under whose control it was put onto the stack.
+- 2023-11-10 (wotc): The player who creates a token is its owner.

@@ -1,0 +1,9 @@
+name: Press the Enemy
+oracle_id: 347a3622-4425-4ba4-821d-ef3d00beb058
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If a permanent with {X} in its mana cost is returned to a player's hand this way, {X} is 0 for the purpose of evaluating its mana value.
+- 2023-06-16 (wotc): If a spell is returned to its owner's hand, it's removed from the stack and thus will not resolve. The spell isn't countered; it just no longer exists. This works against a spell that can't be countered.
+- 2023-06-16 (wotc): If a spell with {X} in its mana cost is returned to a player's hand this way, {X} is the value chosen as the spell was cast for the purpose of evaluating the spell's mana value.
+- 2023-06-16 (wotc): If the spell you cast has {X} in its mana cost, you must choose 0 as the value of X.
+- 2023-06-16 (wotc): If you cast a spell "without paying its mana cost," you can't pay any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, you must pay those.

@@ -1,0 +1,8 @@
+name: Soul Immolation
+oracle_id: 338747e8-bed8-4e60-8b19-5c2b80799477
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, blight X. X can't be greater than the greatest toughness among creatures you control. (Put X -1/-1 counters on a creature you control.)
+  Soul Immolation deals X damage to each opponent and each creature they control.

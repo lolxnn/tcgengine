@@ -1,0 +1,9 @@
+name: Djeru and Hazoret
+oracle_id: 2c0061ab-4123-4b0c-8286-3207e8f9497d
+layout: normal
+mana_cost: {2}{R}{R}{W}
+type_line: Legendary Creature — Human God
+power/toughness: 5/4
+oracle_text:
+  As long as you have one or fewer cards in hand, Djeru and Hazoret has vigilance and haste.
+  Whenever Djeru and Hazoret attacks, look at the top six cards of your library. You may exile a legendary creature card from among them. Put the rest on the bottom of your library in a random order. Until end of turn, you may cast the exiled card without paying its mana cost.

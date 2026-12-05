@@ -1,0 +1,5 @@
+name: Aligned Heart
+oracle_id: ae61b2ef-2e60-499a-8708-e37b9bd5620e
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): Spells that were cast before a permanent with flurry count. If that permanent was the first spell you cast that turn, the next spell you cast that turn is your second spell.

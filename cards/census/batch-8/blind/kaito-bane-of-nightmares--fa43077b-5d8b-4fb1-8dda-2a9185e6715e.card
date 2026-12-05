@@ -1,0 +1,31 @@
+(card "Kaito, Bane of Nightmares"
+  (oracle-id "fa43077b-5d8b-4fb1-8dda-2a9185e6715e")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kaito)
+  (loyalty 4)
+  ; Ninjutsu {1}{U}{B}
+  (keyword ninjutsu {1}{U}{B})
+  ; During your turn, as long as Kaito has one or more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.
+  ; (He stops being a planeswalker meanwhile: ruling 2024-09-20.)
+  (static :if (and (your-turn) (>= (counters this loyalty) 1))
+    (affect this (set-types creature)
+      (set-subtypes ninja)
+      (set-base-pt 3 4)
+      (add-ability (keyword hexproof))))
+  ; +1: You get an emblem with "Ninjas you control get +1/+1."
+  (loyalty-ability +1
+    (create-emblem (emblem "Kaito Emblem"
+        (static (affect (permanents (and (subtype ninja) (controlled-by you))) (modify-pt 1 1))))))
+  ; 0: Surveil 2. Then draw a card for each opponent who lost life this turn.
+  (loyalty-ability 0
+    (surveil you 2)
+    (draw you
+      (sum-over q (opponents)
+        (count (when (> (life-lost-this-turn q) 0) (except (players) (except (players) q)))))))
+  ; −2: Tap target creature. Put two stun counters on it.
+  (loyalty-ability -2
+    (target t creature-permanent)
+    (tap t)
+    (put-counters t stun 2)))

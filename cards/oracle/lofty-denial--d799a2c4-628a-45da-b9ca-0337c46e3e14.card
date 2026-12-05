@@ -1,0 +1,10 @@
+(card "Lofty Denial"
+  (oracle-id "d799a2c4-628a-45da-b9ca-0337c46e3e14")
+  (cost {1}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {1}. If you control a creature with flying, counter that spell unless its controller pays {4} instead.
+  (spell
+    (target t (spells))
+    (if (exists (permanents (and creature (has flying) (controlled-by you))))
+      (unless-pays (controller-of t) (cost {4}) (counter t))
+      :else (unless-pays (controller-of t) (cost {1}) (counter t)))))

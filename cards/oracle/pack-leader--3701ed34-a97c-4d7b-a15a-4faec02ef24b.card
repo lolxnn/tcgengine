@@ -1,0 +1,12 @@
+(card "Pack Leader"
+  (oracle-id "3701ed34-a97c-4d7b-a15a-4faec02ef24b")
+  (cost {1}{W})
+  (types creature)
+  (subtypes dog)
+  (pt 2 2)
+  ; Other Dogs you control get +1/+1.
+  (static (affect (permanents (and (subtype dog) other (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever this creature attacks, prevent all combat damage that would be dealt this turn to Dogs you control.
+  (triggered (attacks _ (is this))
+    (effect :end-of-turn
+      (prevent (dealt-damage :to-object (_ (and (subtype dog) (controlled-by you))) :combat)))))

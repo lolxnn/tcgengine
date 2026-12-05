@@ -1,0 +1,31 @@
+(card "Karn, Scion of Urza"
+  (oracle-id "060209fa-4b7d-4e08-bf8b-8759bba5641b")
+  (cost {4})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes karn)
+  (loyalty 5)
+  ; +1: Reveal the top two cards of your library. An opponent chooses one of them. Put that card into your hand and exile the other with a silver counter on it.
+  (loyalty-ability +1
+    (let cs (top-of-library you 2))
+    (reveal cs)
+    (choose-player o (opponents) :by you)
+    (choose k cs :by o)
+    (move k :to hand)
+    (as e (exile (objects library (and (is cs) (not (is k))))))
+    (put-counters e silver 1))
+  ; −1: Put a card you own with a silver counter on it from exile into your hand.
+  (loyalty-ability -1
+    (choose c (objects exile (and (owned-by you) (counters silver >= 1))) :by you)
+    (move c :to hand))
+  ; −2: Create a 0/0 colorless Construct artifact creature token with "This token gets +1/+1 for each artifact you control."
+  (loyalty-ability -2
+    (create-tokens 1
+      (token "Construct"
+        (types artifact creature)
+        (subtypes construct)
+        (pt 0 0)
+        (static
+          (affect this
+            (modify-pt (count (permanents (and artifact (controlled-by you))))
+              (count (permanents (and artifact (controlled-by you)))))))))))

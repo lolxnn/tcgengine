@@ -1,0 +1,7 @@
+name: Wash Out
+oracle_id: 54748cb1-d92a-4212-ad76-417ee79b5ef1
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Return all permanents of the color of your choice to their owners' hands.

@@ -1,0 +1,12 @@
+(card "Iridescent Hornbeetle"
+  (oracle-id "3270265f-fa9f-4ef0-a1a3-a68fc2349bf1")
+  (cost {4}{G})
+  (types creature)
+  (subtypes insect)
+  (pt 3 4)
+  ; At the beginning of your end step, create a 1/1 green Insect creature token for each +1/+1 counter you've put on creatures under your control this turn.
+  (triggered (step-begins end :of you)
+    (create-tokens (this-turn (counters-put _ (and creature (controlled-by you))
+          :by you :kind +1/+1 :amount n)
+        :total n)
+      (token "Insect" (types creature) (subtypes insect) (colors green) (pt 1 1)))))

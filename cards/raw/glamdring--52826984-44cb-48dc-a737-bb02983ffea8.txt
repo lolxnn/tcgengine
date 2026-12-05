@@ -1,0 +1,10 @@
+name: Glamdring
+oracle_id: 52826984-44cb-48dc-a737-bb02983ffea8
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature has first strike and gets +1/+0 for each instant and sorcery card in your graveyard.
+  Whenever equipped creature deals combat damage to a player, you may cast an instant or sorcery spell from your hand with mana value less than or equal to that damage without paying its mana cost.
+  Equip {3}
+keywords: Equip

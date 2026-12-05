@@ -1,0 +1,13 @@
+(card "Lavabelly Sliver"
+  (oracle-id "334f673e-7cfa-432c-93aa-41adfbb99113")
+  (cost {1}{R}{W})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; Sliver creatures you control have "When this creature enters, it deals 1 damage to target player or planeswalker and you gain 1 life."
+  (static
+    (affect (permanents (and creature (subtype sliver) (controlled-by you)))
+      (add-ability (triggered (enters _ (is this))
+          (target t (players-or (permanents planeswalker)))
+          (damage this 1 t)
+          (gain-life you 1))))))

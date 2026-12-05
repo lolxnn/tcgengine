@@ -1,0 +1,9 @@
+name: Curse of the Restless Dead
+oracle_id: 0b5f7a1b-fbb9-4659-8fcb-7822dc0263bc
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment — Aura Curse
+oracle_text:
+  Enchant player
+  Whenever a land enchanted player controls enters, you create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)
+keywords: Enchant

@@ -1,0 +1,15 @@
+(card "Tend the Pests"
+  (oracle-id "9ffce1d5-e29c-4dab-8b97-6b32655785d4")
+  (cost {B}{G})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a creature.
+  ; Create X 1/1 black and green Pest creature tokens with "When this token dies, you gain 1 life," where X is the sacrificed creature's power.
+  (spell
+    (additional-cost (cost (sacrifice s (permanents (and creature (controlled-by you))))))
+    (create-tokens (power s)
+      (token "Pest"
+        (types creature)
+        (subtypes pest)
+        (colors black green)
+        (pt 1 1)
+        (triggered (dies _ (is this)) (gain-life you 1))))))

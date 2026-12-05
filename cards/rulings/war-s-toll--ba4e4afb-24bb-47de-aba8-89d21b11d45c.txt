@@ -1,0 +1,5 @@
+name: War's Toll
+oracle_id: ba4e4afb-24bb-47de-aba8-89d21b11d45c
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): Your opponent can tap lands for mana in response to the triggered ability. The effect won't prevent your opponent from casting spells or activating abilities, but it will make it difficult for that player to cast other spells or activate abilities later in the turn because unspent mana is lost at the end of each step.

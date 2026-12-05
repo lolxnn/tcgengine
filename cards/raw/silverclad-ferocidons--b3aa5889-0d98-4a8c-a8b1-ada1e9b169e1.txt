@@ -1,0 +1,9 @@
+name: Silverclad Ferocidons
+oracle_id: b3aa5889-0d98-4a8c-a8b1-ada1e9b169e1
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dinosaur
+power/toughness: 8/5
+oracle_text:
+  Enrage — Whenever this creature is dealt damage, each opponent sacrifices a permanent of their choice.
+keywords: Enrage

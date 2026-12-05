@@ -1,0 +1,15 @@
+(card "Faerie Conclave"
+  (oracle-id "0c25f6b1-8fb3-4406-9605-0282d2dbbcec")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.
+  (activated (cost {1}{U})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes faerie)
+        (set-colors blue)
+        (set-base-pt 2 1)
+        (add-ability (keyword flying))))))

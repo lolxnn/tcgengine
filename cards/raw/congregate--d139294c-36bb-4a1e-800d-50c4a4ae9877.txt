@@ -1,0 +1,7 @@
+name: Congregate
+oracle_id: d139294c-36bb-4a1e-800d-50c4a4ae9877
+layout: normal
+mana_cost: {3}{W}
+type_line: Instant
+oracle_text:
+  Target player gains 2 life for each creature on the battlefield.

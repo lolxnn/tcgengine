@@ -1,0 +1,10 @@
+name: Archangel Elspeth
+oracle_id: 0b2481d6-97a0-4f92-b7e5-3451863fd7fb
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Planeswalker — Elspeth
+loyalty: 4
+oracle_text:
+  +1: Create a 1/1 white Soldier creature token with lifelink.
+  −2: Put two +1/+1 counters on target creature. It becomes an Angel in addition to its other types and gains flying.
+  −6: Return all nonland permanent cards with mana value 3 or less from your graveyard to the battlefield.

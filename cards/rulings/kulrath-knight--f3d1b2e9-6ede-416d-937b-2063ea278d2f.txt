@@ -1,0 +1,5 @@
+name: Kulrath Knight
+oracle_id: f3d1b2e9-6ede-416d-937b-2063ea278d2f
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): This checks your opponents' creatures for any kind of counters, not just -1/-1 counters.

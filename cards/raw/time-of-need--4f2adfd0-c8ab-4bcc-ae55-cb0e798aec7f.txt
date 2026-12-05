@@ -1,0 +1,7 @@
+name: Time of Need
+oracle_id: 4f2adfd0-c8ab-4bcc-ae55-cb0e798aec7f
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.

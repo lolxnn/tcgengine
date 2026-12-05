@@ -1,0 +1,8 @@
+name: Rotting Regisaur
+oracle_id: acdbaa99-18c9-4aa1-8797-69837ca7d8f5
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Dinosaur
+power/toughness: 7/6
+oracle_text:
+  At the beginning of your upkeep, discard a card.

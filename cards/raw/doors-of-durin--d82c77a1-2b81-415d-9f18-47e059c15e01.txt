@@ -1,0 +1,8 @@
+name: Doors of Durin
+oracle_id: d82c77a1-2b81-415d-9f18-47e059c15e01
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Artifact
+oracle_text:
+  Whenever you attack, scry 2, then you may reveal the top card of your library. If a creature card is revealed this way, put it onto the battlefield tapped and attacking. Until your next turn, it gains trample if you control a Dwarf and hexproof if you control an Elf.
+keywords: Scry

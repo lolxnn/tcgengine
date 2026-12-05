@@ -1,0 +1,14 @@
+(card "Gatta and Luzzu"
+  (oracle-id "c01d6fde-1bd2-4412-932a-9bc97d4e5aef")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 1)
+  ; Flash
+  (keyword flash)
+  ; When Gatta and Luzzu enters, choose target creature you control. If damage would be dealt to that creature this turn, prevent that damage and put that many +1/+1 counters on it.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (prevent (dealt-damage :to-object (_ (is t)) :amount n) :then (put-counters t +1/+1 n)))))

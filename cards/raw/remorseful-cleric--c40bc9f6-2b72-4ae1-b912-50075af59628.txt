@@ -1,0 +1,10 @@
+name: Remorseful Cleric
+oracle_id: c40bc9f6-2b72-4ae1-b912-50075af59628
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Spirit Cleric
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Sacrifice this creature: Exile target player's graveyard.
+keywords: Flying

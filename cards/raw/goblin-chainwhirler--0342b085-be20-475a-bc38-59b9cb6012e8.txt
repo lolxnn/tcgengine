@@ -1,0 +1,10 @@
+name: Goblin Chainwhirler
+oracle_id: 0342b085-be20-475a-bc38-59b9cb6012e8
+layout: normal
+mana_cost: {R}{R}{R}
+type_line: Creature — Goblin Warrior
+power/toughness: 3/3
+oracle_text:
+  First strike
+  When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control.
+keywords: First strike

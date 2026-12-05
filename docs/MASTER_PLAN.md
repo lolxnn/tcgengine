@@ -69,7 +69,14 @@ stored field. R4 (cluster G): every keyword and special action raises an event m
 become-monarch, mill, explore, fight, exploit; `:by`, `:actor`, `:with`, `:amount`, `:from`), `counters-put
 :each-counter`, `tokens-created :token`, `becomes-target :player`; 109 cards, 18 rows retired; deferred for the
 owner: library-searched (recommended: a kernel `search` statement), expend N (recommended: `:action expend-N`).
-**The top 5,000 is 87.1% playable** (4,345 of 4,989) |
+**The top 5,000 is 87.1% playable** (4,345 of 4,989). **Owner, 2026-12-05**: batches aren't limited to the top
+5,000; any card no gap blocks is free and goes in a batch, whatever its rank. **Batch 8 done 2026-12-05**
+(`docs/reports/2026-12-05-batch-8.md`): 404 gap-free cards to rank 5,610 plus R3's batch-binds cards; 353
+written, 51 blocked (23 new rows); 13 wrong found and fixed or blocked before commit, two of them old classes
+fixed corpus-wide (star P/T fields, now checked by `tcg check`; "attacking you"); over the stop rule again:
+conversion batches pause for the owner's call; two kernel bugs for their own commits (`could_produce` without
+last known information; `sum-over` players dropping departed ones). **The top 5,000 is 87.2% playable** (4,351
+of 4,989) |
 
 ## Starting a session on this plan
 

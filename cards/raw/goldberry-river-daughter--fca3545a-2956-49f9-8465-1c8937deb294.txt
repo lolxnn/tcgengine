@@ -1,0 +1,9 @@
+name: Goldberry, River-Daughter
+oracle_id: fca3545a-2956-49f9-8465-1c8937deb294
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Nymph
+power/toughness: 1/3
+oracle_text:
+  {T}: Move a counter of each kind not on Goldberry from another target permanent you control onto Goldberry.
+  {U}, {T}: Move one or more counters from Goldberry onto another target permanent you control. If you do, draw a card.

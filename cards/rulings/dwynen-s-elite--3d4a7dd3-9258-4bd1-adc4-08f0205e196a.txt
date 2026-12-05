@@ -1,0 +1,5 @@
+name: Dwynen's Elite
+oracle_id: 3d4a7dd3-9258-4bd1-adc4-08f0205e196a
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Dwynen's Elite's ability checks at the moment it would trigger to see if you control another Elf. If you don't, the ability won't trigger at all. If it does trigger, the ability will check again as it tries to resolve. If you don't control another Elf at that time, the ability won't resolve and none of its effects will happen.

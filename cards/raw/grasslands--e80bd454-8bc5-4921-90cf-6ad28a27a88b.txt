@@ -1,0 +1,8 @@
+name: Grasslands
+oracle_id: e80bd454-8bc5-4921-90cf-6ad28a27a88b
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}, Sacrifice this land: Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle.

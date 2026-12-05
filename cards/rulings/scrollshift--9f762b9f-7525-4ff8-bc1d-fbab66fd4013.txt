@@ -1,0 +1,5 @@
+name: Scrollshift
+oracle_id: 9f762b9f-7525-4ff8-bc1d-fbab66fd4013
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): You don’t have to choose a target for Scrollshift. However, if you do, and that permanent is an illegal target at the time Scrollshift tries to resolve, it won’t resolve and none of its effects will happen. You won’t draw a card.

@@ -1,0 +1,17 @@
+(card "Abomination of Llanowar"
+  (oracle-id "5146ba3f-2c5f-4a86-95d7-a34ce1e842b0")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf horror)
+  (pt 0 0)
+  ; Vigilance; menace (This creature can't be blocked except by two or more creatures.)
+  (keyword vigilance)
+  (keyword menace)
+  ; Abomination of Llanowar's power and toughness are each equal to the number of Elves you control plus the number of Elf cards in your graveyard.
+  (static
+    (affect this
+      (cda-pt (+ (count (permanents (and (subtype elf) (controlled-by you))))
+          (count (cards-in you graveyard (subtype elf))))
+        (+ (count (permanents (and (subtype elf) (controlled-by you))))
+          (count (cards-in you graveyard (subtype elf))))))))

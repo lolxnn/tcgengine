@@ -1,0 +1,23 @@
+(card "Judith, Carnage Connoisseur"
+  (oracle-id "e86c965b-ac10-4fff-b682-dddd6d9747c6")
+  (cost {3}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human shaman)
+  (pt 3 4)
+  ; Whenever you cast an instant or sorcery spell, choose one —
+  ; • That spell gains deathtouch and lifelink.
+  ; • Create a 2/2 red Imp creature token with "When this token dies, it deals 2 damage to each opponent."
+  ; (No duration is stated: the spell has them until it leaves the stack, 400.7, as Ojer Pakpatiq.)
+  (triggered (casts c (or instant sorcery) :by you)
+    (choose-one (mode
+        (effect :forever
+          (affect c (add-ability (keyword deathtouch)) (add-ability (keyword lifelink)))))
+      (mode
+        (create-tokens 1
+          (token "Imp"
+            (types creature)
+            (subtypes imp)
+            (colors red)
+            (pt 2 2)
+            (triggered (dies _ (is this)) (together (for-each p (opponents) (damage this 2 p))))))))))

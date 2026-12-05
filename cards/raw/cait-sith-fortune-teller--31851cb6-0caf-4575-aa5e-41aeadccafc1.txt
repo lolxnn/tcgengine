@@ -1,0 +1,9 @@
+name: Cait Sith, Fortune Teller
+oracle_id: 31851cb6-0caf-4575-aa5e-41aeadccafc1
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Artifact Creature — Cat Moogle
+power/toughness: 3/3
+oracle_text:
+  Lucky Slots — At the beginning of combat on your turn, scry 1, then exile the top card of your library. You may play that card this turn. When you exile a card this way, target creature you control gets +X/+0 until end of turn, where X is that card's mana value.
+keywords: Lucky Slots, Scry

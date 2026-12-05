@@ -3,6 +3,7 @@
   (cost {2})
   (types artifact)
   (subtypes vehicle)
+  (pt 0 0)
   ; {T}: Exile up to two target cards from a single graveyard.
   (activated (cost (tap))
     (target ts (objects graveyard any) :up-to 2 :same (owner-of it))

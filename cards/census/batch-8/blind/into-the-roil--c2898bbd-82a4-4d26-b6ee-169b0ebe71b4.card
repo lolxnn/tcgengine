@@ -1,0 +1,11 @@
+(card "Into the Roil"
+  (oracle-id "c2898bbd-82a4-4d26-b6ee-169b0ebe71b4")
+  (cost {1}{U})
+  (types instant)
+  ; Kicker {1}{U}
+  (keyword kicker {1}{U})
+  ; Return target nonland permanent to its owner's hand. If this spell was kicked, draw a card.
+  (spell
+    (target t (permanents (not land)))
+    (move t :to hand)
+    (if (kicked) (draw you 1))))

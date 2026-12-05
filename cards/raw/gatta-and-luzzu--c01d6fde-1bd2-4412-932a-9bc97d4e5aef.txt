@@ -1,0 +1,10 @@
+name: Gatta and Luzzu
+oracle_id: c01d6fde-1bd2-4412-932a-9bc97d4e5aef
+layout: normal
+mana_cost: {2}{W}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 1/1
+oracle_text:
+  Flash
+  When Gatta and Luzzu enters, choose target creature you control. If damage would be dealt to that creature this turn, prevent that damage and put that many +1/+1 counters on it.
+keywords: Flash

@@ -1,0 +1,8 @@
+name: Kefnet's Monument
+oracle_id: b6294891-79e6-4f2a-a82d-6cffce968356
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  Blue creature spells you cast cost {1} less to cast.
+  Whenever you cast a creature spell, target creature an opponent controls doesn't untap during its controller's next untap step.

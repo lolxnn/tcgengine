@@ -1,0 +1,24 @@
+(card "Mary Read and Anne Bonny"
+  (oracle-id "5182de2d-aceb-450e-bd20-8bc7db124334")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin pirate)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; {T}: Draw a card, then discard a card.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token.
+  (triggered (discarded _
+      (and (or (subtype island) (subtype pirate) (subtype vehicle)) (owned-by you)))
+    (create-tokens 1
+      (token "Treasure"
+        (types artifact)
+        (subtypes treasure)
+        (activated (cost (tap) (sacrifice _ (permanents (is this))))
+          (add-mana you (one-of W U B R G))))
+      :tapped)))

@@ -1,0 +1,11 @@
+(card "Dwynen's Elite"
+  (oracle-id "3d4a7dd3-9258-4bd1-adc4-08f0205e196a")
+  (cost {1}{G})
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; When this creature enters, if you control another Elf, create a 1/1 green Elf Warrior creature token.
+  (triggered (enters _ (is this))
+    :if (exists (permanents (and (subtype elf) other (controlled-by you))))
+    (create-tokens 1
+      (token "Elf Warrior" (types creature) (subtypes elf warrior) (colors green) (pt 1 1)))))

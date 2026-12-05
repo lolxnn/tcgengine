@@ -3,6 +3,7 @@
   (cost {4}{G}{G})
   (types creature)
   (subtypes hydra)
+  (pt 0 0)
   ; Reach
   (keyword reach)
   ; Ulvenwald Hydra's power and toughness are each equal to the number of lands you control.

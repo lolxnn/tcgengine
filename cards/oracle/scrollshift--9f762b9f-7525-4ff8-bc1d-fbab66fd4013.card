@@ -1,0 +1,11 @@
+(card "Scrollshift"
+  (oracle-id "9f762b9f-7525-4ff8-bc1d-fbab66fd4013")
+  (cost {2}{W})
+  (types instant)
+  ; Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and (or artifact creature enchantment) (controlled-by you))) :up-to 1)
+    (as e (exile t))
+    (move e :to battlefield :under owner)
+    (draw you 1)))

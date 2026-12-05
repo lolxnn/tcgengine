@@ -1,0 +1,6 @@
+name: Goblin Chainwhirler
+oracle_id: 0342b085-be20-475a-bc38-59b9cb6012e8
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): If the damage Goblin Chainwhirler would deal to a player is prevented, it still deals 1 damage to that player’s creatures and planeswalkers.
+- 2018-04-27 (wotc): In a Two-Headed Giant game, the Goblin Chainwhirler’s last ability causes the opposing team to lose 2 life.

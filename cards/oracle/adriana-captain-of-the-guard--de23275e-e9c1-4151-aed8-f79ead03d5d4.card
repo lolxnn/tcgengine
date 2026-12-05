@@ -1,0 +1,12 @@
+(card "Adriana, Captain of the Guard"
+  (oracle-id "de23275e-e9c1-4151-aed8-f79ead03d5d4")
+  (cost {3}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 4 4)
+  ; Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)
+  (keyword melee)
+  ; Other creatures you control have melee. (If a creature has multiple instances of melee, each triggers separately.)
+  (static
+    (affect (permanents (and creature other (controlled-by you))) (add-ability (keyword melee)))))

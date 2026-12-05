@@ -1,0 +1,8 @@
+name: Samut, Tyrant of Naktamun
+oracle_id: a275f7ac-7dae-4422-875a-f34f24b6f28a
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  Instant and sorcery spells you control have split second. (As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)

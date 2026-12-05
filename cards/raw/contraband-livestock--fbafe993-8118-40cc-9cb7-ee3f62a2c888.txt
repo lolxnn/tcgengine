@@ -1,0 +1,10 @@
+name: Contraband Livestock
+oracle_id: fbafe993-8118-40cc-9cb7-ee3f62a2c888
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Exile target creature, then roll a d20.
+  1—9 | Its controller creates a 4/4 green Ox creature token.
+  10—19 | Its controller creates a 2/2 green Boar creature token.
+  20 | Its controller creates a 0/1 white Goat creature token.

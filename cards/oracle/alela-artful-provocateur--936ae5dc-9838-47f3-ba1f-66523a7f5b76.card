@@ -1,0 +1,18 @@
+(card "Alela, Artful Provocateur"
+  (oracle-id "936ae5dc-9838-47f3-ba1f-66523a7f5b76")
+  (cost {1}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes faerie warlock)
+  (pt 2 3)
+  ; Flying, deathtouch, lifelink
+  (keyword flying)
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; Other creatures you control with flying get +1/+0.
+  (static
+    (affect (permanents (and creature (has flying) (controlled-by you) other)) (modify-pt 1 0)))
+  ; Whenever you cast an artifact or enchantment spell, create a 1/1 blue Faerie creature token with flying.
+  (triggered (casts _ (or artifact enchantment) :by you)
+    (create-tokens 1
+      (token "Faerie" (types creature) (subtypes faerie) (colors blue) (pt 1 1) (keyword flying)))))

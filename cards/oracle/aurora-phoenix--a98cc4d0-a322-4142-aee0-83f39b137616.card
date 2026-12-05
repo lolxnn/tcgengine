@@ -1,0 +1,12 @@
+(card "Aurora Phoenix"
+  (oracle-id "a98cc4d0-a322-4142-aee0-83f39b137616")
+  (cost {4}{R}{R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 5 3)
+  ; Flying
+  (keyword flying)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade)
+  ; Whenever you cast a spell with cascade, return this card from your graveyard to your hand.
+  (triggered (casts _ (has cascade) :by you) :zone graveyard (move this :to hand)))

@@ -1,0 +1,9 @@
+name: Fleet Swallower
+oracle_id: 52d349e7-4bd2-468a-ab26-df8cd262f6f6
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Fish
+power/toughness: 6/6
+oracle_text:
+  Whenever this creature attacks, target player mills half their library, rounded up.
+keywords: Mill

@@ -1,0 +1,7 @@
+name: Continue?
+oracle_id: 175c76c8-f36c-4948-aaa8-0208eac5f0d3
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Choose up to four target creature cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield.

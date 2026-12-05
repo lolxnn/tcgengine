@@ -1,0 +1,15 @@
+(card "Pilgrim's Eye"
+  (oracle-id "66155010-cc2c-449a-85d5-92c95aade514")
+  (cost {3})
+  (types artifact creature)
+  (subtypes thopter)
+  (pt 1 1)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

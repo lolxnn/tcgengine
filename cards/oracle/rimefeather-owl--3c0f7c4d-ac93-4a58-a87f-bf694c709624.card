@@ -4,6 +4,7 @@
   (supertypes snow)
   (types creature)
   (subtypes bird)
+  (pt 0 0)
   ; Flying
   (keyword flying)
   ; Rimefeather Owl's power and toughness are each equal to the number of snow permanents on the battlefield.

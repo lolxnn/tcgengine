@@ -1,0 +1,9 @@
+name: The Magic Mirror
+oracle_id: 9acf2701-2ba1-46fa-ad4a-b130a58181d3
+layout: normal
+mana_cost: {6}{U}{U}{U}
+type_line: Legendary Artifact
+oracle_text:
+  This spell costs {1} less to cast for each instant and sorcery card in your graveyard.
+  You have no maximum hand size.
+  At the beginning of your upkeep, put a knowledge counter on The Magic Mirror, then draw a card for each knowledge counter on The Magic Mirror.

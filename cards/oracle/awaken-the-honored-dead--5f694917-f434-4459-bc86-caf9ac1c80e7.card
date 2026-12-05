@@ -1,0 +1,12 @@
+(card "Awaken the Honored Dead"
+  (oracle-id "5f694917-f434-4459-bc86-caf9ac1c80e7")
+  (cost {B}{G}{U})
+  (types enchantment)
+  (subtypes saga)
+  ; I — Destroy target nonland permanent.
+  (chapter 1 (target t (permanents (not land))) (destroy t))
+  ; II — Mill three cards.
+  (chapter 2 (mill you 3))
+  ; III — You may discard a card. When you do, return target creature or land card from your graveyard to your hand.
+  (chapter 3 (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (reflexive (target t (cards-in you graveyard (or creature land))) (move t :to hand)))))

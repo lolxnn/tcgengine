@@ -1,0 +1,13 @@
+(card "Chains of Custody"
+  (oracle-id "5acff7a3-bc84-4251-bd37-80231396ac38")
+  (cost {2}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; When this Aura enters, exile target nonland permanent an opponent controls until this Aura leaves the battlefield.
+  (triggered (enters _ (is this))
+    (target t (permanents (and (not land) (controlled-by (opponents)))))
+    (exile-until t))
+  ; Enchanted creature has ward {2}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)
+  (static (affect (enchanted) (add-ability (keyword ward {2})))))

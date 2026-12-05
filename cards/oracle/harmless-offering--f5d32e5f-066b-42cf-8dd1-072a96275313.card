@@ -1,0 +1,9 @@
+(card "Harmless Offering"
+  (oracle-id "f5d32e5f-066b-42cf-8dd1-072a96275313")
+  (cost {2}{R})
+  (types sorcery)
+  ; Target opponent gains control of target permanent you control.
+  (spell
+    (target p (opponents))
+    (target t (permanents (controlled-by you)))
+    (effect :forever (affect t (control p)))))

@@ -1,0 +1,17 @@
+(card "Frantic Scapegoat"
+  (oracle-id "d181310f-404b-4f26-8024-b7b537d1fd90")
+  (cost {R})
+  (types creature)
+  (subtypes goat)
+  (pt 1 1)
+  ; Haste
+  (keyword haste)
+  ; When this creature enters, suspect it. (It has menace and can't block.)
+  (triggered (enters _ (is this)) (suspect this))
+  ; Whenever one or more other creatures you control enter, if this creature is suspected, you may suspect one of the other creatures. If you do, this creature is no longer suspected.
+  (triggered (one-or-more (enters _ (and creature other (controlled-by you))) :objects cs)
+    :if (holds this (designated suspected))
+    (may :by you
+      (choose c cs :by you)
+      (suspect c)
+      (undesignate this suspected))))

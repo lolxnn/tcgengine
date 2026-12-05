@@ -1,0 +1,12 @@
+(card "Venerated Stormsinger"
+  (oracle-id "4aff2f31-619f-406e-b2c9-a2c733c04bc4")
+  (cost {3}{B})
+  (types creature)
+  (subtypes orc cleric)
+  (pt 3 3)
+  ; Mobilize 1 (Whenever this creature attacks, create a tapped and attacking 1/1 red Warrior creature token. Sacrifice it at the beginning of the next end step.)
+  (keyword mobilize 1)
+  ; Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.
+  (triggered (dies _ (or (is this) (and creature (controlled-by you))))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1)))

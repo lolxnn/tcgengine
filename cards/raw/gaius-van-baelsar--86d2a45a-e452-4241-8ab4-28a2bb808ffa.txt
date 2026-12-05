@@ -1,0 +1,11 @@
+name: Gaius van Baelsar
+oracle_id: 86d2a45a-e452-4241-8ab4-28a2bb808ffa
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  When Gaius van Baelsar enters, choose one —
+  • Each player sacrifices a creature token of their choice.
+  • Each player sacrifices a nontoken creature of their choice.
+  • Each player sacrifices an enchantment of their choice.

@@ -1,0 +1,15 @@
+(card "Diamond Weapon"
+  (oracle-id "3beba02f-4d50-4a93-a13b-78d4595bfbfc")
+  (cost {7}{G}{G})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes elemental)
+  (pt 8 8)
+  ; This spell costs {1} less to cast for each permanent card in your graveyard.
+  (static :zone stack
+    (cost-reduction (is this)
+      (count (cards-in you graveyard (or artifact creature enchantment land planeswalker battle)))))
+  ; Reach
+  (keyword reach)
+  ; Immune — Prevent all combat damage that would be dealt to Diamond Weapon.
+  (static (prevent (dealt-damage :to-object (_ (is this)) :combat))))

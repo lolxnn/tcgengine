@@ -1,0 +1,15 @@
+(card "Restless Bivouac"
+  (oracle-id "b3c7b46f-c9ab-40ca-b50b-a4e0d0bd9be8")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {R} or {W}.
+  (activated (cost (tap)) (add-mana you (one-of R W)))
+  ; {1}{R}{W}: This land becomes a 2/2 red and white Ox creature until end of turn. It's still a land.
+  (activated (cost {1}{R}{W})
+    (effect :end-of-turn
+      (affect this (add-types creature) (add-subtypes ox) (set-colors red white) (set-base-pt 2 2))))
+  ; Whenever this land attacks, put a +1/+1 counter on target creature you control.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)))

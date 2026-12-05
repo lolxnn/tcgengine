@@ -1,0 +1,9 @@
+name: Enterprising Scallywag
+oracle_id: 97607bf5-ca7b-4b1b-963e-390faf6e413e
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Goblin Pirate
+power/toughness: 2/2
+oracle_text:
+  At the beginning of your end step, if you descended this turn, create a Treasure token. (You descended if a permanent card was put into your graveyard from anywhere.)
+keywords: Treasure

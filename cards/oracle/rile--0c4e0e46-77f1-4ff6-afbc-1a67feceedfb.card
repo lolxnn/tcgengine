@@ -1,0 +1,11 @@
+(card "Rile"
+  (oracle-id "0c4e0e46-77f1-4ff6-afbc-1a67feceedfb")
+  (cost {R})
+  (types sorcery)
+  ; Rile deals 1 damage to target creature you control. That creature gains trample until end of turn.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (damage this 1 t)
+    (effect :end-of-turn (affect t (add-ability (keyword trample))))
+    (draw you 1)))

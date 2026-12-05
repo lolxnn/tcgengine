@@ -1,0 +1,10 @@
+(card "Withering Boon"
+  (oracle-id "6d87415b-0618-48e1-9510-320c4611ecda")
+  (cost {1}{B})
+  (types instant)
+  ; As an additional cost to cast this spell, pay 3 life.
+  ; Counter target creature spell.
+  (spell
+    (additional-cost (cost (pay-life 3)))
+    (target s (spells creature))
+    (counter s)))

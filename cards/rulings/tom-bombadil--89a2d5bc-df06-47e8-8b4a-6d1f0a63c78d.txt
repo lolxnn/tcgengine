@@ -1,0 +1,7 @@
+name: Tom Bombadil
+oracle_id: 89a2d5bc-df06-47e8-8b4a-6d1f0a63c78d
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): An ability that triggers when another ability resolves, such as Tom Bombadil's triggered ability, triggers when all of its instructions (as modified by applicable replacement effects) have been followed and it has been removed from the stack. For example, if Tom Bombadil is returned to the battlefield by the final chapter ability of Elspeth Conquers Death, it will be on the battlefield in time to see that final chapter ability finish resolving and get removed from the stack, and thus Tom Bombadil's last ability will trigger.
+- 2023-06-16 (wotc): Damage dealt to creatures remains on those creatures until the cleanup step or until an effect removes that damage. If you control Tom Bombadil with at least 4 damage on it as well as a single Saga which has four or more lore counters on it, and that Saga leaves the battlefield later in the turn, Tom Bombadil will be destroyed. This will be true even if that Saga leaves the battlefield as a result of its final chapter ability leaving the stack; state-based actions will be checked before Tom Bombadil's triggered ability could get you another Saga.
+- 2023-06-16 (wotc): The final chapter ability of a Saga is the ability with the greatest chapter number among chapter abilities that Saga has.

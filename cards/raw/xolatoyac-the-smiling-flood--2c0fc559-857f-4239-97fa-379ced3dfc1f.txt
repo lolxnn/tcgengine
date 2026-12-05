@@ -1,0 +1,9 @@
+name: Xolatoyac, the Smiling Flood
+oracle_id: 2c0fc559-857f-4239-97fa-379ced3dfc1f
+layout: normal
+mana_cost: {4}{G}{U}
+type_line: Legendary Creature — Salamander Serpent
+power/toughness: 6/6
+oracle_text:
+  Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an Island in addition to its other types for as long as it has a flood counter on it.
+  At the beginning of your end step, untap each permanent you control with a counter on it.

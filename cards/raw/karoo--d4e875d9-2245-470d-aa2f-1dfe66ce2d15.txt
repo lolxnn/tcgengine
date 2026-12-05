@@ -1,0 +1,9 @@
+name: Karoo
+oracle_id: d4e875d9-2245-470d-aa2f-1dfe66ce2d15
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, sacrifice it unless you return an untapped Plains you control to its owner's hand.
+  {T}: Add {C}{W}.

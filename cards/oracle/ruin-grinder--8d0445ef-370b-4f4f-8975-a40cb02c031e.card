@@ -1,0 +1,12 @@
+(card "Ruin Grinder"
+  (oracle-id "8d0445ef-370b-4f4f-8975-a40cb02c031e")
+  (cost {5}{R})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 7 4)
+  ; Menace
+  (keyword menace)
+  ; When this creature dies, each player may discard their hand and draw seven cards.
+  (triggered (dies _ (is this)) (each-player p (may :by p (discard (cards-in p hand)) (draw p 7))))
+  ; Mountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype mountain) {2}))

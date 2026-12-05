@@ -1,0 +1,10 @@
+(card "Sliver Hive"
+  (oracle-id "e7286688-ffbe-4d25-ad55-27990f005368")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Sliver spell.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (and spell (subtype sliver))))
+  ; {5}, {T}: Create a 1/1 colorless Sliver creature token. Activate only if you control a Sliver.
+  (activated (cost {5} (tap)) :if (exists (permanents (and (subtype sliver) (controlled-by you))))
+    (create-tokens 1 (token "Sliver" (types creature) (subtypes sliver) (pt 1 1)))))

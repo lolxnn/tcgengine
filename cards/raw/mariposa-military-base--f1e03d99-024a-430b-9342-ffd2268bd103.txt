@@ -1,0 +1,9 @@
+name: Mariposa Military Base
+oracle_id: f1e03d99-024a-430b-9342-ffd2268bd103
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  You may have this land enter tapped. If you do, you get two rad counters.
+  {T}: Add {C}.
+  {5}, {T}: Draw a card. This ability costs {1} less to activate for each rad counter you have.

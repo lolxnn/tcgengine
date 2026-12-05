@@ -1,0 +1,9 @@
+name: Nexos
+oracle_id: 4b9a2d17-205a-49cf-98c3-fd833015da18
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Human Tyranid Advisor
+power/toughness: 2/2
+oracle_text:
+  Strategic Coordinator — Basic lands you control have "{T}: Add {C}{C}. Spend this mana only on costs that contain {X}."
+keywords: Strategic Coordinator

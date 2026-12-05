@@ -1,0 +1,10 @@
+name: Hidden Cataract
+oracle_id: 927979d7-9b5c-4448-aef0-baf2907a89f1
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  This land enters tapped.
+  {T}: Add {U}.
+  {4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+keywords: Discover

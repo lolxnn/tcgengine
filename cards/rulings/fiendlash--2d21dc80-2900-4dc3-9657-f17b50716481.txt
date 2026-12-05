@@ -1,0 +1,6 @@
+name: Fiendlash
+oracle_id: 2d21dc80-2900-4dc3-9657-f17b50716481
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If the equipped creature isn't on the battlefield as the triggered ability resolves but it had lifelink when it left the battlefield, you will gain life.
+- 2021-07-23 (wotc): Use the equipped creature's power as the triggered ability resolves to determine how much damage is dealt. If the equipped creature is no longer on the battlefield at that time, use its power as it last existed on the battlefield.

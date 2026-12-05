@@ -1,0 +1,7 @@
+name: Planetary Annihilation
+oracle_id: 1d45f248-5b83-4377-a3ba-4eae48e63ca1
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Each player chooses six lands they control, then sacrifices the rest. Planetary Annihilation deals 6 damage to each creature.

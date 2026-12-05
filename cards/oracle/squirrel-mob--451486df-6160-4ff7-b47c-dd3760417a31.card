@@ -1,0 +1,11 @@
+(card "Squirrel Mob"
+  (oracle-id "451486df-6160-4ff7-b47c-dd3760417a31")
+  (cost {1}{G}{G})
+  (types creature)
+  (subtypes squirrel)
+  (pt 2 2)
+  ; This creature gets +1/+1 for each other Squirrel on the battlefield.
+  (static
+    (affect this
+      (modify-pt (count (permanents (and (subtype squirrel) other)))
+        (count (permanents (and (subtype squirrel) other)))))))

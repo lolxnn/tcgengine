@@ -1,0 +1,11 @@
+name: Aerial Surveyor
+oracle_id: 92c9b2fd-95d6-4937-aee2-67b4bb8ca29d
+layout: normal
+mana_cost: {2}{W}
+type_line: Artifact — Vehicle
+power/toughness: 3/4
+oracle_text:
+  Flying
+  Whenever this Vehicle attacks, if defending player controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.
+  Crew 2
+keywords: Flying, Crew

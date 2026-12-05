@@ -1,0 +1,10 @@
+name: Karn, Living Legacy
+oracle_id: 09ab1278-811f-4b97-bd34-7493d6e081e9
+layout: normal
+mana_cost: {4}
+type_line: Legendary Planeswalker — Karn
+loyalty: 4
+oracle_text:
+  +1: Create a tapped Powerstone token. (It's an artifact with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")
+  −1: Pay any amount of mana. Look at that many cards from the top of your library, then put one of those cards into your hand and the rest on the bottom of your library in a random order.
+  −7: You get an emblem with "Tap an untapped artifact you control: This emblem deals 1 damage to any target."

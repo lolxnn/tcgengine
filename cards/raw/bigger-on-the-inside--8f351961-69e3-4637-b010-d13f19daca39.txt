@@ -1,0 +1,9 @@
+name: Bigger on the Inside
+oracle_id: 8f351961-69e3-4637-b010-d13f19daca39
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant artifact or land
+  Enchanted permanent has "{T}: Target player adds two mana of any one color. The next spell they cast this turn has cascade." (When they cast their next spell, they exile cards from the top of their library until they exile a nonland card that costs less. They may cast it without paying its mana cost. They put the exiled cards on the bottom in a random order.)
+keywords: Enchant

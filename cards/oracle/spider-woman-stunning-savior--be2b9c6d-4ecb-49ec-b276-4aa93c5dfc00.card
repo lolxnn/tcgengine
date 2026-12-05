@@ -1,0 +1,12 @@
+(card "Spider-Woman, Stunning Savior"
+  (oracle-id "be2b9c6d-4ecb-49ec-b276-4aa93c5dfc00")
+  (cost {1}{W/U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spider human hero)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Venom Blast — Artifacts and creatures your opponents control enter tapped.
+  (static
+    (replace (enters _ (and (or artifact creature) (controlled-by (opponents)))) (modify tapped))))

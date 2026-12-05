@@ -1,0 +1,8 @@
+name: Gleaming Bastion
+oracle_id: 7785ffd4-f169-475d-9558-ce4877b3378a
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {W} or {U}. Activate only if this land entered this turn or if you control a basic land.

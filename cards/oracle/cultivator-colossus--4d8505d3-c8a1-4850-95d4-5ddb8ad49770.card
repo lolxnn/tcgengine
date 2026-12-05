@@ -3,6 +3,7 @@
   (cost {4}{G}{G}{G})
   (types creature)
   (subtypes plant beast)
+  (pt 0 0)
   ; Trample
   (keyword trample)
   ; Cultivator Colossus's power and toughness are each equal to the number of lands you control.

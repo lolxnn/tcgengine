@@ -1,0 +1,6 @@
+name: Wall of Frost
+oracle_id: 741e4f32-0587-40fa-a73d-5bcf66b52348
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): If the creature isn’t tapped during its controller’s next untap step (perhaps because it was untapped by a spell), Wall of Frost’s ability has no effect at that time. It won’t try to keep the creature tapped on subsequent turns.
+- 2014-07-18 (wotc): Wall of Frost’s ability tracks the creature, not the creature’s controller. That is, if the creature changes controllers before its first controller’s next untap step, then it won’t untap during its new controller’s next untap step.

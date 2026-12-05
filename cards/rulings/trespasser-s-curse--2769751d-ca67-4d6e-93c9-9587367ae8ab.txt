@@ -1,0 +1,5 @@
+name: Trespasser's Curse
+oracle_id: 2769751d-ca67-4d6e-93c9-9587367ae8ab
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): If a creature enters the battlefield under enchanted player’s control and causes an ability controlled by that player to trigger, the triggered ability of Trespasser’s Curse resolves first if it’s that player’s turn, and resolves last if it’s your turn.

@@ -3,6 +3,7 @@
   (cost {2}{B})
   (types creature)
   (subtypes lhurgoyf)
+  (pt 0 1)
   ; Deathtouch, lifelink
   (keyword deathtouch)
   (keyword lifelink)

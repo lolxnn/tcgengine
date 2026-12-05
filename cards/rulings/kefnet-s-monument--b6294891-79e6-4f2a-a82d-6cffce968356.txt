@@ -1,0 +1,9 @@
+name: Kefnet's Monument
+oracle_id: b6294891-79e6-4f2a-a82d-6cffce968356
+source: Scryfall rulings API
+
+- 2017-04-18 (wotc): A creature spell that's multiple colors is each of those colors. For example, Ahn-Crop Champion is a white creature and a green creature, so it can benefit from either Oketra's Monument or Rhonas's Monument—or both at once.
+- 2017-04-18 (wotc): Each Monument has one ability that reduces the cost of creature spells of a certain color, and a triggered ability that triggers whenever you cast any creature spell—not just a creature spell of that color.
+- 2017-04-18 (wotc): Each Monument's triggered ability triggers as the creature spell is cast and resolves before that creature spell resolves. The ability will resolve even if that creature spell is countered.
+- 2017-04-18 (wotc): The triggered ability of Kefnet's Monument doesn't tap the creature. It can target any creature, tapped or untapped. If that creature is already untapped at the beginning of its controller's next untap step, the effect won't do anything.
+- 2017-04-18 (wotc): To determine the total cost of a creature spell, start with the mana cost or alternative cost you're paying, add any cost increases, then apply any cost reductions. The mana value of the creature remains unchanged, no matter what the total cost to cast it was.

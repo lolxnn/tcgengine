@@ -1,0 +1,10 @@
+name: Izoni, Thousand-Eyed
+oracle_id: 5a210b32-6e1f-4578-bd8b-4e481b761159
+layout: normal
+mana_cost: {2}{B}{B}{G}{G}
+type_line: Legendary Creature — Elf Shaman
+power/toughness: 2/3
+oracle_text:
+  Undergrowth — When Izoni enters, create a 1/1 black and green Insect creature token for each creature card in your graveyard.
+  {B}{G}, Sacrifice another creature: You gain 1 life and draw a card.
+keywords: Undergrowth

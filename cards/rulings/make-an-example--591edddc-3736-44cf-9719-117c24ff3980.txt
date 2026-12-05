@@ -1,0 +1,5 @@
+name: Make an Example
+oracle_id: 591edddc-3736-44cf-9719-117c24ff3980
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): “Their chosen pile” means the pile of their permanents that you chose; it doesn't mean that they get to choose a pile.

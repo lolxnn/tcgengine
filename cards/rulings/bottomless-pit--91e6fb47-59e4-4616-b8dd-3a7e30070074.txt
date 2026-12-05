@@ -1,0 +1,5 @@
+name: Bottomless Pit
+oracle_id: 91e6fb47-59e4-4616-b8dd-3a7e30070074
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability is controlled by the player who controls Bottomless Pit. This means that Bottomless Pit can trigger abilities which trigger off an opponent forcing you to discard.

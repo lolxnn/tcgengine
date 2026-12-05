@@ -1,0 +1,11 @@
+(card "Wall of Frost"
+  (oracle-id "741e4f32-0587-40fa-a73d-5bcf66b52348")
+  (cost {1}{U}{U})
+  (types creature)
+  (subtypes wall)
+  (pt 0 7)
+  ; Defender
+  (keyword defender)
+  ; Whenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.
+  (triggered (blocks _ (is this) :attacker (a creature))
+    (effect (:through-next-untap-of (controller-of a)) (forbid (untaps _ (is a) :untap-step)))))

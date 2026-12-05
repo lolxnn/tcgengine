@@ -1,0 +1,16 @@
+(card "Gravelighter"
+  (oracle-id "45ef5ea9-70a6-4999-8778-6a11cb97d28e")
+  (cost {2}{B})
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, draw a card if a creature died this turn. Otherwise, each player sacrifices a creature of their choice.
+  (triggered (enters _ (is this))
+    (if (> (this-turn (dies _ creature)) 0)
+      (draw you 1)
+      :else (together
+        (for-each p (players)
+          (choose c (permanents (and creature (controlled-by p))) :by p)
+          (sacrifice c))))))

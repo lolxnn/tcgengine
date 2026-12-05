@@ -1,0 +1,20 @@
+(card "Marneus Calgar"
+  (oracle-id "f6479f7e-01f4-49f1-a444-04bf38934f6b")
+  (cost {2}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes astartes warrior)
+  (pt 3 5)
+  ; Double strike
+  (keyword double-strike)
+  ; Master Tactician — Whenever one or more tokens you control enter, draw a card.
+  (triggered (one-or-more (enters _ (and token (controlled-by you)))) (draw you 1))
+  ; Chapter Master — {6}: Create two 2/2 white Astartes Warrior creature tokens with vigilance.
+  (activated (cost {6})
+    (create-tokens 2
+      (token "Astartes Warrior"
+        (types creature)
+        (subtypes astartes warrior)
+        (colors white)
+        (pt 2 2)
+        (keyword vigilance)))))

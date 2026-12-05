@@ -1,0 +1,10 @@
+(card "Hidden Cataract"
+  (oracle-id "927979d7-9b5c-4448-aef0-baf2907a89f1")
+  (types land)
+  (subtypes cave)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {U}.
+  (activated (cost (tap)) (add-mana you {U}))
+  ; {4}{U}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+  (activated (cost {4}{U} (tap) (sacrifice _ (permanents (is this)))) :sorcery (discover 4)))

@@ -1,0 +1,13 @@
+(card "Echoing Assault"
+  (oracle-id "d15dba3a-3b85-43fb-b5f3-c4d8d1e23b1d")
+  (cost {4}{R})
+  (types enchantment)
+  ; Creature tokens you control have menace.
+  (static
+    (affect (permanents (and creature token (controlled-by you))) (add-ability (keyword menace))))
+  ; Whenever you attack a player, choose target nontoken creature that's attacking that player. Create a token that's a copy of that creature, except it's 1/1. The token enters tapped and attacking that player. Sacrifice it at the beginning of the next end step.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you)) :defender (p (players)))
+      :each-player)
+    (target t (permanents (and creature (not token) (attacking p))))
+    (as c (create-token-copy t :tapped :attacks p :except ((set-base-pt 1 1))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is c) (controlled-by you)))))))

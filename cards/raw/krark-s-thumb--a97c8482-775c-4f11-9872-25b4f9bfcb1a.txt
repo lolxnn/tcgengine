@@ -1,0 +1,7 @@
+name: Krark's Thumb
+oracle_id: a97c8482-775c-4f11-9872-25b4f9bfcb1a
+layout: normal
+mana_cost: {2}
+type_line: Legendary Artifact
+oracle_text:
+  If you would flip a coin, instead flip two coins and ignore one.

@@ -1,0 +1,8 @@
+(card "Haystack"
+  (oracle-id "d64d69bd-1815-4647-90bc-767fad5c7da7")
+  (cost {1}{W})
+  (types artifact)
+  ; {2}, {T}: Target creature you control phases out. (Treat it and anything attached to it as though they don't exist until your next turn.)
+  (activated (cost {2} (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (phase-out t)))

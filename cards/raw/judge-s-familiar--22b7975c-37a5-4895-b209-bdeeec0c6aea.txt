@@ -1,0 +1,10 @@
+name: Judge's Familiar
+oracle_id: 22b7975c-37a5-4895-b209-bdeeec0c6aea
+layout: normal
+mana_cost: {W/U}
+type_line: Creature — Bird
+power/toughness: 1/1
+oracle_text:
+  Flying
+  Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {1}.
+keywords: Flying

@@ -1,0 +1,9 @@
+name: Helm of the Gods
+oracle_id: 52804094-47b9-40b9-999d-7c050d220e63
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 for each enchantment you control.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

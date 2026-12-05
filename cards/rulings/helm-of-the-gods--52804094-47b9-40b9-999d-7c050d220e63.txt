@@ -1,0 +1,5 @@
+name: Helm of the Gods
+oracle_id: 52804094-47b9-40b9-999d-7c050d220e63
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If you cast an Aura spell targeting a permanent controlled by an opponent, you still control that Aura. It will count toward the bonus given by Helm of the Gods.

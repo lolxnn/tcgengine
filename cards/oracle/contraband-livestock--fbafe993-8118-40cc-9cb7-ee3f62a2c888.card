@@ -1,0 +1,21 @@
+(card "Contraband Livestock"
+  (oracle-id "fbafe993-8118-40cc-9cb7-ee3f62a2c888")
+  (cost {1}{W})
+  (types instant)
+  ; Exile target creature, then roll a d20.
+  ; 1—9 | Its controller creates a 4/4 green Ox creature token.
+  ; 10—19 | Its controller creates a 2/2 green Boar creature token.
+  ; 20 | Its controller creates a 0/1 white Goat creature token.
+  (spell
+    (target t (permanents creature))
+    (let p (controller-of t))
+    (exile t)
+    (as r (roll-die you 20))
+    (if (<= r 9)
+      (create-tokens 1 (token "Ox" (types creature) (subtypes ox) (colors green) (pt 4 4)) :under p))
+    (if (and (>= r 10) (<= r 19))
+      (create-tokens 1 (token "Boar" (types creature) (subtypes boar) (colors green) (pt 2 2))
+        :under p))
+    (if (= r 20)
+      (create-tokens 1 (token "Goat" (types creature) (subtypes goat) (colors white) (pt 0 1))
+        :under p))))

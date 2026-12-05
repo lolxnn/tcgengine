@@ -59,13 +59,13 @@ fn raw_mismatches(d: &tcg_ir::CardDef, raw: &str) -> Vec<String> {
     // (its base P/T at N+ counters); the card has none of its own.
     let station = d.abilities.iter().any(|a| matches!(a, tcg_ir::Ability::Keyword(k, _) if k == "station"));
     if let Some((p, t)) = field("power/toughness:").filter(|_| !station).and_then(|v| v.split_once('/')) {
-        if let Ok(p) = p.parse::<i32>()
-            && d.power != Some(p)
+        if let Some(n) = printed_value(p)
+            && d.power != Some(n)
         {
             out.push(format!("power {:?}, printed {p}", d.power));
         }
-        if let Ok(t) = t.parse::<i32>()
-            && d.toughness != Some(t)
+        if let Some(n) = printed_value(t)
+            && d.toughness != Some(n)
         {
             out.push(format!("toughness {:?}, printed {t}", d.toughness));
         }
@@ -80,6 +80,25 @@ fn raw_mismatches(d: &tcg_ir::CardDef, raw: &str) -> Vec<String> {
         out.push(format!("mana cost {:?}, printed {cost}", d.mana_cost));
     }
     out
+}
+
+/// A printed power or toughness as the card's field must hold it: a number, or a star form
+/// (`*`, `1+*`, `*+1`) with the star as 0. 208.2a: the star is the characteristic-defining
+/// ability's number; the card itself prints 0 for it, so a creature that loses that ability
+/// (613.1f) is 0 plus the printed rest (`*/1+*` without abilities is 0/1), never "no
+/// toughness". Other symbols (`?`, `∞`) aren't checked.
+fn printed_value(v: &str) -> Option<i32> {
+    let v = v.trim();
+    if !v.contains('*') {
+        return v.parse().ok();
+    }
+    match v {
+        "*" => Some(0),
+        _ => {
+            let rest = v.strip_prefix("*+").or_else(|| v.strip_suffix("+*"))?;
+            rest.parse().ok()
+        }
+    }
 }
 
 fn flag(args: &[String], name: &str) -> Option<u64> {

@@ -1,0 +1,12 @@
+(card "Vashta Nerada"
+  (oracle-id "9ae26054-caf4-47a3-b4bb-3dc14a634740")
+  (cost {2}{B})
+  (types creature)
+  (subtypes alien horror)
+  (pt 1 1)
+  ; Indestructible
+  (keyword indestructible)
+  ; Shadow (This creature can block or be blocked by only creatures with shadow.)
+  (keyword shadow)
+  ; Morbid — At the beginning of each end step, if a creature died this turn, put a +1/+1 counter on this creature.
+  (triggered (step-begins end) :if (> (this-turn (dies _ creature)) 0) (put-counters this +1/+1 1)))

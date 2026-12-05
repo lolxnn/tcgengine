@@ -1,0 +1,27 @@
+(card "Greymond, Avacyn's Stalwart"
+  (oracle-id "739a5220-50cd-4148-be58-1bbdeef2954e")
+  (cost {2}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 4)
+  ; As Greymond, Avacyn's Stalwart enters, choose two abilities from among first strike, vigilance, and lifelink.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you
+          :options ("first strike and vigilance" "first strike and lifelink"
+            "vigilance and lifelink"))
+        (remember k))))
+  ; Humans you control have each of the chosen abilities.
+  (static :if (or (= (chosen) 0) (= (chosen) 1))
+    (affect (permanents (and (subtype human) (controlled-by you)))
+      (add-ability (keyword first-strike))))
+  (static :if (or (= (chosen) 0) (= (chosen) 2))
+    (affect (permanents (and (subtype human) (controlled-by you)))
+      (add-ability (keyword vigilance))))
+  (static :if (or (= (chosen) 1) (= (chosen) 2))
+    (affect (permanents (and (subtype human) (controlled-by you))) (add-ability (keyword lifelink))))
+  ; As long as you control four or more Humans, Humans you control get +2/+2.
+  (static :if (>= (count (permanents (and (subtype human) (controlled-by you)))) 4)
+    (affect (permanents (and (subtype human) (controlled-by you))) (modify-pt 2 2))))

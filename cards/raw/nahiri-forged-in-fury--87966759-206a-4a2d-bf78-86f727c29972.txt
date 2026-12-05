@@ -1,0 +1,10 @@
+name: Nahiri, Forged in Fury
+oracle_id: 87966759-206a-4a2d-bf78-86f727c29972
+layout: normal
+mana_cost: {4}{R}{W}
+type_line: Legendary Creature — Kor Artificer
+power/toughness: 5/4
+oracle_text:
+  Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)
+  Whenever an equipped creature you control attacks, exile the top card of your library. You may play that card this turn. You may cast Equipment spells this way without paying their mana costs.
+keywords: Affinity

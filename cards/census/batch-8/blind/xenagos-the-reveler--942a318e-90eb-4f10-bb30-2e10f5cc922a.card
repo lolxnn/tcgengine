@@ -1,0 +1,19 @@
+(card "Xenagos, the Reveler"
+  (oracle-id "942a318e-90eb-4f10-bb30-2e10f5cc922a")
+  (cost {2}{R}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes xenagos)
+  (loyalty 3)
+  ; +1: Add X mana in any combination of {R} and/or {G}, where X is the number of creatures you control.
+  (loyalty-ability +1
+    (for-each _ (count (permanents (and creature (controlled-by you)))) (add-mana you (one-of R G))))
+  ; 0: Create a 2/2 red and green Satyr creature token with haste.
+  (loyalty-ability 0
+    (create-tokens 1
+      (token "Satyr" (types creature) (subtypes satyr) (colors red green) (pt 2 2) (keyword haste))))
+  ; −6: Exile the top seven cards of your library. You may put any number of creature and/or land cards from among them onto the battlefield.
+  (loyalty-ability -6
+    (as ex (exile (top-of-library you 7)))
+    (choose ps (objects exile (and (is ex) (or creature land))) :by you :up-to (count ex))
+    (move ps :to battlefield)))

@@ -1,0 +1,8 @@
+(card "Stitch in Time"
+  (oracle-id "59b2a90e-542f-4fb0-b290-ac79dc2892a4")
+  (cost {1}{U}{R})
+  (types sorcery)
+  ; Flip a coin. If you win the flip, take an extra turn after this one.
+  (spell
+    (as won (flip-coin you))
+    (if won (extra-turn you))))

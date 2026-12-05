@@ -1,0 +1,6 @@
+name: Gift of Estates
+oracle_id: 1bd70be6-752c-4ecb-a3e8-2bacec4b94fc
+source: Scryfall rulings API
+
+- 2005-08-01 (wotc): Gift of Estates does nothing if each of your opponents has the same number of lands or fewer as you.
+- 2005-08-01 (wotc): You can find nonbasic lands if they have the Plains land type, such as dual lands (Tundra, et al).

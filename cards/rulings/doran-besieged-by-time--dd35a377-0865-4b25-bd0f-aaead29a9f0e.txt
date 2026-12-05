@@ -1,0 +1,8 @@
+name: Doran, Besieged by Time
+oracle_id: dd35a377-0865-4b25-bd0f-aaead29a9f0e
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Doran's first ability applies only to generic mana in the total cost of creature spells you cast with toughness greater than their power.
+- 2025-11-17 (wotc): The value of X is calculated only once, as Doran's last ability resolves.
+- 2025-11-17 (wotc): To determine the total cost of a spell, start with the mana cost or alternative cost you're paying (such as a flashback cost), add any cost increases (such as kicker costs), then apply any cost reductions (such as that of this ability). The mana value of the spell is determined by only its mana cost, no matter what the total cost to cast that spell was.
+- 2025-11-17 (wotc): To find the difference between a creature's power and its toughness, subtract the smaller of those two numbers from the larger one. For example, the difference between the power and toughness of a 3/5 creature is 2. The difference between the power and toughness of a 5/3 creature is also 2.

@@ -1,0 +1,11 @@
+(card "Necrogen Communion"
+  (oracle-id "ff58459a-0015-4012-86c0-580da4e02676")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature you control
+  (enchant (and creature (controlled-by you)))
+  ; Enchanted creature has toxic 2. (Players dealt combat damage by it also get two poison counters.)
+  (static (affect (enchanted) (add-ability (keyword toxic 2))))
+  ; When enchanted creature dies, return that card to the battlefield under your control.
+  (triggered (dies d (and creature (is (enchanted)))) (move (new-object d) :to battlefield)))

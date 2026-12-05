@@ -1,0 +1,10 @@
+(card "Song of Creation"
+  (oracle-id "75b73eb2-dafd-43db-9e96-7e1995d9849f")
+  (cost {1}{G}{U}{R})
+  (types enchantment)
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1)))
+  ; Whenever you cast a spell, draw two cards.
+  (triggered (casts _ any :by you) (draw you 2))
+  ; At the beginning of your end step, discard your hand.
+  (triggered (step-begins end :of you) (discard (cards-in you hand))))

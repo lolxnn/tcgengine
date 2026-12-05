@@ -1,0 +1,8 @@
+name: Savage Order
+oracle_id: 8dd5b7d5-3d92-40e2-9572-bf70ae591bed
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature with power 4 or greater.
+  Search your library for a Dinosaur creature card, put it onto the battlefield, then shuffle. It gains indestructible until your next turn.

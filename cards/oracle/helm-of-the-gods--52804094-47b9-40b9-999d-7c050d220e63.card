@@ -1,0 +1,14 @@
+(card "Helm of the Gods"
+  (oracle-id "52804094-47b9-40b9-999d-7c050d220e63")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1 for each enchantment you control.
+  (static
+    (affect (enchanted)
+      (modify-pt (count (permanents (and enchantment (controlled-by you))))
+        (count (permanents (and enchantment (controlled-by you)))))))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

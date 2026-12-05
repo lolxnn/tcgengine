@@ -1,0 +1,12 @@
+(card "Wolfwillow Haven"
+  (oracle-id "7579f57d-c76e-4703-a030-34fb7160cb23")
+  (cost {1}{G})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant land
+  (enchant land)
+  ; Whenever enchanted land is tapped for mana, its controller adds an additional {G}.
+  (triggered (becomes-tapped l (is (enchanted)) :for-mana) (add-mana (controller-of l) {G}))
+  ; {4}{G}, Sacrifice this Aura: Create a 2/2 green Wolf creature token. Activate only during your turn.
+  (activated (cost {4}{G} (sacrifice _ (permanents (is this)))) :your-turn
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))))

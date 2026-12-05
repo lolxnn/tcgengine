@@ -1,0 +1,19 @@
+(card "Rampart Architect"
+  (oracle-id "b0edba6f-8f54-4dc4-b952-20b57a797d60")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elephant advisor)
+  (pt 3 4)
+  ; Whenever this creature enters or attacks, create a 1/3 white Wall creature token with defender.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Wall" (types creature) (subtypes wall) (colors white) (pt 1 3) (keyword defender))))
+  (triggered (attacks _ (is this))
+    (create-tokens 1
+      (token "Wall" (types creature) (subtypes wall) (colors white) (pt 1 3) (keyword defender))))
+  ; Whenever a creature you control with defender dies, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
+  (triggered (dies _ (and creature (controlled-by you) (has defender)))
+    (may :by you
+      (search c you library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

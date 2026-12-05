@@ -1,0 +1,16 @@
+(card "Traverse the Ulvenwald"
+  (oracle-id "c9dd2bf5-32e0-47f7-9a49-501c262d745b")
+  (cost {G})
+  (types sorcery)
+  ; Search your library for a basic land card, reveal it, put it into your hand, then shuffle.
+  ; Delirium — If there are four or more card types among cards in your graveyard, instead search your library for a creature or land card, reveal it, put it into your hand, then shuffle.
+  (spell
+    (if (>= (card-types-among (cards-in you graveyard)) 4)
+      (search c you library (or creature land) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you)
+      :else (search d you library (and land (supertype basic)) 1)
+      (reveal d)
+      (move d :to hand)
+      (shuffle you))))

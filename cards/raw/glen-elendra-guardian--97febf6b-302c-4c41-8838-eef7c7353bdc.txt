@@ -1,0 +1,12 @@
+name: Glen Elendra Guardian
+oracle_id: 97febf6b-302c-4c41-8838-eef7c7353bdc
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Flying
+  This creature enters with a -1/-1 counter on it.
+  {1}{U}, Remove a counter from this creature: Counter target noncreature spell. Its controller draws a card.
+keywords: Flying, Flash

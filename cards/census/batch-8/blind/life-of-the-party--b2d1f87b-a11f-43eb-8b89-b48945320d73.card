@@ -1,0 +1,18 @@
+(card "Life of the Party"
+  (oracle-id "b2d1f87b-a11f-43eb-8b89-b48945320d73")
+  (cost {3}{R})
+  (types creature)
+  (subtypes elemental)
+  (pt 0 1)
+  ; First strike, trample, haste
+  (keyword first-strike)
+  (keyword trample)
+  (keyword haste)
+  ; Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of creatures you control.
+  (triggered (attacks _ (is this))
+    (let n (count (permanents (and creature (controlled-by you)))))
+    (effect :end-of-turn (affect this (modify-pt n 0))))
+  ; When this creature enters, if it's not a token, each opponent creates a token that's a copy of it. The tokens are goaded for the rest of the game.
+  (triggered (enters _ (is this)) :if (not (holds this token))
+    (as tks (together (for-each p (opponents) (create-token-copy this :under p))))
+    (effect :forever (affect tks (goaded you)))))

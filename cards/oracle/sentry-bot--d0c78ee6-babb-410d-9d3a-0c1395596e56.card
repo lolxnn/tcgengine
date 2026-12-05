@@ -10,16 +10,10 @@
   ; (An attacker attacks you when its defending player is you and its attack target isn't a
   ; permanent, as Swat Away counts it.)
   (static :zone stack
-    (cost-reduction (is this)
-      (sum-over a (permanents (and creature attacking))
-        (* (- 1 (count (except you (defending-player a))))
-          (- 1 (count (permanents (is (attack-target a)))))))))
+    (cost-reduction (is this) (count (permanents (and creature (attacking you))))))
   ; When this creature enters, you get {E} for each creature attacking you.
   (triggered (enters _ (is this))
-    (put-counters you energy
-      (sum-over a (permanents (and creature attacking))
-        (* (- 1 (count (except you (defending-player a))))
-          (- 1 (count (permanents (is (attack-target a)))))))))
+    (put-counters you energy (count (permanents (and creature (attacking you))))))
   ; At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on each creature you control.
   (triggered (step-begins beginning-of-combat :of you)
     (as paid (pay (cost (pay-energy 3)) :by you :optional))

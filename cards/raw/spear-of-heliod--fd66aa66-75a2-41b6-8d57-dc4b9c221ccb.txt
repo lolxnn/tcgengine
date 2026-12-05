@@ -1,0 +1,8 @@
+name: Spear of Heliod
+oracle_id: fd66aa66-75a2-41b6-8d57-dc4b9c221ccb
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Enchantment Artifact
+oracle_text:
+  Creatures you control get +1/+1.
+  {1}{W}{W}, {T}: Destroy target creature that dealt damage to you this turn.

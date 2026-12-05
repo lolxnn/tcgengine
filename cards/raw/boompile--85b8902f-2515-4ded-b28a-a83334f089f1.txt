@@ -1,0 +1,7 @@
+name: Boompile
+oracle_id: 85b8902f-2515-4ded-b28a-a83334f089f1
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  {T}: Flip a coin. If you win the flip, destroy all nonland permanents.

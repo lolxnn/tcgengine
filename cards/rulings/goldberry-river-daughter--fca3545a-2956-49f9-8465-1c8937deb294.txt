@@ -1,0 +1,5 @@
+name: Goldberry, River-Daughter
+oracle_id: fca3545a-2956-49f9-8465-1c8937deb294
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): To move a counter from one permanent to another, the counter is removed from the first permanent and put on the second. Any abilities that care about a counter being removed from or put onto a permanent will apply.

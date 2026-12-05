@@ -1,0 +1,20 @@
+(card "Sword of the Paruns"
+  (oracle-id "cc33444e-da8c-4af5-b3ed-552e91b0e656")
+  (cost {4})
+  (types artifact)
+  (subtypes equipment)
+  ; As long as equipped creature is tapped, tapped creatures you control get +2/+0.
+  (static :if (holds (enchanted) tapped)
+    (affect (permanents (and creature tapped (controlled-by you))) (modify-pt 2 0)))
+  ; As long as equipped creature is untapped, untapped creatures you control get +0/+2.
+  (static :if (holds (enchanted) (not tapped))
+    (affect (permanents (and creature (not tapped) (controlled-by you))) (modify-pt 0 2)))
+  ; {3}: You may tap or untap equipped creature.
+  (activated (cost {3})
+    (if (holds (enchanted) tapped)
+      (may :by you (untap (enchanted)))
+      :else (may :by you (tap (enchanted)))))
+  ; Equip {3}
+  (activated (cost {3}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

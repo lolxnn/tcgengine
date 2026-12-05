@@ -1,0 +1,10 @@
+name: Arvad the Cursed
+oracle_id: d561dcff-0a19-46ac-9dee-f374c840d532
+layout: normal
+mana_cost: {3}{W}{B}
+type_line: Legendary Creature — Vampire Knight
+power/toughness: 3/3
+oracle_text:
+  Deathtouch, lifelink
+  Other legendary creatures you control get +2/+2.
+keywords: Lifelink, Deathtouch

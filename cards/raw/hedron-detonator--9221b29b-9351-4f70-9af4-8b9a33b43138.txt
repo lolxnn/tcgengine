@@ -1,0 +1,9 @@
+name: Hedron Detonator
+oracle_id: 9221b29b-9351-4f70-9af4-8b9a33b43138
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin Artificer
+power/toughness: 2/3
+oracle_text:
+  Whenever an artifact you control enters, this creature deals 1 damage to target opponent.
+  {T}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn.

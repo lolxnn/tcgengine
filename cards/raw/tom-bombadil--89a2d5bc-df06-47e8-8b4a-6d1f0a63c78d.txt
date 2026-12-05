@@ -1,0 +1,9 @@
+name: Tom Bombadil
+oracle_id: 89a2d5bc-df06-47e8-8b4a-6d1f0a63c78d
+layout: normal
+mana_cost: {W}{U}{B}{R}{G}
+type_line: Legendary Creature — God Bard
+power/toughness: 4/4
+oracle_text:
+  As long as there are four or more lore counters among Sagas you control, Tom Bombadil has hexproof and indestructible.
+  Whenever the final chapter ability of a Saga you control resolves, reveal cards from the top of your library until you reveal a Saga card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. This ability triggers only once each turn.

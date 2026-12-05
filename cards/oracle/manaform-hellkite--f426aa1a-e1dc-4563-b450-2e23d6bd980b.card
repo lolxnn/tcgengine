@@ -1,0 +1,21 @@
+(card "Manaform Hellkite"
+  (oracle-id "f426aa1a-e1dc-4563-b450-2e23d6bd980b")
+  (cost {2}{R}{R})
+  (types creature)
+  (subtypes dragon)
+  (pt 4 4)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast a noncreature spell, create an X/X red Dragon Illusion creature token with flying and haste, where X is the amount of mana spent to cast that spell. Exile that token at the beginning of the next end step.
+  (triggered (casts s (not creature) :by you)
+    (let n (mana-spent s))
+    (as t
+      (create-tokens 1
+        (token "Dragon Illusion"
+          (types creature)
+          (subtypes dragon illusion)
+          (colors red)
+          (keyword flying)
+          (keyword haste))
+        :pt (n n)))
+    (delayed (step-begins end) :once (exile t))))

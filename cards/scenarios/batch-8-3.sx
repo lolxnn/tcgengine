@@ -1,0 +1,517 @@
+; Census batch 8, scenarios 3. Written from the Oracle text, the rulings and the CR only.
+
+(test "Pilgrim's Eye: entering, I may fetch a basic land into my hand"
+  (player A (hand "Pilgrim's Eye")
+    (battlefield "Mountain" "Mountain" "Mountain")
+    (library "Forest" "Grizzly Bears"))
+  (player B)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Pilgrim's Eye" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Forest" 1)
+  (assert library A "Forest" 0)
+  (stop 1 end))
+
+(test "Pilgrim's Eye: a nonbasic card is not offered"
+  (player A (hand "Pilgrim's Eye")
+    (battlefield "Mountain" "Mountain" "Mountain")
+    (library "Grizzly Bears"))
+  (player B)
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A cast "Pilgrim's Eye" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Grizzly Bears" 0)
+  (stop 1 end))
+
+(test "Time of Need: finds a legendary creature card"
+  (player A (hand "Time of Need")
+    (battlefield "Forest" "Forest")
+    (library "Isamaru, Hound of Konda" "Grizzly Bears"))
+  (player B)
+  (choice A "Isamaru, Hound of Konda")
+  (action 1 precombat-main A cast "Time of Need" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Isamaru, Hound of Konda" 1)
+  (stop 1 end))
+
+(test "Time of Need: a nonlegendary creature is not offered"
+  (player A (hand "Time of Need")
+    (battlefield "Forest" "Forest")
+    (library "Isamaru, Hound of Konda" "Grizzly Bears"))
+  (player B)
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A cast "Time of Need" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Grizzly Bears" 0)
+  (stop 1 end))
+
+(test "Transit Mage: an artifact with mana value 4 is found"
+  (player A (hand "Transit Mage")
+    (battlefield "Island" "Island" "Island")
+    (library "Sword of the Paruns" "Short Bow"))
+  (player B)
+  (choice A "Sword of the Paruns")
+  (action 1 precombat-main A cast "Transit Mage" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Sword of the Paruns" 1)
+  (stop 1 end))
+
+(test "Transit Mage: an artifact with mana value 2 is not offered"
+  (player A (hand "Transit Mage")
+    (battlefield "Island" "Island" "Island")
+    (library "Sword of the Paruns" "Short Bow"))
+  (player B)
+  (choice A "Short Bow")
+  (action 1 precombat-main A cast "Transit Mage" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Short Bow" 0)
+  (stop 1 end))
+
+(test "Traverse the Ulvenwald: without delirium only a basic land is found"
+  (player A (hand "Traverse the Ulvenwald")
+    (battlefield "Forest")
+    (graveyard "Memnite" "Lightning Bolt")
+    (library "Grizzly Bears" "Forest"))
+  (player B)
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A cast "Traverse the Ulvenwald" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Grizzly Bears" 0)
+  (stop 1 end))
+
+(test "Traverse the Ulvenwald: with four card types in the graveyard a creature is found instead"
+  (player A (hand "Traverse the Ulvenwald")
+    (battlefield "Forest")
+    (graveyard "Memnite" "Lightning Bolt" "Forest" "Time of Need")
+    (library "Grizzly Bears" "Forest"))
+  (player B)
+  (choice A "Grizzly Bears")
+  (action 1 precombat-main A cast "Traverse the Ulvenwald" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Grizzly Bears" 1)
+  (assert hand A "Forest" 0)
+  (stop 1 end))
+
+(test
+  "Traverse the Ulvenwald: the spell does not count itself, three types plus itself is not delirium"
+  (player A (hand "Traverse the Ulvenwald")
+    (battlefield "Forest")
+    (graveyard "Memnite" "Lightning Bolt")
+    (library "Grizzly Bears" "Forest"))
+  (player B)
+  (choice A "Forest")
+  (action 1 precombat-main A cast "Traverse the Ulvenwald" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Forest" 1)
+  (stop 1 end))
+
+(test "Undergrowth Recon: at my upkeep a land card returns from my graveyard tapped"
+  (player A (battlefield "Undergrowth Recon") (graveyard "Forest" "Memnite"))
+  (player B)
+  (target A "Forest")
+  (check 1 upkeep A (assert permanents A "Forest" 0))
+  (check 1 precombat-main A (assert permanents A "Forest" 1))
+  (check 1 precombat-main A (assert tapped A "Forest" yes))
+  (check 1 precombat-main A (assert graveyard A "Memnite" 1))
+  (stop 1 end))
+
+(test "Undergrowth Recon: a land in an opponent's graveyard is not a target"
+  (player A (battlefield "Undergrowth Recon"))
+  (player B (graveyard "Forest"))
+  (check 1 precombat-main A (assert permanents A "Forest" 0))
+  (check 1 precombat-main A (assert graveyard B "Forest" 1))
+  (stop 1 end))
+
+(test "Sanctum of Fruitful Harvest: one Shrine makes one mana, paying for a green spell"
+  (player A (hand "Llanowar Elves" "Grizzly Bears") (battlefield "Sanctum of Fruitful Harvest"))
+  (player B)
+  (choice A 4)
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Llanowar Elves" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Llanowar Elves" 1)
+  (check 1 precombat-main A (assert hand A "Grizzly Bears" 1))
+  (stop 1 end))
+
+(test "Sanctum of Fruitful Harvest: two Shrines (itself included) make two mana of one color"
+  (player A (hand "Grizzly Bears")
+    (battlefield "Sanctum of Fruitful Harvest" "Sanctum of Stone Fangs"))
+  (player B)
+  (choice A 0 4)
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Shefet Dunes: its own ability can sacrifice itself to pay, giving +1/+1 until end of turn"
+  (player A
+    (battlefield "Shefet Dunes" "Plains" "Plains" "Plains" "Plains" "Grizzly Bears" "Memnite"))
+  (player B)
+  (action 1 precombat-main A activate "{2}{W}{W}, {T}, Sacrifice a Desert" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Shefet Dunes" 0)
+  (assert pt A "Grizzly Bears" 3 3)
+  (assert pt A "Memnite" 2 2)
+  (stop 1 end))
+
+(test "Shefet Dunes: tapping for white costs one life"
+  (player A (hand "Savannah Lions") (battlefield "Shefet Dunes"))
+  (player B)
+  (action 1 precombat-main A cast "Savannah Lions" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Savannah Lions" 1)
+  (assert life A 19)
+  (stop 1 end))
+
+(test "Short Bow: equipped creature gets +1/+1 and reach, and blocks a flier"
+  (player A (hand "Short Bow") (battlefield "Plains" "Plains" "Plains" "Grizzly Bears"))
+  (player B (battlefield "Storm Crow"))
+  (action 1 precombat-main A cast "Short Bow" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 end A (assert pt A "Grizzly Bears" 3 3))
+  (action 2 declare-attackers B attack "Storm Crow" A)
+  (action 2 declare-blockers A block "Grizzly Bears" "Storm Crow")
+  (assert graveyard B "Storm Crow" 1)
+  (assert life A 20)
+  (stop 2 end))
+
+(test "Short Bow: an equipped attacker has vigilance, it stays untapped"
+  (player A (battlefield "Short Bow" "Plains" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (assert life B 17)
+  (assert tapped A "Grizzly Bears" no)
+  (stop 1 end))
+
+(test
+  "Spider-Woman, Stunning Savior: opponents' creatures and artifacts enter tapped, other permanents do not"
+  (player A (battlefield "Spider-Woman, Stunning Savior"))
+  (player B (hand "Grizzly Bears" "Memnite" "Forest" "Pacifism")
+    (battlefield "Forest" "Forest" "Forest" "Plains"))
+  (action 2 precombat-main B cast "Grizzly Bears" ())
+  (action 2 precombat-main B wait)
+  (action 2 precombat-main B cast "Memnite" ())
+  (action 2 precombat-main B wait)
+  (action 2 precombat-main B land "Forest")
+  (assert tapped B "Grizzly Bears" yes)
+  (assert tapped B "Memnite" yes)
+  (stop 2 end))
+
+(test "Spider-Woman, Stunning Savior: my own creatures enter untapped"
+  (player A (hand "Grizzly Bears") (battlefield "Spider-Woman, Stunning Savior" "Forest" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Grizzly Bears" ())
+  (action 1 precombat-main A wait)
+  (assert tapped A "Grizzly Bears" no)
+  (stop 1 end))
+
+(test "Stella Lee, Wild Card: my second spell each turn exiles the top card and I may play it"
+  (player A (hand "Memnite" "Memnite")
+    (battlefield "Stella Lee, Wild Card")
+    (library "Forest" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (assert exile A "Island" 0)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A land "Island")
+  (assert permanents A "Island" 1)
+  (stop 1 end))
+
+(test "Stella Lee, Wild Card: the first spell alone exiles nothing"
+  (player A (hand "Memnite") (battlefield "Stella Lee, Wild Card") (library "Forest" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (assert exile A "Island" 0)
+  (assert library A "Island" 1)
+  (stop 1 end))
+
+(test "Stella Lee, Wild Card: after three spells I can tap to copy my Lightning Bolt"
+  (player A (hand "Memnite" "Memnite" "Lightning Bolt")
+    (battlefield "Stella Lee, Wild Card" "Mountain")
+    (library "Forest" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Memnite" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A activate "{T}: Copy target" ("Lightning Bolt"))
+  (action 1 precombat-main A wait)
+  (assert life B 14)
+  (stop 1 end))
+
+(test
+  "Stolen by the Fae: X is 2, a creature with mana value 2 returns to hand and I get two Faeries"
+  (player A (hand "Stolen by the Fae") (battlefield "Island" "Island" "Island" "Island"))
+  (player B (battlefield "Grizzly Bears" "Serra Angel"))
+  (choice A 2)
+  (action 1 precombat-main A cast "Stolen by the Fae" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert hand B "Grizzly Bears" 1)
+  (assert permanents B "Serra Angel" 1)
+  (assert permanents A "Faerie Token" 2)
+  (assert pt A "Faerie Token" 1 1)
+  (stop 1 end))
+
+(test "Stolen by the Fae: X is 0, the Faeries are zero and a token-less creature of value 0 returns"
+  (player A (hand "Stolen by the Fae") (battlefield "Island" "Island"))
+  (player B (battlefield "Memnite"))
+  (choice A 0)
+  (action 1 precombat-main A cast "Stolen by the Fae" ("Memnite"))
+  (action 1 precombat-main A wait)
+  (assert hand B "Memnite" 1)
+  (assert permanents A "Faerie Token" 0)
+  (stop 1 end))
+
+(test "Sultai Charm: mode one destroys a monocolored creature"
+  (player A (hand "Sultai Charm") (battlefield "Swamp" "Forest" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (choice A 1)
+  (action 1 precombat-main A cast "Sultai Charm" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+
+(test "Sultai Charm: mode two destroys an artifact"
+  (player A (hand "Sultai Charm") (battlefield "Swamp" "Forest" "Island"))
+  (player B (battlefield "Short Bow" "Memnite"))
+  (choice A 2)
+  (action 1 precombat-main A cast "Sultai Charm" ("Short Bow"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Short Bow" 1)
+  (assert permanents B "Memnite" 1)
+  (stop 1 end))
+
+(test "Sultai Charm: mode three draws two then discards one"
+  (player A (hand "Sultai Charm")
+    (battlefield "Swamp" "Forest" "Island")
+    (library "Plains" "Mountain" "Island"))
+  (player B)
+  (choice A 3)
+  (choice A "Mountain")
+  (action 1 precombat-main A cast "Sultai Charm" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 1)
+  (assert graveyard A "Mountain" 1)
+  (assert hand A "Island" 1)
+  (stop 1 end))
+
+(test
+  "Sword of the Paruns: an untapped equipped creature gives untapped creatures +0/+2; tapped, tapped ones get +2/+0"
+  (player A (battlefield "Sword of the Paruns" "Plains" "Plains" "Plains" "Grizzly Bears" "Memnite"))
+  (player B)
+  (action 1 precombat-main A activate "Equip" ("Grizzly Bears"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Grizzly Bears" 2 4))
+  (check 1 precombat-main A (assert pt A "Memnite" 1 3))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (check 1 declare-blockers A (assert pt A "Grizzly Bears" 4 2))
+  (check 1 declare-blockers A (assert pt A "Memnite" 1 1))
+  (assert life B 16)
+  (stop 1 end))
+
+(test "Thaumatic Compass // Spires of Orazca: with seven lands it transforms at my end step"
+  (player A
+    (battlefield "Thaumatic Compass" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (check 1 precombat-main A (assert permanents A "Thaumatic Compass" 1))
+  (stop 1 cleanup)
+  (assert permanents A "Spires of Orazca" 1))
+
+(test "Thaumatic Compass // Spires of Orazca: with six lands it does not transform"
+  (player A (battlefield "Thaumatic Compass" "Forest" "Forest" "Forest" "Forest" "Forest" "Forest"))
+  (player B)
+  (stop 1 cleanup)
+  (assert permanents A "Thaumatic Compass" 1)
+  (assert permanents A "Spires of Orazca" 0))
+
+(test "Thaumatic Compass // Spires of Orazca: three mana and tap fetches a basic land"
+  (player A (battlefield "Thaumatic Compass" "Mountain" "Mountain" "Mountain")
+    (library "Forest" "Grizzly Bears"))
+  (player B)
+  (choice A "Forest")
+  (action 1 precombat-main A activate "{3}, {T}" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Forest" 1)
+  (stop 1 end))
+
+(test
+  "The Arkenstone // Seek the Heart: the Adventure fetches a legendary creature then I cast the artifact from exile"
+  (player A (hand "The Arkenstone")
+    (battlefield "Plains" "Plains" "Plains" "Plains" "Plains")
+    (library "Isamaru, Hound of Konda" "Grizzly Bears"))
+  (player B)
+  (choice A "Isamaru, Hound of Konda")
+  (action 1 precombat-main A cast "Seek the Heart" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Isamaru, Hound of Konda" 1)
+  (check 2 upkeep A (assert exile A "The Arkenstone" 1))
+  (action 3 precombat-main A cast "The Arkenstone" ())
+  (action 3 precombat-main A wait)
+  (assert permanents A "The Arkenstone" 1)
+  (stop 3 end))
+
+(test "The Arkenstone // Seek the Heart: creatures I control get +1/+1 and I draw at my end step"
+  (player A (battlefield "The Arkenstone" "Grizzly Bears") (library "Forest" "Island"))
+  (player B (battlefield "Grizzly Bears"))
+  (assert pt A "Grizzly Bears" 3 3)
+  (assert pt B "Grizzly Bears" 2 2)
+  (stop 1 cleanup)
+  (assert hand A "Island" 1))
+
+(test "Ramirez DePietro, Pillager: entering, I lose 2 life and make two Treasures"
+  (player A (hand "Ramirez DePietro, Pillager") (battlefield "Island" "Island" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Ramirez DePietro, Pillager" ())
+  (action 1 precombat-main A wait)
+  (assert life A 18)
+  (assert permanents A "Treasure Token" 2)
+  (stop 1 end))
+
+(test
+  "Ramirez DePietro, Pillager: two Pirates dealing damage at once trigger it once, one card is exiled"
+  (player A (battlefield "Ramirez DePietro, Pillager" "Cloud Pirates"))
+  (player B (library "Island" "Forest" "Swamp"))
+  (action 1 declare-attackers A attack "Ramirez DePietro, Pillager" B)
+  (action 1 declare-attackers A attack "Cloud Pirates" B)
+  (assert life B 15)
+  (assert exile B "Swamp" 1)
+  (assert exile B "Forest" 0)
+  (assert library B "Forest" 1)
+  (stop 1 end))
+
+(test
+  "Ramirez DePietro, Pillager: a creature that is not a Pirate dealing damage does not trigger it"
+  (player A (battlefield "Ramirez DePietro, Pillager" "Grizzly Bears"))
+  (player B (library "Island" "Forest" "Swamp"))
+  (action 1 declare-attackers A attack "Grizzly Bears" B)
+  (assert life B 18)
+  (assert exile B "Swamp" 0)
+  (stop 1 end))
+
+(test
+  "Ramirez DePietro, Pillager: a nonland card exiled with it may be cast, a land may not be played"
+  (player A (battlefield "Ramirez DePietro, Pillager" "Mountain") (hand "Memnite"))
+  (player B (library "Island" "Lightning Bolt"))
+  (action 1 declare-attackers A attack "Ramirez DePietro, Pillager" B)
+  (action 1 postcombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 postcombat-main A wait)
+  (assert life B 13)
+  (stop 1 end))
+
+(test
+  "Ruin Grinder: when it dies, each player decides in turn order and those who choose discard and draw seven"
+  (player A (hand "Memnite")
+    (battlefield "Ruin Grinder")
+    (library "Island" "Island" "Island" "Island" "Island" "Island" "Island" "Island"))
+  (player B (hand "Doom Blade" "Swamp") (battlefield "Swamp" "Swamp"))
+  (player C (hand "Mountain"))
+  (choice B yes)
+  (choice C no)
+  (choice A yes)
+  (action 2 precombat-main B cast "Doom Blade" ("Ruin Grinder"))
+  (action 2 precombat-main B wait)
+  (assert graveyard A "Ruin Grinder" 1)
+  (assert graveyard A "Memnite" 1)
+  (assert hand A "Island" 7)
+  (assert graveyard B "Swamp" 1)
+  (assert hand B - 7)
+  (assert hand C "Mountain" 1)
+  (assert asked-order may B C A)
+  (stop 2 end))
+
+(test "Ruin Grinder: a player who declines keeps their hand"
+  (player A (hand "Memnite") (battlefield "Ruin Grinder"))
+  (player B (hand "Doom Blade" "Swamp") (battlefield "Swamp" "Swamp"))
+  (choice B no)
+  (choice A no)
+  (action 2 precombat-main B cast "Doom Blade" ("Ruin Grinder"))
+  (action 2 precombat-main B wait)
+  (assert hand A "Memnite" 1)
+  (assert hand B "Swamp" 1)
+  (stop 2 end))
+
+(test
+  "Nicol Bolas, God-Pharaoh: +2 exiles to the first nonland, which I may cast for free this turn"
+  (player A (battlefield "Nicol Bolas, God-Pharaoh"))
+  (player B (library "Lightning Bolt" "Forest" "Forest"))
+  (action 1 precombat-main A activate "+2:" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert exile B "Forest" 2)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 17)
+  (stop 1 end))
+
+(test "Nicol Bolas, God-Pharaoh: +2 leaves the card exiled if I don't cast it"
+  (player A (battlefield "Nicol Bolas, God-Pharaoh"))
+  (player B (library "Lightning Bolt" "Forest"))
+  (action 1 precombat-main A activate "+2:" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert exile B "Lightning Bolt" 1)
+  (assert life B 20)
+  (stop 2 upkeep)
+  (assert exile B "Lightning Bolt" 1))
+
+(test
+  "Nicol Bolas, God-Pharaoh: +1 makes each of two opponents exile two cards, one with one card exiles it"
+  (player A (battlefield "Nicol Bolas, God-Pharaoh"))
+  (player B (hand "Forest" "Island" "Swamp"))
+  (player C (hand "Mountain"))
+  (choice B "Forest" "Island")
+  (action 1 precombat-main A activate "+1:" ())
+  (action 1 precombat-main A wait)
+  (assert exile B "Forest" 1)
+  (assert exile B "Island" 1)
+  (assert hand B "Swamp" 1)
+  (assert exile C "Mountain" 1)
+  (assert hand C - 0)
+  (stop 1 end))
+
+(test "Nicol Bolas, God-Pharaoh: -4 deals 7 damage to a target opponent"
+  (player A (battlefield "Nicol Bolas, God-Pharaoh"))
+  (player B)
+  (action 1 precombat-main A activate "-4:" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 13)
+  (stop 1 end))
+
+(test "Xenagos, the Reveler: 0 creates a hasty Satyr that can attack the turn it arrives"
+  (player A (battlefield "Xenagos, the Reveler"))
+  (player B)
+  (action 1 precombat-main A activate "0:" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Satyr Token" B)
+  (assert life B 18)
+  (stop 1 end))
+
+(test "Xenagos, the Reveler: +1 adds one mana for each creature I control, counted on resolution"
+  (player A (hand "Lightning Bolt" "Lightning Bolt")
+    (battlefield "Xenagos, the Reveler" "Memnite" "Grizzly Bears"))
+  (player B)
+  (choice A 0 0)
+  (action 1 precombat-main A activate "+1:" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Lightning Bolt" ((player B)))
+  (action 1 precombat-main A wait)
+  (assert life B 14)
+  (stop 1 end))
+
+(test
+  "Stitch in Time: with no coin win scripted, I either take an extra turn or not, the spell leaves the stack"
+  (player A (hand "Stitch in Time") (battlefield "Island" "Island" "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Stitch in Time" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Stitch in Time" 1)
+  (stop 1 end))

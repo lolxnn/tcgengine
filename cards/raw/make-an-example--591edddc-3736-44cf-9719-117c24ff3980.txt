@@ -1,0 +1,7 @@
+name: Make an Example
+oracle_id: 591edddc-3736-44cf-9719-117c24ff3980
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  Each opponent separates the creatures they control into two piles. For each opponent, you choose one of their piles. Each opponent sacrifices the creatures in their chosen pile. (Piles can be empty.)

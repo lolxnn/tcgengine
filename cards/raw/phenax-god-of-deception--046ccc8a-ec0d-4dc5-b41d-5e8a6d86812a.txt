@@ -1,0 +1,11 @@
+name: Phenax, God of Deception
+oracle_id: 046ccc8a-ec0d-4dc5-b41d-5e8a6d86812a
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Enchantment Creature — God
+power/toughness: 4/7
+oracle_text:
+  Indestructible
+  As long as your devotion to blue and black is less than seven, Phenax isn't a creature.
+  Creatures you control have "{T}: Target player mills X cards, where X is this creature's toughness."
+keywords: Indestructible, Mill

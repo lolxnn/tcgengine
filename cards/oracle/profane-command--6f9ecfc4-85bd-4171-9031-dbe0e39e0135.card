@@ -1,0 +1,20 @@
+(card "Profane Command"
+  (oracle-id "6f9ecfc4-85bd-4171-9031-dbe0e39e0135")
+  (cost {X}{B}{B})
+  (types sorcery)
+  ; Choose two —
+  ; • Target player loses X life.
+  ; • Return target creature card with mana value X or less from your graveyard to the battlefield.
+  ; • Target creature gets -X/-X until end of turn.
+  ; • Up to X target creatures gain fear until end of turn. (They can't be blocked except by artifact creatures and/or black creatures.)
+  (spell
+    (choose-one :count 2 (mode (target p (players)) (lose-life p x))
+      (mode
+        (target c (cards-in you graveyard (and creature (mana-value <= x))))
+        (move c :to battlefield))
+      (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt (- 0 x) (- 0 x)))))
+      (mode
+        (target ts creature-permanent :up-to x)
+        (effect :end-of-turn (affect ts (add-ability (keyword fear))))))))

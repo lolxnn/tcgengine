@@ -1,0 +1,27 @@
+(card "Astor, Bearer of Blades"
+  (oracle-id "196962f0-6aff-4198-9e0c-eaf42aeaf147")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 4)
+  ; When Astor enters, look at the top seven cards of your library. You may reveal an Equipment or Vehicle card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+  (triggered (enters _ (is this))
+    (let top (top-of-library you 7))
+    (look-at you top)
+    (choose c (objects library (and (is top) (or (subtype equipment) (subtype vehicle))))
+      :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Equipment you control have equip {1}.
+  (static
+    (affect (permanents (and (subtype equipment) (controlled-by you)))
+      (add-ability (activated (cost {1}) :sorcery
+          (target t (permanents (and creature (controlled-by you))))
+          (attach this t)))))
+  ; Vehicles you control have crew 1.
+  (static
+    (affect (permanents (and (subtype vehicle) (controlled-by you))) (add-ability (keyword crew 1)))))

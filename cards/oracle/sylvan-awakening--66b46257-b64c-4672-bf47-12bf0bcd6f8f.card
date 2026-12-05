@@ -1,0 +1,14 @@
+(card "Sylvan Awakening"
+  (oracle-id "66b46257-b64c-4672-bf47-12bf0bcd6f8f")
+  (cost {2}{G})
+  (types sorcery)
+  ; Until your next turn, all lands you control become 2/2 Elemental creatures with reach, indestructible, and haste. They're still lands.
+  (spell
+    (effect :until-your-next-turn
+      (affect (permanents (and land (controlled-by you)))
+        (add-types creature)
+        (add-subtypes elemental)
+        (set-base-pt 2 2)
+        (add-ability (keyword reach))
+        (add-ability (keyword indestructible))
+        (add-ability (keyword haste))))))

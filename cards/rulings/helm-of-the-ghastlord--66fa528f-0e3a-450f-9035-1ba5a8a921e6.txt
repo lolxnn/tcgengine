@@ -1,0 +1,7 @@
+name: Helm of the Ghastlord
+oracle_id: 66fa528f-0e3a-450f-9035-1ba5a8a921e6
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If the enchanted creature is both of the listed colors, it will get both bonuses.
+- 2008-05-01 (wotc): The two abilities trigger when the enchanted creature deals damage to an opponent of the creature’s controller, not when it deals damage to an opponent of the Helm’s controller. They trigger from any damage, not just combat damage.
+- 2008-05-01 (wotc): With regards to the two triggered abilities that Helm of the Ghastlord grants to the enchanted creature, the point when damage is actually dealt is the only time it matters what color the creature is. If the creature is blue or black at that time, the appropriate ability or abilities will trigger. They’ll resolve even if the creature changes color or loses its Aura.

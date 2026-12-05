@@ -1,0 +1,10 @@
+(card "Corsair Captain"
+  (oracle-id "a7ec13c6-7ade-433a-b5a2-047854eef486")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 2)
+  ; When this creature enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters _ (is this)) (create-treasures 1))
+  ; Other Pirates you control get +1/+1.
+  (static (affect (permanents (and (subtype pirate) other (controlled-by you))) (modify-pt 1 1))))

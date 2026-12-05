@@ -1,0 +1,10 @@
+name: Stalking Vengeance
+oracle_id: 5f4ff27f-ebc1-4a86-8b0b-eeea470a25fb
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Avatar
+power/toughness: 5/5
+oracle_text:
+  Haste
+  Whenever another creature you control dies, it deals damage equal to its power to target player or planeswalker.
+keywords: Haste

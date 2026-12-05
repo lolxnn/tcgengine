@@ -1,0 +1,8 @@
+name: Saheeli, the Sun's Brilliance
+oracle_id: 5aa76c5d-8046-42ce-b61d-cc9b4806c11a
+layout: normal
+mana_cost: {U}{R}
+type_line: Legendary Creature — Human Artificer
+power/toughness: 2/2
+oracle_text:
+  {U}{R}, {T}: Create a token that's a copy of another target creature or artifact you control, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.

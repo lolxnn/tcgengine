@@ -1,0 +1,9 @@
+name: Underworld Connections
+oracle_id: 39c10798-9dfc-47a2-9da3-b4038509aebe
+layout: normal
+mana_cost: {1}{B}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant land
+  Enchanted land has "{T}, Pay 1 life: Draw a card."
+keywords: Enchant

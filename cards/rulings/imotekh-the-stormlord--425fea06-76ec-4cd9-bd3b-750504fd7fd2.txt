@@ -1,0 +1,5 @@
+name: Imotekh the Stormlord
+oracle_id: 425fea06-76ec-4cd9-bd3b-750504fd7fd2
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If multiple artifact cards leave your graveyard at the same time, the first ability triggers only once, and you will create only two tokens.

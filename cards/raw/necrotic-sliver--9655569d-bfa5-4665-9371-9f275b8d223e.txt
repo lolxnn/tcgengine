@@ -1,0 +1,8 @@
+name: Necrotic Sliver
+oracle_id: 9655569d-bfa5-4665-9371-9f275b8d223e
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  All Slivers have "{3}, Sacrifice this permanent: Destroy target permanent."

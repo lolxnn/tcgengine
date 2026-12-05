@@ -1,0 +1,9 @@
+name: Tromokratis
+oracle_id: 9aa2f27b-4c00-44c1-8bc4-014350f05b6d
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Legendary Creature — Kraken
+power/toughness: 8/8
+oracle_text:
+  Tromokratis has hexproof unless it's attacking or blocking.
+  Tromokratis can't be blocked unless all creatures defending player controls block it. (If any creature that player controls doesn't block this creature, it can't be blocked.)

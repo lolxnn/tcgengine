@@ -1,0 +1,6 @@
+name: Xolatoyac, the Smiling Flood
+oracle_id: 2c0fc559-857f-4239-97fa-379ced3dfc1f
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): The land retains any land types and abilities it already had. An Island has the ability "{T}: Add {U}."
+- 2023-11-10 (wotc): The land stays an Island until the flood counter is removed, even if Xolatoyac, the Smiling Flood leaves the battlefield.

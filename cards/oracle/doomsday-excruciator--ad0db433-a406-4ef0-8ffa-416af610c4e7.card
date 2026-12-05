@@ -1,0 +1,16 @@
+(card "Doomsday Excruciator"
+  (oracle-id "ad0db433-a406-4ef0-8ffa-416af610c4e7")
+  (cost {B}{B}{B}{B}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, if it was cast, each player exiles all but the bottom six cards of their library face down.
+  (triggered (enters _ (and (is this) (not token)) :from stack)
+    (together
+      (for-each p (players)
+        (let n (- (count (cards-in p library)) 6))
+        (if (> n 0) (move (top-of-library p n) :to exile :face-down :cause exile)))))
+  ; At the beginning of your upkeep, draw a card.
+  (triggered (step-begins upkeep :of you) (draw you 1)))

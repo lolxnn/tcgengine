@@ -1,0 +1,8 @@
+name: Withering Boon
+oracle_id: 6d87415b-0618-48e1-9510-320c4611ecda
+layout: normal
+mana_cost: {1}{B}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, pay 3 life.
+  Counter target creature spell.

@@ -1,0 +1,7 @@
+name: Griffin Aerie
+oracle_id: 7cab62dc-a256-4da8-a3ea-b3903ec37077
+layout: normal
+mana_cost: {1}{W}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your end step, if you gained 3 or more life this turn, create a 2/2 white Griffin creature token with flying.

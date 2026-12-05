@@ -1,0 +1,9 @@
+(card "Ranger's Path"
+  (oracle-id "259a023a-de55-4bab-9e24-01aebcf716eb")
+  (cost {3}{G})
+  (types sorcery)
+  ; Search your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (search c you library (subtype forest) 2)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

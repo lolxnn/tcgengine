@@ -3,6 +3,7 @@
   (cost {3}{B}{B})
   (types creature)
   (subtypes lhurgoyf)
+  (pt 0 4)
   ; Necrogoyf's power is equal to the number of creature cards in all graveyards.
   (static (affect this (cda-pt (count (objects graveyard creature)) 4)))
   ; At the beginning of each player's upkeep, that player discards a card.

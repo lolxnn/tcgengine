@@ -1,0 +1,24 @@
+(card "Reef Worm"
+  (oracle-id "e3ad5cbc-4245-4e1e-8204-509381fa0c1c")
+  (cost {3}{U})
+  (types creature)
+  (subtypes worm)
+  (pt 0 1)
+  ; When this creature dies, create a 3/3 blue Fish creature token with "When this token dies, create a 6/6 blue Whale creature token with 'When this token dies, create a 9/9 blue Kraken creature token.'"
+  (triggered (dies _ (is this))
+    (create-tokens 1
+      (token "Fish"
+        (types creature)
+        (subtypes fish)
+        (colors blue)
+        (pt 3 3)
+        (triggered (dies _ (is this))
+          (create-tokens 1
+            (token "Whale"
+              (types creature)
+              (subtypes whale)
+              (colors blue)
+              (pt 6 6)
+              (triggered (dies _ (is this))
+                (create-tokens 1
+                  (token "Kraken" (types creature) (subtypes kraken) (colors blue) (pt 9 9)))))))))))

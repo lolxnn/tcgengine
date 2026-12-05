@@ -1,0 +1,26 @@
+(card "Nicol Bolas, God-Pharaoh"
+  (oracle-id "cb33e07b-9599-4979-991f-df0c43ddac31")
+  (cost {4}{U}{B}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes bolas)
+  (loyalty 7)
+  ; +2: Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.
+  (loyalty-ability +2
+    (target p (opponents))
+    (as ex (exile (library-until p (not land))))
+    (effect :end-of-turn (affect (objects exile (and (is ex) (not land))) (may-play :free))))
+  ; +1: Each opponent exiles two cards from their hand.
+  (loyalty-ability +1
+    (together
+      (for-each p (opponents)
+        (choose c (cards-in p hand) :by p :count 2 :hidden)
+        (exile c))))
+  ; −4: Nicol Bolas deals 7 damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.
+  (loyalty-ability -4
+    (target t
+      (players-or (permanents (and (or creature planeswalker) (controlled-by (opponents))))
+        (opponents)))
+    (damage this 7 t))
+  ; −12: Exile each nonland permanent your opponents control.
+  (loyalty-ability -12 (exile (permanents (and (not land) (controlled-by (opponents)))))))

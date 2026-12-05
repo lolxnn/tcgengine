@@ -1,0 +1,6 @@
+name: Sanctum of Fruitful Harvest
+oracle_id: 132859dd-de66-45c6-8af4-ab5e202a17b0
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Each Shrine has an ability that counts the number of Shrines you control. These abilities include the Shrine they're printed on.
+- 2020-06-23 (wotc): Shrines count only enchantments with the subtype Shrine. Other cards with “shrine” in their name (such as Jungle Shrine, Luxa River Shrine, and Nantuko Shrine) don't count.

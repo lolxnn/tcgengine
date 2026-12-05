@@ -1,0 +1,9 @@
+name: Angelfire Ignition
+oracle_id: 29e1c6e3-d76e-4388-b4e9-f732fdec4338
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Sorcery
+oracle_text:
+  Put two +1/+1 counters on target creature. It gains vigilance, trample, lifelink, indestructible, and haste until end of turn.
+  Flashback {2}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

@@ -1,0 +1,14 @@
+(card "Go-Shintai of Life's Origin"
+  (oracle-id "6dbcd542-ddb0-434e-b8ee-3e31e1a8b051")
+  (cost {3}{G})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes shrine)
+  (pt 3 4)
+  ; {W}{U}{B}{R}{G}, {T}: Return target enchantment card from your graveyard to the battlefield.
+  (activated (cost {W}{U}{B}{R}{G} (tap))
+    (target t (cards-in you graveyard enchantment))
+    (move t :to battlefield))
+  ; Whenever Go-Shintai of Life's Origin or another nontoken Shrine you control enters, create a 1/1 colorless Shrine enchantment creature token.
+  (triggered (enters _ (or (is this) (and (subtype shrine) (not token) (controlled-by you))))
+    (create-tokens 1 (token "Shrine" (types enchantment creature) (subtypes shrine) (pt 1 1)))))

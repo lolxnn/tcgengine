@@ -1,0 +1,7 @@
+name: Filter Out
+oracle_id: 8c95d823-6bbd-4484-8f38-b1bb20403085
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Return all noncreature, nonland permanents to their owners' hands.

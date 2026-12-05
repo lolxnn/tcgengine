@@ -1,0 +1,9 @@
+(card "Conjurer's Bauble"
+  (oracle-id "4fd493b3-63f9-4633-8f88-8755e489da32")
+  (cost {1})
+  (types artifact)
+  ; {T}, Sacrifice this artifact: Put up to one target card from your graveyard on the bottom of your library. Draw a card.
+  (activated (cost (tap) (sacrifice _ (permanents (is this))))
+    (target t (cards-in you graveyard) :up-to 1)
+    (move t :to library :position bottom)
+    (draw you 1)))

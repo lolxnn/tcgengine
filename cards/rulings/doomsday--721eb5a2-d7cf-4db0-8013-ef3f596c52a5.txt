@@ -1,0 +1,6 @@
+name: Doomsday
+oracle_id: 721eb5a2-d7cf-4db0-8013-ef3f596c52a5
+source: Scryfall rulings API
+
+- 2018-03-16 (wotc): If your graveyard and library combined contain fewer than five cards, all of those cards will wind up in your library.
+- 2018-03-16 (wotc): If your graveyard and library combined contain five or more cards, you must choose five cards from among them. You can't choose to find fewer than that.

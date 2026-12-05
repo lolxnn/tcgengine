@@ -630,8 +630,21 @@ tokens and often hundreds of commands per card).
      a card in hand or exile has its owner as controller (108.4a); "you cast" is already the player.
    - "On top/bottom in any order": `(choose order SET :by P :count (count SET) :in-order)` then
      `(move order :to library :position top|bottom)` (401.4).
-   - A planeswalker has `(loyalty N)`, a `*/N` creature `(pt 0 N)` with its `cda-pt`: `batch-check` refuses
-     a printed field that doesn't match the raw file.
+   - A planeswalker has `(loyalty N)`; a star creature has its printed P/T with each star as 0 (`*/*` is
+     `(pt 0 0)`, `1+*/1+*` is `(pt 1 1)`) **and** its `cda-pt`: a creature that loses the ability is 0 plus the
+     rest (208.2a), never "no toughness". `tcg check` refuses a printed field that doesn't match the raw file.
+   - "Creatures attacking you / that player / your opponents": `(attacking P)`. Never rebuild it from
+     `defending-player` and `attack-target`: a creature whose planeswalker or battle left is attacking no one
+     (506.4c), and that sum counts it.
+   - "When you do" after a choice or payment is a reflexive trigger (603.12): `(if paid (reflexive …))`, never
+     the effect in the same resolution.
+   - "Create a copy … It gains haste" is an effect after the copy (`effect :forever`); only "except it has
+     haste" is a copy exception (707.9b, copiable).
+   - "Another target card from your graveyard" in a dies trigger: the card in the graveyard is a new object
+     (400.7): `(and other (not (is (new-object x))))`.
+   - "Descended" (700.11) counts permanent **cards** put into your graveyard: a `moves` pattern from the
+     battlefield judges the permanent, not the card (a land back face's sorcery card): blocked
+     (`prose/moved-card-as-it-became`).
    - "As many times as you choose": no loop form yet (`prose/repeat-until-condition`): blocked, not unrolled.
    - "The greatest number of creatures you control that have a creature type in common": no form ranges over
      creature types; the max over creatures of the count sharing a type with it **overcounts** (the ruling's

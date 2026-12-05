@@ -1,0 +1,14 @@
+(card "Glen Elendra Liege"
+  (oracle-id "946bba74-0951-408c-b06f-167739b10934")
+  (cost {1}{U/B}{U/B}{U/B})
+  (types creature)
+  (subtypes faerie knight)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Other blue creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (color blue) other (controlled-by you))) (modify-pt 1 1)))
+  ; Other black creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (color black) other (controlled-by you))) (modify-pt 1 1))))

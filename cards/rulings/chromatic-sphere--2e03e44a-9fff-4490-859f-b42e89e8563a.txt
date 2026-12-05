@@ -1,0 +1,5 @@
+name: Chromatic Sphere
+oracle_id: 2e03e44a-9fff-4490-859f-b42e89e8563a
+source: Scryfall rulings API
+
+- 2026-08-05 (wotc): Chromatic Sphere’s ability is not a mana ability. Players can respond to it, and it can’t be activated in the middle of paying for a cost. A recent update to rule 605.1a has made any abilities that move cards to or from libraries no longer mana abilities.

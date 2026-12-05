@@ -1,0 +1,5 @@
+name: Flamebraider
+oracle_id: c552bd73-ce75-40fd-9d80-9e90b6f45274
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): "Elemental sources" include any objects with the creature type Elemental. For example, you could spend the mana to activate the ability of an Elemental permanent you control or an Elemental card in your hand or graveyard.

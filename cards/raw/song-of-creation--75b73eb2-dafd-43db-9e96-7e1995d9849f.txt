@@ -1,0 +1,9 @@
+name: Song of Creation
+oracle_id: 75b73eb2-dafd-43db-9e96-7e1995d9849f
+layout: normal
+mana_cost: {1}{G}{U}{R}
+type_line: Enchantment
+oracle_text:
+  You may play an additional land on each of your turns.
+  Whenever you cast a spell, draw two cards.
+  At the beginning of your end step, discard your hand.

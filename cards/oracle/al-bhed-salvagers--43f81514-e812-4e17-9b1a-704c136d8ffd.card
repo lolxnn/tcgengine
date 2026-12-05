@@ -1,0 +1,11 @@
+(card "Al Bhed Salvagers"
+  (oracle-id "43f81514-e812-4e17-9b1a-704c136d8ffd")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human artificer warrior)
+  (pt 2 3)
+  ; Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.
+  (triggered (dies _ (or (is this) (and (or creature artifact) (controlled-by you))))
+    (target p (opponents))
+    (lose-life p 1)
+    (gain-life you 1)))

@@ -1,0 +1,15 @@
+(card "Geralf, Visionary Stitcher"
+  (oracle-id "0a0743b0-07c2-4e11-8b30-6b1b8156bdd0")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 4)
+  ; Zombies you control have flying.
+  (static
+    (affect (permanents (and (subtype zombie) (controlled-by you))) (add-ability (keyword flying))))
+  ; {U}, {T}, Sacrifice another nontoken creature: Create an X/X blue Zombie creature token, where X is the sacrificed creature's toughness.
+  (activated (cost {U} (tap)
+      (sacrifice s (permanents (and creature other (not token) (controlled-by you)))))
+    (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors blue))
+      :pt ((toughness s) (toughness s)))))

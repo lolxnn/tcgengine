@@ -1,0 +1,14 @@
+(card "Prize Pig"
+  (oracle-id "14f55fc9-ec19-4b4a-b3de-d75898c19edf")
+  (cost {1}{G})
+  (types creature)
+  (subtypes boar)
+  (pt 0 3)
+  ; Whenever you gain life, put that many ribbon counters on this creature. Then if there are three or more ribbon counters on this creature, remove those counters and untap it.
+  (triggered (gains-life you :amount n)
+    (put-counters this ribbon n)
+    (if (>= (counters this ribbon) 3)
+      (remove-counters this ribbon (counters this ribbon))
+      (untap this)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

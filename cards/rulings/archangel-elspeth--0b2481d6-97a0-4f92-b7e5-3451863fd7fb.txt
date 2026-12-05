@@ -1,0 +1,7 @@
+name: Archangel Elspeth
+oracle_id: 0b2481d6-97a0-4f92-b7e5-3451863fd7fb
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): For the last ability, if a card in your graveyard has {X} in its mana cost, X is 0.
+- 2023-04-14 (wotc): If the target of the second ability stops being a creature after the ability has resolved, it will also stop being an Angel until it becomes a creature again, if applicable.
+- 2023-04-14 (wotc): The second ability doesn’t have a duration. It lasts until the creature leaves the battlefield.

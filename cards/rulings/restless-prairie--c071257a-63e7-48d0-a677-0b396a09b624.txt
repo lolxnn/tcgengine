@@ -1,0 +1,6 @@
+name: Restless Prairie
+oracle_id: c071257a-63e7-48d0-a677-0b396a09b624
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If this becomes a creature because of an effect other than its own ability, its last ability will still trigger whenever it attacks.
+- 2023-11-10 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.

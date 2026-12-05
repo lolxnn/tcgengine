@@ -1,0 +1,10 @@
+(card "Rotting Regisaur"
+  (oracle-id "acdbaa99-18c9-4aa1-8797-69837ca7d8f5")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie dinosaur)
+  (pt 7 6)
+  ; At the beginning of your upkeep, discard a card.
+  (triggered (step-begins upkeep :of you)
+    (choose c (cards-in you hand) :by you)
+    (discard c)))

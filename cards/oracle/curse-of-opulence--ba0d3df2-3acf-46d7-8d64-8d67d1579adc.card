@@ -15,10 +15,7 @@
         (subtypes gold)
         (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G)))))
     (for-each q (opponents)
-      (if (> (sum-over a (permanents (and creature attacking (controlled-by q)))
-            (* (- 1 (count (except p (defending-player a))))
-              (- 1 (count (permanents (is (attack-target a)))))))
-          0)
+      (if (> (count (permanents (and creature (controlled-by q) (attacking p)))) 0)
         (create-tokens 1
           (token "Gold"
             (types artifact)

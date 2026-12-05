@@ -1,0 +1,13 @@
+(card "Hoard Hauler"
+  (oracle-id "2578e8e4-a93c-4904-9037-92a1529c2c67")
+  (cost {3}{R})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Whenever this Vehicle deals combat damage to a player, create a Treasure token for each artifact they control.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (create-treasures (count (permanents (and artifact (controlled-by p))))))
+  ; Crew 3
+  (keyword crew 3))

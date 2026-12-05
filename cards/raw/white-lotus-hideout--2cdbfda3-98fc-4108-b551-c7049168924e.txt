@@ -1,0 +1,9 @@
+name: White Lotus Hideout
+oracle_id: 2cdbfda3-98fc-4108-b551-c7049168924e
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a Lesson or Shrine spell.
+  {1}, {T}: Add one mana of any color.

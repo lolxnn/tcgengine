@@ -1,0 +1,5 @@
+name: Snarling Gorehound
+oracle_id: d2b1c5eb-06f0-4ec4-9446-791faac099a7
+source: Scryfall rulings API
+
+- 2024-02-02 (wotc): Snarling Gorehound's ability checks the power of a creature only at the moment it enters the battlefield. If it enters with counters, those counters are included. If that creature's power is 2 or less when it enters the battlefield but becomes greater than 2 after the ability triggers, you'll still surveil 1.

@@ -1,0 +1,24 @@
+(card "Gaius van Baelsar"
+  (oracle-id "86d2a45a-e452-4241-8ab4-28a2bb808ffa")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 3 2)
+  ; When Gaius van Baelsar enters, choose one —
+  ; • Each player sacrifices a creature token of their choice.
+  ; • Each player sacrifices a nontoken creature of their choice.
+  ; • Each player sacrifices an enchantment of their choice.
+  (triggered (enters _ (is this))
+    (choose-one (mode
+        (each-player p
+          (choose c (permanents (and creature token (controlled-by p))) :by p)
+          (sacrifice c)))
+      (mode
+        (each-player p
+          (choose c (permanents (and creature (not token) (controlled-by p))) :by p)
+          (sacrifice c)))
+      (mode
+        (each-player p
+          (choose c (permanents (and enchantment (controlled-by p))) :by p)
+          (sacrifice c))))))

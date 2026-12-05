@@ -1,0 +1,10 @@
+name: Restless Vents
+oracle_id: 696e7ddb-bdc7-40ee-bc5c-59e98f4a7401
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {B} or {R}.
+  {1}{B}{R}: Until end of turn, this land becomes a 2/3 black and red Insect creature with menace. It's still a land.
+  Whenever this land attacks, you may discard a card. If you do, draw a card.

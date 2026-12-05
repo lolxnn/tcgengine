@@ -1,0 +1,6 @@
+name: Braids, Conjurer Adept
+oracle_id: 359b8f2c-831e-47d0-9267-dae79cecb63a
+source: Scryfall rulings API
+
+- 2020-08-07 (wotc): Braids's effect doesn't count as playing a land if you put one onto the battlefield with it. You can still play a land for the turn during your main phase.
+- 2020-08-07 (wotc): If the permanent you put onto the battlefield has an ability that triggers at the beginning of your upkeep, it won't trigger during that upkeep.

@@ -1,0 +1,11 @@
+(card "Contest of Claws"
+  (oracle-id "e30d5114-40d7-4dc5-8067-9c5e9625e097")
+  (cost {1}{G})
+  (types sorcery)
+  ; Target creature you control deals damage equal to its power to another target creature. If excess damage was dealt this way, discover X, where X is that excess damage. (Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents creature) :other-than a)
+    (damage a (power a) b)
+    (let x (excess-damage b))
+    (if (> x 0) (discover x))))

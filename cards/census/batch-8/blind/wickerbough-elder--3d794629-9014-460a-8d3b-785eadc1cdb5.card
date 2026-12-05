@@ -1,0 +1,12 @@
+(card "Wickerbough Elder"
+  (oracle-id "3d794629-9014-460a-8d3b-785eadc1cdb5")
+  (cost {3}{G})
+  (types creature)
+  (subtypes treefolk shaman)
+  (pt 4 4)
+  ; This creature enters with a -1/-1 counter on it.
+  (static (replace (enters _ (is this)) (modify (with-counters -1/-1 1))))
+  ; {G}, Remove a -1/-1 counter from this creature: Destroy target artifact or enchantment.
+  (activated (cost {G} (remove-counters -1/-1 1))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

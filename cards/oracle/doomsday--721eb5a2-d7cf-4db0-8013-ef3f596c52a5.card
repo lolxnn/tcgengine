@@ -1,0 +1,14 @@
+(card "Doomsday"
+  (oracle-id "721eb5a2-d7cf-4db0-8013-ef3f596c52a5")
+  (cost {B}{B}{B})
+  (types sorcery)
+  ; Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.
+  (spell
+    (choose k (union (cards-in (can-search you) library) (cards-in you graveyard))
+      :by you :count 5 :hidden)
+    (together
+      (exile (cards-in you library (not (is k))))
+      (exile (cards-in you graveyard (not (is k)))))
+    (choose order k :by you :count (count k) :hidden :in-order)
+    (move order :to library :position top)
+    (lose-life you (/ (+ (life you) 1) 2))))

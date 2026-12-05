@@ -1,0 +1,10 @@
+name: Reverse the Polarity
+oracle_id: 4499d8cd-d090-4acc-a1d9-3d9d9b6ef768
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Counter all other spells.
+  • Switch each creature's power and toughness until end of turn.
+  • Creatures can't be blocked this turn.

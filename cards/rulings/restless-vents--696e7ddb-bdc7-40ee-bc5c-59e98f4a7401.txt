@@ -1,0 +1,6 @@
+name: Restless Vents
+oracle_id: 696e7ddb-bdc7-40ee-bc5c-59e98f4a7401
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): If this becomes a creature because of an effect other than its own ability, its last ability will still trigger whenever it attacks.
+- 2023-11-10 (wotc): If this becomes a creature but you haven't controlled it continuously since your most recent turn began, you won't be able to activate its mana ability or attack with it that turn.

@@ -1,0 +1,8 @@
+name: Dauntless Scrapbot
+oracle_id: b75ca527-4494-4957-b2e3-8c590df42e95
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Robot
+power/toughness: 3/1
+oracle_text:
+  When this creature enters, exile each opponent's graveyard. Create a Lander token. (It's an artifact with "{2}, {T}, Sacrifice this token: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.")

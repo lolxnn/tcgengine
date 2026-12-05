@@ -1,0 +1,11 @@
+(card "Dragonback Assault"
+  (oracle-id "413fb2db-f1a1-4d22-ac37-a52821d35ca2")
+  (cost {3}{G}{U}{R})
+  (types enchantment)
+  ; When this enchantment enters, it deals 3 damage to each creature and each planeswalker.
+  (triggered (enters _ (is this))
+    (together (for-each c (permanents (or creature planeswalker)) (damage this 3 c))))
+  ; Landfall — Whenever a land you control enters, create a 4/4 red Dragon creature token with flying.
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 4 4) (keyword flying)))))

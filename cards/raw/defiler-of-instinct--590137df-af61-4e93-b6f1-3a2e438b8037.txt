@@ -1,0 +1,11 @@
+name: Defiler of Instinct
+oracle_id: 590137df-af61-4e93-b6f1-3a2e438b8037
+layout: normal
+mana_cost: {2}{R}{R}
+type_line: Creature — Phyrexian Kavu
+power/toughness: 4/4
+oracle_text:
+  First strike
+  As an additional cost to cast red permanent spells, you may pay 2 life. Those spells cost {R} less to cast if you paid life this way. This effect reduces only the amount of red mana you pay.
+  Whenever you cast a red permanent spell, this creature deals 1 damage to any target.
+keywords: First strike

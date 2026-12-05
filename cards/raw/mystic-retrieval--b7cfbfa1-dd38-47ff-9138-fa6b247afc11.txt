@@ -1,0 +1,9 @@
+name: Mystic Retrieval
+oracle_id: b7cfbfa1-dd38-47ff-9138-fa6b247afc11
+layout: normal
+mana_cost: {3}{U}
+type_line: Sorcery
+oracle_text:
+  Return target instant or sorcery card from your graveyard to your hand.
+  Flashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

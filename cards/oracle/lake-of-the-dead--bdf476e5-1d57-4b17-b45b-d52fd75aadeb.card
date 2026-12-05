@@ -1,0 +1,15 @@
+(card "Lake of the Dead"
+  (oracle-id "bdf476e5-1d57-4b17-b45b-d52fd75aadeb")
+  (types land)
+  ; If this land would enter, sacrifice a Swamp instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+  (static
+    (replace (enters h (is this))
+      (instead
+        (choose s (permanents (and (subtype swamp) (controlled-by you))) :by you)
+        (as sac (sacrifice s))
+        (if (> (count sac) 0) (move h :to battlefield :under you) :else (move h :to graveyard)))))
+  ; {T}: Add {B}.
+  (activated (cost (tap)) (add-mana you {B}))
+  ; {T}, Sacrifice a Swamp: Add {B}{B}{B}{B}.
+  (activated (cost (tap) (sacrifice _ (permanents (and (subtype swamp) (controlled-by you)))))
+    (add-mana you {B}{B}{B}{B})))

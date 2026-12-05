@@ -1,0 +1,11 @@
+name: The Pride of Hull Clade
+oracle_id: bbd7b756-bbee-451e-9446-06019791cb36
+layout: normal
+mana_cost: {10}{G}
+type_line: Legendary Creature — Crocodile Elk Turtle
+power/toughness: 2/15
+oracle_text:
+  This spell costs {X} less to cast, where X is the total toughness of creatures you control.
+  Defender
+  {2}{U}{U}: Until end of turn, target creature you control gets +1/+0, gains "Whenever this creature deals combat damage to a player, draw cards equal to its toughness," and can attack as though it didn't have defender.
+keywords: Defender

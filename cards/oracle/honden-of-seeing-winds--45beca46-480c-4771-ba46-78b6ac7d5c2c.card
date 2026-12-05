@@ -1,0 +1,9 @@
+(card "Honden of Seeing Winds"
+  (oracle-id "45beca46-480c-4771-ba46-78b6ac7d5c2c")
+  (cost {4}{U})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; At the beginning of your upkeep, draw a card for each Shrine you control.
+  (triggered (step-begins upkeep :of you)
+    (draw you (count (permanents (and (subtype shrine) (controlled-by you)))))))

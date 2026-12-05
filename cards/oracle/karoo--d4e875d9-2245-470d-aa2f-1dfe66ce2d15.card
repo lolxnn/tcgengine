@@ -1,0 +1,11 @@
+(card "Karoo"
+  (oracle-id "d4e875d9-2245-470d-aa2f-1dfe66ce2d15")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters, sacrifice it unless you return an untapped Plains you control to its owner's hand.
+  (triggered (enters _ (is this))
+    (choose a (permanents (and (subtype plains) untapped (controlled-by you))) :by you :up-to 1)
+    (if (exists a) (move a :to hand) :else (sacrifice this)))
+  ; {T}: Add {C}{W}.
+  (activated (cost (tap)) (add-mana you {C}{W})))

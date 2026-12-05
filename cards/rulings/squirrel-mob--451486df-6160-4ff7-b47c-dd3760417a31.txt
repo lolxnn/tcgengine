@@ -1,0 +1,5 @@
+name: Squirrel Mob
+oracle_id: 451486df-6160-4ff7-b47c-dd3760417a31
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Because damage remains marked on a creature until the cleanup step or an effect removes that damage, nonlethal damage dealt to Squirrel Mob may become lethal if the number of other Squirrels on the battlefield decreases.

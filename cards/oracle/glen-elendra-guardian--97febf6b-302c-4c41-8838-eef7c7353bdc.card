@@ -1,0 +1,18 @@
+(card "Glen Elendra Guardian"
+  (oracle-id "97febf6b-302c-4c41-8838-eef7c7353bdc")
+  (cost {2}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 3 4)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with a -1/-1 counter on it.
+  (static (replace (enters _ (is this)) (modify (with-counters -1/-1 1))))
+  ; {1}{U}, Remove a counter from this creature: Counter target noncreature spell. Its controller draws a card.
+  (activated (cost {1}{U} (remove-counters-from (permanents (is this)) 1))
+    (target s (spells (not creature)))
+    (let o (controller-of s))
+    (counter s)
+    (draw o 1)))

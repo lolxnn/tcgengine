@@ -1,0 +1,11 @@
+name: Shardmage's Rescue
+oracle_id: 406247ee-2b86-4068-b5fa-65cdc83a82f4
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature you control
+  As long as this Aura entered this turn, enchanted creature has hexproof.
+  Enchanted creature gets +1/+1.
+keywords: Enchant, Flash

@@ -1,0 +1,7 @@
+name: Sylvan Awakening
+oracle_id: 66b46257-b64c-4672-bf47-12bf0bcd6f8f
+source: Scryfall rulings API
+
+- 2018-04-27 (wotc): Sylvan Awakening affects only lands you control at the time it resolves. Lands you begin to control before your next turn won’t become creatures.
+- 2018-04-27 (wotc): Sylvan Awakening doesn’t untap any of the lands that become creatures.
+- 2018-04-27 (wotc): The lands affected by Sylvan Awakening stop being creatures as your next untap step begins, before you untap your permanents. If this causes any state-based actions to become applicable, or if any abilities trigger, those are handled during your upkeep.

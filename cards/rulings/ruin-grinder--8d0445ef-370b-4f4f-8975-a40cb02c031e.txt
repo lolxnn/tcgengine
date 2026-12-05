@@ -1,0 +1,5 @@
+name: Ruin Grinder
+oracle_id: 8d0445ef-370b-4f4f-8975-a40cb02c031e
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): Players decide and announce in turn order, starting with the active player, whether or not they want to discard their hand. Then, all players who chose to do so discard their hands and draw seven cards. Players later in the turn order will know if players before them are discarding, but they don't get to see what those players will discard to help them decide whether to discard themselves.

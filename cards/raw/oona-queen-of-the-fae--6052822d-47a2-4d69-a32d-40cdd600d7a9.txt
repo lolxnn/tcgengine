@@ -1,0 +1,10 @@
+name: Oona, Queen of the Fae
+oracle_id: 6052822d-47a2-4d69-a32d-40cdd600d7a9
+layout: normal
+mana_cost: {3}{U/B}{U/B}{U/B}
+type_line: Legendary Creature — Faerie Wizard
+power/toughness: 5/5
+oracle_text:
+  Flying
+  {X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.
+keywords: Flying

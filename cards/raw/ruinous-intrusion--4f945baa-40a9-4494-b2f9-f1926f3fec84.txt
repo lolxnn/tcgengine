@@ -1,0 +1,7 @@
+name: Ruinous Intrusion
+oracle_id: 4f945baa-40a9-4494-b2f9-f1926f3fec84
+layout: normal
+mana_cost: {3}{G}
+type_line: Instant
+oracle_text:
+  Exile target artifact or enchantment. Put X +1/+1 counters on target creature you control, where X is the mana value of the permanent exiled this way.

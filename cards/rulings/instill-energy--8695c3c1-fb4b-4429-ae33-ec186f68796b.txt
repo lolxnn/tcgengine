@@ -1,0 +1,7 @@
+name: Instill Energy
+oracle_id: 8695c3c1-fb4b-4429-ae33-ec186f68796b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If attached to an opponent's creature, you can untap their creature during your turn.
+- 2004-10-04 (wotc): Instill Energy's untap ability will not untap the creature until it resolves. This means other spells and abilities can be used before it actually becomes untapped.
+- 2005-08-01 (wotc): Any Auras (or other effects) which are on the creature that would cause it to not be untapped (or have a cost to be untapped) during untap step do not in any way hinder or imply a cost to use this card's ability to untap once during the turn.

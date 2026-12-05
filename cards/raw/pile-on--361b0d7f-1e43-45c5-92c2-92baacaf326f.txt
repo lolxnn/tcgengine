@@ -1,0 +1,9 @@
+name: Pile On
+oracle_id: 361b0d7f-1e43-45c5-92c2-92baacaf326f
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  Destroy target creature or planeswalker. Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)
+keywords: Surveil, Convoke

@@ -1,0 +1,17 @@
+(card "Terra, Herald of Hope"
+  (oracle-id "25d40d28-1b46-4055-959a-45719040ed30")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard warrior)
+  (pt 3 3)
+  ; Trance — At the beginning of combat on your turn, mill two cards. Terra gains flying until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (mill you 2)
+    (effect :end-of-turn (affect this (add-ability (keyword flying)))))
+  ; Whenever Terra deals combat damage to a player, you may pay {2}. When you do, return target creature card with power 3 or less from your graveyard to the battlefield tapped.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (as paid (pay (cost {2}) :by you :optional))
+    (if paid
+      (reflexive (target t (cards-in you graveyard (and creature (power <= 3))))
+        (move t :to battlefield :tapped)))))

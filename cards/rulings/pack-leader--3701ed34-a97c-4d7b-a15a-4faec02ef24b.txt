@@ -1,0 +1,6 @@
+name: Pack Leader
+oracle_id: 3701ed34-a97c-4d7b-a15a-4faec02ef24b
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to a Dog you control may become lethal if Pack Leader leaves the battlefield during that turn.
+- 2020-06-23 (wotc): Once Pack Leader attacks, its effect prevents damage that would be dealt to Dogs you control even if Pack Leader leaves the battlefield.

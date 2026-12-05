@@ -1,0 +1,8 @@
+name: Rin and Seri, Inseparable
+oracle_id: 28c46eb7-bdfc-44b9-b7e9-b073260851f0
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): An ability that triggers when a player casts a spell resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2020-06-23 (wotc): If the chosen target is an illegal target by the time Rin and Seri's last ability tries to resolve, the ability won't resolve. You won't gain life.
+- 2020-06-23 (wotc): Rin and Seri's first two abilities don't trigger when you cast Rin and Seri.
+- 2020-06-23 (wotc): The amount of damage Rin and Seri's last ability deals is determined only as that ability resolves. If Rin and Seri is still on the battlefield, it'll count itself.

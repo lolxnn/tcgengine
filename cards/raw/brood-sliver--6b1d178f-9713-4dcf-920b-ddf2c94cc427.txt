@@ -1,0 +1,8 @@
+name: Brood Sliver
+oracle_id: 6b1d178f-9713-4dcf-920b-ddf2c94cc427
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Sliver
+power/toughness: 3/3
+oracle_text:
+  Whenever a Sliver deals combat damage to a player, its controller may create a 1/1 colorless Sliver creature token.

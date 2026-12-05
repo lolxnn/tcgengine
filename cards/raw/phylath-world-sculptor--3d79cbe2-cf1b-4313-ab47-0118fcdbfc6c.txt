@@ -1,0 +1,10 @@
+name: Phylath, World Sculptor
+oracle_id: 3d79cbe2-cf1b-4313-ab47-0118fcdbfc6c
+layout: normal
+mana_cost: {4}{R}{G}
+type_line: Legendary Creature — Elemental
+power/toughness: 5/5
+oracle_text:
+  When Phylath enters, create a 0/1 green Plant creature token for each basic land you control.
+  Landfall — Whenever a land you control enters, put four +1/+1 counters on target Plant you control.
+keywords: Landfall

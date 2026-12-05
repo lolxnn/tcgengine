@@ -1,0 +1,8 @@
+name: Anvil of Bogardan
+oracle_id: 9deb2a0b-f40c-4d13-8321-41dc41448d24
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  Players have no maximum hand size.
+  At the beginning of each player's draw step, that player draws an additional card, then discards a card.

@@ -1,0 +1,5 @@
+name: Fecundity
+oracle_id: ffa64ac6-fe55-48b8-b015-849982cd7ad8
+source: Scryfall rulings API
+
+- 2018-12-07 (wotc): In a multiplayer game, if a player loses the game, triggered abilities that player controls are removed from the stack and no more from that player can be added. This means that if a creature an opponent controls dies while you control Fecundity, and you lose the game before Fecundity’s triggered ability resolves (perhaps because you lost the game at the same time that the creature died), that player won’t draw a card.

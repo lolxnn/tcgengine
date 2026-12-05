@@ -1,0 +1,10 @@
+(card "Rhet-Tomb Mystic"
+  (oracle-id "e445825a-e70e-4796-99be-4a7c4080b8cc")
+  (cost {1}{U})
+  (types creature)
+  (subtypes zombie bird wizard)
+  (pt 2 1)
+  ; Flying
+  (keyword flying)
+  ; Each creature card in your hand has cycling {1}{U}. ({1}{U}, Discard that card: Draw a card.)
+  (static (affect (cards-in you hand creature) (add-ability (keyword cycling {1}{U})))))

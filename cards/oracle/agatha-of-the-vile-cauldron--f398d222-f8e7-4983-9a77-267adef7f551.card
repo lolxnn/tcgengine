@@ -1,0 +1,19 @@
+(card "Agatha of the Vile Cauldron"
+  (oracle-id "f398d222-f8e7-4983-9a77-267adef7f551")
+  (cost {R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warlock)
+  (pt 1 1)
+  ; Activated abilities of creatures you control cost {X} less to activate, where X is Agatha's power. This effect can't reduce the mana in that cost to less than one mana.
+  (static
+    (ability-cost-reduction (and creature (in-zone battlefield) (controlled-by you))
+      (power this)
+      :min-one))
+  ; {4}{R}{G}: Other creatures you control get +1/+1 and gain trample and haste until end of turn.
+  (activated (cost {4}{R}{G})
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you)))
+        (modify-pt 1 1)
+        (add-ability (keyword trample))
+        (add-ability (keyword haste))))))

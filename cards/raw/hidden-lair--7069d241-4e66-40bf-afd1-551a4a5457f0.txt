@@ -1,0 +1,8 @@
+name: Hidden Lair
+oracle_id: 7069d241-4e66-40bf-afd1-551a4a5457f0
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {U} or {B}. Activate only if this land entered this turn or if you control a basic land.

@@ -1,0 +1,12 @@
+(card "South Wind Avatar"
+  (oracle-id "003e5dc6-8b26-4a0a-a50b-5f0806a7bacd")
+  (cost {3}{B})
+  (types creature)
+  (subtypes snake spirit avatar)
+  (pt 3 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever another creature you control dies, you gain life equal to its toughness.
+  (triggered (dies x (and creature other (controlled-by you))) (gain-life you (toughness x)))
+  ; Whenever you gain life, each opponent loses 1 life.
+  (triggered (gains-life you) (together (for-each o (opponents) (lose-life o 1)))))

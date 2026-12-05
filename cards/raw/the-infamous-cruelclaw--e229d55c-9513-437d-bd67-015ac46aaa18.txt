@@ -1,0 +1,10 @@
+name: The Infamous Cruelclaw
+oracle_id: e229d55c-9513-437d-bd67-015ac46aaa18
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Legendary Creature — Weasel Mercenary
+power/toughness: 3/3
+oracle_text:
+  Menace
+  Whenever The Infamous Cruelclaw deals combat damage to a player, exile cards from the top of your library until you exile a nonland card. You may cast that card by discarding a card rather than paying its mana cost.
+keywords: Menace

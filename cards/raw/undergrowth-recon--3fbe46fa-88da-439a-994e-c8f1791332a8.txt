@@ -1,0 +1,7 @@
+name: Undergrowth Recon
+oracle_id: 3fbe46fa-88da-439a-994e-c8f1791332a8
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, return target land card from your graveyard to the battlefield tapped.

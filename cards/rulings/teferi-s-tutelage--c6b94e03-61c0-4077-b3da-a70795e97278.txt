@@ -1,0 +1,5 @@
+name: Teferi's Tutelage
+oracle_id: c6b94e03-61c0-4077-b3da-a70795e97278
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): You draw a card and discard a card all while the first ability is resolving. Nothing can happen between the two, and no player may choose to take actions. This means that the second ability is put onto the stack after you've finished resolving the first ability.

@@ -1,0 +1,8 @@
+name: Tend the Pests
+oracle_id: 9ffce1d5-e29c-4dab-8b97-6b32655785d4
+layout: normal
+mana_cost: {B}{G}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a creature.
+  Create X 1/1 black and green Pest creature tokens with "When this token dies, you gain 1 life," where X is the sacrificed creature's power.

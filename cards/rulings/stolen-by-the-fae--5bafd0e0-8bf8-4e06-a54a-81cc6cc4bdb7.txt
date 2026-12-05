@@ -1,0 +1,6 @@
+name: Stolen by the Fae
+oracle_id: 5bafd0e0-8bf8-4e06-a54a-81cc6cc4bdb7
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If a creature on the battlefield has {X} in its mana cost, X is considered to be 0.
+- 2019-10-04 (wotc): If the target creature is an illegal target by the time Stolen by the Fae tries to resolve, the spell won't resolve. You won't create any Faerie tokens.

@@ -1,0 +1,9 @@
+name: Dancing from Dark to Dawn
+oracle_id: 5ba482e9-fbb0-4d9f-a3a9-414892bcdfed
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Whenever you cast a creature spell, put X +1/+1 counters on target creature you control, where X is that spell's mana value.
+  Landfall — Whenever a land you control enters, create a 2/2 green Bear creature token.
+keywords: Landfall

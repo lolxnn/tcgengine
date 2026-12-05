@@ -1,0 +1,10 @@
+name: Wrexial, the Risen Deep
+oracle_id: fd36cc16-d3d9-4c9d-9d28-bbe7e5459d75
+layout: normal
+mana_cost: {3}{U}{U}{B}
+type_line: Legendary Creature — Kraken
+power/toughness: 5/8
+oracle_text:
+  Islandwalk, swampwalk (This creature can't be blocked as long as defending player controls an Island or a Swamp.)
+  Whenever Wrexial deals combat damage to a player, you may cast target instant or sorcery card from that player's graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.
+keywords: Landwalk, Swampwalk, Islandwalk

@@ -1,0 +1,16 @@
+(card "Angelfire Ignition"
+  (oracle-id "29e1c6e3-d76e-4388-b4e9-f732fdec4338")
+  (cost {1}{R}{W})
+  (types sorcery)
+  ; Put two +1/+1 counters on target creature. It gains vigilance, trample, lifelink, indestructible, and haste until end of turn.
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 2)
+    (effect :end-of-turn
+      (affect t (add-ability (keyword vigilance))
+        (add-ability (keyword trample))
+        (add-ability (keyword lifelink))
+        (add-ability (keyword indestructible))
+        (add-ability (keyword haste)))))
+  ; Flashback {2}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{R}{W}))

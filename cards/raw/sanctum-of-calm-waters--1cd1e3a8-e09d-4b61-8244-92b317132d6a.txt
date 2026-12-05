@@ -1,0 +1,7 @@
+name: Sanctum of Calm Waters
+oracle_id: 1cd1e3a8-e09d-4b61-8244-92b317132d6a
+layout: normal
+mana_cost: {3}{U}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  At the beginning of your first main phase, you may draw X cards, where X is the number of Shrines you control. If you do, discard a card.

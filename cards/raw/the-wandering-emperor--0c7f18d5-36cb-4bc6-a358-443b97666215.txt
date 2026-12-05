@@ -1,0 +1,13 @@
+name: The Wandering Emperor
+oracle_id: 0c7f18d5-36cb-4bc6-a358-443b97666215
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Legendary Planeswalker
+loyalty: 3
+oracle_text:
+  Flash
+  As long as The Wandering Emperor entered this turn, you may activate her loyalty abilities any time you could cast an instant.
+  +1: Put a +1/+1 counter on up to one target creature. It gains first strike until end of turn.
+  −1: Create a 2/2 white Samurai creature token with vigilance.
+  −2: Exile target tapped creature. You gain 2 life.
+keywords: Flash

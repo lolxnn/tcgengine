@@ -1,0 +1,7 @@
+name: Gideon's Sacrifice
+oracle_id: 1af63a5e-2bec-4f8d-a373-d9ce43a7d242
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).

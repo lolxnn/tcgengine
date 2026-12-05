@@ -1,0 +1,11 @@
+(card "Stalwart Shield-Bearers"
+  (oracle-id "55aafc25-76c5-4621-941b-754bd8f13e64")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; Other creatures you control with defender get +0/+2.
+  (static
+    (affect (permanents (and creature other (has defender) (controlled-by you))) (modify-pt 0 2))))

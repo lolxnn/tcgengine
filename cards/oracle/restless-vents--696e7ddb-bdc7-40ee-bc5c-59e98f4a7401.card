@@ -1,0 +1,19 @@
+(card "Restless Vents"
+  (oracle-id "696e7ddb-bdc7-40ee-bc5c-59e98f4a7401")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {B} or {R}.
+  (activated (cost (tap)) (add-mana you (one-of B R)))
+  ; {1}{B}{R}: Until end of turn, this land becomes a 2/3 black and red Insect creature with menace. It's still a land.
+  (activated (cost {1}{B}{R})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes insect)
+        (set-colors black red)
+        (set-base-pt 2 3)
+        (add-ability (keyword menace)))))
+  ; Whenever this land attacks, you may discard a card. If you do, draw a card.
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if paid (draw you 1))))

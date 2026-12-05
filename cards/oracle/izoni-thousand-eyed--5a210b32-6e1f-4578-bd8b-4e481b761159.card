@@ -1,0 +1,15 @@
+(card "Izoni, Thousand-Eyed"
+  (oracle-id "5a210b32-6e1f-4578-bd8b-4e481b761159")
+  (cost {2}{B}{B}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 3)
+  ; Undergrowth — When Izoni enters, create a 1/1 black and green Insect creature token for each creature card in your graveyard.
+  (triggered (enters _ (is this))
+    (create-tokens (count (cards-in you graveyard creature))
+      (token "Insect" (types creature) (subtypes insect) (colors black green) (pt 1 1))))
+  ; {B}{G}, Sacrifice another creature: You gain 1 life and draw a card.
+  (activated (cost {B}{G} (sacrifice _ (permanents (and creature other (controlled-by you)))))
+    (gain-life you 1)
+    (draw you 1)))

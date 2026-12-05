@@ -3,6 +3,7 @@
   (cost {1}{B})
   (types creature)
   (subtypes rat)
+  (pt 0 0)
   ; Pack Rat's power and toughness are each equal to the number of Rats you control.
   (static
     (affect this

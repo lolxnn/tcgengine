@@ -1,0 +1,11 @@
+(card "Whisperer of the Wilds"
+  (oracle-id "c1e456b6-5d2b-4c42-9464-54a8f9f8f3ba")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human shaman)
+  (pt 0 2)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; Ferocious — {T}: Add {G}{G}. Activate only if you control a creature with power 4 or greater.
+  (activated (cost (tap)) :if (exists (permanents (and creature (controlled-by you) (power >= 4))))
+    (add-mana you {G}{G})))

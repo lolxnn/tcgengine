@@ -1,0 +1,5 @@
+name: Valley Questcaller
+oracle_id: 81c509b2-3164-47e9-94b3-bdba0487d2f1
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If Valley Questcaller enters at the same time as one or more other Rabbits, Bats, Birds, and/or Mice you control, its first ability will trigger.

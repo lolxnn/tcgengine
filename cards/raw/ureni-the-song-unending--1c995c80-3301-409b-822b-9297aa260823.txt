@@ -1,0 +1,10 @@
+name: Ureni, the Song Unending
+oracle_id: 1c995c80-3301-409b-822b-9297aa260823
+layout: normal
+mana_cost: {5}{G}{U}{R}
+type_line: Legendary Creature — Spirit Dragon
+power/toughness: 10/10
+oracle_text:
+  Flying, protection from white and from black
+  When Ureni enters, it deals X damage divided as you choose among any number of target creatures and/or planeswalkers your opponents control, where X is the number of lands you control.
+keywords: Flying, Protection

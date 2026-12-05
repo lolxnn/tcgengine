@@ -1,0 +1,16 @@
+(card "Ayula, Queen Among Bears"
+  (oracle-id "a79d2fc8-467f-464d-9e73-2dae4b059628")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bear)
+  (pt 2 2)
+  ; Whenever another Bear you control enters, choose one —
+  ; • Put two +1/+1 counters on target Bear.
+  ; • Target Bear you control fights target creature you don't control.
+  (triggered (enters _ (and (subtype bear) other (controlled-by you)))
+    (choose-one (mode (target t (permanents (subtype bear))) (put-counters t +1/+1 2))
+      (mode
+        (target t (permanents (and (subtype bear) (controlled-by you))))
+        (target u (permanents (and creature (not (controlled-by you)))))
+        (fight t u)))))

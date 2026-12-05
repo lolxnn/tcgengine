@@ -1,0 +1,9 @@
+name: Tinybones, Trinket Thief
+oracle_id: 008eda1f-b913-4f04-8c29-5e87c270149e
+layout: normal
+mana_cost: {1}{B}
+type_line: Legendary Creature — Skeleton Rogue
+power/toughness: 1/2
+oracle_text:
+  At the beginning of each end step, if an opponent discarded a card this turn, you draw a card and you lose 1 life.
+  {4}{B}{B}: Each opponent with no cards in hand loses 10 life.

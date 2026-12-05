@@ -1,0 +1,5 @@
+name: Dina, Essence Brewer
+oracle_id: f61c1dc4-2f09-4b50-957f-ee656c659072
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): Use the power of the sacrificed creature as it last existed on the battlefield to determine the value of X.

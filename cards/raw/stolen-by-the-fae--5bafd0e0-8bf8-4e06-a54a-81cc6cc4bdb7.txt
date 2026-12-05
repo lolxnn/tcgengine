@@ -1,0 +1,7 @@
+name: Stolen by the Fae
+oracle_id: 5bafd0e0-8bf8-4e06-a54a-81cc6cc4bdb7
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Return target creature with mana value X to its owner's hand. You create X 1/1 blue Faerie creature tokens with flying.

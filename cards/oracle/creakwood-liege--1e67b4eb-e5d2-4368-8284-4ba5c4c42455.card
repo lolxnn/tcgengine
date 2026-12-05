@@ -1,0 +1,16 @@
+(card "Creakwood Liege"
+  (oracle-id "1e67b4eb-e5d2-4368-8284-4ba5c4c42455")
+  (cost {1}{B/G}{B/G}{B/G})
+  (types creature)
+  (subtypes horror)
+  (pt 2 2)
+  ; Other black creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (color black) other (controlled-by you))) (modify-pt 1 1)))
+  ; Other green creatures you control get +1/+1.
+  (static
+    (affect (permanents (and creature (color green) other (controlled-by you))) (modify-pt 1 1)))
+  ; At the beginning of your upkeep, you may create a 1/1 black and green Worm creature token.
+  (triggered (step-begins upkeep :of you)
+    (may :by you
+      (create-tokens 1 (token "Worm" (types creature) (subtypes worm) (colors black green) (pt 1 1))))))

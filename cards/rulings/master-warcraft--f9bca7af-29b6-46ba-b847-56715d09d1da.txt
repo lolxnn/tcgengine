@@ -1,0 +1,8 @@
+name: Master Warcraft
+oracle_id: f9bca7af-29b6-46ba-b847-56715d09d1da
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): You choose attackers and make blocking assignments regardless of whether it's your turn and regardless of whether the creatures are attacking you. Your choices must be legal within the normal rules for attacking and blocking.
+- 2006-01-01 (wotc): You can decide that a creature won't block.
+- 2008-04-01 (wotc): If the defending player controls a planeswalker, the person who cast Master Warcraft first chooses the complete group of creatures that are going to attack. Then, for each of those creatures, the active player chooses who or what it's going to attack.
+- 2013-09-20 (wotc): If a turn has multiple combat phases, this spell can only be cast before the beginning of the Declare Attackers Step of the first combat phase in that turn.

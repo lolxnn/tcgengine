@@ -1,0 +1,20 @@
+(card "Helm of the Ghastlord"
+  (oracle-id "66fa528f-0e3a-450f-9035-1ba5a8a921e6")
+  (cost {3}{U/B})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; As long as enchanted creature is blue, it gets +1/+1 and has "Whenever this creature deals damage to an opponent, draw a card."
+  (static :if (holds (enchanted) (color blue))
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (opponents)))
+          (draw you 1)))))
+  ; As long as enchanted creature is black, it gets +1/+1 and has "Whenever this creature deals damage to an opponent, that player discards a card."
+  (static :if (holds (enchanted) (color black))
+    (affect (enchanted)
+      (modify-pt 1 1)
+      (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (p (opponents)))
+          (choose d (cards-in p hand) :by p :hidden)
+          (discard d))))))

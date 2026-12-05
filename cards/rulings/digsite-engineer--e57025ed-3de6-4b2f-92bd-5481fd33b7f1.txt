@@ -1,0 +1,5 @@
+name: Digsite Engineer
+oracle_id: e57025ed-3de6-4b2f-92bd-5481fd33b7f1
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): The token gets created before the artifact spell that triggered its creation resolves. Fortunately, the token counts itself, so it's at least 1/1.

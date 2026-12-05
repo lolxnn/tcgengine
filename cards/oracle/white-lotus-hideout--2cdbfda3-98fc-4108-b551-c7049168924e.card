@@ -1,0 +1,10 @@
+(card "White Lotus Hideout"
+  (oracle-id "2cdbfda3-98fc-4108-b551-c7049168924e")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Lesson or Shrine spell.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell (or (subtype lesson) (subtype shrine)))))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G))))

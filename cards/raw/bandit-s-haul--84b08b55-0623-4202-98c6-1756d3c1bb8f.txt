@@ -1,0 +1,9 @@
+name: Bandit's Haul
+oracle_id: 84b08b55-0623-4202-98c6-1756d3c1bb8f
+layout: normal
+mana_cost: {3}
+type_line: Artifact
+oracle_text:
+  Whenever you commit a crime, put a loot counter on this artifact. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+  {T}: Add one mana of any color.
+  {2}, {T}, Remove two loot counters from this artifact: Draw a card.

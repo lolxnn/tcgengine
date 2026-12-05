@@ -1,0 +1,8 @@
+name: Al Bhed Salvagers
+oracle_id: 43f81514-e812-4e17-9b1a-704c136d8ffd
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Artificer Warrior
+power/toughness: 2/3
+oracle_text:
+  Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.

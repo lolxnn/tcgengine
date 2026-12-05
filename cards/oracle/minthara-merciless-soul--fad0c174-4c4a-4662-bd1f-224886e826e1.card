@@ -1,0 +1,18 @@
+(card "Minthara, Merciless Soul"
+  (oracle-id "fad0c174-4c4a-4662-bd1f-224886e826e1")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf cleric)
+  (pt 2 2)
+  ; Minthara has ward {X}, where X is the number of experience counters you have.
+  (static
+    (affect this
+      (add-ability (keyword ward (cost (mana-x (counters (controller-of this) experience)))))))
+  ; At the beginning of your end step, if a permanent you controlled left the battlefield this turn, you get an experience counter.
+  (triggered (step-begins end :of you)
+    :if (> (this-turn (moves _ (controlled-by you) :from battlefield)) 0)
+    (put-counters you experience 1))
+  ; Creatures you control get +1/+0 for each experience counter you have.
+  (static
+    (affect (permanents (and creature (controlled-by you))) (modify-pt (counters you experience) 0))))

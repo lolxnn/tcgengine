@@ -1,0 +1,5 @@
+name: Staggering Insight
+oracle_id: 09071f5f-c9cb-43a9-b41d-faf6caf3beff
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Multiple instances of lifelink on the same creature are redundant. On the other hand, multiple instances of the triggered ability trigger separately if a creature is enchanted by more than one Staggering Insight.

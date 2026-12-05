@@ -1,0 +1,19 @@
+(card "Temmet, Naktamun's Will"
+  (oracle-id "3dc43ffe-f6b0-4cdc-86b3-01c0f41df0ae")
+  (cost {2}{W}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 4 4)
+  ; Vigilance, menace
+  (keyword vigilance)
+  (keyword menace)
+  ; Whenever you attack, draw a card, then discard a card.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))))
+    (draw you 1)
+    (choose c (cards-in you hand) :by you)
+    (discard c))
+  ; Whenever you draw a card, Zombies you control get +1/+1 until end of turn.
+  (triggered (draws you)
+    (effect :end-of-turn
+      (affect (permanents (and (subtype zombie) (controlled-by you))) (modify-pt 1 1)))))

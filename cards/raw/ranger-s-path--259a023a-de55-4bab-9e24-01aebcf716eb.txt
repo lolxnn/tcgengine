@@ -1,0 +1,7 @@
+name: Ranger's Path
+oracle_id: 259a023a-de55-4bab-9e24-01aebcf716eb
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Search your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle.

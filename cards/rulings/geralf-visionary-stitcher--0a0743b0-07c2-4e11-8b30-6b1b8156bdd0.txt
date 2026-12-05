@@ -1,0 +1,5 @@
+name: Geralf, Visionary Stitcher
+oracle_id: 0a0743b0-07c2-4e11-8b30-6b1b8156bdd0
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If another permanent enters the battlefield under your control as a copy of Geralf, Visionary Stitcher, the legend rule requires you to put one of them in a graveyard before you can take any actions. You can't sacrifice the copy to pay the cost of the original Geralf's activated ability.

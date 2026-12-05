@@ -3,6 +3,7 @@
   (cost {1}{G})
   (types creature)
   (subtypes wurm)
+  (pt 0 0)
   ; Boneyard Wurm's power and toughness are each equal to the number of creature cards in your graveyard.
   (static
     (affect this

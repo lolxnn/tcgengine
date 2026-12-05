@@ -1,0 +1,11 @@
+name: Rampant Frogantua
+oracle_id: a08393b5-603b-41c4-aa03-2ae9c74884a7
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Frog
+power/toughness: 3/3
+oracle_text:
+  Trample
+  This creature gets +10/+10 for each player who has lost the game.
+  Whenever this creature deals combat damage to a player, you may mill that many cards. Put any number of land cards from among them onto the battlefield tapped.
+keywords: Trample, Mill

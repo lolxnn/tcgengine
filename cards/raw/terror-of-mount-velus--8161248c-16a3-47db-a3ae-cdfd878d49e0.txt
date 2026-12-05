@@ -1,0 +1,11 @@
+name: Terror of Mount Velus
+oracle_id: 8161248c-16a3-47db-a3ae-cdfd878d49e0
+layout: normal
+mana_cost: {5}{R}{R}
+type_line: Creature — Dragon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Double strike (This creature deals both first-strike and regular combat damage.)
+  When this creature enters, creatures you control gain double strike until end of turn.
+keywords: Flying, Double strike

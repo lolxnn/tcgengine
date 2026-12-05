@@ -1,0 +1,14 @@
+(card "Goblin Chainwhirler"
+  (oracle-id "0342b085-be20-475a-bc38-59b9cb6012e8")
+  (cost {R}{R}{R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 3 3)
+  ; First strike
+  (keyword first-strike)
+  ; When this creature enters, it deals 1 damage to each opponent and each creature and planeswalker they control.
+  (triggered (enters _ (is this))
+    (together
+      (for-each o (opponents) (damage this 1 o))
+      (for-each c (permanents (and (or creature planeswalker) (controlled-by (opponents))))
+        (damage this 1 c)))))

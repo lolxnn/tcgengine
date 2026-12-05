@@ -1,0 +1,7 @@
+name: Glamdring
+oracle_id: 52826984-44cb-48dc-a737-bb02983ffea8
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If the spell has {X} in its mana cost, you must choose 0 as the value of X.
+- 2023-06-16 (wotc): If you cast a spell "without paying its mana cost", you can't choose to cast it for any alternative costs. You can, however, pay additional costs, such as kicker costs. If the card has any mandatory additional costs, those must be paid to cast the spell.
+- 2023-06-16 (wotc): If you cast a spell using Glamdring's triggered ability, you do so as part of the resolution of the ability. You can't wait to cast the spell later in the turn. Timing permissions based on the card's type are ignored.

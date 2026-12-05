@@ -1,0 +1,9 @@
+name: Short Bow
+oracle_id: ce5f5ff9-13f7-41eb-ada0-7f73de42acef
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1 and has reach and vigilance.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

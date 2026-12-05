@@ -1,0 +1,8 @@
+name: Scrollshift
+oracle_id: 9f762b9f-7525-4ff8-bc1d-fbab66fd4013
+layout: normal
+mana_cost: {2}{W}
+type_line: Instant
+oracle_text:
+  Exile up to one target artifact, creature, or enchantment you control, then return it to the battlefield under its owner's control.
+  Draw a card.

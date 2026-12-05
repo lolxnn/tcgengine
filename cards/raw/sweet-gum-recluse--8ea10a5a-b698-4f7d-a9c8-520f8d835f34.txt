@@ -1,0 +1,12 @@
+name: Sweet-Gum Recluse
+oracle_id: 8ea10a5a-b698-4f7d-a9c8-520f8d835f34
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Spider
+power/toughness: 0/3
+oracle_text:
+  Flash
+  Cascade
+  Reach
+  When this creature enters, put three +1/+1 counters on each of any number of target creatures that entered this turn.
+keywords: Reach, Flash, Cascade

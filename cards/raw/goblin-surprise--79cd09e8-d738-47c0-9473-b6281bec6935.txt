@@ -1,0 +1,9 @@
+name: Goblin Surprise
+oracle_id: 79cd09e8-d738-47c0-9473-b6281bec6935
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Creatures you control get +2/+0 until end of turn.
+  • Create two 1/1 red Goblin creature tokens.

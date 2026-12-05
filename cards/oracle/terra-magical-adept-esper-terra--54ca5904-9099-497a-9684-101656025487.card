@@ -1,0 +1,42 @@
+(card "Terra, Magical Adept"
+  (oracle-id "54ca5904-9099-497a-9684-101656025487")
+  (cost {1}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard warrior)
+  (pt 4 2)
+  ; When Terra enters, mill five cards. Put up to one enchantment card milled this way into your hand.
+  (triggered (enters _ (is this))
+    (as milled (mill you 5))
+    (choose c (milled-cards milled enchantment) :by you :up-to 1)
+    (move c :to hand))
+  ; Trance — {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.
+  (activated (cost {4}{R}{G} (tap)) :sorcery
+    (as e (exile this))
+    (move e :to battlefield :transformed :under owner))
+  (back-face "Esper Terra"
+    (supertypes legendary)
+    (types enchantment creature)
+    (subtypes saga wizard)
+    (colors green red)
+    (pt 6 6)
+    ; (As this Saga enters and after your draw step, add a lore counter.)
+    ; I, II, III — Create a token that's a copy of target nonlegendary enchantment you control. It gains haste. If it's a Saga, put up to three lore counters on it. Sacrifice it at the beginning of your next end step.
+    (chapter 1 2 3
+      (target t (permanents (and enchantment (not (supertype legendary)) (controlled-by you))))
+      (as c (create-token-copy t))
+      (effect :forever (affect c (add-ability (keyword haste))))
+      (for-each m c
+        (if (holds m (subtype saga))
+          (choose-number k :by you :max 3)
+          (put-counters m lore k)))
+      (delayed (step-begins end :of you)
+        :once
+        (sacrifice (permanents (and (is c) (controlled-by you))))))
+    ; IV — Add {W}{W}, {U}{U}, {B}{B}, {R}{R}, and {G}{G}. Exile Esper Terra, then return it to the battlefield (front face up).
+    ; (Returned under the control of the player who puts it there, 110.2a, front face up, 712.11.)
+    (chapter 4 (add-mana you {W}{W}{U}{U}{B}{B}{R}{R}{G}{G})
+      (as e (exile this))
+      (move e :to battlefield :under you))
+    ; Flying
+    (keyword flying)))

@@ -9,7 +9,5 @@
   (static (affect (enchanted) (modify-pt 1 1) (goaded you)))
   ; Whenever enchanted creature attacks, each other creature that's attacking one of your opponents gets +1/+1 until end of turn.
   (triggered (attacks x (is (enchanted)))
-    (for-each y (permanents (and creature attacking (not (is x))))
-      (if (and (< (count (except (opponents) (defending-player y))) (count (opponents)))
-          (not (exists (permanents (and (or planeswalker battle) (is (attack-target y)))))))
-        (effect :end-of-turn (affect y (modify-pt 1 1)))))))
+    (for-each y (permanents (and creature (attacking (opponents)) (not (is x))))
+      (effect :end-of-turn (affect y (modify-pt 1 1))))))

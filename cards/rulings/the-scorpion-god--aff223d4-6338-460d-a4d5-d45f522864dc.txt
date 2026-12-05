@@ -1,0 +1,6 @@
+name: The Scorpion God
+oracle_id: aff223d4-6338-460d-a4d5-d45f522864dc
+source: Scryfall rulings API
+
+- 2017-07-14 (wotc): If a creature with a -1/-1 counter on it dies at the same time as The Scorpion God does, you'll draw a card. The same is true if The Scorpion God dies with a -1/-1 counter on it.
+- 2017-07-14 (wotc): You'll draw only one card when a creature with more than one -1/-1 counter on it dies.

@@ -1,0 +1,10 @@
+name: Snarling Gorehound
+oracle_id: d2b1c5eb-06f0-4ec4-9446-791faac099a7
+layout: normal
+mana_cost: {B}
+type_line: Creature — Dog
+power/toughness: 1/1
+oracle_text:
+  Menace
+  Whenever another creature you control with power 2 or less enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil, Menace

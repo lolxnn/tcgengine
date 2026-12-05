@@ -1,0 +1,12 @@
+(card "Savage Order"
+  (oracle-id "8dd5b7d5-3d92-40e2-9572-bf70ae591bed")
+  (cost {2}{G}{G})
+  (types sorcery)
+  ; As an additional cost to cast this spell, sacrifice a creature with power 4 or greater.
+  ; Search your library for a Dinosaur creature card, put it onto the battlefield, then shuffle. It gains indestructible until your next turn.
+  (spell
+    (additional-cost (cost (sacrifice _ (permanents (and creature (controlled-by you) (power >= 4))))))
+    (search c you library (and creature (subtype dinosaur)) 1)
+    (as m (move c :to battlefield))
+    (shuffle you)
+    (effect :until-your-next-turn (affect m (add-ability (keyword indestructible))))))

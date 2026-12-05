@@ -5,11 +5,7 @@
   ; This spell costs {2} less to cast if a creature is attacking you.
   ; (An attacker attacks you when its defending player is you and its attack target isn't a
   ; permanent, as Heroic Return counts it.)
-  (static :zone stack
-    :if (> (sum-over a (permanents (and creature attacking))
-        (* (- 1 (count (except you (defending-player a))))
-          (- 1 (count (permanents (is (attack-target a)))))))
-      0)
+  (static :zone stack :if (> (count (permanents (and creature (attacking you)))) 0)
     (cost-reduction (is this) 2))
   ; The owner of target spell or creature puts it on their choice of the top or bottom of their library.
   (spell

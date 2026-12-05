@@ -1,0 +1,14 @@
+(card "Valley Mightcaller"
+  (oracle-id "16e9c452-6288-4da8-813d-2eb6b7a538c3")
+  (cost {G})
+  (types creature)
+  (subtypes frog warrior)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; Whenever another Frog, Rabbit, Raccoon, or Squirrel you control enters, put a +1/+1 counter on this creature.
+  (triggered (enters _
+      (and (or (subtype frog) (subtype rabbit) (subtype raccoon) (subtype squirrel))
+        (controlled-by you)
+        other))
+    (put-counters this +1/+1 1)))

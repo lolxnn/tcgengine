@@ -1,0 +1,16 @@
+(card "Vampire Socialite"
+  (oracle-id "91a45e96-2a93-4c48-b472-11904d2b856d")
+  (cost {B}{R})
+  (types creature)
+  (subtypes vampire noble)
+  (pt 2 2)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, if an opponent lost life this turn, put a +1/+1 counter on each other Vampire you control.
+  (triggered (enters _ (is this)) :if (> (life-lost-this-turn (opponents)) 0)
+    (put-counters (permanents (and (subtype vampire) other (controlled-by you))) +1/+1 1))
+  ; As long as an opponent lost life this turn, each other Vampire you control enters with an additional +1/+1 counter on it.
+  (static
+    (replace (enters _ (and (subtype vampire) other (controlled-by you)))
+      :if (> (life-lost-this-turn (opponents)) 0)
+      (modify (with-counters +1/+1 1)))))

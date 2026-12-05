@@ -1,0 +1,22 @@
+(card "Zara, Renegade Recruiter"
+  (oracle-id "cd2720c2-522c-4fdc-9cef-9c5ce250fe7b")
+  (cost {3}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pirate)
+  (pt 4 3)
+  ; Flying
+  (keyword flying)
+  ; Whenever Zara attacks, look at defending player's hand. You may put a creature card from it onto the battlefield under your control tapped and attacking that player or a planeswalker they control. Return that creature to its owner's hand at the beginning of the next end step.
+  (triggered (attacks _ (is this))
+    (let dp (defending-player this))
+    (look-at you (cards-in dp hand))
+    (choose c (cards-in dp hand creature) :by you :up-to 1)
+    (if (exists c)
+      (choose w (permanents (and planeswalker (controlled-by dp))) :by you :up-to 1)
+      (if (exists w)
+        (for-each v w
+          (as m (move c :to battlefield :tapped :attacks v))
+          (delayed (step-begins end) :once (move m :to hand)))
+        :else (as m (move c :to battlefield :tapped :attacks dp))
+        (delayed (step-begins end) :once (move m :to hand))))))

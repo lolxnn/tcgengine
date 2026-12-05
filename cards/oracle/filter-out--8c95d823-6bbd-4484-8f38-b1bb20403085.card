@@ -1,0 +1,6 @@
+(card "Filter Out"
+  (oracle-id "8c95d823-6bbd-4484-8f38-b1bb20403085")
+  (cost {1}{U}{U})
+  (types instant)
+  ; Return all noncreature, nonland permanents to their owners' hands.
+  (spell (move (permanents (and (not creature) (not land))) :to hand)))

@@ -1,0 +1,5 @@
+name: Corsair Captain
+oracle_id: a7ec13c6-7ade-433a-b5a2-047854eef486
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Because damage remains marked on a creature until the damage is removed as the turn ends, nonlethal damage dealt to Pirates you control may become lethal if Corsair Captain leaves the battlefield during that turn.

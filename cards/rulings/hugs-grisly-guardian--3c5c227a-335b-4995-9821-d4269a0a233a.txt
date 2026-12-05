@@ -1,0 +1,7 @@
+name: Hugs, Grisly Guardian
+oracle_id: 3c5c227a-335b-4995-9821-d4269a0a233a
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): The effect of Hugs's last ability that allows you to play an additional land is cumulative with similar effects. For example, if you control Hugs as well as Exploration (an enchantment with "You may play an additional land on each of your turns."), you'll be able to play three lands during each of your turns.
+- 2024-07-26 (wotc): You may play the exiled cards even if Hugs is no longer on the battlefield or under your control.
+- 2024-07-26 (wotc): You pay all costs and follow all timing rules for cards played this way. For example, if one of the exiled cards is a land card, you may play it only during your main phase while the stack is empty.

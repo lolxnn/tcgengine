@@ -1,0 +1,16 @@
+(card "Dazzling Sphinx"
+  (oracle-id "00e8b4c9-3a79-4864-a730-c0081d397c5b")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever this creature deals combat damage to a player, that player exiles cards from the top of their library until they exile an instant or sorcery card. You may cast that card without paying its mana cost. Then that player puts the exiled cards that weren't cast this way on the bottom of their library in a random order.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (as ex (exile (library-until p (or instant sorcery))))
+    (for-each c (objects exile (and (is ex) (or instant sorcery)))
+      (may :by you (play-free c :as-spell (or instant sorcery))))
+    (let rest (objects exile (is ex)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

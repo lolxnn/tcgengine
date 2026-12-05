@@ -1,0 +1,18 @@
+name: The Everflowing Well // The Myriad Pools
+oracle_id: 1f57a9f1-6b95-4395-bdf0-c5289b786ab1
+layout: transform
+faces: 2
+face 1: The Everflowing Well
+  mana_cost: {2}{U}
+  type_line: Legendary Artifact
+  oracle_text:
+    When The Everflowing Well enters, mill two cards, then draw two cards.
+    Descend 8 — At the beginning of your upkeep, if there are eight or more permanent cards in your graveyard, transform The Everflowing Well.
+face 2: The Myriad Pools
+  mana_cost: 
+  type_line: Legendary Artifact Land
+  oracle_text:
+    (Transforms from The Everflowing Well.)
+    {T}: Add {U}.
+    Whenever you cast a permanent spell using mana produced by The Myriad Pools, up to one other target permanent you control becomes a copy of that spell until end of turn.
+keywords: Transform, Descend, Mill

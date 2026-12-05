@@ -1,0 +1,10 @@
+(card "Bandit's Haul"
+  (oracle-id "84b08b55-0623-4202-98c6-1756d3c1bb8f")
+  (cost {3})
+  (types artifact)
+  ; Whenever you commit a crime, put a loot counter on this artifact. This ability triggers only once each turn. (Targeting opponents, anything they control, and/or cards in their graveyards is a crime.)
+  (triggered (acts you :action commit-crime) :once-each-turn (put-counters this loot 1))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {2}, {T}, Remove two loot counters from this artifact: Draw a card.
+  (activated (cost {2} (tap) (remove-counters loot 2)) (draw you 1)))
