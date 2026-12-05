@@ -265,9 +265,9 @@ concern with `scripts/split-module.py` (a checked pure move).
 - **`src/lib.rs`** (582 lines): A play session for the simulator (`web/`): one human plays both players through the public protocol, following the rules like any host would.
   - types: `Pool`, `DeckList`, `Node`, `Session`
   - fns: `from_bundle`, `playable`, `find`, `parse_deck`, `deck_text`, `plural`, `fold_names`, `esc`, `oid`, `new`, `command`, `hash_json`, `game`, `digits`, `g_snapshot`, `cmd_view`, `bundle`
-- **`src/log.rs`** (620 lines): The game log: each event as a sentence, with its rule and the objects it concerns.
+- **`src/log.rs`** (652 lines): The game log: each event as a sentence, with its rule and the objects it concerns.
   - fns: `event_text`, `log_lines`, `recent`
-- **`src/play.rs`** (259 lines): A game in the session: starting one, answering, and the history tree (undo, redo, jumping to any earlier decision).
+- **`src/play.rs`** (273 lines): A game in the session: starting one, answering, and the history tree (undo, redo, jumping to any earlier decision).
   - fns: `random_deck`, `random_commander_deck`, `new_game`, `start`, `respond`, `apply`, `jump`, `undo`, `redo`, `path_json`, `tree_json`, `remember_names`
 - **`src/replay.rs`** (56 lines): Replay files: the deck lists, the seed and every answer; loading one reproduces the game exactly.
   - fns: `replay_text`, `load_replay`

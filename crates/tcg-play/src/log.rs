@@ -531,7 +531,10 @@ impl Session {
         // For each entry of `out` that is a cast, an activation or a trigger: its index, kind, name, seat.
         let mut played: Vec<(usize, &str, String, i64, Vec<String>)> = Vec::new();
         let seat = |o: &ObjectId| {
-            g.chars(*o).map(|c| c.controller).or_else(|| self.controllers.get(o).copied()).map_or(-1, |p| i64::from(p.0))
+            g.chars(*o)
+                .map(|c| c.controller)
+                .or_else(|| self.controllers.get(o).copied())
+                .map_or(-1, |p| i64::from(p.0))
         };
         // 601.2c: targets are chosen before the spell becomes cast; joined to it when it is.
         let mut chosen: BTreeMap<ObjectId, Vec<(String, String)>> = BTreeMap::new();
