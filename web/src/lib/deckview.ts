@@ -31,7 +31,7 @@ export function groupCards(cards: [string, number][], byName: Map<string, PoolCa
           ['5', '5+ mana', (e) => !isLand(e) && (e.card?.mv ?? 0) >= 5],
         ]
       : by === 'type'
-        ? TYPES.map((t): [string, string, (e: Entry) => boolean] => [t, `${t}s`, (e) => (e.card ? firstType(e.card) === t : t === 'Land' && isLand(e))])
+        ? TYPES.map((t): [string, string, (e: Entry) => boolean] => [t, t === 'Sorcery' ? 'Sorceries' : `${t}s`, (e) => (e.card ? firstType(e.card) === t : t === 'Land' && isLand(e))])
         : by === 'color'
           ? [
               ...'WUBRG'.split('').map((c): [string, string, (e: Entry) => boolean] => [c, COLOR_NAMES[c], (e) => !isLand(e) && e.card?.colors === c]),

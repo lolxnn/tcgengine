@@ -189,15 +189,23 @@
 {/if}
 
 <style>
-  /* The page scrolls as one; the editor's add bar sticks under the top. */
+  /* The page scrolls as one, in its own box the window's height (the body never scrolls: app.css, for
+     the game screen); the editor's add bar sticks under its top. */
   .page {
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
-    min-block-size: 100dvh;
-    padding: var(--sp-3) max(var(--sp-4), env(safe-area-inset-left), env(safe-area-inset-right)) max(var(--sp-5), env(safe-area-inset-bottom));
+    block-size: 100dvh;
+    overflow-y: auto;
+    /* No top padding: a sticky bar sticks at the padding's edge, and the deck would show above it. */
+    padding: 0 max(var(--sp-4), env(safe-area-inset-left), env(safe-area-inset-right)) max(var(--sp-5), env(safe-area-inset-bottom));
+    /* What it holds keeps its height (the box scrolls) rather than shrinking to fit. */
+    & > * {
+      flex-shrink: 0;
+    }
   }
   .top {
+    padding-block-start: var(--sp-3);
     display: flex;
     justify-content: space-between;
     align-items: center;

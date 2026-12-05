@@ -68,6 +68,7 @@
 
 <svelte:head><title>{m.decks_title()} · {m.app_name()}</title></svelte:head>
 
+<div class="scroll">
 <div class="page">
   <a class="back" href={resolve('/')}>‹ {m.app_name()}</a>
   <header>
@@ -125,6 +126,7 @@
     </section>
   {/if}
 </div>
+</div>
 
 {#if importing}
   <Dialog title={m.decks_import_title()} size="m" onclose={() => (importing = false)}>
@@ -142,7 +144,12 @@
 {/if}
 
 <style>
-  /* One column, as wide as a list reads well; it scrolls with the page. */
+  /* The page scrolls in its own box, the window's height (the body never scrolls: app.css, for the
+     game screen). Inside, one column as wide as a list reads well. */
+  .scroll {
+    block-size: 100dvh;
+    overflow-y: auto;
+  }
   .page {
     display: flex;
     flex-direction: column;
