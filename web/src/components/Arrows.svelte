@@ -56,6 +56,9 @@
       const out: string[] = [];
       if (s) {
         for (const o of s.stack) for (const t of o.targets) out.push(arrow(o.id, t, 't'));
+        // What just came and went (table/Played.svelte), to its targets still on the board, while it is
+        // shown (an arrow needs both ends on the page).
+        for (const p of game.played) for (const t of p.r.ids.slice(1)) out.push(arrow(`played${p.key}`, t, 't'));
         const blocked = new Set(s.battlefield.flatMap((o) => o.blocking));
         for (const o of s.battlefield) {
           for (const a of o.blocking) out.push(arrow(o.id, a, 'b'));

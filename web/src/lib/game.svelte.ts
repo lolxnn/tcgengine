@@ -6,6 +6,14 @@ import { chooseFor } from './ai';
 import { ghostIds } from './ghosts';
 import type { Debug, Inspect, Option, PathNode, PoolCard, Recent, Seat, State, TreeNode } from './types';
 
+/** A cast, an activation or a trigger shown after it left the stack (`game.played`). */
+export interface Played {
+  key: number;
+  /** When it came (performance.now()). */
+  at: number;
+  r: Recent;
+}
+
 const REWIND = /^(undo|redo|jump|before)\b/;
 
 export interface LifePoint {
@@ -73,6 +81,25 @@ class Game {
   pool = $state.raw<PoolCard[]>([]);
   /** What happened lately (shown in the middle of the board). */
   recent = $state.raw<Recent[]>([]);
+  /** Spells, abilities and triggers that came and went from the stack since the last answer, which the
+   * player never saw there (no one could respond, or no one was asked): each with when it came, shown
+   * for a moment in the stack's place (components/table/Played.svelte), as MTG Arena does. */
+  played = $state.raw<Played[]>([]);
+  #playedKey = 0;
+  #addPlayed(rs: Recent[], s: State): void {
+    const now = performance.now();
+    const fresh = rs
+      .filter((r) => r.kind && r.name)
+      // Still on the stack: the stack shows it. A trigger by its source's name (its id is the source's;
+      // on the stack it is "Name (ability)").
+      .filter((r) =>
+        r.kind === 'trigger'
+          ? !s.stack.some((o) => o.ability && (o.name === r.name || o.name?.startsWith(`${r.name} (`)))
+          : !s.stack.some((o) => o.id === r.ids[0]),
+      )
+      .map((r) => ({ key: ++this.#playedKey, at: now, r }));
+    if (fresh.length) this.played = [...this.played, ...fresh].slice(-12);
+  }
   error = $state('');
   /** Whether `error` is a notice rather than an error. */
   notice = $state(false);
@@ -352,7 +379,7 @@ class Game {
     }
     this.who = seats.map((x) => (watched ? 'computer' : x.who));
     this.showError('');
-    this.recent = [];
+    this.recent = this.played = [];
     this.aiIntent = '';
     this.#set(this.#viewed(r), true);
     this.onStart?.(watched ? 'watch' : 'new');
@@ -417,8 +444,11 @@ class Game {
     remote?.wrote();
     this.engineMs = performance.now() - t0;
     const v = this.#viewed(r);
-    if (rewind) this.recent = [];
-    else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
+    if (rewind) this.recent = this.played = [];
+    else if (r.recent?.length) {
+      this.recent = [...this.recent, ...r.recent].slice(-12);
+      this.#addPlayed(r.recent, v);
+    }
     if (r.steps?.length > 1 && !rewind) this.sweep = r.steps;
     this.#set(v);
     if (!remote) this.onAnswer?.();
@@ -434,10 +464,13 @@ class Game {
         this.remote?.wrote();
       }
     }
-    if (jumped) this.recent = [];
-    else if (r.recent?.length) this.recent = [...this.recent, ...r.recent].slice(-12);
     // The seat's view before the mark: its steps and combat damage (the blows) are since the mark.
     const v = this.#viewed(r);
+    if (jumped) this.recent = this.played = [];
+    else if (r.recent?.length) {
+      this.recent = [...this.recent, ...r.recent].slice(-12);
+      this.#addPlayed(r.recent, v);
+    }
     call('mark');
     this.#set(v, jumped);
   }
@@ -639,6 +672,7 @@ class Game {
       .filter((i) => i === 0 || i === nodes.length - 1 || !/^Pass( priority)?$/.test(nodes[i][4]));
     this.history = { nodes, steps, pos: steps.length - 1, live: p.current };
     this.recent = this.#historyRecent();
+    this.played = [];
     this.tick++;
   }
 
@@ -659,6 +693,7 @@ class Game {
     const r = call<State>(`jump ${h.nodes[h.steps[h.pos]][0]}`);
     if (isError(r)) return this.showError(r.error);
     this.recent = this.#historyRecent();
+    this.played = [];
     this.state = this.#viewed(r);
     this.tick++;
   }

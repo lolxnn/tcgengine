@@ -136,7 +136,17 @@ export type Chance =
 
 export interface Recent {
   text: string;
+  /** The objects involved: for a cast or an activation, the spell or ability first, then its targets
+   * ("pN": a player); for a trigger, its source. */
   ids: string[];
+  /** A cast, an activation or a trigger (shown after it has left the stack: components/table/Played.svelte). */
+  kind?: 'cast' | 'activate' | 'trigger';
+  /** Its card's name. */
+  name?: string;
+  /** Its controller's seat (-1: none). */
+  who?: number;
+  /** A cast's or an activation's targets by name, in the order of `ids` after the first. */
+  targets?: string[];
 }
 
 export interface LogLine {

@@ -309,6 +309,10 @@
   "stack_by": "{player} · targets {targets}",
   "stack_by_untargeted": "{player}",
   "stack_next": "Answering next: {order}",
+  "played_title": "Just played",
+  "played_cast": "{player} cast it",
+  "played_activated": "{player} activated it",
+  "played_triggered": "It triggered",
   "sheet_tab_log": "Log",
   "sheet_tab_menu": "Menu",
 

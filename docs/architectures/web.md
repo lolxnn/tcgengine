@@ -527,6 +527,15 @@ The game screen on a wide window is `components/table/`: the whole window is the
   them on a narrow board; "The table's regions"), never over a card; the top large (what resolves
   first), the rest listed under it, each with its controller and targets, then the order priority goes
   round (117.3d).
+- **Played** (`table/Played.svelte`, 2026-12-05): what came and went from the stack without the player
+  seeing it there (nobody could respond, or they weren't asked: an opponent's Murder on their creature)
+  is shown for a moment in the stack's place, as MTG Arena does: the card, who cast or activated it (or
+  that it triggered), its targets as small cards (a destroyed target is gone from the board; one still
+  there gets its arrow), then it fades (2.6 s, 0.8 s more for each after the first from one answer; held
+  under the pointer; slower at a slower animation speed). From the engine's recent events
+  (`log.rs` `recent`: `kind`, `name`, `who`, `targets`), kept as `game.played`; one still on the stack
+  isn't repeated. An activated ability is named after its source (`play.rs` `apply`), never after the
+  card that defines a keyword's ability ("keyword typecycling").
 - **The ask bar** (`AskBar`), right of the hand: the question, its hint, then the answers, the main one on
   Space, and auto-pass to the end of the turn (or holding Space) or to your next turn; auto-pass stops
   for anything on the stack and any decision but priority. Its logic (`lib/ask.svelte.ts`) is shared

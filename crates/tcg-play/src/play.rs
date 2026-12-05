@@ -146,14 +146,28 @@ impl Session {
 
     /// Apply one answer to the game (no bookkeeping beyond the replay path and names).
     pub(super) fn apply(&mut self, i: u32) -> Result<(), String> {
-        let g = self.game.as_mut().ok_or("no game")?;
+        let g = self.game.as_ref().ok_or("no game")?;
         let Some(p) = g.pending().cloned() else { return Err("the game is over".into()) };
         let mut legal = Vec::new();
         g.legal(&mut legal);
         let r = legal.get(i as usize).cloned().ok_or("no such response")?;
+        // An activation: the ability it puts on the stack is named after its source (113.7a), read
+        // before the answer (a cycled card leaves). Its own name would be its definition's, and a
+        // keyword's activated ability is defined on a card of its own ("keyword typecycling": db.rs).
+        let source = match &r {
+            Response::Activate { source, .. } => Some(self.name_now(g, *source)),
+            _ => None,
+        };
+        let before: std::collections::BTreeSet<_> = g.view(Audience::Omniscient).stack.iter().map(|o| o.id).collect();
+        let g = self.game.as_mut().ok_or("no game")?;
         g.respond(p.id, r).map_err(|e| format!("{e:?}"))?;
         self.answers.push(i);
         self.remember_names();
+        if let (Some(name), Some(g)) = (source, &self.game) {
+            for o in g.view(Audience::Omniscient).stack.iter().filter(|o| o.ability && !before.contains(&o.id)) {
+                self.names.insert(o.id, format!("{name} (ability)"));
+            }
+        }
         Ok(())
     }
 

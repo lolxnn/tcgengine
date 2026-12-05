@@ -523,9 +523,16 @@ impl Session {
             .collect()
     }
 
-    /// The notable public actions since the mark, newest last: text and the objects involved.
+    /// The notable public actions since the mark, newest last: text and the objects involved. A cast,
+    /// an activation or a trigger also says so (`kind`), with its card's name and its controller's seat
+    /// (`who`, -1 if none), so the page can show it after it has left the stack (web.md §6.3, "Played").
     pub(super) fn recent(&self, g: &Game, events: &[Event]) -> Vec<String> {
         let mut out: Vec<(String, Vec<String>)> = Vec::new();
+        // For each entry of `out` that is a cast, an activation or a trigger: its index, kind, name, seat.
+        let mut played: Vec<(usize, &str, String, i64, Vec<String>)> = Vec::new();
+        let seat = |o: &ObjectId| {
+            g.chars(*o).map(|c| c.controller).or_else(|| self.controllers.get(o).copied()).map_or(-1, |p| i64::from(p.0))
+        };
         // 601.2c: targets are chosen before the spell becomes cast; joined to it when it is.
         let mut chosen: BTreeMap<ObjectId, Vec<(String, String)>> = BTreeMap::new();
         let with_targets = |text: String, ids: Vec<String>, t: Option<Vec<(String, String)>>| {
@@ -546,6 +553,14 @@ impl Session {
         };
         for e in events.iter().skip(self.mark.min(events.len())) {
             let n = |o: &ObjectId| self.name(*o);
+            // A cast's or an activation's targets by name, in the order of its ids (they may be gone
+            // from the board by the time it is shown).
+            let target_names: Vec<String> = match e {
+                Event::Cast { spell: o } | Event::Activated { ability: o } => {
+                    chosen.get(o).map(|t| t.iter().map(|x| x.0.clone()).collect()).unwrap_or_default()
+                }
+                _ => Vec::new(),
+            };
             let entry = match e {
                 Event::Cast { spell } => Some(with_targets(
                     format!("{}casts {}", who(spell), n(spell)),
@@ -601,18 +616,35 @@ impl Session {
                 _ => None,
             };
             if let Some(x) = entry {
+                let kind = match e {
+                    Event::Cast { spell } => Some(("cast", spell)),
+                    Event::Activated { ability } => Some(("activate", ability)),
+                    Event::AbilityTriggered { source, .. } => Some(("trigger", source)),
+                    _ => None,
+                };
+                if let Some((k, o)) = kind {
+                    // By its card's name (an ability's is "Name (ability)": the page shows the card).
+                    played.push((out.len(), k, n(o).trim_end_matches(" (ability)").to_string(), seat(o), target_names));
+                }
                 out.push(x);
             }
         }
-        let start = out.len().saturating_sub(5);
-        out[start..]
-            .iter()
-            .map(|(t, ids)| {
-                format!(
-                    "{{\"text\":{},\"ids\":[{}]}}",
-                    esc(t),
-                    ids.iter().map(|i| esc(i)).collect::<Vec<_>>().join(",")
-                )
+        // As many as the page keeps (game.svelte.ts: 12), so none of a busy turn's casts is dropped.
+        let start = out.len().saturating_sub(12);
+        out.iter()
+            .enumerate()
+            .skip(start)
+            .map(|(i, (t, ids))| {
+                let ids = ids.iter().map(|i| esc(i)).collect::<Vec<_>>().join(",");
+                match played.iter().find(|p| p.0 == i) {
+                    Some((_, k, name, who, targets)) => format!(
+                        "{{\"text\":{},\"ids\":[{ids}],\"kind\":\"{k}\",\"name\":{},\"who\":{who},\"targets\":[{}]}}",
+                        esc(t),
+                        esc(name),
+                        targets.iter().map(|x| esc(x)).collect::<Vec<_>>().join(",")
+                    ),
+                    None => format!("{{\"text\":{},\"ids\":[{ids}]}}", esc(t)),
+                }
             })
             .collect()
     }

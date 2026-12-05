@@ -12,6 +12,7 @@
   import { cssValue } from '#lib/kit/cssValue.svelte.ts';
   import Scroller from '#lib/kit/Scroller.svelte';
   import Card from '../Card.svelte';
+  import Played from './Played.svelte';
   import { game } from '../../lib/game.svelte';
   import { online } from '../../net/online.svelte';
   import type { Obj } from '../../lib/types';
@@ -36,6 +37,7 @@
       .join(', ');
   });
 
+  let played = $state(false);
   let el = $state<HTMLElement>();
   const axis = cssValue(() => el, '--stack-axis', 'y');
   const band = $derived(axis.value === 'x');
@@ -44,8 +46,12 @@
 <aside class="stack" class:band bind:this={el} aria-label={m.stack_title()}>
   <Scroller axis={band ? 'x' : 'y'} class="in">
     {#if !items.length}
-      <h3>{m.stack_title()}</h3>
-      <p class="empty">{m.stack_empty()}</p>
+      <!-- What just came and went, in the empty stack's place for a moment (Played.svelte). -->
+      <Played {band} bind:shown={played} />
+      {#if !played}
+        <h3>{m.stack_title()}</h3>
+        <p class="empty">{m.stack_empty()}</p>
+      {/if}
     {:else}
       <h3>{m.stack_title()} · {items.length}</h3>
       <div class="top">
@@ -63,6 +69,7 @@
         </ol>
       {/if}
       {#if order}<div class="order">{m.stack_next({ order })}</div>{/if}
+      <div class="after"><Played {band} /></div>
     {/if}
   </Scroller>
 </aside>
@@ -138,6 +145,17 @@
   .small {
     --card-w: 2.75rem;
     flex: none;
+  }
+  .after:has(:global(.played)) {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .band .after:has(:global(.played)) {
+    margin: 0;
+    padding: 0 0 0 var(--sp-3);
+    border-top: none;
+    border-inline-start: 1px solid var(--line);
   }
   .order {
     margin-top: 10px;
