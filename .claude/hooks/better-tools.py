@@ -6,6 +6,7 @@ Also the SessionStart and SubagentStart hook: it tells Claude, and each subagent
 A command is parsed into its simple commands (pipes, `&&`, `;`, `$( )`, redirects, heredocs), and each
 is checked on its program and its arguments (on a pattern's text only for the one exception below):
 - the program must be on ALLOWED (or a path to a program: a project script, a built binary);
+- sg, as a program or a shell function: ast-grep by its full name (the owner's decision, 2026-12-10);
 - rg/grep over code (Rust, TypeScript, Python): the LSP tool or ast-grep first. Except a form's name, as
   the quoted string literal it is in the compiler, searched there (`rg -n '"move"'
   crates/tcg-lang/src/compile/`): what lang-ref.py and the card-conversion skill tell an agent to run,
@@ -35,7 +36,8 @@ LSP_FIRST = """The LSP tool is deferred: load it before any code work with ToolS
 reach node_modules). ast-grep for code shapes, Read and Edit/Write for files; rg for text only.
 Cards (.card, .sx) have a language server too (tcg-lsp): hover (a form's shape and rule),
 goToDefinition, findReferences (every use of a form), workspaceSymbol (Oracle sentences: "how is
-this said?"). Card form shapes: ast-grep --custom-languages allow --lang card -p '(FORM $X …)'.
+this said?"). Card form shapes: ast-grep run --custom-languages allow --lang card -p '(FORM $X …)' (by its
+full name: `sg` is refused; a counter kind like +1/+1 is written out in a pattern, $K doesn't match it).
 Bash commands are checked by a hook (.claude/hooks/better-tools.py): programs on its list, no file
 read or written through the shell, no inline python/node programs (Write a script to the scratchpad
 and run it). An exception carries `# why: <reason>` at the end of the command."""
@@ -73,6 +75,10 @@ INLINE_MSG = """Refused: an inline program ({what}). Write the script to the scr
 sees it, and it can be rerun), then run it: python3 -I <scratchpad>/x.py. A tool the project keeps
 belongs in scripts/. If inline really is right here, rerun with `# why: <reason>`."""
 
+SG_MSG = """Refused: sg. Write ast-grep by its full name on every call, with no shortcut (no `sg() { … }`, no
+alias): the owner reads the commands. Cards: ast-grep run --custom-languages allow --lang card -p
+'(dies $X (is this))' cards/oracle. No `# why:` excuses this one."""
+
 UNKNOWN_MSG = """Refused: `{what}` isn't on the hook's list of commands (ALLOWED in .claude/hooks/better-tools.py).
 Files: Read, Edit, Write. Searches: the LSP tool, ast-grep, rg for text. A computation: a script written
 to the scratchpad, then run. If `{what}` is right here, rerun with `# why: <reason>`; if the project uses
@@ -83,7 +89,7 @@ WHY = re.compile(r"#\s*why:\s*\S+\s+\S+")
 # Programs allowed as they are; the ones with rules of their own are checked below.
 ALLOWED = set(
     # the project's tools and the build
-    "cargo rustup rustc rustfmt git gh npm npx pnpm ast-grep sg tree-sitter claude samply valgrind perf "
+    "cargo rustup rustc rustfmt git gh npm npx pnpm ast-grep tree-sitter claude samply valgrind perf "
     "hyperfine make cc gcc ld docker ssh scp rsync curl "
     # files and the system
     "ls cd pwd pushd popd mkdir rmdir cp mv rm ln touch chmod realpath readlink basename dirname mktemp "
@@ -570,6 +576,8 @@ def check(c: Cmd, defined: set[str]) -> str | None:
         return None
     prog, args = w[0], w[1:]
     base = prog.rsplit("/", 1)[-1]
+    if base == "sg":
+        return SG_MSG
     if base in ("sed", "perl") and any(re.match(r"^-[a-zA-Z]*i", a) or a.startswith("--in-place") for a in args):
         return WRITE_MSG.format(what=f"{base} -i")
     if base in INTERPRETERS or re.match(r"^python3\.\d+$", base):
@@ -635,6 +643,8 @@ def refusal(cmd: str, cwd: str | None) -> str | None:
     VARS.clear()
     cmd = strip_heredocs(cmd)
     defined = set(FUNCTION.findall(cmd))
+    if "sg" in defined:
+        return SG_MSG
     for c in commands(tokenize(cmd)):
         reason = check(c, defined)
         if reason:
@@ -734,6 +744,9 @@ REFUSE = [
     ("cd cards/oracle && cat copycrook--*.card", "reading a file"),
     ("cd crates/tcg-kernel; rg 'fn eval' src", "rg/grep over code"),
     ("R='rg --no-filename'; $R x cards/raw", "isn't on the hook's list"),
+    ("sg run -l rust -p 'fn $A()' crates", "Refused: sg"),
+    ('sg() { ast-grep run --lang card "$@"; }; sg -p \'(dies $X)\' cards/oracle', "Refused: sg"),
+    ("ls | xargs sg -p x # why: a shorter name", "Refused: sg"),
     ("echo $(cat crates/x.rs | wc -l)", "reading a file"),
     ("x=$(sed -n 1,5p docs/ROADMAP.md)", "reading a file"),
     ('echo "lines: $(rg -c "fn " crates/tcg-ir/src/prog.rs)"', "rg/grep over code"),

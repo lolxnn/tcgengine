@@ -105,13 +105,20 @@ every file exactly as `tcg-lang` does), so ast-grep matches **forms**, whatever 
 native grammar must be allowed on each call (`--custom-languages allow`):
 
 ```sh
-sg() { ast-grep run --custom-languages allow --lang card "$@"; }
-sg -p '(dies $X (is this))' cards/oracle                        # a form, any layout
-sg -p '(triggered (enters $X (is this)) $$$BODY)' cards/oracle  # 3,496 enters triggers on themselves
-sg -p '(keyword cumulative-upkeep $C)' cards/oracle             # a keyword with its argument
-sg -p '(earthbend $L $N)' -r '(earthbend $L $N :new)' cards     # a rewrite: the diff; -U applies it
+# a form, any layout
+ast-grep run --custom-languages allow --lang card -p '(dies $X (is this))' cards/oracle
+# 3,496 enters triggers on themselves
+ast-grep run --custom-languages allow --lang card -p '(triggered (enters $X (is this)) $$$BODY)' cards/oracle
+# a keyword with its argument
+ast-grep run --custom-languages allow --lang card -p '(keyword cumulative-upkeep $C)' cards/oracle
+# a rewrite: the diff; -U applies it
+ast-grep run --custom-languages allow --lang card -p '(earthbend $L $N)' -r '(earthbend $L $N :new)' cards
 ```
 
+- Always `ast-grep` by its full name, on every call: the hook refuses `sg`, as a program or as a shell
+  function (the owner's decision, 2026-12-10).
+- A counter kind such as `+1/+1` is two tokens in the grammar, so `$K` doesn't match it: write it out
+  (`(put-counters $X +1/+1 $N)`) or use `$$$`.
 - Patterns are positional. `(target $T $SET $$$ :one-each $K)` finds the uses where `:one-each`
   comes last, so when an option may be anywhere, also ask `lang-ref`.
 - What a form means, its shape and a card that uses it: `python3 -I scripts/lang-ref.py NAME`.
