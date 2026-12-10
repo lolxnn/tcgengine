@@ -1,0 +1,59 @@
+# Measurement 5, calibration: every disagreeing cluster of out/m5-sample.txt (54 of 54), read by Claude on 2026-12-10: the main form
+# against one random member off it. label: equivalent | different | cant-tell. why: notation (same meaning, other words or a
+# value computed) | lexicon (a subtype has its own verb) | context (depends on the rest of the card) | alignment (the block
+# holds another ability's code) | coarse (the skeleton joins two different sentences) | behaviour
+# skeleton	label	why
+when ~ enters, sacrifice it unless <mana> was spent to cast it	equivalent	notation
+create a <pt> <color> <sub> <type> token	equivalent	notation
+{t}: add <mana>	equivalent	alignment
+enchanted <type> gets <+pt> for each <kind> counter on ~	equivalent	notation
+whenever a <sub> you control is dealt damage, it deals that much damage to any target that isn't a <sub>	cant-tell	behaviour
+~ gets <+pt> for each other <sub> you control	equivalent	notation
+when ~ enters, support <n>	equivalent	context
+when you cast ~, copy it for each time you've cast your commander from the command zone this game	cant-tell	behaviour
+<mana>, sacrifice ~: it deals <n> damage to target player or <type>	equivalent	notation
+spells you cast of the chosen type cost <mana> less to cast	equivalent	context
+create <n> <pt> <color> <sub> <type> tokens	equivalent	notation
+{t}: add <n> mana of any color	equivalent	alignment
+<mana>, {t}: create a <pt> <color> <sub> <type> token with changeling	equivalent	notation
+<type> and <type> spells you cast cost <mana> less to cast	equivalent	notation
+<mana>, {t}: target <type> gets <+pt> until end of turn	equivalent	notation
+equipped <type> gets <+pt> for each <type> you control	equivalent	notation
+target player discards <n> cards	different	behaviour
+whenever <n> or more <type>s you control deal combat damage to a player, create a <sub> token	equivalent	lexicon
+if a <type> an opponent controls would die, exile it instead	equivalent	context
+when ~ enters, create <n> <pt> <color> <sub> <type> tokens	equivalent	notation
+<mana>, {t}: put target <type> card from your graveyard on top of your library	equivalent	notation
+when ~ enters, create a <sub> token	equivalent	lexicon
+<color> spells you cast cost <mana> less to cast	equivalent	notation
+when ~ enters, exile up to <n> target cards from a single graveyard	equivalent	context
+you may cast ~ from your graveyard using its blitz ability	equivalent	context
+choose <n> — • counter target <color> spell. • destroy target <color> permanent	equivalent	notation
+<mana>, {t}: target player mills <n> cards	different	behaviour
+<mana>, {t}: exile ~, then return it to the battlefield transformed under its owner's control. activate only as a <type>	equivalent	notation
+when ~ enters, create <n> <sub> tokens	equivalent	lexicon
+as ~ enters, choose a color	equivalent	context
+other <color> <type>s you control get <+pt>	equivalent	notation
+<mana>, {t}: add <mana>, <mana>, or <mana>	different	coarse
+<mana>, {t}: create a <sub> token	equivalent	lexicon
+draw <n> cards, then discard <n> cards	different	behaviour
+draw <n> cards, then discard a card	different	behaviour
+counter target spell unless its controller pays <mana>	equivalent	notation
+each opponent sacrifices a <type> or <type> with the greatest mana value among <type>s and <type>s they control	equivalent	notation
+create a <sub> token	equivalent	lexicon
+ward—pay <n> life	equivalent	alignment
+put target <type> on top of its owner's library	equivalent	notation
+when enchanted <type> dies, return that card to its owner's hand	cant-tell	behaviour
+when ~ is put into a graveyard from anywhere, its owner shuffles their graveyard into their library	equivalent	notation
+look at the top <n> cards of your library. put <n> of them into your hand and the rest on the bottom of your library in any order	cant-tell	behaviour
+~ deals <n> damage to any target. if a <type> dealt damage this way would die this turn, exile it instead	equivalent	alignment
+when ~ enters, sacrifice it unless it escaped	equivalent	notation
+~ has trample as long as it has a <kind> counter on it	equivalent	notation
+when ~ enters, exile target player's graveyard	equivalent	context
+whenever ~ attacks, it gets <+pt> until end of turn for each other attacking <sub>	equivalent	notation
+other <sub>s you control get <+pt>	equivalent	notation
+~ costs <mana> less to cast for each <type> that died this turn	equivalent	notation
+~'s power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus <n>	equivalent	notation
+<sub>s you control get <+pt>	equivalent	notation
+cumulative upkeep—pay <n> life	equivalent	notation
+as an additional cost to cast ~, exile <n> <type> cards from your graveyard	equivalent	notation

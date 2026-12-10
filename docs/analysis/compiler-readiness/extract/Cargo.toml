@@ -1,0 +1,13 @@
+# Throwaway helper of the compiler-readiness assessment. Its own workspace: not built by the project.
+[package]
+name = "readiness-extract"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+tcg-ir = { path = "../../../../crates/tcg-ir" }
+tcg-lang = { path = "../../../../crates/tcg-lang" }
+serde_json = "1"

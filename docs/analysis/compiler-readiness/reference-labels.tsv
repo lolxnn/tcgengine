@@ -1,0 +1,43 @@
+# Measurement 7: what the object reference needs in each of the 40 abilities of out/m7-sample.txt, read by Claude on 2026-12-10.
+# self: the card itself | bound: a name already bound, reused | local: no binding (a relation inside one phrase, or no object)
+# beyond: needs analysis past the phrase (why: third column)
+Herald of War	self	-
+Currency Converter	bound	the discarded card
+Lady Octopus, Inspired Inventor	beyond	a loop over the choice
+Soporific Springs	self	-
+Awakening Zone	beyond	a later sentence goes into the token
+Blessed Reincarnation	beyond	the controller saved before the exile
+Vorinclex, Voice of Hunger	bound	the tapped land
+Pongify	beyond	the controller saved before the destruction
+Bulwark Ox	local	"with counters on them"
+Joraga Warcaller	self	-
+Restless Vents	self	-
+Bathe in Light	bound	the target
+Out of Air	self	-
+Emiel the Blessed	beyond	the object followed to its new zone
+Arixmethes, Slumbering Isle	self	-
+Brass Knuckles	self	-
+March of the World Ooze	local	"it's not their turn" names no object
+Loyal Apprentice	bound	the token
+Blacksmith's Skill	bound	the target
+Fear of Burning Alive	self	-
+Brilliant Halo	beyond	the object followed to its new zone
+Pyre Spawn	self	-
+Maelstrom Pulse	bound	the target
+Beacon of Immortality	self	-
+Warmaker Gunship	self	-
+Rashmi, Eternities Crafter	beyond	a loop and a condition on the card
+Coat of Arms	local	each creature compared with the others
+Essence Flare	bound	the enchanted creature
+Seized from Slumber	self	-
+Search for Tomorrow	bound	the card found
+Benalish Veteran	self	-
+Render Silent	beyond	the controller saved before the countering
+Revoke Demise	self	-
+Lantern Spirit	self	-
+Azure Beastbinder	beyond	a loop over the optional target, and a condition
+Ephemerate	beyond	the object followed to its new zone
+Auton Soldier	self	-
+Raffine's Informant	self	-
+Consuming Aberration	bound	the revealed cards
+Goblin Chainwhirler	self	-
