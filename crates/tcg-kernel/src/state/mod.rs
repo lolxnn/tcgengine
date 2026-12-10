@@ -332,6 +332,8 @@ pub struct ManaUnit {
     pub color: u8,
     pub source: Option<ManaSource>,
     pub only: Option<Restriction>,
+    /// Until when it isn't lost as steps and phases end.
+    pub until: Option<tcg_ir::ManaLasts>,
 }
 
 /// Last known information (608.2h) of an object that left the battlefield or the stack.

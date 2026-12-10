@@ -202,11 +202,12 @@ impl Game {
         let only_from = f.subject.and_then(|s| self.spend_only_from(s));
         let ok = |u: &crate::state::ManaUnit| only_from.as_ref().is_none_or(|from| unit_from(u, from));
         let mut out: Vec<u8> = Vec::new();
-        if !self.sources_matter() {
+        if !self.sources_matter() && p.mana.iter().all(|u| u.until.is_none()) {
             out.extend((0..6u8).filter(|&c| pool[c as usize] > 0 && fits_unit(c)));
         } else {
             // 106.3: which unit pays can matter (a card in the game looks at sources): a color
-            // made by different kinds of source is one choice per kind; otherwise one per color.
+            // made by different kinds of source is one choice per kind; otherwise one per color. So can
+            // whether it is mana that lasts.
             for c in (0..6u8).filter(|&c| fits(c)) {
                 let mut kinds: Vec<usize> = Vec::new();
                 for (i, u) in p.mana.iter().enumerate().take(249) {
@@ -214,7 +215,9 @@ impl Game {
                         && u.only.is_none()
                         && ok(u)
                         && unit_fits(u)
-                        && !kinds.iter().any(|&k| same_kind(p.mana[k].source.as_ref(), u.source.as_ref()))
+                        && !kinds.iter().any(|&k| {
+                            p.mana[k].until == u.until && same_kind(p.mana[k].source.as_ref(), u.source.as_ref())
+                        })
                     {
                         kinds.push(i);
                     }

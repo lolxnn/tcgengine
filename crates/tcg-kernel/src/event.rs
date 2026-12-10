@@ -250,15 +250,19 @@ pub enum Event {
         source: Option<crate::state::ManaSource>,
         /// 106.6: a spending restriction.
         only: Option<crate::state::Restriction>,
+        /// Until when it isn't lost as steps and phases end.
+        until: Option<tcg_ir::ManaLasts>,
     },
     /// One unit of mana spent: its index in the player's pool.
     SpendMana {
         player: PlayerId,
         unit: u32,
     },
-    /// 106.4: the pool empties at the end of a step or phase.
+    /// 106.4: the pool empties at the end of a step or phase, but for the units an effect keeps
+    /// (their indexes).
     PoolEmptied {
         player: PlayerId,
+        kept: Vec<u32>,
     },
     /// 602.2a: an activated ability is put on the stack; `object` is the new stack object.
     AbilityOnStack {

@@ -326,20 +326,25 @@ impl State {
                     c.second_step = true;
                 }
             }
-            Event::AddMana { player, color, amount, source, only } => {
+            Event::AddMana { player, color, amount, source, only, until } => {
                 let mana = &mut self.core.players[player.0 as usize].mana;
                 if mana.len() as i64 + i64::from(*amount) > max {
                     return Err(Limit::Magnitude);
                 }
-                let unit = crate::state::ManaUnit { color: *color, source: source.clone(), only: only.clone() };
+                let unit =
+                    crate::state::ManaUnit { color: *color, source: source.clone(), only: only.clone(), until: *until };
                 mana.extend(core::iter::repeat_n(unit, *amount as usize));
             }
             Event::SpendMana { player, unit } => {
                 self.core.players[player.0 as usize].mana.remove(*unit as usize);
             }
-            Event::PoolEmptied { player } => {
+            Event::PoolEmptied { player, kept } => {
                 let p = &mut self.core.players[player.0 as usize];
-                p.mana.clear();
+                let mut i = 0;
+                p.mana.retain(|_| {
+                    i += 1;
+                    kept.contains(&(i - 1))
+                });
             }
             Event::AbilityOnStack { source, card, ability, controller, object, program, created } => {
                 if self.core.objects.len() >= self.limits.max_objects {

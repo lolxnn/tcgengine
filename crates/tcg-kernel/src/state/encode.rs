@@ -79,6 +79,9 @@ impl State {
                 s.u32(u32::from(u.color));
                 alloc::format!("{:?}", u.source).canon(s);
                 alloc::format!("{:?}", u.only).canon(s);
+                if let Some(until) = u.until {
+                    s.u8(0x54 + until as u8);
+                }
             }
             s.len(p.counters.len());
             for (k, n) in &p.counters {

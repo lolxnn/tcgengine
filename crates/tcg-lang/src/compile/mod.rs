@@ -158,7 +158,22 @@ enum Ty {
 /// (`Expr::PredLit`), anything else as an expression of that type.
 fn keyword_arg(a: &Sx, want: Ty, cx: &mut Cx) -> Result<Expr, Error> {
     if want == Ty::Pred {
-        return Ok(Expr::PredLit(Box::new(pred(a, cx)?)));
+        let q = pred(a, cx)?;
+        // The predicate is read later, as the keyword's: numbers it reads here (a chosen color) are
+        // fixed as the keyword is given, and `it`, the object given it, is then `this`. Anything else
+        // named here would be another object or player there.
+        let lost = |e: &Expr| match e {
+            Expr::This | Expr::You => cx.it.is_some(),
+            Expr::Var(v) => cx.names.iter().any(|(_, b, t)| b == v && !matches!(t, Ty::Int | Ty::Pred)),
+            _ => false,
+        };
+        if tcg_ir::normal::pred_reads(&q, &lost) {
+            return err(
+                a,
+                "a keyword's predicate can't name this object, you or a bound object or player: they'd be read as the keyword's own (`it` is the object given the keyword)",
+            );
+        }
+        return Ok(Expr::PredLit(Box::new(q)));
     }
     // A cost: (cost …), or a mana literal alone (`ward {2}`).
     if want == Ty::Cost {
@@ -264,7 +279,6 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
             "shield" => Some("122.1c"),
             "defense" => Some("122.1g"),
             "finality" => Some("122.1h"),
-            "rad" => Some("122.1i"),
             "hone" => Some("122.1j"),
             // 122.1a: every +X/+Y and -X/-Y kind is applied (the kernel's `pt_counter`); one that only
             // looks like it (`+1/1`, `+X/+0`) would silently change nothing, so it's refused.

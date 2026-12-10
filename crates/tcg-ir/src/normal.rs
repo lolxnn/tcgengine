@@ -264,6 +264,35 @@ pub fn keywords_named(c: &CardDef) -> Vec<alloc::string::String> {
     names.0.into_iter().collect()
 }
 
+/// A predicate given as a keyword's argument, with the expressions `value` answers for replaced by
+/// their values: it is read later, among the keyword's own bindings ("hexproof from that color").
+pub fn with_values(q: &Pred, value: &dyn Fn(&Expr) -> Option<Expr>) -> Pred {
+    struct Fix<'a>(&'a dyn Fn(&Expr) -> Option<Expr>);
+    impl Pass for Fix<'_> {
+        fn expr(&mut self, e: &mut Expr) {
+            if let Some(v) = (self.0)(e) {
+                *e = v;
+            }
+        }
+    }
+    let mut q = q.clone();
+    q.walk(&mut Fix(value));
+    q
+}
+
+/// Whether a predicate has an expression `wanted` holds for, anywhere in it.
+pub fn pred_reads(q: &Pred, wanted: &dyn Fn(&Expr) -> bool) -> bool {
+    struct Find<'a>(&'a dyn Fn(&Expr) -> bool, bool);
+    impl Pass for Find<'_> {
+        fn expr(&mut self, e: &mut Expr) {
+            self.1 |= (self.0)(e);
+        }
+    }
+    let mut find = Find(wanted, false);
+    q.clone().walk(&mut find);
+    find.1
+}
+
 struct Erase;
 
 impl Pass for Erase {
@@ -787,6 +816,7 @@ impl Walk for Mod {
             | Mod::Protection(pred)
             | Mod::CantBeCounteredBy(pred)
             | Mod::CantBeTargetedBy(pred)
+            | Mod::HexproofFrom(pred)
             | Mod::CantSacrificeForCosts(pred) => pred.walk(p),
             Mod::MustAttack(e) => e.walk(p),
             Mod::AbilitiesOf { from, .. } => from.walk(p),
@@ -829,6 +859,7 @@ impl Walk for Mod {
             | Mod::MustBeBlockedByAll
             | Mod::MustBeBlocked
             | Mod::NoMaxHandSize
+            | Mod::KeepMana(_)
             | Mod::Ascends
             | Mod::LookAtTop
             | Mod::RevealTop
@@ -994,7 +1025,7 @@ impl Walk for Verb {
                 what.walk(p);
                 to.walk(p);
             }
-            Verb::AddMana { who, mana, times, only, rider } => {
+            Verb::AddMana { who, mana, times, only, rider, until: _ } => {
                 who.walk(p);
                 mana.walk(p);
                 times.walk(p);
@@ -1018,6 +1049,7 @@ impl Walk for Verb {
                 by.walk(p);
                 with.walk(p);
             }
+            Verb::EnterWithCounters(_, n) => n.walk(p),
             Verb::EndTurn | Verb::AddPhases(_) | Verb::EnterTapped => {}
         }
     }
@@ -1120,6 +1152,8 @@ impl Walk for Expr {
             | Expr::ActionTimes(e, _)
             | Expr::AttackedThisCombat(e)
             | Expr::CostOpponent(e, _)
+            | Expr::TimesPaid(e, _)
+            | Expr::RememberedObjects(e)
             | Expr::IsMonarch(e)
             | Expr::ManaCostOf(e)
             | Expr::CanSearch(e)

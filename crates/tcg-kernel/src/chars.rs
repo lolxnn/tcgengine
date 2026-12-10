@@ -97,6 +97,12 @@ pub struct Chars {
     pub lent_mana: u8,
 }
 
+/// Whether the keyword ability `k` is the one named: 702.11e: a "hexproof from [quality]" ability is a
+/// hexproof ability, to what looks for hexproof and to what takes it away.
+fn is_keyword(k: &str, named: &str) -> bool {
+    k == named || named == "hexproof" && k == "hexproof-from"
+}
+
 impl Chars {
     pub fn is(&self, t: CardType) -> bool {
         self.types.contains(&t)
@@ -115,7 +121,7 @@ impl Chars {
         m
     }
     pub fn has(&self, keyword: &str) -> bool {
-        self.abilities.iter().any(|a| matches!(&a.def, AbilityRef::Keyword(k) if k == keyword))
+        self.abilities.iter().any(|a| matches!(&a.def, AbilityRef::Keyword(k) if is_keyword(k, keyword)))
     }
 }
 
@@ -1545,7 +1551,9 @@ impl Game {
                             });
                         }
                     }
-                    Mod::LoseAbility(k) => c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if x == k)),
+                    Mod::LoseAbility(k) => {
+                        c.abilities.retain(|a| !matches!(&a.def, AbilityRef::Keyword(x) if is_keyword(x, k)))
+                    }
                     Mod::LoseAllAbilities => {
                         c.abilities.clear();
                         // 305.6: its basic land types' mana abilities (from layer 4) and lent ones.

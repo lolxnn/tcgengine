@@ -62,6 +62,9 @@ pub struct CardDb {
     /// 113.6: cards with a triggered ability that functions in exile (madness): the only
     /// exiled cards the trigger listeners look at.
     exile_triggers: Vec<bool>,
+    /// 603.11: cards that have, or give, an ability done as a card is drawn (miracle): the draws of
+    /// a batch are applied one by one while one is around (121.2).
+    draw_abilities: Vec<bool>,
 }
 
 impl CardDb {
@@ -430,6 +433,20 @@ impl CardDb {
                 })
             })
             .collect();
+        // 603.11: written on it, granted by it, or in a keyword it names (miracle), anywhere in its text.
+        let as_drawn = |text: &str| text.contains("as_it_happens: true");
+        let drawn_keywords: Vec<String> = keywords
+            .iter()
+            .filter(|(_, abs)| as_drawn(&alloc::format!("{abs:?}")))
+            .map(|(n, _)| alloc::format!("Keyword(\"{n}\""))
+            .collect();
+        let draw_abilities: Vec<bool> = cards
+            .iter()
+            .map(|c| {
+                let text = alloc::format!("{:?}", c.abilities);
+                as_drawn(&text) || drawn_keywords.iter().any(|k| text.contains(k.as_str()))
+            })
+            .collect();
         creature_types.sort();
         creature_types.dedup();
         // 608.2i: the kinds of events some card looks back at.
@@ -444,6 +461,7 @@ impl CardDb {
             looks_back,
             creature_types,
             exile_triggers,
+            draw_abilities,
             hash: h.finish(),
             cards,
             supported,
@@ -516,12 +534,17 @@ impl CardDb {
         self.keyword_holders.iter().find(|(n, _)| n == name).map(|x| x.1)
     }
 
-    /// A keyword's prelude definition; empty for intrinsic keywords (read by procedures).
+    /// 603.11: whether a card has, or gives, an ability done as a card is drawn (miracle, 702.94a).
+    pub(crate) fn draw_abilities(&self, card: CardId) -> bool {
+        self.draw_abilities.get(card.0 as usize).copied().unwrap_or(false)
+    }
+
     /// 113.6: whether a card has a triggered ability that functions in exile.
     pub(crate) fn exile_triggers(&self, card: CardId) -> bool {
         self.exile_triggers.get(card.0 as usize).copied().unwrap_or(false)
     }
 
+    /// A keyword's prelude definition; empty for intrinsic keywords (read by procedures).
     pub(crate) fn keyword(&self, name: &str) -> &[tcg_ir::Ability] {
         self.keywords.iter().find(|(n, _)| n == name).map_or(&[], |(_, a)| a.as_slice())
     }

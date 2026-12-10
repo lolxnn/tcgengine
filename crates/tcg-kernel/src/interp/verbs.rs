@@ -61,6 +61,16 @@ impl Game {
                 }
                 return None;
             }
+            // 614.1c, 614.12a: the same, with counters (122.6).
+            Verb::EnterWithCounters(kind, n) => {
+                let n = ev(self, n).int().max(0) as u32;
+                if let Some(o) = f.entering
+                    && n > 0
+                {
+                    self.enter_with_counters(o, kind, n);
+                }
+                return None;
+            }
             Verb::Move {
                 objs,
                 to,
@@ -316,7 +326,7 @@ impl Game {
             // 122.8: as many as there are, up to N.
             Verb::RemoveCounters { objs, kind, n } => {
                 let n = ev(self, n).int().max(0) as u32;
-                let e = live(self, objs)
+                let mut e: Vec<Event> = live(self, objs)
                     .into_iter()
                     .filter_map(|o| {
                         let have = self.counters_on(o, kind);
@@ -327,6 +337,15 @@ impl Game {
                         })
                     })
                     .collect();
+                // 122.1: from players ("removes one rad counter from themselves").
+                e.extend(ev(self, objs).players().into_iter().filter_map(|player| {
+                    let have = self.state.player(player).counters.iter().find(|(k, _)| k == kind).map_or(0, |c| c.1);
+                    (have > 0 && n > 0).then(|| Event::RemovePlayerCounters {
+                        player,
+                        kind: kind.clone(),
+                        amount: n.min(have),
+                    })
+                }));
                 (Cause::Effect, e, Capture::Moved)
             }
             // 122.5: moving counters removes them and puts them onto the other object; if either
@@ -1207,7 +1226,8 @@ impl Game {
                     .collect(),
                 Capture::Moved,
             ),
-            Verb::AddMana { who, mana, times, only, rider } => {
+            Verb::AddMana { who, mana, times, only, rider, until } => {
+                let until = *until;
                 let p = player(self, who)?;
                 let k = times.as_ref().map_or(1, |t| ev(self, t).int().max(0) as u32);
                 // (A rider alone is a restriction to anything, carrying it.)
@@ -1232,6 +1252,7 @@ impl Game {
                             amount,
                             source: source.clone(),
                             only: only.clone(),
+                            until,
                         };
                         let mut e: Vec<Event> = c
                             .colored
@@ -1248,7 +1269,8 @@ impl Game {
                     // "Add N mana of any one color": one color chosen, all N of it (none for 0).
                     ManaSpec::OneOf(_) if k == 0 => (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved),
                     ManaSpec::OneOf(colors) => {
-                        f.wait = Some(Wait::Color { who: p, colors: colors.clone(), amount: k, only: restriction });
+                        f.wait =
+                            Some(Wait::Color { who: p, colors: colors.clone(), amount: k, only: restriction, until });
                         return Some(self.ask_wait(f));
                     }
                     // 106.7: a type that one of them could produce; none if there is none (106.5).
@@ -1258,7 +1280,7 @@ impl Game {
                         if colors.is_empty() || k == 0 {
                             (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
                         } else {
-                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction, until });
                             return Some(self.ask_wait(f));
                         }
                     }
@@ -1285,11 +1307,12 @@ impl Game {
                                 color: c,
                                 amount: k,
                                 source,
-                                only: restriction
+                                only: restriction,
+                                until,
                             }];
                             (f.mana_cause.unwrap_or(Cause::Effect), e, Capture::Moved)
                         } else {
-                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction, until });
                             return Some(self.ask_wait(f));
                         }
                     }
@@ -1300,7 +1323,7 @@ impl Game {
                         if colors.is_empty() || k == 0 {
                             (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
                         } else {
-                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction, until });
                             return Some(self.ask_wait(f));
                         }
                     }
@@ -1314,7 +1337,7 @@ impl Game {
                         if colors.is_empty() {
                             (f.mana_cause.unwrap_or(Cause::Effect), Vec::new(), Capture::Moved)
                         } else {
-                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction });
+                            f.wait = Some(Wait::Color { who: p, colors, amount: k, only: restriction, until });
                             return Some(self.ask_wait(f));
                         }
                     }

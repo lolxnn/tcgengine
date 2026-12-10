@@ -312,6 +312,15 @@ fn history_objects(e: &Event) -> Vec<ObjectId> {
 }
 
 impl Game {
+    /// 122.1i, 729.1: the active player, if these events begin their precombat main phase and they have
+    /// one or more rad counters.
+    fn irradiated(&self, applied: &[(Cause, Event)]) -> Option<PlayerId> {
+        let main = |e: &Event| matches!(e, Event::StepBegan { step: crate::state::Step::PrecombatMain });
+        let p = self.state.active();
+        let rad = self.state.player(p).counters.iter().any(|(k, n)| k == "rad" && *n > 0);
+        (rad && applied.iter().any(|(_, e)| main(e))).then_some(p)
+    }
+
     /// 702.95b, 702.95e: the creature `o` is paired with: both still creatures on the battlefield
     /// under the control of the player who paired them.
     pub(crate) fn paired_with(&self, o: ObjectId) -> Option<ObjectId> {
@@ -621,11 +630,23 @@ impl Game {
         // 111.1: tokens enter the battlefield by a move from staging (after_batch), matched by
         // "enters" patterns like any other entering object.
         let projection = self.projection_now();
-        let after = self.listeners(&projection);
+        let mut after = self.listeners(&projection);
+        // 113.6, 702.94a: a card just drawn, for its abilities that function as it is drawn.
+        let drawn: Vec<(ObjectId, Option<tcg_ir::ZoneName>)> = applied
+            .iter()
+            .filter_map(|(_, e)| match e {
+                Event::Draw { card: Some(c), .. } => Some((*c, Some(tcg_ir::ZoneName::Hand))),
+                _ => None,
+            })
+            .collect();
+        if !drawn.is_empty() {
+            after.extend(self.listeners_among(&projection, drawn));
+        }
         if after.is_empty()
             && before.listeners.is_empty()
             && self.state.delayed().is_empty()
             && self.state.monarch().is_none()
+            && self.irradiated(&applied).is_none()
         {
             return;
         }
@@ -721,6 +742,20 @@ impl Game {
                         self.nth_of_turn(pattern, opts, ctx, &env2, places[k]) != n
                     }
                 {
+                    continue;
+                }
+                // 603.11: not a triggered ability: the static one linked to it, done as the event happens.
+                if opts.as_it_happens {
+                    if self.state.turn_number() > 0 {
+                        let prog = match &l.keyword {
+                            Some(_) => crate::interp::Prog::Rule(alloc::sync::Arc::new(program.clone())),
+                            None => crate::interp::Prog::Ability(crate::interp::ProgKey {
+                                card: l.card,
+                                ability: l.ability,
+                            }),
+                        };
+                        self.immediate.push(crate::interp::ProgFrame::rule(prog, ctx, env));
+                    }
                     continue;
                 }
                 // `:count N`: how many of the batch's events the pattern matches (those of the
@@ -978,6 +1013,26 @@ impl Game {
                         controller: m,
                         env,
                         program: Some(alloc::sync::Arc::new(program)),
+                        origin: None,
+                        instance: u32::MAX,
+                        among: Vec::new(),
+                    });
+                }
+            }
+        }
+        // 729.1: the inherent triggered ability of rad counters (its text is the prelude's `rad`): no
+        // source, controlled by the active player.
+        if let Some(player) = self.irradiated(&applied) {
+            for a in db.keyword("rad") {
+                if let tcg_ir::Ability::Triggered { program, .. } = a {
+                    out.push(Event::AbilityTriggered {
+                        created: 0,
+                        source: NO_SOURCE,
+                        card: crate::db::CardId(0),
+                        ability: u16::MAX,
+                        controller: player,
+                        env: Vec::new(),
+                        program: Some(alloc::sync::Arc::new(program.clone())),
                         origin: None,
                         instance: u32::MAX,
                         among: Vec::new(),
@@ -1293,8 +1348,10 @@ impl Game {
             }
             (EventKind::Draw, Event::Draw { player, card: Some(c) }) => {
                 set(env, p.player, Value::Player(*player));
+                set(env, p.object, Value::Object(*c));
                 player_ok(env, *player)
                     && (p.cause != Some(PatCause::NotFirstInDrawStep) || !self.first_in_draw_step(*player, Some(*c)))
+                    && p.object_pred.as_ref().is_none_or(|q| self.matches(ctx, env, *c, q))
             }
             // 603.10f: the players just before the event.
             (EventKind::LoseGame, Event::LoseGame { player, .. }) => {
@@ -1776,6 +1833,13 @@ impl Game {
             }
         };
         let who = actor(upto);
+        // 121.1: "the first card you draw each turn" is the first of all of them, whatever `:card` asks.
+        let any_card = (pattern.kind == EventKind::Draw && pattern.object.is_some()).then(|| EventPattern {
+            object: None,
+            object_pred: None,
+            ..pattern.clone()
+        });
+        let pattern = any_card.as_ref().unwrap_or(pattern);
         // 603.2c: simultaneous events are one time for "one or more", and for "is dealt damage"
         // (one event for each recipient, as `match_triggers` counts them).
         let per_recipient = pattern.kind == EventKind::Damage && pattern.source.is_none();
@@ -1956,7 +2020,9 @@ mod tests {
                     how: crate::state::FaceDown::Plain,
                 },
                 EventKind::Tap => Event::Tap { object: o },
-                EventKind::AddMana => Event::AddMana { player: p, color: 0, amount: 1, source: None, only: None },
+                EventKind::AddMana => {
+                    Event::AddMana { player: p, color: 0, amount: 1, source: None, only: None, until: None }
+                }
                 EventKind::PutCounters => {
                     Event::PutCounters { object: permanent, kind: "+1/+1".into(), amount: 1, by: Some(p) }
                 }

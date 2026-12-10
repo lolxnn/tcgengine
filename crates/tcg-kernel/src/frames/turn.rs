@@ -266,8 +266,11 @@ impl Game {
                 // 106.4: mana pools empty at the end of each step.
                 let empties: Vec<Event> = (0..self.state.players())
                     .map(PlayerId)
-                    .filter(|&p| !self.state.player(p).mana.is_empty())
-                    .map(|player| Event::PoolEmptied { player })
+                    .filter_map(|player| {
+                        let kept = self.kept_mana(player, step);
+                        (kept.len() < self.state.player(player).mana.len())
+                            .then_some(Event::PoolEmptied { player, kept })
+                    })
                     .collect();
                 // 510.4: after a first-strike combat damage step, a second one.
                 let again = step == Step::CombatDamage
@@ -281,6 +284,28 @@ impl Game {
                 }
             }
         }
+    }
+
+    /// The units of a player's mana that effects keep as this step ends (exceptions to 106.4). 500.5:
+    /// what lasts until the end of the step or phase has expired by then: "until end of combat" with
+    /// the combat phase (500.5a), "until end of turn" in the cleanup step (514.2).
+    fn kept_mana(&self, player: PlayerId, step: Step) -> Vec<u32> {
+        let mana = &self.state.player(player).mana;
+        if mana.is_empty() {
+            return Vec::new();
+        }
+        let mods = self.legal_mods(Subject::Player(player));
+        let kept = |u: &crate::state::ManaUnit| {
+            mods.iter().any(|(m, _)| match m {
+                Mod::KeepMana(c) => c.is_none_or(|c| c == u.color),
+                _ => false,
+            }) || match u.until {
+                None => false,
+                Some(tcg_ir::ManaLasts::EndOfTurn) => step != Step::Cleanup,
+                Some(tcg_ir::ManaLasts::EndOfCombat) => Step::COMBAT.contains(&step) && step != Step::EndOfCombat,
+            }
+        };
+        (0u32..).zip(mana).filter(|(_, u)| kept(u)).map(|(i, _)| i).collect()
     }
 
     /// 514

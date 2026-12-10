@@ -228,6 +228,9 @@ impl Game {
                         // 702.174a: with an opponent chosen, one way to pay it for each (in turn order).
                         let max = if self.chooses_opponent(object, &label) {
                             self.gift_opponents(player).len() as u32
+                        // 702.157a: any number of times, what could be paid for at most.
+                        } else if let Some(cost) = self.repeatable_cost(object, &label) {
+                            self.times_payable(player, object, &cost)
                         } else {
                             1
                         };
@@ -623,7 +626,7 @@ impl Game {
                         // 601.2f: the optional additional costs paid (buyback).
                         let paid = self.state.stack_data(object).map(|d| d.optional.clone()).unwrap_or_default();
                         for (label, oc, env) in self.optional_costs(object) {
-                            if paid.contains(&label) {
+                            for _ in paid.iter().filter(|l| **l == label) {
                                 if let Some(om) = &oc.mana {
                                     added.add(om);
                                 }
@@ -954,6 +957,10 @@ impl Game {
                 }
                 let object = c.object.expect("on the stack");
                 let mut events = vec![Event::OptionalCost { object, label: label.clone() }];
+                // 702.157a: once for each time it's paid.
+                if self.repeatable_cost(object, &label).is_some() {
+                    events.resize(n as usize, Event::OptionalCost { object, label: label.clone() });
+                }
                 if self.chooses_opponent(object, &label)
                     && let Some(p) = self.gift_opponents(c.player).get(n as usize - 1)
                 {
@@ -1036,6 +1043,49 @@ impl Game {
         self.legal_mods_env(crate::chars::Subject::Object(spell)).iter().any(|(m, ctx, _)| {
             ctx.this == spell && matches!(m, tcg_ir::Mod::OptionalCost { label, opponent: true, .. } if label == name)
         })
+    }
+
+    /// 702.157a: this optional cost of the spell, if it may be paid any number of times.
+    fn repeatable_cost(&self, spell: ObjectId, name: &str) -> Option<Cost> {
+        let repeatable = self.legal_mods_env(crate::chars::Subject::Object(spell)).iter().any(|(m, ctx, _)| {
+            ctx.this == spell && matches!(m, tcg_ir::Mod::OptionalCost { label, repeatable: true, .. } if label == name)
+        });
+        self.optional_costs(spell).into_iter().find(|(l, _, _)| repeatable && l == name).map(|(_, c, _)| c)
+    }
+
+    /// 601.2b: the most times `p` could pay this additional cost of the spell, its other costs aside.
+    fn times_payable(&self, p: PlayerId, spell: ObjectId, cost: &Cost) -> u32 {
+        // The mana bounds it when it has some; a cost of cards or permanents runs out of them (the
+        // number is a bound for one that never would).
+        let each = cost.mana.map_or(0, |m| m.mana_value());
+        let most = self.mana_potential(p).checked_div(each).unwrap_or(100);
+        let ctx = Ctx { this: spell, you: p, it: None };
+        let mut times = Cost::default();
+        for n in 0..most {
+            if let Some(m) = &cost.mana {
+                times.mana.get_or_insert_default().add(m);
+            }
+            // N times a cost's cards are that many different cards (118.3).
+            if n == 0 {
+                times.parts = cost.parts.clone();
+            } else {
+                for (t, one) in times.parts.iter_mut().zip(&cost.parts) {
+                    match (t, one) {
+                        (CostPart::Sacrifice { count, .. }, CostPart::Sacrifice { count: c, .. })
+                        | (CostPart::Discard { count, .. }, CostPart::Discard { count: c, .. })
+                        | (CostPart::ExileFrom { count, .. }, CostPart::ExileFrom { count: c, .. })
+                        | (CostPart::ReturnToHand { count, .. }, CostPart::ReturnToHand { count: c, .. })
+                        | (CostPart::TapUntapped { count, .. }, CostPart::TapUntapped { count: c, .. }) => *count += c,
+                        (CostPart::PayLife(count), CostPart::PayLife(c)) => *count += c,
+                        _ => {}
+                    }
+                }
+            }
+            if self.afford(p, ctx, &times, Some(spell), true) == Afford::Unpayable {
+                return n;
+            }
+        }
+        most
     }
 
     /// The opponents of `p`, in turn order.

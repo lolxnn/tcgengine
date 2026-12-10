@@ -379,6 +379,19 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
                 l.get(2).ok_or_else(|| Error { message: "(cost-opponent OBJECT NAME)".into(), span: x.span() })?;
             (Expr::CostOpponent(b(o), atom(name, "a cost name")?.to_string()), Ty::Player)
         }
+        //: (times-paid OBJECT NAME)
+        //: How many times the optional cost NAME (`:repeatable`) was paid for the spell, or the spell the permanent
+        //: was (702.157a); 0 if it wasn't. Yields a number.
+        "times-paid" => {
+            let o = one(cx, &[Ty::Object])?;
+            let name = l.get(2).ok_or_else(|| Error { message: "(times-paid OBJECT NAME)".into(), span: x.span() })?;
+            (Expr::TimesPaid(b(o), atom(name, "a cost name")?.to_string()), Ty::Int)
+        }
+        //: (remembered-objects OBJECT)
+        //: The objects that object remembers (`(remember OBJECTS)` in its `as-enters`, 607.2), each as it last
+        //: existed: `(was x PRED)` reads one. None if it remembers none. What a permanent devoured is `(devoured
+        //: this)`. Yields objects.
+        "remembered-objects" => (Expr::RememberedObjects(b(one(cx, &[Ty::Object])?)), Ty::Objects),
         //: (is-monarch PLAYER)
         //: Whether the player is the monarch (726.1). Yields yes/no.
         "is-monarch" => (Expr::IsMonarch(b(one(cx, &[Ty::Player])?)), Ty::Bool),

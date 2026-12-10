@@ -28,7 +28,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     let head = x.head().unwrap_or("");
     // The rules only about players (their doc lines begin "Players:" and say nothing of objects)
     // apply to no object.
-    const PLAYERS_ONLY: [&str; 19] = [
+    const PLAYERS_ONLY: [&str; 20] = [
         "alternative-cost",
         "ascends",
         "cant-cast",
@@ -40,6 +40,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "damage-cant-be-prevented",
         "extra-land-drops",
         "flash-for",
+        "keep-mana",
         "lands-from-top",
         "life-cant-change",
         "look-at-top",
@@ -453,6 +454,17 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (no-max-hand-size)
         //: Players: they have no maximum hand size, so they discard nothing in their cleanup step (402.2).
         "no-max-hand-size" => Mod::NoMaxHandSize,
+        //: (keep-mana [COLOR])
+        //: Players: they don't lose unspent mana, or unspent mana of that color, as steps and phases end (an
+        //: exception to 106.4, 500.5). One effect's own mana only: `add-mana`'s `:until`.
+        "keep-mana" => match l.get(1..).unwrap_or(&[]) {
+            [] => Mod::KeepMana(None),
+            [c] => match colors(core::slice::from_ref(c))?[..] {
+                [k] if k != COLORLESS => Mod::KeepMana(Some(k)),
+                _ => return err(c, "a color: white blue black red green"),
+            },
+            _ => return err(x, "(keep-mana [COLOR])"),
+        },
         //: (max-hand-size N [:change])
         //: Players: their maximum hand size is N, which they discard down to in their cleanup step (402.2,
         //: 514.1); `:change`: it changes by N instead ("is reduced by seven" is `-7`). Several apply in
@@ -482,10 +494,16 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: (cant-search)
         //: Players: they can't search libraries (701.23); `(can-search)` leaves them out.
         "cant-search" => Mod::CantSearch,
-        //: (hexproof)
+        //: (hexproof [PRED])
         //: Objects or players: they can't be the target of spells or abilities controlled by an opponent of the
-        //: object's controller (702.11b), or of the player (702.11c).
-        "hexproof" => Mod::Hexproof,
+        //: object's controller (702.11b), or of the player (702.11c). With PRED, "hexproof from [quality]": only
+        //: of spells matching PRED and of abilities whose source matches it (702.11d). On objects write the
+        //: keyword, `(keyword hexproof)`, `(keyword hexproof-from PRED)`: it is what "has hexproof" and "loses
+        //: hexproof" find (702.11e).
+        "hexproof" => match l.get(1) {
+            Some(q) => Mod::HexproofFrom(pred(q, cx)?),
+            None => Mod::Hexproof,
+        },
         //: (indestructible)
         //: Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
         "indestructible" => Mod::Indestructible,
@@ -690,22 +708,33 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                 None => Mod::MayCast { from, cost, exile: named.contains_key("exile"), once },
             }
         }
-        //: (optional-cost (cost …) :as NAME [:opponent])
+        //: (optional-cost (cost …) :as NAME [:opponent] [:repeatable])
         //: Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b:
         //: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack
         //: (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
+        //: `:repeatable`: it may be paid any number of times (squad, 702.157a), read by `times-paid`.
         "optional-cost" => {
             let c = l
                 .get(1)
                 .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
-            let (_, named) = args(&l[2..], &["opponent"]);
+            let (_, named) = args(&l[2..], &["opponent", "repeatable"]);
             let opponent = named.contains_key("opponent");
+            let repeatable = named.contains_key("repeatable");
+            // (The number announced is which opponent, or how many times.)
+            if opponent && repeatable {
+                return err(x, ":opponent with :repeatable isn't supported");
+            }
             let label = named
                 .get("as")
                 .copied()
                 .flatten()
                 .ok_or_else(|| Error { message: "(optional-cost (cost …) :as NAME)".into(), span: x.span() })?;
-            Mod::OptionalCost { cost: cost(c, cx)?, label: atom(label, "a cost name")?.to_string(), opponent }
+            Mod::OptionalCost {
+                cost: cost(c, cx)?,
+                label: atom(label, "a cost name")?.to_string(),
+                opponent,
+                repeatable,
+            }
         }
         //: (alternative-cost PRED (cost …) [:as NAME])
         //: Players: casting a spell matching PRED, they may pay this cost rather than its mana cost (118.9).

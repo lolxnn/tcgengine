@@ -80,7 +80,11 @@ next: a sweep of the corpus for idioms that compile but miss the rules. The two 
 commits: `could_produce` reads last known information (`4e9067ed`; Squandered Resources written); `sum-over` and
 `max-over` over players keep departed ones for turn history like `some-player` (800.4i), and `count` takes a
 single player, so 13 cards drop the `(except (players) (except (players) q))` workaround. **The top 5,000 is 87.2% playable** (4,351
-of 4,989) |
+of 4,989). **Gap round 5 done 2026-12-10** (`crates/tcg-harness/tests/it/gap_round_5.rs`): 8 rows built: umbra
+armor, squad (`optional-cost :repeatable`), devour, miracle (`draws … :as-it-happens`, 603.11), hexproof from a
+quality, mana that doesn't empty (`add-mana :until`, `keep-mana`), firebending, rad counters (729.1). Left open:
+`prose/unspent-mana-becomes`, `prose/hexproof-from-abilities`. Next: batch 9, the cards they unlock at any rank
+and then gap-free cards by rank; not started |
 
 ## Starting a session on this plan
 

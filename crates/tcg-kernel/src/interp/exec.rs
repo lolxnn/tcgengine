@@ -563,7 +563,13 @@ impl Game {
                 self.ask_new_target(f)
             }
             Stmt::Remember(v) => {
-                let value = self.eval(ctx, &env, v);
+                let mut value = self.eval(ctx, &env, v);
+                // Objects add to those remembered already (702.82a: each instance of devour).
+                if matches!(value, Value::Object(_) | Value::Objects(_)) {
+                    let mut all = self.state.memory(ctx.this).map(Value::objects).unwrap_or_default();
+                    all.extend(value.objects());
+                    value = Value::Objects(all);
+                }
                 let e = Event::Remember { object: ctx.this, value };
                 Some(Next::Call(Frame::Program(f.clone()), f.propose(Cause::Effect, vec![e])))
             }
@@ -1079,10 +1085,10 @@ impl Game {
                 f.env[bind as usize] = Value::Int(i64::from(v));
                 Next::Keep(Frame::Program(f))
             }
-            (Some(Wait::Color { who, colors, amount, only }), Response::Number(i)) => {
+            (Some(Wait::Color { who, colors, amount, only, until }), Response::Number(i)) => {
                 let color = colors[i as usize];
                 let source = self.mana_source(f.ctx.this);
-                let e = Event::AddMana { player: who, color, amount, source, only };
+                let e = Event::AddMana { player: who, color, amount, source, only, until };
                 let cause = f.mana_cause.unwrap_or(Cause::Effect);
                 if let Some(buf) = f.together.last_mut() {
                     buf.push((cause, e));

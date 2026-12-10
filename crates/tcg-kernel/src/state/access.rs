@@ -275,12 +275,18 @@ impl State {
     /// 601.2b: whether this named optional additional cost was paid to cast the spell (608.2h:
     /// as it last existed on the stack).
     pub(crate) fn paid_optional(&self, o: ObjectId, label: &str) -> bool {
+        self.times_paid(o, label) > 0
+    }
+
+    /// 702.157a: how many times it was paid.
+    pub(crate) fn times_paid(&self, o: ObjectId, label: &str) -> usize {
+        let times = |ls: &[alloc::string::String]| ls.iter().filter(|l| *l == label).count();
         self.stack_data(o)
-            .map(|d| d.optional.iter().any(|l| l == label))
-            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| b.1.optional.iter().any(|l| l == label)))
-            .unwrap_or(false)
+            .map(|d| times(&d.optional))
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| times(&b.1.optional)))
+            .filter(|n| *n > 0)
             // The permanent the spell became.
-            || self.core.cast_via.iter().any(|(x, l)| *x == o && l == label)
+            .unwrap_or_else(|| self.core.cast_via.iter().filter(|(x, l)| *x == o && l == label).count())
     }
 
     /// 118.9: the named alternative cost a spell, or the permanent it became, was cast with.

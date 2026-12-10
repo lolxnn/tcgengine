@@ -334,6 +334,12 @@ pub enum Expr {
     /// 702.174a: the opponent chosen as this named optional cost was paid, for the spell or the permanent
     /// it became (no player if it wasn't).
     CostOpponent(Box<Expr>, alloc::string::String),
+    /// 702.157a: how many times this named optional cost was paid for the spell, or the spell the
+    /// permanent was.
+    TimesPaid(Box<Expr>, alloc::string::String),
+    /// 607.2: the objects this object remembers (`remember` of objects, as it entered), as they
+    /// last existed: what it devoured (702.82b).
+    RememberedObjects(Box<Expr>),
     /// 726: the player is the monarch.
     IsMonarch(Box<Expr>),
     /// 702.33d: `this` spell was kicked, or `this` permanent was a kicked spell (702.33e: the
@@ -747,6 +753,10 @@ pub enum Verb {
         /// spell can't be countered": a spell matching it this mana is spent on gets the
         /// modifications, for as long as it's that object.
         rider: Option<(Pred, Vec<Mod>)>,
+        /// "Until end of turn, you don't lose this mana as steps and phases end" (an exception to
+        /// 106.4, 500.5).
+        #[canon(added)]
+        until: Option<ManaLasts>,
     },
     Tap(Expr),
     Untap(Expr),
@@ -760,6 +770,9 @@ pub enum Verb {
     BecomeSaddled(Expr, Option<Expr>),
     /// 614.1c, 614.12a: in an "as it enters" program, the permanent enters tapped.
     EnterTapped,
+    /// 614.1c, 122.6: in an "as it enters" program, the permanent enters with this many more
+    /// counters of the kind (devour, 702.82a).
+    EnterWithCounters(alloc::string::String, Expr),
     /// 702.170a, 702.170c: the exiled cards become plotted (this turn).
     Plot(Expr),
     /// 702.185a: the exiled cards become warped (this turn): cast from exile after it.
@@ -1529,6 +1542,9 @@ pub enum Mod {
         label: alloc::string::String,
         /// 702.174a: paying it is choosing an opponent too.
         opponent: bool,
+        /// 702.157a: it may be paid any number of times; `TimesPaid` reads how many.
+        #[canon(added)]
+        repeatable: bool,
     },
     /// 118.9: players may pay this rather than the mana cost of spells matching they cast.
     AltCost {
@@ -1542,6 +1558,9 @@ pub enum Mod {
         cost: Cost,
         label: alloc::string::String,
     },
+    /// Players: they don't lose unspent mana (of this color) as steps and phases end (an exception to
+    /// 106.4, 500.5).
+    KeepMana(Option<ColorIndex>),
     /// Players (402.2)
     NoMaxHandSize,
     /// Players (402.2, 613.11): the maximum hand size becomes N (`false`), or changes by N
@@ -1561,6 +1580,9 @@ pub enum Mod {
     CantSearch,
     /// 702.11: hexproof: can't be the target of spells or abilities opponents control.
     Hexproof,
+    /// 702.11d: hexproof from what matches: can't be the target of spells matching opponents control,
+    /// or of abilities they control from sources matching. Players too.
+    HexproofFrom(Pred),
     /// 702.12: indestructible.
     Indestructible,
     /// 509.1b: can't be blocked.
@@ -1677,6 +1699,14 @@ pub enum PhaseName {
 }
 
 /// Steps (500.1), for `step-begins` patterns.
+/// How long added mana isn't lost as steps and phases end.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
+pub enum ManaLasts {
+    EndOfTurn,
+    /// 702.189a, 500.5a: until the combat phase ends.
+    EndOfCombat,
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Canon)]
 pub enum StepName {
     Untap,
@@ -1736,6 +1766,11 @@ pub struct TriggerOpts {
     /// batch's matching events, each once ("for each opponent dealt damage", 603.2c).
     #[canon(added)]
     pub players: Option<Bind>,
+    /// 603.11: the static ability linked to a triggered one ("reveal this card as you draw it. When
+    /// you reveal it this way, …", 702.94a): the program runs as the event happens, without the
+    /// stack; its `reflexive` is the linked triggered ability.
+    #[canon(added)]
+    pub as_it_happens: bool,
 }
 
 // The derived text without `chapter` when it is unset, so `tcg ir` prints other cards as before (it
@@ -1774,6 +1809,9 @@ impl core::fmt::Debug for TriggerOpts {
         if let Some(b) = &self.players {
             d.field("players", b);
         }
+        if self.as_it_happens {
+            d.field("as_it_happens", &true);
+        }
         d.finish()
     }
 }
@@ -1803,8 +1841,11 @@ pub enum PatCause {
     DiscardByEffect,
     /// 702.29c: discarded to pay a cycling cost (`cycles`).
     Cycle,
-    /// 701.8, a destruction that can be regenerated (701.19c).
+    /// 701.8a: destroyed, whether or not it can be regenerated.
     Destroy,
+    /// 701.19c: a destruction that can be regenerated, what a regeneration effect replaces; on
+    /// `destroyed` patterns (`:regeneration`).
+    Regenerable,
     /// 502.3: untapping during the untap step.
     UntapStep,
     /// 106.12: tapping a permanent for mana (the tap cost of a mana ability, and its mana).

@@ -39,6 +39,7 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             "effect",
             "except-first-in-draw-step",
             "each-counter",
+            "regeneration",
         ],
     );
     let players_kind = |k: EventKind, cx: &mut Cx, amount: bool| -> Result<EventPattern, Error> {
@@ -177,14 +178,20 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         Ok(())
     };
     let p = match head {
-        //: (draws [[NAME] PLAYERS] [:except-first-in-draw-step])
+        //: (draws [[NAME] PLAYERS] [:card (C PRED)] [:except-first-in-draw-step])
         //: A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is
         //: an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each
         //: draw that would happen (121.6). `:except-first-in-draw-step`: not the first card the player draws in
         //: their own draw step (504.1: that step's draw, or the first of an effect's if one came before it):
         //: "whenever an opponent draws a card except the first one they draw in each of their draw steps".
+        //: `:card`: the card drawn matches PRED, bound as C (triggers only; the trigger option `:nth` still counts
+        //: every card the player drew: `:nth 1` is "the first card you draw each turn").
         "draws" => {
             let mut p = players_kind(EventKind::Draw, cx, false)?;
+            if let Some((n, f)) = named_pair("card", cx)? {
+                p.object_pred = Some(pred(f, cx)?);
+                p.object = Some(cx.bind_name(n, Ty::Object, BindKind::Live, Blank::Allowed)?);
+            }
             if named.contains_key("except-first-in-draw-step") {
                 p.cause = Some(tcg_ir::PatCause::NotFirstInDrawStep);
             }
@@ -614,14 +621,17 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
             }
             p
         }
-        //: (destroyed NAME [PRED])
+        //: (destroyed NAME [PRED] [:regeneration])
         //: A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not
-        //: by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the
-        //: event regeneration replaces (701.19a): in a `replace`, a destruction that can't be regenerated never
-        //: matches (701.19c); as a trigger and in a `forbid` ("can't be destroyed") it matches every destruction.
+        //: by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It matches
+        //: every destruction, also one that can't be regenerated ("would be destroyed, instead …": umbra armor,
+        //: 702.89a). `:regeneration`, in a `replace` only: the replacement is a regeneration (701.19a), which
+        //: never applies to a destruction that can't be regenerated (701.19c).
         "destroyed" => {
             let mut p = object_kind(EventPattern::new(EventKind::Move), cx)?;
-            (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(PatCause::Destroy));
+            let regeneration = named.contains_key("regeneration");
+            let cause = if regeneration { PatCause::Regenerable } else { PatCause::Destroy };
+            (p.from, p.to, p.cause) = (Some(ZoneName::Battlefield), Some(ZoneName::Graveyard), Some(cause));
             p
         }
         //: (blocks NAME [PRED] [:attacker (A PRED)])

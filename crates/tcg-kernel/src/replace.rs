@@ -103,6 +103,9 @@ pub(crate) struct ProposeFrame {
     later: Vec<ProgFrame>,
     /// 702.15e: per source with lifelink, the life its damage of this batch gains: one event.
     gains: Vec<(ObjectId, PlayerId, u32, Cause)>,
+    /// 603.11: a draw of this batch was applied before the next, and what is done as it is drawn
+    /// isn't finished.
+    between_draws: bool,
 }
 
 /// 615.5: one prevention effect's additional effect. The effect is applied once to all the
@@ -138,7 +141,15 @@ impl ProposeFrame {
                 copied: false,
             })
             .collect();
-        ProposeFrame { queue, done: Vec::new(), wait: None, after: Vec::new(), later: Vec::new(), gains: Vec::new() }
+        ProposeFrame {
+            queue,
+            done: Vec::new(),
+            wait: None,
+            after: Vec::new(),
+            later: Vec::new(),
+            gains: Vec::new(),
+            between_draws: false,
+        }
     }
 }
 
@@ -201,9 +212,10 @@ fn only_this(p: &tcg_ir::Pred) -> bool {
     }
 }
 
-/// 701.19a: whether a replacement replaces a destruction (which contains its move, 701.8a).
+/// 701.19a, 702.89a: whether a replacement replaces a destruction (which contains its move, 701.8a).
 fn replaces_destruction(r: &Rule) -> bool {
-    matches!(r, Rule::Replace { pattern, .. } if pattern.cause == Some(PatCause::Destroy))
+    matches!(r, Rule::Replace { pattern, .. }
+        if matches!(pattern.cause, Some(PatCause::Destroy | PatCause::Regenerable)))
 }
 
 /// 616.1c: whether a replacement makes an object enter as a copy of another.
@@ -317,6 +329,44 @@ impl Game {
         self.matches_in(&|o| self.chars_or_lki(o), ctx, env, source, q)
     }
 
+    /// 603.11: whether something may be done as `p` draws a card: by a card they could draw or hold,
+    /// or by a permanent (with its abilities as they are now). Not while the game is being set up.
+    fn draw_watched(&self, p: PlayerId) -> bool {
+        use crate::chars::AbilityRef;
+        let card = |o: &ObjectId| self.state.object(*o).is_some_and(|x| self.db.draw_abilities(x.card));
+        let player = self.state.player(p);
+        self.state.turn_number() > 0
+            && (player.library.iter().any(card)
+                || self.state.battlefield().iter().any(|&o| {
+                    card(&o)
+                        || self.chars(o).is_some_and(|c| {
+                            c.abilities
+                                .iter()
+                                .any(|a| matches!(a.def, AbilityRef::Card { card, .. } if self.db.draw_abilities(card)))
+                        })
+                }))
+    }
+
+    /// 614.12a, 122.6: the permanent whose entering is being replaced enters with these counters too,
+    /// put on it by the player it enters under (122.6a).
+    pub(crate) fn enter_with_counters(&mut self, entering: ObjectId, kind: &str, amount: u32) {
+        let owner = self.state.object(entering).map(|o| o.owner);
+        for frame in self.frames.iter_mut().rev() {
+            let Frame::Propose(p) = frame else { continue };
+            let Some(Pend { event: Event::Move { object, controller, .. }, cause, .. }) = p.queue.first() else {
+                continue;
+            };
+            if *object != entering {
+                continue;
+            }
+            let by = controller.or(owner);
+            let companion = Event::PutCounters { object: entering, kind: kind.into(), amount, by };
+            let cause = *cause;
+            p.queue.insert(1, Pend::new(cause, companion));
+            return;
+        }
+    }
+
     pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {
         loop {
             if self.state.outcome().is_some() {
@@ -333,6 +383,27 @@ impl Game {
                 let a = f.after.remove(0);
                 let pf = self.additional_effect(a);
                 return Next::Call(Frame::Propose(f), Frame::Program(Box::new(pf)));
+            }
+            // 121.2, 603.11: cards are drawn one at a time: with an ability done as a card is drawn
+            // around (miracle), each draw is a batch of its own, and what it does follows before the
+            // next draw.
+            if let Some(Event::Draw { player, .. }) = f.queue.first().map(|p| &p.event) {
+                let player = *player;
+                if f.done.iter().any(|p| matches!(p.event, Event::Draw { .. })) && self.draw_watched(player) {
+                    let done = core::mem::take(&mut f.done);
+                    self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
+                    f.between_draws = true;
+                }
+                if f.between_draws && f.done.is_empty() {
+                    if self.state.outcome().is_some() {
+                        return Next::Pop;
+                    }
+                    if !self.immediate.is_empty() && self.mana_activations == 0 {
+                        let pf = self.immediate.remove(0);
+                        return Next::Call(Frame::Propose(f), Frame::Program(Box::new(pf)));
+                    }
+                    f.between_draws = false;
+                }
             }
             if f.queue.is_empty() {
                 let done = core::mem::take(&mut f.done);
@@ -1316,13 +1387,13 @@ impl Game {
                     Some(PatCause::DiscardByEffect) if cause != Cause::Discard => return None,
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return None,
                     Some(PatCause::Resolve) if cause != Cause::Resolve => return None,
-                    // 701.19c: a replacement of a destruction (regeneration) doesn't apply to one that
-                    // can't be regenerated, or to something that can't be. "Can't be destroyed"
-                    // (`forbid`) stops every destruction (701.8a).
+                    // 701.8a: every destruction, to forbid it or to replace it (umbra armor, 702.89a,
+                    // which isn't regeneration).
                     Some(PatCause::Destroy) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => return None,
-                    Some(PatCause::Destroy)
-                        if matches!(r.rule, Rule::Replace { .. })
-                            && (cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated)) =>
+                    // 701.19c: a regeneration doesn't apply to a destruction that can't be
+                    // regenerated, or to something that can't be.
+                    Some(PatCause::Regenerable)
+                        if cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>
                     {
                         return None;
                     }

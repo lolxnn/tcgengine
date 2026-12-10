@@ -1547,6 +1547,21 @@
       "text_hash": "6250e966585b31b8"
     },
     {
+      "rule": "500.5",
+      "status": "implemented",
+      "reasoning": "Effects that last until the end of the step or phase end first, then the pools empty but for the units an effect keeps (kept_mana).",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "design": [
+        "docs/architectures/v0.5.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "3c0b5a2ccb623c83"
+    },
+    {
       "rule": "500.7",
       "reasoning": "Extra turns: a stack of extra turns, taken most recent first; the turn order resumes after the last regular turn. Test census_c1::extra_turn.",
       "code": [
@@ -2453,6 +2468,21 @@
         "crates/tcg-kernel/src/interp/eval.rs"
       ],
       "text_hash": "49d640574f9aaa75"
+    },
+    {
+      "rule": "603.11",
+      "status": "implemented",
+      "reasoning": "What is done as a card is drawn runs between the draws of one instruction (:as-it-happens on draws): the card is revealed before the next is drawn.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "3752236b26a63bef"
     },
     {
       "rule": "603.12",
@@ -3958,6 +3988,36 @@
       "text_hash": "4d94a9965d2c1e31"
     },
     {
+      "rule": "702.11d",
+      "status": "implemented",
+      "reasoning": "Mod::HexproofFrom on objects and players, checked with the targets against the spell, or the ability's source. Hexproof from abilities as such isn't said yet (prose/hexproof-from-abilities).",
+      "code": [
+        "crates/tcg-kernel/src/interp/mod.rs"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "b0b645ddc92d8694"
+    },
+    {
+      "rule": "702.11e",
+      "status": "implemented",
+      "reasoning": "hexproof-from counts as hexproof for what has it and what loses it (is_keyword).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "e95b2f495fdf2765"
+    },
+    {
       "rule": "702.12b",
       "status": "implemented",
       "reasoning": "Indestructible: destroy moves are dropped in the replacement step; SBA lethal/deathtouch destruction skips it.",
@@ -4514,6 +4574,21 @@
       "text_hash": "f67cebe11b9a8904"
     },
     {
+      "rule": "702.82a",
+      "status": "implemented",
+      "reasoning": "The prelude's devour keyword (a quality and a number), as the permanent enters; what it devoured is remembered: the devoured selector (702.82b).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "6215517c60ec499f"
+    },
+    {
       "rule": "702.83a",
       "status": "implemented",
       "reasoning": "defkeyword exalted: (attacks x (and creature (controlled-by you)) :alone) gives x +1/+1 until end of turn; each instance triggers.",
@@ -4565,6 +4640,21 @@
       "text_hash": "97aa92b25d22bb12"
     },
     {
+      "rule": "702.89a",
+      "status": "implemented",
+      "reasoning": "The prelude's umbra-armor keyword: a replacement of any destruction of the enchanted permanent, not a regeneration.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "ab4cb0db19c8ffc4"
+    },
+    {
       "rule": "702.90",
       "status": "implemented",
       "reasoning": "Infect is an intrinsic keyword read by the damage results (120.3b, 120.3d); works from any zone since the source's characteristics are read when damage is dealt (702.90e).",
@@ -4585,6 +4675,21 @@
         "crates/tcg-kernel/src/triggers.rs"
       ],
       "text_hash": "66387c366f44e15f"
+    },
+    {
+      "rule": "702.94a",
+      "status": "implemented",
+      "reasoning": "The prelude's miracle keyword: a trigger on the first card drawn in a turn, judged as it is drawn (:as-it-happens), from the hand.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "b84f7de910a7f662"
     },
     {
       "rule": "702.95a",
@@ -4844,6 +4949,21 @@
       "text_hash": "47c7ebb2b5df1e1b"
     },
     {
+      "rule": "702.157a",
+      "status": "implemented",
+      "reasoning": "The prelude's squad keyword: a repeatable optional cost, and times-paid copies as it enters. Several instances on one card share a label (no card grants squad).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "c0d4b6bd04a97752"
+    },
+    {
       "rule": "702.160a",
       "reasoning": "(prototype MANA POWER TOUGHNESS) in the card language; the compiler derives the prototype definition (719.5: everything else the card's own). Blitz Automaton.",
       "code": [
@@ -4960,6 +5080,21 @@
         "k9"
       ],
       "text_hash": "5244a5301973902c"
+    },
+    {
+      "rule": "702.189a",
+      "status": "implemented",
+      "reasoning": "The prelude's firebending keyword: mana added until end of combat; its resolution is the keyword action firebend (702.189b).",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "design": [
+        "docs/architectures/ir-v2.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "c61eff9769348604"
     },
     {
       "rule": "702.192a",
@@ -5952,6 +6087,21 @@
         "designations"
       ],
       "text_hash": "a02a0786517af1bc"
+    },
+    {
+      "rule": "729.1",
+      "status": "implemented",
+      "reasoning": "The text is the prelude's rad keyword; the kernel triggers it with no source for the active player. 'From radiation' (729.1a) isn't recorded.",
+      "code": [
+        "crates/tcg-kernel/src/triggers.rs"
+      ],
+      "design": [
+        "docs/architectures/v0.5.md"
+      ],
+      "tags": [
+        "gap-round-5"
+      ],
+      "text_hash": "344d2dcab1e482e3"
     },
     {
       "rule": "733.4",

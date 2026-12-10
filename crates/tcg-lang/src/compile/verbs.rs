@@ -501,10 +501,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
             }
             Verb::AddPhases(phases)
         }
-        //: (remove-counters OBJECTS KIND N)
-        //: Remove N counters of that kind from each (122.1).
+        //: (remove-counters OBJECTS-OR-PLAYERS KIND N)
+        //: Remove N counters of that kind from each, or as many as it has (122.1).
         "remove-counters" => Verb::RemoveCounters {
-            objs: objs(0, cx)?,
+            objs: typed(0, &[Ty::Object, Ty::Objects, Ty::Player, Ty::Players], cx)?,
             kind: atom(
                 pos.get(1).ok_or_else(|| Error { message: "(remove-counters OBJ KIND N)".into(), span: x.span() })?,
                 "counter kind",
@@ -570,6 +570,18 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: don't, it enters tapped", 614.1c, 614.12a).
         "enter-tapped" if cx.as_enters => Verb::EnterTapped,
         "enter-tapped" => return err(x, "(enter-tapped) is for `as-enters` (614.12a)"),
+        //: (enter-with-counters KIND N)
+        //: Inside `as-enters`: the permanent enters with N counters of that kind (614.1c, 122.6), N computed from
+        //: what the statements before it did: "this permanent enters with a +1/+1 counter on it for each creature
+        //: sacrificed this way" (702.82a). A number that needs no choice as it enters is `(modify (with-counters
+        //: KIND N))`.
+        "enter-with-counters" if cx.as_enters => {
+            let k =
+                pos.first().ok_or_else(|| Error { message: "(enter-with-counters KIND N)".into(), span: x.span() })?;
+            super::counter_kind_supported(k)?;
+            Verb::EnterWithCounters(atom(k, "counter kind")?.to_string(), typed(1, &[Ty::Int], cx)?)
+        }
+        "enter-with-counters" => return err(x, "(enter-with-counters KIND N) is for `as-enters` (614.12a)"),
         //: (plot CARDS)
         //: The exiled cards become plotted (702.170a).
         "plot" => Verb::Plot(objs(0, cx)?),
@@ -639,7 +651,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: (untap OBJECTS)
         //: Untap them (701.26b).
         "untap" => Verb::Untap(objs(0, cx)?),
-        //: (add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)])
+        //: (add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat])
         //: Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one
         //: mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one
         //: mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or
@@ -648,7 +660,8 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land
         //: produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times`
         //: adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching
-        //: PRED it's spent on gets the modifications (106.6: "and that spell can't be countered").
+        //: PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`:
+        //: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4).
         "add-mana" => {
             let who = typed(0, &[Ty::Player], cx)?;
             let m = pos.get(1).ok_or_else(|| Error { message: "(add-mana P MANA)".into(), span: x.span() })?;
@@ -768,7 +781,15 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 }
                 None => None,
             };
-            Verb::AddMana { who, mana, times, only, rider }
+            let until = match named.get("until").copied().flatten() {
+                None => None,
+                Some(q) => Some(match atom(q, "end-of-turn or end-of-combat")? {
+                    "end-of-turn" => tcg_ir::ManaLasts::EndOfTurn,
+                    "end-of-combat" => tcg_ir::ManaLasts::EndOfCombat,
+                    _ => return err(q, "end-of-turn or end-of-combat"),
+                }),
+            };
+            Verb::AddMana { who, mana, times, only, rider, until }
         }
         other => return err(x, format!("unknown statement `{other}`")),
     })

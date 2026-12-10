@@ -17,7 +17,14 @@ impl Game {
                 Cause::TapForMana,
                 vec![
                     Event::Tap { object: source },
-                    Event::AddMana { player, color: c, amount: 1, source: self.mana_source(source), only: None },
+                    Event::AddMana {
+                        player,
+                        color: c,
+                        amount: 1,
+                        source: self.mana_source(source),
+                        only: None,
+                        until: None,
+                    },
                 ],
             )),
             (ManaAbility::Printed { card, ability: i }, 0) => {

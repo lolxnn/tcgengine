@@ -202,7 +202,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
             rest.first().ok_or_else(|| Error { message: "(enchant PRED)".into(), span: f.span() })?,
             cx,
         )?),
-        //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)
+        //: (triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] [:as-it-happens] HEADER… STMT…)
         //: A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go
         //: on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN
         //: [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of
@@ -216,7 +216,11 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: accepted this turn; declining leaves it free to trigger again.
         //: `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an
         //: intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions:
-        //: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's
+        //: battlefield (the default), graveyard, command, stack or exile (113.6), or a hand for the card just
+        //: drawn (miracle). `:as-it-happens`, on `draws` only: not a triggered ability but the static one linked
+        //: to it (603.11): the statements run as the card is drawn, before anything else, without the stack
+        //: ("reveal the first card you draw each turn"), and "when you reveal it this way, …" is a `reflexive`
+        //: in them. `:chapter N`: a Saga's
         //: chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
         "triggered" => {
             let pat =
@@ -309,6 +313,8 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                 match a {
                     ":once-each-turn" => opts.once_each_turn = true,
                     ":do-once-each-turn" => opts.do_once = true,
+                    // 603.11: the static ability linked to a triggered one.
+                    ":as-it-happens" => opts.as_it_happens = true,
                     // "Whenever you cast your second spell each turn": the Nth matching event.
                     ":nth" => {
                         let n = rest
@@ -354,6 +360,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                                 | ZoneName::Command
                                 | ZoneName::Stack
                                 | ZoneName::Exile
+                                | ZoneName::Hand
                         ) {
                             return err(z, "triggered abilities in this zone aren't listened for yet (CR 113.6)");
                         }
@@ -393,6 +400,30 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
                         "a state trigger takes no trigger option, and functions on the battlefield (603.8): write the condition in `state`",
                     );
                 }
+            }
+            // 603.11, 121.2: a card is revealed as it is drawn, before the next one is: the kernel runs these
+            // between draws and nowhere else, so any other event (and an option read only where an
+            // ability triggers) is refused.
+            if opts.as_it_happens {
+                if pattern.kind != EventKind::Draw || opts.per_batch || opts.once_each_turn || opts.cond.is_some() {
+                    return err(
+                        pat,
+                        "`:as-it-happens` is read only on `draws` (603.11), with `:nth` and `:zone` (a condition goes in `:when`)",
+                    );
+                }
+                // It isn't a triggered ability and has no targets; the linked one may (`reflexive`).
+                if !program.header.targets.is_empty() || program.header.modes > 0 {
+                    return err(f, "an ability `:as-it-happens` doesn't use the stack: targets go in its `reflexive`");
+                }
+            }
+            // 113.6: in a hand, only the card just drawn is listened for.
+            if opts.zone == Some(ZoneName::Hand)
+                && !(opts.as_it_happens && pattern.object_pred.as_ref().is_some_and(is_this))
+            {
+                return err(
+                    pat,
+                    "in a hand only `(triggered (draws you :card (_ (is this))) :zone hand :as-it-happens …)` is listened for (113.6)",
+                );
             }
             // 603.2c: `:each-object` keys the batch on the object the pattern binds.
             if opts.each_object && pattern.object.is_none() {
@@ -942,6 +973,15 @@ pub(super) enum PatternUse {
     Forbid,
 }
 
+/// Whether a predicate holds only for `this`.
+fn is_this(p: &tcg_ir::Pred) -> bool {
+    match p {
+        tcg_ir::Pred::Is(e) => **e == Expr::This,
+        tcg_ir::Pred::And(ps) => ps.iter().any(is_this),
+        _ => false,
+    }
+}
+
 /// A pattern whose kind or options the place it is used in never reads is refused: it would
 /// compile and silently never match, or match more than it says.
 pub(super) fn pattern_used(pat: &Sx, p: &EventPattern, at: PatternUse) -> Result<(), Error> {
@@ -952,6 +992,17 @@ pub(super) fn pattern_used(pat: &Sx, p: &EventPattern, at: PatternUse) -> Result
     // turn's history now, when COND would read the present, not the event's moment.
     if p.when.is_some() && matches!(at, U::Replace | U::Forbid | U::Count) {
         return err(pat, "`:when` is read only where an ability triggers (603.2); use the pattern's PRED or `:if`");
+    }
+    // 701.19c: whether a destruction could be replaced by regenerating is asked only by a replacement.
+    if p.cause == Some(C::Regenerable) && at != U::Replace {
+        return err(pat, "`:regeneration` is read only by `replace` (701.19c)");
+    }
+    // 121.6: a draw that would happen has no card yet.
+    if p.kind == K::Draw && p.object.is_some() && matches!(at, U::Replace | U::Forbid) {
+        return err(
+            pat,
+            "`:card` is read only by a triggered ability: a draw that would happen has no card yet (121.6)",
+        );
     }
     match at {
         U::Replace | U::Forbid => {
@@ -997,6 +1048,10 @@ pub(super) fn pattern_used(pat: &Sx, p: &EventPattern, at: PatternUse) -> Result
     }
     if at == U::Trigger {
         return Ok(());
+    }
+    // 121.2: which card was drawn is read as it is drawn.
+    if p.kind == K::Draw && p.object.is_some() {
+        return err(pat, "`:card` is read only by a triggered ability (121.2)");
     }
     // 603.8: a state trigger is a triggered ability's: nothing else checks its condition.
     if p.kind == K::State {

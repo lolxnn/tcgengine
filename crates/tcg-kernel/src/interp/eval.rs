@@ -16,7 +16,17 @@ impl Game {
         match e {
             Expr::Int(n) => Value::Int(*n),
             Expr::Bool(b) => Value::Bool(*b),
-            Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new((**p).clone())),
+            // Read later, among the keyword's own bindings: what it reads here is fixed now (a chosen
+            // color), and the object the keyword is given to is then `this`.
+            Expr::PredLit(p) => Value::Pred(alloc::sync::Arc::new(tcg_ir::normal::with_values(p, &|x| match x {
+                Expr::Var(_) | Expr::Chosen => match ev(x) {
+                    Value::Int(n) => Some(Expr::Int(n)),
+                    Value::Pred(q) => Some(Expr::PredLit(Box::new((*q).clone()))),
+                    _ => None,
+                },
+                Expr::It if ctx.it.is_some() => Some(Expr::This),
+                _ => None,
+            }))),
             Expr::CostLit(c) => Value::Cost(alloc::sync::Arc::new((**c).clone())),
             Expr::CommandersOf(p) => Value::Objects(self.state.commanders_of(&ev(p).players())),
             Expr::CommanderCasts(x) => match ev(x) {
@@ -341,6 +351,21 @@ impl Game {
                 .or_else(|| self.state.lki(ctx.this).and_then(|l| l.memory.as_ref()))
                 .cloned()
                 .unwrap_or_default(),
+            // 607.2, 608.2h: the same for objects, read as they last existed.
+            Expr::RememberedObjects(o) => Value::Objects(
+                ev(o)
+                    .objects()
+                    .first()
+                    .and_then(|&o| {
+                        self.state.memory(o).or_else(|| self.state.lki(o).and_then(|l| l.memory.as_ref())).cloned()
+                    })
+                    .filter(|v| matches!(v, Value::Objects(_)))
+                    .map(|v| v.objects())
+                    .unwrap_or_default(),
+            ),
+            Expr::TimesPaid(o, label) => {
+                Value::Int(ev(o).objects().first().map_or(0, |&o| self.state.times_paid(o, label)) as i64)
+            }
             // 107.3: the announced X of this spell; for an ability (whose `this` is its source),
             // of the ability resolving now, else of its topmost ability on the stack (the one
             // being activated, 601.2a: its targets may depend on X).

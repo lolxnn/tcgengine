@@ -1127,11 +1127,14 @@ pub(super) fn stmt(x: &Sx, cx: &mut Cx, out: &mut Vec<Stmt>) -> Result<(), Error
             Stmt::ChooseNewTargets { spell: e, by }
         }
         //: (remember VALUE)
-        //: This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it.
+        //: (remember OBJECTS)
+        //: This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it. Objects
+        //: (what was sacrificed as it entered, 607.2) are added to those it remembers, and read by
+        //: `(remembered-objects this)`. An object remembers a value or objects, not both.
         "remember" => {
             let [v] = pos[..] else { return err(x, "(remember VALUE)") };
             let (e, t) = expr(v, cx)?;
-            expect(v, t, &[Ty::Int], "a value")?;
+            expect(v, t, &[Ty::Int, Ty::Object, Ty::Objects], "a value or objects")?;
             Stmt::Remember(e)
         }
         //: (effect :end-of-turn | :forever | :until-your-next-turn | :until-end-of-your-next-turn

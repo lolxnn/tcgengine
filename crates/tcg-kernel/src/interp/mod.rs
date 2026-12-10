@@ -112,6 +112,7 @@ enum Wait {
         colors: Vec<u8>,
         amount: u32,
         only: Option<crate::state::Restriction>,
+        until: Option<tcg_ir::ManaLasts>,
     },
     /// `choose-player`
     Player {
@@ -445,6 +446,10 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
         TargetChoice::Object(o) => {
             g.legal_mods_env(crate::chars::Subject::Object(*o)).iter().all(|(m, mctx, menv)| match m {
                 tcg_ir::Mod::Hexproof => g.chars(*o).is_none_or(|c| c.controller == ctx.you),
+                // 702.11d: only of spells and sources of that quality.
+                tcg_ir::Mod::HexproofFrom(p) => {
+                    source.is_none() || g.chars(*o).is_none_or(|c| c.controller == ctx.you) || !targeter(*mctx, menv, p)
+                }
                 tcg_ir::Mod::Protection(p) => source.is_none() || !matches(*mctx, menv, p),
                 tcg_ir::Mod::CantBeTargetedBy(p) => source.is_none() || !targeter(*mctx, menv, p),
                 _ => true,
@@ -460,6 +465,9 @@ pub(crate) fn target_candidates(g: &Game, ctx: Ctx, env: &[Value], from: &Expr) 
                 // 101.2: "can't be the target of …" on a player.
                 && g.legal_mods_env(crate::chars::Subject::Player(*p)).iter().all(|(m, mctx, menv)| match m {
                     tcg_ir::Mod::CantBeTargetedBy(q) => source.is_none() || !targeter(*mctx, menv, q),
+                    tcg_ir::Mod::HexproofFrom(q) => {
+                        *p == ctx.you || source.is_none() || !targeter(*mctx, menv, q)
+                    }
                     _ => true,
                 })
                 && (*p == ctx.you

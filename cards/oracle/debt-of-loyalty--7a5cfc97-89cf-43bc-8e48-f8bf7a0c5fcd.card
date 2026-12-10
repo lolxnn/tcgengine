@@ -8,7 +8,7 @@
   (spell
     (target t creature-permanent)
     (effect (:next-time :this-turn)
-      (replace (destroyed d (is t))
+      (replace (destroyed d (is t) :regeneration)
         (instead
           (remove-damage d)
           (tap d)

@@ -14,15 +14,15 @@ workflow of converting a card, are in the card-conversion skill.
 | Abilities | 6 | 0 |
 | Rules of a static ability or an effect | 12 | 0 |
 | Statements: targets, choices, control flow | 24 | 0 |
-| Verbs: statements that change the game | 62 | 0 |
+| Verbs: statements that change the game | 63 | 0 |
 | Cost parts | 16 | 0 |
-| Expressions | 89 | 0 |
+| Expressions | 91 | 0 |
 | Predicates | 75 | 0 |
-| Modifications: what an `affect` or an effect changes | 82 | 0 |
+| Modifications: what an `affect` or an effect changes | 83 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
 | Prelude verbs: statements defined in cards/prelude.card | 50 | 0 |
-| Prelude selectors: expressions defined in cards/prelude.card | 4 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 119 | 0 |
+| Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 126 | 0 |
 
 ## Card fields
 
@@ -220,9 +220,9 @@ A static ability (604.1): its rules hold while the object is in the zone the abi
 
 ### `triggered`
 
-`(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] HEADER… STMT…)`
+`(triggered PATTERN [:once-each-turn] [:do-once-each-turn] [:nth N] [:if COND] [:zone ZONE] [:chapter N] [:as-it-happens] HEADER… STMT…)`
 
-A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched, `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of them"): "put them onto the battlefield", "for each opponent dealt damage" (those of the bound player or object with `:each-player`, `:each-object`). A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6). `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
+A triggered ability, "when/whenever/at PATTERN, …" (603.1): when an event matches, the statements go on the stack; HEADER is as in `spell`. PATTERN may be wrapped as `(one-or-more PATTERN [:each-player] [:each-object] [:count NAME] [:total NAME] [:objects NAME] [:players NAME])`, "whenever one or more …": it triggers once for a batch of simultaneous events (603.2c), with `:each-player` (`:each-object`) once for each player (object) the pattern binds (`:each-object` needs a pattern that binds one); `:count` is how many events matched, `:total` their amounts together; `:objects` (`:players`) the objects (players) the pattern binds in the matching events, each once (a damage pattern's objects are its `:source`s, "sacrifice one of them"): "put them onto the battlefield", "for each opponent dealt damage" (those of the bound player or object with `:each-player`, `:each-object`). A `(state COND)` pattern takes none of the options. `:once-each-turn`: "this ability triggers only once each turn". `:do-once-each-turn`: "you may …. Do this only once each turn" (603.2h): it triggers only if its `may` hasn't been accepted this turn; declining leaves it free to trigger again. `:nth N`: only on the Nth matching event of the turn ("your second spell each turn"). `:if`: an intervening "if", checked as it triggers and as it resolves (603.4). `:zone`: where it functions: battlefield (the default), graveyard, command, stack or exile (113.6), or a hand for the card just drawn (miracle). `:as-it-happens`, on `draws` only: not a triggered ability but the static one linked to it (603.11): the statements run as the card is drawn, before anything else, without the stack ("reveal the first card you draw each turn"), and "when you reveal it this way, …" is a `reflexive` in them. `:chapter N`: a Saga's chapter ability, written by the card form `(chapter N… STMT…)` (715.2b).
 
 ## Rules of a static ability or an effect
 
@@ -434,7 +434,7 @@ A reflexive triggered ability, "when you do" (603.12): it triggers as this state
 
 `(remember VALUE)`
 
-This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it.
+(remember OBJECTS) This object remembers the value, a choice made as it enters (614.12a); `(chosen)` reads it. Objects (what was sacrificed as it entered, 607.2) are added to those it remembers, and read by `(remembered-objects this)`. An object remembers a value or objects, not both.
 
 ### `together`
 
@@ -460,9 +460,9 @@ One more counter of each kind each already has: what proliferate does to what wa
 
 ### `add-mana`
 
-`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)])`
+`(add-mana P MANA [:times N] [:only PRED] [:rider (PRED MOD…)] [:until end-of-turn|end-of-combat])`
 
-Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered").
+Add mana to the player's pool (106.4). MANA is symbols (`{G}{G}`, `{C}`), `(one-of W U B R G)` for one mana of a chosen color, `(one-of-identity PLAYERS)`, or `(one-of-produced OBJECTS [:colors])`: one mana of a type (`:colors`: of a color) that one of those permanents could produce (106.7), or `(color-mana ARG…)`: of a color among ARG… (a mana symbol, part of the color identity, or a color index 0..5 W U B R G C, which isn't: "mana of the chosen color", 903.4), the player choosing; or `(one-of-tapped-for OBJECT)`: of a type that permanent's tap for mana produced ("any type that land produced"; in a `(becomes-tapped x … :for-mana)` trigger, which resolves after that mana ability, 605.4a). `:times` adds it N times; `:only` restricts what it may be spent on (106.6). `:rider (PRED MOD…)`: a spell matching PRED it's spent on gets the modifications (106.6: "and that spell can't be countered"). `:until`: "until end of turn, you don't lose this mana as steps and phases end" (an exception to 106.4).
 
 ### `additional-phases`
 
@@ -590,6 +590,12 @@ End the turn (725.1).
 
 Inside `as-enters`: the permanent enters tapped ("As this land enters, you may pay 2 life. If you don't, it enters tapped", 614.1c, 614.12a).
 
+### `enter-with-counters`
+
+`(enter-with-counters KIND N)`
+
+Inside `as-enters`: the permanent enters with N counters of that kind (614.1c, 122.6), N computed from what the statements before it did: "this permanent enters with a +1/+1 counter on it for each creature sacrificed this way" (702.82a). A number that needs no choice as it enters is `(modify (with-counters KIND N))`.
+
 ### `exile-linked`
 
 `(exile-linked OBJECTS [:face-down])`
@@ -712,9 +718,9 @@ Put onto Y as many counters of each kind as X had, X read as it last was if it l
 
 ### `remove-counters`
 
-`(remove-counters OBJECTS KIND N)`
+`(remove-counters OBJECTS-OR-PLAYERS KIND N)`
 
-Remove N counters of that kind from each (122.1).
+Remove N counters of that kind from each, or as many as it has (122.1).
 
 ### `remove-damage`
 
@@ -1336,6 +1342,12 @@ A set of targets to choose from: any player (of PLAYERS), or one of the objects 
 
 The object's power (208.1), as it last existed if it has left (608.2h); 0 if it has none. Yields a number.
 
+### `remembered-objects`
+
+`(remembered-objects OBJECT)`
+
+The objects that object remembers (`(remember OBJECTS)` in its `as-enters`, 607.2), each as it last existed: `(was x PRED)` reads one. None if it remembers none. What a permanent devoured is `(devoured this)`. Yields objects.
+
 ### `saddlers`
 
 `(saddlers OBJECT)`
@@ -1395,6 +1407,12 @@ The number of this turn's events matching the event pattern, written as a trigge
 `(times-kicked)`
 
 How many times this spell, or the spell this permanent was, was kicked (702.33c, 702.33d). Yields a number.
+
+### `times-paid`
+
+`(times-paid OBJECT NAME)`
+
+How many times the optional cost NAME (`:repeatable`) was paid for the spell, or the spell the permanent was (702.157a); 0 if it wasn't. Yields a number.
 
 ### `times-resolved-this-turn`
 
@@ -2162,15 +2180,21 @@ Objects: each gains the ability this card declares as `(hidden ABILITY-NAME …)
 
 ### `hexproof`
 
-`(hexproof)`
+`(hexproof [PRED])`
 
-Objects or players: they can't be the target of spells or abilities controlled by an opponent of the object's controller (702.11b), or of the player (702.11c).
+Objects or players: they can't be the target of spells or abilities controlled by an opponent of the object's controller (702.11b), or of the player (702.11c). With PRED, "hexproof from [quality]": only of spells matching PRED and of abilities whose source matches it (702.11d). On objects write the keyword, `(keyword hexproof)`, `(keyword hexproof-from PRED)`: it is what "has hexproof" and "loses hexproof" find (702.11e).
 
 ### `indestructible`
 
 `(indestructible)`
 
 Objects: they can't be destroyed, and lethal damage doesn't destroy them (702.12b).
+
+### `keep-mana`
+
+`(keep-mana [COLOR])`
+
+Players: they don't lose unspent mana, or unspent mana of that color, as steps and phases end (an exception to 106.4, 500.5). One effect's own mana only: `add-mana`'s `:until`.
 
 ### `lands-from-top`
 
@@ -2294,9 +2318,9 @@ Players: they have no maximum hand size, so they discard nothing in their cleanu
 
 ### `optional-cost`
 
-`(optional-cost (cost …) :as NAME [:opponent])`
+`(optional-cost (cost …) :as NAME [:opponent] [:repeatable])`
 
-Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`.
+Objects (spells): an additional cost their controller may pay as they cast them (118.8, 601.2b: buyback, 702.27a); paid, `(cast-via NAME)` holds for the spell. Write it in a `(static :zone stack (affect this …))`: anywhere else it is refused (601.2b). `:opponent`: an opponent is chosen too (702.174a), read by `cost-opponent`. `:repeatable`: it may be paid any number of times (squad, 702.157a), read by `times-paid`.
 
 ### `play-from-top`
 
@@ -2518,9 +2542,9 @@ Damage is dealt (120.1): one event for each source and each player or permanent 
 
 ### `destroyed`
 
-`(destroyed NAME [PRED] [:when COND])`
+`(destroyed NAME [PRED] [:regeneration] [:when COND])`
 
-A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It is the event regeneration replaces (701.19a): in a `replace`, a destruction that can't be regenerated never matches (701.19c); as a trigger and in a `forbid` ("can't be destroyed") it matches every destruction.
+A permanent matching PRED is destroyed: put into a graveyard from the battlefield by destruction, not by sacrifice or for 0 toughness (701.8a); NAME is the permanent as it last existed there. It matches every destruction, also one that can't be regenerated ("would be destroyed, instead …": umbra armor, 702.89a). `:regeneration`, in a `replace` only: the replacement is a regeneration (701.19a), which never applies to a destruction that can't be regenerated (701.19c).
 
 ### `dies`
 
@@ -2542,9 +2566,9 @@ Written in a half of a Room: that half's door is unlocked, as the Room enters or
 
 ### `draws`
 
-`(draws [[NAME] PLAYERS] [:except-first-in-draw-step] [:when COND])`
+`(draws [[NAME] PLAYERS] [:card (C PRED)] [:except-first-in-draw-step] [:when COND])`
 
-A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each draw that would happen (121.6). `:except-first-in-draw-step`: not the first card the player draws in their own draw step (504.1: that step's draw, or the first of an effect's if one came before it): "whenever an opponent draws a card except the first one they draw in each of their draw steps".
+A player among PLAYERS (any player if left out) draws a card; NAME is that player. Each card drawn is an event of its own (121.2). A trigger sees only a draw that took a card; a replacement sees each draw that would happen (121.6). `:except-first-in-draw-step`: not the first card the player draws in their own draw step (504.1: that step's draw, or the first of an effect's if one came before it): "whenever an opponent draws a card except the first one they draw in each of their draw steps". `:card`: the card drawn matches PRED, bound as C (triggers only; the trigger option `:nth` still counts every card the player drew: `:nth 1` is "the first card you draw each turn").
 
 ### `enters`
 
@@ -2974,6 +2998,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 "target creature": a creature permanent (a creature spell is not a creature permanent).
 
+### `devoured`
+
+`(devoured X)`
+
+702.82b: what a permanent devoured: sacrificed as a result of its devour ability as it entered. Each as it last existed: `(was o (subtype goblin))`.
+
 ### `milled-cards`
 
 `(milled-cards MS PR)`
@@ -3164,6 +3194,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.114a Devoid: "this object is colorless", a characteristic-defining ability; the compiler makes colorless the card's own color (it applies before other color effects, 613.3).
 
+### `devour`
+
+`(keyword devour PRED INT)`
+
+702.82a, 702.82c: "As this object enters, you may sacrifice any number of [quality] permanents. This permanent enters with N +1/+1 counters on it for each permanent sacrificed this way": `devour creature 2`; "devour artifact 1", `devour artifact 1`.
+
 ### `disguise`
 
 `(keyword disguise COST)`
@@ -3260,6 +3296,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.36b Fear: "This creature can't be blocked except by artifact creatures and/or black creatures."
 
+### `firebending`
+
+`(keyword firebending INT)`
+
+702.189a Firebending N: "Whenever this creature attacks, add N {R}. Until end of combat, you don't lose this mana as steps and phases end." 702.189b: "whenever you firebend" is this ability resolving.
+
 ### `flanking`
 
 `(keyword flanking)`
@@ -3313,6 +3355,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword hexproof)`
 
 702.11b: can't be the target of spells or abilities your opponents control.
+
+### `hexproof-from`
+
+`(keyword hexproof-from PRED)`
+
+702.11d: hexproof from [quality]: can't be the target of [quality] spells your opponents control or abilities your opponents control from [quality] sources. "From black" `(color black)`, "from that color" `(color-is c)`, "from monocolored" `monocolored`; "from A and from B" `(or A B)` (702.11f), "from each color" `(not colorless)` (702.11g). Given by an effect "from each of its colors": `(shares-color-with it)`. On a player: the modification `(hexproof PRED)`.
 
 ### `hideaway`
 
@@ -3409,6 +3457,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 `(keyword mentor)`
 
 702.134a Mentor: "Whenever this creature attacks, put a +1/+1 counter on target attacking creature with power less than this creature's power." Each instance triggers separately (702.134b).
+
+### `miracle`
+
+`(keyword miracle COST)`
+
+702.94a, 603.11: "You may reveal this card from your hand as you draw it if it's the first card you've drawn this turn. When you reveal this card this way, you may cast it by paying [cost] rather than its mana cost." The first ability is done as the card is drawn, before the next card is; the second is the triggered ability linked to it.
 
 ### `mobilize`
 
@@ -3536,6 +3590,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.108a Prowess: "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn."
 
+### `rad`
+
+`(keyword rad)`
+
+729.1: the inherent triggered ability of rad counters. No card has it: the kernel puts it on the stack, with no source, for the active player with rad counters as their precombat main phase begins. "At the beginning of each player's precombat main phase, if that player has one or more rad counters, that player mills a number of cards equal to the number of rad counters they have. For each nonland card milled this way, that player loses 1 life and removes one rad counter from themselves."
+
 ### `ravenous`
 
 `(keyword ravenous)`
@@ -3608,6 +3668,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.61a: while this spell is on the stack, players can't cast other spells or activate abilities that aren't mana abilities.
 
+### `squad`
+
+`(keyword squad COST)`
+
+702.157a: "As an additional cost to cast this spell, you may pay [cost] any number of times" and "When this creature enters, if its squad cost was paid, create a token that's a copy of it for each time its squad cost was paid."
+
 ### `station`
 
 `(keyword station)`
@@ -3662,6 +3728,12 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.29e Typecycling: "[Cost], Discard this card: Search your library for a [type] card, reveal it, and put it into your hand. Then shuffle." The type is any card type, subtype or supertype or a combination ("basic landcycling": (keyword typecycling (and land (supertype basic)) {1})). Recorded bound (702.29f): it is its own keyword, so an effect looking for "cycling" would have to name both; none does yet.
 
+### `umbra-armor`
+
+`(keyword umbra-armor)`
+
+702.89a: "If enchanted permanent would be destroyed, instead remove all damage marked on it and destroy this Aura." It isn't regeneration: it applies to what can't be regenerated too, and the permanent is neither tapped nor removed from combat.
+
 ### `undaunted`
 
 `(keyword undaunted)`
@@ -3712,4 +3784,4 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 **Color names:** `white`, `blue`, `black`, `red`, `green`, `colorless`.
 
-**Counter kinds with rules of their own:** `shield`, `defense`, `finality`, `rad`, `hone`.
+**Counter kinds with rules of their own:** `shield`, `defense`, `finality`, `hone`.

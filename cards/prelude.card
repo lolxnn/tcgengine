@@ -77,7 +77,53 @@
 ; doesn't match `destroyed` (701.19c).
 (defverb regenerate (x)
   (effect (:next-time :this-turn)
-    (replace (destroyed d (is x)) (instead (remove-damage d) (tap d) (remove-from-combat d)))))
+    (replace (destroyed d (is x) :regeneration)
+      (instead
+        (remove-damage d)
+        (tap d)
+        (remove-from-combat d)))))
+
+; 702.89a: "If enchanted permanent would be destroyed, instead remove all damage marked on it and
+; destroy this Aura." It isn't regeneration: it applies to what can't be regenerated too, and the
+; permanent is neither tapped nor removed from combat.
+(defkeyword umbra-armor ()
+  (static (replace (destroyed d (is (enchanted))) (instead (remove-damage d) (destroy this)))))
+
+; 702.82a, 702.82c: "As this object enters, you may sacrifice any number of [quality] permanents. This
+; permanent enters with N +1/+1 counters on it for each permanent sacrificed this way": `devour
+; creature 2`; "devour artifact 1", `devour artifact 1`.
+(defkeyword devour ((kind pred) (n int))
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose ds (permanents (and kind other (controlled-by you)))
+          :by you
+          :up-to (count (permanents (and kind other (controlled-by you)))))
+        (as gone (sacrifice ds))
+        (for-each o ds (if (exists (new-object o)) (remember o)))
+        (enter-with-counters +1/+1 (* n (count gone)))))))
+
+; 702.82b: what a permanent devoured: sacrificed as a result of its devour ability as it entered. Each
+; as it last existed: `(was o (subtype goblin))`.
+(defselector devoured (x) (remembered-objects x))
+
+; 702.157a: "As an additional cost to cast this spell, you may pay [cost] any number of times" and "When
+; this creature enters, if its squad cost was paid, create a token that's a copy of it for each time its
+; squad cost was paid."
+(defkeyword squad ((c cost))
+  (static :zone stack (affect this (optional-cost (cost (given c)) :as squad :repeatable)))
+  (triggered (enters _ (is this)) :if (was this (cast-via squad))
+    (create-token-copy this :count (times-paid this squad))))
+
+; 702.94a, 603.11: "You may reveal this card from your hand as you draw it if it's the first card you've
+; drawn this turn. When you reveal this card this way, you may cast it by paying [cost] rather than its
+; mana cost." The first ability is done as the card is drawn, before the next card is; the second is
+; the triggered ability linked to it.
+(defkeyword miracle ((c cost))
+  (triggered (draws you :card (_ (is this))) :nth 1 :zone hand :as-it-happens
+    (may :by you
+      (reveal this)
+      (reflexive (may :by you (cast-paying this (cost (given c))))))))
 
 ; 702.111b: can't be blocked except by two or more creatures (checked over the whole declaration).
 (defkeyword menace () (static (affect this (min-blockers 2))))
@@ -87,6 +133,13 @@
 
 ; 702.11b: can't be the target of spells or abilities your opponents control.
 (defkeyword hexproof () (static (affect this (hexproof))))
+
+; 702.11d: hexproof from [quality]: can't be the target of [quality] spells your opponents control or
+; abilities your opponents control from [quality] sources. "From black" `(color black)`, "from that color"
+; `(color-is c)`, "from monocolored" `monocolored`; "from A and from B" `(or A B)` (702.11f), "from each
+; color" `(not colorless)` (702.11g). Given by an effect "from each of its colors": `(shares-color-with
+; it)`. On a player: the modification `(hexproof PRED)`.
+(defkeyword hexproof-from ((q pred)) (static (affect this (hexproof q))))
 
 ; 702.12b: isn't destroyed by lethal damage or effects that say "destroy".
 (defkeyword indestructible () (static (affect this (indestructible))))
@@ -822,6 +875,25 @@
 (defkeyword bushido ((n int))
   (triggered (blocks _ (is this)) (effect :end-of-turn (affect this (modify-pt n n))))
   (triggered (becomes-blocked _ (is this)) (effect :end-of-turn (affect this (modify-pt n n)))))
+
+; 702.189a Firebending N: "Whenever this creature attacks, add N {R}. Until end of combat, you don't
+; lose this mana as steps and phases end." 702.189b: "whenever you firebend" is this ability resolving.
+(defkeyword firebending ((n int))
+  (triggered (attacks _ (is this))
+    (add-mana you {R} :times n :until end-of-combat)
+    (keyword-action you firebend)))
+
+; 729.1: the inherent triggered ability of rad counters. No card has it: the kernel puts it on the
+; stack, with no source, for the active player with rad counters as their precombat main phase begins.
+; "At the beginning of each player's precombat main phase, if that player has one or more rad counters,
+; that player mills a number of cards equal to the number of rad counters they have. For each nonland
+; card milled this way, that player loses 1 life and removes one rad counter from themselves."
+(defkeyword rad ()
+  (triggered (step-begins precombat-main :of you) :if (> (counters you rad) 0)
+    (as ms (mill you (counters you rad)))
+    (let n (count (milled-cards ms (not land))))
+    (lose-life you n)
+    (remove-counters you rad n)))
 
 ; 702.25a Flanking: "Whenever this creature becomes blocked by a creature without flanking, the
 ; blocking creature gets -1/-1 until end of turn." Once per such blocker (509.3d), judged as it
