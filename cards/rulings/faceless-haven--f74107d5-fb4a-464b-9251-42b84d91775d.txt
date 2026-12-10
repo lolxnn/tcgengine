@@ -1,0 +1,11 @@
+name: Faceless Haven
+oracle_id: f74107d5-fb4a-464b-9251-42b84d91775d
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): Although Faceless Haven will have all creature types after its last activated ability resolves, it will not have the changeling keyword ability.
+- 2021-02-05 (wotc): If Faceless Haven becomes a creature but hasn't been under your control since the beginning of your most recent turn, it can't attack or be tapped for mana.
+- 2021-02-05 (wotc): Snow is a supertype, not a card type. It has no rules meaning or function by itself, but spells and abilities may refer to it.
+- 2021-02-05 (wotc): Snow isn't a type of mana. If an effect says you may spend mana as though it were any type, you can't pay for {S} using mana that wasn't produced by a snow source.
+- 2021-02-05 (wotc): Some cards have additional effects for each {S} spent to cast them. You can cast these spells even if you don't spend any snow mana to cast them; their additional effects simply won't do anything.
+- 2021-02-05 (wotc): The Kaldheim set doesn't have any cards with mana costs that include {S}, but some previous sets do. If an effect says such a spell costs {1} less to cast, that reduction doesn't apply to any {S} costs. This is also true for activated abilities that include {S} in their activation costs and effects that reduce those costs.
+- 2021-02-05 (wotc): The {S} symbol is a generic mana symbol. It represents a cost that can be paid by one mana that was produced by a snow source. That mana can be any color or colorless.
