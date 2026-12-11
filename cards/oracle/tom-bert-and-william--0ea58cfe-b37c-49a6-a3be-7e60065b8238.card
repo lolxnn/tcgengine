@@ -1,0 +1,16 @@
+(card "Tom, Bert, and William"
+  (oracle-id "0ea58cfe-b37c-49a6-a3be-7e60065b8238")
+  (cost {3}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes troll)
+  (pt 5 5)
+  ; {1}, Sacrifice another creature: Draw cards equal to the sacrificed creature's power, then discard a card.
+  (activated (cost {1} (sacrifice s (permanents (and creature other (controlled-by you)))))
+    (draw you (power s))
+    (choose d (cards-in you hand) :by you :hidden)
+    (discard d))
+  ; When Tom, Bert, and William die, if they were a creature, return them to the battlefield. They're an artifact. (They're no longer a creature.)
+  (triggered (dies x (is this)) :if (was x creature)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard)) (move card :to battlefield :is ((set-types artifact))))))

@@ -1,0 +1,15 @@
+(card "Cybership"
+  (oracle-id "9c6ac895-0644-47ea-8a40-8f35cbbeba42")
+  (cost {6})
+  (types artifact)
+  (subtypes vehicle)
+  (pt 8 8)
+  ; Flying
+  (keyword flying)
+  ; Whenever this Vehicle deals combat damage to a player, put the top two cards of that player's library onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat)
+    (move (top-of-library p 2)
+      :to battlefield :under you :face-down
+      :is ((set-types artifact creature) (set-subtypes cyberman) (set-base-pt 2 2))))
+  ; Crew 4
+  (keyword crew 4))

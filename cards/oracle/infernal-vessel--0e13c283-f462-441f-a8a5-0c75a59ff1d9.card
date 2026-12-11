@@ -1,0 +1,12 @@
+(card "Infernal Vessel"
+  (oracle-id "0e13c283-f462-441f-a8a5-0c75a59ff1d9")
+  (cost {2}{B})
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 1)
+  ; When this creature dies, if it wasn't a Demon, return it to the battlefield under its owner's control with two +1/+1 counters on it. It's a Demon in addition to its other types.
+  (triggered (dies x (is this)) :if (was x (not (subtype demon)))
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :under (owner-of card) :with-counters +1/+1 2
+        :is ((add-subtypes demon))))))

@@ -55,6 +55,8 @@ Exits 1 when there are findings.
   is-applied-after    "… onto the battlefield. It's a black Zombie …" (it is, it has) written as an `effect`
                       after the move: what it is or has begins as it enters (611.2e), so what sees it enter
                       sees it so. `move … :is (MOD…)`; only "becomes" and "gains" come after (gap round 6)
+  enters-pt-copiable  "as … enters, it becomes an N/N …" written as plain modifications: an "as … enters" effect
+                      that sets power and toughness is copiable (613.2a). `(copy-of it :except … )`
 """
 import glob, os, re, sys
 
@@ -234,9 +236,12 @@ def findings(src):
                     and re.search(r'\bbecomes? an? [^.]*\bartifact creature', text) \
                     and not re.search(r'loses all other[^.]* card types', text):
                 yield 'artifact-creature'
+            if h == 'affect' and any(head(y) == 'set-base-pt' for y in x[2:]) \
+                    and any(head(p) == 'as-enters' for p in path):
+                yield 'enters-pt-copiable'
             for i, s in enumerate(x):
                 if is_so and head(s) == 'as' and len(s) == 3 and head(s[2]) == 'move' \
-                        and option(s[2], ':to') == 'battlefield' \
+                        and option(s[2], ':to') == 'battlefield' and ':is' not in s[2] \
                         and any(head(y) == 'effect' and y[1] == ':forever'
                                 and any(head(r) == 'affect' and r[1] == s[1] for r in y[2:]) for y in x[i + 1:]):
                     yield 'is-applied-after'

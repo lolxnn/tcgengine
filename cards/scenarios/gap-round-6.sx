@@ -1,0 +1,1236 @@
+; Gap round 6: "it's a …" applies as the permanent enters (611.2e). Written from the Oracle text, the
+; rulings and the CR only.
+
+; "When it dies, if it was a creature": back as an enchantment only (205.1a), so it isn't a creature entering.
+(test "Enduring Vitality: returns as a noncreature enchantment, and a second time stays dead"
+  (player A (hand "Murder" "Disenchant")
+    (battlefield "Enduring Vitality" "Soul Warden" "Eidolon of Blossoms" "Swamp" "Swamp" "Swamp"
+      "Plains"
+      "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Murder" ("Enduring Vitality"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Enduring Vitality" 1))
+  (check 1 precombat-main A (assert type "Enduring Vitality" "creature" no))
+  (check 1 precombat-main A (assert type "Enduring Vitality" "enchantment" yes))
+  (check 1 precombat-main A (assert subtype "Enduring Vitality" "elk" no))
+  (check 1 precombat-main A (assert has A "Soul Warden" any-color-mana yes))
+  (check 1 precombat-main A (assert life A 20))
+  (check 1 precombat-main A (assert hand A "Mountain" 1))
+  (action 1 precombat-main A cast "Disenchant" ("Enduring Vitality"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Enduring Vitality" 1)
+  (assert permanents A "Enduring Vitality" 0)
+  (assert has A "Soul Warden" any-color-mana no)
+  (stop 1 end))
+
+; "one or more … only once each turn": each turn, an opponent's too.
+(test "Enduring Innocence: one card a turn, whatever the number of creatures"
+  (player A (hand "Raise the Alarm" "Raise the Alarm" "Raise the Alarm")
+    (battlefield "Enduring Innocence" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A "Mountain" 1))
+  (action 2 upkeep A cast "Raise the Alarm" ())
+  (action 2 upkeep A wait)
+  (assert hand A "Mountain" 2)
+  (stop 2 draw))
+
+; It enters as no creature (611.2e), so Containment Priest doesn't exile it (614.12).
+(test "Enduring Innocence: Containment Priest doesn't exile the enchantment it comes back as"
+  (player A (hand "Murder" "Raise the Alarm")
+    (battlefield "Enduring Innocence" "Containment Priest" "Swamp" "Swamp" "Swamp" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Murder" ("Enduring Innocence"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Enduring Innocence" 1))
+  (check 1 precombat-main A (assert exile A "Enduring Innocence" 0))
+  (check 1 precombat-main A (assert hand A "Mountain" 0))
+  (action 1 precombat-main A cast "Raise the Alarm" ())
+  (action 1 precombat-main A wait)
+  (assert hand A "Mountain" 1)
+  (stop 1 end))
+
+; Ruling: two creatures with lifelink are two life-gaining events, each with its own target opponent.
+(test "Enduring Tenacity: two lifelinkers, two triggers, two opponents, three players"
+  (player A (battlefield "Enduring Tenacity" "Vampire Nighthawk" "Vampire Nighthawk"))
+  (player B)
+  (player C)
+  (action 1 declare-attackers A attack "Vampire Nighthawk" B)
+  (action 1 declare-attackers A attack "Vampire Nighthawk" B)
+  (target A (player B) (player C))
+  (assert life A 24)
+  (assert life B 14)
+  (assert life C 18)
+  (stop 1 end))
+
+; Two creatures, two cards. Grafdigger's Cage looks at the card in the graveyard: a creature card.
+(test "Enduring Curiosity: draws for each creature; Grafdigger's Cage keeps it in the graveyard"
+  (player A (hand "Murder")
+    (battlefield "Enduring Curiosity" "Llanowar Elves" "Grafdigger's Cage" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 declare-attackers A attack "Enduring Curiosity" B)
+  (action 1 declare-attackers A attack "Llanowar Elves" B)
+  (check 1 postcombat-main A (assert hand A "Mountain" 2))
+  (action 1 postcombat-main A cast "Murder" ("Enduring Curiosity"))
+  (action 1 postcombat-main A wait)
+  (assert life B 15)
+  (assert graveyard A "Enduring Curiosity" 1)
+  (assert permanents A "Enduring Curiosity" 0)
+  (stop 1 end))
+
+; The enchantment keeps its other abilities: +2/+0 and haste, until end of turn.
+(test "Enduring Courage: back as an enchantment, it still gives the next creature +2/+0 and haste"
+  (player A (hand "Murder" "Llanowar Elves")
+    (battlefield "Enduring Courage" "Swamp" "Swamp" "Swamp" "Forest"))
+  (player B)
+  (action 1 precombat-main A cast "Murder" ("Enduring Courage"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Llanowar Elves" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Llanowar Elves" B)
+  (check 1 postcombat-main A (assert pt A "Llanowar Elves" 3 1))
+  (check 1 postcombat-main A (assert pt A "Enduring Courage" 3 3))
+  (assert life B 17)
+  (assert pt A "Llanowar Elves" 1 1)
+  (stop 2 upkeep))
+
+; Ruling: a token that's a copy of it won't return (111.8).
+(test "Enduring Courage: of the card and a token copy, only the card returns"
+  (player A (hand "Cackling Counterpart" "Damnation")
+    (battlefield "Enduring Courage" "Island" "Island" "Island" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Cackling Counterpart" ("Enduring Courage"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Enduring Courage" 2))
+  (check 1 precombat-main A (assert pt A "Enduring Courage" 5 3))
+  (action 1 precombat-main A cast "Damnation" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Enduring Courage" 1)
+  (assert type "Enduring Courage" "creature" no)
+  (assert graveyard A "Enduring Courage" 0)
+  (stop 1 end))
+
+; Each opponent sacrifices three of their choice; then a creature card from any graveyard, as mine.
+(test "Portal to Phyrexia: three sacrificed by each opponent, then one comes to me, three players"
+  (player A (hand "Portal to Phyrexia")
+    (battlefield "Llanowar Elves" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"
+      "Wastes"
+      "Wastes"))
+  (player B (battlefield "Serra Angel" "Kird Ape" "Elvish Visionary" "Wood Elves"))
+  (player C (battlefield "Champion of the Parish"))
+  (choice B "Kird Ape" "Elvish Visionary" "Wood Elves")
+  (action 1 precombat-main A cast "Portal to Phyrexia" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Llanowar Elves" 1))
+  (check 1 precombat-main A (assert permanents B "Serra Angel" 1))
+  (check 1 precombat-main A (assert graveyard B - 3))
+  (check 1 precombat-main A (assert graveyard C "Champion of the Parish" 1))
+  (target A "Elvish Visionary")
+  (assert permanents A "Elvish Visionary" 1)
+  (assert subtype "Elvish Visionary" "phyrexian" yes)
+  (assert subtype "Elvish Visionary" "elf" yes)
+  (assert hand A - 2)
+  (stop 4 upkeep))
+
+; Ruling: with X 6 they enter as 4/4 creatures. Impact Tremors, entering with them, sees all three (603.6a).
+(test "Dance of the Manse: X is 6, three 4/4 creatures enter"
+  (player A (hand "Dance of the Manse")
+    (graveyard "Ornithopter" "Mind Stone" "Impact Tremors")
+    (battlefield "Garruk's Uprising" "Plains" "Island" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"
+      "Wastes"))
+  (player B)
+  (choice A "X=6")
+  (action 1 precombat-main A cast "Dance of the Manse"
+    ("Ornithopter" "Mind Stone" "Impact Tremors"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Ornithopter" 4 4)
+  (assert pt A "Mind Stone" 4 4)
+  (assert pt A "Impact Tremors" 4 4)
+  (assert type "Impact Tremors" "enchantment" yes)
+  (assert hand A - 3)
+  (assert life B 17)
+  (stop 1 end))
+
+(test "Dance of the Manse: X is 2, they enter as no creatures, past Containment Priest"
+  (player A (hand "Dance of the Manse")
+    (graveyard "Mind Stone" "Impact Tremors")
+    (battlefield "Containment Priest" "Soul Warden" "Plains" "Island" "Wastes" "Wastes"))
+  (player B)
+  (choice A "X=2")
+  (action 1 precombat-main A cast "Dance of the Manse" ("Mind Stone" "Impact Tremors"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Mind Stone" 1)
+  (assert permanents A "Impact Tremors" 1)
+  (assert type "Mind Stone" "creature" no)
+  (assert life A 20)
+  (assert life B 20)
+  (stop 1 end))
+
+; 614.12 with 611.2e: with X 6, Mind Stone would enter as a creature that wasn't cast: exiled.
+(test "Dance of the Manse: X is 6, Containment Priest exiles Mind Stone"
+  (player A (hand "Dance of the Manse")
+    (graveyard "Mind Stone")
+    (battlefield "Containment Priest" "Plains" "Island" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"
+      "Wastes"))
+  (player B)
+  (choice A "X=6")
+  (action 1 precombat-main A cast "Dance of the Manse" ("Mind Stone"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Mind Stone" 0)
+  (assert exile A "Mind Stone" 1)
+  (stop 1 end))
+
+; "Creature cards in graveyards": judged in the graveyard, where Mind Stone isn't one.
+(test "Dance of the Manse: X is 6, Grafdigger's Cage stops Ornithopter and not Mind Stone"
+  (player A (hand "Dance of the Manse")
+    (graveyard "Ornithopter" "Mind Stone")
+    (battlefield "Grafdigger's Cage" "Plains" "Island" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"
+      "Wastes"))
+  (player B)
+  (choice A "X=6")
+  (action 1 precombat-main A cast "Dance of the Manse" ("Ornithopter" "Mind Stone"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Ornithopter" 1)
+  (assert pt A "Mind Stone" 4 4)
+  (stop 1 end))
+
+; Ruling: black only, so Honor of the Pure doesn't count it and Doom Blade can't target it.
+(test "Chainer, Dementia Master: a black Nightmare, exiled when Chainer leaves"
+  (player A (battlefield "Chainer, Dementia Master" "Honor of the Pure" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Doom Blade" "Murder")
+    (graveyard "Serra Angel")
+    (battlefield "Swamp" "Swamp" "Swamp"))
+  (action 1 precombat-main A activate "{B}{B}{B}" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert pt A "Serra Angel" 5 5))
+  (check 1 postcombat-main A (assert subtype "Serra Angel" "nightmare" yes))
+  (check 1 postcombat-main A (assert subtype "Serra Angel" "angel" yes))
+  (check 1 postcombat-main A (assert life A 17))
+  (action 2 precombat-main B check "Cast Doom Blade" no)
+  (action 2 precombat-main B cast "Murder" ("Chainer, Dementia Master"))
+  (action 2 precombat-main B wait)
+  (assert exile B "Serra Angel" 1)
+  (assert permanents A "Serra Angel" 0)
+  (stop 2 end))
+
+; Ruling: only a Treasure artifact, with its abilities: its own "when this creature enters" still triggers.
+(test "Vraska, the Silencer: the dead creature enters tapped as a Treasure, and no creature enters"
+  (player A (hand "Murder")
+    (battlefield "Vraska, the Silencer" "Soul Warden" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Elvish Visionary"))
+  (choice A yes)
+  (action 1 precombat-main A cast "Murder" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Elvish Visionary" 1)
+  (assert type "Elvish Visionary" "artifact" yes)
+  (assert type "Elvish Visionary" "creature" no)
+  (assert subtype "Elvish Visionary" "treasure" yes)
+  (assert subtype "Elvish Visionary" "elf" no)
+  (assert tapped - "Elvish Visionary" yes)
+  (assert life A 20)
+  (assert hand A - 1)
+  (stop 1 end))
+
+; "loses all other card types": land too, and so the Forest type and its mana ability (205.1a, 305.6).
+(test "Vraska, the Silencer: Dryad Arbor becomes no land, and Containment Priest lets it in"
+  (player A (hand "Murder")
+    (battlefield "Vraska, the Silencer" "Containment Priest" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Dryad Arbor"))
+  (choice A yes)
+  (action 1 precombat-main A cast "Murder" ("Dryad Arbor"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Dryad Arbor" 1))
+  (check 1 precombat-main A (assert type "Dryad Arbor" "land" no))
+  (check 1 precombat-main A (assert subtype "Dryad Arbor" "forest" no))
+  (check 1 precombat-main A (assert has A "Dryad Arbor" green-mana no))
+  (check 1 precombat-main A (assert has A "Dryad Arbor" any-color-mana yes))
+  (choice A "Blue")
+  (action 3 precombat-main A activate "{T}, Sacrifice" ())
+  (assert graveyard B "Dryad Arbor" 1)
+  (stop 3 end))
+
+; "then discard a card": also after drawing none.
+(test "Tom, Bert, and William: cards equal to the sacrificed creature's power, then a discard"
+  (player A
+    (battlefield "Tom, Bert, and William" "Steel Leaf Champion" "Ornithopter" "Wastes" "Wastes"))
+  (player B)
+  (choice A "Steel Leaf Champion" "Mountain")
+  (action 1 precombat-main A activate "{1}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A - 4))
+  (choice A "Mountain")
+  (action 1 precombat-main A activate "{1}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (assert hand A - 3)
+  (assert graveyard A "Mountain" 2)
+  (stop 1 end))
+
+; "return them to the battlefield", with no owner named: under the ability's controller (110.2a).
+(test
+  "Tom, Bert, and William: dying under a thief's control, they return to the thief as an artifact"
+  (player A (hand "Act of Treason" "Village Rites")
+    (battlefield "Mountain" "Mountain" "Mountain" "Swamp"))
+  (player B (battlefield "Tom, Bert, and William"))
+  (action 1 precombat-main A cast "Act of Treason" ("Tom, Bert, and William"))
+  (action 1 precombat-main A wait)
+  (choice A "Tom, Bert, and William")
+  (action 1 precombat-main A cast "Village Rites" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Tom, Bert, and William" 1)
+  (assert permanents B "Tom, Bert, and William" 0)
+  (assert type "Tom, Bert, and William" "artifact" yes)
+  (assert type "Tom, Bert, and William" "creature" no)
+  (assert subtype "Tom, Bert, and William" "troll" no)
+  (stop 2 upkeep))
+
+; Ruling: they enter together and see each other. The other colors stay: Honor of the Pure counts the Angel.
+(test "Ghouls' Night Out: one from each graveyard, each a Zombie as it enters, three players"
+  (player A (hand "Ghouls' Night Out")
+    (graveyard "Wayward Servant")
+    (battlefield "Honor of the Pure" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (graveyard "Serra Angel" "Steel Leaf Champion"))
+  (player C (graveyard "Elvish Visionary"))
+  (choice A "Serra Angel")
+  (action 1 precombat-main A cast "Ghouls' Night Out" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Wayward Servant" 1)
+  (assert permanents A "Serra Angel" 1)
+  (assert permanents A "Elvish Visionary" 1)
+  (assert graveyard B "Steel Leaf Champion" 1)
+  (assert subtype "Elvish Visionary" "zombie" yes)
+  (assert subtype "Elvish Visionary" "elf" yes)
+  (assert pt A "Serra Angel" 5 5)
+  (assert hand A - 2)
+  (assert life A 22)
+  (assert life B 18)
+  (assert life C 18)
+  (stop 1 end))
+
+; Decayed (702.147a): it can't block, and is sacrificed at end of combat when it attacks.
+(test "Ghouls' Night Out: the returned creature can't block and goes after attacking"
+  (player A (hand "Ghouls' Night Out") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (graveyard "Serra Angel") (battlefield "Llanowar Elves"))
+  (action 1 precombat-main A cast "Ghouls' Night Out" ())
+  (action 1 precombat-main A wait)
+  (action 2 declare-attackers B attack "Llanowar Elves" A)
+  (action 2 declare-blockers A block "Serra Angel" "Llanowar Elves")
+  (check 2 postcombat-main B (assert life A 19))
+  (check 2 postcombat-main B (assert permanents A "Serra Angel" 1))
+  (action 3 declare-attackers A attack "Serra Angel" B)
+  (assert life B 16)
+  (assert graveyard B "Serra Angel" 1)
+  (stop 3 end))
+
+; "in addition to its other colors": black and still white.
+(test "Rise from the Grave: an opponent's card enters as my black Zombie, still white"
+  (player A (hand "Rise from the Grave")
+    (battlefield "Wayward Servant" "Honor of the Pure" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Doom Blade") (graveyard "Serra Angel") (battlefield "Swamp" "Swamp"))
+  (action 1 precombat-main A cast "Rise from the Grave" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B check "Cast Doom Blade" no)
+  (assert permanents A "Serra Angel" 1)
+  (assert subtype "Serra Angel" "zombie" yes)
+  (assert subtype "Serra Angel" "angel" yes)
+  (assert pt A "Serra Angel" 5 5)
+  (assert life A 21)
+  (assert life B 19)
+  (stop 2 end))
+
+; The effect was about the permanent that never entered: the card returned later isn't a Zombie.
+(test "Rise from the Grave: stopped by Grafdigger's Cage, it changes nothing later"
+  (player A (hand "Rise from the Grave" "Disenchant" "Zombify")
+    (graveyard "Serra Angel")
+    (battlefield "Wayward Servant" "Grafdigger's Cage" "Plains" "Plains" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Rise from the Grave" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert graveyard A "Serra Angel" 1))
+  (action 1 precombat-main A cast "Disenchant" ("Grafdigger's Cage"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Zombify" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert subtype "Serra Angel" "zombie" no)
+  (assert life A 20)
+  (stop 1 end))
+
+(test "Rise from the Grave: Containment Priest exiles it, and no Zombie entered"
+  (player A (hand "Rise from the Grave")
+    (battlefield "Wayward Servant" "Containment Priest" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (graveyard "Serra Angel"))
+  (action 1 precombat-main A cast "Rise from the Grave" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert exile B "Serra Angel" 1)
+  (assert life A 20)
+  (stop 1 end))
+
+; 707.2: the Zombie type isn't a copiable value.
+(test "Rise from the Grave: a copy of the Zombie Angel is no Zombie"
+  (player A (hand "Rise from the Grave" "Cackling Counterpart")
+    (battlefield "Wayward Servant" "Island" "Island" "Island" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B (graveyard "Serra Angel"))
+  (action 1 precombat-main A cast "Rise from the Grave" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Cackling Counterpart" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 2)
+  (assert subtype "Serra Angel" "zombie" yes)
+  (assert subtype "Serra Angel" "zombie" no)
+  (assert life A 21)
+  (stop 1 end))
+
+; Chapter III: total mana value 5 + 2 + 1 = 8; each enters as an artifact.
+(test "The War in Heaven: three creature cards of total mana value 8 enter as artifacts"
+  (player A (hand "The War in Heaven")
+    (graveyard "Serra Angel" "Wayward Servant" "Champion of the Parish")
+    (battlefield "Reckless Fireweaver" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (target A "Serra Angel" "Wayward Servant" "Champion of the Parish")
+  (action 1 precombat-main A cast "The War in Heaven" ())
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert hand A - 3))
+  (check 1 postcombat-main A (assert life A 17))
+  (check 3 postcombat-main A (assert graveyard A "Mountain" 3))
+  (assert permanents A "Serra Angel" 1)
+  (assert permanents A "Wayward Servant" 1)
+  (assert permanents A "Champion of the Parish" 1)
+  (assert type "Serra Angel" "artifact" yes)
+  (assert type "Serra Angel" "creature" yes)
+  (assert counters "Serra Angel" "necrodermis" 1)
+  (assert life B 17)
+  (assert graveyard A "The War in Heaven" 1)
+  (stop 5 end))
+
+; Pay its mana value; "If a Warlock you control would die, exile it instead."
+(test
+  "Lorcan, Warlock Collector: pays 5 for Serra Angel, a Warlock that is exiled when it would die"
+  (player A (hand "Murder") (battlefield "Lorcan, Warlock Collector" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Murder") (battlefield "Serra Angel" "Swamp" "Swamp" "Swamp"))
+  (choice A yes)
+  (action 1 precombat-main A cast "Murder" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Serra Angel" 1))
+  (check 1 precombat-main A (assert subtype "Serra Angel" "warlock" yes))
+  (check 1 precombat-main A (assert subtype "Serra Angel" "angel" yes))
+  (check 1 precombat-main A (assert life A 15))
+  (action 2 precombat-main B cast "Murder" ("Serra Angel"))
+  (action 2 precombat-main B wait)
+  (assert exile B "Serra Angel" 1)
+  (assert permanents A "Lorcan, Warlock Collector" 1)
+  (assert life A 15)
+  (stop 2 end))
+
+; "from anywhere", "you may": two discarded cards, one paid for.
+(test
+  "Lorcan, Warlock Collector: discarded creature cards too, one taken and one declined, three players"
+  (player A (hand "Mind Rot") (battlefield "Lorcan, Warlock Collector" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (player C (hand "Elvish Visionary" "Elvish Visionary"))
+  (choice A yes no)
+  (action 1 precombat-main A cast "Mind Rot" ((player C)))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Elvish Visionary" 1)
+  (assert graveyard C "Elvish Visionary" 1)
+  (assert life A 18)
+  (assert hand A - 2)
+  (stop 1 end))
+
+; "When you do": the target is chosen after paying.
+(test "Terror of Towashi: pays, and the returned Zombie is a Phyrexian too"
+  (player A (graveyard "Wayward Servant" "Lightning Bolt")
+    (battlefield "Terror of Towashi" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (choice A yes)
+  (target A "Wayward Servant")
+  (action 1 declare-attackers A attack "Terror of Towashi" B)
+  (assert permanents A "Wayward Servant" 1)
+  (assert subtype "Wayward Servant" "phyrexian" yes)
+  (assert subtype "Wayward Servant" "zombie" yes)
+  (assert tapped-count "Swamp" yes 4)
+  (assert life B 16)
+  (stop 1 end))
+
+(test "Terror of Towashi: declining, nothing is targeted"
+  (player A (graveyard "Wayward Servant")
+    (battlefield "Terror of Towashi" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (choice A no)
+  (action 1 declare-attackers A attack "Terror of Towashi" B)
+  (assert graveyard A "Wayward Servant" 1)
+  (assert asked A target 0)
+  (assert tapped-count "Swamp" yes 0)
+  (stop 1 end))
+
+; 611.2e's own example: an ability that triggers on an enchantment entering triggers.
+(test "Arbiter of the Ideal: the land it puts in is an enchantment entering"
+  (player A (library "Forest") (battlefield "Arbiter of the Ideal" "Eidolon of Blossoms"))
+  (player B)
+  (action 1 declare-attackers A attack "Arbiter of the Ideal" B)
+  (assert permanents A "Forest" 1)
+  (assert type "Forest" "enchantment" yes)
+  (assert type "Forest" "land" yes)
+  (assert counters "Forest" "manifestation" 1)
+  (assert hand A - 1)
+  (stop 3 upkeep))
+
+(test "Arbiter of the Ideal: an instant stays on top of the library"
+  (player A (library "Lightning Bolt") (battlefield "Arbiter of the Ideal" "Eidolon of Blossoms"))
+  (player B)
+  (action 1 declare-attackers A attack "Arbiter of the Ideal" B)
+  (assert library-at A 1 "Lightning Bolt")
+  (assert hand A - 0)
+  (stop 3 upkeep))
+
+; With its two counters it enters as a 4/3, which Garruk's Uprising sees; a Demon, it doesn't return again.
+(test "Infernal Vessel: returns once, as a 4/3 Demon"
+  (player A (hand "Murder" "Murder")
+    (battlefield "Infernal Vessel" "Garruk's Uprising" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Murder" ("Infernal Vessel"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Infernal Vessel" 4 3))
+  (check 1 precombat-main A (assert subtype "Infernal Vessel" "demon" yes))
+  (check 1 precombat-main A (assert subtype "Infernal Vessel" "human" yes))
+  (check 1 precombat-main A (assert hand A "Mountain" 1))
+  (action 1 precombat-main A cast "Murder" ("Infernal Vessel"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Infernal Vessel" 1)
+  (assert permanents A "Infernal Vessel" 0)
+  (stop 1 end))
+
+; A 1/1 Spirit with three counters as it enters: power 4.
+(test "Abuelo's Awakening: X is 3, Mind Stone enters as a flying 4/4"
+  (player A (hand "Abuelo's Awakening")
+    (graveyard "Mind Stone")
+    (battlefield "Garruk's Uprising" "Plains" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player B)
+  (choice A "X=3")
+  (action 1 precombat-main A cast "Abuelo's Awakening" ("Mind Stone"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Mind Stone" 4 4)
+  (assert counters "Mind Stone" "+1/+1" 3)
+  (assert has A "Mind Stone" flying yes)
+  (assert subtype "Mind Stone" "spirit" yes)
+  (assert type "Mind Stone" "artifact" yes)
+  (assert hand A - 1)
+  (stop 1 end))
+
+; Ruling: damage at any time during the turn counts; a creature it didn't damage stays dead.
+(test "Dread Slaver: the creature it damaged returns as my Zombie, the other doesn't"
+  (player A (hand "Shock" "Shock")
+    (battlefield "Dread Slaver" "Champion of the Perished" "Mountain" "Mountain"))
+  (player B (battlefield "Serra Angel" "Elvish Visionary"))
+  (action 1 declare-attackers A attack "Dread Slaver" B)
+  (action 1 declare-blockers B block "Serra Angel" "Dread Slaver")
+  (action 1 postcombat-main A cast "Shock" ("Serra Angel"))
+  (action 1 postcombat-main A wait)
+  (action 1 postcombat-main A cast "Shock" ("Elvish Visionary"))
+  (action 1 postcombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert subtype "Serra Angel" "zombie" yes)
+  (assert pt A "Champion of the Perished" 2 2)
+  (assert graveyard B "Elvish Visionary" 1)
+  (stop 1 end))
+
+; Both modes; a noncreature artifact card enters as a creature, its abilities kept.
+(test "Brilliance Unleashed: 5 damage, and Mind Stone enters as a 3/3 flying Robot"
+  (player A (hand "Brilliance Unleashed")
+    (graveyard "Mind Stone")
+    (battlefield "Soul Warden" "Island" "Mountain" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player B (battlefield "Serra Angel"))
+  (choice A 3)
+  (action 1 precombat-main A cast "Brilliance Unleashed" ("Serra Angel" "Mind Stone"))
+  (action 1 precombat-main A wait)
+  (assert graveyard B "Serra Angel" 1)
+  (assert pt A "Mind Stone" 3 3)
+  (assert has A "Mind Stone" flying yes)
+  (assert subtype "Mind Stone" "robot" yes)
+  (assert life A 21)
+  (stop 1 end))
+
+(test "Brilliance Unleashed: an artifact creature card returns as it is"
+  (player A (hand "Brilliance Unleashed")
+    (graveyard "Ornithopter")
+    (battlefield "Island" "Mountain" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player B)
+  (choice A 2)
+  (action 1 precombat-main A cast "Brilliance Unleashed" ("Ornithopter"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Ornithopter" 0 2)
+  (assert subtype "Ornithopter" "robot" no)
+  (stop 1 end))
+
+; All three enter as 5/5 creatures at once; Impact Tremors sees the others and itself (603.6a).
+(test "Relive the Past: an artifact, a land and an enchantment enter as 5/5 Elementals"
+  (player A (hand "Relive the Past")
+    (graveyard "Mind Stone" "Reliquary Tower" "Impact Tremors")
+    (battlefield "Garruk's Uprising" "Forest" "Plains" "Wastes" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player B)
+  (action 1 precombat-main A cast "Relive the Past"
+    ("Mind Stone" "Reliquary Tower" "Impact Tremors"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Mind Stone" 5 5)
+  (assert pt A "Reliquary Tower" 5 5)
+  (assert type "Reliquary Tower" "land" yes)
+  (assert pt A "Impact Tremors" 5 5)
+  (assert subtype "Impact Tremors" "elemental" yes)
+  (assert hand A - 3)
+  (assert life B 17)
+  (stop 1 end))
+
+; Rulings: its enters ability doesn't trigger, and an ability it gains later it keeps.
+(test "Xu-Ifit, Osteoharmonist: Elvish Visionary draws nothing, and Rancor still gives it trample"
+  (player A (hand "Rancor")
+    (graveyard "Elvish Visionary")
+    (battlefield "Xu-Ifit, Osteoharmonist" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "{T}" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert subtype "Elvish Visionary" "skeleton" yes))
+  (check 1 precombat-main A (assert subtype "Elvish Visionary" "elf" yes))
+  (action 1 precombat-main A cast "Rancor" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert hand A - 0)
+  (assert pt A "Elvish Visionary" 3 1)
+  (assert has A "Elvish Visionary" trample yes)
+  (stop 1 end))
+
+; Ruling: nor does an ability that would have it enter with counters apply: a 0/0 enters and dies.
+(test "Xu-Ifit, Osteoharmonist: Arcbound Worker enters with no counter and dies"
+  (player A (graveyard "Arcbound Worker") (battlefield "Xu-Ifit, Osteoharmonist" "Soul Warden"))
+  (player B)
+  (action 1 precombat-main A activate "{T}" ("Arcbound Worker"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Arcbound Worker" 1)
+  (assert permanents A "Arcbound Worker" 0)
+  (assert life A 21)
+  (stop 1 end))
+
+(test "Xu-Ifit, Osteoharmonist: an Enduring creature without abilities dies for good"
+  (player A (hand "Murder")
+    (graveyard "Enduring Innocence")
+    (battlefield "Xu-Ifit, Osteoharmonist" "Swamp" "Swamp" "Swamp"))
+  (player B)
+  (action 1 precombat-main A activate "{T}" ("Enduring Innocence"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Enduring Innocence" 2 1))
+  (check 1 precombat-main A (assert has A "Enduring Innocence" lifelink no))
+  (action 1 precombat-main A cast "Murder" ("Enduring Innocence"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Enduring Innocence" 1)
+  (stop 1 end))
+
+; Ruling: it enters as a 7/7. The change has no duration and outlives the Dinosaurs; only historic ones.
+(test "Displaced Dinosaurs: an artifact enters as a 7/7 and stays one, Elvish Visionary doesn't"
+  (player A (hand "Darksteel Relic" "Elvish Visionary" "Murder")
+    (battlefield "Displaced Dinosaurs" "Garruk's Uprising" "Soul Warden" "Forest" "Forest" "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Darksteel Relic" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert hand A "Mountain" 1))
+  (check 1 precombat-main A (assert life A 21))
+  (action 1 precombat-main A cast "Elvish Visionary" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Elvish Visionary" 1 1))
+  (action 1 precombat-main A cast "Murder" ("Displaced Dinosaurs"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Darksteel Relic" 7 7)
+  (assert type "Darksteel Relic" "artifact" yes)
+  (assert subtype "Darksteel Relic" "dinosaur" yes)
+  (assert subtype "Elvish Visionary" "dinosaur" no)
+  (assert hand A - 2)
+  (stop 1 end))
+
+; "As … enters" setting power and toughness is copiable (613.2a, 707.2): with the Dinosaurs gone, the copy
+; still enters as a 7/7 creature, seen by Garruk's Uprising and Soul Warden.
+(test "Displaced Dinosaurs: a copy of the artifact they made a 7/7 is a 7/7 creature"
+  (player A (hand "Darksteel Relic" "Murder" "Cackling Counterpart")
+    (battlefield "Displaced Dinosaurs" "Garruk's Uprising" "Soul Warden" "Island" "Island" "Island"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Darksteel Relic" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Murder" ("Displaced Dinosaurs"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert permanents A "Displaced Dinosaurs" 0))
+  (check 1 precombat-main A (assert hand A "Mountain" 1))
+  (check 1 precombat-main A (assert life A 21))
+  (action 1 precombat-main A cast "Cackling Counterpart" ("Darksteel Relic"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Darksteel Relic" 2)
+  (assert hand A "Mountain" 2)
+  (assert life A 22)
+  (stop 1 end))
+
+; The Goblins are told to enter and can't (614.17d, 101.3): they stay where they were and aren't "the rest".
+(test
+  "Muxus, Goblin Grandee: with Grafdigger's Cage the Goblins stay on top, the rest go to the bottom"
+  (player A (hand "Muxus, Goblin Grandee")
+    (library "Lightning Bolt" "Siege-Gang Commander" "Shock" "Divination" "Goblin Matron"
+      "Serra Angel")
+    (battlefield "Grafdigger's Cage" "Mountain" "Mountain" "Mountain" "Mountain" "Mountain"
+      "Mountain"))
+  (player B)
+  (action 1 precombat-main A cast "Muxus, Goblin Grandee" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Goblin Matron" 0)
+  (assert permanents A "Siege-Gang Commander" 0)
+  (assert library-at A 1 "Goblin Matron")
+  (assert library-at A 2 "Siege-Gang Commander")
+  (assert library-at A 3 "Mountain")
+  (assert library A "Serra Angel" 1)
+  (stop 1 end))
+
+; Ruling: each draw is replaced on its own.
+(test "Out of the Tombs: two draws from an empty library return two creatures"
+  (player A (hand "Divination")
+    (graveyard "Serra Angel" "Wayward Servant" "Shock")
+    (no-library)
+    (battlefield "Out of the Tombs" "Island" "Island" "Island"))
+  (player B)
+  (choice A "Serra Angel")
+  (action 1 precombat-main A cast "Divination" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert permanents A "Wayward Servant" 1)
+  (assert life A 20)
+  (stop 1 end))
+
+; "If you can't, you lose the game": a creature card is there, but Grafdigger's Cage keeps it from entering.
+(test
+  "Out of the Tombs: with Grafdigger's Cage the creature card can't return, so the draw loses the game"
+  (player A (hand "Divination")
+    (graveyard "Serra Angel")
+    (no-library)
+    (battlefield "Out of the Tombs" "Grafdigger's Cage" "Island" "Island" "Island"))
+  (player B)
+  (action 1 precombat-main A cast "Divination" ())
+  (action 1 precombat-main A wait)
+  (assert lost A)
+  (assert won B)
+  (stop 1 end))
+
+; Ruling: no name, only a Forest land with {T}: Add {G}. No creature enters, nor does its ability trigger (708.3).
+(test "Yedora, Grave Gardener: the dead creature is a face-down Forest, no creature"
+  (player A (hand "Murder")
+    (battlefield "Yedora, Grave Gardener" "Elvish Visionary" "Soul Warden" "Containment Priest"
+      "Kird Ape"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B)
+  (choice A yes)
+  (action 1 precombat-main A cast "Murder" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "" 1)
+  (assert permanents A "Elvish Visionary" 0)
+  (assert type "" "land" yes)
+  (assert type "" "creature" no)
+  (assert subtype "" "forest" yes)
+  (assert subtype "" "elf" no)
+  (assert has A "" green-mana yes)
+  (assert pt A "Kird Ape" 2 3)
+  (assert life A 20)
+  (assert hand A - 0)
+  (stop 1 end))
+
+; Rulings: it can be turned up for its morph cost, and is then no Forest. It doesn't enter again.
+(test "Yedora, Grave Gardener: a Forest with morph is turned face up, the Forest helping to pay"
+  (player A (hand "Murder")
+    (battlefield "Yedora, Grave Gardener" "Exalted Angel" "Soul Warden" "Swamp" "Swamp" "Swamp"
+      "Plains"
+      "Plains"
+      "Plains"))
+  (player B)
+  (choice A yes)
+  (action 1 precombat-main A cast "Murder" ("Exalted Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A turn-face-up "Exalted Angel")
+  (assert pt A "Exalted Angel" 4 5)
+  (assert type "Exalted Angel" "land" no)
+  (assert subtype "Exalted Angel" "forest" no)
+  (assert has A "Exalted Angel" flying yes)
+  (assert life A 20)
+  (stop 1 end))
+
+; Face down, any card enters as a 2/2 (708.2). Ruling: turned face up for its morph cost, it's no Cyberman.
+(test "Cybership: the damaged player's top two cards become my Cybermen, an instant too"
+  (player A
+    (battlefield "Cybership" "Steel Leaf Champion" "Soul Warden" "Plains" "Plains" "Plains" "Plains"))
+  (player B (library "Lightning Bolt" "Exalted Angel"))
+  (choice A "Steel Leaf Champion")
+  (action 1 precombat-main A activate "Crew" ())
+  (action 1 precombat-main A wait)
+  (action 1 declare-attackers A attack "Cybership" B)
+  (check 1 postcombat-main A (assert permanents A "" 2))
+  (check 1 postcombat-main A (assert life A 22))
+  (action 1 postcombat-main A turn-face-up "Exalted Angel")
+  (assert life B 12)
+  (assert permanents A "" 1)
+  (assert pt A "" 2 2)
+  (assert type "" "artifact" yes)
+  (assert type "" "creature" yes)
+  (assert subtype "" "cyberman" yes)
+  (assert pt A "Exalted Angel" 4 5)
+  (assert type "Exalted Angel" "artifact" no)
+  (assert subtype "Exalted Angel" "cyberman" no)
+  (stop 1 end))
+
+; Each opponent mills X; the creature cards only. Other artifact creatures get +1/+1.
+(test "The Cyber-Controller: the milled creatures enter face down as mine, three players"
+  (player A (hand "The Cyber-Controller")
+    (battlefield "Impact Tremors" "Island" "Island" "Swamp" "Wastes" "Wastes"))
+  (player B (library "Serra Angel" "Lightning Bolt"))
+  (player C (library "Wood Elves" "Elvish Visionary"))
+  (choice A "X=2")
+  (action 1 precombat-main A cast "The Cyber-Controller" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "" 3)
+  (assert pt A "" 3 3)
+  (assert subtype "" "cyberman" yes)
+  (assert type "" "artifact" yes)
+  (assert has A "" flying no)
+  (assert pt A "The Cyber-Controller" 3 3)
+  (assert graveyard B "Lightning Bolt" 1)
+  (assert graveyard B - 1)
+  (assert graveyard C - 0)
+  (assert hand A - 1)
+  (assert life B 16)
+  (assert life C 16)
+  (stop 1 end))
+
+; "exiled with this enchantment": by both chapters. A token copy of one is a 2/2 Cyberman too (707.2, 708.2).
+(test "Death in Heaven: the exiled creature cards enter face down, and a copy of one is a Cyberman"
+  (player A (hand "Death in Heaven" "Cackling Counterpart")
+    (battlefield "Soul Warden" "Swamp" "Swamp" "Island" "Island"))
+  (player B (graveyard "Elvish Visionary" "Shock") (library "Mountain" "Wayward Servant"))
+  (target A (player B) (player B))
+  (action 1 precombat-main A cast "Death in Heaven" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile B - 4))
+  (check 5 postcombat-main A (assert permanents A "" 2))
+  (check 5 postcombat-main A (assert life A 22))
+  (action 5 postcombat-main A cast "Cackling Counterpart" (""))
+  (action 5 postcombat-main A wait)
+  (assert permanents A "" 3)
+  (assert pt A "" 2 2)
+  (assert subtype "" "cyberman" yes)
+  (assert exile B - 4)
+  (assert life A 23)
+  (stop 5 end))
+
+; Rulings: they enter as 5/5s, an instant card too, and aren't what is printed on them.
+(test
+  "Tezzeret, Cruel Machinist: -7 puts an instant and a creature card in as 5/5 artifact creatures"
+  (player A (hand "Lightning Bolt" "Elvish Visionary")
+    (battlefield "Tezzeret, Cruel Machinist" "Garruk's Uprising"))
+  (player B)
+  (action 1 precombat-main A activate "+1" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "+1" ())
+  (action 3 precombat-main A wait)
+  (action 5 precombat-main A activate "+1" ())
+  (action 5 precombat-main A wait)
+  (choice A "Lightning Bolt" "Elvish Visionary" done)
+  (action 7 precombat-main A activate "-7" ())
+  (action 7 precombat-main A wait)
+  (assert permanents A "" 2)
+  (assert pt A "" 5 5)
+  (assert type "" "artifact" yes)
+  (assert type "" "creature" yes)
+  (assert subtype "" "elf" no)
+  (assert permanents A "Tezzeret, Cruel Machinist" 0)
+  (assert hand A "Mountain" 8)
+  (stop 7 postcombat-main))
+
+; "Until your next turn … becomes": over before my untap step.
+(test "Tezzeret, Cruel Machinist: 0 makes my artifact a 5/5 until my next turn"
+  (player A (battlefield "Tezzeret, Cruel Machinist" "Darksteel Relic"))
+  (player B)
+  (action 1 precombat-main A activate "0" ("Darksteel Relic"))
+  (action 1 precombat-main A wait)
+  (check 2 end A (assert pt A "Darksteel Relic" 5 5))
+  (check 2 end A (assert type "Darksteel Relic" "artifact" yes))
+  (assert type "Darksteel Relic" "creature" no)
+  (assert counters "Tezzeret, Cruel Machinist" "loyalty" 4)
+  (stop 3 upkeep))
+
+; Assimilate (701.72b): a +1/+1 counter, a Borg artifact creature; with the Queen's +2/+2 a 7/7.
+(test "The Borg Queen: exiles to the first creature card, and the rest go to the bottom"
+  (player A (hand "The Borg Queen")
+    (battlefield "Plains" "Island" "Swamp" "Wastes" "Wastes" "Wastes" "Wastes"))
+  (player B (library "Elvish Visionary" "Serra Angel" "Disenchant" "Lightning Bolt"))
+  (target A (player B))
+  (action 1 precombat-main A cast "The Borg Queen" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "The Borg Queen" 6 6)
+  (assert pt A "Serra Angel" 7 7)
+  (assert type "Serra Angel" "artifact" yes)
+  (assert subtype "Serra Angel" "borg" yes)
+  (assert subtype "Serra Angel" "angel" no)
+  (assert library-at B 1 "Elvish Visionary")
+  (assert library B "Lightning Bolt" 1)
+  (assert library B "Disenchant" 1)
+  (assert exile B - 0)
+  (stop 1 end))
+
+; Ruling: Dryad Arbor becomes an Artifact Land Creature — Forest Borg.
+(test
+  "The Borg Queen: attacking, she assimilates C's Dryad Arbor, still a Forest land, three players"
+  (player A (battlefield "The Borg Queen"))
+  (player B)
+  (player C (library "Dryad Arbor"))
+  (target A (player C))
+  (action 1 declare-attackers A attack "The Borg Queen" B)
+  (assert life B 14)
+  (assert pt A "Dryad Arbor" 4 4)
+  (assert type "Dryad Arbor" "land" yes)
+  (assert type "Dryad Arbor" "artifact" yes)
+  (assert subtype "Dryad Arbor" "forest" yes)
+  (assert subtype "Dryad Arbor" "borg" yes)
+  (assert subtype "Dryad Arbor" "dryad" no)
+  (assert has A "Dryad Arbor" green-mana yes)
+  (stop 1 end))
+
+(test "The Borg Queen: a library without a creature card is exiled and put back"
+  (player A (battlefield "The Borg Queen"))
+  (player B (no-library) (library "Lightning Bolt" "Disenchant"))
+  (target A (player B))
+  (action 1 declare-attackers A attack "The Borg Queen" B)
+  (assert library B 2)
+  (assert exile B - 0)
+  (assert permanents A - 1)
+  (stop 1 end))
+
+; Affinity for artifact creatures: two Ornithopters, not Soul Warden. Nothing to assimilate yet.
+(test "Borg Cube: {2} cheaper with two artifact creatures, and it exiles a creature"
+  (player A (hand "Borg Cube")
+    (battlefield "Ornithopter" "Ornithopter" "Soul Warden" "Plains" "Swamp" "Wastes" "Wastes"
+      "Wastes"))
+  (player B (battlefield "Serra Angel"))
+  (target A "Serra Angel")
+  (action 1 precombat-main A cast "Borg Cube" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Borg Cube" 1)
+  (assert type "Borg Cube" "creature" no)
+  (assert tapped-count "Wastes" yes 3)
+  (assert exile B "Serra Angel" 1)
+  (stop 1 end))
+
+; Station 12: a flying 6/6. The second attack assimilates what the first one exiled (607.2a).
+(test "Borg Cube: exiles Serra Angel attacking, and assimilates her at the next attack"
+  (player A (battlefield "Borg Cube" "Ghalta, Primal Hunger"))
+  (player B (battlefield "Serra Angel"))
+  (choice A "Ghalta, Primal Hunger")
+  (target A "Serra Angel")
+  (action 1 precombat-main A activate "Station" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert counters "Borg Cube" "charge" 12))
+  (check 1 precombat-main A (assert pt A "Borg Cube" 6 6))
+  (check 1 precombat-main A (assert has A "Borg Cube" flying yes))
+  (action 1 declare-attackers A attack "Borg Cube" B)
+  (check 1 postcombat-main A (assert exile B "Serra Angel" 1))
+  (action 3 declare-attackers A attack "Borg Cube" B)
+  (assert permanents A "Serra Angel" 1)
+  (assert pt A "Serra Angel" 5 5)
+  (assert subtype "Serra Angel" "borg" yes)
+  (assert life B 8)
+  (stop 3 end))
+
+; "target opponent's graveyard": C's alone; one creature card at each attack.
+(test
+  "Assimilation Assessor: exiles C's graveyard, then assimilates one of its creatures, three players"
+  (player A (hand "Assimilation Assessor") (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (graveyard "Elvish Visionary"))
+  (player C (graveyard "Serra Angel" "Wayward Servant" "Lightning Bolt"))
+  (target A (player C))
+  (action 1 precombat-main A cast "Assimilation Assessor" ())
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert exile C - 3))
+  (check 1 precombat-main A (assert graveyard B "Elvish Visionary" 1))
+  (choice A "Serra Angel")
+  (action 4 declare-attackers A attack "Assimilation Assessor" B)
+  (assert pt A "Serra Angel" 5 5)
+  (assert subtype "Serra Angel" "angel" no)
+  (assert exile C - 2)
+  (assert life B 15)
+  (stop 4 end))
+
+; The assimilated card keeps its abilities, and is an artifact creature: indestructible.
+(test
+  "Death Is Irrelevant: assimilates Elvish Visionary at my end step, and Murder doesn't destroy it"
+  (player A (battlefield "Death Is Irrelevant"))
+  (player B (hand "Murder") (graveyard "Elvish Visionary") (battlefield "Swamp" "Swamp" "Swamp"))
+  (target A "Elvish Visionary")
+  (action 2 precombat-main B cast "Murder" ("Elvish Visionary"))
+  (action 2 precombat-main B wait)
+  (assert permanents A "Elvish Visionary" 1)
+  (assert pt A "Elvish Visionary" 2 2)
+  (assert subtype "Elvish Visionary" "borg" yes)
+  (assert subtype "Elvish Visionary" "shaman" no)
+  (assert hand A - 1)
+  (assert graveyard B "Murder" 1)
+  (stop 2 end))
+
+; For each opponent, up to one: both in one spell.
+(test "Assimilate the Wounded: one from each opponent after Damnation, three players"
+  (player A (hand "Damnation" "Assimilate the Wounded")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Serra Angel"))
+  (player C (battlefield "Elvish Visionary"))
+  (action 1 precombat-main A cast "Damnation" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Assimilate the Wounded" ("Serra Angel" "Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Serra Angel" 5 5)
+  (assert pt A "Elvish Visionary" 2 2)
+  (assert hand A - 2)
+  (stop 1 end))
+
+(test "Assimilate the Wounded: a card that was in the graveyard before isn't offered, three players"
+  (player A (hand "Murder" "Assimilate the Wounded")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Serra Angel"))
+  (player C (graveyard "Elvish Visionary"))
+  (action 1 precombat-main A cast "Murder" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Assimilate the Wounded" ("Serra Angel" "Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 1)
+  (assert graveyard C "Elvish Visionary" 1)
+  (stop 1 end))
+
+; 614.12 with 611.2e: Metallic Mimic ("Borg") gives a counter to each Borg that enters, the assimilated one too.
+(test "Borg Queen, Perfection Manifest: the assimilated card enters as a Borg for Metallic Mimic"
+  (player A (hand "Metallic Mimic" "Borg Queen, Perfection Manifest")
+    (battlefield "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (graveyard "Serra Angel"))
+  (choice A "Borg")
+  (target A "Serra Angel")
+  (action 1 precombat-main A cast "Metallic Mimic" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A cast "Borg Queen, Perfection Manifest" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Metallic Mimic" 4 1)
+  (assert pt A "Borg Queen, Perfection Manifest" 4 5)
+  (assert counters "Serra Angel" "+1/+1" 2)
+  (assert pt A "Serra Angel" 8 6)
+  (stop 1 end))
+
+; One of the revealed creature cards; everything else revealed goes to the bottom.
+(test "Gift of Perfection: two creature cards revealed, one assimilated, three players"
+  (player A (hand "Gift of Perfection") (battlefield "Island" "Island" "Island" "Island" "Island"))
+  (player B (library "Serra Angel" "Lightning Bolt"))
+  (player C (library "Wood Elves"))
+  (choice A "Serra Angel")
+  (action 1 precombat-main A cast "Gift of Perfection" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Serra Angel" 5 5)
+  (assert permanents A "Wood Elves" 0)
+  (assert library-at B -1 "Lightning Bolt")
+  (assert library-at C -1 "Wood Elves")
+  (assert subtype "Serra Angel" "borg" yes)
+  (stop 1 end))
+
+; All at once, each a Zombie as it enters: Noxious Ghoul triggers four times, and none of mine shrinks.
+(test "Grimoire of the Dead: Noxious Ghoul sees four Zombies enter"
+  (player A (hand "Serra Angel" "Elvish Visionary" "Noxious Ghoul")
+    (battlefield "Grimoire of the Dead" "Wastes"))
+  (player B (graveyard "Steel Leaf Champion") (battlefield "Colossal Dreadmaw"))
+  (choice A "Serra Angel" "Elvish Visionary" "Noxious Ghoul")
+  (action 1 precombat-main A activate "{1}, {T}, Discard" ())
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "{1}, {T}, Discard" ())
+  (action 3 precombat-main A wait)
+  (action 5 precombat-main A activate "{1}, {T}, Discard" ())
+  (action 5 precombat-main A wait)
+  (check 5 precombat-main A (assert counters "Grimoire of the Dead" "study" 3))
+  (action 7 precombat-main A activate "{T}, Remove" ())
+  (action 7 precombat-main A wait)
+  (assert pt A "Serra Angel" 4 4)
+  (assert pt A "Elvish Visionary" 1 1)
+  (assert pt A "Noxious Ghoul" 3 3)
+  (assert pt A "Steel Leaf Champion" 5 4)
+  (assert pt B "Colossal Dreadmaw" 2 2)
+  (assert graveyard A "Grimoire of the Dead" 1)
+  (stop 7 end))
+
+; 614.12 with 611.2e: the Angel enters as a Zombie, so with Metallic Mimic's counter; the Servant sees both.
+(test "Liliana, Death's Majesty: the returned Angel gets Metallic Mimic's counter as a Zombie"
+  (player A (hand "Metallic Mimic")
+    (graveyard "Serra Angel")
+    (battlefield "Liliana, Death's Majesty" "Wayward Servant" "Wastes" "Wastes"))
+  (player B)
+  (choice A "Zombie")
+  (action 1 precombat-main A cast "Metallic Mimic" ())
+  (action 1 precombat-main A wait)
+  (action 1 precombat-main A activate "-3" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (assert pt A "Serra Angel" 5 5)
+  (assert counters "Serra Angel" "+1/+1" 1)
+  (assert life A 22)
+  (assert life B 18)
+  (assert counters "Liliana, Death's Majesty" "loyalty" 2)
+  (stop 1 end))
+
+(test "Grave Betrayal: at the next end step the Angel enters as my Zombie with a counter"
+  (player A (hand "Murder")
+    (battlefield "Grave Betrayal" "Wayward Servant" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Murder" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert graveyard B "Serra Angel" 1))
+  (assert pt A "Serra Angel" 5 5)
+  (assert subtype "Serra Angel" "zombie" yes)
+  (assert life A 21)
+  (assert life B 19)
+  (stop 2 upkeep))
+
+(test
+  "Necromantic Selection: one destroyed creature returns as a black Zombie, and the spell is exiled"
+  (player A (hand "Necromantic Selection")
+    (battlefield "Elvish Visionary" "Honor of the Pure" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B (hand "Doom Blade")
+    (graveyard "Steel Leaf Champion")
+    (battlefield "Serra Angel" "Swamp" "Swamp"))
+  (choice A "Serra Angel")
+  (action 1 precombat-main A cast "Necromantic Selection" ())
+  (action 1 precombat-main A wait)
+  (action 2 precombat-main B check "Cast Doom Blade" no)
+  (assert pt A "Serra Angel" 5 5)
+  (assert subtype "Serra Angel" "zombie" yes)
+  (assert graveyard A "Elvish Visionary" 1)
+  (assert exile A "Necromantic Selection" 1)
+  (stop 2 end))
+
+; "put into a graveyard this way": with Rest in Peace, none is.
+(test "Necromantic Selection: with Rest in Peace nothing returns"
+  (player A (hand "Necromantic Selection")
+    (battlefield "Rest in Peace" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (battlefield "Serra Angel"))
+  (action 1 precombat-main A cast "Necromantic Selection" ())
+  (action 1 precombat-main A wait)
+  (assert permanents A "Serra Angel" 0)
+  (assert exile B "Serra Angel" 1)
+  (stop 1 end))
+
+; Zombies in addition to their other types, and no color is added: Doom Blade can hit the Angel.
+(test "Afterlife from the Loam: one from each graveyard, Zombies but not black, three players"
+  (player A (hand "Afterlife from the Loam")
+    (graveyard "Elvish Visionary")
+    (battlefield "Wayward Servant" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp" "Swamp"))
+  (player B (hand "Doom Blade") (graveyard "Serra Angel") (battlefield "Swamp" "Swamp"))
+  (player C (graveyard "Steel Leaf Champion"))
+  (action 1 precombat-main A cast "Afterlife from the Loam"
+    ("Elvish Visionary" "Serra Angel" "Steel Leaf Champion"))
+  (action 1 precombat-main A wait)
+  (check 1 postcombat-main A (assert permanents A "Steel Leaf Champion" 1))
+  (check 1 postcombat-main A (assert subtype "Steel Leaf Champion" "zombie" yes))
+  (check 1 postcombat-main A (assert subtype "Steel Leaf Champion" "elf" yes))
+  (check 1 postcombat-main A (assert hand A - 2))
+  (action 2 precombat-main B cast "Doom Blade" ("Serra Angel"))
+  (action 2 precombat-main B wait)
+  (assert graveyard B "Serra Angel" 1)
+  (assert life A 23)
+  (assert life B 17)
+  (assert life C 17)
+  (stop 2 end))
+
+; It enters as a 1/1: Enduring Innocence sees it, Garruk's Uprising doesn't.
+(test "Ghost Vacuum: Serra Angel enters as a 1/1 Spirit with a flying counter"
+  (player A
+    (battlefield "Ghost Vacuum" "Enduring Innocence" "Garruk's Uprising" "Wastes" "Wastes" "Wastes"
+      "Wastes"
+      "Wastes"
+      "Wastes"))
+  (player B (graveyard "Serra Angel"))
+  (action 1 precombat-main A activate "{T}" ("Serra Angel"))
+  (action 1 precombat-main A wait)
+  (action 3 precombat-main A activate "{6}, {T}" ())
+  (action 3 precombat-main A wait)
+  (assert pt A "Serra Angel" 1 1)
+  (assert subtype "Serra Angel" "spirit" yes)
+  (assert subtype "Serra Angel" "angel" yes)
+  (assert counters "Serra Angel" "flying" 1)
+  (assert hand A - 2)
+  (assert graveyard A "Ghost Vacuum" 1)
+  (stop 3 end))
+
+; An Angel as it enters (Bishop of Wings gains 4); as an Angel it doesn't return a second time.
+(test "Valkyrie's Call: Elvish Visionary enters as an Angel, and dies the second time"
+  (player A (hand "Murder" "Murder")
+    (battlefield "Valkyrie's Call" "Bishop of Wings" "Elvish Visionary" "Swamp" "Swamp" "Swamp"
+      "Swamp"
+      "Swamp"
+      "Swamp"))
+  (player B)
+  (action 1 precombat-main A cast "Murder" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Elvish Visionary" 2 2))
+  (check 1 precombat-main A (assert has A "Elvish Visionary" flying yes))
+  (check 1 precombat-main A (assert subtype "Elvish Visionary" "elf" yes))
+  (check 1 precombat-main A (assert life A 24))
+  (check 1 precombat-main A (assert hand A "Mountain" 1))
+  (action 1 precombat-main A cast "Murder" ("Elvish Visionary"))
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Elvish Visionary" 1)
+  (assert permanents A "Spirit" 1)
+  (assert life A 24)
+  (stop 1 end))
+
+(test "Storm of Souls: big creatures enter as 1/1 Spirits, one card from Enduring Innocence"
+  (player A (hand "Storm of Souls")
+    (graveyard "Serra Angel" "Steel Leaf Champion")
+    (battlefield "Enduring Innocence" "Garruk's Uprising" "Plains" "Plains" "Plains" "Plains"
+      "Plains"
+      "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Storm of Souls" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Serra Angel" 1 1)
+  (assert pt A "Steel Leaf Champion" 1 1)
+  (assert has A "Steel Leaf Champion" flying yes)
+  (assert subtype "Steel Leaf Champion" "elf" yes)
+  (assert hand A - 1)
+  (assert exile A "Storm of Souls" 1)
+  (stop 1 end))
+
+; 613.7b: the later timestamp. Humility takes the Angel's own abilities, then the spell's effect gives flying.
+(test "Storm of Souls: under Humility the Angel has the spell's flying and not its vigilance"
+  (player A (hand "Storm of Souls")
+    (graveyard "Serra Angel")
+    (battlefield "Humility" "Plains" "Plains" "Plains" "Plains" "Plains" "Plains"))
+  (player B)
+  (action 1 precombat-main A cast "Storm of Souls" ())
+  (action 1 precombat-main A wait)
+  (assert pt A "Serra Angel" 1 1)
+  (assert has A "Serra Angel" flying yes)
+  (assert has A "Serra Angel" vigilance no)
+  (stop 1 end))

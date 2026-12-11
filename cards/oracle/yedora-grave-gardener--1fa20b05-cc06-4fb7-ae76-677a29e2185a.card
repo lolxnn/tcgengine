@@ -1,0 +1,14 @@
+(card "Yedora, Grave Gardener"
+  (oracle-id "1fa20b05-cc06-4fb7-ae76-677a29e2185a")
+  (cost {4}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk druid)
+  (pt 5 5)
+  ; Whenever another nontoken creature you control dies, you may return it to the battlefield face down under its owner's control. It's a Forest land. (It has no other types or abilities.)
+  (triggered (dies d (and creature other (not token) (controlled-by you)))
+    (let c (new-object d))
+    (may :by you
+      (if (holds c (in-zone graveyard))
+        (move c :to battlefield :under (owner-of c) :face-down
+          :is ((set-types land) (set-subtypes forest)))))))

@@ -1,0 +1,13 @@
+(card "Gift of Perfection"
+  (oracle-id "b44026ae-eaf1-4daf-99c6-2663db674ff7")
+  (cost {4}{U})
+  (types sorcery)
+  ; Each opponent reveals cards from the top of their library until they reveal a creature card. Assimilate one of the creature cards revealed this way. Then each opponent puts the other cards they revealed this way on the bottom of their library in a random order. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+  (spell
+    (as revealed (for-each o (opponents) (let cs (library-until o creature)) (reveal cs) (yield cs)))
+    (choose c (cards-in (opponents) library (and (is revealed) creature)) :by you)
+    (assimilate c)
+    (for-each o (opponents)
+      (let rest (cards-in o library (and (is revealed) (not (is c)))))
+      (choose-random order rest :count (count rest))
+      (move order :to library :position bottom))))

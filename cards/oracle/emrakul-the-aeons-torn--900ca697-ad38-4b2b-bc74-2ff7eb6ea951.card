@@ -14,8 +14,8 @@
   (static (affect this (protection (and spell (not colorless)))))
   (keyword annihilator 6)
   ; When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library.
-  ; (From the battlefield the ability looks back (603.10a); from any other zone it triggers from
-  ; the graveyard, where the card now is.)
+  ; (From anywhere, the battlefield included, it triggers from the graveyard, where the card now is:
+  ; 603.6c.)
   (triggered (moves _ (is this) :to graveyard) :zone graveyard
     (let o (owner-of this))
     (move (cards-in o graveyard) :to library)

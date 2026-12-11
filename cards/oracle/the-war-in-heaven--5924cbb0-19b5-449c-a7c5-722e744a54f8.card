@@ -1,0 +1,13 @@
+(card "The War in Heaven"
+  (oracle-id "5924cbb0-19b5-449c-a7c5-722e744a54f8")
+  (cost {3}{B}{B}{B})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I — You draw three cards and you lose 3 life.
+  (chapter 1 (draw you 3) (lose-life you 3))
+  ; II — Mill three cards.
+  (chapter 2 (mill you 3))
+  ; III — Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.
+  (chapter 3 (target ts (cards-in you graveyard creature) :up-to 3 :total-mana-value-at-most 8)
+    (move ts :to battlefield :with-counters necrodermis 1 :is ((add-types artifact)))))

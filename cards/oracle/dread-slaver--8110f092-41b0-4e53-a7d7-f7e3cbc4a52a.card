@@ -1,0 +1,11 @@
+(card "Dread Slaver"
+  (oracle-id "8110f092-41b0-4e53-a7d7-f7e3cbc4a52a")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes zombie horror)
+  (pt 3 5)
+  ; Whenever a creature dealt damage by this creature this turn dies, return it to the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.
+  (triggered (dies d (and creature (dealt-damage-by this)))
+    (let c (new-object d))
+    (if (holds c (in-zone graveyard))
+      (move c :to battlefield :under you :is ((add-colors black) (add-subtypes zombie))))))

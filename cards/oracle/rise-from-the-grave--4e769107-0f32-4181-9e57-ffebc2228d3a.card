@@ -1,0 +1,8 @@
+(card "Rise from the Grave"
+  (oracle-id "4e769107-0f32-4181-9e57-ffebc2228d3a")
+  (cost {4}{B})
+  (types sorcery)
+  ; Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.
+  (spell
+    (target t (cards-in (players) graveyard creature))
+    (move t :to battlefield :under you :is ((add-colors black) (add-subtypes zombie)))))

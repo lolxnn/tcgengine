@@ -1,0 +1,16 @@
+(card "Arbiter of the Ideal"
+  (oracle-id "a6cefecd-459e-439a-a62c-689c2919b689")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Inspired — Whenever this creature becomes untapped, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a manifestation counter on it. That permanent is an enchantment in addition to its other types.
+  (triggered (untaps _ (is this))
+    (let top (top-of-library you 1))
+    (reveal top)
+    (for-each c top
+      (if (holds c (or artifact creature land))
+        (may :by you
+          (move c :to battlefield :with-counters manifestation 1 :is ((add-types enchantment))))))))

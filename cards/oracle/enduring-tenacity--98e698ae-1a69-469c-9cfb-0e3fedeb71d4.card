@@ -1,0 +1,15 @@
+(card "Enduring Tenacity"
+  (oracle-id "98e698ae-1a69-469c-9cfb-0e3fedeb71d4")
+  (cost {2}{B}{B})
+  (types enchantment creature)
+  (subtypes snake glimmer)
+  (pt 4 3)
+  ; Whenever you gain life, target opponent loses that much life.
+  (triggered (gains-life you :amount n)
+    (target o (opponents))
+    (lose-life o n))
+  ; When Enduring Tenacity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+  (triggered (dies x (is this)) :if (was x creature)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :under (owner-of card) :is ((set-types enchantment))))))

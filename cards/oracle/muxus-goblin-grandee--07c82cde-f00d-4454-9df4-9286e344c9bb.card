@@ -11,7 +11,8 @@
     (reveal top)
     (move (objects library (and (is top) creature (subtype goblin) (mana-value <= 5)))
       :to battlefield)
-    (let rest (objects library (is top)))
+    (let rest
+      (objects library (and (is top) (not (and creature (subtype goblin) (mana-value <= 5))))))
     (choose-random order rest :count (count rest))
     (move order :to library :position bottom))
   ; Whenever Muxus attacks, it gets +1/+1 until end of turn for each other Goblin you control.

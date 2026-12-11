@@ -2802,6 +2802,19 @@
       "text_hash": "7339b22fdf3522a3"
     },
     {
+      "rule": "611.2e",
+      "status": "implemented",
+      "reasoning": "move … :to battlefield :is (MOD…): the effect is created before the move is proposed and follows the object, so replacements of how it enters (614.12) and enters triggers see it; it gets its timestamp as the object enters and ends if it doesn't enter. 'Becomes'/'gains' is an effect statement after the move. The card lint is-applied-after flags the first written as the second.",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs",
+        "crates/tcg-kernel/src/replace.rs"
+      ],
+      "tags": [
+        "layers"
+      ],
+      "text_hash": "c2914b0ab2fd8238"
+    },
+    {
       "rule": "611.3a",
       "status": "implemented",
       "reasoning": "Static abilities with :if conditions ('as long as', 'during your turn') generate no effect while false.",
@@ -2836,6 +2849,18 @@
         "k7"
       ],
       "text_hash": "981a7f8764f05cfe"
+    },
+    {
+      "rule": "613.2a",
+      "status": "partial",
+      "reasoning": "Copy effects and merges are in layer 1a. An 'as … enters, it becomes N/N' effect is written as a copy of the object itself with exceptions (affect h (copy-of it :except …)), so it is copiable; a plain set-base-pt inside as-enters applies in layer 7b and isn't (the card lint enters-pt-copiable refuses it). Displaced Dinosaurs.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "layers"
+      ],
+      "text_hash": "38097978147ff977"
     },
     {
       "rule": "613.2c",
@@ -3866,6 +3891,15 @@
         "keyword-actions"
       ],
       "text_hash": "0dd3fe3cdc209b36"
+    },
+    {
+      "rule": "701.72b",
+      "status": "implemented",
+      "reasoning": "Prelude verb assimilate, for a card outside the battlefield. 701.72a (a permanent) and 701.72c (assimilated with) have no card yet and no form.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "7b2d671f6c1141a2"
     },
     {
       "rule": "702.2b",
@@ -5501,6 +5535,18 @@
         "crates/tcg-kernel/src/interp/verbs.rs"
       ],
       "text_hash": "80e28b4e705ab1cb"
+    },
+    {
+      "rule": "708.2",
+      "status": "implemented",
+      "reasoning": "move … :face-down :is (…): the listed characteristics are compiled to a card with no name, held by FaceDown::Put; copies read them, morph turns it up.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "face-down"
+      ],
+      "text_hash": "5b80674e6b6c55d8"
     },
     {
       "rule": "708.2a",

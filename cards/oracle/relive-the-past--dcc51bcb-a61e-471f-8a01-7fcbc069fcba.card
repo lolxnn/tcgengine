@@ -1,0 +1,12 @@
+(card "Relive the Past"
+  (oracle-id "dcc51bcb-a61e-471f-8a01-7fcbc069fcba")
+  (cost {5}{G}{W})
+  (types sorcery)
+  ; Return up to one target artifact card, up to one target land card, and up to one target non-Aura enchantment card from your graveyard to the battlefield. They are 5/5 Elemental creatures in addition to their other types.
+  (spell
+    (target a (cards-in you graveyard artifact) :up-to 1)
+    (target l (cards-in you graveyard land) :up-to 1)
+    (target e (cards-in you graveyard (and enchantment (not (subtype aura)))) :up-to 1)
+    (move (union a l e)
+      :to battlefield
+      :is ((add-types creature) (add-subtypes elemental) (set-base-pt 5 5)))))

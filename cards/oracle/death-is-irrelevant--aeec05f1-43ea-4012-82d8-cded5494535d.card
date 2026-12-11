@@ -1,0 +1,12 @@
+(card "Death Is Irrelevant"
+  (oracle-id "aeec05f1-43ea-4012-82d8-cded5494535d")
+  (cost {6}{B}{B})
+  (types enchantment)
+  ; Artifact creatures you control have indestructible.
+  (static
+    (affect (permanents (and artifact creature (controlled-by you)))
+      (add-ability (keyword indestructible))))
+  ; At the beginning of your end step, assimilate target creature card from a graveyard. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+  (triggered (step-begins end :of you)
+    (target t (cards-in (players) graveyard creature))
+    (assimilate t)))

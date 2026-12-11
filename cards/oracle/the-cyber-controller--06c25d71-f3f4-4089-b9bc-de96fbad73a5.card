@@ -1,0 +1,15 @@
+(card "The Cyber-Controller"
+  (oracle-id "06c25d71-f3f4-4089-b9bc-de96fbad73a5")
+  (cost {X}{U}{U}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes cyberman)
+  (pt 3 3)
+  ; When The Cyber-Controller enters, each opponent mills X cards. Put all creature cards milled this way onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.
+  (triggered (enters _ (is this))
+    (as m (together (for-each p (opponents) (mill p x))))
+    (move (milled-cards m creature)
+      :to battlefield :under you :face-down
+      :is ((set-types artifact creature) (set-subtypes cyberman) (set-base-pt 2 2))))
+  ; Other artifact creatures you control get +1/+1.
+  (static (affect (permanents (and artifact creature other (controlled-by you))) (modify-pt 1 1))))

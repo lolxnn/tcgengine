@@ -1,0 +1,17 @@
+(card "Enduring Vitality"
+  (oracle-id "3577c47e-76d3-4659-b922-31c4b74be3a0")
+  (cost {1}{G}{G})
+  (types enchantment creature)
+  (subtypes elk glimmer)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; Creatures you control have "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+  ; When Enduring Vitality dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+  (triggered (dies x (is this)) :if (was x creature)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :under (owner-of card) :is ((set-types enchantment))))))

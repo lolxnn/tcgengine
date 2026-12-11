@@ -1,0 +1,14 @@
+(card "Portal to Phyrexia"
+  (oracle-id "301d1d8e-d3fc-4010-8b29-4724fa0b31cd")
+  (cost {9})
+  (types artifact)
+  ; When this artifact enters, each opponent sacrifices three creatures of their choice.
+  (triggered (enters _ (is this))
+    (together
+      (for-each p (opponents)
+        (choose c (permanents (and creature (controlled-by p))) :by p :count 3)
+        (sacrifice c))))
+  ; At the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control. It's a Phyrexian in addition to its other types.
+  (triggered (step-begins upkeep :of you)
+    (target t (cards-in (players) graveyard creature))
+    (move t :to battlefield :under you :is ((add-subtypes phyrexian)))))

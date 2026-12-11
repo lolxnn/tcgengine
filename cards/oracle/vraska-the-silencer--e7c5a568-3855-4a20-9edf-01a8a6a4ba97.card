@@ -1,0 +1,20 @@
+(card "Vraska, the Silencer"
+  (oracle-id "e7c5a568-3855-4a20-9edf-01a8a6a4ba97")
+  (cost {1}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gorgon assassin)
+  (pt 3 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever a nontoken creature an opponent controls dies, you may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color," and it loses all other card types.
+  (triggered (dies d (and creature (not token) (controlled-by (opponents))))
+    (let c (new-object d))
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (if (holds c (in-zone graveyard))
+        (move c :to battlefield :tapped :under you
+          :is ((set-types artifact)
+            (set-subtypes treasure)
+            (add-ability (activated (cost (tap) (sacrifice _ (permanents (is this))))
+                (add-mana you (one-of W U B R G))))))))))

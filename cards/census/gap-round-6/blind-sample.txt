@@ -1,0 +1,8 @@
+# sample: seed 20261211, 6 of the 40 cards of target/packets/g6.txt
+# drawn by scripts/sample-unchecked.py (15%)
+borg-cube--a59b854c-0e04-4581-b9d3-1516263d7ace
+chainer-dementia-master--cb905eb0-bb20-41c0-9695-0f5c71972561
+enduring-innocence--98a389f4-2905-47f3-b60e-3d4afb3e5cb0
+lorcan-warlock-collector--6c87c261-00a8-46f2-92c8-42009a0a2faf
+terror-of-towashi--c4b6dd8f-cdef-413a-a820-ec47e168b3bd
+tom-bert-and-william--0ea58cfe-b37c-49a6-a3be-7e60065b8238

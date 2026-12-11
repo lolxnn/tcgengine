@@ -1,0 +1,14 @@
+(card "Assimilation Assessor"
+  (oracle-id "48848570-00c4-4a89-a84c-e3df47a8b0d2")
+  (cost {4}{B})
+  (types artifact creature)
+  (subtypes borg)
+  (pt 5 5)
+  ; When this creature enters, exile target opponent's graveyard.
+  (triggered (enters _ (is this))
+    (target p (opponents))
+    (exile-linked (cards-in p graveyard)))
+  ; Whenever this creature attacks, assimilate a creature card exiled with it. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+  (triggered (attacks _ (is this))
+    (choose c (objects exile (and (is (linked)) creature)) :by you)
+    (assimilate c)))

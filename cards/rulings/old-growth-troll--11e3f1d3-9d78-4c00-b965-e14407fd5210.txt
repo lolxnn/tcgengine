@@ -1,0 +1,8 @@
+name: Old-Growth Troll
+oracle_id: 11e3f1d3-9d78-4c00-b965-e14407fd5210
+source: Scryfall rulings API
+
+- 2021-02-05 (wotc): If a nontoken permanent that's a copy of Old-Growth Troll dies while it is a creature, it will return to the battlefield as an Aura with both its own normal abilities and the two new abilities granted by old-Growth Troll. The resulting permanent will also retain its name, colors, and supertypes, but it will be an Aura enchantment with no other types or subtypes.
+- 2021-02-05 (wotc): If a token is a copy of Old-Growth Troll, it won’t return from its owner’s graveyard.
+- 2021-02-05 (wotc): If there’s nothing for Old-Growth Troll to legally enchant, it remains in its owner’s graveyard.
+- 2021-02-05 (wotc): If you control but don’t own Old-Growth Troll, you (not its owner) will return it to the battlefield when it dies. You’ll choose which Forest you control it will enchant as it returns to the battlefield.

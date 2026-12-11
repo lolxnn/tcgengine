@@ -13,4 +13,5 @@
       :if (= (count (cards-in you library)) 0)
       (instead
         (choose c (cards-in you graveyard creature) :by you)
-        (if (exists c) (move c :to battlefield) :else (lose-game you))))))
+        (as returned (move c :to battlefield))
+        (if (not (exists returned)) (lose-game you))))))

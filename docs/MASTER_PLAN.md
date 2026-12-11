@@ -88,8 +88,11 @@ quality, mana that doesn't empty (`add-mana :until`, `keep-mana`), firebending, 
 written, 36 blocked (10 new rows); 23 wrong found and fixed or blocked before commit; six new lints, nine engine
 fixes. **The top 5,000 is 88.1% playable** (4,394 of 4,989; `scripts/rank-status.py`), and every other card there
 waits for a known gap or is quarantined. **Its review found 13 committed cards wrong in ordinary play (fixed): the
-escape rule is tripped, so conversion batches pause for the owner's call.** Proposed next: a gap round starting with
-611.2e (`prose/enters-with-characteristics`, which 7 played cards approximate) |
+escape rule is tripped, so conversion batches pause for the owner's call.** **Gap round 6 done 2026-12-11**
+(`docs/reports/2026-12-11-gap-round-6.md`): 611.2e, `move … :is` (what a permanent is or has as it enters), face-down
+cards with listed characteristics, assimilate; 4 rows built; the 8 played cards that approximated it exact, 35
+written, 5 blocked. **The top 5,000 is 88.3% playable** (4,404 of 4,989). Conversion batches still wait for the
+owner's call |
 
 ## Starting a session on this plan
 

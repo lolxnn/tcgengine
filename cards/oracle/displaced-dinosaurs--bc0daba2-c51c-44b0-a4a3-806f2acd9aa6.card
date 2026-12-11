@@ -1,0 +1,15 @@
+(card "Displaced Dinosaurs"
+  (oracle-id "bc0daba2-c51c-44b0-a4a3-806f2acd9aa6")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 7 7)
+  ; As a historic permanent you control enters, it becomes a 7/7 Dinosaur creature in addition to its other types. (Artifacts, legendaries, and Sagas are historic.)
+  ; (An "as … enters" effect that sets power and toughness is copiable, 613.2a, 707.2: in layer 1, as a
+  ; copy of itself with those exceptions.)
+  (static
+    (replace (enters h (and (or artifact (supertype legendary) (subtype saga)) (controlled-by you)))
+      (as-enters
+        (effect :forever
+          (affect h
+            (copy-of it :except (add-types creature) (add-subtypes dinosaur) (set-base-pt 7 7))))))))

@@ -1,0 +1,19 @@
+(card "Lorcan, Warlock Collector"
+  (oracle-id "6c87c261-00a8-46f2-92c8-42009a0a2faf")
+  (cost {5}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes devil)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; Whenever a creature card is put into an opponent's graveyard from anywhere, you may pay life equal to its mana value. If you do, put it onto the battlefield under your control. It's a Warlock in addition to its other types.
+  ; ("From anywhere" reads the card in the graveyard, whatever it was before: ruling, 603.6c. A token
+  ; isn't a card.)
+  (triggered (moves x (and creature (not token) (owned-by (opponents))) :to graveyard)
+    (as paid (pay (cost (pay-life (mana-value x))) :by you :optional))
+    (if paid (move x :to battlefield :under you :is ((add-subtypes warlock)))))
+  ; If a Warlock you control would die, exile it instead.
+  (static
+    (replace (moves _ (and (subtype warlock) (controlled-by you)) :from battlefield :to graveyard)
+      (modify (to exile)))))

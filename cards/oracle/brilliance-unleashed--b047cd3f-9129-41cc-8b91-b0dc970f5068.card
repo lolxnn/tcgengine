@@ -1,0 +1,18 @@
+(card "Brilliance Unleashed"
+  (oracle-id "b047cd3f-9129-41cc-8b91-b0dc970f5068")
+  (cost {4}{U}{R})
+  (types sorcery)
+  ; Choose one or both —
+  ; • Brilliance Unleashed deals 5 damage to target creature.
+  ; • Choose target artifact card in your graveyard. Return it to the battlefield if it's an artifact creature card. Otherwise, return it to the battlefield and it's a 3/3 Robot artifact creature with flying.
+  (spell
+    (choose-one :one-or-more (mode (target t (permanents creature)) (damage this 5 t))
+      (mode
+        (target a (cards-in you graveyard artifact))
+        (if (holds a creature)
+          (move a :to battlefield)
+          :else (move a :to battlefield
+            :is ((add-types artifact creature)
+              (set-subtypes robot)
+              (set-base-pt 3 3)
+              (add-ability (keyword flying)))))))))

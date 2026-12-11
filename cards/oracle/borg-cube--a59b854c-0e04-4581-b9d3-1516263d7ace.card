@@ -1,0 +1,24 @@
+(card "Borg Cube"
+  (oracle-id "a59b854c-0e04-4581-b9d3-1516263d7ace")
+  (cost {5}{W}{B})
+  (types artifact)
+  (subtypes spacecraft)
+  ; Affinity for artifact creatures
+  (keyword affinity (and artifact creature))
+  ; Whenever this Spacecraft enters or attacks, assimilate a creature card exiled with it. If you can't, exile up to one target creature. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+  (triggered (enters _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (choose c (objects exile (and (is (linked)) creature)) :by you)
+    (as a (assimilate c))
+    (if (not (exists a)) (exile-linked t)))
+  (triggered (attacks _ (is this))
+    (target t (permanents creature) :up-to 1)
+    (choose c (objects exile (and (is (linked)) creature)) :by you)
+    (as a (assimilate c))
+    (if (not (exists a)) (exile-linked t)))
+  ; Station
+  (keyword station)
+  ; 12+ | Artifact creatures you control have flying. [6/6]
+  (static :if (>= (counters this charge) 12)
+    (affect this (add-types creature) (set-base-pt 6 6))
+    (affect (permanents (and artifact creature (controlled-by you))) (add-ability (keyword flying)))))

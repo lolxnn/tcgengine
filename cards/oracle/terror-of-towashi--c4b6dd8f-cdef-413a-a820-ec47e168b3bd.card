@@ -1,0 +1,14 @@
+(card "Terror of Towashi"
+  (oracle-id "c4b6dd8f-cdef-413a-a820-ec47e168b3bd")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes phyrexian ogre)
+  (pt 4 3)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever this creature attacks, you may pay {3}{B}. When you do, return target creature card from your graveyard to the battlefield. It's a Phyrexian in addition to its other types.
+  (triggered (attacks _ (is this))
+    (as paid (pay (cost {3}{B}) :by you :optional))
+    (if paid
+      (reflexive (target t (cards-in you graveyard creature))
+        (move t :to battlefield :is ((add-subtypes phyrexian)))))))

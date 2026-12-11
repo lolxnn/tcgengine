@@ -1,0 +1,17 @@
+(card "Enduring Curiosity"
+  (oracle-id "9d2460c3-8eeb-4f35-b6f6-748c478664c7")
+  (cost {2}{U}{U})
+  (types enchantment creature)
+  (subtypes cat glimmer)
+  (pt 4 3)
+  ; Flash
+  (keyword flash)
+  ; Whenever a creature you control deals combat damage to a player, draw a card.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
+      :combat)
+    (draw you 1))
+  ; When Enduring Curiosity dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+  (triggered (dies x (is this)) :if (was x creature)
+    (let card (new-object x))
+    (if (holds card (in-zone graveyard))
+      (move card :to battlefield :under (owner-of card) :is ((set-types enchantment))))))

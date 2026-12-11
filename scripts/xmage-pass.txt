@@ -718,7 +718,10 @@ rules/LegendRuleTest.java::testRegular
 rules/ManaAbilityActivationTriggersTest.java::test_BattlemagesBracers_EquippedCreatureAbility_Copy
 rules/ManaAbilityActivationTriggersTest.java::test_KurkeshOnakkeAncient_ArtifactAbility_Copy
 rules/ManaAbilityActivationTriggersTest.java::test_KurkeshOnakkeAncient_NonArtifactAbility_NoTrigger
+rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_DanceOfTheManse
 rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_WakeThePast
+rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerOnceEachTurn
+rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerTwiceSameTurnIfBlinked
 rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_Normal
 rules/TriggerSourceSacrificedAsCostTest.java::test_CastTrigger_SourceSacrificedAsCost
 single/_40k/LuciusTheEternalTest.java::testLuciusDelayedOnDieTrigger
@@ -853,6 +856,7 @@ single/dka/DungeonGeistsTest.java::testWithBlink
 single/dka/FiendOfTheShadowsTest.java::testCard
 single/dka/FiendOfTheShadowsTest.java::testCardExile1
 single/dka/FiendOfTheShadowsTest.java::testCardExile2
+single/dka/GrafdiggersCageTest.java::testBeingPutOnBattlefieldFromGraveyard
 single/dka/GrafdiggersCageTest.java::testFlashback
 single/dka/GravecrawlerTest.java::testCantBlockAbilityAfterChangeZone
 single/dka/GravecrawlerTest.java::testCopiedCantBlockAbilityWorks

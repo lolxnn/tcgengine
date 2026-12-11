@@ -449,7 +449,9 @@ false once X has left its zone.
   … and they gain decayed") needs both. "It's an enchantment" replaces its card types (`set-types`, 205.1a);
   "in addition to its other types" adds (`add-types`, `add-subtypes`); "a [type] artifact creature" adds the card
   types and replaces the creature types (`(add-types artifact creature) (set-subtypes …)`, 205.1b). "As … enters,
-  it becomes" on a permanent of yours is a static `(replace (enters …) (as-enters (effect :forever …)))`;
+  it becomes" on a permanent of yours is a static `(replace (enters …) (as-enters (effect :forever …)))`; when it
+  sets power and toughness the whole is copiable (613.2a): `(affect h (copy-of it :except …))` (Displaced
+  Dinosaurs; lint `enters-pt-copiable`);
 - `:face-down`, alone a 2/2 creature (708.2a); with `:is`, the characteristics the effect lists ("face down.
   They're 2/2 Cyberman artifact creatures": `:face-down :is ((set-types artifact creature) (set-subtypes
   cyberman) (set-base-pt 2 2))`): those and nothing else of the card. Not manifest or cloak;
@@ -649,6 +651,11 @@ tokens and often hundreds of commands per card).
      (506.4c), and that sum counts it.
    - "When you do" after a choice or payment is a reflexive trigger (603.12): `(if paid (reflexive …))`, never
      the effect in the same resolution.
+   - "Whenever a creature card is put into a graveyard from anywhere": `(moves x PRED :to graveyard)` with no
+     `:from` judges the card as it is there, also one that was a permanent (603.6c; Lorcan).
+   - "… If you can't, …" asks whether the action happened, not whether something was chosen: `(as r (move c …))`,
+     `(if (not (exists r)) …)`. "Put that card onto the battlefield and the rest …" (no "may"): the rest never
+     includes that card, even if it can't enter.
    - "Create a copy … It gains haste" is an effect after the copy (`effect :forever`); only "except it has
      haste" is a copy exception (707.9b, copiable).
    - "Another target card from your graveyard" in a dies trigger: the card in the graveyard is a new object

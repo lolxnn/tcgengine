@@ -1,0 +1,13 @@
+(card "Dance of the Manse"
+  (oracle-id "fdfac093-a5c0-47b4-9052-e0af517d83cf")
+  (cost {X}{W}{U})
+  (types sorcery)
+  ; Return up to X target artifact and/or non-Aura enchantment cards each with mana value X or less from your graveyard to the battlefield. If X is 6 or more, those permanents are 4/4 creatures in addition to their other types.
+  (spell
+    (target ts
+      (cards-in you graveyard
+        (and (or artifact (and enchantment (not (subtype aura)))) (mana-value <= x)))
+      :up-to x)
+    (if (>= x 6)
+      (move ts :to battlefield :is ((add-types creature) (set-base-pt 4 4)))
+      :else (move ts :to battlefield))))

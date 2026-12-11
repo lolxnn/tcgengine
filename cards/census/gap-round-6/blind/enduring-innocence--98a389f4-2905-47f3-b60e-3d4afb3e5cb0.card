@@ -1,0 +1,16 @@
+(card "Enduring Innocence"
+  (oracle-id "98a389f4-2905-47f3-b60e-3d4afb3e5cb0")
+  (cost {1}{W}{W})
+  (types enchantment creature)
+  (subtypes sheep glimmer)
+  (pt 2 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn.
+  (triggered (one-or-more (enters _ (and creature other (controlled-by you) (power <= 2))))
+    :once-each-turn
+    (draw you 1))
+  ; When Enduring Innocence dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)
+  ; (It has no other card type, so no creature types either: rulings, 205.1a.)
+  (triggered (dies x (is this)) :if (was x creature)
+    (move (new-object x) :to battlefield :under owner :is ((set-types enchantment)))))

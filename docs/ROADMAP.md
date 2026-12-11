@@ -152,11 +152,6 @@ events are batches of their own; an as-enters `choose` offers the entering objec
 - Circle of Protection: Red and Auriok Replica choose a source among permanents and spells only; 609.7a's
   sources include objects referred to elsewhere (`prose/choose-damage-source`, left loose on purpose: these
   played cards are the approximation the row describes; check or withdraw them).
-- Seven played cards use the approximation `prose/enters-with-characteristics` describes (611.2e: the
-  characteristic is applied after the permanent entered, so enters triggers see it without): Grimoire of the Dead,
-  Liliana, Death's Majesty, Grave Betrayal, Necromantic Selection, Afterlife from the Loam, Ghost Vacuum,
-  Valkyrie's Call (found 2026-12-10, batch 9's review). Build the construct (49 cards match the row, 12 wait for it
-  alone) or withdraw them: the next gap round's first item.
 - From batch 9's review (2026-12-10), not yet swept: 9 cards write a mill as a move from the library (701.17: no
   mill event); about 14 put counters on "each" permanent outside `together`; Tifa, Martial Artist lacks
   `:each-player`, Wildwood Scourge `:each-object`; War-Trained Slasher's condition (`:when`); four cards with mana

@@ -1,0 +1,12 @@
+(card "Abuelo's Awakening"
+  (oracle-id "2b22cf44-7b03-4919-9812-6796bf193484")
+  (cost {X}{3}{W})
+  (types sorcery)
+  ; Return target artifact or non-Aura enchantment card from your graveyard to the battlefield with X additional +1/+1 counters on it. It's a 1/1 Spirit creature with flying in addition to its other types.
+  (spell
+    (target t (cards-in you graveyard (or artifact (and enchantment (not (subtype aura))))))
+    (move t :to battlefield :with-counters +1/+1 x
+      :is ((add-types creature)
+        (add-subtypes spirit)
+        (set-base-pt 1 1)
+        (add-ability (keyword flying))))))

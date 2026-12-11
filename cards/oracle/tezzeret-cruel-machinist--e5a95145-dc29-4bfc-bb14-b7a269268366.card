@@ -1,0 +1,17 @@
+(card "Tezzeret, Cruel Machinist"
+  (oracle-id "e5a95145-dc29-4bfc-bb14-b7a269268366")
+  (cost {4}{U}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes tezzeret)
+  (loyalty 4)
+  ; +1: Draw a card.
+  (loyalty-ability +1 (draw you 1))
+  ; 0: Until your next turn, target artifact you control becomes a 5/5 creature in addition to its other types.
+  (loyalty-ability 0
+    (target t (permanents (and artifact (controlled-by you))))
+    (effect :until-your-next-turn (affect t (add-types creature) (set-base-pt 5 5))))
+  ; −7: Put any number of cards from your hand onto the battlefield face down. They're 5/5 artifact creatures.
+  (loyalty-ability -7
+    (choose cs (cards-in you hand) :by you :up-to (count (cards-in you hand)) :hidden)
+    (move cs :to battlefield :face-down :is ((set-types artifact creature) (set-base-pt 5 5)))))

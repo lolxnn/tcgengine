@@ -1,0 +1,10 @@
+name: Old-Growth Troll
+oracle_id: 11e3f1d3-9d78-4c00-b965-e14407fd5210
+layout: normal
+mana_cost: {G}{G}{G}
+type_line: Creature — Troll Warrior
+power/toughness: 4/4
+oracle_text:
+  Trample
+  When Old-Growth Troll dies, if it was a creature, return it to the battlefield. It's an Aura enchantment with enchant Forest you control and "Enchanted Forest has '{T}: Add {G}{G}' and '{1}, {T}, Sacrifice this land: Create a tapped 4/4 green Troll Warrior creature token with trample.'"
+keywords: Trample

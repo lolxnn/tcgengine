@@ -1,0 +1,18 @@
+# xmage rows: results or hashes that changed (target/xmage/report.tsv) (tcg verify, cards/verify/README.md)
+# 2026-12-11 at 3a90ffb5+, kernel 3a90ffb5, lang 475bac70e823ca1e
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+dance-of-the-manse--fdfac093-a5c0-47b4-9052-e0af517d83cf	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	6b11cfb0f578d644	xmage	pass	-	-	-	rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_DanceOfTheManse	-
+thaumatic-compass-spires-of-orazca--f9085e55-2833-41b7-9100-a35dc04dee93	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	7fd90ffaf866d071	xmage	pass	-	-	-	rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_DanceOfTheManse	-
+tundra--02418479-9455-417f-a6a1-004356faff37	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	9af033dc8cbb4e66	xmage	pass	-	-	-	rules/PutDoubleFacedCardOntoBattlefieldTest.java::test_DanceOfTheManse	-
+enduring-innocence--98a389f4-2905-47f3-b60e-3d4afb3e5cb0	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	5926cf2af70e5645	xmage	pass	-	-	-	rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerOnceEachTurn	-
+llanowar-elves--68954295-54e3-4303-a6bc-fc4547a4e3a3	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	7904db4c679d5d26	xmage	pass	-	-	-	rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerOnceEachTurn	-
+enduring-innocence--98a389f4-2905-47f3-b60e-3d4afb3e5cb0	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	5926cf2af70e5645	xmage	pass	-	-	-	rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerTwiceSameTurnIfBlinked	-
+llanowar-elves--68954295-54e3-4303-a6bc-fc4547a4e3a3	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	7904db4c679d5d26	xmage	pass	-	-	-	rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerTwiceSameTurnIfBlinked	-
+momentary-blink--a3ec6b5d-08ec-4ae0-b1db-c4b87a1849c7	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	e9f509436b7f958c	xmage	pass	-	-	-	rules/TriggerAbilityOnlyLimitedTimesTest.java::testTriggerTwiceSameTurnIfBlinked	-
+grafdigger-s-cage--753cb2b2-24ce-484f-a2d0-be6fd2c67ebd	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	1c331e2396c0bb49	xmage	pass	-	-	-	single/dka/GrafdiggersCageTest.java::testBeingPutOnBattlefieldFromGraveyard	-
+rise-from-the-grave--4e769107-0f32-4181-9e57-ffebc2228d3a	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	881ee1e666a1583f	xmage	pass	-	-	-	single/dka/GrafdiggersCageTest.java::testBeingPutOnBattlefieldFromGraveyard	-
+storm-of-souls--7022ae9a-2589-493b-a050-a230fd02f80b	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	5e5bf40f491c7be0	xmage	pass	-	-	-	single/otj/SatoruTheInfiltratorTest.java::test_MultipleOtherEnter	-
+doom-blade--59e7f2ae-4535-4191-98be-3e65b6b2befa	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	b823145f3d0156cf	xmage	disputed	-	-	-	single/otj/VraskaTheSilencerTest.java::test_CorrectTypes	Red Herring clue: [false], expected true
+red-herring--f0ee45b5-697b-48f8-b1a6-cb3ae75e4a29	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	cc5f5ee4b4b783f6	xmage	disputed	-	-	-	single/otj/VraskaTheSilencerTest.java::test_CorrectTypes	Red Herring clue: [false], expected true
+soul-warden--f3fad295-1af2-4ecc-8546-b121ad6be27b	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	fad9c6bf04ffe4eb	xmage	disputed	-	-	-	single/otj/VraskaTheSilencerTest.java::test_CorrectTypes	Red Herring clue: [false], expected true
+vraska-the-silencer--e7c5a568-3855-4a20-9edf-01a8a6a4ba97	2026-12-11	3a90ffb5+	3a90ffb5	475bac70e823ca1e	d654fae071530b9d	xmage	disputed	-	-	-	single/otj/VraskaTheSilencerTest.java::test_CorrectTypes	Red Herring clue: [false], expected true

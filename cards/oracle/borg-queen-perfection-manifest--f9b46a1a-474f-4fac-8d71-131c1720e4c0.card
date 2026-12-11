@@ -1,0 +1,13 @@
+(card "Borg Queen, Perfection Manifest"
+  (oracle-id "f9b46a1a-474f-4fac-8d71-131c1720e4c0")
+  (cost {4}{B}{B})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes borg noble)
+  (pt 1 4)
+  ; Artifact creatures you control get +2/+0.
+  (static (affect (permanents (and artifact creature (controlled-by you))) (modify-pt 2 0)))
+  ; When Borg Queen enters, assimilate target creature card from an opponent's graveyard. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+  (triggered (enters _ (is this))
+    (target t (cards-in (opponents) graveyard creature))
+    (assimilate t)))

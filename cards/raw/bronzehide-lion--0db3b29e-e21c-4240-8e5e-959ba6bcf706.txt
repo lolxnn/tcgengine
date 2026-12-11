@@ -1,0 +1,9 @@
+name: Bronzehide Lion
+oracle_id: 0db3b29e-e21c-4240-8e5e-959ba6bcf706
+layout: normal
+mana_cost: {G}{W}
+type_line: Creature — Cat
+power/toughness: 3/3
+oracle_text:
+  {G}{W}: This creature gains indestructible until end of turn.
+  When this creature dies, return it to the battlefield. It's an Aura enchantment with enchant creature you control and "{G}{W}: Enchanted creature gains indestructible until end of turn," and it loses all other abilities.
