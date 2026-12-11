@@ -65,6 +65,9 @@ step() {
   fi
 }
 
+# Runs a command that counts as it goes ("(921/1246)", nextest's), its count kept where the progress rows read it.
+COUNTED=(python3 -I scripts/with-progress.py)
+
 # page [--save]: build the page, then measure it against its baseline (scripts/page-perf.mjs).
 page() {
   step "page build" 600 scripts/web.sh build
@@ -113,7 +116,7 @@ case "${1:-quick}" in
         sh -c "./target/release/tcg check $(echo $cards) | grep -v ': playable' | grep . && exit 1 || exit 0"
     fi
     if cargo nextest --version >/dev/null 2>&1; then
-      step "harness tests ${filter:-(all)}" 300 cargo nextest run --release -p tcg-harness --test it -- "$filter"
+      step "harness tests ${filter:-(all)}" 300 "${COUNTED[@]}" "Harness tests" cargo nextest run --release -p tcg-harness --test it -- "$filter"
     else
       step "harness tests ${filter:-(all)}" 300 cargo test --release -p tcg-harness --test it -- "$filter"
     fi
@@ -141,7 +144,7 @@ case "${1:-quick}" in
     # cargo-nextest when installed (.config/nextest.toml: every test in parallel, a stuck one
     # killed after 60 s); plain cargo test otherwise.
     if cargo nextest --version >/dev/null 2>&1; then
-      step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo nextest run --release --workspace
+      step "tests (150 random games)" 600 env TCG_SEEDS=150 "${COUNTED[@]}" "Tests" cargo nextest run --release --workspace
     else
       step "tests (150 random games)" 600 env TCG_SEEDS=150 cargo test --release --workspace
     fi
@@ -168,7 +171,7 @@ case "${1:-quick}" in
     step build 300 cargo build -q --release -p tcg-cli
     # nextest's profile `deep` (.config/nextest.toml) kills a test after 10 minutes, not 1: more
     # seeds take longer on purpose.
-    step "checked random games ($seeds seeds)" 3000 env TCG_SEEDS="$seeds" cargo nextest run --release \
+    step "checked random games ($seeds seeds)" 3000 env TCG_SEEDS="$seeds" "${COUNTED[@]}" "Random games" cargo nextest run --release \
       -P deep -p tcg-harness --test it -- properties::random commander::random step6_invariants
     step "hidden-zone captures ($seeds seeds)" 3000 env TCG_SEEDS="$seeds" cargo nextest run --release \
       -P deep -p tcg-harness --test it --run-ignored only --no-capture -- step6_invariants::hidden_zone

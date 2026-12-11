@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -42,6 +43,8 @@ def main():
             if over.wait(1):
                 return
 
+    # (A time limit ends this script with TERM: the count's file goes, and the command with it.)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     writer = threading.Thread(target=keep)
     writer.start()
     run = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
