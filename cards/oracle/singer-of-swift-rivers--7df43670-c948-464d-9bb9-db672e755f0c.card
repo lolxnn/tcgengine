@@ -1,0 +1,14 @@
+(card "Singer of Swift Rivers"
+  (oracle-id "7df43670-c948-464d-9bb9-db672e755f0c")
+  (cost {1}{G}{U})
+  (types creature)
+  (subtypes merfolk shaman)
+  (pt 3 2)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, put a shield counter on another target creature you control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature other (controlled-by you))))
+    (put-counters t shield 1))
+  ; You may cast Merfolk spells as though they had flash.
+  (static (affect you (flash-for (subtype merfolk)))))

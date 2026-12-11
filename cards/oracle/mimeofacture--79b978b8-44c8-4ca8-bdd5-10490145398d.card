@@ -1,0 +1,14 @@
+(card "Mimeofacture"
+  (oracle-id "79b978b8-44c8-4ca8-bdd5-10490145398d")
+  (cost {3}{U})
+  (types sorcery)
+  ; Replicate {3}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {3}{U}))
+  ; Choose target permanent an opponent controls. Search that player's library for a card with the same name and put it onto the battlefield under your control. Then that player shuffles.
+  (spell
+    (target t (permanents (controlled-by (opponents))))
+    (let p (controller-of t))
+    (if (some-player _ (can-search you) true)
+      (choose c (cards-in p library (same-name-as t)) :by you :up-to 1 :hidden)
+      (move c :to battlefield :under you))
+    (shuffle p)))

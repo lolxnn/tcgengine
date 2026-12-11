@@ -1,0 +1,10 @@
+(card "Valeron Wardens"
+  (oracle-id "d1202573-2105-4d4d-ae7d-7164974b6d89")
+  (cost {2}{G})
+  (types creature)
+  (subtypes human monk)
+  (pt 1 3)
+  ; Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)
+  (keyword renown 2)
+  ; Whenever a creature you control becomes renowned, draw a card.
+  (triggered (performs _ (and creature (controlled-by you)) :action renown) (draw you 1)))

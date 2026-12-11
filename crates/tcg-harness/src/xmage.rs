@@ -403,6 +403,7 @@ fn cost_text(c: &tcg_ir::Cost) -> String {
             PayEnergy(_) => "Pay".into(),
             Loyalty(k) if *k > 0 => format!("+{k}"),
             Loyalty(k) => format!("{k}"),
+            LoyaltyMinusX => "-X".into(),
             RemoveCounters { .. } | RemoveFrom { .. } => "Remove".into(),
             OneOf(ways) => ways.iter().map(cost_text).collect::<Vec<_>>().join(" or "),
             ReturnToHand { .. } => "Return".into(),

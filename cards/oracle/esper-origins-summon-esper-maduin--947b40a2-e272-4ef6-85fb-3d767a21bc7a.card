@@ -1,0 +1,32 @@
+(card "Esper Origins"
+  (oracle-id "947b40a2-e272-4ef6-85fb-3d767a21bc7a")
+  (cost {1}{G})
+  (types sorcery)
+  ; Surveil 2. You gain 2 life. If this spell was cast from a graveyard, exile it, then put it onto the battlefield transformed under its owner's control with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)
+  (spell
+    (surveil you 2)
+    (gain-life you 2)
+    (if (holds this (cast-from graveyard))
+      (as e (exile this))
+      (move e :to battlefield :transformed :under owner :with-counters finality 1)))
+  ; Flashback {3}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {3}{G})
+  (back-face "Summon: Esper Maduin"
+    (types enchantment creature)
+    (subtypes saga elemental)
+    (colors green)
+    (pt 4 4)
+    ; I — Reveal the top card of your library. If it's a permanent card, put it into your hand.
+    (chapter 1 (let top (top-of-library you 1))
+      (reveal top)
+      (move (objects library
+          (and (is top) (or artifact creature enchantment land planeswalker battle)))
+        :to hand))
+    ; II — Add {G}{G}.
+    (chapter 2 (add-mana you {G}{G}))
+    ; III — Other creatures you control get +2/+2 and gain trample until end of turn.
+    (chapter 3
+      (effect :end-of-turn
+        (affect (permanents (and creature other (controlled-by you)))
+          (modify-pt 2 2)
+          (add-ability (keyword trample)))))))

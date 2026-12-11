@@ -1,0 +1,14 @@
+(card "Experimental Frenzy"
+  (oracle-id "3715e8b8-31df-499b-8a91-1bcd1199d6eb")
+  (cost {3}{R})
+  (types enchantment)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; You may play lands and cast spells from the top of your library.
+  (static (affect you (lands-from-top) (cast-from-top)))
+  ; You can't play lands or cast spells from your hand.
+  (static
+    (affect you (cant-play-lands (and (in-zone hand) (owned-by you)))
+      (cant-cast (and (in-zone hand) (owned-by you)))))
+  ; {3}{R}: Destroy this enchantment.
+  (activated (cost {3}{R}) (destroy this)))

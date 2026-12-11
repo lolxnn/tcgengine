@@ -1,0 +1,10 @@
+(card "You've Been Caught Stealing"
+  (oracle-id "750b61a1-7eb1-4ce2-8a56-fa63f8e48755")
+  (cost {1}{R})
+  (types sorcery)
+  ; Choose one —
+  ; • Threaten the Merchant — Each creature blocks this turn if able.
+  ; • Bribe the Guards — You create a Treasure token for each opponent who was dealt damage this turn. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (choose-one (mode (effect :end-of-turn (affect (permanents creature) (must-block))))
+      (mode (create-treasures (sum-over q (opponents) (count (when (dealt-damage-this-turn q) q))))))))

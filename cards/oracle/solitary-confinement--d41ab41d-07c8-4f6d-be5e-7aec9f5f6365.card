@@ -1,0 +1,13 @@
+(card "Solitary Confinement"
+  (oracle-id "d41ab41d-07c8-4f6d-be5e-7aec9f5f6365")
+  (cost {2}{W})
+  (types enchantment)
+  ; At the beginning of your upkeep, sacrifice this enchantment unless you discard a card.
+  (triggered (step-begins upkeep :of you)
+    (unless-pays you (cost (discard _ (cards-in you hand))) (sacrifice this)))
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; You have shroud. (You can't be the target of spells or abilities.)
+  (static (affect you (cant-be-targeted-by any)))
+  ; Prevent all damage that would be dealt to you.
+  (static (prevent (dealt-damage :to-player (_ you)))))

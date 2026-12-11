@@ -1,0 +1,21 @@
+(card "Excava, the Risen Past"
+  (oracle-id "77216636-f76d-4c5e-b1ac-ab1844753f05")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit horse)
+  (pt 3 3)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; Whenever Excava attacks, return up to one target artifact, creature, or non-Aura enchantment card with mana value 3 or less from your graveyard to the battlefield with a finality counter on it. It's a 1/1 Spirit creature with flying in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)
+  (triggered (attacks _ (is this))
+    (target t
+      (cards-in you graveyard
+        (and (or artifact creature (and enchantment (not (subtype aura)))) (mana-value <= 3)))
+      :up-to 1)
+    (move t :to battlefield :with-counters finality 1
+      :is ((add-types creature)
+        (add-subtypes spirit)
+        (set-base-pt 1 1)
+        (add-ability (keyword flying))))))

@@ -1,0 +1,33 @@
+(card "Liliana, Heretical Healer"
+  (oracle-id "b96a8ad2-3d86-459b-a34f-19c9dc07c3c4")
+  (cost {1}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Whenever another nontoken creature you control dies, exile Liliana, Heretical Healer, then return her to the battlefield transformed under her owner's control. If you do, create a 2/2 black Zombie creature token.
+  (triggered (dies _ (and creature other (not token) (controlled-by you)))
+    (as e (exile this))
+    (as r (move e :to battlefield :transformed :under owner))
+    (if (exists r)
+      (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2)))))
+  (back-face "Liliana, Defiant Necromancer"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes liliana)
+    (colors black)
+    (loyalty 3)
+    ; +2: Each player discards a card.
+    (loyalty-ability +2 (each-player p (choose d (cards-in p hand) :by p :hidden) (discard d)))
+    ; −X: Return target nonlegendary creature card with mana value X from your graveyard to the battlefield.
+    (loyalty-ability -X
+      (target c (cards-in you graveyard (and creature (not (supertype legendary)) (mana-value = x))))
+      (move c :to battlefield))
+    ; −8: You get an emblem with "Whenever a creature dies, return it to the battlefield under your control at the beginning of the next end step."
+    (loyalty-ability -8
+      (create-emblem (emblem "Liliana, Defiant Necromancer Emblem"
+          (triggered (dies d creature)
+            (let card (new-object d))
+            (delayed (step-begins end) :once (move card :to battlefield :under you))))))))

@@ -1,0 +1,10 @@
+(card "Topan Freeblade"
+  (oracle-id "9e2cd0d5-1537-412b-9ecd-989ab4ac2700")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1))

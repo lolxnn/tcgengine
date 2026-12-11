@@ -1,0 +1,13 @@
+(card "Bill the Pony"
+  (oracle-id "e461ef8d-59ca-440a-8773-da1de3b6b195")
+  (cost {3}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes horse)
+  (pt 1 4)
+  ; When Bill the Pony enters, create two Food tokens. (They're artifacts with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (is this)) (create-food 2))
+  ; Sacrifice a Food: Until end of turn, target creature you control assigns combat damage equal to its toughness rather than its power.
+  (activated (cost (sacrifice _ (permanents (and (subtype food) (controlled-by you)))))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (damage-by-toughness)))))

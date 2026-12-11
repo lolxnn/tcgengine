@@ -297,6 +297,14 @@ impl State {
             .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).and_then(|b| b.1.via.as_deref()))
     }
 
+    /// 601.3: whether a spell was cast under this named permission (608.2h: as it last existed on the
+    /// stack); the permanent it became has the name in `cast_via`, read by `times_paid`.
+    pub(crate) fn cast_under(&self, o: ObjectId, label: &str) -> bool {
+        self.stack_data(o)
+            .or_else(|| self.lki(o).and_then(|l| l.spell.as_ref()).map(|b| &b.1))
+            .is_some_and(|d| d.under.as_deref() == Some(label))
+    }
+
     /// 702.171b: whether the permanent is saddled.
     pub(crate) fn saddled(&self, o: ObjectId) -> bool {
         self.core.saddled.contains(&o)

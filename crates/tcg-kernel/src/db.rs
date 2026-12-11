@@ -148,6 +148,17 @@ impl CardDb {
         self.adventure.get(c.0 as usize).copied().flatten()
     }
 
+    /// 201.4: the definitions whose names a player may choose as a card name: every card's (a split card's
+    /// halves, never both at once, 201.4b), a double-faced card's back face (201.4d) and the alternative name
+    /// of an adventurer or preparation card (201.4f). Not a token's.
+    pub fn nameable(&self) -> impl Iterator<Item = CardId> + '_ {
+        (0..self.len()).map(CardId).filter(|&c| self.def(c).oracle_id.is_some()).flat_map(|c| {
+            let (front, right) = self.halves_of(c).map_or((c, None), |(l, r)| (l, Some(r)));
+            let others = [right, self.back_of(c), self.adventure_of(c), self.prepare_of(c)];
+            core::iter::once(front).chain(others.into_iter().flatten())
+        })
+    }
+
     /// A token or emblem definition registered from a program, not a card for decks.
     pub fn is_generated(&self, c: CardId) -> bool {
         c.0 as usize >= self.generated

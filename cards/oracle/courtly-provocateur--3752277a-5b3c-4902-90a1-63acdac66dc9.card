@@ -1,0 +1,14 @@
+(card "Courtly Provocateur"
+  (oracle-id "3752277a-5b3c-4902-90a1-63acdac66dc9")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 1 1)
+  ; {T}: Target creature attacks this turn if able.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-attack))))
+  ; {T}: Target creature blocks this turn if able.
+  (activated (cost (tap))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-block)))))

@@ -1,0 +1,14 @@
+(card "Colfenor's Plans"
+  (oracle-id "ad786230-4045-46af-bc89-078d45891e5b")
+  (cost {2}{B}{B})
+  (types enchantment)
+  ; When this enchantment enters, exile the top seven cards of your library face down.
+  (triggered (enters _ (is this))
+    (as e (exile-linked (top-of-library you 7) :face-down))
+    (look-at you e))
+  ; You may look at the cards exiled with this enchantment, and you may play lands and cast spells from among those cards.
+  (static (affect (linked) (may-play)))
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; You can't cast more than one spell each turn.
+  (static (affect you (cant-cast any :more-than 1))))

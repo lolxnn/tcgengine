@@ -2,6 +2,9 @@
 
 use super::*;
 
+/// The stage of `Frame::Resolve` after a permanent spell's entry was proposed (608.3e).
+const ENTERED: u8 = 3;
+
 impl Game {
     pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8, began: usize) -> Next {
         let Some(obj) = self.state.object(object) else { return Next::Pop };
@@ -33,6 +36,21 @@ impl Game {
                     controller: None,
                     new: None,
                 }
+            };
+            return Next::Then(propose(Cause::Resolve, vec![e]));
+        }
+        // 608.3e: a permanent spell still here after its entry was proposed can't enter the battlefield: its
+        // controller puts it into its owner's graveyard.
+        if stage == ENTERED {
+            let e = Event::Move {
+                object,
+                card: None,
+                from: Zone::Stack,
+                to: Zone::Graveyard,
+                position: Position::Top,
+                tapped: false,
+                controller: None,
+                new: None,
             };
             return Next::Then(propose(Cause::Resolve, vec![e]));
         }
@@ -93,7 +111,7 @@ impl Game {
                     TargetChoice::Object(to) => Event::Attach { object, to, from: None },
                     TargetChoice::Player(to) => Event::AttachPlayer { object, to },
                 }));
-                return Next::Then(propose(Cause::Resolve, events));
+                return Next::Call(Frame::Resolve { object, stage: ENTERED, began }, propose(Cause::Resolve, events));
             }
             // 608.3: a permanent spell enters the battlefield under its controller's control.
             // 400.7b, 611.3d: with the abilities static abilities grant it (first: they follow it).
@@ -118,7 +136,7 @@ impl Game {
                 let half = data.half - 1;
                 events.push(Event::Unlock { object, half, door: if half == 0 { l } else { r } });
             }
-            return Next::Then(propose(Cause::Resolve, events));
+            return Next::Call(Frame::Resolve { object, stage: ENTERED, began }, propose(Cause::Resolve, events));
         };
         let prog = match &data.program {
             Some(p) => (**p).clone(),

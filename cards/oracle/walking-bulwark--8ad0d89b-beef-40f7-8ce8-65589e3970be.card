@@ -1,0 +1,13 @@
+(card "Walking Bulwark"
+  (oracle-id "8ad0d89b-beef-40f7-8ce8-65589e3970be")
+  (cost {1})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 0 3)
+  ; Defender
+  (keyword defender)
+  ; {2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (has defender))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword haste)) (attacks-despite-defender) (damage-by-toughness)))))

@@ -1,0 +1,6 @@
+(card "Eon Hub"
+  (oracle-id "84342991-b925-4064-a88f-b6d60fd931e7")
+  (cost {5})
+  (types artifact)
+  ; Players skip their upkeep steps.
+  (static (affect (players) (skip-step upkeep))))

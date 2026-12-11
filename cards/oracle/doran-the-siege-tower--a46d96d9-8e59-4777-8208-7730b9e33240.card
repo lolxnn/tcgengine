@@ -1,0 +1,9 @@
+(card "Doran, the Siege Tower"
+  (oracle-id "a46d96d9-8e59-4777-8208-7730b9e33240")
+  (cost {W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk shaman)
+  (pt 0 5)
+  ; Each creature assigns combat damage equal to its toughness rather than its power.
+  (static (affect (permanents creature) (damage-by-toughness))))

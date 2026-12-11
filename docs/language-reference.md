@@ -2260,7 +2260,7 @@ Players: their maximum hand size is N, which they discard down to in their clean
 
 `(may-cast :from ZONE [:cost (cost …)] [:exile] [:as NAME] [:once])`
 
-Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c).
+Objects (cards): the controller of the effect may cast them from ZONE, a hand, a graveyard or exile (601.3; others are refused, as for `may-play`'s set; the top of a library is `cast-from-top`). With `:cost`, only by paying it rather than the mana cost (118.9); `:exile` exiles the spell cast this way instead of putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3). `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid.
 
 ### `may-exert-as-attacks`
 
@@ -2610,7 +2610,7 @@ A player among PLAYERS (any player if left out) gains life: NAME is that player,
 
 `(loses-control NAME [PRED] [:by PLAYERS] [:when COND])`
 
-A permanent's controller changes away from a player among PLAYERS (any player if left out); NAME is the permanent and PRED reads it after the change. Triggers only.
+A permanent's controller changes away from a player among PLAYERS (any player if left out); NAME is the permanent and PRED reads it after the change. Leaving the battlefield isn't matched: "when you lose control of this" needs a second trigger, `(moves _ (is this) :from battlefield)`. Triggers only.
 
 ### `loses-game`
 

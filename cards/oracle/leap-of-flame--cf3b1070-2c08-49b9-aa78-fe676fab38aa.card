@@ -1,0 +1,11 @@
+(card "Leap of Flame"
+  (oracle-id "cf3b1070-2c08-49b9-aa78-fe676fab38aa")
+  (cost {U}{R})
+  (types instant)
+  ; Replicate {U}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {U}{R}))
+  ; Target creature gets +1/+0 and gains flying and first strike until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn
+      (affect t (modify-pt 1 0) (add-ability (keyword flying)) (add-ability (keyword first-strike))))))

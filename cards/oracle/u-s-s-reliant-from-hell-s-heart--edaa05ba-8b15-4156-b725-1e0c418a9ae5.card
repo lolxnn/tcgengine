@@ -1,0 +1,18 @@
+(card "U.S.S. Reliant, From Hell's Heart"
+  (oracle-id "edaa05ba-8b15-4156-b725-1e0c418a9ae5")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes spacecraft)
+  ; Whenever U.S.S. Reliant enters or deals combat damage to a player, return target creature card with mana value 4 or less from your graveyard to the battlefield with a finality counter on it.
+  (triggered (enters _ (is this))
+    (target t (cards-in you graveyard (and creature (mana-value <= 4))))
+    (move t :to battlefield :with-counters finality 1))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (target t (cards-in you graveyard (and creature (mana-value <= 4))))
+    (move t :to battlefield :with-counters finality 1))
+  ; Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 10+.)
+  (keyword station)
+  ; 10+ | Flying [4/3]
+  (static :if (>= (counters this charge) 10)
+    (affect this (add-types creature) (set-base-pt 4 3) (add-ability (keyword flying)))))

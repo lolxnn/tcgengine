@@ -153,6 +153,9 @@ pub(crate) struct CastMode {
     pub label: Option<alloc::string::String>,
     /// 601.2b, 702.81a: the additional cost of casting it this way (retrace), paid with the rest (601.2f).
     pub extra: Option<Cost>,
+    /// 601.3: the name of the permission it is cast under, when that sets no cost ("you may cast this card
+    /// from your graveyard. If you do, …"): `alt` and `label` may be another effect's alternative cost.
+    pub under: Option<alloc::string::String>,
 }
 
 /// The face a card is cast as (716.3, 712.8b).
@@ -184,7 +187,7 @@ impl CastFrame {
             ability: self.ability,
             ways: self.modes.iter().map(|m| (m.alt.as_ref(), m.exile)).collect(),
             faces: self.modes.iter().map(|m| m.face).collect(),
-            labels: self.modes.iter().map(|m| m.label.as_deref()).collect(),
+            labels: self.modes.iter().map(|m| m.label.as_deref().or(m.under.as_deref())).collect(),
             face_down: self.modes.iter().map(|m| m.face_down).collect(),
         }
     }

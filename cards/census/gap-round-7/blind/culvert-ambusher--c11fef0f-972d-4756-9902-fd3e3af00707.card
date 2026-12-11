@@ -1,0 +1,15 @@
+(card "Culvert Ambusher"
+  (oracle-id "c11fef0f-972d-4756-9902-fd3e3af00707")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes wurm horror)
+  (pt 4 5)
+  ; When this creature enters or is turned face up, target creature blocks this turn if able.
+  (triggered (enters _ (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-block))))
+  (triggered (turned-face-up _ (is this))
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (must-block))))
+  ; Disguise {4}{G} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+  (keyword disguise {4}{G}))

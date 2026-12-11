@@ -168,6 +168,9 @@ pub(crate) struct StackData {
     pub tax: u32,
     /// 118.9: the named alternative cost it was cast with (`:as evoke`).
     pub via: Option<alloc::string::String>,
+    /// 601.3: the named permission it was cast under, one that sets no cost. A copy has none: it isn't cast
+    /// (707.10), and a permission is no cost it copies.
+    pub under: Option<alloc::string::String>,
     /// 601.2h: the mana spent to cast it, by color (W U B R G C).
     pub spent: [u8; 6],
     /// 106.3, 601.2h: each unit spent to cast it that had a source: its color and what produced

@@ -1,0 +1,19 @@
+(card "Six"
+  (oracle-id "dbcbdf37-c40f-4068-b4a7-a849cab1056c")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk)
+  (pt 2 4)
+  ; Reach
+  (keyword reach)
+  ; Whenever Six attacks, mill three cards. You may put a land card from among them into your hand.
+  (triggered (attacks _ (is this))
+    (as m (mill you 3))
+    (choose c (milled-cards m land) :by you :up-to 1)
+    (move c :to hand))
+  ; During your turn, nonland permanent cards in your graveyard have retrace. (You may cast permanent cards from your graveyard by discarding a land card in addition to paying their other costs.)
+  (static :if (your-turn)
+    (affect (cards-in you graveyard
+        (and (not land) (or artifact creature enchantment planeswalker battle)))
+      (add-ability (keyword retrace)))))

@@ -139,7 +139,9 @@ def read():
         if line.startswith('#') or not line.strip():
             continue
         f = line.rstrip('\n').split('\t')
-        f += [''] * (len(COLUMNS) - len(f))
+        # (A row with a lost tab would be read one column off and written back so: gap round 7.)
+        if len(f) != len(COLUMNS):
+            sys.exit(f'{REGISTRY}: {f[0]}: {len(f)} columns, {len(COLUMNS)} expected (a lost tab?)')
         rows[f[0]] = dict(zip(COLUMNS, f))
     return rows
 

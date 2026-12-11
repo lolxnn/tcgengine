@@ -1,0 +1,16 @@
+(card "Agent's Toolkit"
+  (oracle-id "a87abe7a-fee9-45fd-b3d8-896e43ed6b3c")
+  (cost {1}{G}{U})
+  (types artifact)
+  (subtypes clue)
+  ; This artifact enters with a +1/+1 counter, a flying counter, a deathtouch counter, and a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static
+    (replace (enters _ (is this))
+      (modify (with-counters +1/+1 1)
+        (with-counters flying 1)
+        (with-counters deathtouch 1)
+        (with-counters shield 1))))
+  ; Whenever a creature you control enters, you may move a counter from this artifact onto that creature.
+  (triggered (enters x (and creature (controlled-by you))) (may :by you (move-counters this x 1)))
+  ; {2}, Sacrifice this artifact: Draw a card.
+  (activated (cost {2} (sacrifice _ (permanents (is this)))) (draw you 1)))

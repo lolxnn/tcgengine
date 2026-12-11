@@ -457,19 +457,24 @@ impl Game {
         };
         // 601.2b: X is announced after the mode: with an X to announce, some X the player could
         // pay must have the targets.
-        let x_cost = match c.ability {
-            None => self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0),
-            Some(i) => matches!(self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden),
-                Some(Ability::Activated { cost, .. }) if cost.mana.as_ref().is_some_and(|m| m.x > 0)),
+        let of_mana = |m: Option<&ManaCost>| m.is_some_and(|m| m.x > 0).then(|| self.mana_potential(c.player));
+        let most_x = match c.ability {
+            None => of_mana(self.db.def(c.key.card).mana_cost.as_ref()),
+            Some(i) => match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
+                Some(Ability::Activated { cost, opts, .. }) => of_mana(cost.mana.as_ref())
+                    .or_else(|| self.most_x_of_parts(c.player, c.from, &cost.parts, !opts.special)),
+                _ => None,
+            },
         };
         possible()
-            || (x_cost
-                && c.trigger.is_none()
-                && (0..=self.mana_potential(c.player).min(40)).any(|x| {
-                    self.x_probe.set(Some((ctx.this, x)));
-                    let ok = possible();
-                    self.x_probe.set(None);
-                    ok
+            || (c.trigger.is_none()
+                && most_x.is_some_and(|most| {
+                    (0..=most.min(40)).any(|x| {
+                        self.x_probe.set(Some((ctx.this, x)));
+                        let ok = possible();
+                        self.x_probe.set(None);
+                        ok
+                    })
                 }))
     }
 
@@ -546,6 +551,7 @@ impl Game {
                 face: CastFace::Front,
                 label: Some("plot".into()),
                 extra: None,
+                under: None,
             });
         }
         // 702.185a: a warped card's owner may cast it after the turn it was exiled.
@@ -561,6 +567,7 @@ impl Game {
                 face: CastFace::Front,
                 label: None,
                 extra: None,
+                under: None,
             });
         }
         // 702.143a: a foretold card's owner may cast it after the turn it was foretold, for its
@@ -581,6 +588,7 @@ impl Game {
                 face: CastFace::Front,
                 label: Some("foretell".into()),
                 extra: None,
+                under: None,
             });
         }
         out
@@ -620,11 +628,15 @@ impl Game {
                         face: CastFace::Front,
                         label: None,
                         extra: None,
+                        under: None,
                     })
                 }
                 Mod::MayCastNamed { from, cost, exile, label }
                     if crate::interp::zone_of(from) == zone && ctx.you == p =>
                 {
+                    // The name is the cost's, or, setting none, the permission's own (`cast_modes` then
+                    // keeps it beside whatever cost is chosen).
+                    let (label, under) = if cost.is_some() { (Some(label), None) } else { (None, Some(label)) };
                     Some(CastMode {
                         alt: cost.map(|c| self.fix_cost(ctx, &env, c)),
                         exile,
@@ -632,8 +644,9 @@ impl Game {
                         face_down: false,
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
-                        label: Some(label),
+                        label,
                         extra: None,
+                        under,
                     })
                 }
                 Mod::MayPlay | Mod::MayPlayFree if ctx.you == p => Some(CastMode {
@@ -645,6 +658,7 @@ impl Game {
                     face: CastFace::Front,
                     label: None,
                     extra: None,
+                    under: None,
                 }),
                 _ => None,
             })
@@ -810,6 +824,7 @@ impl Game {
                 face: CastFace::Front,
                 label: None,
                 extra: None,
+                under: None,
             })
             .chain(alts.iter().map(move |(c, label)| CastMode {
                 alt: Some(c.clone()),
@@ -820,6 +835,7 @@ impl Game {
                 face: CastFace::Front,
                 label: label.clone(),
                 extra: None,
+                under: None,
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -830,6 +846,7 @@ impl Game {
                 face: CastFace::Front,
                 label: None,
                 extra: None,
+                under: None,
             }))
         };
         // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
@@ -842,6 +859,7 @@ impl Game {
             face: CastFace::Adventure,
             label: None,
             extra: None,
+            under: None,
         });
         // 712.8b: a modal double-faced card may be cast as its back face (not a land: played).
         let back = self.db.back_of(obj.card).filter(|_| self.db.def(obj.card).modal).and_then(|b| {
@@ -855,6 +873,7 @@ impl Game {
                 face: CastFace::Back,
                 label: None,
                 extra: None,
+                under: None,
             })
         });
         // 719.3, 702.160a: a prototype card may be cast prototyped, for the prototype's mana cost.
@@ -867,6 +886,7 @@ impl Game {
             face: CastFace::Prototype,
             label: None,
             extra: None,
+            under: None,
         });
         // 702.103a: a bestow card may be cast bestowed, for its bestow cost (an alternative cost).
         let bestow = self.db.def(obj.card).bestow.as_ref().map(|(_, cost)| CastMode {
@@ -878,6 +898,7 @@ impl Game {
             face: CastFace::Bestow,
             label: Some("bestow".into()),
             extra: None,
+            under: None,
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
@@ -967,7 +988,13 @@ impl Game {
         for perm in self.permissions(p, o) {
             match perm.alt {
                 Some(_) => out.push(perm),
-                None => out.extend(normal(perm.exile)),
+                None => {
+                    // (A named permission from exile covers every face, as an unnamed one does above.)
+                    let any_face = obj.zone == Zone::Exile && !perm.exile && perm.under.is_some();
+                    let faces = [&adventure, &back, &proto, &bestow].into_iter().flatten().filter(|_| any_face);
+                    let ways = normal(perm.exile).chain(faces.cloned());
+                    out.extend(ways.map(|w| CastMode { under: perm.under.clone(), ..w }));
+                }
             }
         }
         // 702.81a: "you may cast this card from your graveyard", as any face it could be cast as, with a land
@@ -1114,25 +1141,27 @@ impl Game {
     /// become ("red spells cost {1} less" for a dash cost; found by XMage), a named one being the way
     /// it's cast ("blitz costs you pay cost {1} less" is `(cast-via blitz)`, Henzie).
     pub(crate) fn mode_mana(&self, p: PlayerId, o: ObjectId, mode: &CastMode, added: &ManaCost) -> ManaCost {
-        match &mode.alt {
+        let saved = self.optional_probe.borrow().clone();
+        let names: Vec<_> = mode.label.iter().chain(&mode.under).cloned().collect();
+        if !names.is_empty() {
+            let mut ls = saved.clone().map(|(_, ls)| ls).unwrap_or_default();
+            ls.extend(names);
+            *self.optional_probe.borrow_mut() = Some((o, ls));
+        }
+        let mana = match &mode.alt {
             Some(alt) => {
                 let mut m = alt.mana.unwrap_or_default();
                 m.add(added);
-                let saved = self.optional_probe.borrow().clone();
-                if let Some(l) = &mode.label {
-                    let mut ls = saved.clone().map(|(_, ls)| ls).unwrap_or_default();
-                    ls.push(l.clone());
-                    *self.optional_probe.borrow_mut() = Some((o, ls));
-                }
                 let probing = self.casting_probe.replace(Some(o));
                 let change = self.cost_change(o);
                 self.casting_probe.set(probing);
-                *self.optional_probe.borrow_mut() = saved;
                 m.generic = m.generic.saturating_add_signed(change);
                 m
             }
             None => self.prospective_mana_cost(o, p, added),
-        }
+        };
+        *self.optional_probe.borrow_mut() = saved;
+        mana
     }
 
     fn payable_modes_with(
@@ -1385,6 +1414,29 @@ impl Game {
             .any(|(m, _)| matches!(m, Mod::CantActivate { non_mana } if !(mana && non_mana)))
     }
 
+    /// 601.2b, 602.2b: the most X can be when a part of the cost other than mana has it (X energy, X life,
+    /// X counters, −X loyalty); None when none has. `spell_or_ability`: not a special action's cost (116.1).
+    pub(super) fn most_x_of_parts(
+        &self,
+        p: PlayerId,
+        from: ObjectId,
+        parts: &[CostPart],
+        spell_or_ability: bool,
+    ) -> Option<u32> {
+        parts.iter().find_map(|part| match part {
+            CostPart::PayEnergy(tcg_ir::Expr::X) => Some(self.player_counters(p, "energy")),
+            // 119.8
+            CostPart::PayLifeExpr(tcg_ir::Expr::X) if self.cant_pay_life(p, spell_or_ability) => Some(0),
+            CostPart::PayLifeExpr(tcg_ir::Expr::X) => Some(self.state.player(p).life.max(0) as u32),
+            // 606.4: at most the loyalty counters there are.
+            CostPart::LoyaltyMinusX => Some(self.counters_on(from, "loyalty")),
+            CostPart::RemoveFrom { from: set, n, one } if **n == tcg_ir::Expr::X => {
+                Some(self.removable_counters(Ctx { this: from, you: p, it: None }, &[], set, *one))
+            }
+            _ => None,
+        })
+    }
+
     /// 602.2: non-mana activated abilities `p` may activate now, from the battlefield and from
     /// zones abilities say they function in (113.6).
     pub(crate) fn activatable(&self, p: PlayerId) -> Vec<(ObjectId, crate::db::CardId, u16, u16)> {
@@ -1465,7 +1517,18 @@ impl Game {
                 // (602.2b): their existence is checked when they're chosen.
                 let x_cost = cost.mana.as_ref().is_some_and(|m| m.x > 0);
                 if !x_cost && !self.targets_possible(ctx, &env, &program.header.targets) {
-                    continue;
+                    // X life, energy, counters or loyalty: some X there can be must have the targets ("return
+                    // target creature card with mana value X").
+                    let most = self.most_x_of_parts(p, o, &cost.parts, !opts.special);
+                    let some_x = (1..=most.unwrap_or(0).min(40)).any(|x| {
+                        let saved = self.x_probe.replace(Some((o, x)));
+                        let ok = self.targets_possible(ctx, &env, &program.header.targets);
+                        self.x_probe.set(saved);
+                        ok
+                    });
+                    if !some_x {
+                        continue;
+                    }
                 }
                 // 116.1: nor is its cost an activation cost.
                 let cost = if opts.power_up { self.power_up_cost(o, cost) } else { cost.clone() };

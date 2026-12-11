@@ -1,0 +1,20 @@
+(card "Rock Jockey"
+  (oracle-id "09fff6a3-6a54-4101-a587-55d7113b9639")
+  (cost {2}{R})
+  (types creature)
+  (subtypes goblin)
+  (pt 3 3)
+  ; You can't cast Rock Jockey if you've played a land this turn.
+  ; (Whoever would cast it; only the active player can have played a land, 305.3.)
+  (static :zone any :if (> (this-turn (performs _ land :action play)) 0)
+    (affect (active-player) (cant-cast (is this))))
+  ; You can't play lands if this creature was cast this turn.
+  (static
+    :if (holds this
+      (and (arrived-this-turn)
+        (or (cast-from hand)
+          (cast-from graveyard)
+          (cast-from exile)
+          (cast-from library)
+          (cast-from command))))
+    (affect you (cant-play-lands))))

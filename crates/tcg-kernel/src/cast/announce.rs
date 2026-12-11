@@ -213,6 +213,7 @@ impl Game {
             face,
             label: None,
             extra: None,
+            under: None,
         }
     }
 

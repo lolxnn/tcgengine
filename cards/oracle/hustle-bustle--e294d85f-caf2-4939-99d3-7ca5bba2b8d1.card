@@ -1,0 +1,20 @@
+(card "Hustle // Bustle"
+  (oracle-id "e294d85f-caf2-4939-99d3-7ca5bba2b8d1")
+  (half "Hustle"
+    (cost {U/R})
+    (types instant)
+    ; Target creature attacks or blocks this turn if able.
+    (spell
+      (target t creature-permanent)
+      (effect :end-of-turn (affect t (must-attack) (must-block)))))
+  (half "Bustle"
+    (cost {4}{R/G}{R/G})
+    (types sorcery)
+    ; Creatures you control get +2/+2 and gain trample until end of turn. You may turn a creature you control face up.
+    (spell
+      (effect :end-of-turn
+        (affect (permanents (and creature (controlled-by you)))
+          (modify-pt 2 2)
+          (add-ability (keyword trample))))
+      (choose c (permanents (and creature (controlled-by you) face-down)) :by you :up-to 1)
+      (turn-face-up c))))

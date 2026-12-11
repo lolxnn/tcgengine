@@ -10,6 +10,8 @@ description: CORE development skill. How to build and run tests in tcgengine: ca
 - `cargo nextest run --release --workspace` runs every test in its own process, all in parallel.
   `.config/nextest.toml` reports a test as slow at 15 s and **kills it at 60 s**, so a stuck test
   fails on its own within a minute. Never wait out a step limit.
+- For a run of more than a few tests, put `python3 -I scripts/with-progress.py "Tests"` before the command:
+  the owner then sees a bar ("921/1246") above the prompt. The exit code is the command's. (The gate has its own.)
 - Use `--release` always. Building in debug as well compiles everything a second time in another
   profile and leaves the release artifacts stale. That was the cause of the multi-minute gates.
 - Plain `cargo test --release` still works, as a fallback when nextest isn't installed. It has no

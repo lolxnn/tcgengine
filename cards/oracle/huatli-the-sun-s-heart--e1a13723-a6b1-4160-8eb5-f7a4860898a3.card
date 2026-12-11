@@ -1,0 +1,12 @@
+(card "Huatli, the Sun's Heart"
+  (oracle-id "e1a13723-a6b1-4160-8eb5-f7a4860898a3")
+  (cost {2}{G/W})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes huatli)
+  (loyalty 7)
+  ; Each creature you control assigns combat damage equal to its toughness rather than its power.
+  (static (affect (permanents (and creature (controlled-by you))) (damage-by-toughness)))
+  ; −3: You gain life equal to the greatest toughness among creatures you control.
+  (loyalty-ability -3
+    (gain-life you (max-over c (permanents (and creature (controlled-by you))) (toughness c)))))

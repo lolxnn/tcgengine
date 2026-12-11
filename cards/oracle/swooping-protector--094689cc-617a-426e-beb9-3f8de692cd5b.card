@@ -1,0 +1,12 @@
+(card "Swooping Protector"
+  (oracle-id "094689cc-617a-426e-beb9-3f8de692cd5b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes bird citizen)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1)))))

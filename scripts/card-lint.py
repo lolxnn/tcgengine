@@ -57,6 +57,9 @@ Exits 1 when there are findings.
                       sees it so. `move … :is (MOD…)`; only "becomes" and "gains" come after (gap round 6)
   enters-pt-copiable  "as … enters, it becomes an N/N …" written as plain modifications: an "as … enters" effect
                       that sets power and toughness is copiable (613.2a). `(copy-of it :except … )`
+  not-modes           `choose-one` on a card whose printed text has no bulleted list (700.2): "a flying, lifelink, or
+                      +1/+1 counter" is chosen on resolution (608.2d), not as the ability is put on the stack.
+                      `(choose-number k :by you :options ("a flying counter" …))` (gap round 7)
 """
 import glob, os, re, sys
 
@@ -109,6 +112,13 @@ def option(x, name):
 
 def oracle_text(src):
     return re.sub(r'\s+', ' ', ' '.join(re.findall(r'^\s*;\s?(.*)$', src, re.M)))
+
+
+def printed(src):
+    """The card's raw file (its printed text), or '' when there is none."""
+    i = re.search(r'\(oracle-id "([^"]+)"\)', src)
+    raw = glob.glob(os.path.join(ROOT, f'cards/raw/*--{i[1]}.txt')) if i else []
+    return open(raw[0], encoding='utf-8').read() if raw else ''
 
 
 def needs_spell(p):
@@ -164,6 +174,11 @@ def findings(src):
             h in ('triggered', 'delayed') and ':once-each-turn' in x
             for top in parse(src) for x, _ in walk(top) for h in [head(x)]):
         yield 'first-time'
+    # (The raw file is opened only for a card that uses modes and whose comments show no bullet.)
+    if '•' not in text and any(has(top, 'choose-one') for top in parse(src)):
+        raw = printed(src)
+        if raw and '•' not in raw:
+            yield 'not-modes'
     # "this or another": as many such sentences as patterns with (is this), or patterns that restrict no type.
     both = re.findall(r'\bWhen(?:ever)? (?!you |enchanted |equipped )[^,.]*? or another [^,.]*', text)
     if both:
@@ -229,7 +244,8 @@ def findings(src):
                     yield 'sacrificed-read'
             if h == 'triggered' and any(
                     head(y) == 'holds' and y[1:2] == ['this']
-                    and any(a in ('tapped', 'untapped', 'attacking', 'blocking', 'token', 'suspected') for a in atoms(y))
+                    and any(a in ('tapped', 'untapped', 'attacking', 'blocking', 'token', 'suspected', 'designated')
+                            for a in atoms(y))
                     for y, _ in walk(option(x, ':if') or [])):
                 yield 'status-in-if'
             if h == 'set-types' and {'artifact', 'creature'} <= set(x) \

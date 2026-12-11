@@ -1,0 +1,9 @@
+(card "Moonhold"
+  (oracle-id "9b515bb8-6e37-4b2d-8d56-bb517c3b267c")
+  (cost {2}{R/W})
+  (types instant)
+  ; Target player can't play lands this turn if {R} was spent to cast this spell and can't cast creature spells this turn if {W} was spent to cast this spell. (Do both if {R}{W} was spent.)
+  (spell
+    (target p (players))
+    (if (>= (mana-spent this red) 1) (effect :end-of-turn (affect p (cant-play-lands))))
+    (if (>= (mana-spent this white) 1) (effect :end-of-turn (affect p (cant-cast creature))))))

@@ -1,0 +1,15 @@
+(card "Family's Favor"
+  (oracle-id "7f5bebfd-faf3-485f-b906-aa96d621d499")
+  (cost {2}{G})
+  (types enchantment)
+  ; Whenever you attack, put a shield counter on target attacking creature. Until end of turn, it gains "Whenever this creature deals combat damage to a player, remove a shield counter from it. If you do, draw a card." (If a creature with a shield counter on it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (triggered (one-or-more (attacks _ (controlled-by you)))
+    (target t (permanents (and creature attacking)))
+    (put-counters t shield 1)
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            ; (Nothing is removed from a creature that has left: no card.)
+            (if (holds this (and (in-zone battlefield) (counters shield >= 1)))
+              (remove-counters this shield 1)
+              (draw you 1))))))))

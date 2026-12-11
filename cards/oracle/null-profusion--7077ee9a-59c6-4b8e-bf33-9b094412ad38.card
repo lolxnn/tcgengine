@@ -1,0 +1,10 @@
+(card "Null Profusion"
+  (oracle-id "7077ee9a-59c6-4b8e-bf33-9b094412ad38")
+  (cost {4}{B}{B})
+  (types enchantment)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; Whenever you play a card, draw a card.
+  (triggered (performs _ any :action play :by you) (draw you 1))
+  ; Your maximum hand size is two.
+  (static (affect you (max-hand-size 2))))

@@ -1,0 +1,10 @@
+(card "Turf Wound"
+  (oracle-id "8dc48180-1482-40c4-8c5f-1724018e9c5b")
+  (cost {2}{R})
+  (types instant)
+  ; Target player can't play lands this turn.
+  ; Draw a card.
+  (spell
+    (target p (players))
+    (effect :end-of-turn (affect p (cant-play-lands)))
+    (draw you 1)))

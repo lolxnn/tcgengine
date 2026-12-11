@@ -442,6 +442,11 @@ pub enum Event {
         object: ObjectId,
         label: alloc::string::String,
     },
+    /// 601.3: the spell is being cast under this named permission, which sets no cost.
+    CastUnder {
+        object: ObjectId,
+        label: alloc::string::String,
+    },
     /// 716.3b: the spell is being cast as an Adventure.
     Adventure {
         object: ObjectId,

@@ -1,0 +1,14 @@
+(card "Storied Veteran"
+  (oracle-id "b1012ac3-77f8-4384-b947-84c094d6b59e")
+  (cost {B})
+  (types creature)
+  (subtypes klingon advisor)
+  (pt 2 1)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; You may cast this card from your graveyard. If you do, it enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)
+  (static :zone graveyard (affect this (may-cast :from graveyard :as graveyard-cast)))
+  (static
+    (replace (enters _ (is this))
+      :if (holds this (cast-via graveyard-cast))
+      (modify (with-counters finality 1)))))

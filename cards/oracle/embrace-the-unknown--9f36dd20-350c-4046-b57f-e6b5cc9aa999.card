@@ -1,0 +1,10 @@
+(card "Embrace the Unknown"
+  (oracle-id "9f36dd20-350c-4046-b57f-e6b5cc9aa999")
+  (cost {2}{R})
+  (types sorcery)
+  ; Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+  (spell
+    (as e (exile (top-of-library you 2)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

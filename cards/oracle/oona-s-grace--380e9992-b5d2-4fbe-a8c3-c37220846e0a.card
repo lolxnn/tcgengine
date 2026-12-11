@@ -1,0 +1,10 @@
+(card "Oona's Grace"
+  (oracle-id "380e9992-b5d2-4fbe-a8c3-c37220846e0a")
+  (cost {2}{U})
+  (types instant)
+  ; Target player draws a card.
+  (spell
+    (target p (players))
+    (draw p 1))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

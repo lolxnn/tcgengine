@@ -1,0 +1,10 @@
+(card "Flame Jab"
+  (oracle-id "05eccdee-84f8-42d5-b79c-36d081656915")
+  (cost {R})
+  (types sorcery)
+  ; Flame Jab deals 1 damage to any target.
+  (spell
+    (target t any-target)
+    (damage this 1 t))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

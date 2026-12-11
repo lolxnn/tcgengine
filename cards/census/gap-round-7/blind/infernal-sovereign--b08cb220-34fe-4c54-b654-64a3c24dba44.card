@@ -1,0 +1,15 @@
+(card "Infernal Sovereign"
+  (oracle-id "b08cb220-34fe-4c54-b654-64a3c24dba44")
+  (cost {4}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; Whenever you play a land or cast a spell, you draw a card and you lose 1 life.
+  (triggered (performs _ any :action play :by you)
+    (draw you 1)
+    (lose-life you 1)))

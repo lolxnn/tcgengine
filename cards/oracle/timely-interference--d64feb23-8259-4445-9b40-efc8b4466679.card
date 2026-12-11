@@ -1,0 +1,13 @@
+(card "Timely Interference"
+  (oracle-id "d64feb23-8259-4445-9b40-efc8b4466679")
+  (cost {U})
+  (types instant)
+  ; Kicker {1}{R} (You may pay an additional {1}{R} as you cast this spell.)
+  (keyword kicker {1}{R})
+  ; Target creature gets -1/-0 until end of turn. If this spell was kicked, that creature blocks this turn if able.
+  ; Draw a card.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt -1 0)))
+    (if (kicked) (effect :end-of-turn (affect t (must-block))))
+    (draw you 1)))

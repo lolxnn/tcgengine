@@ -1,0 +1,19 @@
+(card "Formless Genesis"
+  (oracle-id "b978bdfe-a73e-4e99-90d7-4f99182c45ee")
+  (cost {2}{G})
+  (types kindred sorcery)
+  (subtypes shapeshifter)
+  ; Changeling (This card is every creature type.)
+  (keyword changeling)
+  ; Create an X/X colorless Shapeshifter creature token with changeling and deathtouch, where X is the number of land cards in your graveyard.
+  (spell
+    (let n (count (cards-in you graveyard land)))
+    (create-tokens 1
+      (token "Shapeshifter"
+        (types creature)
+        (subtypes shapeshifter)
+        (keyword changeling)
+        (keyword deathtouch))
+      :pt (n n)))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

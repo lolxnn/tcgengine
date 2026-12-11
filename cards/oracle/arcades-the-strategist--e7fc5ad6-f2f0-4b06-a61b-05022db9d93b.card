@@ -1,0 +1,17 @@
+(card "Arcades, the Strategist"
+  (oracle-id "e7fc5ad6-f2f0-4b06-a61b-05022db9d93b")
+  (cost {1}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dragon)
+  (pt 3 5)
+  ; Flying, vigilance
+  (keyword flying)
+  (keyword vigilance)
+  ; Whenever a creature you control with defender enters, draw a card.
+  (triggered (enters _ (and creature (has defender) (controlled-by you))) (draw you 1))
+  ; Each creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender.
+  (static
+    (affect (permanents (and creature (has defender) (controlled-by you)))
+      (damage-by-toughness)
+      (attacks-despite-defender))))

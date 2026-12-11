@@ -1,0 +1,25 @@
+(card "Kastral, the Windcrested"
+  (oracle-id "ced5fe9a-4237-4c89-9dd6-b133b966ebcc")
+  (cost {3}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird scout)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Birds you control deal combat damage to a player, choose one —
+  ; • You may put a Bird creature card from your hand or graveyard onto the battlefield with a finality counter on it.
+  ; • Put a +1/+1 counter on each Bird you control.
+  ; • Draw a card.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype bird) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (choose-one (mode
+        (choose c
+          (union (cards-in you hand (and creature (subtype bird)))
+            (cards-in you graveyard (and creature (subtype bird))))
+          :by you :up-to 1)
+        (move c :to battlefield :with-counters finality 1))
+      (mode (put-counters (permanents (and (subtype bird) (controlled-by you))) +1/+1 1))
+      (mode (draw you 1)))))

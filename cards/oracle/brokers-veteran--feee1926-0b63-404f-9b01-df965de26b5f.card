@@ -1,0 +1,10 @@
+(card "Brokers Veteran"
+  (oracle-id "feee1926-0b63-404f-9b01-df965de26b5f")
+  (cost {1}{U})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 1)
+  ; When this creature dies, put a shield counter on target creature you control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (triggered (dies _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t shield 1)))

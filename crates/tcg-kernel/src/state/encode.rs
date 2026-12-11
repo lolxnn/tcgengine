@@ -161,6 +161,11 @@ impl State {
                 s.u8(0x56);
                 v.canon(s);
             }
+            // 601.3: written only when set (earlier encodings unchanged).
+            if let Some(v) = &d.under {
+                s.u8(0x55);
+                v.canon(s);
+            }
             if d.spent != [0; 6] {
                 s.u8(0x4d);
                 for n in d.spent {

@@ -1,0 +1,10 @@
+(card "Rhox Pummeler"
+  (oracle-id "898c8415-8769-48c4-ad16-a4ba8c3d5d7d")
+  (cost {5}{G})
+  (types creature)
+  (subtypes rhino soldier)
+  (pt 6 3)
+  ; This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; This creature has trample as long as it has a shield counter on it.
+  (static :if (> (counters this shield) 0) (affect this (add-ability (keyword trample)))))

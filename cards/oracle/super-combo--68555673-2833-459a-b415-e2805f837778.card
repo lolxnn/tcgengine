@@ -1,0 +1,11 @@
+(card "Super Combo"
+  (oracle-id "68555673-2833-459a-b415-e2805f837778")
+  (cost {1}{G})
+  (types sorcery)
+  ; Replicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {2}))
+  ; Target creature you control deals damage equal to its power to target creature an opponent controls.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (controlled-by (opponents)))))
+    (damage a (power a) b)))

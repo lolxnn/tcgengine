@@ -1,0 +1,8 @@
+(card "Stasis"
+  (oracle-id "a8cf1379-0195-4e11-b994-481ef1284245")
+  (cost {1}{U})
+  (types enchantment)
+  ; Players skip their untap steps.
+  (static (affect (players) (skip-step untap)))
+  ; At the beginning of your upkeep, sacrifice this enchantment unless you pay {U}.
+  (triggered (step-begins upkeep :of you) (unless-pays you (cost {U}) (sacrifice this))))

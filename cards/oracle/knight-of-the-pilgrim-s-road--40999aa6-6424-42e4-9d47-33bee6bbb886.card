@@ -1,0 +1,8 @@
+(card "Knight of the Pilgrim's Road"
+  (oracle-id "40999aa6-6424-42e4-9d47-33bee6bbb886")
+  (cost {2}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 3 2)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1))

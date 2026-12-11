@@ -1,0 +1,20 @@
+(card "Ugin, the Spirit Dragon"
+  (oracle-id "eecb3047-a563-441a-9175-200421981ac3")
+  (cost {8})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ugin)
+  (loyalty 7)
+  ; +2: Ugin deals 3 damage to any target.
+  (loyalty-ability +2
+    (target t any-target)
+    (damage this 3 t))
+  ; −X: Exile each permanent with mana value X or less that's one or more colors.
+  (loyalty-ability -X (exile (permanents (and (mana-value <= x) (not colorless)))))
+  ; −10: You gain 7 life, draw seven cards, then put up to seven permanent cards from your hand onto the battlefield.
+  (loyalty-ability -10
+    (gain-life you 7)
+    (draw you 7)
+    (choose cs (cards-in you hand (or artifact battle creature enchantment land planeswalker))
+      :by you :up-to 7)
+    (move cs :to battlefield)))

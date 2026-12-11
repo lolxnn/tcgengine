@@ -1,0 +1,18 @@
+(card "Khârn the Betrayer"
+  (oracle-id "3246eff5-8739-469f-a401-e5de927dd6bb")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes astartes berserker)
+  (pt 5 1)
+  ; Berzerker — Khârn the Betrayer attacks or blocks each combat if able.
+  (static (affect this (must-attack) (must-block)))
+  ; Sigil of Corruption — When you lose control of Khârn the Betrayer, draw two cards.
+  ; (You lose control of it when another player gains control of it or when it leaves the battlefield: ruling.)
+  (triggered (loses-control _ (is this) :by you) (draw you 2))
+  (triggered (moves _ (is this) :from battlefield) (draw you 2))
+  ; The Betrayer — If damage would be dealt to Khârn the Betrayer, prevent that damage and an opponent of your choice gains control of it.
+  (static
+    (prevent (dealt-damage :to-object (_ (is this)))
+      :then (choose-player o (opponents) :by you)
+      (effect :forever (affect this (control o))))))

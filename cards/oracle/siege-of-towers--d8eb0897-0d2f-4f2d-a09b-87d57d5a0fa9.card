@@ -1,0 +1,10 @@
+(card "Siege of Towers"
+  (oracle-id "d8eb0897-0d2f-4f2d-a09b-87d57d5a0fa9")
+  (cost {1}{R})
+  (types sorcery)
+  ; Replicate {1}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {1}{R}))
+  ; Target Mountain becomes a 3/1 creature. It's still a land.
+  (spell
+    (target t (permanents (subtype mountain)))
+    (effect :forever (affect t (add-types creature) (set-base-pt 3 1)))))

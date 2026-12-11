@@ -1,0 +1,13 @@
+(card "Peema Aether-Seer"
+  (oracle-id "4a00f56e-e558-4239-bc75-fb0af7639042")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 2)
+  ; When this creature enters, you get an amount of {E} (energy counters) equal to the greatest power among creatures you control.
+  (triggered (enters _ (is this))
+    (put-counters you energy (max-over c (permanents (and creature (controlled-by you))) (power c))))
+  ; Pay {E}{E}{E}: Target creature blocks this turn if able.
+  (activated (cost (pay-energy 3))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (must-block)))))

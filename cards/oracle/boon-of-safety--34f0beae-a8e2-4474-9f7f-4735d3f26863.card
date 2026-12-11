@@ -1,0 +1,10 @@
+(card "Boon of Safety"
+  (oracle-id "34f0beae-a8e2-4474-9f7f-4735d3f26863")
+  (cost {W})
+  (types instant)
+  ; Put a shield counter on target creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  ; Scry 1.
+  (spell
+    (target t creature-permanent)
+    (put-counters t shield 1)
+    (scry you 1)))

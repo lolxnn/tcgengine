@@ -1,0 +1,9 @@
+(card "Savage Conception"
+  (oracle-id "494050f4-0a55-415d-9ae9-feb17e61c4e1")
+  (cost {3}{G}{G})
+  (types sorcery)
+  ; Create a 3/3 green Beast creature token.
+  (spell
+    (create-tokens 1 (token "Beast" (types creature) (subtypes beast) (colors green) (pt 3 3))))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

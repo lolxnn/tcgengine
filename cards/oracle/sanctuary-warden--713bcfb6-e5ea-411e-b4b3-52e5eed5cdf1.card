@@ -1,0 +1,31 @@
+(card "Sanctuary Warden"
+  (oracle-id "713bcfb6-e5ea-411e-b4b3-52e5eed5cdf1")
+  (cost {4}{W}{W})
+  (types creature)
+  (subtypes angel soldier)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; This creature enters with two shield counters on it.
+  (static (replace (enters _ (is this)) (modify (with-counters shield 2))))
+  ; Whenever this creature enters or attacks, you may remove a counter from a creature or planeswalker you control. If you do, draw a card and create a 1/1 green and white Citizen creature token.
+  (triggered (enters _ (is this))
+    (as paid
+      (pay (cost (remove-counters-from (permanents (and (or creature planeswalker)
+                (controlled-by you)))
+            1))
+        :by you :optional))
+    (if paid
+      (draw you 1)
+      (create-tokens 1
+        (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1)))))
+  (triggered (attacks _ (is this))
+    (as paid
+      (pay (cost (remove-counters-from (permanents (and (or creature planeswalker)
+                (controlled-by you)))
+            1))
+        :by you :optional))
+    (if paid
+      (draw you 1)
+      (create-tokens 1
+        (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1))))))

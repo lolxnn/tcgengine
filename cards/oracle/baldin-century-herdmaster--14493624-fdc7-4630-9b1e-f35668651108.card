@@ -1,0 +1,14 @@
+(card "Baldin, Century Herdmaster"
+  (oracle-id "14493624-fdc7-4630-9b1e-f35668651108")
+  (cost {4}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 0 7)
+  ; During your turn, each creature assigns combat damage equal to its toughness rather than its power.
+  (static :if (your-turn) (affect (permanents creature) (damage-by-toughness)))
+  ; Whenever Baldin attacks, up to one hundred target creatures each get +0/+X until end of turn, where X is the number of cards in your hand.
+  (triggered (attacks _ (is this))
+    (target ts creature-permanent :up-to 100)
+    (let n (count (cards-in you hand)))
+    (effect :end-of-turn (affect ts (modify-pt 0 n)))))

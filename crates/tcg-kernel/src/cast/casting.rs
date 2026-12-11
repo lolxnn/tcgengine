@@ -270,6 +270,16 @@ impl Game {
                         );
                     }
                 }
+                // 601.3: so is a named permission that sets no cost.
+                if let Some(label) = c.mode.as_ref().and_then(|m| m.under.clone()) {
+                    let object = c.object.expect("on the stack");
+                    if self.state.stack_data(object).is_none_or(|d| d.under.is_none()) {
+                        return Next::Call(
+                            Frame::Cast(c),
+                            propose(Cause::Cast, vec![Event::CastUnder { object, label }]),
+                        );
+                    }
+                }
                 if core::mem::take(&mut c.via)
                     && let Some((i, _)) = self.spell_program(c.object.expect("on the stack"))
                 {
@@ -332,21 +342,7 @@ impl Game {
                 // 601.2b: so does a spell's additional cost, or the alternative cost it's cast for.
                 // (`spell_or_ability`: not a special action's cost, 116.1, as `PayFrame`'s.)
                 let x_of = |parts: &[CostPart], spell_or_ability: bool| {
-                    parts.iter().find_map(|p| match p {
-                        CostPart::PayEnergy(tcg_ir::Expr::X) => Some(self.player_counters(c.player, "energy")),
-                        // 119.8
-                        CostPart::PayLifeExpr(tcg_ir::Expr::X) if self.cant_pay_life(c.player, spell_or_ability) => {
-                            Some(0)
-                        }
-                        CostPart::PayLifeExpr(tcg_ir::Expr::X) => Some(self.state.player(c.player).life.max(0) as u32),
-                        // 606.4: at most the loyalty counters there are.
-                        CostPart::LoyaltyMinusX => Some(self.counters_on(c.from, "loyalty")),
-                        CostPart::RemoveFrom { from, n, one } if **n == tcg_ir::Expr::X => {
-                            let ctx = Ctx { this: c.from, you: c.player, it: None };
-                            Some(self.removable_counters(ctx, &[], from, *one))
-                        }
-                        _ => None,
-                    })
+                    self.most_x_of_parts(c.player, c.from, parts, spell_or_ability)
                 };
                 let part_x = match (c.ability, &c.trigger) {
                     (_, Some(_)) => None,

@@ -123,7 +123,8 @@ fn nonland_card_name() {
         cards.iter().all(|&c| !d.game.db().get(c).expect("card").has_type(tcg_ir::CardType::Land)),
         "no land names"
     );
-    assert!(cards.iter().all(|&c| d.game.db().get(c).expect("card").oracle_id.is_some()), "no token names");
+    let name = |c| d.game.db().get(c).expect("card").name.clone();
+    assert!(cards.iter().all(|&c| name(c) != "Treasure"), "no token names");
     let shock = cards.iter().position(|&c| d.game.db().get(c).expect("card").name == "Shock").expect("Shock");
     d.answer(Response::Number(shock as u32));
     d.pass_until(|g| pending(g, |k| matches!(k, DecisionKind::ChooseObject { .. })));

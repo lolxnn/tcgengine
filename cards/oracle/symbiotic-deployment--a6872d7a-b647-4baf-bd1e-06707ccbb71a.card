@@ -1,0 +1,9 @@
+(card "Symbiotic Deployment"
+  (oracle-id "a6872d7a-b647-4baf-bd1e-06707ccbb71a")
+  (cost {2}{G})
+  (types enchantment)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; {1}, Tap two untapped creatures you control: Draw a card.
+  (activated (cost {1} (tap-untapped _ (permanents (and creature (controlled-by you))) :count 2))
+    (draw you 1)))

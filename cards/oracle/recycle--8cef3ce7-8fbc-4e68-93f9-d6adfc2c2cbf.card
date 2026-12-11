@@ -1,0 +1,10 @@
+(card "Recycle"
+  (oracle-id "8cef3ce7-8fbc-4e68-93f9-d6adfc2c2cbf")
+  (cost {4}{G}{G})
+  (types enchantment)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; Whenever you play a card, draw a card.
+  (triggered (performs _ any :action play :by you) (draw you 1))
+  ; Your maximum hand size is two.
+  (static (affect you (max-hand-size 2))))

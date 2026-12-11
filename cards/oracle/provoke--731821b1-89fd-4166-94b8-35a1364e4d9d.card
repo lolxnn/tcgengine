@@ -1,0 +1,11 @@
+(card "Provoke"
+  (oracle-id "731821b1-89fd-4166-94b8-35a1364e4d9d")
+  (cost {1}{G})
+  (types instant)
+  ; Untap target creature you don't control. That creature blocks this turn if able.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and creature (not (controlled-by you)))))
+    (untap t)
+    (effect :end-of-turn (affect t (must-block)))
+    (draw you 1)))

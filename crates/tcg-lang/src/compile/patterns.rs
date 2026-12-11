@@ -449,7 +449,8 @@ pub(super) fn pattern(x: &Sx, cx: &mut Cx) -> Result<EventPattern, Error> {
         "gains-control" => object_kind(EventPattern::new(EventKind::ControlChanged), cx)?,
         //: (loses-control NAME [PRED] [:by PLAYERS])
         //: A permanent's controller changes away from a player among PLAYERS (any player if left out); NAME is
-        //: the permanent and PRED reads it after the change. Triggers only.
+        //: the permanent and PRED reads it after the change. Leaving the battlefield isn't matched: "when you
+        //: lose control of this" needs a second trigger, `(moves _ (is this) :from battlefield)`. Triggers only.
         "loses-control" => {
             let mut p = object_kind(EventPattern::new(EventKind::ControlLost), cx)?;
             if let Some(by) = named.get("by").copied().flatten() {

@@ -1,0 +1,11 @@
+(card "Conjurer's Ban"
+  (oracle-id "5e6cbe03-6d6a-413e-9f3c-2770d408cc79")
+  (cost {W}{B})
+  (types sorcery)
+  ; Choose a card name. Until your next turn, spells with the chosen name can't be cast and lands with the chosen name can't be played.
+  (spell
+    (choose-card-name n :by you)
+    (effect :until-your-next-turn
+      (affect (players) (cant-cast (named n)) (cant-play-lands (named n))))
+    ; Draw a card.
+    (draw you 1)))

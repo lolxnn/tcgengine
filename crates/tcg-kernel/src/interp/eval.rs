@@ -1099,6 +1099,7 @@ impl Game {
             Pred::CastVia(l) => {
                 self.state.cast_via(id) == Some(l.as_str())
                     || self.state.paid_optional(id, l)
+                    || self.state.cast_under(id, l)
                     || self.optional_probe.borrow().as_ref().is_some_and(|(o, ls)| *o == id && ls.contains(l))
             }
             // A card judged as the spell it would become (the casting probe) would be cast from

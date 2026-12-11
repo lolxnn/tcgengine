@@ -1,0 +1,24 @@
+(card "Scavenger's Talent"
+  (oracle-id "aefea339-8a0d-4531-8a62-afaecc88d078")
+  (cost {B})
+  (types enchantment)
+  (subtypes class)
+  ; Whenever one or more creatures you control die, create a Food token. This ability triggers only once each turn.
+  (triggered (one-or-more (dies _ (and creature (controlled-by you)))) :once-each-turn
+    (create-food 1))
+  ; {1}{B}: Level 2
+  (class-level 2 (cost {1}{B})
+    ; Whenever you sacrifice a permanent, target player mills two cards.
+    (triggered (sacrificed _ (controlled-by you))
+      (target p (players))
+      (mill p 2)))
+  ; {2}{B}: Level 3
+  (class-level 3 (cost {2}{B})
+    ; At the beginning of your end step, you may sacrifice three other nonland permanents. If you do, return a creature card from your graveyard to the battlefield with a finality counter on it.
+    (triggered (step-begins end :of you)
+      (as paid
+        (pay (cost (sacrifice _ (permanents (and other (not land) (controlled-by you))) :count 3))
+          :by you :optional))
+      (if paid
+        (choose c (cards-in you graveyard creature) :by you)
+        (move c :to battlefield :with-counters finality 1)))))

@@ -1,0 +1,17 @@
+(card "Boros Battleshaper"
+  (oracle-id "cf5bf1ef-e40b-4fb5-8148-d4ca7a307501")
+  (cost {5}{R}{W})
+  (types creature)
+  (subtypes minotaur soldier)
+  (pt 5 5)
+  ; At the beginning of each combat, up to one target creature attacks or blocks this combat if able and up to one target creature can't attack or block this combat.
+  (triggered (step-begins beginning-of-combat)
+    (target a creature-permanent :up-to 1)
+    (target b creature-permanent :up-to 1)
+    ; "This combat": until another combat phase begins. (n is 0 only while this is on the stack, where the
+    ; duration's condition is watched too.)
+    (let n (this-turn (step-begins beginning-of-combat)))
+    (effect (:while (or (= n 0) (= (this-turn (step-begins beginning-of-combat)) n)))
+      (affect a (must-attack) (must-block)))
+    (effect (:while (or (= n 0) (= (this-turn (step-begins beginning-of-combat)) n)))
+      (affect b (cant-attack) (cant-block)))))

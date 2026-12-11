@@ -1,0 +1,10 @@
+(card "Rhox Maulers"
+  (oracle-id "019461d9-63ae-43d3-a9d4-bd745d0cf46c")
+  (cost {4}{G})
+  (types creature)
+  (subtypes rhino soldier)
+  (pt 4 4)
+  ; Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)
+  (keyword trample)
+  ; Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)
+  (keyword renown 2))

@@ -1,0 +1,11 @@
+(card "Raven's Crime"
+  (oracle-id "a21c85f3-482b-47e5-9321-0ca21e110bd8")
+  (cost {B})
+  (types sorcery)
+  ; Target player discards a card.
+  (spell
+    (target p (players))
+    (choose ds (cards-in p hand) :by p :hidden)
+    (discard ds))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

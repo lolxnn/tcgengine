@@ -1,0 +1,11 @@
+(card "Shield Broker"
+  (oracle-id "481234e5-fbfd-46e8-8b9a-a4e708dd2195")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes octopus advisor)
+  (pt 3 4)
+  ; When this creature enters, put a shield counter on target noncommander creature you don't control. You gain control of that creature for as long as it has a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (not commander) (not (controlled-by you)))))
+    (put-counters t shield 1)
+    (effect (:while (holds t (counters shield >= 1))) (affect t (control you)))))

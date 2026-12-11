@@ -1,0 +1,10 @@
+(card "Razorgrass Screen"
+  (oracle-id "1818324c-2738-42e2-a78b-63abf325d8e9")
+  (cost {1})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 2 1)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; This creature blocks each combat if able.
+  (static (affect this (must-block))))

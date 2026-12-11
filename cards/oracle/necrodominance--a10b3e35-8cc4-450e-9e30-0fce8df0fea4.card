@@ -1,0 +1,17 @@
+(card "Necrodominance"
+  (oracle-id "a10b3e35-8cc4-450e-9e30-0fce8df0fea4")
+  (cost {B}{B}{B})
+  (supertypes legendary)
+  (types enchantment)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; At the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.
+  (triggered (step-begins end :of you)
+    (may :by you
+      (choose-number n :by you :max (life you))
+      (as paid (pay (cost (pay-life n)) :by you))
+      (if paid (draw you n))))
+  ; Your maximum hand size is five.
+  (static (affect you (max-hand-size 5)))
+  ; If a card or token would be put into your graveyard from anywhere, exile it instead.
+  (static (replace (moves _ (owned-by you) :to graveyard) (modify (to exile)))))

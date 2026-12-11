@@ -1,0 +1,8 @@
+(card "Grand Melee"
+  (oracle-id "1accf98a-0905-4a9d-9ab3-72e9f853f4ab")
+  (cost {3}{R})
+  (types enchantment)
+  ; All creatures attack each combat if able.
+  (static (affect (permanents creature) (must-attack)))
+  ; All creatures block each combat if able.
+  (static (affect (permanents creature) (must-block))))

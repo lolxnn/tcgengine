@@ -1,0 +1,18 @@
+(card "Thunderheads"
+  (oracle-id "9c5bc3a7-42fe-4f8f-b799-ece7dd98ea4d")
+  (cost {2}{U})
+  (types instant)
+  ; Replicate {2}{U} (When you cast this spell, copy it for each time you paid its replicate cost.)
+  (keyword replicate (cost {2}{U}))
+  ; Create a 3/3 blue Weird creature token with defender and flying. Exile it at the beginning of the next end step.
+  (spell
+    (as t
+      (create-tokens 1
+        (token "Weird"
+          (types creature)
+          (subtypes weird)
+          (colors blue)
+          (pt 3 3)
+          (keyword defender)
+          (keyword flying))))
+    (delayed (step-begins end) :once (exile t))))

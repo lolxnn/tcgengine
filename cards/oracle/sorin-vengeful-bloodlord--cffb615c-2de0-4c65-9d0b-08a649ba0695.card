@@ -1,0 +1,19 @@
+(card "Sorin, Vengeful Bloodlord"
+  (oracle-id "cffb615c-2de0-4c65-9d0b-08a649ba0695")
+  (cost {2}{W}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sorin)
+  (loyalty 4)
+  ; During your turn, creatures and planeswalkers you control have lifelink.
+  (static :if (your-turn)
+    (affect (permanents (and (or creature planeswalker) (controlled-by you)))
+      (add-ability (keyword lifelink))))
+  ; +2: Sorin deals 1 damage to target player or planeswalker.
+  (loyalty-ability +2
+    (target t (players-or (permanents planeswalker)))
+    (damage this 1 t))
+  ; −X: Return target creature card with mana value X from your graveyard to the battlefield. That creature is a Vampire in addition to its other types.
+  (loyalty-ability -X
+    (target c (cards-in you graveyard (and creature (mana-value = x))))
+    (move c :to battlefield :is ((add-subtypes vampire)))))

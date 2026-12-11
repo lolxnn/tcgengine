@@ -1,0 +1,16 @@
+(card "Undercover Operative"
+  (oracle-id "0bd57503-b544-45f8-bcd2-f5b2170010f6")
+  (cost {2}{U}{U})
+  (types creature)
+  (subtypes shapeshifter rogue)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it enters with a shield counter on it if you control that creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (if (exists c)
+            (if (holds c (controlled-by you))
+              (effect :forever (affect this (copy-of c) (copy-enters-with shield 1)))
+              :else (effect :forever (affect this (copy-of c))))))))))

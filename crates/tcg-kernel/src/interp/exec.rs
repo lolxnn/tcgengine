@@ -334,15 +334,10 @@ impl Game {
             }
             Stmt::ChooseValue { bind, domain, by, of } => {
                 let by = self.eval(ctx, &env, by).players().first().copied().unwrap_or(ctx.you);
-                // 201.4: the names of real cards (not token definitions), of the given types.
+                // 201.4: the names of real cards (not token definitions), of the given types: a face's own
+                // types for its name (201.4b, d, f).
                 let cards: Vec<CardId> = if *domain == tcg_ir::ValueDomain::CardName {
-                    (0..self.db.len())
-                        .map(CardId)
-                        .filter(|&c| {
-                            let d = self.db.def(c);
-                            d.oracle_id.is_some() && of.as_ref().is_none_or(|p| def_matches(d, p))
-                        })
-                        .collect()
+                    self.db.nameable().filter(|&c| of.as_ref().is_none_or(|p| def_matches(self.db.def(c), p))).collect()
                 } else {
                     Vec::new()
                 };
@@ -1059,7 +1054,8 @@ impl Game {
         } else if let Some((_, p)) = self.spell_program(spell) {
             &p.header
         } else {
-            return Vec::new();
+            // 303.4a: an Aura spell has the target of its enchant ability (a bestowed one too).
+            return self.aura_targets(self.face_card(spell));
         };
         // 700.2: the chosen mode's targets only, indexed as when it was cast.
         let mode = header

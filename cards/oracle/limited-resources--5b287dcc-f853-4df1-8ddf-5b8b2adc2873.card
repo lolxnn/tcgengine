@@ -1,0 +1,13 @@
+(card "Limited Resources"
+  (oracle-id "5b287dcc-f853-4df1-8ddf-5b8b2adc2873")
+  (cost {W})
+  (types enchantment)
+  ; When this enchantment enters, each player chooses five lands they control and sacrifices the rest.
+  (triggered (enters _ (is this))
+    (as kept
+      (for-each q (players)
+        (choose k (permanents (and land (controlled-by q))) :by q :count 5)
+        (yield k)))
+    (sacrifice (permanents (and land (not (is kept))))))
+  ; Players can't play lands as long as ten or more lands are on the battlefield.
+  (static :if (>= (count (permanents land)) 10) (affect (players) (cant-play-lands))))

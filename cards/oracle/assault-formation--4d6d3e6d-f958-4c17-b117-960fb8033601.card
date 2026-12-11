@@ -1,0 +1,13 @@
+(card "Assault Formation"
+  (oracle-id "4d6d3e6d-f958-4c17-b117-960fb8033601")
+  (cost {1}{G})
+  (types enchantment)
+  ; Each creature you control assigns combat damage equal to its toughness rather than its power.
+  (static (affect (permanents (and creature (controlled-by you))) (damage-by-toughness)))
+  ; {G}: Target creature with defender can attack this turn as though it didn't have defender.
+  (activated (cost {G})
+    (target t (permanents (and creature (has defender))))
+    (effect :end-of-turn (affect t (attacks-despite-defender))))
+  ; {2}{G}: Creatures you control get +0/+1 until end of turn.
+  (activated (cost {2}{G})
+    (effect :end-of-turn (affect (permanents (and creature (controlled-by you))) (modify-pt 0 1)))))

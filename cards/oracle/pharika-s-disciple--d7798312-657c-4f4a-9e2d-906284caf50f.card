@@ -1,0 +1,10 @@
+(card "Pharika's Disciple"
+  (oracle-id "d7798312-657c-4f4a-9e2d-906284caf50f")
+  (cost {3}{G})
+  (types creature)
+  (subtypes centaur warrior)
+  (pt 2 3)
+  ; Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  (keyword deathtouch)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1))

@@ -1,0 +1,10 @@
+(card "Goblin Glory Chaser"
+  (oracle-id "cad1cd10-4810-495e-9305-0ae812596f6a")
+  (cost {R})
+  (types creature)
+  (subtypes goblin warrior)
+  (pt 1 1)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1)
+  ; As long as this creature is renowned, it has menace. (It can't be blocked except by two or more creatures.)
+  (static :if (holds this (designated renowned)) (affect this (add-ability (keyword menace)))))

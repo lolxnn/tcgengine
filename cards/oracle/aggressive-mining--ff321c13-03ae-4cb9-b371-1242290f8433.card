@@ -1,0 +1,9 @@
+(card "Aggressive Mining"
+  (oracle-id "ff321c13-03ae-4cb9-b371-1242290f8433")
+  (cost {3}{R})
+  (types enchantment)
+  ; You can't play lands.
+  (static (affect you (cant-play-lands)))
+  ; Sacrifice a land: Draw two cards. Activate only once each turn.
+  (activated (cost (sacrifice _ (permanents (and land (controlled-by you))))) :once-each-turn
+    (draw you 2)))

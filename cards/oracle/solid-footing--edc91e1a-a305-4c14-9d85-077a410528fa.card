@@ -1,0 +1,13 @@
+(card "Solid Footing"
+  (oracle-id "edc91e1a-a305-4c14-9d85-077a410528fa")
+  (cost {W})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +1/+1.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  ; As long as enchanted creature has vigilance, it assigns combat damage equal to its toughness rather than its power.
+  (static (affect (permanents (and (is (enchanted)) (has vigilance))) (damage-by-toughness))))

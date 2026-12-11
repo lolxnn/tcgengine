@@ -1,0 +1,26 @@
+(card "Worms of the Earth"
+  (oracle-id "9638ec0c-c8bf-4aa5-a7ca-8677e4b9f241")
+  (cost {2}{B}{B}{B})
+  (types enchantment)
+  ; Players can't play lands.
+  (static (affect (players) (cant-play-lands)))
+  ; Lands can't enter the battlefield.
+  (static (forbid (enters _ land)))
+  ; At the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment.
+  ; (101.4: each player in turn order picks one of the two or neither, then all of it happens at once, then the
+  ; destruction. 608.2d: only a player with two lands may choose the sacrifice.)
+  (triggered (step-begins upkeep)
+    ; (The loop of one is there to bind what the simultaneous choices yield: a land sacrificed, or this enchantment
+    ; for a player who chose its damage, dealt or not.)
+    (as did
+      (for-each _ 1
+        (together
+          (for-each p (players)
+            (let ls (permanents (and land (controlled-by p))))
+            (choose a (when (>= (count ls) 2) ls) :by p :up-to 1)
+            (choose b (when (exists a) (permanents (and (is ls) (not (is a))))) :by p)
+            (sacrifice a)
+            (sacrifice b)
+            (yield a)
+            (if (not (exists a)) (may :by p (damage this 5 p) (yield (permanents (is this)))))))))
+    (if (exists did) (destroy this))))

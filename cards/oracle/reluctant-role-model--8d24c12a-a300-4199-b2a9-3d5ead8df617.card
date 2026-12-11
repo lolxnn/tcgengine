@@ -7,9 +7,12 @@
   ; Survival — At the beginning of your second main phase, if this creature is tapped, put a flying, lifelink, or +1/+1 counter on it.
   (triggered (step-begins postcombat-main :of you)
     :if (and (= (this-turn (step-begins postcombat-main)) 1) (was this tapped))
-    (choose-one (mode (put-counters this flying 1))
-      (mode (put-counters this lifelink 1))
-      (mode (put-counters this +1/+1 1))))
+    ; (The kind is chosen as it resolves, 608.2d: these aren't modes.)
+    (if (holds this (in-zone battlefield))
+      (choose-number k :by you :options ("a flying counter" "a lifelink counter" "a +1/+1 counter"))
+      (if (= k 0) (put-counters this flying 1))
+      (if (= k 1) (put-counters this lifelink 1))
+      (if (= k 2) (put-counters this +1/+1 1))))
   ; Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.
   (triggered (dies x (and (or (is this) creature) (controlled-by you) (counters any >= 1)))
     (target t creature-permanent :up-to 1)

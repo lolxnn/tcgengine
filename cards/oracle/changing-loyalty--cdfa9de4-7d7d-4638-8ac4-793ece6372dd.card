@@ -1,0 +1,13 @@
+(card "Changing Loyalty"
+  (oracle-id "cdfa9de4-7d7d-4638-8ac4-793ece6372dd")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Replicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies. Copies become tokens.)
+  (keyword replicate (cost {2}))
+  ; Enchant creature
+  (enchant creature)
+  ; When enchanted creature dies, return it to the battlefield under your control.
+  (triggered (dies d (and creature (is (enchanted)))) (move (new-object d) :to battlefield)))

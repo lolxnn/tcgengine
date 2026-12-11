@@ -713,7 +713,8 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: putting it anywhere else (flashback, 702.34a); `:as` names that cost for `(cast-via NAME)`. From
         //: exile, unnamed and without `:exile`, it offers every face of the card (712.8b, 716.3, 719.3).
         //: `:once`: one spell ("you may cast a creature spell from your graveyard this turn"): the effect ends as
-        //: a card it covers is cast with it. Its set is read as it's used (611.2c).
+        //: a card it covers is cast with it. Its set is read as it's used (611.2c). `:as` without `:cost` names
+        //: the permission itself ("you may cast this card from your graveyard. If you do, …"), whatever is paid.
         "may-cast" => {
             let (_, named) = args(&l[1..], &["exile", "once"]);
             let once = named.contains_key("once");

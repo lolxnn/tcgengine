@@ -1,0 +1,10 @@
+(card "Spitting Image"
+  (oracle-id "a30dee74-86e3-4888-980e-b22437fbbb66")
+  (cost {4}{G/U}{G/U})
+  (types sorcery)
+  ; Create a token that's a copy of target creature.
+  (spell
+    (target t (permanents creature))
+    (create-token-copy t))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

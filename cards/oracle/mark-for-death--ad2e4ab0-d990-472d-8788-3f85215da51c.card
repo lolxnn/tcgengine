@@ -1,0 +1,12 @@
+(card "Mark for Death"
+  (oracle-id "ad2e4ab0-d990-472d-8788-3f85215da51c")
+  (cost {3}{R})
+  (types sorcery)
+  ; Target creature an opponent controls blocks this turn if able. Untap that creature. Other creatures that player controls can't block this turn.
+  (spell
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (let p (controller-of t))
+    (effect :end-of-turn (affect t (must-block)))
+    (untap t)
+    (effect :end-of-turn
+      (affect (permanents (and creature (controlled-by p) (not (is t)))) (cant-block)))))

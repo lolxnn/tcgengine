@@ -1,0 +1,12 @@
+(card "Sands of Time"
+  (oracle-id "c8f69b48-a3b2-4324-852d-11fad19d6432")
+  (cost {4})
+  (types artifact)
+  ; Each player skips their untap step.
+  (static (affect (players) (skip-step untap)))
+  ; At the beginning of each player's upkeep, that player simultaneously untaps each tapped artifact, creature, and land they control and taps each untapped artifact, creature, and land they control.
+  (triggered (step-begins upkeep)
+    (let p (active-player))
+    (together
+      (for-each x (permanents (and (or artifact creature land) (controlled-by p)))
+        (if (holds x tapped) (untap x) :else (tap x))))))

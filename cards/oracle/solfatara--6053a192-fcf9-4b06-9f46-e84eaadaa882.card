@@ -1,0 +1,10 @@
+(card "Solfatara"
+  (oracle-id "6053a192-fcf9-4b06-9f46-e84eaadaa882")
+  (cost {2}{R})
+  (types instant)
+  ; Target player can't play lands this turn.
+  ; Draw a card at the beginning of the next turn's upkeep.
+  (spell
+    (target p (players))
+    (effect :end-of-turn (affect p (cant-play-lands)))
+    (delayed (step-begins upkeep) :next-turn (draw you 1))))

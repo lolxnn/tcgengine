@@ -1,0 +1,12 @@
+(card "Wingshield Agent"
+  (oracle-id "513034fc-873a-4877-afb2-39ece1ea6a7c")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 3)
+  ; This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; Whenever this creature attacks, up to one other target creature gains flying until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature other)) :up-to 1)
+    (effect :end-of-turn (affect t (add-ability (keyword flying))))))

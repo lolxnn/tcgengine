@@ -1,0 +1,15 @@
+(card "Relic Seeker"
+  (oracle-id "1f101363-c7d1-405a-b3a9-e93b46928dbf")
+  (cost {1}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1)
+  ; When this creature becomes renowned, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.
+  (triggered (performs _ (is this) :action renown)
+    (may :by you
+      (search c you library (subtype equipment) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

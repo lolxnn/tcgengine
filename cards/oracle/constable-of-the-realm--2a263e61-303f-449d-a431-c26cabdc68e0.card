@@ -1,0 +1,12 @@
+(card "Constable of the Realm"
+  (oracle-id "2a263e61-303f-449d-a431-c26cabdc68e0")
+  (cost {4}{W})
+  (types creature)
+  (subtypes giant soldier)
+  (pt 3 3)
+  ; Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)
+  (keyword renown 2)
+  ; Whenever one or more +1/+1 counters are put on this creature, exile up to one other target nonland permanent until this creature leaves the battlefield.
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1))
+    (target t (permanents (and (not land) other)) :up-to 1)
+    (exile-until t)))

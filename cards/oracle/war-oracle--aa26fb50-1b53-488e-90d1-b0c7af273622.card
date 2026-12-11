@@ -1,0 +1,10 @@
+(card "War Oracle"
+  (oracle-id "aa26fb50-1b53-488e-90d1-b0c7af273622")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 3 3)
+  ; Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  (keyword lifelink)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1))

@@ -1,0 +1,11 @@
+(card "Decaying Time Loop"
+  (oracle-id "13e94530-defb-4c9b-9ec7-bb7789ec2630")
+  (cost {3}{R})
+  (types instant)
+  ; Discard all the cards in your hand, then draw that many cards.
+  (spell
+    (let n (count (cards-in you hand)))
+    (discard (cards-in you hand))
+    (draw you n))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

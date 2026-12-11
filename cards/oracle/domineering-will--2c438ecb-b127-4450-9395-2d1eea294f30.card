@@ -1,0 +1,11 @@
+(card "Domineering Will"
+  (oracle-id "2c438ecb-b127-4450-9395-2d1eea294f30")
+  (cost {3}{U})
+  (types instant)
+  ; Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.
+  (spell
+    (target p (players))
+    (target ts (permanents (and creature (not attacking))) :up-to 3)
+    (effect :end-of-turn (affect ts (control p)))
+    (untap ts)
+    (effect :end-of-turn (affect ts (must-block)))))

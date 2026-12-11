@@ -29,7 +29,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# Everything is also appended to target/check.log: `tail -f target/check.log` follows a run live.
+# Everything is also appended to target/check.log: `tail -f target/check.log` follows a run live, and the
+# progress row above Claude Code's prompt reads it ("===", ▶, ✔ with its seconds, ✘, "all green").
 LOG=target/check.log
 mkdir -p target
 note() { echo "$@" | tee -a "$LOG"; }
@@ -71,7 +72,9 @@ page() {
 }
 
 bench() {
-  cargo build -q --release -p tcg-cli || exit 1
+  local start=$SECONDS
+  note "▶ bench"
+  cargo build -q --release -p tcg-cli || { note "✘ bench: the build failed"; exit 1; }
   # Best of two runs (the machine's noise only ever slows a run down).
   local best=0 r
   for _ in 1 2; do
@@ -83,6 +86,7 @@ bench() {
     # Comment lines (#) are kept: the history of baselines and the machines they were taken on.
     { grep '^#' "$file" 2>/dev/null; echo "$best"; } >"$file.new" && mv "$file.new" "$file"
     echo "  bench: $best decisions/s (saved as the baseline)"
+    note "✔ bench $((SECONDS - start))s"
     return 0
   fi
   local base
@@ -91,8 +95,10 @@ bench() {
   echo "  bench: $best decisions/s, ${pct}% of the baseline ($base)"
   if [ "$pct" -lt 85 ]; then
     echo "  REGRESSION: more than 15% slower (if intended: scripts/check.sh bench --save)"
+    note "✘ bench: FAILED after $((SECONDS - start))s"
     return 1
   fi
+  note "✔ bench $((SECONDS - start))s"
 }
 
 note "=== check.sh ${1:-quick} $(date +%T)"
@@ -155,7 +161,7 @@ case "${1:-quick}" in
       && [ -n "$(git status --porcelain -- web/src web/messages web/vite.config.ts web/package.json)" ]; then
       page
     fi
-    echo "  all green"
+    note "  all green"
     ;;
   deep)
     seeds=${2:-1000}

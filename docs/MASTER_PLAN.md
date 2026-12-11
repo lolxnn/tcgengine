@@ -92,7 +92,12 @@ escape rule is tripped, so conversion batches pause for the owner's call.** **Ga
 (`docs/reports/2026-12-11-gap-round-6.md`): 611.2e, `move … :is` (what a permanent is or has as it enters), face-down
 cards with listed characteristics, assimilate; 4 rows built; the 8 played cards that approximated it exact, 35
 written, 5 blocked. **The top 5,000 is 88.3% playable** (4,404 of 4,989). **Owner, 2026-12-11:** one more gap
-round (7, with finality counters), then conversion batches resume |
+round (7, with finality counters), then conversion batches resume. **Gap round 7 done 2026-12-11**
+(`docs/reports/2026-12-11-gap-round-7.md`): shield and finality counters, renown, replicate, retrace, `must-block`,
+`damage-by-toughness`, `skip-step`, `cant-play-lands`, loyalty −X; 159 written, 25 blocked; five engine fixes; three
+committed cards corrected. **The top 5,000 is 88.7% playable** (4,425 of 4,989). **Next: conversion batches** (gap-free
+cards by rank). Waiting for the owner: `it` inside `power`/`toughness` comparisons, and a general additional cost on
+`may-cast` (both in the report) |
 
 ## Starting a session on this plan
 

@@ -1,0 +1,16 @@
+(card "Captain America, Super-Soldier"
+  (oracle-id "ac1b6ffc-12a9-4d9c-a9fc-68a839a40738")
+  (cost {1}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier hero)
+  (pt 3 2)
+  ; First strike
+  (keyword first-strike)
+  ; Captain America enters with a shield counter on him. (If he would be dealt damage or destroyed, remove a shield counter from him instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; As long as Captain America has a shield counter on him, you and other Heroes you control have hexproof.
+  (static :if (>= (counters this shield) 1)
+    (affect you (hexproof))
+    (affect (permanents (and (subtype hero) other (controlled-by you)))
+      (add-ability (keyword hexproof)))))

@@ -1,0 +1,25 @@
+(card "Meathook Massacre II"
+  (oracle-id "68957dca-df5c-4051-af22-407cb7e47200")
+  (cost {X}{X}{B}{B}{B}{B})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Meathook Massacre II enters, each player sacrifices X creatures of their choice.
+  (triggered (enters _ (is this))
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p :count x)
+        (sacrifice c))))
+  ; Whenever a creature you control dies, you may pay 3 life. If you do, return that card under your control with a finality counter on it.
+  (triggered (dies d (and creature (controlled-by you)))
+    (let c (new-object d))
+    (as paid (pay (cost (pay-life 3)) :by you :optional))
+    (if paid
+      (if (holds c (in-zone graveyard))
+        (move c :to battlefield :under you :with-counters finality 1))))
+  ; Whenever a creature an opponent controls dies, they may pay 3 life. If they don't, return that card under your control with a finality counter on it.
+  (triggered (dies d (and creature (controlled-by (opponents))))
+    (let c (new-object d))
+    (as paid (pay (cost (pay-life 3)) :by (controller-of d) :optional))
+    (if (not paid)
+      (if (holds c (in-zone graveyard))
+        (move c :to battlefield :under you :with-counters finality 1)))))

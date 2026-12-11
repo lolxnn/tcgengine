@@ -1,0 +1,10 @@
+(card "Vacuumelt"
+  (oracle-id "eb421a1b-147f-422b-bb8d-483a182a4096")
+  (cost {2}{U})
+  (types sorcery)
+  ; Replicate {2}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {2}{U}))
+  ; Return target creature to its owner's hand.
+  (spell
+    (target t creature-permanent)
+    (move t :to hand)))

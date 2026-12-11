@@ -1,0 +1,10 @@
+(card "Lose Focus"
+  (oracle-id "1cea6439-7ae5-4887-8c33-7da9fb36e2d4")
+  (cost {1}{U})
+  (types instant)
+  ; Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {U}))
+  ; Counter target spell unless its controller pays {2}.
+  (spell
+    (target t (spells))
+    (unless-pays (controller-of t) (cost {2}) (counter t))))

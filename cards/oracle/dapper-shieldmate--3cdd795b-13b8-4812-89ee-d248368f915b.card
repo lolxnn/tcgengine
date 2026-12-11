@@ -1,0 +1,10 @@
+(card "Dapper Shieldmate"
+  (oracle-id "3cdd795b-13b8-4812-89ee-d248368f915b")
+  (cost {3}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; During your turn, this creature gets +2/+0.
+  (static :if (your-turn) (affect this (modify-pt 2 0))))

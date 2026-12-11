@@ -151,6 +151,8 @@ abilities/keywords/KickerWithFlashbackTest.java::test_SimpleFlashback
 abilities/keywords/KickerWithFlashbackTest.java::test_SimpleKicker
 abilities/keywords/LandfallTest.java::testGroundswellWithoutLandfall
 abilities/keywords/LandfallTest.java::testNormalUse
+abilities/keywords/MadnessTest.java::testMadness
+abilities/keywords/MadnessTest.java::testNoMadness
 abilities/keywords/MetalcraftTest.java::testMetalcraftFromBlinkmoth
 abilities/keywords/MiracleTest.java::testMiracleCost
 abilities/keywords/MiracleTest.java::testMiracleOnExtraTurn
@@ -209,6 +211,15 @@ abilities/keywords/ReboundTest.java::testCastFromHandMovedToExile
 abilities/keywords/ReboundTest.java::testDontRecastAfterCounter
 abilities/keywords/ReboundTest.java::testDontRecastAfterFizzling
 abilities/keywords/ReboundTest.java::testRecastFromExile
+abilities/keywords/RenownTest.java::testHonoredHierarch
+abilities/keywords/RenownTest.java::testKnightOfThePilgrimsRoad
+abilities/keywords/RenownTest.java::testRelicSeeker
+abilities/keywords/RenownTest.java::testRhoxMaulers
+abilities/keywords/ReplicateTest.java::testNotReplicate
+abilities/keywords/ReplicateTest.java::testReplicate1Time
+abilities/keywords/ReplicateTest.java::testReplicate2Times
+abilities/keywords/ReplicateTest.java::testReplicate_User
+abilities/keywords/RetraceTest.java::RetraceCostIncreaseCantPay
 abilities/keywords/RevoltTest.java::testFalseCondition
 abilities/keywords/RevoltTest.java::testTrueCondition
 abilities/keywords/RippleTest.java::testRippleWhenSameCardFoundMoreThanOnce
@@ -250,6 +261,8 @@ abilities/keywords/SurvivalTest.java::testExtraMainPhase
 abilities/keywords/SurvivalTest.java::testRegularAttack
 abilities/keywords/SurvivalTest.java::testRegularNoAttack
 abilities/keywords/SuspendTest.java::test_Single_AncestralVisionCantBeCastDirectly
+abilities/keywords/TransformTest.java::LilianaHereticalHealer
+abilities/keywords/TransformTest.java::LilianaHereticalHealer2
 abilities/keywords/TransformTest.java::NissaVastwoodSeerTest
 abilities/keywords/TransformTest.java::testCopyTransformedThingInTheIce
 abilities/keywords/TransformTest.java::testHuntmasterTransformed
@@ -470,6 +483,8 @@ control/TargetOpponentGainsControlTest.java::testPermanentControlEffect
 copy/AlteredEgoTest.java::testAddingTheCounters
 copy/AlteredEgoTest.java::testNoCreatureToCopyAvailable
 copy/CantBeCopiedTest.java::test_NormalSpell_CanBeCopied
+copy/CleverImpersonatorTest.java::testCopyPlaneswalker
+copy/CleverImpersonatorTest.java::testKindredDiscovery
 copy/CloneTest.java::testCard3
 copy/CopyEnchantmentTest.java::copySagaLandTest
 copy/CopyOfDoubleFacedCardTest.java::test_BecomesCopyOfCardInGraveyard_LikenessLooter
@@ -537,6 +552,8 @@ cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithoutMana
 cost/alternate/UseAlternateSourceCostsTest.java::test_Playable_WithoutManaAndCost
 cost/kicker/GatekeeperOfMalakirTest.java::testCard
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_Battlefield_MustHaveAbilitiesFromOneSideOnly
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ChooseName_AsCreature
+cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ChooseName_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ETB_OnlyActualSideCardCanRaiseTriggers
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAndReturnToBattlefield_AsLand
 cost/modaldoublefaced/ModalDoubleFacedCardsTest.java::test_ExileAsSecondSideAndReturnAsMainSide
@@ -625,6 +642,7 @@ modal/OneOrBothTest.java::testSubtleStrikeBothModes
 planeswalker/AjaniTest.java::CastAjani
 planeswalker/GideonTest.java::testGideonJuraNoPrevention
 planeswalker/GideonTest.java::testGideonJuraNoPreventionCombat
+planeswalker/LilianaDefiantNecromancerTest.java::testMinusAbilityShouldReturnNonLegendaryCreature
 prevention/MarkOfAsylumTest.java::testMarkOfAsylumEffect
 prevention/PreventDamageRemoveCountersTest.java::test_MagmaPummeler
 prevention/SwansOfBrynArgollTest.java::testSwansAgainstBanefire
@@ -641,6 +659,9 @@ replacement/DrawEffectsTest.java::testNotionThief2
 replacement/DryadMilitantTest.java::test_DiesByDamage_MustWork
 replacement/DryadMilitantTest.java::test_DiesByDestroy_MustNotWork
 replacement/DryadMilitantTest.java::test_OnResolve_MustWork
+replacement/FinalityCounterTest.java::testCounterAdded
+replacement/FinalityCounterTest.java::testCounterApplies
+replacement/FinalityCounterTest.java::testCounterDontApply
 replacement/LeylineOfTheVoidTest.java::testMorbidAbility
 replacement/LeylineOfTheVoidTest.java::testMorbidAbilityWithAwakeningZoneTokens
 replacement/MistcutterHydraTest.java::testApocalypseHydraNormal3Counters
@@ -656,6 +677,10 @@ replacement/RegenerateTest.java::test_Target_Blinked
 replacement/RegenerateTest.java::test_Target_Normal
 replacement/SanctifierEnVecTest.java::testEntersBattlefieldAbility
 replacement/SanctifierEnVecTest.java::testReplacementEffect
+replacement/ShieldCounterTest.java::testCombatDamage
+replacement/ShieldCounterTest.java::testDamagePrevention
+replacement/ShieldCounterTest.java::testDestroyEffect
+replacement/ShieldCounterTest.java::testNoncombatDamage
 replacement/TorporOrbTest.java::testHushbringer
 replacement/TorporOrbTest.java::testPitDweller
 replacement/TorporOrbTest.java::testWallOfOmens
@@ -679,6 +704,7 @@ replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_El
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_EldraineAdamantLands_NotMet
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_FastLand_Met
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_FastLand_NotMet
+replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_LTRLegendary_Met
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_LTRLegendary_NotMet
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_SlowLand_Met
 replacement/entersBattlefield/EntersTheBattlefieldTappedUnlessTest.java::test_SlowLand_NotMet
@@ -801,6 +827,7 @@ single/bro/MishraDominationTest.java::test_CantBlock
 single/bro/ThranVigilTest.java::test_Panharmonicon_CardExiled_NoAdditionalTrigger
 single/c17/KindredDominanceTest.java::testDestroysCreaturesNotOfChosenType
 single/c17/TheUrDragonTest.java::test_basic
+single/c18/RealityScrambleTest.java::testFirstCardIsCast
 single/c18/TurntimberSowerTest.java::test_LandCardsMilled_OneTrigger
 single/c18/TurntimberSowerTest.java::test_LandFromBattlefield
 single/c18/TurntimberSowerTest.java::test_NonLandCardsMilled_NoTrigger
@@ -941,6 +968,7 @@ single/eve/HotheadedGiantTest.java::testSpell
 single/eve/SoulReapTest.java::testNoSpell
 single/eve/SoulReapTest.java::testSpell
 single/fic/FandanielTelophoroiAscianTest.java::testNoSacrifice
+single/fin/EsperOriginsTest.java::testTransform
 single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_0
 single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_1
 single/fin/GarnetPrincessOfAlexandriaTest.java::test_Targets_2
@@ -1066,6 +1094,7 @@ single/ltr/FriendlyRivalryTest.java::test_target_single
 single/ltr/GandalfTheWhiteTest.java::test_ArtifactDiesButNotCauseTrigger_NoAdditionalTrigger
 single/ltr/SavvyTraderTest.java::test_Play_Baneslayer
 single/ltr/SavvyTraderTest.java::test_Play_Swamp
+single/ltr/ScrollOfIsildurTest.java::test_SimplePlay
 single/m10/MindShatterTest.java::testMindShatterXZeroOneCardInOpponentHand
 single/m10/MindShatterTest.java::testMindShatterXZeroTwoCardsInOpponentHand
 single/m11/AutumnsVeilTest.java::test_BlueCounter
@@ -1189,6 +1218,7 @@ single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_NoPay
 single/mh3/GristVoraciousLarvaTest.java::test_Unearth_Trigger_Pay
 single/mh3/ItThatHeraldsTheEndTest.java::test_Simple
 single/mh3/MarionetteApprenticeTest.java::test_Trigger
+single/mh3/NecrodominanceTest.java::test_ReplacementEffect
 single/mh3/OcelotPrideTest.java::test_No_Trigger
 single/mh3/OcelotPrideTest.java::test_Trigger_CitysBlessing
 single/mh3/OcelotPrideTest.java::test_Trigger_NoCitysBlessing
@@ -1470,6 +1500,7 @@ single/tdc/StewardOfTheHarvestTest.java::test_GainActivatedAbilities
 single/thb/DevourerOfMemoryTest.java::test_CardsMilled_OneTrigger
 single/thb/DevourerOfMemoryTest.java::test_OpponentCardsMilled_NoTrigger
 single/thb/TheTriumphOfAnaxTest.java::test_SimplePlay
+single/ths/AshiokNightmareWeaverTest.java::testFirstAbility
 single/tla/SouthPoleVoyagerTest.java::testSecondResolutionDrawsCard
 single/tmp/CircleOfProtectionShadowTest.java::test_NotShadow_NoPrevent
 single/tmp/CircleOfProtectionShadowTest.java::test_Shadow_Prevent
@@ -1512,6 +1543,8 @@ single/trk/LiveLongAndProsperTest.java::test_NoMaximumHandSizeUntilYourNextTurn
 single/trk/SaltVampireTest.java::test_EmptyHand_NothingToChoose
 single/trk/SaltVampireTest.java::test_ExileChosenNonlandCard_ThenDraw
 single/trk/SaltVampireTest.java::test_OnlyLandsInHand_NothingToChoose
+single/trk/StoriedVeteranTest.java::test_CastFromGraveyard
+single/trk/StoriedVeteranTest.java::test_CastFromHand
 single/tsp/ChromaticStarTest.java::test_Star_ChainMana_Auto
 single/tsp/NetherTraitorTest.java::testNetherTraitorBattlefieldAndDies
 single/tsp/NetherTraitorTest.java::testNetherTraitorBattlefieldGhoulDies
@@ -1592,6 +1625,8 @@ triggers/DayOfTheDragonsTest.java::TestTokensAreCreated
 triggers/DayOfTheDragonsTest.java::TestTokensAreCreatedAndExiled
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney1
 triggers/DelayedTriggerTest.java::testOtherworldlyJourney2
+triggers/DoctorDoomKingOfLatveriaTest.java::testDoctorDoomKingOfLatveriaLandDiscardTrigger
+triggers/DoctorDoomKingOfLatveriaTest.java::testDoctorDoomKingOfLatveriaNonLandDiscardTrigger
 triggers/DrawTriggeredTest.java::DaysUndoingTriggeredDrewEventAreRemovedTest
 triggers/DrawTriggeredTest.java::EdricSpymasterOfTrestTest
 triggers/DrawTriggeredTest.java::TwoConsecratedSphinxDifferentPlayers
@@ -1704,5 +1739,9 @@ watchers/CardsPutIntoGraveyardWatcherTest.java::test_FromBattlefield_FaithsRewar
 watchers/DiesExiledTest.java::testFrostwielder
 watchers/DiesExiledTest.java::testKumanoMasterYamabushi
 watchers/KiraGreatGlassSpinnerTest.java::counterCorrectlyMultipleOnStack
+watchers/KiraGreatGlassSpinnerTest.java::counterFirst
+watchers/KiraGreatGlassSpinnerTest.java::counterFirstBlinkCounterNext
+watchers/KiraGreatGlassSpinnerTest.java::counterFirstResolveSecond
+watchers/KiraGreatGlassSpinnerTest.java::counterFirstThisTurn_counterFirstOnNextTurn
 watchers/KiraGreatGlassSpinnerTest.java::testKiraGreatGlassSpinnerFirstSpellTurn
 watchers/TunnelIgnusTest.java::testExtraLandsDamage

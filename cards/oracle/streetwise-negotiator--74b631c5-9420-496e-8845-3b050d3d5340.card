@@ -1,0 +1,9 @@
+(card "Streetwise Negotiator"
+  (oracle-id "74b631c5-9420-496e-8845-3b050d3d5340")
+  (cost {1}{G})
+  (types creature)
+  (subtypes cat citizen)
+  (pt 0 2)
+  ; Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)
+  ; This creature assigns combat damage equal to its toughness rather than its power.
+  (backup 1 (static (affect this (damage-by-toughness)))))

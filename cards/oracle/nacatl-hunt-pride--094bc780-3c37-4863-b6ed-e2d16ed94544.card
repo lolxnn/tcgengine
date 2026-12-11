@@ -1,0 +1,16 @@
+(card "Nacatl Hunt-Pride"
+  (oracle-id "094bc780-3c37-4863-b6ed-e2d16ed94544")
+  (cost {5}{W})
+  (types creature)
+  (subtypes cat warrior)
+  (pt 5 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; {R}, {T}: Target creature can't block this turn.
+  (activated (cost {R} (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (cant-block))))
+  ; {G}, {T}: Target creature blocks this turn if able.
+  (activated (cost {G} (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (must-block)))))

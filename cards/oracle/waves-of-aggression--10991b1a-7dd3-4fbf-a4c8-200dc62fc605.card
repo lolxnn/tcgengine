@@ -1,0 +1,11 @@
+(card "Waves of Aggression"
+  (oracle-id "10991b1a-7dd3-4fbf-a4c8-200dc62fc605")
+  (cost {3}{R/W}{R/W})
+  (types sorcery)
+  ; Untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.
+  (spell
+    (together
+      (for-each c (permanents creature) (if (> (this-turn (attacks _ (is c))) 0) (untap c))))
+    (if (or (during precombat-main) (during postcombat-main)) (additional-phases combat main)))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

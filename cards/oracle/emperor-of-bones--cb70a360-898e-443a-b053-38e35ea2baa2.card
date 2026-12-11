@@ -1,0 +1,18 @@
+(card "Emperor of Bones"
+  (oracle-id "cb70a360-898e-443a-b053-38e35ea2baa2")
+  (cost {1}{B})
+  (types creature)
+  (subtypes skeleton noble)
+  (pt 2 2)
+  ; At the beginning of combat on your turn, exile up to one target card from a graveyard.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (objects graveyard) :up-to 1)
+    (exile-linked t))
+  ; {1}{B}: Adapt 2.
+  (activated (cost {1}{B}) (adapt 2))
+  ; Whenever one or more +1/+1 counters are put on this creature, put a creature card exiled with this creature onto the battlefield under your control with a finality counter on it. It gains haste. Sacrifice it at the beginning of the next end step.
+  (triggered (one-or-more (counters-put _ (is this) :kind +1/+1))
+    (choose c (objects exile (and (is (linked)) creature)) :by you)
+    (as e (move c :to battlefield :under you :with-counters finality 1))
+    (effect :forever (affect e (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (sacrifice (permanents (and (is e) (controlled-by you)))))))

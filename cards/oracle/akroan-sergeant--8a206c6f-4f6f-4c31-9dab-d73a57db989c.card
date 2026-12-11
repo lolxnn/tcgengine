@@ -1,0 +1,10 @@
+(card "Akroan Sergeant"
+  (oracle-id "8a206c6f-4f6f-4c31-9dab-d73a57db989c")
+  (cost {2}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; First strike (This creature deals combat damage before creatures without first strike.)
+  (keyword first-strike)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1))

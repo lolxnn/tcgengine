@@ -1,0 +1,18 @@
+(card "Ashiok, Nightmare Weaver"
+  (oracle-id "b6f52260-9ad5-4024-acf9-d77f3c08c872")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes ashiok)
+  (loyalty 3)
+  ; +2: Exile the top three cards of target opponent's library.
+  (loyalty-ability +2
+    (target p (opponents))
+    (exile-linked (top-of-library p 3)))
+  ; −X: Put a creature card with mana value X exiled with Ashiok onto the battlefield under your control. That creature is a Nightmare in addition to its other types.
+  (loyalty-ability -X
+    (choose c (objects exile (and (is (linked)) creature (mana-value = x))) :by you)
+    (move c :to battlefield :under you :is ((add-subtypes nightmare))))
+  ; −10: Exile all cards from all opponents' hands and graveyards.
+  (loyalty-ability -10
+    (exile-linked (union (cards-in (opponents) hand) (cards-in (opponents) graveyard)))))

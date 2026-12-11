@@ -1,0 +1,17 @@
+(card "Reality Scramble"
+  (oracle-id "afad2e76-4b53-4884-8f96-ba68b0808990")
+  (cost {2}{R}{R})
+  (types sorcery)
+  ; Put target permanent you own on the bottom of your library. Reveal cards from the top of your library until you reveal a card that shares a card type with that permanent. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+  ; (The permanent's card types as it last existed on the battlefield, 608.2h.)
+  (spell
+    (target t (permanents (owned-by you)))
+    (move t :to library :position bottom)
+    (let cs (library-until you (shares-type-with t)))
+    (reveal cs)
+    (move (objects library (and (is cs) (shares-type-with t))) :to battlefield)
+    (let rest (objects library (and (is cs) (not (shares-type-with t)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

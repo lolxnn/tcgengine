@@ -1,0 +1,13 @@
+(card "Stream of Thought"
+  (oracle-id "e5b29094-0bb4-4c18-ad47-dce4d4379a4f")
+  (cost {U})
+  (types sorcery)
+  ; Target player mills four cards. You shuffle up to four cards from your graveyard into your library.
+  (spell
+    (target p (players))
+    (mill p 4)
+    (choose cs (cards-in you graveyard) :by you :up-to 4)
+    (move cs :to library)
+    (shuffle you))
+  ; Replicate {2}{U}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {2}{U}{U})))

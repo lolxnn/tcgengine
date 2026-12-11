@@ -1,0 +1,12 @@
+(card "Exterminate!"
+  (oracle-id "90b540ab-b05a-4d29-b896-7ff5da0b101d")
+  (cost {2}{B})
+  (types sorcery)
+  ; Replicate—Tap an untapped Dalek you control. (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost (tap-untapped _ (permanents (and (subtype dalek) (controlled-by you))))))
+  ; Destroy target creature. Its controller loses 3 life.
+  (spell
+    (target t creature-permanent)
+    (let p (controller-of t))
+    (destroy t)
+    (lose-life p 3)))

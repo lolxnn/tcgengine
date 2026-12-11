@@ -1,0 +1,11 @@
+(card "Watchdog"
+  (oracle-id "6a951d2d-fc5a-4f41-bd77-3e301b76cf47")
+  (cost {3})
+  (types artifact creature)
+  (subtypes dog)
+  (pt 1 2)
+  ; This creature blocks each combat if able.
+  (static (affect this (must-block)))
+  ; As long as this creature is untapped, all creatures attacking you get -1/-0.
+  (static :if (holds this untapped)
+    (affect (permanents (and creature (attacking you))) (modify-pt -1 0))))

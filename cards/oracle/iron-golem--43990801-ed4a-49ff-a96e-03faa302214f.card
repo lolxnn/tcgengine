@@ -1,0 +1,10 @@
+(card "Iron Golem"
+  (oracle-id "43990801-ed4a-49ff-a96e-03faa302214f")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 5 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature attacks or blocks each combat if able.
+  (static (affect this (must-attack) (must-block))))

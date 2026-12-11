@@ -1,0 +1,16 @@
+(card "Plagon, Lord of the Beach"
+  (oracle-id "1c95b7cf-be4d-4961-9073-3e39487492c8")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes starfish wizard)
+  (pt 0 3)
+  ; When Plagon enters, draw a card for each creature you control with toughness greater than its power.
+  (triggered (enters _ (is this))
+    (draw you
+      (sum-over c (permanents (and creature (controlled-by you)))
+        (count (when (> (toughness c) (power c)) c)))))
+  ; {W/U}: Target creature you control assigns combat damage equal to its toughness rather than its power this turn.
+  (activated (cost {W/U})
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (damage-by-toughness)))))

@@ -1,0 +1,14 @@
+(card "Necropotence"
+  (oracle-id "94a844d2-0574-45a7-b347-e0e329767c42")
+  (cost {B}{B}{B})
+  (types enchantment)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; Whenever you discard a card, exile that card from your graveyard.
+  ; (A card discarded with madness and not cast is found in the graveyard it was put into, 400.7k.)
+  (triggered (discarded d (owned-by you))
+    (exile (objects graveyard (or (is d) (is (when (was d (has madness)) (new-object d)))))))
+  ; Pay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step.
+  (activated (cost (pay-life 1))
+    (as e (move (top-of-library you 1) :to exile :face-down :cause exile))
+    (delayed (step-begins end :of you) :once (move (objects exile (is e)) :to hand))))

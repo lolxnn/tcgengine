@@ -1,0 +1,10 @@
+(card "Citadel Castellan"
+  (oracle-id "b9e93832-93b7-409d-91aa-13757225824d")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes human knight)
+  (pt 2 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)
+  (keyword renown 2))

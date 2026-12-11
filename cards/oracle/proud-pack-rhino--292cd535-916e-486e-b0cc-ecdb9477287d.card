@@ -1,0 +1,11 @@
+(card "Proud Pack-Rhino"
+  (oracle-id "292cd535-916e-486e-b0cc-ecdb9477287d")
+  (cost {2}{W})
+  (types creature)
+  (subtypes rhino)
+  (pt 3 3)
+  ; When this creature enters, choose one —
+  ; • Put a shield counter on target permanent. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  ; • Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (triggered (enters _ (is this))
+    (choose-one (mode (target t (permanents)) (put-counters t shield 1)) (mode (proliferate you)))))

@@ -1,0 +1,15 @@
+(card "Call the Skybreaker"
+  (oracle-id "a7213bef-0e9c-44e1-97cb-d1da0ef370bf")
+  (cost {5}{U/R}{U/R})
+  (types sorcery)
+  ; Create a 5/5 blue and red Elemental creature token with flying.
+  (spell
+    (create-tokens 1
+      (token "Elemental"
+        (types creature)
+        (subtypes elemental)
+        (colors blue red)
+        (pt 5 5)
+        (keyword flying))))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

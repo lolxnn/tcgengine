@@ -532,7 +532,7 @@
     {
       "rule": "115.7",
       "status": "partial",
-      "reasoning": "Changing a target works for any target, a player's included (retarget). Found by XMage's Spellskite test. Test audit_paths::retarget_from_a_player.",
+      "reasoning": "Changing a target works for any target, a player's included (retarget). Found by XMage's Spellskite test. Test audit_paths::retarget_from_a_player. An Aura spell's slot is its enchant ability's (Game::aura_targets, 303.4a), so a copy of one can get a new target.",
       "code": [
         "crates/tcg-kernel/src/interp/exec.rs",
         "crates/tcg-kernel/src/interp/mod.rs",
@@ -1172,6 +1172,18 @@
         "k7"
       ],
       "text_hash": "90e4f4d64acc06b8"
+    },
+    {
+      "rule": "201.4b",
+      "status": "implemented",
+      "reasoning": "ChooseValue over card names offers Db::nameable: each half, back face and alternative name, never the joined name and never a token's (201.4).",
+      "code": [
+        "crates/tcg-kernel/src/db.rs"
+      ],
+      "tags": [
+        "identity"
+      ],
+      "text_hash": "ef6a1aecdaa7dced"
     },
     {
       "rule": "201.5a",
@@ -2186,7 +2198,7 @@
     {
       "rule": "601.3",
       "status": "implemented",
-      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names. (may-play) lets the effect's controller play the object from where it is (an opponent's card exiled by Praetor's Grasp); it ends when the card leaves that zone (400.7).",
+      "reasoning": "Casting permissions are legality rules on the card: (may-cast :from ZONE [:cost C] [:exile]); casting considers the hand (and the top of the library under a rule) and every zone a permission names. (may-play) lets the effect's controller play the object from where it is (an opponent's card exiled by Praetor's Grasp); it ends when the card leaves that zone (400.7). A permission with a name and no cost is kept on the spell (Event::CastUnder, StackData::under) and the permanent it becomes, for (cast-via NAME).",
       "code": [
         "crates/tcg-kernel/src/cast/check.rs",
         "crates/tcg-kernel/src/cast/mod.rs"
@@ -2235,7 +2247,7 @@
     {
       "rule": "602.2b",
       "status": "implemented",
-      "reasoning": "Activation cost: (static (ability-cost-reduction PRED N [:min-one])) changes the generic part of the activated abilities of sources matching PRED (not below {0}; :min-one keeps one mana), applied where the total cost is fixed and where activations are offered; a self reduction is a computed generic part (mana-x EXPR). Mana abilities aren't changed.",
+      "reasoning": "Activation cost: (static (ability-cost-reduction PRED N [:min-one])) changes the generic part of the activated abilities of sources matching PRED (not below {0}; :min-one keeps one mana), applied where the total cost is fixed and where activations are offered; a self reduction is a computed generic part (mana-x EXPR). Mana abilities aren't changed. X is announced before targets (601.2b, c): when it isn't in the mana cost (-X loyalty, X life, energy, counters), Game::most_x_of_parts bounds it by what the player can pay, and the activation is offered if some X in that range has legal targets.",
       "code": [
         "crates/tcg-kernel/src/cast/casting.rs",
         "crates/tcg-kernel/src/cast/check.rs",
@@ -2723,6 +2735,18 @@
         "crates/tcg-kernel/src/cast/resolve.rs"
       ],
       "text_hash": "32fa80874aa943b9"
+    },
+    {
+      "rule": "608.3e",
+      "status": "implemented",
+      "reasoning": "Frame::Resolve stage ENTERED: a permanent spell still on the stack after its entry was proposed (a forbidden entry: a Clone copying a land creature under \"Lands can't enter\") is put into its owner's graveyard. Before 2026-12-11 it resolved again for ever.",
+      "code": [
+        "crates/tcg-kernel/src/cast/resolve.rs"
+      ],
+      "tags": [
+        "events"
+      ],
+      "text_hash": "20f82184aee1fde2"
     },
     {
       "rule": "609.3",

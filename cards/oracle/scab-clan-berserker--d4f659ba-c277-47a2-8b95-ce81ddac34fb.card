@@ -1,0 +1,13 @@
+(card "Scab-Clan Berserker"
+  (oracle-id "d4f659ba-c277-47a2-8b95-ce81ddac34fb")
+  (cost {1}{R}{R})
+  (types creature)
+  (subtypes human berserker)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1)
+  ; Whenever an opponent casts a noncreature spell, if this creature is renowned, this creature deals 2 damage to that player.
+  (triggered (casts _ (not creature) :by (opponents) :caster q) :if (was this (designated renowned))
+    (damage this 2 q)))

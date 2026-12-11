@@ -1,0 +1,14 @@
+(card "Bark of Doran"
+  (oracle-id "db3ba239-2239-4e9d-ad70-cff32ed24578")
+  (cost {1}{W})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +0/+1.
+  (static (affect (enchanted) (modify-pt 0 1)))
+  ; As long as equipped creature's toughness is greater than its power, it assigns combat damage equal to its toughness rather than its power.
+  (static :if (> (toughness (enchanted)) (power (enchanted)))
+    (affect (enchanted) (damage-by-toughness)))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

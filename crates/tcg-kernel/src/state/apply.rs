@@ -476,6 +476,7 @@ impl State {
                     id,
                     StackData {
                         flashback: false,
+                        under: None,
                         // 707.10: a copy isn't cast: no mana was spent on it.
                         spent: [0; 6],
                         spent_from: Vec::new(),
@@ -790,6 +791,7 @@ impl State {
             Event::Flashback { object } => self.stack_data_mut(*object).flashback = true,
             Event::Adventure { object } => self.stack_data_mut(*object).adventure = true,
             Event::CastVia { object, label } => self.stack_data_mut(*object).via = Some(label.clone()),
+            Event::CastUnder { object, label } => self.stack_data_mut(*object).under = Some(label.clone()),
             Event::ManaSpentOn { object, color, source } => {
                 let d = self.stack_data_mut(*object);
                 d.spent[usize::from(*color).min(5)] = d.spent[usize::from(*color).min(5)].saturating_add(1);
@@ -1297,7 +1299,9 @@ impl State {
     ) -> Result<ObjectId, Limit> {
         let old = self.core.objects.remove(id.0).expect("relocate a live object");
         let via = self.stack_data(id).and_then(|d| d.via.clone());
-        let optional = self.stack_data(id).map(|d| d.optional.clone()).unwrap_or_default();
+        let mut optional = self.stack_data(id).map(|d| d.optional.clone()).unwrap_or_default();
+        // 601.3: the named permission it was cast under is known of the permanent in the same way.
+        optional.extend(self.stack_data(id).and_then(|d| d.under.clone()));
         let spent = self.stack_data(id).map(|d| d.spent).unwrap_or_default();
         let spent_from = self.stack_data(id).map(|d| d.spent_from.clone()).unwrap_or_default();
         self.core.stack_data.retain(|(x, _)| *x != id);

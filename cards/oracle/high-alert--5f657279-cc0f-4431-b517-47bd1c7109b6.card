@@ -1,0 +1,12 @@
+(card "High Alert"
+  (oracle-id "5f657279-cc0f-4431-b517-47bd1c7109b6")
+  (cost {1}{W}{U})
+  (types enchantment)
+  ; Each creature you control assigns combat damage equal to its toughness rather than its power.
+  (static (affect (permanents (and creature (controlled-by you))) (damage-by-toughness)))
+  ; Creatures you control can attack as though they didn't have defender.
+  (static (affect (permanents (and creature (controlled-by you))) (attacks-despite-defender)))
+  ; {2}{W}{U}: Untap target creature.
+  (activated (cost {2}{W}{U})
+    (target t creature-permanent)
+    (untap t)))

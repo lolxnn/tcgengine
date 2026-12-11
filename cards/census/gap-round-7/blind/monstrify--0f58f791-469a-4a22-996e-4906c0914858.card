@@ -1,0 +1,10 @@
+(card "Monstrify"
+  (oracle-id "0f58f791-469a-4a22-996e-4906c0914858")
+  (cost {3}{G})
+  (types sorcery)
+  ; Target creature gets +4/+4 until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 4 4))))
+  ; Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+  (keyword retrace))

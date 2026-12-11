@@ -1,0 +1,11 @@
+(card "Psychic Possession"
+  (oracle-id "d2458d63-c627-4e75-8bda-23bca38cae93")
+  (cost {2}{U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant opponent
+  (enchant player (opponents))
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; Whenever enchanted opponent draws a card, you may draw a card.
+  (triggered (draws (enchanted-player)) (may :by you (draw you 1))))

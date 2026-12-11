@@ -1,0 +1,17 @@
+(card "Kros, Defense Contractor"
+  (oracle-id "debeb004-3157-43cf-95fd-220777417ff7")
+  (cost {1}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes cat advisor)
+  (pt 2 4)
+  ; At the beginning of your upkeep, put a shield counter on target creature an opponent controls.
+  (triggered (step-begins upkeep :of you)
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (put-counters t shield 1))
+  ; Whenever you put one or more counters on a creature you don't control, tap that creature and goad it. It gains trample until your next turn. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+  (triggered (one-or-more (counters-put x (and creature (not (controlled-by you))) :by you)
+      :each-object)
+    (tap x)
+    (goad x)
+    (effect :until-your-next-turn (affect x (add-ability (keyword trample))))))

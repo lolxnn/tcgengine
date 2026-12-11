@@ -1,0 +1,14 @@
+(card "Damia, Sage of Stone"
+  (oracle-id "eb7ae3e8-0489-4f3a-8343-7e7ec2fe3f01")
+  (cost {4}{B}{G}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes gorgon wizard)
+  (pt 4 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; At the beginning of your upkeep, if you have fewer than seven cards in hand, draw cards equal to the difference.
+  (triggered (step-begins upkeep :of you) :if (< (count (cards-in you hand)) 7)
+    (draw you (- 7 (count (cards-in you hand))))))

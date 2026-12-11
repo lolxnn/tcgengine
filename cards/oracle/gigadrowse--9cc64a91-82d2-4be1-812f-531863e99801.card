@@ -1,0 +1,10 @@
+(card "Gigadrowse"
+  (oracle-id "9cc64a91-82d2-4be1-812f-531863e99801")
+  (cost {U})
+  (types instant)
+  ; Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  (keyword replicate (cost {U}))
+  ; Tap target permanent.
+  (spell
+    (target t (permanents any))
+    (tap t)))

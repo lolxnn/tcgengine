@@ -1,0 +1,10 @@
+(card "Pardic Miner"
+  (oracle-id "e1788b54-4cd9-459f-b2c9-06773e68e9e3")
+  (cost {1}{R})
+  (types creature)
+  (subtypes dwarf)
+  (pt 1 1)
+  ; Sacrifice this creature: Target player can't play lands this turn.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (target p (players))
+    (effect :end-of-turn (affect p (cant-play-lands)))))

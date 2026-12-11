@@ -480,6 +480,13 @@ A cost "return a creature you control to its owner's hand" is `(return-to-hand r
 `(move-counters FROM TO)` moves all, `(move-counters FROM TO 1)` one of a kind the controller
 picks, `(move-counters FROM TO 1 :kind +1/+1)` a named kind.
 
+**Shield and finality counters** are ordinary kinds, `shield` and `finality`: the kernel applies their
+rules (122.1c, 122.1h), so write only the placing (`:with-counters finality 1` on the move). A counter
+of a kind the player picks ("a flying, lifelink, or +1/+1 counter") is chosen **on resolution**:
+`(choose-number k :by you :options ("a flying counter" …))`, never modes (lint `not-modes`). "Remove a
+counter from it. If you do, …" without "may" tests `(holds this (and (in-zone battlefield) (counters K
+>= 1)))` first: `counters` also answers for an object that has left.
+
 **Damage and life**: `(damage SOURCE N TARGET)`, `(gain-life P N)`, `(lose-life P N)`.
 
 **Spells on the stack**: `(counter S)`, `(copy-spell S :by P)`, `(choose-new-targets C)`,
@@ -554,6 +561,11 @@ the exiled card.
 | saddle | `(keyword saddle 2)` |
 | soulbond, rebound | `(keyword soulbond)`, `(keyword rebound)` |
 | unearth | `(keyword unearth {B})` |
+
+From gap round 7: `(keyword renown N)`, `(keyword replicate (cost …))`, `(keyword retrace)`; "blocks if able"
+with no attacker named is `(must-block)`; "assigns combat damage equal to its toughness" `(damage-by-toughness)`;
+"skips their untap step" `(skip-step untap)` and "can't play lands" `(cant-play-lands [PRED])`, both on players;
+`(loyalty-ability -X …)` reads X as `x`.
 
 For every other keyword: `python3 -I scripts/lang-ref.py --family prelude-keywords` (each keyword the
 prelude defines, with its shape and rule), or `hover` on its name in a card.
@@ -700,6 +712,22 @@ tokens and often hundreds of commands per card).
    - A printed keyword with a computed number ("firebending X, where X is …") is the keyword's ability written
      out (the compiler refuses the keyword).
    - Before you call a card blocked, look once more: 8 of the cards batch 9's converters set aside could be written.
+   - Every sentence has its code: two cards of gap round 7 compiled without one ("Draw a card.", "you may look
+     at"). Read the Oracle text against the code once more before reporting a share.
+   - "This combat" is never `:end-of-turn` (there may be another combat): Boros Battleshaper's `:while`.
+   - "Dealt damage this way" isn't `(dealt-damage-by this)` when the source can deal damage twice in a turn: blocked
+     (`prose/permanents-dealt-damage-this-way`).
+   - "Attack a player or planeswalker" triggers once for each of them: `:or-planeswalkers` under `one-or-more` merges a
+     player with their planeswalkers: blocked (`prose/planeswalker-attacked-trigger`).
+   - "When you lose control of this" is two triggers: `loses-control`, and `moves … :from battlefield`.
+   - "You may search …. If you do, [something else]" needs `(if (exists (can-search you)) …)` around the choice:
+     an impossible option can't be chosen (608.2d).
+   - "Whenever one or more counters are put on …" is `(one-or-more (counters-put …))`.
+   - "From your hand" in a prohibition is your hand: `(and (in-zone hand) (owned-by you))`.
+   - "A [subtype] you control" is any permanent: don't add `creature`. "Nonland" needs `(not land)` even beside a
+     list of permanent types (Dryad Arbor).
+   - `(effect (:while COND) …)`: COND is also watched while the ability is on the stack, where a `let` isn't bound
+     yet, so it must hold there.
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
      more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet

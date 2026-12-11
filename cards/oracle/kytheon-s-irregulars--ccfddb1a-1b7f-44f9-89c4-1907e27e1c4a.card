@@ -1,0 +1,12 @@
+(card "Kytheon's Irregulars"
+  (oracle-id "ccfddb1a-1b7f-44f9-89c4-1907e27e1c4a")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes human soldier)
+  (pt 4 3)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1)
+  ; {W}{W}: Tap target creature.
+  (activated (cost {W}{W})
+    (target t creature-permanent)
+    (tap t)))

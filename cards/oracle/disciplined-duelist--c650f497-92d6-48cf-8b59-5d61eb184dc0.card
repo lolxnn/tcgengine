@@ -1,0 +1,10 @@
+(card "Disciplined Duelist"
+  (oracle-id "c650f497-92d6-48cf-8b59-5d61eb184dc0")
+  (cost {G}{W}{U})
+  (types creature)
+  (subtypes human citizen)
+  (pt 2 1)
+  ; Double strike
+  (keyword double-strike)
+  ; This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1)))))

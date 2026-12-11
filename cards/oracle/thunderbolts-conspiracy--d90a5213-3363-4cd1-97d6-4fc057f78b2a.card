@@ -1,0 +1,12 @@
+(card "Thunderbolts Conspiracy"
+  (oracle-id "d90a5213-3363-4cd1-97d6-4fc057f78b2a")
+  (cost {3}{B})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; Whenever a Villain you control dies, return it to the battlefield under its owner's control with a finality counter on it. That creature is a Hero in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)
+  (triggered (dies d (and (subtype villain) (controlled-by you)))
+    (let c (new-object d))
+    (if (holds c (in-zone graveyard))
+      (move c :to battlefield :under (owner-of c) :with-counters finality 1
+        :is ((add-subtypes hero))))))

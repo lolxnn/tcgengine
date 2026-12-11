@@ -1,0 +1,10 @@
+(card "Undercity Troll"
+  (oracle-id "b7851b17-faa2-4767-9716-86997b882690")
+  (cost {1}{G})
+  (types creature)
+  (subtypes troll)
+  (pt 2 2)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1)
+  ; {2}{G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)
+  (activated (cost {2}{G}) (regenerate this)))

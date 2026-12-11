@@ -1,0 +1,10 @@
+(card "Wild Wasteland"
+  (oracle-id "4297ab35-9f16-4d9e-af77-010469ec4f59")
+  (cost {2}{R})
+  (types enchantment)
+  ; Skip your draw step.
+  (static (affect you (skip-step draw)))
+  ; At the beginning of your upkeep, exile the top two cards of your library. You may play those cards this turn.
+  (triggered (step-begins upkeep :of you)
+    (as e (exile (top-of-library you 2)))
+    (effect :end-of-turn (affect e (may-play)))))

@@ -1,0 +1,12 @@
+(card "Honored Hierarch"
+  (oracle-id "ae42fa8a-b0f6-43dc-a4c6-e2531890ca3a")
+  (cost {G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  (keyword renown 1)
+  ; As long as this creature is renowned, it has vigilance and "{T}: Add one mana of any color."
+  (static :if (holds this (designated renowned))
+    (affect this (add-ability (keyword vigilance))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G)))))))

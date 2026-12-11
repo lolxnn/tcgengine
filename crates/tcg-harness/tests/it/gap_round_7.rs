@@ -58,8 +58,24 @@ const CARDS: &str = r#"
 (card "Test Crucible" (cost {0}) (types artifact)
   (static (affect (cards-in you graveyard land) (may-play :lands))))
 
+(card "Test Returner" (cost {0}) (types creature) (pt 1 1)
+  (static :zone graveyard (affect this (may-cast :from graveyard :as own-permission)))
+  (static (replace (enters _ (is this)) :if (holds this (cast-via own-permission))
+    (modify (with-counters finality 1)))))
+(card "Test Bargain" (cost {0}) (types enchantment)
+  (static (affect you (alternative-cost creature (cost (pay-life 3)) :as life))))
+(card "Test Discount" (cost {0}) (types enchantment)
+  (static :zone battlefield (affect (cards-in you graveyard sorcery) (may-cast :from graveyard :as discount)))
+  (static (cost-reduction (and spell (controlled-by you) (cast-via discount)) 4)))
+(card "Test Costly" (cost {4}) (types sorcery) (spell (gain-life you 1)))
+
 (card "Test Walker" (cost {0}) (types planeswalker) (subtypes test) (loyalty 4)
   (loyalty-ability -X (gain-life you x)))
+(card "Test Raiser" (cost {0}) (types planeswalker) (subtypes test) (loyalty 4)
+  (loyalty-ability -X (target c (cards-in you graveyard (and creature (mana-value = x))))
+    (move c :to battlefield)))
+(card "Test Two" (cost {2}) (types creature) (pt 2 2))
+(card "Test Five" (cost {5}) (types creature) (pt 5 5))
 "#;
 
 fn view(d: &Driver) -> View {
@@ -335,6 +351,58 @@ fn retrace_can_be_granted() {
     assert_eq!((creatures(&d, "").0, graveyard(&d)), (1, vec!["Plains".to_string()]));
 }
 
+/// "You may cast this card from your graveyard. If you do, it enters with a finality counter on it": the
+/// permission is known of the permanent, also when the spell is cast for another effect's alternative cost, and
+/// not of one cast from the hand.
+/// CR: 601.3, 118.9
+#[test]
+fn a_named_permission_is_remembered() {
+    let from_graveyard = |battlefield, way| {
+        let mut d = game(battlefield, vec![], vec!["Test Returner"]);
+        let card = view(&d).players[0].graveyard[0].id;
+        d.answer(Response::Cast(card));
+        settle_with(&mut d, way);
+        (creatures(&d, "finality"), view(&d).players[0].life)
+    };
+    assert_eq!(from_graveyard(vec![], 0), ((1, 1), 20));
+    assert_eq!(from_graveyard(vec!["Test Bargain"], 1), ((1, 1), 17));
+    let mut d = game(vec![], vec!["Test Returner"], vec![]);
+    cast(&mut d, "Test Returner");
+    assert_eq!(creatures(&d, "finality"), (1, 0));
+}
+
+/// "Spells you cast this way cost {4} less": the permission is known while the cost is judged and determined.
+/// CR: 601.2f, 601.3
+#[test]
+fn a_named_permission_is_priced() {
+    let mut d = game(vec!["Test Discount"], vec!["Test Costly"], vec!["Test Costly"]);
+    let (hand, card) = (d.find(P0, "Test Costly", false), view(&d).players[0].graveyard[0].id);
+    assert!(!legal(&d).contains(&Response::Cast(hand)), "{{4}} from the hand");
+    d.answer(Response::Cast(card));
+    settle_with(&mut d, 0);
+    assert_eq!(view(&d).players[0].life, 21);
+}
+
+/// A back face's, an Adventure's and a split card's halves' names may be chosen, never both halves as one.
+/// CR: 201.4b, 201.4d, 201.4f
+#[test]
+fn names_of_other_faces_can_be_chosen() {
+    let src = r#"
+      (card "Test Left // Test Right"
+        (oracle-id "00000000-0000-0000-0000-000000000001")
+        (half "Test Left" (cost {1}) (types instant) (spell (draw you 1)))
+        (half "Test Right" (cost {1}) (types sorcery) (spell (draw you 1))))
+      (card "Test Front" (oracle-id "00000000-0000-0000-0000-000000000002") (cost {1}) (types creature) (pt 1 1)
+        (back-face "Test Back" (types land)))
+      (card "Test Giant" (oracle-id "00000000-0000-0000-0000-000000000003") (cost {1}) (types creature) (pt 1 1)
+        (adventure "Test Stomp" (cost {1}) (types instant) (subtypes adventure) (spell (draw you 1))))"#;
+    let d = scenario_with_n(compile(src).unwrap(), vec![Spec::default(), Spec::default()], Options::default());
+    let db = d.game.db();
+    let names: Vec<&str> =
+        db.nameable().map(|c| db.get(c).unwrap().name.as_str()).filter(|n| n.starts_with("Test ")).collect();
+    assert_eq!(names, ["Test Left", "Test Right", "Test Front", "Test Back", "Test Giant", "Test Stomp"]);
+}
+
 // ---------------------------------------------------------------------------------------------
 // "Blocks each combat if able" (509.1c)
 
@@ -519,6 +587,47 @@ fn loyalty_minus_x() {
         assert_eq!((v.players[0].life - 20, loyalty), (gained, left), "X = {x}");
         // 606.3: once a turn.
         assert!(!legal(&d).iter().any(|r| matches!(r, Response::Activate { .. })));
+    }
+}
+
+/// "−X: Return target creature card with mana value X": offered when some X the loyalty allows has a target,
+/// and not when none has (a card of mana value 5 for a loyalty of 4).
+/// CR: 602.2b, 601.2c, 606.4
+#[test]
+fn loyalty_minus_x_reads_x_in_its_target() {
+    let start = |card| {
+        let mut d = game(vec![], vec!["Test Raiser"], vec![card]);
+        cast(&mut d, "Test Raiser");
+        d
+    };
+    let activation = |d: &Driver| legal(d).into_iter().find(|r| matches!(r, Response::Activate { .. }));
+    assert_eq!(activation(&start("Test Five")), None);
+    let mut d = start("Test Two");
+    let act = activation(&d).expect("X = 2 has a target");
+    d.answer(act);
+    settle_with(&mut d, 2);
+    assert_eq!(creatures(&d, "").0, 1);
+    let v = view(&d);
+    assert_eq!(v.battlefield.iter().find(|o| !o.counters.is_empty()).map(|o| o.counters[0].1), Some(2));
+}
+
+/// "Lands can't enter the battlefield", and a creature spell that would enter as a copy of a land creature: it is
+/// put into its owner's graveyard. (It stayed on the stack and resolved for ever; found by the blind check.)
+/// CR: 608.3e, 614.17d
+#[test]
+fn a_permanent_spell_that_cant_enter_goes_to_the_graveyard() {
+    let src = r#"
+      (card "Test Grove" (types land creature) (pt 1 1))
+      (card "Test Ban" (cost {0}) (types enchantment) (static (forbid (enters _ land))))
+      (card "Test Copier" (cost {0}) (types creature) (pt 0 1)
+        (static (replace (enters _ (is this))
+          (as-enters (choose c (permanents creature) :by you) (effect :forever (affect this (copy-of c)))))))"#;
+    for (ban, left) in [(vec![], vec![]), (vec!["Test Ban"], vec!["Test Copier".to_string()])] {
+        let p0 = Spec { hand: vec!["Test Copier"], battlefield: ban, ..Spec::default() };
+        let p1 = Spec { battlefield: vec!["Test Grove"], ..Spec::default() };
+        let mut d = scenario_with_n(compile(src).unwrap(), vec![p0, p1, Spec::default()], Options::default());
+        cast(&mut d, "Test Copier");
+        assert_eq!(graveyard(&d), left);
     }
 }
 

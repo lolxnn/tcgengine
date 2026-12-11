@@ -1,0 +1,25 @@
+(card "Titan of Industry"
+  (oracle-id "5d8acafe-c13e-43ca-a89e-0cfd12d95662")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes elemental)
+  (pt 7 7)
+  ; Reach, trample
+  (keyword reach)
+  (keyword trample)
+  ; When this creature enters, choose two —
+  ; • Destroy target artifact or enchantment.
+  ; • Target player gains 5 life.
+  ; • Create a 4/4 green Rhino Warrior creature token.
+  ; • Put a shield counter on a creature you control.
+  (triggered (enters _ (is this))
+    (choose-one :count 2 (mode (target t (permanents (or artifact enchantment))) (destroy t))
+      (mode
+        (target p (players))
+        (gain-life p 5))
+      (mode
+        (create-tokens 1
+          (token "Rhino Warrior" (types creature) (subtypes rhino warrior) (colors green) (pt 4 4))))
+      (mode
+        (choose c (permanents (and creature (controlled-by you))) :by you)
+        (put-counters c shield 1)))))

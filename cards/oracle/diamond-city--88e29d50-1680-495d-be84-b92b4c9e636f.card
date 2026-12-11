@@ -1,0 +1,11 @@
+(card "Diamond City"
+  (oracle-id "88e29d50-1680-495d-be84-b92b4c9e636f")
+  (types land)
+  ; This land enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Move a shield counter from this land onto target creature. Activate only if two or more creatures entered the battlefield under your control this turn.
+  (activated (cost (tap)) :if (>= (this-turn (enters _ (and creature (controlled-by you)))) 2)
+    (target t creature-permanent)
+    (move-counters this t 1 :kind shield)))

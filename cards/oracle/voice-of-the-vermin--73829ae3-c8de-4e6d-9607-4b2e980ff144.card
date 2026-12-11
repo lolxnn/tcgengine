@@ -1,0 +1,12 @@
+(card "Voice of the Vermin"
+  (oracle-id "73829ae3-c8de-4e6d-9607-4b2e980ff144")
+  (cost {3}{G})
+  (types creature)
+  (subtypes human citizen)
+  (pt 2 2)
+  ; This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  (static (replace (enters _ (is this)) (modify (with-counters shield 1))))
+  ; Whenever this creature attacks, target creature you control has base power and toughness 4/4 until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (set-base-pt 4 4)))))

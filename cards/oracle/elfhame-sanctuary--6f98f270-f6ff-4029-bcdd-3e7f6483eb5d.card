@@ -1,0 +1,15 @@
+(card "Elfhame Sanctuary"
+  (oracle-id "6f98f270-f6ff-4029-bcdd-3e7f6483eb5d")
+  (cost {1}{G})
+  (types enchantment)
+  ; At the beginning of your upkeep, you may search your library for a basic land card, reveal that card, put it into your hand, then shuffle. If you do, you skip your draw step this turn.
+  (triggered (step-begins upkeep :of you)
+    ; (A player who can't search libraries can't choose to: 608.2d.)
+    (if (exists (can-search you))
+      (as m
+        (may :by you
+          (search c you library (and land (supertype basic)) 1)
+          (reveal c)
+          (move c :to hand)
+          (shuffle you)))
+      (if m (effect :end-of-turn (affect you (skip-step draw)))))))

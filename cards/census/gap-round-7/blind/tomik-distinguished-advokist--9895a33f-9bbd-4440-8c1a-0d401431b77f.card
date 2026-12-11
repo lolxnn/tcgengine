@@ -1,0 +1,15 @@
+(card "Tomik, Distinguished Advokist"
+  (oracle-id "9895a33f-9bbd-4440-8c1a-0d401431b77f")
+  (cost {W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 2 3)
+  ; Flying
+  (keyword flying)
+  ; Lands on the battlefield and land cards in graveyards can't be the targets of spells or abilities your opponents control.
+  (static
+    (affect (union (permanents land) (objects graveyard land))
+      (cant-be-targeted-by (controlled-by (opponents)))))
+  ; Your opponents can't play land cards from graveyards.
+  (static (affect (opponents) (cant-play-lands (in-zone graveyard)))))

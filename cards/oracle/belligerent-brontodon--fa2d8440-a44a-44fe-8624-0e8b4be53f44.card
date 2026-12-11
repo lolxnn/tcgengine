@@ -1,0 +1,8 @@
+(card "Belligerent Brontodon"
+  (oracle-id "fa2d8440-a44a-44fe-8624-0e8b4be53f44")
+  (cost {5}{G}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 4 6)
+  ; Each creature you control assigns combat damage equal to its toughness rather than its power.
+  (static (affect (permanents (and creature (controlled-by you))) (damage-by-toughness))))

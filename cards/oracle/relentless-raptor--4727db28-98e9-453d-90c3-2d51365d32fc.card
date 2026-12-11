@@ -1,0 +1,10 @@
+(card "Relentless Raptor"
+  (oracle-id "4727db28-98e9-453d-90c3-2d51365d32fc")
+  (cost {R}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 3)
+  ; Vigilance
+  (keyword vigilance)
+  ; This creature attacks or blocks each combat if able.
+  (static (affect this (must-attack) (must-block))))
