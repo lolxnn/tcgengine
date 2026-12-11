@@ -136,6 +136,8 @@ pub(crate) enum Frame {
     Resolve {
         object: ObjectId,
         stage: u8,
+        /// The log's length as it began to resolve: what it did "this way" comes after.
+        began: usize,
     },
     /// A program running (v0.5 §5.7.4).
     Program(Box<ProgFrame>),
@@ -329,7 +331,7 @@ impl Game {
                 self.step_mana_ability(player, source, ability, stage)
             }
             Frame::Ignore { player, source, ability, stage } => self.step_ignore(player, source, ability, stage),
-            Frame::Resolve { object, stage } => self.step_resolve(object, stage),
+            Frame::Resolve { object, stage, began } => self.step_resolve(object, stage, began),
             Frame::Program(f) => {
                 let next = self.step_program(f);
                 self.join_replaced(next)
@@ -378,7 +380,7 @@ impl Game {
                     match self.state.stack().last().copied() {
                         Some(object) => Next::Call(
                             Frame::Priority { player: self.state.active(), passes: 0, sba: true },
-                            Frame::Resolve { object, stage: 0 },
+                            Frame::Resolve { object, stage: 0, began: self.state.log().len() },
                         ),
                         None => Next::Pop,
                     }

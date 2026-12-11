@@ -3,7 +3,7 @@
 use super::*;
 
 impl Game {
-    pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8) -> Next {
+    pub(crate) fn step_resolve(&mut self, object: ObjectId, stage: u8, began: usize) -> Next {
         let Some(obj) = self.state.object(object) else { return Next::Pop };
         if obj.zone != Zone::Stack {
             return Next::Pop;
@@ -74,7 +74,7 @@ impl Game {
                 // creature spell.
                 if !legal && self.state.object(object).is_some_and(|o| o.bestowed) {
                     return Next::Call(
-                        Frame::Resolve { object, stage: 0 },
+                        Frame::Resolve { object, stage: 0, began },
                         propose(Cause::Resolve, vec![Event::Bestowed { object, on: false }]),
                     );
                 }
@@ -260,7 +260,7 @@ impl Game {
         // stage 0 once it is).
         if stage == 0 && !is_ability && self.db.resolution_recorded() {
             return Next::Call(
-                Frame::Resolve { object, stage: 2 },
+                Frame::Resolve { object, stage: 2, began },
                 propose(Cause::Resolve, vec![resolved(controller, object)]),
             );
         }
@@ -273,7 +273,7 @@ impl Game {
                 object: Some(object),
                 with: None,
             };
-            return Next::Call(Frame::Resolve { object, stage: 2 }, propose(Cause::Resolve, vec![e]));
+            return Next::Call(Frame::Resolve { object, stage: 2, began }, propose(Cause::Resolve, vec![e]));
         }
         let mut pf = match &data.program {
             Some(p) => ProgFrame::rule(crate::interp::Prog::Rule(p.clone()), ctx, env),
@@ -291,7 +291,7 @@ impl Game {
             crate::frames::whiles(&body, &mut conds);
             pf.while_regained = conds.iter().all(|c| self.eval(ctx, &pf.env, c).truthy());
         }
-        Next::Call(Frame::Resolve { object, stage: 1 }, Frame::Program(Box::new(pf)))
+        Next::Call(Frame::Resolve { object, stage: 1, began }, Frame::Program(Box::new(pf)))
     }
 }
 

@@ -443,6 +443,7 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
         //: A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, which gives its abilities,
         //: or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's
         //: parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`.
+        //: Each is a constant: a computed one ("firebending X, where X is …") is refused, so write the ability out.
         "keyword" => {
             let k = atom(
                 rest.first().ok_or_else(|| Error { message: "(keyword NAME)".into(), span: f.span() })?,
@@ -457,7 +458,18 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
             }
             let mut args = Vec::new();
             for (a, t) in rest[1..].iter().zip(want) {
-                args.push(keyword_arg(a, t, cx)?);
+                let e = keyword_arg(a, t, cx)?;
+                // The kernel reads a printed keyword's arguments as constants: a computed one would be
+                // nothing (a firebending that adds no mana).
+                if !matches!(e, Expr::Int(_) | Expr::Mana(_) | Expr::PredLit(_) | Expr::CostLit(_)) {
+                    return err(
+                        a,
+                        format!(
+                            "a printed keyword's argument is a constant: write out what `{k}` means instead (702.1)"
+                        ),
+                    );
+                }
+                args.push(e);
             }
             Ability::Keyword(k.to_string(), args)
         }

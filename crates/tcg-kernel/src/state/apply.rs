@@ -4,6 +4,15 @@
 use super::*;
 use crate::invariants::{Batch, Why};
 
+/// A card's move as `to` sees it: everyone else sees a move without the card.
+fn without_card(event: &Event, to: PlayerSet) -> Visibility {
+    let mut redacted = event.clone();
+    if let Event::Move { card, .. } | Event::LeftGame { card, .. } = &mut redacted {
+        *card = None;
+    }
+    Visibility::Private { to, redacted: alloc::boxed::Box::new(redacted) }
+}
+
 impl State {
     /// Counts a batch against `max_batches_per_turn`. Returns the limit if it is reached.
     pub fn count_batch(&mut self) -> Option<Limit> {
@@ -30,8 +39,8 @@ impl State {
     /// of a move), appends it to the log, and returns `Err(limit)` if a limit was reached.
     pub fn apply(&mut self, db: &CardDb, mut env: EventEnv) -> Result<(), Limit> {
         let mut visibility = Visibility::Public;
-        // Owner of a card that moved between hidden zones: only they see which card it was.
-        let mut hidden_move: Option<PlayerId> = None;
+        // Who sees which card moved, when not everyone does (its owner, between hidden zones).
+        let mut hidden_move: Option<PlayerSet> = None;
         let max = self.limits.max_magnitude;
         // 122.6: an event that names an object moved earlier in its own batch acts on what it
         // became (the move's companions: counters, attachment, face, Room door, attack).
@@ -83,6 +92,8 @@ impl State {
                     && self.stack_data(*object).is_some_and(|d| d.adventure))
                 .then_some(o.controller);
                 let gone_from_exile = *from == Zone::Exile;
+                // 406.3: what was face down in exile and goes to a hidden zone was never shown.
+                let unseen = (gone_from_exile && o.face_down && !to.is_public()).then_some(o.known_to);
                 // 903.8: a commander cast from the command zone: its tax, and one more cast.
                 let commander_cast = (*from == Zone::Command && *to == Zone::Stack && env.cause == Cause::Cast)
                     .then_some(o.instance)
@@ -184,7 +195,11 @@ impl State {
                 // known only to whom it was; the others see the move without the card.
                 let down = self.core.objects.get(moved.0).is_some_and(|o| o.face_down);
                 if (!from.is_public() && !to.is_public()) || down {
-                    hidden_move = Some(owner);
+                    hidden_move = Some(PlayerSet::only(owner));
+                } else if let Some(knew) = unseen {
+                    // In a hand, its owner sees it.
+                    let sees = if *to == Zone::Hand { PlayerSet::only(owner) } else { PlayerSet::EMPTY };
+                    hidden_move = Some(PlayerSet(knew.0 | sees.0));
                 }
             }
             Event::Mulligan { player, count } => self.core.players[player.0 as usize].mulligans = *count,
@@ -593,6 +608,15 @@ impl State {
                     let i = self.core.rng.below(pool.len() as u64) as usize;
                     chosen.push(pool.remove(i));
                 }
+                // 701.24a, 406.3: an order or a choice among hidden cards is no one's to see (a random
+                // discard shows its card as it is discarded).
+                let hidden =
+                    |o: &ObjectId| self.core.objects.get(o.0).is_some_and(|x| !x.zone.is_public() || x.face_down);
+                if among.iter().any(hidden) {
+                    let redacted = Event::RandomObjects { among: among.clone(), count: *count, chosen: Vec::new() };
+                    visibility =
+                        Visibility::Private { to: PlayerSet::EMPTY, redacted: alloc::boxed::Box::new(redacted) };
+                }
             }
             Event::RandomPlayer { among, chosen } => {
                 if !among.is_empty() {
@@ -673,6 +697,17 @@ impl State {
                     if turned {
                         let ts = self.timestamp();
                         self.object_mut(id).timestamp = ts;
+                    }
+                    // 406.3: exiled face down from a hidden zone: the move that brought it there, earlier
+                    // in this batch, shows the card only to those who may know it.
+                    if *down && self.object_mut(id).zone == Zone::Exile {
+                        let batch = env.batch;
+                        let (known, moved) = (*known, id);
+                        if let Some(e) = self.log.iter_mut().rev().take_while(|e| e.env.batch == batch).find(
+                            |e| matches!(&e.env.event, Event::Move { new: Some(n), from, .. } if *n == moved && !from.is_public()),
+                        ) {
+                            e.visibility = without_card(&e.env.event, known);
+                        }
                     }
                 }
             }
@@ -1200,16 +1235,12 @@ impl State {
                     self.core.left_game += 1;
                 }
                 if !from.is_public() {
-                    hidden_move = Some(owner);
+                    hidden_move = Some(PlayerSet::only(owner));
                 }
             }
         }
-        if let Some(owner) = hidden_move {
-            let mut redacted = env.event.clone();
-            if let Event::Move { card, .. } | Event::LeftGame { card, .. } = &mut redacted {
-                *card = None;
-            }
-            visibility = Visibility::Private { to: PlayerSet::only(owner), redacted: alloc::boxed::Box::new(redacted) };
+        if let Some(to) = hidden_move {
+            visibility = without_card(&env.event, to);
         }
         self.log.push(LogEntry { env, visibility, undone: false });
         Ok(())

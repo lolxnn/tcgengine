@@ -100,7 +100,7 @@
           :by you
           :up-to (count (permanents (and kind other (controlled-by you)))))
         (as gone (sacrifice ds))
-        (for-each o ds (if (exists (new-object o)) (remember o)))
+        (for-each o ds (if (not (holds o any)) (remember o)))
         (enter-with-counters +1/+1 (* n (count gone)))))))
 
 ; 702.82b: what a permanent devoured: sacrificed as a result of its devour ability as it entered. Each
@@ -393,7 +393,7 @@
 
 ; 701.17a Mill: a player puts that many cards from the top of their library into their graveyard.
 ; Each card milled is the keyword action `mill` of that player, the card where it went (701.17c), all
-; at once: "whenever a player mills a nonland card" is (performs x nonland :action mill), "whenever
+; at once: "whenever a player mills a nonland card" is (performs x (not land) :action mill), "whenever
 ; one or more cards are milled" (one-or-more (performs x any :action mill)).
 (defverb mill (p n)
   (together
@@ -720,6 +720,8 @@
 ; 701.47a Amass [subtype] N: if you don't control an Army creature, create a 0/0 black [subtype]
 ; Army creature token; choose an Army creature you control, put N +1/+1 counters on it, and it
 ; becomes a [subtype] in addition to its other types. (amass you orc 2)
+; (111.4 names the token "Orc Army Token"; ours is "Army" whatever the subtype: nothing reads the difference
+; unless a Zombie Army and an Orc Army are compared by name.)
 (defverb amass (p kind n)
   (if (= (count (permanents (and creature (subtype army) (controlled-by p)))) 0)
     (create-tokens 1 (token "Army" (types creature) (subtypes kind army) (colors black) (pt 0 0))

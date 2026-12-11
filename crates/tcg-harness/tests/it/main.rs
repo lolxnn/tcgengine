@@ -47,6 +47,7 @@ mod m12;
 mod m1_constructs;
 mod normal_form;
 mod properties;
+mod review_fixes;
 mod scenarios;
 mod step1d;
 mod step6_invariants;

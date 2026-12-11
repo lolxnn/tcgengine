@@ -700,7 +700,17 @@ impl Game {
                 if let Some(m) = cost.mana.as_mut()
                     && m.x > 0
                 {
-                    m.generic += m.x * self.state.stack_data(object).map_or(0, |d| d.x);
+                    let x = m.x * self.state.stack_data(object).map_or(0, |d| d.x);
+                    // 602.2b, 601.2f: "spend only black mana on X", as a spell's (`total_from`).
+                    let color =
+                        c.ability.and_then(|i| match self.db.def(c.key.card).abilities[i as usize].unhidden() {
+                            Ability::Activated { program, .. } => program.header.x_color,
+                            _ => None,
+                        });
+                    match color {
+                        Some(k) => m.colored[usize::from(k)] += x,
+                        None => m.generic += x,
+                    }
                     m.x = 0;
                 }
                 let extra: u32 = cost
@@ -810,7 +820,7 @@ impl Game {
                     && matches!(self.db.def(c.key.card).abilities.get(usize::from(i)).map(Ability::unhidden),
                         Some(Ability::Activated { opts, .. }) if opts.special)
                 {
-                    return Next::Then(Frame::Resolve { object, stage: 0 });
+                    return Next::Then(Frame::Resolve { object, stage: 0, began: self.state.log().len() });
                 }
                 let e = if c.ability.is_some() {
                     Event::Activated { ability: object }

@@ -1565,7 +1565,11 @@ fn run_logged(
                         .map(|(r, _, _)| r.clone()),
                 };
                 // An owed color no land type makes: a printed ability that adds it (a painland's).
-                let printed = |c: u8| {
+                // Without a spending restriction first (106.6): the restricted ones may not pay this.
+                let free = |p: &tcg_ir::Program| {
+                    !p.body.iter().any(|s| matches!(s, tcg_ir::Stmt::Verb(tcg_ir::Verb::AddMana { only: Some(_), .. })))
+                };
+                let printed_as = |c: u8, unrestricted: bool| {
                     legal.iter().find(|r| match r {
                         Response::ActivateMana {
                             ability: tcg_kernel::ManaAbility::Printed { card, ability }, ..
@@ -1573,10 +1577,12 @@ fn run_logged(
                             db.get(*card).and_then(|d| d.abilities.get(*ability as usize)).map(|a| a.unhidden()),
                             Some(tcg_ir::Ability::Activated { program, .. })
                                 if mana_specs(program).iter().any(|m| spec_mask(m) & (1 << c) != 0)
+                                    && (!unrestricted || free(program))
                         ),
                         _ => false,
                     })
                 };
+                let printed = |c: u8| printed_as(c, true).or_else(|| printed_as(c, false));
                 let pick = pick.or_else(|| need.and_then(printed).cloned());
                 match pick.or_else(|| legal.iter().find(|r| matches!(r, Response::ActivateMana { .. })).cloned()) {
                     Some(r) if have < owed => r,
@@ -1893,8 +1899,9 @@ fn run_logged(
                     first()
                 }
             }
-            // XMage answers multikicker yes for each time, then no.
-            DecisionKind::ChooseNumber { reason: Reason::Kicker, max, .. }
+            // XMage answers multikicker, and an optional cost paid any number of times (squad), yes for
+            // each time, then no.
+            DecisionKind::ChooseNumber { reason: Reason::Kicker | Reason::OptionalCost(_), max, .. }
                 if *max > 1 && matches!(choices[pl.0 as usize].front(), Some(Choice::Yes | Choice::No)) =>
             {
                 let queue = &mut choices[pl.0 as usize];

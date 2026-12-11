@@ -7,6 +7,16 @@ use super::*;
 /// (`fix_cost` leaves it, `cast_modes` fills it in for each half). Never in a compiled cost.
 const HALF_COST: CostPart = CostPart::Mana(tcg_ir::Expr::This);
 
+/// Puts `own`, the mana cost of what the card is cast as, where the cost says "its mana cost".
+fn own_cost(cost: &mut Cost, own: &ManaCost) {
+    if cost.parts.contains(&HALF_COST) {
+        cost.parts.retain(|p| *p != HALF_COST);
+        let mut total = cost.mana.unwrap_or_default();
+        total.add(own);
+        cost.mana = Some(total);
+    }
+}
+
 impl Game {
     /// The card's spell program and its index, if it has one.
     pub(crate) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
@@ -87,7 +97,7 @@ impl Game {
         let st = &self.state;
         let Some(c) = self.chars(o) else { return Err(Unplayable::Unsupported) };
         if c.is(CardType::Land) {
-            return Err(Unplayable::Land);
+            return self.land_face_down_check(p, o);
         }
         if self.db.support(st.object(o).expect("card").card).is_some_and(|s| s.is_err()) {
             return Err(Unplayable::Unsupported);
@@ -107,6 +117,41 @@ impl Game {
             }
         }
         r
+    }
+
+    /// 305.9, 702.37c, 702.168b: a land card is never cast as itself, but with morph or disguise it may be cast
+    /// face down: that is judged by the 2/2 creature card it becomes (708.4), not by the land.
+    fn land_face_down_check(&self, p: PlayerId, o: ObjectId) -> Result<(), Unplayable> {
+        let st = &self.state;
+        let x = st.object(o).expect("card");
+        let Some((_, _, down_as)) = self.morph(x.card).filter(|_| !x.face_down) else {
+            return Err(Unplayable::Land);
+        };
+        let mods = self.legal_mods_env(Subject::Player(p));
+        self.probe_down.set(Some(down_as));
+        let (flash, cant) = self.judged_as(p, o, CastFace::Front, || {
+            let any = |ok: &dyn Fn(&Mod, Ctx, &[Value]) -> bool| mods.iter().any(|(m, ctx, env)| ok(m, *ctx, env));
+            (
+                any(&|m, ctx, env| matches!(m, Mod::FlashFor(pred) if self.matches(ctx, env, o, pred))),
+                any(&|m, ctx, env| self.cast_forbidden(p, m, ctx, env, o)),
+            )
+        });
+        self.probe_down.set(None);
+        if !flash {
+            if p != st.active() || !st.step().is_some_and(crate::state::Step::is_main) {
+                return Err(Unplayable::SorceryTiming);
+            }
+            if !st.stack().is_empty() {
+                return Err(Unplayable::StackNotEmpty);
+            }
+        }
+        if cant {
+            return Err(Unplayable::CantCast);
+        }
+        if self.payable_modes(p, o, None).is_empty() {
+            return Err(Unplayable::CantPay);
+        }
+        Ok(())
     }
 
     /// 601.2a, 702.62c: whether `p` could begin to cast `o` now, by putting it onto the stack:
@@ -210,7 +255,7 @@ impl Game {
         let is = |t: CardType| c.as_ref().map_or(d.has_type(t), |c| c.is(t));
         // 305.9: a land is never cast, nor a card exiled face down that is one (no characteristics).
         if is(CardType::Land) {
-            return Err(Unplayable::Land);
+            return if way == CastFace::Front { self.land_face_down_check(p, o) } else { Err(Unplayable::Land) };
         }
         let has_flash = c.as_ref().map_or_else(
             || d.abilities.iter().any(|a| matches!(a, Ability::Keyword(k, _) if k == "flash")),
@@ -894,6 +939,10 @@ impl Game {
                 None => out.extend(normal(perm.exile)),
             }
         }
+        // 305.9: a land card is cast only face down (702.37c).
+        if self.db.def(obj.card).has_type(CardType::Land) {
+            out.retain(|m| m.face_down || m.face != CastFace::Front);
+        }
         // 709.3: a split card is cast as one of its halves, never whole: each way becomes one way
         // per half (for the half's mana cost, unless the way has a cost of its own).
         if let Some((l, r)) = self.db.halves_of(obj.card) {
@@ -905,14 +954,31 @@ impl Game {
                         let own = self.db.def(half).mana_cost.unwrap_or_default();
                         let mut alt = m.alt.clone().unwrap_or(Cost { mana: Some(own), parts: Vec::new() });
                         // 709.3a: a cost that is "its mana cost" is the half's.
-                        if alt.parts.contains(&HALF_COST) {
-                            alt.parts.retain(|p| *p != HALF_COST);
-                            let mut total = alt.mana.unwrap_or_default();
-                            total.add(&own);
-                            alt.mana = Some(total);
-                        }
+                        own_cost(&mut alt, &own);
                         CastMode { alt: Some(alt), face: CastFace::Half(h), ..m.clone() }
                     })
+                })
+                .collect();
+        } else if out.iter().any(|m| m.alt.as_ref().is_some_and(|a| a.parts.contains(&HALF_COST))) {
+            // The same of an adventurer or a prototype card: cast as any of its faces under the permission
+            // that sets the cost, for that face's mana cost.
+            let front = self.db.def(obj.card).mana_cost.unwrap_or_default();
+            out = out
+                .into_iter()
+                .flat_map(|m| {
+                    let given = m.alt.as_ref().is_some_and(|a| a.parts.contains(&HALF_COST));
+                    let others = [&adventure, &proto].into_iter().flatten().filter(|_| given && m.coupled);
+                    let faces = core::iter::once((m.face, front))
+                        .chain(others.filter_map(|w| Some((w.face, w.alt.as_ref()?.mana?))));
+                    faces
+                        .map(|(face, own)| {
+                            let mut way = CastMode { face, ..m.clone() };
+                            if let Some(alt) = way.alt.as_mut() {
+                                own_cost(alt, &own);
+                            }
+                            way
+                        })
+                        .collect::<Vec<_>>()
                 })
                 .collect();
         }
@@ -1091,6 +1157,15 @@ impl Game {
         out
     }
 
+    /// A split, adventurer or prototype card: its mana cost depends on what it's cast as (709.3a, 716.3, 719.3).
+    fn has_several_costs(&self, o: ObjectId) -> bool {
+        self.state.object(o).is_some_and(|x| {
+            self.db.halves_of(x.card).is_some()
+                || self.db.adventure_of(x.card).is_some()
+                || self.db.prototype_of(x.card).is_some()
+        })
+    }
+
     /// A cost with its mana-valued parts fixed (a keyword's cost parameter, 601.2f).
     pub(super) fn fix_cost(&self, ctx: Ctx, env: &[Value], mut c: Cost) -> Cost {
         // A whole cost given by a keyword's cost parameter (escape): that cost, fixed now while
@@ -1111,6 +1186,14 @@ impl Game {
         let mut of_half = false;
         c.parts.retain(|part| match part {
             CostPart::Mana(e) => {
+                // "Its mana cost" inside a keyword's whole cost (a granted escape), of a card with more than
+                // one: the cost of what it's cast as.
+                if matches!(e, tcg_ir::Expr::ManaCostOf(x) if **x == tcg_ir::Expr::It)
+                    && self.has_several_costs(ctx.it.unwrap_or(ctx.this))
+                {
+                    (of_half, any) = (true, true);
+                    return false;
+                }
                 match self.eval(ctx, env, e) {
                     Value::Mana(v) => m.add(&v),
                     // 709.3a: a split card's, of the half being cast (`half_cost`; filled in by

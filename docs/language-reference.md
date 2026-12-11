@@ -204,7 +204,7 @@ What an Aura spell can target and what the Aura can be attached to (702.5a, 303.
 
 `(keyword KEYWORD ARG…)`
 
-A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, which gives its abilities, or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`.
+A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, which gives its abilities, or a keyword the kernel reads itself (first strike, trample, haste, …). ARG… are the keyword's parameters, as many and of the types its definition states: `(keyword flying)`, `(keyword ward {2})`. Each is a constant: a computed one ("firebending X, where X is …") is refused, so write the ability out.
 
 ### `loyalty-ability`
 
@@ -2698,7 +2698,7 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 `(amass P KIND N)`
 
-701.47a Amass [subtype] N: if you don't control an Army creature, create a 0/0 black [subtype] Army creature token; choose an Army creature you control, put N +1/+1 counters on it, and it becomes a [subtype] in addition to its other types. (amass you orc 2)
+701.47a Amass [subtype] N: if you don't control an Army creature, create a 0/0 black [subtype] Army creature token; choose an Army creature you control, put N +1/+1 counters on it, and it becomes a [subtype] in addition to its other types. (amass you orc 2) (111.4 names the token "Orc Army Token"; ours is "Army" whatever the subtype: nothing reads the difference unless a Zombie Army and an Orc Army are compared by name.)
 
 ### `ascend`
 
@@ -2854,7 +2854,7 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 
 `(mill P N)`
 
-701.17a Mill: a player puts that many cards from the top of their library into their graveyard. Each card milled is the keyword action `mill` of that player, the card where it went (701.17c), all at once: "whenever a player mills a nonland card" is (performs x nonland :action mill), "whenever one or more cards are milled" (one-or-more (performs x any :action mill)).
+701.17a Mill: a player puts that many cards from the top of their library into their graveyard. Each card milled is the keyword action `mill` of that player, the card where it went (701.17c), all at once: "whenever a player mills a nonland card" is (performs x (not land) :action mill), "whenever one or more cards are milled" (one-or-more (performs x any :action mill)).
 
 ### `mobilize`
 

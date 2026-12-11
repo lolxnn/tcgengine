@@ -440,9 +440,11 @@ impl Game {
             Expr::ExcessDamage(x) => {
                 let t = ev(x).objects().first().copied();
                 // 120.10: the excess of the most recent damage dealt to it; a damage event with none
-                // (no `ExcessDamage` result follows it) is 0, not an earlier one's.
+                // (no `ExcessDamage` result follows it) is 0, not an earlier one's; "dealt this way" is
+                // what the resolving spell or ability dealt, nothing if it dealt it no damage.
+                let from = self.dealt_this_way_from();
                 let n = t.and_then(|t| {
-                    self.state.log().iter().rev().filter(|e| !e.undone).find_map(|e| match e.env.event {
+                    self.state.log()[from..].iter().rev().filter(|e| !e.undone).find_map(|e| match e.env.event {
                         Event::ExcessDamage { object, amount } if object == t => Some(amount),
                         Event::Damage { to: crate::event::DamageTarget::Object(o), .. } if o == t => Some(0),
                         _ => None,
@@ -837,6 +839,10 @@ impl Game {
         if w.subtypes.iter().any(|s| s == "equipment") && !t.is(tcg_ir::CardType::Creature) {
             return false;
         }
+        // 301.5c, 303.4d: what is also a creature can't be attached (an Equipment with reconfigure can).
+        if w.is(tcg_ir::CardType::Creature) && !w.has("reconfigure") {
+            return false;
+        }
         if let Some(card) = self.state.object(what).map(|_| self.face_card(what))
             && let Some(pred) = self.db.def(card).abilities.iter().find_map(|a| match a {
                 tcg_ir::Ability::Enchant(p) => Some(p),
@@ -888,6 +894,27 @@ impl Game {
             _ => None,
         })?;
         self.state.stack_data(spell).map(|d| d.x).or_else(|| self.state.lki(spell)?.spell.as_ref().map(|s| s.1.x))
+    }
+
+    /// 120.10: where in the log the damage dealt "this way" starts: where the resolving spell or
+    /// ability began to. 0 (all of it) for a triggered ability on damage, which reads the damage it
+    /// triggered on, and outside a resolution (a trigger's condition).
+    fn dealt_this_way_from(&self) -> usize {
+        let resolving = self.frames.iter().rev().find_map(|f| match f {
+            crate::frames::Frame::Resolve { object, began, .. } => Some((*object, *began)),
+            _ => None,
+        });
+        let Some((object, began)) = resolving else { return 0 };
+        let on_damage = self.state.stack_data(object).is_some_and(|d| {
+            d.program.is_none()
+                && d.ability.is_some_and(|(_, i)| {
+                    self.state.object(object).is_some_and(|o| {
+                        matches!(self.db.def(o.card).abilities.get(usize::from(i)).map(|a| a.unhidden()),
+                            Some(tcg_ir::Ability::Triggered { pattern, .. }) if pattern.kind == tcg_ir::EventKind::Damage)
+                    })
+                })
+        });
+        if on_damage { 0 } else { began }
     }
 
     /// 608.2: how many times the ability of `this` now resolving has resolved this turn, this
@@ -1092,9 +1119,9 @@ impl Game {
             // 201.2: the names as they are now (a copy has the copied name, 707.2), or as the
             // object last existed; an object with no name (face down, 708.2) shares none.
             Pred::SameNameAs(x) => ev(x).objects().iter().any(|&o| {
-                let name = self.chars(o).map(|x| x.name).or_else(|| self.state.lki(o).map(|l| l.chars.name.clone()));
+                // (Through `cv`, as the layer pass sees it, 611.3: in a static ability's set.)
                 // 201.2a: at least one name in common.
-                name.is_some_and(|n| names_of(&n).any(|a| names_of(&c.name).any(|b| a == b)))
+                last(o).is_some_and(|x| names_of(&x.name).any(|a| names_of(&c.name).any(|b| a == b)))
             }),
             Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
             Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
