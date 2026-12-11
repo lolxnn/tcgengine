@@ -1,0 +1,8 @@
+name: Dread Slaver
+oracle_id: 8110f092-41b0-4e53-a7d7-f7e3cbc4a52a
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Creature — Zombie Horror
+power/toughness: 3/5
+oracle_text:
+  Whenever a creature dealt damage by this creature this turn dies, return it to the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.

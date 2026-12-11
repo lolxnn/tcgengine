@@ -1,0 +1,7 @@
+name: Rise from the Grave
+oracle_id: 4e769107-0f32-4181-9e57-ffebc2228d3a
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): A later effect that changes the affected creature’s colors will overwrite that part of Rise from the Grave’s effect; the creature will be only the new color. The same is true about an effect that changes the affected creature’s types or subtypes.
+- 2018-07-13 (wotc): If the creature is normally colorless, it will simply become black. It can’t be both black and colorless.
+- 2018-07-13 (wotc): Rise from the Grave doesn’t overwrite any previous colors or types. Rather, it adds another color and another subtype.

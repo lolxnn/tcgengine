@@ -1,0 +1,7 @@
+name: Terror of Towashi
+oracle_id: c4b6dd8f-cdef-413a-a820-ec47e168b3bd
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If the creature stops being a creature after the ability has resolved, it will also stop being a Phyrexian until it becomes a creature again, if applicable.
+- 2023-04-14 (wotc): Terror of Towashi’s triggered ability triggers and goes on the stack without a target. If you pay {3}{B}, the second “reflexive” triggered ability will trigger. You’ll choose the target creature card for that second ability at that time.
+- 2023-04-14 (wotc): The effect making the creature a Phyrexian doesn’t have a duration. It lasts until the creature leaves the battlefield.

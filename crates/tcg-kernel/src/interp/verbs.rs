@@ -4,6 +4,32 @@
 use super::*;
 
 impl Game {
+    /// 614.12, 708.3: an object to be put onto the battlefield face down is turned face down before its
+    /// move (`enter`) is proposed, so the replacements of how it enters see what will enter, not the
+    /// card (audit S2). 701.40f, 701.58: if the face-down object can't enter (a 2/2 creature card in a
+    /// library: Grafdigger's Cage's ruling), it stays where it was, face up as it was: false.
+    fn turn_down_to_enter(
+        &mut self,
+        enter: &Event,
+        object: ObjectId,
+        known: crate::ids::PlayerSet,
+        how: crate::state::FaceDown,
+    ) -> bool {
+        let Some((before, down, was)) = self.state.object(object).map(|o| (o.known_to, o.face_down, o.down_as)) else {
+            return false;
+        };
+        let batch = self.state.new_batch();
+        let env = self.state.envelope(batch, Cause::Effect, Event::TurnFace { object, down: true, known, how });
+        let _ = self.state.apply(&self.db, env);
+        if !self.forbidden(enter, Cause::Effect) {
+            return true;
+        }
+        let back = Event::TurnFace { object, down, known: before, how: was };
+        let env = self.state.envelope(batch, Cause::Effect, back);
+        let _ = self.state.apply(&self.db, env);
+        false
+    }
+
     /// Build a verb's events; collect them inside `together`, else propose them now.
     pub(super) fn verb(&mut self, f: &mut Box<ProgFrame>, v: &Verb, capture: Option<u16>) -> Option<Next> {
         let (ctx, env) = (f.ctx, f.env.clone());
@@ -85,6 +111,8 @@ impl Game {
                 with_counters,
                 face_down,
                 order,
+                is,
+                down_as,
             } => {
                 let to = zone_of(*to);
                 let under = under.as_ref().and_then(|u| player(self, u));
@@ -149,6 +177,32 @@ impl Game {
                             .map(|o| mv(o, Zone::Graveyard, Place::Top, false, None)),
                     );
                 }
+                // 708.3: turned face down before they enter. Its controller may look at it (708.5), and
+                // who knew the card still does.
+                if *face_down && to == Zone::Battlefield {
+                    let how = crate::state::FaceDown::Put(down_as.as_deref().and_then(|d| self.db.token_id(d)));
+                    objs.retain(|&o| {
+                        let Some(x) = self.state.object(o) else { return false };
+                        let by = under.unwrap_or(x.owner);
+                        let known = crate::ids::PlayerSet(x.known_to.0 | crate::ids::PlayerSet::only(by).0);
+                        self.turn_down_to_enter(&mv(o, to, *place, *tapped, under), o, known, how)
+                    });
+                }
+                // 611.2e: what the effect says the permanent is or has begins as it enters. Recorded
+                // before the move is proposed, as what replaces how it enters judges the permanent it
+                // will be (614.12); it follows the object, and ends if that doesn't enter.
+                if !is.is_empty() && to == Zone::Battlefield {
+                    for &o in &objs {
+                        let begin =
+                            self.effect_event(f, &tcg_ir::Duration::Forever, is, vec![vec![o]; is.len()], Some(o));
+                        let batch = self.state.new_batch();
+                        let begin = self.state.envelope(batch, Cause::Effect, begin);
+                        if let Err(limit) = self.state.apply(&self.db, begin) {
+                            self.state.end_on_limit(limit);
+                            return None;
+                        }
+                    }
+                }
                 // 614.12: marked before the move is proposed, so the replacements of how it
                 // enters see the back face (audit S2).
                 if *transformed && to == Zone::Battlefield {
@@ -191,7 +245,7 @@ impl Game {
                         None => Vec::new(),
                     };
                 // 406.3: face down in the same batch, known to those who knew it.
-                let downs: Vec<Event> = if *face_down {
+                let downs: Vec<Event> = if *face_down && to != Zone::Battlefield {
                     objs.iter()
                         .map(|&o| {
                             let known = self.state.object(o).map_or(crate::ids::PlayerSet::EMPTY, |x| x.known_to);
@@ -443,14 +497,6 @@ impl Game {
                     if on(self, object, Zone::Battlefield) {
                         continue;
                     }
-                    // 614.12, 708.2: turned face down before its move is proposed, so the
-                    // replacements of how it enters see the 2/2 with no text that will enter, not
-                    // the card (audit S2; as the modal double-faced land path does).
-                    let before = self.state.object(object).map_or(crate::ids::PlayerSet::EMPTY, |o| o.known_to);
-                    let batch = self.state.new_batch();
-                    let env =
-                        self.state.envelope(batch, Cause::Effect, Event::TurnFace { object, down: true, known, how });
-                    let _ = self.state.apply(&self.db, env);
                     let enter = Event::Move {
                         object,
                         card: None,
@@ -461,16 +507,9 @@ impl Game {
                         controller: Some(ctx.you),
                         new: None,
                     };
-                    // 701.40f, 701.58: if the face-down object can't enter (a 2/2 creature card in a
-                    // library: Grafdigger's Cage's ruling), the card isn't manifested: it stays where
-                    // it was, face up as it was.
-                    if self.forbidden(&enter, Cause::Effect) {
-                        let up = Event::TurnFace { object, down: false, known: before, how };
-                        let env = self.state.envelope(batch, Cause::Effect, up);
-                        let _ = self.state.apply(&self.db, env);
-                        continue;
+                    if self.turn_down_to_enter(&enter, object, known, how) {
+                        e.push(enter);
                     }
-                    e.push(enter);
                 }
                 (Cause::Effect, e, Capture::Moved)
             }

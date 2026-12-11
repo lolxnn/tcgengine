@@ -192,6 +192,9 @@ pub enum FaceDown {
     Manifested,
     /// 701.58a cloaked: a 2/2 with ward {2}; turned face up as a manifested permanent is.
     Cloaked,
+    /// 708.2: put onto the battlefield face down by an effect; the definition has the characteristics
+    /// the effect lists, if it lists any (else a 2/2 creature, 708.2a).
+    Put(Option<CardId>),
 }
 
 impl FaceDown {
@@ -202,6 +205,21 @@ impl FaceDown {
     /// 701.40b, 701.58b: it may be turned face up for its mana cost (a creature card).
     pub fn by_mana_cost(self) -> bool {
         matches!(self, FaceDown::Manifested | FaceDown::Cloaked)
+    }
+    /// 708.3, 701.40a, 701.58a: turned face down to be put onto the battlefield: it has its face-down
+    /// characteristics already in the zone it leaves.
+    pub fn entering(self) -> bool {
+        self.by_mana_cost() || matches!(self, FaceDown::Put(_))
+    }
+    /// A number per kind, for the state's encoding.
+    pub(crate) fn code(self) -> u8 {
+        match self {
+            FaceDown::Plain => 0,
+            FaceDown::Ward => 1,
+            FaceDown::Manifested => 2,
+            FaceDown::Cloaked => 3,
+            FaceDown::Put(_) => 4,
+        }
     }
 }
 

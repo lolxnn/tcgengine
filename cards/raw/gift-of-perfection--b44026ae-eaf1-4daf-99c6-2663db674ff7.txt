@@ -1,0 +1,8 @@
+name: Gift of Perfection
+oracle_id: b44026ae-eaf1-4daf-99c6-2663db674ff7
+layout: normal
+mana_cost: {4}{U}
+type_line: Sorcery
+oracle_text:
+  Each opponent reveals cards from the top of their library until they reveal a creature card. Assimilate one of the creature cards revealed this way. Then each opponent puts the other cards they revealed this way on the bottom of their library in a random order. (To assimilate a card, put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+keywords: Assimilate

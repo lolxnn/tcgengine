@@ -1,0 +1,7 @@
+name: Rise from the Grave
+oracle_id: 4e769107-0f32-4181-9e57-ffebc2228d3a
+layout: normal
+mana_cost: {4}{B}
+type_line: Sorcery
+oracle_text:
+  Put target creature card from a graveyard onto the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.

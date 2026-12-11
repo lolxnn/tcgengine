@@ -1,0 +1,5 @@
+name: The War in Heaven
+oracle_id: 5924cbb0-19b5-449c-a7c5-722e744a54f8
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If a card in your graveyard has an {X} in its cost, X is zero.

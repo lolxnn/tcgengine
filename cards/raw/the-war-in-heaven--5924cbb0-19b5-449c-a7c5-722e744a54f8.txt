@@ -1,0 +1,11 @@
+name: The War in Heaven
+oracle_id: 5924cbb0-19b5-449c-a7c5-722e744a54f8
+layout: saga
+mana_cost: {3}{B}{B}{B}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  I — You draw three cards and you lose 3 life.
+  II — Mill three cards.
+  III — Choose up to three target creature cards with total mana value 8 or less in your graveyard. Return each of them to the battlefield with a necrodermis counter on it. They're artifacts in addition to their other types.
+keywords: Mill

@@ -1,0 +1,9 @@
+name: Tom, Bert, and William
+oracle_id: 0ea58cfe-b37c-49a6-a3be-7e60065b8238
+layout: normal
+mana_cost: {3}{B}{G}
+type_line: Legendary Creature — Troll
+power/toughness: 5/5
+oracle_text:
+  {1}, Sacrifice another creature: Draw cards equal to the sacrificed creature's power, then discard a card.
+  When Tom, Bert, and William die, if they were a creature, return them to the battlefield. They're an artifact. (They're no longer a creature.)

@@ -8,5 +8,6 @@
   (activated (cost {1} (tap) (discard _ (cards-in you hand))) (put-counters this study 1))
   ; {T}, Remove three study counters from Grimoire of the Dead and sacrifice it: Put all creature cards from all graveyards onto the battlefield under your control. They're black Zombies in addition to their other colors and types.
   (activated (cost (tap) (remove-counters study 3) (sacrifice _ (permanents (is this))))
-    (as returned (move (objects graveyard creature) :to battlefield :under you))
-    (effect :forever (affect returned (add-colors black) (add-subtypes zombie)))))
+    (move (objects graveyard creature)
+      :to battlefield :under you
+      :is ((add-colors black) (add-subtypes zombie)))))

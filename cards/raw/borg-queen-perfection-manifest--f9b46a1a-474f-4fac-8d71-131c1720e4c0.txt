@@ -1,0 +1,10 @@
+name: Borg Queen, Perfection Manifest
+oracle_id: f9b46a1a-474f-4fac-8d71-131c1720e4c0
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Legendary Artifact Creature — Borg Noble
+power/toughness: 1/4
+oracle_text:
+  Artifact creatures you control get +2/+0.
+  When Borg Queen enters, assimilate target creature card from an opponent's graveyard. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+keywords: Assimilate

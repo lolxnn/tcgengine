@@ -1,0 +1,10 @@
+name: Assimilation Assessor
+oracle_id: 48848570-00c4-4a89-a84c-e3df47a8b0d2
+layout: normal
+mana_cost: {4}{B}
+type_line: Artifact Creature — Borg
+power/toughness: 5/5
+oracle_text:
+  When this creature enters, exile target opponent's graveyard.
+  Whenever this creature attacks, assimilate a creature card exiled with it. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+keywords: Assimilate

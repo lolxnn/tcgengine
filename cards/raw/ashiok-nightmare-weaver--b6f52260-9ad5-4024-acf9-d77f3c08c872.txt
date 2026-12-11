@@ -1,0 +1,10 @@
+name: Ashiok, Nightmare Weaver
+oracle_id: b6f52260-9ad5-4024-acf9-d77f3c08c872
+layout: normal
+mana_cost: {1}{U}{B}
+type_line: Legendary Planeswalker — Ashiok
+loyalty: 3
+oracle_text:
+  +2: Exile the top three cards of target opponent's library.
+  −X: Put a creature card with mana value X exiled with Ashiok onto the battlefield under your control. That creature is a Nightmare in addition to its other types.
+  −10: Exile all cards from all opponents' hands and graveyards.

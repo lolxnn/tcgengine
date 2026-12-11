@@ -896,8 +896,12 @@ impl Walk for ManaSpec {
 impl Walk for Verb {
     fn walk<P: Pass>(&mut self, p: &mut P) {
         match self {
-            Verb::Move { objs, under, attacks, attached_to, with_counters, .. } => {
+            Verb::Move { objs, under, attacks, attached_to, with_counters, is, down_as, .. } => {
                 objs.walk(p);
+                is.walk(p);
+                if let Some(d) = down_as {
+                    p.card(d);
+                }
                 under.walk(p);
                 attacks.walk(p);
                 attached_to.walk(p);

@@ -378,6 +378,10 @@ impl Game {
         down_as: crate::state::FaceDown,
         two: bool,
     ) -> Chars {
+        // 708.2: the characteristics the effect that put it there lists.
+        if two && let crate::state::FaceDown::Put(Some(listed)) = down_as {
+            return Chars { card, ..self.card_chars(listed, controller, true) };
+        }
         Chars {
             card,
             name: String::new(),
@@ -415,8 +419,8 @@ impl Game {
         if o.face_down {
             // 701.40a, 701.58a: a card manifested or cloaked is a 2/2 face-down creature card as soon
             // as it is turned face down, before it is put onto the battlefield (Grafdigger's Cage's
-            // ruling: a creature card in a library that can't enter).
-            let two = matches!(o.zone, Zone::Stack | Zone::Battlefield) || o.down_as.by_mana_cost();
+            // ruling: a creature card in a library that can't enter); 708.3: so is one an effect puts there.
+            let two = matches!(o.zone, Zone::Stack | Zone::Battlefield) || o.down_as.entering();
             return Some(self.face_down_chars(o.card, o.controller, o.down_as, two));
         }
         let card = self.face_card(id);
@@ -800,9 +804,18 @@ impl Game {
     }
 
     /// Recorded effects (611.2) as instances, with their fixed sets (611.2c).
-    fn recorded(&self) -> Vec<(Inst, Rule)> {
+    fn recorded(&self, hyp: Hyp) -> Vec<(Inst, Rule)> {
         let mut out = Vec::new();
         for e in self.state.effects() {
+            // 611.2e, 614.12a: what begins as an object enters isn't true of the card in the zone it
+            // leaves, only of the permanent (and of it as it would exist on the battlefield). A permanent
+            // spell that enters as a copy is read as the copy while it does (the mana spent on it).
+            if let Some(o) = e.follows
+                && hyp.is_none_or(|(h, _)| h != o)
+                && self.state.object(o).is_some_and(|x| !matches!(x.zone, Zone::Battlefield | Zone::Stack))
+            {
+                continue;
+            }
             // A delayed-start effect isn't active before its turn begins.
             if matches!(e.duration, tcg_ir::Duration::DuringNextTurnOf(_)) && !e.started {
                 continue;
@@ -904,8 +917,9 @@ impl Game {
                 {
                     c.controller = controller;
                     // 708.2: projected as it will be on the battlefield: a face-down object
-                    // there is a 2/2 creature (in a library it has no characteristics at all).
-                    if self.state.object(id).is_some_and(|o| o.face_down) {
+                    // there is a 2/2 creature (in a library it has no characteristics at all), or
+                    // has what the effect putting it there lists (`base_chars` gave it already).
+                    if self.state.object(id).is_some_and(|o| o.face_down && !o.down_as.entering()) {
                         c.types = alloc::vec![tcg_ir::CardType::Creature];
                         c.power = Some(2);
                         c.toughness = Some(2);
@@ -914,7 +928,7 @@ impl Game {
                 partial.insert(id, c);
             }
         }
-        let recorded = self.recorded();
+        let recorded = self.recorded(hyp);
         // Fast path: no static ability functions anywhere and no recorded effect.
         if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp, &[]).is_empty() {
             let mut partial = partial;

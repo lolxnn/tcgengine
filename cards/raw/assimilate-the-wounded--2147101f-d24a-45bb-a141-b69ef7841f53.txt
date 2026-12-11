@@ -1,0 +1,8 @@
+name: Assimilate the Wounded
+oracle_id: 2147101f-d24a-45bb-a141-b69ef7841f53
+layout: normal
+mana_cost: {2}{B}
+type_line: Instant
+oracle_text:
+  For each opponent, assimilate up to one target creature card from that player's graveyard that was put there from the battlefield this turn. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+keywords: Assimilate

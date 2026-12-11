@@ -1,0 +1,8 @@
+name: Infernal Vessel
+oracle_id: 0e13c283-f462-441f-a8a5-0c75a59ff1d9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Human Cleric
+power/toughness: 2/1
+oracle_text:
+  When this creature dies, if it wasn't a Demon, return it to the battlefield under its owner's control with two +1/+1 counters on it. It's a Demon in addition to its other types.

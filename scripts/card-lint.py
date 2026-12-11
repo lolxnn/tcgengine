@@ -52,6 +52,9 @@ Exits 1 when there are findings.
                       counts whatever it is as the event happens. (or (is this) TYPE)
   artifact-creature   "becomes a … artifact creature" written with `set-types`: it keeps its other card types
                       (205.1b). `add-types`, with `set-subtypes` for the creature types
+  is-applied-after    "… onto the battlefield. It's a black Zombie …" (it is, it has) written as an `effect`
+                      after the move: what it is or has begins as it enters (611.2e), so what sees it enter
+                      sees it so. `move … :is (MOD…)`; only "becomes" and "gains" come after (gap round 6)
 """
 import glob, os, re, sys
 
@@ -150,6 +153,9 @@ def findings(src):
     if delayed_if and any(head(x) == 'delayed' for top in parse(src) for x, _ in walk(top)) \
             and not any(head(x) == 'delayed' and ':if' in x for top in parse(src) for x, _ in walk(top)):
         yield 'delayed-if'
+    # 611.2e: what is put onto the battlefield "is" or "has" something.
+    is_so = re.search(r"\b(?:onto|to) the battlefield\b[^.]*\. (?:If [^.,]*, )?(?:It|They|Each of them|(?:that|those) \w+)"
+                      r"(?:'s|'re| is| are| has| have) (?!enchanted\b)", text, re.I)
     if re.search(r'damage to each (opponent|player)', text, re.I):
         each.add('damage')
     if re.search(r'for the first time each turn', text, re.I) and any(
@@ -228,6 +234,12 @@ def findings(src):
                     and re.search(r'\bbecomes? an? [^.]*\bartifact creature', text) \
                     and not re.search(r'loses all other[^.]* card types', text):
                 yield 'artifact-creature'
+            for i, s in enumerate(x):
+                if is_so and head(s) == 'as' and len(s) == 3 and head(s[2]) == 'move' \
+                        and option(s[2], ':to') == 'battlefield' \
+                        and any(head(y) == 'effect' and y[1] == ':forever'
+                                and any(head(r) == 'affect' and r[1] == s[1] for r in y[2:]) for y in x[i + 1:]):
+                    yield 'is-applied-after'
             if h == 'for-each' and head(x[2] if len(x) > 2 else None) in ('opponents', 'players'):
                 body = x[3] if len(x) == 4 else None
                 if head(body) == 'if' and len(body) == 3:

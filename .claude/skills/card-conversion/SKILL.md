@@ -442,6 +442,17 @@ false once X has left its zone.
 - `:attacks P`: onto the battlefield attacking a given player or planeswalker;
 - `:transformed`; `:attached-to Y` (an Aura); `:under P` (under a player's control);
 - `:with-counters +1/+1 1`: "returns with a +1/+1 counter on it";
+- `:is (MOD…)`: what the text says the permanent **is or has** ("Return it to the battlefield. It's a black
+  Zombie in addition to its other colors and types": `:is ((add-colors black) (add-subtypes zombie))`). It is
+  so as it enters (611.2e), so what triggers on a Zombie entering sees it. What it **becomes or gains** comes
+  after: `(as r (move …))`, then `(effect :forever (affect r …))`; a sentence with both ("They're black Zombies
+  … and they gain decayed") needs both. "It's an enchantment" replaces its card types (`set-types`, 205.1a);
+  "in addition to its other types" adds (`add-types`, `add-subtypes`); "a [type] artifact creature" adds the card
+  types and replaces the creature types (`(add-types artifact creature) (set-subtypes …)`, 205.1b). "As … enters,
+  it becomes" on a permanent of yours is a static `(replace (enters …) (as-enters (effect :forever …)))`;
+- `:face-down`, alone a 2/2 creature (708.2a); with `:is`, the characteristics the effect lists ("face down.
+  They're 2/2 Cyberman artifact creatures": `:face-down :is ((set-types artifact creature) (set-subtypes
+  cyberman) (set-base-pt 2 2))`): those and nothing else of the card. Not manifest or cloak;
 - `:position top|bottom` for a library.
 
 Also `(exile X)`, `(exile-linked X)` and `(exile-linked X :face-down)` with `(linked)` for "the

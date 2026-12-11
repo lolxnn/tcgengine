@@ -1,0 +1,11 @@
+# gate rows: cards whose hash or gate result changed (tcg verify, cards/verify/README.md)
+# 2026-12-11 at 50026998+, kernel 9f3d8592, lang 475bac70e823ca1e
+card	date	commit	kernel	lang	hash	check	result	class	tokens	batch	ref	note
+afterlife-from-the-loam--151c867f-cc77-42de-9ae5-5fd2233ccdab	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	93d179e4d937e7d5	gate	pass	-	-	-	-	-
+ghost-vacuum--4ef583ab-e0a0-4e4b-bd65-af766038b1fd	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	217377e7e99739de	gate	pass	-	-	-	-	-
+grave-betrayal--892c8fd1-9553-4ced-84ec-9fc35c314c76	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	c3ad594372e5f74d	gate	pass	-	-	-	-	-
+grimoire-of-the-dead--922c6e1b-abcf-40e0-847e-9ebb7d0b6fd4	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	0b74e57a6b8da11f	gate	pass	-	-	-	-	-
+liliana-death-s-majesty--7fca595e-1902-40fd-a359-622caa612b6a	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	f0617be54bac2ed6	gate	pass	-	-	-	-	-
+necromantic-selection--b48a149c-aead-43b2-a99e-c964d6d28aa0	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	4a6726e13e8cf7e2	gate	pass	-	-	-	-	-
+storm-of-souls--7022ae9a-2589-493b-a050-a230fd02f80b	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	5e5bf40f491c7be0	gate	pass	-	-	-	-	-
+valkyrie-s-call--27400927-9aba-4fb3-90c4-490d01969e60	2026-12-11	50026998+	9f3d8592	475bac70e823ca1e	0c5831b139f730cd	gate	pass	-	-	-	-	-

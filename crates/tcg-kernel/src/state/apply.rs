@@ -153,10 +153,23 @@ impl State {
                             l.0 = moved;
                         }
                     }
+                    // 613.7b: an effect that begins as the permanent enters is later than the
+                    // permanent's own abilities. (Copy effects keep their order, 707.9e.)
+                    let copies = |e: &RecordedEffect| {
+                        e.rules.iter().any(|r| {
+                            matches!(r, tcg_ir::Rule::Affect { mods, .. }
+                                if mods.iter().any(|m| matches!(m, tcg_ir::Mod::CopyOf(..))))
+                        })
+                    };
+                    let later = self.core.effects.iter().any(|e| e.follows == Some(old) && !copies(e));
+                    let began = if later { self.timestamp() } else { 0 };
                     for e in &mut self.core.effects {
                         // Created as it entered, by another source (Essence of the Wild): the
                         // effect still applies to the permanent it became.
                         if e.follows == Some(old) {
+                            if !copies(e) {
+                                e.timestamp = began;
+                            }
                             e.follows = Some(moved);
                             for set in &mut e.sets {
                                 for x in set.iter_mut() {
@@ -1305,7 +1318,10 @@ impl State {
         // stays face down onto the stack and the battlefield, known to whom it was; anywhere else
         // it is revealed (708.9). A card exiled face down (406.3) is another status: cast or put
         // onto the battlefield from exile, it is face up (Praetor's Grasp).
-        let stays_down = old.face_down && old.zone != Zone::Exile && matches!(to, Zone::Stack | Zone::Battlefield);
+        // Turned face down to be put onto the battlefield (708.3, manifest), it enters so from exile too.
+        let stays_down = old.face_down
+            && (old.zone != Zone::Exile || (to == Zone::Battlefield && old.down_as.entering()))
+            && matches!(to, Zone::Stack | Zone::Battlefield);
         let known_to = match to {
             _ if stays_down => old.known_to,
             z if z.is_public() => all,

@@ -6,5 +6,5 @@
   (triggered (dies d (and creature (not token) (not (subtype angel)) (controlled-by you)))
     (let c (new-object d))
     (if (holds c (in-zone graveyard))
-      (as r (move c :to battlefield :under (owner-of c) :with-counters +1/+1 1))
-      (effect :forever (affect r (add-subtypes angel) (add-ability (keyword flying)))))))
+      (move c :to battlefield :under (owner-of c) :with-counters +1/+1 1
+        :is ((add-subtypes angel) (add-ability (keyword flying)))))))

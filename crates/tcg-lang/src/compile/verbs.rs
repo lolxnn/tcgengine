@@ -19,6 +19,51 @@ fn as_spell_opt(named: &Named, cx: &mut Cx) -> Result<Option<Pred>, Error> {
     named.get("as-spell").copied().flatten().map(|p| pred(p, cx)).transpose()
 }
 
+/// `:is (MOD…)` (611.2e): the rule the entering permanent has from the moment it enters.
+fn entering_as(mods: &[Sx], cx: &mut Cx) -> Result<tcg_ir::Rule, Error> {
+    let saved = cx.it.replace(Ty::Object);
+    let compiled = mods.iter().map(|m| super::mods::modification(m, cx)).collect::<Result<Vec<_>, _>>();
+    cx.it = saved;
+    let compiled = compiled?;
+    for (m, sx) in compiled.iter().zip(mods) {
+        // 611.2e is about characteristics: a layer of 613.1, other than copying and control.
+        if matches!(m.layer(), None | Some(tcg_ir::Layer::Copy | tcg_ir::Layer::Control)) {
+            return err(sx, ":is takes characteristics (611.2e): types, colors, abilities, power and toughness");
+        }
+    }
+    Ok(tcg_ir::Rule::Affect { set: Expr::It, mods: compiled })
+}
+
+/// `:face-down :is (MOD…)` (708.2): the characteristics the effect lists, as a definition.
+fn listed(at: &Sx, mods: &[Sx], cx: &mut Cx) -> Result<tcg_ir::CardDef, Error> {
+    let word = |s: &str, sx: &Sx| Sx::Atom(s.into(), sx.span());
+    let mut items = vec![word("card", at), Sx::Str(String::new(), at.span())];
+    let mut typed = false;
+    for m in mods {
+        let l = list(m, "(MOD…)")?;
+        let field = match m.head() {
+            Some("set-types") => "types",
+            Some("set-subtypes") => "subtypes",
+            Some("set-colors") => "colors",
+            Some("set-base-pt") => "pt",
+            _ => {
+                return err(
+                    m,
+                    "a face-down permanent has only what the effect lists (708.2): set-types, set-subtypes, set-colors, set-base-pt",
+                );
+            }
+        };
+        typed |= field == "types";
+        let mut f = l.to_vec();
+        f[0] = word(field, m);
+        items.push(Sx::List(f, m.span()));
+    }
+    if !typed {
+        return err(at, ":face-down :is (…) lists its types: (set-types …) (708.2)");
+    }
+    compile_card(&Sx::List(items, at.span()), cx.prelude)
+}
+
 pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) -> Result<Verb, Error> {
     // 614.12a, 400.7: as it enters, `this` is still the card moving: a verb on it acts on that card,
     // and the permanent it becomes is a new object. Only `enter-tapped` and effects carry over.
@@ -46,7 +91,7 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
     };
     Ok(match head {
         //: (move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET]
-        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile])
+        //:   [:transformed] [:attached-to X] [:with-counters KIND N] [:is (MOD…)] [:face-down] [:cause exile])
         //: Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the
         //: player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its
         //: own owner's control ("under its owner's control", "under their owners' control", also "each player
@@ -61,6 +106,14 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: `:tapped`, `:under` and
         //: `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an
         //: exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
+        //: `:is (MOD…)`, onto the battlefield: what the text says the permanent "is" or "has" ("It's a black
+        //: Zombie in addition to its other colors and types", "It has flying"), true as it enters, so what looks at it
+        //: entering sees it (611.2e), and for as long as it stays. What it "becomes" or "gains" comes after it has
+        //: entered: an `(effect …)` on what `as` binds. Only modifications of characteristics (613.1) are allowed.
+        //: `:face-down` onto the battlefield: turned face down before it enters (708.3), a 2/2 creature (708.2a), or
+        //: with `:is`, exactly what the effect lists, its copiable values (708.2): `set-types` (required),
+        //: `set-subtypes`, `set-colors` and `set-base-pt` with numbers, nothing else. It isn't manifested: only a
+        //: morph or disguise cost turns it face up (708.7).
         "move" => {
             let to = zone(
                 named
@@ -162,6 +215,30 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 && named.contains_key("position")
                 && matches!(place, Place::Top | Place::Bottom)
                 && !chosen;
+            let face_down = named.contains_key("face-down");
+            if face_down && !matches!(to, ZoneName::Exile | ZoneName::Battlefield) {
+                return err(x, ":face-down is for a move into exile (406.3) or onto the battlefield (708.3)");
+            }
+            if face_down && to == ZoneName::Battlefield && named.contains_key("transformed") {
+                return err(x, "a permanent enters face down or transformed, not both (708.2a, 712.11a)");
+            }
+            let (mut is, mut down_as) = (Vec::new(), None);
+            if named.contains_key("is") {
+                let m =
+                    named.get("is").copied().flatten().filter(|m| m.head().is_none()).ok_or_else(|| Error {
+                        message: "(move X :to battlefield :is (MOD…))".into(),
+                        span: x.span(),
+                    })?;
+                let mods = list(m, "(MOD…)")?;
+                if to != ZoneName::Battlefield || mods.is_empty() {
+                    return err(m, ":is (MOD…) is for a move onto the battlefield (611.2e)");
+                }
+                if face_down {
+                    down_as = Some(Box::new(listed(m, mods, cx)?));
+                } else {
+                    is.push(entering_as(mods, cx)?);
+                }
+            }
             Verb::Move {
                 objs,
                 to,
@@ -174,13 +251,10 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
                 transformed: named.contains_key("transformed"),
                 attached_to,
                 with_counters,
-                face_down: {
-                    if named.contains_key("face-down") && to != ZoneName::Exile {
-                        return err(x, ":face-down is for a move into exile (406.3)");
-                    }
-                    named.contains_key("face-down")
-                },
+                face_down,
                 order,
+                is,
+                down_as,
             }
         }
         //: (destroy OBJECTS [:no-regenerate])

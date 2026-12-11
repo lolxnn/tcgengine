@@ -1,0 +1,7 @@
+name: Relive the Past
+oracle_id: dcc51bcb-a61e-471f-8a01-7fcbc069fcba
+layout: normal
+mana_cost: {5}{G}{W}
+type_line: Sorcery
+oracle_text:
+  Return up to one target artifact card, up to one target land card, and up to one target non-Aura enchantment card from your graveyard to the battlefield. They are 5/5 Elemental creatures in addition to their other types.

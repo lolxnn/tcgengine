@@ -541,12 +541,20 @@ pub enum Verb {
         /// 122.6: onto the battlefield with counters (`:with-counters KIND N`: persist, undying).
         with_counters: Option<(alloc::string::String, Expr)>,
         /// 406.3: into exile face down, in the same event (known to those who knew the card:
-        /// foretell, 702.143a).
+        /// foretell, 702.143a); 708.3: onto the battlefield face down.
         face_down: bool,
         /// 401.4: onto the top or bottom of a library, in an order not chosen yet: the owner of
         /// two or more of these cards arranges them (each library's owner, theirs).
         #[canon(added)]
         order: bool,
+        /// 611.2e: what the effect says the permanent "is" or "has" (`:is (MOD…)`), from the moment
+        /// it enters: one `Affect` of `It`, or nothing.
+        #[canon(added)]
+        is: Vec<crate::Rule>,
+        /// 708.2: the characteristics the effect lists for a card it puts onto the battlefield face
+        /// down (`:face-down :is (MOD…)`), its copiable values; `None`: a 2/2 creature (708.2a).
+        #[canon(added)]
+        down_as: Option<Box<CardDef>>,
     },
     /// 701.8; `regenerate: false` is "can't be regenerated" (701.19c).
     Destroy {

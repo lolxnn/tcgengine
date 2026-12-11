@@ -6,6 +6,5 @@
   (spell
     (as d (destroy (permanents creature)))
     (choose c (objects graveyard (and (is d) creature (not token))) :by you)
-    (as r (move c :to battlefield :under you))
-    (effect :forever (affect r (add-colors black) (add-subtypes zombie)))
+    (move c :to battlefield :under you :is ((add-colors black) (add-subtypes zombie)))
     (exile this)))

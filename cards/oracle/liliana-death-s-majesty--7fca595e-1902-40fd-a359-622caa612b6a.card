@@ -12,7 +12,6 @@
   ; −3: Return target creature card from your graveyard to the battlefield. That creature is a black Zombie in addition to its other colors and types.
   (loyalty-ability -3
     (target c (cards-in you graveyard creature))
-    (as e (move c :to battlefield))
-    (effect :forever (affect e (add-colors black) (add-subtypes zombie))))
+    (move c :to battlefield :is ((add-colors black) (add-subtypes zombie))))
   ; −7: Destroy all non-Zombie creatures.
   (loyalty-ability -7 (destroy (permanents (and creature (not (subtype zombie)))))))

@@ -32,7 +32,10 @@ impl State {
             // 708.2: written only when it isn't the plain 2/2 (earlier encodings unchanged).
             if o.face_down && o.down_as != crate::state::FaceDown::Plain {
                 s.u8(0x46);
-                s.u8(o.down_as as u8);
+                s.u8(o.down_as.code());
+                if let crate::state::FaceDown::Put(c) = o.down_as {
+                    s.u32(c.map_or(u32::MAX, |c| c.0));
+                }
             }
             if let Some(p) = o.attached_player {
                 s.u8(0x50);

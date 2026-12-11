@@ -1,0 +1,6 @@
+name: Lorcan, Warlock Collector
+oracle_id: 6c87c261-00a8-46f2-92c8-42009a0a2faf
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): Lorcan's last ability affects all Warlocks you control, not only ones he collected from an opponent's graveyard.
+- 2021-07-23 (wotc): Lorcan, Warlock Collector's second ability looks only at the type the card has in the graveyard, not the type it had in any other zone. For example, animated lands dying won't cause the ability to trigger. The opposite is also true. For example, if a creature that was cast as an Adventure is countered, it's a creature card in the graveyard and the triggered ability will trigger.

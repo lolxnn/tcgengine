@@ -367,6 +367,30 @@ impl Game {
         }
     }
 
+    /// 611.2e, 614.12a: an effect that was to begin as an object entered ends when that object didn't
+    /// enter after all (it can't, or it went elsewhere instead): another time, it enters without it.
+    fn end_unentered(&mut self) {
+        let gone = |o: ObjectId| self.state.object(o).is_none_or(|x| x.zone != Zone::Battlefield);
+        let waiting: Vec<(u32, ObjectId)> = self
+            .state
+            .effects()
+            .iter()
+            .filter_map(|e| Some((e.id, e.follows.filter(|&o| self.state.object(o).is_some() && gone(o))?)))
+            .collect();
+        for (id, o) in waiting {
+            // Still to be judged: its move is proposed by a frame below this one.
+            let enters = |e: &Event| matches!(e, Event::Move { object, .. } if *object == o);
+            let pending = self.frames.iter().any(|f| match f {
+                Frame::Propose(p) => p.queue.iter().chain(&p.done).any(|p| enters(&p.event)),
+                Frame::Program(p) => p.entering == Some(o) || p.gathered(enters),
+                _ => false,
+            });
+            if !pending {
+                self.apply_events(vec![(Cause::Procedure, Event::EndEffect { id }, None)]);
+            }
+        }
+    }
+
     pub(crate) fn step_propose(&mut self, mut f: Box<ProposeFrame>) -> Next {
         loop {
             if self.state.outcome().is_some() {
@@ -410,6 +434,7 @@ impl Game {
                 if !done.is_empty() {
                     self.apply_events(done.into_iter().map(|p| (p.cause, p.event, p.lineage)).collect());
                 }
+                self.end_unentered();
                 // 605.4a: triggered mana abilities resolve immediately, where they triggered.
                 if !self.immediate.is_empty() && self.mana_activations == 0 && self.state.outcome().is_none() {
                     let pf = self.immediate.remove(0);

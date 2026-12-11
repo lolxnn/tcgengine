@@ -305,6 +305,11 @@ impl ProgFrame {
         Frame::Propose(Box::new(ProposeFrame::mixed(events, self.inherit.as_ref())))
     }
 
+    /// Whether such an event waits in a `together` block being run.
+    pub fn gathered(&self, is: impl Fn(&Event) -> bool) -> bool {
+        self.together.iter().flatten().any(|(_, e)| is(e))
+    }
+
     /// 614.6: the replaced move this program runs instead of.
     pub fn replaced(&self) -> Option<crate::replace::Replaced> {
         self.inherit.as_ref().and_then(|i| i.moved)

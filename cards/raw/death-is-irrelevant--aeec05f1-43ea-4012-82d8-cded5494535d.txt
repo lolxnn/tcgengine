@@ -1,0 +1,9 @@
+name: Death Is Irrelevant
+oracle_id: aeec05f1-43ea-4012-82d8-cded5494535d
+layout: normal
+mana_cost: {6}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Artifact creatures you control have indestructible.
+  At the beginning of your end step, assimilate target creature card from a graveyard. (Put it onto the battlefield under your control with a +1/+1 counter. It's a Borg artifact creature and loses all other creature types.)
+keywords: Assimilate

@@ -1,0 +1,5 @@
+name: Borg Queen, Perfection Manifest
+oracle_id: f9b46a1a-474f-4fac-8d71-131c1720e4c0
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): The assimilated creature or creature card loses any other creature types it has, but it keeps any other supertypes, types, and subtypes it has. For example, if a Dryad Arbor (a Land Creature – Forest Dryad) is assimilated, it will be an Artifact Land Creature – Forest Borg.

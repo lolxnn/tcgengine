@@ -1,0 +1,10 @@
+name: Arbiter of the Ideal
+oracle_id: a6cefecd-459e-439a-a62c-689c2919b689
+layout: normal
+mana_cost: {4}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Inspired — Whenever this creature becomes untapped, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a manifestation counter on it. That permanent is an enchantment in addition to its other types.
+keywords: Flying, Inspired

@@ -1,0 +1,9 @@
+name: Thunderbolts Conspiracy
+oracle_id: d90a5213-3363-4cd1-97d6-4fc057f78b2a
+layout: normal
+mana_cost: {3}{B}
+type_line: Enchantment
+oracle_text:
+  Flash
+  Whenever a Villain you control dies, return it to the battlefield under its owner's control with a finality counter on it. That creature is a Hero in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)
+keywords: Flash

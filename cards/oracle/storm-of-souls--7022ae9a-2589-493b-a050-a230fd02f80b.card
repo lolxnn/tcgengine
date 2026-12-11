@@ -4,7 +4,7 @@
   (types sorcery)
   ; Return all creature cards from your graveyard to the battlefield. Each of them is a 1/1 Spirit with flying in addition to its other types. Exile Storm of Souls.
   (spell
-    (as r (move (cards-in you graveyard creature) :to battlefield))
-    (effect :forever
-      (affect r (add-subtypes spirit) (set-base-pt 1 1) (add-ability (keyword flying))))
+    (move (cards-in you graveyard creature)
+      :to battlefield
+      :is ((add-subtypes spirit) (set-base-pt 1 1) (add-ability (keyword flying))))
     (move this :to exile)))

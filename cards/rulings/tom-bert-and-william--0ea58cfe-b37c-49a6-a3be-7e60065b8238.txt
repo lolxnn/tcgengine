@@ -1,0 +1,5 @@
+name: Tom, Bert, and William
+oracle_id: 0ea58cfe-b37c-49a6-a3be-7e60065b8238
+source: Scryfall rulings API
+
+- 2026-06-29 (wotc): Use the sacrificed creature's power as it last existed on the battlefield to determine how many cards you draw.

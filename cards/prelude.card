@@ -492,6 +492,14 @@
     :under p :with-counters +1/+1
     n))
 
+; 701.72b To assimilate a permanent card that's in a zone other than the battlefield, put it onto the
+; battlefield under your control with a +1/+1 counter on it. It's a Borg artifact creature: from the moment
+; it enters (611.2e), keeping its supertypes, card types and subtypes but its creature types (205.1b).
+; Not for a permanent (701.72a: gain control of it, put the counter, it becomes one).
+(defverb assimilate (card)
+  (move card :to battlefield :under you :with-counters +1/+1 1
+    :is ((add-types artifact creature) (set-subtypes borg))))
+
 ; 701.62a Manifest dread: look at the top two cards of your library, manifest one of them (701.40a),
 ; then put the cards you looked at that weren't manifested into your graveyard.
 ; 701.62b: "whenever a player manifests dread" triggers once it is all done, even if some or all of it

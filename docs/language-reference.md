@@ -20,7 +20,7 @@ workflow of converting a card, are in the card-conversion skill.
 | Predicates | 75 | 0 |
 | Modifications: what an `affect` or an effect changes | 83 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
-| Prelude verbs: statements defined in cards/prelude.card | 50 | 0 |
+| Prelude verbs: statements defined in cards/prelude.card | 51 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
 | Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 126 | 0 |
 
@@ -670,9 +670,9 @@ Put each onto the battlefield face down as a 2/2 creature (701.40a).
 
 ### `move`
 
-`(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:face-down] [:cause exile])`
+`(move OBJECTS :to ZONE [:position top|bottom|N] [:under P] [:tapped] [:attacking] [:attacks TARGET] [:transformed] [:attached-to X] [:with-counters KIND N] [:is (MOD…)] [:face-down] [:cause exile])`
 
-Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its own owner's control ("under its owner's control", "under their owners' control", also "each player puts their own cards"), one object or a set, all at once; tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). With `:position top|bottom`, two or more cards going to one library are arranged by its owner (401.4), unless OBJECTS is the name of an ordered choice (`choose … :in-order`, `choose-random`), whose order they keep; without `:position` (the cards of a library about to be shuffled, or of an ordered choice) nobody is asked. `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became.
+Every zone change (400.7). Onto the battlefield: under the control of `:under P`, by default you, the player the effect instructs to put it there (110.2a, 608.2c); `:under owner`: each object under its own owner's control ("under its owner's control", "under their owners' control", also "each player puts their own cards"), one object or a set, all at once; tapped (110.5b), attacking (508.4; `:attacking` and `:attacks` put it there tapped too), back face up (712.11a), an Aura attached to X (303.4f), with counters (122.6); into exile with counters too (702.62a), face down (406.3: known to those who knew the card; foretell, 702.143a). Into a library, `:position N` is Nth from the top, or the bottom if it has fewer than N - 1 cards (401; "third from the top"): no other card moves (400.5). With `:position top|bottom`, two or more cards going to one library are arranged by its owner (401.4), unless OBJECTS is the name of an ordered choice (`choose … :in-order`, `choose-random`), whose order they keep; without `:position` (the cards of a library about to be shuffled, or of an ordered choice) nobody is asked. `:position` is only for a library, and `:tapped`, `:under` and `:transformed` only for the battlefield: elsewhere they are refused. `:cause exile`: the move is an exile (701.13a), the cause the `exile` verb gives it. `as` binds the objects they became. `:is (MOD…)`, onto the battlefield: what the text says the permanent "is" or "has" ("It's a black Zombie in addition to its other colors and types", "It has flying"), true as it enters, so what looks at it entering sees it (611.2e), and for as long as it stays. What it "becomes" or "gains" comes after it has entered: an `(effect …)` on what `as` binds. Only modifications of characteristics (613.1) are allowed. `:face-down` onto the battlefield: turned face down before it enters (708.3), a 2/2 creature (708.2a), or with `:is`, exactly what the effect lists, its copiable values (708.2): `set-types` (required), `set-subtypes`, `set-colors` and `set-base-pt` with numbers, nothing else. It isn't manifested: only a morph or disguise cost turns it face up (708.7).
 
 ### `pair`
 
@@ -2705,6 +2705,12 @@ Defined in `cards/prelude.card`: the shape is the definition's parameters, the t
 `(ascend)`
 
 702.131b Ascend on a permanent: "Any time you control ten or more permanents and you don't have the city's blessing, you get the city's blessing for the rest of the game." On an instant or sorcery (702.131a) write `(ascend)` first in its `(spell …)` instead of the keyword: a spell ability, done as it resolves.
+
+### `assimilate`
+
+`(assimilate CARD)`
+
+701.72b To assimilate a permanent card that's in a zone other than the battlefield, put it onto the battlefield under your control with a +1/+1 counter on it. It's a Borg artifact creature: from the moment it enters (611.2e), keeping its supertypes, card types and subtypes but its creature types (205.1b). Not for a permanent (701.72a: gain control of it, put the counter, it becomes one).
 
 ### `bolster`
 

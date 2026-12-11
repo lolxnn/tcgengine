@@ -742,7 +742,7 @@ fn gate(c: &CardDef, keywords: &[(String, Vec<tcg_ir::Ability>)]) -> Result<(), 
         let mut rules = Vec::new();
         let mut tokens = Vec::new();
         walk(&p.body, &mut |s| {
-            if let tcg_ir::Stmt::Effect { rules: r, .. } = s {
+            if let tcg_ir::Stmt::Effect { rules: r, .. } | tcg_ir::Stmt::Verb(tcg_ir::Verb::Move { is: r, .. }) = s {
                 rules.extend(r.iter().cloned());
             }
         });
@@ -983,6 +983,8 @@ fn nested_programs<'a>(a: &'a tcg_ir::Ability, out: &mut Vec<&'a tcg_ir::Program
         for s in stmts {
             match s {
                 Stmt::Effect { rules, .. } => out.push(rules),
+                // 611.2e
+                Stmt::Verb(tcg_ir::Verb::Move { is, .. }) => out.push(is),
                 Stmt::As { stmt, .. } => walk_ref(core::slice::from_ref(stmt), out),
                 Stmt::May { body, .. } | Stmt::ForEach { body, .. } | Stmt::Together(body) => walk_ref(body, out),
                 Stmt::If { then, otherwise, .. } => {
@@ -1011,11 +1013,14 @@ pub(crate) fn unwrap_counters(v: &tcg_ir::Verb) -> &tcg_ir::Verb {
     }
 }
 
-/// Token definitions in program statements (111.1).
+/// Token definitions in program statements (111.1), and the characteristics listed for a card put onto
+/// the battlefield face down (708.2).
 fn token_defs(stmts: &[tcg_ir::Stmt], out: &mut Vec<CardDef>) {
     walk(stmts, &mut |s| {
         if let tcg_ir::Stmt::Verb(v) = s
-            && let tcg_ir::Verb::CreateTokens { def, .. } | tcg_ir::Verb::CreateEmblem { def, .. } = unwrap_counters(v)
+            && let tcg_ir::Verb::CreateTokens { def, .. }
+            | tcg_ir::Verb::CreateEmblem { def, .. }
+            | tcg_ir::Verb::Move { down_as: Some(def), .. } = unwrap_counters(v)
             && !out.contains(def)
         {
             out.push((**def).clone());

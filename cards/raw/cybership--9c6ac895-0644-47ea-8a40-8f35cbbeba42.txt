@@ -1,0 +1,11 @@
+name: Cybership
+oracle_id: 9c6ac895-0644-47ea-8a40-8f35cbbeba42
+layout: normal
+mana_cost: {6}
+type_line: Artifact — Vehicle
+power/toughness: 8/8
+oracle_text:
+  Flying
+  Whenever this Vehicle deals combat damage to a player, put the top two cards of that player's library onto the battlefield face down under your control. They're 2/2 Cyberman artifact creatures.
+  Crew 4
+keywords: Flying, Crew

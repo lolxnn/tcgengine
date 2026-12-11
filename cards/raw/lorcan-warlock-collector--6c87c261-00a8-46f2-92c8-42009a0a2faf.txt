@@ -1,0 +1,11 @@
+name: Lorcan, Warlock Collector
+oracle_id: 6c87c261-00a8-46f2-92c8-42009a0a2faf
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Legendary Creature — Devil
+power/toughness: 6/6
+oracle_text:
+  Flying
+  Whenever a creature card is put into an opponent's graveyard from anywhere, you may pay life equal to its mana value. If you do, put it onto the battlefield under your control. It's a Warlock in addition to its other types.
+  If a Warlock you control would die, exile it instead.
+keywords: Flying

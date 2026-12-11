@@ -1,0 +1,5 @@
+name: Assimilate the Wounded
+oracle_id: 2147101f-d24a-45bb-a141-b69ef7841f53
+source: Scryfall rulings API
+
+- 2026-10-07 (wotc): The assimilated creature or creature card loses any other creature types it has, but it keeps any other supertypes, types, and subtypes it has. For example, if a Dryad Arbor (a Land Creature – Forest Dryad) is assimilated, it will be an Artifact Land Creature – Forest Borg.

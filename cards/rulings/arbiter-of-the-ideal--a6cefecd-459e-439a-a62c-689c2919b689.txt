@@ -1,0 +1,11 @@
+name: Arbiter of the Ideal
+oracle_id: a6cefecd-459e-439a-a62c-689c2919b689
+source: Scryfall rulings API
+
+- 2014-02-01 (wotc): If an inspired ability triggers during your untap step, the ability will be put on the stack at the beginning of your upkeep. If the ability creates one or more token creatures, those creatures won’t be able to attack that turn (unless they gain haste).
+- 2014-02-01 (wotc): If the inspired ability includes an optional cost, you decide whether to pay that cost as the ability resolves. You can do this even if the creature leaves the battlefield in response to the ability.
+- 2014-02-01 (wotc): If you choose to not put the card onto the battlefield, or if the card isn’t one of the listed types, it will remain on top of your library. (Note that revealing the card is not optional.)
+- 2014-02-01 (wotc): Inspired abilities don’t trigger when the creature enters the battlefield.
+- 2014-02-01 (wotc): Inspired abilities trigger no matter how the creature becomes untapped: by the turn-based action at the beginning of the untap step or by a spell or ability.
+- 2014-02-01 (wotc): The manifestation counter is a memory aid only. The permanent will continue to be an enchantment in addition to its other types even if that counter is removed.
+- 2014-02-01 (wotc): The permanent will be an enchantment as it enters the battlefield and will cause constellation abilities of permanents you control to trigger.

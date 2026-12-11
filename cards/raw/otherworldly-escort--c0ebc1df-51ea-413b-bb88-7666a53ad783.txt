@@ -1,0 +1,11 @@
+name: Otherworldly Escort
+oracle_id: c0ebc1df-51ea-413b-bb88-7666a53ad783
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Human Detective
+power/toughness: 4/3
+oracle_text:
+  Flash
+  When this creature dies, if it's not a Spirit, return it to the battlefield under its owner's control with four charge counters on it. It's a Spirit Detective. (It's no longer a Human.)
+  {1}{W}, {T}, Remove a charge counter from this creature: Destroy target creature that dealt damage to you this turn.
+keywords: Flash
