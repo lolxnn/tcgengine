@@ -1,0 +1,8 @@
+name: Grand Melee
+oracle_id: 1accf98a-0905-4a9d-9ab3-72e9f853f4ab
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  All creatures attack each combat if able.
+  All creatures block each combat if able.

@@ -1,0 +1,12 @@
+name: Worm Harvest
+oracle_id: b2223f1c-e607-43e0-86dd-5e3225330066
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): A retrace card cast from your graveyard follows the normal timing rules for its card type.
+- 2008-08-01 (wotc): Casting a card by using its retrace ability works just like casting any other spell, with two exceptions: You're casting it from your graveyard rather than your hand, and you must discard a land card in addition to any other costs.
+- 2008-08-01 (wotc): If the active player casts a spell that has retrace, that player may cast that card again after it resolves, before another player can remove the card from the graveyard. The active player has priority after the spell resolves, so they can immediately cast a new spell. Since casting a card with retrace from the graveyard moves that card onto the stack, no one else would have the chance to affect it while it's still in the graveyard.
+- 2008-08-01 (wotc): If you cast Worm Harvest from your graveyard by using retrace, the land you discard as an additional cost will be counted by Worm Harvest when it resolves.
+- 2008-08-01 (wotc): When a retrace card you cast from your graveyard resolves, fails to resolve, or is countered, it's put back into your graveyard. You may use the retrace ability to cast it again.
+- 2018-07-13 (wotc): Casting a card by using its retrace ability works just like casting any other spell, with two exceptions: You're casting it from your graveyard rather than your hand, and you must discard a land card in addition to any other costs.
+- 2018-07-13 (wotc): Casting a card with retrace from your graveyard follows the normal timing rules for its card type.
+- 2018-07-13 (wotc): When a retrace card you cast from your graveyard resolves or is countered, it's put back into your graveyard. You may use the retrace ability to cast it again. If it's your turn, you may do so before any other player may take actions to try to remove it from your graveyard.

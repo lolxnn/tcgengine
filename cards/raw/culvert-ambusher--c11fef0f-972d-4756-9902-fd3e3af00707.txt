@@ -1,0 +1,10 @@
+name: Culvert Ambusher
+oracle_id: c11fef0f-972d-4756-9902-fd3e3af00707
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Wurm Horror
+power/toughness: 4/5
+oracle_text:
+  When this creature enters or is turned face up, target creature blocks this turn if able.
+  Disguise {4}{G} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost.)
+keywords: Disguise

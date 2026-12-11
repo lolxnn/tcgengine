@@ -1,0 +1,9 @@
+name: Huatli, the Sun's Heart
+oracle_id: e1a13723-a6b1-4160-8eb5-f7a4860898a3
+layout: normal
+mana_cost: {2}{G/W}
+type_line: Legendary Planeswalker — Huatli
+loyalty: 7
+oracle_text:
+  Each creature you control assigns combat damage equal to its toughness rather than its power.
+  −3: You gain life equal to the greatest toughness among creatures you control.

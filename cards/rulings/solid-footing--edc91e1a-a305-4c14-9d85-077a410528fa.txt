@@ -1,0 +1,5 @@
+name: Solid Footing
+oracle_id: edc91e1a-a305-4c14-9d85-077a410528fa
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): Solid Footing’s last ability doesn’t change the enchanted creature’s power; it changes only the amount of combat damage that creature assigns. All other rules and effects that check power or toughness use the actual values. For example, if a creature fights while enchanted by Solid Footing, that creature will deal damage equal to its power, not its toughness.

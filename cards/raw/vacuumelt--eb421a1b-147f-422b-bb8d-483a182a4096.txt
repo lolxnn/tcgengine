@@ -1,0 +1,9 @@
+name: Vacuumelt
+oracle_id: eb421a1b-147f-422b-bb8d-483a182a4096
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Replicate {2}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Return target creature to its owner's hand.
+keywords: Replicate

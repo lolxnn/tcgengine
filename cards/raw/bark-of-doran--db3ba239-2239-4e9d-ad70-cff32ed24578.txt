@@ -1,0 +1,10 @@
+name: Bark of Doran
+oracle_id: db3ba239-2239-4e9d-ad70-cff32ed24578
+layout: normal
+mana_cost: {1}{W}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature gets +0/+1.
+  As long as equipped creature's toughness is greater than its power, it assigns combat damage equal to its toughness rather than its power.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

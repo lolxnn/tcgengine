@@ -91,8 +91,8 @@ waits for a known gap or is quarantined. **Its review found 13 committed cards w
 escape rule is tripped, so conversion batches pause for the owner's call.** **Gap round 6 done 2026-12-11**
 (`docs/reports/2026-12-11-gap-round-6.md`): 611.2e, `move … :is` (what a permanent is or has as it enters), face-down
 cards with listed characteristics, assimilate; 4 rows built; the 8 played cards that approximated it exact, 35
-written, 5 blocked. **The top 5,000 is 88.3% playable** (4,404 of 4,989). Conversion batches still wait for the
-owner's call |
+written, 5 blocked. **The top 5,000 is 88.3% playable** (4,404 of 4,989). **Owner, 2026-12-11:** one more gap
+round (7, with finality counters), then conversion batches resume |
 
 ## Starting a session on this plan
 

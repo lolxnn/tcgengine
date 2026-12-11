@@ -1,0 +1,9 @@
+name: Monstrify
+oracle_id: 0f58f791-469a-4a22-996e-4906c0914858
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  Target creature gets +4/+4 until end of turn.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

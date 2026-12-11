@@ -1,0 +1,9 @@
+name: Brutal Hordechief
+oracle_id: e70cac5e-674e-4df7-94c7-77f8801e3941
+source: Scryfall rulings API
+
+- 2014-11-24 (wotc): All blocking declarations must still be legal.
+- 2014-11-24 (wotc): If there’s a cost associated with having a creature block and you choose for that creature to block, its controller can choose to pay that cost or not. If that player decides to not pay that cost, you must propose a new set of blocking creatures.
+- 2014-11-24 (wotc): In a multiplayer game, if more than one player activates Brutal Hordechief’s activated ability on the same turn, the controller of the last ability to resolve will choose how any creatures controlled by players who didn’t resolve this ability will block.
+- 2014-11-24 (wotc): The defending player affected by Brutal Hordechief’s triggered ability is determined relative to the creature that attacked. For example, if Brutal Hordechief attacked one opponent and two other creatures you control attacked another opponent, the first opponent would lose 1 life and the second opponent would lose 2 life. You’d gain a total of 3 life.
+- 2014-11-24 (wotc): You’ll choose how each creature controlled by an opponent blocks, even if that creature wasn’t on the battlefield or wasn’t controlled by an opponent as the activated ability resolved.

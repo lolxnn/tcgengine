@@ -1,0 +1,5 @@
+name: Turf Wound
+oracle_id: 8dc48180-1482-40c4-8c5f-1724018e9c5b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Stops the player from playing a land, but not from putting a land onto the battlefield using a spell or ability.

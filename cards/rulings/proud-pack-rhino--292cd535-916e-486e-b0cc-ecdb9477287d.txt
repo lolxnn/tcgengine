@@ -1,0 +1,14 @@
+name: Proud Pack-Rhino
+oracle_id: 292cd535-916e-486e-b0cc-ecdb9477287d
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): "Shield" is not an ability that creatures have and shield counters are not keyword counters. If a creature with a shield counter loses its abilities, the shield counter will still protect it as normal.
+- 2024-06-07 (wotc): A creature with a shield counter on it may still be destroyed by state-based actions if it has damage marked on it equal to its toughness or has been dealt unpreventable damage by a source with deathtouch.
+- 2024-06-07 (wotc): If a permanent that would be dealt damage has more than one shield counter on it, that damage is prevented and only one shield counter is removed.
+- 2024-06-07 (wotc): If a permanent with a shield counter is dealt unpreventable damage, that damage will be dealt and a shield counter will still be removed.
+- 2024-06-07 (wotc): If a player or permanent has more than one kind of counter on it, and you choose for it to get additional counters, it must get one of each kind of counter it already has. You can't have it get just one kind of counter it already has and not the others.
+- 2024-06-07 (wotc): Players can respond to a spell or ability whose effect includes proliferating. Once that spell or ability starts to resolve, however, and its controller chooses which permanents and players will get new counters, it's too late for anyone to respond.
+- 2024-06-07 (wotc): Removing a shield counter when a permanent would be dealt damage or destroyed isn't the same as regenerating that permanent.
+- 2024-06-07 (wotc): Shield counters don't prevent players from sacrificing creatures.
+- 2024-06-07 (wotc): When you proliferate, you can choose any permanent that has a counter, including ones controlled by opponents. You can choose any player who has a counter, including opponents. You can't choose cards in any zone other than the battlefield, even if they have counters on them.
+- 2024-06-07 (wotc): You don't have to choose every permanent or player that has a counter—only the ones you want to add counters to. Since "any number" includes zero, you don't have to choose any permanents at all, and you don't have to choose any players at all.

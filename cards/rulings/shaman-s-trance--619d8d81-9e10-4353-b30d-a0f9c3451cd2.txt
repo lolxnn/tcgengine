@@ -1,0 +1,6 @@
+name: Shaman's Trance
+oracle_id: 619d8d81-9e10-4353-b30d-a0f9c3451cd2
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This card does not allow you to activate the abilities of cards in other people’s graveyards.
+- 2004-10-04 (wotc): You can use Flashback on cards to cast them.

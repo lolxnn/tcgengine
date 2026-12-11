@@ -1,0 +1,7 @@
+name: Tapestry Warden
+oracle_id: 981138d0-bf61-406a-85be-68cc5e58796c
+source: Scryfall rulings API
+
+- 2025-07-25 (wotc): If a station ability you control resolves while you control Tapestry Warden, but the creature tapped to pay the cost of that station ability is no longer on the battlefield, check the characteristics of that creature as it last existed on the battlefield. If its toughness was greater than its power, use its toughness to determine how many counters are put on the permanent with station.
+- 2025-07-25 (wotc): If you activate a station ability while you control Tapestry Warden, but you no longer control Tapestry Warden at the time that ability resolves, use the power of the creature tapped to pay the cost of the station ability to determine how many counters are put on the permanent with station.
+- 2025-07-25 (wotc): Tapestry Warden’s second and third abilities don’t actually change any creature’s power. They change only the amount of combat damage the creature assigns and how many counters are put on a permanent with station when the creature is tapped to pay the cost of a station ability. All other rules and effects that check power or toughness use the real values, even if they cause damage “equal to a creature’s power” to be dealt.

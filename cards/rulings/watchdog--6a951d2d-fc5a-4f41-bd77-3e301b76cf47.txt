@@ -1,0 +1,5 @@
+name: Watchdog
+oracle_id: 6a951d2d-fc5a-4f41-bd77-3e301b76cf47
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): The second ability is no longer triggered. It continuously checks the tapped/untapped status of the Watchdog, and gives them -1/-0 as appropriate.

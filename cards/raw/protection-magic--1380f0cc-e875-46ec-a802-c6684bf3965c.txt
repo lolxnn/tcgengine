@@ -1,0 +1,7 @@
+name: Protection Magic
+oracle_id: 1380f0cc-e875-46ec-a802-c6684bf3965c
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Put a shield counter on each of up to three target creatures. (If a creature with a shield counter would be dealt damage or destroyed, remove a shield counter from it instead.)

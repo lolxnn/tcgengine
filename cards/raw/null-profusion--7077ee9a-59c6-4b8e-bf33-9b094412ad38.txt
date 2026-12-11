@@ -1,0 +1,9 @@
+name: Null Profusion
+oracle_id: 7077ee9a-59c6-4b8e-bf33-9b094412ad38
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Skip your draw step.
+  Whenever you play a card, draw a card.
+  Your maximum hand size is two.

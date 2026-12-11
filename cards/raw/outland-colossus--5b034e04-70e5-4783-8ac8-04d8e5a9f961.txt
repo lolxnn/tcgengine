@@ -1,0 +1,10 @@
+name: Outland Colossus
+oracle_id: 5b034e04-70e5-4783-8ac8-04d8e5a9f961
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Giant
+power/toughness: 6/6
+oracle_text:
+  Renown 6 (When this creature deals combat damage to a player, if it isn't renowned, put six +1/+1 counters on it and it becomes renowned.)
+  This creature can't be blocked by more than one creature.
+keywords: Renown

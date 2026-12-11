@@ -1,0 +1,7 @@
+name: Damping Engine
+oracle_id: 3584a055-5220-4721-89f8-de33f779122f
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  A player who controls more permanents than each other player can't play lands or cast artifact, creature, or enchantment spells. That player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn.

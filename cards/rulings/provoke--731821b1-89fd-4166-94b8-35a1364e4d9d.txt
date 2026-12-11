@@ -1,0 +1,5 @@
+name: Provoke
+oracle_id: 731821b1-89fd-4166-94b8-35a1364e4d9d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): You can target an untapped creature.

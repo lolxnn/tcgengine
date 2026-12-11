@@ -1,0 +1,6 @@
+name: Rock Jockey
+oracle_id: 09fff6a3-6a54-4101-a587-55d7113b9639
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The first ability applies only while this card is in your hand (or someplace else you can cast it from).
+- 2004-10-04 (wotc): The second ability applies only while this card is on the battlefield.

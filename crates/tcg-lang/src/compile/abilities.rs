@@ -169,18 +169,22 @@ fn ability_body(f: &Sx, prelude: &Prelude, cx: &mut Cx) -> Result<Option<Ability
             Ability::Static { opts, rules }
         }
         //: (loyalty-ability N HEADER… STMT…)
-        //: A planeswalker's loyalty ability (606.2); N is written +1, 0, -3 or −3. Its cost is putting N
+        //: A planeswalker's loyalty ability (606.2); N is written +1, 0, -3, −3 or -X. Its cost is putting N
         //: loyalty counters on the permanent or removing that many (606.4); it is activated at sorcery timing,
-        //: and only if no loyalty ability of that permanent was activated this turn (606.3).
+        //: and only if no loyalty ability of that permanent was activated this turn (606.3). With -X, `x` is
+        //: announced as it is activated (107.3a), at most the loyalty counters it has.
         "loyalty-ability" => {
-            let n: i32 = rest
-                .first()
-                .and_then(Sx::atom)
-                .and_then(|a| a.trim_start_matches('+').replace('\u{2212}', "-").parse().ok())
-                .ok_or_else(|| Error { message: "(loyalty-ability ±N …)".into(), span: f.span() })?;
+            let n = rest.first().and_then(Sx::atom).unwrap_or("").replace('\u{2212}', "-");
+            let part = match n.as_str() {
+                "-X" => CostPart::LoyaltyMinusX,
+                n => CostPart::Loyalty(n.trim_start_matches('+').parse().map_err(|_| Error {
+                    message: "(loyalty-ability N …): N is +1, 0, -3 or -X".into(),
+                    span: f.span(),
+                })?),
+            };
             let program = program_in(&rest[1..], cx)?;
             Ability::Activated {
-                cost: Cost { mana: None, parts: vec![CostPart::Loyalty(n)] },
+                cost: Cost { mana: None, parts: vec![part] },
                 opts: ActivationOpts { sorcery: true, loyalty: true, ..ActivationOpts::default() },
                 program,
             }
@@ -622,7 +626,8 @@ pub(super) fn rule(x: &Sx, cx: &mut Cx) -> Result<Rule, Error> {
             }
             // 118.8, 702.143a: the casting code reads these keywords' costs from the printed card, so
             // granting one, to anything, does nothing.
-            const PRINTED: [&str; 6] = ["buyback", "entwine", "bargain", "offspring", "gift", "foretell"];
+            const PRINTED: [&str; 8] =
+                ["buyback", "entwine", "bargain", "offspring", "gift", "foretell", "squad", "replicate"];
             if let Some(k) = mods.iter().find_map(|m| match m {
                 Mod::AddAbility(a) => match a.as_ref() {
                     Ability::Keyword(k, _) if PRINTED.contains(&k.as_str()) => Some(k.clone()),

@@ -13,6 +13,7 @@ mod forms_5;
 mod gap_round_1;
 mod gap_round_5;
 mod gap_round_6;
+mod gap_round_7;
 mod k2;
 mod k3;
 mod k4;

@@ -1,0 +1,9 @@
+name: Lose Focus
+oracle_id: 1cea6439-7ae5-4887-8c33-7da9fb36e2d4
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Counter target spell unless its controller pays {2}.
+keywords: Replicate

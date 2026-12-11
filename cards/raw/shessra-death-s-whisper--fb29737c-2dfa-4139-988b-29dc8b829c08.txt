@@ -1,0 +1,9 @@
+name: Shessra, Death's Whisper
+oracle_id: fb29737c-2dfa-4139-988b-29dc8b829c08
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Human Elf Warlock
+power/toughness: 1/3
+oracle_text:
+  Bewitching Whispers — When Shessra enters, target creature blocks this turn if able.
+  Whispers of the Grave — At the beginning of your end step, if a creature died this turn, you may pay 2 life. If you do, draw a card.

@@ -1,0 +1,7 @@
+name: Elfhame Sanctuary
+oracle_id: 6f98f270-f6ff-4029-bcdd-3e7f6483eb5d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Because the “search” requires you to find a card with certain characteristics, you don’t have to find the card if you don’t want to.
+- 2004-10-04 (wotc): If you have more than one of these on the battlefield, you get to use them all and you don’t skip multiple draw steps.
+- 2004-10-04 (wotc): The “if you do” means “if you search your library”. You get to skip your draw step and shuffle your deck even if you don’t find (or choose not to find) a basic land.

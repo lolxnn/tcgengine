@@ -1,0 +1,10 @@
+name: Pharika's Disciple
+oracle_id: d7798312-657c-4f4a-9e2d-906284caf50f
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Centaur Warrior
+power/toughness: 2/3
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+keywords: Renown, Deathtouch

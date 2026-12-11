@@ -1,0 +1,10 @@
+name: Necrodominance
+oracle_id: a10b3e35-8cc4-450e-9e30-0fce8df0fea4
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Legendary Enchantment
+oracle_text:
+  Skip your draw step.
+  At the beginning of your end step, you may pay any amount of life. If you do, draw that many cards.
+  Your maximum hand size is five.
+  If a card or token would be put into your graveyard from anywhere, exile it instead.

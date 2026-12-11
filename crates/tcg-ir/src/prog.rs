@@ -1034,6 +1034,9 @@ pub enum CostPart {
     /// (`you` is the player paying). Paid during resolution only (the capability gate refuses it
     /// elsewhere).
     Given(Expr),
+    /// 606.4, 107.3: remove X loyalty counters from this permanent ("−X"), X announced as the ability is
+    /// activated (602.2b).
+    LoyaltyMinusX,
 }
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug, Default, Canon)]
@@ -1634,6 +1637,14 @@ pub enum Mod {
     CantSacrificeForCosts(Pred),
     /// Players (702.16j): protection from everything: can't be targeted; damage is prevented.
     ProtectionFromEverything,
+    /// 509.1c: blocks if able: one requirement, obeyed by blocking any attacker.
+    MustBlockAny,
+    /// 510.1a: assigns combat damage equal to its toughness rather than its power.
+    DamageByToughness,
+    /// Players (614.10, 500.11): they skip this step of each of their turns.
+    SkipStep(StepName),
+    /// Players (305.1, 101.2): can't play lands matching.
+    CantPlayLands(Pred),
 }
 
 /// The event kinds a pattern can name (v0.5 §5.3.1). K4: the replaceable kinds so far.
@@ -1869,6 +1880,9 @@ pub enum PatCause {
     /// 504.1: a draw that isn't the first card the player draws in their own draw step; on `draws`
     /// patterns (`:except-first-in-draw-step`).
     NotFirstInDrawStep,
+    /// 122.1c: destroyed as the result of an effect, not by a state-based action (704.5g, 704.5h). No card
+    /// writes it: it is of the kernel's rule for shield counters.
+    DestroyByEffect,
 }
 
 /// An event pattern (ir-v2 §9): a kind, the participants it binds and what they must match.

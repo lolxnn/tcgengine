@@ -1,0 +1,7 @@
+name: Mists of Lórien
+oracle_id: 65259ba4-956d-46a3-abd9-791d02015b41
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with replicate won't affect the copies.
+- 2023-11-03 (wotc): If a permanent has {X} in its mana cost, X is 0 when determining its mana value.
+- 2023-11-03 (wotc): If the target nonland permanent is an illegal target as Mists of Lórien tries to resolve, it won't resolve and none of its effects will happen. No permanents will be returned to their owners' hands.

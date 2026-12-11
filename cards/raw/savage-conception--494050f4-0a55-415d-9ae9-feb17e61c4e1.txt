@@ -1,0 +1,9 @@
+name: Savage Conception
+oracle_id: 494050f4-0a55-415d-9ae9-feb17e61c4e1
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Create a 3/3 green Beast creature token.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

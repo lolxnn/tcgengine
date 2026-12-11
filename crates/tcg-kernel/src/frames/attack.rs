@@ -365,7 +365,7 @@ impl Game {
             return Next::Keep(Frame::Damage(d));
         }
         while let Some(attacker) = (!d.todo.is_empty()).then(|| d.todo.remove(0)) {
-            let power = self.power(attacker);
+            let power = self.combat_damage_of(attacker);
             if d.deals.as_ref().is_some_and(|x| !x.contains(&attacker)) {
                 continue;
             }
@@ -421,7 +421,7 @@ impl Game {
         let mut blockers: Vec<ObjectId> = blocks.iter().map(|b| b.0).collect();
         blockers.dedup();
         for blocker in blockers {
-            let power = self.power(blocker);
+            let power = self.combat_damage_of(blocker);
             let deals = d.deals.as_ref().is_none_or(|x| x.contains(&blocker));
             if !deals || self.state.object(blocker).is_none() || power <= 0 || d.divided.contains(&blocker) {
                 continue;
@@ -458,8 +458,12 @@ impl Game {
         if events.is_empty() { Next::Pop } else { Next::Then(propose(Cause::Procedure, events)) }
     }
 
-    pub(super) fn power(&self, id: ObjectId) -> i32 {
-        self.chars(id).and_then(|c| c.power).unwrap_or(0)
+    /// 510.1a: the combat damage a creature assigns: equal to its power, or to its toughness when an effect says
+    /// so. (Its power stays what it is.)
+    pub(super) fn combat_damage_of(&self, id: ObjectId) -> i32 {
+        let Some(c) = self.chars(id) else { return 0 };
+        let by_toughness = self.has_mod(id, &Mod::DamageByToughness);
+        if by_toughness { c.toughness } else { c.power }.unwrap_or(0)
     }
 
     pub(crate) fn controller(&self, id: ObjectId) -> PlayerId {

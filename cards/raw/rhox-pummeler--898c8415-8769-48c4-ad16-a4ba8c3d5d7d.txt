@@ -1,0 +1,9 @@
+name: Rhox Pummeler
+oracle_id: 898c8415-8769-48c4-ad16-a4ba8c3d5d7d
+layout: normal
+mana_cost: {5}{G}
+type_line: Creature — Rhino Soldier
+power/toughness: 6/3
+oracle_text:
+  This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  This creature has trample as long as it has a shield counter on it.

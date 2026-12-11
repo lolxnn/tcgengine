@@ -1,0 +1,5 @@
+name: Walking Bulwark
+oracle_id: 8ad0d89b-beef-40f7-8ce8-65589e3970be
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): Walking Bulwark’s last ability doesn’t actually change any creature’s power. It changes only the amount of combat damage it assigns. All other rules and effects that check power or toughness use the real values. For example, since having two creatures fight doesn’t result in combat damage, an effect that causes the affected creature to fight another creature will still use its power to determine how much damage is dealt.

@@ -1,0 +1,11 @@
+name: Solid Footing
+oracle_id: edc91e1a-a305-4c14-9d85-077a410528fa
+layout: normal
+mana_cost: {W}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature gets +1/+1.
+  As long as enchanted creature has vigilance, it assigns combat damage equal to its toughness rather than its power.
+keywords: Enchant, Flash

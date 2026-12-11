@@ -1,0 +1,11 @@
+name: Brotherhood Outcast
+oracle_id: 79d0cdc1-2e27-48c5-8840-430490068f68
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): A creature with a shield counter on it may still be destroyed by state-based actions if it has damage marked on it equal to its toughness or has been dealt unpreventable damage by a source with deathtouch.
+- 2024-03-08 (wotc): If a permanent that would be dealt damage has more than one shield counter on it, that damage is prevented and only one shield counter is removed.
+- 2024-03-08 (wotc): If a permanent with a shield counter is dealt unpreventable damage, that damage will be dealt and a shield counter will still be removed.
+- 2024-03-08 (wotc): If an Aura is put onto the battlefield without being cast, the Aura’s controller-to-be chooses what it will enchant as it comes back onto the battlefield. An Aura put onto the battlefield this way doesn’t target anything (so it could be attached to an opponent’s permanent with hexproof, for example), but the Aura’s enchant ability restricts what it can be attached to. If the Aura can’t legally be attached to anything, it remains in its current zone.
+- 2024-03-08 (wotc): Removing a shield counter when a permanent would be dealt damage or destroyed isn’t the same as regenerating a creature.
+- 2024-03-08 (wotc): Shield counters don’t prevent players from sacrificing creatures.
+- 2024-03-08 (wotc): “Shield” is not an ability that creatures have and shield counters are not keyword counters. If a creature with a shield counter loses its abilities, the shield counter will still protect it as normal.

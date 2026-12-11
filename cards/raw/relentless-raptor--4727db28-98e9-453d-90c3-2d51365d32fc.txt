@@ -1,0 +1,10 @@
+name: Relentless Raptor
+oracle_id: 4727db28-98e9-453d-90c3-2d51365d32fc
+layout: normal
+mana_cost: {R}{W}
+type_line: Creature — Dinosaur
+power/toughness: 3/3
+oracle_text:
+  Vigilance
+  This creature attacks or blocks each combat if able.
+keywords: Vigilance

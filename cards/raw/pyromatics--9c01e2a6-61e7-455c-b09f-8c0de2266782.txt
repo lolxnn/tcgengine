@@ -1,0 +1,9 @@
+name: Pyromatics
+oracle_id: 9c01e2a6-61e7-455c-b09f-8c0de2266782
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Replicate {1}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Pyromatics deals 1 damage to any target.
+keywords: Replicate

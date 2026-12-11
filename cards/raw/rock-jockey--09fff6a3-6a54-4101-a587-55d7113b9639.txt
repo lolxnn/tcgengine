@@ -1,0 +1,9 @@
+name: Rock Jockey
+oracle_id: 09fff6a3-6a54-4101-a587-55d7113b9639
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Goblin
+power/toughness: 3/3
+oracle_text:
+  You can't cast Rock Jockey if you've played a land this turn.
+  You can't play lands if this creature was cast this turn.

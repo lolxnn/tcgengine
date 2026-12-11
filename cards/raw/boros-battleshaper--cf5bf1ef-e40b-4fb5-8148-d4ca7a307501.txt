@@ -1,0 +1,8 @@
+name: Boros Battleshaper
+oracle_id: cf5bf1ef-e40b-4fb5-8148-d4ca7a307501
+layout: normal
+mana_cost: {5}{R}{W}
+type_line: Creature — Minotaur Soldier
+power/toughness: 5/5
+oracle_text:
+  At the beginning of each combat, up to one target creature attacks or blocks this combat if able and up to one target creature can't attack or block this combat.

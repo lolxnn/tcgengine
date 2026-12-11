@@ -1,0 +1,22 @@
+name: Summon: Magus Sisters
+oracle_id: 06f11ff8-cc99-411d-b00b-464ba4b7b87d
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): "Shield" is not an ability that creatures have and shield counters are not keyword counters. If a creature with a shield counter loses its abilities, the shield counter will still protect it as normal.
+- 2025-06-06 (wotc): A chapter ability doesn't trigger if a lore counter is put on a Saga that already had a number of lore counters greater than or equal to that chapter's number. For example, the third lore counter put on a Saga causes the chapter III ability to trigger, but chapters I and II won't trigger again.
+- 2025-06-06 (wotc): A creature with a shield counter on it may still be destroyed by state-based actions if it has damage marked on it equal to its toughness or has been dealt unpreventable damage by a source with deathtouch.
+- 2025-06-06 (wotc): As a Saga enters, its controller puts a lore counter on it. As your first main phase begins (immediately after your draw step), you put another lore counter on each Saga you control. Putting a lore counter on a Saga in either of these ways doesn't use the stack.
+- 2025-06-06 (wotc): As you put one of Summon: Magus Sisters's chapter abilities on the stack, you choose a mode at random. Players can respond to the ability knowing which mode was chosen.
+- 2025-06-06 (wotc): Due to a rules change that takes effect with this release (see below for details), a Saga that somehow loses all of its chapter abilities will not be sacrificed as a state-based action. It will also not gain a lore counter at the beginning of each of its controller's first main phases.
+- 2025-06-06 (wotc): Each symbol on the left of a Saga's text box represents a chapter ability. A chapter ability is a triggered ability that triggers when a lore counter that is put on the Saga causes the number of lore counters on the Saga to become equal to or greater than the ability's chapter number. Chapter abilities are put onto the stack and may be responded to.
+- 2025-06-06 (wotc): If a permanent that would be dealt damage has more than one shield counter on it, that damage is prevented and only one shield counter is removed.
+- 2025-06-06 (wotc): If a permanent with a shield counter is dealt unpreventable damage, that damage will be dealt and a shield counter will still be removed.
+- 2025-06-06 (wotc): If multiple chapter abilities trigger at the same time, their controller puts them on the stack in any order. If any of them require targets, those targets are chosen as you put the abilities on the stack, before any of those abilities resolve.
+- 2025-06-06 (wotc): In the incredibly rare case where there is no legal target for the first or second mode, those modes can't be chosen at random. Since the third mode doesn't require a target, it is always eligible to be chosen.
+- 2025-06-06 (wotc): Once a chapter ability has triggered, the ability on the stack won't be affected if the Saga gains or loses counters, or if it leaves the battlefield.
+- 2025-06-06 (wotc): Once the number of lore counters on a Saga is greater than or equal to the greatest number among its chapter abilities, the Saga's controller sacrifices it as soon as its chapter ability has left the stack, most likely by resolving or being countered. This state-based action doesn't use the stack.
+- 2025-06-06 (wotc): Removing a shield counter when a permanent would be dealt damage or destroyed isn't the same as regenerating that permanent.
+- 2025-06-06 (wotc): Removing lore counters won't cause a previous chapter ability to trigger. If lore counters are removed from a Saga, the appropriate chapter abilities will trigger again when the Saga receives more lore counters.
+- 2025-06-06 (wotc): Saga creatures have two sections to their text boxes. The first section, above the type line, contains their chapter abilities, and the second section, below the type line, contains any other abilities (or italicized flavor text). Any abilities in the latter section aren't chapter abilities and apply no matter how many lore counters are on the creature.
+- 2025-06-06 (wotc): Shield counters don't prevent players from sacrificing creatures.
+- 2025-06-06 (wotc): The random choice of mode for Summon: Magus Sisters's chapter abilities is made before targets are chosen.

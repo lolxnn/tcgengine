@@ -1,0 +1,11 @@
+name: Damia, Sage of Stone
+oracle_id: eb7ae3e8-0489-4f3a-8343-7e7ec2fe3f01
+layout: normal
+mana_cost: {4}{B}{G}{U}
+type_line: Legendary Creature — Gorgon Wizard
+power/toughness: 4/4
+oracle_text:
+  Deathtouch
+  Skip your draw step.
+  At the beginning of your upkeep, if you have fewer than seven cards in hand, draw cards equal to the difference.
+keywords: Deathtouch

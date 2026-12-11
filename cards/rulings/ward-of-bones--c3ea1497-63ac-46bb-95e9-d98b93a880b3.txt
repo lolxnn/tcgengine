@@ -1,0 +1,5 @@
+name: Ward of Bones
+oracle_id: c3ea1497-63ac-46bb-95e9-d98b93a880b3
+source: Scryfall rulings API
+
+- 2008-08-01 (wotc): Spelling this out completely: — Each opponent who controls more creatures than you can’t play creature cards. — Each opponent who controls more artifacts than you can’t play artifact cards. — Each opponent who controls more enchantments than you can’t play enchantment cards. — Each opponent who controls more lands than you can’t play land cards.

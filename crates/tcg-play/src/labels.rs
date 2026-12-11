@@ -534,6 +534,7 @@ pub(super) fn unplayable_text(u: Unplayable) -> &'static str {
         Unplayable::NoTargets => "No legal target for it",
         Unplayable::CantPay => "You can't pay its cost",
         Unplayable::LandPlayed => "You already played a land this turn",
+        Unplayable::CantPlayLand => "An effect stops you from playing it",
         Unplayable::NotYourTurn => "Lands are played only on your turn",
         Unplayable::NotMainPhase => "Lands are played only in your main phase",
         Unplayable::LandStackNotEmpty => "Lands are played only while the stack is empty",
@@ -581,6 +582,7 @@ pub(super) fn part_text(p: &tcg_ir::CostPart) -> String {
         PayEnergy(_) => "Pay energy".into(),
         Loyalty(k) if *k >= 0 => format!("Put {k} loyalty counter{} on it", plural(*k as u32)),
         Loyalty(k) => format!("Remove {} loyalty counter{} from it", -k, plural(k.unsigned_abs())),
+        LoyaltyMinusX => "Remove X loyalty counters from it".into(),
         RemoveCounters { kind, n: k } => format!("Remove {k} {kind} counter{}", plural(*k)),
         RemoveFrom { n: k, .. } => match **k {
             tcg_ir::Expr::Int(k) => format!("Remove {k} counter{}", plural(k as u32)),

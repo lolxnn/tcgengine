@@ -1,0 +1,10 @@
+name: Iron Golem
+oracle_id: 43990801-ed4a-49ff-a96e-03faa302214f
+layout: normal
+mana_cost: {4}
+type_line: Artifact Creature — Golem
+power/toughness: 5/3
+oracle_text:
+  Vigilance
+  This creature attacks or blocks each combat if able.
+keywords: Vigilance

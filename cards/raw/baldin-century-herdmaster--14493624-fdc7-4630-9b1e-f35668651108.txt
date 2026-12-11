@@ -1,0 +1,9 @@
+name: Baldin, Century Herdmaster
+oracle_id: 14493624-fdc7-4630-9b1e-f35668651108
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 0/7
+oracle_text:
+  During your turn, each creature assigns combat damage equal to its toughness rather than its power.
+  Whenever Baldin attacks, up to one hundred target creatures each get +0/+X until end of turn, where X is the number of cards in your hand.

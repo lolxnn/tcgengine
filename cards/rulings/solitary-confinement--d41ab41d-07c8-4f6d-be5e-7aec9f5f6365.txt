@@ -1,0 +1,6 @@
+name: Solitary Confinement
+oracle_id: d41ab41d-07c8-4f6d-be5e-7aec9f5f6365
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): Solitary Confinement prevents all damage that would be dealt to you, not just combat damage.
+- 2021-06-18 (wotc): The draw step happens after the upkeep step. If you choose not to pay Solitary Confinement's upkeep cost, you'll sacrifice it. That turn's draw step will happen.

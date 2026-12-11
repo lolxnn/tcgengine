@@ -568,7 +568,7 @@ impl Game {
     /// 601.3e: the characteristics `id`, whose own are `c`, would have as a spell `you` cast as `face`.
     /// (Recorded bound: an Adventure, a back face or a half is read as printed: continuous effects
     /// on the card where it is aren't applied to it.)
-    fn chars_as_cast(
+    pub(crate) fn chars_as_cast(
         &self,
         id: ObjectId,
         c: Option<Chars>,
@@ -934,7 +934,9 @@ impl Game {
             let mut partial = partial;
             self.apply_keyword_counters(&mut partial);
             self.apply_counters(&mut partial);
-            return Projection { chars: partial, ..Projection::default() };
+            let mut events = self.counter_rules(&partial);
+            events.sort_by_key(|r| r.key);
+            return Projection { chars: partial, events, ..Projection::default() };
         }
         let mut latched: Vec<Inst> = Vec::new();
         for layer in LAYERS {
@@ -1079,8 +1081,64 @@ impl Game {
                 }
             }
         }
+        proj.events.extend(self.counter_rules(&partial));
         proj.events.sort_by_key(|r| r.key);
         proj
+    }
+
+    /// 122.1c, 122.1h: the effects shield and finality counters create: one of each kind for a permanent,
+    /// however many counters. They are the rules', not abilities: a permanent that has lost all abilities
+    /// is still protected.
+    fn counter_rules(&self, partial: &Partial) -> Vec<EventRule> {
+        use alloc::{boxed::Box, sync::Arc, vec};
+        use tcg_ir::{Bind, BindKind, Change, EventPattern, Expr, Header, PatCause, Place, Program, ReplaceAction};
+        // The keys' ability part: past any index a card's abilities have (`AbilityInst::ident`).
+        const COUNTER_RULE: u32 = 0x2000_0000;
+        let mut out = Vec::new();
+        for &id in self.state.battlefield() {
+            let Some(o) = self.state.object(id) else { continue };
+            if o.counters.is_empty() {
+                continue;
+            }
+            let has = |kind: &str| o.counters.iter().any(|(k, n)| k == kind && *n > 0);
+            let this = || Some(Pred::Is(Box::new(Expr::This)));
+            let controller = partial.get(&id).map_or(o.controller, |c| c.controller);
+            let mut push = |n: u32, pattern: EventPattern, action: ReplaceAction, binds: u16| {
+                out.push(EventRule {
+                    key: (0, (u64::from(id.0.slot) << 32) | u64::from(id.0.generation), COUNTER_RULE + n, 0),
+                    ctx: Ctx { this: id, you: controller, it: None },
+                    env: Vec::new(),
+                    rule: Rule::Replace { pattern, cond: None, optional: None, action, binds },
+                });
+            };
+            if has("shield") {
+                let remove = |binds: Vec<BindKind>| {
+                    let objs = Expr::This;
+                    let verb = tcg_ir::Verb::RemoveCounters { objs, kind: "shield".into(), n: Expr::Int(1) };
+                    Arc::new(Program { header: Header::default(), body: vec![tcg_ir::Stmt::Verb(verb)], binds })
+                };
+                let destroyed = EventPattern {
+                    object_pred: this(),
+                    cause: Some(PatCause::DestroyByEffect),
+                    from: Some(ZoneName::Battlefield),
+                    ..EventPattern::new(EventKind::Move)
+                };
+                push(0, destroyed, ReplaceAction::Instead(remove(Vec::new())), 0);
+                let damaged = EventPattern { object_pred: this(), ..EventPattern::new(EventKind::Damage) };
+                let then = remove(vec![BindKind::Result]);
+                push(1, damaged, ReplaceAction::PreventThen(None, then, Bind(0)), 1);
+            }
+            if has("finality") {
+                let dies = EventPattern {
+                    object_pred: this(),
+                    from: Some(ZoneName::Battlefield),
+                    to: Some(ZoneName::Graveyard),
+                    ..EventPattern::new(EventKind::Move)
+                };
+                push(2, dies, ReplaceAction::Modify(vec![Change::To(ZoneName::Exile, Place::Top)]), 0);
+            }
+        }
+        out
     }
 
     /// 613.8a: does `a` depend on `b` (same layer, applying `b` changes `a`'s existence or what it

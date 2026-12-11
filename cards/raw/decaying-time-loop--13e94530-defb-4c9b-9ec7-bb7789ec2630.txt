@@ -1,0 +1,9 @@
+name: Decaying Time Loop
+oracle_id: 13e94530-defb-4c9b-9ec7-bb7789ec2630
+layout: normal
+mana_cost: {3}{R}
+type_line: Instant
+oracle_text:
+  Discard all the cards in your hand, then draw that many cards.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

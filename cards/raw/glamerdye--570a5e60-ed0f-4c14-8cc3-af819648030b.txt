@@ -1,0 +1,9 @@
+name: Glamerdye
+oracle_id: 570a5e60-ed0f-4c14-8cc3-af819648030b
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Change the text of target spell or permanent by replacing all instances of one color word with another.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

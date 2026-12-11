@@ -1,0 +1,8 @@
+name: Necropotence
+oracle_id: 94a844d2-0574-45a7-b347-e0e329767c42
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): If a discarded card isn't put into your graveyard (due to an effect such as that of Obstinate Baloth) or leaves your graveyard (perhaps because another effect returned it to your hand), it won't be exiled.
+- 2017-11-17 (wotc): If you discard a card with madness and wish to cast it, Necropotence's ability won't exile that card. If you don't wish to cast it, you choose whether it ends up exiled or in your graveyard.
+- 2017-11-17 (wotc): Necropotence's last ability creates a delayed triggered ability that will put the exiled card into your hand. That ability still triggers even if Necropotence is removed from the battlefield before your end step.
+- 2023-09-01 (wotc): You can't look at the cards exiled by the last ability while they're face down.

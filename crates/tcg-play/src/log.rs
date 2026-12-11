@@ -180,7 +180,7 @@ impl Session {
                         (Stack, Exile) => Some(("head", format!("{name} resolves and is exiled"), "702.34a", id)),
                         (Stack, _) => Some(("head", format!("{name} resolves"), "608.2n", id)),
                         (Battlefield, Graveyard) => Some(match cause {
-                            Cause::Destroy | Cause::DestroyNoRegen => {
+                            Cause::Destroy | Cause::DestroyNoRegen | Cause::DestroyForDamage => {
                                 ("detail", format!("{name} is destroyed"), "701.8", id)
                             }
                             Cause::Sacrifice => ("detail", format!("{name} is sacrificed"), "701.21", id),

@@ -1,0 +1,6 @@
+name: Huatli, the Sun's Heart
+oracle_id: e1a13723-a6b1-4160-8eb5-f7a4860898a3
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Huatli’s first ability doesn’t actually change any creature’s power. It changes only the amount of combat damage it assigns. All other rules and effects that check power or toughness use the real values. For example, Domri’s Ambush won’t cause a creature to deal damage equal to its toughness.
+- 2019-05-03 (wotc): The greatest toughness among creatures you control is determined only as Huatli’s loyalty ability begins to resolve.

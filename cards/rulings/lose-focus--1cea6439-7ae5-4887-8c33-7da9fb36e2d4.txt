@@ -1,0 +1,6 @@
+name: Lose Focus
+oracle_id: 1cea6439-7ae5-4887-8c33-7da9fb36e2d4
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): As the replicate triggered ability resolves, you'll copy Lose Focus for each time you paid its replicate cost, even if the original spell is no longer on the stack at that time (perhaps because it was countered).
+- 2021-06-18 (wotc): The copies that replicate creates are created on the stack, so they're not “cast.” Abilities that trigger when a player casts a spell won't trigger.

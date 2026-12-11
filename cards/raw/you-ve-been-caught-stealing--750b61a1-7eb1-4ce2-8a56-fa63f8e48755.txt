@@ -1,0 +1,10 @@
+name: You've Been Caught Stealing
+oracle_id: 750b61a1-7eb1-4ce2-8a56-fa63f8e48755
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Threaten the Merchant — Each creature blocks this turn if able.
+  • Bribe the Guards — You create a Treasure token for each opponent who was dealt damage this turn. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Bribe the Guards, Treasure, Threaten the Merchant

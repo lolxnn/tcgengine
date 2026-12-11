@@ -1,0 +1,9 @@
+name: Oona's Grace
+oracle_id: 380e9992-b5d2-4fbe-a8c3-c37220846e0a
+layout: normal
+mana_cost: {2}{U}
+type_line: Instant
+oracle_text:
+  Target player draws a card.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

@@ -750,8 +750,21 @@ impl Game {
             .copied()
             .chain(exiled)
             .filter(|&o| st.object(o).is_some_and(|x| self.db.def(x.card).has_type(CardType::Land)))
-            .filter(|_| self.land_check(p).is_ok())
+            .filter(|&o| self.land_check(p).is_ok() && !self.land_forbidden(p, o, crate::cast::CastFace::Front))
             .collect()
+    }
+
+    /// 305.1, 101.2: whether a rule says `p` can't play `o` as a land: "can't play lands [matching]", judged on
+    /// the face it would be played as, in the zone it is in ("land cards from graveyards").
+    pub(crate) fn land_forbidden(&self, p: PlayerId, o: ObjectId, face: crate::cast::CastFace) -> bool {
+        self.legal_mods_env(Subject::Player(p)).iter().any(|(m, ctx, env)| {
+            let Mod::CantPlayLands(pred) = m else { return false };
+            let as_played = |id: ObjectId| {
+                let c = self.chars(id);
+                if id == o { self.chars_as_cast(id, c, face, p) } else { c }
+            };
+            self.matches_in(&as_played, *ctx, env, o, pred)
+        })
     }
 
     /// The cards in exile and graveyards an effect lets `p` play as lands.
@@ -791,6 +804,7 @@ impl Game {
             .copied()
             .chain(exiled)
             .filter(|&o| st.object(o).is_some_and(|x| self.land_back(x.card)))
+            .filter(|&o| !self.land_forbidden(p, o, crate::cast::CastFace::Back))
             .collect()
     }
 

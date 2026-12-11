@@ -1,0 +1,9 @@
+name: Embrace the Unknown
+oracle_id: 9f36dd20-350c-4046-b57f-e6b5cc9aa999
+layout: normal
+mana_cost: {2}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

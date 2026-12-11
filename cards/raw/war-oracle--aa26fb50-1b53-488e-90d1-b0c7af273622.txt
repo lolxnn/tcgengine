@@ -1,0 +1,10 @@
+name: War Oracle
+oracle_id: aa26fb50-1b53-488e-90d1-b0c7af273622
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Cleric
+power/toughness: 3/3
+oracle_text:
+  Lifelink (Damage dealt by this creature also causes you to gain that much life.)
+  Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+keywords: Lifelink, Renown

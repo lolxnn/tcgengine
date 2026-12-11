@@ -1,0 +1,8 @@
+name: Symbiotic Deployment
+oracle_id: a6872d7a-b647-4baf-bd1e-06707ccbb71a
+layout: normal
+mana_cost: {2}{G}
+type_line: Enchantment
+oracle_text:
+  Skip your draw step.
+  {1}, Tap two untapped creatures you control: Draw a card.

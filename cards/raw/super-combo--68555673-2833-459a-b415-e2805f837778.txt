@@ -1,0 +1,9 @@
+name: Super Combo
+oracle_id: 68555673-2833-459a-b415-e2805f837778
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Replicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Target creature you control deals damage equal to its power to target creature an opponent controls.
+keywords: Replicate

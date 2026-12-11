@@ -1,0 +1,8 @@
+name: Ward of Bones
+oracle_id: c3ea1497-63ac-46bb-95e9-d98b93a880b3
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  Each opponent who controls more creatures than you can't cast creature spells. The same is true for artifacts and enchantments.
+  Each opponent who controls more lands than you can't play lands.

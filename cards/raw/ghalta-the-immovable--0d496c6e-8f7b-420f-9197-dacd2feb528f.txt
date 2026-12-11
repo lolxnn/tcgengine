@@ -1,0 +1,10 @@
+name: Ghalta the Immovable
+oracle_id: 0d496c6e-8f7b-420f-9197-dacd2feb528f
+layout: normal
+mana_cost: {8}{W}
+type_line: Legendary Creature — Elder Dinosaur
+power/toughness: 0/7
+oracle_text:
+  This spell costs {X} less to cast, where X is the greatest toughness among creatures you control.
+  Creatures you control can attack as though they didn't have defender.
+  Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.

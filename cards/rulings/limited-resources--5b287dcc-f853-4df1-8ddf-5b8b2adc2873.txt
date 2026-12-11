@@ -1,0 +1,7 @@
+name: Limited Resources
+oracle_id: 5b287dcc-f853-4df1-8ddf-5b8b2adc2873
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If a player has less than 5 lands, they get to pick and keep all of their lands.
+- 2004-10-04 (wotc): The sacrificed lands are chosen during resolution. The current player chooses first.
+- 2004-10-04 (wotc): You can put lands onto the battlefield using effects, you just can’t play lands from your hand as an action.

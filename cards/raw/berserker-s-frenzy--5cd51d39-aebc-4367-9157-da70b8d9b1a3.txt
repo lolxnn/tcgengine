@@ -1,0 +1,10 @@
+name: Berserker's Frenzy
+oracle_id: 5cd51d39-aebc-4367-9157-da70b8d9b1a3
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Cast this spell only before combat or during combat before blockers are declared.
+  Roll two d20 and ignore the lower roll.
+  1—14 | Choose any number of creatures. They block this turn if able.
+  15—20 | You choose which creatures block this turn and how those creatures block.

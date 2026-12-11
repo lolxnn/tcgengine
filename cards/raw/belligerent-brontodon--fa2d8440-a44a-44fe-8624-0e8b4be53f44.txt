@@ -1,0 +1,8 @@
+name: Belligerent Brontodon
+oracle_id: fa2d8440-a44a-44fe-8624-0e8b4be53f44
+layout: normal
+mana_cost: {5}{G}{W}
+type_line: Creature — Dinosaur
+power/toughness: 4/6
+oracle_text:
+  Each creature you control assigns combat damage equal to its toughness rather than its power.

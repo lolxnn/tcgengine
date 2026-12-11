@@ -42,18 +42,28 @@ impl Game {
         attackers.dedup();
         // 509.1c: "blocks A if able" requirements on potential blockers: (blocker, attacker).
         let mut must_block: Vec<(ObjectId, ObjectId)> = Vec::new();
+        // 509.1c: "blocks if able", whichever attacker: (blocker, how many such requirements).
+        let mut must_any: Vec<(ObjectId, u32)> = Vec::new();
         let mut blockers_all: Vec<ObjectId> = all.iter().map(|p| p.0).collect();
         blockers_all.sort();
         blockers_all.dedup();
         for &b in &blockers_all {
+            let mut any = 0;
             for (m, ctx, env) in self.legal_mods_env(Subject::Object(b)) {
-                if let Mod::MustBlock(e) = m {
-                    for a in self.eval(ctx, &env, &e).objects() {
-                        if attackers.contains(&a) {
-                            must_block.push((b, a));
+                match m {
+                    Mod::MustBlock(e) => {
+                        for a in self.eval(ctx, &env, &e).objects() {
+                            if attackers.contains(&a) {
+                                must_block.push((b, a));
+                            }
                         }
                     }
+                    Mod::MustBlockAny => any += 1,
+                    _ => {}
                 }
+            }
+            if any > 0 {
+                must_any.push((b, any));
             }
         }
         // Constrained attackers: (attacker, minimum number of blockers, Lure).
@@ -79,8 +89,11 @@ impl Game {
                 (min > 1 || lure || required).then_some((a, min, lure))
             })
             .collect();
+        // A blocker that "blocks if able" and can block no constrained attacker is judged by itself: its
+        // requirement can be obeyed whatever the others do (`blockers_all` are those able to block).
+        let blocks_already = |b: ObjectId| declared.iter().any(|d| d.0 == b);
         if constrained.is_empty() {
-            return (open, true);
+            return (open, must_any.iter().all(|&(b, _)| blocks_already(b)));
         }
         let is_constrained = |a: ObjectId| constrained.iter().any(|c| c.0 == a);
         // Relevant blockers and the constrained attackers each can block.
@@ -98,24 +111,39 @@ impl Game {
                 }
             }
         }
-        if options.iter().any(|o| o.len() > 32) {
+        if options.iter().any(|o| o.len() > 31) {
             return (open, true);
         }
+        let alone_done = must_any.iter().all(|&(b, _)| blockers.contains(&b) || blocks_already(b));
+        // How many "blocks if able" requirements each relevant blocker has, and whether an unconstrained
+        // attacker can satisfy them: then its choices have one more bit, past its options, for "blocks others".
+        let any: Vec<u32> = blockers.iter().map(|&b| must_any.iter().find(|m| m.0 == b).map_or(0, |m| m.1)).collect();
+        let others_bit: Vec<Choice> = blockers
+            .iter()
+            .zip(&options)
+            .zip(&any)
+            .map(|((&b, o), &n)| {
+                let elsewhere = n > 0 && all.iter().any(|&(x, a)| x == b && !is_constrained(a));
+                if elsewhere { 1 << o.len() } else { 0 }
+            })
+            .collect();
+        let widths: Vec<usize> =
+            options.iter().zip(&others_bit).map(|(o, &bit)| o.len() + usize::from(bit != 0)).collect();
         let room: Vec<u32> = blockers.iter().map(|&b| self.block_capacity(b)).collect();
         // 509.1a: the sets of attackers each may block, within its number.
         let mut size: usize = 1;
-        for (o, &n) in options.iter().zip(&room) {
-            size = size.saturating_mul(subsets(o.len(), n));
+        for (&w, &n) in widths.iter().zip(&room) {
+            size = size.saturating_mul(subsets(w, n));
         }
         if size > SEARCH_LIMIT {
             return (open, true);
         }
-        let choices: Vec<Vec<Choice>> = options
+        let choices: Vec<Vec<Choice>> = widths
             .iter()
             .zip(&room)
-            .map(|(o, &n)| {
+            .map(|(&w, &n)| {
                 let mut out = Vec::new();
-                choose(o.len(), n, 0, 0, &mut out);
+                choose(w, n, 0, 0, &mut out);
                 out
             })
             .collect();
@@ -140,7 +168,9 @@ impl Game {
                 .count() as u32;
             // 509.1c: "must be blocked if able": obeyed when one or more creatures block it.
             let blocked_obeyed = must_be_blocked.iter().filter(|&&a| on(a) > 0).count() as u32;
-            legal.push((v.to_vec(), lure_obeyed + must_obeyed + blocked_obeyed));
+            // 509.1c: "blocks if able": obeyed when it blocks anything.
+            let any_obeyed: u32 = v.iter().zip(&any).filter(|x| *x.0 != 0).map(|x| x.1).sum();
+            legal.push((v.to_vec(), lure_obeyed + must_obeyed + blocked_obeyed + any_obeyed));
         });
         let best = legal.iter().map(|x| x.1).max().unwrap_or(0);
         let valid: Vec<Vec<Choice>> = legal.into_iter().filter(|x| x.1 == best).map(|x| x.0).collect();
@@ -160,11 +190,21 @@ impl Game {
         // Can the declaration so far still become this one, with `more` other blocks by blocker `i`?
         let reachable = |v: &[Choice], i: usize, more: u32| {
             v.iter().zip(&fixed).zip(&room).enumerate().all(|(k, ((&c, &(set, others)), &n))| {
-                let others = others + if k == i { more } else { 0 };
-                c & set == set && c.count_ones() + others <= n
+                let bit = others_bit[k];
+                let mut others = others + if k == i { more } else { 0 };
+                if c & bit != 0 {
+                    others = others.max(1);
+                } else if bit != 0 && others > 0 {
+                    return false;
+                }
+                c & set == set && (c & !bit).count_ones() + others <= n
             })
         };
-        let done = valid.iter().any(|v| v.iter().zip(&fixed).all(|(c, f)| *c == f.0));
+        let is_now = |k: usize, c: Choice| {
+            let (set, others) = fixed[k];
+            c & !others_bit[k] == set && (others_bit[k] == 0 || (c & others_bit[k] != 0) == (others > 0))
+        };
+        let done = alone_done && valid.iter().any(|v| v.iter().enumerate().all(|(k, &c)| is_now(k, c)));
         let pairs = open
             .into_iter()
             .filter(|&(b, a)| match blockers.iter().position(|&x| x == b) {

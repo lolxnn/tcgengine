@@ -1,0 +1,11 @@
+name: Infernal Sovereign
+oracle_id: b08cb220-34fe-4c54-b654-64a3c24dba44
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  Skip your draw step.
+  Whenever you play a land or cast a spell, you draw a card and you lose 1 life.
+keywords: Flying, Trample

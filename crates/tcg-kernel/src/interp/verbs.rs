@@ -1136,7 +1136,9 @@ impl Game {
                 if land && spell.is_none() {
                     let st = &self.state;
                     // 305.2, 305.4: only on your turn, and it uses a land play (extra ones count).
-                    let ok = st.active() == ctx.you && self.land_play_left(ctx.you);
+                    let ok = st.active() == ctx.you
+                        && self.land_play_left(ctx.you)
+                        && !self.land_forbidden(ctx.you, card, crate::cast::CastFace::Front);
                     let e = if ok {
                         vec![Event::Move {
                             object: card,

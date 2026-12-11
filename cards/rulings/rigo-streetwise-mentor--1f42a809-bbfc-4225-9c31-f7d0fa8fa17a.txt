@@ -1,0 +1,10 @@
+name: Rigo, Streetwise Mentor
+oracle_id: 1f42a809-bbfc-4225-9c31-f7d0fa8fa17a
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): "Shield" is not an ability that creatures have and shield counters are not keyword counters. If a creature with a shield counter loses its abilities, the shield counter will still protect it as normal.
+- 2022-04-29 (wotc): A creature with a shield counter on it may still be destroyed by state-based actions if it has damage marked on it equal to its toughness or has been dealt unpreventable damage by a source with deathtouch.
+- 2022-04-29 (wotc): If a permanent that would be dealt damage has more than one shield counter on it, that damage is prevented and only one shield counter is removed.
+- 2022-04-29 (wotc): If a permanent with a shield counter is dealt unpreventable damage, that damage will be dealt and a shield counter will still be removed.
+- 2022-04-29 (wotc): Removing a shield counter in this way isn't the same as regenerating a creature.
+- 2022-04-29 (wotc): Shield counters don't prevent players from sacrificing creatures.

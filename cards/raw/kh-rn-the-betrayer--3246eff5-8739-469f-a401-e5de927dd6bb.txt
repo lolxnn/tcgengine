@@ -1,0 +1,11 @@
+name: Khârn the Betrayer
+oracle_id: 3246eff5-8739-469f-a401-e5de927dd6bb
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Astartes Berserker
+power/toughness: 5/1
+oracle_text:
+  Berzerker — Khârn the Betrayer attacks or blocks each combat if able.
+  Sigil of Corruption — When you lose control of Khârn the Betrayer, draw two cards.
+  The Betrayer — If damage would be dealt to Khârn the Betrayer, prevent that damage and an opponent of your choice gains control of it.
+keywords: Berzerker, Sigil of Corruption, The Betrayer

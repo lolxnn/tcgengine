@@ -1,0 +1,9 @@
+name: Gigadrowse
+oracle_id: 9cc64a91-82d2-4be1-812f-531863e99801
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Tap target permanent.
+keywords: Replicate

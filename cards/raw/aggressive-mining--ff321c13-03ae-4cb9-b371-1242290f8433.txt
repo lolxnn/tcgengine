@@ -1,0 +1,8 @@
+name: Aggressive Mining
+oracle_id: ff321c13-03ae-4cb9-b371-1242290f8433
+layout: normal
+mana_cost: {3}{R}
+type_line: Enchantment
+oracle_text:
+  You can't play lands.
+  Sacrifice a land: Draw two cards. Activate only once each turn.

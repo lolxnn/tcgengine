@@ -1,0 +1,6 @@
+name: Tomik, Distinguished Advokist
+oracle_id: 9895a33f-9bbd-4440-8c1a-0d401431b77f
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Players can’t normally play a land card from a graveyard. If a player finds a way to do so, Tomik’s last ability takes precedence over that permission.
+- 2019-05-03 (wotc): Tomik’s middle ability is similar to hexproof, but effects that interact with hexproof don’t count these lands or land cards as having hexproof.

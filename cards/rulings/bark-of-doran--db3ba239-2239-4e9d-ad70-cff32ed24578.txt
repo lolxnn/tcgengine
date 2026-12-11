@@ -1,0 +1,5 @@
+name: Bark of Doran
+oracle_id: db3ba239-2239-4e9d-ad70-cff32ed24578
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Bark of Doran's second ability doesn't actually change any creature's power. It changes only the amount of combat damage the creature assigns. All other rules and effects that check power or toughness use the real values, even if they cause damage "equal to a creature's power" to be dealt.

@@ -1,0 +1,8 @@
+name: Damia, Sage of Stone
+oracle_id: eb7ae3e8-0489-4f3a-8343-7e7ec2fe3f01
+source: Scryfall rulings API
+
+- 2011-09-22 (wotc): After the ability has triggered but before it resolves, you have the opportunity to cast spells and activate abilities.
+- 2011-09-22 (wotc): Effects can modify the number of cards you’ll draw. For example, if you have four cards in your hand and control Thought Reflection (“If you would draw a card, draw two cards instead.”), you’ll draw six cards.
+- 2011-09-22 (wotc): The number of cards in your hand is checked at the beginning of your upkeep before you have the opportunity to cast spells and activate abilities. If you have seven or more cards in your hand at that time, Damia’s last ability won’t trigger.
+- 2011-09-22 (wotc): When Damia’s triggered ability tries to resolve, if you have seven or more cards in your hand, it will have no effect. If you have fewer than seven cards in your hand, you’ll determine the difference and draw that many cards.

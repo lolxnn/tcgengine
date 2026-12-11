@@ -1,0 +1,5 @@
+name: Taigam, Sidisi's Hand
+oracle_id: 677aa518-072b-46d2-b0da-da57c7bc2bba
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): The “legend rule” cares about legendary permanents with the exact same English name. You can control Taigam, Sidisi’s Hand and Taigam, Ojutai Master at the same time.

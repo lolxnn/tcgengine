@@ -7,6 +7,16 @@ use super::*;
 /// (`fix_cost` leaves it, `cast_modes` fills it in for each half). Never in a compiled cost.
 const HALF_COST: CostPart = CostPart::Mana(tcg_ir::Expr::This);
 
+/// 702.81a: what casting a card with retrace from a graveyard costs in addition: discarding a land card.
+fn retrace_cost() -> Cost {
+    let lands = tcg_ir::Expr::Objects {
+        zones: vec![tcg_ir::ZoneName::Hand],
+        owner: Some(alloc::boxed::Box::new(tcg_ir::Expr::You)),
+        pred: tcg_ir::Pred::Type(CardType::Land),
+    };
+    Cost { mana: None, parts: vec![CostPart::Discard { bind: tcg_ir::Bind::NONE, from: lands, count: 1 }] }
+}
+
 /// Puts `own`, the mana cost of what the card is cast as, where the cost says "its mana cost".
 fn own_cost(cost: &mut Cost, own: &ManaCost) {
     if cost.parts.contains(&HALF_COST) {
@@ -51,7 +61,9 @@ impl Game {
             // 601.3: a permission applies to the player it was given to (`permissions` reads
             // that), whoever owns the card (Dauthi Voidwalker; found by XMage: an opponent's
             // exiled card needed a play permission too).
-            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p)) || self.prepare_caster(o) == Some(p)
+            (!self.permissions(p, o).is_empty() || st.on_adventure(o, p))
+                || self.prepare_caster(o) == Some(p)
+                || self.retraces(p, o)
         });
         // 903.8: a commander its owner may cast from the command zone.
         let from_graveyard =
@@ -533,6 +545,7 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
                 label: Some("plot".into()),
+                extra: None,
             });
         }
         // 702.185a: a warped card's owner may cast it after the turn it was exiled.
@@ -547,6 +560,7 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
                 label: None,
+                extra: None,
             });
         }
         // 702.143a: a foretold card's owner may cast it after the turn it was foretold, for its
@@ -566,6 +580,7 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
                 label: Some("foretell".into()),
+                extra: None,
             });
         }
         out
@@ -604,6 +619,7 @@ impl Game {
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
                         label: None,
+                        extra: None,
                     })
                 }
                 Mod::MayCastNamed { from, cost, exile, label }
@@ -617,6 +633,7 @@ impl Game {
                         down_as: crate::state::FaceDown::Plain,
                         face: CastFace::Front,
                         label: Some(label),
+                        extra: None,
                     })
                 }
                 Mod::MayPlay | Mod::MayPlayFree if ctx.you == p => Some(CastMode {
@@ -627,6 +644,7 @@ impl Game {
                     down_as: crate::state::FaceDown::Plain,
                     face: CastFace::Front,
                     label: None,
+                    extra: None,
                 }),
                 _ => None,
             })
@@ -755,6 +773,12 @@ impl Game {
         ok.then(|| self.controller(perm))
     }
 
+    /// 702.81a: whether `o` is a card in `p`'s graveyard with retrace.
+    fn retraces(&self, p: PlayerId, o: ObjectId) -> bool {
+        self.state.object(o).is_some_and(|x| x.zone == Zone::Graveyard && x.owner == p)
+            && self.chars(o).is_some_and(|c| c.has("retrace"))
+    }
+
     pub(crate) fn cast_modes(&self, p: PlayerId, o: ObjectId) -> Vec<CastMode> {
         let Some(obj) = self.state.object(o) else { return Vec::new() };
         // (`it` in the cost: the card cast, "the blitz cost is equal to its mana cost", Henzie.)
@@ -785,6 +809,7 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
                 label: None,
+                extra: None,
             })
             .chain(alts.iter().map(move |(c, label)| CastMode {
                 alt: Some(c.clone()),
@@ -794,6 +819,7 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Front,
                 label: label.clone(),
+                extra: None,
             }))
             .chain(morph.then(|| CastMode {
                 alt: Some(three.clone()),
@@ -803,6 +829,7 @@ impl Game {
                 down_as,
                 face: CastFace::Front,
                 label: None,
+                extra: None,
             }))
         };
         // 716.3: an adventurer card may be cast as its Adventure, for the Adventure's mana cost.
@@ -814,6 +841,7 @@ impl Game {
             down_as: crate::state::FaceDown::Plain,
             face: CastFace::Adventure,
             label: None,
+            extra: None,
         });
         // 712.8b: a modal double-faced card may be cast as its back face (not a land: played).
         let back = self.db.back_of(obj.card).filter(|_| self.db.def(obj.card).modal).and_then(|b| {
@@ -826,6 +854,7 @@ impl Game {
                 down_as: crate::state::FaceDown::Plain,
                 face: CastFace::Back,
                 label: None,
+                extra: None,
             })
         });
         // 719.3, 702.160a: a prototype card may be cast prototyped, for the prototype's mana cost.
@@ -837,6 +866,7 @@ impl Game {
             down_as: crate::state::FaceDown::Plain,
             face: CastFace::Prototype,
             label: None,
+            extra: None,
         });
         // 702.103a: a bestow card may be cast bestowed, for its bestow cost (an alternative cost).
         let bestow = self.db.def(obj.card).bestow.as_ref().map(|(_, cost)| CastMode {
@@ -847,6 +877,7 @@ impl Game {
             down_as: crate::state::FaceDown::Plain,
             face: CastFace::Bestow,
             label: Some("bestow".into()),
+            extra: None,
         });
         let mut out: Vec<CastMode> = Vec::new();
         let top = obj.zone == Zone::Library && self.state.player(p).library.last() == Some(&o);
@@ -938,6 +969,12 @@ impl Game {
                 Some(_) => out.push(perm),
                 None => out.extend(normal(perm.exile)),
             }
+        }
+        // 702.81a: "you may cast this card from your graveyard", as any face it could be cast as, with a land
+        // card discarded as an additional cost.
+        if self.retraces(p, o) {
+            let ways = normal(false).chain([&adventure, &back, &proto, &bestow].into_iter().flatten().cloned());
+            out.extend(ways.map(|w| CastMode { extra: Some(retrace_cost()), ..w }));
         }
         // 305.9: a land card is cast only face down (702.37c).
         if self.db.def(obj.card).has_type(CardType::Land) {
@@ -1121,7 +1158,7 @@ impl Game {
                     cost.parts.extend(oc.parts.iter().cloned());
                 }
                 let mut added = ManaCost::default();
-                for (_, oc) in optional {
+                for oc in optional.iter().map(|o| &o.1).chain(&mode.extra) {
                     if let Some(om) = &oc.mana {
                         added.add(om);
                     }
@@ -1129,6 +1166,9 @@ impl Game {
                 let mut m = self.mode_mana(p, o, mode, &added);
                 if let Some(alt) = &mode.alt {
                     cost.parts.extend(alt.parts.iter().cloned());
+                }
+                if let Some(extra) = &mode.extra {
+                    cost.parts.extend(extra.parts.iter().cloned());
                 }
                 m.x = 0;
                 // 702.66a: a spell with delve may exile graveyard cards for its generic mana.

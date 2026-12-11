@@ -1,0 +1,11 @@
+name: Swooping Protector
+oracle_id: 094689cc-617a-426e-beb9-3f8de692cd5b
+layout: normal
+mana_cost: {3}{W}
+type_line: Creature — Bird Citizen
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Flying
+  This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+keywords: Flying, Flash

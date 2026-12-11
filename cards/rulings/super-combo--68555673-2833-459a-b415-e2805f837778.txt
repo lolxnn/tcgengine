@@ -1,0 +1,6 @@
+name: Super Combo
+oracle_id: 68555673-2833-459a-b415-e2805f837778
+source: Scryfall rulings API
+
+- 2026-01-27 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with replicate won't affect the copies.
+- 2026-01-27 (wotc): If either target is an illegal target as Super Combo resolves, the creature you control won't deal damage due to the effect of that copy of Super Combo.

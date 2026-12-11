@@ -78,12 +78,20 @@ pub enum Cause {
     Resolve,
     /// 608.2b: every target illegal; the spell doesn't resolve.
     Fizzle,
+    /// 704.5g, 704.5h: destroyed by a state-based action, for its damage: a destruction (701.8b; it can be
+    /// regenerated), but not as the result of an effect (122.1c).
+    DestroyForDamage,
 }
 
 impl Cause {
     /// 701.9a: a move that is a discard, whatever made it.
     pub fn is_discard(self) -> bool {
         matches!(self, Cause::Discard | Cause::DiscardCost | Cause::Cycle | Cause::Cleanup)
+    }
+
+    /// 701.8b: a move that is a destruction: an effect's, or a state-based action's.
+    pub fn is_destruction(self) -> bool {
+        matches!(self, Cause::Destroy | Cause::DestroyNoRegen | Cause::DestroyForDamage)
     }
 }
 

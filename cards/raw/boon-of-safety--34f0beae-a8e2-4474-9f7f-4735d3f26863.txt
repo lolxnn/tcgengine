@@ -1,0 +1,9 @@
+name: Boon of Safety
+oracle_id: 34f0beae-a8e2-4474-9f7f-4735d3f26863
+layout: normal
+mana_cost: {W}
+type_line: Instant
+oracle_text:
+  Put a shield counter on target creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  Scry 1.
+keywords: Scry

@@ -1,0 +1,8 @@
+name: Siege of Towers
+oracle_id: d8eb0897-0d2f-4f2d-a09b-87d57d5a0fa9
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): The Mountain will remain a creature for the rest of the game. It doesn't have a creature type.
+- 2008-08-01 (wotc): A noncreature permanent that turns into a creature can attack, and its {T} abilities can be activated, only if its controller has continuously controlled that permanent since the beginning of their most recent turn. It doesn't matter how long the permanent has been a creature.
+- 2024-01-12 (wotc): As the replicate triggered ability resolves, you'll copy Shattering Spree for each time you paid its replicate cost, even if the original spell is no longer on the stack at that time (perhaps because it was countered).
+- 2024-01-12 (wotc): The copies that replicate creates are created on the stack, so they're not "cast." Abilities that trigger when a player casts a spell won't trigger.

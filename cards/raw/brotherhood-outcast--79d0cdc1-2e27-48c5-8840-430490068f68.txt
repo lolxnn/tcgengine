@@ -1,0 +1,10 @@
+name: Brotherhood Outcast
+oracle_id: 79d0cdc1-2e27-48c5-8840-430490068f68
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Soldier
+power/toughness: 3/2
+oracle_text:
+  When this creature enters, choose one —
+  • Return target Aura or Equipment card with mana value 3 or less from your graveyard to the battlefield.
+  • Put a shield counter on target creature. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

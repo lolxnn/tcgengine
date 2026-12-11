@@ -1,0 +1,9 @@
+name: Stream of Thought
+oracle_id: e5b29094-0bb4-4c18-ad47-dce4d4379a4f
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): If you replicate Stream of Thought, the copies resolve before the original spell, so they can’t shuffle Stream of Thought into your library.
+- 2019-06-14 (wotc): Stream of Thought is still on the stack while you choose cards in your graveyard to shuffle into your library. It can’t shuffle itself into your library.
+- 2019-06-14 (wotc): The copies that replicate creates are created on the stack, so they’re not “cast.” Abilities that trigger when a player casts a spell won’t trigger.
+- 2019-06-14 (wotc): You choose which cards to shuffle into your library while Stream of Thought is resolving. If you target yourself with Stream of Thought, you may choose any of the four cards that you put into your graveyard or any cards that were there before.
+- 2019-06-14 (wotc): You’ll copy Stream of Thought for each time you paid its replicate cost, even if it’s countered.

@@ -1,0 +1,9 @@
+name: Agent's Toolkit
+oracle_id: a87abe7a-fee9-45fd-b3d8-896e43ed6b3c
+layout: normal
+mana_cost: {1}{G}{U}
+type_line: Artifact — Clue
+oracle_text:
+  This artifact enters with a +1/+1 counter, a flying counter, a deathtouch counter, and a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  Whenever a creature you control enters, you may move a counter from this artifact onto that creature.
+  {2}, Sacrifice this artifact: Draw a card.

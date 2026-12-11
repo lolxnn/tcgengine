@@ -1,0 +1,6 @@
+name: Arcades, the Strategist
+oracle_id: e7fc5ad6-f2f0-4b06-a61b-05022db9d93b
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): Arcades's last ability doesn't actually change any creature's power. It changes only the amount of combat damage it assigns. All other rules and effects that check power or toughness use the real values. For example, Rabid Bite won't cause a creature with defender to deal damage equal to its toughness.
+- 2021-03-19 (wotc): If Arcades leaves the battlefield after a creature with defender has attacked, that creature remains an attacking creature, although it will assign damage equal to its power.

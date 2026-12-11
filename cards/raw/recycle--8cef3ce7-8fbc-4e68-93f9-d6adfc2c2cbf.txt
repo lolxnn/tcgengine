@@ -1,0 +1,9 @@
+name: Recycle
+oracle_id: 8cef3ce7-8fbc-4e68-93f9-d6adfc2c2cbf
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Skip your draw step.
+  Whenever you play a card, draw a card.
+  Your maximum hand size is two.

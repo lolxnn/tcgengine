@@ -1,0 +1,6 @@
+name: Aggressive Mining
+oracle_id: ff321c13-03ae-4cb9-b371-1242290f8433
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Aggressive Mining doesn’t stop lands from being put onto the battlefield by a spell or ability. It only stops the special action of playing a land.
+- 2014-07-18 (wotc): You can activate the ability once on each player’s turn, not just your own.

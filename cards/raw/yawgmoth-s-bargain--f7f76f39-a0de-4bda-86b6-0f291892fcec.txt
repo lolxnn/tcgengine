@@ -1,0 +1,8 @@
+name: Yawgmoth's Bargain
+oracle_id: f7f76f39-a0de-4bda-86b6-0f291892fcec
+layout: normal
+mana_cost: {4}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Skip your draw step.
+  Pay 1 life: Draw a card.

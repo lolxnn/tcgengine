@@ -1,0 +1,9 @@
+name: Spitting Image
+oracle_id: a30dee74-86e3-4888-980e-b22437fbbb66
+layout: normal
+mana_cost: {4}{G/U}{G/U}
+type_line: Sorcery
+oracle_text:
+  Create a token that's a copy of target creature.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

@@ -1,0 +1,10 @@
+name: Formless Genesis
+oracle_id: b978bdfe-a73e-4e99-90d7-4f99182c45ee
+layout: normal
+mana_cost: {2}{G}
+type_line: Kindred Sorcery — Shapeshifter
+oracle_text:
+  Changeling (This card is every creature type.)
+  Create an X/X colorless Shapeshifter creature token with changeling and deathtouch, where X is the number of land cards in your graveyard.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace, Changeling

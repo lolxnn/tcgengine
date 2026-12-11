@@ -1,0 +1,10 @@
+name: Kytheon's Irregulars
+oracle_id: ccfddb1a-1b7f-44f9-89c4-1907e27e1c4a
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Human Soldier
+power/toughness: 4/3
+oracle_text:
+  Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  {W}{W}: Tap target creature.
+keywords: Renown

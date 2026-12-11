@@ -1,0 +1,6 @@
+name: Solfatara
+oracle_id: 6053a192-fcf9-4b06-9f46-e84eaadaa882
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Does not prevent effects from putting a land onto the battlefield.
+- 2004-10-04 (wotc): Prevents all land playing that turn, not just one land.

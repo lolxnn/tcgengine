@@ -1,0 +1,9 @@
+name: Worm Harvest
+oracle_id: b2223f1c-e607-43e0-86dd-5e3225330066
+layout: normal
+mana_cost: {2}{B/G}{B/G}{B/G}
+type_line: Sorcery
+oracle_text:
+  Create a 1/1 black and green Worm creature token for each land card in your graveyard.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

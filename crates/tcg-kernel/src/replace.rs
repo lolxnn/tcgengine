@@ -215,7 +215,7 @@ fn only_this(p: &tcg_ir::Pred) -> bool {
 /// 701.19a, 702.89a: whether a replacement replaces a destruction (which contains its move, 701.8a).
 fn replaces_destruction(r: &Rule) -> bool {
     matches!(r, Rule::Replace { pattern, .. }
-        if matches!(pattern.cause, Some(PatCause::Destroy | PatCause::Regenerable)))
+        if matches!(pattern.cause, Some(PatCause::Destroy | PatCause::Regenerable | PatCause::DestroyByEffect)))
 }
 
 /// 616.1c: whether a replacement makes an object enter as a copy of another.
@@ -665,7 +665,7 @@ impl Game {
             }
             // 702.12b: an indestructible permanent isn't destroyed.
             if let Event::Move { object, .. } = f.queue[0].event
-                && matches!(f.queue[0].cause, Cause::Destroy | Cause::DestroyNoRegen)
+                && f.queue[0].cause.is_destruction()
                 && self.has_mod(object, &tcg_ir::Mod::Indestructible)
             {
                 f.queue.remove(0);
@@ -1414,11 +1414,16 @@ impl Game {
                     Some(PatCause::Resolve) if cause != Cause::Resolve => return None,
                     // 701.8a: every destruction, to forbid it or to replace it (umbra armor, 702.89a,
                     // which isn't regeneration).
-                    Some(PatCause::Destroy) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => return None,
+                    Some(PatCause::Destroy) if !cause.is_destruction() => return None,
+                    // 122.1c: not by a state-based action.
+                    Some(PatCause::DestroyByEffect) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => {
+                        return None;
+                    }
                     // 701.19c: a regeneration doesn't apply to a destruction that can't be
                     // regenerated, or to something that can't be.
                     Some(PatCause::Regenerable)
-                        if cause != Cause::Destroy || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>
+                        if !matches!(cause, Cause::Destroy | Cause::DestroyForDamage)
+                            || self.has_mod(*object, &tcg_ir::Mod::CantBeRegenerated) =>
                     {
                         return None;
                     }

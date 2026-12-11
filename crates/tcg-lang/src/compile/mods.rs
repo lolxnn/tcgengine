@@ -28,12 +28,13 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
     let head = x.head().unwrap_or("");
     // The rules only about players (their doc lines begin "Players:" and say nothing of objects)
     // apply to no object.
-    const PLAYERS_ONLY: [&str; 20] = [
+    const PLAYERS_ONLY: [&str; 22] = [
         "alternative-cost",
         "ascends",
         "cant-cast",
         "cant-gain-life",
         "cant-pay-life-for-costs",
+        "cant-play-lands",
         "cant-sacrifice-for-costs",
         "cant-search",
         "cast-from-top",
@@ -49,6 +50,7 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         "protection-from-everything",
         "repeat-action",
         "reveal-top",
+        "skip-step",
     ];
     if cx.it == Some(Ty::Object) && PLAYERS_ONLY.contains(&head) {
         return err(x, format!("`{head}` is a rule about players: on objects it is never read"));
@@ -320,6 +322,10 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
         //: Objects: when one of these attackers is blocked, its controller may have it assign its combat damage
         //: as though it weren't blocked, to what it attacks (510.1b) instead of to its blockers (510.1c).
         "assign-as-though-unblocked" => Mod::AssignAsThoughUnblocked,
+        //: (damage-by-toughness)
+        //: Objects: each of these creatures assigns combat damage equal to its toughness rather than its power
+        //: (an exception to 510.1a). Its power doesn't change, and other damage it deals isn't affected.
+        "damage-by-toughness" => Mod::DamageByToughness,
         //: (may-exert-as-attacks)
         //: Objects: "you may exert this creature as it attacks" (701.43d): an optional cost to attack, its
         //: controller asked as it is declared an attacker (508.1g) and the exert paid with the other costs to
@@ -445,6 +451,25 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
                     Mod::CantCastMore { pred, more_than }
                 }
                 _ => return err(x, usage),
+            }
+        }
+        //: (cant-play-lands [PRED])
+        //: Players: they can't play lands (305.1, 101.2), or only those matching PRED, judged where the card is:
+        //: "can't play land cards from graveyards" is `(cant-play-lands (in-zone graveyard))`. A land put onto
+        //: the battlefield by an effect isn't played (305.4).
+        "cant-play-lands" => match l {
+            [_] | [_, _] => Mod::CantPlayLands(pred_opt(l.get(1), cx)?),
+            _ => return err(x, "(cant-play-lands [PRED])"),
+        },
+        //: (skip-step untap|upkeep|draw)
+        //: Players: they skip that step of their turns (614.10): the turn goes on as though it didn't exist
+        //: (500.11). "Skip your draw step" is a static of it on `you`; "skip your draw step this turn", an
+        //: `(effect :end-of-turn …)`. Judged as the step would begin. "Your next untap step" isn't this.
+        "skip-step" => {
+            let [_, s] = l else { return err(x, "(skip-step untap|upkeep|draw)") };
+            match super::exprs::step_named(s)? {
+                n @ (StepName::Untap | StepName::Upkeep | StepName::Draw) => Mod::SkipStep(n),
+                _ => return err(s, "only untap, upkeep or draw can be skipped with `skip-step`"),
             }
         }
         //: (cant-activate [:non-mana])
@@ -662,14 +687,17 @@ pub(super) fn modification(x: &Sx, cx: &mut Cx) -> Result<Mod, Error> {
             };
             Mod::AbilitiesOf { from: e, kind }
         }
-        //: (must-block ATTACKER)
-        //: Objects: these creatures block ATTACKER (an object, or several) if able (509.1c).
-        "must-block" => {
-            let a = l.get(1).ok_or_else(|| Error { message: "(must-block ATTACKER)".into(), span: x.span() })?;
-            let (e, t) = expr(a, cx)?;
-            expect(a, t, &[Ty::Object, Ty::Objects], "an attacker")?;
-            Mod::MustBlock(e)
-        }
+        //: (must-block [ATTACKER])
+        //: Objects: these creatures block ATTACKER (an object, or several) if able; without ATTACKER, they
+        //: block if able, whichever attacker ("blocks each combat if able", "blocks this turn if able"; 509.1c).
+        "must-block" => match l.get(1) {
+            None => Mod::MustBlockAny,
+            Some(a) => {
+                let (e, t) = expr(a, cx)?;
+                expect(a, t, &[Ty::Object, Ty::Objects], "an attacker")?;
+                Mod::MustBlock(e)
+            }
+        },
         //: (play-from-top [PRED])
         //: Players: they may cast spells matching PRED (default: any) from the top of their library (601.3),
         //: and that top card is revealed to every player. Lands aren't played with it.

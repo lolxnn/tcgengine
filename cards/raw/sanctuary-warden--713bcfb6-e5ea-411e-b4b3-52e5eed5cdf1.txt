@@ -1,0 +1,11 @@
+name: Sanctuary Warden
+oracle_id: 713bcfb6-e5ea-411e-b4b3-52e5eed5cdf1
+layout: normal
+mana_cost: {4}{W}{W}
+type_line: Creature — Angel Soldier
+power/toughness: 5/5
+oracle_text:
+  Flying
+  This creature enters with two shield counters on it.
+  Whenever this creature enters or attacks, you may remove a counter from a creature or planeswalker you control. If you do, draw a card and create a 1/1 green and white Citizen creature token.
+keywords: Flying

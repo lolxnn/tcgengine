@@ -1,0 +1,9 @@
+name: Call the Skybreaker
+oracle_id: a7213bef-0e9c-44e1-97cb-d1da0ef370bf
+layout: normal
+mana_cost: {5}{U/R}{U/R}
+type_line: Sorcery
+oracle_text:
+  Create a 5/5 blue and red Elemental creature token with flying.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

@@ -1,0 +1,10 @@
+name: The Kingpin of Crime
+oracle_id: 3eeeb159-aa45-4a9b-9618-8542604b9830
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Legendary Creature — Human Villain
+power/toughness: 1/5
+oracle_text:
+  Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)
+  Whenever you attack, you may pay 2 life. If you do, until end of turn, creatures you control with toughness greater than their power assign combat damage equal to their toughness rather than their power.
+keywords: Extort

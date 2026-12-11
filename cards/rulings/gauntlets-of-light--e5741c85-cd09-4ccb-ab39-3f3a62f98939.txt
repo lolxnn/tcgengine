@@ -1,0 +1,5 @@
+name: Gauntlets of Light
+oracle_id: e5741c85-cd09-4ccb-ab39-3f3a62f98939
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): Gauntlets of Light’s effect doesn’t change the enchanted creature’s power; it changes only the amount of combat damage that creature assigns. All other rules and effects that check power or toughness use the actual values. For example, if a creature fights while enchanted by Gauntlets of Light, that creature will deal damage equal to its power, not its toughness.

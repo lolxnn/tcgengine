@@ -1,0 +1,8 @@
+name: Pardic Miner
+oracle_id: e1788b54-4cd9-459f-b2c9-06773e68e9e3
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Dwarf
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Target player can't play lands this turn.

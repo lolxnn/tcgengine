@@ -18,11 +18,11 @@ workflow of converting a card, are in the card-conversion skill.
 | Cost parts | 16 | 0 |
 | Expressions | 91 | 0 |
 | Predicates | 75 | 0 |
-| Modifications: what an `affect` or an effect changes | 83 | 0 |
+| Modifications: what an `affect` or an effect changes | 86 | 0 |
 | Event patterns: what triggers and replacements match | 39 | 0 |
 | Prelude verbs: statements defined in cards/prelude.card | 51 | 0 |
 | Prelude selectors: expressions defined in cards/prelude.card | 5 | 0 |
-| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 126 | 0 |
+| Keywords defined in cards/prelude.card: `(keyword NAME ARG…)` | 129 | 0 |
 
 ## Card fields
 
@@ -210,7 +210,7 @@ A keyword ability (702.1): KEYWORD is a `defkeyword` of cards/prelude.card, whic
 
 `(loyalty-ability N HEADER… STMT…)`
 
-A planeswalker's loyalty ability (606.2); N is written +1, 0, -3 or −3. Its cost is putting N loyalty counters on the permanent or removing that many (606.4); it is activated at sorcery timing, and only if no loyalty ability of that permanent was activated this turn (606.3).
+A planeswalker's loyalty ability (606.2); N is written +1, 0, -3, −3 or -X. Its cost is putting N loyalty counters on the permanent or removing that many (606.4); it is activated at sorcery timing, and only if no loyalty ability of that permanent was activated this turn (606.3). With -X, `x` is announced as it is activated (107.3a), at most the loyalty counters it has.
 
 ### `static`
 
@@ -2106,6 +2106,12 @@ Objects or players: counters can't be put on them (122.1); with KIND, only count
 
 Players: they can't pay life to cast a spell or activate an ability, a mana ability's included (118.3); a Phyrexian mana symbol is then paid with mana. Paying life as a spell or ability resolves ("unless", "you may", 118.12) or for a special action (116.1) is still allowed (unlike `life-cant-change`, which forbids every payment, 119.8).
 
+### `cant-play-lands`
+
+`(cant-play-lands [PRED])`
+
+Players: they can't play lands (305.1, 101.2), or only those matching PRED, judged where the card is: "can't play land cards from graveyards" is `(cant-play-lands (in-zone graveyard))`. A land put onto the battlefield by an effect isn't played (305.4).
+
 ### `cant-sacrifice-for-costs`
 
 `(cant-sacrifice-for-costs PRED)`
@@ -2147,6 +2153,12 @@ Objects: in the same `affect` as a `copy-of`, in an `as-enters` program: "except
 `(copy-of OBJECT [:except MOD…])`
 
 Objects: each becomes a copy of OBJECT, taking its copiable values (707.2), in layer 1 (613.1a). The exceptions become part of the copiable values (707.9b): only add-types, add-subtypes, remove-supertypes, grant-own, set-base-pt with literal numbers, and add-ability of a keyword with literal arguments.
+
+### `damage-by-toughness`
+
+`(damage-by-toughness)`
+
+Objects: each of these creatures assigns combat damage equal to its toughness rather than its power (an exception to 510.1a). Its power doesn't change, and other damage it deals isn't affected.
 
 ### `damage-cant-be-prevented`
 
@@ -2294,9 +2306,9 @@ Objects: each of these attackers must be blocked if able, by at least one creatu
 
 ### `must-block`
 
-`(must-block ATTACKER)`
+`(must-block [ATTACKER])`
 
-Objects: these creatures block ATTACKER (an object, or several) if able (509.1c).
+Objects: these creatures block ATTACKER (an object, or several) if able; without ATTACKER, they block if able, whichever attacker ("blocks each combat if able", "blocks this turn if able"; 509.1c).
 
 ### `no-creature-types`
 
@@ -2399,6 +2411,12 @@ Objects: these subtypes replace the ones they have of the same set (creature typ
 `(set-types TYPE…)`
 
 Objects: their card types become these, replacing the others; instant and sorcery are kept (205.1a). Layer 4 (613.1d).
+
+### `skip-step`
+
+`(skip-step untap|upkeep|draw)`
+
+Players: they skip that step of their turns (614.10): the turn goes on as though it didn't exist (500.11). "Skip your draw step" is a static of it on `you`; "skip your draw step this turn", an `(effect :end-of-turn …)`. Judged as the step would begin. "Your next untap step" isn't this.
 
 ### `spend-mana-as`
 
@@ -3620,6 +3638,24 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 702.88a Rebound: "If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost." A copy wasn't cast (no rebound); countered, it isn't exiled (only as it resolves, 608.2n).
 
+### `renown`
+
+`(keyword renown INT)`
+
+702.112a Renown N: "When this creature deals combat damage to a player, if it isn't renowned, put N +1/+1 counters on it and it becomes renowned." 702.112b: a designation, `(designated renowned)`, kept until it leaves the battlefield. "When this creature becomes renowned" is `(triggered (performs _ (is this) :action renown) …)`.
+
+### `replicate`
+
+`(keyword replicate COST)`
+
+702.56a Replicate [cost]: "As an additional cost to cast this spell, you may pay [cost] any number of times" and "When you cast this spell, if a replicate cost was paid for it, copy it for each time its replicate cost was paid. If the spell has any targets, you may choose new targets for any of the copies." The copies are made even if the spell has left the stack since (Shattering Spree's ruling).
+
+### `retrace`
+
+`(keyword retrace)`
+
+702.81a Retrace: "You may cast this card from your graveyard by discarding a land card as an additional cost to cast it." Read as the ways to cast a card in a graveyard are listed (the kernel's `cast_modes`): for its mana cost or any other cost it could be cast for, and the land card discarded.
+
 ### `ripple`
 
 `(keyword ripple INT)`
@@ -3790,4 +3826,4 @@ Commander deck construction (903.5, 702.124): abilities that function before the
 
 **Color names:** `white`, `blue`, `black`, `red`, `green`, `colorless`.
 
-**Counter kinds with rules of their own:** `shield`, `defense`, `finality`, `hone`.
+**Counter kinds with rules of their own:** `defense`, `hone`.

@@ -1,0 +1,8 @@
+name: Limited Resources
+oracle_id: 5b287dcc-f853-4df1-8ddf-5b8b2adc2873
+layout: normal
+mana_cost: {W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, each player chooses five lands they control and sacrifices the rest.
+  Players can't play lands as long as ten or more lands are on the battlefield.

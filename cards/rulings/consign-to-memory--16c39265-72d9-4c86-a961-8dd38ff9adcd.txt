@@ -1,0 +1,6 @@
+name: Consign to Memory
+oracle_id: 16c39265-72d9-4c86-a961-8dd38ff9adcd
+source: Scryfall rulings API
+
+- 2024-06-07 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with replicate won't affect the copies.
+- 2024-06-07 (wotc): Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]." Some keywords (such as prowess) are triggered abilities and will use "when," "whenever," or "at" in their reminder text.

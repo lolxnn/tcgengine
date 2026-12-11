@@ -1,0 +1,9 @@
+name: High Alert
+oracle_id: 5f657279-cc0f-4431-b517-47bd1c7109b6
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Enchantment
+oracle_text:
+  Each creature you control assigns combat damage equal to its toughness rather than its power.
+  Creatures you control can attack as though they didn't have defender.
+  {2}{W}{U}: Untap target creature.

@@ -244,7 +244,12 @@ impl Game {
     /// 601.2h: a part still to pay needs the source itself on the battlefield ({T}, loyalty,
     /// "remove counters from this").
     fn source_still_needed(&self, f: &PayFrame) -> bool {
-        f.parts.iter().any(|(_, p)| matches!(p, CostPart::Tap | CostPart::Loyalty(_) | CostPart::RemoveCounters { .. }))
+        f.parts.iter().any(|(_, p)| {
+            matches!(
+                p,
+                CostPart::Tap | CostPart::Loyalty(_) | CostPart::LoyaltyMinusX | CostPart::RemoveCounters { .. }
+            )
+        })
     }
 
     /// 601.2h (no partial payments, unpayable costs can't be paid): a part that could move the
@@ -756,7 +761,12 @@ impl Game {
                         Next::Call(Frame::Pay(f), propose(Cause::Cost, events))
                     }
                     // 606.4: loyalty counters as the cost (and 606.3's once per turn).
-                    CostPart::Loyalty(n) => {
+                    CostPart::Loyalty(_) | CostPart::LoyaltyMinusX => {
+                        let n = match part {
+                            CostPart::Loyalty(n) => n,
+                            // The announced X (601.2b, 107.3a).
+                            _ => -(self.eval(f.ctx, f.env_of(i), &tcg_ir::Expr::X).int().clamp(0, 0x7fff_ffff) as i32),
+                        };
                         f.parts.retain(|(j, _)| *j != i);
                         let object = f.ctx.this;
                         let kind = alloc::string::String::from("loyalty");

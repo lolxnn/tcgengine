@@ -184,7 +184,7 @@ impl Game {
             {
                 // 704.5g lethal damage, 704.5h damage from a deathtouch source: destroyed (701.8;
                 // regeneration can replace it).
-                out.push((Cause::Destroy, move_to(id, Zone::Graveyard, Position::Top)));
+                out.push((Cause::DestroyForDamage, move_to(id, Zone::Graveyard, Position::Top)));
             }
         }
         out

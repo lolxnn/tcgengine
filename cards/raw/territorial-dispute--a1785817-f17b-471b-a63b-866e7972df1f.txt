@@ -1,0 +1,8 @@
+name: Territorial Dispute
+oracle_id: a1785817-f17b-471b-a63b-866e7972df1f
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a land.
+  Players can't play lands.

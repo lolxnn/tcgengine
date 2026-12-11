@@ -1,0 +1,9 @@
+name: Assault Formation
+oracle_id: 4d6d3e6d-f958-4c17-b117-960fb8033601
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  Each creature you control assigns combat damage equal to its toughness rather than its power.
+  {G}: Target creature with defender can attack this turn as though it didn't have defender.
+  {2}{G}: Creatures you control get +0/+1 until end of turn.

@@ -1,0 +1,8 @@
+name: Invasion Plans
+oracle_id: db9c0d94-9fa5-4f07-be48-23e19d2f3d68
+layout: normal
+mana_cost: {2}{R}
+type_line: Enchantment
+oracle_text:
+  All creatures block each combat if able.
+  The attacking player chooses how each creature blocks each combat.

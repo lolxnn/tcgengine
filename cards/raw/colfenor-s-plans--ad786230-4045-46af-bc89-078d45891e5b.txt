@@ -1,0 +1,10 @@
+name: Colfenor's Plans
+oracle_id: ad786230-4045-46af-bc89-078d45891e5b
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, exile the top seven cards of your library face down.
+  You may look at the cards exiled with this enchantment, and you may play lands and cast spells from among those cards.
+  Skip your draw step.
+  You can't cast more than one spell each turn.

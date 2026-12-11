@@ -1,0 +1,7 @@
+name: Predatory Rampage
+oracle_id: ee6d271c-0728-4080-85bb-a6af05f8b213
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Creatures you control get +3/+3 until end of turn. Each creature your opponents control blocks this turn if able.

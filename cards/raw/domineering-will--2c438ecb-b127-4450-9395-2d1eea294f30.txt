@@ -1,0 +1,7 @@
+name: Domineering Will
+oracle_id: 2c438ecb-b127-4450-9395-2d1eea294f30
+layout: normal
+mana_cost: {3}{U}
+type_line: Instant
+oracle_text:
+  Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.

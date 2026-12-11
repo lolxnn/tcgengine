@@ -1,0 +1,9 @@
+name: Flame Jab
+oracle_id: 05eccdee-84f8-42d5-b79c-36d081656915
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Flame Jab deals 1 damage to any target.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

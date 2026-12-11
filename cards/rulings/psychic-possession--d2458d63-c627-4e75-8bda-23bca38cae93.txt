@@ -1,0 +1,9 @@
+name: Psychic Possession
+oracle_id: d2458d63-c627-4e75-8bda-23bca38cae93
+source: Scryfall rulings API
+
+- 2006-05-01 (wotc): An Aura with enchant opponent can't be attached to a permanent.
+- 2006-05-01 (wotc): Enchanting an opponent works very much like enchanting a permanent. The Aura spell targets the opponent. When it resolves, it enters "attached" to that player. Once it's on the battlefield, it no longer targets that player.
+- 2006-05-01 (wotc): If Psychic Possession's controller ever happens to be the player it's enchanting, Psychic Possession will be put into its owner's graveyard as a state-based action.
+- 2006-05-01 (wotc): In a multiplayer game, if the enchanted opponent leaves the game, Psychic Possession will be put into its owner's graveyard as a state-based action. If Psychic Possession's owner leaves the game, Psychic Possession immediately leaves the game; this is not a state-based action.
+- 2006-05-01 (wotc): Psychic Possession's controller, not the enchanted player, skips their draw step.

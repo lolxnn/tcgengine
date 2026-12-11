@@ -1609,7 +1609,7 @@ impl Game {
                     Some(PatCause::DiscardByEffect) if cause != Cause::Discard => return false,
                     Some(PatCause::Cycle) if cause != Cause::Cycle => return false,
                     // 701.8b: also a destruction that can't be regenerated (701.19c).
-                    Some(PatCause::Destroy) if !matches!(cause, Cause::Destroy | Cause::DestroyNoRegen) => {
+                    Some(PatCause::Destroy) if !cause.is_destruction() => {
                         return false;
                     }
                     Some(PatCause::Sacrifice) if cause != Cause::Sacrifice => return false,

@@ -1,0 +1,6 @@
+name: Stasis
+oracle_id: a8cf1379-0195-4e11-b994-481ef1284245
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Does not prevent cards from being untapped outside the untap step.
+- 2004-10-04 (wotc): Since there is no untap step, Phasing in/out won't happen.

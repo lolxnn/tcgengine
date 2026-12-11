@@ -1,0 +1,5 @@
+name: Dragon Appeasement
+oracle_id: d3cb9b08-16d2-4574-afb5-068239dbd152
+source: Scryfall rulings API
+
+- 2009-05-01 (wotc): Dragon Appeasement itself doesn’t allow you to sacrifice any creatures. Its last ability triggers whenever you sacrifice a creature because some other spell, ability, or cost instructed you to.

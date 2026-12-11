@@ -1,0 +1,5 @@
+name: Plagon, Lord of the Beach
+oracle_id: 1c95b7cf-be4d-4961-9073-3e39487492c8
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): Plagon's last ability doesn't actually change the target creature's power. It changes only the amount of combat damage the creature assigns. All other rules and effects that check power or toughness use the real values, even if they cause damage "equal to a creature's power" to be dealt.

@@ -1,0 +1,8 @@
+name: Goblin Glory Chaser
+oracle_id: cad1cd10-4810-495e-9305-0ae812596f6a
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If a creature with renown deals combat damage to its controller because that damage was redirected, renown will trigger.
+- 2015-06-22 (wotc): If a renown ability triggers, but the creature leaves the battlefield before that ability resolves, the creature doesn’t become renowned. Any ability that triggers “whenever a creature becomes renowned” won’t trigger.
+- 2015-06-22 (wotc): Once an attacking creature with menace is legally blocked by two or more creatures, removing one or more of those blockers from combat won’t change or undo that block.
+- 2015-06-22 (wotc): Renown won’t trigger when a creature deals combat damage to a planeswalker or another creature. It also won’t trigger when a creature deals noncombat damage to a player.

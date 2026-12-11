@@ -1,0 +1,5 @@
+name: Baldin, Century Herdmaster
+oracle_id: 14493624-fdc7-4630-9b1e-f35668651108
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): For the purposes of deck construction, format legality, and all rules, abilities, and effects that refer to a card’s name, this card’s name is the same as that of E. Honda, Sumo Champion.

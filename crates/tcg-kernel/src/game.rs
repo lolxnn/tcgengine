@@ -528,7 +528,8 @@ impl Game {
     pub fn unplayable(&self, p: PlayerId, o: ObjectId) -> Option<crate::cast::Unplayable> {
         let x = self.state.object(o)?;
         if self.db.def(x.card).has_type(tcg_ir::CardType::Land) {
-            self.land_check(p).err()
+            let forbidden = self.land_forbidden(p, o, crate::cast::CastFace::Front);
+            self.land_check(p).err().or(forbidden.then_some(crate::cast::Unplayable::CantPlayLand))
         } else {
             self.cast_check(p, o).err()
         }

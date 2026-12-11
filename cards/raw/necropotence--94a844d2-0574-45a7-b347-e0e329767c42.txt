@@ -1,0 +1,9 @@
+name: Necropotence
+oracle_id: 94a844d2-0574-45a7-b347-e0e329767c42
+layout: normal
+mana_cost: {B}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Skip your draw step.
+  Whenever you discard a card, exile that card from your graveyard.
+  Pay 1 life: Exile the top card of your library face down. Put that card into your hand at the beginning of your next end step.

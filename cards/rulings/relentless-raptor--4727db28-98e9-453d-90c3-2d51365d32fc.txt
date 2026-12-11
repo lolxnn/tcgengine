@@ -1,0 +1,5 @@
+name: Relentless Raptor
+oracle_id: 4727db28-98e9-453d-90c3-2d51365d32fc
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If the defending player somehow gains control of Relentless Raptor after it attacks, it must also block if able.

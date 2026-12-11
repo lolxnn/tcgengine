@@ -779,6 +779,8 @@ impl Game {
                     }
                 }
                 CostPart::Loyalty(_) => {}
+                // 606.4: X may be 0 until it is announced (it is at most the counters there are).
+                CostPart::LoyaltyMinusX => {}
                 CostPart::RemoveCounters { kind, n } => {
                     if source.is_none_or(|s| self.counters_on(s, kind) < *n) {
                         return Afford::Unpayable;

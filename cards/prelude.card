@@ -115,6 +115,32 @@
   (triggered (enters _ (is this)) :if (was this (cast-via squad))
     (create-token-copy this :count (times-paid this squad))))
 
+; 702.56a Replicate [cost]: "As an additional cost to cast this spell, you may pay [cost] any number of times" and
+; "When you cast this spell, if a replicate cost was paid for it, copy it for each time its replicate cost was paid.
+; If the spell has any targets, you may choose new targets for any of the copies." The copies are made even if the
+; spell has left the stack since (Shattering Spree's ruling).
+(defkeyword replicate ((c cost))
+  (static :zone stack (affect this (optional-cost (cost (given c)) :as replicate :repeatable)))
+  (triggered (casts _ (is this)) :zone stack :if (was this (cast-via replicate))
+    (for-each _ (times-paid this replicate)
+      (as k (copy-spell this))
+      (choose-new-targets k))))
+
+; 702.81a Retrace: "You may cast this card from your graveyard by discarding a land card as an additional cost to
+; cast it." Read as the ways to cast a card in a graveyard are listed (the kernel's `cast_modes`): for its mana cost
+; or any other cost it could be cast for, and the land card discarded.
+(defkeyword retrace ())
+
+; 702.112a Renown N: "When this creature deals combat damage to a player, if it isn't renowned, put N +1/+1 counters
+; on it and it becomes renowned." 702.112b: a designation, `(designated renowned)`, kept until it leaves the
+; battlefield. "When this creature becomes renowned" is `(triggered (performs _ (is this) :action renown) …)`.
+(defkeyword renown ((n int))
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    :if (holds this (not (designated renowned)))
+    (put-counters this +1/+1 n)
+    (designate this renowned)
+    (keyword-action (controller-of this) renown this)))
+
 ; 702.94a, 603.11: "You may reveal this card from your hand as you draw it if it's the first card you've
 ; drawn this turn. When you reveal this card this way, you may cast it by paying [cost] rather than its
 ; mana cost." The first ability is done as the card is drawn, before the next card is; the second is

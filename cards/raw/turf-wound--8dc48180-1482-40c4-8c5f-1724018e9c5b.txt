@@ -1,0 +1,8 @@
+name: Turf Wound
+oracle_id: 8dc48180-1482-40c4-8c5f-1724018e9c5b
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Target player can't play lands this turn.
+  Draw a card.

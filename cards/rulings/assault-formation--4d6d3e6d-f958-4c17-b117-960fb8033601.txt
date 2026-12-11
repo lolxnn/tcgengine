@@ -1,0 +1,6 @@
+name: Assault Formation
+oracle_id: 4d6d3e6d-f958-4c17-b117-960fb8033601
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Assault Formation’s first ability doesn’t actually change any creature’s power. It changes only the amount of combat damage it assigns. All other rules and effects that check power or toughness use the real values. For example, Hunt the Weak won’t cause a creature to fight with its toughness.
+- 2017-11-17 (wotc): For example, a 2/3 creature will assign 3 combat damage rather than 2.

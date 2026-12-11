@@ -1,0 +1,9 @@
+name: Mists of Lórien
+oracle_id: 65259ba4-956d-46a3-abd9-791d02015b41
+layout: normal
+mana_cost: {2}{U}
+type_line: Sorcery
+oracle_text:
+  Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Return target nonland permanent and each other nonland permanent with the same mana value as that permanent to their owners' hands.
+keywords: Replicate

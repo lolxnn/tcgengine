@@ -1,0 +1,7 @@
+name: Sands of Time
+oracle_id: c8f69b48-a3b2-4324-852d-11fad19d6432
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): This card still affects players when it is tapped.
+- 2008-08-01 (wotc): Skipping the untap step means that phased out cards won't phase in, and permanents with phasing won't phase out.
+- 2009-10-01 (wotc): You can tap lands for mana before Sands of Time toggles your permanents. The mana you gain is available during your upkeep step, but it will disappear before your draw step if you don't spend it. You cannot save it to be spent on the card you will draw this turn.

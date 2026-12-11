@@ -1,0 +1,9 @@
+name: Knight of the Pilgrim's Road
+oracle_id: 40999aa6-6424-42e4-9d47-33bee6bbb886
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Human Knight
+power/toughness: 3/2
+oracle_text:
+  Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+keywords: Renown

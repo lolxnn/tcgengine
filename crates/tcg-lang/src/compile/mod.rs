@@ -248,7 +248,7 @@ pub(super) enum Blank {
 
 /// 122.1: a counter kind with rules of its own that the kernel doesn't implement is rejected:
 /// put on a permanent, it would compile and do nothing. The kernel implements +1/+1 and -1/-1
-/// (122.1a), loyalty (122.1e) and poison (122.1f); other kinds have no rules (charge, lore, …).
+/// (122.1a), shield (122.1c), stun (122.1d), loyalty (122.1e), poison (122.1f) and finality (122.1h); other kinds have no rules (charge, lore, …).
 pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
     let Some(k) = kind.atom() else { return Ok(()) };
     let n: String = k.chars().filter(|c| c.is_alphanumeric() || *c == '+' || *c == '-' || *c == '/').collect();
@@ -276,9 +276,7 @@ pub(super) fn counter_kind_supported(kind: &Sx) -> Result<(), Error> {
         (n == "decayed").then_some("122.1b, keyword counters (decayed)")
     } else {
         match n.as_str() {
-            "shield" => Some("122.1c"),
             "defense" => Some("122.1g"),
-            "finality" => Some("122.1h"),
             "hone" => Some("122.1j"),
             // 122.1a: every +X/+Y and -X/-Y kind is applied (the kernel's `pt_counter`); one that only
             // looks like it (`+1/1`, `+X/+0`) would silently change nothing, so it's refused.
@@ -773,8 +771,8 @@ fn mentions_x<T: core::fmt::Debug>(t: &T) -> bool {
             (false, ..) => s.push(c),
         }
     }
-    // `ExileX`: "exile X cards" as a cost, whose number announces X (601.2b).
-    s.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| w == "X" || w == "ExileX")
+    // `ExileX`: "exile X cards" as a cost, whose number announces X (601.2b); `LoyaltyMinusX`: a −X loyalty cost.
+    s.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| matches!(w, "X" | "ExileX" | "LoyaltyMinusX"))
         || s.match_indices(", x: ").any(|(i, _)| s[i + 5..].starts_with(|c: char| c.is_ascii_digit() && c != '0'))
 }
 

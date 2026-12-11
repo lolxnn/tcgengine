@@ -1,0 +1,7 @@
+name: Doran, the Siege Tower
+oracle_id: a46d96d9-8e59-4777-8208-7730b9e33240
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): Doran's ability doesn't actually change creatures' power; it changes only the value of the combat damage they assign. All other rules and effects that check power or toughness use the real values.
+- 2007-10-01 (wotc): Doran's ability means, for example, that a 2/3 creature will assign 3 damage in combat instead of 2.
+- 2007-10-01 (wotc): This effect is mandatory and affects all creatures.

@@ -568,6 +568,7 @@ impl Walk for CostPart {
             | CostPart::PayLife(_)
             | CostPart::Phyrexian(_)
             | CostPart::Loyalty(_)
+            | CostPart::LoyaltyMinusX
             | CostPart::RemoveCounters { .. }
             | CostPart::Mill(_) => {}
         }
@@ -817,6 +818,7 @@ impl Walk for Mod {
             | Mod::CantBeCounteredBy(pred)
             | Mod::CantBeTargetedBy(pred)
             | Mod::HexproofFrom(pred)
+            | Mod::CantPlayLands(pred)
             | Mod::CantSacrificeForCosts(pred) => pred.walk(p),
             Mod::MustAttack(e) => e.walk(p),
             Mod::AbilitiesOf { from, .. } => from.walk(p),
@@ -876,6 +878,9 @@ impl Walk for Mod {
             | Mod::LifeCantChange
             | Mod::CantGainLife
             | Mod::CantPayLifeForCosts
+            | Mod::MustBlockAny
+            | Mod::DamageByToughness
+            | Mod::SkipStep(_)
             | Mod::ProtectionFromEverything => {}
         }
         p.modif(self);

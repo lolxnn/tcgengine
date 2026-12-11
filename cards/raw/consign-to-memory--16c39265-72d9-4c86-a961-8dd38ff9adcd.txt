@@ -1,0 +1,9 @@
+name: Consign to Memory
+oracle_id: 16c39265-72d9-4c86-a961-8dd38ff9adcd
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Replicate {1} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Counter target triggered ability or colorless spell.
+keywords: Replicate

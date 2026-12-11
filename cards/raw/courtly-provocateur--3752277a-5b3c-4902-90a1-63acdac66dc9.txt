@@ -1,0 +1,9 @@
+name: Courtly Provocateur
+oracle_id: 3752277a-5b3c-4902-90a1-63acdac66dc9
+layout: normal
+mana_cost: {2}{U}
+type_line: Creature — Human Wizard
+power/toughness: 1/1
+oracle_text:
+  {T}: Target creature attacks this turn if able.
+  {T}: Target creature blocks this turn if able.

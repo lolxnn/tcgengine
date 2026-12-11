@@ -1,0 +1,5 @@
+name: Iron Golem
+oracle_id: 43990801-ed4a-49ff-a96e-03faa302214f
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): If the Iron Golem can't attack or block for any reason (such as being tapped), then it doesn't attack or block. If there's a cost associated with having it attack or block, its controller isn't forced to pay that cost, so it doesn't have to attack or block in that case either.

@@ -1,0 +1,9 @@
+name: Cenn's Enlistment
+oracle_id: 49fe9f5a-5821-4586-b913-7d8aef1f8669
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Create two 1/1 white Kithkin Soldier creature tokens.
+  Retrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)
+keywords: Retrace

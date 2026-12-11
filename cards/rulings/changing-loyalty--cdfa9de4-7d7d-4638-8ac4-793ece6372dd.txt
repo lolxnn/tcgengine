@@ -1,0 +1,8 @@
+name: Changing Loyalty
+oracle_id: cdfa9de4-7d7d-4638-8ac4-793ece6372dd
+source: Scryfall rulings API
+
+- 2026-03-20 (wotc): A copy of a spell can be countered like any other spell, but it must be countered individually. Countering a spell with replicate won't affect the copies.
+- 2026-03-20 (wotc): As the replicate triggered ability resolves, you'll copy Changing Loyalty for each time you paid its replicate cost, even if the original spell is no longer on the stack at that time (perhaps because it was countered).
+- 2026-03-20 (wotc): The copies that replicate creates are created on the stack, so they're not "cast." Abilities that trigger when a player casts a spell won't trigger.
+- 2026-03-20 (wotc): The replicate triggered ability that creates the copies can itself be countered by anything that can counter a triggered ability. If the ability countered, no copies will be put onto the stack.

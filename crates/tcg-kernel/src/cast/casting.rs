@@ -339,6 +339,8 @@ impl Game {
                             Some(0)
                         }
                         CostPart::PayLifeExpr(tcg_ir::Expr::X) => Some(self.state.player(c.player).life.max(0) as u32),
+                        // 606.4: at most the loyalty counters there are.
+                        CostPart::LoyaltyMinusX => Some(self.counters_on(c.from, "loyalty")),
                         CostPart::RemoveFrom { from, n, one } if **n == tcg_ir::Expr::X => {
                             let ctx = Ctx { this: c.from, you: c.player, it: None };
                             Some(self.removable_counters(ctx, &[], from, *one))
@@ -634,6 +636,13 @@ impl Game {
                                 scoped.extend(parts.iter().map(|p| (p.clone(), env.clone())));
                                 cost.parts.extend(parts);
                             }
+                        }
+                        // 702.81a: the additional cost of this way of casting it (retrace).
+                        if let Some(extra) = c.mode.as_ref().and_then(|m| m.extra.as_ref()) {
+                            if let Some(em) = &extra.mana {
+                                added.add(em);
+                            }
+                            cost.parts.extend(tcg_ir::unbound(&extra.parts));
                         }
                         // 601.2f: extra generic from the choices made (Fireball).
                         if let Some(e) = self.header(c.key).and_then(|p| p.header.extra_generic.clone()) {
@@ -1087,6 +1096,10 @@ impl Game {
                         | (CostPart::ReturnToHand { count, .. }, CostPart::ReturnToHand { count: c, .. })
                         | (CostPart::TapUntapped { count, .. }, CostPart::TapUntapped { count: c, .. }) => *count += c,
                         (CostPart::PayLife(count), CostPart::PayLife(c)) => *count += c,
+                        // 107.14 ("Replicate—Pay {E}{E}{E}").
+                        (CostPart::PayEnergy(tcg_ir::Expr::Int(count)), CostPart::PayEnergy(tcg_ir::Expr::Int(c))) => {
+                            *count += c
+                        }
                         _ => {}
                     }
                 }

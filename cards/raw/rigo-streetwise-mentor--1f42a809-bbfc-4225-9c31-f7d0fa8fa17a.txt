@@ -1,0 +1,9 @@
+name: Rigo, Streetwise Mentor
+oracle_id: 1f42a809-bbfc-4225-9c31-f7d0fa8fa17a
+layout: normal
+mana_cost: {G/W}{W}{W/U}
+type_line: Legendary Creature — Cat Citizen
+power/toughness: 2/2
+oracle_text:
+  Rigo enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+  Whenever you attack a player or planeswalker with one or more creatures with power 1 or less, draw a card.

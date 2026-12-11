@@ -1,0 +1,9 @@
+name: Exterminate!
+oracle_id: 90b540ab-b05a-4d29-b896-7ff5da0b101d
+layout: normal
+mana_cost: {2}{B}
+type_line: Sorcery
+oracle_text:
+  Replicate—Tap an untapped Dalek you control. (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Destroy target creature. Its controller loses 3 life.
+keywords: Replicate

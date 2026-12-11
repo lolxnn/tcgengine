@@ -1,0 +1,8 @@
+name: Shield Broker
+oracle_id: 481234e5-fbfd-46e8-8b9a-a4e708dd2195
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Creature — Octopus Advisor
+power/toughness: 3/4
+oracle_text:
+  When this creature enters, put a shield counter on target noncommander creature you don't control. You gain control of that creature for as long as it has a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

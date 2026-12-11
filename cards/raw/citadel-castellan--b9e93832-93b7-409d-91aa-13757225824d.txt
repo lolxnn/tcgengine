@@ -1,0 +1,10 @@
+name: Citadel Castellan
+oracle_id: b9e93832-93b7-409d-91aa-13757225824d
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Human Knight
+power/toughness: 2/3
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 counters on it and it becomes renowned.)
+keywords: Renown, Vigilance

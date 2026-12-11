@@ -1,0 +1,8 @@
+name: Stasis
+oracle_id: a8cf1379-0195-4e11-b994-481ef1284245
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Players skip their untap steps.
+  At the beginning of your upkeep, sacrifice this enchantment unless you pay {U}.

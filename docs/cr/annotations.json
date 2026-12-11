@@ -1047,6 +1047,18 @@
       "text_hash": "52e7385ee48d4293"
     },
     {
+      "rule": "122.1c",
+      "status": "implemented",
+      "reasoning": "Two rules made by the projection for a permanent with a shield counter, however many: they are the rules', not an ability (losing all abilities doesn't matter). Only a destruction by an effect is replaced: the state-based action for lethal damage has its own cause (Cause::DestroyForDamage, 704.5g-h). Damage that can't be prevented still removes a counter (615.12).",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "counters"
+      ],
+      "text_hash": "c5c0d0d4b612e25d"
+    },
+    {
       "rule": "122.1d",
       "status": "implemented",
       "reasoning": "A permanent with a stun counter that would become untapped has one stun counter removed instead: a game-rule replacement in the propose step, after prohibitions (one that can't untap anyway keeps its counter). The compiler's counter guard no longer refuses stun.",
@@ -1069,6 +1081,18 @@
         "k7"
       ],
       "text_hash": "cfdfc884f688af50"
+    },
+    {
+      "rule": "122.1h",
+      "status": "implemented",
+      "reasoning": "A rule made by the projection for a permanent with a finality counter: a move from the battlefield to a graveyard goes to exile.",
+      "code": [
+        "crates/tcg-kernel/src/chars.rs"
+      ],
+      "tags": [
+        "counters"
+      ],
+      "text_hash": "01c1327e18eceb7a"
     },
     {
       "rule": "122.5",
@@ -1342,7 +1366,7 @@
     {
       "rule": "305.1",
       "status": "implemented",
-      "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face). Gap round 2 R4: a land play (the Move with Cause::PlayLand) and a cast (Event::Cast) are matched as KeywordAction play (glossary 'Play'), :from the zone it came from: (performs _ land :action play :by you). Scenario gap2-r4-actions (Horn of Greed, Burgeoning, The Endstone).",
+      "reasoning": "A modal double-faced card with a land back face: Response::PlayLandBack, turned back face up as it is played, before its move is proposed (614.12 sees the back face). Gap round 2 R4: a land play (the Move with Cause::PlayLand) and a cast (Event::Cast) are matched as KeywordAction play (glossary 'Play'), :from the zone it came from: (performs _ land :action play :by you). Scenario gap2-r4-actions (Horn of Greed, Burgeoning, The Endstone). Gap round 7: 'can't play lands [matching]' (Mod::CantPlayLands, land_forbidden), judged on the face played, for every way to play one, an effect's play-free included.",
       "code": [
         "crates/tcg-kernel/src/frames/mod.rs",
         "crates/tcg-kernel/src/state/apply.rs",
@@ -1851,7 +1875,7 @@
     {
       "rule": "509.1c",
       "status": "implemented",
-      "reasoning": "Requirements counted over the whole declaration (combat.rs): Lure (all able creatures block it), 'blocks A if able', and 'must be blocked if able' (Mod::MustBeBlocked, (must-be-blocked): obeyed when one or more creatures block it).",
+      "reasoning": "Requirements counted over the whole declaration (combat.rs): Lure (all able creatures block it), 'blocks A if able', 'blocks if able' whichever attacker (Mod::MustBlockAny), and 'must be blocked if able' (Mod::MustBeBlocked: obeyed when one or more creatures block it).",
       "code": [
         "crates/tcg-kernel/src/combat.rs"
       ],
@@ -1913,7 +1937,7 @@
     {
       "rule": "510.1a",
       "status": "implemented",
-      "reasoning": "Damage equal to power; 0 or less assigns none.",
+      "reasoning": "Damage equal to power, or to toughness with Mod::DamageByToughness (the creature's power doesn't change; only combat damage assigned); 0 or less assigns none.",
       "code": [
         "crates/tcg-kernel/src/frames/attack.rs"
       ],
@@ -2589,13 +2613,14 @@
     {
       "rule": "606.4",
       "status": "implemented",
-      "reasoning": "The loyalty cost puts or removes loyalty counters; removal needs enough counters.",
+      "reasoning": "A -X cost is CostPart::LoyaltyMinusX: X announced on activation, at most the loyalty counters there are.",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/pay.rs"
       ],
       "tags": [
-        "k6"
+        "k6",
+        "costs"
       ],
       "text_hash": "f8b4516b7718d7a0"
     },
@@ -3056,6 +3081,18 @@
         "k4"
       ],
       "text_hash": "ad4979694ea4c62e"
+    },
+    {
+      "rule": "614.10",
+      "status": "partial",
+      "reasoning": "Skipping the untap, upkeep or draw step while an effect says so (Mod::SkipStep), judged as the step would begin. Not yet: 'skip your next ...' (614.10a), turns and phases.",
+      "code": [
+        "crates/tcg-kernel/src/frames/turn.rs"
+      ],
+      "tags": [
+        "turn"
+      ],
+      "text_hash": "c97f692c442ff87d"
     },
     {
       "rule": "614.12",
@@ -4515,6 +4552,18 @@
       "text_hash": "fbcf9a1b5b0a83c7"
     },
     {
+      "rule": "702.56",
+      "status": "partial",
+      "reasoning": "Prelude keyword (replicate COST), a repeatable optional cost and the cast trigger that copies, also when the spell has left the stack. Not granted to spells yet: card_optional_costs reads printed abilities only.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "904b4080478b37e4"
+    },
+    {
       "rule": "702.61a",
       "status": "implemented",
       "reasoning": "Split second: a prelude keyword; a static functioning on the stack forbids casting and non-mana activations for all players.",
@@ -4606,6 +4655,18 @@
         "cards/prelude.card"
       ],
       "text_hash": "f67cebe11b9a8904"
+    },
+    {
+      "rule": "702.81",
+      "status": "implemented",
+      "reasoning": "The keyword is read in cast_modes: every way to cast the card, with discarding a land card as an additional cost of that way (CastMode.extra). Works when granted to cards in a graveyard.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "c9669d5fd7fe16f9"
     },
     {
       "rule": "702.82a",
@@ -4811,6 +4872,18 @@
         "k5"
       ],
       "text_hash": "272050042ce01124"
+    },
+    {
+      "rule": "702.112",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (renown N): the designation is (designated renowned); becoming renowned is the keyword action 'renown'.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "tags": [
+        "keywords"
+      ],
+      "text_hash": "2de61d180c284952"
     },
     {
       "rule": "702.114a",

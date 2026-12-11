@@ -1,0 +1,10 @@
+name: Honored Hierarch
+oracle_id: ae42fa8a-b0f6-43dc-a4c6-e2531890ca3a
+layout: normal
+mana_cost: {G}
+type_line: Creature — Human Druid
+power/toughness: 1/1
+oracle_text:
+  Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  As long as this creature is renowned, it has vigilance and "{T}: Add one mana of any color."
+keywords: Renown

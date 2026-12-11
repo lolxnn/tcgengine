@@ -1,0 +1,11 @@
+name: Consul's Lieutenant
+oracle_id: a38b672f-4739-4b7e-8958-2a455510656e
+layout: normal
+mana_cost: {W}{W}
+type_line: Creature — Human Soldier
+power/toughness: 2/1
+oracle_text:
+  First strike
+  Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)
+  Whenever this creature attacks, if it's renowned, other attacking creatures you control get +1/+1 until end of turn.
+keywords: Renown, First strike

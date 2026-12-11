@@ -1,0 +1,9 @@
+name: Watchdog
+oracle_id: 6a951d2d-fc5a-4f41-bd77-3e301b76cf47
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Dog
+power/toughness: 1/2
+oracle_text:
+  This creature blocks each combat if able.
+  As long as this creature is untapped, all creatures attacking you get -1/-0.

@@ -1,0 +1,10 @@
+name: Psychic Possession
+oracle_id: d2458d63-c627-4e75-8bda-23bca38cae93
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant opponent
+  Skip your draw step.
+  Whenever enchanted opponent draws a card, you may draw a card.
+keywords: Enchant

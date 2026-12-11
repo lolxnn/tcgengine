@@ -1,0 +1,9 @@
+name: Worms of the Earth
+oracle_id: 9638ec0c-c8bf-4aa5-a7ca-8677e4b9f241
+layout: normal
+mana_cost: {2}{B}{B}{B}
+type_line: Enchantment
+oracle_text:
+  Players can't play lands.
+  Lands can't enter the battlefield.
+  At the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment.

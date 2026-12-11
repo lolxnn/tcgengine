@@ -1,0 +1,11 @@
+name: Arcades, the Strategist
+oracle_id: e7fc5ad6-f2f0-4b06-a61b-05022db9d93b
+layout: normal
+mana_cost: {1}{G}{W}{U}
+type_line: Legendary Creature — Elder Dragon
+power/toughness: 3/5
+oracle_text:
+  Flying, vigilance
+  Whenever a creature you control with defender enters, draw a card.
+  Each creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender.
+keywords: Flying, Vigilance

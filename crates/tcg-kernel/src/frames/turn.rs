@@ -72,12 +72,21 @@ impl Game {
                 plan.truncate(plan.len() + 1 - Step::COMBAT.len());
                 Next::Keep(Frame::Turn { player, number, plan, began })
             }
+            // 614.10, 500.11: a step an effect has them skip: proceed past it as though it didn't exist.
+            Some((step, _)) if self.skips_step(player, step) => Next::Keep(Frame::Turn { player, number, plan, began }),
             Some((step, added)) => {
                 self.state.set_added_phase(added);
                 Next::Call(Frame::Turn { player, number, plan, began }, Frame::Step { step, stage: 0 })
             }
             None => Next::Pop,
         }
+    }
+
+    /// 614.10: whether an effect has this player skip this step of their turn, judged as it would begin (once it
+    /// has begun it can't be skipped).
+    fn skips_step(&self, player: PlayerId, step: Step) -> bool {
+        let name = crate::triggers::step_name(step);
+        self.legal_mods(Subject::Player(player)).iter().any(|(m, _)| *m == Mod::SkipStep(name))
     }
 
     pub(super) fn step_step(&mut self, step: Step, stage: u8) -> Next {

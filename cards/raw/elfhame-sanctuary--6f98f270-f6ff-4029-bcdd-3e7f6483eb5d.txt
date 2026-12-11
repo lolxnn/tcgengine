@@ -1,0 +1,7 @@
+name: Elfhame Sanctuary
+oracle_id: 6f98f270-f6ff-4029-bcdd-3e7f6483eb5d
+layout: normal
+mana_cost: {1}{G}
+type_line: Enchantment
+oracle_text:
+  At the beginning of your upkeep, you may search your library for a basic land card, reveal that card, put it into your hand, then shuffle. If you do, you skip your draw step this turn.

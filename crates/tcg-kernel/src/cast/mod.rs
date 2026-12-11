@@ -45,6 +45,8 @@ pub enum Unplayable {
     NotMainPhase,
     /// 305.1: …with an empty stack.
     LandStackNotEmpty,
+    /// 101.2: a "can't play lands" rule applies.
+    CantPlayLand,
 }
 
 impl Unplayable {
@@ -56,7 +58,7 @@ impl Unplayable {
                 "305.1"
             }
             Unplayable::SorceryTiming | Unplayable::StackNotEmpty => "307.1",
-            Unplayable::CantCast => "101.2",
+            Unplayable::CantCast | Unplayable::CantPlayLand => "101.2",
             Unplayable::NoTargets => "601.2c",
             Unplayable::CantPay => "601.2h",
             Unplayable::LandPlayed => "305.2",
@@ -149,6 +151,8 @@ pub(crate) struct CastMode {
     pub face: CastFace,
     /// The name of the alternative cost (`:as evoke`), recorded on the spell when it's paid.
     pub label: Option<alloc::string::String>,
+    /// 601.2b, 702.81a: the additional cost of casting it this way (retrace), paid with the rest (601.2f).
+    pub extra: Option<Cost>,
 }
 
 /// The face a card is cast as (716.3, 712.8b).

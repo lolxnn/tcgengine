@@ -1,0 +1,5 @@
+name: Bedrock Tortoise
+oracle_id: d9c2e674-11a9-47f0-8790-a53b62c43fe6
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Bedrock Tortoise's ability doesn't actually change any creature's power. It changes only the amount of combat damage the creature assigns. All other rules and effects that check power or toughness use the real values, even if they cause damage "equal to a creature's power" to be dealt.

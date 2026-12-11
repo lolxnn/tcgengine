@@ -1,0 +1,10 @@
+name: Razorgrass Screen
+oracle_id: 1818324c-2738-42e2-a78b-63abf325d8e9
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Wall
+power/toughness: 2/1
+oracle_text:
+  Defender (This creature can't attack.)
+  This creature blocks each combat if able.
+keywords: Defender

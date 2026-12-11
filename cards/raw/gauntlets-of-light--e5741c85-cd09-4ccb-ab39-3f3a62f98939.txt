@@ -1,0 +1,10 @@
+name: Gauntlets of Light
+oracle_id: e5741c85-cd09-4ccb-ab39-3f3a62f98939
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.
+  Enchanted creature has "{2}{W}: Untap this creature."
+keywords: Enchant

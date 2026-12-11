@@ -1,0 +1,5 @@
+name: Territorial Dispute
+oracle_id: a1785817-f17b-471b-a63b-866e7972df1f
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Does not stop lands from being put onto the battlefield by a spell or ability. It only stops players from taking the action of playing a land.

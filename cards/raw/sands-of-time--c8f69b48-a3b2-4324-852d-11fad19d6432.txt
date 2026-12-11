@@ -1,0 +1,8 @@
+name: Sands of Time
+oracle_id: c8f69b48-a3b2-4324-852d-11fad19d6432
+layout: normal
+mana_cost: {4}
+type_line: Artifact
+oracle_text:
+  Each player skips their untap step.
+  At the beginning of each player's upkeep, that player simultaneously untaps each tapped artifact, creature, and land they control and taps each untapped artifact, creature, and land they control.

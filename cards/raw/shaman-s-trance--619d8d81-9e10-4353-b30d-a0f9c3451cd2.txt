@@ -1,0 +1,7 @@
+name: Shaman's Trance
+oracle_id: 619d8d81-9e10-4353-b30d-a0f9c3451cd2
+layout: normal
+mana_cost: {2}{R}
+type_line: Instant
+oracle_text:
+  Other players can't play lands or cast spells from their graveyards this turn. You may play lands and cast spells from other players' graveyards this turn as though those cards were in your graveyard.

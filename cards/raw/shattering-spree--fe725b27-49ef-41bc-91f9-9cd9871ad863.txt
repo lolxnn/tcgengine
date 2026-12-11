@@ -1,0 +1,9 @@
+name: Shattering Spree
+oracle_id: fe725b27-49ef-41bc-91f9-9cd9871ad863
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  Replicate {R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+  Destroy target artifact.
+keywords: Replicate

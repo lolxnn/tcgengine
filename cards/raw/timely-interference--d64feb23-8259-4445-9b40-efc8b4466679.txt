@@ -1,0 +1,10 @@
+name: Timely Interference
+oracle_id: d64feb23-8259-4445-9b40-efc8b4466679
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  Kicker {1}{R} (You may pay an additional {1}{R} as you cast this spell.)
+  Target creature gets -1/-0 until end of turn. If this spell was kicked, that creature blocks this turn if able.
+  Draw a card.
+keywords: Kicker

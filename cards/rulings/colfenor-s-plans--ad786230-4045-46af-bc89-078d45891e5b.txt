@@ -1,0 +1,8 @@
+name: Colfenor's Plans
+oracle_id: ad786230-4045-46af-bc89-078d45891e5b
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): If an exiled card has morph, you may cast it face down.
+- 2007-10-01 (wotc): Playing a card exiled with Colfenor's Plans follows all the normal rules for playing that card. You must pay its costs, and you must follow all timing restrictions, for example.
+- 2007-10-01 (wotc): The turn you cast Colfenor's Plans, you have cast (at least) one spell that turn. After it enters and its last ability goes into effect, you can't cast any more spells that turn.
+- 2013-04-15 (wotc): If Colfenor's Plans leaves the battlefield, you can continue to look at cards exiled by it, but you can no longer play them.

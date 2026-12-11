@@ -1,0 +1,10 @@
+name: Taigam, Sidisi's Hand
+oracle_id: 677aa518-072b-46d2-b0da-da57c7bc2bba
+layout: normal
+mana_cost: {3}{U}{B}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 3/4
+oracle_text:
+  Skip your draw step.
+  At the beginning of your upkeep, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.
+  {B}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.

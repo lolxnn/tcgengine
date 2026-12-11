@@ -1,0 +1,10 @@
+name: Walking Bulwark
+oracle_id: 8ad0d89b-beef-40f7-8ce8-65589e3970be
+layout: normal
+mana_cost: {1}
+type_line: Artifact Creature — Golem
+power/toughness: 0/3
+oracle_text:
+  Defender
+  {2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery.
+keywords: Defender

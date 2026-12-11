@@ -1,0 +1,5 @@
+name: Belligerent Brontodon
+oracle_id: fa2d8440-a44a-44fe-8624-0e8b4be53f44
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Belligerent Brontodon’s ability doesn’t actually change any creature’s power. It changes only the amount of combat damage it assigns. All other rules and effects that check power or toughness use the real values. For example, Hunt the Weak won’t cause a creature to fight with its toughness.

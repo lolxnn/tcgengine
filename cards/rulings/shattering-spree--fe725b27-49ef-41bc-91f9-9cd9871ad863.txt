@@ -1,0 +1,6 @@
+name: Shattering Spree
+oracle_id: fe725b27-49ef-41bc-91f9-9cd9871ad863
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): As the replicate triggered ability resolves, you'll copy Shattering Spree for each time you paid its replicate cost, even if the original spell is no longer on the stack at that time (perhaps because it was countered).
+- 2024-01-12 (wotc): The copies that replicate creates are created on the stack, so they're not "cast." Abilities that trigger when a player casts a spell won't trigger.

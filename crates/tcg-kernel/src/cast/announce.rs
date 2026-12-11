@@ -212,6 +212,7 @@ impl Game {
             down_as: crate::state::FaceDown::Plain,
             face,
             label: None,
+            extra: None,
         }
     }
 

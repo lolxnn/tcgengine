@@ -1,0 +1,9 @@
+name: Stream of Thought
+oracle_id: e5b29094-0bb4-4c18-ad47-dce4d4379a4f
+layout: normal
+mana_cost: {U}
+type_line: Sorcery
+oracle_text:
+  Target player mills four cards. You shuffle up to four cards from your graveyard into your library.
+  Replicate {2}{U}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)
+keywords: Replicate, Mill

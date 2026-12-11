@@ -1,0 +1,5 @@
+name: High Alert
+oracle_id: 5f657279-cc0f-4431-b517-47bd1c7109b6
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): High Alert’s first ability doesn’t actually change any creature’s power. It changes only the amount of combat damage it assigns. All other rules and effects that check power or toughness use the real values. For example, Titanic Brawl won’t cause a creature to fight with its toughness under High Alert.

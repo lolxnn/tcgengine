@@ -1,0 +1,14 @@
+name: Hustle // Bustle
+oracle_id: e294d85f-caf2-4939-99d3-7ca5bba2b8d1
+layout: split
+faces: 2
+face 1: Hustle
+  mana_cost: {U/R}
+  type_line: Instant
+  oracle_text:
+    Target creature attacks or blocks this turn if able.
+face 2: Bustle
+  mana_cost: {4}{R/G}{R/G}
+  type_line: Sorcery
+  oracle_text:
+    Creatures you control get +2/+2 and gain trample until end of turn. You may turn a creature you control face up.

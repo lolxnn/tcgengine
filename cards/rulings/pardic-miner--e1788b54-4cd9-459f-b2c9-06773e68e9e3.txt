@@ -1,0 +1,6 @@
+name: Pardic Miner
+oracle_id: e1788b54-4cd9-459f-b2c9-06773e68e9e3
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): The ability won’t stop lands from being put onto the battlefield by a spell or ability.
+- 2004-10-04 (wotc): The ability won’t stop players from activating the abilities of lands. It only stops land cards from being played.

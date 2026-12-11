@@ -1,0 +1,6 @@
+name: Nacatl Hunt-Pride
+oracle_id: 094bc780-3c37-4863-b6ed-e2d16ed94544
+source: Scryfall rulings API
+
+- 2009-02-01 (wotc): If either ability is activated after blockers have been declared, it won’t cause those blocks to change.
+- 2009-02-01 (wotc): If you attack with Nacatl Hunt-Pride, you get the chance to activate one of its abilities before blockers are declared.

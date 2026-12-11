@@ -1,0 +1,9 @@
+name: Bedrock Tortoise
+oracle_id: d9c2e674-11a9-47f0-8790-a53b62c43fe6
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Turtle
+power/toughness: 0/6
+oracle_text:
+  During your turn, creatures you control have hexproof.
+  Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.
