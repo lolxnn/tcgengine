@@ -1,0 +1,14 @@
+(card "Woodland Bellower"
+  (oracle-id "5859fd59-8732-414a-8932-007980af495d")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes beast)
+  (pt 6 5)
+  ; When this creature enters, you may search your library for a nonlegendary green creature card with mana value 3 or less, put it onto the battlefield, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library
+        (and creature (color green) (not (supertype legendary)) (mana-value <= 3))
+        1)
+      (move c :to battlefield)
+      (shuffle you))))

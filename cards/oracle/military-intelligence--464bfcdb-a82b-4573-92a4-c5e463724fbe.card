@@ -1,0 +1,7 @@
+(card "Military Intelligence"
+  (oracle-id "464bfcdb-a82b-4573-92a4-c5e463724fbe")
+  (cost {1}{U})
+  (types enchantment)
+  ; Whenever you attack with two or more creatures, draw a card.
+  (triggered (one-or-more (attacks _ (and creature (controlled-by you))) :count n) :if (>= n 2)
+    (draw you 1)))

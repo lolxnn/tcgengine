@@ -1,0 +1,11 @@
+name: Knight of Autumn
+oracle_id: c4212ba4-8c43-40ca-aa36-b3b535659fa8
+layout: normal
+mana_cost: {1}{G}{W}
+type_line: Creature — Dryad Knight
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, choose one —
+  • Put two +1/+1 counters on this creature.
+  • Destroy target artifact or enchantment.
+  • You gain 4 life.

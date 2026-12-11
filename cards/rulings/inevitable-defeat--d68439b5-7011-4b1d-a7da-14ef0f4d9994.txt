@@ -1,0 +1,5 @@
+name: Inevitable Defeat
+oracle_id: d68439b5-7011-4b1d-a7da-14ef0f4d9994
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If the target permanent is an illegal target as Inevitable Defeat tries to resolve, it won’t resolve and none of its effects will happen. No player will gain or lose life.

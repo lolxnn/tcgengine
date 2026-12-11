@@ -1,0 +1,11 @@
+name: Clash of the Eikons
+oracle_id: b1c38b70-575d-4d87-bc50-0b77b48ee823
+layout: normal
+mana_cost: {G}
+type_line: Sorcery
+oracle_text:
+  Choose one or more —
+  • Target creature you control fights target creature an opponent controls.
+  • Remove a lore counter from target Saga you control. (Removing lore counters doesn't cause chapter abilities to trigger.)
+  • Put a lore counter on target Saga you control.
+keywords: Fight

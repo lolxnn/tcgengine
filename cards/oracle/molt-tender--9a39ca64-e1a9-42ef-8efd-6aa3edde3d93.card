@@ -1,0 +1,10 @@
+(card "Molt Tender"
+  (oracle-id "9a39ca64-e1a9-42ef-8efd-6aa3edde3d93")
+  (cost {G})
+  (types creature)
+  (subtypes insect druid)
+  (pt 1 1)
+  ; {T}: Mill a card. (Put the top card of your library into your graveyard.)
+  (activated (cost (tap)) (mill you 1))
+  ; {T}, Exile a card from your graveyard: Add one mana of any color.
+  (activated (cost (tap) (exile-from _ (cards-in you graveyard))) (add-mana you (one-of W U B R G))))

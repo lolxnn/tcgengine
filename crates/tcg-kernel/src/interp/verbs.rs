@@ -1126,52 +1126,24 @@ impl Game {
             // play left on your turn), anything else is cast now (601.2b).
             Verb::PlayFree(x, spell) => {
                 let card = ev(self, x).objects().first().copied().filter(|&o| self.state.object(o).is_some())?;
-                // 406.3a: a card exiled face down (hideaway) has no characteristics there; it is turned
-                // face up as it's played, so whether it's a land is its card's (as for casting, 601.3e).
-                let hidden = self.state.object(card).filter(|o| o.face_down && o.zone != Zone::Battlefield);
-                let land = match hidden {
-                    Some(o) => self.db.def(o.card).has_type(tcg_ir::CardType::Land),
-                    None => self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land)),
-                };
-                if land && spell.is_none() {
-                    let st = &self.state;
-                    // 305.2, 305.4: only on your turn, and it uses a land play (extra ones count).
-                    let ok = st.active() == ctx.you
-                        && self.land_play_left(ctx.you)
-                        && !self.land_forbidden(ctx.you, card, crate::cast::CastFace::Front);
-                    let e = if ok {
-                        vec![Event::Move {
-                            object: card,
-                            card: None,
-                            from: Zone::Battlefield,
-                            to: Zone::Battlefield,
-                            position: Position::Top,
-                            tapped: false,
-                            controller: Some(ctx.you),
-                            new: None,
-                        }]
-                    } else {
-                        Vec::new()
-                    };
-                    (Cause::PlayLand, e, Capture::Moved)
-                } else {
-                    let faces = self.castable_faces(ctx, &env, card, spell.as_ref());
-                    if faces.is_empty() {
-                        if let Some(b) = capture {
-                            f.env[b as usize] = Value::Objects(Vec::new());
-                        }
-                        return None;
-                    }
-                    let cast = self.begin_cast_free(ctx.you, card, faces);
+                // "Play" a card: any of its faces, the lands as lands (712.9). "Cast": never a land.
+                let lands = if spell.is_none() { self.land_faces(ctx.you, card) } else { Vec::new() };
+                let faces = self.castable_faces(ctx, &env, card, spell.as_ref());
+                if let ([land], []) = (lands.as_slice(), faces.as_slice()) {
+                    (Cause::PlayLand, vec![self.play_land(ctx.you, card, *land)], Capture::Moved)
+                } else if !lands.is_empty() {
+                    let labels = lands.iter().chain(&faces).map(|&x| self.face_name(card, x)).collect::<Vec<_>>();
+                    let max = labels.len() as u32 - 1;
+                    f.wait = Some(Wait::PlayFace { card, lands, casts: faces, capture });
+                    let kind = DecisionKind::ChooseNumber { reason: Reason::Options { labels }, min: 0, max };
+                    return Some(Next::Ask(Frame::Program(f.clone()), ctx.you, kind));
+                } else if faces.is_empty() {
                     if let Some(b) = capture {
-                        f.wait = Some(Wait::Child {
-                            bind: b,
-                            kind: Capture::Cast,
-                            log_from: self.state.log().len(),
-                            of: Acted::default(),
-                        });
+                        f.env[b as usize] = Value::Objects(Vec::new());
                     }
-                    return Some(Next::Call(Frame::Program(f.clone()), cast));
+                    return None;
+                } else {
+                    return Some(self.cast_free(f, card, faces, capture));
                 }
             }
             // 608.2g: cast it now for the given cost (not a land; "can't cast" applies, 101.2).
@@ -1406,6 +1378,83 @@ impl Game {
             f.wait = Some(Wait::Child { bind: b, kind, log_from: self.state.log().len(), of });
         }
         Some(Next::Call(Frame::Program(f.clone()), f.propose(cause, events)))
+    }
+}
+
+/// Playing a card while a spell or ability resolves (`play-free`).
+impl Game {
+    /// The faces `p` may play `card` as a land now: 305.2, 305.3 only on their turn, with a land play
+    /// left (extra ones count); 712.9 either face of a modal double-faced card that is a land.
+    fn land_faces(&self, p: PlayerId, card: ObjectId) -> Vec<crate::cast::CastFace> {
+        use crate::cast::CastFace;
+        let Some(o) = self.state.object(card) else { return Vec::new() };
+        if self.state.active() != p || !self.land_play_left(p) {
+            return Vec::new();
+        }
+        // 406.3a: a card exiled face down (hideaway) has no characteristics there; it is turned
+        // face up as it's played, so whether it's a land is its card's (as for casting, 601.3e).
+        let front = if o.face_down && o.zone != Zone::Battlefield {
+            self.db.def(o.card).has_type(tcg_ir::CardType::Land)
+        } else {
+            self.chars(card).is_some_and(|c| c.is(tcg_ir::CardType::Land))
+        };
+        let back = self.land_back(o.card);
+        let is_land = [(CastFace::Front, front), (CastFace::Back, back)];
+        is_land.into_iter().filter(|&(f, land)| land && !self.land_forbidden(p, card, f)).map(|(f, _)| f).collect()
+    }
+
+    /// 712.9, 305.1: `card` put onto the battlefield as a land played by `p`, `face` up (turned up
+    /// before its move is proposed: replacement effects see the face that will enter, 614.12).
+    pub(super) fn play_land(&mut self, p: PlayerId, card: ObjectId, face: crate::cast::CastFace) -> Event {
+        if face == crate::cast::CastFace::Back {
+            let batch = self.state.new_batch();
+            let env = self.state.envelope(batch, Cause::PlayLand, Event::Transform { object: card });
+            let _ = self.state.apply(&self.db, env);
+        }
+        Event::Move {
+            object: card,
+            card: None,
+            from: Zone::Battlefield,
+            to: Zone::Battlefield,
+            position: Position::Top,
+            tapped: false,
+            controller: Some(p),
+            new: None,
+        }
+    }
+
+    /// Cast `card` now without paying its mana cost, as one of `faces`; `capture` binds the spell.
+    pub(super) fn cast_free(
+        &self,
+        f: &mut Box<ProgFrame>,
+        card: ObjectId,
+        faces: Vec<crate::cast::CastFace>,
+        capture: Option<u16>,
+    ) -> Next {
+        let cast = self.begin_cast_free(f.ctx.you, card, faces);
+        if let Some(b) = capture {
+            f.wait = Some(Wait::Child {
+                bind: b,
+                kind: Capture::Cast,
+                log_from: self.state.log().len(),
+                of: Acted::default(),
+            });
+        }
+        Next::Call(Frame::Program(f.clone()), cast)
+    }
+
+    /// The name of one face of a card (712.8, 716.2, 709.3).
+    fn face_name(&self, card: ObjectId, face: crate::cast::CastFace) -> alloc::string::String {
+        use crate::cast::CastFace;
+        let Some(c) = self.state.object(card).map(|o| o.card) else { return Default::default() };
+        let part = match face {
+            CastFace::Back => self.db.back_of(c),
+            CastFace::Adventure => self.db.adventure_of(c),
+            CastFace::Half(h) => self.db.halves_of(c).map(|(l, r)| if h == 0 { l } else { r }),
+            _ => None,
+        };
+        let name = self.db.def(part.unwrap_or(c)).name.clone();
+        if face == CastFace::Prototype { alloc::format!("{name}, prototyped") } else { name }
     }
 }
 

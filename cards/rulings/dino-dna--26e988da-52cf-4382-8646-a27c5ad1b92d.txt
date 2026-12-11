@@ -1,0 +1,7 @@
+name: Dino DNA
+oracle_id: 26e988da-52cf-4382-8646-a27c5ad1b92d
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): Any enters-the-battlefield abilities of the copied card will trigger when the token enters the battlefield. Any "as [this creature] enters the battlefield" or "[this creature] enters the battlefield with" abilities of the copied card will also work.
+- 2023-11-10 (wotc): If the copied card has {X} in its mana cost, X is 0.
+- 2023-11-10 (wotc): The token copies exactly what was printed on the original card and nothing else, except the characteristics it specifically modifies.

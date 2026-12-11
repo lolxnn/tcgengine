@@ -1,0 +1,10 @@
+(card "Night Market"
+  (oracle-id "4cdb9f80-d08f-4986-99c8-573166d66082")
+  (types land)
+  ; This land enters tapped. As it enters, choose a color.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  ; {T}: Add one mana of the chosen color.
+  (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1))))
+  ; Cycling {3} ({3}, Discard this card: Draw a card.)
+  (keyword cycling {3}))

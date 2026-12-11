@@ -1,0 +1,5 @@
+name: Chandra, Spark Hunter
+oracle_id: 30bb01c1-9253-4251-80e7-fb8236b3d858
+source: Scryfall rulings API
+
+- 2025-02-07 (wotc): Emblems are colorless. This means that a permanent with protection from red can be the target of the emblem’s triggered ability.

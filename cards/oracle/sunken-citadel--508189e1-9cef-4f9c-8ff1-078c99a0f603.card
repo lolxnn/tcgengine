@@ -1,0 +1,12 @@
+(card "Sunken Citadel"
+  (oracle-id "508189e1-9cef-4f9c-8ff1-078c99a0f603")
+  (types land)
+  (subtypes cave)
+  ; This land enters tapped. As it enters, choose a color.
+  ; (Remembered as the color's number plus one, so that 0 means no color was chosen.)
+  (static (replace (enters _ (is this)) (modify tapped)))
+  (static (replace (enters _ (is this)) (as-enters (choose-color c :by you) (remember (+ c 1)))))
+  ; {T}: Add one mana of the chosen color.
+  (activated (cost (tap)) (add-mana you (color-mana (- (chosen) 1))))
+  ; {T}: Add two mana of the chosen color. Spend this mana only to activate abilities of land sources.
+  (activated (cost (tap)) (for-each _ 2 (add-mana you (color-mana (- (chosen) 1)) :only land))))

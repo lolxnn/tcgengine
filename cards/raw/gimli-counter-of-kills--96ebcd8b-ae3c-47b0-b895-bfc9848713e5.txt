@@ -1,0 +1,10 @@
+name: Gimli, Counter of Kills
+oracle_id: 96ebcd8b-ae3c-47b0-b895-bfc9848713e5
+layout: normal
+mana_cost: {3}{R}
+type_line: Legendary Creature — Dwarf Warrior
+power/toughness: 4/3
+oracle_text:
+  Trample
+  Whenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.
+keywords: Trample

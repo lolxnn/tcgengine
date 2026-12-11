@@ -1,0 +1,5 @@
+name: Incremental Blight
+oracle_id: 159cd205-6afc-4d8c-a4b9-501911a9c345
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): You must target three different creatures. If you can't, you can't cast Incremental Blight.

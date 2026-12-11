@@ -1,0 +1,8 @@
+name: Dissolve
+oracle_id: 2f0741f9-802b-4761-8094-7b1f3ea1a424
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+keywords: Scry

@@ -1,0 +1,7 @@
+name: Armillary Sphere
+oracle_id: 3963140c-da67-43e6-9514-fe9dc0a43c4d
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  {2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.

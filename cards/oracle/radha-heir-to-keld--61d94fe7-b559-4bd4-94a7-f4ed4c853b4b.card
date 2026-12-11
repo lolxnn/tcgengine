@@ -1,0 +1,11 @@
+(card "Radha, Heir to Keld"
+  (oracle-id "61d94fe7-b559-4bd4-94a7-f4ed4c853b4b")
+  (cost {R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf warrior)
+  (pt 2 2)
+  ; Whenever Radha attacks, you may add {R}{R}.
+  (triggered (attacks _ (is this)) (may :by you (add-mana you {R}{R})))
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G})))

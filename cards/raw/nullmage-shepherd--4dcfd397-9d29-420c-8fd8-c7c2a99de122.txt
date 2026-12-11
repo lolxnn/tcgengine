@@ -1,0 +1,8 @@
+name: Nullmage Shepherd
+oracle_id: 4dcfd397-9d29-420c-8fd8-c7c2a99de122
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Elf Shaman
+power/toughness: 2/4
+oracle_text:
+  Tap four untapped creatures you control: Destroy target artifact or enchantment.

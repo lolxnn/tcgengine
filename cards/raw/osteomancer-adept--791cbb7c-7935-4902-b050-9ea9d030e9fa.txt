@@ -1,0 +1,10 @@
+name: Osteomancer Adept
+oracle_id: 791cbb7c-7935-4902-b050-9ea9d030e9fa
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Squirrel Warlock
+power/toughness: 2/2
+oracle_text:
+  Deathtouch
+  {T}: Until end of turn, you may cast creature spells from your graveyard by foraging in addition to paying their other costs. If you cast a spell this way, that creature enters with a finality counter on it. (To forage, exile three cards from your graveyard or sacrifice a Food. If a creature with a finality counter on it would die, exile it instead.)
+keywords: Deathtouch

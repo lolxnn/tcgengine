@@ -1,0 +1,10 @@
+name: Jubilant Skybonder
+oracle_id: aab55af7-8084-47b6-910f-75a75a6313a4
+layout: normal
+mana_cost: {1}{W/U}{W/U}
+type_line: Creature — Human Wizard
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Creatures you control with flying have "Spells your opponents cast that target this creature cost {2} more to cast."
+keywords: Flying

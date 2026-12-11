@@ -1,0 +1,10 @@
+name: Herald of Kozilek
+oracle_id: e1890cbc-b15b-44bc-b1c0-ca3d9fd6028a
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Creature — Eldrazi Drone
+power/toughness: 2/4
+oracle_text:
+  Devoid (This card has no color.)
+  Colorless spells you cast cost {1} less to cast.
+keywords: Devoid

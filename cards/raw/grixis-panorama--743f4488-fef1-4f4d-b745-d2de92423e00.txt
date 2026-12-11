@@ -1,0 +1,8 @@
+name: Grixis Panorama
+oracle_id: 743f4488-fef1-4f4d-b745-d2de92423e00
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}, Sacrifice this land: Search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.

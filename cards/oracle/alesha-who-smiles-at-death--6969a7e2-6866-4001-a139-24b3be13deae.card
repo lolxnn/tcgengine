@@ -1,0 +1,14 @@
+(card "Alesha, Who Smiles at Death"
+  (oracle-id "6969a7e2-6866-4001-a139-24b3be13deae")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 3 2)
+  ; First strike
+  (keyword first-strike)
+  ; Whenever Alesha attacks, you may pay {W/B}{W/B}. If you do, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.
+  (triggered (attacks _ (is this))
+    (target t (cards-in you graveyard (and creature (power <= 2))))
+    (as paid (pay (cost {W/B}{W/B}) :by you :optional))
+    (if paid (move t :to battlefield :tapped :attacking))))

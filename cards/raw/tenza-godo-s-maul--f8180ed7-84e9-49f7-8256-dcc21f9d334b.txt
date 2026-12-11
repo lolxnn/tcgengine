@@ -1,0 +1,9 @@
+name: Tenza, Godo's Maul
+oracle_id: f8180ed7-84e9-49f7-8256-dcc21f9d334b
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact — Equipment
+oracle_text:
+  Equipped creature gets +1/+1. As long as it's legendary, it gets an additional +2/+2. As long as it's red, it has trample.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

@@ -1,0 +1,11 @@
+name: Medomai the Ageless
+oracle_id: b6b91ea7-a22c-4835-8c62-3360b0fd3a8b
+layout: normal
+mana_cost: {4}{W}{U}
+type_line: Legendary Creature — Sphinx
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever Medomai deals combat damage to a player, take an extra turn after this one.
+  Medomai can't attack during extra turns.
+keywords: Flying

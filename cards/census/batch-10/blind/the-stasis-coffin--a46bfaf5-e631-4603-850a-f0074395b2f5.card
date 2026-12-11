@@ -1,0 +1,8 @@
+(card "The Stasis Coffin"
+  (oracle-id "a46bfaf5-e631-4603-850a-f0074395b2f5")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  ; {2}, {T}, Exile The Stasis Coffin: You gain protection from everything until your next turn.
+  (activated (cost {2} (tap) (exile-from _ (permanents (is this))))
+    (effect :until-your-next-turn (affect you (protection-from-everything)))))

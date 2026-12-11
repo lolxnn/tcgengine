@@ -1,0 +1,7 @@
+name: Eternal Scourge
+oracle_id: c8b0436e-16d2-4d48-a894-454d69a3743b
+source: Scryfall rulings API
+
+- 2016-07-13 (wotc): Eternal Scourge's triggered ability only triggers while it's on the battlefield. For example, Convolute cast targeting Eternal Scourge won't cause its ability to trigger.
+- 2016-07-13 (wotc): You must follow the normal timing permissions and restrictions and pay its cost to cast Eternal Scourge from exile.
+- 2016-07-13 (wotc): You'll exile Eternal Scourge even if the spell or ability that targets it is countered.

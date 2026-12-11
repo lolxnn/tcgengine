@@ -1,0 +1,9 @@
+name: Suki, Courageous Rescuer
+oracle_id: 70ea1a9d-ec52-4c11-8c4d-0d957e5491ad
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Legendary Creature — Human Warrior Ally
+power/toughness: 2/4
+oracle_text:
+  Other creatures you control get +1/+0.
+  Whenever another permanent you control leaves the battlefield during your turn, create a 1/1 white Ally creature token. This ability triggers only once each turn.

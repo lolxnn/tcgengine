@@ -283,7 +283,9 @@ pub(super) fn verb(head: &str, x: &Sx, pos: &[&Sx], named: &Named, cx: &mut Cx) 
         //: The player looks at them (701.20e).
         "look-at" => Verb::LookAt { who: typed(0, &[Ty::Player], cx)?, objs: objs(1, cx)? },
         //: (play-free CARD [:as-spell PRED])
-        //: Play it now without paying its mana cost: cast it (601.2b), or play it if it is a land (305.1).
+        //: Play it now without paying its mana cost: as a land (305.1; on your turn with a land play left,
+        //: 305.2), or cast (601.2b); of a card with several faces, you choose which, a land face too (701.18b,
+        //: 712.9). Where the text says "cast", write `:as-spell any`: never as a land.
         //: `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is
         //: judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana
         //: value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.

@@ -1,0 +1,11 @@
+name: Worldgorger Dragon
+oracle_id: a628186d-b7d9-40a5-9ae2-fbc9d2a14c7c
+layout: normal
+mana_cost: {3}{R}{R}{R}
+type_line: Creature — Nightmare Dragon
+power/toughness: 7/7
+oracle_text:
+  Flying, trample
+  When this creature enters, exile all other permanents you control.
+  When this creature leaves the battlefield, return the exiled cards to the battlefield under their owners' control.
+keywords: Flying, Trample

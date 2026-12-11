@@ -1,0 +1,8 @@
+(card "Rodeo Pyromancers"
+  (oracle-id "82debe1c-31cb-411f-a353-98a952180666")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human mercenary)
+  (pt 3 4)
+  ; Whenever you cast your first spell each turn, add {R}{R}.
+  (triggered (casts _ any :by you) :nth 1 (add-mana you {R}{R})))

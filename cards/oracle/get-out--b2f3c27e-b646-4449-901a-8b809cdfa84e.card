@@ -1,0 +1,12 @@
+(card "Get Out"
+  (oracle-id "b2f3c27e-b646-4449-901a-8b809cdfa84e")
+  (cost {U}{U})
+  (types instant)
+  ; Choose one —
+  ; • Counter target creature or enchantment spell.
+  ; • Return one or two target creatures and/or enchantments you own to your hand.
+  (spell
+    (choose-one (mode (target s (spells (or creature enchantment))) (counter s))
+      (mode
+        (target ts (permanents (and (or creature enchantment) (owned-by you))) :up-to 2 :min 1)
+        (move ts :to hand)))))

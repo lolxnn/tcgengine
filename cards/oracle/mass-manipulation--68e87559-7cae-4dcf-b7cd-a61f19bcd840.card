@@ -1,0 +1,8 @@
+(card "Mass Manipulation"
+  (oracle-id "68e87559-7cae-4dcf-b7cd-a61f19bcd840")
+  (cost {X}{X}{U}{U}{U}{U})
+  (types sorcery)
+  ; Gain control of X target creatures and/or planeswalkers.
+  (spell
+    (target ts (permanents (or creature planeswalker)) :count x)
+    (effect :forever (affect ts (control you)))))

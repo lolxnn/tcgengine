@@ -1,0 +1,5 @@
+name: Forerunner of the Empire
+oracle_id: 113c3024-c3bd-4c3a-8c08-3828646d9ca2
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If an effect refers to a “[subtype] spell” or “[subtype] card,” it refers only to a spell or card that has that subtype. For example, March of the Drowned is a card that benefits Pirates and features Pirates in its illustration, but it isn’t a Pirate card.

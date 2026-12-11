@@ -1,0 +1,9 @@
+name: Gorgon's Head
+oracle_id: 190cdc23-fa05-475f-b853-471ca0f21b71
+layout: normal
+mana_cost: {1}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has deathtouch.
+  Equip {2}
+keywords: Equip

@@ -1,0 +1,9 @@
+(card "Espers to Magicite"
+  (oracle-id "06f7ec6d-d70e-44d8-bf43-ae667d244ab4")
+  (cost {3}{B})
+  (types instant)
+  ; Exile each opponent's graveyard. When you do, choose up to one target creature card exiled this way. Create a token that's a copy of that card, except it's an artifact and it loses all other card types.
+  (spell
+    (as e (exile (cards-in (opponents) graveyard)))
+    (reflexive (target t (objects exile (and creature (is e))) :up-to 1)
+      (create-token-copy t :except ((set-types artifact))))))

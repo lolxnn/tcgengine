@@ -1,0 +1,11 @@
+(card "Strength Bobblehead"
+  (oracle-id "bd0e22d1-4789-406d-9293-3ade30365b32")
+  (cost {3})
+  (types artifact)
+  (subtypes bobblehead)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery.
+  (activated (cost {3} (tap)) :sorcery
+    (target t creature-permanent)
+    (put-counters t +1/+1 (count (permanents (and (subtype bobblehead) (controlled-by you)))))))

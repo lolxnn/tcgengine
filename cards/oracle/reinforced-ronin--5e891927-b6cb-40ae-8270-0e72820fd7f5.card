@@ -1,0 +1,12 @@
+(card "Reinforced Ronin"
+  (oracle-id "5e891927-b6cb-40ae-8270-0e72820fd7f5")
+  (cost {R})
+  (types artifact creature)
+  (subtypes human samurai)
+  (pt 2 2)
+  ; Haste
+  (keyword haste)
+  ; At the beginning of your end step, return this creature to its owner's hand.
+  (triggered (step-begins end :of you) (move this :to hand))
+  ; Channel — {1}{R}, Discard this card: Draw a card.
+  (activated (cost {1}{R} (discard _ (cards-in you hand (is this)))) :zone hand (draw you 1)))

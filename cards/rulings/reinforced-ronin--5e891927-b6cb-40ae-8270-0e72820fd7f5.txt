@@ -1,0 +1,6 @@
+name: Reinforced Ronin
+oracle_id: 5e891927-b6cb-40ae-8270-0e72820fd7f5
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): Discarding the card is part of the cost to activate a channel ability.
+- 2022-02-18 (wotc): If a channel ability requires a target, you may not activate it without a target just to discard the card.

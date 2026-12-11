@@ -1,0 +1,10 @@
+name: Windreader Sphinx
+oracle_id: 5e038a3a-fbab-46c2-8773-1327d953da16
+layout: normal
+mana_cost: {5}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 3/7
+oracle_text:
+  Flying
+  Whenever a creature with flying attacks, you may draw a card.
+keywords: Flying

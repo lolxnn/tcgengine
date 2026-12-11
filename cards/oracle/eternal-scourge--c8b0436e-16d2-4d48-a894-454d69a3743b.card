@@ -1,0 +1,10 @@
+(card "Eternal Scourge"
+  (oracle-id "c8b0436e-16d2-4d48-a894-454d69a3743b")
+  (cost {3})
+  (types creature)
+  (subtypes eldrazi horror)
+  (pt 3 3)
+  ; You may cast this card from exile.
+  (static :zone exile (affect this (may-cast :from exile)))
+  ; When this creature becomes the target of a spell or ability an opponent controls, exile this creature.
+  (triggered (becomes-target _ (is this) :by (_ (controlled-by (opponents)))) (exile this)))

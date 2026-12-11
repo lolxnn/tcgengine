@@ -1,0 +1,10 @@
+name: Hunter's Bow
+oracle_id: 810592fe-65f5-4c95-9d75-d6806e004903
+layout: normal
+mana_cost: {1}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, attach it to target creature you control. That creature deals damage equal to its power to up to one target creature you don't control.
+  Equipped creature has reach and ward {2}.
+  Equip {1}
+keywords: Equip

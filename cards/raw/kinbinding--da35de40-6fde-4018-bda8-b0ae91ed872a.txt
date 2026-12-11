@@ -1,0 +1,8 @@
+name: Kinbinding
+oracle_id: da35de40-6fde-4018-bda8-b0ae91ed872a
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Enchantment
+oracle_text:
+  Creatures you control get +X/+X, where X is the number of creatures that entered the battlefield under your control this turn.
+  At the beginning of combat on your turn, create a 1/1 green and white Kithkin creature token.

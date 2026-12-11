@@ -1,0 +1,5 @@
+name: Forerunner of the Legion
+oracle_id: 439537ca-53c1-47cb-9174-5872c3c46288
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): If an effect refers to a “[subtype] spell” or “[subtype] card,” it refers only to a spell or card that has that subtype. For example, March of the Drowned is a card that benefits Pirates and features Pirates in its illustration, but it isn’t a Pirate card.

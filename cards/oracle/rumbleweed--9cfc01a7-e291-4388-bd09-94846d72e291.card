@@ -1,0 +1,18 @@
+(card "Rumbleweed"
+  (oracle-id "9cfc01a7-e291-4388-bd09-94846d72e291")
+  (cost {10}{G})
+  (types creature)
+  (subtypes plant elemental)
+  (pt 8 8)
+  ; This spell costs {1} less to cast for each land card in your graveyard.
+  (static :zone stack (cost-reduction (is this) (count (cards-in you graveyard land))))
+  ; Reach, vigilance, trample
+  (keyword reach)
+  (keyword vigilance)
+  (keyword trample)
+  ; When this creature enters, other creatures you control get +3/+3 and gain trample until end of turn.
+  (triggered (enters _ (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you)))
+        (modify-pt 3 3)
+        (add-ability (keyword trample))))))

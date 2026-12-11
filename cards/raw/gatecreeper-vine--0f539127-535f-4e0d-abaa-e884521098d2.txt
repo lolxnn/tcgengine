@@ -1,0 +1,10 @@
+name: Gatecreeper Vine
+oracle_id: 0f539127-535f-4e0d-abaa-e884521098d2
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Plant
+power/toughness: 0/2
+oracle_text:
+  Defender
+  When this creature enters, you may search your library for a basic land card or a Gate card, reveal it, put it into your hand, then shuffle.
+keywords: Defender

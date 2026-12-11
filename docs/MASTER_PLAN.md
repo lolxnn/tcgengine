@@ -95,9 +95,13 @@ written, 5 blocked. **The top 5,000 is 88.3% playable** (4,404 of 4,989). **Owne
 round (7, with finality counters), then conversion batches resume. **Gap round 7 done 2026-12-11**
 (`docs/reports/2026-12-11-gap-round-7.md`): shield and finality counters, renown, replicate, retrace, `must-block`,
 `damage-by-toughness`, `skip-step`, `cant-play-lands`, loyalty −X; 159 written, 25 blocked; five engine fixes; three
-committed cards corrected. **The top 5,000 is 88.7% playable** (4,425 of 4,989). **Next: conversion batches** (gap-free
-cards by rank). Waiting for the owner: `it` inside `power`/`toughness` comparisons, and a general additional cost on
-`may-cast` (both in the report) |
+committed cards corrected. **The top 5,000 is 88.7% playable** (4,425 of 4,989). **Owner, 2026-12-11:** `it` inside `power`/`toughness`
+comparisons approved (built, 8 cards), conversion batches resume. **Batch 10 done 2026-12-11**
+(`docs/reports/2026-12-11-batch-10.md`): 400 gap-free cards of rank 5,058–6,586; 353 written, 47 blocked (13 new rows); 29
+wrong found and fixed or blocked before commit, none by the blind check; eight engine fixes; two new lints. **The top 5,000
+is 88.7% playable** (4,427 of 4,989). **Its review found 9 committed cards wrong (8 fixed, 1 blocked; limit 3): the escape
+rule is tripped, so conversion batches pause for the owner's call.** Waiting for the owner: that call, and the syntax
+`:additional (cost …)` on `may-cast` and `cast-from-top` |
 
 ## Starting a session on this plan
 

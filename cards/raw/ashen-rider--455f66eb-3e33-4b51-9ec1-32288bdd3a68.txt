@@ -1,0 +1,10 @@
+name: Ashen Rider
+oracle_id: 455f66eb-3e33-4b51-9ec1-32288bdd3a68
+layout: normal
+mana_cost: {4}{W}{W}{B}{B}
+type_line: Creature — Archon
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When this creature enters or dies, exile target permanent.
+keywords: Flying

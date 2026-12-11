@@ -1,0 +1,11 @@
+name: Teacher's Pest
+oracle_id: 12397dbf-99a9-40c3-aa7c-76d09baad008
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Skeleton Pest
+power/toughness: 1/1
+oracle_text:
+  Menace (This creature can't be blocked except by two or more creatures.)
+  Whenever this creature attacks, you gain 1 life.
+  {B}{G}: Return this card from your graveyard to the battlefield tapped.
+keywords: Menace

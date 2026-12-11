@@ -1,0 +1,10 @@
+name: Choco, Seeker of Paradise
+oracle_id: 7979bf83-5091-4e62-8885-ca1833a97306
+layout: normal
+mana_cost: {1}{G}{W}{U}
+type_line: Legendary Creature — Bird
+power/toughness: 3/5
+oracle_text:
+  Whenever one or more Birds you control attack, look at that many cards from the top of your library. You may put one of them into your hand. Then put any number of land cards from among them onto the battlefield tapped and the rest into your graveyard.
+  Landfall — Whenever a land you control enters, Choco gets +1/+0 until end of turn.
+keywords: Landfall

@@ -1,0 +1,13 @@
+(card "Jubilant Skybonder"
+  (oracle-id "aab55af7-8084-47b6-910f-75a75a6313a4")
+  (cost {1}{W/U}{W/U})
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Creatures you control with flying have "Spells your opponents cast that target this creature cost {2} more to cast."
+  (static
+    (affect (permanents (and creature (has flying) (controlled-by you)))
+      (add-ability (static
+          (cost-increase (and spell (controlled-by (opponents)) (targets (is this))) 2))))))

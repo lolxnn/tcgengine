@@ -1,0 +1,8 @@
+name: Staff of Nin
+oracle_id: 48d9f488-4ebb-4fdb-a568-6930fc2f5416
+layout: normal
+mana_cost: {6}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, draw a card.
+  {T}: This artifact deals 1 damage to any target.

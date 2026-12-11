@@ -1,0 +1,10 @@
+name: Tori D'Avenant, Fury Rider
+oracle_id: 6d51ebd1-ceb9-42c0-8c1e-34dbbbc7bf8a
+layout: normal
+mana_cost: {1}{R}{R}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 3/3
+oracle_text:
+  Vigilance, trample
+  Whenever Tori D'Avenant attacks, all other attacking creatures you control get +1/+1 until end of turn. Other red attacking creatures you control gain trample until end of turn. Untap each other white attacking creature you control.
+keywords: Vigilance, Trample

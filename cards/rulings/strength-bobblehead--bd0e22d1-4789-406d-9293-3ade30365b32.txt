@@ -1,0 +1,5 @@
+name: Strength Bobblehead
+oracle_id: bd0e22d1-4789-406d-9293-3ade30365b32
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): The value of X is determined only once, as Strength Bobblehead’s last ability resolves.

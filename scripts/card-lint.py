@@ -60,6 +60,11 @@ Exits 1 when there are findings.
   not-modes           `choose-one` on a card whose printed text has no bulleted list (700.2): "a flying, lifelink, or
                       +1/+1 counter" is chosen on resolution (608.2d), not as the ability is put on the stack.
                       `(choose-number k :by you :options ("a flying counter" …))` (gap round 7)
+  cast-not-play       `(play-free X)` on a card whose text only says "cast": playing a card may be playing a
+                      land face of it (701.18b, 712.9). `(play-free X :as-spell any)` (batch 10)
+  rule-not-ability    a permanent that "gains hexproof" or "has hexproof" written as the bare rule `(hexproof)`, which
+                      only players take: nothing would see it has hexproof, or make it lose it (702.11b, 113.10).
+                      `(add-ability (keyword hexproof))` (batch 10)
 """
 import glob, os, re, sys
 
@@ -191,6 +196,12 @@ def findings(src):
     for top in parse(src):
         for x, path in walk(top):
             h = head(x)
+            if h == 'play-free' and ':as-spell' not in x and not re.search(r'\bplay\b', text, re.I):
+                yield 'cast-not-play'
+            if h == 'affect' and any(head(y) == 'hexproof' for y in x[2:]) and x[1] != 'you' \
+                    and head(x[1]) not in ('players', 'opponents') \
+                    and re.search(r'\b(?:gains|has) [^.]*\bhexproof\b', text):
+                yield 'rule-not-ability'
             if h == 'card' and len(x) > 1 and ' // ' in flat(x[1]) and not any(head(y) == 'half' for y in x):
                 yield 'both-names'
             if h == 'target' and ':any-number' in x and option(x, ':min') not in (None, '0') \

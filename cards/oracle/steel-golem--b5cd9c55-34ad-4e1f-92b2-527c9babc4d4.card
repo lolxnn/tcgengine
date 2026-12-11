@@ -1,0 +1,8 @@
+(card "Steel Golem"
+  (oracle-id "b5cd9c55-34ad-4e1f-92b2-527c9babc4d4")
+  (cost {3})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 3 4)
+  ; You can't cast creature spells.
+  (static (affect you (cant-cast creature))))

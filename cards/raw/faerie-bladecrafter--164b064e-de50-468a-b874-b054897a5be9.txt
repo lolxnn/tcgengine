@@ -1,0 +1,11 @@
+name: Faerie Bladecrafter
+oracle_id: 164b064e-de50-468a-b874-b054897a5be9
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Faerie Rogue
+power/toughness: 2/2
+oracle_text:
+  Flying
+  Whenever one or more Faeries you control deal combat damage to a player, put a +1/+1 counter on this creature.
+  When this creature dies, each opponent loses X life and you gain X life, where X is its power.
+keywords: Flying

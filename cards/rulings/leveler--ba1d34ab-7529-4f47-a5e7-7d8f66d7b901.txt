@@ -1,0 +1,5 @@
+name: Leveler
+oracle_id: ba1d34ab-7529-4f47-a5e7-7d8f66d7b901
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): You won't lose the game until you try to draw from the empty library.

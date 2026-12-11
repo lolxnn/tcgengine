@@ -1,0 +1,11 @@
+name: Hooded Blightfang
+oracle_id: 342eb666-838c-43d0-bf52-2f704f2a80e3
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Snake
+power/toughness: 1/4
+oracle_text:
+  Deathtouch
+  Whenever a creature you control with deathtouch attacks, each opponent loses 1 life and you gain 1 life.
+  Whenever a creature you control with deathtouch deals damage to a planeswalker, destroy that planeswalker.
+keywords: Deathtouch

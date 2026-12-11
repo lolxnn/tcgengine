@@ -1,0 +1,35 @@
+(card "Emet-Selch, Unsundered"
+  (oracle-id "3b102ccc-7629-457c-aba6-e9b00fd50c85")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder wizard)
+  (pt 2 4)
+  ; (Emet-Selch, Unsundered)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever Emet-Selch enters or attacks, draw a card, then discard a card.
+  (triggered (enters _ (is this))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d))
+  (triggered (attacks _ (is this))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d))
+  ; At the beginning of your upkeep, if there are fourteen or more cards in your graveyard, you may transform Emet-Selch.
+  (triggered (step-begins upkeep :of you) :if (>= (count (cards-in you graveyard)) 14)
+    (may :by you (transform this)))
+  (back-face "Hades, Sorcerer of Eld"
+    (supertypes legendary)
+    (types creature)
+    (subtypes avatar)
+    (colors blue black)
+    (pt 6 6)
+    ; (Hades, Sorcerer of Eld)
+    ; Vigilance
+    (keyword vigilance)
+    ; Echo of the Lost — During your turn, you may play cards from your graveyard.
+    (static :if (your-turn) (affect (cards-in you graveyard) (may-play)))
+    ; If a card or token would be put into your graveyard from anywhere, exile it instead.
+    (static (replace (moves _ (owned-by you) :to graveyard) (modify (to exile))))))

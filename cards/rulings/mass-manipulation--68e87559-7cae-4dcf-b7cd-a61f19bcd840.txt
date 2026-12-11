@@ -1,0 +1,6 @@
+name: Mass Manipulation
+oracle_id: 68e87559-7cae-4dcf-b7cd-a61f19bcd840
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): In a multiplayer game, if a player leaves the game, all cards that player owns leave as well, and any effects that give the player control of permanents immediately end.
+- 2019-01-25 (wotc): The control-change effect of Mass Manipulation lasts indefinitely. It doesn’t wear off during the cleanup step.

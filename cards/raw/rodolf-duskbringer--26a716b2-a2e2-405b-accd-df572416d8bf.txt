@@ -1,0 +1,11 @@
+name: Rodolf Duskbringer
+oracle_id: 26a716b2-a2e2-405b-accd-df572416d8bf
+layout: normal
+mana_cost: {5}{B}
+type_line: Legendary Creature — Vampire Angel
+power/toughness: 4/4
+oracle_text:
+  Flying, deathtouch, lifelink
+  Whenever you gain life, Rodolf Duskbringer gains indestructible until end of turn.
+  At the beginning of your end step, you may pay {1}{W/B}. When you do, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.
+keywords: Deathtouch, Flying, Lifelink

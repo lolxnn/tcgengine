@@ -1,0 +1,5 @@
+name: Rocco, Cabaretti Caterer
+oracle_id: 41c765a4-a9c9-4169-a9f1-74ededeb793c
+source: Scryfall rulings API
+
+- 2022-04-29 (wotc): If an effect allows you to cast Rocco without paying its mana cost, X is 0.

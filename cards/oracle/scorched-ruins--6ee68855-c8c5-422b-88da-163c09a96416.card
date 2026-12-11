@@ -1,0 +1,12 @@
+(card "Scorched Ruins"
+  (oracle-id "6ee68855-c8c5-422b-88da-163c09a96416")
+  (types land)
+  ; If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+  (static
+    (replace (enters h (is this))
+      (instead
+        (choose s (permanents (and land untapped (controlled-by you))) :by you :count 2)
+        (as sac (sacrifice s))
+        (if (>= (count sac) 2) (move h :to battlefield :under you) :else (move h :to graveyard)))))
+  ; {T}: Add {C}{C}{C}{C}.
+  (activated (cost (tap)) (add-mana you {C}{C}{C}{C})))

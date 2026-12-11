@@ -1,0 +1,5 @@
+name: Tori D'Avenant, Fury Rider
+oracle_id: 6d51ebd1-ceb9-42c0-8c1e-34dbbbc7bf8a
+source: Scryfall rulings API
+
+- 2022-09-09 (wotc): If another attacking creature is both red and white, it will get +1/+1 until end of turn, gain trample until end of turn, and be untapped.

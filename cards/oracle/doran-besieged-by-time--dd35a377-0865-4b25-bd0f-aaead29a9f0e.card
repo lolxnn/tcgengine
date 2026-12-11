@@ -1,0 +1,20 @@
+(card "Doran, Besieged by Time"
+  (oracle-id "dd35a377-0865-4b25-bd0f-aaead29a9f0e")
+  (cost {1}{W}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes treefolk druid)
+  (pt 0 5)
+  ; Each creature spell you cast with toughness greater than its power costs {1} less to cast.
+  (static (cost-reduction (and spell creature (controlled-by you) (toughness > (power it))) 1))
+  ; Whenever a creature you control attacks or blocks, it gets +X/+X until end of turn, where X is the difference between its power and toughness.
+  (triggered (attacks c (controlled-by you))
+    (let d (- (toughness c) (power c)))
+    (if (>= d 0)
+      (effect :end-of-turn (affect c (modify-pt d d)))
+      :else (effect :end-of-turn (affect c (modify-pt (- 0 d) (- 0 d))))))
+  (triggered (blocks c (controlled-by you))
+    (let d (- (toughness c) (power c)))
+    (if (>= d 0)
+      (effect :end-of-turn (affect c (modify-pt d d)))
+      :else (effect :end-of-turn (affect c (modify-pt (- 0 d) (- 0 d)))))))

@@ -1,0 +1,9 @@
+name: Radha, Heir to Keld
+oracle_id: 61d94fe7-b559-4bd4-94a7-f4ed4c853b4b
+layout: normal
+mana_cost: {R}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 2/2
+oracle_text:
+  Whenever Radha attacks, you may add {R}{R}.
+  {T}: Add {G}.

@@ -1,0 +1,8 @@
+(card "Hardened Tactician"
+  (oracle-id "ca1dc6f0-3ec2-4f62-a08a-1395201bd93f")
+  (cost {1}{W}{B})
+  (types creature)
+  (subtypes human warrior)
+  (pt 2 4)
+  ; {1}, Sacrifice a token: Draw a card.
+  (activated (cost {1} (sacrifice _ (permanents (and token (controlled-by you))))) (draw you 1)))

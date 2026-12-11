@@ -1,0 +1,14 @@
+(card "Fire Nation Turret"
+  (oracle-id "2ce2a091-95b6-45e5-9097-77fea411162e")
+  (cost {2}{R})
+  (types artifact)
+  ; At the beginning of combat on your turn, up to one target creature gets +2/+0 and gains firebending 2 until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents creature) :up-to 1)
+    (effect :end-of-turn (affect t (modify-pt 2 0) (add-ability (keyword firebending 2)))))
+  ; {R}: Put a charge counter on this artifact.
+  (activated (cost {R}) (put-counters this charge 1))
+  ; Remove fifty charge counters from this artifact: It deals 50 damage to any target.
+  (activated (cost (remove-counters charge 50))
+    (target t any-target)
+    (damage this 50 t)))

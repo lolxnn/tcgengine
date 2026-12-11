@@ -1,0 +1,18 @@
+(card "Gev, Scaled Scorch"
+  (oracle-id "77b832a8-a3af-44fe-bc67-72510d292667")
+  (cost {B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes lizard mercenary)
+  (pt 3 2)
+  ; Ward—Pay 2 life.
+  (keyword ward (cost (pay-life 2)))
+  ; Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn.
+  (static
+    (replace (enters _ (and creature other (controlled-by you)))
+      (modify (with-counters +1/+1
+          (sum-over q (opponents) (count (when (> (life-lost-this-turn q) 0) q)))))))
+  ; Whenever you cast a Lizard spell, Gev deals 1 damage to target opponent.
+  (triggered (casts _ (subtype lizard) :by you)
+    (target t (opponents))
+    (damage this 1 t)))

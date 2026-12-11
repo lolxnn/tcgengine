@@ -1,0 +1,11 @@
+(card "Dusk Urchins"
+  (oracle-id "1c2cc166-dc59-44ce-86d5-ed6013b0bf67")
+  (cost {2}{B})
+  (types creature)
+  (subtypes ouphe)
+  (pt 4 3)
+  ; Whenever this creature attacks or blocks, put a -1/-1 counter on it.
+  (triggered (attacks _ (is this)) (put-counters this -1/-1 1))
+  (triggered (blocks _ (is this)) (put-counters this -1/-1 1))
+  ; When this creature dies, draw a card for each -1/-1 counter on it.
+  (triggered (dies _ (is this)) (draw you (counters this -1/-1))))

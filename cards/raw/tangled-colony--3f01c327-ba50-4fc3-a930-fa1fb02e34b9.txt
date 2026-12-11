@@ -1,0 +1,9 @@
+name: Tangled Colony
+oracle_id: 3f01c327-ba50-4fc3-a930-fa1fb02e34b9
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Rat
+power/toughness: 3/2
+oracle_text:
+  This creature can't block.
+  When this creature dies, create X 1/1 black Rat creature tokens with "This token can't block," where X is the amount of damage dealt to it this turn.

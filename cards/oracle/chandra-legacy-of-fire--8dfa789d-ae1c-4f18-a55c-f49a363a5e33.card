@@ -1,0 +1,22 @@
+(card "Chandra, Legacy of Fire"
+  (oracle-id "8dfa789d-ae1c-4f18-a55c-f49a363a5e33")
+  (cost {4}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes chandra)
+  (loyalty 3)
+  ; At the beginning of your end step, Chandra deals X damage to each opponent, where X is the number of planeswalkers you control.
+  (triggered (step-begins end :of you)
+    (let n (count (permanents (and planeswalker (controlled-by you)))))
+    (together (for-each p (opponents) (damage this n p))))
+  ; +1: Add {R} for each planeswalker you control.
+  (loyalty-ability +1
+    (add-mana you {R} :times (count (permanents (and planeswalker (controlled-by you))))))
+  ; 0: Remove a loyalty counter from each of any number of permanents you control. Exile that many cards from the top of your library. You may play them this turn.
+  (loyalty-ability 0
+    (choose c (permanents (and (controlled-by you) (counters loyalty >= 1)))
+      :by you
+      :up-to (count (permanents (and (controlled-by you) (counters loyalty >= 1)))))
+    (remove-counters c loyalty 1)
+    (as e (exile (top-of-library you (count c))))
+    (effect :end-of-turn (affect e (may-play)))))

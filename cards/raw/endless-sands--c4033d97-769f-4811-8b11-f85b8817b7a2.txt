@@ -1,0 +1,9 @@
+name: Endless Sands
+oracle_id: c4033d97-769f-4811-8b11-f85b8817b7a2
+layout: normal
+mana_cost: 
+type_line: Land — Desert
+oracle_text:
+  {T}: Add {C}.
+  {2}, {T}: Exile target creature you control.
+  {4}, {T}, Sacrifice this land: Return each creature card exiled with this land to the battlefield under its owner's control.

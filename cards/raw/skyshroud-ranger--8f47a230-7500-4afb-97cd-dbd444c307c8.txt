@@ -1,0 +1,8 @@
+name: Skyshroud Ranger
+oracle_id: 8f47a230-7500-4afb-97cd-dbd444c307c8
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Ranger
+power/toughness: 1/1
+oracle_text:
+  {T}: You may put a land card from your hand onto the battlefield. Activate only as a sorcery.

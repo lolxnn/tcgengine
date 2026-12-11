@@ -1,0 +1,8 @@
+(card "No More Lies"
+  (oracle-id "ead1ee6a-e0da-46d5-89e8-31e8c0270bc2")
+  (cost {W}{U})
+  (types instant)
+  ; Counter target spell unless its controller pays {3}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+  (spell
+    (target t (spells))
+    (unless-pays (controller-of t) (cost {3}) (counter t :to exile))))

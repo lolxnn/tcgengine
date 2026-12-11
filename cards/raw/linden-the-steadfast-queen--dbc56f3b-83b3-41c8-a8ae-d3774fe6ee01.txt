@@ -1,0 +1,10 @@
+name: Linden, the Steadfast Queen
+oracle_id: dbc56f3b-83b3-41c8-a8ae-d3774fe6ee01
+layout: normal
+mana_cost: {W}{W}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 3/3
+oracle_text:
+  Vigilance (Attacking doesn't cause this creature to tap.)
+  Whenever a white creature you control attacks, you gain 1 life.
+keywords: Vigilance

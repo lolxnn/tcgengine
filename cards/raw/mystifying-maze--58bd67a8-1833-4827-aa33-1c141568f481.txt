@@ -1,0 +1,8 @@
+name: Mystifying Maze
+oracle_id: 58bd67a8-1833-4827-aa33-1c141568f481
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {4}, {T}: Exile target attacking creature an opponent controls. At the beginning of the next end step, return it to the battlefield tapped under its owner's control.

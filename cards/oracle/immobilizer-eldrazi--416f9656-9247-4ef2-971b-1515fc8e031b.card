@@ -1,0 +1,12 @@
+(card "Immobilizer Eldrazi"
+  (oracle-id "416f9656-9247-4ef2-971b-1515fc8e031b")
+  (cost {1}{R})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 1)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; {2}{C}: Each creature with toughness greater than its power can't block this turn. ({C} represents colorless mana.)
+  ; (Compared as blockers are declared, 611.2c.)
+  (activated (cost {2}{C})
+    (effect :end-of-turn (affect (permanents (and creature (toughness > (power it)))) (cant-block)))))

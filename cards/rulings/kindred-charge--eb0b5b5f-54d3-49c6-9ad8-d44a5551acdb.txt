@@ -1,0 +1,10 @@
+name: Kindred Charge
+oracle_id: eb0b5b5f-54d3-49c6-9ad8-d44a5551acdb
+source: Scryfall rulings API
+
+- 2017-08-25 (wotc): You can't choose multiple creature types, such as "Cat Warrior." A Cat Warrior is both a Cat and a Warrior. It's affected by anything that affects either type and unaffected by things that affect non-Cat or non-Warrior creatures.
+- 2017-08-25 (wotc): You must choose an existing creature type, such as Vampire or Cat. Card types such as "artifact" can't be chosen.
+- 2024-07-26 (wotc): Any “enters” abilities of the copied creature will trigger when the token enters. Any “as [this creature] enters” or “[this creature] enters with” abilities of the copied creature will also work.
+- 2024-07-26 (wotc): Each token copies exactly what was printed on the original creature and nothing else (unless that creature is copying something else; see below). It doesn’t copy whether that creature is tapped or untapped, whether it has any counters on it or Auras and Equipment attached to it, or any non-copy effects that have changed its types, color, or so on.
+- 2024-07-26 (wotc): If the original creature is copying something else, the token enters as whatever that creature copied.
+- 2024-07-26 (wotc): You must choose an existing creature type, such as Bird or Wizard. Card types such as artifact can’t be chosen.

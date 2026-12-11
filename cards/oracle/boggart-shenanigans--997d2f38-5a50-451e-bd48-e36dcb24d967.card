@@ -1,0 +1,10 @@
+(card "Boggart Shenanigans"
+  (oracle-id "997d2f38-5a50-451e-bd48-e36dcb24d967")
+  (cost {2}{R})
+  (types kindred enchantment)
+  (subtypes goblin)
+  ; Whenever another Goblin you control is put into a graveyard from the battlefield, you may have this enchantment deal 1 damage to target player or planeswalker.
+  (triggered (moves _ (and (subtype goblin) other (controlled-by you))
+      :from battlefield :to graveyard)
+    (target t (players-or (permanents planeswalker)))
+    (may :by you (damage this 1 t))))

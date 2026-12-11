@@ -1,0 +1,9 @@
+name: Erebos's Intervention
+oracle_id: e078585e-7058-4746-a884-3c9a14630a1b
+layout: normal
+mana_cost: {X}{B}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Target creature gets -X/-X until end of turn. You gain X life.
+  • Exile up to twice X target cards from graveyards.

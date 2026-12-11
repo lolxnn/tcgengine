@@ -1,0 +1,10 @@
+name: Wrenn and Six
+oracle_id: 108ae90a-50fa-4cfd-b751-d630e41425fe
+layout: normal
+mana_cost: {R}{G}
+type_line: Legendary Planeswalker — Wrenn
+loyalty: 3
+oracle_text:
+  +1: Return up to one target land card from your graveyard to your hand.
+  −1: Wrenn and Six deals 1 damage to any target.
+  −7: You get an emblem with "Instant and sorcery cards in your graveyard have retrace." (You may cast instant and sorcery cards from your graveyard by discarding a land card in addition to paying their other costs.)

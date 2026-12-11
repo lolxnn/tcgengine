@@ -1,0 +1,13 @@
+(card "Kinbinding"
+  (oracle-id "da35de40-6fde-4018-bda8-b0ae91ed872a")
+  (cost {3}{W}{W})
+  (types enchantment)
+  ; Creatures you control get +X/+X, where X is the number of creatures that entered the battlefield under your control this turn.
+  (static
+    (affect (permanents (and creature (controlled-by you)))
+      (modify-pt (this-turn (enters _ (and creature (controlled-by you))))
+        (this-turn (enters _ (and creature (controlled-by you)))))))
+  ; At the beginning of combat on your turn, create a 1/1 green and white Kithkin creature token.
+  (triggered (step-begins beginning-of-combat :of you)
+    (create-tokens 1
+      (token "Kithkin" (types creature) (subtypes kithkin) (colors green white) (pt 1 1)))))

@@ -1,0 +1,7 @@
+name: Warg Rider
+oracle_id: 3f4dd9e2-6460-413e-a3b8-96b20bf57f8b
+source: Scryfall rulings API
+
+- 2023-11-03 (wotc): If you don't control an Army, the Orc Army token you create enters the battlefield as a 0/0 creature before receiving counters. Any abilities that trigger when a creature with a certain power enters the battlefield, such as that of Mentor of the Meek, will see the token enter as a 0/0 creature before it gets +1/+1 counters.
+- 2023-11-03 (wotc): In the rare case that you control multiple Army creatures (perhaps because you cast a creature with changeling) while you amass Orcs, you choose which of your Army creatures to put the +1/+1 counters on. If that creature isn't an Orc, it becomes an Orc in addition to its other types.
+- 2023-11-03 (wotc): To amass Orcs N, if you don't control an Army creature, create a 0/0 black Orc Army creature token. Then you choose an Army creature you control and put N +1/+1 counters on it. If that Army isn't already an Orc, it becomes an Orc in addition to its other types.

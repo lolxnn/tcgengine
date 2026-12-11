@@ -1,0 +1,14 @@
+(card "Fungal Fortitude"
+  (oracle-id "cf73d2e7-584f-41d0-8fc7-50d886dcf9fe")
+  (cost {1}{B})
+  (types enchantment)
+  (subtypes aura)
+  ; Flash
+  (keyword flash)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +2/+0.
+  (static (affect (enchanted) (modify-pt 2 0)))
+  ; When enchanted creature dies, return it to the battlefield tapped under its owner's control.
+  (triggered (dies d (and creature (is (enchanted))))
+    (move (new-object d) :to battlefield :tapped :under owner)))

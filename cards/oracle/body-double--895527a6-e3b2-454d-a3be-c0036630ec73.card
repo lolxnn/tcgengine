@@ -1,0 +1,13 @@
+(card "Body Double"
+  (oracle-id "895527a6-e3b2-454d-a3be-c0036630ec73")
+  (cost {4}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature card in a graveyard.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (cards-in (players) graveyard creature) :by you)
+          (effect :forever (affect this (copy-of c))))))))

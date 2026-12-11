@@ -1,0 +1,9 @@
+name: Jungle Basin
+oracle_id: f922f90a-b1a2-4630-9266-40726ca89f74
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  When this land enters, sacrifice it unless you return an untapped Forest you control to its owner's hand.
+  {T}: Add {C}{G}.

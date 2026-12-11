@@ -1,0 +1,15 @@
+(card "Veteran Explorer"
+  (oracle-id "fa9677d2-1535-4c57-baa8-c0408e15da47")
+  (cost {G})
+  (types creature)
+  (subtypes human soldier scout)
+  (pt 1 1)
+  ; When this creature dies, each player may search their library for up to two basic land cards, put them onto the battlefield, then shuffle.
+  ; (The choices are made in turn order, then the lands enter at the same time, 101.4, 701.23i.)
+  (triggered (dies _ (is this))
+    (together
+      (for-each p (players)
+        (may :by p
+          (search c p library (and land (supertype basic)) 2)
+          (move c :to battlefield :under p)
+          (shuffle p))))))

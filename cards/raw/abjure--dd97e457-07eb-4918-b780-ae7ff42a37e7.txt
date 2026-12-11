@@ -1,0 +1,8 @@
+name: Abjure
+oracle_id: dd97e457-07eb-4918-b780-ae7ff42a37e7
+layout: normal
+mana_cost: {U}
+type_line: Instant
+oracle_text:
+  As an additional cost to cast this spell, sacrifice a blue permanent.
+  Counter target spell.

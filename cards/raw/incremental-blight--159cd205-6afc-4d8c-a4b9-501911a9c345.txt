@@ -1,0 +1,7 @@
+name: Incremental Blight
+oracle_id: 159cd205-6afc-4d8c-a4b9-501911a9c345
+layout: normal
+mana_cost: {3}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Put a -1/-1 counter on target creature, two -1/-1 counters on another target creature, and three -1/-1 counters on a third target creature.

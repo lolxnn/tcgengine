@@ -1,0 +1,6 @@
+name: Mr. House, President and CEO
+oracle_id: d4e54b48-956f-4467-8485-a5fdb44779fd
+source: Scryfall rulings API
+
+- 2024-03-08 (wotc): Some cards from other releases may instruct you to roll dice other than six-sided dice. Results of 4 or higher on those dice cause Mr. House's first ability to trigger.
+- 2024-03-08 (wotc): The die rolls caused by Mr. House's last ability have no inherent effect. Abilities that trigger whenever you roll dice or whenever you roll a certain result, such as Mr. House's first ability, will trigger as appropriate.

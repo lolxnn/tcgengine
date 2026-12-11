@@ -1,0 +1,8 @@
+name: Tanglespan Lookout
+oracle_id: d6a767c2-8bc8-4686-899a-0ba3a525977a
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Satyr
+power/toughness: 2/3
+oracle_text:
+  Whenever an Aura you control enters, draw a card.

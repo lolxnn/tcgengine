@@ -1,0 +1,14 @@
+(card "Through the Forest Gate"
+  (oracle-id "acfe54b3-10e3-4fdb-b874-d39fde96c40a")
+  (cost {6}{G}{G})
+  (types sorcery)
+  ; Look at the top twenty cards of your library, put any number of land cards from among them onto the battlefield tapped, then shuffle. You gain 8 life.
+  (spell
+    (let top (top-of-library you 20))
+    (look-at you top)
+    (choose c (objects library (and (is top) land))
+      :by you
+      :up-to (count (objects library (and (is top) land))))
+    (move c :to battlefield :tapped)
+    (shuffle you)
+    (gain-life you 8)))

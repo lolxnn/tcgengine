@@ -1,0 +1,11 @@
+name: Magnus the Red
+oracle_id: 86c9b01e-18a2-4616-8e04-5343f97d2efe
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Demon Primarch
+power/toughness: 4/5
+oracle_text:
+  Flying
+  Unearthly Power — Instant and sorcery spells you cast cost {1} less to cast for each creature token you control.
+  Blade of Magnus — Whenever Magnus the Red deals combat damage to a player, create a 3/3 red Spawn creature token.
+keywords: Flying, Blade of Magnus, Unearthly Power

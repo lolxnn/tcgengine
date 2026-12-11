@@ -1,0 +1,9 @@
+name: Vihaan, Goldwaker
+oracle_id: 0613a0d8-f6bc-41ca-8070-b2506f756fc8
+layout: normal
+mana_cost: {R}{W}{B}
+type_line: Legendary Creature — Dwarf Warlock
+power/toughness: 3/3
+oracle_text:
+  Other outlaws you control have vigilance and haste. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)
+  At the beginning of combat on your turn, you may have Treasures you control become 3/3 Construct Assassin artifact creatures in addition to their other types until end of turn.

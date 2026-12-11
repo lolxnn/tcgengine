@@ -1,0 +1,19 @@
+(card "Wildfire Awakener"
+  (oracle-id "d22196b5-b111-45ce-ae51-a06ca02533b6")
+  (cost {X}{1}{R}{W})
+  (types creature)
+  (subtypes human wizard)
+  (pt 3 2)
+  ; Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  (keyword convoke)
+  ; When this creature enters, create X 1/1 red Elemental creature tokens with "Whenever this token becomes tapped, it deals 1 damage to target player."
+  (triggered (enters _ (is this))
+    (create-tokens x
+      (token "Elemental"
+        (types creature)
+        (subtypes elemental)
+        (colors red)
+        (pt 1 1)
+        (triggered (becomes-tapped _ (is this))
+          (target t (players))
+          (damage this 1 t))))))

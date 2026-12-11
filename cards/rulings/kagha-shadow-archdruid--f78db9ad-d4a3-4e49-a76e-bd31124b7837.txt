@@ -1,0 +1,9 @@
+name: Kagha, Shadow Archdruid
+oracle_id: f78db9ad-d4a3-4e49-a76e-bd31124b7837
+source: Scryfall rulings API
+
+- 2022-06-10 (wotc): If you play a land or cast a permanent spell from your graveyard using another permission, it won't count as the "once during each of your turns" for Kagha's effect.
+- 2022-06-10 (wotc): If you play a land or cast a permanent spell from your graveyard via Kagha, and then have a new Kagha come under your control in the same turn, you may do so again that turn.
+- 2022-06-10 (wotc): Once you begin to cast the spell, losing control of Kagha won't affect it. You can finish casting it as normal.
+- 2022-06-10 (wotc): You must follow the normal timing rules of the card you play from your graveyard.
+- 2022-06-10 (wotc): You must pay all costs when casting a spell this way.

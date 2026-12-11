@@ -1,0 +1,24 @@
+(card "Hadana's Climb"
+  (oracle-id "93b91d18-6acf-42e5-9a31-bc6e01f90c1f")
+  (cost {1}{G}{U})
+  (supertypes legendary)
+  (types enchantment)
+  ; (Hadana's Climb)
+  ; At the beginning of combat on your turn, put a +1/+1 counter on target creature you control. Then if that creature has three or more +1/+1 counters on it, transform Hadana's Climb.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters t +1/+1 1)
+    (if (holds t (counters +1/+1 >= 3)) (transform this)))
+  (back-face "Winged Temple of Orazca"
+    (supertypes legendary)
+    (types land)
+    ; (Winged Temple of Orazca)
+    ; {T}: Add one mana of any color.
+    (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+    ; {1}{G}{U}, {T}: Target creature you control gains flying and gets +X/+X until end of turn, where X is its power.
+    (activated (cost {1}{G}{U} (tap))
+      (target t (permanents (and creature (controlled-by you))))
+      ; (A negative power gives X = 0, 107.1b's Chameleon Colossus example.)
+      (let n (power t))
+      (effect :end-of-turn (affect t (add-ability (keyword flying))))
+      (if (> n 0) (effect :end-of-turn (affect t (modify-pt n n)))))))

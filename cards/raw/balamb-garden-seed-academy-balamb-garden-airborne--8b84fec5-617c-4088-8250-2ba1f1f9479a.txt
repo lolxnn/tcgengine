@@ -1,0 +1,20 @@
+name: Balamb Garden, SeeD Academy // Balamb Garden, Airborne
+oracle_id: 8b84fec5-617c-4088-8250-2ba1f1f9479a
+layout: transform
+faces: 2
+face 1: Balamb Garden, SeeD Academy
+  mana_cost: 
+  type_line: Land — Town
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {G} or {U}.
+    {5}{G}{U}, {T}: Transform this land. This ability costs {1} less to activate for each other Town you control.
+face 2: Balamb Garden, Airborne
+  mana_cost: 
+  type_line: Legendary Artifact — Vehicle
+  power/toughness: 5/4
+  oracle_text:
+    Flying
+    Whenever Balamb Garden attacks, draw a card.
+    Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Flying, Transform, Crew

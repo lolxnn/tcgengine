@@ -1,0 +1,8 @@
+name: Prismatic Undercurrents
+oracle_id: 27a3aa64-1de7-4b0c-af23-52886e7d258a
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Lands are normally colorless permanents, even if they tap for mana of a certain color.
+- 2025-11-17 (wotc): The colors are white, blue, black, red, and green. Colorless is not a color.
+- 2025-11-17 (wotc): The effect of Prismatic Undercurrents's last ability is cumulative with similar effects. For example, if you control two Prismatic Undercurrents, you'll be able to play three lands during each of your turns.
+- 2025-11-17 (wotc): The value of X is calculated only once, as Prismatic Undercurrents's first ability resolves.

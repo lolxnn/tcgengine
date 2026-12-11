@@ -1,0 +1,38 @@
+(card "Jace, Vryn's Prodigy"
+  (oracle-id "594f6881-c059-46f8-aa4e-7151d502de73")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 0 2)
+  ; {T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him to the battlefield transformed under his owner's control.
+  (activated (cost (tap))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d)
+    (if (>= (count (cards-in you graveyard)) 5)
+      (as e (exile this))
+      (move e :to battlefield :transformed :under (owner-of this))))
+  (back-face "Jace, Telepath Unbound"
+    (supertypes legendary)
+    (types planeswalker)
+    (subtypes jace)
+    (colors blue)
+    (loyalty 5)
+    ; +1: Up to one target creature gets -2/-0 until your next turn.
+    (loyalty-ability +1
+      (target t creature-permanent :up-to 1)
+      (effect :until-your-next-turn (affect t (modify-pt -2 0))))
+    ; −3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead.
+    ; (The spell is the object the card becomes as it's cast, 400.7.)
+    (loyalty-ability -3
+      (target t (cards-in you graveyard (or instant sorcery)))
+      (effect :end-of-turn (affect t (may-cast :from graveyard))
+        (replace (moves _ (and (is (new-object t)) (controlled-by you)) :from stack :to graveyard)
+          (modify (to exile)))))
+    ; −9: You get an emblem with "Whenever you cast a spell, target opponent mills five cards."
+    (loyalty-ability -9
+      (create-emblem (emblem "Jace, Telepath Unbound Emblem"
+          (triggered (casts _ any :by you)
+            (target p (opponents))
+            (mill p 5)))))))

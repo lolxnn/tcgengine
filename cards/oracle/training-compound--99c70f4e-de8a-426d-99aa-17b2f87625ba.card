@@ -1,0 +1,10 @@
+(card "Training Compound"
+  (oracle-id "99c70f4e-de8a-426d-99aa-17b2f87625ba")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R} or {G}. Activate only if this land entered this turn or if you control a basic land.
+  (activated (cost (tap))
+    :if (or (holds this (arrived-this-turn))
+      (exists (permanents (and land (supertype basic) (controlled-by you)))))
+    (add-mana you (one-of R G))))

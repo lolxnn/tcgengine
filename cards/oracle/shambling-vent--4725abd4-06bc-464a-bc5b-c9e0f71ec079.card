@@ -1,0 +1,15 @@
+(card "Shambling Vent"
+  (oracle-id "4725abd4-06bc-464a-bc5b-c9e0f71ec079")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B)))
+  ; {1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.
+  (activated (cost {1}{W}{B})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes elemental)
+        (set-colors white black)
+        (set-base-pt 2 3)
+        (add-ability (keyword lifelink))))))

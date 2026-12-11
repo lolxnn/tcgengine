@@ -1,0 +1,6 @@
+name: Clash of the Eikons
+oracle_id: b1c38b70-575d-4d87-bc50-0b77b48ee823
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): Putting a lore counter on a Saga will usually cause its next chapter ability to trigger. If it already has a number of lore counters on it that's greater than or equal to its final chapter number, however, no chapter abilities trigger.
+- 2025-06-06 (wotc): Removing lore counters won't cause a previous chapter ability to trigger. If lore counters are removed from a Saga, the appropriate chapter abilities will trigger again when the Saga receives more lore counters.

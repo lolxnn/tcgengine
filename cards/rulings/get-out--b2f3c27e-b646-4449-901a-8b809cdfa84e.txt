@@ -1,0 +1,5 @@
+name: Get Out
+oracle_id: b2f3c27e-b646-4449-901a-8b809cdfa84e
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): Get Out's last mode can target any creatures and/or enchantments you own, including ones controlled by other players.

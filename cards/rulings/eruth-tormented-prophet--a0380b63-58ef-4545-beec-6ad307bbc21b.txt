@@ -1,0 +1,5 @@
+name: Eruth, Tormented Prophet
+oracle_id: a0380b63-58ef-4545-beec-6ad307bbc21b
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): You may choose to apply Eruth's replacement effect even if there are fewer than two cards in your library. If there are no cards in your library, you won't exile any cards this way, but you also won't lose the game for having attempted to draw from an empty library.

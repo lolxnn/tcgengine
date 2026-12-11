@@ -1,0 +1,11 @@
+(card "Interdimensional Web Watch"
+  (oracle-id "456dbec4-1b0e-48c4-abae-5c8205651872")
+  (cost {4})
+  (types artifact)
+  ; When this artifact enters, exile the top two cards of your library. Until the end of your next turn, you may play those cards.
+  (triggered (enters _ (is this))
+    (as e (exile (top-of-library you 2)))
+    (effect :until-end-of-your-next-turn (affect e (may-play))))
+  ; {T}: Add two mana in any combination of colors. Spend this mana only to cast spells from exile.
+  (activated (cost (tap))
+    (for-each _ 2 (add-mana you (one-of W U B R G) :only (and spell (cast-from exile))))))

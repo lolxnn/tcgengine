@@ -1,0 +1,6 @@
+name: Grindstone
+oracle_id: 97560adc-814e-450c-9ca7-f9364e910a0b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): If the two cards are both colorless, then the effect does not repeat. It only repeats if both cards have at least one color and at least one color is shared between them.
+- 2024-04-12 (wotc): The process can repeat any number of times, as long as two cards that share a color are milled each time.

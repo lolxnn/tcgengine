@@ -1,0 +1,13 @@
+(card "Endless Sands"
+  (oracle-id "c4033d97-769f-4811-8b11-f85b8817b7a2")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {2}, {T}: Exile target creature you control.
+  (activated (cost {2} (tap))
+    (target t (permanents (and creature (controlled-by you))))
+    (exile-linked t))
+  ; {4}, {T}, Sacrifice this land: Return each creature card exiled with this land to the battlefield under its owner's control.
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this))))
+    (move (objects exile (and (is (linked)) creature)) :to battlefield :under owner)))

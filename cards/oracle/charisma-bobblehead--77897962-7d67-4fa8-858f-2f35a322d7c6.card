@@ -1,0 +1,11 @@
+(card "Charisma Bobblehead"
+  (oracle-id "77897962-7d67-4fa8-858f-2f35a322d7c6")
+  (cost {3})
+  (types artifact)
+  (subtypes bobblehead)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {4}, {T}: Create X 1/1 white Soldier creature tokens, where X is the number of Bobbleheads you control. Activate only as a sorcery.
+  (activated (cost {4} (tap)) :sorcery
+    (create-tokens (count (permanents (and (subtype bobblehead) (controlled-by you))))
+      (token "Soldier" (types creature) (subtypes soldier) (colors white) (pt 1 1)))))

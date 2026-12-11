@@ -1,0 +1,11 @@
+name: Fungal Fortitude
+oracle_id: cf73d2e7-584f-41d0-8fc7-50d886dcf9fe
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Flash
+  Enchant creature
+  Enchanted creature gets +2/+0.
+  When enchanted creature dies, return it to the battlefield tapped under its owner's control.
+keywords: Enchant, Flash

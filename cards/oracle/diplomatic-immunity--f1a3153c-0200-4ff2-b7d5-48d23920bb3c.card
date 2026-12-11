@@ -1,0 +1,11 @@
+(card "Diplomatic Immunity"
+  (oracle-id "f1a3153c-0200-4ff2-b7d5-48d23920bb3c")
+  (cost {1}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Shroud (A permanent with shroud can't be the target of spells or abilities.)
+  (keyword shroud)
+  ; Enchanted creature has shroud.
+  (static (affect (enchanted) (add-ability (keyword shroud)))))

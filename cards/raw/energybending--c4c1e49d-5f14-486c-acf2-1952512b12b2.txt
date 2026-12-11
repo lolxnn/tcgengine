@@ -1,0 +1,8 @@
+name: Energybending
+oracle_id: c4c1e49d-5f14-486c-acf2-1952512b12b2
+layout: normal
+mana_cost: {2}
+type_line: Instant — Lesson
+oracle_text:
+  Lands you control gain all basic land types until end of turn.
+  Draw a card.

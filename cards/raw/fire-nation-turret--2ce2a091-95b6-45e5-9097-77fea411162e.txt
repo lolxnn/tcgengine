@@ -1,0 +1,9 @@
+name: Fire Nation Turret
+oracle_id: 2ce2a091-95b6-45e5-9097-77fea411162e
+layout: normal
+mana_cost: {2}{R}
+type_line: Artifact
+oracle_text:
+  At the beginning of combat on your turn, up to one target creature gets +2/+0 and gains firebending 2 until end of turn.
+  {R}: Put a charge counter on this artifact.
+  Remove fifty charge counters from this artifact: It deals 50 damage to any target.

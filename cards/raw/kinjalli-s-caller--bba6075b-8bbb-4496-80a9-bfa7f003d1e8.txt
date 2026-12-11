@@ -1,0 +1,8 @@
+name: Kinjalli's Caller
+oracle_id: bba6075b-8bbb-4496-80a9-bfa7f003d1e8
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 0/3
+oracle_text:
+  Dinosaur spells you cast cost {1} less to cast.

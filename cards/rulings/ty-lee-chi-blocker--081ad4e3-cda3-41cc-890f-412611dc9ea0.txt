@@ -1,0 +1,7 @@
+name: Ty Lee, Chi Blocker
+oracle_id: 081ad4e3-cda3-41cc-890f-412611dc9ea0
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): If Ty Lee, Chi Blocker ceases to be under your control before its ability resolves, you will still tap the targeted creature, but it will untap normally during its controller's next untap step.
+- 2025-10-02 (wotc): If Ty Lee, Chi Blocker leaves the battlefield, you no longer control her, and her effect ends.
+- 2025-10-02 (wotc): If another player gains control of Ty Lee, Chi Blocker, her effect ends. Regaining control of Ty Lee, Chi Blocker won't cause the effect to resume.

@@ -1,0 +1,8 @@
+(card "Megantic Sliver"
+  (oracle-id "52e8ec03-23ed-43a0-bce2-ad0cd5c4d737")
+  (cost {5}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 3 3)
+  ; Sliver creatures you control get +3/+3.
+  (static (affect (permanents (and creature (subtype sliver) (controlled-by you))) (modify-pt 3 3))))

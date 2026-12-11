@@ -1,0 +1,8 @@
+(card "Lapse of Certainty"
+  (oracle-id "1b721ad3-d0f6-4eec-9bf0-f57ea9dfa392")
+  (cost {2}{W})
+  (types instant)
+  ; Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.
+  (spell
+    (target t (spells any))
+    (counter t :to library)))

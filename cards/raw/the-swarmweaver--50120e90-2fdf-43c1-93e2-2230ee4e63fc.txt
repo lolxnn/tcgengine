@@ -1,0 +1,10 @@
+name: The Swarmweaver
+oracle_id: 50120e90-2fdf-43c1-93e2-2230ee4e63fc
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Artifact Creature — Scarecrow
+power/toughness: 2/3
+oracle_text:
+  When The Swarmweaver enters, create two 1/1 black and green Insect creature tokens with flying.
+  Delirium — As long as there are four or more card types among cards in your graveyard, Insects and Spiders you control get +1/+1 and have deathtouch.
+keywords: Delirium

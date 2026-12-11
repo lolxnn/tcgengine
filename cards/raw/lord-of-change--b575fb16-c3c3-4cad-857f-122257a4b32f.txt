@@ -1,0 +1,10 @@
+name: Lord of Change
+oracle_id: b575fb16-c3c3-4cad-857f-122257a4b32f
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying, ward {3}
+  Architect of Deception — When this creature enters, draw three cards.
+keywords: Flying, Ward, Architect of Deception

@@ -690,7 +690,7 @@ They phase out (702.26a).
 
 `(play-free CARD [:as-spell PRED])`
 
-Play it now without paying its mana cost: cast it (601.2b), or play it if it is a land (305.1). `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.
+Play it now without paying its mana cost: as a land (305.1; on your turn with a land play left, 305.2), or cast (601.2b); of a card with several faces, you choose which, a land face too (701.18b, 712.9). Where the text says "cast", write `:as-spell any`: never as a land. `:as-spell`: only as a spell that matches the predicate (601.3e): each face it could be cast as is judged as the spell it would become ("a spell with mana value 3 or less", "if the resulting spell's mana value is less"); choose the card with the predicate `as-spell`. `as` binds the spell.
 
 ### `plot`
 
@@ -1166,7 +1166,7 @@ Whether the player is the monarch (726.1). Yields yes/no.
 
 `(it)`
 
-Atom: inside the modifications of an `affect`, the object being affected, one at a time. Yields an object. In an `affect` on players it is refused: nothing sets it to the player (611.3a).
+Atom: inside the modifications of an `affect`, the object being affected, one at a time. Yields an object. In an `affect` on players it is refused: nothing sets it to the player (611.3a). Elsewhere, inside the number of a `power`, `toughness` or `mana-value` comparison: the object being checked.
 
 ### `kicked`
 
@@ -1704,7 +1704,7 @@ Its mana cost is exactly MANA (202.1a), not only its mana value; what has no man
 
 `(mana-value OP N | even | odd)`
 
-An object whose mana value compares so to N (202.3); `even` or `odd`: whose mana value is even (zero is) or odd.
+An object whose mana value compares so to N (202.3), `it` as in `power`; `even` or `odd`: whose mana value is even (zero is) or odd.
 
 ### `modified`
 
@@ -1788,7 +1788,7 @@ Atom: a plotted card in exile (702.170a).
 
 `(power OP N)`
 
-An object whose power compares so to N (OP: `<` `<=` `=` `>=` `>`); never one without a power (208.1).
+An object whose power compares so to N (OP: `<` `<=` `=` `>=` `>`); never one without a power (208.1). In N, `it` is the object being checked, so "toughness greater than its power" is `(toughness > (power it))`; inside the modifications of an `affect`, `it` is the affected object there too (skulk).
 
 ### `prepared`
 
@@ -1890,7 +1890,7 @@ Atom: a token (111.1); `(not token)` is "nontoken".
 
 `(toughness OP N)`
 
-An object whose toughness compares so to N; never one without a toughness (208.1).
+An object whose toughness compares so to N, `it` as in `power`; never one without a toughness (208.1).
 
 ### `transformed`
 

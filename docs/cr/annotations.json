@@ -227,7 +227,7 @@
     {
       "rule": "106.6",
       "status": "implemented",
-      "reasoning": "A spending restriction (:only PRED) is kept on mana of a chosen color too (Wait::Color carries it, with the amount: 'add three mana of any one color'); castability reads the card as the spell it would become (the casting probe), so 'only to cast your commander' pays for the commander.",
+      "reasoning": "A spending restriction (:only PRED) is kept on mana of a chosen color too (Wait::Color carries it, with the amount: 'add three mana of any one color'); castability reads the card as the spell it would become (the casting probe), so 'only to cast your commander' pays for the commander. 'Only to activate abilities of artifacts' judges the ability's source as it last existed when the cost has already sacrificed it (601.2h: costs are paid in any order; batch 10). Scenario: engine-batch-10.sx.",
       "code": [
         "crates/tcg-kernel/src/cast/mana.rs",
         "crates/tcg-kernel/src/cast/mod.rs",
@@ -275,6 +275,19 @@
         "k7"
       ],
       "text_hash": "cdb89f84cf961cda"
+    },
+    {
+      "rule": "107.3a",
+      "status": "implemented",
+      "reasoning": "X is announced for any part of a cost that reads it: mana, life, energy, loyalty, counters, and (batch 10) the filter of objects to discard, sacrifice, exile or return ('a card with mana value X', cast/check.rs part_filter_reads_x). The X offered are those some object meets and a target allows (601.2b-c, 118.3). Cast for an alternative cost with X, X is that cost's (107.3b). Bound: a filter's X is looked for from 0 to 40 (MOST_FILTER_X). Scenarios: engine-batch-10.sx.",
+      "code": [
+        "crates/tcg-kernel/src/cast/check.rs",
+        "crates/tcg-kernel/src/cast/casting.rs"
+      ],
+      "tags": [
+        "costs"
+      ],
+      "text_hash": "2e66e817e2797d8d"
     },
     {
       "rule": "107.3b",
@@ -1037,7 +1050,7 @@
     {
       "rule": "122.1b",
       "status": "implemented",
-      "reasoning": "A keyword counter gives its keyword in layer 6 (613.1f), applied as layer 6 begins (counters' timestamps aren't kept: an earlier 'loses all abilities' removes it too, a recorded bound). The compiler refuses only decayed counters (decayed isn't implemented).",
+      "reasoning": "A keyword counter gives its keyword in layer 6 (613.1f), applied as layer 6 begins (counters' timestamps aren't kept: an earlier 'loses all abilities' removes it too, a recorded bound). Pitfall: a counter whose keyword has a static ability (decayed: can't block) needs the full layer pass even when nothing else does (counters_give_statics; batch 10).",
       "code": [
         "crates/tcg-kernel/src/chars.rs"
       ],
@@ -1106,7 +1119,7 @@
     {
       "rule": "122.6",
       "status": "implemented",
-      "reasoning": "Counters a permanent enters with (a PutCounters companion of its move onto the battlefield, from (move … :with-counters) or an enters-with replacement) are judged against the hypothetical projection with it on the battlefield (apply_events): 'can't have counters' rules on creatures you control apply (Melira, XMage PersistTest). Test audit_paths::entering_counters_respect_cant_have_counters.",
+      "reasoning": "Counters a permanent enters with (a PutCounters companion of its move onto the battlefield, from (move … :with-counters) or an enters-with replacement) are judged against the hypothetical projection with it on the battlefield (apply_events): 'can't have counters' rules on creatures you control apply (Melira, XMage PersistTest). Test audit_paths::entering_counters_respect_cant_have_counters. Counters put on an object anywhere else (suspend's time counters, in exile) are neither seen by 'whenever counters are put on a creature/permanent' triggers nor changed by 'if counters would be put on a permanent' replacements (batch 10: a suspended creature card triggered one and was doubled by another). Scenarios: engine-batch-10.sx.",
       "code": [
         "crates/tcg-kernel/src/replace.rs",
         "crates/tcg-kernel/src/triggers.rs",
@@ -5071,6 +5084,15 @@
       "text_hash": "1bde833aff92bbb8"
     },
     {
+      "rule": "702.147a",
+      "status": "implemented",
+      "reasoning": "Prelude keyword (static can't block, and an attack trigger that makes a delayed sacrifice at end of combat); decayed counters give it too (122.1b). Scenarios: engine-batch-10.sx.",
+      "code": [
+        "cards/prelude.card"
+      ],
+      "text_hash": "082a9908fc504396"
+    },
+    {
       "rule": "702.152a",
       "status": "implemented",
       "reasoning": "Prelude keyword blitz (a full cost): alternative cost from any zone, sacrifice by its caster if they control it, haste and the draw.",
@@ -5616,6 +5638,18 @@
       "text_hash": "a16f4e224910f647"
     },
     {
+      "rule": "707.10d",
+      "status": "implemented",
+      "reasoning": "could-target: the object must be a legal target for every instance of the word 'target' (so never for a spell with 'another target'). The spell is read as it last existed once it has left the stack (608.2h): countered in response, it is still copied. The copies' targets are set with (retarget COPY OBJ :all).",
+      "code": [
+        "crates/tcg-kernel/src/interp/eval.rs"
+      ],
+      "tags": [
+        "targets"
+      ],
+      "text_hash": "2d68da679bc429a6"
+    },
+    {
       "rule": "707.10g",
       "reasoning": "A spell copy keeps the original's transformed flag (a modal DFC cast back face up): the copy is created back face up. Before, it was always front face up.",
       "code": [
@@ -5879,6 +5913,15 @@
         "layouts"
       ],
       "text_hash": "610d396a2a639ca4"
+    },
+    {
+      "rule": "712.9",
+      "status": "implemented",
+      "reasoning": "Playing a card without paying its mana cost while something resolves offers every face it could be played as: land faces if a land play is left on your turn (305.2b), and the faces it could be cast as, by name (Reason::Options). 'You may cast' never offers a land (:as-spell any; lint cast-not-play).",
+      "code": [
+        "crates/tcg-kernel/src/interp/verbs.rs"
+      ],
+      "text_hash": "abd88a9d3c05ed63"
     },
     {
       "rule": "712.11",

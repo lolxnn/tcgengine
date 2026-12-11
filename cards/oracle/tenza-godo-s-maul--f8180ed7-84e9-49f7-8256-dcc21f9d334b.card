@@ -1,0 +1,14 @@
+(card "Tenza, Godo's Maul"
+  (oracle-id "f8180ed7-84e9-49f7-8256-dcc21f9d334b")
+  (cost {3})
+  (supertypes legendary)
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+1. As long as it's legendary, it gets an additional +2/+2. As long as it's red, it has trample.
+  (static (affect (enchanted) (modify-pt 1 1)))
+  (static :if (holds (enchanted) (supertype legendary)) (affect (enchanted) (modify-pt 2 2)))
+  (static :if (holds (enchanted) (color red)) (affect (enchanted) (add-ability (keyword trample))))
+  ; Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

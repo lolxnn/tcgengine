@@ -1,0 +1,7 @@
+name: Mass Manipulation
+oracle_id: 68e87559-7cae-4dcf-b7cd-a61f19bcd840
+layout: normal
+mana_cost: {X}{X}{U}{U}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Gain control of X target creatures and/or planeswalkers.

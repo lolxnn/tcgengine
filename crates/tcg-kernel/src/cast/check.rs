@@ -7,6 +7,23 @@ use super::*;
 /// (`fix_cost` leaves it, `cast_modes` fills it in for each half). Never in a compiled cost.
 const HALF_COST: CostPart = CostPart::Mana(tcg_ir::Expr::This);
 
+/// The X looked at for a filter that reads it ("a card with mana value X").
+pub(super) const MOST_FILTER_X: core::ops::RangeInclusive<u32> = 0..=40;
+
+/// 107.3a: whether a part that moves objects takes those matching the announced X ("discard a card
+/// with mana value X").
+pub(super) fn part_filter_reads_x(part: &CostPart) -> bool {
+    let (CostPart::Sacrifice { from, .. }
+    | CostPart::Discard { from, .. }
+    | CostPart::ExileFrom { from, .. }
+    | CostPart::ReturnToHand { from, .. }) = part
+    else {
+        return false;
+    };
+    // (As the IR prints: the expression `X`, a word of its own.)
+    alloc::format!("{from:?}").split(|c: char| !c.is_alphanumeric()).any(|w| w == "X")
+}
+
 /// 702.81a: what casting a card with retrace from a graveyard costs in addition: discarding a land card.
 fn retrace_cost() -> Cost {
     let lands = tcg_ir::Expr::Objects {
@@ -30,16 +47,24 @@ fn own_cost(cost: &mut Cost, own: &ManaCost) {
 impl Game {
     /// The card's spell program and its index, if it has one.
     pub(crate) fn spell_program(&self, id: ObjectId) -> Option<(u16, &Program)> {
-        let o = self.state.object(id)?;
+        self.spell_program_of(self.state.object(id)?, self.state.stack_data(id))
+    }
+
+    /// `spell_program`, of an object in hand (a spell as it last existed on the stack, 608.2h).
+    pub(crate) fn spell_program_of(
+        &self,
+        o: &crate::state::Object,
+        data: Option<&crate::state::StackData>,
+    ) -> Option<(u16, &Program)> {
         // 708.2a: a face-down spell has no text: it resolves as the permanent its
         // characteristics say (a 2/2 creature). 406.3a: a card exiled face down is turned face up
         // just before it is cast.
         if o.face_down && o.zone != Zone::Exile {
             return None;
         }
-        let card = self.face_card(id);
+        let card = self.face_of(o, data);
         // 702.96a: cast for a named alternative cost that changes its text, that text.
-        let via = self.state.stack_data(id).and_then(|d| d.via.as_deref());
+        let via = data.and_then(|d| d.via.as_deref());
         self.via_program(card, via).or_else(|| self.via_program(card, None))
     }
 
@@ -438,7 +463,31 @@ impl Game {
         let saved = self.x_probe.replace(Some((ctx.this, x)));
         let ok = self.targets_possible(ctx, &[], &slots);
         self.x_probe.set(saved);
-        ok
+        // An X no object of a cost's filter meets can't be paid (118.3).
+        let (parts, spell_or_ability) = self.frame_cost_parts(c);
+        let ctx = Ctx { this: c.from, ..ctx };
+        ok && self.filter_x_payable(ctx, &parts, x, spell_or_ability)
+    }
+
+    /// 601.2b, 602.2b: the parts other than mana of the cost being announced: an ability's activation
+    /// cost; a spell's additional cost and the alternative cost it's cast for; none for a trigger.
+    /// And whether it is the cost of a spell or ability (not of a special action, 116.1).
+    pub(super) fn frame_cost_parts(&self, c: &super::CastFrame) -> (Vec<CostPart>, bool) {
+        match (c.ability, &c.trigger) {
+            (_, Some(_)) => (Vec::new(), true),
+            (Some(i), None) => match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
+                Some(Ability::Activated { cost, opts, .. }) => (cost.parts.clone(), !opts.special),
+                _ => (Vec::new(), true),
+            },
+            (None, None) => {
+                let additional = match self.header(c.key) {
+                    Some(p) => p.header.additional_cost.clone(),
+                    None => self.card_additional_cost(c.key.card),
+                };
+                let alternative = c.mode.as_ref().and_then(|m| m.alt.clone());
+                (additional.into_iter().chain(alternative).flat_map(|a| a.parts).collect(), true)
+            }
+        }
     }
 
     pub(crate) fn mode_targets_possible(&self, c: &super::CastFrame, m: u32) -> bool {
@@ -1433,8 +1482,55 @@ impl Game {
             CostPart::RemoveFrom { from: set, n, one } if **n == tcg_ir::Expr::X => {
                 Some(self.removable_counters(Ctx { this: from, you: p, it: None }, &[], set, *one))
             }
+            // "Discard a card with mana value X": the greatest X some object meets (0 if none does).
+            CostPart::Sacrifice { .. }
+            | CostPart::Discard { .. }
+            | CostPart::ExileFrom { .. }
+            | CostPart::ReturnToHand { .. }
+                if part_filter_reads_x(part) =>
+            {
+                let ctx = Ctx { this: from, you: p, it: None };
+                Some(MOST_FILTER_X.rev().find(|&x| self.filter_x_payable(ctx, parts, x, spell_or_ability)).unwrap_or(0))
+            }
             _ => None,
         })
+    }
+
+    /// 107.3a, 601.2b: whether announcing `x` leaves enough objects for each part of the cost that
+    /// takes objects matching X ("exile a green card with mana value X from your hand").
+    pub(super) fn filter_x_payable(&self, ctx: Ctx, parts: &[CostPart], x: u32, spell_or_ability: bool) -> bool {
+        let saved = self.x_probe.replace(Some((ctx.this, x)));
+        let ok = parts.iter().filter(|p| part_filter_reads_x(p)).all(|part| {
+            let (CostPart::Sacrifice { from, count, .. }
+            | CostPart::Discard { from, count, .. }
+            | CostPart::ExileFrom { from, count, .. }
+            | CostPart::ReturnToHand { from, count, .. }) = part
+            else {
+                return true;
+            };
+            self.cost_candidates(ctx, &[], part, from, spell_or_ability).len() as u32 >= *count
+        });
+        self.x_probe.set(saved);
+        ok
+    }
+
+    /// The objects a part that moves objects could take now.
+    pub(super) fn cost_candidates(
+        &self,
+        ctx: Ctx,
+        env: &[Value],
+        part: &CostPart,
+        from: &tcg_ir::Expr,
+        spell_or_ability: bool,
+    ) -> Vec<ObjectId> {
+        let sacrifice = matches!(part, CostPart::Sacrifice { .. });
+        self.eval(ctx, env, from)
+            .objects()
+            .into_iter()
+            .filter(|&o| !(sacrifice && self.sac_forbidden(ctx.you, o, spell_or_ability)))
+            // 601.2a: the card being cast is on the stack when its costs are paid.
+            .filter(|&o| self.casting_probe.get() != Some(o))
+            .collect()
     }
 
     /// 602.2: non-mana activated abilities `p` may activate now, from the battlefield and from
@@ -1524,7 +1620,7 @@ impl Game {
                         let saved = self.x_probe.replace(Some((o, x)));
                         let ok = self.targets_possible(ctx, &env, &program.header.targets);
                         self.x_probe.set(saved);
-                        ok
+                        ok && self.filter_x_payable(ctx, &cost.parts, x, !opts.special)
                     });
                     if !some_x {
                         continue;

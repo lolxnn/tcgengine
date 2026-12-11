@@ -1,0 +1,13 @@
+(card "River Song's Diary"
+  (oracle-id "60a63eb4-b0f7-4930-9bf6-afd42261d4d0")
+  (cost {3})
+  (types artifact)
+  (subtypes book)
+  ; Imprint — Whenever a player casts an instant or sorcery spell from their hand, exile it instead of putting it into a graveyard as it resolves.
+  (triggered (casts s (or instant sorcery) :by (players) :from hand)
+    (effect :forever
+      (replace (moves h (is s) :from stack :to graveyard :resolves) (instead (exile-linked h)))))
+  ; At the beginning of your upkeep, if there are four or more cards exiled with this artifact, choose one of them at random. You may cast it without paying its mana cost.
+  (triggered (step-begins upkeep :of you) :if (>= (count (linked)) 4)
+    (choose-random c (linked))
+    (for-each k (objects exile (is c)) (may :by you (play-free k :as-spell any)))))

@@ -1,0 +1,15 @@
+(card "Gatecreeper Vine"
+  (oracle-id "0f539127-535f-4e0d-abaa-e884521098d2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes plant)
+  (pt 0 2)
+  ; Defender
+  (keyword defender)
+  ; When this creature enters, you may search your library for a basic land card or a Gate card, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (or (and land (supertype basic)) (subtype gate)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

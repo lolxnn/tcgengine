@@ -1,0 +1,10 @@
+(card "Adept Watershaper"
+  (oracle-id "602cce3e-7033-47d6-aec1-d755f234f270")
+  (cost {2}{W})
+  (types creature)
+  (subtypes merfolk cleric)
+  (pt 3 4)
+  ; Other tapped creatures you control have indestructible.
+  (static
+    (affect (permanents (and creature tapped other (controlled-by you)))
+      (add-ability (keyword indestructible)))))

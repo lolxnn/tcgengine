@@ -1,0 +1,19 @@
+(card "Faerie Bladecrafter"
+  (oracle-id "164b064e-de50-468a-b874-b054897a5be9")
+  (cost {2}{B})
+  (types creature)
+  (subtypes faerie rogue)
+  (pt 2 2)
+  ; Flying
+  (keyword flying)
+  ; Whenever one or more Faeries you control deal combat damage to a player, put a +1/+1 counter on this creature.
+  (triggered (one-or-more (dealt-damage :source (_ (and (subtype faerie) (controlled-by you)))
+        :to-player (_ (players))
+        :combat)
+      :each-player)
+    (put-counters this +1/+1 1))
+  ; When this creature dies, each opponent loses X life and you gain X life, where X is its power.
+  (triggered (dies _ (is this))
+    (let n (power this))
+    (together (for-each p (opponents) (lose-life p n)))
+    (gain-life you n)))

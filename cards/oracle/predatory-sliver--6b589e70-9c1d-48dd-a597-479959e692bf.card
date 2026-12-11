@@ -1,0 +1,8 @@
+(card "Predatory Sliver"
+  (oracle-id "6b589e70-9c1d-48dd-a597-479959e692bf")
+  (cost {1}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; Sliver creatures you control get +1/+1.
+  (static (affect (permanents (and creature (subtype sliver) (controlled-by you))) (modify-pt 1 1))))

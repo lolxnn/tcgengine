@@ -1,0 +1,16 @@
+(card "Ember Island Production"
+  (oracle-id "0b786547-67ed-49fa-9981-35c4c2175f62")
+  (cost {3}{U}{U})
+  (types sorcery)
+  ; Choose one —
+  ; • Create a token that's a copy of target creature you control, except it's not legendary and it's a 4/4 Hero in addition to its other types.
+  ; • Create a token that's a copy of target creature an opponent controls, except it's not legendary and it's a 2/2 Coward in addition to its other types.
+  (spell
+    (choose-one (mode
+        (target t (permanents (and creature (controlled-by you))))
+        (create-token-copy t
+          :except ((remove-supertypes legendary) (set-base-pt 4 4) (add-subtypes hero))))
+      (mode
+        (target t (permanents (and creature (controlled-by (opponents)))))
+        (create-token-copy t
+          :except ((remove-supertypes legendary) (set-base-pt 2 2) (add-subtypes coward)))))))

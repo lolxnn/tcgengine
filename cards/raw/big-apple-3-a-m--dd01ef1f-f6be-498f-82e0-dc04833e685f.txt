@@ -1,0 +1,9 @@
+name: Big Apple, 3 a.m.
+oracle_id: dd01ef1f-f6be-498f-82e0-dc04833e685f
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped. As it enters, choose a color.
+  {T}: Add one mana of the chosen color.
+  {5}, {T}: Create a 1/1 black Rat creature token for each opponent you have.

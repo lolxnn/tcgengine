@@ -1,0 +1,9 @@
+name: Edge of Autumn
+oracle_id: 42d86827-6459-42fc-86b6-6eb055604c36
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  If you control four or fewer lands, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Cycling—Sacrifice a land. (Sacrifice a land, Discard this card: Draw a card.)
+keywords: Cycling

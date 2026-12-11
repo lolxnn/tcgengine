@@ -1,0 +1,9 @@
+(card "Pillar of Origins"
+  (oracle-id "9e62f30d-3130-416e-b459-48b5f71f8be9")
+  (cost {2})
+  (types artifact)
+  ; As this artifact enters, choose a creature type.
+  (static (replace (enters _ (is this)) (as-enters (choose-creature-type t :by you) (remember t))))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :only (and spell creature (subtype-value (chosen))))))

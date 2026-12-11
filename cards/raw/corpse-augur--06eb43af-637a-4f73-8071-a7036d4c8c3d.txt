@@ -1,0 +1,8 @@
+name: Corpse Augur
+oracle_id: 06eb43af-637a-4f73-8071-a7036d4c8c3d
+layout: normal
+mana_cost: {3}{B}
+type_line: Creature — Zombie Wizard
+power/toughness: 4/2
+oracle_text:
+  When this creature dies, you draw X cards and you lose X life, where X is the number of creature cards in target player's graveyard.

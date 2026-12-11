@@ -1,0 +1,10 @@
+name: Oran-Rief Hydra
+oracle_id: 1b065a17-14a4-433f-a6c8-2c8212f505c7
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature. If that land is a Forest, put two +1/+1 counters on this creature instead.
+keywords: Trample, Landfall

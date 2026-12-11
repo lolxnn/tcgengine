@@ -1,0 +1,13 @@
+(card "Corpse Augur"
+  (oracle-id "06eb43af-637a-4f73-8071-a7036d4c8c3d")
+  (cost {3}{B})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 4 2)
+  ; When this creature dies, you draw X cards and you lose X life, where X is the number of creature cards in target player's graveyard.
+  ; (X is determined as the ability resolves: ruling.)
+  (triggered (dies _ (is this))
+    (target p (players))
+    (let n (count (cards-in p graveyard creature)))
+    (draw you n)
+    (lose-life you n)))

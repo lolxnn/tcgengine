@@ -1,0 +1,8 @@
+name: Naban, Dean of Iteration
+oracle_id: cffb9b7f-d52c-43e0-a4a6-b06dea83eb53
+layout: normal
+mana_cost: {1}{U}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/1
+oracle_text:
+  If a Wizard you control entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.

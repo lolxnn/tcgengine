@@ -1,0 +1,10 @@
+(card "Ominous Cemetery"
+  (oracle-id "d002391f-1dad-4966-ac36-56cc3ec015b2")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {5}, {T}, Exile this land: Target creature's owner shuffles it into their library.
+  (activated (cost {5} (tap) (exile-from _ (permanents (is this))))
+    (target t creature-permanent)
+    (move t :to library)
+    (shuffle (owner-of t))))

@@ -1,0 +1,10 @@
+name: Psychic Paper
+oracle_id: 110b601c-bf38-4985-8de6-fcb477f543a8
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  As this Equipment becomes attached to a creature, choose a creature card name and a creature type.
+  Equipped creature has ward {1}, it can't be blocked, and its name and creature type are the last chosen name and creature type.
+  Equip {2}
+keywords: Equip

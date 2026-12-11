@@ -1,0 +1,13 @@
+(card "Rockface Village"
+  (oracle-id "7e103748-3f76-42ce-a063-d0256b2dce2b")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {R}. Spend this mana only to cast a creature spell.
+  (activated (cost (tap)) (add-mana you {R} :only (and spell creature)))
+  ; {R}, {T}: Target Lizard, Mouse, Otter, or Raccoon you control gets +1/+0 and gains haste until end of turn. Activate only as a sorcery.
+  (activated (cost {R} (tap)) :sorcery
+    (target t
+      (permanents (and (or (subtype lizard) (subtype mouse) (subtype otter) (subtype raccoon))
+          (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword haste))))))

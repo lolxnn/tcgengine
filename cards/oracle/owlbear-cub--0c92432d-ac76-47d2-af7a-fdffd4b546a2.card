@@ -1,0 +1,17 @@
+(card "Owlbear Cub"
+  (oracle-id "0c92432d-ac76-47d2-af7a-fdffd4b546a2")
+  (cost {2}{G})
+  (types creature)
+  (subtypes bird bear)
+  (pt 3 3)
+  ; Mama's Coming — Whenever this creature attacks a player who controls eight or more lands, look at the top eight cards of your library. You may put a creature card from among them onto the battlefield tapped and attacking that player. Put the rest on the bottom of your library in a random order.
+  (triggered (attacks _ (is this)
+      :defender (p (players))
+      :when (>= (count (permanents (and land (controlled-by p)))) 8))
+    (let top (top-of-library you 8))
+    (look-at you top)
+    (choose c (objects library (and (is top) creature)) :by you :up-to 1)
+    (move c :to battlefield :tapped :attacks p)
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

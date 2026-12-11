@@ -1,0 +1,18 @@
+(card "Kynaios and Tiro of Meletis"
+  (oracle-id "53ee4254-fef7-49ec-aafc-0320987764e6")
+  (cost {R}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 8)
+  ; At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.
+  (triggered (step-begins end :of you)
+    (draw you 1)
+    (as ms
+      (together
+        (for-each p (players-from you)
+          (choose c (cards-in p hand land) :by p :up-to 1 :hidden)
+          (move c :to battlefield :under p))))
+    (together
+      (for-each o (opponents)
+        (if (not (exists (objects battlefield (and (is ms) (owned-by o))))) (draw o 1))))))

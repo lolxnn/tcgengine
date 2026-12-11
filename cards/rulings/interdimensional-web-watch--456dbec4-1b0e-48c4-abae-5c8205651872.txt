@@ -1,0 +1,6 @@
+name: Interdimensional Web Watch
+oracle_id: 456dbec4-1b0e-48c4-abae-5c8205651872
+source: Scryfall rulings API
+
+- 2025-09-19 (wotc): Mana from Interdimensional Web Watch's last ability may be spent on any spells cast from exile, not just spells cast from exile via its first ability.
+- 2025-09-19 (wotc): You must follow all normal timing rules when playing a land or casting a spell this way.

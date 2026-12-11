@@ -1,0 +1,15 @@
+name: Revival // Revenge
+oracle_id: 836ecd67-6487-4f3d-9e08-013746be829a
+layout: split
+faces: 2
+face 1: Revival
+  mana_cost: {W/B}{W/B}
+  type_line: Sorcery
+  oracle_text:
+    Return target creature card with mana value 3 or less from your graveyard to the battlefield.
+face 2: Revenge
+  mana_cost: {4}{W}{B}
+  type_line: Sorcery
+  oracle_text:
+    Double your life total. Target opponent loses half their life, rounded up.
+keywords: Double

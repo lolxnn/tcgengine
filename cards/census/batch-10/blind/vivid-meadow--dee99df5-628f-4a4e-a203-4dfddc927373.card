@@ -1,0 +1,9 @@
+(card "Vivid Meadow"
+  (oracle-id "dee99df5-628f-4a4e-a203-4dfddc927373")
+  (types land)
+  ; This land enters tapped with two charge counters on it.
+  (static (replace (enters _ (is this)) (modify tapped (with-counters charge 2))))
+  ; {T}: Add {W}.
+  (activated (cost (tap)) (add-mana you {W}))
+  ; {T}, Remove a charge counter from this land: Add one mana of any color.
+  (activated (cost (tap) (remove-counters charge 1)) (add-mana you (one-of W U B R G))))

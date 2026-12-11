@@ -1,0 +1,9 @@
+name: Jiang Yanggu, Wildcrafter
+oracle_id: 04f2c320-dfcc-440a-9e24-3c2083d74e7c
+layout: normal
+mana_cost: {2}{G}
+type_line: Legendary Planeswalker — Yanggu
+loyalty: 3
+oracle_text:
+  Each creature you control with a +1/+1 counter on it has "{T}: Add one mana of any color."
+  −1: Put a +1/+1 counter on target creature.

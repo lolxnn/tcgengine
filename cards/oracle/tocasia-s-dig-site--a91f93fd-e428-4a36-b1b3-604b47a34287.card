@@ -1,0 +1,7 @@
+(card "Tocasia's Dig Site"
+  (oracle-id "a91f93fd-e428-4a36-b1b3-604b47a34287")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}: Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+  (activated (cost {3} (tap)) (surveil you 1)))

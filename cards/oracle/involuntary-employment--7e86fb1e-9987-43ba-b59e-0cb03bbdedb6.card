@@ -1,0 +1,11 @@
+(card "Involuntary Employment"
+  (oracle-id "7e86fb1e-9987-43ba-b59e-0cb03bbdedb6")
+  (cost {3}{R})
+  (types sorcery)
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (control you)))
+    (untap t)
+    (effect :end-of-turn (affect t (add-ability (keyword haste))))
+    (create-treasures 1)))

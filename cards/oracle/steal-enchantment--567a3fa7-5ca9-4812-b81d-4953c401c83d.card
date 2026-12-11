@@ -1,0 +1,9 @@
+(card "Steal Enchantment"
+  (oracle-id "567a3fa7-5ca9-4812-b81d-4953c401c83d")
+  (cost {U}{U})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant enchantment
+  (enchant enchantment)
+  ; You control enchanted enchantment.
+  (static (affect (enchanted) (control you))))

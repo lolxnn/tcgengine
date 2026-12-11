@@ -15,5 +15,4 @@
     (as e (exile t))
     (for-each c e
       (effect :end-of-turn (affect c (may-cast :from exile) (spend-mana-as any-type))
-        (replace (moves _ (and (is (new-object c)) (controlled-by you)) :from stack :to graveyard)
-          (modify (to exile)))))))
+        (replace (moves _ (is (new-object c)) :from stack :to graveyard) (modify (to exile)))))))

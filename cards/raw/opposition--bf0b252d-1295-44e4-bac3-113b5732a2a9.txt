@@ -1,0 +1,7 @@
+name: Opposition
+oracle_id: bf0b252d-1295-44e4-bac3-113b5732a2a9
+layout: normal
+mana_cost: {2}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Tap an untapped creature you control: Tap target artifact, creature, or land.

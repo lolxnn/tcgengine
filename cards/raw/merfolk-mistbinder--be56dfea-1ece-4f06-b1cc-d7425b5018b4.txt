@@ -1,0 +1,8 @@
+name: Merfolk Mistbinder
+oracle_id: be56dfea-1ece-4f06-b1cc-d7425b5018b4
+layout: normal
+mana_cost: {G}{U}
+type_line: Creature — Merfolk Shaman
+power/toughness: 2/2
+oracle_text:
+  Other Merfolk you control get +1/+1.

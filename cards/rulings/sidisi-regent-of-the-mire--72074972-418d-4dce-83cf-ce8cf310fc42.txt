@@ -1,0 +1,5 @@
+name: Sidisi, Regent of the Mire
+oracle_id: 72074972-418d-4dce-83cf-ce8cf310fc42
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If a creature on the battlefield or a creature card in a graveyard has {X} in its mana cost, X is 0 for the purpose of determining its mana value.

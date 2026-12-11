@@ -1,0 +1,11 @@
+name: Cormela, Glamour Thief
+oracle_id: 3cd9bac9-0abc-43d8-9f84-94f965f7a2e0
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Vampire Rogue
+power/toughness: 2/4
+oracle_text:
+  Haste
+  {1}, {T}: Add {U}{B}{R}. Spend this mana only to cast instant and/or sorcery spells.
+  When Cormela dies, return up to one target instant or sorcery card from your graveyard to your hand.
+keywords: Haste

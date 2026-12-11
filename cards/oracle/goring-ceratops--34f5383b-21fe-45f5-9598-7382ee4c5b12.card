@@ -1,0 +1,13 @@
+(card "Goring Ceratops"
+  (oracle-id "34f5383b-21fe-45f5-9598-7382ee4c5b12")
+  (cost {5}{W}{W})
+  (types creature)
+  (subtypes dinosaur)
+  (pt 3 3)
+  ; Double strike
+  (keyword double-strike)
+  ; Whenever this creature attacks, other creatures you control gain double strike until end of turn.
+  (triggered (attacks _ (is this))
+    (effect :end-of-turn
+      (affect (permanents (and creature other (controlled-by you)))
+        (add-ability (keyword double-strike))))))

@@ -1,0 +1,10 @@
+name: Restless Vinestalk
+oracle_id: 0935faa2-fb90-48db-8a92-906ba0f374c7
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {G} or {U}.
+  {3}{G}{U}: Until end of turn, this land becomes a 5/5 green and blue Plant creature with trample. It's still a land.
+  Whenever this land attacks, up to one other target creature has base power and toughness 3/3 until end of turn.

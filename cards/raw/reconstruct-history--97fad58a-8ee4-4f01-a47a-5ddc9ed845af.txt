@@ -1,0 +1,8 @@
+name: Reconstruct History
+oracle_id: 97fad58a-8ee4-4f01-a47a-5ddc9ed845af
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Sorcery
+oracle_text:
+  Return up to one target artifact card, up to one target enchantment card, up to one target instant card, up to one target sorcery card, and up to one target planeswalker card from your graveyard to your hand.
+  Exile Reconstruct History.

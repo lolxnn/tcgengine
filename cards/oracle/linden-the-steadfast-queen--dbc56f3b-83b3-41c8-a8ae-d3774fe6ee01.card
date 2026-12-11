@@ -1,0 +1,11 @@
+(card "Linden, the Steadfast Queen"
+  (oracle-id "dbc56f3b-83b3-41c8-a8ae-d3774fe6ee01")
+  (cost {W}{W}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 3 3)
+  ; Vigilance (Attacking doesn't cause this creature to tap.)
+  (keyword vigilance)
+  ; Whenever a white creature you control attacks, you gain 1 life.
+  (triggered (attacks _ (and creature (color white) (controlled-by you))) (gain-life you 1)))

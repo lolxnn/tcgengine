@@ -1,0 +1,9 @@
+name: Spectacular Tactics
+oracle_id: 15948fdf-3f9e-4eed-b85b-c5a554ff0571
+layout: normal
+mana_cost: {1}{W}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn.
+  • Destroy target creature with power 4 or greater.

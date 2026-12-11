@@ -1,0 +1,26 @@
+(card "Vihaan, Goldwaker"
+  (oracle-id "0613a0d8-f6bc-41ca-8070-b2506f756fc8")
+  (cost {R}{W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dwarf warlock)
+  (pt 3 3)
+  ; Other outlaws you control have vigilance and haste. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)
+  (static
+    (affect (permanents (and (or (subtype assassin)
+            (subtype mercenary)
+            (subtype pirate)
+            (subtype rogue)
+            (subtype warlock))
+          other
+          (controlled-by you)))
+      (add-ability (keyword vigilance))
+      (add-ability (keyword haste))))
+  ; At the beginning of combat on your turn, you may have Treasures you control become 3/3 Construct Assassin artifact creatures in addition to their other types until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (may :by you
+      (effect :end-of-turn
+        (affect (permanents (and (subtype treasure) (controlled-by you)))
+          (add-types artifact creature)
+          (add-subtypes construct assassin)
+          (set-base-pt 3 3))))))

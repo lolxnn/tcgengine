@@ -1,0 +1,13 @@
+(card "Red Death, Shipwrecker"
+  (oracle-id "0d40b2c3-9f39-45c6-8b25-12353f300613")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes crab mutant)
+  (pt 1 3)
+  ; Alluring Eyes — {T}: Goad target creature an opponent controls. That player draws a card. You add {R}. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.)
+  (activated (cost (tap))
+    (target t (permanents (and creature (controlled-by (opponents)))))
+    (goad t)
+    (draw (controller-of t) 1)
+    (add-mana you {R})))

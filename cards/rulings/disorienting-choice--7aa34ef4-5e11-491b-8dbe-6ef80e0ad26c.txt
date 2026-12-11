@@ -1,0 +1,5 @@
+name: Disorienting Choice
+oracle_id: 7aa34ef4-5e11-491b-8dbe-6ef80e0ad26c
+source: Scryfall rulings API
+
+- 2024-09-20 (wotc): When Disorienting Choice resolves, the next opponent in turn order that controls a permanent chosen with Disorienting Choice decides whether or not to exile that permanent. Then each other opponent in turn order does the same. Then all appropriate permanents are exiled simultaneously. Opponents will know what choices opponents earlier in the turn order made.

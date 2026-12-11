@@ -1,0 +1,5 @@
+name: Thorn Mammoth
+oracle_id: d7337b13-5459-434a-aa56-e1547b875594
+source: Scryfall rulings API
+
+- 2019-10-04 (wotc): If the target creature is an illegal target when Thorn Mammoth's last ability tries to resolve, the ability doesn't resolve. If Thorn Mammoth is no longer on the battlefield, the target creature won't deal or be dealt damage.

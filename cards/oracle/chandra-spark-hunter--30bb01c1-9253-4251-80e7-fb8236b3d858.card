@@ -1,0 +1,28 @@
+(card "Chandra, Spark Hunter"
+  (oracle-id "30bb01c1-9253-4251-80e7-fb8236b3d858")
+  (cost {3}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes chandra)
+  (loyalty 4)
+  ; At the beginning of combat on your turn, choose up to one target Vehicle you control. Until end of turn, it becomes an artifact creature and gains haste.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and (subtype vehicle) (controlled-by you))) :up-to 1)
+    (effect :end-of-turn (affect t (add-types artifact creature) (add-ability (keyword haste)))))
+  ; +2: You may sacrifice an artifact or discard a card. If you do, draw a card.
+  (loyalty-ability +2
+    (as a (pay (cost (discard _ (cards-in you hand))) :by you :optional))
+    (if a
+      (draw you 1)
+      :else (as b
+        (pay (cost (sacrifice _ (permanents (and artifact (controlled-by you))))) :by you :optional))
+      (if b (draw you 1))))
+  ; 0: Create a 3/2 colorless Vehicle artifact token with crew 1.
+  (loyalty-ability 0
+    (create-tokens 1 (token "Vehicle" (types artifact) (subtypes vehicle) (pt 3 2) (keyword crew 1))))
+  ; −7: You get an emblem with "Whenever an artifact you control enters, this emblem deals 3 damage to any target."
+  (loyalty-ability -7
+    (create-emblem (emblem "Chandra Emblem"
+        (triggered (enters _ (and artifact (controlled-by you)))
+          (target t any-target)
+          (damage this 3 t))))))

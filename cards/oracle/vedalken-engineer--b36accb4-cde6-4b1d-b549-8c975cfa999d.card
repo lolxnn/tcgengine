@@ -1,0 +1,9 @@
+(card "Vedalken Engineer"
+  (oracle-id "b36accb4-cde6-4b1d-b549-8c975cfa999d")
+  (cost {1}{U})
+  (types creature)
+  (subtypes vedalken artificer)
+  (pt 1 1)
+  ; {T}: Add two mana of any one color. Spend this mana only to cast artifact spells or activate abilities of artifacts.
+  (activated (cost (tap))
+    (add-mana you (one-of W U B R G) :times 2 :only (and artifact (or spell (in-zone battlefield))))))

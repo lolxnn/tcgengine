@@ -1,0 +1,12 @@
+(card "Frog Butler"
+  (oracle-id "5b865275-4114-44d0-9832-ae5d3b4efba4")
+  (cost {1}{G})
+  (types creature)
+  (subtypes frog spirit)
+  (pt 1 1)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {2}: This creature gains reach until end of turn.
+  (activated (cost {2}) (effect :end-of-turn (affect this (add-ability (keyword reach))))))

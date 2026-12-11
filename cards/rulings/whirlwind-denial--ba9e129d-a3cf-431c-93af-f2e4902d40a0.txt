@@ -1,0 +1,6 @@
+name: Whirlwind Denial
+oracle_id: ba9e129d-a3cf-431c-93af-f2e4902d40a0
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Among abilities, only activated and triggered abilities use the stack. Activated abilities are written in the form "[Cost]: [Effect]." Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]." Some keyword abilities are activated abilities and will have colons in their reminder texts, and some keyword abilities are triggered abilities and will have "when," "whenever," or "at" in their reminder texts.
+- 2020-01-24 (wotc): As Whirlwind Denial resolves, first the opponent whose turn it is (or, if it's your turn, the next opponent in turn order) chooses which spells and/or abilities to pay for, then pays that amount. Then each other opponent in turn order does the same. Then all spells and abilities that weren't paid for are countered at the same time.

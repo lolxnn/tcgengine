@@ -1,0 +1,24 @@
+(card "Balamb Garden, SeeD Academy"
+  (oracle-id "8b84fec5-617c-4088-8250-2ba1f1f9479a")
+  (types land)
+  (subtypes town)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G U)))
+  ; {5}{G}{U}, {T}: Transform this land. This ability costs {1} less to activate for each other Town you control.
+  (activated (cost {G}{U}
+      (mana-x (- 5 (count (permanents (and (subtype town) other (controlled-by you))))))
+      (tap))
+    (transform this))
+  (back-face "Balamb Garden, Airborne"
+    (supertypes legendary)
+    (types artifact)
+    (subtypes vehicle)
+    (pt 5 4)
+    ; Flying
+    (keyword flying)
+    ; Whenever Balamb Garden attacks, draw a card.
+    (triggered (attacks _ (is this)) (draw you 1))
+    ; Crew 1
+    (keyword crew 1)))

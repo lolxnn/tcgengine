@@ -1,0 +1,5 @@
+name: Magmatic Insight
+oracle_id: 6a9031b6-3f4d-4a36-90e1-ac77b8518cee
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): You must discard exactly one land card to cast Magmatic Insight. You can't cast it without discarding a land card, and you can't discard additional cards.

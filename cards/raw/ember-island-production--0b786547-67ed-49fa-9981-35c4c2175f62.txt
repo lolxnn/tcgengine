@@ -1,0 +1,9 @@
+name: Ember Island Production
+oracle_id: 0b786547-67ed-49fa-9981-35c4c2175f62
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Create a token that's a copy of target creature you control, except it's not legendary and it's a 4/4 Hero in addition to its other types.
+  • Create a token that's a copy of target creature an opponent controls, except it's not legendary and it's a 2/2 Coward in addition to its other types.

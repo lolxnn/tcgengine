@@ -1,0 +1,10 @@
+name: Liliana's Standard Bearer
+oracle_id: 7b600c0e-5ad2-48a2-a147-346ca78c8629
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Knight
+power/toughness: 3/1
+oracle_text:
+  Flash
+  When this creature enters, draw X cards, where X is the number of creatures that died under your control this turn.
+keywords: Flash

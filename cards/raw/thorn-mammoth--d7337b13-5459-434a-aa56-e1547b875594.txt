@@ -1,0 +1,10 @@
+name: Thorn Mammoth
+oracle_id: d7337b13-5459-434a-aa56-e1547b875594
+layout: normal
+mana_cost: {5}{G}{G}
+type_line: Creature — Elephant
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.
+keywords: Trample, Fight

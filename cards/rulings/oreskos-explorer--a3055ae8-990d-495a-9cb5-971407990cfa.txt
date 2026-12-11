@@ -1,0 +1,6 @@
+name: Oreskos Explorer
+oracle_id: a3055ae8-990d-495a-9cb5-971407990cfa
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): If no player controls more lands than you do, you'll still search and shuffle your library, although you can't find any cards.
+- 2015-11-04 (wotc): The value of X is determined as Oreskos Explorer's triggered ability resolves.

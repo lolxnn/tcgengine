@@ -1,0 +1,9 @@
+(card "Witherbloom Campus"
+  (oracle-id "6cd58a88-6434-4c55-bf93-a739b5ed9bc1")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {B} or {G}.
+  (activated (cost (tap)) (add-mana you (one-of B G)))
+  ; {4}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (activated (cost {4} (tap)) (scry you 1)))

@@ -1,0 +1,11 @@
+(card "Sanctum of Tranquil Light"
+  (oracle-id "1818b0b1-0104-4673-9be8-acfc773ef87d")
+  (cost {W})
+  (supertypes legendary)
+  (types enchantment)
+  (subtypes shrine)
+  ; {5}{W}: Tap target creature. This ability costs {1} less to activate for each Shrine you control.
+  (activated (cost {W}
+      (mana-x (- 5 (count (permanents (and (subtype shrine) (controlled-by you)))))))
+    (target t creature-permanent)
+    (tap t)))

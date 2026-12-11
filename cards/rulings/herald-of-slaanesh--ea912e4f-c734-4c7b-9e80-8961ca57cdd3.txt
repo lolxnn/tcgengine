@@ -1,0 +1,5 @@
+name: Herald of Slaanesh
+oracle_id: ea912e4f-c734-4c7b-9e80-8961ca57cdd3
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Herald of Slaanesh's first ability only reduces the generic mana component of costs. It cannot reduce the cost of colored mana components.

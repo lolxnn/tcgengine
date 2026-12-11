@@ -1,0 +1,15 @@
+(card "Memory Deluge"
+  (oracle-id "e6fd55f2-7e26-469c-a44a-ea2eb90e19a9")
+  (cost {2}{U}{U})
+  (types instant)
+  ; Look at the top X cards of your library, where X is the amount of mana spent to cast this spell. Put two of them into your hand and the rest on the bottom of your library in a random order.
+  (spell
+    (let top (top-of-library you (mana-spent this)))
+    (look-at you top)
+    (choose kept top :by you :count 2 :hidden)
+    (move kept :to hand)
+    (let rest (objects library (and (is top) (not (is kept)))))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom))
+  ; Flashback {5}{U}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {5}{U}{U}))

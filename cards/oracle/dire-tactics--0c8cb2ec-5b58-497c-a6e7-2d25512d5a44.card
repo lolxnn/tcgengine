@@ -1,0 +1,10 @@
+(card "Dire Tactics"
+  (oracle-id "0c8cb2ec-5b58-497c-a6e7-2d25512d5a44")
+  (cost {W}{B})
+  (types instant)
+  ; Exile target creature. If you don't control a Human, you lose life equal to that creature's toughness.
+  (spell
+    (target t creature-permanent)
+    (exile t)
+    (if (= (count (permanents (and (subtype human) (controlled-by you)))) 0)
+      (lose-life you (toughness t)))))

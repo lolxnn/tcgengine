@@ -1,0 +1,8 @@
+name: Abhorrent Overlord
+oracle_id: 13f63240-a6bb-4333-a3dd-818725c6fb73
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): Hybrid mana symbols, monocolored hybrid mana symbols, and Phyrexian mana symbols do count toward your devotion to their color(s).
+- 2013-09-15 (wotc): If an activated ability or triggered ability has an effect that depends on your devotion to a color, you count the number of mana symbols of that color among the mana costs of permanents you control as the ability resolves. The permanent with that ability will be counted if it's still on the battlefield at that time.
+- 2013-09-15 (wotc): Mana symbols in the text boxes of permanents you control don't count toward your devotion to any color.
+- 2013-09-15 (wotc): Numeric mana symbols ({0}, {1}, and so on) in mana costs of permanents you control don't count toward your devotion to any color.

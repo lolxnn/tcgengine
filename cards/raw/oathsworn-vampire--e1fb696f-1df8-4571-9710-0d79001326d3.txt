@@ -1,0 +1,9 @@
+name: Oathsworn Vampire
+oracle_id: e1fb696f-1df8-4571-9710-0d79001326d3
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Vampire Knight
+power/toughness: 2/2
+oracle_text:
+  This creature enters tapped.
+  You may cast this card from your graveyard if you gained life this turn.

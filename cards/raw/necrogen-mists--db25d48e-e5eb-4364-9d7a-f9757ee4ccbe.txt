@@ -1,0 +1,7 @@
+name: Necrogen Mists
+oracle_id: db25d48e-e5eb-4364-9d7a-f9757ee4ccbe
+layout: normal
+mana_cost: {2}{B}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each player's upkeep, that player discards a card.

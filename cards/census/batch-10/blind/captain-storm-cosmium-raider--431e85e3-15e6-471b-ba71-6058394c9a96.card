@@ -1,0 +1,11 @@
+(card "Captain Storm, Cosmium Raider"
+  (oracle-id "431e85e3-15e6-471b-ba71-6058394c9a96")
+  (cost {U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human pirate)
+  (pt 2 2)
+  ; Whenever an artifact you control enters, put a +1/+1 counter on target Pirate you control.
+  (triggered (enters _ (and artifact (controlled-by you)))
+    (target t (permanents (and (subtype pirate) (controlled-by you))))
+    (put-counters t +1/+1 1)))

@@ -1,0 +1,6 @@
+name: Rumbleweed
+oracle_id: 9cfc01a7-e291-4388-bd09-94846d72e291
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Rumbleweed’s first ability doesn’t change its mana value, which is always 11.
+- 2024-04-12 (wotc): Rumbleweed’s last ability affects only creatures you control at the time it resolves. Creatures you begin to control later in the turn and noncreature permanents that become creatures later in the turn won’t get +3/+3 or gain trample.

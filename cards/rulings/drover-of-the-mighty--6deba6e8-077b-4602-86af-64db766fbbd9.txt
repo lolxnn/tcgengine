@@ -1,0 +1,5 @@
+name: Drover of the Mighty
+oracle_id: 6deba6e8-077b-4602-86af-64db766fbbd9
+source: Scryfall rulings API
+
+- 2017-09-29 (wotc): Because damage remains marked on a creature until it's removed as the turn ends, the damage Drover of the Mighty takes during combat may become lethal if you no longer control a Dinosaur later in the turn.

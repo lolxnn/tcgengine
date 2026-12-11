@@ -1,0 +1,17 @@
+(card "Forerunner of the Legion"
+  (oracle-id "439537ca-53c1-47cb-9174-5872c3c46288")
+  (cost {2}{W})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 2 2)
+  ; When this creature enters, you may search your library for a Vampire card, reveal it, then shuffle and put that card on top.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (subtype vampire) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top)))
+  ; Whenever another Vampire you control enters, target creature gets +1/+1 until end of turn.
+  (triggered (enters _ (and (subtype vampire) other (controlled-by you)))
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

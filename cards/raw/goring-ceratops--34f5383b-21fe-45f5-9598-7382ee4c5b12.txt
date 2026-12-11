@@ -1,0 +1,10 @@
+name: Goring Ceratops
+oracle_id: 34f5383b-21fe-45f5-9598-7382ee4c5b12
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Creature — Dinosaur
+power/toughness: 3/3
+oracle_text:
+  Double strike
+  Whenever this creature attacks, other creatures you control gain double strike until end of turn.
+keywords: Double strike

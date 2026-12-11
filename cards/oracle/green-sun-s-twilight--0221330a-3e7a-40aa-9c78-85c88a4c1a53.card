@@ -1,0 +1,25 @@
+(card "Green Sun's Twilight"
+  (oracle-id "0221330a-3e7a-40aa-9c78-85c88a4c1a53")
+  (cost {X}{G})
+  (types sorcery)
+  ; Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.
+  (spell
+    (let top (top-of-library you (+ x 1)))
+    (reveal top)
+    ; "And/or", with no "you may": one or both, never neither if there is one to choose.
+    (let lands (objects library (and (is top) land)))
+    (choose cr1 (when (not (exists lands)) (objects library (and (is top) creature))) :by you)
+    (choose cr2 (when (exists lands) (objects library (and (is top) creature))) :by you :up-to 1)
+    (let cr (objects library (or (is cr1) (is cr2))))
+    (choose ld1 (when (not (exists cr)) lands) :by you)
+    (choose ld2 (when (exists cr) (objects library (and (is top) land (not (is cr)))))
+      :by you :up-to 1)
+    (let ld (objects library (or (is ld1) (is ld2))))
+    (if (>= x 5)
+      (choose-number k :by you
+        :options ("put the chosen cards onto the battlefield" "put the chosen cards into your hand"))
+      (if (= k 0) (move (union cr ld) :to battlefield) :else (move (union cr ld) :to hand))
+      :else (move (union cr ld) :to hand))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

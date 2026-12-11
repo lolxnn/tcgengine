@@ -1,0 +1,10 @@
+name: Scalelord Reckoner
+oracle_id: 9da65d66-71f0-4e17-a1f9-6da6cd1cfa8a
+layout: normal
+mana_cost: {3}{W}{W}
+type_line: Creature — Dragon
+power/toughness: 4/4
+oracle_text:
+  Flying
+  Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.
+keywords: Flying

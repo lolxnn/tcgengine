@@ -1,0 +1,18 @@
+(card "Kasmina, Enigmatic Mentor"
+  (oracle-id "df561b38-fe2a-4db9-a9d4-ec25b1c7572a")
+  (cost {3}{U})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kasmina)
+  (loyalty 5)
+  ; Spells your opponents cast that target a creature or planeswalker you control cost {2} more to cast.
+  (static
+    (cost-increase (and spell (controlled-by (opponents))
+        (targets (and (or creature planeswalker) (in-zone battlefield) (controlled-by you))))
+      2))
+  ; −2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card.
+  (loyalty-ability -2
+    (create-tokens 1 (token "Wizard" (types creature) (subtypes wizard) (colors blue) (pt 2 2)))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d)))

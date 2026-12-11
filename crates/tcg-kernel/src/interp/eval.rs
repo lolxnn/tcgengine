@@ -984,6 +984,9 @@ impl Game {
     ) -> bool {
         let Some(c) = cv(id) else { return false };
         let ev = |x: &Expr| self.eval_in(cv, ctx, env, x);
+        // A comparison's number: `it` is the object checked, unless an `affect` has set it ("toughness greater than
+        // its power"; the compiler reads it by the same rule).
+        let of_it = |x: &Expr| self.eval_in(cv, Ctx { it: ctx.it.or(Some(id)), ..ctx }, env, x).int();
         // 608.2h: an object that left, as it last existed.
         let last = |x: ObjectId| cv(x).or_else(|| self.state.lki(x).map(|l| l.chars.clone()));
         match p {
@@ -1124,9 +1127,9 @@ impl Game {
                 // 201.2a: at least one name in common.
                 last(o).is_some_and(|x| names_of(&x.name).any(|a| names_of(&c.name).any(|b| a == b)))
             }),
-            Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
-            Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), ev(x).int())),
-            Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), ev(x).int()),
+            Pred::Power(op, x) => c.power.is_some_and(|v| cmp(*op, i64::from(v), of_it(x))),
+            Pred::Toughness(op, x) => c.toughness.is_some_and(|v| cmp(*op, i64::from(v), of_it(x))),
+            Pred::ManaValue(op, x) => cmp(*op, i64::from(c.mana_value), of_it(x)),
             Pred::Has(k) => c.has(k),
             Pred::Color(i) => c.colors & (1 << i) != 0,
             Pred::ManaCostIs(m) => c.mana_cost == Some(**m),
@@ -1170,13 +1173,25 @@ impl Game {
                 .into_iter()
                 .any(|f| self.judged_as(ctx.you, id, f, || self.matches(ctx, env, id, q))),
             Pred::CouldTarget(s) => ev(s).objects().first().is_some_and(|&spell| {
-                let Some(o) = self.state.object(spell).filter(|o| o.zone == Zone::Stack) else { return false };
-                let data = self.state.stack_data(spell).cloned().unwrap_or_default();
-                let sctx = Ctx { this: spell, you: o.controller, it: None };
-                self.spell_targets(spell).iter().any(|t| {
-                    target_candidates(self, sctx, &data.env, &t.from)
-                        .contains(&crate::protocol::TargetChoice::Object(id))
-                })
+                // 608.2h: a spell that has left the stack can still be copied, as it last existed there.
+                let you = match self.state.object(spell) {
+                    Some(o) if o.zone == Zone::Stack => o.controller,
+                    Some(_) => return false,
+                    None => match self.state.lki(spell) {
+                        Some(l) if l.spell.is_some() => l.controller,
+                        _ => return false,
+                    },
+                };
+                let data = self.stack_data_or_lki(spell).cloned().unwrap_or_default();
+                let sctx = Ctx { this: spell, you, it: None };
+                // 707.10d: legal for each instance of the word "target" (so never for "another target").
+                let slots = self.spell_targets(spell);
+                !slots.is_empty()
+                    && slots.iter().all(|t| {
+                        t.other_than.is_empty()
+                            && target_candidates(self, sctx, &data.env, &t.from)
+                                .contains(&crate::protocol::TargetChoice::Object(id))
+                    })
             }),
             // 601.2c, 601.2f: a card not yet cast, priced for the best targets it could have.
             Pred::Targets(q) if self.target_probe.get() && self.casting_probe.get() == Some(id) => {

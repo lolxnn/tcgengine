@@ -1,0 +1,15 @@
+(card "Nightpack Ambusher"
+  (oracle-id "4d67357c-5939-45c8-a656-aaf76728a5a6")
+  (cost {2}{G}{G})
+  (types creature)
+  (subtypes wolf)
+  (pt 4 4)
+  ; Flash
+  (keyword flash)
+  ; Other Wolves and Werewolves you control get +1/+1.
+  (static
+    (affect (permanents (and (or (subtype wolf) (subtype werewolf)) other (controlled-by you)))
+      (modify-pt 1 1)))
+  ; At the beginning of your end step, if you didn't cast a spell this turn, create a 2/2 green Wolf creature token.
+  (triggered (step-begins end :of you) :if (= (this-turn (casts _ any :by you)) 0)
+    (create-tokens 1 (token "Wolf" (types creature) (subtypes wolf) (colors green) (pt 2 2)))))

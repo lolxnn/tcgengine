@@ -1,0 +1,8 @@
+name: Rodeo Pyromancers
+oracle_id: 82debe1c-31cb-411f-a353-98a952180666
+layout: normal
+mana_cost: {3}{R}
+type_line: Creature — Human Mercenary
+power/toughness: 3/4
+oracle_text:
+  Whenever you cast your first spell each turn, add {R}{R}.

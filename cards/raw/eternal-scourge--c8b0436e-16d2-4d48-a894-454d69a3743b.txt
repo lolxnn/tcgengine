@@ -1,0 +1,9 @@
+name: Eternal Scourge
+oracle_id: c8b0436e-16d2-4d48-a894-454d69a3743b
+layout: normal
+mana_cost: {3}
+type_line: Creature — Eldrazi Horror
+power/toughness: 3/3
+oracle_text:
+  You may cast this card from exile.
+  When this creature becomes the target of a spell or ability an opponent controls, exile this creature.

@@ -1,0 +1,11 @@
+(card "Sanguine Syphoner"
+  (oracle-id "b81a748b-f7a6-4ec4-8b18-40a1819745f6")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire warlock)
+  (pt 1 3)
+  ; Whenever this creature attacks, each opponent loses 1 life and you gain 1 life.
+  (triggered (attacks _ (is this))
+    (together
+      (for-each p (opponents) (lose-life p 1))
+      (gain-life you 1))))

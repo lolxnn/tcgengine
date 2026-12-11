@@ -1,0 +1,15 @@
+(card "Vastwood Fortification"
+  (oracle-id "ce148a0c-6c63-49d5-a156-99efae4e367a")
+  (layout modal-dfc)
+  (cost {G})
+  (types instant)
+  ; Put a +1/+1 counter on target creature.
+  (spell
+    (target t creature-permanent)
+    (put-counters t +1/+1 1))
+  (back-face "Vastwood Thicket"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters _ (is this)) (modify tapped)))
+    ; {T}: Add {G}.
+    (activated (cost (tap)) (add-mana you {G}))))

@@ -1,0 +1,7 @@
+name: Lasting Tarfire
+oracle_id: ff5502d2-37f5-4ad5-bee2-3a03ec973268
+layout: normal
+mana_cost: {1}{R}
+type_line: Enchantment
+oracle_text:
+  At the beginning of each end step, if you put a counter on a creature this turn, this enchantment deals 2 damage to each opponent.

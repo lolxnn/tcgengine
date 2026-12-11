@@ -1,0 +1,7 @@
+name: Leinore, Autumn Sovereign
+oracle_id: cd47eedd-57cb-460d-b339-4785f63a5475
+source: Scryfall rulings API
+
+- 2021-09-24 (wotc): A creature has different power from another if their powers are different numbers. For example, a 1/1 creature and a 2/1 creature have different powers.
+- 2021-09-24 (wotc): For three creatures to have different powers from one another, each of their powers needs to be different. A 1/1 creature, a 2/1 creature, and another 2/1 creature aren't three creatures with different powers, even though both 2/1 creatures have different power than the 1/1 creature.
+- 2021-09-24 (wotc): Many coven abilities, such as that of Dawnhart Wardens above, are triggered abilities with intervening if clauses. You must control three or more creatures with different powers at the time the ability triggers and at the time the ability tries to resolve. They do not, however, need to be the same set of creatures in both cases.

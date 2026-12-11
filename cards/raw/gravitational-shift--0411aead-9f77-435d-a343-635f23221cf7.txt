@@ -1,0 +1,8 @@
+name: Gravitational Shift
+oracle_id: 0411aead-9f77-435d-a343-635f23221cf7
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Creatures with flying get +2/+0.
+  Creatures without flying get -2/-0.

@@ -1,0 +1,15 @@
+(card "Epic Experiment"
+  (oracle-id "08bc10fd-8901-4836-ad4d-a867e1bcba77")
+  (cost {X}{U}{R})
+  (types sorcery)
+  ; Exile the top X cards of your library. You may cast instant and sorcery spells with mana value X or less from among them without paying their mana costs. Then put all cards exiled this way that weren't cast into your graveyard.
+  ; (As Villainous Wealth: cast one at a time (ruling), each judged as the spell it would be, 601.3e: an Adventure counts.)
+  (spell
+    (as ex (exile (top-of-library you x)))
+    (for-each _
+      (objects exile (and (is ex) (as-spell (and (or instant sorcery) (mana-value <= x)))))
+      (choose c
+        (objects exile (and (is ex) (as-spell (and (or instant sorcery) (mana-value <= x)))))
+        :by you :up-to 1)
+      (for-each k c (play-free k :as-spell (and (or instant sorcery) (mana-value <= x)))))
+    (move (objects exile (is ex)) :to graveyard)))

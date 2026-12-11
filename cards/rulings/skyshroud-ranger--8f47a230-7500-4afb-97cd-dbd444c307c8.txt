@@ -1,0 +1,5 @@
+name: Skyshroud Ranger
+oracle_id: 8f47a230-7500-4afb-97cd-dbd444c307c8
+source: Scryfall rulings API
+
+- 2007-05-01 (wotc): Putting the card onto the battlefield is optional. When the ability resolves, you can choose not to.

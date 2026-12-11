@@ -1,0 +1,14 @@
+(card "Mutinous Massacre"
+  (oracle-id "9fdd445a-c8e1-4309-9d74-374676fcac1d")
+  (cost {3}{B}{B}{R}{R})
+  (types sorcery)
+  ; Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until end of turn. Untap them. They gain haste until end of turn. (Zero is even.)
+  (spell
+    (choose-number k :by you :options ("odd" "even"))
+    (if (= k 0)
+      (destroy (permanents (and creature (mana-value odd))))
+      :else (destroy (permanents (and creature (mana-value even)))))
+    (let cs (permanents creature))
+    (effect :end-of-turn (affect cs (control you)))
+    (untap cs)
+    (effect :end-of-turn (affect cs (add-ability (keyword haste))))))

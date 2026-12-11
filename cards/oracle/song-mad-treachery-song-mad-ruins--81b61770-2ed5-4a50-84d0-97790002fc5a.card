@@ -1,0 +1,16 @@
+(card "Song-Mad Treachery"
+  (oracle-id "81b61770-2ed5-4a50-84d0-97790002fc5a")
+  (layout modal-dfc)
+  (cost {3}{R}{R})
+  (types sorcery)
+  ; Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn.
+  (spell
+    (target t (permanents creature))
+    (effect :end-of-turn (affect t (control you) (add-ability (keyword haste))))
+    (untap t))
+  (back-face "Song-Mad Ruins"
+    (types land)
+    ; This land enters tapped.
+    (static (replace (enters _ (is this)) (modify tapped)))
+    ; {T}: Add {R}.
+    (activated (cost (tap)) (add-mana you {R}))))

@@ -1,0 +1,9 @@
+(card "Saprazzan Skerry"
+  (oracle-id "e4e6e796-39ce-4a63-8c61-c7c956d75d78")
+  (types land)
+  ; This land enters tapped with two depletion counters on it.
+  (static (replace (enters _ (is this)) (modify tapped (with-counters depletion 2))))
+  ; {T}, Remove a depletion counter from this land: Add {U}{U}. If there are no depletion counters on this land, sacrifice it.
+  (activated (cost (tap) (remove-counters depletion 1))
+    (add-mana you {U}{U})
+    (if (= (counters this depletion) 0) (sacrifice this))))

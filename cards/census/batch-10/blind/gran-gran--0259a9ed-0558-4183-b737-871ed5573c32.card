@@ -1,0 +1,15 @@
+(card "Gran-Gran"
+  (oracle-id "0259a9ed-0558-4183-b737-871ed5573c32")
+  (cost {U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human peasant ally)
+  (pt 1 2)
+  ; Whenever Gran-Gran becomes tapped, draw a card, then discard a card.
+  (triggered (becomes-tapped _ (is this))
+    (draw you 1)
+    (choose d (cards-in you hand) :by you)
+    (discard d))
+  ; Noncreature spells you cast cost {1} less to cast as long as there are three or more Lesson cards in your graveyard.
+  (static :if (>= (count (cards-in you graveyard (subtype lesson))) 3)
+    (cost-reduction (and spell (not creature) (controlled-by you)) 1)))

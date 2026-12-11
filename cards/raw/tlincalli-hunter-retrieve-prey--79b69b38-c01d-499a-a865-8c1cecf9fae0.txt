@@ -1,0 +1,17 @@
+name: Tlincalli Hunter // Retrieve Prey
+oracle_id: 79b69b38-c01d-499a-a865-8c1cecf9fae0
+layout: adventure
+faces: 2
+face 1: Tlincalli Hunter
+  mana_cost: {5}{G}{G}
+  type_line: Creature — Scorpion Scout
+  power/toughness: 7/7
+  oracle_text:
+    Trample
+    Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.
+face 2: Retrieve Prey
+  mana_cost: {1}{G}
+  type_line: Sorcery — Adventure
+  oracle_text:
+    Exile target creature card from your graveyard. Until the end of your next turn, you may cast that card. (Then exile this card. You may cast the creature later from exile.)
+keywords: Trample

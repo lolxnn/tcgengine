@@ -1,0 +1,10 @@
+name: The Celestus
+oracle_id: c0ad2b5f-066b-424b-bddf-d3014731e599
+layout: normal
+mana_cost: {3}
+type_line: Legendary Artifact
+oracle_text:
+  If it's neither day nor night, it becomes day as The Celestus enters.
+  {T}: Add one mana of any color.
+  {3}, {T}: If it's night, it becomes day. Otherwise, it becomes night. Activate only as a sorcery.
+  Whenever day becomes night or night becomes day, you gain 1 life. You may draw a card. If you do, discard a card.

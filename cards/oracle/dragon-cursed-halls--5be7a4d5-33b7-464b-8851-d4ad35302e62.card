@@ -1,0 +1,12 @@
+(card "Dragon-Cursed Halls"
+  (oracle-id "5be7a4d5-33b7-464b-8851-d4ad35302e62")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Until end of turn, target creature gains "Whenever this creature deals combat damage to a player, create a Treasure token."
+  (activated (cost {1} (tap))
+    (target t (permanents creature))
+    (effect :end-of-turn
+      (affect t
+        (add-ability (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+            (create-treasures 1)))))))

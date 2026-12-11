@@ -1,0 +1,11 @@
+name: Tersa Lightshatter
+oracle_id: 9918eb7b-054e-4b1c-afc7-1163ab642d50
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Orc Wizard
+power/toughness: 3/3
+oracle_text:
+  Haste
+  When Tersa Lightshatter enters, discard up to two cards, then draw that many cards.
+  Whenever Tersa Lightshatter attacks, if there are seven or more cards in your graveyard, exile a card at random from your graveyard. You may play that card this turn.
+keywords: Haste

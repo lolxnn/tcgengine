@@ -1,0 +1,12 @@
+name: Dune Chanter
+oracle_id: 7811b50d-af76-43cd-8753-43cf65fbefa3
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Plant Druid
+power/toughness: 2/3
+oracle_text:
+  Reach
+  Lands you control and land cards you own that aren't on the battlefield are Deserts in addition to their other types.
+  Lands you control have "{T}: Add one mana of any color."
+  {T}: Mill two cards. You gain 1 life for each land card milled this way.
+keywords: Reach, Mill

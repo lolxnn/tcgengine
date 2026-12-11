@@ -1,0 +1,12 @@
+(card "Fatestitcher"
+  (oracle-id "55765934-07be-4f03-a2e8-8292c0b601ae")
+  (cost {3}{U})
+  (types creature)
+  (subtypes zombie wizard)
+  (pt 1 2)
+  ; {T}: You may tap or untap another target permanent.
+  (activated (cost (tap))
+    (target t (permanents other))
+    (if (holds t tapped) (may :by you (untap t)) :else (may :by you (tap t))))
+  ; Unearth {U} ({U}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+  (keyword unearth {U}))

@@ -1,0 +1,10 @@
+name: Retreat to Emeria
+oracle_id: cc0cda37-9fea-48c6-897a-45f6b84e1eae
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, choose one —
+  • Create a 1/1 white Kor Ally creature token.
+  • Creatures you control get +1/+1 until end of turn.
+keywords: Landfall

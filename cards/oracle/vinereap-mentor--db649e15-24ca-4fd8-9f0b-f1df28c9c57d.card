@@ -1,0 +1,9 @@
+(card "Vinereap Mentor"
+  (oracle-id "db649e15-24ca-4fd8-9f0b-f1df28c9c57d")
+  (cost {B}{G})
+  (types creature)
+  (subtypes squirrel druid)
+  (pt 3 2)
+  ; When this creature enters or dies, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (enters _ (is this)) (create-food 1))
+  (triggered (dies _ (is this)) (create-food 1)))

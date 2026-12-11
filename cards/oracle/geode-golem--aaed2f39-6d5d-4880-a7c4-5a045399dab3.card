@@ -11,4 +11,4 @@
   (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
     (may :by you
       (choose c (objects command (and commander (owned-by you))) :by you)
-      (play-free c))))
+      (play-free c :as-spell any))))

@@ -1,0 +1,9 @@
+name: Iroh's Demonstration
+oracle_id: 8dd2e73a-d1b4-4d26-857f-9eb8e384c8ff
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery — Lesson
+oracle_text:
+  Choose one —
+  • Iroh's Demonstration deals 1 damage to each creature your opponents control.
+  • Iroh's Demonstration deals 4 damage to target creature.

@@ -1,0 +1,8 @@
+name: Flamekin Harbinger
+oracle_id: d6585e30-4ca0-4701-b274-b24f3508dd97
+layout: normal
+mana_cost: {R}
+type_line: Creature — Elemental Shaman
+power/toughness: 1/1
+oracle_text:
+  When this creature enters, you may search your library for an Elemental card, reveal it, then shuffle and put that card on top.

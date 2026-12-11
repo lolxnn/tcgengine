@@ -1,0 +1,11 @@
+name: Reinforced Ronin
+oracle_id: 5e891927-b6cb-40ae-8270-0e72820fd7f5
+layout: normal
+mana_cost: {R}
+type_line: Artifact Creature — Human Samurai
+power/toughness: 2/2
+oracle_text:
+  Haste
+  At the beginning of your end step, return this creature to its owner's hand.
+  Channel — {1}{R}, Discard this card: Draw a card.
+keywords: Haste, Channel

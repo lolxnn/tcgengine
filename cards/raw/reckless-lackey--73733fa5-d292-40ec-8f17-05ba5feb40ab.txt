@@ -1,0 +1,10 @@
+name: Reckless Lackey
+oracle_id: 73733fa5-d292-40ec-8f17-05ba5feb40ab
+layout: normal
+mana_cost: {R}
+type_line: Creature — Goblin Pirate
+power/toughness: 1/2
+oracle_text:
+  First strike, haste
+  {2}{R}, Sacrifice this creature: Draw a card and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: First strike, Treasure, Haste

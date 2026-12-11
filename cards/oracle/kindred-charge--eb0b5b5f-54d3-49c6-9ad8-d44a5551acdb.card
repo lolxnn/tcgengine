@@ -1,0 +1,13 @@
+(card "Kindred Charge"
+  (oracle-id "eb0b5b5f-54d3-49c6-9ad8-d44a5551acdb")
+  (cost {4}{R}{R})
+  (types sorcery)
+  ; Choose a creature type. For each creature you control of the chosen type, create a token that's a copy of that creature. Those tokens gain haste. Exile them at the beginning of the next end step.
+  (spell
+    (choose-creature-type ct :by you)
+    (as ts
+      (together
+        (for-each c (permanents (and creature (controlled-by you) (subtype-value ct)))
+          (create-token-copy c))))
+    (effect :forever (affect ts (add-ability (keyword haste))))
+    (delayed (step-begins end) :once (exile ts))))

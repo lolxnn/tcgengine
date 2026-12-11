@@ -1,0 +1,21 @@
+(card "Rodolf Duskbringer"
+  (oracle-id "26a716b2-a2e2-405b-accd-df572416d8bf")
+  (cost {5}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire angel)
+  (pt 4 4)
+  ; Flying, deathtouch, lifelink
+  (keyword flying)
+  (keyword deathtouch)
+  (keyword lifelink)
+  ; Whenever you gain life, Rodolf Duskbringer gains indestructible until end of turn.
+  (triggered (gains-life you)
+    (effect :end-of-turn (affect this (add-ability (keyword indestructible)))))
+  ; At the beginning of your end step, you may pay {1}{W/B}. When you do, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {1}{W/B}) :by you :optional))
+    (if paid
+      (reflexive (target t
+          (cards-in you graveyard (and creature (mana-value <= (life-gained-this-turn you)))))
+        (move t :to battlefield)))))

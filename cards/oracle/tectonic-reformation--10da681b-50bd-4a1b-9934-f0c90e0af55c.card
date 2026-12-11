@@ -1,0 +1,8 @@
+(card "Tectonic Reformation"
+  (oracle-id "10da681b-50bd-4a1b-9934-f0c90e0af55c")
+  (cost {1}{R})
+  (types enchantment)
+  ; Each land card in your hand has cycling {R}.
+  (static (affect (cards-in you hand land) (add-ability (keyword cycling {R}))))
+  ; Cycling {2} ({2}, Discard this card: Draw a card.)
+  (keyword cycling {2}))

@@ -1,0 +1,9 @@
+name: Primal Growth
+oracle_id: 3cbdf37b-7fe3-4791-b33c-8591158b0ce5
+layout: normal
+mana_cost: {2}{G}
+type_line: Sorcery
+oracle_text:
+  Kicker—Sacrifice a creature. (You may sacrifice a creature in addition to any other costs as you cast this spell.)
+  Search your library for a basic land card, put that card onto the battlefield, then shuffle. If this spell was kicked, instead search your library for up to two basic land cards, put them onto the battlefield, then shuffle.
+keywords: Kicker

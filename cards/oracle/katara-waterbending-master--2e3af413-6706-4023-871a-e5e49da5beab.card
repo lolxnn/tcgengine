@@ -1,0 +1,16 @@
+(card "Katara, Waterbending Master"
+  (oracle-id "2e3af413-6706-4023-871a-e5e49da5beab")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior ally)
+  (pt 1 3)
+  ; Whenever you cast a spell during an opponent's turn, you get an experience counter.
+  (triggered (casts _ any :by you :when (not (your-turn))) (put-counters you experience 1))
+  ; Whenever Katara attacks, you may draw a card for each experience counter you have. If you do, discard a card.
+  (triggered (attacks _ (is this))
+    (may :by you
+      (as dr (draw you (counters you experience)))
+      (if (exists dr)
+        (choose d (cards-in you hand) :by you :hidden)
+        (discard d)))))

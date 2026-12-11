@@ -1,0 +1,11 @@
+name: Summoning Materia
+oracle_id: 2ca9e6e5-5eec-4593-8816-5c4317c79eb0
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  You may look at the top card of your library any time.
+  As long as this Equipment is attached to a creature, you may cast creature spells from the top of your library.
+  Equipped creature gets +2/+2 and has vigilance and "{T}: Add {G}."
+  Equip {2}
+keywords: Equip

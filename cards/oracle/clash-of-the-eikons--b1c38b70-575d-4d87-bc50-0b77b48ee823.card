@@ -1,0 +1,20 @@
+(card "Clash of the Eikons"
+  (oracle-id "b1c38b70-575d-4d87-bc50-0b77b48ee823")
+  (cost {G})
+  (types sorcery)
+  ; Choose one or more —
+  ; • Target creature you control fights target creature an opponent controls.
+  ; • Remove a lore counter from target Saga you control. (Removing lore counters doesn't cause chapter abilities to trigger.)
+  ; • Put a lore counter on target Saga you control.
+  (spell
+    (choose-one :one-or-more
+      (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and creature (controlled-by (opponents)))))
+        (fight a b))
+      (mode
+        (target s (permanents (and (subtype saga) (controlled-by you))))
+        (remove-counters s lore 1))
+      (mode
+        (target u (permanents (and (subtype saga) (controlled-by you))))
+        (put-counters u lore 1)))))

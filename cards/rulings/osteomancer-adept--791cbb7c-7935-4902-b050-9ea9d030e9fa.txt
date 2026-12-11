@@ -1,0 +1,15 @@
+name: Osteomancer Adept
+oracle_id: 791cbb7c-7935-4902-b050-9ea9d030e9fa
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Finality counters aren't keyword counters, and a finality counter doesn't give any abilities to the permanent it's on. If that permanent loses its abilities and then would go to a graveyard, it will still be exiled instead.
+- 2024-07-26 (wotc): Finality counters don't stop permanents from going to zones other than the graveyard from the battlefield. For example, if a permanent with a finality counter on it would be put into its owner's hand from the battlefield, it does so normally.
+- 2024-07-26 (wotc): Finality counters work on any permanent, not only creatures. If a permanent with a finality counter on it would be put into a graveyard from the battlefield, exile it instead.
+- 2024-07-26 (wotc): If Dryad Arbor (the only card that's both a creature and a land) is in your graveyard, you can't play it this way. Dryad Arbor can't be cast as a spell.
+- 2024-07-26 (wotc): If you don't have enough cards in your graveyard or a Food on the battlefield, you can't choose to forage.
+- 2024-07-26 (wotc): Multiple finality counters on a single permanent are redundant.
+- 2024-07-26 (wotc): Once you announce that you're casting a spell or activating an ability, players can't take actions until you've finished doing so. Notably, opponents can't try to remove cards from your graveyard or Foods you control to stop you from foraging.
+- 2024-07-26 (wotc): You must still follow timing restrictions and permissions for creature spells you cast with the permission granted by Osteomancer Adept's last ability. Normally, you'll be able to cast them only during your main phase while the stack is empty.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

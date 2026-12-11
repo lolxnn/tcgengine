@@ -1,0 +1,12 @@
+(card "Environmental Sciences"
+  (oracle-id "2f889671-a1d6-4034-881b-58c93897d707")
+  (cost {2})
+  (types sorcery)
+  (subtypes lesson)
+  ; Search your library for a basic land card, reveal it, put it into your hand, then shuffle. You gain 2 life.
+  (spell
+    (search c you library (and land (supertype basic)) 1)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)
+    (gain-life you 2)))

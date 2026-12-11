@@ -1,0 +1,12 @@
+(card "The Mouth of Sauron"
+  (oracle-id "49e3396a-a125-4cca-b02a-4a96102bcb16")
+  (cost {3}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human advisor)
+  (pt 3 4)
+  ; When The Mouth of Sauron enters, target player mills three cards. Then amass Orcs X, where X is the number of instant and sorcery cards in that player's graveyard. (Put X +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+  (triggered (enters _ (is this))
+    (target p (players))
+    (mill p 3)
+    (amass you orc (count (cards-in p graveyard (or instant sorcery))))))

@@ -1,0 +1,12 @@
+(card "Esper Panorama"
+  (oracle-id "6b9cd3d0-4316-4945-b960-12f51052d260")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Search your library for a basic Plains, Island, or Swamp card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    (search c you library
+      (and (supertype basic) (or (subtype plains) (subtype island) (subtype swamp)))
+      1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

@@ -1,0 +1,10 @@
+(card "Mystifying Maze"
+  (oracle-id "58bd67a8-1833-4827-aa33-1c141568f481")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {4}, {T}: Exile target attacking creature an opponent controls. At the beginning of the next end step, return it to the battlefield tapped under its owner's control.
+  (activated (cost {4} (tap))
+    (target t (permanents (and creature attacking (controlled-by (opponents)))))
+    (as e (exile t))
+    (delayed (step-begins end) :once (move e :to battlefield :tapped :under owner))))

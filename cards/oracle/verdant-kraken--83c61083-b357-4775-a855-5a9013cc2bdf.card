@@ -1,0 +1,14 @@
+(card "Verdant Kraken"
+  (oracle-id "83c61083-b357-4775-a855-5a9013cc2bdf")
+  (cost {4}{G}{G}{G})
+  (types creature)
+  (subtypes plant kraken)
+  (pt 6 6)
+  ; At the beginning of each player's upkeep, you create a 3/3 green Forest Tentacle land creature token. (It has "{T}: Add {G}." It's affected by summoning sickness until your next turn.)
+  (triggered (step-begins upkeep)
+    (create-tokens 1
+      (token "Forest Tentacle"
+        (types land creature)
+        (subtypes forest tentacle)
+        (colors green)
+        (pt 3 3)))))

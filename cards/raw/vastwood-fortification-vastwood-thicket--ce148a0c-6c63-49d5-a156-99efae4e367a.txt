@@ -1,0 +1,15 @@
+name: Vastwood Fortification // Vastwood Thicket
+oracle_id: ce148a0c-6c63-49d5-a156-99efae4e367a
+layout: modal_dfc
+faces: 2
+face 1: Vastwood Fortification
+  mana_cost: {G}
+  type_line: Instant
+  oracle_text:
+    Put a +1/+1 counter on target creature.
+face 2: Vastwood Thicket
+  mana_cost: 
+  type_line: Land
+  oracle_text:
+    This land enters tapped.
+    {T}: Add {G}.

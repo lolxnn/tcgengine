@@ -1,0 +1,9 @@
+name: Avengers Tower
+oracle_id: c5fc8e7c-a87e-4586-a13c-d30e0a3aafbf
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add one mana of any color. Spend this mana only to cast a Hero spell or to activate an ability of a Hero source.
+  {4}, {T}: Look at the top three cards of your library. You may reveal a Hero card from among them and put it into your hand. Put the rest on the bottom of your library in any order.

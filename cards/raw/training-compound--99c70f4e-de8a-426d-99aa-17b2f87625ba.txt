@@ -1,0 +1,8 @@
+name: Training Compound
+oracle_id: 99c70f4e-de8a-426d-99aa-17b2f87625ba
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {T}: Add {R} or {G}. Activate only if this land entered this turn or if you control a basic land.

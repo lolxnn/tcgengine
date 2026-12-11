@@ -1,0 +1,8 @@
+name: Ghost Town
+oracle_id: f2c861d3-b302-4e84-b647-099551007269
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  {T}: Add {C}.
+  {0}: Return this land to its owner's hand. Activate only if it's not your turn.

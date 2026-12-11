@@ -1,0 +1,5 @@
+name: Gimli, Counter of Kills
+oracle_id: 96ebcd8b-ae3c-47b0-b895-bfc9848713e5
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): If Gimli, Counter of Kills dies at the same time as one or more creatures an opponent controls, the last ability will trigger for each of those other creatures.

@@ -1,0 +1,5 @@
+name: Psychic Paper
+oracle_id: 110b601c-bf38-4985-8de6-fcb477f543a8
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): You must choose an existing creature type, such as Time Lord, Vampire, or Warrior. Card types (such as artifact) and supertypes (such as legendary) can't be chosen.

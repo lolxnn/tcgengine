@@ -1,0 +1,19 @@
+(card "Restless Vinestalk"
+  (oracle-id "0935faa2-fb90-48db-8a92-906ba0f374c7")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {G} or {U}.
+  (activated (cost (tap)) (add-mana you (one-of G U)))
+  ; {3}{G}{U}: Until end of turn, this land becomes a 5/5 green and blue Plant creature with trample. It's still a land.
+  (activated (cost {3}{G}{U})
+    (effect :end-of-turn
+      (affect this (add-types creature)
+        (add-subtypes plant)
+        (set-colors green blue)
+        (set-base-pt 5 5)
+        (add-ability (keyword trample)))))
+  ; Whenever this land attacks, up to one other target creature has base power and toughness 3/3 until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature other)) :up-to 1)
+    (effect :end-of-turn (affect t (set-base-pt 3 3)))))

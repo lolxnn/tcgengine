@@ -10,6 +10,6 @@
     (as ex (for-each p (opponents) (as e (exile (library-until p (not land)))) (yield e)))
     (for-each _ (objects exile (and (is ex) (not land)))
       (choose c (objects exile (and (is ex) (not land))) :by you :up-to 1)
-      (for-each o c (play-free o))))
+      (for-each o c (play-free o :as-spell any))))
   ; Rebound
   (keyword rebound))

@@ -1,0 +1,6 @@
+(card "Release the Dogs"
+  (oracle-id "b97d21b4-d730-479f-872f-3e1645b66751")
+  (cost {3}{W})
+  (types sorcery)
+  ; Create four 1/1 white Dog creature tokens.
+  (spell (create-tokens 4 (token "Dog" (types creature) (subtypes dog) (colors white) (pt 1 1)))))

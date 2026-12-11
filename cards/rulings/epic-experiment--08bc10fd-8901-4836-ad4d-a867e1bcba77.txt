@@ -1,0 +1,9 @@
+name: Epic Experiment
+oracle_id: 08bc10fd-8901-4836-ad4d-a867e1bcba77
+source: Scryfall rulings API
+
+- 2021-03-19 (wotc): If the card has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its mana cost.
+- 2021-03-19 (wotc): If you can't cast a card, perhaps because there are no legal targets available, or if you choose not to cast it, it will be put into your graveyard.
+- 2021-03-19 (wotc): If you cast a card "without paying its mana cost," you can't choose to cast it for any alternative costs. You can, however, pay additional costs. If the card has any mandatory additional costs, you must pay those to cast the card.
+- 2021-03-19 (wotc): When casting an instant or sorcery card this way, ignore timing restrictions based on the card's type. Other timing restrictions, such as "Cast [this card] only during combat," must be followed.
+- 2021-03-19 (wotc): You cast the cards one at a time, choosing modes, targets, and so on. The last card you cast will be the first one to resolve.

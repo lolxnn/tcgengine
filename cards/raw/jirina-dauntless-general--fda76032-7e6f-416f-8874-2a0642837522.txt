@@ -1,0 +1,9 @@
+name: Jirina, Dauntless General
+oracle_id: fda76032-7e6f-416f-8874-2a0642837522
+layout: normal
+mana_cost: {W}{B}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/2
+oracle_text:
+  When Jirina enters, exile target player's graveyard.
+  Sacrifice Jirina: Humans you control gain hexproof and indestructible until end of turn.

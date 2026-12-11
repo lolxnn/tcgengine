@@ -1,0 +1,9 @@
+name: Ruins of Oran-Rief
+oracle_id: 7140f396-1bfa-4b28-ba28-fa15eba74652
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {C}. ({C} represents colorless mana.)
+  {T}: Put a +1/+1 counter on target colorless creature that entered this turn.

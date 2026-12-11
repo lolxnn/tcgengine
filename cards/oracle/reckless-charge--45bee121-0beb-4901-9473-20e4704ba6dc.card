@@ -1,0 +1,10 @@
+(card "Reckless Charge"
+  (oracle-id "45bee121-0beb-4901-9473-20e4704ba6dc")
+  (cost {R})
+  (types sorcery)
+  ; Target creature gets +3/+0 and gains haste until end of turn.
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 0) (add-ability (keyword haste)))))
+  ; Flashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{R}))

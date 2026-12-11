@@ -1,0 +1,9 @@
+(card "Dosan the Falling Leaf"
+  (oracle-id "70e4025f-41de-4b47-a590-3c922dc1e209")
+  (cost {1}{G}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human monk)
+  (pt 2 2)
+  ; Players can cast spells only during their own turns.
+  (static (affect (except (players) (active-player)) (cant-cast any))))

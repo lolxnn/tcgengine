@@ -1,0 +1,5 @@
+name: Dragon Mantle
+oracle_id: 0cc5aaa1-07bf-4872-ac72-303cef9fb143
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): If the target creature is an illegal target by the time Dragon Mantle tries to resolve, it doesn't resolve. It won't enter the battlefield, so its enters-the-battlefield ability won't trigger.

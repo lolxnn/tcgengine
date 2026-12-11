@@ -1,0 +1,9 @@
+name: Trickbind
+oracle_id: 0c2abd2a-ca98-45d2-8dd1-984d2c0c266a
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
+  Counter target activated or triggered ability. If a permanent's ability is countered this way, activated abilities of that permanent can't be activated this turn. (Mana abilities can't be targeted.)
+keywords: Split second

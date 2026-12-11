@@ -1,0 +1,16 @@
+(card "Abhorrent Overlord"
+  (oracle-id "13f63240-a6bb-4333-a3dd-818725c6fb73")
+  (cost {5}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters, create a number of 1/1 black Harpy creature tokens with flying equal to your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)
+  (triggered (enters _ (is this))
+    (create-tokens (devotion you black)
+      (token "Harpy" (types creature) (subtypes harpy) (colors black) (pt 1 1) (keyword flying))))
+  ; At the beginning of your upkeep, sacrifice a creature.
+  (triggered (step-begins upkeep :of you)
+    (choose c (permanents (and creature (controlled-by you))) :by you)
+    (sacrifice c)))

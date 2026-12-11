@@ -1,0 +1,13 @@
+(card "Merchant of Truth"
+  (oracle-id "84275aab-f718-4896-b61c-63bf49fb483b")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes angel detective)
+  (pt 2 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever a nontoken creature you control dies, investigate.
+  (triggered (dies _ (and creature (not token) (controlled-by you))) (investigate))
+  ; Clues you control have exalted. (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn for each instance of exalted among permanents you control.)
+  (static
+    (affect (permanents (and (subtype clue) (controlled-by you))) (add-ability (keyword exalted)))))

@@ -1,0 +1,6 @@
+name: Environmental Sciences
+oracle_id: 2f889671-a1d6-4034-881b-58c93897d707
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc):  Although you may want to include Lessons in your sideboard if you're playing with cards that instruct you to learn, Lesson cards can be included in your main deck like other instant or sorcery cards.
+- 2021-04-16 (wotc):  Lesson is a spell subtype found on some instant and sorcery cards in the Strixhaven set. The Lesson subtype has no special rules associated with it.

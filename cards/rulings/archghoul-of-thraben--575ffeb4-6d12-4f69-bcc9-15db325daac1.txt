@@ -1,0 +1,5 @@
+name: Archghoul of Thraben
+oracle_id: 575ffeb4-6d12-4f69-bcc9-15db325daac1
+source: Scryfall rulings API
+
+- 2021-11-19 (wotc): If Archghoul of Thraben and another Zombie you control die at the same time, this ability will trigger once for each of them.

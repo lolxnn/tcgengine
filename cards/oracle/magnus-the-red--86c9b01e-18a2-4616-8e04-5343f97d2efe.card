@@ -1,0 +1,16 @@
+(card "Magnus the Red"
+  (oracle-id "86c9b01e-18a2-4616-8e04-5343f97d2efe")
+  (cost {3}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes demon primarch)
+  (pt 4 5)
+  ; Flying
+  (keyword flying)
+  ; Unearthly Power — Instant and sorcery spells you cast cost {1} less to cast for each creature token you control.
+  (static
+    (cost-reduction (and spell (or instant sorcery) (controlled-by you))
+      (count (permanents (and creature token (controlled-by you))))))
+  ; Blade of Magnus — Whenever Magnus the Red deals combat damage to a player, create a 3/3 red Spawn creature token.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (create-tokens 1 (token "Spawn" (types creature) (subtypes spawn) (colors red) (pt 3 3)))))

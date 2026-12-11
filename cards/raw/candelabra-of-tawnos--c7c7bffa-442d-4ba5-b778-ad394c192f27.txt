@@ -1,0 +1,7 @@
+name: Candelabra of Tawnos
+oracle_id: c7c7bffa-442d-4ba5-b778-ad394c192f27
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  {X}, {T}: Untap X target lands.

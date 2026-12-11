@@ -1,0 +1,5 @@
+name: Liliana's Standard Bearer
+oracle_id: 7b600c0e-5ad2-48a2-a147-346ca78c8629
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): The value of X is determined only as the triggered ability resolves. If Liliana's Standard Bearer dies while that ability's on the stack, it will count itself.

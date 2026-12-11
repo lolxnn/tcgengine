@@ -1,0 +1,21 @@
+(card "Skyfisher Spider"
+  (oracle-id "67158085-4807-4f0e-8599-c55ec7ec252e")
+  (cost {2}{B}{G})
+  (types creature)
+  (subtypes spider)
+  (pt 3 3)
+  ; Reach
+  (keyword reach)
+  ; When this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.
+  (triggered (enters _ (is this))
+    (as paid
+      (pay (cost (sacrifice _ (permanents (and creature other (controlled-by you)))))
+        :by you :optional))
+    (if paid (reflexive (target t (permanents (not land))) (destroy t))))
+  ; When this creature dies, you may gain 1 life for each creature card in your graveyard. If you do, exile this card from your graveyard.
+  (triggered (dies x (is this))
+    (may :by you
+      (let n (count (cards-in you graveyard creature)))
+      ; "If you do": not when the life couldn't be gained; "from your graveyard": not a stolen Spider's.
+      (as g (gain-life you n))
+      (if (> g 0) (exile (cards-in you graveyard (is (new-object x))))))))

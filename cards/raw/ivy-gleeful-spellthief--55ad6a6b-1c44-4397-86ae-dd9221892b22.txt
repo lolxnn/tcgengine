@@ -1,0 +1,10 @@
+name: Ivy, Gleeful Spellthief
+oracle_id: 55ad6a6b-1c44-4397-86ae-dd9221892b22
+layout: normal
+mana_cost: {G}{U}
+type_line: Legendary Creature — Faerie Rogue
+power/toughness: 2/1
+oracle_text:
+  Flying
+  Whenever a player casts a spell that targets only a single creature other than Ivy, you may copy that spell. The copy targets Ivy. (A copy of an Aura spell becomes a token.)
+keywords: Flying

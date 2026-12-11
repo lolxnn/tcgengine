@@ -1,0 +1,11 @@
+name: Frog Butler
+oracle_id: 5b865275-4114-44d0-9832-ae5d3b4efba4
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Frog Spirit
+power/toughness: 1/1
+oracle_text:
+  Deathtouch
+  {T}: Add one mana of any color.
+  {2}: This creature gains reach until end of turn.
+keywords: Deathtouch

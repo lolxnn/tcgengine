@@ -1,0 +1,12 @@
+(card "Combustion Man"
+  (oracle-id "533b107c-fd66-45ef-b74e-e6bd9b75ea8f")
+  (cost {3}{R}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 4 6)
+  ; Whenever Combustion Man attacks, destroy target permanent unless its controller has Combustion Man deal damage to them equal to his power.
+  (triggered (attacks _ (is this))
+    (target t (permanents))
+    (as paid (may :by (controller-of t) (damage this (power this) (controller-of t))))
+    (if (not paid) (destroy t))))

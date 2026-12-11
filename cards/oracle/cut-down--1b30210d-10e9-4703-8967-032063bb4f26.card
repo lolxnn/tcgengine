@@ -1,0 +1,8 @@
+(card "Cut Down"
+  (oracle-id "1b30210d-10e9-4703-8967-032063bb4f26")
+  (cost {B})
+  (types instant)
+  ; Destroy target creature with total power and toughness 5 or less.
+  (spell
+    (target t (permanents (and creature (toughness <= (- 5 (power it))))))
+    (destroy t)))

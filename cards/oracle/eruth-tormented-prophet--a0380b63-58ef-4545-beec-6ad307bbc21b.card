@@ -1,0 +1,13 @@
+(card "Eruth, Tormented Prophet"
+  (oracle-id "a0380b63-58ef-4545-beec-6ad307bbc21b")
+  (cost {1}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 4)
+  ; If you would draw a card, exile the top two cards of your library instead. You may play those cards this turn.
+  (static
+    (replace (draws you)
+      (instead
+        (as e (exile (top-of-library you 2)))
+        (effect :end-of-turn (affect e (may-play)))))))

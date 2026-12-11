@@ -1,0 +1,7 @@
+name: Inferno of the Star Mounts
+oracle_id: cd54438d-7f9d-4d80-b15b-0f0bf4becc15
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): However, if you have a way to decrease its power, you can cause the triggered ability to trigger multiple times in a single turn.
+- 2021-07-23 (wotc): That triggered ability triggers only if the activated ability causes the power of Inferno of the Star Mounts to become exactly 20. If its power becomes 20 in any other way, the ability won't trigger. If its power becomes 21 or greater this way, the ability won't trigger.
+- 2021-07-23 (wotc): You don't choose a target when you activate the activated ability. You choose a target for the linked triggered ability only if it triggers because the power of Inferno of the Star Mounts became 20.

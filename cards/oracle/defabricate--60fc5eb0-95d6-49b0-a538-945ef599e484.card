@@ -1,0 +1,12 @@
+(card "Defabricate"
+  (oracle-id "60fc5eb0-95d6-49b0-a538-945ef599e484")
+  (cost {1}{U})
+  (types instant)
+  ; Choose one —
+  ; • Counter target artifact or enchantment spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.
+  ; • Counter target activated or triggered ability.
+  (spell
+    (choose-one (mode (target t (spells (or artifact enchantment))) (counter t :to exile))
+      (mode
+        (target a (abilities))
+        (counter a)))))

@@ -1,0 +1,17 @@
+(card "Voracious Vermin"
+  (oracle-id "8d36d80e-9934-4b56-bf3c-2b18a6da3d2d")
+  (cost {2}{B})
+  (types creature)
+  (subtypes rat)
+  (pt 2 1)
+  ; When this creature enters, create a 1/1 black Rat creature token with "This token can't block."
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Rat"
+        (types creature)
+        (subtypes rat)
+        (colors black)
+        (pt 1 1)
+        (static (affect this (cant-block))))))
+  ; Whenever another creature you control dies, put a +1/+1 counter on this creature.
+  (triggered (dies _ (and creature (controlled-by you) other)) (put-counters this +1/+1 1)))

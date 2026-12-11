@@ -1,0 +1,12 @@
+name: Samut, Voice of Dissent
+oracle_id: b1eee275-5106-4c8d-a497-d7945ad81d74
+layout: normal
+mana_cost: {3}{R}{G}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/4
+oracle_text:
+  Flash
+  Double strike, vigilance, haste
+  Other creatures you control have haste.
+  {W}, {T}: Untap another target creature.
+keywords: Vigilance, Haste, Double strike, Flash

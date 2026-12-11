@@ -1439,6 +1439,11 @@ impl Game {
                 if !self.put_by(p, r.ctx, &env, *by) {
                     return None;
                 }
+                // 122.6: counters put on a permanent, or on an object as it enters (read through
+                // `hyp`): not on a card in exile or on its way there (suspend's time counters).
+                if hyp.is_none() && self.state.object(*object).is_some_and(|o| o.zone != Zone::Battlefield) {
+                    return None;
+                }
                 set(&mut env, p.object, Value::Object(*object));
                 set(&mut env, p.amount, Value::Int(i64::from(*amount)));
                 object_ok(&env, *object, &p.object_pred).then_some(env)

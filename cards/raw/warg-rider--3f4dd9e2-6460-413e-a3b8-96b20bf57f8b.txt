@@ -1,0 +1,11 @@
+name: Warg Rider
+oracle_id: 3f4dd9e2-6460-413e-a3b8-96b20bf57f8b
+layout: normal
+mana_cost: {4}{B}
+type_line: Creature — Orc Warrior
+power/toughness: 4/3
+oracle_text:
+  Menace
+  Other Orcs and Goblins you control have menace.
+  At the beginning of combat on your turn, amass Orcs 2. (Put two +1/+1 counters on an Army you control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)
+keywords: Amass, Menace

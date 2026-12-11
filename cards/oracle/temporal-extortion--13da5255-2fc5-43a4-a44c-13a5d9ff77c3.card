@@ -1,0 +1,11 @@
+(card "Temporal Extortion"
+  (oracle-id "13da5255-2fc5-43a4-a44c-13a5d9ff77c3")
+  (cost {B}{B}{B}{B})
+  (types sorcery)
+  ; When you cast this spell, any player may pay half their life, rounded up. If a player does, counter Temporal Extortion.
+  (triggered (casts _ (is this)) :zone stack
+    (for-each p (players)
+      (as paid (pay (cost (pay-life (/ (+ (life p) 1) 2))) :by p :optional))
+      (if paid (counter this))))
+  ; Take an extra turn after this one.
+  (spell (extra-turn you)))

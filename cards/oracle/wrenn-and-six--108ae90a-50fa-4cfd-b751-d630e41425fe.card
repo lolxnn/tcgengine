@@ -1,0 +1,20 @@
+(card "Wrenn and Six"
+  (oracle-id "108ae90a-50fa-4cfd-b751-d630e41425fe")
+  (cost {R}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes wrenn)
+  (loyalty 3)
+  ; +1: Return up to one target land card from your graveyard to your hand.
+  (loyalty-ability +1
+    (target t (cards-in you graveyard land) :up-to 1)
+    (move t :to hand))
+  ; −1: Wrenn and Six deals 1 damage to any target.
+  (loyalty-ability -1
+    (target t any-target)
+    (damage this 1 t))
+  ; −7: You get an emblem with "Instant and sorcery cards in your graveyard have retrace." (You may cast instant and sorcery cards from your graveyard by discarding a land card in addition to paying their other costs.)
+  (loyalty-ability -7
+    (create-emblem (emblem "Wrenn and Six Emblem"
+        (static
+          (affect (cards-in you graveyard (or instant sorcery)) (add-ability (keyword retrace))))))))

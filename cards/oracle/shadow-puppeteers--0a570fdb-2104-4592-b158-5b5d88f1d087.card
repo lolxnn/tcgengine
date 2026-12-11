@@ -1,0 +1,22 @@
+(card "Shadow Puppeteers"
+  (oracle-id "0a570fdb-2104-4592-b158-5b5d88f1d087")
+  (cost {6}{U})
+  (types creature)
+  (subtypes faerie wizard)
+  (pt 4 4)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; When this creature enters, create two 1/1 black Faerie Rogue creature tokens with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Faerie Rogue"
+        (types creature)
+        (subtypes faerie rogue)
+        (colors black)
+        (pt 1 1)
+        (keyword flying))))
+  ; Whenever a creature you control with flying attacks, you may have it become a red Dragon with base power and toughness 4/4 in addition to its other colors and types until end of turn.
+  (triggered (attacks x (and creature (has flying) (controlled-by you)))
+    (may :by you
+      (effect :end-of-turn (affect x (add-colors red) (add-subtypes dragon) (set-base-pt 4 4))))))

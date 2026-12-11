@@ -1,0 +1,7 @@
+name: Massive Raid
+oracle_id: 032367fd-e869-463e-aa0f-65e3c6567e60
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Instant
+oracle_text:
+  Massive Raid deals damage to any target equal to the number of creatures you control.

@@ -1,0 +1,5 @@
+name: Horde of Notions
+oracle_id: a7656948-4d7d-47f7-b8a1-fc9716155e37
+source: Scryfall rulings API
+
+- 2007-10-01 (wotc): This ability does not allow you to pay the evoke cost of the targeted Elemental card.

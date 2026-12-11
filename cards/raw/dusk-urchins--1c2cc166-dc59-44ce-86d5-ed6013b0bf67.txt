@@ -1,0 +1,9 @@
+name: Dusk Urchins
+oracle_id: 1c2cc166-dc59-44ce-86d5-ed6013b0bf67
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Ouphe
+power/toughness: 4/3
+oracle_text:
+  Whenever this creature attacks or blocks, put a -1/-1 counter on it.
+  When this creature dies, draw a card for each -1/-1 counter on it.

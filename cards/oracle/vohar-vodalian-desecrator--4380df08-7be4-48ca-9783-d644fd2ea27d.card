@@ -18,5 +18,4 @@
   (activated (cost {2} (sacrifice _ (permanents (is this)))) :sorcery
     (target t (cards-in you graveyard (or instant sorcery)))
     (effect :end-of-turn (affect t (may-cast :from graveyard))
-      (replace (moves _ (and (is (new-object t)) (controlled-by you)) :from stack :to graveyard)
-        (modify (to exile))))))
+      (replace (moves _ (is (new-object t)) :from stack :to graveyard) (modify (to exile))))))

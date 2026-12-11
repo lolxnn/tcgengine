@@ -1,0 +1,5 @@
+name: Merfolk Mistbinder
+oracle_id: be56dfea-1ece-4f06-b1cc-d7425b5018b4
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Because damage remains marked on a creature until it's removed as the turn ends, nonlethal damage dealt to another Merfolk you control may become lethal if Merfolk Mistbinder leaves the battlefield during that turn.

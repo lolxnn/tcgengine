@@ -1,0 +1,30 @@
+(card "Docent of Perfection"
+  (oracle-id "85e797de-da27-4cd5-8fa4-4aef948988b2")
+  (cost {3}{U}{U})
+  (types creature)
+  (subtypes insect horror)
+  (pt 5 4)
+  ; (Docent of Perfection)
+  ; Flying
+  (keyword flying)
+  ; Whenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token. Then if you control three or more Wizards, transform this creature.
+  (triggered (casts _ (or instant sorcery) :by you)
+    (create-tokens 1
+      (token "Human Wizard" (types creature) (subtypes human wizard) (colors blue) (pt 1 1)))
+    (if (>= (count (permanents (and (subtype wizard) (controlled-by you)))) 3) (transform this)))
+  (back-face "Final Iteration"
+    (types creature)
+    (subtypes eldrazi insect)
+    (pt 6 5)
+    ; (Final Iteration)
+    ; Flying
+    (keyword flying)
+    ; Wizards you control get +2/+1 and have flying.
+    (static
+      (affect (permanents (and (subtype wizard) (controlled-by you)))
+        (modify-pt 2 1)
+        (add-ability (keyword flying))))
+    ; Whenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token.
+    (triggered (casts _ (or instant sorcery) :by you)
+      (create-tokens 1
+        (token "Human Wizard" (types creature) (subtypes human wizard) (colors blue) (pt 1 1))))))

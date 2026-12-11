@@ -1,0 +1,7 @@
+name: Sokka's Charge
+oracle_id: dcc29e59-341c-4175-aa54-f535e2c3e355
+layout: normal
+mana_cost: {3}{W}
+type_line: Enchantment
+oracle_text:
+  During your turn, Allies you control have double strike and lifelink.

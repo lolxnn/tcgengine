@@ -1,0 +1,14 @@
+(card "Oni-Cult Anvil"
+  (oracle-id "c018f072-8f6d-4835-a717-ed4ecba70d97")
+  (cost {B}{R})
+  (types artifact)
+  ; Whenever one or more artifacts you control leave the battlefield during your turn, create a 1/1 colorless Construct artifact creature token. This ability triggers only once each turn.
+  (triggered (one-or-more (moves _ (and artifact (controlled-by you))
+        :from battlefield
+        :when (your-turn)))
+    :once-each-turn
+    (create-tokens 1 (token "Construct" (types artifact creature) (subtypes construct) (pt 1 1))))
+  ; {T}, Sacrifice an artifact: This artifact deals 1 damage to each opponent. You gain 1 life.
+  (activated (cost (tap) (sacrifice _ (permanents (and artifact (controlled-by you)))))
+    (together (for-each p (opponents) (damage this 1 p)))
+    (gain-life you 1)))

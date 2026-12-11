@@ -1,0 +1,8 @@
+name: Kalitas, Traitor of Ghet
+oracle_id: e1cfd1cb-44a5-429f-a5c1-e6d29bad1c71
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): Abilities that trigger whenever a creature an opponent controls dies won't trigger unless that creature is a token (see below).
+- 2016-01-22 (wotc): If Kalitas dies at the same time as creatures your opponents control, those creature cards will be exiled and you'll get that many Zombies.
+- 2016-01-22 (wotc): If a creature token an opponent controls dies, it goes to that player's graveyard as normal before ceasing to exist.
+- 2016-01-22 (wotc): You can't sacrifice Kalitas to activate the last ability, even if it's somehow become a Zombie.

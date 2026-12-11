@@ -1,0 +1,10 @@
+name: Wildfire Awakener
+oracle_id: d22196b5-b111-45ce-ae51-a06ca02533b6
+layout: normal
+mana_cost: {X}{1}{R}{W}
+type_line: Creature — Human Wizard
+power/toughness: 3/2
+oracle_text:
+  Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)
+  When this creature enters, create X 1/1 red Elemental creature tokens with "Whenever this token becomes tapped, it deals 1 damage to target player."
+keywords: Convoke

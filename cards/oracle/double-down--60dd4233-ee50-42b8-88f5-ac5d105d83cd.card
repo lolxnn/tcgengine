@@ -1,0 +1,9 @@
+(card "Double Down"
+  (oracle-id "60dd4233-ee50-42b8-88f5-ac5d105d83cd")
+  (cost {3}{U})
+  (types enchantment)
+  ; Whenever you cast an outlaw spell, copy that spell. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws. Copies of permanent spells become tokens.)
+  (triggered (casts s
+      (or (subtype assassin) (subtype mercenary) (subtype pirate) (subtype rogue) (subtype warlock))
+      :by you)
+    (copy-spell s)))

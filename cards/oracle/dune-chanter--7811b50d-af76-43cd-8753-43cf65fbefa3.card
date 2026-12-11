@@ -1,0 +1,25 @@
+(card "Dune Chanter"
+  (oracle-id "7811b50d-af76-43cd-8753-43cf65fbefa3")
+  (cost {2}{G})
+  (types creature)
+  (subtypes plant druid)
+  (pt 2 3)
+  ; Reach
+  (keyword reach)
+  ; Lands you control and land cards you own that aren't on the battlefield are Deserts in addition to their other types.
+  (static
+    (affect (union (permanents (and land (controlled-by you)))
+        (cards-in you hand land)
+        (cards-in you graveyard land)
+        (cards-in you library land)
+        (cards-in you exile land)
+        (cards-in you command land))
+      (add-subtypes desert)))
+  ; Lands you control have "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and land (controlled-by you)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+  ; {T}: Mill two cards. You gain 1 life for each land card milled this way.
+  (activated (cost (tap))
+    (as m (mill you 2))
+    (gain-life you (count (milled-cards m land)))))

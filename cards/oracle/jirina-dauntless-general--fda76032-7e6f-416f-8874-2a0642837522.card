@@ -1,0 +1,17 @@
+(card "Jirina, Dauntless General"
+  (oracle-id "fda76032-7e6f-416f-8874-2a0642837522")
+  (cost {W}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier)
+  (pt 2 2)
+  ; When Jirina enters, exile target player's graveyard.
+  (triggered (enters _ (is this))
+    (target p (players))
+    (exile (cards-in p graveyard)))
+  ; Sacrifice Jirina: Humans you control gain hexproof and indestructible until end of turn.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (effect :end-of-turn
+      (affect (permanents (and (subtype human) (controlled-by you)))
+        (add-ability (keyword hexproof))
+        (add-ability (keyword indestructible))))))

@@ -1,0 +1,16 @@
+(card "Price of Freedom"
+  (oracle-id "5e6faa98-cf55-430d-87ce-8085f68aa20a")
+  (cost {1}{R})
+  (types sorcery)
+  (subtypes lesson)
+  ; Destroy target artifact or land an opponent controls. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  ; Draw a card.
+  (spell
+    (target t (permanents (and (or artifact land) (controlled-by (opponents)))))
+    (let q (controller-of t))
+    (destroy t)
+    (may :by q
+      (search c q library (and land (supertype basic)) 1)
+      (move c :to battlefield :tapped :under q)
+      (shuffle q))
+    (draw you 1)))

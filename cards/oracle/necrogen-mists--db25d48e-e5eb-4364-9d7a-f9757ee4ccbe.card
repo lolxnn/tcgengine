@@ -1,0 +1,9 @@
+(card "Necrogen Mists"
+  (oracle-id "db25d48e-e5eb-4364-9d7a-f9757ee4ccbe")
+  (cost {2}{B})
+  (types enchantment)
+  ; At the beginning of each player's upkeep, that player discards a card.
+  (triggered (step-begins upkeep)
+    (let p (active-player))
+    (choose d (cards-in p hand) :by p :hidden)
+    (discard d)))

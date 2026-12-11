@@ -1,0 +1,10 @@
+name: Wall of Junk
+oracle_id: 22b0de2d-47a8-4269-ba21-4bc2b4b10b40
+layout: normal
+mana_cost: {2}
+type_line: Artifact Creature — Wall
+power/toughness: 0/7
+oracle_text:
+  Defender (This creature can't attack.)
+  When this creature blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+keywords: Defender

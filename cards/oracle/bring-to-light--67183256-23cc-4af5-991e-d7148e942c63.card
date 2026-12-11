@@ -8,4 +8,4 @@
     (search c you library (and (or creature instant sorcery) (mana-value <= n)) 1)
     (as e (exile c))
     (shuffle you)
-    (may :by you (for-each o e (play-free o)))))
+    (may :by you (for-each o e (play-free o :as-spell any)))))

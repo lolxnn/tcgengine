@@ -1,0 +1,7 @@
+name: Epic Experiment
+oracle_id: 08bc10fd-8901-4836-ad4d-a867e1bcba77
+layout: normal
+mana_cost: {X}{U}{R}
+type_line: Sorcery
+oracle_text:
+  Exile the top X cards of your library. You may cast instant and sorcery spells with mana value X or less from among them without paying their mana costs. Then put all cards exiled this way that weren't cast into your graveyard.

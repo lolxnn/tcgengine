@@ -1,0 +1,18 @@
+name: Whirlwing Stormbrood // Dynamic Soar
+oracle_id: 4fbfc814-df10-4d61-ada9-c96cc8ee8d8c
+layout: adventure
+faces: 2
+face 1: Whirlwing Stormbrood
+  mana_cost: {4}{U}
+  type_line: Creature — Dragon
+  power/toughness: 4/3
+  oracle_text:
+    Flash
+    Flying
+    You may cast sorcery spells and Dragon spells as though they had flash.
+face 2: Dynamic Soar
+  mana_cost: {2}{G}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Put three +1/+1 counters on target creature you control. (Then shuffle this card into its owner's library.)
+keywords: Flying, Flash

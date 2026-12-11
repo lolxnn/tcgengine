@@ -1,0 +1,18 @@
+(card "Tangled Colony"
+  (oracle-id "3f01c327-ba50-4fc3-a930-fa1fb02e34b9")
+  (cost {1}{B})
+  (types creature)
+  (subtypes rat)
+  (pt 3 2)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; When this creature dies, create X 1/1 black Rat creature tokens with "This token can't block," where X is the amount of damage dealt to it this turn.
+  (triggered (dies _ (is this))
+    (let n (this-turn (dealt-damage :to-object (_ (is this)) :amount a) :total a))
+    (create-tokens n
+      (token "Rat"
+        (types creature)
+        (subtypes rat)
+        (colors black)
+        (pt 1 1)
+        (static (affect this (cant-block)))))))

@@ -1,0 +1,8 @@
+name: Pillar of Origins
+oracle_id: 9e62f30d-3130-416e-b459-48b5f71f8be9
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose a creature type.
+  {T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type.

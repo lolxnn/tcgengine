@@ -1,0 +1,7 @@
+name: Sanctify
+oracle_id: c804ac8e-7427-43c6-b496-3ee6de192f03
+layout: normal
+mana_cost: {1}{W}
+type_line: Sorcery
+oracle_text:
+  Destroy target artifact or enchantment. You gain 3 life.

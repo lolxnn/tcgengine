@@ -1,0 +1,13 @@
+(card "Nezumi Prowler"
+  (oracle-id "a93b5956-c11e-434e-bed5-94af9de55382")
+  (cost {1}{B})
+  (types artifact creature)
+  (subtypes rat ninja)
+  (pt 3 1)
+  ; Ninjutsu {1}{B} ({1}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  (keyword ninjutsu {1}{B})
+  ; When this creature enters, target creature you control gains deathtouch and lifelink until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword deathtouch)) (add-ability (keyword lifelink))))))

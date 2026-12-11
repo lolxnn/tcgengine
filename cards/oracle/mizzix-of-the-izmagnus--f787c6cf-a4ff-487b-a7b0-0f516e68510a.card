@@ -1,0 +1,14 @@
+(card "Mizzix of the Izmagnus"
+  (oracle-id "f787c6cf-a4ff-487b-a7b0-0f516e68510a")
+  (cost {2}{U}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes goblin wizard)
+  (pt 2 2)
+  ; Whenever you cast an instant or sorcery spell with mana value greater than the number of experience counters you have, you get an experience counter.
+  (triggered (casts s (or instant sorcery)
+      :by you
+      :when (> (mana-value s) (counters you experience)))
+    (put-counters you experience 1))
+  ; Instant and sorcery spells you cast cost {1} less to cast for each experience counter you have.
+  (static (cost-reduction (and (or instant sorcery) (controlled-by you)) (counters you experience))))

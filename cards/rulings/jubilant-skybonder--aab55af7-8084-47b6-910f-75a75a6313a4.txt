@@ -1,0 +1,6 @@
+name: Jubilant Skybonder
+oracle_id: aab55af7-8084-47b6-910f-75a75a6313a4
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): An opponent’s spell that targets a single creature with flying you control more than once costs only {2} more to cast. An opponent’s spell that targets multiple creatures with flying you control costs {2} more for each of those creatures.
+- 2020-04-17 (wotc): Jubilant Skybonder’s last ability applies to itself as long as it still has flying.

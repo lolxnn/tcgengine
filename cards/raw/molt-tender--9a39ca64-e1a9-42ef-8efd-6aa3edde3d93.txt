@@ -1,0 +1,10 @@
+name: Molt Tender
+oracle_id: 9a39ca64-e1a9-42ef-8efd-6aa3edde3d93
+layout: normal
+mana_cost: {G}
+type_line: Creature — Insect Druid
+power/toughness: 1/1
+oracle_text:
+  {T}: Mill a card. (Put the top card of your library into your graveyard.)
+  {T}, Exile a card from your graveyard: Add one mana of any color.
+keywords: Mill

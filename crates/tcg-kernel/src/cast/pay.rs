@@ -16,13 +16,21 @@ impl Game {
         if let Some(Some(s)) = subject {
             for u in &self.state.player(p).mana {
                 if let Some(r) = &u.only
-                    && self.matches(Ctx { this: r.this, you: r.you, it: None }, &[], s, &r.only)
+                    && self.restriction_met(r, s)
                 {
                     n[u.color as usize] += 1;
                 }
             }
         }
         n
+    }
+
+    /// 106.6: whether mana with this restriction may be spent on `subject` (a spell, or the source of
+    /// an ability). Costs are paid in any order (601.2h), so the source may have been sacrificed by
+    /// another part already: it is judged as it last existed (608.2h).
+    fn restriction_met(&self, r: &crate::state::Restriction, subject: ObjectId) -> bool {
+        let ctx = Ctx { this: r.this, you: r.you, it: None };
+        self.matches_in(&|id| self.chars_or_lki(id), ctx, &[], subject, &r.only)
     }
 
     /// 107.4c: the {C} symbols still owed by the cost being paid (only colorless mana pays them);
@@ -232,8 +240,7 @@ impl Game {
         if let Some(s) = f.subject {
             for (i, u) in p.mana.iter().enumerate().take(249) {
                 let Some(r) = &u.only else { continue };
-                let ctx = Ctx { this: r.this, you: r.you, it: None };
-                if unit_fits(u) && ok(u) && self.matches(ctx, &[], s, &r.only) {
+                if unit_fits(u) && ok(u) && self.restriction_met(r, s) {
                     out.push(6 + i as u8);
                 }
             }

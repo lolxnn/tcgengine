@@ -13,6 +13,6 @@
       ; (The card's types are read before it's cast: the card leaves the graveyard as it's cast.)
       (if (holds t (or instant sorcery))
         (together
-          (as s (play-free t))
+          (as s (play-free t :as-spell any))
           (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile)))))
-        :else (play-free t)))))
+        :else (play-free t :as-spell any)))))

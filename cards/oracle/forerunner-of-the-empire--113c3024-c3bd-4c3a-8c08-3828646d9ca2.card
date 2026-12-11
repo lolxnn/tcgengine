@@ -1,0 +1,16 @@
+(card "Forerunner of the Empire"
+  (oracle-id "113c3024-c3bd-4c3a-8c08-3828646d9ca2")
+  (cost {3}{R})
+  (types creature)
+  (subtypes human soldier)
+  (pt 1 3)
+  ; When this creature enters, you may search your library for a Dinosaur card, reveal it, then shuffle and put that card on top.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (subtype dinosaur) 1)
+      (reveal c)
+      (shuffle you)
+      (move c :to library :position top)))
+  ; Whenever a Dinosaur you control enters, you may have this creature deal 1 damage to each creature.
+  (triggered (enters _ (and (subtype dinosaur) (controlled-by you)))
+    (may :by you (together (for-each c (permanents creature) (damage this 1 c))))))

@@ -1,0 +1,8 @@
+name: Strength Bobblehead
+oracle_id: bd0e22d1-4789-406d-9293-3ade30365b32
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Bobblehead
+oracle_text:
+  {T}: Add one mana of any color.
+  {3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery.

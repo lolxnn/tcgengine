@@ -1,0 +1,15 @@
+(card "Shield-Wall Sentinel"
+  (oracle-id "4976f08c-6f8e-42e4-9584-f04793518ddb")
+  (cost {4})
+  (types artifact creature)
+  (subtypes golem)
+  (pt 1 3)
+  ; Defender
+  (keyword defender)
+  ; When this creature enters, you may search your library for a creature card with defender, reveal it, put it into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (may :by you
+      (search c you library (and creature (has defender)) 1)
+      (reveal c)
+      (move c :to hand)
+      (shuffle you))))

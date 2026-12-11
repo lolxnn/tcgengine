@@ -1,0 +1,8 @@
+(card "Candelabra of Tawnos"
+  (oracle-id "c7c7bffa-442d-4ba5-b778-ad394c192f27")
+  (cost {1})
+  (types artifact)
+  ; {X}, {T}: Untap X target lands.
+  (activated (cost {X} (tap))
+    (target ts (permanents land) :count x)
+    (untap ts)))

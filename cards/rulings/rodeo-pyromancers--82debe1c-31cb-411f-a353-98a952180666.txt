@@ -1,0 +1,6 @@
+name: Rodeo Pyromancers
+oracle_id: 82debe1c-31cb-411f-a353-98a952180666
+source: Scryfall rulings API
+
+- 2024-04-12 (wotc): Rodeo Pyromancers’s ability isn’t a mana ability. It uses the stack and can be responded to.
+- 2024-04-12 (wotc): That ability triggers only while Rodeo Pyromancers is on the battlefield. Notably, it won’t trigger on a turn you cast Rodeo Pyromancers, no matter which spell it was.

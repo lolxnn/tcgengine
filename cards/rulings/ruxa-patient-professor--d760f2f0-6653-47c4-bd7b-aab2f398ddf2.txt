@@ -1,0 +1,8 @@
+name: Ruxa, Patient Professor
+oracle_id: d760f2f0-6653-47c4-bd7b-aab2f398ddf2
+source: Scryfall rulings API
+
+- 2021-04-16 (wotc): A creature or creature card with no abilities is one with no rules text at all. This includes true vanilla creatures (including Grizzly Bears, Runeclaw Bear, Bear Cub, and other adorable bear students), face-down creatures, many tokens, and creatures that have lost their abilities. Abilities that function only in zones other than the battlefield count. For example, a creature with cycling {2} is not a creature with no abilities.
+- 2021-04-16 (wotc): Auras and Equipment that grant abilities will use the words "gains" or "has," and they'll list a keyword ability or an ability in quotation marks. A creature with no abilities affected by such an Aura or Equipment would no longer get the +1/+1 bonus or be able to assign combat damage as though it weren't blocked. If the Aura or Equipment does not give the creature any abilities, the creature will continue to benefit from Ruxa's last two abilities.
+- 2021-04-16 (wotc): For each attacking creature you control with no abilities, you decide whether it will assign combat damage to the blocking creatures or if it will assign combat damage to the player or planeswalker it's attacking. You can't split damage assignment between them. You make this decision individually for each qualifying creature just before it deals combat damage.
+- 2021-04-16 (wotc): Notably, neither of Ruxa's last two abilities give any creatures an ability.

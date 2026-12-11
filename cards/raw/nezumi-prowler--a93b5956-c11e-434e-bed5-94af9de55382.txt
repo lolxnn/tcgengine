@@ -1,0 +1,10 @@
+name: Nezumi Prowler
+oracle_id: a93b5956-c11e-434e-bed5-94af9de55382
+layout: normal
+mana_cost: {1}{B}
+type_line: Artifact Creature — Rat Ninja
+power/toughness: 3/1
+oracle_text:
+  Ninjutsu {1}{B} ({1}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)
+  When this creature enters, target creature you control gains deathtouch and lifelink until end of turn.
+keywords: Ninjutsu

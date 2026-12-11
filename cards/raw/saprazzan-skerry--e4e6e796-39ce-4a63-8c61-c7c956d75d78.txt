@@ -1,0 +1,8 @@
+name: Saprazzan Skerry
+oracle_id: e4e6e796-39ce-4a63-8c61-c7c956d75d78
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped with two depletion counters on it.
+  {T}, Remove a depletion counter from this land: Add {U}{U}. If there are no depletion counters on this land, sacrifice it.

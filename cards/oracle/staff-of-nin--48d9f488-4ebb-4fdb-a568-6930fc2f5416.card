@@ -1,0 +1,10 @@
+(card "Staff of Nin"
+  (oracle-id "48d9f488-4ebb-4fdb-a568-6930fc2f5416")
+  (cost {6})
+  (types artifact)
+  ; At the beginning of your upkeep, draw a card.
+  (triggered (step-begins upkeep :of you) (draw you 1))
+  ; {T}: This artifact deals 1 damage to any target.
+  (activated (cost (tap))
+    (target t any-target)
+    (damage this 1 t)))

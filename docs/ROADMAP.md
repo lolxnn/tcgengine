@@ -156,6 +156,11 @@ events are batches of their own; an as-enters `choose` offers the entering objec
   mill event); about 14 put counters on "each" permanent outside `together`; Tifa, Martial Artist lacks
   `:each-player`, Wildwood Scourge `:each-object`; War-Trained Slasher's condition (`:when`); four cards with mana
   `:only (not spell)`.
+- From batch 10's review (2026-12-11): a reflexive trigger created while a permanent enters (`as-enters`) keeps the
+  entering object as `this` (Wall of Stolen Identity works around it); `:while` isn't watched for an ability still on the
+  stack (611.2b); a spell with "another target" is offered with too few different targets, then undone (734); `could-target`
+  judges for the spell's controller, so a copy made by another player can't be judged (`prose/copy-with-specified-target`);
+  `for-each t ts (may :by (controller-of t) …)` asks in target order, not turn order (101.4), not swept.
 - Squad's offered maximum (`times_payable`) doesn't subtract the spell's own cost: a number too high is undone
   (734). The X offered for "spend only black mana on X" counts all mana, the same way.
 - `amass` names its token "Army" whatever the subtype (111.4: "Orc Army Token").

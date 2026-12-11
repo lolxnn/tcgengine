@@ -1,0 +1,6 @@
+name: Sunken Citadel
+oracle_id: 508189e1-9cef-4f9c-8ff1-078c99a0f603
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): "Land sources" include any objects with the card type land. This means you could spend the mana to activate an ability of a land you control or a land card in your hand or graveyard, for example.
+- 2023-11-10 (wotc): You may spend the two mana added by the last ability on the same ability or on two different abilities.

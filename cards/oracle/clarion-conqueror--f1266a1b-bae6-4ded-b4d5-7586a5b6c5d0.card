@@ -1,0 +1,10 @@
+(card "Clarion Conqueror"
+  (oracle-id "f1266a1b-bae6-4ded-b4d5-7586a5b6c5d0")
+  (cost {2}{W})
+  (types creature)
+  (subtypes dragon)
+  (pt 3 3)
+  ; Flying
+  (keyword flying)
+  ; Activated abilities of artifacts, creatures, and planeswalkers can't be activated.
+  (static (affect (permanents (or artifact creature planeswalker)) (cant-activate))))

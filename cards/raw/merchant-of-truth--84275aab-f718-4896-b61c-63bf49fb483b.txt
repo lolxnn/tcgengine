@@ -1,0 +1,11 @@
+name: Merchant of Truth
+oracle_id: 84275aab-f718-4896-b61c-63bf49fb483b
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Angel Detective
+power/toughness: 2/5
+oracle_text:
+  Flying
+  Whenever a nontoken creature you control dies, investigate.
+  Clues you control have exalted. (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn for each instance of exalted among permanents you control.)
+keywords: Flying, Investigate

@@ -1,0 +1,5 @@
+name: Scorched Ruins
+oracle_id: 6ee68855-c8c5-422b-88da-163c09a96416
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): If you don't sacrifice the lands, Scorched Ruins never enters — it goes directly to your graveyard.

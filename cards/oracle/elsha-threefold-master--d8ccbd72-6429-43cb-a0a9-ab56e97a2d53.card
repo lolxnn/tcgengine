@@ -1,0 +1,15 @@
+(card "Elsha, Threefold Master"
+  (oracle-id "d8ccbd72-6429-43cb-a0a9-ab56e97a2d53")
+  (cost {U}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes djinn monk)
+  (pt 1 1)
+  ; Trample
+  (keyword trample)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; Whenever Elsha deals combat damage to a player, create that many 1/1 white Monk creature tokens with prowess.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat :amount n)
+    (create-tokens n
+      (token "Monk" (types creature) (subtypes monk) (colors white) (pt 1 1) (keyword prowess)))))

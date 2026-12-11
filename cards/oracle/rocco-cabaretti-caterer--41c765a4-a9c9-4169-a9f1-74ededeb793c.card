@@ -1,0 +1,15 @@
+(card "Rocco, Cabaretti Caterer"
+  (oracle-id "41c765a4-a9c9-4169-a9f1-74ededeb793c")
+  (cost {X}{R}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf druid)
+  (pt 3 1)
+  ; When Rocco enters, if you cast it, you may search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle.
+  ; (A nontoken permanent entering from the stack was a cast spell, 601.2a, 608.3; a token
+  ; entering from the stack is a copy of a spell, which wasn't cast, 707.10.)
+  (triggered (enters _ (is this) :from stack) :if (was this (not token))
+    (may :by you
+      (search c you library (and creature (mana-value <= x)) 1)
+      (move c :to battlefield)
+      (shuffle you))))

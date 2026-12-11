@@ -1,0 +1,5 @@
+name: Thieves' Tools
+oracle_id: 7fe361ef-a168-4847-92a2-21c1661aac06
+source: Scryfall rulings API
+
+- 2021-07-23 (wotc): The equipped creature's power is checked only during the declare blockers step. If its power becomes greater than 3 after blockers are declared, it still can't be blocked. Similarly, if its power becomes 3 or less after it's been blocked, this won't make it unblocked.

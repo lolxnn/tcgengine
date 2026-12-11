@@ -529,6 +529,10 @@ def fields(c):
         if not (c['power'].isdigit() and c['toughness'].isdigit()):
             return None
         out.append(f'  (pt {c["power"]} {c["toughness"]})')
+    if 'loyalty' in c:
+        if not c['loyalty'].isdigit():
+            return None
+        out.append(f'  (loyalty {c["loyalty"]})')
     return out
 
 

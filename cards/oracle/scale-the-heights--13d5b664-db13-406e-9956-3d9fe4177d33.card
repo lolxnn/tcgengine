@@ -1,0 +1,12 @@
+(card "Scale the Heights"
+  (oracle-id "13d5b664-db13-406e-9956-3d9fe4177d33")
+  (cost {2}{G})
+  (types sorcery)
+  ; Put a +1/+1 counter on up to one target creature. You gain 2 life. You may play an additional land this turn.
+  ; Draw a card.
+  (spell
+    (target t creature-permanent :up-to 1)
+    (put-counters t +1/+1 1)
+    (gain-life you 2)
+    (effect :end-of-turn (affect you (extra-land-drops 1)))
+    (draw you 1)))

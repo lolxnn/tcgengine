@@ -1,0 +1,9 @@
+name: Bone Sabres
+oracle_id: 7ef45067-74bd-4df8-9f95-621761a0b4a0
+layout: normal
+mana_cost: {2}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  Whenever equipped creature attacks, put four +1/+1 counters on it.
+  Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

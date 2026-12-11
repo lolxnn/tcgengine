@@ -1,0 +1,15 @@
+(card "Iroh's Demonstration"
+  (oracle-id "8dd2e73a-d1b4-4d26-857f-9eb8e384c8ff")
+  (cost {1}{R})
+  (types sorcery)
+  (subtypes lesson)
+  ; Choose one —
+  ; • Iroh's Demonstration deals 1 damage to each creature your opponents control.
+  ; • Iroh's Demonstration deals 4 damage to target creature.
+  (spell
+    (choose-one (mode
+        (together
+          (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 1 c))))
+      (mode
+        (target t creature-permanent)
+        (damage this 4 t)))))

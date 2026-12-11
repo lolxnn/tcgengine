@@ -1,0 +1,10 @@
+(card "Muster the Departed"
+  (oracle-id "f0ba9cca-b946-465c-acae-0b465d7e1622")
+  (cost {2}{W})
+  (types enchantment)
+  ; When this enchantment enters, create a 1/1 white Spirit creature token with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 1
+      (token "Spirit" (types creature) (subtypes spirit) (colors white) (pt 1 1) (keyword flying))))
+  ; Morbid — At the beginning of your end step, if a creature died this turn, populate. (Create a token that's a copy of a creature token you control.)
+  (triggered (step-begins end :of you) :if (> (this-turn (dies _ creature)) 0) (populate)))

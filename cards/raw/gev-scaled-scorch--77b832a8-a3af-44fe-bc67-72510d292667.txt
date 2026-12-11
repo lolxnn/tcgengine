@@ -1,0 +1,11 @@
+name: Gev, Scaled Scorch
+oracle_id: 77b832a8-a3af-44fe-bc67-72510d292667
+layout: normal
+mana_cost: {B}{R}
+type_line: Legendary Creature — Lizard Mercenary
+power/toughness: 3/2
+oracle_text:
+  Ward—Pay 2 life.
+  Other creatures you control enter with an additional +1/+1 counter on them for each opponent who lost life this turn.
+  Whenever you cast a Lizard spell, Gev deals 1 damage to target opponent.
+keywords: Ward

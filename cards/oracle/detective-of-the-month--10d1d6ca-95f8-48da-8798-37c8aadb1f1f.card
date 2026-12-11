@@ -1,0 +1,15 @@
+(card "Detective of the Month"
+  (oracle-id "10d1d6ca-95f8-48da-8798-37c8aadb1f1f")
+  (cost {2}{U})
+  (types creature)
+  (subtypes human detective)
+  (pt 2 3)
+  ; Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)
+  (keyword ascend)
+  ; As long as you have the city's blessing, Detectives you control can't be blocked.
+  (static :if (has-city-blessing you)
+    (affect (permanents (and (subtype detective) (controlled-by you))) (unblockable)))
+  ; Whenever you draw your second card each turn, create a 2/2 white and blue Detective creature token.
+  (triggered (draws you) :nth 2
+    (create-tokens 1
+      (token "Detective" (types creature) (subtypes detective) (colors white blue) (pt 2 2)))))

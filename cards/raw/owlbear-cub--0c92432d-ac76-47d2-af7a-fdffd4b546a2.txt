@@ -1,0 +1,9 @@
+name: Owlbear Cub
+oracle_id: 0c92432d-ac76-47d2-af7a-fdffd4b546a2
+layout: normal
+mana_cost: {2}{G}
+type_line: Creature — Bird Bear
+power/toughness: 3/3
+oracle_text:
+  Mama's Coming — Whenever this creature attacks a player who controls eight or more lands, look at the top eight cards of your library. You may put a creature card from among them onto the battlefield tapped and attacking that player. Put the rest on the bottom of your library in a random order.
+keywords: Mama's Coming

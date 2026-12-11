@@ -1,0 +1,17 @@
+(card "Avengers Tower"
+  (oracle-id "c5fc8e7c-a87e-4586-a13c-d30e0a3aafbf")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add one mana of any color. Spend this mana only to cast a Hero spell or to activate an ability of a Hero source.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G) :only (subtype hero)))
+  ; {4}, {T}: Look at the top three cards of your library. You may reveal a Hero card from among them and put it into your hand. Put the rest on the bottom of your library in any order.
+  (activated (cost {4} (tap))
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose cs (objects library (and (is top) (subtype hero))) :by you :up-to 1)
+    (reveal cs)
+    (move cs :to hand)
+    (let rest (objects library (is top)))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

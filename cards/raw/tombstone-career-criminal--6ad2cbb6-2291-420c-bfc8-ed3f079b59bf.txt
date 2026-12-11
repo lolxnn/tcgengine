@@ -1,0 +1,9 @@
+name: Tombstone, Career Criminal
+oracle_id: 6ad2cbb6-2291-420c-bfc8-ed3f079b59bf
+layout: normal
+mana_cost: {2}{B}
+type_line: Legendary Creature — Human Villain
+power/toughness: 2/2
+oracle_text:
+  When Tombstone enters, return target Villain card from your graveyard to your hand.
+  Villain spells you cast cost {1} less to cast.

@@ -1,0 +1,17 @@
+(card "Dream Trawler"
+  (oracle-id "661b2159-4040-4a44-b182-46085416ebd9")
+  (cost {2}{W}{W}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 3 5)
+  ; Flying, lifelink
+  (keyword flying)
+  (keyword lifelink)
+  ; Whenever you draw a card, this creature gets +1/+0 until end of turn.
+  (triggered (draws you) (effect :end-of-turn (affect this (modify-pt 1 0))))
+  ; Whenever this creature attacks, draw a card.
+  (triggered (attacks _ (is this)) (draw you 1))
+  ; Discard a card: This creature gains hexproof until end of turn. Tap it.
+  (activated (cost (discard _ (cards-in you hand)))
+    (effect :end-of-turn (affect this (add-ability (keyword hexproof))))
+    (tap this)))

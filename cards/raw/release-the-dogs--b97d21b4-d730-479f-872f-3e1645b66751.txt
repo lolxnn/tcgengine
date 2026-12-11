@@ -1,0 +1,7 @@
+name: Release the Dogs
+oracle_id: b97d21b4-d730-479f-872f-3e1645b66751
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Create four 1/1 white Dog creature tokens.

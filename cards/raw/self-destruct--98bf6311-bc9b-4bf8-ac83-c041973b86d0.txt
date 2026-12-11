@@ -1,0 +1,7 @@
+name: Self-Destruct
+oracle_id: 98bf6311-bc9b-4bf8-ac83-c041973b86d0
+layout: normal
+mana_cost: {1}{R}
+type_line: Instant
+oracle_text:
+  Target creature you control deals X damage to any other target and X damage to itself, where X is its power.

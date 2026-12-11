@@ -1,0 +1,8 @@
+name: Temporal Extortion
+oracle_id: 13da5255-2fc5-43a4-a44c-13a5d9ff77c3
+layout: normal
+mana_cost: {B}{B}{B}{B}
+type_line: Sorcery
+oracle_text:
+  When you cast this spell, any player may pay half their life, rounded up. If a player does, counter Temporal Extortion.
+  Take an extra turn after this one.

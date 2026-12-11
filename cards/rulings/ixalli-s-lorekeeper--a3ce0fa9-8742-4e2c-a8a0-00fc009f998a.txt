@@ -1,0 +1,5 @@
+name: Ixalli's Lorekeeper
+oracle_id: a3ce0fa9-8742-4e2c-a8a0-00fc009f998a
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): A "Dinosaur source" is any object with the creature type Dinosaur. This means you could spend the mana to activate an ability of a Dinosaur you control or a Dinosaur card in your hand or graveyard, for example.

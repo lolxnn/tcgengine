@@ -9,4 +9,4 @@
   (triggered (casts s (and (or instant sorcery) (targets-only (is this))) :by you)
     (for-each c (permanents (and creature other (controlled-by you) (could-target s)))
       (as k (copy-spell s))
-      (retarget k c))))
+      (retarget k c :all))))

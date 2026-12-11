@@ -1,0 +1,5 @@
+name: Vodalian Wave-Knight
+oracle_id: 148145ef-a368-4caf-921d-e3809adf03de
+source: Scryfall rulings API
+
+- 2023-04-14 (wotc): If a creature you control is both a Merfolk and a Knight, it gets one +1/+1 counter.

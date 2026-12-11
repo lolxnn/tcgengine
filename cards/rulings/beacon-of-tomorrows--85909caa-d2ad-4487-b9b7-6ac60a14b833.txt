@@ -1,0 +1,5 @@
+name: Beacon of Tomorrows
+oracle_id: 85909caa-d2ad-4487-b9b7-6ac60a14b833
+source: Scryfall rulings API
+
+- 2007-07-15 (wotc): If a Beacon is countered or doesn’t resolve, it’s put into its owner’s graveyard, not shuffled into the library.

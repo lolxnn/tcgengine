@@ -1,0 +1,9 @@
+name: Root Sliver
+oracle_id: cb752313-dc7f-47fc-9077-9e3298e8f5fb
+layout: normal
+mana_cost: {3}{G}
+type_line: Creature — Sliver
+power/toughness: 2/2
+oracle_text:
+  This spell can't be countered.
+  Sliver spells can't be countered.

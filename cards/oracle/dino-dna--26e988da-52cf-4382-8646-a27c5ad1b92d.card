@@ -1,0 +1,17 @@
+(card "Dino DNA"
+  (oracle-id "26e988da-52cf-4382-8646-a27c5ad1b92d")
+  (cost {1})
+  (types artifact)
+  ; Imprint — {1}, {T}: Exile target creature card from a graveyard. Activate only as a sorcery.
+  (activated (cost {1} (tap)) :sorcery
+    (target t (cards-in (players) graveyard creature))
+    (exile-linked t))
+  ; {6}: Create a token that's a copy of target creature card exiled with this artifact, except it's a 6/6 green Dinosaur creature with trample. Activate only as a sorcery.
+  (activated (cost {6}) :sorcery
+    (target t (objects exile (and creature (is (linked)))))
+    (create-token-copy t
+      :except ((set-base-pt 6 6)
+        (set-colors green)
+        (set-types creature)
+        (set-subtypes dinosaur)
+        (add-ability (keyword trample))))))

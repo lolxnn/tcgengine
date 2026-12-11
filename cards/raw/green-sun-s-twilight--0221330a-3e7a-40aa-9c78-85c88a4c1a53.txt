@@ -1,0 +1,7 @@
+name: Green Sun's Twilight
+oracle_id: 0221330a-3e7a-40aa-9c78-85c88a4c1a53
+layout: normal
+mana_cost: {X}{G}
+type_line: Sorcery
+oracle_text:
+  Reveal the top X plus one cards of your library. Choose a creature card and/or a land card from among them. Put those cards into your hand and the rest on the bottom of your library in a random order. If X is 5 or more, instead put the chosen cards onto the battlefield or into your hand and the rest on the bottom of your library in a random order.

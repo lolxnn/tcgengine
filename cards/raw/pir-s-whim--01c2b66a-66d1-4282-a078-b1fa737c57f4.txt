@@ -1,0 +1,7 @@
+name: Pir's Whim
+oracle_id: 01c2b66a-66d1-4282-a078-b1fa737c57f4
+layout: normal
+mana_cost: {3}{G}
+type_line: Sorcery
+oracle_text:
+  For each player, choose friend or foe. Each friend searches their library for a land card, puts it onto the battlefield tapped, then shuffles. Each foe sacrifices an artifact or enchantment of their choice.

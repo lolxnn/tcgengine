@@ -1,0 +1,9 @@
+name: Morningtide's Light
+oracle_id: a25bcf65-4417-45e9-a4b1-94e0ea78af63
+layout: normal
+mana_cost: {3}{W}
+type_line: Sorcery
+oracle_text:
+  Exile any number of target creatures. At the beginning of the next end step, return those cards to the battlefield tapped under their owners' control.
+  Until your next turn, prevent all damage that would be dealt to you.
+  Exile Morningtide's Light.

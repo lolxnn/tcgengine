@@ -1,0 +1,9 @@
+name: Out of Time
+oracle_id: 8491de1e-dc37-4a89-b4f7-56a2c668f0fc
+layout: normal
+mana_cost: {1}{W}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, untap all creatures, then those creatures phase out until this enchantment leaves the battlefield. Put a time counter on this enchantment for each creature that phased out this way.
+  Vanishing (At the beginning of your upkeep, remove a time counter from this enchantment. When the last is removed, sacrifice it.)
+keywords: Vanishing

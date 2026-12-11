@@ -1,0 +1,5 @@
+name: River Song's Diary
+oracle_id: 60a63eb4-b0f7-4930-9bf6-afd42261d4d0
+source: Scryfall rulings API
+
+- 2023-10-13 (wotc): You cast the spell as part of the resolution of the last ability. You can't wait and cast the spell at a later time.

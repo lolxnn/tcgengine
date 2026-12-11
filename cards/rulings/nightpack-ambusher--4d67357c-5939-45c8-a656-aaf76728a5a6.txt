@@ -1,0 +1,8 @@
+name: Nightpack Ambusher
+oracle_id: 4d67357c-5939-45c8-a656-aaf76728a5a6
+source: Scryfall rulings API
+
+- 2019-07-12 (wotc): A creature that’s both a Wolf and a Werewolf gets only +1/+1 from Nightpack Ambusher’s ability.
+- 2019-07-12 (wotc): Because damage remains marked on a creature until it’s removed as the turn ends, nonlethal damage dealt to other Wolves and Werewolves you control may become lethal if Nightpack Ambusher leaves the battlefield during that turn.
+- 2019-07-12 (wotc): If you cast a spell that was countered, Nightpack Ambusher’s last ability doesn’t trigger.
+- 2019-07-12 (wotc): Nightpack Ambusher looks at the entire turn to see if you have cast a spell, even if Nightpack Ambusher wasn’t on the battlefield when that spell was cast. Notably, you won’t get a Wolf token during your end step if you cast Nightpack Ambusher during your turn.

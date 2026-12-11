@@ -1,0 +1,5 @@
+name: Phyrexian Soulgorger
+oracle_id: b6e36e77-0cea-4b7a-b968-774b1e74a992
+source: Scryfall rulings API
+
+- 2006-07-15 (wotc): When Phyrexian Soulgorger’s cumulative upkeep ability resolves, you must either sacrifice a different creature for each age counter on Phyrexian Soulgorger or sacrifice it. You may also sacrifice it as part of its own upkeep payment.

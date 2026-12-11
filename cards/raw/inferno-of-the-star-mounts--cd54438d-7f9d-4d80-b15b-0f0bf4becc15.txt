@@ -1,0 +1,11 @@
+name: Inferno of the Star Mounts
+oracle_id: cd54438d-7f9d-4d80-b15b-0f0bf4becc15
+layout: normal
+mana_cost: {4}{R}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 6/6
+oracle_text:
+  This spell can't be countered.
+  Flying, haste
+  {R}: Inferno of the Star Mounts gets +1/+0 until end of turn. When its power becomes 20 this way, it deals 20 damage to any target.
+keywords: Flying, Haste

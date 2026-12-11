@@ -1,0 +1,10 @@
+name: Obeka, Splitter of Seconds
+oracle_id: 1d15a06f-5471-48f2-8c4a-9b0886bef5af
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Ogre Warlock
+power/toughness: 2/5
+oracle_text:
+  Menace
+  Whenever Obeka deals combat damage to a player, you get that many additional upkeep steps after this phase.
+keywords: Menace

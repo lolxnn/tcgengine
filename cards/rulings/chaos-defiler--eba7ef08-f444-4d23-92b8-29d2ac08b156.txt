@@ -1,0 +1,5 @@
+name: Chaos Defiler
+oracle_id: eba7ef08-f444-4d23-92b8-29d2ac08b156
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): If you choose one or more permanents with indestructible, and there are any permanents chosen which do not have indestructible, one of the permanents without indestructible will be randomly chosen and destroyed.

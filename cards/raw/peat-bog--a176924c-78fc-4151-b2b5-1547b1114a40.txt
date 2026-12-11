@@ -1,0 +1,8 @@
+name: Peat Bog
+oracle_id: a176924c-78fc-4151-b2b5-1547b1114a40
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped with two depletion counters on it.
+  {T}, Remove a depletion counter from this land: Add {B}{B}. If there are no depletion counters on this land, sacrifice it.

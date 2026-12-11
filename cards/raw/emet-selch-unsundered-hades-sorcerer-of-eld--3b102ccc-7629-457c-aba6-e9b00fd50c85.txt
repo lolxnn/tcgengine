@@ -1,0 +1,22 @@
+name: Emet-Selch, Unsundered // Hades, Sorcerer of Eld
+oracle_id: 3b102ccc-7629-457c-aba6-e9b00fd50c85
+layout: transform
+faces: 2
+face 1: Emet-Selch, Unsundered
+  mana_cost: {1}{U}{B}
+  type_line: Legendary Creature — Elder Wizard
+  power/toughness: 2/4
+  oracle_text:
+    Vigilance
+    Whenever Emet-Selch enters or attacks, draw a card, then discard a card.
+    At the beginning of your upkeep, if there are fourteen or more cards in your graveyard, you may transform Emet-Selch.
+face 2: Hades, Sorcerer of Eld
+  mana_cost: 
+  type_line: Legendary Creature — Avatar
+  power/toughness: 6/6
+  color_indicator: BU
+  oracle_text:
+    Vigilance
+    Echo of the Lost — During your turn, you may play cards from your graveyard.
+    If a card or token would be put into your graveyard from anywhere, exile it instead.
+keywords: Vigilance, Echo of the Lost, Transform

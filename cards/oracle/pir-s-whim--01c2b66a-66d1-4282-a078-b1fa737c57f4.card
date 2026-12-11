@@ -1,0 +1,24 @@
+(card "Pir's Whim"
+  (oracle-id "01c2b66a-66d1-4282-a078-b1fa737c57f4")
+  (cost {3}{G})
+  (types sorcery)
+  ; For each player, choose friend or foe. Each friend searches their library for a land card, puts it onto the battlefield tapped, then shuffles. Each foe sacrifices an artifact or enchantment of their choice.
+  ; (Rulings: every player is called friend or foe first; then the friends act, all at once; then the foes.
+  ; `marked` records the calls: a friend's library, a foe's permanents. A player with none of the marked
+  ; things has nothing to search or to sacrifice.)
+  (spell
+    (as marked
+      (for-each p (players)
+        (choose-number k :by you :options ("friend" "foe"))
+        (if (= k 0) (yield (cards-in p library)) :else (yield (permanents (controlled-by p))))))
+    (together
+      (for-each p (players)
+        (if (exists (cards-in p library (is marked)))
+          (search c p library land 1)
+          (move c :to battlefield :tapped :under p)
+          (shuffle p))))
+    (together
+      (for-each p (players)
+        (if (exists (permanents (and (is marked) (controlled-by p))))
+          (choose s (permanents (and (or artifact enchantment) (controlled-by p))) :by p)
+          (sacrifice s))))))

@@ -1,0 +1,16 @@
+(card "Knight of Autumn"
+  (oracle-id "c4212ba4-8c43-40ca-aa36-b3b535659fa8")
+  (cost {1}{G}{W})
+  (types creature)
+  (subtypes dryad knight)
+  (pt 2 1)
+  ; When this creature enters, choose one —
+  ; • Put two +1/+1 counters on this creature.
+  ; • Destroy target artifact or enchantment.
+  ; • You gain 4 life.
+  (triggered (enters _ (is this))
+    (choose-one (mode (put-counters this +1/+1 2))
+      (mode
+        (target t (permanents (or artifact enchantment)))
+        (destroy t))
+      (mode (gain-life you 4)))))

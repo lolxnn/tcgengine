@@ -1,0 +1,9 @@
+name: Noble's Purse
+oracle_id: f3f10173-fead-48a2-9726-a4e7efec3951
+layout: normal
+mana_cost: {2}
+type_line: Artifact
+oracle_text:
+  This artifact enters tapped and with three coin counters on it.
+  {T}, Remove a coin counter from this artifact: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+keywords: Treasure

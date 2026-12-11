@@ -1,0 +1,16 @@
+(card "Phoenix Chick"
+  (oracle-id "40bb7b6b-a75d-4b59-ba45-a5801dcd59a1")
+  (cost {R})
+  (types creature)
+  (subtypes phoenix)
+  (pt 1 1)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; This creature can't block.
+  (static (affect this (cant-block)))
+  ; Whenever you attack with three or more creatures, you may pay {R}{R}. If you do, return this card from your graveyard to the battlefield tapped and attacking with a +1/+1 counter on it.
+  (triggered (one-or-more (attacks _ (controlled-by you)) :count n) :zone graveyard :if (>= n 3)
+    (as paid (pay (cost {R}{R}) :by you :optional))
+    (if (and paid (holds this (in-zone graveyard)))
+      (move this :to battlefield :tapped :attacking :with-counters +1/+1 1))))

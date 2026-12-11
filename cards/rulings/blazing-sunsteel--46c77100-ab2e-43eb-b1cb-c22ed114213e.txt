@@ -1,0 +1,8 @@
+name: Blazing Sunsteel
+oracle_id: 46c77100-ab2e-43eb-b1cb-c22ed114213e
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): A creature can be dealt an amount of damage greater than its toughness. For example, if the equipped creature has 1 toughness and is dealt 3 damage, it deals 3 damage, not 1, to the chosen target.
+- 2020-11-10 (wotc): Blazing Sunsteel is the source of the middle triggered ability, but the equipped creature is the source of the damage. For example, if the equipped creature is green, that ability can't target a permanent with protection from red, but it can target one with protection from green, though the damage would be prevented.
+- 2020-11-10 (wotc): If your life total is brought to 0 or less at the same time that the equipped creature is dealt damage, you lose the game before Blazing Sunsteel's middle ability goes on the stack.
+- 2020-11-10 (wotc): Opponents who have left the game aren't counted by Blazing Sunsteel's first ability.

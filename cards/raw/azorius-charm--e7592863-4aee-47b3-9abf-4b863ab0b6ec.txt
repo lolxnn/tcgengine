@@ -1,0 +1,10 @@
+name: Azorius Charm
+oracle_id: e7592863-4aee-47b3-9abf-4b863ab0b6ec
+layout: normal
+mana_cost: {W}{U}
+type_line: Instant
+oracle_text:
+  Choose one —
+  • Creatures you control gain lifelink until end of turn.
+  • Draw a card.
+  • Put target attacking or blocking creature on top of its owner's library.

@@ -1,0 +1,12 @@
+name: Dream Trawler
+oracle_id: 661b2159-4040-4a44-b182-46085416ebd9
+layout: normal
+mana_cost: {2}{W}{W}{U}{U}
+type_line: Creature — Sphinx
+power/toughness: 3/5
+oracle_text:
+  Flying, lifelink
+  Whenever you draw a card, this creature gets +1/+0 until end of turn.
+  Whenever this creature attacks, draw a card.
+  Discard a card: This creature gains hexproof until end of turn. Tap it.
+keywords: Flying, Lifelink

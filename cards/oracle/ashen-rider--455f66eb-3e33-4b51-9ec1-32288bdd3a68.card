@@ -1,0 +1,15 @@
+(card "Ashen Rider"
+  (oracle-id "455f66eb-3e33-4b51-9ec1-32288bdd3a68")
+  (cost {4}{W}{W}{B}{B})
+  (types creature)
+  (subtypes archon)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When this creature enters or dies, exile target permanent.
+  (triggered (enters _ (is this))
+    (target t (permanents))
+    (exile t))
+  (triggered (dies _ (is this))
+    (target t (permanents))
+    (exile t)))

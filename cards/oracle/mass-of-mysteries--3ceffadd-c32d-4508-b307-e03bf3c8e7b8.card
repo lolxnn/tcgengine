@@ -1,0 +1,15 @@
+(card "Mass of Mysteries"
+  (oracle-id "3ceffadd-c32d-4508-b307-e03bf3c8e7b8")
+  (cost {W}{U}{B}{R}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elemental)
+  (pt 5 5)
+  ; First strike, vigilance, trample
+  (keyword first-strike)
+  (keyword vigilance)
+  (keyword trample)
+  ; At the beginning of combat on your turn, another target Elemental you control gains myriad until end of turn. (Whenever it attacks, for each opponent other than defending player, you may create a token copy that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and (subtype elemental) other (controlled-by you))))
+    (effect :end-of-turn (affect t (add-ability (keyword myriad))))))

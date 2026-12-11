@@ -1,0 +1,9 @@
+name: Shambling Vent
+oracle_id: 4725abd4-06bc-464a-bc5b-c9e0f71ec079
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped.
+  {T}: Add {W} or {B}.
+  {1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.

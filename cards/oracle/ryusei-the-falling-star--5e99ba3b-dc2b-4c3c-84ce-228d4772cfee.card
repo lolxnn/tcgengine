@@ -1,0 +1,12 @@
+(card "Ryusei, the Falling Star"
+  (oracle-id "5e99ba3b-dc2b-4c3c-84ce-228d4772cfee")
+  (cost {5}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes dragon spirit)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; When Ryusei dies, it deals 5 damage to each creature without flying.
+  (triggered (dies _ (is this))
+    (together (for-each c (permanents (and creature (not (has flying)))) (damage this 5 c)))))

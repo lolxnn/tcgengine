@@ -1,0 +1,10 @@
+name: Froghemoth
+oracle_id: 66e66543-1f56-4e62-9183-3804843db101
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Creature — Frog Horror
+power/toughness: 4/4
+oracle_text:
+  Trample, haste
+  Whenever this creature deals combat damage to a player, exile up to that many target cards from their graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way. You gain 1 life for each noncreature card exiled this way.
+keywords: Haste, Trample

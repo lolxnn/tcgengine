@@ -1,0 +1,17 @@
+name: Scavenger Regent // Exude Toxin
+oracle_id: 7e97a242-0bac-4f18-9228-e98ecca36254
+layout: adventure
+faces: 2
+face 1: Scavenger Regent
+  mana_cost: {3}{B}
+  type_line: Creature — Dragon
+  power/toughness: 4/4
+  oracle_text:
+    Flying
+    Ward—Discard a card.
+face 2: Exude Toxin
+  mana_cost: {X}{B}{B}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Each non-Dragon creature gets -X/-X until end of turn. (Then shuffle this card into its owner's library.)
+keywords: Flying, Ward

@@ -1,0 +1,9 @@
+name: Kotori, Pilot Prodigy
+oracle_id: 0659a5b0-9807-4e4c-8af3-b6e233051ad6
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Moonfolk Pilot
+power/toughness: 2/4
+oracle_text:
+  Vehicles you control have crew 2.
+  At the beginning of combat on your turn, target artifact creature you control gains lifelink and vigilance until end of turn.

@@ -1,0 +1,11 @@
+(card "Oathsworn Vampire"
+  (oracle-id "e1fb696f-1df8-4571-9710-0d79001326d3")
+  (cost {1}{B})
+  (types creature)
+  (subtypes vampire knight)
+  (pt 2 2)
+  ; This creature enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; You may cast this card from your graveyard if you gained life this turn.
+  (static :zone graveyard :if (> (this-turn (gains-life you)) 0)
+    (affect this (may-cast :from graveyard))))

@@ -1,0 +1,28 @@
+(card "Redemption Choir"
+  (oracle-id "90c62b27-027a-44a3-8d21-3c62701b18a8")
+  (cost {2}{W}{W})
+  (types creature)
+  (subtypes vampire cleric)
+  (pt 3 3)
+  ; Lifelink
+  (keyword lifelink)
+  ; Coven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.
+  ; (Three different powers among them: some creature's power is neither the least nor the greatest.)
+  (triggered (enters _ (is this))
+    :if (exists (permanents (and creature (controlled-by you)
+          (power < (max-over q (permanents (and creature (controlled-by you))) (power q)))
+          (power >
+            (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
+    (target t
+      (cards-in you graveyard
+        (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3))))
+    (move t :to battlefield))
+  (triggered (attacks _ (is this))
+    :if (exists (permanents (and creature (controlled-by you)
+          (power < (max-over q (permanents (and creature (controlled-by you))) (power q)))
+          (power >
+            (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
+    (target t
+      (cards-in you graveyard
+        (and (or creature artifact enchantment land planeswalker battle) (mana-value <= 3))))
+    (move t :to battlefield)))

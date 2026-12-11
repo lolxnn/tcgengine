@@ -1,0 +1,12 @@
+(card "Teacher's Pest"
+  (oracle-id "12397dbf-99a9-40c3-aa7c-76d09baad008")
+  (cost {B}{G})
+  (types creature)
+  (subtypes skeleton pest)
+  (pt 1 1)
+  ; Menace (This creature can't be blocked except by two or more creatures.)
+  (keyword menace)
+  ; Whenever this creature attacks, you gain 1 life.
+  (triggered (attacks _ (is this)) (gain-life you 1))
+  ; {B}{G}: Return this card from your graveyard to the battlefield tapped.
+  (activated (cost {B}{G}) :zone graveyard (move this :to battlefield :tapped)))

@@ -1,0 +1,10 @@
+(card "Armillary Sphere"
+  (oracle-id "3963140c-da67-43e6-9514-fe9dc0a43c4d")
+  (cost {2})
+  (types artifact)
+  ; {2}, {T}, Sacrifice this artifact: Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.
+  (activated (cost {2} (tap) (sacrifice _ (permanents (is this))))
+    (search cs you library (and land (supertype basic)) 2)
+    (reveal cs)
+    (move cs :to hand)
+    (shuffle you)))

@@ -1,0 +1,23 @@
+(card "Aya of Alexandria"
+  (oracle-id "27b690f2-d7ce-43b6-8e8b-98a8ffe487bb")
+  (cost {2}{R}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 4 3)
+  ; Menace, lifelink
+  (keyword menace)
+  (keyword lifelink)
+  ; Whenever a historic creature you control deals combat damage to a player, create a 1/1 black Assassin creature token with menace. (Artifacts, legendaries, and Sagas are historic.)
+  (triggered (dealt-damage
+      :source (_ (and creature (or artifact (supertype legendary) (subtype saga))
+          (controlled-by you)))
+      :to-player (_ (players))
+      :combat)
+    (create-tokens 1
+      (token "Assassin"
+        (types creature)
+        (subtypes assassin)
+        (colors black)
+        (pt 1 1)
+        (keyword menace)))))

@@ -1,0 +1,8 @@
+name: Adept Watershaper
+oracle_id: 602cce3e-7033-47d6-aec1-d755f234f270
+layout: normal
+mana_cost: {2}{W}
+type_line: Creature — Merfolk Cleric
+power/toughness: 3/4
+oracle_text:
+  Other tapped creatures you control have indestructible.

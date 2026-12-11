@@ -1,0 +1,8 @@
+name: Immoral Bargain
+oracle_id: c82cc78b-ffd6-4f72-881d-85913830feb2
+layout: normal
+mana_cost: {1}{B}{G}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, sacrifice X creatures.
+  Destroy X target nonland permanents.

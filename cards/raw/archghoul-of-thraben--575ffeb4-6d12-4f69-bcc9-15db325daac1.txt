@@ -1,0 +1,8 @@
+name: Archghoul of Thraben
+oracle_id: 575ffeb4-6d12-4f69-bcc9-15db325daac1
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Zombie Cleric
+power/toughness: 3/2
+oracle_text:
+  Whenever this creature or another Zombie you control dies, look at the top card of your library. If it's a Zombie card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.

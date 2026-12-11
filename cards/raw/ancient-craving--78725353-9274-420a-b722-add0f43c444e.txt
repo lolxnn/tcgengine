@@ -1,0 +1,7 @@
+name: Ancient Craving
+oracle_id: 78725353-9274-420a-b722-add0f43c444e
+layout: normal
+mana_cost: {3}{B}
+type_line: Sorcery
+oracle_text:
+  You draw three cards and you lose 3 life.

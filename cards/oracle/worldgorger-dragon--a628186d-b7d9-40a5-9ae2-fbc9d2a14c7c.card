@@ -1,0 +1,13 @@
+(card "Worldgorger Dragon"
+  (oracle-id "a628186d-b7d9-40a5-9ae2-fbc9d2a14c7c")
+  (cost {3}{R}{R}{R})
+  (types creature)
+  (subtypes nightmare dragon)
+  (pt 7 7)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; When this creature enters, exile all other permanents you control.
+  (triggered (enters _ (is this)) (exile-linked (permanents (and other (controlled-by you)))))
+  ; When this creature leaves the battlefield, return the exiled cards to the battlefield under their owners' control.
+  (triggered (moves _ (is this) :from battlefield) (move (linked) :to battlefield :under owner)))

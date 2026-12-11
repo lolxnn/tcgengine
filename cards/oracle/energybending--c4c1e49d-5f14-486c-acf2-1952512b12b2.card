@@ -1,0 +1,12 @@
+(card "Energybending"
+  (oracle-id "c4c1e49d-5f14-486c-acf2-1952512b12b2")
+  (cost {2})
+  (types instant)
+  (subtypes lesson)
+  ; Lands you control gain all basic land types until end of turn.
+  ; Draw a card.
+  (spell
+    (effect :end-of-turn
+      (affect (permanents (and land (controlled-by you)))
+        (add-subtypes plains island swamp mountain forest)))
+    (draw you 1)))

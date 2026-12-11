@@ -1,0 +1,16 @@
+(card "Hunted Bonebrute"
+  (oracle-id "c1d9c41a-0941-4b7e-b8a6-890d30386458")
+  (cost {2}{B})
+  (types creature)
+  (subtypes skeleton beast)
+  (pt 6 2)
+  ; Menace
+  (keyword menace)
+  ; When this creature enters, target opponent creates two 1/1 white Dog creature tokens.
+  (triggered (enters _ (is this))
+    (target o (opponents))
+    (create-tokens 2 (token "Dog" (types creature) (subtypes dog) (colors white) (pt 1 1)) :under o))
+  ; When this creature dies, each opponent loses 3 life.
+  (triggered (dies _ (is this)) (together (for-each p (opponents) (lose-life p 3))))
+  ; Disguise {1}{B}
+  (keyword disguise {1}{B}))

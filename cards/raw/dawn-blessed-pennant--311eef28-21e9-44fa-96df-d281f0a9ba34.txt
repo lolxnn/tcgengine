@@ -1,0 +1,9 @@
+name: Dawn-Blessed Pennant
+oracle_id: 311eef28-21e9-44fa-96df-d281f0a9ba34
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  As this artifact enters, choose Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, or Treefolk.
+  Whenever a permanent you control of the chosen type enters, you gain 1 life.
+  {2}, {T}, Sacrifice this artifact: Return target card of the chosen type from your graveyard to your hand.

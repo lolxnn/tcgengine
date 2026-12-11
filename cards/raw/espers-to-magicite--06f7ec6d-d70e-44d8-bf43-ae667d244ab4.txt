@@ -1,0 +1,7 @@
+name: Espers to Magicite
+oracle_id: 06f7ec6d-d70e-44d8-bf43-ae667d244ab4
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Exile each opponent's graveyard. When you do, choose up to one target creature card exiled this way. Create a token that's a copy of that card, except it's an artifact and it loses all other card types.

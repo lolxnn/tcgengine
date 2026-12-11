@@ -1,0 +1,6 @@
+name: Oathsworn Vampire
+oracle_id: e1fb696f-1df8-4571-9710-0d79001326d3
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Casting Oathsworn Vampire from your graveyard follows the normal rules for casting that card. You must pay its costs, and you must follow all applicable timing rules.
+- 2018-01-19 (wotc): Oathsworn Vampire's last ability cares only whether you gained life in the turn, even if Oathsworn Vampire wasn't in your graveyard when that happened. It doesn't care how much you gained, whether you also lost life, or even whether you lost more life than you gained.

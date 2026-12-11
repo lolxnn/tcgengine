@@ -1,0 +1,13 @@
+(card "Prismatic Undercurrents"
+  (oracle-id "27a3aa64-1de7-4b0c-af23-52886e7d258a")
+  (cost {3}{G})
+  (types enchantment)
+  ; Vivid — When this enchantment enters, search your library for up to X basic land cards, where X is the number of colors among permanents you control. Reveal those cards, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (let n (colors-among (permanents (controlled-by you))))
+    (search c you library (and land (supertype basic)) n)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; You may play an additional land on each of your turns.
+  (static (affect you (extra-land-drops 1))))

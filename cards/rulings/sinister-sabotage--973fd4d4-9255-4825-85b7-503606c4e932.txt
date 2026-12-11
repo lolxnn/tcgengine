@@ -1,0 +1,7 @@
+name: Sinister Sabotage
+oracle_id: 973fd4d4-9255-4825-85b7-503606c4e932
+source: Scryfall rulings API
+
+- 2018-10-05 (wotc): A spell that can't be countered is a legal target for Sinister Sabotage. The spell won't be countered when Sinister Sabotage resolves, but you'll still surveil 1.
+- 2024-01-12 (wotc): Some spells that instruct you to surveil require targets. You can't cast a spell without choosing legal targets. If all of those targets become illegal, the spell doesn't resolve and you won't surveil.
+- 2024-01-12 (wotc): You perform the actions stated on a card in sequence. For some spells and abilities, you'll surveil last. For others, you'll surveil and then perform other actions.

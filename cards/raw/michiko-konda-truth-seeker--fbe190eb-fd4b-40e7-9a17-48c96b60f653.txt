@@ -1,0 +1,8 @@
+name: Michiko Konda, Truth Seeker
+oracle_id: fbe190eb-fd4b-40e7-9a17-48c96b60f653
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Creature — Human Advisor
+power/toughness: 2/2
+oracle_text:
+  Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent of their choice.

@@ -1,0 +1,10 @@
+name: Alesha, Who Smiles at Death
+oracle_id: 6969a7e2-6866-4001-a139-24b3be13deae
+layout: normal
+mana_cost: {2}{R}
+type_line: Legendary Creature — Human Warrior
+power/toughness: 3/2
+oracle_text:
+  First strike
+  Whenever Alesha attacks, you may pay {W/B}{W/B}. If you do, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.
+keywords: First strike

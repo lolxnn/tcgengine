@@ -1,0 +1,8 @@
+name: Heritage Druid
+oracle_id: 0b7f9c71-6f3c-4056-9bed-04b9f2296f3b
+layout: normal
+mana_cost: {G}
+type_line: Creature — Elf Druid
+power/toughness: 1/1
+oracle_text:
+  Tap three untapped Elves you control: Add {G}{G}{G}.

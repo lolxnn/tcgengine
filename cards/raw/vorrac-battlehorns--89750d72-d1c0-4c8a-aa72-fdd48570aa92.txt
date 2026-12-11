@@ -1,0 +1,9 @@
+name: Vorrac Battlehorns
+oracle_id: 89750d72-d1c0-4c8a-aa72-fdd48570aa92
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Equipped creature has trample and can't be blocked by more than one creature.
+  Equip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)
+keywords: Equip

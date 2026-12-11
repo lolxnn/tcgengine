@@ -1,0 +1,5 @@
+name: Verdant Kraken
+oracle_id: 83c61083-b357-4775-a855-5a9013cc2bdf
+source: Scryfall rulings API
+
+- 2026-08-21 (wotc): Even though it has the land type Forest, the land created isn't a basic land.

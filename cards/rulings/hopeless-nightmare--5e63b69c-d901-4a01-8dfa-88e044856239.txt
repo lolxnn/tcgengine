@@ -1,0 +1,5 @@
+name: Hopeless Nightmare
+oracle_id: 5e63b69c-d901-4a01-8dfa-88e044856239
+source: Scryfall rulings API
+
+- 2023-09-01 (wotc): Hopeless Nightmare's first ability causes each opponent to lose 2 life even if some or all of those players were unable to discard a card.

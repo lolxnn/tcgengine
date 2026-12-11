@@ -1,0 +1,10 @@
+name: Kagha, Shadow Archdruid
+oracle_id: f78db9ad-d4a3-4e49-a76e-bd31124b7837
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Elf Druid
+power/toughness: 1/4
+oracle_text:
+  Whenever Kagha attacks, it gains deathtouch until end of turn. Mill two cards. (Put the top two cards of your library into your graveyard.)
+  Once during each of your turns, you may play a land or cast a permanent spell from among cards in your graveyard that were put there from your library this turn.
+keywords: Mill

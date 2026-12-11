@@ -11,4 +11,4 @@
   (keyword flying)
   (triggered (enters _ (is this))
     (target c (cards-in (opponents) graveyard (or instant sorcery)))
-    (may :by you (play-free c))))
+    (may :by you (play-free c :as-spell any))))

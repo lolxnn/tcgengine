@@ -1,0 +1,8 @@
+name: Hardened Tactician
+oracle_id: ca1dc6f0-3ec2-4f62-a08a-1395201bd93f
+layout: normal
+mana_cost: {1}{W}{B}
+type_line: Creature — Human Warrior
+power/toughness: 2/4
+oracle_text:
+  {1}, Sacrifice a token: Draw a card.

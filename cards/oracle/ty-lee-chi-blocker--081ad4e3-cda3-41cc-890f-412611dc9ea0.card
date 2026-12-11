@@ -1,0 +1,16 @@
+(card "Ty Lee, Chi Blocker"
+  (oracle-id "081ad4e3-cda3-41cc-890f-412611dc9ea0")
+  (cost {2}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human performer ally)
+  (pt 2 1)
+  ; Flash
+  (keyword flash)
+  ; Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  (keyword prowess)
+  ; When Ty Lee enters, tap up to one target creature. It doesn't untap during its controller's untap step for as long as you control Ty Lee.
+  (triggered (enters _ (is this))
+    (target t creature-permanent :up-to 1)
+    (tap t)
+    (effect (:while (holds this (controlled-by you))) (forbid (untaps _ (is t) :untap-step)))))

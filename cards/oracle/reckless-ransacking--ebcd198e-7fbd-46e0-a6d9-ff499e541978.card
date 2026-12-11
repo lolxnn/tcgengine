@@ -1,0 +1,9 @@
+(card "Reckless Ransacking"
+  (oracle-id "ebcd198e-7fbd-46e0-a6d9-ff499e541978")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature gets +3/+2 until end of turn. Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 3 2)))
+    (create-treasures 1)))

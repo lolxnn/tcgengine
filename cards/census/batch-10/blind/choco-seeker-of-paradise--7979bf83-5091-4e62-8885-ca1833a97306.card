@@ -1,0 +1,22 @@
+(card "Choco, Seeker of Paradise"
+  (oracle-id "7979bf83-5091-4e62-8885-ca1833a97306")
+  (cost {1}{G}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird)
+  (pt 3 5)
+  ; Whenever one or more Birds you control attack, look at that many cards from the top of your library. You may put one of them into your hand. Then put any number of land cards from among them onto the battlefield tapped and the rest into your graveyard.
+  (triggered (one-or-more (attacks _ (and (subtype bird) (controlled-by you))) :count n)
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose h (objects library (is top)) :by you :up-to 1 :hidden)
+    (move h :to hand)
+    (choose ls (objects library (and (is top) land))
+      :by you
+      :up-to (count (objects library (and (is top) land))))
+    (together
+      (move ls :to battlefield :tapped)
+      (move (objects library (and (is top) (not (is ls)))) :to graveyard)))
+  ; Landfall — Whenever a land you control enters, Choco gets +1/+0 until end of turn.
+  (triggered (enters _ (and land (controlled-by you)))
+    (effect :end-of-turn (affect this (modify-pt 1 0)))))

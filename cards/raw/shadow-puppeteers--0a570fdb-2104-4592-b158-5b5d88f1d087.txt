@@ -1,0 +1,11 @@
+name: Shadow Puppeteers
+oracle_id: 0a570fdb-2104-4592-b158-5b5d88f1d087
+layout: normal
+mana_cost: {6}{U}
+type_line: Creature — Faerie Wizard
+power/toughness: 4/4
+oracle_text:
+  Flying, ward {2}
+  When this creature enters, create two 1/1 black Faerie Rogue creature tokens with flying.
+  Whenever a creature you control with flying attacks, you may have it become a red Dragon with base power and toughness 4/4 in addition to its other colors and types until end of turn.
+keywords: Flying, Ward

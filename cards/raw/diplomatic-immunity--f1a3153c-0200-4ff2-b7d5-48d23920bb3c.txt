@@ -1,0 +1,10 @@
+name: Diplomatic Immunity
+oracle_id: f1a3153c-0200-4ff2-b7d5-48d23920bb3c
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Shroud (A permanent with shroud can't be the target of spells or abilities.)
+  Enchanted creature has shroud.
+keywords: Shroud, Enchant

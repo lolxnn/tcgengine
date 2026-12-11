@@ -1,0 +1,11 @@
+name: The First Iroan Games
+oracle_id: 58934f6d-1aa2-414c-85c6-955a1e26d675
+layout: saga
+mana_cost: {2}{G}
+type_line: Enchantment — Saga
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I — Create a 1/1 white Human Soldier creature token.
+  II — Put three +1/+1 counters on target creature you control.
+  III — If you control a creature with power 4 or greater, draw two cards.
+  IV — Create a Gold token. (It's an artifact with "Sacrifice this token: Add one mana of any color.")

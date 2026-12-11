@@ -1,0 +1,16 @@
+(card "Kozilek, the Great Distortion"
+  (oracle-id "4c1c1537-e519-4e2f-9bc2-d34b289d4487")
+  (cost {8}{C}{C})
+  (supertypes legendary)
+  (types creature)
+  (subtypes eldrazi)
+  (pt 12 12)
+  ; When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.
+  (triggered (casts _ (is this)) :zone stack :if (< (count (cards-in you hand)) 7)
+    (draw you (- 7 (count (cards-in you hand)))))
+  ; Menace
+  (keyword menace)
+  ; Discard a card with mana value X: Counter target spell with mana value X.
+  (activated (cost (discard _ (cards-in you hand (mana-value = x))))
+    (target s (spells (mana-value = x)))
+    (counter s)))

@@ -1,0 +1,10 @@
+(card "Sojourner's Companion"
+  (oracle-id "1cbfe1f2-776b-429d-9a60-8da32058a927")
+  (cost {7})
+  (types artifact creature)
+  (subtypes salamander)
+  (pt 4 4)
+  ; Affinity for artifacts
+  (keyword affinity artifact)
+  ; Artifact landcycling {2} ({2}, Discard this card: Search your library for an artifact land card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (and land artifact) {2}))

@@ -1,0 +1,10 @@
+(card "Gathering Place"
+  (oracle-id "36b58705-c5a5-4547-8d8b-a7c35e1f69ae")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Add {G} or {W}. Activate only if this land entered this turn or if you control a basic land.
+  (activated (cost (tap))
+    :if (or (holds this (arrived-this-turn))
+      (exists (permanents (and land (supertype basic) (controlled-by you)))))
+    (add-mana you (one-of G W))))

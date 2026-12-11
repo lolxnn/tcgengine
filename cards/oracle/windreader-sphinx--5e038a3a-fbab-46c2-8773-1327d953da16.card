@@ -1,0 +1,10 @@
+(card "Windreader Sphinx"
+  (oracle-id "5e038a3a-fbab-46c2-8773-1327d953da16")
+  (cost {5}{U}{U})
+  (types creature)
+  (subtypes sphinx)
+  (pt 3 7)
+  ; Flying
+  (keyword flying)
+  ; Whenever a creature with flying attacks, you may draw a card.
+  (triggered (attacks _ (and creature (has flying))) (may :by you (draw you 1))))

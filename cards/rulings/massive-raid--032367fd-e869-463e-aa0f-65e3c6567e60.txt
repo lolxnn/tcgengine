@@ -1,0 +1,5 @@
+name: Massive Raid
+oracle_id: 032367fd-e869-463e-aa0f-65e3c6567e60
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Count the number of creatures you control when Massive Raid resolves to determine how much damage is dealt.

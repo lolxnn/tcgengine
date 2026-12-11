@@ -276,6 +276,25 @@ fn reads_pt(e: &tcg_ir::Expr) -> bool {
 
 type Partial = BTreeMap<ObjectId, Chars>;
 
+/// 122.1b: the keywords a counter can give.
+const KEYWORD_COUNTERS: [&str; 15] = [
+    "flying",
+    "first-strike",
+    "double-strike",
+    "deathtouch",
+    "decayed",
+    "exalted",
+    "haste",
+    "hexproof",
+    "indestructible",
+    "lifelink",
+    "menace",
+    "reach",
+    "shadow",
+    "trample",
+    "vigilance",
+];
+
 /// A hypothetical overlay (614.12): this object on the battlefield under this controller.
 type Hyp = Option<(ObjectId, PlayerId)>;
 
@@ -284,7 +303,11 @@ impl Game {
     /// front everywhere but a transformed permanent); 716.3b, 716.4 an adventurer card's
     /// Adventure while it is a spell cast as one, its normal characteristics anywhere else.
     pub(crate) fn face_card(&self, id: ObjectId) -> CardId {
-        let Some(o) = self.state.object(id) else { return CardId(0) };
+        self.state.object(id).map_or(CardId(0), |o| self.face_of(o, self.state.stack_data(id)))
+    }
+
+    /// `face_card`, of an object in hand (a spell as it last existed on the stack, 608.2h).
+    pub(crate) fn face_of(&self, o: &crate::state::Object, data: Option<&crate::state::StackData>) -> CardId {
         if o.transformed
             && let Some(b) = self.db.back_of(o.card)
         {
@@ -305,14 +328,14 @@ impl Game {
             return b;
         }
         if o.zone == Zone::Stack
-            && self.state.stack_data(id).is_some_and(|d| d.adventure)
+            && data.is_some_and(|d| d.adventure)
             && let Some(a) = self.db.adventure_of(o.card)
         {
             return a;
         }
         // 709.3b: a split spell has only the characteristics of the half being cast.
         if o.zone == Zone::Stack
-            && let Some(h) = self.state.stack_data(id).map(|d| d.half).filter(|h| *h != 0)
+            && let Some(h) = data.map(|d| d.half).filter(|h| *h != 0)
             && let Some((l, r)) = self.db.halves_of(o.card)
         {
             return if h == 1 { l } else { r };
@@ -930,7 +953,10 @@ impl Game {
         }
         let recorded = self.recorded(hyp);
         // Fast path: no static ability functions anywhere and no recorded effect.
-        if recorded.is_empty() && self.instantiate(&partial, Pass::Exists, hyp, &[]).is_empty() {
+        if recorded.is_empty()
+            && !self.counters_give_statics(&partial)
+            && self.instantiate(&partial, Pass::Exists, hyp, &[]).is_empty()
+        {
             let mut partial = partial;
             self.apply_keyword_counters(&mut partial);
             self.apply_counters(&mut partial);
@@ -1234,32 +1260,24 @@ impl Game {
         out
     }
 
-    /// 122.1a, 613.4c: +1/+1 and -1/-1 counters.
+    /// 122.1b: whether some keyword counter gives a keyword with a static ability ("can't block", of
+    /// decayed): that ability's effect applies like any other's.
+    fn counters_give_statics(&self, partial: &Partial) -> bool {
+        partial.keys().filter_map(|&id| self.state.object(id)).flat_map(|o| &o.counters).any(|(k, n)| {
+            *n > 0
+                && KEYWORD_COUNTERS.contains(&k.as_str())
+                && self.db.keyword(k).iter().any(|a| matches!(a, Ability::Static { .. }))
+        })
+    }
+
     /// 122.1b, 613.1f: keyword counters give their keywords (layer 6). Applied as layer 6 begins:
     /// counters' timestamps aren't kept, so an earlier "loses all abilities" effect removes them
     /// too (a recorded bound).
     fn apply_keyword_counters(&self, partial: &mut Partial) {
-        const KEYWORDS: [&str; 15] = [
-            "flying",
-            "first-strike",
-            "double-strike",
-            "deathtouch",
-            "decayed",
-            "exalted",
-            "haste",
-            "hexproof",
-            "indestructible",
-            "lifelink",
-            "menace",
-            "reach",
-            "shadow",
-            "trample",
-            "vigilance",
-        ];
         for (id, c) in partial.iter_mut() {
             let Some(o) = self.state.object(*id) else { continue };
             for (k, n) in &o.counters {
-                if *n == 0 || !KEYWORDS.contains(&k.as_str()) {
+                if *n == 0 || !KEYWORD_COUNTERS.contains(&k.as_str()) {
                     continue;
                 }
                 // Each counter of a keyword made of triggered abilities is an instance that

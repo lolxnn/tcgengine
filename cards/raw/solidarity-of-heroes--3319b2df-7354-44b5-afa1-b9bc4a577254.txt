@@ -1,0 +1,9 @@
+name: Solidarity of Heroes
+oracle_id: 3319b2df-7354-44b5-afa1-b9bc4a577254
+layout: normal
+mana_cost: {1}{G}
+type_line: Instant
+oracle_text:
+  Strive — This spell costs {1}{G} more to cast for each target beyond the first.
+  Choose any number of target creatures. Double the number of +1/+1 counters on each of them.
+keywords: Double, Strive

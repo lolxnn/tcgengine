@@ -1,0 +1,14 @@
+(card "Bighorner Rancher"
+  (oracle-id "826e6a6f-3b66-4225-87ee-04e345e047b3")
+  (cost {4}{G})
+  (types creature)
+  (subtypes human ranger)
+  (pt 2 5)
+  ; Vigilance
+  (keyword vigilance)
+  ; {T}: Add an amount of {G} equal to the greatest power among creatures you control.
+  (activated (cost (tap))
+    (add-mana you {G} :times (max-over c (permanents (and creature (controlled-by you))) (power c))))
+  ; Sacrifice this creature: You gain life equal to the greatest toughness among other creatures you control.
+  (activated (cost (sacrifice _ (permanents (is this))))
+    (gain-life you (max-over c (permanents (and creature other (controlled-by you))) (toughness c)))))

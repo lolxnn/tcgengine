@@ -1,0 +1,14 @@
+(card "Vedalken Aethermage"
+  (oracle-id "271b37b6-b60b-4687-bd82-ecacf3b66cb3")
+  (cost {1}{U})
+  (types creature)
+  (subtypes vedalken wizard)
+  (pt 1 2)
+  ; Flash (You may cast this spell any time you could cast an instant.)
+  (keyword flash)
+  ; When this creature enters, return target Sliver to its owner's hand.
+  (triggered (enters _ (is this))
+    (target t (permanents (subtype sliver)))
+    (move t :to hand))
+  ; Wizardcycling {3} ({3}, Discard this card: Search your library for a Wizard card, reveal it, put it into your hand, then shuffle.)
+  (keyword typecycling (subtype wizard) {3}))

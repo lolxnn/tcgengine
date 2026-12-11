@@ -1,0 +1,13 @@
+(card "Inevitable Defeat"
+  (oracle-id "d68439b5-7011-4b1d-a7da-14ef0f4d9994")
+  (cost {1}{R}{W}{B})
+  (types instant)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Exile target nonland permanent. Its controller loses 3 life and you gain 3 life.
+  (spell
+    (target t (permanents (not land)))
+    (let p (controller-of t))
+    (exile t)
+    (lose-life p 3)
+    (gain-life you 3)))

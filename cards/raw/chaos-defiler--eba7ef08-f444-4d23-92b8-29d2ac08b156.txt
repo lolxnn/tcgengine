@@ -1,0 +1,10 @@
+name: Chaos Defiler
+oracle_id: eba7ef08-f444-4d23-92b8-29d2ac08b156
+layout: normal
+mana_cost: {3}{B}{R}
+type_line: Artifact Creature — Demon Construct
+power/toughness: 5/4
+oracle_text:
+  Trample
+  Battle Cannon — When this creature enters or dies, for each opponent, choose a nonland permanent that player controls. Destroy one of them chosen at random.
+keywords: Battle Cannon, Trample

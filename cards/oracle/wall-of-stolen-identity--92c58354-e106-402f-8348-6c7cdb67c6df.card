@@ -1,0 +1,20 @@
+(card "Wall of Stolen Identity"
+  (oracle-id "92c58354-e106-402f-8348-6c7cdb67c6df")
+  (cost {3}{U})
+  (types creature)
+  (subtypes shapeshifter wall)
+  (pt 0 0)
+  ; You may have this creature enter as a copy of any creature on the battlefield, except it's a Wall in addition to its other types and has defender. When you do, tap the copied creature and it doesn't untap during its controller's untap step for as long as you control this creature.
+  ; (In the reflexive trigger `this` is still the object that was entering; the permanent it became is
+  ; its new object, 400.7.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c creature-permanent :by you)
+          (effect :forever
+            (affect this (copy-of c :except (add-subtypes wall) (add-ability (keyword defender)))))
+          (if (exists c)
+            (reflexive (tap c)
+              (let w (new-object this))
+              (effect (:while (holds w (controlled-by you))) (forbid (untaps _ (is c) :untap-step))))))))))

@@ -1,0 +1,7 @@
+name: Sephiroth's Intervention
+oracle_id: 94ac2990-58a5-43d4-bdac-ec2f6daf0b51
+layout: normal
+mana_cost: {3}{B}
+type_line: Instant
+oracle_text:
+  Destroy target creature. You gain 2 life.

@@ -1,0 +1,13 @@
+(card "Anticipate"
+  (oracle-id "a97da5a9-17fc-4367-81e1-17ff81601a63")
+  (cost {1}{U})
+  (types instant)
+  ; Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.
+  (spell
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (top-of-library you 2))
+    (choose order rest :by you :count (count rest) :hidden :in-order)
+    (move order :to library :position bottom)))

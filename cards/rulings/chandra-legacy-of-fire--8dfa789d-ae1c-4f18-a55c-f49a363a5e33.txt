@@ -1,0 +1,5 @@
+name: Chandra, Legacy of Fire
+oracle_id: 8dfa789d-ae1c-4f18-a55c-f49a363a5e33
+source: Scryfall rulings API
+
+- 2023-07-28 (wotc): You must pay all costs and follow all normal timing rules for cards played with Chandra, Legacy of Fire's last ability. For example, you may only play a land from exile this way during your main phase while the stack is empty, and only if you haven't played a land yet this turn.

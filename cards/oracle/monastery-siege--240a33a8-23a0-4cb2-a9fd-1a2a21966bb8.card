@@ -1,0 +1,25 @@
+(card "Monastery Siege"
+  (oracle-id "240a33a8-23a0-4cb2-a9fd-1a2a21966bb8")
+  (cost {2}{U})
+  (types enchantment)
+  ; As this enchantment enters, choose Khans or Dragons.
+  ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("Khans" "Dragons"))
+        (remember (+ k 1)))))
+  ; • Khans — At the beginning of your draw step, draw an additional card, then discard a card.
+  (hidden khans
+    (triggered (step-begins draw :of you)
+      (draw you 1)
+      (choose d (cards-in you hand) :by you :hidden)
+      (discard d)))
+  (static :if (= (chosen) 1) (affect this (grant-own khans)))
+  ; • Dragons — Spells your opponents cast that target you or a permanent you control cost {2} more to cast.
+  (hidden dragons
+    (static
+      (cost-increase (and spell (controlled-by (opponents))
+          (or (targets-player you) (targets (and (in-zone battlefield) (controlled-by you)))))
+        2)))
+  (static :if (= (chosen) 2) (affect this (grant-own dragons))))

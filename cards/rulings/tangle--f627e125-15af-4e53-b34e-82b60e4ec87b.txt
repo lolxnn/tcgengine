@@ -1,0 +1,6 @@
+name: Tangle
+oracle_id: f627e125-15af-4e53-b34e-82b60e4ec87b
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It identifies the creatures that are not going to untap at the time this spell resolves.
+- 2025-09-19 (wotc): The creatures that are not going to untap are determined at the time this spell resolves.

@@ -1,0 +1,5 @@
+name: Corpse Augur
+oracle_id: 06eb43af-637a-4f73-8071-a7036d4c8c3d
+source: Scryfall rulings API
+
+- 2015-11-04 (wotc): You choose the target player as the ability goes on the stack, but you determine the value of X as that ability resolves. If you target yourself and Corpse Augur is still in the graveyard, its ability will count itself.

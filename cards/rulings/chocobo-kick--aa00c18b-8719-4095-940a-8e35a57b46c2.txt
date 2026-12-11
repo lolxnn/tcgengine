@@ -1,0 +1,11 @@
+name: Chocobo Kick
+oracle_id: aa00c18b-8719-4095-940a-8e35a57b46c2
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If a card or token enters as a copy of a permanent, the new permanent isn't kicked, even if the original was.
+- 2025-06-06 (wotc): If a spell's kicker cost was paid, the spell is "kicked."
+- 2025-06-06 (wotc): If either target is illegal as Chocobo Kick resolves, no damage will be dealt. If both targets are illegal, the spell won't resolve at all.
+- 2025-06-06 (wotc): If you copy a kicked spell on the stack, the copy is also kicked. If the copied spell is a permanent spell, the token the copy of that spell becomes when it enters is also kicked.
+- 2025-06-06 (wotc): If you put a permanent with a kicker ability onto the battlefield without casting it, you can't kick it.
+- 2025-06-06 (wotc): The kicker ability doesn't let you pay a kicker cost more than once.
+- 2025-06-06 (wotc): To determine a spell's total cost, start with the mana cost (or an alternative cost if another card's effect allows you to pay one instead), add any cost increases (such as kicker), then apply any cost reductions. The spell's mana value remains unchanged, no matter what the total cost to cast it was.

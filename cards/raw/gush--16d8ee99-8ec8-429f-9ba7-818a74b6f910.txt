@@ -1,0 +1,8 @@
+name: Gush
+oracle_id: 16d8ee99-8ec8-429f-9ba7-818a74b6f910
+layout: normal
+mana_cost: {4}{U}
+type_line: Instant
+oracle_text:
+  You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.
+  Draw two cards.

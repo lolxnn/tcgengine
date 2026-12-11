@@ -1,0 +1,6 @@
+name: Skyfisher Spider
+oracle_id: 67158085-4807-4f0e-8599-c55ec7ec252e
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Notably, this means that players won't get to know what nonland permanent you plan to target before you choose whether to sacrifice a creature.
+- 2022-10-14 (wotc): Skyfisher Spider's first triggered ability doesn't have any targets. If you choose to sacrifice another creature, a second triggered ability (called a "reflexive" triggered ability) goes on the stack and you choose a target nonland permanent at that time. Players may respond to that second ability as normal.

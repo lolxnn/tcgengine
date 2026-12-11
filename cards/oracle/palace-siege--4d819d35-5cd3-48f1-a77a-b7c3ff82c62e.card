@@ -1,0 +1,23 @@
+(card "Palace Siege"
+  (oracle-id "4d819d35-5cd3-48f1-a77a-b7c3ff82c62e")
+  (cost {3}{B}{B})
+  (types enchantment)
+  ; As this enchantment enters, choose Khans or Dragons.
+  ; (The anchor word is remembered as a number: 1 Khans, 2 Dragons; 614.12c.)
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (choose-number k :by you :options ("Khans" "Dragons"))
+        (remember (+ k 1)))))
+  ; • Khans — At the beginning of your upkeep, return target creature card from your graveyard to your hand.
+  (hidden khans
+    (triggered (step-begins upkeep :of you)
+      (target t (cards-in you graveyard creature))
+      (move t :to hand)))
+  (static :if (= (chosen) 1) (affect this (grant-own khans)))
+  ; • Dragons — At the beginning of your upkeep, each opponent loses 2 life and you gain 2 life.
+  (hidden dragons
+    (triggered (step-begins upkeep :of you)
+      (together (for-each o (opponents) (lose-life o 2)))
+      (gain-life you 2)))
+  (static :if (= (chosen) 2) (affect this (grant-own dragons))))

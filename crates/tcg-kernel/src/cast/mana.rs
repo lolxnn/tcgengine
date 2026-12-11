@@ -838,17 +838,17 @@ impl Game {
                 | CostPart::Discard { from, count, .. }
                 | CostPart::ExileFrom { from, count, .. }
                 | CostPart::ReturnToHand { from, count, .. } => {
-                    let sacrifice = matches!(part, CostPart::Sacrifice { .. });
-                    let c: Vec<ObjectId> = self
-                        .eval(ctx, env, from)
-                        .objects()
-                        .into_iter()
-                        .filter(|&o| !(sacrifice && self.sac_forbidden(p, o, spell_or_ability)))
-                        // 601.2a: the card being cast is on the stack when its costs are paid.
-                        .filter(|&o| self.casting_probe.get() != Some(o))
-                        .collect();
+                    let c = self.cost_candidates(ctx, env, part, from, spell_or_ability);
                     if (c.len() as u32) < *count {
-                        return Afford::Unpayable;
+                        // 601.2b: "with mana value X": some X there can be announced has them.
+                        let some_x = super::check::part_filter_reads_x(part)
+                            && super::check::MOST_FILTER_X
+                                .into_iter()
+                                .any(|x| self.filter_x_payable(ctx, core::slice::from_ref(part), x, spell_or_ability));
+                        if !some_x {
+                            return Afford::Unpayable;
+                        }
+                        unknown = true;
                     }
                     reserved.extend(c);
                 }

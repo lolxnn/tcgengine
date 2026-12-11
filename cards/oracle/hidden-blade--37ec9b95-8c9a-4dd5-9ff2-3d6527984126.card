@@ -1,0 +1,19 @@
+(card "Hidden Blade"
+  (oracle-id "37ec9b95-8c9a-4dd5-9ff2-3d6527984126")
+  (cost {2})
+  (types artifact)
+  (subtypes equipment)
+  ; Flash
+  (keyword flash)
+  ; When this Equipment enters, attach it to target creature you control. If that creature is an Assassin, it gains deathtouch until end of turn.
+  (triggered (enters _ (is this))
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)
+    (if (holds t (subtype assassin))
+      (effect :end-of-turn (affect t (add-ability (keyword deathtouch))))))
+  ; Equipped creature gets +1/+0 and has first strike.
+  (static (affect (enchanted) (modify-pt 1 0) (add-ability (keyword first-strike))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

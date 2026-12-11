@@ -1,0 +1,5 @@
+name: Steal Enchantment
+oracle_id: 567a3fa7-5ca9-4812-b81d-4953c401c83d
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): When a player takes control of an enchantment, they do not get to change anything about the enchantment (such as what creature it is on, what choices it has or anything) at that time. They just become its controller.

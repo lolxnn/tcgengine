@@ -1,0 +1,6 @@
+name: Temporal Extortion
+oracle_id: 13da5255-2fc5-43a4-a44c-13a5d9ff77c3
+source: Scryfall rulings API
+
+- 2007-02-01 (wotc): As the triggered ability resolves, the active player gets the option to perform the action. If that player declines, the next player in turn order gets the option. As soon as any player performs the action, the spell is countered, but the remaining players still get the option. If all players decline, the spell remains on the stack.
+- 2007-02-01 (wotc): When this spell is cast, its “when you cast” ability triggers and goes on the stack on top of it.

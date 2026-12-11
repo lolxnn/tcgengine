@@ -1,0 +1,10 @@
+name: Ryusei, the Falling Star
+oracle_id: 5e99ba3b-dc2b-4c3c-84ce-228d4772cfee
+layout: normal
+mana_cost: {5}{R}
+type_line: Legendary Creature — Dragon Spirit
+power/toughness: 5/5
+oracle_text:
+  Flying
+  When Ryusei dies, it deals 5 damage to each creature without flying.
+keywords: Flying

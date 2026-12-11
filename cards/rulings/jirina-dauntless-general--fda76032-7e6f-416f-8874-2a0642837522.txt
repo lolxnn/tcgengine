@@ -1,0 +1,5 @@
+name: Jirina, Dauntless General
+oracle_id: fda76032-7e6f-416f-8874-2a0642837522
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): The set of creatures affected by Jirina's last ability is determined as the ability resolves. Humans you begin to control later in the turn, non-Human creatures you control that become Human, and noncreature permanents that become Human creatures later in the turn won't gain hexproof and indestructible.

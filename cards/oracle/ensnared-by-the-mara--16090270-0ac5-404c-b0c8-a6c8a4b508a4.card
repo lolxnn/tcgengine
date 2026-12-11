@@ -9,5 +9,6 @@
     (for-each p (opponents)
       (villainous-choice p
         ((as ex (exile (library-until p (not land))))
-          (for-each c (objects exile (and (is ex) (not land))) (may :by you (play-free c))))
+          (for-each c (objects exile (and (is ex) (not land)))
+            (may :by you (play-free c :as-spell any))))
         ((as e (exile (top-of-library p 4))) (damage this (sum-over c e (mana-value c)) p))))))

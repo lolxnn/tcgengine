@@ -1,0 +1,15 @@
+(card "Abuelo, Ancestral Echo"
+  (oracle-id "eaa9baac-72f2-4bde-9146-860878d9860b")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes spirit)
+  (pt 2 2)
+  ; Flying, ward {2}
+  (keyword flying)
+  (keyword ward {2})
+  ; {1}{W}{U}: Exile another target creature or artifact you control. Return it to the battlefield under its owner's control at the beginning of the next end step.
+  (activated (cost {1}{W}{U})
+    (target t (permanents (and (or creature artifact) other (controlled-by you))))
+    (as e (exile t))
+    (delayed (step-begins end) :once (move e :to battlefield :under owner))))

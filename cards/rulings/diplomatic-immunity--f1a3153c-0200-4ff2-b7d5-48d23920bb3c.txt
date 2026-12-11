@@ -1,0 +1,5 @@
+name: Diplomatic Immunity
+oracle_id: f1a3153c-0200-4ff2-b7d5-48d23920bb3c
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Shroud does not apply until after it is on the battlefield, so it can be the target of a spell while it is on the stack.

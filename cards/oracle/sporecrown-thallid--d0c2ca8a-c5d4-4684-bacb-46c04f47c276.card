@@ -1,0 +1,12 @@
+(card "Sporecrown Thallid"
+  (oracle-id "d0c2ca8a-c5d4-4684-bacb-46c04f47c276")
+  (cost {1}{G})
+  (types creature)
+  (subtypes fungus)
+  (pt 2 2)
+  ; Each other creature you control that's a Fungus or Saproling gets +1/+1.
+  (static
+    (affect (permanents (and creature (controlled-by you)
+          other
+          (or (subtype fungus) (subtype saproling))))
+      (modify-pt 1 1))))

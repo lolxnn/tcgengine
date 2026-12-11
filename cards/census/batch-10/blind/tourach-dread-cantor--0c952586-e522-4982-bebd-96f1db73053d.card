@@ -1,0 +1,18 @@
+(card "Tourach, Dread Cantor"
+  (oracle-id "0c952586-e522-4982-bebd-96f1db73053d")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 1)
+  ; Kicker {B}{B} (You may pay an additional {B}{B} as you cast this spell.)
+  (keyword kicker {B}{B})
+  ; Protection from white
+  (static (affect this (protection (color white))))
+  ; Whenever an opponent discards a card, put a +1/+1 counter on Tourach.
+  (triggered (discarded _ (owned-by (opponents))) (put-counters this +1/+1 1))
+  ; When Tourach enters, if it was kicked, target opponent discards two cards at random.
+  (triggered (enters _ (is this)) :if (kicked)
+    (target p (opponents))
+    (choose-random d (cards-in p hand) :count 2)
+    (discard d)))

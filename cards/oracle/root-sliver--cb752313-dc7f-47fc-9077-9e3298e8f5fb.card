@@ -1,0 +1,10 @@
+(card "Root Sliver"
+  (oracle-id "cb752313-dc7f-47fc-9077-9e3298e8f5fb")
+  (cost {3}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 2 2)
+  ; This spell can't be countered.
+  (static :zone stack (affect this (cant-be-countered)))
+  ; Sliver spells can't be countered.
+  (static (affect (spells (subtype sliver)) (cant-be-countered))))

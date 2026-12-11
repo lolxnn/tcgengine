@@ -1,0 +1,10 @@
+name: Sunscape Familiar
+oracle_id: 615603bb-3899-4419-9444-e4b64c94a438
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Wall
+power/toughness: 0/3
+oracle_text:
+  Defender (This creature can't attack.)
+  Green spells and blue spells you cast cost {1} less to cast.
+keywords: Defender

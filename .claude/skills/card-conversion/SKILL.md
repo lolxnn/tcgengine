@@ -728,6 +728,25 @@ tokens and often hundreds of commands per card).
      list of permanent types (Dryad Arbor).
    - `(effect (:while COND) …)`: COND is also watched while the ability is on the stack, where a `let` isn't bound
      yet, so it must hold there.
+   - "You don't control" is `(not (controlled-by you))`; `(controlled-by (opponents))` is "an opponent controls"
+     (a teammate is neither you nor an opponent).
+   - "You may **cast** it without paying" is `(play-free X :as-spell any)`; bare `(play-free X)` is "play", which
+     may play a land face (712.9; lint `cast-not-play`).
+   - "If that spell would be put into a graveyard, exile it instead": `(moves _ (is (new-object X)) :from stack :to
+     graveyard)`, with no `controlled-by you`: another player may have gained control of the spell.
+   - "You may cast it if it's a creature **spell**" judges the spell, not the card: `(and (is e) creature)` would
+     also allow the card's Adventure. Blocked (`prose/cast-permission-spell-filter`).
+   - "Put into your graveyard this way" counts what arrived: `(count (objects graveyard (is g)))` after `(as g (move
+     … :to graveyard))`; `g` alone also counts cards exiled instead (614.6).
+   - "Copy that spell … the copy targets X": `(retarget c X :all)` (707.10d-e).
+   - "Who did it" is the owner of the card that was put in, not its controller; a land put in may already have another.
+   - `(:while COND)` on a this-turn count that is 0 as it begins holds again on every later turn: end it with the
+     turn too (Quicken).
+   - "Enters as a copy" together with another action: the other action goes inside `(if (exists c) …)` (608.2d).
+   - Heads and tails aren't win and lose (705.2): `flip-coin` for a won flip can't say "comes up tails": blocked
+     (`prose/coin-flip-heads-tails`).
+   - A creature compared with itself, in a set or a target ("toughness greater than its power"): `it`, as in
+     `(toughness > (power it))`; X in a cost's filter ("a card with mana value X") is `x`.
    - **When you doubt a card you wrote, say so in the report**: the Opus pass reviews every doubted card, and
      more than half of them were wrong.
 5. **No per-card XMage lookups:** the coordinator's batch-level `tcg xmage` run and the gate's ratchet

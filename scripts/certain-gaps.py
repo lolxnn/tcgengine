@@ -102,6 +102,11 @@ def gaps_of(card, have):
     # 709.5: Rooms share the split layout; a gap until the room layout's row is built.
     elif card['layout'] == 'split' and 'room' not in _LAYOUTS and re.search(r'\bRoom\b', card.get('type_line', '')):
         out.append(('layout', 'room'))
+    # 721: Scryfall files Omen cards under the adventure layout (batch 10 drew four as gap-free).
+    elif card['layout'] == 'adventure' and 'omen' not in _LAYOUTS and any(
+            re.search(r'\bOmen\b', t) for t in [card.get('type_line') or ''] + [
+                f.get('type_line') or '' for f in card.get('faces', [])]):
+        out.append(('layout', 'omen'))
     costs = [card.get('mana_cost') or ''] + [f.get('mana_cost') or '' for f in card.get('faces', [])]
     for f in card.get('faces', []):
         for line in (f.get('oracle_text') or '').split('\n'):

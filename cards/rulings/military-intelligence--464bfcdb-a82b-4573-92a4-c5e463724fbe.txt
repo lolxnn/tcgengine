@@ -1,0 +1,6 @@
+name: Military Intelligence
+oracle_id: 464bfcdb-a82b-4573-92a4-c5e463724fbe
+source: Scryfall rulings API
+
+- 2014-07-18 (wotc): Once the ability triggers, it doesn’t matter how many creatures are still attacking when the ability resolves.
+- 2014-07-18 (wotc): The creatures don’t have to be attacking the same player or planeswalker.

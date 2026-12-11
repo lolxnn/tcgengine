@@ -1,0 +1,5 @@
+name: Rot-Curse Rakshasa
+oracle_id: 9fee2572-8864-475c-bade-a64e36ef69c4
+source: Scryfall rulings API
+
+- 2025-04-04 (wotc): If a card with a renew ability is put into your graveyard during your turn, you can activate that ability if it’s legal to do so before any other player can take any actions.

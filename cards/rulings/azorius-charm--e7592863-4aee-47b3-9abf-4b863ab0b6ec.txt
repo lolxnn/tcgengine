@@ -1,0 +1,5 @@
+name: Azorius Charm
+oracle_id: e7592863-4aee-47b3-9abf-4b863ab0b6ec
+source: Scryfall rulings API
+
+- 2017-11-17 (wotc): Multiple instances of lifelink on the same creature are redundant.

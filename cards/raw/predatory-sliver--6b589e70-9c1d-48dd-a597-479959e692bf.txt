@@ -1,0 +1,8 @@
+name: Predatory Sliver
+oracle_id: 6b589e70-9c1d-48dd-a597-479959e692bf
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  Sliver creatures you control get +1/+1.

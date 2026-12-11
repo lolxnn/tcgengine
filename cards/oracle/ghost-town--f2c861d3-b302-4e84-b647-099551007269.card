@@ -1,0 +1,7 @@
+(card "Ghost Town"
+  (oracle-id "f2c861d3-b302-4e84-b647-099551007269")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {0}: Return this land to its owner's hand. Activate only if it's not your turn.
+  (activated (cost {0}) :if (not (your-turn)) (move this :to hand)))

@@ -1,0 +1,10 @@
+(card "Skyshroud Ranger"
+  (oracle-id "8f47a230-7500-4afb-97cd-dbd444c307c8")
+  (cost {G})
+  (types creature)
+  (subtypes elf ranger)
+  (pt 1 1)
+  ; {T}: You may put a land card from your hand onto the battlefield. Activate only as a sorcery.
+  (activated (cost (tap)) :sorcery
+    (choose c (cards-in you hand land) :by you :up-to 1)
+    (move c :to battlefield)))

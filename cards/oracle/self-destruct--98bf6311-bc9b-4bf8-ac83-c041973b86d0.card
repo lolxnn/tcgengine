@@ -1,0 +1,12 @@
+(card "Self-Destruct"
+  (oracle-id "98bf6311-bc9b-4bf8-ac83-c041973b86d0")
+  (cost {1}{R})
+  (types instant)
+  ; Target creature you control deals X damage to any other target and X damage to itself, where X is its power.
+  (spell
+    (target f (permanents (and creature (controlled-by you))))
+    (target u any-target :other-than f)
+    (let n (power f))
+    (together
+      (damage f n u)
+      (damage f n f))))

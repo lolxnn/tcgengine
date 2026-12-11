@@ -341,26 +341,20 @@ impl Game {
                 // (found by an energy batch: X stayed 0).
                 // 601.2b: so does a spell's additional cost, or the alternative cost it's cast for.
                 // (`spell_or_ability`: not a special action's cost, 116.1, as `PayFrame`'s.)
-                let x_of = |parts: &[CostPart], spell_or_ability: bool| {
-                    self.most_x_of_parts(c.player, c.from, parts, spell_or_ability)
-                };
-                let part_x = match (c.ability, &c.trigger) {
-                    (_, Some(_)) => None,
-                    (Some(i), None) => match self.db.def(c.key.card).abilities.get(i as usize).map(Ability::unhidden) {
-                        Some(Ability::Activated { cost, opts, .. }) => x_of(&cost.parts, !opts.special),
-                        _ => None,
-                    },
-                    (None, None) => match self.header(c.key) {
-                        Some(p) => p.header.additional_cost.as_ref().and_then(|a| x_of(&a.parts, true)),
-                        None => self.card_additional_cost(c.key.card).and_then(|a| x_of(&a.parts, true)),
-                    }
-                    .or_else(|| c.mode.as_ref().and_then(|m| m.alt.as_ref()).and_then(|a| x_of(&a.parts, true))),
-                };
+                let (parts, spell_or_ability) = self.frame_cost_parts(&c);
+                let part_x = self.most_x_of_parts(c.player, c.from, &parts, spell_or_ability);
                 // (A cost with X in its mana too announces that one X, below.)
                 let spell_x = c.ability.is_none() && self.db.def(c.key.card).mana_cost.is_some_and(|m| m.x > 0);
+                // 107.3a-b: cast for an alternative cost that has X ("exile a green card with mana value
+                // X"), X is announced for that cost, not for the mana cost it replaces.
+                let alternative_x = c.ability.is_none()
+                    && c.mode.as_ref().and_then(|m| m.alt.as_ref()).is_some_and(|a| {
+                        a.mana.as_ref().is_none_or(|m| m.x == 0)
+                            && self.most_x_of_parts(c.player, c.from, &a.parts, true).is_some()
+                    });
                 if let Some(max) = part_x
                     && !ability_x
-                    && !spell_x
+                    && (!spell_x || alternative_x)
                 {
                     let player = c.player;
                     return Next::Ask(

@@ -1,0 +1,22 @@
+name: Jecht, Reluctant Guardian // Braska's Final Aeon
+oracle_id: b6cebf8d-37e1-42de-b3f1-1c174ab17ac8
+layout: transform
+faces: 2
+face 1: Jecht, Reluctant Guardian
+  mana_cost: {3}{B}
+  type_line: Legendary Creature — Human Warrior
+  power/toughness: 4/3
+  oracle_text:
+    Menace
+    Whenever Jecht deals combat damage to a player, you may exile it, then return it to the battlefield transformed under its owner's control.
+face 2: Braska's Final Aeon
+  mana_cost: 
+  type_line: Legendary Enchantment Creature — Saga Nightmare
+  power/toughness: 7/7
+  color_indicator: B
+  oracle_text:
+    (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+    I, II — Jecht Beam — Each opponent discards a card and you draw a card.
+    III — Ultimate Jecht Shot — Each opponent sacrifices two creatures of their choice.
+    Menace
+keywords: Transform, Menace

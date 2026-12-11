@@ -97,8 +97,14 @@ impl State {
     /// what it became by a move of the same batch; a later move made a new object the event never
     /// touched (400.7). Found by checked mode: "counters put on a tapped creature this turn" read
     /// the untapped card the creature became when it died later.
+    ///
+    /// An event read back in turn history (`Batch::Of`) names that object also once it has left in its
+    /// turn (608.2h): "you put a counter on a creature this turn", which entered with it and died.
     pub(crate) fn follow(&self, old: ObjectId, why: Why) -> Option<ObjectId> {
-        let new = self.successor(old)?;
+        let new = match why {
+            Why::SameBatch(Batch::Of(_)) => self.hop(old)?,
+            _ => self.successor(old)?,
+        };
         if let Why::SameBatch(b) = why {
             let batch = self.batch_of(b);
             if batch.is_none() || self.move_batch(old, new) != batch {

@@ -1,0 +1,14 @@
+(card "Telling Time"
+  (oracle-id "192f3c8a-1120-4f7f-ae0f-fe9bde59cd08")
+  (cost {1}{U})
+  (types instant)
+  ; Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library.
+  (spell
+    (let top (top-of-library you 3))
+    (look-at you top)
+    (choose c top :by you :hidden)
+    (move c :to hand)
+    (let rest (objects library (and (is top) (not (is c)))))
+    (choose u rest :by you :hidden)
+    (move u :to library :position top)
+    (move (objects library (and (is top) (not (is c)) (not (is u)))) :to library :position bottom)))

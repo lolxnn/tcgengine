@@ -1,0 +1,13 @@
+(card "Thieves' Tools"
+  (oracle-id "7fe361ef-a168-4847-92a2-21c1661aac06")
+  (cost {1}{B})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (triggered (enters _ (is this)) (create-treasures 1))
+  ; Equipped creature can't be blocked as long as its power is 3 or less.
+  (static (affect (permanents (and (is (enchanted)) (power <= 3))) (unblockable)))
+  ; Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

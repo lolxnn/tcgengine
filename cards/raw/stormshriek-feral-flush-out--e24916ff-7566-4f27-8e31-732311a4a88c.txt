@@ -1,0 +1,17 @@
+name: Stormshriek Feral // Flush Out
+oracle_id: e24916ff-7566-4f27-8e31-732311a4a88c
+layout: adventure
+faces: 2
+face 1: Stormshriek Feral
+  mana_cost: {4}{R}
+  type_line: Creature — Dragon
+  power/toughness: 3/3
+  oracle_text:
+    Flying, haste
+    {1}{R}: This creature gets +1/+0 until end of turn.
+face 2: Flush Out
+  mana_cost: {1}{R}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Discard a card. If you do, draw two cards. (Then shuffle this card into its owner's library.)
+keywords: Flying, Haste

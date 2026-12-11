@@ -1,0 +1,9 @@
+name: Voracious Vermin
+oracle_id: 8d36d80e-9934-4b56-bf3c-2b18a6da3d2d
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Rat
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, create a 1/1 black Rat creature token with "This token can't block."
+  Whenever another creature you control dies, put a +1/+1 counter on this creature.

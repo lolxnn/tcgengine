@@ -1,0 +1,7 @@
+name: Sanctum of Tranquil Light
+oracle_id: 1818b0b1-0104-4673-9be8-acfc773ef87d
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Each Shrine has an ability that counts the number of Shrines you control. These abilities include the Shrine they're printed on.
+- 2020-06-23 (wotc): Shrines count only enchantments with the subtype Shrine. Other cards with “shrine” in their name (such as Jungle Shrine, Luxa River Shrine, and Nantuko Shrine) don't count.
+- 2020-06-23 (wotc): The cost reduction applies only to generic mana in the cost of the activated ability. It can't reduce the {W} requirement.

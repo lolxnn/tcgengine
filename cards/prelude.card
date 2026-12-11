@@ -877,7 +877,9 @@
       :if (holds this (cast-from hand))
       (instead
         (as e (move h :to exile))
-        (delayed (step-begins upkeep :of you) :once (for-each o e (may :by you (play-free o))))))))
+        (delayed (step-begins upkeep :of you)
+          :once
+          (for-each o e (may :by you (play-free o :as-spell any))))))))
 
 ; 702.95a Soulbond: "When this creature enters, if you control both this creature and another
 ; creature and both are unpaired, you may pair this creature with another unpaired creature you
@@ -1150,7 +1152,7 @@
   (if (= (this-game (performs _ (and (same-name-as this) (controlled-by you)) :action resolve)) 1)
     (delayed (step-begins precombat-main :of you) :forever
       (as c (copy-card this))
-      (may :by you (play-free c))))
+      (may :by you (play-free c :as-spell any))))
   (move this :to exile))
 
 ; 702.174a Gift a [something]: "As an additional cost to cast this spell, you may choose an opponent." The
@@ -1487,7 +1489,7 @@
       (let cs (top-of-library you n))
       (reveal cs)
       (choose c (objects library (and (is cs) (same-name-as s))) :by you :up-to n)
-      (for-each o c (play-free o))
+      (for-each o c (play-free o :as-spell any))
       (let rest (objects library (is cs)))
       (choose order rest :by you :count (count rest) :in-order)
       (move order :to library :position bottom))))

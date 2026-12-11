@@ -1,0 +1,11 @@
+name: Nightpack Ambusher
+oracle_id: 4d67357c-5939-45c8-a656-aaf76728a5a6
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Creature — Wolf
+power/toughness: 4/4
+oracle_text:
+  Flash
+  Other Wolves and Werewolves you control get +1/+1.
+  At the beginning of your end step, if you didn't cast a spell this turn, create a 2/2 green Wolf creature token.
+keywords: Flash

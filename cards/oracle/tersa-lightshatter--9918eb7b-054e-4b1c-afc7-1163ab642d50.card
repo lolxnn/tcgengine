@@ -1,0 +1,19 @@
+(card "Tersa Lightshatter"
+  (oracle-id "9918eb7b-054e-4b1c-afc7-1163ab642d50")
+  (cost {2}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes orc wizard)
+  (pt 3 3)
+  ; Haste
+  (keyword haste)
+  ; When Tersa Lightshatter enters, discard up to two cards, then draw that many cards.
+  (triggered (enters _ (is this))
+    (choose cs (cards-in you hand) :by you :up-to 2)
+    (as d (discard cs))
+    (draw you (count d)))
+  ; Whenever Tersa Lightshatter attacks, if there are seven or more cards in your graveyard, exile a card at random from your graveyard. You may play that card this turn.
+  (triggered (attacks _ (is this)) :if (>= (count (cards-in you graveyard)) 7)
+    (choose-random c (cards-in you graveyard))
+    (as e (exile c))
+    (effect :end-of-turn (affect e (may-play)))))

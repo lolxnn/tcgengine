@@ -1,0 +1,7 @@
+name: Crystalline Giant
+oracle_id: 49a46cfa-f2e9-4718-a6cb-47dbb0792b56
+source: Scryfall rulings API
+
+- 2020-04-17 (wotc): As long as Crystalline Giant doesn't have all ten of the listed counters on it, you'll put one on it at the beginning of combat on your turn. If it has all ten kinds, the ability will trigger but you won't put any counter on it.
+- 2020-04-17 (wotc): If Crystalline Giant has one of the listed keywords but not because of a counter of that kind, that kind of counter is still eligible to be chosen at random.
+- 2020-04-17 (wotc): You choose a kind of counter at random and put it on Crystalline Giant all while its ability is resolving. Players can't take actions between the time the choice is made and the time Crystalline Giant has the counter.

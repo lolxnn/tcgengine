@@ -1,0 +1,10 @@
+name: Herald of Slaanesh
+oracle_id: ea912e4f-c734-4c7b-9e80-8961ca57cdd3
+layout: normal
+mana_cost: {2}{R}
+type_line: Creature — Demon
+power/toughness: 2/2
+oracle_text:
+  Locus of Slaanesh — Demon spells you cast cost {2} less to cast.
+  Other Demons you control have haste.
+keywords: Locus of Slaanesh

@@ -1,0 +1,12 @@
+(card "Iron Apprentice"
+  (oracle-id "cd0c8db0-67ee-483b-8298-455cce35fef7")
+  (cost {1})
+  (types artifact creature)
+  (subtypes construct)
+  (pt 0 0)
+  ; This creature enters with a +1/+1 counter on it.
+  (static (replace (enters _ (is this)) (modify (with-counters +1/+1 1))))
+  ; When this creature dies, if it had counters on it, put those counters on target creature you control.
+  (triggered (dies x (is this)) :if (> (counters x any) 0)
+    (target t (permanents (and creature (controlled-by you))))
+    (put-counters-of x t)))

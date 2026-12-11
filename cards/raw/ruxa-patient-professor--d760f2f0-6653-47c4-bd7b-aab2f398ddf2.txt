@@ -1,0 +1,10 @@
+name: Ruxa, Patient Professor
+oracle_id: d760f2f0-6653-47c4-bd7b-aab2f398ddf2
+layout: normal
+mana_cost: {2}{G}{G}
+type_line: Legendary Creature — Bear Druid
+power/toughness: 4/4
+oracle_text:
+  Whenever Ruxa enters or attacks, return target creature card with no abilities from your graveyard to your hand.
+  Creatures you control with no abilities get +1/+1.
+  For each creature you control with no abilities, you may have that creature assign its combat damage as though it weren't blocked.

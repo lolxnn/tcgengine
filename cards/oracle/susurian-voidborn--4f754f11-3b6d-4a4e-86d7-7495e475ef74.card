@@ -1,0 +1,13 @@
+(card "Susurian Voidborn"
+  (oracle-id "4f754f11-3b6d-4a4e-86d7-7495e475ef74")
+  (cost {2}{B})
+  (types creature)
+  (subtypes vampire soldier)
+  (pt 2 2)
+  ; Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.
+  (triggered (dies _ (or (is this) (and (or creature artifact) (controlled-by you))))
+    (target p (opponents))
+    (lose-life p 1)
+    (gain-life you 1))
+  ; Warp {B} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {B})))

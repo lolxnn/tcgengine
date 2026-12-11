@@ -1,0 +1,7 @@
+name: Necrotic Hex
+oracle_id: a6e720a2-9819-40ec-a811-7812898b531a
+layout: normal
+mana_cost: {6}{B}
+type_line: Sorcery
+oracle_text:
+  Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens.

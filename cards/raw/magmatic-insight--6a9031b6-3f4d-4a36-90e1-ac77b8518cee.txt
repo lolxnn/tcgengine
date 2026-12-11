@@ -1,0 +1,8 @@
+name: Magmatic Insight
+oracle_id: 6a9031b6-3f4d-4a36-90e1-ac77b8518cee
+layout: normal
+mana_cost: {R}
+type_line: Sorcery
+oracle_text:
+  As an additional cost to cast this spell, discard a land card.
+  Draw two cards.

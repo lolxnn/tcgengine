@@ -1,0 +1,15 @@
+(card "Cormela, Glamour Thief"
+  (oracle-id "3cd9bac9-0abc-43d8-9f84-94f965f7a2e0")
+  (cost {1}{U}{B}{R})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire rogue)
+  (pt 2 4)
+  ; Haste
+  (keyword haste)
+  ; {1}, {T}: Add {U}{B}{R}. Spend this mana only to cast instant and/or sorcery spells.
+  (activated (cost {1} (tap)) (add-mana you {U}{B}{R} :only (and spell (or instant sorcery))))
+  ; When Cormela dies, return up to one target instant or sorcery card from your graveyard to your hand.
+  (triggered (dies _ (is this))
+    (target t (cards-in you graveyard (or instant sorcery)) :up-to 1)
+    (move t :to hand)))

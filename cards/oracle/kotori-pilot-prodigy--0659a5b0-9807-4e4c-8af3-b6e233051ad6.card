@@ -1,0 +1,15 @@
+(card "Kotori, Pilot Prodigy"
+  (oracle-id "0659a5b0-9807-4e4c-8af3-b6e233051ad6")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes moonfolk pilot)
+  (pt 2 4)
+  ; Vehicles you control have crew 2.
+  (static
+    (affect (permanents (and (subtype vehicle) (controlled-by you))) (add-ability (keyword crew 2))))
+  ; At the beginning of combat on your turn, target artifact creature you control gains lifelink and vigilance until end of turn.
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and artifact creature (controlled-by you))))
+    (effect :end-of-turn
+      (affect t (add-ability (keyword lifelink)) (add-ability (keyword vigilance))))))

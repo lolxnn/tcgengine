@@ -1,0 +1,9 @@
+(card "Carnivorous Canopy"
+  (oracle-id "b3360259-19df-43c6-95a9-e76770f2fb77")
+  (cost {2}{G})
+  (types sorcery)
+  ; Destroy target artifact, enchantment, or creature with flying. If that permanent's mana value was 3 or less, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+  (spell
+    (target t (permanents (or artifact enchantment (and creature (has flying)))))
+    (destroy t)
+    (if (was t (mana-value <= 3)) (proliferate you))))

@@ -1,0 +1,21 @@
+(card "The Swarmweaver"
+  (oracle-id "50120e90-2fdf-43c1-93e2-2230ee4e63fc")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types artifact creature)
+  (subtypes scarecrow)
+  (pt 2 3)
+  ; When The Swarmweaver enters, create two 1/1 black and green Insect creature tokens with flying.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Insect"
+        (types creature)
+        (subtypes insect)
+        (colors black green)
+        (pt 1 1)
+        (keyword flying))))
+  ; Delirium — As long as there are four or more card types among cards in your graveyard, Insects and Spiders you control get +1/+1 and have deathtouch.
+  (static :if (>= (card-types-among (cards-in you graveyard)) 4)
+    (affect (permanents (and (or (subtype insect) (subtype spider)) (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword deathtouch)))))

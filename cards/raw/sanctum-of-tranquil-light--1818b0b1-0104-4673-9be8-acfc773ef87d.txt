@@ -1,0 +1,7 @@
+name: Sanctum of Tranquil Light
+oracle_id: 1818b0b1-0104-4673-9be8-acfc773ef87d
+layout: normal
+mana_cost: {W}
+type_line: Legendary Enchantment — Shrine
+oracle_text:
+  {5}{W}: Tap target creature. This ability costs {1} less to activate for each Shrine you control.

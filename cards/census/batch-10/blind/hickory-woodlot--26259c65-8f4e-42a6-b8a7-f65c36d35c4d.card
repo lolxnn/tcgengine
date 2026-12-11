@@ -1,0 +1,9 @@
+(card "Hickory Woodlot"
+  (oracle-id "26259c65-8f4e-42a6-b8a7-f65c36d35c4d")
+  (types land)
+  ; This land enters tapped with two depletion counters on it.
+  (static (replace (enters _ (is this)) (modify tapped (with-counters depletion 2))))
+  ; {T}, Remove a depletion counter from this land: Add {G}{G}. If there are no depletion counters on this land, sacrifice it.
+  (activated (cost (tap) (remove-counters depletion 1))
+    (add-mana you {G}{G})
+    (if (= (counters this depletion) 0) (sacrifice this))))

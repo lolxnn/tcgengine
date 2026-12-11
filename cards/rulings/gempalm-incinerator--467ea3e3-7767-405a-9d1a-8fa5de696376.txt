@@ -1,0 +1,7 @@
+name: Gempalm Incinerator
+oracle_id: 467ea3e3-7767-405a-9d1a-8fa5de696376
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): The cycling ability and the triggered ability are separate. If the triggered ability doesn't resolve (because, for example, it has been countered, or all of its targets have become illegal), the cycling ability will still resolve, and you'll draw a card.
+- 2022-12-08 (wotc): When you cycle this card, first the cycling ability goes on the stack, then the triggered ability goes on the stack on top of it. The triggered ability will resolve before you draw a card from the cycling ability.
+- 2022-12-08 (wotc): You can cycle this card even if there are no legal targets for the triggered ability.

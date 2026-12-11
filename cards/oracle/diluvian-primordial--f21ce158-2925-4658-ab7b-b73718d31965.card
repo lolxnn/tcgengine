@@ -15,5 +15,5 @@
       :one-each owner)
     (for-each o ts
       (may :by you
-        (as s (play-free o))
+        (as s (play-free o :as-spell any))
         (effect :forever (replace (moves _ (is s) :to graveyard) (modify (to exile))))))))

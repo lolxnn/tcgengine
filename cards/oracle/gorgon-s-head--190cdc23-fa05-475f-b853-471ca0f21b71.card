@@ -1,0 +1,11 @@
+(card "Gorgon's Head"
+  (oracle-id "190cdc23-fa05-475f-b853-471ca0f21b71")
+  (cost {1})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature has deathtouch.
+  (static (affect (enchanted) (add-ability (keyword deathtouch))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

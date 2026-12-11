@@ -1,0 +1,10 @@
+name: Hopeless Nightmare
+oracle_id: 5e63b69c-d901-4a01-8dfa-88e044856239
+layout: normal
+mana_cost: {B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, each opponent discards a card and loses 2 life.
+  When this enchantment is put into a graveyard from the battlefield, scry 2.
+  {2}{B}: Sacrifice this enchantment.
+keywords: Scry

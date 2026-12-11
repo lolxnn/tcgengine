@@ -1,0 +1,6 @@
+name: Medomai the Ageless
+oracle_id: b6b91ea7-a22c-4835-8c62-3360b0fd3a8b
+source: Scryfall rulings API
+
+- 2013-09-15 (wotc): An "extra turn" is any turn created by a spell or ability. Notably, it doesn't include additional turns taken in tournaments after time expires for a round.
+- 2013-09-15 (wotc): It doesn't matter whose turn it is. In very rare cases, an opponent may be taking an extra turn and gain control of Medomai. Medomai can't attack during that turn.

@@ -1,0 +1,5 @@
+name: Erebos's Intervention
+oracle_id: e078585e-7058-4746-a884-3c9a14630a1b
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): If you choose the first mode and the target creature is an illegal target by the time Erebos’s Intervention tries to resolve, the spell won’t resolve. You won’t gain X life.

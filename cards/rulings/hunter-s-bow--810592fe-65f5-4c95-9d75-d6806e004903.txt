@@ -1,0 +1,5 @@
+name: Hunter's Bow
+oracle_id: 810592fe-65f5-4c95-9d75-d6806e004903
+source: Scryfall rulings API
+
+- 2024-07-05 (wotc): If either creature is an illegal target as Hunter's Bow's first ability tries to resolve, the creature you control won't deal damage.

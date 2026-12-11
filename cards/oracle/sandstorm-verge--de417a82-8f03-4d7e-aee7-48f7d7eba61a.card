@@ -1,0 +1,10 @@
+(card "Sandstorm Verge"
+  (oracle-id "de417a82-8f03-4d7e-aee7-48f7d7eba61a")
+  (types land)
+  (subtypes desert)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {3}, {T}: Target creature can't block this turn. Activate only as a sorcery.
+  (activated (cost {3} (tap)) :sorcery
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (cant-block)))))

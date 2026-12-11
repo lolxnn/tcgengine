@@ -1,0 +1,10 @@
+name: Itzquinth, Firstborn of Gishath
+oracle_id: f976a244-1240-4430-9182-bb8d6d932ea0
+layout: normal
+mana_cost: {R}{G}
+type_line: Legendary Creature — Dinosaur
+power/toughness: 2/3
+oracle_text:
+  Haste
+  When Itzquinth enters, you may pay {2}. When you do, target Dinosaur you control deals damage equal to its power to another target creature.
+keywords: Haste

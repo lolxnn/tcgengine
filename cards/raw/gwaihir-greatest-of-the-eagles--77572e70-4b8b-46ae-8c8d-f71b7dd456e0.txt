@@ -1,0 +1,11 @@
+name: Gwaihir, Greatest of the Eagles
+oracle_id: 77572e70-4b8b-46ae-8c8d-f71b7dd456e0
+layout: normal
+mana_cost: {4}{W}
+type_line: Legendary Creature — Bird Noble
+power/toughness: 5/5
+oracle_text:
+  Flying
+  Whenever Gwaihir attacks, target attacking creature gains flying until end of turn.
+  At the beginning of each end step, if you gained 3 or more life this turn, create a 3/3 white Bird creature token with flying and "Whenever this token attacks, target attacking creature gains flying until end of turn."
+keywords: Flying

@@ -1,0 +1,12 @@
+(card "Vodalian Wave-Knight"
+  (oracle-id "148145ef-a368-4caf-921d-e3809adf03de")
+  (cost {2}{W}{U})
+  (types creature)
+  (subtypes merfolk knight)
+  (pt 3 3)
+  ; Whenever you draw a card, put a +1/+1 counter on each other Merfolk and/or Knight you control.
+  (triggered (draws you)
+    (put-counters (permanents (and other (controlled-by you)
+          (or (subtype merfolk) (subtype knight))))
+      +1/+1
+      1)))

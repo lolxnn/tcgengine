@@ -1,0 +1,20 @@
+name: Docent of Perfection // Final Iteration
+oracle_id: 85e797de-da27-4cd5-8fa4-4aef948988b2
+layout: transform
+faces: 2
+face 1: Docent of Perfection
+  mana_cost: {3}{U}{U}
+  type_line: Creature — Insect Horror
+  power/toughness: 5/4
+  oracle_text:
+    Flying
+    Whenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token. Then if you control three or more Wizards, transform this creature.
+face 2: Final Iteration
+  mana_cost: 
+  type_line: Creature — Eldrazi Insect
+  power/toughness: 6/5
+  oracle_text:
+    Flying
+    Wizards you control get +2/+1 and have flying.
+    Whenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token.
+keywords: Flying, Transform

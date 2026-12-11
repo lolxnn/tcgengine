@@ -1,0 +1,7 @@
+name: Tyvar the Bellicose
+oracle_id: a21d321b-2172-4577-a05b-399a019e3448
+source: Scryfall rulings API
+
+- 2023-05-12 (wotc): If Tyvar leaves the battlefield and returns to the battlefield in the same turn, or if Tyvar leaves and another Tyvar appears, the triggered ability granted by the new one is different than the triggered ability granted by the old one. The one granted by the new Tyvar may trigger for each creature you control, even if the ability granted by the old Tyvar triggered for those creatures that turn. (Note that creatures you control won't have the ability granted by the old one anymore, and if you control multiple Tyvars, you won't have the opportunity to activate mana abilities before the "legend rule" gets you down to one Tyvar.)
+- 2023-05-12 (wotc): If the mana ability that caused the granted triggered ability to trigger was activated while casting a spell or activating an ability, the triggered ability will resolve (and +1/+1 counters will be added) before that spell or ability.
+- 2023-05-12 (wotc): The ability that Tyvar grants to each creature you control functions independently for each creature. Specifically, the ability can trigger once each turn for each creature you control, not just once total.

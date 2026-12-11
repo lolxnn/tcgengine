@@ -1,0 +1,10 @@
+name: Fractal Harness
+oracle_id: 09342fd7-3dad-431e-8b87-de8a9287e757
+layout: normal
+mana_cost: {X}{2}{G}
+type_line: Artifact — Equipment
+oracle_text:
+  When this Equipment enters, create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it and attach this Equipment to it.
+  Whenever equipped creature attacks, double the number of +1/+1 counters on it.
+  Equip {2}
+keywords: Equip, Double

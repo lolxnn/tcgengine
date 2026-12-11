@@ -1,0 +1,13 @@
+(card "Abyssal Persecutor"
+  (oracle-id "7282f643-191b-41be-9f6f-82360c915d6d")
+  (cost {2}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying, trample
+  (keyword flying)
+  (keyword trample)
+  ; You can't win the game and your opponents can't lose the game.
+  (static
+    (forbid (wins-game you))
+    (forbid (loses-game (opponents)))))

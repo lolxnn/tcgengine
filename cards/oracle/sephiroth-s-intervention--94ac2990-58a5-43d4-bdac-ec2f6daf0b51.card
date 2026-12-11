@@ -1,0 +1,9 @@
+(card "Sephiroth's Intervention"
+  (oracle-id "94ac2990-58a5-43d4-bdac-ec2f6daf0b51")
+  (cost {3}{B})
+  (types instant)
+  ; Destroy target creature. You gain 2 life.
+  (spell
+    (target t creature-permanent)
+    (destroy t)
+    (gain-life you 2)))

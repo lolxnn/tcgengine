@@ -1,0 +1,11 @@
+(card "Oran-Rief Hydra"
+  (oracle-id "1b065a17-14a4-433f-a6c8-2c8212f505c7")
+  (cost {4}{G}{G})
+  (types creature)
+  (subtypes hydra)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Landfall — Whenever a land you control enters, put a +1/+1 counter on this creature. If that land is a Forest, put two +1/+1 counters on this creature instead.
+  (triggered (enters x (and land (controlled-by you)))
+    (if (was x (subtype forest)) (put-counters this +1/+1 2) :else (put-counters this +1/+1 1))))

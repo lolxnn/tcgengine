@@ -1,0 +1,6 @@
+name: Necrotic Hex
+oracle_id: a6e720a2-9819-40ec-a811-7812898b531a
+source: Scryfall rulings API
+
+- 2020-11-10 (wotc): Let's say everyone controls lots of creatures. As Necrotc Hex resolves, first the player whose turn it is (likely you) chooses which six creatures they'll sacrifice, then each other player in turn order does the same, knowing the choices of players before them. Then all creatures are sacrificed simultaneously. Finally, you'll create the six tapped Zombies.
+- 2020-11-10 (wotc): You'll create six tapped Zombies no matter how many creatures you sacrifice.

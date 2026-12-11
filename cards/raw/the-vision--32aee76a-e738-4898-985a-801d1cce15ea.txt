@@ -1,0 +1,13 @@
+name: The Vision
+oracle_id: 32aee76a-e738-4898-985a-801d1cce15ea
+layout: normal
+mana_cost: {4}
+type_line: Legendary Artifact Creature — Robot Hero
+power/toughness: 2/5
+oracle_text:
+  Flying, vigilance
+  Whenever you cast a noncreature spell, choose one that hasn't been chosen this turn —
+  • Solar Beam — The Vision gains double strike until end of turn.
+  • Density Control — The Vision gains indestructible until end of turn.
+  • Technopathy — Draw a card.
+keywords: Density Control, Flying, Vigilance, Technopathy, Solar Beam

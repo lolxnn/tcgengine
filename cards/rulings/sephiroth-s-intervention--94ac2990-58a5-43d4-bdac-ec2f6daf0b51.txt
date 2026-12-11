@@ -1,0 +1,5 @@
+name: Sephiroth's Intervention
+oracle_id: 94ac2990-58a5-43d4-bdac-ec2f6daf0b51
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If the target creature is an illegal target as Sephiroth's Intervention tries to resolve, it won't resolve and none of its effects will happen. You won't gain life.

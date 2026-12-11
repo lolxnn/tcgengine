@@ -1,0 +1,7 @@
+name: Mutinous Massacre
+oracle_id: 9fdd445a-c8e1-4309-9d74-374676fcac1d
+layout: normal
+mana_cost: {3}{B}{B}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose odd or even. Destroy each creature with mana value of the chosen quality. Then gain control of all creatures until end of turn. Untap them. They gain haste until end of turn. (Zero is even.)

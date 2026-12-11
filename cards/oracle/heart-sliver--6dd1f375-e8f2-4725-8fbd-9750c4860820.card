@@ -1,0 +1,8 @@
+(card "Heart Sliver"
+  (oracle-id "6dd1f375-e8f2-4725-8fbd-9750c4860820")
+  (cost {1}{R})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; All Sliver creatures have haste.
+  (static (affect (permanents (and creature (subtype sliver))) (add-ability (keyword haste)))))

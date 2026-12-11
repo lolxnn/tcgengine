@@ -1,0 +1,12 @@
+(card "Captivating Cave"
+  (oracle-id "4c77767a-8133-43bc-b7a5-09a73259d354")
+  (types land)
+  (subtypes cave)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; {4}, {T}, Sacrifice this land: Put two +1/+1 counters on target creature. Activate only as a sorcery.
+  (activated (cost {4} (tap) (sacrifice _ (permanents (is this)))) :sorcery
+    (target t (permanents creature))
+    (put-counters t +1/+1 2)))

@@ -1,0 +1,8 @@
+name: Vedalken Engineer
+oracle_id: b36accb4-cde6-4b1d-b549-8c975cfa999d
+layout: normal
+mana_cost: {1}{U}
+type_line: Creature — Vedalken Artificer
+power/toughness: 1/1
+oracle_text:
+  {T}: Add two mana of any one color. Spend this mana only to cast artifact spells or activate abilities of artifacts.

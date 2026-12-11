@@ -1,0 +1,11 @@
+(card "Oath of Gideon"
+  (oracle-id "ea168acc-22a1-4ba5-affd-fb813b93535a")
+  (cost {2}{W})
+  (supertypes legendary)
+  (types enchantment)
+  ; When Oath of Gideon enters, create two 1/1 white Kor Ally creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2 (token "Kor Ally" (types creature) (subtypes kor ally) (colors white) (pt 1 1))))
+  ; Each planeswalker you control enters with an additional loyalty counter on it.
+  (static
+    (replace (enters _ (and planeswalker (controlled-by you))) (modify (with-counters loyalty 1)))))

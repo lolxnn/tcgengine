@@ -1,0 +1,11 @@
+(card "Prosperous Partnership"
+  (oracle-id "a40de3b1-b24b-4da4-b550-9ac9838aecba")
+  (cost {1}{R}{W})
+  (types enchantment)
+  ; When this enchantment enters, create two 1/1 green and white Citizen creature tokens.
+  (triggered (enters _ (is this))
+    (create-tokens 2
+      (token "Citizen" (types creature) (subtypes citizen) (colors green white) (pt 1 1))))
+  ; Tap three untapped creatures you control: Create a Treasure token.
+  (activated (cost (tap-untapped _ (permanents (and creature (controlled-by you))) :count 3))
+    (create-treasures 1)))

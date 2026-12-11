@@ -1,0 +1,8 @@
+name: Eruth, Tormented Prophet
+oracle_id: a0380b63-58ef-4545-beec-6ad307bbc21b
+layout: normal
+mana_cost: {1}{U}{R}
+type_line: Legendary Creature — Human Wizard
+power/toughness: 2/4
+oracle_text:
+  If you would draw a card, exile the top two cards of your library instead. You may play those cards this turn.

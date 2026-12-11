@@ -1,0 +1,15 @@
+(card "Erebos's Intervention"
+  (oracle-id "e078585e-7058-4746-a884-3c9a14630a1b")
+  (cost {X}{B})
+  (types instant)
+  ; Choose one —
+  ; • Target creature gets -X/-X until end of turn. You gain X life.
+  ; • Exile up to twice X target cards from graveyards.
+  (spell
+    (choose-one (mode
+        (target t creature-permanent)
+        (effect :end-of-turn (affect t (modify-pt (- 0 x) (- 0 x))))
+        (gain-life you x))
+      (mode
+        (target ts (objects graveyard any) :up-to (* 2 x))
+        (exile ts)))))

@@ -1,0 +1,12 @@
+name: Hunted Bonebrute
+oracle_id: c1d9c41a-0941-4b7e-b8a6-890d30386458
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Skeleton Beast
+power/toughness: 6/2
+oracle_text:
+  Menace
+  When this creature enters, target opponent creates two 1/1 white Dog creature tokens.
+  When this creature dies, each opponent loses 3 life.
+  Disguise {1}{B}
+keywords: Menace, Disguise

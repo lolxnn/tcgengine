@@ -1,0 +1,17 @@
+(card "Oreskos Explorer"
+  (oracle-id "a3055ae8-990d-495a-9cb5-971407990cfa")
+  (cost {1}{W})
+  (types creature)
+  (subtypes cat scout)
+  (pt 2 2)
+  ; When this creature enters, search your library for up to X Plains cards, where X is the number of players who control more lands than you. Reveal those cards, put them into your hand, then shuffle.
+  (triggered (enters _ (is this))
+    (let n
+      (sum-over q (players)
+        (count (when (> (count (permanents (and land (controlled-by q))))
+              (count (permanents (and land (controlled-by you)))))
+            q))))
+    (search c you library (subtype plains) n)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you)))

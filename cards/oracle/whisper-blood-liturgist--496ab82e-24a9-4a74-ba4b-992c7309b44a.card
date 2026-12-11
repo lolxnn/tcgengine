@@ -1,0 +1,11 @@
+(card "Whisper, Blood Liturgist"
+  (oracle-id "496ab82e-24a9-4a74-ba4b-992c7309b44a")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human cleric)
+  (pt 2 2)
+  ; {T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield.
+  (activated (cost (tap) (sacrifice _ (permanents (and creature (controlled-by you))) :count 2))
+    (target t (cards-in you graveyard creature))
+    (move t :to battlefield)))

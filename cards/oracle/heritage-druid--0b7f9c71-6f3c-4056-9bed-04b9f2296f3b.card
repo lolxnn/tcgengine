@@ -1,0 +1,9 @@
+(card "Heritage Druid"
+  (oracle-id "0b7f9c71-6f3c-4056-9bed-04b9f2296f3b")
+  (cost {G})
+  (types creature)
+  (subtypes elf druid)
+  (pt 1 1)
+  ; Tap three untapped Elves you control: Add {G}{G}{G}.
+  (activated (cost (tap-untapped _ (permanents (and (subtype elf) (controlled-by you))) :count 3))
+    (add-mana you {G}{G}{G})))

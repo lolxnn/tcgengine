@@ -1,0 +1,11 @@
+name: Ty Lee, Chi Blocker
+oracle_id: 081ad4e3-cda3-41cc-890f-412611dc9ea0
+layout: normal
+mana_cost: {2}{U}
+type_line: Legendary Creature — Human Performer Ally
+power/toughness: 2/1
+oracle_text:
+  Flash
+  Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)
+  When Ty Lee enters, tap up to one target creature. It doesn't untap during its controller's untap step for as long as you control Ty Lee.
+keywords: Prowess, Flash

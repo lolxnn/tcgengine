@@ -1,0 +1,14 @@
+(card "Adelbert Steiner"
+  (oracle-id "657a4500-4b47-4c78-945b-a7791af7d10e")
+  (cost {1}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human knight)
+  (pt 2 1)
+  ; Lifelink
+  (keyword lifelink)
+  ; Adelbert Steiner gets +1/+1 for each Equipment you control.
+  (static
+    (affect this
+      (modify-pt (count (permanents (and (subtype equipment) (controlled-by you))))
+        (count (permanents (and (subtype equipment) (controlled-by you))))))))

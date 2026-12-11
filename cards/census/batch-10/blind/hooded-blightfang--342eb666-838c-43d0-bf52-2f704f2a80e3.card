@@ -1,0 +1,16 @@
+(card "Hooded Blightfang"
+  (oracle-id "342eb666-838c-43d0-bf52-2f704f2a80e3")
+  (cost {2}{B})
+  (types creature)
+  (subtypes snake)
+  (pt 1 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Whenever a creature you control with deathtouch attacks, each opponent loses 1 life and you gain 1 life.
+  (triggered (attacks _ (and creature (has deathtouch) (controlled-by you)))
+    (together (for-each p (opponents) (lose-life p 1)))
+    (gain-life you 1))
+  ; Whenever a creature you control with deathtouch deals damage to a planeswalker, destroy that planeswalker.
+  (triggered (dealt-damage :source (_ (and creature (has deathtouch) (controlled-by you)))
+      :to-object (w planeswalker))
+    (destroy w)))

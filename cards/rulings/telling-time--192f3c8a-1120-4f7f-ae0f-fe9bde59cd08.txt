@@ -1,0 +1,5 @@
+name: Telling Time
+oracle_id: 192f3c8a-1120-4f7f-ae0f-fe9bde59cd08
+source: Scryfall rulings API
+
+- 2005-10-01 (wotc): If there are fewer than three cards in your library, follow the instructions in the order given for any cards that are there.

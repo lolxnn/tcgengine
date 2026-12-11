@@ -611,6 +611,34 @@ fn loyalty_minus_x_reads_x_in_its_target() {
     assert_eq!(v.battlefield.iter().find(|o| !o.counters.is_empty()).map(|o| o.counters[0].1), Some(2));
 }
 
+/// "Toughness greater than its power", "total power and toughness 4 or less": each creature is compared with itself, in
+/// a set and in a trigger's pattern.
+/// CR: 208.1
+#[test]
+fn a_creature_is_compared_with_itself() {
+    let src = r#"
+      (card "Test Bear" (cost {0}) (types creature) (pt 2 2))
+      (card "Test Wall" (cost {0}) (types creature) (pt 1 4))
+      (card "Test Cull" (cost {0}) (types sorcery)
+        (spell (destroy (permanents (and creature (toughness > (power it)))))))
+      (card "Test Trim" (cost {0}) (types sorcery)
+        (spell (destroy (permanents (and creature (toughness <= (- 4 (power it))))))))
+      (card "Test Stout" (cost {0}) (types enchantment)
+        (triggered (enters _ (and creature (toughness > (power it)))) (gain-life you 5)))"#;
+    let start = |hand: Vec<&'static str>, battlefield: Vec<&'static str>| {
+        let p0 = Spec { hand, battlefield, ..Spec::default() };
+        scenario_with_n(compile(src).unwrap(), vec![p0, Spec::default(), Spec::default()], Options::default())
+    };
+    for (spell, dead) in [("Test Cull", "Test Wall"), ("Test Trim", "Test Bear")] {
+        let mut d = start(vec![spell], vec!["Test Bear", "Test Wall"]);
+        cast(&mut d, spell);
+        let gone = graveyard(&d);
+        assert!(gone.contains(&dead.to_string()) && gone.len() == 2, "{spell}: {gone:?}");
+    }
+    let mut d = start(vec!["Test Bear", "Test Wall"], vec!["Test Stout"]);
+    assert_eq!((cast(&mut d, "Test Bear"), cast(&mut d, "Test Wall")), (0, 5));
+}
+
 /// "Lands can't enter the battlefield", and a creature spell that would enter as a copy of a land creature: it is
 /// put into its owner's graveyard. (It stayed on the stack and resolved for ever; found by the blind check.)
 /// CR: 608.3e, 614.17d

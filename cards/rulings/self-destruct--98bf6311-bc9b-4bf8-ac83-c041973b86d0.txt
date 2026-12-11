@@ -1,0 +1,6 @@
+name: Self-Destruct
+oracle_id: 98bf6311-bc9b-4bf8-ac83-c041973b86d0
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): If the target creature you control is an illegal target as Self-Destruct tries to resolve, the creature you control won't deal damage. If the creature you control is a legal target but the other target isn't, your creature will still deal damage to itself.
+- 2025-06-06 (wotc): The value of X is calculated only once, as Self-Destruct resolves.

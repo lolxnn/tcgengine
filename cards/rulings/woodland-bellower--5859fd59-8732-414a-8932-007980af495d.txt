@@ -1,0 +1,5 @@
+name: Woodland Bellower
+oracle_id: 5859fd59-8732-414a-8932-007980af495d
+source: Scryfall rulings API
+
+- 2015-06-22 (wotc): If a card has {X} in its mana cost, X is 0.

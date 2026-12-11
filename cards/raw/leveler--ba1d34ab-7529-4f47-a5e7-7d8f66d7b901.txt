@@ -1,0 +1,8 @@
+name: Leveler
+oracle_id: ba1d34ab-7529-4f47-a5e7-7d8f66d7b901
+layout: normal
+mana_cost: {5}
+type_line: Artifact Creature — Juggernaut
+power/toughness: 10/10
+oracle_text:
+  When this creature enters, exile all cards from your library.

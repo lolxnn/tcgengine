@@ -1,0 +1,24 @@
+(card "Battle at the Helvault"
+  (oracle-id "076584c8-ec58-4711-8f59-4839a4fa88ad")
+  (cost {4}{W}{W})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+  ; I, II — For each player, exile up to one target non-Saga, nonland permanent that player controls until this Saga leaves the battlefield.
+  (chapter 1 2
+    (target ts (permanents (and (not (subtype saga)) (not land)))
+      :up-to (count (players))
+      :one-each controller)
+    (exile-until ts))
+  ; III — Create Avacyn, a legendary 8/8 white Angel creature token with flying, vigilance, and indestructible.
+  (chapter 3
+    (create-tokens 1
+      (token "Avacyn"
+        (supertypes legendary)
+        (types creature)
+        (subtypes angel)
+        (colors white)
+        (pt 8 8)
+        (keyword flying)
+        (keyword vigilance)
+        (keyword indestructible)))))

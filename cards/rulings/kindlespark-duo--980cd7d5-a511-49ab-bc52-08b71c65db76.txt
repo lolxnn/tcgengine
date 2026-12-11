@@ -1,0 +1,6 @@
+name: Kindlespark Duo
+oracle_id: 980cd7d5-a511-49ab-bc52-08b71c65db76
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Kindlespark Duo's last ability resolves before the spell that caused it to trigger. It resolves even if that spell is countered.
+- 2024-07-26 (wotc): Players can cast spells and activate abilities (such as Kindlespark Duo's own activated ability) after the triggered ability resolves but before the spell that caused it to trigger does.

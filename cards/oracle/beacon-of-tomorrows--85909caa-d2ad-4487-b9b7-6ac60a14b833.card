@@ -1,0 +1,10 @@
+(card "Beacon of Tomorrows"
+  (oracle-id "85909caa-d2ad-4487-b9b7-6ac60a14b833")
+  (cost {6}{U}{U})
+  (types sorcery)
+  ; Target player takes an extra turn after this one. Shuffle Beacon of Tomorrows into its owner's library.
+  (spell
+    (target p (players))
+    (extra-turn p)
+    (move this :to library)
+    (shuffle (owner-of this))))

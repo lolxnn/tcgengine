@@ -1,0 +1,10 @@
+name: Rakdos, the Showstopper
+oracle_id: 03a4b997-4738-41a9-933f-e1f765e3a75a
+layout: normal
+mana_cost: {4}{B}{R}
+type_line: Legendary Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  When Rakdos enters, flip a coin for each creature that isn't a Demon, Devil, or Imp. Destroy each creature whose coin comes up tails.
+keywords: Flying, Trample

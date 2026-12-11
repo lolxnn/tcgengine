@@ -1,0 +1,8 @@
+name: Heart Sliver
+oracle_id: 6dd1f375-e8f2-4725-8fbd-9750c4860820
+layout: normal
+mana_cost: {1}{R}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Sliver creatures have haste.

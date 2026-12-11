@@ -1,0 +1,5 @@
+name: Flopsie, Bumi's Buddy
+oracle_id: a8966245-501c-47e4-8ce0-849dcb532eb2
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): The second ability applies only as blockers are declared. If a creature you control with power less than 4 becomes blocked by more than one creature, increasing its power to 4 or greater won't change or undo the block.

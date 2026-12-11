@@ -1,0 +1,11 @@
+name: Bighorner Rancher
+oracle_id: 826e6a6f-3b66-4225-87ee-04e345e047b3
+layout: normal
+mana_cost: {4}{G}
+type_line: Creature — Human Ranger
+power/toughness: 2/5
+oracle_text:
+  Vigilance
+  {T}: Add an amount of {G} equal to the greatest power among creatures you control.
+  Sacrifice this creature: You gain life equal to the greatest toughness among other creatures you control.
+keywords: Vigilance

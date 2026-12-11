@@ -1,0 +1,11 @@
+(card "Ruins of Oran-Rief"
+  (oracle-id "7140f396-1bfa-4b28-ba28-fa15eba74652")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {C}. ({C} represents colorless mana.)
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}: Put a +1/+1 counter on target colorless creature that entered this turn.
+  (activated (cost (tap))
+    (target t (permanents (and creature colorless (arrived-this-turn))))
+    (put-counters t +1/+1 1)))

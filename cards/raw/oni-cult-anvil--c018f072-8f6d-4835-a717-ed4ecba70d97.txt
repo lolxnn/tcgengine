@@ -1,0 +1,8 @@
+name: Oni-Cult Anvil
+oracle_id: c018f072-8f6d-4835-a717-ed4ecba70d97
+layout: normal
+mana_cost: {B}{R}
+type_line: Artifact
+oracle_text:
+  Whenever one or more artifacts you control leave the battlefield during your turn, create a 1/1 colorless Construct artifact creature token. This ability triggers only once each turn.
+  {T}, Sacrifice an artifact: This artifact deals 1 damage to each opponent. You gain 1 life.

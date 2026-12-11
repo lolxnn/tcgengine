@@ -1,0 +1,10 @@
+(card "Herald of Kozilek"
+  (oracle-id "e1890cbc-b15b-44bc-b1c0-ca3d9fd6028a")
+  (cost {1}{U}{R})
+  (types creature)
+  (subtypes eldrazi drone)
+  (pt 2 4)
+  ; Devoid (This card has no color.)
+  (keyword devoid)
+  ; Colorless spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell colorless (controlled-by you)) 1)))

@@ -1,0 +1,7 @@
+name: Gwaihir, Greatest of the Eagles
+oracle_id: 77572e70-4b8b-46ae-8c8d-f71b7dd456e0
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Gwaihir, Greatest of the Eagles's ability looks at how much life you've gained in the turn, even if it wasn't on the battlefield when you gained life. It doesn't care if you also lost life, even if you lost more life than you gained.
+- 2023-06-16 (wotc): If you haven't gained 3 or more life by the time an end step begins, Gwaihir, Greatest of the Eagles's ability won't trigger at all.
+- 2023-06-16 (wotc): You create just one Bird token, no matter how much life you've gained past 3 life.

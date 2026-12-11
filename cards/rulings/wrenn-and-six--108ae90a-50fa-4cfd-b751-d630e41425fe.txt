@@ -1,0 +1,5 @@
+name: Wrenn and Six
+oracle_id: 108ae90a-50fa-4cfd-b751-d630e41425fe
+source: Scryfall rulings API
+
+- 2019-06-14 (wotc): When a spell you cast with retrace resolves or is countered, it's put back into your graveyard. You may use the retrace ability to cast it again.

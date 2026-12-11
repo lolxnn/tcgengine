@@ -1,0 +1,9 @@
+name: Phyrexian Soulgorger
+oracle_id: b6e36e77-0cea-4b7a-b968-774b1e74a992
+layout: normal
+mana_cost: {3}
+type_line: Snow Artifact Creature — Phyrexian Construct
+power/toughness: 8/8
+oracle_text:
+  Cumulative upkeep—Sacrifice a creature. (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+keywords: Cumulative upkeep

@@ -1,0 +1,11 @@
+(card "Gush"
+  (oracle-id "16d8ee99-8ec8-429f-9ba7-818a74b6f910")
+  (cost {4}{U})
+  (types instant)
+  ; You may return two Islands you control to their owner's hand rather than pay this spell's mana cost.
+  (static :zone any
+    (affect you
+      (alternative-cost (is this)
+        (cost (return-to-hand _ (permanents (and (subtype island) (controlled-by you))) :count 2)))))
+  ; Draw two cards.
+  (spell (draw you 2)))

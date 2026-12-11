@@ -7,5 +7,4 @@
     (surveil you 2)
     (choose c (cards-in you graveyard (or instant sorcery)) :by you)
     (effect :end-of-turn (affect c (may-cast :from graveyard))
-      (replace (moves _ (and (is (new-object c)) (controlled-by you)) :from stack :to graveyard)
-        (modify (to exile))))))
+      (replace (moves _ (is (new-object c)) :from stack :to graveyard) (modify (to exile))))))

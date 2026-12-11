@@ -1,0 +1,23 @@
+(card "Professor Dellian Fel"
+  (oracle-id "8c5fe985-69e1-4a03-99fc-a6fd2314a9a7")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes dellian)
+  (loyalty 5)
+  ; +2: You gain 3 life.
+  (loyalty-ability +2 (gain-life you 3))
+  ; 0: You draw a card and lose 1 life.
+  (loyalty-ability 0
+    (draw you 1)
+    (lose-life you 1))
+  ; −3: Destroy target creature.
+  (loyalty-ability -3
+    (target t (permanents creature))
+    (destroy t))
+  ; −6: You get an emblem with "Whenever you gain life, target opponent loses that much life."
+  (loyalty-ability -6
+    (create-emblem (emblem "Professor Dellian Fel Emblem"
+        (triggered (gains-life you :amount n)
+          (target o (opponents))
+          (lose-life o n))))))

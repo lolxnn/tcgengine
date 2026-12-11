@@ -1,0 +1,10 @@
+name: Sarkhan Unbroken
+oracle_id: 1d37b453-f10c-42f2-8390-626a8a8eb27c
+layout: normal
+mana_cost: {2}{G}{U}{R}
+type_line: Legendary Planeswalker — Sarkhan
+loyalty: 4
+oracle_text:
+  +1: Draw a card, then add one mana of any color.
+  −2: Create a 4/4 red Dragon creature token with flying.
+  −8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.

@@ -1,0 +1,7 @@
+name: Fateful Discovery
+oracle_id: 72c6174c-fa2c-4ff2-b76e-eb6e890e97c9
+layout: normal
+mana_cost: {3}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever an artifact you control enters, draw a card.

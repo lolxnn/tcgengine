@@ -1,0 +1,5 @@
+name: Ruins of Oran-Rief
+oracle_id: 7140f396-1bfa-4b28-ba28-fa15eba74652
+source: Scryfall rulings API
+
+- 2016-01-22 (wotc): The target of the last ability didn’t necessarily have to be a colorless creature as it entered the battlefield, provided it entered the battlefield during that turn. However, it does have to be a colorless creature to be a legal target of the ability.

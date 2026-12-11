@@ -1,0 +1,11 @@
+name: Rumbleweed
+oracle_id: 9cfc01a7-e291-4388-bd09-94846d72e291
+layout: normal
+mana_cost: {10}{G}
+type_line: Creature — Plant Elemental
+power/toughness: 8/8
+oracle_text:
+  This spell costs {1} less to cast for each land card in your graveyard.
+  Reach, vigilance, trample
+  When this creature enters, other creatures you control get +3/+3 and gain trample until end of turn.
+keywords: Reach, Vigilance, Trample

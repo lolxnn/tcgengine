@@ -1,0 +1,7 @@
+name: Fungal Rebirth
+oracle_id: b917f39a-3176-47ad-afda-08d09b873c02
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Fungal Rebirth checks only whether a creature died this turn. It doesn't give you additional Saprolings if more than one creature died.
+- 2020-06-23 (wotc): If a creature died this turn, you get Saproling tokens in addition to the permanent card being returned to your hand.
+- 2024-01-12 (wotc): A permanent card is an artifact, battle, creature, enchantment, land, or planeswalker card.

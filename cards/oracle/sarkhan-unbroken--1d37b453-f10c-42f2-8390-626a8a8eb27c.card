@@ -1,0 +1,21 @@
+(card "Sarkhan Unbroken"
+  (oracle-id "1d37b453-f10c-42f2-8390-626a8a8eb27c")
+  (cost {2}{G}{U}{R})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes sarkhan)
+  (loyalty 4)
+  ; +1: Draw a card, then add one mana of any color.
+  (loyalty-ability +1
+    (draw you 1)
+    (add-mana you (one-of W U B R G)))
+  ; −2: Create a 4/4 red Dragon creature token with flying.
+  (loyalty-ability -2
+    (create-tokens 1
+      (token "Dragon" (types creature) (subtypes dragon) (colors red) (pt 4 4) (keyword flying))))
+  ; −8: Search your library for any number of Dragon creature cards, put them onto the battlefield, then shuffle.
+  (loyalty-ability -8
+    (search c you library (and creature (subtype dragon))
+      (count (cards-in you library (and creature (subtype dragon)))))
+    (move c :to battlefield)
+    (shuffle you)))

@@ -1,0 +1,7 @@
+name: Long River Lurker
+oracle_id: c65c4d01-29da-47e6-993c-a265cf1f198c
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): If a token is exiled this way, it will cease to exist and won't return to the battlefield.
+- 2024-07-26 (wotc): Once a ward ability of another Frog has triggered, causing it to lose ward by removing Long River Lurker or changing its creature types won't affect that ability. The appropriate player will still have to pay {1} or have their spell or ability countered.
+- 2024-07-26 (wotc): Once the exiled permanent returns, it's considered a new object with no relation to the object that it was. Auras attached to the exiled permanent will be put into their owners' graveyards. Equipment attached to the exiled permanent will become unattached and remain on the battlefield. Any counters on the exiled permanent will cease to exist.

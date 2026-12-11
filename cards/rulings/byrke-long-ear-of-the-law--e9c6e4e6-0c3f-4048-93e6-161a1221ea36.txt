@@ -1,0 +1,5 @@
+name: Byrke, Long Ear of the Law
+oracle_id: e9c6e4e6-0c3f-4048-93e6-161a1221ea36
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): To double the number of +1/+1 counters on a creature, put a number of +1/+1 counters on it equal to the number it already has. Replacement effects that modify the number of counters being placed on creatures you control, such as the effect of Branching Evolution, apply to this ability as normal.

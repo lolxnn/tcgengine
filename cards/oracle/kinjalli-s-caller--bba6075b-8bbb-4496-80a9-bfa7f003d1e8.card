@@ -1,0 +1,8 @@
+(card "Kinjalli's Caller"
+  (oracle-id "bba6075b-8bbb-4496-80a9-bfa7f003d1e8")
+  (cost {W})
+  (types creature)
+  (subtypes human cleric)
+  (pt 0 3)
+  ; Dinosaur spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (subtype dinosaur) (controlled-by you)) 1)))

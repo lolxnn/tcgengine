@@ -1,0 +1,12 @@
+(card "Hopeless Nightmare"
+  (oracle-id "5e63b69c-d901-4a01-8dfa-88e044856239")
+  (cost {B})
+  (types enchantment)
+  ; When this enchantment enters, each opponent discards a card and loses 2 life.
+  (triggered (enters _ (is this))
+    (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d)))
+    (together (for-each p (opponents) (lose-life p 2))))
+  ; When this enchantment is put into a graveyard from the battlefield, scry 2.
+  (triggered (moves _ (is this) :from battlefield :to graveyard) (scry you 2))
+  ; {2}{B}: Sacrifice this enchantment.
+  (activated (cost {2}{B}) (sacrifice this)))

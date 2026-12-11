@@ -1,0 +1,13 @@
+(card "Celestial Mantle"
+  (oracle-id "7417bc73-a75a-4c3a-88d2-17b43e225c2c")
+  (cost {3}{W}{W}{W})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; Enchanted creature gets +3/+3.
+  (static (affect (enchanted) (modify-pt 3 3)))
+  ; Whenever enchanted creature deals combat damage to a player, double its controller's life total.
+  (triggered (dealt-damage :source (c (is (enchanted))) :to-player (_ (players)) :combat)
+    (let o (controller-of c))
+    (set-life o (* 2 (life o)))))

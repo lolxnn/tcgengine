@@ -1,0 +1,15 @@
+(card "Froghemoth"
+  (oracle-id "66e66543-1f56-4e62-9183-3804843db101")
+  (cost {3}{G}{G})
+  (types creature)
+  (subtypes frog horror)
+  (pt 4 4)
+  ; Trample, haste
+  (keyword trample)
+  (keyword haste)
+  ; Whenever this creature deals combat damage to a player, exile up to that many target cards from their graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way. You gain 1 life for each noncreature card exiled this way.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (p (players)) :combat :amount n)
+    (target ts (cards-in p graveyard any) :up-to n)
+    (as e (exile ts))
+    (put-counters this +1/+1 (count (objects exile (and (is e) creature))))
+    (gain-life you (count (objects exile (and (is e) (not creature)))))))

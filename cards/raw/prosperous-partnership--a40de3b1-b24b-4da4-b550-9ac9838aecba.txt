@@ -1,0 +1,9 @@
+name: Prosperous Partnership
+oracle_id: a40de3b1-b24b-4da4-b550-9ac9838aecba
+layout: normal
+mana_cost: {1}{R}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create two 1/1 green and white Citizen creature tokens.
+  Tap three untapped creatures you control: Create a Treasure token.
+keywords: Treasure

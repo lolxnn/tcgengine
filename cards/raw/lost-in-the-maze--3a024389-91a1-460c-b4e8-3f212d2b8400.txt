@@ -1,0 +1,10 @@
+name: Lost in the Maze
+oracle_id: 3a024389-91a1-460c-b4e8-3f212d2b8400
+layout: normal
+mana_cost: {X}{U}{U}
+type_line: Enchantment
+oracle_text:
+  Flash
+  When this enchantment enters, tap X target creatures. Put a stun counter on each of those creatures you don't control. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  Tapped creatures you control have hexproof.
+keywords: Flash

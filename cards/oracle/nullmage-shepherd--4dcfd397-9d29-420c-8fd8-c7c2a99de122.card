@@ -1,0 +1,10 @@
+(card "Nullmage Shepherd"
+  (oracle-id "4dcfd397-9d29-420c-8fd8-c7c2a99de122")
+  (cost {3}{G})
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 4)
+  ; Tap four untapped creatures you control: Destroy target artifact or enchantment.
+  (activated (cost (tap-untapped _ (permanents (and creature (controlled-by you))) :count 4))
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)))

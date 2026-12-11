@@ -1,0 +1,9 @@
+name: Steal Enchantment
+oracle_id: 567a3fa7-5ca9-4812-b81d-4953c401c83d
+layout: normal
+mana_cost: {U}{U}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant enchantment
+  You control enchanted enchantment.
+keywords: Enchant

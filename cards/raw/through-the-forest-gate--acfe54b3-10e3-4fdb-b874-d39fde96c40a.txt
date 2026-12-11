@@ -1,0 +1,7 @@
+name: Through the Forest Gate
+oracle_id: acfe54b3-10e3-4fdb-b874-d39fde96c40a
+layout: normal
+mana_cost: {6}{G}{G}
+type_line: Sorcery
+oracle_text:
+  Look at the top twenty cards of your library, put any number of land cards from among them onto the battlefield tapped, then shuffle. You gain 8 life.

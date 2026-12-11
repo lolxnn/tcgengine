@@ -1,0 +1,9 @@
+name: Sinister Sabotage
+oracle_id: 973fd4d4-9255-4825-85b7-503606c4e932
+layout: normal
+mana_cost: {1}{U}{U}
+type_line: Instant
+oracle_text:
+  Counter target spell.
+  Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+keywords: Surveil

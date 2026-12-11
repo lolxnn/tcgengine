@@ -1,0 +1,18 @@
+(card "Meloku the Clouded Mirror"
+  (oracle-id "3b96b8c3-b9c8-4712-a3b1-243a67cc013a")
+  (cost {4}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes moonfolk wizard)
+  (pt 2 4)
+  ; Flying
+  (keyword flying)
+  ; {1}, Return a land you control to its owner's hand: Create a 1/1 blue Illusion creature token with flying.
+  (activated (cost {1} (return-to-hand _ (permanents (and land (controlled-by you)))))
+    (create-tokens 1
+      (token "Illusion"
+        (types creature)
+        (subtypes illusion)
+        (colors blue)
+        (pt 1 1)
+        (keyword flying)))))

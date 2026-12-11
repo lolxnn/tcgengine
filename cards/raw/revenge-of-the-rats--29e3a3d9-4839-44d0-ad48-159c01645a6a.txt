@@ -1,0 +1,9 @@
+name: Revenge of the Rats
+oracle_id: 29e3a3d9-4839-44d0-ad48-159c01645a6a
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Sorcery
+oracle_text:
+  Create a tapped 1/1 black Rat creature token for each creature card in your graveyard.
+  Flashback {2}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+keywords: Flashback

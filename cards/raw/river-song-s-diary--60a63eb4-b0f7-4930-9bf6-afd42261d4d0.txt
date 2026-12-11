@@ -1,0 +1,9 @@
+name: River Song's Diary
+oracle_id: 60a63eb4-b0f7-4930-9bf6-afd42261d4d0
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Book
+oracle_text:
+  Imprint — Whenever a player casts an instant or sorcery spell from their hand, exile it instead of putting it into a graveyard as it resolves.
+  At the beginning of your upkeep, if there are four or more cards exiled with this artifact, choose one of them at random. You may cast it without paying its mana cost.
+keywords: Imprint

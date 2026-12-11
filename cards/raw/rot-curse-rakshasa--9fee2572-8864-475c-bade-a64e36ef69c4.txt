@@ -1,0 +1,11 @@
+name: Rot-Curse Rakshasa
+oracle_id: 9fee2572-8864-475c-bade-a64e36ef69c4
+layout: normal
+mana_cost: {1}{B}
+type_line: Creature — Demon
+power/toughness: 5/5
+oracle_text:
+  Trample
+  Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)
+  Renew — {X}{B}{B}, Exile this card from your graveyard: Put a decayed counter on each of X target creatures. Activate only as a sorcery.
+keywords: Renew, Trample, Decayed

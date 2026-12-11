@@ -1,0 +1,16 @@
+(card "Defiling Daemogoth"
+  (oracle-id "d3f7095a-b287-4858-9d08-242cf18e87cb")
+  (cost {3}{B}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 4)
+  ; Menace
+  (keyword menace)
+  ; Whenever a creature you control deals combat damage to a player, you gain 1 life.
+  (triggered (dealt-damage :source (_ (and creature (controlled-by you))) :to-player (_ (players))
+      :combat)
+    (gain-life you 1))
+  ; At the beginning of your end step, each opponent loses X life, where X is the amount of life you gained this turn.
+  (triggered (step-begins end :of you)
+    (let n (life-gained-this-turn you))
+    (together (for-each p (opponents) (lose-life p n)))))

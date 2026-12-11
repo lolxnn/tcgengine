@@ -1,0 +1,5 @@
+name: Rodolf Duskbringer
+oracle_id: 26a716b2-a2e2-405b-accd-df572416d8bf
+source: Scryfall rulings API
+
+- 2022-12-02 (wotc): X is the total amount of life you gained this turn, regardless of any life lost. For example, if you gained 3 life this turn and also lost 2 life this turn, X is 3, not 1.

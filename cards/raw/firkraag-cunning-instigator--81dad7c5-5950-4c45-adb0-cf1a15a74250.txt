@@ -1,0 +1,11 @@
+name: Firkraag, Cunning Instigator
+oracle_id: 81dad7c5-5950-4c45-adb0-cf1a15a74250
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Legendary Creature — Dragon
+power/toughness: 3/3
+oracle_text:
+  Flying, haste
+  Whenever one or more Dragons you control attack an opponent, goad target creature that player controls.
+  Whenever a creature deals combat damage to one of your opponents, if that creature had to attack this combat, you put a +1/+1 counter on Firkraag and you draw a card.
+keywords: Flying, Goad, Haste

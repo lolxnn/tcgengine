@@ -1,0 +1,9 @@
+name: Monastery Siege
+oracle_id: 240a33a8-23a0-4cb2-a9fd-1a2a21966bb8
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  As this enchantment enters, choose Khans or Dragons.
+  • Khans — At the beginning of your draw step, draw an additional card, then discard a card.
+  • Dragons — Spells your opponents cast that target you or a permanent you control cost {2} more to cast.

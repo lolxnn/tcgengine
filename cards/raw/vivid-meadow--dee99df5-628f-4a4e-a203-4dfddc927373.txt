@@ -1,0 +1,9 @@
+name: Vivid Meadow
+oracle_id: dee99df5-628f-4a4e-a203-4dfddc927373
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped with two charge counters on it.
+  {T}: Add {W}.
+  {T}, Remove a charge counter from this land: Add one mana of any color.

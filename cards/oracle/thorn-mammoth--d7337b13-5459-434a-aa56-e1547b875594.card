@@ -1,0 +1,12 @@
+(card "Thorn Mammoth"
+  (oracle-id "d7337b13-5459-434a-aa56-e1547b875594")
+  (cost {5}{G}{G})
+  (types creature)
+  (subtypes elephant)
+  (pt 6 6)
+  ; Trample
+  (keyword trample)
+  ; Whenever this creature or another creature you control enters, this creature fights up to one target creature you don't control.
+  (triggered (enters _ (or (is this) (and creature other (controlled-by you))))
+    (target t (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (for-each u t (fight this u))))

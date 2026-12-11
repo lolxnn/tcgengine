@@ -1,0 +1,10 @@
+name: Abuelo, Ancestral Echo
+oracle_id: eaa9baac-72f2-4bde-9146-860878d9860b
+layout: normal
+mana_cost: {1}{W}{U}
+type_line: Legendary Creature — Spirit
+power/toughness: 2/2
+oracle_text:
+  Flying, ward {2}
+  {1}{W}{U}: Exile another target creature or artifact you control. Return it to the battlefield under its owner's control at the beginning of the next end step.
+keywords: Flying, Ward

@@ -1,0 +1,8 @@
+name: Iron Apprentice
+oracle_id: cd0c8db0-67ee-483b-8298-455cce35fef7
+source: Scryfall rulings API
+
+- 2022-02-18 (wotc): If Iron Apprentice has -1/-1 counters on it when it dies, the last ability will include those as well. This may result in the recipient also dying.
+- 2022-02-18 (wotc): In some unusual cases, you may end up putting the counters on more than one permanent. For example, if you control The Ozolith when Iron Apprentice dies, you will put the appropriate number of each kind of counter onto both The Ozolith and the target creature.
+- 2022-02-18 (wotc): Iron Apprentice puts all of its counters onto the target creature, not just its +1/+1 counters.
+- 2022-02-18 (wotc): Iron Apprentice's ability doesn't cause you to move counters from itself to the target creature. Rather, you put the same number of each kind of counter Iron Apprentice had when it died onto that creature.

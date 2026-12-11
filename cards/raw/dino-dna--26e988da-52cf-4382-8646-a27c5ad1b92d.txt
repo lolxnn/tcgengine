@@ -1,0 +1,9 @@
+name: Dino DNA
+oracle_id: 26e988da-52cf-4382-8646-a27c5ad1b92d
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  Imprint — {1}, {T}: Exile target creature card from a graveyard. Activate only as a sorcery.
+  {6}: Create a token that's a copy of target creature card exiled with this artifact, except it's a 6/6 green Dinosaur creature with trample. Activate only as a sorcery.
+keywords: Imprint

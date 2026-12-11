@@ -1,0 +1,10 @@
+name: Redemption Choir
+oracle_id: 90c62b27-027a-44a3-8d21-3c62701b18a8
+layout: normal
+mana_cost: {2}{W}{W}
+type_line: Creature — Vampire Cleric
+power/toughness: 3/3
+oracle_text:
+  Lifelink
+  Coven — Whenever this creature enters or attacks, if you control three or more creatures with different powers, return target permanent card with mana value 3 or less from your graveyard to the battlefield.
+keywords: Lifelink, Coven

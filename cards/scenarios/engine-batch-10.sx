@@ -1,0 +1,192 @@
+; Engine and card bugs found by the review of conversion batch 10, one game each.
+
+; 122.6: counters put on a card in exile aren't put on a creature (suspend's time counters).
+(test "Lasting Tarfire: a suspended creature card isn't a creature"
+  (player A (hand "Rift Sower") (battlefield "Lasting Tarfire" "Forest"))
+  (player B)
+  (action 1 precombat-main A activate "Suspend" ())
+  (assert exile A "Rift Sower" 1)
+  (assert life B 20)
+  (stop 2 upkeep))
+(test "Doubling Season: a suspended card isn't a permanent"
+  (player A (hand "Rift Sower") (battlefield "Forest" "Doubling Season"))
+  (player B)
+  (action 1 precombat-main A activate "Suspend" ())
+  (choice A yes)
+  (assert permanents A "Rift Sower" 1)
+  (stop 5 precombat-main))
+; … and it still doubles what a permanent enters with.
+(test "Doubling Season: a permanent that enters with a counter gets two"
+  (player A (hand "Simic Initiate") (battlefield "Forest" "Doubling Season"))
+  (player B)
+  (action 1 precombat-main A cast "Simic Initiate")
+  (assert counters "Simic Initiate" "+1/+1" 2)
+  (stop 1 end))
+
+; 712.9: playing a modal double-faced card while an ability resolves: either face.
+(test "Horde of Notions: plays the land back face"
+  (player A (battlefield "Horde of Notions" "Plains" "Island" "Swamp" "Mountain" "Forest")
+    (graveyard "Tangled Florahedron"))
+  (player B)
+  (action 1 precombat-main A activate "{W}{U}{B}{R}{G}" ("Tangled Florahedron"))
+  (choice A yes)
+  (choice A "Tangled Vale")
+  (assert permanents A "Tangled Vale" 1)
+  (assert permanents A "Tangled Florahedron" 0)
+  (stop 1 end))
+(test "Horde of Notions: or casts the front face"
+  (player A (battlefield "Horde of Notions" "Plains" "Island" "Swamp" "Mountain" "Forest")
+    (graveyard "Tangled Florahedron"))
+  (player B)
+  (action 1 precombat-main A activate "{W}{U}{B}{R}{G}" ("Tangled Florahedron"))
+  (choice A yes)
+  (choice A "Tangled Florahedron")
+  (assert permanents A "Tangled Florahedron" 1)
+  (stop 1 end))
+; 305.2b: no land play left: only the creature.
+(test "Horde of Notions: the land play is used up"
+  (player A (hand "Forest")
+    (battlefield "Horde of Notions" "Plains" "Island" "Swamp" "Mountain" "Forest")
+    (graveyard "Tangled Florahedron"))
+  (player B)
+  (action 1 precombat-main A land "Forest")
+  (action 1 precombat-main A activate "{W}{U}{B}{R}{G}" ("Tangled Florahedron"))
+  (choice A yes)
+  (assert permanents A "Tangled Florahedron" 1)
+  (stop 1 end))
+
+; 601.2h, 106.6: restricted mana pays an ability whose cost has already sacrificed its source.
+(test "Hargilde: restricted mana pays an ability whose cost sacrifices its source"
+  (player A (battlefield "Hargilde, Kindly Runechanter" "Mind Stone")
+    (library "Shock" "Shock" "Shock"))
+  (player B)
+  (action 1 precombat-main A activate "{1}, {T}, Sacrifice" ())
+  (action 1 precombat-main A wait)
+  (assert graveyard A "Mind Stone" 1)
+  (assert hand A "Shock" 1)
+  (stop 1 end))
+
+; 107.3a, 601.2b: X in the filter of an alternative cost is announced.
+(test "Nourishing Shoal: X from the exiled card"
+  (player A (hand "Nourishing Shoal" "Grizzly Bears"))
+  (player B)
+  (action 1 precombat-main A cast "Nourishing Shoal")
+  (choice A 2)
+  (choice A "Grizzly Bears")
+  (assert life A 22)
+  (assert exile A "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Disrupting Shoal: counters a spell with the exiled card's mana value"
+  (player A (hand "Grizzly Bears") (battlefield "Forest" "Forest"))
+  (player B (hand "Disrupting Shoal" "Counterspell"))
+  (action 1 precombat-main A cast "Grizzly Bears")
+  (action 1 precombat-main B cast "Disrupting Shoal" ("Grizzly Bears"))
+  (choice B 2)
+  (choice B "Counterspell")
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert exile B "Counterspell" 1)
+  (stop 1 end))
+
+; … and in the filter of an activation cost, with a target that depends on it.
+(test "Kozilek, the Great Distortion: only an X with a card in hand and a spell on the stack"
+  (player A (hand "Grizzly Bears") (battlefield "Forest" "Forest"))
+  (player B (hand "Counterspell" "Shock") (battlefield "Kozilek, the Great Distortion"))
+  (action 1 precombat-main A cast "Grizzly Bears")
+  (action 1 precombat-main B activate "Discard" ("Grizzly Bears"))
+  (choice B 2)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert graveyard B "Counterspell" 1)
+  (assert hand B "Shock" 1)
+  (stop 1 end))
+(test "Sidisi, Regent of the Mire: X plus 1"
+  (player A (battlefield "Sidisi, Regent of the Mire" "Grizzly Bears")
+    (graveyard "Hill Giant" "Trained Armodon"))
+  (player B)
+  (action 1 precombat-main A activate "{T}, Sacrifice" ("Trained Armodon"))
+  (choice A 2)
+  (assert permanents A "Trained Armodon" 1)
+  (assert graveyard A "Grizzly Bears" 1)
+  (assert graveyard A "Hill Giant" 1)
+  (stop 1 end))
+
+; 122.1b, 702.147a: a decayed counter: can't block, and is sacrificed at end of combat after attacking.
+(test "Rot-Curse Rakshasa: a creature with a decayed counter can't block"
+  (player A (battlefield "Swamp" "Swamp" "Swamp" "Grizzly Bears") (graveyard "Rot-Curse Rakshasa"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "{X}{B}{B}, Exile" ("Hill Giant"))
+  (choice A 1)
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Hill Giant" "Grizzly Bears")
+  (assert life B 18)
+  (assert exile A "Rot-Curse Rakshasa" 1)
+  (assert permanents B "Hill Giant" 1)
+  (stop 1 end))
+(test "Rot-Curse Rakshasa: … and dies after it attacks"
+  (player A (battlefield "Swamp" "Swamp" "Swamp" "Grizzly Bears") (graveyard "Rot-Curse Rakshasa"))
+  (player B (battlefield "Hill Giant"))
+  (action 1 precombat-main A activate "{X}{B}{B}, Exile" ("Hill Giant"))
+  (choice A 1)
+  (action 2 declare-attackers B attack "Hill Giant")
+  (assert life A 17)
+  (assert graveyard B "Hill Giant" 1)
+  (stop 2 end))
+
+; 707.10d, 608.2h: copies for each creature the spell could target, though it was countered; each
+; target of a copy is that creature.
+(test "Zada, Hedron Grinder: copies are made though the spell was countered"
+  (player A (hand "Giant Growth") (battlefield "Zada, Hedron Grinder" "Grizzly Bears" "Forest"))
+  (player B (hand "Counterspell") (battlefield "Island" "Island"))
+  (action 1 precombat-main A cast "Giant Growth" ("Zada, Hedron Grinder"))
+  (action 1 precombat-main B cast "Counterspell" ("Giant Growth"))
+  (action 1 precombat-main A wait)
+  (check 1 precombat-main A (assert pt A "Grizzly Bears" 5 5)
+    (assert pt A "Zada, Hedron Grinder" 3 3))
+  (stop 1 beginning-of-combat))
+
+; 208.1: "toughness greater than its power", a creature compared with itself.
+(test "Ancient Lumberknot: a Wall of Wood would deal its toughness, a Grizzly Bears its power"
+  (player A (battlefield "Ancient Lumberknot" "Grizzly Bears"))
+  (player B)
+  (action 1 declare-attackers A attack "Ancient Lumberknot")
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (assert life B 14)
+  (stop 1 end))
+(test "Cut Down: total power and toughness 5 isn't too much"
+  (player A (hand "Cut Down") (battlefield "Swamp"))
+  (player B (battlefield "Hill Giant" "Grizzly Bears"))
+  (action 1 precombat-main A cast "Cut Down" ("Grizzly Bears"))
+  (assert graveyard B "Grizzly Bears" 1)
+  (stop 1 end))
+(test "Cut Down: the target has grown too big on resolution"
+  (player A (hand "Cut Down") (battlefield "Swamp"))
+  (player B (hand "Giant Growth") (battlefield "Grizzly Bears" "Forest"))
+  (action 1 precombat-main A cast "Cut Down" ("Grizzly Bears"))
+  (action 1 precombat-main B cast "Giant Growth" ("Grizzly Bears"))
+  (assert graveyard B "Grizzly Bears" 0)
+  (stop 1 end))
+; 611.2c: the set isn't fixed as the effect begins: it changes no characteristic.
+(test "The Kingpin of Crime: a creature whose toughness grows later deals it"
+  (player A (hand "Moment of Heroism")
+    (battlefield "The Kingpin of Crime" "Hill Giant" "Plains" "Plains"))
+  (player B)
+  (action 1 declare-attackers A attack "The Kingpin of Crime")
+  (choice A yes)
+  (assert life A 18)
+  (assert life B 15)
+  (stop 1 end))
+(test "Immobilizer Eldrazi: a creature that grows later can't block either"
+  (player A (battlefield "Immobilizer Eldrazi" "Wastes" "Wastes" "Wastes" "Grizzly Bears"))
+  (player B (battlefield "Wall of Wood" "Hill Giant"))
+  (action 1 precombat-main A activate "{2}{C}" ())
+  (action 1 declare-attackers A attack "Grizzly Bears")
+  (action 1 declare-blockers B block "Wall of Wood" "Grizzly Bears")
+  (assert life B 18)
+  (stop 1 end))
+; 604.3, 107.1b: X is the difference, whichever is greater.
+(test "Doran, Besieged by Time: the difference, also when power is greater"
+  (player A (battlefield "Doran, Besieged by Time" "Ball Lightning"))
+  (player B)
+  (action 1 declare-attackers A attack "Ball Lightning")
+  (assert life B 9)
+  (assert asked A trigger-order 0)
+  (stop 1 end-of-combat))

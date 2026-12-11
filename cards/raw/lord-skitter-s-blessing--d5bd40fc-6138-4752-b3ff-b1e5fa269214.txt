@@ -1,0 +1,9 @@
+name: Lord Skitter's Blessing
+oracle_id: d5bd40fc-6138-4752-b3ff-b1e5fa269214
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create a Wicked Role token attached to target creature you control. (Enchanted creature gets +1/+1. When this token is put into a graveyard, each opponent loses 1 life.)
+  At the beginning of your draw step, if you control an enchanted creature, you lose 1 life and you draw an additional card.
+keywords: Role token

@@ -1,0 +1,9 @@
+name: Prismatic Undercurrents
+oracle_id: 27a3aa64-1de7-4b0c-af23-52886e7d258a
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment
+oracle_text:
+  Vivid — When this enchantment enters, search your library for up to X basic land cards, where X is the number of colors among permanents you control. Reveal those cards, put them into your hand, then shuffle.
+  You may play an additional land on each of your turns.
+keywords: Vivid

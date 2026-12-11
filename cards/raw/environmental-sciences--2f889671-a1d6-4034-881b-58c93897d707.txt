@@ -1,0 +1,7 @@
+name: Environmental Sciences
+oracle_id: 2f889671-a1d6-4034-881b-58c93897d707
+layout: normal
+mana_cost: {2}
+type_line: Sorcery — Lesson
+oracle_text:
+  Search your library for a basic land card, reveal it, put it into your hand, then shuffle. You gain 2 life.

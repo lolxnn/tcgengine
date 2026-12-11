@@ -1,0 +1,6 @@
+name: Hooded Blightfang
+oracle_id: 342eb666-838c-43d0-bf52-2f704f2a80e3
+source: Scryfall rulings API
+
+- 2020-06-23 (wotc): Hooded Blightfang's triggered abilities trigger when it attacks and when it deals damage to a planeswalker, as long as it still has deathtouch.
+- 2020-06-23 (wotc): In a Two-Headed Giant game, Hooded Blightfang's middle ability causes the opposing team to lose 2 life and you to gain 1 life.

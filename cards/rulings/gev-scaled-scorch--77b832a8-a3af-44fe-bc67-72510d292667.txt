@@ -1,0 +1,6 @@
+name: Gev, Scaled Scorch
+oracle_id: 77b832a8-a3af-44fe-bc67-72510d292667
+source: Scryfall rulings API
+
+- 2024-07-26 (wotc): Gev's second ability cares whether opponents lost life this turn, not how their life totals changed. For example, an opponent who gained 2 life and lost 1 life in the same turn still lost life.
+- 2024-07-26 (wotc): In the case where Gev and one or more other creatures enter at the same time, those creatures won't enter with additional +1/+1 counters, even if one or more opponents lost life this turn.

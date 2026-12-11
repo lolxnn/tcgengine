@@ -1,0 +1,9 @@
+name: Brotherhood's End
+oracle_id: fe7bf8ca-88ae-4c6d-8d71-ef170a87c0d0
+layout: normal
+mana_cost: {1}{R}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Brotherhood's End deals 3 damage to each creature and each planeswalker.
+  • Destroy all artifacts with mana value 3 or less.

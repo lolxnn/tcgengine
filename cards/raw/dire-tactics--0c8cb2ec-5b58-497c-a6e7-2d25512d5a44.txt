@@ -1,0 +1,7 @@
+name: Dire Tactics
+oracle_id: 0c8cb2ec-5b58-497c-a6e7-2d25512d5a44
+layout: normal
+mana_cost: {W}{B}
+type_line: Instant
+oracle_text:
+  Exile target creature. If you don't control a Human, you lose life equal to that creature's toughness.

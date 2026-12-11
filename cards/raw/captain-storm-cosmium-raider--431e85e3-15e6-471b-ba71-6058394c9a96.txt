@@ -1,0 +1,8 @@
+name: Captain Storm, Cosmium Raider
+oracle_id: 431e85e3-15e6-471b-ba71-6058394c9a96
+layout: normal
+mana_cost: {U}{R}
+type_line: Legendary Creature — Human Pirate
+power/toughness: 2/2
+oracle_text:
+  Whenever an artifact you control enters, put a +1/+1 counter on target Pirate you control.

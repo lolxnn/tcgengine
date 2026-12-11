@@ -1,0 +1,10 @@
+(card "Sunscape Familiar"
+  (oracle-id "615603bb-3899-4419-9444-e4b64c94a438")
+  (cost {1}{W})
+  (types creature)
+  (subtypes wall)
+  (pt 0 3)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; Green spells and blue spells you cast cost {1} less to cast.
+  (static (cost-reduction (and spell (or (color green) (color blue)) (controlled-by you)) 1)))

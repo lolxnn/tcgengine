@@ -1,0 +1,7 @@
+name: Siren's Ruse
+oracle_id: 58a55d14-b03b-4648-b168-ad35ff088b19
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Exile target creature you control, then return that card to the battlefield under its owner's control. If a Pirate was exiled this way, draw a card.

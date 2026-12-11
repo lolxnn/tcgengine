@@ -1,0 +1,9 @@
+name: Chocobo Kick
+oracle_id: aa00c18b-8719-4095-940a-8e35a57b46c2
+layout: normal
+mana_cost: {1}{G}
+type_line: Sorcery
+oracle_text:
+  Kicker—Return a land you control to its owner's hand. (You may return a land you control to its owner's hand in addition to any other costs as you cast this spell.)
+  Target creature you control deals damage equal to its power to target creature an opponent controls. If this spell was kicked, the creature you control deals twice that much damage instead.
+keywords: Kicker

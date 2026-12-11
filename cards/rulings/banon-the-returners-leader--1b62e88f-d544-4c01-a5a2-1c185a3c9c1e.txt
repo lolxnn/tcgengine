@@ -1,0 +1,5 @@
+name: Banon, the Returners' Leader
+oracle_id: 1b62e88f-d544-4c01-a5a2-1c185a3c9c1e
+source: Scryfall rulings API
+
+- 2025-06-06 (wotc): You pay all costs and follow all timing rules for cards played with the permission granted by Banon's first ability.

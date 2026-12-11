@@ -140,6 +140,14 @@ enum Wait {
         to: ObjectId,
         slots: Vec<u16>,
     },
+    /// 712.9, 305.1, 601.3e: which face of `card` is played: one of `lands` as a land, else one of
+    /// `casts` as a spell, without paying its mana cost.
+    PlayFace {
+        card: ObjectId,
+        lands: Vec<crate::cast::CastFace>,
+        casts: Vec<crate::cast::CastFace>,
+        capture: Option<u16>,
+    },
     /// `choose-value`: a number in the domain.
     Value {
         bind: u16,

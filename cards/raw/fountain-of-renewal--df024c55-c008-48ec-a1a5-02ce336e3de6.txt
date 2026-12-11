@@ -1,0 +1,8 @@
+name: Fountain of Renewal
+oracle_id: df024c55-c008-48ec-a1a5-02ce336e3de6
+layout: normal
+mana_cost: {1}
+type_line: Artifact
+oracle_text:
+  At the beginning of your upkeep, you gain 1 life.
+  {3}, Sacrifice this artifact: Draw a card.

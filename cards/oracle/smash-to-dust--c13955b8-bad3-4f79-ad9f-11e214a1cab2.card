@@ -1,0 +1,16 @@
+(card "Smash to Dust"
+  (oracle-id "c13955b8-bad3-4f79-ad9f-11e214a1cab2")
+  (cost {1}{R})
+  (types sorcery)
+  ; Choose one —
+  ; • Destroy target artifact.
+  ; • Destroy target creature with defender.
+  ; • Smash to Dust deals 1 damage to each creature your opponents control.
+  (spell
+    (choose-one (mode (target t (permanents artifact)) (destroy t))
+      (mode
+        (target t (permanents (and creature (has defender))))
+        (destroy t))
+      (mode
+        (together
+          (for-each c (permanents (and creature (controlled-by (opponents)))) (damage this 1 c)))))))

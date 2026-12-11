@@ -1,0 +1,11 @@
+name: Knight Paladin
+oracle_id: e2ab0f84-8402-472d-be66-9661b85e08fc
+layout: normal
+mana_cost: {5}
+type_line: Artifact — Vehicle
+power/toughness: 6/6
+oracle_text:
+  Trample
+  Rapid-fire Battle Cannon — When this Vehicle enters, it deals 4 damage to each opponent.
+  Crew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)
+keywords: Crew, Trample, Rapid-fire Battle Cannon

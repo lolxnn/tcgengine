@@ -1,0 +1,7 @@
+name: Quicken
+oracle_id: cf188dd3-1927-481b-b8c0-93b1222dbf53
+source: Scryfall rulings API
+
+- 2006-02-01 (wotc): If you cast multiple Quickens on the same turn, they'll all apply to the very next sorcery spell you cast.
+- 2006-02-01 (wotc): You don't choose a sorcery card when Quicken resolves. Rather, this sets up a rule that is true for you until the turn ends or until you cast a sorcery card, even if you cast that sorcery at a time you normally could.
+- 2006-09-25 (wotc): After Quicken resolves, you can Suspend a sorcery in your hand any time you can cast an instant. As soon as you actually cast a sorcery, you lose this capability.

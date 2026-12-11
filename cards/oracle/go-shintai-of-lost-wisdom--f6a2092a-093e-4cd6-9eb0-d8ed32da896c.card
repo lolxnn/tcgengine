@@ -1,0 +1,15 @@
+(card "Go-Shintai of Lost Wisdom"
+  (oracle-id "f6a2092a-093e-4cd6-9eb0-d8ed32da896c")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types enchantment creature)
+  (subtypes shrine)
+  (pt 0 4)
+  ; Flying
+  (keyword flying)
+  ; At the beginning of your end step, you may pay {1}. When you do, target player mills X cards, where X is the number of Shrines you control.
+  (triggered (step-begins end :of you)
+    (as paid (pay (cost {1}) :by you :optional))
+    (if paid
+      (reflexive (target t (players))
+        (mill t (count (permanents (and (subtype shrine) (controlled-by you)))))))))

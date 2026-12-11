@@ -1,0 +1,8 @@
+name: Inevitable Defeat
+oracle_id: d68439b5-7011-4b1d-a7da-14ef0f4d9994
+layout: normal
+mana_cost: {1}{R}{W}{B}
+type_line: Instant
+oracle_text:
+  This spell can't be countered.
+  Exile target nonland permanent. Its controller loses 3 life and you gain 3 life.

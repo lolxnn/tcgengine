@@ -1,0 +1,9 @@
+name: Savra, Queen of the Golgari
+oracle_id: 641db975-cf94-44c6-a391-f540a952e0d8
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Elf Shaman
+power/toughness: 2/2
+oracle_text:
+  Whenever you sacrifice a black creature, you may pay 2 life. If you do, each other player sacrifices a creature of their choice.
+  Whenever you sacrifice a green creature, you may gain 2 life.

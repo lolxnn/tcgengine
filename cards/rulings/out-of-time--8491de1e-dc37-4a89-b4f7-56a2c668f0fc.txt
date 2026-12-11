@@ -1,0 +1,14 @@
+name: Out of Time
+oracle_id: 8491de1e-dc37-4a89-b4f7-56a2c668f0fc
+source: Scryfall rulings API
+
+- 2021-06-18 (wotc): A creature phased out by Out of Time doesn't phase in during its controller's untap step as normal.
+- 2021-06-18 (wotc): Any continuous effects with a "for as long as" duration, such as that of Tide Shaper, ignore phased-out objects. Any such effects will expire if their conditions are no longer met after ignoring the phased-out objects.
+- 2021-06-18 (wotc): Any one-shot effects that are waiting "until [this] leaves the battlefield," such as that of Banisher Priest, won't happen when a permanent phases out.
+- 2021-06-18 (wotc): Choices made for permanents as they entered the battlefield are remembered when they phase in.
+- 2021-06-18 (wotc): Each Aura and Equipment attached to a permanent that's phasing out also phases out. They will phase in with that permanent and still be attached to it. Similarly, permanents that phase out with counters phase in with those counters.
+- 2021-06-18 (wotc): If Out of Time happens to be a creature when its enter the battlefield trigger resolves, it will phase out along with all other creatures. You'll never remove the last counter since it's phased out, so all creatures will remain phased out indefinitely.
+- 2021-06-18 (wotc): If Out of Time leaves the battlefield before its enter the battlefield trigger resolves, creatures will untap, but they won't phase out.
+- 2021-06-18 (wotc): If there are no creatures on the battlefield when Out of Time's triggered ability resolves, nothing phases out and Out of Time won't get any time counters. It will remain on the battlefield and won't be sacrificed, since the last time counter will never be removed.
+- 2021-06-18 (wotc): Phasing out doesn't cause any "leaves the battlefield" abilities to trigger. Similarly, phasing in won't cause any "enters the battlefield" abilities to trigger.
+- 2021-06-18 (wotc): While a permanent is phased out, it's treated as though it doesn't exist. It can't be the target of spells or abilities, its static abilities have no effect on the game, its triggered abilities can't trigger, it can't attack or block, and so on.

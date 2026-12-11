@@ -1,0 +1,9 @@
+(card "Always Watching"
+  (oracle-id "c2153115-bc12-458d-baeb-538ec61e1242")
+  (cost {1}{W}{W})
+  (types enchantment)
+  ; Nontoken creatures you control get +1/+1 and have vigilance.
+  (static
+    (affect (permanents (and creature (not token) (controlled-by you)))
+      (modify-pt 1 1)
+      (add-ability (keyword vigilance)))))

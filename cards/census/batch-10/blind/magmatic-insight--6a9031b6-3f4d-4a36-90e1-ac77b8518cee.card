@@ -1,0 +1,9 @@
+(card "Magmatic Insight"
+  (oracle-id "6a9031b6-3f4d-4a36-90e1-ac77b8518cee")
+  (cost {R})
+  (types sorcery)
+  ; As an additional cost to cast this spell, discard a land card.
+  ; Draw two cards.
+  (spell
+    (additional-cost (cost (discard _ (cards-in you hand land))))
+    (draw you 2)))

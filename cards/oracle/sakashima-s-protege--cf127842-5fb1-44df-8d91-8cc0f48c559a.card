@@ -1,0 +1,17 @@
+(card "Sakashima's Protege"
+  (oracle-id "cf127842-5fb1-44df-8d91-8cc0f48c559a")
+  (cost {4}{U}{U})
+  (types creature)
+  (subtypes shapeshifter)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)
+  (keyword cascade)
+  ; You may have this creature enter as a copy of any permanent that entered this turn.
+  (static
+    (replace (enters _ (is this))
+      (as-enters
+        (may :by you
+          (choose c (permanents (arrived-this-turn)) :by you)
+          (effect :forever (affect this (copy-of c))))))))

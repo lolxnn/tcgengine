@@ -1,0 +1,5 @@
+name: Deeproot Elite
+oracle_id: 764e8e6e-0ace-4fc8-8ca5-468a10ae3b73
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): Deeproot Elite's ability can target the Merfolk that caused it to trigger. It can also target Deeproot Elite itself.

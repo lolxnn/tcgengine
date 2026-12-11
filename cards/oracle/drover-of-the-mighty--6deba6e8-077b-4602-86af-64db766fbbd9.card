@@ -1,0 +1,11 @@
+(card "Drover of the Mighty"
+  (oracle-id "6deba6e8-077b-4602-86af-64db766fbbd9")
+  (cost {1}{G})
+  (types creature)
+  (subtypes human druid)
+  (pt 1 1)
+  ; This creature gets +2/+2 as long as you control a Dinosaur.
+  (static :if (exists (permanents (and (subtype dinosaur) (controlled-by you))))
+    (affect this (modify-pt 2 2)))
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G))))

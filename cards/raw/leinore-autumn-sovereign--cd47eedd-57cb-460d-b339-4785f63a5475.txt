@@ -1,0 +1,9 @@
+name: Leinore, Autumn Sovereign
+oracle_id: cd47eedd-57cb-460d-b339-4785f63a5475
+layout: normal
+mana_cost: {2}{G}{W}
+type_line: Legendary Creature — Human Noble
+power/toughness: 0/4
+oracle_text:
+  Coven — At the beginning of combat on your turn, put a +1/+1 counter on up to one target creature you control. Then if you control three or more creatures with different powers, draw a card.
+keywords: Coven

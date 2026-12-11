@@ -1,0 +1,9 @@
+(card "Sanctify"
+  (oracle-id "c804ac8e-7427-43c6-b496-3ee6de192f03")
+  (cost {1}{W})
+  (types sorcery)
+  ; Destroy target artifact or enchantment. You gain 3 life.
+  (spell
+    (target t (permanents (or artifact enchantment)))
+    (destroy t)
+    (gain-life you 3)))

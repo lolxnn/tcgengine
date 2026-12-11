@@ -27,4 +27,6 @@
       (choose-random c (cards-in (controller-of s) hand))
       (as e (exile c))
       (for-each o e
-        (if (holds o land) (may :by you (move o :to battlefield)) :else (may :by you (play-free o)))))))
+        (if (holds o land)
+          (may :by you (move o :to battlefield))
+          :else (may :by you (play-free o :as-spell any)))))))

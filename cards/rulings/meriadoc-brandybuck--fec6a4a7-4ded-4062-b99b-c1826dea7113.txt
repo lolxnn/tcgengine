@@ -1,0 +1,9 @@
+name: Meriadoc Brandybuck
+oracle_id: fec6a4a7-4ded-4062-b99b-c1826dea7113
+source: Scryfall rulings API
+
+- 2023-06-16 (wotc): Halflings attacking a planeswalker or battle won't cause Meriadoc Brandybuck's ability to trigger.
+- 2023-06-16 (wotc): Meriadoc Brandybuck's ability has you create just one Food token per player you attack with a Halfling, no matter how many Halflings you attack them with beyond the first.
+- 2024-11-08 (wotc): Food is an artifact type. Even though it appears on some creatures, it's never a creature type.
+- 2024-11-08 (wotc): Whatever you do, don't eat the delicious cards.
+- 2024-11-08 (wotc): You can't sacrifice a Food to pay multiple costs. For example, you can't sacrifice a Food token to activate its own ability and also to activate Maraleaf Rider's ability.

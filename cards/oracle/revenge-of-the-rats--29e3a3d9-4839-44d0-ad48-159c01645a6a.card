@@ -1,0 +1,11 @@
+(card "Revenge of the Rats"
+  (oracle-id "29e3a3d9-4839-44d0-ad48-159c01645a6a")
+  (cost {2}{B}{B})
+  (types sorcery)
+  ; Create a tapped 1/1 black Rat creature token for each creature card in your graveyard.
+  (spell
+    (create-tokens (count (cards-in you graveyard creature))
+      (token "Rat" (types creature) (subtypes rat) (colors black) (pt 1 1))
+      :tapped))
+  ; Flashback {2}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+  (keyword flashback {2}{B}{B}))

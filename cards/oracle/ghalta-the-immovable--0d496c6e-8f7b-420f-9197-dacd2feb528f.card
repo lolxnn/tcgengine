@@ -1,0 +1,18 @@
+(card "Ghalta the Immovable"
+  (oracle-id "0d496c6e-8f7b-420f-9197-dacd2feb528f")
+  (cost {8}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elder dinosaur)
+  (pt 0 7)
+  ; This spell costs {X} less to cast, where X is the greatest toughness among creatures you control.
+  ; (A negative toughness counts as 0, 107.1b.)
+  (static :zone stack
+    (cost-reduction (is this)
+      (max-over c (permanents (and creature (toughness > 0) (controlled-by you))) (toughness c))))
+  ; Creatures you control can attack as though they didn't have defender.
+  (static (affect (permanents (and creature (controlled-by you))) (attacks-despite-defender)))
+  ; Each creature you control with toughness greater than its power assigns combat damage equal to its toughness rather than its power.
+  (static
+    (affect (permanents (and creature (controlled-by you) (toughness > (power it))))
+      (damage-by-toughness))))

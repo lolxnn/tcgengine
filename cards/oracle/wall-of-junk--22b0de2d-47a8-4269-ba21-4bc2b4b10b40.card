@@ -1,0 +1,10 @@
+(card "Wall of Junk"
+  (oracle-id "22b0de2d-47a8-4269-ba21-4bc2b4b10b40")
+  (cost {2})
+  (types artifact creature)
+  (subtypes wall)
+  (pt 0 7)
+  ; Defender (This creature can't attack.)
+  (keyword defender)
+  ; When this creature blocks, return it to its owner's hand at end of combat. (Return it only if it's on the battlefield.)
+  (triggered (blocks _ (is this)) (delayed (step-begins end-of-combat) :once (move this :to hand))))

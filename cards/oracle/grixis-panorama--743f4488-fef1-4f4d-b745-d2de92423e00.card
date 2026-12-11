@@ -1,0 +1,12 @@
+(card "Grixis Panorama"
+  (oracle-id "743f4488-fef1-4f4d-b745-d2de92423e00")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}, Sacrifice this land: Search your library for a basic Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.
+  (activated (cost {1} (tap) (sacrifice _ (permanents (is this))))
+    (search c you library
+      (and (supertype basic) (or (subtype island) (subtype swamp) (subtype mountain)))
+      1)
+    (move c :to battlefield :tapped)
+    (shuffle you)))

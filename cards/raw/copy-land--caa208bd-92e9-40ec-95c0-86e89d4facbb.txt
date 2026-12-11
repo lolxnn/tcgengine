@@ -1,0 +1,7 @@
+name: Copy Land
+oracle_id: caa208bd-92e9-40ec-95c0-86e89d4facbb
+layout: normal
+mana_cost: {2}{U}
+type_line: Enchantment
+oracle_text:
+  You may have this enchantment enter as a copy of any land on the battlefield, except it's an enchantment in addition to its other types.

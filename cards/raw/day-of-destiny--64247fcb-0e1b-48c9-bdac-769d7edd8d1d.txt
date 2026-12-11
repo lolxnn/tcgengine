@@ -1,0 +1,7 @@
+name: Day of Destiny
+oracle_id: 64247fcb-0e1b-48c9-bdac-769d7edd8d1d
+layout: normal
+mana_cost: {3}{W}
+type_line: Legendary Enchantment
+oracle_text:
+  Legendary creatures you control get +2/+2.

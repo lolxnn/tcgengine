@@ -1,0 +1,21 @@
+(card "The First Iroan Games"
+  (oracle-id "58934f6d-1aa2-414c-85c6-955a1e26d675")
+  (cost {2}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I — Create a 1/1 white Human Soldier creature token.
+  (chapter 1
+    (create-tokens 1
+      (token "Human Soldier" (types creature) (subtypes human soldier) (colors white) (pt 1 1))))
+  ; II — Put three +1/+1 counters on target creature you control.
+  (chapter 2 (target t (permanents (and creature (controlled-by you)))) (put-counters t +1/+1 3))
+  ; III — If you control a creature with power 4 or greater, draw two cards.
+  (chapter 3 (if (exists (permanents (and creature (controlled-by you) (power >= 4)))) (draw you 2)))
+  ; IV — Create a Gold token. (It's an artifact with "Sacrifice this token: Add one mana of any color.")
+  (chapter 4
+    (create-tokens 1
+      (token "Gold"
+        (types artifact)
+        (subtypes gold)
+        (activated (cost (sacrifice _ (permanents (is this)))) (add-mana you (one-of W U B R G)))))))

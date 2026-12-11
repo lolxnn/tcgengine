@@ -1,0 +1,8 @@
+(card "Bogwater Lumaret"
+  (oracle-id "0109432d-5a2a-456f-ad39-b75cb4c73420")
+  (cost {B}{G})
+  (types creature)
+  (subtypes spirit frog)
+  (pt 2 2)
+  ; Whenever this creature or another creature you control enters, you gain 1 life.
+  (triggered (enters _ (and (or (is this) creature) (controlled-by you))) (gain-life you 1)))

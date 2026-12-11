@@ -1,0 +1,5 @@
+name: Wall of Junk
+oracle_id: 22b0de2d-47a8-4269-ba21-4bc2b4b10b40
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): It only returns to owner's hand if it is still on the battlefield at end of combat.

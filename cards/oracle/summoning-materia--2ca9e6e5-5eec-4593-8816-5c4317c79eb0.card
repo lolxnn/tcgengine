@@ -1,0 +1,19 @@
+(card "Summoning Materia"
+  (oracle-id "2ca9e6e5-5eec-4593-8816-5c4317c79eb0")
+  (cost {2}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; You may look at the top card of your library any time.
+  (static (affect you (look-at-top)))
+  ; As long as this Equipment is attached to a creature, you may cast creature spells from the top of your library.
+  (static :if (exists (enchanted)) (affect you (cast-from-top creature)))
+  ; Equipped creature gets +2/+2 and has vigilance and "{T}: Add {G}."
+  (static
+    (affect (enchanted)
+      (modify-pt 2 2)
+      (add-ability (keyword vigilance))
+      (add-ability (activated (cost (tap)) (add-mana you {G})))))
+  ; Equip {2}
+  (activated (cost {2}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

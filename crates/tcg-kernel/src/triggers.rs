@@ -592,7 +592,14 @@ impl Game {
             .collect();
         for (id, e) in events {
             let mut out = Vec::new();
-            for o in history_objects(&e) {
+            let mut objects = history_objects(&e);
+            // 122.6: counters an object enters with are put on the permanent it became in this batch.
+            if let Event::PutCounters { object, .. } = &e
+                && self.state.object(*object).is_none()
+            {
+                objects.extend(self.state.follow(*object, Why::SameBatch(Batch::Id(batch))));
+            }
+            for o in objects {
                 let l = self.state.lki(o);
                 let chars = before.projection.chars.get(&o).cloned().filter(|_| self.state.object(o).is_none());
                 let chars = chars.or_else(|| self.chars(o)).or_else(|| l.map(|l| l.chars.clone()));
@@ -1728,8 +1735,11 @@ impl Game {
                 };
                 // 122.6: counters put on an object are those put on a permanent, or on an object as it
                 // enters: not on a card that stayed in exile (suspend's time counters, a hit counter).
-                // (One that has left its zone since, a permanent read back in turn history, counts.)
-                if self.state.object(*object).is_some_and(|x| x.zone != Zone::Battlefield) {
+                // It is the object the counters ended on (`o`), not the one the event names: a card
+                // exiled with counters is a card in exile too. (One that has left its zone since, a
+                // permanent read back in turn history, is judged by the zone it left, 608.2h.)
+                let zone = self.state.object(o).map(|x| x.zone).or_else(|| self.state.lki(o).map(|l| l.zone));
+                if zone.is_some_and(|z| z != Zone::Battlefield) {
                     return false;
                 }
                 set(env, p.object, Value::Object(o));

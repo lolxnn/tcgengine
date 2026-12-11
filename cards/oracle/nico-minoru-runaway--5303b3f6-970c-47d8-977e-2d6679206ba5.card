@@ -11,4 +11,4 @@
   ; {2}{R}, {T}, Discard a card: Exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost.
   (activated (cost {2}{R} (tap) (discard _ (cards-in you hand)))
     (as ex (exile (library-until you (not land))))
-    (for-each o (objects exile (and (is ex) (not land))) (may :by you (play-free o)))))
+    (for-each o (objects exile (and (is ex) (not land))) (may :by you (play-free o :as-spell any)))))

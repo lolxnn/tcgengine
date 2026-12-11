@@ -1,0 +1,7 @@
+name: Anticipate
+oracle_id: a97da5a9-17fc-4367-81e1-17ff81601a63
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.

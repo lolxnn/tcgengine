@@ -1,0 +1,9 @@
+name: Captivating Cave
+oracle_id: 4c77767a-8133-43bc-b7a5-09a73259d354
+layout: normal
+mana_cost: 
+type_line: Land — Cave
+oracle_text:
+  {T}: Add {C}.
+  {1}, {T}: Add one mana of any color.
+  {4}, {T}, Sacrifice this land: Put two +1/+1 counters on target creature. Activate only as a sorcery.

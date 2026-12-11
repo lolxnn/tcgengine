@@ -1,0 +1,5 @@
+name: Abjure
+oracle_id: dd97e457-07eb-4918-b780-ae7ff42a37e7
+source: Scryfall rulings API
+
+- 2009-10-01 (wotc): You can't sacrifice more than one permanent.

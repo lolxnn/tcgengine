@@ -1,0 +1,10 @@
+name: Night Market
+oracle_id: 4cdb9f80-d08f-4986-99c8-573166d66082
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  This land enters tapped. As it enters, choose a color.
+  {T}: Add one mana of the chosen color.
+  Cycling {3} ({3}, Discard this card: Draw a card.)
+keywords: Cycling

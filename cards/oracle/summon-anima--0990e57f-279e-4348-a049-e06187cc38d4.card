@@ -1,0 +1,18 @@
+(card "Summon: Anima"
+  (oracle-id "0990e57f-279e-4348-a049-e06187cc38d4")
+  (cost {4}{B}{B})
+  (types enchantment creature)
+  (subtypes saga horror)
+  (pt 4 4)
+  ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  ; I, II, III — Pain — You draw a card and you lose 1 life.
+  (chapter 1 2 3 (draw you 1) (lose-life you 1))
+  ; IV — Oblivion — Each opponent sacrifices a creature of their choice and loses 3 life.
+  (chapter 4
+    (together
+      (for-each o (opponents)
+        (choose c (permanents (and creature (controlled-by o))) :by o)
+        (sacrifice c)
+        (lose-life o 3))))
+  ; Menace
+  (keyword menace))

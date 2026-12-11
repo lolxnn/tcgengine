@@ -1,0 +1,10 @@
+(card "Undermine"
+  (oracle-id "6bcfe240-c165-49f2-a90a-be05c05498a1")
+  (cost {U}{U}{B})
+  (types instant)
+  ; Counter target spell. Its controller loses 3 life.
+  (spell
+    (target s (spells))
+    (let p (controller-of s))
+    (counter s)
+    (lose-life p 3)))

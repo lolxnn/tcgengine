@@ -1,0 +1,12 @@
+(card "Herald of Slaanesh"
+  (oracle-id "ea912e4f-c734-4c7b-9e80-8961ca57cdd3")
+  (cost {2}{R})
+  (types creature)
+  (subtypes demon)
+  (pt 2 2)
+  ; Locus of Slaanesh — Demon spells you cast cost {2} less to cast.
+  (static (cost-reduction (and spell (subtype demon) (controlled-by you)) 2))
+  ; Other Demons you control have haste.
+  (static
+    (affect (permanents (and (subtype demon) (controlled-by you) other))
+      (add-ability (keyword haste)))))

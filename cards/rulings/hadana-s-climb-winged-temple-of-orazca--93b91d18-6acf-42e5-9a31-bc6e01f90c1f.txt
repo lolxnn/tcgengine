@@ -1,0 +1,5 @@
+name: Hadana's Climb // Winged Temple of Orazca
+oracle_id: 93b91d18-6acf-42e5-9a31-bc6e01f90c1f
+source: Scryfall rulings API
+
+- 2018-01-19 (wotc): For more information on double-faced cards, see the Ixalan mechanics article (http://magic.wizards.com/en/articles/archive/feature/ixalan-mechanics).

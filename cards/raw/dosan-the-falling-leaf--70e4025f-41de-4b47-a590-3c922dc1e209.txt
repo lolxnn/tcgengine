@@ -1,0 +1,8 @@
+name: Dosan the Falling Leaf
+oracle_id: 70e4025f-41de-4b47-a590-3c922dc1e209
+layout: normal
+mana_cost: {1}{G}{G}
+type_line: Legendary Creature — Human Monk
+power/toughness: 2/2
+oracle_text:
+  Players can cast spells only during their own turns.

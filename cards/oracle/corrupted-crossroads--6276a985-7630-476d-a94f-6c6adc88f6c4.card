@@ -1,0 +1,8 @@
+(card "Corrupted Crossroads"
+  (oracle-id "6276a985-7630-476d-a94f-6c6adc88f6c4")
+  (types land)
+  ; {T}: Add {C}. ({C} represents colorless mana.)
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {T}, Pay 1 life: Add one mana of any color. Spend this mana only to cast a spell with devoid.
+  (activated (cost (tap) (pay-life 1))
+    (add-mana you (one-of W U B R G) :only (and spell (has devoid)))))

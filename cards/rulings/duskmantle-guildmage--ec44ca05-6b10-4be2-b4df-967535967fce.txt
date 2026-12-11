@@ -1,0 +1,7 @@
+name: Duskmantle Guildmage
+oracle_id: ec44ca05-6b10-4be2-b4df-967535967fce
+source: Scryfall rulings API
+
+- 2013-01-24 (wotc): Each time the first ability resolves, a delayed triggered ability is created. Whenever a card is put into an opponent’s graveyard that turn, each of those abilities will trigger. For example, if you activate the first ability twice (and let those abilities resolve) and then activate the second ability targeting an opponent, that player will lose a total of 4 life. Each card put into that player’s graveyard will cause two abilities to trigger, each causing that player to lose 1 life.
+- 2013-01-24 (wotc): The delayed triggered ability created won’t trigger if a token permanent is put into an opponent’s graveyard.
+- 2013-01-24 (wotc): The first ability considers each of your opponents. You don’t choose just one of them.

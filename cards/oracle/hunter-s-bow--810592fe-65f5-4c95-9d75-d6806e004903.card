@@ -1,0 +1,17 @@
+(card "Hunter's Bow"
+  (oracle-id "810592fe-65f5-4c95-9d75-d6806e004903")
+  (cost {1}{G})
+  (types artifact)
+  (subtypes equipment)
+  ; When this Equipment enters, attach it to target creature you control. That creature deals damage equal to its power to up to one target creature you don't control.
+  (triggered (enters _ (is this))
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (and creature (not (controlled-by you)))) :up-to 1)
+    (attach this a)
+    (for-each o b (damage a (power a) o)))
+  ; Equipped creature has reach and ward {2}.
+  (static (affect (enchanted) (add-ability (keyword reach)) (add-ability (keyword ward {2}))))
+  ; Equip {1}
+  (activated (cost {1}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

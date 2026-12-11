@@ -1,0 +1,10 @@
+name: Minion of the Mighty
+oracle_id: 058062c7-071b-4b14-903d-ae8d2876b37f
+layout: normal
+mana_cost: {R}
+type_line: Creature — Kobold
+power/toughness: 0/1
+oracle_text:
+  Menace
+  Pack tactics — Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this combat, you may put a Dragon creature card from your hand onto the battlefield tapped and attacking.
+keywords: Pack tactics, Menace

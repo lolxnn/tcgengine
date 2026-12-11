@@ -1,0 +1,11 @@
+name: Neverwinter Hydra
+oracle_id: e71e7a68-d96e-4ebb-8d4f-9c45ff8b8b66
+layout: normal
+mana_cost: {X}{X}{G}{G}
+type_line: Creature — Hydra
+power/toughness: 0/0
+oracle_text:
+  As this creature enters, roll X d6. It enters with a number of +1/+1 counters on it equal to the total of those results.
+  Trample
+  Ward {4} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)
+keywords: Trample, Ward

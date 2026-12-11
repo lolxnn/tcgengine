@@ -1,0 +1,6 @@
+name: Radha, Heir to Keld
+oracle_id: 61d94fe7-b559-4bd4-94a7-f4ed4c853b4b
+source: Scryfall rulings API
+
+- 2022-12-08 (wotc): Radha's triggered ability is not a mana ability because it doesn't trigger from another mana ability. It goes on the stack and it can be responded to.
+- 2022-12-08 (wotc): You lose the mana produced by Radha's ability before blockers are declared if you don't spend it first.

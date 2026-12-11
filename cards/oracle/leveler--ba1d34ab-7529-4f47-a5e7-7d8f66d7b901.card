@@ -1,0 +1,8 @@
+(card "Leveler"
+  (oracle-id "ba1d34ab-7529-4f47-a5e7-7d8f66d7b901")
+  (cost {5})
+  (types artifact creature)
+  (subtypes juggernaut)
+  (pt 10 10)
+  ; When this creature enters, exile all cards from your library.
+  (triggered (enters _ (is this)) (exile (cards-in you library))))

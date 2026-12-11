@@ -1,0 +1,11 @@
+(card "Meriadoc Brandybuck"
+  (oracle-id "fec6a4a7-4ded-4062-b99b-c1826dea7113")
+  (cost {1}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes halfling citizen)
+  (pt 2 2)
+  ; Whenever one or more Halflings you control attack a player, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (triggered (one-or-more (attacks _ (and (subtype halfling) (controlled-by you))
+        :defender (_ (players))))
+    (create-food 1)))

@@ -1,0 +1,9 @@
+name: Vinereap Mentor
+oracle_id: db649e15-24ca-4fd8-9f0b-f1df28c9c57d
+layout: normal
+mana_cost: {B}{G}
+type_line: Creature — Squirrel Druid
+power/toughness: 3/2
+oracle_text:
+  When this creature enters or dies, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+keywords: Food

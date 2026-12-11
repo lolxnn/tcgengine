@@ -22,7 +22,7 @@
     (pt 6 6)
     ; Whenever this creature transforms into Ulrich, Uncontested Alpha, you may have it fight target non-Werewolf creature you don't control.
     (triggered (performs _ (and (is this) transformed) :action transform)
-      (target t (permanents (and creature (not (subtype werewolf)) (controlled-by (opponents)))))
+      (target t (permanents (and creature (not (subtype werewolf)) (not (controlled-by you)))))
       (may :by you (fight this t)))
     ; At the beginning of each upkeep, if a player cast two or more spells last turn, transform Ulrich.
     (triggered (step-begins upkeep)

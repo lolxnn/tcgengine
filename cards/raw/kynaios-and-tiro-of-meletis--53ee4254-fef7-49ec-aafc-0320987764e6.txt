@@ -1,0 +1,8 @@
+name: Kynaios and Tiro of Meletis
+oracle_id: 53ee4254-fef7-49ec-aafc-0320987764e6
+layout: normal
+mana_cost: {R}{G}{W}{U}
+type_line: Legendary Creature — Human Soldier
+power/toughness: 2/8
+oracle_text:
+  At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.

@@ -1,0 +1,9 @@
+name: Tyvar the Bellicose
+oracle_id: a21d321b-2172-4577-a05b-399a019e3448
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Legendary Creature — Elf Warrior
+power/toughness: 5/4
+oracle_text:
+  Whenever one or more Elves you control attack, they gain deathtouch until end of turn.
+  Each creature you control has "Whenever a mana ability of this creature resolves, put a number of +1/+1 counters on it equal to the amount of mana this creature produced. This ability triggers only once each turn."

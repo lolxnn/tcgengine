@@ -1,0 +1,11 @@
+(card "Lord of Change"
+  (oracle-id "b575fb16-c3c3-4cad-857f-122257a4b32f")
+  (cost {6}{U})
+  (types creature)
+  (subtypes demon)
+  (pt 6 6)
+  ; Flying, ward {3}
+  (keyword flying)
+  (keyword ward {3})
+  ; Architect of Deception — When this creature enters, draw three cards.
+  (triggered (enters _ (is this)) (draw you 3)))

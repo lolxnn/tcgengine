@@ -1,0 +1,19 @@
+(card "Disorienting Choice"
+  (oracle-id "7aa34ef4-5e11-491b-8dbe-6ef80e0ad26c")
+  (cost {3}{G})
+  (types sorcery)
+  ; For each opponent, choose up to one target artifact or enchantment that player controls. For each permanent chosen this way, its controller may exile it. Then if one or more of the chosen permanents are still on the battlefield, you search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.
+  (spell
+    (target ts (permanents (and (or artifact enchantment) (controlled-by (opponents))))
+      :up-to (count (opponents))
+      :one-each controller)
+    ; (Ruling: the opponents decide in turn order; then those permanents are exiled at once.)
+    (as gone
+      (for-each p (players)
+        (for-each t (permanents (and (is ts) (controlled-by p))) (may :by p (yield t)))))
+    (exile gone)
+    (let n (count (permanents (is ts))))
+    (if (> n 0)
+      (search c you library land n)
+      (move c :to battlefield :tapped)
+      (shuffle you))))

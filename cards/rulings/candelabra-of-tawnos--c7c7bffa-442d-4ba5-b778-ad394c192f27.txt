@@ -1,0 +1,7 @@
+name: Candelabra of Tawnos
+oracle_id: c7c7bffa-442d-4ba5-b778-ad394c192f27
+source: Scryfall rulings API
+
+- 2004-10-04 (wotc): Can be used on an untapped land.
+- 2004-10-04 (wotc): This is not mana ability. It is a normal ability and it will resolve along with other spells and abilities on the stack. The lands untap during resolution.
+- 2004-10-04 (wotc): You may untap your opponent's lands if desired.

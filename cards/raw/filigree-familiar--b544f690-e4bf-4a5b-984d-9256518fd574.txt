@@ -1,0 +1,9 @@
+name: Filigree Familiar
+oracle_id: b544f690-e4bf-4a5b-984d-9256518fd574
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Fox
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, you gain 2 life.
+  When this creature dies, draw a card.

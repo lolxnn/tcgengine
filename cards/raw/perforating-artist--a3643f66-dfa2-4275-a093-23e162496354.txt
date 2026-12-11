@@ -1,0 +1,10 @@
+name: Perforating Artist
+oracle_id: a3643f66-dfa2-4275-a093-23e162496354
+layout: normal
+mana_cost: {1}{B}{R}
+type_line: Creature — Devil
+power/toughness: 3/2
+oracle_text:
+  Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)
+  Raid — At the beginning of your end step, if you attacked this turn, each opponent loses 3 life unless that player sacrifices a nonland permanent of their choice or discards a card.
+keywords: Raid, Deathtouch

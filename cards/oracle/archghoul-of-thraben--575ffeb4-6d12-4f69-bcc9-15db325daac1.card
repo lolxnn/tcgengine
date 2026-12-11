@@ -1,0 +1,15 @@
+(card "Archghoul of Thraben"
+  (oracle-id "575ffeb4-6d12-4f69-bcc9-15db325daac1")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie cleric)
+  (pt 3 2)
+  ; Whenever this creature or another Zombie you control dies, look at the top card of your library. If it's a Zombie card, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.
+  (triggered (dies _ (or (is this) (and (subtype zombie) other (controlled-by you))))
+    (let top (top-of-library you 1))
+    (look-at you top)
+    (choose c (objects library (and (is top) (subtype zombie))) :by you :up-to 1)
+    (reveal c)
+    (move c :to hand)
+    (choose g (objects library (is top)) :by you :up-to 1)
+    (move g :to graveyard)))

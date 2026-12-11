@@ -1,0 +1,8 @@
+name: Charisma Bobblehead
+oracle_id: 77897962-7d67-4fa8-858f-2f35a322d7c6
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Bobblehead
+oracle_text:
+  {T}: Add one mana of any color.
+  {4}, {T}: Create X 1/1 white Soldier creature tokens, where X is the number of Bobbleheads you control. Activate only as a sorcery.

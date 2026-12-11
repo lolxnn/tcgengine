@@ -999,6 +999,19 @@ impl Game {
                 let child = f.propose(Cause::Effect, events);
                 Next::Call(Frame::Program(f), child)
             }
+            (Some(Wait::PlayFace { card, lands, casts, capture }), Response::Number(i)) => {
+                let i = i as usize;
+                let Some(&land) = lands.get(i) else {
+                    return self.cast_free(&mut f, card, vec![casts[i - lands.len()]], capture);
+                };
+                let events = vec![self.play_land(f.ctx.you, card, land)];
+                if let Some(b) = capture {
+                    let of = Acted::of(&events);
+                    f.wait = Some(Wait::Child { bind: b, kind: Capture::Moved, log_from: self.state.log().len(), of });
+                }
+                let child = f.propose(Cause::PlayLand, events);
+                Next::Call(Frame::Program(f), child)
+            }
             (Some(Wait::Number { bind }), Response::Number(n)) => {
                 f.env[bind as usize] = Value::Int(i64::from(n));
                 Next::Keep(Frame::Program(f))
@@ -1039,29 +1052,29 @@ impl Game {
         e
     }
 
-    /// The target slots of a spell on the stack (its program's header).
+    /// The target slots of a spell on the stack (its program's header), or of one that has left it, as
+    /// it last existed there (608.2h).
     pub(crate) fn spell_targets(&self, spell: ObjectId) -> Vec<tcg_ir::Target> {
-        let Some(o) = self.state.object(spell) else { return Vec::new() };
+        let last = || self.state.lki(spell)?.spell.as_ref().map(|s| (&s.0, Some(&s.1)));
+        let here = self.state.object(spell).map(|o| (o, self.state.stack_data(spell)));
+        let Some((o, data)) = here.or_else(last) else { return Vec::new() };
         // The program it resolves with, as resolution finds it: a delayed trigger's own, an
         // ability's (found in census c3: Spellskite redirecting an ability read the spell ability
         // of its source's card), or the face the spell was cast as (716.3b, 709.3b).
-        let data = self.state.stack_data(spell);
         let delayed = data.and_then(|d| d.program.clone());
         let header = if let Some(p) = &delayed {
             &p.header
         } else if let Some((_, i)) = data.and_then(|d| d.ability) {
             &crate::interp::program_of(self, ProgKey { card: o.card, ability: i }).header
-        } else if let Some((_, p)) = self.spell_program(spell) {
+        } else if let Some((_, p)) = self.spell_program_of(o, data) {
             &p.header
         } else {
             // 303.4a: an Aura spell has the target of its enchant ability (a bestowed one too).
-            return self.aura_targets(self.face_card(spell));
+            return self.aura_targets(self.face_of(o, data));
         };
         // 700.2: the chosen mode's targets only, indexed as when it was cast.
-        let mode = header
-            .mode
-            .and_then(|b| self.state.stack_data(spell).and_then(|d| d.env.get(b.0 as usize).cloned()))
-            .map(|v| v.int() as u32);
+        let mode =
+            header.mode.and_then(|b| data.and_then(|d| d.env.get(b.0 as usize).cloned())).map(|v| v.int() as u32);
         header.targets.iter().filter(|t| crate::cast::mode_applies(t.mode, mode, header.modes_any)).cloned().collect()
     }
 

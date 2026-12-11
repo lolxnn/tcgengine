@@ -1,0 +1,8 @@
+(card "Ancient Craving"
+  (oracle-id "78725353-9274-420a-b722-add0f43c444e")
+  (cost {3}{B})
+  (types sorcery)
+  ; You draw three cards and you lose 3 life.
+  (spell
+    (draw you 3)
+    (lose-life you 3)))

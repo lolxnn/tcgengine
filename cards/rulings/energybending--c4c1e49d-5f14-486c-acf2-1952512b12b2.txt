@@ -1,0 +1,5 @@
+name: Energybending
+oracle_id: c4c1e49d-5f14-486c-acf2-1952512b12b2
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): The basic land types are Plains, Island, Swamp, Mountain, and Forest. Gaining a basic land type also allows the land to tap for the associated color of mana, so a land with all basic land types can tap for any color of mana.

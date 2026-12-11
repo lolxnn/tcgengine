@@ -1,0 +1,9 @@
+name: Krang, the All-Powerful
+oracle_id: 466d5226-f4c7-4d69-9f56-4f893010127f
+layout: normal
+mana_cost: {4}{U}
+type_line: Legendary Artifact Creature — Utrom Robot
+power/toughness: 3/3
+oracle_text:
+  If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  Whenever a player draws their second card each turn, put a +1/+1 counter on Krang.

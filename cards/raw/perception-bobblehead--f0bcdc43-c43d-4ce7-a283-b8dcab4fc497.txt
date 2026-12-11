@@ -1,0 +1,8 @@
+name: Perception Bobblehead
+oracle_id: f0bcdc43-c43d-4ce7-a283-b8dcab4fc497
+layout: normal
+mana_cost: {3}
+type_line: Artifact — Bobblehead
+oracle_text:
+  {T}: Add one mana of any color.
+  {3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.

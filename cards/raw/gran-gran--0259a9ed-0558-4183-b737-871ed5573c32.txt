@@ -1,0 +1,9 @@
+name: Gran-Gran
+oracle_id: 0259a9ed-0558-4183-b737-871ed5573c32
+layout: normal
+mana_cost: {U}
+type_line: Legendary Creature — Human Peasant Ally
+power/toughness: 1/2
+oracle_text:
+  Whenever Gran-Gran becomes tapped, draw a card, then discard a card.
+  Noncreature spells you cast cost {1} less to cast as long as there are three or more Lesson cards in your graveyard.

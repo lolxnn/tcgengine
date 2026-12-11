@@ -1,0 +1,7 @@
+name: Military Intelligence
+oracle_id: 464bfcdb-a82b-4573-92a4-c5e463724fbe
+layout: normal
+mana_cost: {1}{U}
+type_line: Enchantment
+oracle_text:
+  Whenever you attack with two or more creatures, draw a card.

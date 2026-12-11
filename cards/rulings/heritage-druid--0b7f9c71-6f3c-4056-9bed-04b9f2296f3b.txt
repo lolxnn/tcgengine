@@ -1,0 +1,5 @@
+name: Heritage Druid
+oracle_id: 0b7f9c71-6f3c-4056-9bed-04b9f2296f3b
+source: Scryfall rulings API
+
+- 2016-06-08 (wotc): Since Heritage Druid’s activated ability doesn’t have a tap symbol in its cost, you can tap creatures that haven’t been under your control since your most recent turn began (including Heritage Druid itself) to pay the cost.

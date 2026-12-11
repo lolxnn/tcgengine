@@ -1,0 +1,33 @@
+(card "Jecht, Reluctant Guardian"
+  (oracle-id "b6cebf8d-37e1-42de-b3f1-1c174ab17ac8")
+  (cost {3}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human warrior)
+  (pt 4 3)
+  ; Menace
+  (keyword menace)
+  ; Whenever Jecht deals combat damage to a player, you may exile it, then return it to the battlefield transformed under its owner's control.
+  (triggered (dealt-damage :source (_ (is this)) :to-player (_ (players)) :combat)
+    (may :by you
+      (as e (exile this))
+      (move e :to battlefield :transformed :under owner)))
+  (back-face "Braska's Final Aeon"
+    (supertypes legendary)
+    (types enchantment creature)
+    (subtypes saga nightmare)
+    (colors black)
+    (pt 7 7)
+    ; (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
+    ; I, II — Jecht Beam — Each opponent discards a card and you draw a card.
+    (chapter 1 2
+      (together (for-each p (opponents) (choose d (cards-in p hand) :by p :hidden) (discard d)))
+      (draw you 1))
+    ; III — Ultimate Jecht Shot — Each opponent sacrifices two creatures of their choice.
+    (chapter 3
+      (together
+        (for-each p (opponents)
+          (choose c (permanents (and creature (controlled-by p))) :by p :count 2)
+          (sacrifice c))))
+    ; Menace
+    (keyword menace)))

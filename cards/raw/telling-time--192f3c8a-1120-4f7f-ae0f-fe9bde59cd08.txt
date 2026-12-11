@@ -1,0 +1,7 @@
+name: Telling Time
+oracle_id: 192f3c8a-1120-4f7f-ae0f-fe9bde59cd08
+layout: normal
+mana_cost: {1}{U}
+type_line: Instant
+oracle_text:
+  Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library.

@@ -1,0 +1,11 @@
+name: Hidden Blade
+oracle_id: 37ec9b95-8c9a-4dd5-9ff2-3d6527984126
+layout: normal
+mana_cost: {2}
+type_line: Artifact — Equipment
+oracle_text:
+  Flash
+  When this Equipment enters, attach it to target creature you control. If that creature is an Assassin, it gains deathtouch until end of turn.
+  Equipped creature gets +1/+0 and has first strike.
+  Equip {2}
+keywords: Equip, Flash

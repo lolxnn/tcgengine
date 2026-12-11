@@ -1,0 +1,33 @@
+(card "Kaito Shizuki"
+  (oracle-id "ba48e067-f4d9-45b2-ade1-71cf8cda418c")
+  (cost {1}{U}{B})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes kaito)
+  (loyalty 3)
+  ; At the beginning of your end step, if Kaito entered this turn, he phases out.
+  (triggered (step-begins end :of you) :if (was this (arrived-this-turn)) (phase-out this))
+  ; +1: Draw a card. Then discard a card unless you attacked this turn.
+  (loyalty-ability +1
+    (draw you 1)
+    (if (= (this-turn (attacks _ (controlled-by you))) 0)
+      (choose d (cards-in you hand) :by you :hidden)
+      (discard d)))
+  ; −2: Create a 1/1 blue Ninja creature token with "This token can't be blocked."
+  (loyalty-ability -2
+    (create-tokens 1
+      (token "Ninja"
+        (types creature)
+        (subtypes ninja)
+        (colors blue)
+        (pt 1 1)
+        (static (affect this (unblockable))))))
+  ; −7: You get an emblem with "Whenever a creature you control deals combat damage to a player, search your library for a blue or black creature card, put it onto the battlefield, then shuffle."
+  (loyalty-ability -7
+    (create-emblem (emblem "Kaito Shizuki Emblem"
+        (triggered (dealt-damage :source (_ (and creature (controlled-by you)))
+            :to-player (_ (players))
+            :combat)
+          (search c you library (and creature (or (color blue) (color black))) 1)
+          (move c :to battlefield)
+          (shuffle you))))))

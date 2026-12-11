@@ -1,0 +1,21 @@
+(card "Kalitas, Traitor of Ghet"
+  (oracle-id "e1cfd1cb-44a5-429f-a5c1-e6d29bad1c71")
+  (cost {2}{B}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes vampire warrior)
+  (pt 3 4)
+  ; Lifelink
+  (keyword lifelink)
+  ; If a nontoken creature an opponent controls would die, instead exile that card and create a 2/2 black Zombie creature token.
+  (static
+    (replace (moves h (and creature (not token) (controlled-by (opponents)))
+        :from battlefield :to graveyard)
+      (instead
+        (move h :to exile)
+        (create-tokens 1 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))))))
+  ; {2}{B}, Sacrifice another Vampire or Zombie: Put two +1/+1 counters on Kalitas.
+  (activated (cost {2}{B}
+      (sacrifice _
+        (permanents (and (or (subtype vampire) (subtype zombie)) other (controlled-by you)))))
+    (put-counters this +1/+1 2)))

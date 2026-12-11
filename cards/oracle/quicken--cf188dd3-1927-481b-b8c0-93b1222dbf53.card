@@ -1,0 +1,17 @@
+(card "Quicken"
+  (oracle-id "cf188dd3-1927-481b-b8c0-93b1222dbf53")
+  (cost {U})
+  (types instant)
+  ; The next sorcery spell you cast this turn can be cast as though it had flash. (It can be cast any time you could cast an instant.)
+  ; (It ends when the next sorcery is cast, or with the turn: the permission lasts while you have cast no
+  ; sorcery since this resolved and no cleanup step has begun since, 514.2. k, one more than the sorceries
+  ; cast so far, is 0 only while this is on the stack, where the duration's condition is watched too.)
+  ; Draw a card.
+  (spell
+    (let k (+ (this-turn (casts _ sorcery :by you)) 1))
+    (let m (this-game (step-begins cleanup)))
+    (effect (:while (or (= k 0)
+          (and (= (+ (this-turn (casts _ sorcery :by you)) 1) k)
+            (= (this-game (step-begins cleanup)) m))))
+      (affect you (flash-for sorcery)))
+    (draw you 1)))

@@ -1,0 +1,5 @@
+name: Green Sun's Twilight
+oracle_id: 0221330a-3e7a-40aa-9c78-85c88a4c1a53
+source: Scryfall rulings API
+
+- 2023-02-04 (wotc): If X is 5 or more, you choose whether to put both cards into your hand or both cards onto the battlefield. You can't choose to put one into your hand and the other onto the battlefield.

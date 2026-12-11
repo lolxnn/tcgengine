@@ -1,0 +1,13 @@
+(card "Dragon Mantle"
+  (oracle-id "0cc5aaa1-07bf-4872-ac72-303cef9fb143")
+  (cost {R})
+  (types enchantment)
+  (subtypes aura)
+  ; Enchant creature
+  (enchant creature)
+  ; When this Aura enters, draw a card.
+  (triggered (enters _ (is this)) (draw you 1))
+  ; Enchanted creature has "{R}: This creature gets +1/+0 until end of turn."
+  (static
+    (affect (enchanted)
+      (add-ability (activated (cost {R}) (effect :end-of-turn (affect this (modify-pt 1 0))))))))

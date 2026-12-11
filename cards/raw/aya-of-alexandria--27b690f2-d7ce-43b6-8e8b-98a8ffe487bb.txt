@@ -1,0 +1,10 @@
+name: Aya of Alexandria
+oracle_id: 27b690f2-d7ce-43b6-8e8b-98a8ffe487bb
+layout: normal
+mana_cost: {2}{R}{W}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 4/3
+oracle_text:
+  Menace, lifelink
+  Whenever a historic creature you control deals combat damage to a player, create a 1/1 black Assassin creature token with menace. (Artifacts, legendaries, and Sagas are historic.)
+keywords: Lifelink, Menace

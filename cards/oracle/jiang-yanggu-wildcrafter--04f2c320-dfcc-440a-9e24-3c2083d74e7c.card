@@ -1,0 +1,15 @@
+(card "Jiang Yanggu, Wildcrafter"
+  (oracle-id "04f2c320-dfcc-440a-9e24-3c2083d74e7c")
+  (cost {2}{G})
+  (supertypes legendary)
+  (types planeswalker)
+  (subtypes yanggu)
+  (loyalty 3)
+  ; Each creature you control with a +1/+1 counter on it has "{T}: Add one mana of any color."
+  (static
+    (affect (permanents (and creature (controlled-by you) (counters +1/+1 >= 1)))
+      (add-ability (activated (cost (tap)) (add-mana you (one-of W U B R G))))))
+  ; −1: Put a +1/+1 counter on target creature.
+  (loyalty-ability -1
+    (target t (permanents creature))
+    (put-counters t +1/+1 1)))

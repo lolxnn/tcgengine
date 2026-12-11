@@ -1,0 +1,8 @@
+name: Muscle Sliver
+oracle_id: 06e0459f-d691-4470-884a-27c09b6612d2
+layout: normal
+mana_cost: {1}{G}
+type_line: Creature — Sliver
+power/toughness: 1/1
+oracle_text:
+  All Sliver creatures get +1/+1.

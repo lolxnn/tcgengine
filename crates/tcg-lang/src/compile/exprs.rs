@@ -37,7 +37,8 @@ pub(super) fn expr(x: &Sx, cx: &mut Cx) -> Result<(Expr, Ty), Error> {
             "x" if cx.lookup("x").is_none() => Ok((Expr::X, Ty::Int)),
             //: (it)
             //: Atom: inside the modifications of an `affect`, the object being affected, one at a time. Yields an
-            //: object. In an `affect` on players it is refused: nothing sets it to the player (611.3a).
+            //: object. In an `affect` on players it is refused: nothing sets it to the player (611.3a). Elsewhere,
+            //: inside the number of a `power`, `toughness` or `mana-value` comparison: the object being checked.
             "it" if cx.it == Some(Ty::Player) => err(
                 x,
                 "`it` in an `affect` on players is never the player: name the players in the modification (611.3a)",
@@ -961,10 +962,12 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
         }
         //: (power OP N)
         //: An object whose power compares so to N (OP: `<` `<=` `=` `>=` `>`); never one without a power (208.1).
+        //: In N, `it` is the object being checked, so "toughness greater than its power" is `(toughness > (power
+        //: it))`; inside the modifications of an `affect`, `it` is the affected object there too (skulk).
         //: (toughness OP N)
-        //: An object whose toughness compares so to N; never one without a toughness (208.1).
+        //: An object whose toughness compares so to N, `it` as in `power`; never one without a toughness (208.1).
         //: (mana-value OP N | even | odd)
-        //: An object whose mana value compares so to N (202.3); `even` or `odd`: whose mana value is even (zero
+        //: An object whose mana value compares so to N (202.3), `it` as in `power`; `even` or `odd`: whose mana value is even (zero
         //: is) or odd.
         "power" | "toughness" | "mana-value" => {
             // 202.3: "an even mana value" (zero is even), "an odd mana value".
@@ -976,7 +979,13 @@ pub(super) fn pred(x: &Sx, cx: &mut Cx) -> Result<Pred, Error> {
                 });
             }
             let op = cmp(atom(arg(1)?, "comparison")?);
-            let (e, t) = expr(arg(2)?, cx)?;
+            // `it` in the number is the object being checked, where it isn't an `affect`'s already (the kernel
+            // reads it by the same rule).
+            let saved = cx.it;
+            cx.it = saved.or(Some(Ty::Object));
+            let n = expr(arg(2)?, cx);
+            cx.it = saved;
+            let (e, t) = n?;
             expect(arg(2)?, t, &[Ty::Int], "a number")?;
             match head {
                 "power" => Pred::Power(op, b(e)),

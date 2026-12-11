@@ -1,0 +1,10 @@
+(card "Filigree Familiar"
+  (oracle-id "b544f690-e4bf-4a5b-984d-9256518fd574")
+  (cost {3})
+  (types artifact creature)
+  (subtypes fox)
+  (pt 2 2)
+  ; When this creature enters, you gain 2 life.
+  (triggered (enters _ (is this)) (gain-life you 2))
+  ; When this creature dies, draw a card.
+  (triggered (dies _ (is this)) (draw you 1)))

@@ -1,0 +1,5 @@
+name: Veteran Explorer
+oracle_id: fa9677d2-1535-4c57-baa8-c0408e15da47
+source: Scryfall rulings API
+
+- 2008-04-01 (wotc): The player whose turn it is searches their library (or chooses not to), then each other player in turn order does the same. Then the player whose turn it is shuffles their library (if that player searched), then each other player in turn order does the same.

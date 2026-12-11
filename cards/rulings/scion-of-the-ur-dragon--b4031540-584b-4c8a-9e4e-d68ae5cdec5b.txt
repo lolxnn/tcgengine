@@ -1,0 +1,6 @@
+name: Scion of the Ur-Dragon
+oracle_id: b4031540-584b-4c8a-9e4e-d68ae5cdec5b
+source: Scryfall rulings API
+
+- 2006-09-25 (wotc): Removing the other Dragon card from your graveyard has no effect on Scion of the Ur-Dragon.
+- 2006-09-25 (wotc): When Scion of the Ur-Dragon becomes a copy of another Dragon, it loses its copy ability for the rest of the turn.

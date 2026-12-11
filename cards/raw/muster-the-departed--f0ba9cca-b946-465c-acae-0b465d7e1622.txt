@@ -1,0 +1,9 @@
+name: Muster the Departed
+oracle_id: f0ba9cca-b946-465c-acae-0b465d7e1622
+layout: normal
+mana_cost: {2}{W}
+type_line: Enchantment
+oracle_text:
+  When this enchantment enters, create a 1/1 white Spirit creature token with flying.
+  Morbid — At the beginning of your end step, if a creature died this turn, populate. (Create a token that's a copy of a creature token you control.)
+keywords: Populate, Morbid

@@ -1,0 +1,10 @@
+(card "Deeproot Elite"
+  (oracle-id "764e8e6e-0ace-4fc8-8ca5-468a10ae3b73")
+  (cost {1}{G})
+  (types creature)
+  (subtypes merfolk warrior)
+  (pt 1 1)
+  ; Whenever another Merfolk you control enters, put a +1/+1 counter on target Merfolk you control.
+  (triggered (enters _ (and (subtype merfolk) other (controlled-by you)))
+    (target t (permanents (and (subtype merfolk) (controlled-by you))))
+    (put-counters t +1/+1 1)))

@@ -1,0 +1,6 @@
+name: Kynaios and Tiro of Meletis
+oracle_id: 53ee4254-fef7-49ec-aafc-0320987764e6
+source: Scryfall rulings API
+
+- 2016-11-08 (wotc): If the card you draw is a land card, you may choose it to put onto the battlefield.
+- 2016-11-08 (wotc): Starting with you and proceeding in turn order, each player chooses a land card from their hand or chooses not to choose one, but doesn’t reveal any chosen lands yet. Once all players have made this choice, all chosen lands are revealed and enter the battlefield simultaneously.

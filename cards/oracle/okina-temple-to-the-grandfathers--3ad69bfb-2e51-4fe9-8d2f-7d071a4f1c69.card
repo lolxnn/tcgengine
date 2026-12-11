@@ -1,0 +1,10 @@
+(card "Okina, Temple to the Grandfathers"
+  (oracle-id "3ad69bfb-2e51-4fe9-8d2f-7d071a4f1c69")
+  (supertypes legendary)
+  (types land)
+  ; {T}: Add {G}.
+  (activated (cost (tap)) (add-mana you {G}))
+  ; {G}, {T}: Target legendary creature gets +1/+1 until end of turn.
+  (activated (cost {G} (tap))
+    (target t (permanents (and creature (supertype legendary))))
+    (effect :end-of-turn (affect t (modify-pt 1 1)))))

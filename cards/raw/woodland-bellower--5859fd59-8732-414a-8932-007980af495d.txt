@@ -1,0 +1,8 @@
+name: Woodland Bellower
+oracle_id: 5859fd59-8732-414a-8932-007980af495d
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Creature — Beast
+power/toughness: 6/5
+oracle_text:
+  When this creature enters, you may search your library for a nonlegendary green creature card with mana value 3 or less, put it onto the battlefield, then shuffle.

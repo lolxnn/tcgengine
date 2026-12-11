@@ -1,0 +1,8 @@
+(card "Fountain of Renewal"
+  (oracle-id "df024c55-c008-48ec-a1a5-02ce336e3de6")
+  (cost {1})
+  (types artifact)
+  ; At the beginning of your upkeep, you gain 1 life.
+  (triggered (step-begins upkeep :of you) (gain-life you 1))
+  ; {3}, Sacrifice this artifact: Draw a card.
+  (activated (cost {3} (sacrifice _ (permanents (is this)))) (draw you 1)))

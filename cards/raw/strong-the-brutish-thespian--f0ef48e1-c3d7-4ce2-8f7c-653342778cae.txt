@@ -1,0 +1,11 @@
+name: Strong, the Brutish Thespian
+oracle_id: f0ef48e1-c3d7-4ce2-8f7c-653342778cae
+layout: normal
+mana_cost: {4}{G}{G}
+type_line: Legendary Creature — Mutant Berserker
+power/toughness: 7/7
+oracle_text:
+  Ward {2}
+  Enrage — Whenever Strong is dealt damage, you get three rad counters and put three +1/+1 counters on Strong.
+  You gain life rather than lose life from radiation.
+keywords: Enrage, Ward

@@ -1,0 +1,25 @@
+(card "Gwaihir, Greatest of the Eagles"
+  (oracle-id "77572e70-4b8b-46ae-8c8d-f71b7dd456e0")
+  (cost {4}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes bird noble)
+  (pt 5 5)
+  ; Flying
+  (keyword flying)
+  ; Whenever Gwaihir attacks, target attacking creature gains flying until end of turn.
+  (triggered (attacks _ (is this))
+    (target t (permanents (and creature attacking)))
+    (effect :end-of-turn (affect t (add-ability (keyword flying)))))
+  ; At the beginning of each end step, if you gained 3 or more life this turn, create a 3/3 white Bird creature token with flying and "Whenever this token attacks, target attacking creature gains flying until end of turn."
+  (triggered (step-begins end) :if (>= (life-gained-this-turn you) 3)
+    (create-tokens 1
+      (token "Bird"
+        (types creature)
+        (subtypes bird)
+        (colors white)
+        (pt 3 3)
+        (keyword flying)
+        (triggered (attacks _ (is this))
+          (target t (permanents (and creature attacking)))
+          (effect :end-of-turn (affect t (add-ability (keyword flying)))))))))

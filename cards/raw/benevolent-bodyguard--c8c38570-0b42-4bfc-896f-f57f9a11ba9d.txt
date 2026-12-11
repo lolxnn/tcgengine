@@ -1,0 +1,8 @@
+name: Benevolent Bodyguard
+oracle_id: c8c38570-0b42-4bfc-896f-f57f9a11ba9d
+layout: normal
+mana_cost: {W}
+type_line: Creature — Human Cleric
+power/toughness: 1/1
+oracle_text:
+  Sacrifice this creature: Target creature you control gains protection from the color of your choice until end of turn.

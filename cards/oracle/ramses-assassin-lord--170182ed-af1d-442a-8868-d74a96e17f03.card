@@ -1,0 +1,15 @@
+(card "Ramses, Assassin Lord"
+  (oracle-id "170182ed-af1d-442a-8868-d74a96e17f03")
+  (cost {2}{U}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human assassin)
+  (pt 4 4)
+  ; Deathtouch
+  (keyword deathtouch)
+  ; Other Assassins you control get +1/+1.
+  (static (affect (permanents (and (subtype assassin) other (controlled-by you))) (modify-pt 1 1)))
+  ; Whenever a player loses the game, if they were attacked this turn by an Assassin you controlled, you win the game.
+  (triggered (loses-game p (players))
+    :if (> (this-turn (attacks _ (and (subtype assassin) (controlled-by you)) :defender (_ p))) 0)
+    (win-game you)))

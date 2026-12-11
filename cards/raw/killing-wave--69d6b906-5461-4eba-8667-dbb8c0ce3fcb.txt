@@ -1,0 +1,7 @@
+name: Killing Wave
+oracle_id: 69d6b906-5461-4eba-8667-dbb8c0ce3fcb
+layout: normal
+mana_cost: {X}{B}
+type_line: Sorcery
+oracle_text:
+  For each creature, its controller sacrifices it unless they pay X life.

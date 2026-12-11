@@ -1,0 +1,10 @@
+name: Winged Hive Tyrant
+oracle_id: 6f0d8900-8460-4b31-8b67-eb4e470c3317
+layout: normal
+mana_cost: {3}{U}{R}
+type_line: Creature — Tyranid
+power/toughness: 4/4
+oracle_text:
+  Flying, haste
+  The Will of the Hive Mind — Other creatures you control with counters on them have flying and haste.
+keywords: Flying, The Will of the Hive Mind, Haste

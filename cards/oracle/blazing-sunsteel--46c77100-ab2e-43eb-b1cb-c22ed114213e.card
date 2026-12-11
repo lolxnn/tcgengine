@@ -1,0 +1,15 @@
+(card "Blazing Sunsteel"
+  (oracle-id "46c77100-ab2e-43eb-b1cb-c22ed114213e")
+  (cost {1}{R})
+  (types artifact)
+  (subtypes equipment)
+  ; Equipped creature gets +1/+0 for each opponent you have.
+  (static (affect (enchanted) (modify-pt (count (opponents)) 0)))
+  ; Whenever equipped creature is dealt damage, it deals that much damage to any target.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is (enchanted)))) :objects cs :total n)
+    (target t any-target)
+    (for-each c cs (damage c n t)))
+  ; Equip {4}
+  (activated (cost {4}) :sorcery
+    (target t (permanents (and creature (controlled-by you))))
+    (attach this t)))

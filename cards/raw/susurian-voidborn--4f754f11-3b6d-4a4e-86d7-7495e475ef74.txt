@@ -1,0 +1,10 @@
+name: Susurian Voidborn
+oracle_id: 4f754f11-3b6d-4a4e-86d7-7495e475ef74
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Vampire Soldier
+power/toughness: 2/2
+oracle_text:
+  Whenever this creature or another creature or artifact you control dies, target opponent loses 1 life and you gain 1 life.
+  Warp {B} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp

@@ -1,0 +1,19 @@
+(card "Crumb and Get It"
+  (oracle-id "93596258-bb44-4aa3-833d-9a0ab16b5ec1")
+  (cost {W})
+  (types instant)
+  ; Gift a Food (You may promise an opponent a gift as you cast this spell. If you do, they create a Food token before its other effects. It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+  (keyword gift)
+  ; Target creature you control gets +2/+2 until end of turn. If the gift was promised, that creature also gains indestructible until end of turn.
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (if (holds this (cast-via gift))
+      (create-tokens 1
+        (token "Food"
+          (types artifact)
+          (subtypes food)
+          (activated (cost {2} (tap) (sacrifice _ (permanents (is this)))) (gain-life you 3)))
+        :under (cost-opponent this gift)))
+    (effect :end-of-turn (affect t (modify-pt 2 2)))
+    (if (holds this (cast-via gift))
+      (effect :end-of-turn (affect t (add-ability (keyword indestructible)))))))

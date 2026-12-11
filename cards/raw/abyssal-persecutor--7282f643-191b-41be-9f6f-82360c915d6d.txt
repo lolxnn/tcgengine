@@ -1,0 +1,10 @@
+name: Abyssal Persecutor
+oracle_id: 7282f643-191b-41be-9f6f-82360c915d6d
+layout: normal
+mana_cost: {2}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying, trample
+  You can't win the game and your opponents can't lose the game.
+keywords: Flying, Trample

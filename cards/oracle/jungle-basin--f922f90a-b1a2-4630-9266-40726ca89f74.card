@@ -1,0 +1,11 @@
+(card "Jungle Basin"
+  (oracle-id "f922f90a-b1a2-4630-9266-40726ca89f74")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; When this land enters, sacrifice it unless you return an untapped Forest you control to its owner's hand.
+  (triggered (enters _ (is this))
+    (choose a (permanents (and (subtype forest) untapped (controlled-by you))) :by you :up-to 1)
+    (if (exists a) (move a :to hand) :else (sacrifice this)))
+  ; {T}: Add {C}{G}.
+  (activated (cost (tap)) (add-mana you {C}{G})))

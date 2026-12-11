@@ -1,0 +1,6 @@
+name: Dream Trawler
+oracle_id: 661b2159-4040-4a44-b182-46085416ebd9
+source: Scryfall rulings API
+
+- 2020-01-24 (wotc): Dream Trawler's second triggered ability resolves before blockers are declared. This normally causes its first triggered ability to trigger, which also resolves before blockers are declared.
+- 2020-01-24 (wotc): You can activate Dream Trawler's last ability even if it's already tapped. It still gains hexproof until end of turn.

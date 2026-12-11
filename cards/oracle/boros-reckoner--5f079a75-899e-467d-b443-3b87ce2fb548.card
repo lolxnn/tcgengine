@@ -1,0 +1,12 @@
+(card "Boros Reckoner"
+  (oracle-id "5f079a75-899e-467d-b443-3b87ce2fb548")
+  (cost {R/W}{R/W}{R/W})
+  (types creature)
+  (subtypes minotaur wizard)
+  (pt 3 3)
+  ; Whenever this creature is dealt damage, it deals that much damage to any target.
+  (triggered (one-or-more (dealt-damage :to-object (_ (is this))) :total n)
+    (target t any-target)
+    (damage this n t))
+  ; {R/W}: This creature gains first strike until end of turn.
+  (activated (cost {R/W}) (effect :end-of-turn (affect this (add-ability (keyword first-strike))))))

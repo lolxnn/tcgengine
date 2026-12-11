@@ -1,0 +1,8 @@
+name: Priest of Gix
+oracle_id: d93f82ce-0eed-45cc-a7b1-50fd4cbb6152
+layout: normal
+mana_cost: {2}{B}
+type_line: Creature — Phyrexian Human Cleric Minion
+power/toughness: 2/1
+oracle_text:
+  When this creature enters, add {B}{B}{B}.

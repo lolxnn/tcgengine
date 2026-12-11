@@ -1,0 +1,8 @@
+(card "Armor of Shadows"
+  (oracle-id "64de050c-7167-4ebd-8584-f064d8be3302")
+  (cost {B})
+  (types instant)
+  ; Until end of turn, target creature gets +1/+0 and gains indestructible. (Damage and effects that say "destroy" don't destroy it.)
+  (spell
+    (target t creature-permanent)
+    (effect :end-of-turn (affect t (modify-pt 1 0) (add-ability (keyword indestructible))))))

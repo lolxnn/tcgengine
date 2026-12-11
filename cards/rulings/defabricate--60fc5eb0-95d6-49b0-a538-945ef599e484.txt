@@ -1,0 +1,8 @@
+name: Defabricate
+oracle_id: 60fc5eb0-95d6-49b0-a538-945ef599e484
+source: Scryfall rulings API
+
+- 2022-10-14 (wotc): Activated abilities contain a colon. They're generally written "[Cost]: [Effect]." Some keyword abilities (such as equip and unearth) are activated abilities and will have colons in their reminder text.
+- 2022-10-14 (wotc): The last mode can target delayed triggered abilities. Notably, it can target the delayed triggered ability that exiles an unearthed permanent at the beginning of the next end step. If that delayed triggered ability is countered, the unearthed permanent remains on the battlefield indefinitely. It will still be exiled, however, if it would die or otherwise leave the battlefield for any other reason.
+- 2022-10-14 (wotc): Triggered abilities use the word "when," "whenever," or "at." They're often written as "[Trigger condition], [effect]."
+- 2022-10-14 (wotc): Turn-based actions and special actions like the normal card draw, combat damage, or turning a face-down creature face up can't be targeted. Mana abilities also can't be targeted.

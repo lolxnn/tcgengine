@@ -1,0 +1,6 @@
+name: Rakdos, the Showstopper
+oracle_id: 03a4b997-4738-41a9-933f-e1f765e3a75a
+source: Scryfall rulings API
+
+- 2019-01-25 (wotc): All of the creatures whose coins come up tails are destroyed at the same time.
+- 2019-01-25 (wotc): Players can't take any action between the time that coins are flipped and the time creatures are destroyed. For example, if they wish to cast a spell to have a creature gain indestructible, they must do so before Rakdos's triggered ability resolves, without knowing whether that creature's coin will come up heads or tails.

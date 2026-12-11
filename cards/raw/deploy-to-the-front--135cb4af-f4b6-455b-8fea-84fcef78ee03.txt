@@ -1,0 +1,7 @@
+name: Deploy to the Front
+oracle_id: 135cb4af-f4b6-455b-8fea-84fcef78ee03
+layout: normal
+mana_cost: {5}{W}{W}
+type_line: Sorcery
+oracle_text:
+  Create X 1/1 white Soldier creature tokens, where X is the number of creatures on the battlefield.

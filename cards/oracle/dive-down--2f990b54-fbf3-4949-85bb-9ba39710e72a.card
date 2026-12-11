@@ -1,0 +1,8 @@
+(card "Dive Down"
+  (oracle-id "2f990b54-fbf3-4949-85bb-9ba39710e72a")
+  (cost {U})
+  (types instant)
+  ; Target creature you control gets +0/+3 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)
+  (spell
+    (target t (permanents (and creature (controlled-by you))))
+    (effect :end-of-turn (affect t (modify-pt 0 3) (add-ability (keyword hexproof))))))

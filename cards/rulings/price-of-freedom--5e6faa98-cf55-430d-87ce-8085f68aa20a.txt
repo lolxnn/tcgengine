@@ -1,0 +1,5 @@
+name: Price of Freedom
+oracle_id: 5e6faa98-cf55-430d-87ce-8085f68aa20a
+source: Scryfall rulings API
+
+- 2025-10-02 (wotc): The controller of the destroyed artifact or land isn't required to search their library. If that player doesn't, the player won't shuffle their library.

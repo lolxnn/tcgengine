@@ -1,0 +1,10 @@
+name: Perforating Artist
+oracle_id: a3643f66-dfa2-4275-a093-23e162496354
+source: Scryfall rulings API
+
+- 2024-11-08 (wotc): In a Two-Headed Giant game, Perforating Artist's last ability causes both opponents to sacrifice a nonland permanent, discard a card, or lose 3 life.
+- 2024-11-08 (wotc): In a multiplayer game, each opponent in turn order makes their choice once, then all of the actions occur simultaneously. Opponents will know choices made by earlier opponents when making their choices, although a card chosen to be discarded this way isn't revealed until it's discarded.
+- 2024-11-08 (wotc): Raid abilities care only that you attacked with a creature. It doesn't matter how many creatures you attacked with or which player, planeswalker, or battle those creatures attacked.
+- 2024-11-08 (wotc): Raid abilities evaluate the entire turn to see if you attacked with a creature. That creature doesn't have to still be on the battlefield. Similarly, the player, planeswalker, or battle it attacked doesn't have to still be in the game or on the battlefield.
+- 2024-11-08 (wotc): Some raid abilities trigger at the beginning of your end step. These abilities trigger if you attacked with a creature that turn, even if the permanent with that raid ability wasn't on the battlefield when you attacked.
+- 2024-11-08 (wotc): While resolving Perforating Artist's last ability, your opponent chooses a card to be discarded without revealing it, chooses a nonland permanent to be sacrificed, or chooses to do neither. Then that player discards that card, sacrifices that permanent, or loses 3 life. Your opponent can always choose to lose 3 life, even if they have cards to discard or nonland permanents to sacrifice.

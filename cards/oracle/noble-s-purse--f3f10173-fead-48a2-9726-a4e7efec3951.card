@@ -1,0 +1,8 @@
+(card "Noble's Purse"
+  (oracle-id "f3f10173-fead-48a2-9726-a4e7efec3951")
+  (cost {2})
+  (types artifact)
+  ; This artifact enters tapped and with three coin counters on it.
+  (static (replace (enters _ (is this)) (modify tapped (with-counters coin 3))))
+  ; {T}, Remove a coin counter from this artifact: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (activated (cost (tap) (remove-counters coin 1)) (create-treasures 1)))

@@ -1,0 +1,9 @@
+(card "Cosmic Hunger"
+  (oracle-id "fe84ce0b-cd25-41ee-82c1-8ab03df5791b")
+  (cost {1}{G})
+  (types instant)
+  ; Target creature you control deals damage equal to its power to another target creature, planeswalker, or battle.
+  (spell
+    (target a (permanents (and creature (controlled-by you))))
+    (target b (permanents (or creature planeswalker battle)) :other-than a)
+    (damage a (power a) b)))

@@ -1,0 +1,18 @@
+(card "Brokers Charm"
+  (oracle-id "a90de2b8-4d71-4d0e-82b3-3b7ab194165b")
+  (cost {G}{W}{U})
+  (types instant)
+  ; Choose one —
+  ; • Target creature you control gets +1/+0 until end of turn. It deals damage equal to its power to target creature or planeswalker an opponent controls.
+  ; • Destroy target enchantment.
+  ; • Draw two cards.
+  (spell
+    (choose-one (mode
+        (target a (permanents (and creature (controlled-by you))))
+        (target b (permanents (and (or creature planeswalker) (controlled-by (opponents)))))
+        (effect :end-of-turn (affect a (modify-pt 1 0)))
+        (damage a (power a) b))
+      (mode
+        (target e (permanents enchantment))
+        (destroy e))
+      (mode (draw you 2)))))

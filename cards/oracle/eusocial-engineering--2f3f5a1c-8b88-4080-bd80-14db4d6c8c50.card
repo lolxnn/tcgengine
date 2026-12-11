@@ -1,0 +1,9 @@
+(card "Eusocial Engineering"
+  (oracle-id "2f3f5a1c-8b88-4080-bd80-14db4d6c8c50")
+  (cost {3}{G}{G})
+  (types enchantment)
+  ; Landfall — Whenever a land you control enters, create a 2/2 colorless Robot artifact creature token.
+  (triggered (enters _ (and land (controlled-by you)))
+    (create-tokens 1 (token "Robot" (types artifact creature) (subtypes robot) (pt 2 2))))
+  ; Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this enchantment at the beginning of the next end step, then you may cast it from exile on a later turn.)
+  (keyword warp (cost {1}{G})))

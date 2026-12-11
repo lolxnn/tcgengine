@@ -1,0 +1,8 @@
+(card "Muscle Sliver"
+  (oracle-id "06e0459f-d691-4470-884a-27c09b6612d2")
+  (cost {1}{G})
+  (types creature)
+  (subtypes sliver)
+  (pt 1 1)
+  ; All Sliver creatures get +1/+1.
+  (static (affect (permanents (and creature (subtype sliver))) (modify-pt 1 1))))

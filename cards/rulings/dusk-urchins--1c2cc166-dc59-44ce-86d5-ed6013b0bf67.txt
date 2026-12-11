@@ -1,0 +1,6 @@
+name: Dusk Urchins
+oracle_id: 1c2cc166-dc59-44ce-86d5-ed6013b0bf67
+source: Scryfall rulings API
+
+- 2008-05-01 (wotc): If Dusk Urchins has just 1 toughness when it blocks, it will get a -1/-1 counter and be put into the graveyard. The creature that it blocked remains blocked, however.
+- 2008-05-01 (wotc): The -1/-1 counter is put on Dusk Urchins during the declare attackers or declare blockers step, whichever is appropriate, so it will be smaller by the time combat damage is dealt. (Note that this is different from how the _Shadowmoor_ card Wicker Warcrawler works.)

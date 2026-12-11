@@ -1,0 +1,14 @@
+(card "Captain America, Living Legend"
+  (oracle-id "67aa946d-e694-494e-ba0c-44880d5bc03e")
+  (cost {1}{W}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human soldier hero)
+  (pt 3 4)
+  ; Vigilance
+  (keyword vigilance)
+  ; Whenever a creature you control becomes tapped during your turn, if it's the first time that creature has become tapped this turn, untap it.
+  ; (Captain America's own trigger, not one the creatures have; whether this tapping was the first is a fact of the event.)
+  (triggered (becomes-tapped c (and creature (controlled-by you))
+      :when (and (your-turn) (= (this-turn (becomes-tapped _ (is c))) 1)))
+    (untap c)))

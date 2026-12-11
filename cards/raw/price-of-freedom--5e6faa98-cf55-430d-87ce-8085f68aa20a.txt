@@ -1,0 +1,8 @@
+name: Price of Freedom
+oracle_id: 5e6faa98-cf55-430d-87ce-8085f68aa20a
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery — Lesson
+oracle_text:
+  Destroy target artifact or land an opponent controls. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+  Draw a card.

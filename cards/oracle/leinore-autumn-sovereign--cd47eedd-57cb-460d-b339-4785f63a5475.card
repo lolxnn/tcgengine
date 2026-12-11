@@ -1,0 +1,17 @@
+(card "Leinore, Autumn Sovereign"
+  (oracle-id "cd47eedd-57cb-460d-b339-4785f63a5475")
+  (cost {2}{G}{W})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human noble)
+  (pt 0 4)
+  ; Coven — At the beginning of combat on your turn, put a +1/+1 counter on up to one target creature you control. Then if you control three or more creatures with different powers, draw a card.
+  ; (Three different powers among them: some creature's power is neither the least nor the greatest.)
+  (triggered (step-begins beginning-of-combat :of you)
+    (target t (permanents (and creature (controlled-by you))) :up-to 1)
+    (put-counters t +1/+1 1)
+    (if (exists (permanents (and creature (controlled-by you)
+            (power < (max-over q (permanents (and creature (controlled-by you))) (power q)))
+            (power >
+              (- 0 (max-over q (permanents (and creature (controlled-by you))) (- 0 (power q))))))))
+      (draw you 1))))

@@ -1,0 +1,8 @@
+(card "Merfolk Mistbinder"
+  (oracle-id "be56dfea-1ece-4f06-b1cc-d7425b5018b4")
+  (cost {G}{U})
+  (types creature)
+  (subtypes merfolk shaman)
+  (pt 2 2)
+  ; Other Merfolk you control get +1/+1.
+  (static (affect (permanents (and (subtype merfolk) (controlled-by you) other)) (modify-pt 1 1))))

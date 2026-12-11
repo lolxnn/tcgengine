@@ -1,0 +1,15 @@
+(card "Hall of Tagsin"
+  (oracle-id "fd809587-773c-47ec-8676-cefef6d1e38f")
+  (types land)
+  ; {T}: Add {C}.
+  (activated (cost (tap)) (add-mana you {C}))
+  ; {1}, {T}: Add one mana of any color.
+  (activated (cost {1} (tap)) (add-mana you (one-of W U B R G)))
+  ; {4}, {T}: Create a tapped Powerstone token. (It's an artifact with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")
+  (activated (cost {4} (tap))
+    (create-tokens 1
+      (token "Powerstone"
+        (types artifact)
+        (subtypes powerstone)
+        (activated (cost (tap)) (add-mana you {C} :only (not (and spell (not artifact))))))
+      :tapped)))

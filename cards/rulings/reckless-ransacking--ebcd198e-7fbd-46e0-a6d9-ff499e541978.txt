@@ -1,0 +1,5 @@
+name: Reckless Ransacking
+oracle_id: ebcd198e-7fbd-46e0-a6d9-ff499e541978
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): If the target creature is an illegal target as Reckless Ransacking tries to resolve, it won't resolve and none of its effects will happen. You won't create a Treasure token.

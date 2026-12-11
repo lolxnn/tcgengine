@@ -1,0 +1,8 @@
+name: Steel Golem
+oracle_id: b5cd9c55-34ad-4e1f-92b2-527c9babc4d4
+layout: normal
+mana_cost: {3}
+type_line: Artifact Creature — Golem
+power/toughness: 3/4
+oracle_text:
+  You can't cast creature spells.

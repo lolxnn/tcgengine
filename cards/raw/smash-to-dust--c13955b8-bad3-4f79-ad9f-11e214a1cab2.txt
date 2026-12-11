@@ -1,0 +1,10 @@
+name: Smash to Dust
+oracle_id: c13955b8-bad3-4f79-ad9f-11e214a1cab2
+layout: normal
+mana_cost: {1}{R}
+type_line: Sorcery
+oracle_text:
+  Choose one —
+  • Destroy target artifact.
+  • Destroy target creature with defender.
+  • Smash to Dust deals 1 damage to each creature your opponents control.

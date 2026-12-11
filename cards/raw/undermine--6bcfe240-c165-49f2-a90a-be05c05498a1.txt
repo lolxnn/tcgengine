@@ -1,0 +1,7 @@
+name: Undermine
+oracle_id: 6bcfe240-c165-49f2-a90a-be05c05498a1
+layout: normal
+mana_cost: {U}{U}{B}
+type_line: Instant
+oracle_text:
+  Counter target spell. Its controller loses 3 life.

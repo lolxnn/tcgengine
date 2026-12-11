@@ -1,0 +1,9 @@
+(card "Silverquill Campus"
+  (oracle-id "2b65eb80-6fb7-429f-81f2-2fe125eba634")
+  (types land)
+  ; This land enters tapped.
+  (static (replace (enters _ (is this)) (modify tapped)))
+  ; {T}: Add {W} or {B}.
+  (activated (cost (tap)) (add-mana you (one-of W B)))
+  ; {4}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+  (activated (cost {4} (tap)) (scry you 1)))

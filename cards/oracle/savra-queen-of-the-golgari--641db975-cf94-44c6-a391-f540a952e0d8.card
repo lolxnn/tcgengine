@@ -1,0 +1,18 @@
+(card "Savra, Queen of the Golgari"
+  (oracle-id "641db975-cf94-44c6-a391-f540a952e0d8")
+  (cost {2}{B}{G})
+  (supertypes legendary)
+  (types creature)
+  (subtypes elf shaman)
+  (pt 2 2)
+  ; Whenever you sacrifice a black creature, you may pay 2 life. If you do, each other player sacrifices a creature of their choice.
+  (triggered (sacrificed _ (and creature (color black) (controlled-by you)))
+    (as paid (pay (cost (pay-life 2)) :by you :optional))
+    (if paid
+      (together
+        (for-each p (except (players) you)
+          (choose c (permanents (and creature (controlled-by p))) :by p)
+          (sacrifice c)))))
+  ; Whenever you sacrifice a green creature, you may gain 2 life.
+  (triggered (sacrificed _ (and creature (color green) (controlled-by you)))
+    (may :by you (gain-life you 2))))

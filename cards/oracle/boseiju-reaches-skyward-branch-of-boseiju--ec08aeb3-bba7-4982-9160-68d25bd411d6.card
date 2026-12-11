@@ -1,0 +1,28 @@
+(card "Boseiju Reaches Skyward"
+  (oracle-id "ec08aeb3-bba7-4982-9160-68d25bd411d6")
+  (cost {3}{G})
+  (types enchantment)
+  (subtypes saga)
+  ; (Boseiju Reaches Skyward)
+  ; I — Search your library for up to two basic Forest cards, reveal them, put them into your hand, then shuffle.
+  (chapter 1 (search c you library (and land (supertype basic) (subtype forest)) 2)
+    (reveal c)
+    (move c :to hand)
+    (shuffle you))
+  ; II — Put up to one target land card from your graveyard on top of your library.
+  (chapter 2 (target t (cards-in you graveyard land) :up-to 1) (move t :to library :position top))
+  ; III — Exile this Saga, then return it to the battlefield transformed under your control.
+  (chapter 3 (as e (exile this)) (move e :to battlefield :transformed :under you))
+  (back-face "Branch of Boseiju"
+    (types enchantment creature)
+    (subtypes plant)
+    (colors green)
+    (pt 0 0)
+    ; (Branch of Boseiju)
+    ; Reach
+    (keyword reach)
+    ; This creature gets +1/+1 for each land you control.
+    (static
+      (affect this
+        (modify-pt (count (permanents (and land (controlled-by you))))
+          (count (permanents (and land (controlled-by you)))))))))

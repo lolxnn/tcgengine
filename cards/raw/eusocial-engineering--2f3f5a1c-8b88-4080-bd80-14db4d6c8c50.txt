@@ -1,0 +1,9 @@
+name: Eusocial Engineering
+oracle_id: 2f3f5a1c-8b88-4080-bd80-14db4d6c8c50
+layout: normal
+mana_cost: {3}{G}{G}
+type_line: Enchantment
+oracle_text:
+  Landfall — Whenever a land you control enters, create a 2/2 colorless Robot artifact creature token.
+  Warp {1}{G} (You may cast this card from your hand for its warp cost. Exile this enchantment at the beginning of the next end step, then you may cast it from exile on a later turn.)
+keywords: Warp, Landfall

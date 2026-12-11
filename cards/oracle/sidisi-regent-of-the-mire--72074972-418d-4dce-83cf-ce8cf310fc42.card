@@ -1,0 +1,13 @@
+(card "Sidisi, Regent of the Mire"
+  (oracle-id "72074972-418d-4dce-83cf-ce8cf310fc42")
+  (cost {1}{B})
+  (supertypes legendary)
+  (types creature)
+  (subtypes zombie snake warlock)
+  (pt 1 3)
+  ; {T}, Sacrifice a creature you control with mana value X other than Sidisi: Return target creature card with mana value X plus 1 from your graveyard to the battlefield. Activate only as a sorcery.
+  (activated (cost (tap)
+      (sacrifice _ (permanents (and creature other (controlled-by you) (mana-value = x)))))
+    :sorcery
+    (target t (cards-in you graveyard (and creature (mana-value = (+ x 1)))))
+    (move t :to battlefield)))

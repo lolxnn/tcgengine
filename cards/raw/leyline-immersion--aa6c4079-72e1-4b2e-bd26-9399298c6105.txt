@@ -1,0 +1,9 @@
+name: Leyline Immersion
+oracle_id: aa6c4079-72e1-4b2e-bd26-9399298c6105
+layout: normal
+mana_cost: {3}{G}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant legendary creature
+  Enchanted creature has ward {2} and "{T}: Add five mana in any combination of colors. Spend this mana only to cast spells."
+keywords: Enchant

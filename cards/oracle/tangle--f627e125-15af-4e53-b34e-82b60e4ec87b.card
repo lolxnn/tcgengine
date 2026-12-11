@@ -1,0 +1,10 @@
+(card "Tangle"
+  (oracle-id "f627e125-15af-4e53-b34e-82b60e4ec87b")
+  (cost {1}{G})
+  (types instant)
+  ; Prevent all combat damage that would be dealt this turn.
+  ; Each attacking creature doesn't untap during its controller's next untap step.
+  (spell
+    (effect :end-of-turn (prevent (dealt-damage :combat)))
+    (for-each a (permanents (and creature attacking))
+      (effect (:through-next-untap-of (controller-of a)) (forbid (untaps _ (is a) :untap-step))))))

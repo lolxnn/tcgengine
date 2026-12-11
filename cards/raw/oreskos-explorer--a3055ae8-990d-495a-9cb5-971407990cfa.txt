@@ -1,0 +1,8 @@
+name: Oreskos Explorer
+oracle_id: a3055ae8-990d-495a-9cb5-971407990cfa
+layout: normal
+mana_cost: {1}{W}
+type_line: Creature — Cat Scout
+power/toughness: 2/2
+oracle_text:
+  When this creature enters, search your library for up to X Plains cards, where X is the number of players who control more lands than you. Reveal those cards, put them into your hand, then shuffle.

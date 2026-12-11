@@ -1,0 +1,6 @@
+name: Savra, Queen of the Golgari
+oracle_id: 641db975-cf94-44c6-a391-f540a952e0d8
+source: Scryfall rulings API
+
+- 2024-01-12 (wotc): Sacrificing a creature that's both black and green will make both abilities trigger. You may put them on the stack in whichever order you want.
+- 2024-01-12 (wotc): Savra itself doesn't let you sacrifice creatures. Its abilities trigger whenever you sacrifice a black or green creature because some other spell, ability, or cost instructed you to do so.

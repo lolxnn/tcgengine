@@ -1,0 +1,12 @@
+(card "Necrotic Hex"
+  (oracle-id "a6e720a2-9819-40ec-a811-7812898b531a")
+  (cost {6}{B})
+  (types sorcery)
+  ; Each player sacrifices six creatures of their choice. You create six tapped 2/2 black Zombie creature tokens.
+  (spell
+    (together
+      (for-each p (players)
+        (choose c (permanents (and creature (controlled-by p))) :by p :count 6)
+        (sacrifice c)))
+    (create-tokens 6 (token "Zombie" (types creature) (subtypes zombie) (colors black) (pt 2 2))
+      :tapped)))

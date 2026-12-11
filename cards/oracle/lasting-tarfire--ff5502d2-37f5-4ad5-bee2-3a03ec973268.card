@@ -1,0 +1,7 @@
+(card "Lasting Tarfire"
+  (oracle-id "ff5502d2-37f5-4ad5-bee2-3a03ec973268")
+  (cost {1}{R})
+  (types enchantment)
+  ; At the beginning of each end step, if you put a counter on a creature this turn, this enchantment deals 2 damage to each opponent.
+  (triggered (step-begins end) :if (> (this-turn (counters-put _ creature :by you)) 0)
+    (together (for-each q (opponents) (damage this 2 q)))))

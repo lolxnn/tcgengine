@@ -1,0 +1,17 @@
+(card "Revival // Revenge"
+  (oracle-id "836ecd67-6487-4f3d-9e08-013746be829a")
+  (half "Revival"
+    (cost {W/B}{W/B})
+    (types sorcery)
+    ; Return target creature card with mana value 3 or less from your graveyard to the battlefield.
+    (spell
+      (target t (cards-in you graveyard (and creature (mana-value <= 3))))
+      (move t :to battlefield)))
+  (half "Revenge"
+    (cost {4}{W}{B})
+    (types sorcery)
+    ; Double your life total. Target opponent loses half their life, rounded up.
+    (spell
+      (target o (opponents))
+      (set-life you (* 2 (life you)))
+      (lose-life o (/ (+ (life o) 1) 2)))))

@@ -1,0 +1,9 @@
+name: Admiral Beckett Brass
+oracle_id: 43b5e462-d860-473d-828f-6c513fc7768a
+layout: normal
+mana_cost: {1}{U}{B}{R}
+type_line: Legendary Creature — Human Pirate
+power/toughness: 3/3
+oracle_text:
+  Other Pirates you control get +1/+1.
+  At the beginning of your end step, gain control of target nonland permanent controlled by a player who was dealt combat damage by three or more Pirates this turn.

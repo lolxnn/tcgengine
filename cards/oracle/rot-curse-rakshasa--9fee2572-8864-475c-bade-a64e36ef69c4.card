@@ -1,0 +1,15 @@
+(card "Rot-Curse Rakshasa"
+  (oracle-id "9fee2572-8864-475c-bade-a64e36ef69c4")
+  (cost {1}{B})
+  (types creature)
+  (subtypes demon)
+  (pt 5 5)
+  ; Trample
+  (keyword trample)
+  ; Decayed (This creature can't block. When it attacks, sacrifice it at end of combat.)
+  (keyword decayed)
+  ; Renew — {X}{B}{B}, Exile this card from your graveyard: Put a decayed counter on each of X target creatures. Activate only as a sorcery.
+  (activated (cost {X}{B}{B} (exile-from _ (cards-in you graveyard (is this)))) :zone graveyard
+    :sorcery
+    (target ts (permanents creature) :count x)
+    (put-counters ts decayed 1)))

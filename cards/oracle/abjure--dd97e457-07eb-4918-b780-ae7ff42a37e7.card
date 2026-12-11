@@ -1,0 +1,10 @@
+(card "Abjure"
+  (oracle-id "dd97e457-07eb-4918-b780-ae7ff42a37e7")
+  (cost {U})
+  (types instant)
+  ; As an additional cost to cast this spell, sacrifice a blue permanent.
+  ; Counter target spell.
+  (spell
+    (additional-cost (cost (sacrifice _ (permanents (and (color blue) (controlled-by you))))))
+    (target s (spells))
+    (counter s)))

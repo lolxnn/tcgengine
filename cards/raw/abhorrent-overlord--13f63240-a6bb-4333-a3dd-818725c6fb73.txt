@@ -1,0 +1,11 @@
+name: Abhorrent Overlord
+oracle_id: 13f63240-a6bb-4333-a3dd-818725c6fb73
+layout: normal
+mana_cost: {5}{B}{B}
+type_line: Creature — Demon
+power/toughness: 6/6
+oracle_text:
+  Flying
+  When this creature enters, create a number of 1/1 black Harpy creature tokens with flying equal to your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)
+  At the beginning of your upkeep, sacrifice a creature.
+keywords: Flying

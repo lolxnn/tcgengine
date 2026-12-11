@@ -1,0 +1,17 @@
+name: Sagu Wildling // Roost Seek
+oracle_id: 7cee6d43-5dec-4989-85ec-c635ec783ec7
+layout: adventure
+faces: 2
+face 1: Sagu Wildling
+  mana_cost: {4}{G}
+  type_line: Creature — Dragon
+  power/toughness: 3/3
+  oracle_text:
+    Flying
+    When this creature enters, you gain 3 life.
+face 2: Roost Seek
+  mana_cost: {G}
+  type_line: Sorcery — Omen
+  oracle_text:
+    Search your library for a basic land card, reveal it, put it into your hand, then shuffle. (Also shuffle this card.)
+keywords: Flying

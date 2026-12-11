@@ -1,0 +1,5 @@
+name: Sister Hospitaller
+oracle_id: 06c39c1c-0e34-4ef0-bd06-23245cb9cc59
+source: Scryfall rulings API
+
+- 2022-10-07 (wotc): Use the mana value of the card as it last existed in the graveyard to determine the amount of life you gain.

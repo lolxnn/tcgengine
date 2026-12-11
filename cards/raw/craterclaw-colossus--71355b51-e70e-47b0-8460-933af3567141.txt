@@ -1,0 +1,10 @@
+name: Craterclaw Colossus
+oracle_id: 71355b51-e70e-47b0-8460-933af3567141
+layout: normal
+mana_cost: {4}{R}{R}{R}
+type_line: Artifact Creature — Beast Construct
+power/toughness: 5/5
+oracle_text:
+  Haste
+  When this creature enters, creatures you control gain trample and get +X/+0 until end of turn, where X is the number of artifacts you control.
+keywords: Haste

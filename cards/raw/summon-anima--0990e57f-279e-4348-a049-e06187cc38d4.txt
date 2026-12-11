@@ -1,0 +1,12 @@
+name: Summon: Anima
+oracle_id: 0990e57f-279e-4348-a049-e06187cc38d4
+layout: saga
+mana_cost: {4}{B}{B}
+type_line: Enchantment Creature — Saga Horror
+power/toughness: 4/4
+oracle_text:
+  (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)
+  I, II, III — Pain — You draw a card and you lose 1 life.
+  IV — Oblivion — Each opponent sacrifices a creature of their choice and loses 3 life.
+  Menace
+keywords: Menace

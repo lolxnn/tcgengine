@@ -1,0 +1,7 @@
+name: Kasmina, Enigmatic Mentor
+oracle_id: df561b38-fe2a-4db9-a9d4-ec25b1c7572a
+source: Scryfall rulings API
+
+- 2019-05-03 (wotc): Spells that target more than one creature and/or planeswalker you control cost only {2} more to cast.
+- 2019-05-03 (wotc): To determine the total cost of an opponent's spell that targets a creature or planeswalker you control, start with the mana cost or alternative cost that player is paying, add any cost increases (such as that of Kasmina's effect), then apply any cost reductions. The mana value of the spell remains unchanged, no matter what the total cost to cast it was.
+- 2019-05-03 (wotc): You can't do anything in between drawing a card and discarding a card, including casting the card you drew.

@@ -1,0 +1,8 @@
+name: Scorched Ruins
+oracle_id: 6ee68855-c8c5-422b-88da-163c09a96416
+layout: normal
+mana_cost: 
+type_line: Land
+oracle_text:
+  If this land would enter, sacrifice two untapped lands instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.
+  {T}: Add {C}{C}{C}{C}.

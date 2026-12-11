@@ -1,0 +1,10 @@
+name: Adelbert Steiner
+oracle_id: 657a4500-4b47-4c78-945b-a7791af7d10e
+layout: normal
+mana_cost: {1}{W}
+type_line: Legendary Creature — Human Knight
+power/toughness: 2/1
+oracle_text:
+  Lifelink
+  Adelbert Steiner gets +1/+1 for each Equipment you control.
+keywords: Lifelink

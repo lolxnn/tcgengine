@@ -1,0 +1,9 @@
+name: Eternal Thirst
+oracle_id: a1b66fbf-14a3-4582-8414-53f432f96dad
+layout: normal
+mana_cost: {1}{B}
+type_line: Enchantment — Aura
+oracle_text:
+  Enchant creature
+  Enchanted creature has lifelink and "Whenever a creature an opponent controls dies, put a +1/+1 counter on this creature." (Damage dealt by a creature with lifelink also causes its controller to gain that much life.)
+keywords: Enchant

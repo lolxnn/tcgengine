@@ -1,0 +1,13 @@
+(card "Reckless Lackey"
+  (oracle-id "73733fa5-d292-40ec-8f17-05ba5feb40ab")
+  (cost {R})
+  (types creature)
+  (subtypes goblin pirate)
+  (pt 1 2)
+  ; First strike, haste
+  (keyword first-strike)
+  (keyword haste)
+  ; {2}{R}, Sacrifice this creature: Draw a card and create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+  (activated (cost {2}{R} (sacrifice _ (permanents (is this))))
+    (draw you 1)
+    (create-treasures 1)))

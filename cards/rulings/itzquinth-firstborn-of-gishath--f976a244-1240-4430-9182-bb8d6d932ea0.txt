@@ -1,0 +1,5 @@
+name: Itzquinth, Firstborn of Gishath
+oracle_id: f976a244-1240-4430-9182-bb8d6d932ea0
+source: Scryfall rulings API
+
+- 2023-11-10 (wotc): You don't choose targets for Itzquinth, Firstborn of Gishath's triggered ability at the time it triggers. Rather, a second "reflexive" ability triggers when you pay {2} this way. You choose targets for that ability as it goes on the stack. Each player may respond to this triggered ability as normal.

@@ -1,0 +1,8 @@
+(card "Opposition"
+  (oracle-id "bf0b252d-1295-44e4-bac3-113b5732a2a9")
+  (cost {2}{U}{U})
+  (types enchantment)
+  ; Tap an untapped creature you control: Tap target artifact, creature, or land.
+  (activated (cost (tap-untapped _ (permanents (and creature (controlled-by you)))))
+    (target t (permanents (or artifact creature land)))
+    (tap t)))

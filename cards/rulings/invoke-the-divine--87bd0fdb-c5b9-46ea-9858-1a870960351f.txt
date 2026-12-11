@@ -1,0 +1,6 @@
+name: Invoke the Divine
+oracle_id: 87bd0fdb-c5b9-46ea-9858-1a870960351f
+source: Scryfall rulings API
+
+- 2018-07-13 (wotc): If the target artifact or enchantment is an illegal target by the time Invoke the Divine tries to resolve, the spell doesn’t resolve. You won’t gain any life.
+- 2021-02-05 (wotc): If the target artifact or enchantment is an illegal target as Invoke the Divine tries to resolve, it won’t resolve and none of its effects will happen. You won’t gain 4 life.

@@ -1,0 +1,12 @@
+(card "Naban, Dean of Iteration"
+  (oracle-id "cffb9b7f-d52c-43e0-a4a6-b06dea83eb53")
+  (cost {1}{U})
+  (supertypes legendary)
+  (types creature)
+  (subtypes human wizard)
+  (pt 2 1)
+  ; If a Wizard you control entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+  (static
+    (trigger-mod (enters _ (and (subtype wizard) (controlled-by you)))
+      :of (permanents (controlled-by you))
+      (additional 1))))

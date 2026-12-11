@@ -1,0 +1,11 @@
+(card "Liliana's Standard Bearer"
+  (oracle-id "7b600c0e-5ad2-48a2-a147-346ca78c8629")
+  (cost {2}{B})
+  (types creature)
+  (subtypes zombie knight)
+  (pt 3 1)
+  ; Flash
+  (keyword flash)
+  ; When this creature enters, draw X cards, where X is the number of creatures that died under your control this turn.
+  (triggered (enters _ (is this))
+    (draw you (this-turn (dies _ (and creature (controlled-by you)))))))

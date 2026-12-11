@@ -1,0 +1,24 @@
+(card "Chaos Defiler"
+  (oracle-id "eba7ef08-f444-4d23-92b8-29d2ac08b156")
+  (cost {3}{B}{R})
+  (types artifact creature)
+  (subtypes demon construct)
+  (pt 5 4)
+  ; Trample
+  (keyword trample)
+  ; Battle Cannon — When this creature enters or dies, for each opponent, choose a nonland permanent that player controls. Destroy one of them chosen at random.
+  ; (Ruling: one without indestructible is chosen at random, if any of them is without it.)
+  (triggered (enters _ (is this))
+    (as chosen
+      (for-each p (opponents)
+        (choose c (permanents (and (not land) (controlled-by p))) :by you)
+        (yield c)))
+    (choose-random d (permanents (and (is chosen) (not (has indestructible)))))
+    (destroy d))
+  (triggered (dies _ (is this))
+    (as chosen
+      (for-each p (opponents)
+        (choose c (permanents (and (not land) (controlled-by p))) :by you)
+        (yield c)))
+    (choose-random d (permanents (and (is chosen) (not (has indestructible)))))
+    (destroy d)))

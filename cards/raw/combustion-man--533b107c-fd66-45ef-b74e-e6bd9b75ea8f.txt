@@ -1,0 +1,8 @@
+name: Combustion Man
+oracle_id: 533b107c-fd66-45ef-b74e-e6bd9b75ea8f
+layout: normal
+mana_cost: {3}{R}{R}
+type_line: Legendary Creature — Human Assassin
+power/toughness: 4/6
+oracle_text:
+  Whenever Combustion Man attacks, destroy target permanent unless its controller has Combustion Man deal damage to them equal to his power.

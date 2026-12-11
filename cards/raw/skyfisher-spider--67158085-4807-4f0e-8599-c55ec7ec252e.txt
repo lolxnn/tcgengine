@@ -1,0 +1,11 @@
+name: Skyfisher Spider
+oracle_id: 67158085-4807-4f0e-8599-c55ec7ec252e
+layout: normal
+mana_cost: {2}{B}{G}
+type_line: Creature — Spider
+power/toughness: 3/3
+oracle_text:
+  Reach
+  When this creature enters, you may sacrifice another creature. When you do, destroy target nonland permanent.
+  When this creature dies, you may gain 1 life for each creature card in your graveyard. If you do, exile this card from your graveyard.
+keywords: Reach

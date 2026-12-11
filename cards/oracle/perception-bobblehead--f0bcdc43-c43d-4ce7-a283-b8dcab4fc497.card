@@ -1,0 +1,17 @@
+(card "Perception Bobblehead"
+  (oracle-id "f0bcdc43-c43d-4ce7-a283-b8dcab4fc497")
+  (cost {3})
+  (types artifact)
+  (subtypes bobblehead)
+  ; {T}: Add one mana of any color.
+  (activated (cost (tap)) (add-mana you (one-of W U B R G)))
+  ; {3}, {T}: Look at the top X cards of your library, where X is the number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them without paying its mana cost. Put the rest on the bottom of your library in a random order.
+  (activated (cost {3} (tap))
+    (let n (count (permanents (and (subtype bobblehead) (controlled-by you)))))
+    (let top (top-of-library you n))
+    (look-at you top)
+    (choose c (objects library (and (is top) (as-spell (mana-value <= 3)))) :by you :up-to 1)
+    (for-each o c (play-free o :as-spell (mana-value <= 3)))
+    (let rest (objects library (is top)))
+    (choose-random order rest :count (count rest))
+    (move order :to library :position bottom)))

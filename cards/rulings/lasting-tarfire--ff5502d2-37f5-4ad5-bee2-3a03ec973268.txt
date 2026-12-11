@@ -1,0 +1,5 @@
+name: Lasting Tarfire
+oracle_id: ff5502d2-37f5-4ad5-bee2-3a03ec973268
+source: Scryfall rulings API
+
+- 2025-11-17 (wotc): Lasting Tarfire's ability will check as your end step starts to see if you put a counter on a creature this turn. If you didn't, the ability won't trigger at all. Putting a counter on a creature during your end step won't cause the ability to trigger.

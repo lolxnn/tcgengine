@@ -1,0 +1,14 @@
+(card "Lost in the Maze"
+  (oracle-id "3a024389-91a1-460c-b4e8-3f212d2b8400")
+  (cost {X}{U}{U})
+  (types enchantment)
+  ; Flash
+  (keyword flash)
+  ; When this enchantment enters, tap X target creatures. Put a stun counter on each of those creatures you don't control. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+  (triggered (enters _ (is this))
+    (target ts (permanents creature) :count x)
+    (tap ts)
+    (put-counters (permanents (and (is ts) (not (controlled-by you)))) stun 1))
+  ; Tapped creatures you control have hexproof.
+  (static
+    (affect (permanents (and creature tapped (controlled-by you))) (add-ability (keyword hexproof)))))

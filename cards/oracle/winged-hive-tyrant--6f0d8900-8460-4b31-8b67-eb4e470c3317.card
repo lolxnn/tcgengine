@@ -1,0 +1,14 @@
+(card "Winged Hive Tyrant"
+  (oracle-id "6f0d8900-8460-4b31-8b67-eb4e470c3317")
+  (cost {3}{U}{R})
+  (types creature)
+  (subtypes tyranid)
+  (pt 4 4)
+  ; Flying, haste
+  (keyword flying)
+  (keyword haste)
+  ; The Will of the Hive Mind — Other creatures you control with counters on them have flying and haste.
+  (static
+    (affect (permanents (and creature other (controlled-by you) (counters any >= 1)))
+      (add-ability (keyword flying))
+      (add-ability (keyword haste)))))
